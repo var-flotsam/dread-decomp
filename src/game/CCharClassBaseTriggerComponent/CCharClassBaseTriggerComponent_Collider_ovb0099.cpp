@@ -219,7 +219,7 @@ static inline bool BelowMax(f32 v, f32 max) {
 }
 
 // Whether the point is inside the shape's box, with a margin of one unit.
-bool CCharClassBaseTriggerComponent_IsPointInColliderBounds(UnkBaseTriggerBounds* self, const UnkTriggerPoint* point) {
+bool fn_7100a47e00(UnkBaseTriggerBounds* self, const UnkTriggerPoint* point) {
     UnkTriggerShape* shape = self->shape;
     if (!shape)
         return false;

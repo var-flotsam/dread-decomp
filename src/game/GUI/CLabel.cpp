@@ -641,7 +641,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                     if (last_break >= 0 && !((u32)(language - 10) < 4)) {
                         run->x = saved_x;
                         fn_7100066d4c(&run->text, &saved_text);
-                        CLabel_AssignGlyphArray(&run->glyphs, &saved_glyphs);
+                        fn_71011ee3b4(&run->glyphs, &saved_glyphs);
                         i = (u32)last_break + 1;
                         last_break = -1;
                     } else {
@@ -673,7 +673,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                 if (c == ' ') {
                     fn_7100066d4c(&saved_text, &run->text);
                     saved_x = run->x;
-                    CLabel_AssignGlyphArray(&saved_glyphs, &run->glyphs);
+                    fn_71011ee3b4(&saved_glyphs, &run->glyphs);
                     last_break = (s32)i;
                 }
                 if (pad_before >= 1)
@@ -758,7 +758,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                             if (last_break >= 0) {
                                 run->x = saved_x;
                                 fn_7100066d4c(&run->text, &saved_text);
-                                CLabel_AssignGlyphArray(&run->glyphs, &saved_glyphs);
+                                fn_71011ee3b4(&run->glyphs, &saved_glyphs);
                                 i = (u32)last_break;
                                 next_break = -1;
                             } else if (i != 0) {

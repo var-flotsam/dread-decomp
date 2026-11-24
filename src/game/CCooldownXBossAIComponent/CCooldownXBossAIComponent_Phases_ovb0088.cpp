@@ -39,7 +39,7 @@ struct UnkCooldownXIds_ovb0088 {
     CStrId ids[4];
 };
 
-void CCooldownXBossAIComponent_ReleaseFourStrIdArray(UnkCooldownXIds_ovb0088* self) {
+void fn_71004cf1d4(UnkCooldownXIds_ovb0088* self) {
     self->ids[3].Reset();
     self->ids[2].Reset();
     self->ids[1].Reset();

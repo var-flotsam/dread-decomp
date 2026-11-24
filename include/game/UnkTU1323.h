@@ -8,4 +8,4 @@
 struct UnkHeatableShieldEntry;
 struct UnkHeatableValue_0xd0;
 void DestroyHeatableShieldValueRecord(UnkHeatableValue_0xd0*);  // Destructor.
-void CHeatableShieldComponent_ResetEntry(UnkHeatableShieldEntry* entry);
+void fn_710086e410(UnkHeatableShieldEntry* entry);
