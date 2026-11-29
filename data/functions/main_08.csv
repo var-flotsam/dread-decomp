@@ -275,7 +275,7 @@ address,size,name,name_source,subsystem,status
 0x7100812b28,4,fn_7100812b28,unknown,unknown,O
 0x7100812b2c,236,fn_7100812b2c,unknown,unknown,O
 0x7100812c18,4,fn_7100812c18,unknown,unknown,O
-0x7100812c1c,320,fn_7100812c1c,unknown,unknown,U
+0x7100812c1c,320,fn_7100812c1c,unknown,unknown,O
 0x7100812d5c,448,fn_7100812d5c,unknown,unknown,O
 0x7100812f1c,312,fn_7100812f1c,unknown,unknown,O
 0x7100813054,8,fn_7100813054,unknown,unknown,O

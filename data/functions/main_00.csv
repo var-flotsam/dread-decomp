@@ -1570,7 +1570,7 @@ address,size,name,name_source,subsystem,status
 0x710006d688,336,fn_710006d688,unknown,unknown,O
 0x710006d7d8,180,fn_710006d7d8,unknown,unknown,O
 0x710006d88c,304,fn_710006d88c,unknown,unknown,O
-0x710006d9bc,308,fn_710006d9bc,unknown,unknown,U
+0x710006d9bc,308,fn_710006d9bc,unknown,unknown,O
 0x710006daf0,312,fn_710006daf0,unknown,unknown,O
 0x710006dc28,212,fn_710006dc28,unknown,unknown,O
 0x710006dcfc,204,fn_710006dcfc,unknown,unknown,O
@@ -1585,7 +1585,7 @@ address,size,name,name_source,subsystem,status
 0x710006efd0,56,fn_710006efd0,unknown,unknown,O
 0x710006f008,56,fn_710006f008,unknown,unknown,O
 0x710006f040,4,fn_710006f040,unknown,unknown,O
-0x710006f044,480,fn_710006f044,unknown,unknown,U
+0x710006f044,480,fn_710006f044,unknown,unknown,O
 0x710006f224,12,fn_710006f224,unknown,unknown,O
 0x710006f230,212,fn_710006f230,unknown,unknown,O
 0x710006f304,4,fn_710006f304,unknown,linker,L
