@@ -7,5 +7,5 @@
 
 void CHeatableShieldComponent_ResetAllEntries(UnkHeatableShieldEntries* self) {
     for (UnkHeatableShieldEntry *p = self->data, *end = p + self->count; p != end; ++p)
-        CHeatableShieldComponent_ResetEntry(p);
+        fn_710086e410(p);
 }
