@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/querysystem/CEvaluator.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -44,15 +45,6 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(querysystem::CEvaluator);
 void fn_71002b82f4();
 void fn_71002b835c();
 void fn_71002b8368();
-void fn_71002b8378();
-void fn_71002b838c();
-void fn_71002b8394();
-void fn_71002b83a8();
-void fn_71002b83b0();
-void fn_71002b83bc();
-void fn_71002b83c8();
-void fn_71002b83cc();
-void fn_71002b83e0();
 void fn_71002b8554();
 void fn_71002b85bc();
 void fn_71002b85e0();
@@ -63,33 +55,20 @@ void fn_71002b8614();
 void fn_71002b861c();
 void fn_71002b862c();
 void fn_71002b864c();
-struct UnkRefl_fn_71002b8184;
-struct UnkRefl_fn_71002b6a5c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71002b8184> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<querysystem::CEvaluator*>::TypeOf(const void*) { return *base::reflection::PointerType<querysystem::CEvaluator*>::Get(); }
+template struct base::reflection::ValueOps<querysystem::CEvaluator*>;
+template <>
+struct base::reflection::PointerTypeDescription<querysystem::CEvaluator*> : base::reflection::ValueOpsDescription<querysystem::CEvaluator*> {
+    static constexpr const char* name = "querysystem::CEvaluator*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71002b83a8;
-    static constexpr SlotFn copy_construct = &fn_71002b83b0;
-    static constexpr SlotFn move_construct = &fn_71002b83bc;
-    static constexpr SlotFn destroy = &fn_71002b83c8;
-    static constexpr SlotFn copy_assign = &fn_71002b83cc;
-    static constexpr SlotFn move_assign = &fn_71002b83e0;
-    static constexpr SlotFn equals = &fn_71002b8378;
-    static constexpr SlotFn hash = &fn_71002b838c;
-    static constexpr SlotFn type_of = &fn_71002b8394;
     static constexpr SlotFn get = &fn_71002b82f4;
     static constexpr SlotFn set = &fn_71002b835c;
     static constexpr SlotFn increment = &fn_71002b8368;
     static const CType* pointee() { return querysystem::CEvaluator::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71002b6a5c> {
-    static constexpr const char* name = "querysystem::CEvaluator*";
-    using Init = UnkRefl_fn_71002b8184;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71002b8184*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71002b6a5c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, querysystem::CEvaluator**, void*);
+template const base::reflection::CType* base::reflection::PointerType<querysystem::CEvaluator*>::Get();
 struct UnkRefl_fn_71002b83f4;
 struct UnkRefl_fn_71002b6b38;
 template <>

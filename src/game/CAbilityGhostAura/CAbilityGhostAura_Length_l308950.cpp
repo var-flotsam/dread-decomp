@@ -17,7 +17,7 @@
 
 struct UnkMotionTracks;
 
-f32 CAbilityGhostAura_ComputeTimelineTranslationLength(UnkTimeline* timeline) {
+f32 fn_7100308950(UnkTimeline* timeline) {
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
     UnkMotionTracks* tracks = timeline->tracks;
@@ -29,7 +29,7 @@ f32 CAbilityGhostAura_ComputeTimelineTranslationLength(UnkTimeline* timeline) {
     return sqrtf(x * x + y * y + z * z);
 }
 
-f32 CCharacterMovement_GetNegatedShapeBoundsMinY(void*, char* owner);
+f32 fn_7100977c88(void*, char* owner);
 
 // A collider as this function reads it: its bounds, refreshed through vf_0x98 while `dirty` is set.
 struct UnkGhostAuraCollider_l308d0c {
@@ -131,7 +131,7 @@ void fn_7100308d0c(UnkGhostAura_l308d0c* self) {
         if (components->animations != nullptr) {
             void* timeline = fn_7101176e0c(components->animations, 0x30d6af40e0eb8a80ULL, ~0ULL);
             if (timeline != nullptr)
-                self->field_0x480 = CAbilityGhostAura_ComputeTimelineTranslationLength(static_cast<UnkTimeline*>(timeline));
+                self->field_0x480 = fn_7100308950(static_cast<UnkTimeline*>(timeline));
         }
         void* source = components->field_0x1f8;
         UnkCollisionContainer* collision = components->collision;
@@ -139,13 +139,13 @@ void fn_7100308d0c(UnkGhostAura_l308d0c* self) {
             UnkGhostAuraCollider_l308d0c* a =
                 reinterpret_cast<UnkGhostAuraCollider_l308d0c*>(fn_71008640a4(collision, &g_unk_71726af4a8));
             if (a != nullptr) {
-                self->field_0x488 = CCharacterMovement_GetNegatedShapeBoundsMinY(source, reinterpret_cast<char*>(a));
+                self->field_0x488 = fn_7100977c88(source, reinterpret_cast<char*>(a));
                 self->half_width = HalfWidth(a);
             }
             UnkGhostAuraCollider_l308d0c* b =
                 reinterpret_cast<UnkGhostAuraCollider_l308d0c*>(fn_71008640a4(collision, &g_unk_71726af4b0));
             if (b != nullptr) {
-                self->field_0x48c = CCharacterMovement_GetNegatedShapeBoundsMinY(source, reinterpret_cast<char*>(b));
+                self->field_0x48c = fn_7100977c88(source, reinterpret_cast<char*>(b));
                 f32 width = HalfWidth(b);
                 self->half_width = self->half_width > width ? self->half_width : width;
             }

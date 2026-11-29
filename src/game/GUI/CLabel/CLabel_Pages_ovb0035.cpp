@@ -218,7 +218,7 @@ struct UnkLabelRun_b0035 {
 static_assert(__builtin_offsetof(UnkLabelRun_b0035, object) == 0x68, "UnkLabelRun_b0035 layout");
 
 // The run's destructor: gives its text object and its glyphs' objects back to the GUI root.
-void CLabel_DestroyRun(UnkLabelRun_b0035* self) {
+void fn_71011ef420(UnkLabelRun_b0035* self) {
     if (self->object)
         fn_71011baba0(g_unk_717271e8f8, self->object, self->frame);
     self->glyphs.Free();
@@ -255,7 +255,7 @@ struct UnkLabelGroup_b0035 {
     ~UnkLabelGroup_b0035() {
         for (UnkLabelNode_b0035<UnkLabelRun_b0035>* n = runs.head; n; n = n->next) {
             if (UnkLabelRun_b0035* run = n->data) {
-                CLabel_DestroyRun(run);
+                fn_71011ef420(run);
                 fn_7100083c00(run);
                 n->data = nullptr;
             }

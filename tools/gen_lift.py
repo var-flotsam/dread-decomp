@@ -3484,9 +3484,24 @@ def defining_macros(text: str) -> set[str]:
     return names
 
 
+# The qualified name a definition at the start of a line gives its function: `void A::Name(`, `Name(`.
+MAPPED_DEF_RE = re.compile(r"^(?:[\w:<>,*&]+ )*?((?:[A-Za-z_]\w*::)*~?[A-Za-z_]\w*)\(")
+_MAPPED_NAMES: dict[str, int] | None = None
+
+
+def mapped_names() -> dict[str, int]:
+    """{name: address} of the functions the name map names (data/names.csv, tools/rename.py): a hand-written
+    source defines one under its name, with no address in the text."""
+    global _MAPPED_NAMES
+    if _MAPPED_NAMES is None:
+        from dread import names
+        _MAPPED_NAMES = {r["name"]: int(r["address"], 16) for r in names.read()}
+    return _MAPPED_NAMES
+
+
 def defined_outside(out: Path, also: tuple[str, ...] = ()) -> set[int]:
-    """Functions defined in src/ outside `out` (and outside the src/ directories `also` names), by name or
-    by tag."""
+    """Functions defined in src/ outside `out` (and outside the src/ directories `also` names), by name (a
+    placeholder's address, or a name of the name map) or by tag."""
     skip = set()
     skipped = [out, *(ROOT / "src" / d for d in also)]
     for f in (ROOT / "src").rglob("*.cpp"):
@@ -3504,6 +3519,12 @@ def defined_outside(out: Path, also: tuple[str, ...] = ()) -> set[int]:
                     alias = rest.find("__attribute__((alias(")
                     if (brace >= 0 and (semi < 0 or brace < semi)) or 0 <= alias < semi:
                         skip.add(int(m.group(1), 16))
+                elif (m := MAPPED_DEF_RE.match(ATTR_RE.sub("", line))) and m.group(1) in mapped_names():
+                    # A function the name map names (data/names.csv), defined under that name.
+                    rest = " ".join(lines[i:i + 20])
+                    brace, semi = rest.find("{"), rest.find(";")
+                    if brace >= 0 and (semi < 0 or brace < semi):
+                        skip.add(mapped_names()[m.group(1)])
                 else:
                     # A macro given the address first, whose body defines `fn_##addr(...) {`
                     # (src/game_s1/fn_71000cd580.cpp's iterator moves).

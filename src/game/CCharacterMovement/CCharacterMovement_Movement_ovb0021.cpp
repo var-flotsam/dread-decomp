@@ -109,7 +109,7 @@ struct UnkCharacterMovement_ovb0021 {
 };
 
 // Grows the list's storage to `capacity` entries (base::global::CRntVector's reserve, written out).
-void CCharacterMovement_ReserveTimedRefList(UnkTimedRefList_ovb0021* self, u32 capacity) {
+void fn_710097a850(UnkTimedRefList_ovb0021* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkTimedRef_ovb0021*>(
             self->allocator->vf_0x40((u64)capacity * sizeof(UnkTimedRef_ovb0021), 8, self->flags));
@@ -145,7 +145,7 @@ void fn_7100979144(UnkCharacterMovement_ovb0021* self, UnkWeakTarget* target, f3
         return;
     }
     u32 n = list->count + 1;
-    CCharacterMovement_ReserveTimedRefList(list, n);
+    fn_710097a850(list, n);
     for (u32 i = list->count; i < n; ++i)
         new (&list->data[i]) UnkTimedRef_ovb0021();
     list->count = n;
@@ -431,8 +431,6 @@ UnkTrackParams_ovb0021 fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced
 // ----
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 struct UnkMovementComponent_c4;
 struct UnkHeightOut_c4;
 void fn_71010d1ca4(UnkMovementComponent_c4* self, UnkHeightOut_c4* out);

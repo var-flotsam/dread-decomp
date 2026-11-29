@@ -135,12 +135,12 @@ struct UnkAudioInit_b50 {
     u32 values[16];   // 0x118
 };
 
-void CAudioComponent_ReserveSoundLinks(void* emitter, u32 flags);
+void fn_7100719444(void* emitter, u32 flags);
 
 void CAudioComponent_ReserveLinksAndResetValues(UnkAudioInit_b50* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     if (self->owner->field_0x200)
-        CAudioComponent_ReserveSoundLinks(self->field_0x70, 0x1000);
+        fn_7100719444(self->field_0x70, 0x1000);
     for (int i = 0; i < 11; ++i)
         self->volumes[i] = 1.0f;
     for (int i = 0; i < 16; ++i)

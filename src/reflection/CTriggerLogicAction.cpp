@@ -8,6 +8,7 @@
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/CTriggerLogicAction.h"
+#include "base/reflection/ValueOps.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
 
@@ -33,15 +34,6 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CTriggerLogicAction);
 void fn_7100a55c5c();
 void fn_7100a55cc4();
 void fn_7100a55cd0();
-void fn_7100a55ce0();
-void fn_7100a55cf4();
-void fn_7100a55cfc();
-void fn_7100a55d10();
-void fn_7100a55d18();
-void fn_7100a55d24();
-void fn_7100a55d30();
-void fn_7100a55d34();
-void fn_7100a55d48();
 void fn_7100a55ebc();
 void fn_7100a55f24();
 void fn_7100a55f48();
@@ -52,33 +44,20 @@ void fn_7100a55f7c();
 void fn_7100a55f84();
 void fn_7100a55f94();
 void fn_7100a55fb4();
-struct UnkRefl_fn_7100a55aec;
-struct UnkRefl_fn_7100a5498c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100a55aec> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CTriggerLogicAction*>::TypeOf(const void*) { return *base::reflection::PointerType<CTriggerLogicAction*>::Get(); }
+template struct base::reflection::ValueOps<CTriggerLogicAction*>;
+template <>
+struct base::reflection::PointerTypeDescription<CTriggerLogicAction*> : base::reflection::ValueOpsDescription<CTriggerLogicAction*> {
+    static constexpr const char* name = "CTriggerLogicAction*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100a55d10;
-    static constexpr SlotFn copy_construct = &fn_7100a55d18;
-    static constexpr SlotFn move_construct = &fn_7100a55d24;
-    static constexpr SlotFn destroy = &fn_7100a55d30;
-    static constexpr SlotFn copy_assign = &fn_7100a55d34;
-    static constexpr SlotFn move_assign = &fn_7100a55d48;
-    static constexpr SlotFn equals = &fn_7100a55ce0;
-    static constexpr SlotFn hash = &fn_7100a55cf4;
-    static constexpr SlotFn type_of = &fn_7100a55cfc;
     static constexpr SlotFn get = &fn_7100a55c5c;
     static constexpr SlotFn set = &fn_7100a55cc4;
     static constexpr SlotFn increment = &fn_7100a55cd0;
     static const CType* pointee() { return CTriggerLogicAction::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100a5498c> {
-    static constexpr const char* name = "CTriggerLogicAction*";
-    using Init = UnkRefl_fn_7100a55aec;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100a55aec*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100a5498c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CTriggerLogicAction**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CTriggerLogicAction*>::Get();
 struct UnkRefl_fn_7100a55d5c;
 struct UnkRefl_fn_7100a54a68;
 template <>

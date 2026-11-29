@@ -101,7 +101,7 @@ static inline f32 RandSign_ovb0032() { return (rand() & 1) ? 1.0f : -1.0f; }
 
 // Restarts the wobble: copies the ranges' bases and spreads, then picks each axis's offset within
 // half its base around it and a random direction.
-void CModelUpdaterComponent_RestartWithRandomAxisOffsets(UnkWobble_ovb0032* self, f32 speed) {
+void fn_7101172de0(UnkWobble_ovb0032* self, f32 speed) {
     self->speed = speed;
     self->time = 0.0f;
     for (int i = 0; i < 3; ++i) {
@@ -129,7 +129,7 @@ void fn_7101172cec(UnkWobbleOwner_ovb0032* self, f32 speed, f32 base_x, f32 spre
     w.name = name;
     w.field_0x20 = a;
     w.field_0x2c = b;
-    CModelUpdaterComponent_RestartWithRandomAxisOffsets(&w, speed);
+    fn_7101172de0(&w, speed);
 }
 
 // --- The model ---

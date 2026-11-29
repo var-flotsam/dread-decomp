@@ -57,7 +57,7 @@ static inline void Add(UnkResPathVec* list, const CFilePathStrId& id) {
     if ((s32)n >= (s32)capacity)
         for (;;) {
         }
-    CAsset_ReserveFilePathIdVec(list, capacity);
+    fn_7100018450(list, capacity);
     new (&list->data[list->count]) CFilePathStrId(id);
     ++list->count;
 }
