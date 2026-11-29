@@ -366,12 +366,26 @@ TABLE_CALL = re.compile(r"(?:_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(|\(\s*[\w:
                         r"\s*\(?\s*[A-Za-z_][\w.\->]*\s*\[")
 
 
+# `void (**vtable)(T*);` and `ref->vtable[2](ref)`: the same with the table typed, so that no cast is needed
+TYPED_TABLE = re.compile(r"\(\s*\*\s*\*\s*(?:const\s+)?[A-Za-z_]\w*\s*\)\s*\(")
+# reinterpret_cast<u8*>(p) + 0x1b00, (char*)p + 0x10 not dereferenced on the spot (tools/fakematch.py's offset
+# cast is the dereferenced form): the address of a member worked out from a byte pointer. A global plus 0x10
+# is not counted: `(char*)g_unk_<vtable> + 0x10` is how the tree writes a vtable's address point.
+BYTE_ARITH = re.compile(rf"(?:\(\s*{BYTE_TYPE}\s*\*\s*\)|(?:reinterpret|static)_cast\s*<\s*{BYTE_TYPE}\s*\*\s*>)"
+                        rf"\s*(?!\(?\s*&?\s*g_unk_\w+\s*\)?\s*\+\s*(?:0x10|16)\b){OPERAND}\s*\)?\s*[+-]\s*{NUMBER}\b")
+# reinterpret_cast<CVector4D* (*)(CVector4D*)>(&fn_710007b518)(&v): a function called as if it were declared
+# with another signature
+RETYPED_CALL = re.compile(r"_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(\s*&?\s*fn_[0-9a-f]+\s*\)")
+
+
 def offset_forms(code: str) -> dict[str, int]:
     """How many of each hidden offset form a (masked) text has."""
     return {"an offset through a byte array": len(BYTE_INDEX.findall(code)),
             "an offset through pointer arithmetic": len(TYPED_OFFSET.findall(code)),
             "an offset through a byte-pointer local": byte_local_offsets(code),
-            "a virtual call through an indexed table": len(TABLE_CALL.findall(code))}
+            "an offset through byte-pointer arithmetic": len(BYTE_ARITH.findall(code)),
+            "a virtual call through an indexed table": len(TABLE_CALL.findall(code)) + len(TYPED_TABLE.findall(code)),
+            "a function called through a cast to another signature": len(RETYPED_CALL.findall(code))}
 
 
 NEW_STRUCT = re.compile(r"\b(struct|class|union)\s+([A-Za-z_]\w*)\s*(?::[^;{()]*)?\{")

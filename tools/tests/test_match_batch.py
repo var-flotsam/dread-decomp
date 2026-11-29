@@ -140,7 +140,7 @@ class Screen(unittest.TestCase):
         more = "int CFoo::GetLimit(UnkFoo* self) {\n    return *(int*)((char*)self + 0x4);\n}"
         text, why = self.screen(more, pool="near", name="CFoo::GetLimit")
         self.assertIsNone(text)
-        self.assertIn("steering", why)
+        self.assertIn("byte-pointer arithmetic", why)      # the offset cast, refused before fakematch reads it
 
 
 HEADER = "#pragma once\n\nnamespace base {\n\n" + "".join(

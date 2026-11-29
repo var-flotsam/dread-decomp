@@ -244,6 +244,23 @@ class Screen(unittest.TestCase):
                 "void fn_7100000100(UnkObj_7100000100* self) {\n    self->vf_0x0(1.0f);\n}")
         self.assertEqual(checks(real), "")
 
+    def test_a_typed_table_a_byte_pointer_sum_and_a_retyped_function(self):
+        typed = ("struct UnkRef_7100000100 {\n    void (**vtable)(UnkRef_7100000100*);  // 0x0\n};\n\n"
+                 "void fn_7100000100(UnkRef_7100000100* ref) {\n    ref->vtable[2](ref);\n}")
+        self.assertIn("virtual call through an indexed table", checks(typed))
+        summed = ("void fn_7100000100(UnkOpaque* p) {\n"
+                  "    fn_7100000700(reinterpret_cast<UnkOpaque*>(reinterpret_cast<u8*>(p) + 0x1b00));\n}")
+        known = KNOWN + "\n// fn_7100000100 fn_7100000700\n"
+        self.assertIn("byte-pointer arithmetic", mb.form_checks("", summed, known))
+        # a vtable's address point is a global plus 0x10; any other offset from a global is counted
+        self.assertEqual(fd.BYTE_ARITH.findall("self->vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;"), [])
+        self.assertEqual(len(fd.BYTE_ARITH.findall("x = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1b00;")), 1)
+        retyped = ("int fn_7100000100(UnkFoo* a) {\n"
+                   "    return *reinterpret_cast<int* (*)(UnkFoo*)>(&fn_7100000700)(a);\n}")
+        self.assertIn("cast to another signature", mb.form_checks("", retyped, known))
+        # a callback the object holds is called through its own pointer: not this form
+        self.assertEqual(fd.RETYPED_CALL.findall("reinterpret_cast<void (*)(UnkFoo*)>(self->callback)(self);"), [])
+
     def test_the_most_readable_of_equal_grades(self):
         plain = "void fn_7100000100(UnkFoo* self) {\n    self->count = 0;\n}"
         cast = "void fn_7100000100(void* p) {\n    reinterpret_cast<UnkFoo*>(p)->count = 0;\n}"
