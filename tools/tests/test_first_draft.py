@@ -239,6 +239,15 @@ class Prefix(unittest.TestCase):
         _, _, why = self.first("int fn_7100000100(CFoo* self) {\n    return fn_7100000999(self);\n}")
         self.assertIn("fn_7100000999", why)
 
+    def test_an_untyped_store_the_original_makes_is_not_added(self):
+        code = "void fn_7100000100(CFoo* self) {\n    memset(self, 0, sizeof(CFoo));\n}"
+        self.assertIn("untyped store", self.first(code)[2])
+        m = {**self.meta(), "imports": ["memset", "strlen"]}
+        with mock.patch.dict(mb._state, {"decls": ({}, {"CFoo": "game/CFoo.h"})}):
+            self.assertEqual(mb.screen_first(m, code, KNOWN)[2], "")
+            twice = code.replace("}", "    memset(self, 1, 4);\n}")
+            self.assertIn("untyped store", mb.screen_first(m, twice, KNOWN)[2])
+
 
 # ---------------------------------------------------------------------------------------------------- requests
 
@@ -343,6 +352,7 @@ class Requests(unittest.TestCase):
         self.assertEqual(ctx["calls"], ["fn_7100000800", "Pool_Release"])
         self.assertEqual(ctx["headers"], ["base/Pool.h", "game/Getters.h"])
         self.assertEqual(ctx["listed"], {"fn_7100000800": "CBar::refl_GetClass"})
+        self.assertNotIn("CBar", ctx["wanted"])      # its class's name would keep every getter of the header
         self.assertIn("fn_7100000800", ctx["known_names"])
         task = mb.first_task(items(A)[0], ctx, 4, [], False)
         self.assertIn("The original calls: fn_7100000800 (the listing's CBar::refl_GetClass), Pool_Release.", task)
@@ -372,6 +382,25 @@ class Requests(unittest.TestCase):
         block, includes, _ = mb.unit_block(7, [(items(A)[0], ctx)])
         self.assertLess(block.index("--- include/game/Calls2.h ---"), block.index("--- include/base/UnkValue.h ---"))
         self.assertIn('#include "base/UnkValue.h"', includes)
+
+    def test_a_function_whose_address_is_taken_is_named_and_declared_like_a_global(self):
+        self.listing._refs[A] = {"calls": set(), "imports": set(), "globals": {0x7100000700}}
+        ctx = mb.first_context(items(A)[0], "2.1.0")
+        self.assertEqual((ctx["calls"], ctx["data"]), ([], ["fn_7100000700"]))
+        self.assertEqual((ctx["headers"], ctx["known_names"]), (["game/Calls.h"], ["fn_7100000700"]))
+
+    def test_the_shortest_headers_are_shown_first_and_every_header_is_included(self):
+        inc = self.tree.root / "include" / "game"
+        (inc / "Big.h").write_text("int fn_7100000800(int x);\n" + "// filler\n" * 400, encoding="utf-8")
+        mb._state["rows"][0x7100000800] = row(0x7100000800, 40, status="O")
+        mb._state["decls"] = ({"fn_7100000700": "game/Calls.h", "fn_7100000800": "game/Big.h"}, {})
+        self.listing._refs[A] = {"calls": {0x7100000700, 0x7100000800}, "imports": set(), "globals": set()}
+        ctx = mb.first_context(items(A)[0], "2.1.0")
+        with mock.patch.object(mb, "HEADERS_MAX", 1000):
+            block, includes, _ = mb.unit_block(7, [(items(A)[0], ctx)])
+        self.assertIn("--- include/game/Calls.h ---", block)       # the short one fits, whatever its name
+        self.assertIn("Headers left out for room: game/Big.h", block)
+        self.assertEqual(includes, ['#include "types.h"', '#include "game/Big.h"', '#include "game/Calls.h"'])
 
     def test_a_listing_too_long_is_not_asked_about(self):
         self.listing.lines = mb.FIRST_LISTING_MAX + 1

@@ -959,7 +959,7 @@ def reference(address: int) -> dict:
     if listed != own:
         cls = fd.class_of(listed)
         if cls and cls in classes:
-            return {**out, "header": classes[cls]}
+            return {**out, "header": classes[cls], "cls": cls}
         if cls == "" and listed.split("::")[-1] in named_declarations():
             return {**out, "header": named_declarations()[listed.split("::")[-1]]}
     for ident in dict.fromkeys((own, listed.split("::")[-1])):
@@ -1013,8 +1013,9 @@ def first_context(item: dict, version: str) -> dict | None:
     headers = {r["header"] for r in found if r["header"]}
     if item["name"] in names:
         headers.add(names[item["name"]])                 # the unit's header may declare the function itself
-    for n in [r["listed"] for r in found] + [item["name"]]:
-        c = fd.class_of(n)
+    # a class is wanted whole only where a callee is declared in it (a getter a header declares by its
+    # placeholder is not: its class's name would keep every declaration of a trimmed header that mentions it)
+    for c in [r.get("cls", "") for r in found] + [cls]:
         if c and c in classes:
             headers.add(classes[c])
             wanted.add(c)
@@ -1071,20 +1072,25 @@ def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, l
     types = set().union(*(set(c.get("type_headers", ())) for _, c in group)) - set(headers)
     type_names = set().union(*(set(c.get("type_names", ())) for _, c in group))
     headers += sorted(types)
-    whole =set().union(*(set(c["whole"]) for _, c in group))
-    used, shown, notes = 0, [], []
+    whole = set().union(*(set(c["whole"]) for _, c in group))
+    used, shown, notes, bodies = 0, [], [], {}
     for rel in headers:
         raw = (ROOT / "include" / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
         # a type's header is trimmed to the type, the others to the callees (a type's name would keep every
         # declaration that mentions it)
-        body, dropped = (raw, False) if rel in whole else \
+        bodies[rel] = (raw, False) if rel in whole else \
             trim_header(raw, wanted | type_names if rel in types else wanted)
+    # the shortest first, so that one long header costs itself and not the declarations of several callees
+    for rel in sorted(headers, key=lambda h: (h in types, len(bodies[h][0]), h)):
+        body, dropped = bodies[rel]
         if used + len(body) > HEADERS_MAX:
             notes.append(rel)
             continue
         used += len(body)
         shown.append((rel, body, dropped))
-    includes = ['#include "types.h"'] + [f'#include "{rel}"' for rel, _, _ in shown if rel != "types.h"]
+    shown.sort(key=lambda s: headers.index(s[0]))
+    # a header left out for room is still included: the names it declares are given to the model by name
+    includes = ['#include "types.h"'] + [f'#include "{rel}"' for rel in headers if rel != "types.h"]
     parts = []
     u = next((x for x in _state["units"] if x["index"] == unit), None) if unit is not None else None
     if u is not None:
@@ -1183,7 +1189,7 @@ def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: st
                          "own": item["own"], "existing": existing,
                          "sha": sha(read(item["path"])) if existing else "", "includes": includes,
                          "headers": ctx["headers"], "known_names": ctx["known_names"], "class": ctx["class"],
-                         "vt_classes": ctx["vt_classes"], "band": item["band"], "notes": ctx["notes"]})
+                         "imports": ctx["imports"], "vt_classes": ctx["vt_classes"], "band": item["band"], "notes": ctx["notes"]})
     ids = [r["custom_id"] for r in requests]
     if len(set(ids)) != len(ids) or not all(nb.CUSTOM_ID.match(i) for i in ids):
         raise SystemExit("match_batch: custom ids are not unique or not of the allowed form")
@@ -1227,7 +1233,9 @@ def screen_first(m: dict, code: str, known: str, taken: frozenset[str] | set[str
         if named and not all(fd.prefix_ok(c, first, set(m["vt_classes"])) for c in named):
             code = fd.rename_word(code, t, f"Unk{n}_{address:x}")
     masked = nb.mask(code)
-    why = form_checks("", code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
+    # an untyped store the original itself makes (it calls memset or memcpy) is not one the candidate adds
+    had = " ".join(f"{i}(0);" for i in m.get("imports", ()) if FORBIDDEN["an untyped store"].match(i + "("))
+    why = form_checks(had, code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
                       taken)
     if why:
         return None, proposed, why

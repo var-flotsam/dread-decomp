@@ -296,8 +296,10 @@ class BinaryListing:
         if address not in self._refs:
             r = self.ref_check.original_refs(self.orig, address)
             data = set(r.direct) | {t for t in r.cells.values() if t is not None}
+            # a function whose address is taken (a callback, a table entry) is data here: the request has to
+            # name and declare it like any global, or a text that uses it names something nothing shown declares
             self._refs[address] = {"calls": set(r.calls), "imports": set(r.imports),
-                                   "globals": {a for a in data if a not in self.funcs}}
+                                   "globals": data - set(r.calls)}
         return self._refs[address]
 
 
