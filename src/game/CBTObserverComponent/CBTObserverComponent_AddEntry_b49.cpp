@@ -27,7 +27,7 @@ struct UnkBTObserverEntries {
 
 UnkBTObserverEntry* CBTObserverComponent_AppendEntryForKey(UnkBTObserverEntries* self, const u32* key) {
     if (self->count == self->capacity)
-        CBTObserverComponent_ReserveEntries(reinterpret_cast<base::UnkPairArrays*>(self), self->step + self->count);
+        fn_7100ca9158(reinterpret_cast<base::UnkPairArrays*>(self), self->step + self->count);
     u32* slot = &self->keys[self->count];
     *slot = *key;
     new (&self->values[self->count]) UnkBTObserverEntry();

@@ -23,7 +23,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 using UnkModelMap_b0119 = base::global::CRntSmallDictionary<base::UnkPooledString, UnkModelValue_b0119>;
-void CMultiModelUpdaterComponent_ReserveModelMap(UnkModelMap_b0119* self, u32 capacity);
+void fn_7100939678(UnkModelMap_b0119* self, u32 capacity);
 void CMultiModelUpdaterComponent_ConstructModelEntry(UnkModelValue_b0119* self, const CStrId* name, const CFilePathStrId* path,
                    UnkCountedResource* resource);
 
@@ -75,11 +75,11 @@ bool CMultiModelUpdaterComponent_AddModel(UnkMultiModel_l93852c* self, const CSt
     fn_71001436a0(entry.model, 0);
 
     if (models.count == models.capacity)
-        CMultiModelUpdaterComponent_ReserveModelMap(&models, models.count + models.step);
+        fn_7100939678(&models, models.count + models.step);
     // The key is a copy of the name.
     new (&models.keys[models.count]) CStrId(*name);
-    CMultiModelUpdaterComponent_CopyConstructModelMapValue(&models.values[models.count], entry.Value());
+    fn_7100939804(&models.values[models.count], entry.Value());
     ++models.count;
-    CMultiModelUpdaterComponent_DestroyModelMapValue(entry.Resource());
+    fn_7100938dec(entry.Resource());
     return true;
 }

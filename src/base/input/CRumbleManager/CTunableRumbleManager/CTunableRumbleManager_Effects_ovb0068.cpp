@@ -38,7 +38,7 @@ struct UnkTunableRumbleManager_b0068 {
 static_assert(__builtin_offsetof(UnkTunableRumbleManager_b0068, channel_mask) == 0x2204, "layout");
 
 // Enables or disables the given channels, switching every effect on one of them (after 0.2 s).
-void CTunableRumbleManager_SetChannelsPaused(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels) {
+void fn_7100075020(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels) {
     u32 mask = self->channel_mask;
     self->channel_mask = !flag ? (mask & ~*channels) : (mask | *channels);
     UnkRumbleEffect_b0068** it = self->effects.data;

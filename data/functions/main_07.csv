@@ -453,7 +453,7 @@ address,size,name,name_source,subsystem,status
 0x71007124cc,12,CAlternativeActionPlayerComponent::refl_Destroy,reflection,game/components,O
 0x71007124d8,96,CAlternativeActionPlayerComponent_CopyEntryFirstPairsToSecondPairs,inferred,game/components?,O
 0x7100712538,260,CAlternativeActionPlayerComponent_ClearEntriesOnMessage,inferred,game/components?,O
-0x710071263c,348,CAlternativeActionPlayerComponent_ReserveEntryArrays,inferred,game/components?,O
+0x710071263c,348,fn_710071263c,unknown,game/components?,O
 0x7100712798,436,fn_7100712798,unknown,game/components?,O
 0x710071294c,400,fn_710071294c,unknown,game/components?,O
 0x7100712ae0,160,fn_7100712ae0,unknown,game/components?,O
@@ -663,7 +663,7 @@ address,size,name,name_source,subsystem,status
 0x7100719340,36,fn_7100719340,unknown,game/components?,O
 0x7100719364,112,fn_7100719364,unknown,game/components?,O
 0x71007193d4,112,CAudioComponent_ReserveLinksAndResetValues,inferred,game/components?,O
-0x7100719444,376,CAudioComponent_ReserveSoundLinks,inferred,game/components?,O
+0x7100719444,376,fn_7100719444,unknown,game/components?,O
 0x71007195bc,280,CAudioComponent_ForgetSoundObject,inferred,game/components?,O
 0x71007196d4,280,CAudioComponent_MarkSoundObjectStopped_FromBase0x40,inferred,game/components?,O
 0x71007197ec,28,fn_71007197ec,unknown,game/components?,O
@@ -1386,7 +1386,7 @@ address,size,name,name_source,subsystem,status
 0x7100752ba8,400,fn_7100752ba8,unknown,game/components?,O
 0x7100752d38,436,fn_7100752d38,unknown,game/components?,O
 0x7100752eec,208,CBreakableHintComponent_AppendHintMapEntry,inferred,game/components?,O
-0x7100752fbc,368,CBreakableHintComponent_ReserveHintMap,inferred,game/components?,O
+0x7100752fbc,368,fn_7100752fbc,unknown,game/components?,O
 0x710075312c,204,CBreakableHintComponent_EraseItemEntry,inferred,game/components?,O
 0x71007531f8,344,fn_71007531f8,unknown,game/components?,U
 0x7100753350,344,CBreakableHintComponent_InitStatics,inferred,game/components?,O
@@ -1806,7 +1806,7 @@ address,size,name,name_source,subsystem,status
 0x7100760774,432,fn_7100760774,unknown,unknown,O
 0x7100760924,448,fn_7100760924,unknown,unknown,O
 0x7100760ae4,268,fn_7100760ae4,unknown,unknown,O
-0x7100760bf0,440,CBreakableTileGroupComponent_ShrinkActorTileStatesMapToCount,inferred,unknown,O
+0x7100760bf0,440,fn_7100760bf0,unknown,unknown,O
 0x7100760da8,368,fn_7100760da8,unknown,unknown,O
 0x7100760f18,12,fn_7100760f18,unknown,unknown,O
 0x7100760f24,24,fn_7100760f24,unknown,unknown,O
@@ -1814,7 +1814,7 @@ address,size,name,name_source,subsystem,status
 0x7100760ff4,200,fn_7100760ff4,unknown,unknown,O
 0x71007610bc,24,fn_71007610bc,unknown,unknown,O
 0x71007610d4,772,fn_71007610d4,unknown,engine/reflection?,U
-0x71007613d8,528,CBreakableTileGroupComponent_ReserveTileInfoVector,inferred,engine/reflection?,O
+0x71007613d8,528,fn_71007613d8,unknown,engine/reflection?,O
 0x71007615e8,256,fn_71007615e8,unknown,unknown,U
 0x71007616e8,484,fn_71007616e8,unknown,unknown,O
 0x71007618d0,2744,fn_71007618d0,unknown,engine/reflection?,O
@@ -2319,7 +2319,7 @@ address,size,name,name_source,subsystem,status
 0x710077a448,48,fn_710077a448,unknown,unknown,O
 0x710077a478,164,fn_710077a478,unknown,unknown,O
 0x710077a51c,276,fn_710077a51c,unknown,unknown,O
-0x710077a630,208,CCentralUnitComponent_ReservePairEntryVector,inferred,unknown,O
+0x710077a630,208,fn_710077a630,unknown,unknown,O
 0x710077a700,300,AppendCallbackSetPairVectorEntry,inferred,engine/reflection?,O
 0x710077a82c,320,fn_710077a82c,unknown,unknown,O
 0x710077a96c,404,fn_710077a96c,unknown,engine/reflection?,O
@@ -4846,7 +4846,7 @@ address,size,name,name_source,subsystem,status
 0x71007e41b8,368,fn_71007e41b8,unknown,unknown,O
 0x71007e4328,400,fn_71007e4328,unknown,game?,O
 0x71007e44b8,292,fn_71007e44b8,unknown,game/components?,O
-0x71007e45dc,504,CCharClassEventScenarioComponent_GetOrGrowTimerAt,inferred,unknown,O
+0x71007e45dc,504,fn_71007e45dc,unknown,unknown,O
 0x71007e47d4,336,fn_71007e47d4,unknown,unknown,O
 0x71007e4924,220,fn_71007e4924,unknown,unknown,O
 0x71007e4a00,664,fn_71007e4a00,unknown,unknown,U
@@ -4884,7 +4884,7 @@ address,size,name,name_source,subsystem,status
 0x71007e5694,40,fn_71007e5694,unknown,unknown,O
 0x71007e56bc,56,fn_71007e56bc,unknown,unknown,O
 0x71007e56f4,56,fn_71007e56f4,unknown,unknown,O
-0x71007e572c,372,CCharClassEventScenarioComponent_ResizeStrIdList,inferred,unknown,O
+0x71007e572c,372,fn_71007e572c,unknown,unknown,O
 0x71007e58a0,320,fn_71007e58a0,unknown,unknown,O
 0x71007e59e0,388,CCharClassEventScenarioComponent_InitStatics,inferred,unknown,O
 0x71007e5b64,4,CFixedCameraCtrl::refl_AddAttributes,reflection,game,O
@@ -4992,7 +4992,7 @@ address,size,name,name_source,subsystem,status
 0x71007e9378,292,fn_71007e9378,unknown,game/components?,O
 0x71007e949c,36,fn_71007e949c,unknown,game/components?,O
 0x71007e94c0,192,fn_71007e94c0,unknown,game/components?,O
-0x71007e9580,376,CForcedMovementAreaComponent_ClearStrIdRefArrayMap,inferred,game/components?,O
+0x71007e9580,376,fn_71007e9580,unknown,game/components?,O
 0x71007e96f8,464,fn_71007e96f8,unknown,game/components?,O
 0x71007e98c8,336,CForcedMovementAreaComponent_SetOffsetSideFromShapeTest,inferred,game/components?,O
 0x71007e9a18,72,fn_71007e9a18,unknown,game/components?,O
@@ -5402,7 +5402,7 @@ address,size,name,name_source,subsystem,status
 0x71007fc9d4,272,fn_71007fc9d4,unknown,game/characters?,O
 0x71007fcae4,784,fn_71007fcae4,unknown,game/characters?,U
 0x71007fcdf4,600,fn_71007fcdf4,unknown,game/characters?,U
-0x71007fd04c,400,CCharClassFrozenAsPlatformComponent_ResizeStrIdVector,inferred,game/characters?,O
+0x71007fd04c,400,fn_71007fd04c,unknown,game/characters?,O
 0x71007fd1dc,288,fn_71007fd1dc,unknown,game/characters?,O
 0x71007fd2fc,28,fn_71007fd2fc,unknown,game/characters?,O
 0x71007fd318,8,CCharClassFrozenAsPlatformComponent::refl_Equals,reflection,game/characters,O

@@ -1150,7 +1150,7 @@ address,size,name,name_source,subsystem,status
 0x7100134eb0,756,fn_7100134eb0,unknown,unknown,m
 0x71001351b0,972,fn_71001351b0,unknown,unknown,m
 0x7100135580,864,fn_7100135580,unknown,unknown,m
-0x71001358e0,432,CTunable_ReserveIdToListMap,inferred,unknown,O
+0x71001358e0,432,fn_71001358e0,unknown,unknown,O
 0x7100135a90,4,base::tunable::CTunable::refl_AddAttributes,reflection,engine/base,O
 0x7100135a94,244,base::tunable::CTunable::refl_GetClass,reflection,engine/base,O
 0x7100135b88,148,base::tunable::CTunable::refl_AddFields,reflection,engine/base,O
@@ -3385,7 +3385,7 @@ address,size,name,name_source,subsystem,status
 0x71001a6594,36,fn_71001a6594,unknown,msapi?,O
 0x71001a65b8,140,fn_71001a65b8,unknown,msapi?,O
 0x71001a6644,860,fn_71001a6644,unknown,msapi?,m
-0x71001a69a0,444,SAlpha_ReadReflectedFieldsFromFile,inferred,msapi?,O
+0x71001a69a0,444,fn_71001a69a0,unknown,msapi?,O
 0x71001a6b5c,876,fn_71001a6b5c,unknown,msapi?,U
 0x71001a6ec8,140,fn_71001a6ec8,unknown,msapi?,O
 0x71001a6f54,612,fn_71001a6f54,unknown,msapi?,O
