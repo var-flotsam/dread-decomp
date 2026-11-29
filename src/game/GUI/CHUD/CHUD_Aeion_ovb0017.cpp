@@ -280,7 +280,7 @@ using UnkHudOwnedVector_ovb0017 = base::global::CRntVector<UnkHudOwnedRef_ovb001
 void fn_71011e755c(UnkHudOwnedVector_ovb0017* self, UnkHudOwnedRef_ovb0017* value, u32 index) {
     u32 n = self->count;
     if (n == index) {
-        CHUD_EmplaceBackOwnedPtr(reinterpret_cast<base::global::CRntVector<UnkHudOwnedPtr>*>(self),
+        fn_71011e7700(reinterpret_cast<base::global::CRntVector<UnkHudOwnedPtr>*>(self),
                       reinterpret_cast<UnkHudOwnedPtr*>(value));
         return;
     }

@@ -52,7 +52,7 @@ struct UnkEnergyWaveFxComp_b49;
 extern char g_unk_7101648d28[];
 extern const u64 g_unk_7101648d18;
 
-void CAbilityEnergyWave_SetEffectEnabledByHash(void* self, u64 hash, bool on, UnkObject* world);
+void fn_7100301600(void* self, u64 hash, bool on, UnkObject* world);
 
 void fn_71003053c4(CAbilityEnergyWave* self);
 void fn_710085ab38(UnkSamusGunComponent_b50* gun);
@@ -151,8 +151,8 @@ void CAbilityEnergyWave_EndAndNotifyScript(CAbilityEnergyWave* self, s32 reason)
             *reinterpret_cast<UnkEnergyWaveWorldLink_ovb22**>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x29a0)) {
         if (UnkEnergyWaveWorldHolder_ovb22* holder = link->holder) {
             UnkObject* world = holder->world;
-            CAbilityEnergyWave_SetEffectEnabledByHash(self->component, self->fx_a->hash, true, world);
-            CAbilityEnergyWave_SetEffectEnabledByHash(self->component, self->fx_b->hash, true, world);
+            fn_7100301600(self->component, self->fx_a->hash, true, world);
+            fn_7100301600(self->component, self->fx_b->hash, true, world);
         }
     }
 }

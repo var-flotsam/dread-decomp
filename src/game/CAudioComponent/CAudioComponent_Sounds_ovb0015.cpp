@@ -33,7 +33,7 @@ struct UnkIdPair;
 struct UnkStateObject;
 
 struct UnkStruct_710071faf4;
-void CAudioComponent_CopyConstructSoundSlot(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
+void fn_710071faf4(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
 
 struct UnkInterp_7100105f94;
 
@@ -153,7 +153,7 @@ struct UnkAudioSound_ovb0015 {
 static_assert(sizeof(UnkAudioSound_ovb0015) == 0xd0, "UnkAudioSound_ovb0015 layout");
 
 // Releases the slot's ids: the id pair, then the file-path id and the string ids, left empty.
-__attribute__((noinline)) void CAudioComponent_ReleaseSoundSlotIds(UnkAudioSound_ovb0015* self) {
+__attribute__((noinline)) void fn_710071f878(UnkAudioSound_ovb0015* self) {
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(self->field_0x98));
     self->field_0x28.Reset();
     self->field_0x20.Reset();
@@ -199,7 +199,7 @@ struct UnkAudioLinkCopy_ovb0015 {
 static_assert(sizeof(UnkAudioLinkCopy_ovb0015) == 0xb0, "UnkAudioLinkCopy_ovb0015 layout");
 
 // The constructor is inlined into the original; flatten keeps it from being emitted out of line.
-__attribute__((flatten, noinline)) void CAudioComponent_CopyConstructLinkEntry(UnkAudioLinkCopy_ovb0015* self,
+__attribute__((flatten, noinline)) void fn_710071f97c(UnkAudioLinkCopy_ovb0015* self,
                                                       const UnkAudioLinkCopy_ovb0015* other) {
     new (self) UnkAudioLinkCopy_ovb0015(*other);
 }
@@ -253,7 +253,7 @@ static_assert(sizeof(UnkAudioLinkNew_ovb0015) == 0xb0, "UnkAudioLinkNew_ovb0015 
 void fn_7100718994(UnkAudioLinkNew_ovb0015* self, UnkSoundHandle handle);
 
 // Builds a link for `handle` playing `sound`, then sets it up (fn_7100718994).
-__attribute__((flatten)) void CAudioComponent_ConstructSoundLink(UnkAudioLinkNew_ovb0015* self, UnkSoundHandle handle,
+__attribute__((flatten)) void fn_710071cca8(UnkAudioLinkNew_ovb0015* self, UnkSoundHandle handle,
                                             const UnkAudioIdRes_ovb0015* sound) {
     new (self) UnkAudioLinkNew_ovb0015(handle, *sound);
     fn_7100718994(self, handle);
@@ -304,7 +304,7 @@ __attribute__((noinline)) void fn_7100719444(UnkAudioVector_ovb0015<UnkAudioLink
     if (UnkAudioLink_ovb0015* src = self->data) {
         UnkAudioLink_ovb0015* dst = p;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
-            CAudioComponent_CopyConstructLinkEntry(reinterpret_cast<UnkAudioLinkCopy_ovb0015*>(dst),
+            fn_710071f97c(reinterpret_cast<UnkAudioLinkCopy_ovb0015*>(dst),
                           reinterpret_cast<UnkAudioLinkCopy_ovb0015*>(src));
             src->Release();
         }
@@ -362,9 +362,9 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
         if (UnkAudioSound_ovb0015* src = v.data) {
             UnkAudioSound_ovb0015* dst = p;
             for (u32 i = 0; i < v.count; ++i, ++dst, ++src) {
-                CAudioComponent_CopyConstructSoundSlot(reinterpret_cast<UnkStruct_710071faf4*>(dst),
+                fn_710071faf4(reinterpret_cast<UnkStruct_710071faf4*>(dst),
                               reinterpret_cast<UnkStruct_710071faf4*>(src));
-                CAudioComponent_ReleaseSoundSlotIds(src);
+                fn_710071f878(src);
             }
             v.allocator->vf_0x48(v.data);
         }
@@ -405,7 +405,7 @@ void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self) {
         --g_unk_717270f61c;
     }
     for (u32 i = 0; i < self->sounds.count; ++i)
-        CAudioComponent_ReleaseSoundSlotIds(&self->sounds.data[i]);
+        fn_710071f878(&self->sounds.data[i]);
     self->sounds.count = 0;
 }
 

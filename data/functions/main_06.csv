@@ -1572,7 +1572,7 @@ address,size,name,name_source,subsystem,status
 0x7100639cf8,140,fn_7100639cf8,unknown,unknown,O
 0x7100639d84,280,fn_7100639d84,unknown,unknown,O
 0x7100639e9c,36,fn_7100639e9c,unknown,unknown,O
-0x7100639ec0,188,CPoisonFlyAIComponent_ReleaseNodesAndReloadTunable,inferred,unknown,O
+0x7100639ec0,188,fn_7100639ec0,unknown,unknown,O
 0x7100639f7c,996,AddWeakRefOnceAndSetCurrentIfOnlyEntry,inferred,unknown,O
 0x710063a360,220,fn_710063a360,unknown,unknown,O
 0x710063a43c,780,fn_710063a43c,unknown,unknown,U
@@ -1828,7 +1828,7 @@ address,size,name,name_source,subsystem,status
 0x7100645370,56,fn_7100645370,unknown,game/ai?,O
 0x71006453a8,96,fn_71006453a8,unknown,game/ai?,O
 0x7100645408,352,fn_7100645408,unknown,game/ai?,O
-0x7100645568,84,CQuetzoaEnergyWaveAttack_OffsetByFacing,inferred,game/ai?,O
+0x7100645568,84,fn_7100645568,unknown,game/ai?,O
 0x71006455bc,220,CQuetzoaEnergyWaveAttack_ComputeAimDirection,inferred,game/ai?,O
 0x7100645698,300,CQuetzoaEnergyWaveAttack_UpdateAim,inferred,game/ai?,O
 0x71006457c4,576,fn_71006457c4,unknown,game/ai?,U
@@ -4350,13 +4350,13 @@ address,size,name,name_source,subsystem,status
 0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,U
 0x71006b113c,236,CShakernautAIComponent_TurnDirectionTowardTarget,inferred,game/ai?,O
 0x71006b1228,708,fn_71006b1228,unknown,game/ai?,U
-0x71006b14ec,452,CShakernautAIComponent_StartExplosionAtPoint,inferred,game/ai?,O
+0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O
 0x71006b16b0,288,SetWeakHandleRefAt0x18,inferred,game/ai?,O
 0x71006b17d0,888,fn_71006b17d0,unknown,game/ai?,U
 0x71006b1b48,540,CShakernautAIComponent_SelectIdByFacingAndRecordFlags,inferred,game/ai?,O
 0x71006b1d64,120,fn_71006b1d64,unknown,game/ai?,O
 0x71006b1ddc,296,CShakernautAIComponent_SetFacingDirection,inferred,game/ai?,O
-0x71006b1f04,176,CShakernautAIComponent_IsTargetAboveMovementLimit,inferred,game/ai?,O
+0x71006b1f04,176,fn_71006b1f04,unknown,game/ai?,O
 0x71006b1fb4,8,fn_71006b1fb4,unknown,game/ai?,O
 0x71006b1fbc,280,fn_71006b1fbc,unknown,game/ai?,O
 0x71006b20d4,28,fn_71006b20d4,unknown,game/ai?,O
@@ -5661,7 +5661,7 @@ address,size,name,name_source,subsystem,status
 0x71006eb2cc,220,fn_71006eb2cc,unknown,game/ai?,O
 0x71006eb3a8,220,fn_71006eb3a8,unknown,game/ai?,O
 0x71006eb484,268,fn_71006eb484,unknown,game/ai?,m
-0x71006eb590,152,CXParasiteAIComponent_ReadIsBeingAttractedAndCheckAvailable,inferred,game/ai?,O
+0x71006eb590,152,fn_71006eb590,unknown,game/ai?,O
 0x71006eb628,212,XParasiteAI_AttractToPowerBomb,inferred,game/ai?,O
 0x71006eb6fc,4,fn_71006eb6fc,unknown,game/ai?,O
 0x71006eb700,204,fn_71006eb700,unknown,game/ai?,O
@@ -5907,7 +5907,7 @@ address,size,name,name_source,subsystem,status
 0x71006f4e78,176,fn_71006f4e78,unknown,game/ai?,O
 0x71006f4f28,152,CAINavigationComponent_TryGetCurrentRecordPosition,inferred,game/ai?,O
 0x71006f4fc0,324,fn_71006f4fc0,unknown,game/ai?,U
-0x71006f5104,364,CAINavigationComponent_FindIndexOfPointNearestOwner,inferred,game/ai?,O
+0x71006f5104,364,fn_71006f5104,unknown,game/ai?,O
 0x71006f5270,28,fn_71006f5270,unknown,game/ai?,O
 0x71006f528c,132,fn_71006f528c,unknown,game/ai?,O
 0x71006f5310,8,CAINavigationComponent::refl_Equals,reflection,game/ai,O

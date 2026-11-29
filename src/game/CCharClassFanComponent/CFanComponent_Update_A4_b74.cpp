@@ -8,8 +8,8 @@
 
 struct UnkObject;
 struct UnkFan_A4_b74;
-void CCharClassFanComponent_RecreateHurricaneFX(UnkFan_A4_b74* self);
-void CCharClassFanComponent_RecreateWindEffect(UnkFan_A4_b74* self);
+void fn_710087f138(UnkFan_A4_b74* self);
+void fn_710087f22c(UnkFan_A4_b74* self);
 void fn_710087e378(UnkFan_A4_b74* self);
 void fn_710087e648(UnkFan_A4_b74* self, f32 dt);
 void fn_710087ea38(UnkFan_A4_b74* self);
@@ -29,8 +29,8 @@ void fn_710087e2b4(UnkFan_A4_b74* self, f32 dt) {
     if (!self->effect_a || !self->effect_b) {
         self->object = self->owner ? *reinterpret_cast<UnkObject**>(self->owner + 0x280) : nullptr;
         if (self->object) {
-            CCharClassFanComponent_RecreateHurricaneFX(self);
-            CCharClassFanComponent_RecreateWindEffect(self);
+            fn_710087f138(self);
+            fn_710087f22c(self);
         }
     }
     if (self->effect_b)

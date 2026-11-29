@@ -55,7 +55,7 @@ void CKraidSpinningNailsAttack_StartAndSelectPattern(UnkKraidNailsAttack_A3_b73*
     }
     if (track) {
         asm("" : "+r"(self));
-        CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+        fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);

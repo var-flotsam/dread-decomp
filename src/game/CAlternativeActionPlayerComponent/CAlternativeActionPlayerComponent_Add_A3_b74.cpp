@@ -88,7 +88,7 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
     UnkWeakTarget* track = self->owner->field_0x220;
     CAlternativeActionPlayerComponent_UnhookLink(self, link);
     if (track) {
-        CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+        fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     if (!self->set) {

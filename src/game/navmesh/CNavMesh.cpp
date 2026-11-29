@@ -1202,8 +1202,8 @@ __attribute__((always_inline)) static inline void ReadRecordBody(UnkNavLoadRecor
     r->field_0xc = point0;
     Read(f, &point1, 0xc);
     r->field_0x28 = point1;
-    r->field_0x18 = CDynamicSmartLinkRules_ParseSmartLinkKindMask(ReadName(f));
-    r->field_0x34 = CDynamicSmartLinkRules_ParseSmartLinkKindMask(ReadName(f));
+    r->field_0x18 = fn_710026d2e4(ReadName(f));
+    r->field_0x34 = fn_710026d2e4(ReadName(f));
     UnkNavLoadId id(ReadName(f));
     r->field_0x38 = id.id;
 }

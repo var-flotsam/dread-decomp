@@ -93,7 +93,7 @@ address,size,name,name_source,subsystem,status
 0x7100004400,4,base::animation::CAnimationResource::refl_AddFields,reflection,engine/base,O
 0x7100004404,372,base::animation::CAnimationResource::refl_InitClass,reflection,engine/base,O
 0x7100004578,288,fn_7100004578,unknown,unknown,O
-0x7100004698,940,CAnimationResource_ConstructResourceTypeFromFormats,inferred,unknown,O
+0x7100004698,940,fn_7100004698,unknown,unknown,O
 0x7100004a44,336,fn_7100004a44,unknown,unknown,O
 0x7100004b94,520,fn_7100004b94,unknown,unknown,O
 0x7100004d9c,8,fn_7100004d9c,unknown,unknown,O
@@ -428,8 +428,8 @@ address,size,name,name_source,subsystem,status
 0x710000e890,304,fn_710000e890,unknown,unknown,O
 0x710000e9c0,544,fn_710000e9c0,unknown,unknown,O
 0x710000ebe0,576,fn_710000ebe0,unknown,unknown,O
-0x710000ee20,448,CBlendSpaceResource_EraseBlendTargetAtIndex,inferred,unknown,O
-0x710000efe0,352,CBlendSpaceResource_GetTargetAtIndexGrowing,inferred,unknown,O
+0x710000ee20,448,fn_710000ee20,unknown,unknown,O
+0x710000efe0,352,fn_710000efe0,unknown,unknown,O
 0x710000f140,12,fn_710000f140,unknown,unknown,O
 0x710000f14c,24,fn_710000f14c,unknown,unknown,O
 0x710000f164,224,fn_710000f164,unknown,unknown,O
@@ -443,9 +443,9 @@ address,size,name,name_source,subsystem,status
 0x710000f514,132,base::animation::CBlendSpaceResource::SBlendTarget::refl_Destroy,reflection,engine/base,O
 0x710000f598,220,base::animation::CBlendSpaceResource::SBlendTarget::refl_CopyAssign,reflection,engine/base,O
 0x710000f674,216,base::animation::CBlendSpaceResource::SBlendTarget::refl_MoveAssign,reflection,engine/base,O
-0x710000f750,252,CBlendSpaceResource_ReadObjectAsStoredType,inferred,unknown,O
+0x710000f750,252,fn_710000f750,unknown,unknown,O
 0x710000f850,864,fn_710000f850,unknown,engine/reflection?,U
-0x710000fbb0,460,CBlendSpaceResource_ReadReflectedValueFromFile,inferred,engine/reflection?,O
+0x710000fbb0,460,fn_710000fbb0,unknown,engine/reflection?,O
 0x710000fd7c,480,base::reflection::refl_GetType<base::global::CName>,reflection,engine/reflection,O
 0x710000ff5c,20,fn_710000ff5c,unknown,unknown,O
 0x710000ff70,12,fn_710000ff70,unknown,unknown,O
@@ -651,7 +651,7 @@ address,size,name,name_source,subsystem,status
 0x710001737c,20,fn_710001737c,unknown,engine/base?,O
 0x7100017390,80,fn_7100017390,unknown,engine/base?,O
 0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,U
-0x7100017878,180,CAsset_GetResourceForIdAndPath,inferred,engine/base?,O
+0x7100017878,180,fn_7100017878,unknown,engine/base?,O
 0x710001792c,28,fn_710001792c,unknown,engine/base?,O
 0x7100017948,600,fn_7100017948,unknown,engine/base?,m
 0x7100017ba0,328,fn_7100017ba0,unknown,engine/base?,O
@@ -925,7 +925,7 @@ address,size,name,name_source,subsystem,status
 0x7100023d00,44,fn_7100023d00,unknown,unknown,O
 0x7100023d2c,1004,fn_7100023d2c,unknown,engine/reflection?,U
 0x7100024118,28,fn_7100024118,unknown,engine/base?,O
-0x7100024140,484,CBaseObject_GetTypeCodeChar,inferred,unknown,O
+0x7100024140,484,fn_7100024140,unknown,unknown,O
 0x7100024324,480,base::reflection::refl_GetType<long>,reflection,engine/reflection,O
 0x7100024504,480,base::reflection::refl_GetType<base::math::CVector2D>,reflection,engine/reflection,O
 0x71000246e4,480,base::reflection::refl_GetType<base::math::CVector3D>,reflection,engine/reflection,O
@@ -1262,9 +1262,9 @@ address,size,name,name_source,subsystem,status
 0x710002dec0,20,fn_710002dec0,unknown,engine/base?,O
 0x710002ded4,8,fn_710002ded4,unknown,engine/base?,O
 0x710002dedc,164,fn_710002dedc,unknown,engine/base?,U
-0x710002df80,376,CDeviceNX_BuildFullPath,inferred,engine/base?,O
+0x710002df80,376,fn_710002df80,unknown,engine/base?,O
 0x710002e0f8,112,fn_710002e0f8,unknown,engine/base?,O
-0x710002e168,148,CDeviceNX_CheckDirectoryExists,inferred,engine/base?,O
+0x710002e168,148,fn_710002e168,unknown,engine/base?,O
 0x710002e1fc,40,fn_710002e1fc,unknown,engine/base?,O
 0x710002e224,456,fn_710002e224,unknown,engine/base?,U
 0x710002e3ec,12,fn_710002e3ec,unknown,engine/base?,O
@@ -1273,9 +1273,9 @@ address,size,name,name_source,subsystem,status
 0x710002e6e0,1008,fn_710002e6e0,unknown,engine/base?,U
 0x710002ead0,52,fn_710002ead0,unknown,engine/base?,O
 0x710002eb04,316,fn_710002eb04,unknown,engine/base?,O
-0x710002ec40,156,CDeviceNX_IsFileMissingOrEmpty,inferred,engine/base?,O
-0x710002ecdc,188,CDeviceNX_CopyFile,inferred,engine/base?,O
-0x710002ed98,304,CDeviceNX_ReadWholeFileIntoNewBuffer,inferred,engine/base?,O
+0x710002ec40,156,fn_710002ec40,unknown,engine/base?,O
+0x710002ecdc,188,fn_710002ecdc,unknown,engine/base?,O
+0x710002ed98,304,fn_710002ed98,unknown,engine/base?,O
 0x710002eec8,532,fn_710002eec8,unknown,engine/base?,U
 0x710002f0dc,180,fn_710002f0dc,unknown,engine/base?,O
 0x710002f190,8,fn_710002f190,unknown,engine/base?,O
@@ -1374,8 +1374,8 @@ address,size,name,name_source,subsystem,status
 0x7100066918,4,fn_7100066918,unknown,engine/base?,O
 0x710006691c,4,<EXTERNAL>::nn::os::LockMutex,symbol,engine/base?,O
 0x7100066920,4,fn_7100066920,unknown,engine/base?,O
-0x7100066930,112,CEvent_GetNextPrimeAtOrAbove,inferred,engine/base?,O
-0x71000669a0,116,CEvent_IsPrime,inferred,engine/base?,O
+0x7100066930,112,fn_7100066930,unknown,engine/base?,O
+0x71000669a0,116,fn_71000669a0,unknown,engine/base?,O
 0x7100066a14,28,fn_7100066a14,unknown,engine/base?,O
 0x7100066a30,32,fn_7100066a30,unknown,engine/base?,O
 0x7100066a50,160,fn_7100066a50,unknown,engine/base?,O
@@ -1686,7 +1686,7 @@ address,size,name,name_source,subsystem,status
 0x7100074354,488,fn_7100074354,unknown,engine/base?,O
 0x710007453c,16,fn_710007453c,unknown,engine/base?,O
 0x710007454c,1516,fn_710007454c,unknown,engine/base?,O
-0x7100074b38,296,CTunableRumbleManager_AllocateEffect,inferred,engine/base?,O
+0x7100074b38,296,fn_7100074b38,unknown,engine/base?,O
 0x7100074c60,476,fn_7100074c60,unknown,engine/base?,O
 0x7100074e3c,344,fn_7100074e3c,unknown,engine/base?,O
 0x7100074f94,140,fn_7100074f94,unknown,engine/base?,O
@@ -2306,7 +2306,7 @@ address,size,name,name_source,subsystem,status
 0x7100089c1c,220,fn_7100089c1c,unknown,engine/base?,O
 0x7100089cf8,500,fn_7100089cf8,unknown,engine/base?,O
 0x7100089eec,8,fn_7100089eec,unknown,engine/base?,O
-0x7100089ef4,304,CPackManagerDevice_UnmountPackSetPacks,inferred,engine/base?,O
+0x7100089ef4,304,fn_7100089ef4,unknown,engine/base?,O
 0x710008a024,4,base::file::CPackManagerDevice::refl_AddAttributes,reflection,engine/base,O
 0x710008a028,244,base::file::CPackManagerDevice::refl_GetClass,reflection,engine/base,O
 0x710008a11c,4,base::file::CPackManagerDevice::refl_AddFields,reflection,engine/base,O
@@ -2379,7 +2379,7 @@ address,size,name,name_source,subsystem,status
 0x710008d830,92,fn_710008d830,unknown,engine/base?,O
 0x710008d88c,92,fn_710008d88c,unknown,engine/base?,O
 0x710008d8e8,180,fn_710008d8e8,unknown,engine/base?,O
-0x710008d99c,960,CThreadSafeDevice_SplitDeviceFromPath,inferred,engine/base?,O
+0x710008d99c,960,fn_710008d99c,unknown,engine/base?,O
 0x710008dd5c,244,fn_710008dd5c,unknown,engine/base?,O
 0x710008de50,1316,fn_710008de50,unknown,engine/base?,U
 0x710008e374,552,fn_710008e374,unknown,engine/base?,O
@@ -2736,7 +2736,7 @@ address,size,name,name_source,subsystem,status
 0x710009d52c,168,fn_710009d52c,unknown,engine/reflection?,O
 0x710009d5d4,252,CType_AreValuesEqual,inferred,engine/reflection?,O
 0x710009d6d0,144,fn_710009d6d0,unknown,engine/reflection?,O
-0x710009d760,72,CType_ObjectIsKindOf,inferred,engine/reflection?,O
+0x710009d760,72,fn_710009d760,unknown,engine/reflection?,O
 0x710009d7a8,220,fn_710009d7a8,unknown,engine/reflection?,m
 0x710009d884,220,base::reflection::refl_GetType<base::reflection::CTypedValue>,reflection,engine/reflection,O
 0x710009d960,224,CType_AssignOrConvertValue,inferred,engine/reflection?,O

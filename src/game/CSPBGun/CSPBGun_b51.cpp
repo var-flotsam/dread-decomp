@@ -29,7 +29,7 @@ static inline UnkModelManager* GetManager() {
 static inline void PreloadFx(const char* path, u32 kind) {
     UnkFxCache* cache = reinterpret_cast<UnkFxCache*>(GetManager());
     CFilePathStrId id(path, true);
-    CPlasmaBeamGun_PreloadParticleFxPool(cache, &id, kind, false);
+    fn_7100851bc0(cache, &id, kind, false);
 }
 
 void CSPBGun_RegisterExplosionFx(UnkSPBGun* self) {

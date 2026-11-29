@@ -52,7 +52,7 @@ static inline void Take(CStrId* self, UnkStrId&& other) {
 }
 
 // The id set from an unsigned number's decimal text.
-CStrId* CCutsceneComponent_ConvertU32ToStrId(CStrId* self, const u32* value) {
+CStrId* fn_71007ab7d8(CStrId* self, const u32* value) {
     self->Reset();
     Take(self, UnkStrId(std::to_string(*value).c_str(), true));
     return self;

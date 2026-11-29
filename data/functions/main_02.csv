@@ -950,7 +950,7 @@ address,size,name,name_source,subsystem,status
 0x7100220ae0,244,media::CMovieAudioStreamNx::refl_GetClass,reflection,media,O
 0x7100220bd4,4,media::CMovieAudioStreamNx::refl_AddFields,reflection,media,O
 0x7100220bd8,340,media::CMovieAudioStreamNx::refl_InitClass,reflection,media,O
-0x7100220d2c,964,CMovieAudioStreamNx_OpenAudioOut,inferred,media?,O
+0x7100220d2c,964,fn_7100220d2c,unknown,media?,O
 0x71002210f0,196,fn_71002210f0,unknown,media?,O
 0x71002211b4,596,fn_71002211b4,unknown,media?,O
 0x7100221408,264,fn_7100221408,unknown,media?,O
@@ -2505,7 +2505,7 @@ address,size,name,name_source,subsystem,status
 0x7100255158,272,fn_7100255158,unknown,game?,O
 0x7100255268,60,fn_7100255268,unknown,game?,O
 0x71002552a4,144,CActorDef_FindComponentByType,inferred,game?,O
-0x7100255334,52,CActorDef_FindPartById,inferred,game?,O
+0x7100255334,52,fn_7100255334,unknown,game?,O
 0x7100255368,52,fn_7100255368,unknown,game?,O
 0x710025539c,2380,fn_710025539c,unknown,game?,U
 0x7100255ce8,1180,fn_7100255ce8,unknown,game?,U
@@ -3226,7 +3226,7 @@ address,size,name,name_source,subsystem,status
 0x710026cdcc,164,fn_710026cdcc,unknown,ai/navmesh?,O
 0x710026ce70,8,fn_710026ce70,unknown,ai/navmesh?,O
 0x710026ce78,1132,fn_710026ce78,unknown,ai/navmesh?,U
-0x710026d2e4,448,CDynamicSmartLinkRules_ParseSmartLinkKindMask,inferred,ai/navmesh?,O
+0x710026d2e4,448,fn_710026d2e4,unknown,ai/navmesh?,O
 0x710026d4a4,148,fn_710026d4a4,unknown,ai/navmesh?,O
 0x710026d538,28,fn_710026d538,unknown,ai/navmesh?,O
 0x710026d554,8,navmesh::CDynamicSmartLinkRules::refl_Equals,reflection,ai/navmesh,O
@@ -3255,7 +3255,7 @@ address,size,name,name_source,subsystem,status
 0x710026eb5c,140,CFixedDynamicSmartLinkRule_DestroyAndDelete,inferred,unknown,O
 0x710026ebe8,540,CFixedDynamicSmartLinkRule_ReadFromRntFile,inferred,ai/navmesh?,O
 0x710026ee04,1860,fn_710026ee04,unknown,unknown,U
-0x710026f548,252,CFixedDynamicSmartLinkRule_ParseSolidPortalHoleKindName,inferred,unknown,O
+0x710026f548,252,fn_710026f548,unknown,unknown,O
 0x710026f644,76,fn_710026f644,unknown,unknown,O
 0x710026f690,256,fn_710026f690,unknown,ai/navmesh?,O
 0x710026f790,3256,fn_710026f790,unknown,unknown,U
@@ -3403,10 +3403,10 @@ address,size,name,name_source,subsystem,status
 0x7100274694,4,navmesh::CNavMesh::refl_AddFields,reflection,ai/navmesh,O
 0x7100274698,352,navmesh::CNavMesh::refl_InitClass,reflection,ai/navmesh,O
 0x71002747f8,388,fn_71002747f8,unknown,ai/navmesh?,O
-0x710027497c,460,CNavMesh_ConstructLinkGroups,inferred,ai/navmesh?,O
+0x710027497c,460,fn_710027497c,unknown,ai/navmesh?,O
 0x7100274b48,680,fn_7100274b48,unknown,ai/navmesh?,O
 0x7100274df0,860,fn_7100274df0,unknown,ai/navmesh?,U
-0x710027514c,1228,CNavMesh_DestroyLinkGroups,inferred,ai/navmesh?,O
+0x710027514c,1228,fn_710027514c,unknown,ai/navmesh?,O
 0x7100275618,36,fn_7100275618,unknown,ai/navmesh?,O
 0x710027563c,16324,fn_710027563c,unknown,ai/navmesh?,m
 0x7100279600,444,fn_7100279600,unknown,ai/navmesh?,O
@@ -5597,7 +5597,7 @@ address,size,name,name_source,subsystem,status
 0x71002ebe60,36,fn_71002ebe60,unknown,unknown,O
 0x71002ebe84,1152,fn_71002ebe84,unknown,unknown,U
 0x71002ec304,880,fn_71002ec304,unknown,unknown,U
-0x71002ec674,536,CPlaythrough_EraseKeyedRecordSwapLast,inferred,unknown,O
+0x71002ec674,536,fn_71002ec674,unknown,unknown,O
 0x71002ec88c,8,fn_71002ec88c,unknown,unknown,O
 0x71002ec894,464,CPlaythrough_ReadReflectedFieldsFromFile,inferred,engine/reflection?,O
 0x71002eca64,136,fn_71002eca64,unknown,unknown,O
@@ -5792,7 +5792,7 @@ address,size,name,name_source,subsystem,status
 0x71002f20e0,480,fn_71002f20e0,unknown,engine/reflection?,O
 0x71002f22c0,220,fn_71002f22c0,unknown,engine/reflection?,O
 0x71002f239c,220,fn_71002f239c,unknown,engine/reflection?,O
-0x71002f2478,372,CPlaythroughDef_GetCheckpointTagsString,inferred,engine/reflection?,O
+0x71002f2478,372,fn_71002f2478,unknown,engine/reflection?,O
 0x71002f25ec,304,fn_71002f25ec,unknown,engine/reflection?,O
 0x71002f271c,600,fn_71002f271c,unknown,engine/reflection?,U
 0x71002f2974,288,fn_71002f2974,unknown,engine/reflection?,O
@@ -6127,7 +6127,7 @@ address,size,name,name_source,subsystem,status
 0x71002fd6bc,112,fn_71002fd6bc,unknown,unknown,O
 0x71002fd72c,72,fn_71002fd72c,unknown,unknown,O
 0x71002fd774,160,fn_71002fd774,unknown,game/components?,O
-0x71002fd814,304,CAbilityEnergyWave_RefreshOwnerComponentHandle,inferred,unknown,O
+0x71002fd814,304,fn_71002fd814,unknown,unknown,O
 0x71002fd944,268,fn_71002fd944,unknown,unknown,O
 0x71002fda50,368,fn_71002fda50,unknown,unknown,O
 0x71002fdbc0,532,fn_71002fdbc0,unknown,unknown,O

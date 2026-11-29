@@ -15,4 +15,4 @@ void fn_7100017ce8(UnkRecord80* record);  // The record's destructor.
 
 // The resource the ids name (fn_710002038c in the resource registry) when both are set; an empty
 // reference otherwise. `self` is not read.
-UnkAssetResRef CAsset_GetResourceForIdAndPath(void* self, const UnkStrIdPathPair* ids);
+UnkAssetResRef fn_7100017878(void* self, const UnkStrIdPathPair* ids);

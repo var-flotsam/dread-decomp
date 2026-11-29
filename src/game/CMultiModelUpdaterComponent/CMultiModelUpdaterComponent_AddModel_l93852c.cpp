@@ -24,7 +24,7 @@ using base::global::CStrId;
 
 using UnkModelMap_b0119 = base::global::CRntSmallDictionary<base::UnkPooledString, UnkModelValue_b0119>;
 void fn_7100939678(UnkModelMap_b0119* self, u32 capacity);
-void CMultiModelUpdaterComponent_ConstructModelEntry(UnkModelValue_b0119* self, const CStrId* name, const CFilePathStrId* path,
+void fn_7100938ba0(UnkModelValue_b0119* self, const CStrId* name, const CFilePathStrId* path,
                    UnkCountedResource* resource);
 
 // A map entry, built in place by fn_7100938ba0: the resource reference and the render model made for it.
@@ -64,7 +64,7 @@ bool CMultiModelUpdaterComponent_AddModel(UnkMultiModel_l93852c* self, const CSt
     UnkModel* model;  // set once the entry is built
     UnkResRef resource = fn_71000ead80(g_unk_7101d472f8, &key, 1, nullptr);
     UnkModelEntry_l93852c entry;
-    CMultiModelUpdaterComponent_ConstructModelEntry(entry.Value(), name, path, resource.ptr);
+    fn_7100938ba0(entry.Value(), name, path, resource.ptr);
 
     UnkRenderManager* manager = g_unk_7101d47300;
     model = nullptr;

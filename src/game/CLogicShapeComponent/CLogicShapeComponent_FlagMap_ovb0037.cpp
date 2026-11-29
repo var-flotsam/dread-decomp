@@ -29,13 +29,13 @@ using base::global::UnkStringData;
 
 using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<CStrId, bool>;
 
-bool* CLogicShapeComponent_FlagMapEraseAt(UnkLogicShapeFlagMap_ovb0037* self, bool* it);
+bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it);
 void fn_71007531f8(UnkLogicShapeFlagMap_ovb0037* self, u32 capacity);
 
 void fn_7100916418(UnkLogicShapeFlagMap_ovb0037* self, const CStrId* key) {
     bool* it = self->Find(*key);
     if (it != self->End())
-        CLogicShapeComponent_FlagMapEraseAt(self, it);
+        fn_7100916c9c(self, it);
 }
 
 bool* fn_7100916488(UnkLogicShapeFlagMap_ovb0037* self, const CStrId* key) {
@@ -43,7 +43,7 @@ bool* fn_7100916488(UnkLogicShapeFlagMap_ovb0037* self, const CStrId* key) {
     return it != self->End() ? it : nullptr;
 }
 
-bool* CLogicShapeComponent_FlagMapEraseAt(UnkLogicShapeFlagMap_ovb0037* self, bool* it) {
+bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it) {
     u32 index = it - self->values;
     self->keys[index].Reset();
     u32 last = self->count - 1;

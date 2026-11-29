@@ -1810,7 +1810,7 @@ address,size,name,name_source,subsystem,status
 0x7100b593d0,420,fn_7100b593d0,unknown,unknown,O
 0x7100b59574,284,fn_7100b59574,unknown,game/ai?,O
 0x7100b59690,864,CMissionLog_StoreEntryListsInBlackboards,inferred,game/core?,O
-0x7100b599f0,296,CMissionLog_SetButtonNameAndText,inferred,gui?,O
+0x7100b599f0,296,fn_7100b599f0,unknown,gui?,O
 0x7100b59b18,64,fn_7100b59b18,unknown,game/ai?,O
 0x7100b59b58,184,fn_7100b59b58,unknown,unknown,O
 0x7100b59c10,60,CMissionLog_AddRecordAndStoreLists,inferred,game/ai?,O

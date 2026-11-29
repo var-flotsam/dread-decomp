@@ -74,7 +74,7 @@ __attribute__((noinline)) void fn_7100ca720c(UnkBTObserverEntries_ovb0055* self)
 }
 
 // Constructs `self` from `other`, pointing other's back-pointing slots at `self`.
-__attribute__((noinline)) void CBTObserverComponent_MoveConstructEntry(UnkBTObserverEntry_ovb0055* self, UnkBTObserverEntry_ovb0055* other) {
+__attribute__((noinline)) void fn_7100ca9380(UnkBTObserverEntry_ovb0055* self, UnkBTObserverEntry_ovb0055* other) {
     new (&self->links) base::global::CRntVector<void**>(0xf);
     new (&self->field_0x28) base::global::CRntVector<void*>(0xf);
     new (&self->field_0x50) base::global::CRntVector<void*>(0xf);
@@ -101,7 +101,7 @@ void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity) {
         UnkBTObserverEntry_ovb0055* src = self->values;
         UnkBTObserverEntry_ovb0055* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-            CBTObserverComponent_MoveConstructEntry(dst, src);
+            fn_7100ca9380(dst, src);
             src->~UnkBTObserverEntry_ovb0055();
         }
         self->allocator->vf_0x48(self->values);
@@ -333,7 +333,7 @@ struct UnkObserverGroupOwner_ovb0055 {
     UnkObserverGroupMap_ovb0055 map;  // 0x8
 };
 
-UnkObserverGroupItems_ovb0055* CBTObserverComponent_InsertEmptyVectorByStrId(UnkObserverGroupOwner_ovb0055* self, const CStrId* key) {
+UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055* self, const CStrId* key) {
     UnkObserverGroupMap_ovb0055& map = self->map;
     base::IAllocator* allocator = GetDefaultAllocator();
     UnkObserverGroupNode_ovb0055** slot = nullptr;
@@ -487,7 +487,7 @@ struct UnkObserverById_ovb0055 {
 };
 
 // Creates an observer under `id`, or under the next free id when it is 0; returns the id.
-u32 CBTObserverComponent_CreateObserverUnderId(UnkObserverById_ovb0055* self, u32 id) {
+u32 fn_7100ca6f00(UnkObserverById_ovb0055* self, u32 id) {
     u32 next = id + 1;
     if (self->next_id > next)
         next = self->next_id;
@@ -537,7 +537,7 @@ struct UnkObserverPlayer_ovb0055 {
 struct UnkPlayer;
 
 // While the player is in a state other than 2, updates the enabled observers and resets the others.
-void CBTObserverComponent_UpdateObservers(UnkObserverById_ovb0055* self, f32 dt) {
+void fn_7100ca6e64(UnkObserverById_ovb0055* self, f32 dt) {
     auto* player = reinterpret_cast<UnkObserverPlayer_ovb0055*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->state || player->state->state == 2)
         return;

@@ -120,7 +120,7 @@ void fn_710000e7a4(UnkElem18Vector* self, const UnkElem18* element) {
     ++v->count;
 }
 
-void CBlendSpaceResource_EraseBlendTargetAtIndex(UnkElem18Vector* self, u32 index) {
+void fn_710000ee20(UnkElem18Vector* self, u32 index) {
     UnkBlendEntries_ovb0000* v = reinterpret_cast<UnkBlendEntries_ovb0000*>(self);
     if (index < v->count) {
         v->data[index].~UnkBlendEntry_ovb0000();
@@ -199,7 +199,7 @@ void fn_710000ebe0(UnkElem18Vector* self, UnkBlendEntry_ovb0000* value, u32 inde
     ++v->count;
 }
 
-UnkBlendEntry_ovb0000* CBlendSpaceResource_GetTargetAtIndexGrowing(UnkElem18Vector* self, u32 index) {
+UnkBlendEntry_ovb0000* fn_710000efe0(UnkElem18Vector* self, u32 index) {
     UnkBlendEntries_ovb0000* v = reinterpret_cast<UnkBlendEntries_ovb0000*>(self);
     if (v->field_0x14 && v->count <= index) {
         u32 capacity = v->capacity;
@@ -243,5 +243,5 @@ void fn_710000e08c(UnkElem18Vector* self, const u32* it) {
     UnkBlendEntry_ovb0000* base = reinterpret_cast<UnkBlendEntry_ovb0000*>(self);
     u64 offset = (u64)*it * sizeof(UnkBlendEntry_ovb0000);
     UnkBlendEntry_ovb0000* p = reinterpret_cast<UnkBlendEntry_ovb0000*>(reinterpret_cast<char*>(base) + offset);
-    CBlendSpaceResource_EraseBlendTargetAtIndex(self, (u32)(p - base));
+    fn_710000ee20(self, (u32)(p - base));
 }
