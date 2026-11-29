@@ -8,6 +8,7 @@
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/behaviortree/CBehavior.h"
+#include "base/reflection/ValueOps.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
 
@@ -35,39 +36,17 @@ DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CBehavior, CGameObject);
 void fn_71003958e8();
 void fn_7100395950();
 void fn_710039595c();
-void fn_710039596c();
-void fn_7100395980();
-void fn_7100395988();
-void fn_710039599c();
-void fn_71003959a4();
-void fn_71003959b0();
-void fn_71003959bc();
-void fn_71003959c0();
-void fn_71003959d4();
-struct UnkRefl_fn_7100395778;
-struct UnkRefl_fn_7100395680;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100395778> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<behaviortree::CBehavior*>::TypeOf(const void*) { return *base::reflection::PointerType<behaviortree::CBehavior*>::Get(); }
+template struct base::reflection::ValueOps<behaviortree::CBehavior*>;
+template <>
+struct base::reflection::PointerTypeDescription<behaviortree::CBehavior*> : base::reflection::ValueOpsDescription<behaviortree::CBehavior*> {
+    static constexpr const char* name = "behaviortree::CBehavior*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710039599c;
-    static constexpr SlotFn copy_construct = &fn_71003959a4;
-    static constexpr SlotFn move_construct = &fn_71003959b0;
-    static constexpr SlotFn destroy = &fn_71003959bc;
-    static constexpr SlotFn copy_assign = &fn_71003959c0;
-    static constexpr SlotFn move_assign = &fn_71003959d4;
-    static constexpr SlotFn equals = &fn_710039596c;
-    static constexpr SlotFn hash = &fn_7100395980;
-    static constexpr SlotFn type_of = &fn_7100395988;
     static constexpr SlotFn get = &fn_71003958e8;
     static constexpr SlotFn set = &fn_7100395950;
     static constexpr SlotFn increment = &fn_710039595c;
     static const CType* pointee() { return behaviortree::CBehavior::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100395680> {
-    static constexpr const char* name = "behaviortree::CBehavior*";
-    using Init = UnkRefl_fn_7100395778;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100395778*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100395680>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, behaviortree::CBehavior**, void*);
+template const base::reflection::CType* base::reflection::PointerType<behaviortree::CBehavior*>::Get();

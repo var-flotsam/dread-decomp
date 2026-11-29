@@ -80,7 +80,7 @@ void fn_71009d4a10(UnkPickPool_ovb0094* self, u32 n) {
     }
 }
 
-UnkPickEntry_ovb0094* CPickableItemComponent_AppendKeyedEntry(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094& value) {
+UnkPickEntry_ovb0094* fn_71009d4940(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094& value) {
     if (self->count == self->capacity)
         fn_71009d4a10(self, self->count + self->step);
     __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));
@@ -90,10 +90,10 @@ UnkPickEntry_ovb0094* CPickableItemComponent_AppendKeyedEntry(UnkPickPool_ovb009
     return self->count ? end - 1 : self->values;
 }
 
-UnkPickEntry_ovb0094* CPickableItemComponent_RemoveEntrySwapWithLast(UnkPickPool_ovb0094* self, UnkPickEntry_ovb0094* entry);
+UnkPickEntry_ovb0094* fn_71009d42e8(UnkPickPool_ovb0094* self, UnkPickEntry_ovb0094* entry);
 
 // Removes the entry (swapping the last one into its place).
-UnkPickEntry_ovb0094* CPickableItemComponent_RemoveEntrySwapWithLast(UnkPickPool_ovb0094* self, UnkPickEntry_ovb0094* entry) {
+UnkPickEntry_ovb0094* fn_71009d42e8(UnkPickPool_ovb0094* self, UnkPickEntry_ovb0094* entry) {
     u32 index = entry - self->values;
     self->values[index].Reset();
     u32 last = self->count - 1;
@@ -130,7 +130,7 @@ void CPickableItemComponent_RemoveEntriesWithFlaggedTargets(UnkPickItem_ovb0094*
         if (target && target->field_0x39) {
             UnkPickEntry_ovb0094* entry = Find_ovb0094(&self->pool, *it);
             if (entry != &self->pool.values[self->pool.count])
-                CPickableItemComponent_RemoveEntrySwapWithLast(&self->pool, entry);
+                fn_71009d42e8(&self->pool, entry);
         } else {
             ++it;
         }
@@ -376,7 +376,7 @@ void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
 bool fn_71009d2be0(UnkPickPicked_ovb0094* self, u64 key) {
     UnkPickEntry_ovb0094* entry = Find_ovb0094(&self->pool, key);
     if (entry != &self->pool.values[self->pool.count])
-        CPickableItemComponent_RemoveEntrySwapWithLast(&self->pool, entry);
+        fn_71009d42e8(&self->pool, entry);
     if (self->pool.count == 0 && !self->tile) {
         self->field_0x12b = true;
         StorePickedFirst_ovb0094(self);

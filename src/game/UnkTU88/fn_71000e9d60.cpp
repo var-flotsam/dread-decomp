@@ -28,8 +28,8 @@ void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
     self->node_count = 0;
     self->version = 1;
     u32 n = buckets;
-    if (!CEvent_IsPrime(n))
-        n = CEvent_GetNextPrimeAtOrAbove(n);
+    if (!fn_71000669a0(n))
+        n = fn_7100066930(n);
     u32 c = self->buckets.count;
     if (c < n) {
         UnkResBucket_b257j** p;

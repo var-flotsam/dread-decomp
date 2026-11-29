@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/GUI/IDisplayObjectTrack.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -137,39 +138,17 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(GUI::CDisplayObjectTrackString, GUI::
 void fn_7100b13064();
 void fn_7100b130cc();
 void fn_7100b130d8();
-void fn_7100b130e8();
-void fn_7100b130fc();
-void fn_7100b13104();
-void fn_7100b13118();
-void fn_7100b13120();
-void fn_7100b1312c();
-void fn_7100b13138();
-void fn_7100b1313c();
-void fn_7100b13150();
-struct UnkRefl_fn_7100b12ef4;
-struct UnkRefl_fn_7100b0dcb4;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100b12ef4> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<GUI::IDisplayObjectTrack*>::TypeOf(const void*) { return *base::reflection::PointerType<GUI::IDisplayObjectTrack*>::Get(); }
+template struct base::reflection::ValueOps<GUI::IDisplayObjectTrack*>;
+template <>
+struct base::reflection::PointerTypeDescription<GUI::IDisplayObjectTrack*> : base::reflection::ValueOpsDescription<GUI::IDisplayObjectTrack*> {
+    static constexpr const char* name = "GUI::IDisplayObjectTrack*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100b13118;
-    static constexpr SlotFn copy_construct = &fn_7100b13120;
-    static constexpr SlotFn move_construct = &fn_7100b1312c;
-    static constexpr SlotFn destroy = &fn_7100b13138;
-    static constexpr SlotFn copy_assign = &fn_7100b1313c;
-    static constexpr SlotFn move_assign = &fn_7100b13150;
-    static constexpr SlotFn equals = &fn_7100b130e8;
-    static constexpr SlotFn hash = &fn_7100b130fc;
-    static constexpr SlotFn type_of = &fn_7100b13104;
     static constexpr SlotFn get = &fn_7100b13064;
     static constexpr SlotFn set = &fn_7100b130cc;
     static constexpr SlotFn increment = &fn_7100b130d8;
     static const CType* pointee() { return GUI::IDisplayObjectTrack::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100b0dcb4> {
-    static constexpr const char* name = "GUI::IDisplayObjectTrack*";
-    using Init = UnkRefl_fn_7100b12ef4;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100b12ef4*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100b0dcb4>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, GUI::IDisplayObjectTrack**, void*);
+template const base::reflection::CType* base::reflection::PointerType<GUI::IDisplayObjectTrack*>::Get();

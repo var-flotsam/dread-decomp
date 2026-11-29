@@ -2023,7 +2023,7 @@ address,size,name,name_source,subsystem,status
 0x7100d364c4,352,game::logic::collision::CCollider::refl_InitClass,reflection,game,O
 0x7100d36624,100,fn_7100d36624,unknown,ai/navmesh?,O
 0x7100d36688,260,fn_7100d36688,unknown,unknown,U
-0x7100d3678c,672,CCollider_MoveConstructBroadphaseObject,inferred,game/core?,O
+0x7100d3678c,672,fn_7100d3678c,unknown,game/core?,O
 0x7100d36a2c,152,fn_7100d36a2c,unknown,unknown,O
 0x7100d36ac4,152,fn_7100d36ac4,unknown,unknown,O
 0x7100d36b5c,468,fn_7100d36b5c,unknown,game?,U
@@ -2536,7 +2536,7 @@ address,size,name,name_source,subsystem,status
 0x7100d43c3c,48,fn_7100d43c3c,unknown,unknown,O
 0x7100d43c6c,228,fn_7100d43c6c,unknown,unknown,O
 0x7100d43d50,288,fn_7100d43d50,unknown,unknown,O
-0x7100d43e70,484,CCollider_PushBackArrayCopy,inferred,unknown,O
+0x7100d43e70,484,fn_7100d43e70,unknown,unknown,O
 0x7100d44054,396,fn_7100d44054,unknown,unknown,O
 0x7100d441e0,652,fn_7100d441e0,unknown,unknown,O
 0x7100d4446c,540,fn_7100d4446c,unknown,unknown,O
@@ -2760,8 +2760,8 @@ address,size,name,name_source,subsystem,status
 0x7100d5db88,380,fn_7100d5db88,unknown,game?,O
 0x7100d5dd04,380,fn_7100d5dd04,unknown,game?,O
 0x7100d5de80,380,fn_7100d5de80,unknown,game?,O
-0x7100d5dffc,220,fn_7100d5dffc,unknown,game?,O
-0x7100d5e0d8,220,fn_7100d5e0d8,unknown,game?,O
+0x7100d5dffc,220,base::reflection::refl_GetType<game::logic::collision::CAABoxShape2D*>,reflection,engine/reflection,O
+0x7100d5e0d8,220,base::reflection::refl_GetType<game::logic::collision::CAABoxShape2D const*>,reflection,engine/reflection,O
 0x7100d5e1b4,68,fn_7100d5e1b4,unknown,game?,O
 0x7100d5e1f8,104,fn_7100d5e1f8,unknown,game?,O
 0x7100d5e260,104,fn_7100d5e260,unknown,game?,O
@@ -2784,32 +2784,32 @@ address,size,name,name_source,subsystem,status
 0x7100d5e630,8,fn_7100d5e630,unknown,game?,O
 0x7100d5e638,8,fn_7100d5e638,unknown,game?,O
 0x7100d5e640,8,fn_7100d5e640,unknown,game?,O
-0x7100d5e648,368,fn_7100d5e648,unknown,game?,O
+0x7100d5e648,368,base::reflection::refl_InitType<game::logic::collision::CAABoxShape2D*>,reflection,engine/reflection,O
 0x7100d5e7b8,104,fn_7100d5e7b8,unknown,game?,O
 0x7100d5e820,12,fn_7100d5e820,unknown,game?,O
 0x7100d5e82c,16,fn_7100d5e82c,unknown,game?,O
-0x7100d5e83c,20,fn_7100d5e83c,unknown,game?,O
-0x7100d5e850,8,fn_7100d5e850,unknown,game?,O
-0x7100d5e858,20,fn_7100d5e858,unknown,game?,O
-0x7100d5e86c,8,fn_7100d5e86c,unknown,game?,O
-0x7100d5e874,12,fn_7100d5e874,unknown,game?,O
-0x7100d5e880,12,fn_7100d5e880,unknown,game?,O
-0x7100d5e88c,4,fn_7100d5e88c,unknown,game?,O
-0x7100d5e890,20,fn_7100d5e890,unknown,game?,O
-0x7100d5e8a4,20,fn_7100d5e8a4,unknown,game?,O
-0x7100d5e8b8,368,fn_7100d5e8b8,unknown,game?,O
+0x7100d5e83c,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::Equals,reflection,engine/reflection,O
+0x7100d5e850,8,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::Hash,reflection,engine/reflection,O
+0x7100d5e858,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::TypeOf,reflection,engine/reflection,O
+0x7100d5e86c,8,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::Construct,reflection,engine/reflection,O
+0x7100d5e874,12,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d5e880,12,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d5e88c,4,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::Destroy,reflection,engine/reflection,O
+0x7100d5e890,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::CopyAssign,reflection,engine/reflection,O
+0x7100d5e8a4,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D*>::MoveAssign,reflection,engine/reflection,O
+0x7100d5e8b8,368,base::reflection::refl_InitType<game::logic::collision::CAABoxShape2D const*>,reflection,engine/reflection,O
 0x7100d5ea28,104,fn_7100d5ea28,unknown,game?,O
 0x7100d5ea90,12,fn_7100d5ea90,unknown,game?,O
 0x7100d5ea9c,16,fn_7100d5ea9c,unknown,game?,O
-0x7100d5eaac,20,fn_7100d5eaac,unknown,game?,O
-0x7100d5eac0,8,fn_7100d5eac0,unknown,game?,O
-0x7100d5eac8,20,fn_7100d5eac8,unknown,game?,O
-0x7100d5eadc,8,fn_7100d5eadc,unknown,game?,O
-0x7100d5eae4,12,fn_7100d5eae4,unknown,game?,O
-0x7100d5eaf0,12,fn_7100d5eaf0,unknown,game?,O
-0x7100d5eafc,4,fn_7100d5eafc,unknown,game?,O
-0x7100d5eb00,20,fn_7100d5eb00,unknown,game?,O
-0x7100d5eb14,20,fn_7100d5eb14,unknown,game?,O
+0x7100d5eaac,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::Equals,reflection,engine/reflection,O
+0x7100d5eac0,8,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::Hash,reflection,engine/reflection,O
+0x7100d5eac8,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::TypeOf,reflection,engine/reflection,O
+0x7100d5eadc,8,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::Construct,reflection,engine/reflection,O
+0x7100d5eae4,12,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d5eaf0,12,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d5eafc,4,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::Destroy,reflection,engine/reflection,O
+0x7100d5eb00,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::CopyAssign,reflection,engine/reflection,O
+0x7100d5eb14,20,base::reflection::ValueOps<game::logic::collision::CAABoxShape2D const*>::MoveAssign,reflection,engine/reflection,O
 0x7100d5eb28,12,game::logic::collision::CAABoxShape2D::refl_Equals,reflection,game,O
 0x7100d5eb34,8,game::logic::collision::CAABoxShape2D::refl_Hash,reflection,game,O
 0x7100d5eb3c,28,game::logic::collision::CAABoxShape2D::refl_TypeOf,reflection,game,O
@@ -2833,8 +2833,8 @@ address,size,name,name_source,subsystem,status
 0x7100d5f950,380,fn_7100d5f950,unknown,game?,O
 0x7100d5facc,380,fn_7100d5facc,unknown,game?,O
 0x7100d5fc48,380,fn_7100d5fc48,unknown,game?,O
-0x7100d5fdc4,220,fn_7100d5fdc4,unknown,game?,O
-0x7100d5fea0,220,fn_7100d5fea0,unknown,game?,O
+0x7100d5fdc4,220,base::reflection::refl_GetType<game::logic::collision::CCapsuleShape2D*>,reflection,engine/reflection,O
+0x7100d5fea0,220,base::reflection::refl_GetType<game::logic::collision::CCapsuleShape2D const*>,reflection,engine/reflection,O
 0x7100d5ff7c,56,fn_7100d5ff7c,unknown,game?,O
 0x7100d5ffb4,92,fn_7100d5ffb4,unknown,game?,O
 0x7100d60010,92,fn_7100d60010,unknown,game?,O
@@ -2854,32 +2854,32 @@ address,size,name,name_source,subsystem,status
 0x7100d6028c,28,fn_7100d6028c,unknown,game?,O
 0x7100d602a8,8,fn_7100d602a8,unknown,game?,O
 0x7100d602b0,4,fn_7100d602b0,unknown,game?,O
-0x7100d602b4,368,fn_7100d602b4,unknown,game?,O
+0x7100d602b4,368,base::reflection::refl_InitType<game::logic::collision::CCapsuleShape2D*>,reflection,engine/reflection,O
 0x7100d60424,104,fn_7100d60424,unknown,game?,O
 0x7100d6048c,12,fn_7100d6048c,unknown,game?,O
 0x7100d60498,16,fn_7100d60498,unknown,game?,O
-0x7100d604a8,20,fn_7100d604a8,unknown,game?,O
-0x7100d604bc,8,fn_7100d604bc,unknown,game?,O
-0x7100d604c4,20,fn_7100d604c4,unknown,game?,O
-0x7100d604d8,8,fn_7100d604d8,unknown,game?,O
-0x7100d604e0,12,fn_7100d604e0,unknown,game?,O
-0x7100d604ec,12,fn_7100d604ec,unknown,game?,O
-0x7100d604f8,4,fn_7100d604f8,unknown,game?,O
-0x7100d604fc,20,fn_7100d604fc,unknown,game?,O
-0x7100d60510,20,fn_7100d60510,unknown,game?,O
-0x7100d60524,368,fn_7100d60524,unknown,game?,O
+0x7100d604a8,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::Equals,reflection,engine/reflection,O
+0x7100d604bc,8,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::Hash,reflection,engine/reflection,O
+0x7100d604c4,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::TypeOf,reflection,engine/reflection,O
+0x7100d604d8,8,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::Construct,reflection,engine/reflection,O
+0x7100d604e0,12,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d604ec,12,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d604f8,4,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::Destroy,reflection,engine/reflection,O
+0x7100d604fc,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::CopyAssign,reflection,engine/reflection,O
+0x7100d60510,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D*>::MoveAssign,reflection,engine/reflection,O
+0x7100d60524,368,base::reflection::refl_InitType<game::logic::collision::CCapsuleShape2D const*>,reflection,engine/reflection,O
 0x7100d60694,104,fn_7100d60694,unknown,game?,O
 0x7100d606fc,12,fn_7100d606fc,unknown,game?,O
 0x7100d60708,16,fn_7100d60708,unknown,game?,O
-0x7100d60718,20,fn_7100d60718,unknown,game?,O
-0x7100d6072c,8,fn_7100d6072c,unknown,game?,O
-0x7100d60734,20,fn_7100d60734,unknown,game?,O
-0x7100d60748,8,fn_7100d60748,unknown,game?,O
-0x7100d60750,12,fn_7100d60750,unknown,game?,O
-0x7100d6075c,12,fn_7100d6075c,unknown,game?,O
-0x7100d60768,4,fn_7100d60768,unknown,game?,O
-0x7100d6076c,20,fn_7100d6076c,unknown,game?,O
-0x7100d60780,20,fn_7100d60780,unknown,game?,O
+0x7100d60718,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::Equals,reflection,engine/reflection,O
+0x7100d6072c,8,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::Hash,reflection,engine/reflection,O
+0x7100d60734,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::TypeOf,reflection,engine/reflection,O
+0x7100d60748,8,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::Construct,reflection,engine/reflection,O
+0x7100d60750,12,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d6075c,12,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d60768,4,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::Destroy,reflection,engine/reflection,O
+0x7100d6076c,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::CopyAssign,reflection,engine/reflection,O
+0x7100d60780,20,base::reflection::ValueOps<game::logic::collision::CCapsuleShape2D const*>::MoveAssign,reflection,engine/reflection,O
 0x7100d60794,12,game::logic::collision::CCapsuleShape2D::refl_Equals,reflection,game,O
 0x7100d607a0,8,game::logic::collision::CCapsuleShape2D::refl_Hash,reflection,game,O
 0x7100d607a8,28,game::logic::collision::CCapsuleShape2D::refl_TypeOf,reflection,game,O
@@ -3051,8 +3051,8 @@ address,size,name,name_source,subsystem,status
 0x7100d67cb0,380,fn_7100d67cb0,unknown,game?,O
 0x7100d67e2c,380,fn_7100d67e2c,unknown,game?,O
 0x7100d67fa8,380,fn_7100d67fa8,unknown,game?,O
-0x7100d68124,220,fn_7100d68124,unknown,game?,O
-0x7100d68200,220,fn_7100d68200,unknown,game?,O
+0x7100d68124,220,base::reflection::refl_GetType<game::logic::collision::COBoxShape2D*>,reflection,engine/reflection,O
+0x7100d68200,220,base::reflection::refl_GetType<game::logic::collision::COBoxShape2D const*>,reflection,engine/reflection,O
 0x7100d682dc,72,fn_7100d682dc,unknown,game?,O
 0x7100d68324,156,fn_7100d68324,unknown,game?,O
 0x7100d683c0,156,fn_7100d683c0,unknown,game?,O
@@ -3072,32 +3072,32 @@ address,size,name,name_source,subsystem,status
 0x7100d68854,28,fn_7100d68854,unknown,game?,O
 0x7100d68870,8,fn_7100d68870,unknown,game?,O
 0x7100d68878,4,fn_7100d68878,unknown,game?,O
-0x7100d6887c,368,fn_7100d6887c,unknown,game?,O
+0x7100d6887c,368,base::reflection::refl_InitType<game::logic::collision::COBoxShape2D*>,reflection,engine/reflection,O
 0x7100d689ec,104,fn_7100d689ec,unknown,game?,O
 0x7100d68a54,12,fn_7100d68a54,unknown,game?,O
 0x7100d68a60,16,fn_7100d68a60,unknown,game?,O
-0x7100d68a70,20,fn_7100d68a70,unknown,game?,O
-0x7100d68a84,8,fn_7100d68a84,unknown,game?,O
-0x7100d68a8c,20,fn_7100d68a8c,unknown,game?,O
-0x7100d68aa0,8,fn_7100d68aa0,unknown,game?,O
-0x7100d68aa8,12,fn_7100d68aa8,unknown,game?,O
-0x7100d68ab4,12,fn_7100d68ab4,unknown,game?,O
-0x7100d68ac0,4,fn_7100d68ac0,unknown,game?,O
-0x7100d68ac4,20,fn_7100d68ac4,unknown,game?,O
-0x7100d68ad8,20,fn_7100d68ad8,unknown,game?,O
-0x7100d68aec,368,fn_7100d68aec,unknown,game?,O
+0x7100d68a70,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::Equals,reflection,engine/reflection,O
+0x7100d68a84,8,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::Hash,reflection,engine/reflection,O
+0x7100d68a8c,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::TypeOf,reflection,engine/reflection,O
+0x7100d68aa0,8,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::Construct,reflection,engine/reflection,O
+0x7100d68aa8,12,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d68ab4,12,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d68ac0,4,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::Destroy,reflection,engine/reflection,O
+0x7100d68ac4,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::CopyAssign,reflection,engine/reflection,O
+0x7100d68ad8,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::MoveAssign,reflection,engine/reflection,O
+0x7100d68aec,368,base::reflection::refl_InitType<game::logic::collision::COBoxShape2D const*>,reflection,engine/reflection,O
 0x7100d68c5c,104,fn_7100d68c5c,unknown,game?,O
 0x7100d68cc4,12,fn_7100d68cc4,unknown,game?,O
 0x7100d68cd0,16,fn_7100d68cd0,unknown,game?,O
-0x7100d68ce0,20,fn_7100d68ce0,unknown,game?,O
-0x7100d68cf4,8,fn_7100d68cf4,unknown,game?,O
-0x7100d68cfc,20,fn_7100d68cfc,unknown,game?,O
-0x7100d68d10,8,fn_7100d68d10,unknown,game?,O
-0x7100d68d18,12,fn_7100d68d18,unknown,game?,O
-0x7100d68d24,12,fn_7100d68d24,unknown,game?,O
-0x7100d68d30,4,fn_7100d68d30,unknown,game?,O
-0x7100d68d34,20,fn_7100d68d34,unknown,game?,O
-0x7100d68d48,20,fn_7100d68d48,unknown,game?,O
+0x7100d68ce0,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::Equals,reflection,engine/reflection,O
+0x7100d68cf4,8,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::Hash,reflection,engine/reflection,O
+0x7100d68cfc,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::TypeOf,reflection,engine/reflection,O
+0x7100d68d10,8,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::Construct,reflection,engine/reflection,O
+0x7100d68d18,12,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d68d24,12,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d68d30,4,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::Destroy,reflection,engine/reflection,O
+0x7100d68d34,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::CopyAssign,reflection,engine/reflection,O
+0x7100d68d48,20,base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::MoveAssign,reflection,engine/reflection,O
 0x7100d68d5c,12,game::logic::collision::COBoxShape2D::refl_Equals,reflection,game,O
 0x7100d68d68,8,game::logic::collision::COBoxShape2D::refl_Hash,reflection,game,O
 0x7100d68d70,28,game::logic::collision::COBoxShape2D::refl_TypeOf,reflection,game,O
@@ -3136,7 +3136,7 @@ address,size,name,name_source,subsystem,status
 0x7100d69bf8,364,game::logic::collision::CShape::refl_InitClass,reflection,game,O
 0x7100d69d64,380,fn_7100d69d64,unknown,game?,O
 0x7100d69ee0,380,fn_7100d69ee0,unknown,game?,O
-0x7100d6a05c,220,fn_7100d6a05c,unknown,engine/reflection?,O
+0x7100d6a05c,220,base::reflection::refl_GetType<game::logic::collision::CShape const*>,reflection,engine/reflection,O
 0x7100d6a138,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, game::logic::collision::CShape*>>::TElementIterator>",reflection,engine/reflection,O
 0x7100d6a214,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, game::logic::collision::CShape*>>::TElementConstIterator>",reflection,engine/reflection,O
 0x7100d6a2f0,900,fn_7100d6a2f0,unknown,engine/reflection?,O
@@ -3165,19 +3165,19 @@ address,size,name,name_source,subsystem,status
 0x7100d6c31c,24,fn_7100d6c31c,unknown,unknown,O
 0x7100d6c334,32,fn_7100d6c334,unknown,unknown,O
 0x7100d6c354,20,fn_7100d6c354,unknown,game?,O
-0x7100d6c368,368,fn_7100d6c368,unknown,game?,O
+0x7100d6c368,368,base::reflection::refl_InitType<game::logic::collision::CShape const*>,reflection,engine/reflection,O
 0x7100d6c4d8,104,fn_7100d6c4d8,unknown,unknown,O
 0x7100d6c540,12,fn_7100d6c540,unknown,unknown,O
 0x7100d6c54c,16,fn_7100d6c54c,unknown,unknown,O
-0x7100d6c55c,20,fn_7100d6c55c,unknown,unknown,O
-0x7100d6c570,8,fn_7100d6c570,unknown,unknown,O
-0x7100d6c578,20,fn_7100d6c578,unknown,unknown,O
-0x7100d6c58c,8,fn_7100d6c58c,unknown,unknown,O
-0x7100d6c594,12,fn_7100d6c594,unknown,unknown,O
-0x7100d6c5a0,12,fn_7100d6c5a0,unknown,unknown,O
-0x7100d6c5ac,4,fn_7100d6c5ac,unknown,unknown,O
-0x7100d6c5b0,20,fn_7100d6c5b0,unknown,unknown,O
-0x7100d6c5c4,20,fn_7100d6c5c4,unknown,unknown,O
+0x7100d6c55c,20,base::reflection::ValueOps<game::logic::collision::CShape const*>::Equals,reflection,engine/reflection,O
+0x7100d6c570,8,base::reflection::ValueOps<game::logic::collision::CShape const*>::Hash,reflection,engine/reflection,O
+0x7100d6c578,20,base::reflection::ValueOps<game::logic::collision::CShape const*>::TypeOf,reflection,engine/reflection,O
+0x7100d6c58c,8,base::reflection::ValueOps<game::logic::collision::CShape const*>::Construct,reflection,engine/reflection,O
+0x7100d6c594,12,base::reflection::ValueOps<game::logic::collision::CShape const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100d6c5a0,12,base::reflection::ValueOps<game::logic::collision::CShape const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100d6c5ac,4,base::reflection::ValueOps<game::logic::collision::CShape const*>::Destroy,reflection,engine/reflection,O
+0x7100d6c5b0,20,base::reflection::ValueOps<game::logic::collision::CShape const*>::CopyAssign,reflection,engine/reflection,O
+0x7100d6c5c4,20,base::reflection::ValueOps<game::logic::collision::CShape const*>::MoveAssign,reflection,engine/reflection,O
 0x7100d6c5d8,360,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, game::logic::collision::CShape*>>::TElementIterator>",reflection,engine/reflection,O
 0x7100d6c740,60,fn_7100d6c740,unknown,engine/reflection?,O
 0x7100d6c77c,4,fn_7100d6c77c,unknown,unknown,O
@@ -4661,7 +4661,7 @@ address,size,name,name_source,subsystem,status
 0x7100da1394,48,fn_7100da1394,unknown,unknown,O
 0x7100da13c4,116,fn_7100da13c4,unknown,unknown,O
 0x7100da1438,208,fn_7100da1438,unknown,game?,O
-0x7100da1508,352,CLightsDef_ReserveLights,inferred,unknown,O
+0x7100da1508,352,fn_7100da1508,unknown,unknown,O
 0x7100da1668,200,fn_7100da1668,unknown,game?,O
 0x7100da1730,436,fn_7100da1730,unknown,game?,O
 0x7100da18e4,424,fn_7100da18e4,unknown,unknown,O
@@ -4983,14 +4983,14 @@ address,size,name,name_source,subsystem,status
 0x7100db5688,388,"base::reflection::ConstKeyElementValue<base::global::CRntSmallDictionary<int, float>>::refl_InitClass",reflection,engine/reflection,O
 0x7100db580c,220,fn_7100db580c,unknown,unknown,O
 0x7100db58e8,500,"base::reflection::refl_InitType<base::global::CRntSmallDictionary<int, float>>",reflection,engine/reflection,O
-0x7100db5adc,220,fn_7100db5adc,unknown,unknown,O
-0x7100db5bb8,220,fn_7100db5bb8,unknown,unknown,O
+0x7100db5adc,220,base::reflection::refl_GetType<CBossRushSurvivalConfiguration*>,reflection,engine/reflection,O
+0x7100db5bb8,220,base::reflection::refl_GetType<CBossRushSurvivalConfiguration const*>,reflection,engine/reflection,O
 0x7100db5c94,4,CBossRushSurvivalConfiguration::refl_AddAttributes,reflection,game,O
 0x7100db5c98,240,CBossRushSurvivalConfiguration::refl_GetClass,reflection,game,O
 0x7100db5d88,860,CBossRushSurvivalConfiguration::refl_AddFields,reflection,game,O
 0x7100db60e4,388,CBossRushSurvivalConfiguration::refl_InitClass,reflection,game,O
-0x7100db6268,220,fn_7100db6268,unknown,game?,O
-0x7100db6344,220,fn_7100db6344,unknown,game?,O
+0x7100db6268,220,base::reflection::refl_GetType<CBossRushDebugTime*>,reflection,engine/reflection,O
+0x7100db6344,220,base::reflection::refl_GetType<CBossRushDebugTime const*>,reflection,engine/reflection,O
 0x7100db6420,4,CBossRushDebugTime::refl_AddAttributes,reflection,game,O
 0x7100db6424,240,CBossRushDebugTime::refl_GetClass,reflection,game,O
 0x7100db6514,536,CBossRushDebugTime::refl_AddFields,reflection,game,O
@@ -5108,58 +5108,58 @@ address,size,name,name_source,subsystem,status
 0x7100dcedd0,24,fn_7100dcedd0,unknown,unknown,O
 0x7100dcede8,48,fn_7100dcede8,unknown,unknown,O
 0x7100dcee18,48,fn_7100dcee18,unknown,unknown,O
-0x7100dcee48,368,fn_7100dcee48,unknown,game?,O
+0x7100dcee48,368,base::reflection::refl_InitType<CBossRushSurvivalConfiguration*>,reflection,engine/reflection,O
 0x7100dcefb8,104,fn_7100dcefb8,unknown,unknown,O
 0x7100dcf020,12,fn_7100dcf020,unknown,unknown,O
 0x7100dcf02c,16,fn_7100dcf02c,unknown,unknown,O
-0x7100dcf03c,20,fn_7100dcf03c,unknown,unknown,O
-0x7100dcf050,8,fn_7100dcf050,unknown,unknown,O
-0x7100dcf058,20,fn_7100dcf058,unknown,unknown,O
-0x7100dcf06c,8,fn_7100dcf06c,unknown,unknown,O
-0x7100dcf074,12,fn_7100dcf074,unknown,unknown,O
-0x7100dcf080,12,fn_7100dcf080,unknown,unknown,O
-0x7100dcf08c,4,fn_7100dcf08c,unknown,unknown,O
-0x7100dcf090,20,fn_7100dcf090,unknown,unknown,O
-0x7100dcf0a4,20,fn_7100dcf0a4,unknown,unknown,O
-0x7100dcf0b8,368,fn_7100dcf0b8,unknown,game?,O
+0x7100dcf03c,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::Equals,reflection,engine/reflection,O
+0x7100dcf050,8,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::Hash,reflection,engine/reflection,O
+0x7100dcf058,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::TypeOf,reflection,engine/reflection,O
+0x7100dcf06c,8,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::Construct,reflection,engine/reflection,O
+0x7100dcf074,12,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::CopyConstruct,reflection,engine/reflection,O
+0x7100dcf080,12,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::MoveConstruct,reflection,engine/reflection,O
+0x7100dcf08c,4,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::Destroy,reflection,engine/reflection,O
+0x7100dcf090,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::CopyAssign,reflection,engine/reflection,O
+0x7100dcf0a4,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::MoveAssign,reflection,engine/reflection,O
+0x7100dcf0b8,368,base::reflection::refl_InitType<CBossRushSurvivalConfiguration const*>,reflection,engine/reflection,O
 0x7100dcf228,104,fn_7100dcf228,unknown,unknown,O
 0x7100dcf290,12,fn_7100dcf290,unknown,unknown,O
 0x7100dcf29c,16,fn_7100dcf29c,unknown,unknown,O
-0x7100dcf2ac,20,fn_7100dcf2ac,unknown,unknown,O
-0x7100dcf2c0,8,fn_7100dcf2c0,unknown,unknown,O
-0x7100dcf2c8,20,fn_7100dcf2c8,unknown,unknown,O
-0x7100dcf2dc,8,fn_7100dcf2dc,unknown,unknown,O
-0x7100dcf2e4,12,fn_7100dcf2e4,unknown,unknown,O
-0x7100dcf2f0,12,fn_7100dcf2f0,unknown,unknown,O
-0x7100dcf2fc,4,fn_7100dcf2fc,unknown,unknown,O
-0x7100dcf300,20,fn_7100dcf300,unknown,unknown,O
-0x7100dcf314,20,fn_7100dcf314,unknown,unknown,O
-0x7100dcf328,368,fn_7100dcf328,unknown,game?,O
+0x7100dcf2ac,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::Equals,reflection,engine/reflection,O
+0x7100dcf2c0,8,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::Hash,reflection,engine/reflection,O
+0x7100dcf2c8,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::TypeOf,reflection,engine/reflection,O
+0x7100dcf2dc,8,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::Construct,reflection,engine/reflection,O
+0x7100dcf2e4,12,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100dcf2f0,12,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100dcf2fc,4,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::Destroy,reflection,engine/reflection,O
+0x7100dcf300,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::CopyAssign,reflection,engine/reflection,O
+0x7100dcf314,20,base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::MoveAssign,reflection,engine/reflection,O
+0x7100dcf328,368,base::reflection::refl_InitType<CBossRushDebugTime*>,reflection,engine/reflection,O
 0x7100dcf498,104,fn_7100dcf498,unknown,unknown,O
 0x7100dcf500,12,fn_7100dcf500,unknown,unknown,O
 0x7100dcf50c,16,fn_7100dcf50c,unknown,unknown,O
-0x7100dcf51c,20,fn_7100dcf51c,unknown,unknown,O
-0x7100dcf530,8,fn_7100dcf530,unknown,unknown,O
-0x7100dcf538,20,fn_7100dcf538,unknown,game?,O
-0x7100dcf54c,8,fn_7100dcf54c,unknown,unknown,O
-0x7100dcf554,12,fn_7100dcf554,unknown,unknown,O
-0x7100dcf560,12,fn_7100dcf560,unknown,unknown,O
-0x7100dcf56c,4,fn_7100dcf56c,unknown,unknown,O
-0x7100dcf570,20,fn_7100dcf570,unknown,unknown,O
-0x7100dcf584,20,fn_7100dcf584,unknown,unknown,O
-0x7100dcf598,368,fn_7100dcf598,unknown,game?,O
+0x7100dcf51c,20,base::reflection::ValueOps<CBossRushDebugTime*>::Equals,reflection,engine/reflection,O
+0x7100dcf530,8,base::reflection::ValueOps<CBossRushDebugTime*>::Hash,reflection,engine/reflection,O
+0x7100dcf538,20,base::reflection::ValueOps<CBossRushDebugTime*>::TypeOf,reflection,engine/reflection,O
+0x7100dcf54c,8,base::reflection::ValueOps<CBossRushDebugTime*>::Construct,reflection,engine/reflection,O
+0x7100dcf554,12,base::reflection::ValueOps<CBossRushDebugTime*>::CopyConstruct,reflection,engine/reflection,O
+0x7100dcf560,12,base::reflection::ValueOps<CBossRushDebugTime*>::MoveConstruct,reflection,engine/reflection,O
+0x7100dcf56c,4,base::reflection::ValueOps<CBossRushDebugTime*>::Destroy,reflection,engine/reflection,O
+0x7100dcf570,20,base::reflection::ValueOps<CBossRushDebugTime*>::CopyAssign,reflection,engine/reflection,O
+0x7100dcf584,20,base::reflection::ValueOps<CBossRushDebugTime*>::MoveAssign,reflection,engine/reflection,O
+0x7100dcf598,368,base::reflection::refl_InitType<CBossRushDebugTime const*>,reflection,engine/reflection,O
 0x7100dcf708,104,fn_7100dcf708,unknown,unknown,O
 0x7100dcf770,12,fn_7100dcf770,unknown,unknown,O
 0x7100dcf77c,16,fn_7100dcf77c,unknown,unknown,O
-0x7100dcf78c,20,fn_7100dcf78c,unknown,unknown,O
-0x7100dcf7a0,8,fn_7100dcf7a0,unknown,unknown,O
-0x7100dcf7a8,20,fn_7100dcf7a8,unknown,game?,O
-0x7100dcf7bc,8,fn_7100dcf7bc,unknown,unknown,O
-0x7100dcf7c4,12,fn_7100dcf7c4,unknown,unknown,O
-0x7100dcf7d0,12,fn_7100dcf7d0,unknown,unknown,O
-0x7100dcf7dc,4,fn_7100dcf7dc,unknown,unknown,O
-0x7100dcf7e0,20,fn_7100dcf7e0,unknown,unknown,O
-0x7100dcf7f4,20,fn_7100dcf7f4,unknown,unknown,O
+0x7100dcf78c,20,base::reflection::ValueOps<CBossRushDebugTime const*>::Equals,reflection,engine/reflection,O
+0x7100dcf7a0,8,base::reflection::ValueOps<CBossRushDebugTime const*>::Hash,reflection,engine/reflection,O
+0x7100dcf7a8,20,base::reflection::ValueOps<CBossRushDebugTime const*>::TypeOf,reflection,engine/reflection,O
+0x7100dcf7bc,8,base::reflection::ValueOps<CBossRushDebugTime const*>::Construct,reflection,engine/reflection,O
+0x7100dcf7c4,12,base::reflection::ValueOps<CBossRushDebugTime const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100dcf7d0,12,base::reflection::ValueOps<CBossRushDebugTime const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100dcf7dc,4,base::reflection::ValueOps<CBossRushDebugTime const*>::Destroy,reflection,engine/reflection,O
+0x7100dcf7e0,20,base::reflection::ValueOps<CBossRushDebugTime const*>::CopyAssign,reflection,engine/reflection,O
+0x7100dcf7f4,20,base::reflection::ValueOps<CBossRushDebugTime const*>::MoveAssign,reflection,engine/reflection,O
 0x7100dcf808,28,fn_7100dcf808,unknown,game?,O
 0x7100dcf824,36,fn_7100dcf824,unknown,unknown,O
 0x7100dcf848,28,fn_7100dcf848,unknown,game?,O
@@ -5283,7 +5283,7 @@ address,size,name,name_source,subsystem,status
 0x7100dd1250,264,fn_7100dd1250,unknown,unknown,m
 0x7100dd1358,156,fn_7100dd1358,unknown,unknown,O
 0x7100dd13f4,168,fn_7100dd13f4,unknown,game/components?,O
-0x7100dd14a0,2452,InitBossRushManagerStatics,inferred,unknown,O
+0x7100dd14a0,2452,InitBossRushManagerStatics,inferred,engine/reflection?,O
 0x7100dd1e34,2156,fn_7100dd1e34,unknown,unknown,U
 0x7100dd26a0,332,fn_7100dd26a0,unknown,unknown,O
 0x7100dd27ec,1140,fn_7100dd27ec,unknown,engine/reflection?,O
@@ -5614,7 +5614,7 @@ address,size,name,name_source,subsystem,status
 0x7100df31b8,328,fn_7100df31b8,unknown,unknown,O
 0x7100df3300,280,fn_7100df3300,unknown,game/components?,O
 0x7100df3418,176,fn_7100df3418,unknown,game/player?,O
-0x7100df34c8,1212,fn_7100df34c8,unknown,unknown,U
+0x7100df34c8,1212,fn_7100df34c8,unknown,unknown,O
 0x7100df3984,3176,fn_7100df3984,unknown,unknown,U
 0x7100df45ec,36,fn_7100df45ec,unknown,game/player?,O
 0x7100df4610,796,fn_7100df4610,unknown,unknown,m

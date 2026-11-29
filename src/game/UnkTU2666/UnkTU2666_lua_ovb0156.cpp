@@ -255,14 +255,14 @@ s32 SetSlomoFor(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void CBTObserverComponent_ResetTileGroupById(UnkObserverEntryMap_7100ca79f0* manager, u32 id, bool flag);
+void fn_7100ca79f0(UnkObserverEntryMap_7100ca79f0* manager, u32 id, bool flag);
 
 namespace lua_bind {
 s32 ResetTileGroup(lua_State* L) {
     s32 id = 0;
     bool flag = false;
     if (fn_71010c0270(L, "ib", &id, &flag))
-        CBTObserverComponent_ResetTileGroupById(reinterpret_cast<UnkObserverEntryMap_7100ca79f0*>(g_unk_7101d47310->field_0x1af8), id, flag);
+        fn_7100ca79f0(reinterpret_cast<UnkObserverEntryMap_7100ca79f0*>(g_unk_7101d47310->field_0x1af8), id, flag);
     return 0;
 }
 }  // namespace lua_bind

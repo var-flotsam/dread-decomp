@@ -62,7 +62,7 @@ struct UnkEntry_cu {
     u8 data[0x80];
     ~UnkEntry_cu() { fn_7100778228(reinterpret_cast<UnkPair_7100778228*>(this)); }
 };
-void CCentralUnitComponent_ReservePairEntryVector(base::global::CRntVector<UnkEntry_cu>* self, u32 n);
+void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n);
 
 __attribute__((always_inline)) static inline void DestroyEntry_b0230(UnkSetPair_b0230* pair) {
     reinterpret_cast<UnkEntry_cu*>(pair)->~UnkEntry_cu();
@@ -113,7 +113,7 @@ void AppendCallbackSetPairVectorEntry(base::global::CRntVector<UnkEntry_cu>* vec
 
 // Makes the array hold `n` entries, default-constructing the new ones (after fn_710077a630 has made room).
 void ResizeCallbackSetPairVector(UnkPairVec_b0230* self, u32 n) {
-    CCentralUnitComponent_ReservePairEntryVector(reinterpret_cast<base::global::CRntVector<UnkEntry_cu>*>(self), n);
+    fn_710077a630(reinterpret_cast<base::global::CRntVector<UnkEntry_cu>*>(self), n);
     for (u32 i = self->count; i < n; ++i)
         new (&self->data[i]) UnkSetPair_b0230();
     self->count = n;

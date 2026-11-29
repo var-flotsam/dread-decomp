@@ -619,5 +619,74 @@ class ClassStatics(unittest.TestCase):
         self.assertIn("refl_fields_added", out)
 
 
+class LocalPointersByType(unittest.TestCase):
+    SLOTS = ["construct", "copy_construct", "move_construct", "destroy", "copy_assign", "move_assign", "equals",
+             "hash", "type_of", "get", "set", "increment"]
+
+    def block(self, init: int, getter: int, name: str, first: int) -> list[str]:
+        import gen_types
+        body = ["    static constexpr u64 size = 0x8;", "    static constexpr bool owned = false;",
+                *(f"    static constexpr SlotFn {s} = &fn_{first + 4 * i:x};" for i, s in enumerate(self.SLOTS)),
+                "    static const CType* pointee() { return CFoo::refl_GetClass(); }"]
+        return gen_types.emit(getter, name, init, body)
+
+    def text(self, *blocks: list[str], include: bool = True) -> str:
+        decls = [f"void fn_{0x7100001000 + 4 * i:x}();" for i in range(len(self.SLOTS))]
+        head = ['#include "base/reflection/CPointerType.h"', *(['#include "reflected/CFoo.h"'] if include else []),
+                "DREAD_REFLECTED_DECLARED_ROOT_CLASS(CFoo);"]
+        return "\n".join(head + decls + [line for b in blocks for line in b]) + "\n"
+
+    HEADERS = {"CFoo": "reflected/CFoo.h"}
+    KEYED = {0x7100000200: ("CFoo*", "CFoo*")}
+
+    def test_keyed_by_type_with_value_operations(self):
+        text = self.text(self.block(0x7100000100, 0x7100000200, "CFoo*", 0x7100001000))
+        out, done = gr.local_pointers_by_type(text, self.KEYED, self.HEADERS)
+        self.assertEqual(done, {0x7100000200})
+        self.assertNotIn("UnkRefl_fn_", out)
+        self.assertIn("template const base::reflection::CType* base::reflection::PointerType<CFoo*>::Get();", out)
+        self.assertIn("template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CFoo**, void*);",
+                      out)
+        self.assertIn("struct base::reflection::PointerTypeDescription<CFoo*> : "
+                      "base::reflection::ValueOpsDescription<CFoo*> {", out)
+        self.assertIn("const base::reflection::CType& base::reflection::ValueOps<CFoo*>::TypeOf(const void*) "
+                      "{ return *base::reflection::PointerType<CFoo*>::Get(); }", out)
+        self.assertIn('#include "base/reflection/ValueOps.h"', out)
+        # the class is the file's own: no second declaration of it; the size comes from the type
+        self.assertNotIn("class CFoo;", out)
+        self.assertNotIn("size", out)
+        # the nine value operations' slots and their declarations go; the pointer's own three stay by address
+        self.assertNotIn("fn_7100001000", out)
+        self.assertNotIn("fn_7100001020", out)
+        self.assertIn("    static constexpr SlotFn get = &fn_7100001024;", out)
+        self.assertIn("void fn_7100001024();", out)
+        self.assertIn("    static const CType* pointee() { return CFoo::refl_GetClass(); }", out)
+
+    def test_a_class_the_text_does_not_include_keeps_the_address_form(self):
+        text = self.text(self.block(0x7100000100, 0x7100000200, "CFoo*", 0x7100001000), include=False)
+        self.assertEqual(gr.local_pointers_by_type(text, self.KEYED, self.HEADERS), (text, set()))
+        text = self.text(self.block(0x7100000100, 0x7100000200, "CFoo*", 0x7100001000))
+        self.assertEqual(gr.local_pointers_by_type(text, self.KEYED, {}), (text, set()))
+
+    def test_only_the_types_asked_for(self):
+        text = self.text(self.block(0x7100000100, 0x7100000200, "CFoo*", 0x7100001000),
+                         self.block(0x7100000300, 0x7100000400, "std::unique_ptr<CFoo>", 0x7100001000))
+        out, done = gr.local_pointers_by_type(text, self.KEYED, self.HEADERS)
+        self.assertEqual(done, {0x7100000200})
+        self.assertIn("struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100000400> {", out)
+        # a slot the other type still names keeps its declaration
+        self.assertIn("void fn_7100001000();", out)
+
+    def test_element_iterator_includes_its_collection(self):
+        name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CFoo>>::TElementIterator"
+        text = self.text(self.block(0x7100000100, 0x7100000200, name, 0x7100001000))
+        out, done = gr.local_pointers_by_type(text, {0x7100000200: (name, name)}, self.HEADERS)
+        self.assertEqual(done, {0x7100000200})
+        self.assertIn('#include "base/global/CRntVector.h"', out)
+        self.assertIn('#include "base/reflection/CollectionTypeMapper.h"', out)
+        self.assertNotIn("template <class> class CRntVector;", out)
+        self.assertIn(f"template const base::reflection::CType* base::reflection::PointerType<{name}>::Get();", out)
+
+
 if __name__ == "__main__":
     unittest.main()

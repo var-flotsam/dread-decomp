@@ -19,6 +19,7 @@ using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/COffset.h"
+#include "base/reflection/ValueOps.h"
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 class TPatterns;
@@ -203,15 +204,6 @@ void fn_71006156c8();
 void fn_71006165ec();
 void fn_7100616654();
 void fn_7100616660();
-void fn_7100616670();
-void fn_7100616684();
-void fn_710061668c();
-void fn_71006166a0();
-void fn_71006166a8();
-void fn_71006166b4();
-void fn_71006166c0();
-void fn_71006166c4();
-void fn_71006166d8();
 void fn_710061684c();
 void fn_71006168b4();
 void fn_71006168d8();
@@ -344,33 +336,20 @@ struct base::reflection::PointerTypeGetter<UnkRefl_fn_710060f13c> {
 };
 template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100615470*, void*);
 template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710060f13c>();
-struct UnkRefl_fn_710061647c;
-struct UnkRefl_fn_7100610970;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710061647c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<COffset*>::TypeOf(const void*) { return *base::reflection::PointerType<COffset*>::Get(); }
+template struct base::reflection::ValueOps<COffset*>;
+template <>
+struct base::reflection::PointerTypeDescription<COffset*> : base::reflection::ValueOpsDescription<COffset*> {
+    static constexpr const char* name = "COffset*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71006166a0;
-    static constexpr SlotFn copy_construct = &fn_71006166a8;
-    static constexpr SlotFn move_construct = &fn_71006166b4;
-    static constexpr SlotFn destroy = &fn_71006166c0;
-    static constexpr SlotFn copy_assign = &fn_71006166c4;
-    static constexpr SlotFn move_assign = &fn_71006166d8;
-    static constexpr SlotFn equals = &fn_7100616670;
-    static constexpr SlotFn hash = &fn_7100616684;
-    static constexpr SlotFn type_of = &fn_710061668c;
     static constexpr SlotFn get = &fn_71006165ec;
     static constexpr SlotFn set = &fn_7100616654;
     static constexpr SlotFn increment = &fn_7100616660;
     static const CType* pointee() { return COffset::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100610970> {
-    static constexpr const char* name = "COffset*";
-    using Init = UnkRefl_fn_710061647c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710061647c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100610970>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, COffset**, void*);
+template const base::reflection::CType* base::reflection::PointerType<COffset*>::Get();
 struct UnkRefl_fn_71006166ec;
 struct UnkRefl_fn_7100610a4c;
 template <>

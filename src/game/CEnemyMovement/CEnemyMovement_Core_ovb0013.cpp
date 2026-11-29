@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1442.h"
@@ -544,8 +545,6 @@ UnkVec3f fn_71010c9928(UnkEnemyMovement_k* self) {
 
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 
 struct UnkActor_g {
     u8 pad_0x0[0x38];

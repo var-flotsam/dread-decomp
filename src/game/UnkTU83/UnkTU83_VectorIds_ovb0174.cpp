@@ -95,7 +95,7 @@ void fn_71000ce300(base::UnkStrIdVec* self, const base::global::CStrId* value, u
 }
 
 void fn_71000d0abc(UnkResPathVec* self, const base::global::CFilePathStrId* value, u32 index) {
-    InsertCopy<UnkResPathVec, &g_unk_7101d47200, CAsset_ReserveFilePathIdVec>(
+    InsertCopy<UnkResPathVec, &g_unk_7101d47200, fn_7100018450>(
         self, reinterpret_cast<const base::UnkPooledString*>(value), index);
 }
 

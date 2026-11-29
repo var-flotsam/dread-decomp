@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/querysystem/CFilter.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -43,39 +44,17 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(querysystem::CFilter);
 void fn_71002bf04c();
 void fn_71002bf0b4();
 void fn_71002bf0c0();
-void fn_71002bf0d0();
-void fn_71002bf0e4();
-void fn_71002bf0ec();
-void fn_71002bf100();
-void fn_71002bf108();
-void fn_71002bf114();
-void fn_71002bf120();
-void fn_71002bf124();
-void fn_71002bf138();
-struct UnkRefl_fn_71002beedc;
-struct UnkRefl_fn_71002bda60;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71002beedc> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<querysystem::CFilter*>::TypeOf(const void*) { return *base::reflection::PointerType<querysystem::CFilter*>::Get(); }
+template struct base::reflection::ValueOps<querysystem::CFilter*>;
+template <>
+struct base::reflection::PointerTypeDescription<querysystem::CFilter*> : base::reflection::ValueOpsDescription<querysystem::CFilter*> {
+    static constexpr const char* name = "querysystem::CFilter*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71002bf100;
-    static constexpr SlotFn copy_construct = &fn_71002bf108;
-    static constexpr SlotFn move_construct = &fn_71002bf114;
-    static constexpr SlotFn destroy = &fn_71002bf120;
-    static constexpr SlotFn copy_assign = &fn_71002bf124;
-    static constexpr SlotFn move_assign = &fn_71002bf138;
-    static constexpr SlotFn equals = &fn_71002bf0d0;
-    static constexpr SlotFn hash = &fn_71002bf0e4;
-    static constexpr SlotFn type_of = &fn_71002bf0ec;
     static constexpr SlotFn get = &fn_71002bf04c;
     static constexpr SlotFn set = &fn_71002bf0b4;
     static constexpr SlotFn increment = &fn_71002bf0c0;
     static const CType* pointee() { return querysystem::CFilter::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71002bda60> {
-    static constexpr const char* name = "querysystem::CFilter*";
-    using Init = UnkRefl_fn_71002beedc;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71002beedc*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71002bda60>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, querysystem::CFilter**, void*);
+template const base::reflection::CType* base::reflection::PointerType<querysystem::CFilter*>::Get();

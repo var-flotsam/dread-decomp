@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CAttackPreset.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -63,15 +64,6 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CAttackPreset);
 void fn_7100366c78();
 void fn_7100366ce0();
 void fn_7100366cec();
-void fn_7100366cfc();
-void fn_7100366d10();
-void fn_7100366d18();
-void fn_7100366d2c();
-void fn_7100366d34();
-void fn_7100366d40();
-void fn_7100366d4c();
-void fn_7100366d50();
-void fn_7100366d64();
 void fn_7100366ed8();
 void fn_7100366f40();
 void fn_7100366f64();
@@ -82,33 +74,20 @@ void fn_7100366f98();
 void fn_7100366fa0();
 void fn_7100366fb0();
 void fn_7100366fd0();
-struct UnkRefl_fn_7100366b08;
-struct UnkRefl_fn_7100364820;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100366b08> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CAttackPreset*>::TypeOf(const void*) { return *base::reflection::PointerType<CAttackPreset*>::Get(); }
+template struct base::reflection::ValueOps<CAttackPreset*>;
+template <>
+struct base::reflection::PointerTypeDescription<CAttackPreset*> : base::reflection::ValueOpsDescription<CAttackPreset*> {
+    static constexpr const char* name = "CAttackPreset*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100366d2c;
-    static constexpr SlotFn copy_construct = &fn_7100366d34;
-    static constexpr SlotFn move_construct = &fn_7100366d40;
-    static constexpr SlotFn destroy = &fn_7100366d4c;
-    static constexpr SlotFn copy_assign = &fn_7100366d50;
-    static constexpr SlotFn move_assign = &fn_7100366d64;
-    static constexpr SlotFn equals = &fn_7100366cfc;
-    static constexpr SlotFn hash = &fn_7100366d10;
-    static constexpr SlotFn type_of = &fn_7100366d18;
     static constexpr SlotFn get = &fn_7100366c78;
     static constexpr SlotFn set = &fn_7100366ce0;
     static constexpr SlotFn increment = &fn_7100366cec;
     static const CType* pointee() { return CAttackPreset::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100364820> {
-    static constexpr const char* name = "CAttackPreset*";
-    using Init = UnkRefl_fn_7100366b08;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100366b08*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100364820>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CAttackPreset**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CAttackPreset*>::Get();
 struct UnkRefl_fn_7100366d78;
 struct UnkRefl_fn_71003648fc;
 template <>

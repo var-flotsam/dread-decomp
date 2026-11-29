@@ -4,20 +4,8 @@
 // box a word and four floats. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
+#include "game/UnkBoxVector_b0236.h"
 #include "types.h"
-
-typedef u32 a_u32_b0236;
-
-// A 2D box and a word, copied word by word through an aliasing type (not trivially copyable).
-struct UnkBox_b0236 {
-    u32 words[5];
-
-    UnkBox_b0236(const UnkBox_b0236& o) {
-        for (u32 i = 0; i < 5; ++i)
-            reinterpret_cast<a_u32_b0236*>(words)[i] = reinterpret_cast<const a_u32_b0236*>(o.words)[i];
-    }
-    f32 Float(u32 i) const { return reinterpret_cast<const f32*>(words)[i]; }
-};
 
 struct UnkRect_b0236 {
     f32 min_x, min_y, max_x, max_y;
@@ -26,34 +14,6 @@ struct UnkRect_b0236 {
 
 void fn_710010d604(UnkBox_b0236* box);
 void fn_710010d640(UnkBox_b0236* box, u32 word, const UnkRect_b0236& rect);
-
-// The boxes' array, with the layout of base::global::CRntVector.
-struct UnkBoxVector_b0236 {
-    UnkBox_b0236* data;  // 0x0
-    u32 count;           // 0x8
-    u32 capacity;        // 0xc
-    u32 step;            // 0x10
-    bool grows;          // 0x14
-    u32 flags;           // 0x18
-    base::IAllocator* allocator;  // 0x20
-
-    void Reserve(u32 n) {
-        if (capacity < n)
-            Reallocate(n);
-    }
-    void Reallocate(u32 new_capacity) {
-        UnkBox_b0236* p = static_cast<UnkBox_b0236*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkBox_b0236), 8, flags));
-        if (data) {
-            UnkBox_b0236* src = data;
-            UnkBox_b0236* dst = p;
-            for (u32 i = 0; i < count; ++i, ++dst, ++src)
-                new (dst) UnkBox_b0236(*src);
-            allocator->vf_0x48(data);
-        }
-        data = p;
-        capacity = new_capacity;
-    }
-};
 
 // Sets the number of boxes: grows the array if needed and constructs the new ones.
 __attribute__((noinline)) void ResizeBoxVector(UnkBoxVector_b0236* self, u32 n) {
