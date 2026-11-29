@@ -180,7 +180,12 @@ The kinds of task:
   declaration it needs that the headers lack: an `extern` declaration of a callee or global by the name the
   request gives it, a view struct named as above. The text goes where the request says (the end of the unit's
   file, or a new file that holds the include lines shown and your text) and cannot add includes. When you are
-  sure what the function or a class is, say so in `change`, not in a name.
+  sure what the function or a class is, say so in `change`, not in a name. Two forms the sources shown may
+  have and a new text may not: a virtual function is called through a `virtual` declaration in your type
+  (vf_0x<offset>, the slots before it declared too), never through a pointer table indexed by the slot
+  (`vtable[0xa0 / 8]`, `vtable[2](p)`); the address of a member is never a byte pointer plus a constant. One
+  attribute is allowed: a global no header declares that the listing reaches directly (adrp and add, no GOT
+  slot) is declared `extern T g_unk_<address> __attribute__((visibility("hidden")));`.
 """
 
 SCHEMA = {

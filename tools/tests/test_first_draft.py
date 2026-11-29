@@ -568,6 +568,8 @@ class Requests(unittest.TestCase):
         p = reqs[0]["params"]
         shared, task = p["messages"][0]["content"]
         self.assertIn("- FIRST:", p["system"][0]["text"])
+        for said in ("never through a pointer table indexed by the slot", '__attribute__((visibility("hidden")))'):
+            self.assertIn(said, p["system"][0]["text"])       # what the screen refuses and allows is said
         self.assertIn("--- include/game/Calls.h ---", shared["text"])
         self.assertIn("--- include/game/CFoo.h ---", shared["text"])
         self.assertIn("CFoo_Get.cpp", shared["text"])            # a matched function of the unit
