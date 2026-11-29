@@ -7,6 +7,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
+#include "game/CAutclastChargeAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -28,9 +29,6 @@ struct UnkActorPosition {
     f32 x, y, z, w;
     UnkActorPosition(const UnkActorPosition& other);
 };
-
-struct UnkAutclastBody_ovb0088;
-bool fn_71003b514c(UnkAutclastBody_ovb0088* actor, const CVector2D* from, const CVector2D* to);
 
 bool fn_71003b49b8(CAttack* self);
 bool fn_71003b4c7c(CAttack* self);

@@ -199,7 +199,7 @@ s32 PlayCustomMusic(lua_State* L) {
 // ---- the rumble manager ----
 using base::input::UnkRumbleManager;
 struct UnkTunableRumbleManager_b0068;
-void CTunableRumbleManager_SetChannelsPaused(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels);
+void fn_7100075020(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels);
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
 struct UnkRumbleStaticZero_b0161 {
@@ -231,7 +231,7 @@ s32 PausePadVibration(lua_State*) {
     base::input::UnkRumbleManager* manager =
         Singleton_b0161<base::input::UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348);
     alignas(8) u32 mask = UnkRumbleDefaultMask();
-    CTunableRumbleManager_SetChannelsPaused(reinterpret_cast<UnkTunableRumbleManager_b0068*>(manager), true, &mask);
+    fn_7100075020(reinterpret_cast<UnkTunableRumbleManager_b0068*>(manager), true, &mask);
     return 0;
 }
 }  // namespace lua_bind
@@ -312,7 +312,7 @@ s32 RestorePadVibration(lua_State*) {
     base::input::UnkRumbleManager* manager =
         Singleton_b0161<base::input::UnkRumbleManager, 0x2210, fn_71000733e4>(g_unk_7101d47348);
     alignas(8) u32 mask = UnkRumbleDefaultMask();
-    CTunableRumbleManager_SetChannelsPaused(reinterpret_cast<UnkTunableRumbleManager_b0068*>(manager), false, &mask);
+    fn_7100075020(reinterpret_cast<UnkTunableRumbleManager_b0068*>(manager), false, &mask);
     return 0;
 }
 }  // namespace lua_bind

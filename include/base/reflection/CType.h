@@ -20,6 +20,6 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 base::reflection::UnkReflValue CType_GetAttributeValue(UnkVersionEntry* self, const base::reflection::AttributeKey& key);
 // The reflected value's copy-assignment.
 bool CType_AssignOrConvertValue(const base::reflection::CType* type, base::reflection::UnkTypedRef* src, base::reflection::UnkTypedRef* dst);
-bool CType_ObjectIsKindOf(const base::reflection::ReflectedObject* obj, const base::reflection::CType* type);
+bool fn_710009d760(const base::reflection::ReflectedObject* obj, const base::reflection::CType* type);
 // The value a typed reference holds, as a reflected value.
 bool CType_AreValuesEqual(const char* type, base::reflection::UnkTypedRef* dst, const base::reflection::UnkTypedRef* src);

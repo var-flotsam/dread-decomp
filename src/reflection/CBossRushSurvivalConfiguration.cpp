@@ -12,6 +12,7 @@
 #include "reflected/CBossRushDebugTime.h"
 #include "reflected/CBossRushSurvivalConfiguration.h"
 #include "reflected/CBossRushManager/CTunableBossRushManager.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -103,156 +104,68 @@ DREAD_REFLECTED_DECLARED_CLASS(CBossRushManager::CTunableBossRushManager, base::
 void fn_7100dcefb8();
 void fn_7100dcf020();
 void fn_7100dcf02c();
-void fn_7100dcf03c();
-void fn_7100dcf050();
-void fn_7100dcf058();
-void fn_7100dcf06c();
-void fn_7100dcf074();
-void fn_7100dcf080();
-void fn_7100dcf08c();
-void fn_7100dcf090();
-void fn_7100dcf0a4();
 void fn_7100dcf228();
 void fn_7100dcf290();
 void fn_7100dcf29c();
-void fn_7100dcf2ac();
-void fn_7100dcf2c0();
-void fn_7100dcf2c8();
-void fn_7100dcf2dc();
-void fn_7100dcf2e4();
-void fn_7100dcf2f0();
-void fn_7100dcf2fc();
-void fn_7100dcf300();
-void fn_7100dcf314();
 void fn_7100dcf498();
 void fn_7100dcf500();
 void fn_7100dcf50c();
-void fn_7100dcf51c();
-void fn_7100dcf530();
-void fn_7100dcf538();
-void fn_7100dcf54c();
-void fn_7100dcf554();
-void fn_7100dcf560();
-void fn_7100dcf56c();
-void fn_7100dcf570();
-void fn_7100dcf584();
 void fn_7100dcf708();
 void fn_7100dcf770();
 void fn_7100dcf77c();
-void fn_7100dcf78c();
-void fn_7100dcf7a0();
-void fn_7100dcf7a8();
-void fn_7100dcf7bc();
-void fn_7100dcf7c4();
-void fn_7100dcf7d0();
-void fn_7100dcf7dc();
-void fn_7100dcf7e0();
-void fn_7100dcf7f4();
-struct UnkRefl_fn_7100dcee48;
-struct UnkRefl_fn_7100db5adc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100dcee48> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CBossRushSurvivalConfiguration*>::TypeOf(const void*) { return *base::reflection::PointerType<CBossRushSurvivalConfiguration*>::Get(); }
+template struct base::reflection::ValueOps<CBossRushSurvivalConfiguration*>;
+template <>
+struct base::reflection::PointerTypeDescription<CBossRushSurvivalConfiguration*> : base::reflection::ValueOpsDescription<CBossRushSurvivalConfiguration*> {
+    static constexpr const char* name = "CBossRushSurvivalConfiguration*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100dcf06c;
-    static constexpr SlotFn copy_construct = &fn_7100dcf074;
-    static constexpr SlotFn move_construct = &fn_7100dcf080;
-    static constexpr SlotFn destroy = &fn_7100dcf08c;
-    static constexpr SlotFn copy_assign = &fn_7100dcf090;
-    static constexpr SlotFn move_assign = &fn_7100dcf0a4;
-    static constexpr SlotFn equals = &fn_7100dcf03c;
-    static constexpr SlotFn hash = &fn_7100dcf050;
-    static constexpr SlotFn type_of = &fn_7100dcf058;
     static constexpr SlotFn get = &fn_7100dcefb8;
     static constexpr SlotFn set = &fn_7100dcf020;
     static constexpr SlotFn increment = &fn_7100dcf02c;
     static const CType* pointee() { return CBossRushSurvivalConfiguration::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBossRushSurvivalConfiguration**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBossRushSurvivalConfiguration*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100db5adc> {
-    static constexpr const char* name = "CBossRushSurvivalConfiguration*";
-    using Init = UnkRefl_fn_7100dcee48;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100dcee48*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100db5adc>();
-struct UnkRefl_fn_7100dcf0b8;
-struct UnkRefl_fn_7100db5bb8;
+const base::reflection::CType& base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>::TypeOf(const void*) { return *base::reflection::PointerType<CBossRushSurvivalConfiguration const*>::Get(); }
+template struct base::reflection::ValueOps<CBossRushSurvivalConfiguration const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100dcf0b8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CBossRushSurvivalConfiguration const*> : base::reflection::ValueOpsDescription<CBossRushSurvivalConfiguration const*> {
+    static constexpr const char* name = "const CBossRushSurvivalConfiguration*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100dcf2dc;
-    static constexpr SlotFn copy_construct = &fn_7100dcf2e4;
-    static constexpr SlotFn move_construct = &fn_7100dcf2f0;
-    static constexpr SlotFn destroy = &fn_7100dcf2fc;
-    static constexpr SlotFn copy_assign = &fn_7100dcf300;
-    static constexpr SlotFn move_assign = &fn_7100dcf314;
-    static constexpr SlotFn equals = &fn_7100dcf2ac;
-    static constexpr SlotFn hash = &fn_7100dcf2c0;
-    static constexpr SlotFn type_of = &fn_7100dcf2c8;
     static constexpr SlotFn get = &fn_7100dcf228;
     static constexpr SlotFn set = &fn_7100dcf290;
     static constexpr SlotFn increment = &fn_7100dcf29c;
     static const CType* pointee() { return CBossRushSurvivalConfiguration::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBossRushSurvivalConfiguration const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBossRushSurvivalConfiguration const*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100db5bb8> {
-    static constexpr const char* name = "const CBossRushSurvivalConfiguration*";
-    using Init = UnkRefl_fn_7100dcf0b8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100dcf0b8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100db5bb8>();
-struct UnkRefl_fn_7100dcf328;
-struct UnkRefl_fn_7100db6268;
+const base::reflection::CType& base::reflection::ValueOps<CBossRushDebugTime*>::TypeOf(const void*) { return *base::reflection::PointerType<CBossRushDebugTime*>::Get(); }
+template struct base::reflection::ValueOps<CBossRushDebugTime*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100dcf328> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CBossRushDebugTime*> : base::reflection::ValueOpsDescription<CBossRushDebugTime*> {
+    static constexpr const char* name = "CBossRushDebugTime*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100dcf54c;
-    static constexpr SlotFn copy_construct = &fn_7100dcf554;
-    static constexpr SlotFn move_construct = &fn_7100dcf560;
-    static constexpr SlotFn destroy = &fn_7100dcf56c;
-    static constexpr SlotFn copy_assign = &fn_7100dcf570;
-    static constexpr SlotFn move_assign = &fn_7100dcf584;
-    static constexpr SlotFn equals = &fn_7100dcf51c;
-    static constexpr SlotFn hash = &fn_7100dcf530;
-    static constexpr SlotFn type_of = &fn_7100dcf538;
     static constexpr SlotFn get = &fn_7100dcf498;
     static constexpr SlotFn set = &fn_7100dcf500;
     static constexpr SlotFn increment = &fn_7100dcf50c;
     static const CType* pointee() { return CBossRushDebugTime::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBossRushDebugTime**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBossRushDebugTime*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100db6268> {
-    static constexpr const char* name = "CBossRushDebugTime*";
-    using Init = UnkRefl_fn_7100dcf328;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100dcf328*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100db6268>();
-struct UnkRefl_fn_7100dcf598;
-struct UnkRefl_fn_7100db6344;
+const base::reflection::CType& base::reflection::ValueOps<CBossRushDebugTime const*>::TypeOf(const void*) { return *base::reflection::PointerType<CBossRushDebugTime const*>::Get(); }
+template struct base::reflection::ValueOps<CBossRushDebugTime const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100dcf598> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CBossRushDebugTime const*> : base::reflection::ValueOpsDescription<CBossRushDebugTime const*> {
+    static constexpr const char* name = "const CBossRushDebugTime*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100dcf7bc;
-    static constexpr SlotFn copy_construct = &fn_7100dcf7c4;
-    static constexpr SlotFn move_construct = &fn_7100dcf7d0;
-    static constexpr SlotFn destroy = &fn_7100dcf7dc;
-    static constexpr SlotFn copy_assign = &fn_7100dcf7e0;
-    static constexpr SlotFn move_assign = &fn_7100dcf7f4;
-    static constexpr SlotFn equals = &fn_7100dcf78c;
-    static constexpr SlotFn hash = &fn_7100dcf7a0;
-    static constexpr SlotFn type_of = &fn_7100dcf7a8;
     static constexpr SlotFn get = &fn_7100dcf708;
     static constexpr SlotFn set = &fn_7100dcf770;
     static constexpr SlotFn increment = &fn_7100dcf77c;
     static const CType* pointee() { return CBossRushDebugTime::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100db6344> {
-    static constexpr const char* name = "const CBossRushDebugTime*";
-    using Init = UnkRefl_fn_7100dcf598;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100dcf598*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100db6344>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBossRushDebugTime const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBossRushDebugTime const*>::Get();

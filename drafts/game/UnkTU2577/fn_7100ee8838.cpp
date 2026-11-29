@@ -82,7 +82,7 @@ static inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
     if ((s32)c <= (s32)n)
         for (;;) {
         }
-    CAsset_ReserveFilePathIdVec(v, c);
+    fn_7100018450(v, c);
     new (&v->data[v->count]) CFilePathStrId(id);
     ++v->count;
 }

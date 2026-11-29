@@ -116,7 +116,7 @@ struct UnkPlayerInfoMsg_ovb0071 {
     bool field_0xc;
 };
 
-UnkTimedEntry_ovb0071* CPlayerInfo_EraseTimedEntry(UnkTimedMap_ovb0071* self, UnkTimedEntry_ovb0071* it);
+UnkTimedEntry_ovb0071* fn_7100f0ca9c(UnkTimedMap_ovb0071* self, UnkTimedEntry_ovb0071* it);
 void fn_7100841270(void* target, void** slot);
 void fn_7100f0c248(UnkPlayerInfo_ovb0071* self, const CVector3D* pos, f32 time);
 void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt);
@@ -179,7 +179,7 @@ void CPlayerInfo_TickTimedEntries(UnkPlayerInfo_ovb0071* self, f32 dt) {
         UnkTimedEntry_ovb0071* next = it + 1;
         if (it->head.counter && !fn_7100eef674(Manager_ovb0071())) {
             if (--it->head.counter == 0 && it->properties.count == 0)
-                next = CPlayerInfo_EraseTimedEntry(&map, it);
+                next = fn_7100f0ca9c(&map, it);
         } else {
             it->head.time += dt;
         }

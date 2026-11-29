@@ -1,12 +1,14 @@
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): the dive's start (fn_71004e997c). After the base
 // start it aims at the target's "Chest001" collider (or the target itself when it has +0x210 or its helper
 // is ready), rounds the point (fn_710007b4b0), records the owner's position at +0x40 and the flat
-// direction to the point at +0x58, and enters state 1 (fn_71004e9b20). Names and layouts are placeholders.
+// direction to the point at +0x58, and enters its first state (fn_71004e9b20 with 0). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/CDropterDiveAttack.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
 
@@ -38,17 +40,6 @@ struct UnkDropterActorView_ovb0132 {
     u8 pad_0x218[0x88];
     UnkCollisionContainer* collision;  // +0x2a0
 };
-
-struct UnkDropterDive_ovb0132 {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;  // +0x8
-    u8 pad_0x10[0x30];
-    CVector3D start;  // +0x40
-    u8 pad_0x4c[0xc];
-    CVector3D dir;  // +0x58
-};
-
-void fn_71004e9b20(UnkDropterDive_ovb0132* self, bool a, bool b);
 
 void fn_71004e997c(UnkDropterDive_ovb0132* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
@@ -90,5 +81,5 @@ void fn_71004e997c(UnkDropterDive_ovb0132* self) {
     self->start.y = sy;
     self->start.z = sz;
     self->dir = d;
-    fn_71004e9b20(self, false, true);
+    fn_71004e9b20(self, 0, true);
 }

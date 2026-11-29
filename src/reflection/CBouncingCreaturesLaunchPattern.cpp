@@ -12,6 +12,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CBouncingCreaturesLaunchPattern.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -117,15 +118,6 @@ DREAD_REFLECTED_CLASS(CCharClassKraidBouncingCreaturesAttack, CCharClassKraidAtt
 void fn_71005e00ec();
 void fn_71005e0154();
 void fn_71005e0160();
-void fn_71005e0170();
-void fn_71005e0184();
-void fn_71005e018c();
-void fn_71005e01a0();
-void fn_71005e01a8();
-void fn_71005e01b4();
-void fn_71005e01c0();
-void fn_71005e01c4();
-void fn_71005e01d8();
 void fn_71005e034c();
 void fn_71005e03b4();
 void fn_71005e03d8();
@@ -136,33 +128,20 @@ void fn_71005e040c();
 void fn_71005e0414();
 void fn_71005e0424();
 void fn_71005e0444();
-struct UnkRefl_fn_71005dff7c;
-struct UnkRefl_fn_71005dd104;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71005dff7c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::TypeOf(const void*) { return *base::reflection::PointerType<CBouncingCreaturesLaunchPattern*>::Get(); }
+template struct base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>;
+template <>
+struct base::reflection::PointerTypeDescription<CBouncingCreaturesLaunchPattern*> : base::reflection::ValueOpsDescription<CBouncingCreaturesLaunchPattern*> {
+    static constexpr const char* name = "CBouncingCreaturesLaunchPattern*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71005e01a0;
-    static constexpr SlotFn copy_construct = &fn_71005e01a8;
-    static constexpr SlotFn move_construct = &fn_71005e01b4;
-    static constexpr SlotFn destroy = &fn_71005e01c0;
-    static constexpr SlotFn copy_assign = &fn_71005e01c4;
-    static constexpr SlotFn move_assign = &fn_71005e01d8;
-    static constexpr SlotFn equals = &fn_71005e0170;
-    static constexpr SlotFn hash = &fn_71005e0184;
-    static constexpr SlotFn type_of = &fn_71005e018c;
     static constexpr SlotFn get = &fn_71005e00ec;
     static constexpr SlotFn set = &fn_71005e0154;
     static constexpr SlotFn increment = &fn_71005e0160;
     static const CType* pointee() { return CBouncingCreaturesLaunchPattern::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005dd104> {
-    static constexpr const char* name = "CBouncingCreaturesLaunchPattern*";
-    using Init = UnkRefl_fn_71005dff7c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71005dff7c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005dd104>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBouncingCreaturesLaunchPattern**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBouncingCreaturesLaunchPattern*>::Get();
 struct UnkRefl_fn_71005e01ec;
 struct UnkRefl_fn_71005dd1e0;
 template <>

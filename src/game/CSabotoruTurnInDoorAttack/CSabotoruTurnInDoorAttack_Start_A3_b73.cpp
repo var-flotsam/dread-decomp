@@ -66,7 +66,7 @@ void CSabotoruTurnInDoorAttack_BeginAttack(UnkSabotoruAttack_A3_b73* self) {
         UnkWeakTarget* track = Track_A3_b73(self->owner);
         UnhookTrackLink_A3_b73(self, link);
         if (track) {
-            CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+            fn_7100316018(track, &self->handle);
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
     }

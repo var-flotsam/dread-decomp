@@ -7,7 +7,7 @@
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
-bool CType_ObjectIsKindOf(const ReflectedObject* obj, const CType* type) {
+bool fn_710009d760(const ReflectedObject* obj, const CType* type) {
     const CType* t = obj->refl_GetDynamicClass();
     do {
         if (t == type)

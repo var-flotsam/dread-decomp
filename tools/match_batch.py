@@ -13,24 +13,45 @@ of the file compiles to the code it had, and the text gained no steering form. T
          with --min-similarity, any draft at least that close). A candidate is kept on a byte match; `apply`
          writes it over the draft, and tools/drafts.py promote moves it to src/.
 
+  first-draft  functions nobody has attempted (status U, no row in drafts/INDEX.csv), smallest first: written
+         from nothing. A match goes into src/<the unit's folder>/ (at the end of the file tools/tu_map.py names
+         for the unit when it exists, else in a file of that name, or fn_<address>.cpp beside it), a compiling
+         non-match into drafts/ through tools/drafts.py add (the best of the function's candidates), and a
+         function none of whose candidates built is only counted.
+
 A request carries the project's own C++ (the function's file whole, the headers it includes trimmed to the
 declarations the file uses), the rules for readable source, and for the function the differing instructions
 (near) or the original's listing and what each barrier prevents (clean): short excerpts of one function, which
-stay in build/ and in the request, never in a tracked file.
+stay in build/ and in the request, never in a tracked file. A first-draft request carries, for the functions of
+one unit together, the headers that declare their callees and globals and define their classes (include/,
+include/reflected/ for a method's class layout), the unit's file when it exists and up to three of the unit's
+matched functions; and for each function its callees, its globals, a matched same-slot sibling
+(build/vtables/<version>/slots.csv) and the original's listing, from a listing source (BinaryListing in
+tools/dread/first_draft.py: the dump through tools/asmdiff.py, the lean kit's listing and tools/ref_check.py).
+
+Caching: requests are ordered so those that share a prefix are adjacent (the rules, then a file or a unit's
+block), with a breakpoint after each shared part; `build` prints the share a cache could serve and `fetch` and
+`cost` the share it did. The output cap grows with the function (thinking counts toward it); `fetch` counts the
+requests the cap cut off. Stop rule: `build --band LOW-HIGH` records a size band; `harvest` prints matches per
+dollar for it; `submit` refuses another batch of a band whose last harvest matched under --min-band-rate of its
+functions (default 3%) unless --force-band.
 
 State lives in build/name_batch/<run>/ beside tools/name_batch.py's runs (run names start with `match-`):
 requests.jsonl, meta.json, batch.json, results.jsonl, harvest.csv (one row per candidate: kept or not, why) and
-kept/<custom_id>.cpp. The ledger, the submit lock and the budget check are name_batch's own
-(build/name_batch/ledger.csv, kinds `match-clean` and `match-near`); `submit` also refuses when the match runs
-together would pass --cap. The key comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
+kept/<custom_id>.cpp (first-draft: first_draft.csv, one row per function, and harvest.json). The ledger, the
+submit lock and the budget check are name_batch's own (build/name_batch/ledger.csv, kinds `match-clean`,
+`match-near` and `match-first`); `submit` also refuses when the match runs together would pass --cap. The key
+comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
 
 Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
   python tools/match_batch.py --version 2.1.0 build --run match-n1 --pool near [--limit 30] [--min-similarity 95] [--dry-run]
-  python tools/match_batch.py submit --run R [--budget 180] [--cap 80]   # create the batch (refuses past either)
+  python tools/match_batch.py --version 2.1.0 build --run match-fd1 --pool first-draft --band 256-511 [--ready]
+         [--no-local-static] [--subsystem S] [--unit U] [--per-unit 3] [--limit 30] [--max-tokens N] [--dry-run]
+  python tools/match_batch.py submit --run R [--budget 180] [--cap 80] [--min-band-rate 0.03] [--force-band]
   python tools/match_batch.py status --run R
   python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
-  python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] # compile every candidate; harvest.csv
+  python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] [--dry-run]  # compile every candidate
   python tools/match_batch.py --version 2.1.0 apply --run R [--only ID,...]   # write the kept texts (re-checked first)
   python tools/match_batch.py cost                                       # the match runs in the ledger, and the total
 Needs the dump for build, harvest and apply; the official anthropic SDK for the commands that call the API.
@@ -51,6 +72,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import name_batch as nb  # noqa: E402
+from dread import first_draft as fd  # noqa: E402
 from dread.paths import ROOT  # noqa: E402
 
 # The most capable model the Claude API reference lists (shipped with Claude Code 2.1.330, read 2026-11-24);
@@ -60,14 +82,16 @@ MODEL = "claude-fable-5-2"
 EFFORT = "high"
 K = 4
 DEFAULT_CAP = 80.0           # dollars for all match runs together, inside the shared ledger's budget
-KIND = {"clean": "match-clean", "near": "match-near"}
-PREFIX = {"clean": "cl", "near": "nm"}
+KIND = {"clean": "match-clean", "near": "match-near", "first-draft": "match-first"}
+PREFIX = {"clean": "cl", "near": "nm", "first-draft": "fd"}
 
 FILE_MAX = 40_000            # a longer source file is not asked about (the request would be mostly other code)
 HEADER_WHOLE = 5_000         # a shorter header goes in whole
 HEADERS_MAX = 36_000         # characters of headers per request
 LISTING_MAX = 220            # instructions of the original shown for a clean-pool function
 DIFF_MAX = 160               # rows of a diff excerpt
+FIRST_LISTING_MAX = 640      # instructions of the original a first-draft request shows (2,560 bytes of code)
+SIBLINGS = 3                 # matched functions of the unit a first-draft request shows as examples
 STEERING = ("offset-cast", "volatile", "empty-block", "barrier")
 REGISTERS = "registers or order"
 
@@ -122,7 +146,7 @@ What you return, as JSON: `candidates`, a list of objects with
   and headers shown. Keep or update comments that describe the code; drop a comment about a form you removed.
 - `change`: one line saying what you changed and the hypothesis behind it.
 
-The two kinds of task:
+The kinds of task:
 - CLEAN: the function already matches, and its text has the steering form(s) the request lists. Rewrite it
   without them so that it still compiles to the same code, by undoing the optimization properly: the helper the
   original inlined, the right member type in a local view struct, two variables instead of one, a switch. For
@@ -136,6 +160,15 @@ The two kinds of task:
   source difference behind it: a swapped register pair is often the order two values are first computed or
   declared in, a value kept against reloaded is a local against a member read, an extra move is a parameter
   copied to a local, a differing compare is signedness or the operand order.
+- FIRST: nobody has written the function yet. The request shows the original's code for it (its instructions,
+  with the callees and globals named), the project's declarations of what it uses, the class layout when it is
+  a method, and functions of the same unit (or the same virtual slot) that already match, as examples of how
+  this compiler's output was written as source. Write the function from nothing: `code` is its definition, by
+  the name the request gives (keep an fn_<address> placeholder: a name is never guessed), and before it any
+  declaration it needs that the headers lack: an `extern` declaration of a callee or global by the name the
+  request gives it, a view struct named as above. The text goes where the request says (the end of the unit's
+  file, or a new file that holds the include lines shown and your text) and cannot add includes. When you are
+  sure what the function or a class is, say so in `change`, not in a name.
 """
 
 SCHEMA = {
@@ -266,9 +299,8 @@ def counts(text: str) -> dict[str, int]:
 def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str,
            taken: frozenset[str] | set[str] = frozenset()) -> tuple[str | None, str]:
     """(the file's new text, "") when a candidate may be compiled, or (None, why not): it must define the
-    function, add none of the FORBIDDEN forms, no fn_ or g_unk_ name that `known` (the file and the headers sent)
-    does not have, define no type whose name the tree already has (`taken`), and leave fakematch nothing to
-    report in it (clean) or nothing new (near)."""
+    function, pass form_checks against the text it replaces (`known` is the file and the headers sent), and
+    leave fakematch nothing to report in it (clean) or nothing new (near)."""
     span = definition_span(old_text, name)
     if span is None:
         return None, "the file no longer defines the function"
@@ -276,20 +308,9 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     new_text, new_lo, new_hi = splice_span(old_text, name, code)
     if definition_span(new_text, name) is None:
         return None, "the candidate does not define the function"
-    before, after = counts(old_fn), counts(code)
-    for what in FORBIDDEN:
-        if after[what] > before[what]:
-            return None, f"adds {what}"
-    new_names = sorted(set(PLACEHOLDER.findall(nb.mask(code))) - set(PLACEHOLDER.findall(known)))
-    if new_names:
-        return None, f"a name nothing shown declares: {new_names[0]}"
-    old_types = set(NEW_TYPE.findall(nb.mask(old_fn)))   # a type the replaced text itself defined may stay
-    for t in NEW_TYPE.findall(nb.mask(code)):
-        if t not in old_types and (t in taken or re.search(rf"\b{re.escape(t)}\b", nb.mask(known))):
-            return None, f"defines a type the tree already has: {t}"
-    blob = BYTE_MEMBER.search(nb.mask(code))
-    if blob and not BYTE_MEMBER.search(nb.mask(old_fn)):
-        return None, f"a byte-array member that is not padding: {blob.group(1)}"
+    why = form_checks(old_fn, code, known, taken)
+    if why:
+        return None, why
     now = steering_in(path, new_text, line_of(new_text, new_lo), line_of(new_text, new_hi))
     was = steering_in(path, old_text, line_of(old_text, span[0]), line_of(old_text, span[1]))
     if pool == "clean" and now:
@@ -297,6 +318,45 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     if pool == "near" and len(now) > len(was):
         return None, f"adds a steering form: {now[-1][1]}"
     return new_text, ""
+
+
+def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[str] = frozenset()) -> str:
+    """Why a candidate may not be compiled, or '': it may add none of the FORBIDDEN forms and none of the hidden
+    offset forms (tools/dread/first_draft.py: through a byte array, pointer arithmetic on a cast, a byte-pointer
+    local), no fn_ or g_unk_ name that `known` (what the request showed) does not have, no type whose name the
+    tree already has (`taken`), no byte-array member that is not padding, no second view of a struct `known`
+    defines, no empty struct as a member type, and no type or member name that is neither a placeholder nor one
+    the project already uses. Each is counted against `old_fn`, the text the candidate replaces ('' for a new
+    function)."""
+    before, after = counts(old_fn), counts(code)
+    for what in FORBIDDEN:
+        if after[what] > before[what]:
+            return f"adds {what}"
+    old_m, new_m, known_m = nb.mask(old_fn), nb.mask(code), nb.mask(known)
+    was, now = fd.offset_forms(old_m), fd.offset_forms(new_m)
+    for what in now:
+        if now[what] > was[what]:
+            return f"adds {what}"
+    new_names = sorted(set(PLACEHOLDER.findall(new_m)) - set(PLACEHOLDER.findall(known)))
+    if new_names:
+        return f"a name nothing shown declares: {new_names[0]}"
+    old_types = set(NEW_TYPE.findall(old_m))   # a type the replaced text itself defined may stay
+    for t in NEW_TYPE.findall(new_m):
+        if t not in old_types and (t in taken or re.search(rf"\b{re.escape(t)}\b", known_m)):
+            return f"defines a type the tree already has: {t}"
+    blob = BYTE_MEMBER.search(new_m)
+    if blob and not BYTE_MEMBER.search(old_m):
+        return f"a byte-array member that is not padding: {blob.group(1)}"
+    views = sorted(set(fd.second_views(new_m, known_m)) - set(fd.second_views(old_m, known_m)))
+    if views:
+        return f"a second view of a struct the file or headers define: {views[0]}"
+    empty = sorted(set(fd.empty_member_types(new_m)) - set(fd.empty_member_types(old_m)))
+    if empty:
+        return f"an empty struct as a member type: {empty[0]}"
+    invented = sorted(set(fd.invented_names(new_m, known_m + "\n" + old_m)))
+    if invented:
+        return f"an invented name in a new type (not Unk.../field_0x...): {invented[0]}"
+    return ""
 
 
 # ---------------------------------------------------------------------------------------------------- headers
@@ -724,6 +784,521 @@ def candidates_of(result: dict) -> tuple[list[dict], str]:
     return good, "ok" if good else "no candidates"
 
 
+# ---------------------------------------------------------------------------------------------------- first drafts
+
+
+def first_setup(version: str, listing_source=None) -> None:
+    """What the first-draft pool reads besides init(): the units, the function list's rows, the drafts, the
+    listing source (BinaryListing on the dump unless a test gives a fake)."""
+    init(version)
+    if "units" in _state:
+        return
+    import tu_map
+    from dread import functions
+    _state["rows"] = {int(r["address"], 16): r for rows in functions.by_file().values() for r in rows}
+    _state["units"] = tu_map.load_map()
+    _state["starts"] = tu_map.unit_starts(_state["units"])
+    _state["listing"] = listing_source or fd.BinaryListing(version, ROOT)
+
+
+def unit_of(address: int) -> dict | None:
+    import tu_map
+    return tu_map.find_unit(_state["units"], address, _state["starts"])
+
+
+def first_target(address: int) -> tuple[str, str]:
+    """(the file a first draft of this function belongs in, the file of its own beside it): src/<the unit's
+    folder>/<the stem tools/tu_map.py suggests>.cpp, or fn_<address>.cpp where tu_map suggests none."""
+    import tu_map
+    u = unit_of(address)
+    folder = tu_map.source_folder(u) if u else "game/UnkTU"
+    own = f"src/{folder}/{fd.placeholder(address)}.cpp"
+    hints = u["class_hint"].split(";") if u and u["class_hint"] else []
+    if hints and u["hint_source"] in tu_map.NAMED_SOURCES:
+        stem = re.sub(r"[^A-Za-z0-9_]+", "_", hints[0].replace("::", "_")).strip("_")
+        return f"src/{folder}/{stem}.cpp", own
+    return own, own
+
+
+def declarations() -> tuple[dict[str, str], dict[str, str]]:
+    """(fn_/g_unk_ name -> the header under include/ that declares it, class or struct name -> the header that
+    defines it), from the project's own headers; include/reflected/ wins for a class (its layout)."""
+    if "decls" not in _state:
+        names: dict[str, str] = {}
+        classes: dict[str, str] = {}
+        for p in sorted((ROOT / "include").rglob("*.h")):
+            rel = p.relative_to(ROOT / "include").as_posix()
+            text = nb.mask(p.read_text(encoding="utf-8", errors="replace"))
+            for m in re.finditer(r"\b((?:fn|g_unk)_[0-9a-f]{6,})\b", text):
+                names.setdefault(m.group(1), rel)
+            for m in re.finditer(r"^[ \t]*(?:class|struct)[ \t]+([A-Za-z_]\w*)\b[^;{]*\{", text, re.M):
+                if rel.startswith("reflected/") or m.group(1) not in classes:
+                    classes[m.group(1)] = rel
+        _state["decls"] = (names, classes)
+    return _state["decls"]
+
+
+def source_of(address: int) -> tuple[str, str] | None:
+    """(file, the definition with the comment above it) of a function already written under src/, by hand;
+    None when it is not found or its text has a steering form (an example is copied from)."""
+    import fakematch
+    from progress import GENERATED_DIRS
+    row = _state["rows"].get(address)
+    if row is None:
+        return None
+    name = row["name"]
+    last = name.split("::")[-1]
+    if "grep" not in _state:
+        _state["grep"] = {}
+    if last not in _state["grep"]:
+        out = subprocess.run(["git", "grep", "-l", "-E", rf"\b{re.escape(last)}\s*\(", "--", "src/*.cpp"], cwd=ROOT,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+        _state["grep"][last] = [f for f in out.split() if f.split("/")[1] not in GENERATED_DIRS]
+    for rel in _state["grep"][last]:
+        text = read(rel)
+        span = definition_span(text, name)
+        if span is None:
+            continue
+        excerpt_ = text[comment_start(text, span[0]):span[1]]
+        if fakematch.scan_text(rel, excerpt_) or re.search(r"always_inline|noinline|flatten", excerpt_):
+            return None
+        return rel, excerpt_
+    return None
+
+
+def vtable_info(version: str) -> tuple[dict[int, set[int]], dict[int, set[str]]]:
+    """(function -> its same-slot siblings, function -> the classes named among the functions of its tables),
+    from build/vtables/<version>/slots.csv (empty when that has not been built)."""
+    if "vtables" not in _state:
+        import vtables
+        siblings = vtables.sibling_map(version)
+        classes: dict[int, set[str]] = {}
+        if vtables.slots_path(version).exists():
+            tables: dict[int, set[int]] = {}
+            for s in vtables.read(version):
+                tables.setdefault(s["table"], set()).add(s["function"])
+            for fns in tables.values():
+                named = {fd.class_of(_state["rows"][f]["name"]) for f in fns if f in _state["rows"]} - {""}
+                for f in fns:
+                    classes.setdefault(f, set()).update(named)
+        _state["vtables"] = (siblings, classes)
+    return _state["vtables"]
+
+
+def ref_name(address: int) -> str:
+    """The function list's name of a callee (an import stub by its import's name), or a global's g_unk_ name."""
+    row = _state["rows"].get(address)
+    return row["name"].removeprefix("<EXTERNAL>::") if row else f"g_unk_{address:x}"
+
+
+def first_pool(args, skip: set[int]) -> tuple[list[dict], int]:
+    """(the never-attempted functions every filter of the command line keeps, as build items; how many functions
+    were never attempted)."""
+    import drafts
+    drafted = {int(r["address"], 16) for r in drafts.read_index()}
+    rows = [r for r in _state["rows"].values()]
+    pool = fd.never_attempted(rows, drafted)
+    band = fd.parse_band(args.band) if args.band else None
+    ready = None
+    if args.ready:
+        import callgraph
+        import hubs
+        g = callgraph.CallGraph(args.version)
+        ready = {f["address"] for f in pool if f["address"] in g.funcs and hubs.record(g, f["address"], None)["ready"]}
+    src = _state["listing"]
+    static = (lambda a: bool(set(fd.GUARD_IMPORTS) & src.refs(a)["imports"])) if args.no_local_static else None
+    chosen = fd.select(pool, band=band, subsystem=args.subsystem, unit=args.unit, unit_of=unit_of, ready=ready,
+                       local_static=static, skip=skip, limit=args.limit, per_unit=args.per_unit)
+    out = []
+    for f in chosen:
+        path, own = first_target(f["address"])
+        out.append({"pool": "first-draft", "address": f"0x{f['address']:x}", "name": f["name"], "size": f["size"],
+                    "unit": f["unit"], "path": path, "own": own, "band": fd.band_label(band)})
+    return out, len(pool)
+
+
+def first_context(item: dict, version: str) -> dict | None:
+    """What a first-draft request shows of one function, or None when it cannot be asked about (no code, a
+    listing longer than FIRST_LISTING_MAX)."""
+    a = int(item["address"], 16)
+    src = _state["listing"]
+    text = src.listing(a)
+    if not text or text.count("\n") + 1 > FIRST_LISTING_MAX:
+        return None
+    refs = src.refs(a)
+    names, classes = declarations()
+    calls = [ref_name(c) for c in sorted(refs["calls"])]
+    data = [ref_name(g) for g in sorted(refs["globals"])]
+    cls = fd.class_of(item["name"])
+    wanted = {n.split("::")[-1] for n in calls + data} | {cls} - {""}
+    headers = {names[n] for n in calls + data + [item["name"]] if n in names}   # the unit's header may declare it
+    for n in calls + data + [item["name"]]:
+        c = fd.class_of(n)
+        if c and c in classes:
+            headers.add(classes[c])
+            wanted.add(c)
+    whole = {classes[cls]} if cls in classes and classes[cls].startswith("reflected/") else set()
+    layout = "" if whole or not cls else nb.reflected_members(cls)
+    siblings, vt_classes = vtable_info(version)
+    slot = next((s for s in sorted(siblings.get(a, ())) if s != a and _state["status"].get(s) == "O"
+                 and source_of(s)), None)
+    return {"name": item["name"], "listing": text, "calls": calls, "imports": sorted(refs["imports"]),
+            "data": data, "headers": sorted(headers), "whole": sorted(whole), "wanted": sorted(wanted),
+            "class": cls, "layout": layout, "slot": slot, "vt_classes": sorted(vt_classes.get(a, ())),
+            "known_names": sorted({n for n in calls + data if PLACEHOLDER.fullmatch(n)}), "notes": []}
+
+
+def unit_siblings(unit: int | None, asked: set[int]) -> list[int]:
+    """Up to SIBLINGS matched functions of the unit with readable source, nearest the asked-about ones first."""
+    if unit is None:
+        return []
+    u = next(x for x in _state["units"] if x["index"] == unit)
+    lo = min(asked)
+    matched = sorted((a for a in _state["rows"] if u["start_i"] <= a < u["end_i"] and _state["status"].get(a) == "O"
+                      and a not in asked), key=lambda a: abs(a - lo))
+    out = []
+    for a in matched:
+        if source_of(a):
+            out.append(a)
+            if len(out) == SIBLINGS:
+                break
+    return out
+
+
+def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, list[str], str]:
+    """(the text a unit's requests share, the include lines a new file of the unit starts with, the text of
+    every declaration shown, for the screen)."""
+    wanted = set().union(*(set(c["wanted"]) for _, c in group))
+    headers = sorted(set().union(*(set(c["headers"]) for _, c in group)))
+    whole = set().union(*(set(c["whole"]) for _, c in group))
+    used, shown, notes = 0, [], []
+    for rel in headers:
+        raw = (ROOT / "include" / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+        body, dropped = (raw, False) if rel in whole else trim_header(raw, wanted)
+        if used + len(body) > HEADERS_MAX:
+            notes.append(rel)
+            continue
+        used += len(body)
+        shown.append((rel, body, dropped))
+    includes = ['#include "types.h"'] + [f'#include "{rel}"' for rel, _, _ in shown if rel != "types.h"]
+    parts = []
+    u = next((x for x in _state["units"] if x["index"] == unit), None) if unit is not None else None
+    if u is not None:
+        parts.append(f"Unit {u['index']} of the original ({u['functions']} functions, class hint "
+                     f"{u['class_hint'] or 'none'}): the functions below belong to it.")
+    target = group[0][0]["path"]
+    existing = read(target) if (ROOT / target).is_file() else ""
+    if shown:
+        parts.append("Headers (the project's own; a new file of this unit includes all of them):\n"
+                     + "\n".join(nb.fence("include/" + rel + (" (trimmed to what these functions use)" if d else ""),
+                                          body) for rel, body, d in shown))
+    layouts = [c["layout"] for _, c in group if c["layout"]]
+    if layouts:
+        parts.append("Class layouts from reflection (tools/gen_fields.py):\n"
+                     + "\n".join(nb.fence(f"layout of {c['class']}", c["layout"]) for _, c in group if c["layout"]))
+    if existing:
+        parts.append("The unit's file, which exists already (a function may go at its end):\n"
+                     + nb.fence(target, existing))
+    sib = unit_siblings(unit, {int(i["address"], 16) for i, _ in group})
+    if sib:
+        parts.append("Functions of this unit that already match: our source, as examples of how this compiler's "
+                     "output was written as source and of the declarations the unit uses. A guide, not a template:\n"
+                     + "\n".join(nb.fence(f"{source_of(a)[0]} ({ref_name(a)} at 0x{a:x})", source_of(a)[1])
+                                 for a in sib))
+    if notes:
+        parts.append("Headers left out for room: " + ", ".join(notes))
+    known = existing + "\n".join(body for _, body, _ in shown) + "\n".join(layouts)
+    return "\n\n".join(parts), includes, known
+
+
+def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: bool) -> str:
+    where = (f"It goes at the end of {item['path']} (shown above); if it cannot, in a file of its own, "
+             f"{item['own']}, which starts with the include lines below." if existing else
+             f"It goes in a new file, {item['path']}, which starts with these lines (and holds nothing else "
+             f"but your text):")
+    parts = ["Task: FIRST.",
+             f"Function: {ctx['name']} at {item['address']} ({item['size']} bytes of code). {where}",
+             "\n".join(includes)]
+    if ctx["calls"] or ctx["imports"]:
+        parts.append("The original calls: " + ", ".join(ctx["calls"] + ctx["imports"]) + ".")
+    if ctx["data"]:
+        parts.append("It refers to data: " + ", ".join(ctx["data"]) + ".")
+    if ctx["slot"] is not None:
+        rel, text = source_of(ctx["slot"])
+        parts.append("Another class's override of the virtual function this one overrides (the same signature; "
+                     "it matches):\n" + nb.fence(rel, text))
+    parts.append("The original's code (read only: it stays in this request):\n" + ctx["listing"])
+    parts.append(f"Return {k} different candidates in the JSON form required.")
+    return "\n\n".join(parts)
+
+
+def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: str = MODEL, effort: str = EFFORT,
+                         cache: bool = True, max_tokens: int | None = None) -> tuple[list[dict], list[dict]]:
+    """First-draft requests, ordered by unit and address so the functions of one unit are adjacent. The rules
+    (system) are the first cached prefix; the unit's block (headers, layouts, its matched functions, its file)
+    is the second when more than one request of the batch shares it; each function's listing comes last."""
+    entries = sorted(entries, key=lambda e: (e[0]["unit"] if e[0]["unit"] is not None else -1,
+                                             int(e[0]["address"], 16)))
+    groups: dict[object, list[tuple[dict, dict]]] = {}
+    for item, ctx in entries:
+        groups.setdefault(item["unit"] if item["unit"] is not None else item["address"], []).append((item, ctx))
+    system = [{"type": "text", "text": RULES}]
+    if cache and len(entries) > 1 and len(RULES) / nb.CHARS_PER_TOKEN >= nb.MIN_CACHE_TOKENS:
+        system[0]["cache_control"] = nb.cache_control("5m")
+    requests, meta = [], []
+    for key, group in groups.items():
+        block, includes, _ = unit_block(group[0][0]["unit"], group)
+        shared = {"type": "text", "text": block}
+        if cache and len(group) > 1 and len(block) / nb.CHARS_PER_TOKEN >= nb.MIN_CACHE_TOKENS:
+            shared["cache_control"] = nb.cache_control("5m")
+        for item, ctx in group:
+            existing = (ROOT / item["path"]).is_file()
+            cid = custom_id(item["pool"], item["address"])
+            tail = {"type": "text", "text": first_task(item, ctx, k, includes, existing)}
+            content = [shared, tail] if block else [tail]
+            params = {
+                "model": model,
+                "max_tokens": max_tokens or fd.max_tokens_for_size(item["size"], k),
+                "thinking": nb.THINKING,
+                "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
+                "system": system,
+                "messages": [{"role": "user", "content": content}],
+            }
+            requests.append({"custom_id": cid, "params": params})
+            meta.append({"custom_id": cid, "pool": item["pool"], "address": item["address"], "name": ctx["name"],
+                         "size": item["size"], "k": k, "unit": item["unit"], "path": item["path"],
+                         "own": item["own"], "existing": existing,
+                         "sha": sha(read(item["path"])) if existing else "", "includes": includes,
+                         "headers": ctx["headers"], "known_names": ctx["known_names"], "class": ctx["class"],
+                         "vt_classes": ctx["vt_classes"], "band": item["band"], "notes": ctx["notes"]})
+    ids = [r["custom_id"] for r in requests]
+    if len(set(ids)) != len(ids) or not all(nb.CUSTOM_ID.match(i) for i in ids):
+        raise SystemExit("match_batch: custom ids are not unique or not of the allowed form")
+    return requests, meta
+
+
+def known_classes(known: str) -> set[str]:
+    return set(declarations()[1]) | fd.defined_types(nb.mask(known))
+
+
+def screen_first(m: dict, code: str, known: str, taken: frozenset[str] | set[str] = frozenset()) \
+        -> tuple[str | None, str, str]:
+    """(the candidate's text as it is compiled, the name it proposed for the function or '', why not) for a
+    first draft. It must define the function by the name the request gave; a free function it names otherwise
+    is renamed to that name, and the name it used is kept as a proposal only when it passes the prefix test
+    (a class it names is the type of the first parameter, or the function is in that class's virtual table).
+    A new type whose name names a class that fails the test is renamed Unk<n>_<address>."""
+    import fakematch
+    address = int(m["address"], 16)
+    expected = m["name"]
+    masked = nb.mask(code)
+    classes = known_classes(known)
+    proposed = ""
+    if definition_span(code, expected) is None:
+        defs = fd.top_definitions(masked)
+        if not defs:
+            return None, "", "the candidate defines no function"
+        used = defs[-1]
+        if "::" in used or "::" in expected:
+            return None, "", f"defines {used}, not {expected}"
+        first = fd.first_param_type(masked, used)
+        named = fd.classes_named(used, classes)
+        if named and all(fd.prefix_ok(c, first, set(m["vt_classes"])) for c in named):
+            proposed = used
+        code = fd.rename_word(code, used, expected)
+        masked = nb.mask(code)
+    this = fd.class_of(expected)
+    first = this or fd.first_param_type(masked, expected.split("::")[-1])
+    for n, t in enumerate(sorted(fd.new_structs(masked))):
+        named = fd.classes_named(t, classes - {t})
+        if named and not all(fd.prefix_ok(c, first, set(m["vt_classes"])) for c in named):
+            code = fd.rename_word(code, t, f"Unk{n}_{address:x}")
+    masked = nb.mask(code)
+    why = form_checks("", code, known + "\n" + " ".join(m["known_names"] + [expected, fd.placeholder(address)]),
+                      taken)
+    if why:
+        return None, proposed, why
+    hits = sorted({h.kind for h in fakematch.scan_text(m["own"], code) if h.kind in STEERING})
+    if hits:
+        return None, proposed, f"has a steering form: {hits[0]}"
+    return code, proposed, ""
+
+
+FIRST_COLUMNS = ["address", "function", "size", "candidates", "best_grade", "kept", "file", "proposed_name"]
+
+
+def first_texts(m: dict, code: str) -> list[tuple[str, str]]:
+    """(path, text) to try for a first draft, in order: the end of the unit's existing file, a file of its own."""
+    own = "\n".join(m["includes"]) + "\n\n" + code.strip() + "\n"
+    out = []
+    if m["existing"] and (ROOT / m["path"]).is_file():
+        out.append((m["path"], read(m["path"]).rstrip("\n") + "\n\n" + code.strip() + "\n"))
+    out.append((m["own"], own))
+    return out
+
+
+def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: dict) -> dict:
+    """One first-draft candidate: screened, then compiled at the end of the unit's file (when one exists and the
+    file's other functions keep their code) or in a file of its own. The row carries the grade."""
+    row = {"custom_id": m["custom_id"], "pool": m["pool"], "address": m["address"], "function": m["name"],
+           "path": "", "candidate": index, "kept": "no", "why": "", "change": cand["change"][:300], "grade": None,
+           "proposed": ""}
+    code, row["proposed"], why = screen_first(m, cand["code"], known, tree_types())
+    if code is None:
+        row["why"] = f"screen: {why}"
+        return row
+    address = int(m["address"], 16)
+    errors = []
+    for path, text in first_texts(m, code):
+        got = compile_text(text, path, scratch(run, "cand", m["custom_id"], str(index), Path(path).stem))
+        if isinstance(got, str):
+            errors.append(got)
+            continue
+        mine = next((f for f in got if f["address"] == address), None)
+        if mine is None:
+            errors.append("the object does not define the function")
+            continue
+        base = bases.get(path)
+        if base:
+            after = {f["address"]: f["digest"] for f in got if f["address"] != address}
+            if any(after.get(a) != d for a, d in base.items()):
+                errors.append("changes another function of the file")
+                continue
+        row.update(path=path, code=code, grade=mine, why=fd.grade_text(mine),
+                   kept="match" if mine["difference"] == "match" else "draft")
+        return row
+    row["why"] = f"does not build: {errors[0]}" if errors else "does not build"
+    return row
+
+
+def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
+    """harvest for the first-draft pool: every candidate screened and compiled; per function the best kept, a
+    match into src/, a compiling non-match into drafts/ through tools/drafts.py add (the best grade), nothing
+    for a function none of whose candidates built."""
+    import drafts
+    drafts.init(args.version)
+    requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
+    rows, jobs, bases, knowns = [], [], {}, {}
+    for m in info["items"]:
+        cands, status = candidates_of(by_id[m["custom_id"]]) if m["custom_id"] in by_id else ([], "missing")
+        if not cands:
+            rows.append({"custom_id": m["custom_id"], "pool": m["pool"], "address": m["address"],
+                         "function": m["name"], "path": "", "candidate": "", "kept": "no", "why": status,
+                         "change": "", "grade": None, "proposed": ""})
+            continue
+        if m["existing"] and m["path"] not in bases and (ROOT / m["path"]).is_file():
+            found = compile_source(ROOT / m["path"], m["path"],
+                                   scratch(args.run, "base", re.sub(r"\W+", "_", m["path"]) + ".o"))
+            bases[m["path"]] = {} if isinstance(found, str) else {f["address"]: f["digest"] for f in found}
+        content = requests[m["custom_id"]]["params"]["messages"][0]["content"]
+        knowns[m["custom_id"]] = content[0]["text"] if len(content) > 1 else ""
+        jobs += [(m, i, c) for i, c in enumerate(cands)]
+    with ThreadPoolExecutor(max_workers=args.jobs) as ex:
+        rows += list(ex.map(lambda j: judge_first(args.run, j[0], j[1], j[2], knowns[j[0]["custom_id"]], bases),
+                            jobs))
+    rows.sort(key=lambda r: (r["custom_id"], str(r["candidate"])))
+    table, index_rows = [], drafts.read_index()
+    drafted = {int(r["address"], 16) for r in index_rows}
+    counted = {"match": 0, "draft": 0, "nothing": 0}
+    built = refused = failed = 0
+    for m in info["items"]:
+        mine = [r for r in rows if r["custom_id"] == m["custom_id"]]
+        ok = [r for r in mine if r["grade"] is not None]
+        refused += sum(r["why"].startswith("screen:") for r in mine)
+        failed += sum(r["why"].startswith("does not build") for r in mine)
+        built += len(ok)
+        best = min(ok, key=lambda r: fd.grade_key(r["grade"])) if ok else None
+        kept, where = "nothing", ""
+        address = int(m["address"], 16)
+        if best is not None and best["kept"] == "match":
+            kept, where = "match", best["path"]
+            if not args.dry_run:
+                where = write_first_match(args.run, m, best)
+                kept = "match" if where else "draft"
+        if best is not None and kept != "match":
+            kept = "draft"
+            if address in drafted:
+                kept, where = "nothing", "has a draft already"
+            elif not args.dry_run:
+                src = scratch(args.run, "draft", m["custom_id"], Path(m["own"]).name)
+                src.parent.mkdir(parents=True, exist_ok=True)
+                src.write_text(first_texts({**m, "existing": False}, best["code"])[-1][1], encoding="utf-8",
+                               newline="\n")
+                try:
+                    where = drafts.add(src, address, args.run, f"first draft: {best['change'][:120]}",
+                                       rows=index_rows)["file"]
+                    drafted.add(address)
+                except SystemExit as e:           # its draft file exists without a row
+                    kept, where = "nothing", str(e)
+            else:
+                where = f"drafts/{drafts.unit_folder(address)}/{fd.placeholder(address)}.cpp"
+        counted[kept] += 1
+        table.append({"address": m["address"], "function": m["name"], "size": m["size"],
+                      "candidates": len(mine) if any(r["candidate"] != "" for r in mine) else 0,
+                      "best_grade": fd.grade_text(best["grade"]) if best else "",
+                      "kept": kept, "file": where, "proposed_name": best["proposed"] if best else ""})
+    if not args.dry_run:
+        drafts.write_index(index_rows)
+    for r in rows:
+        for extra in ("code", "grade", "proposed"):
+            r.pop(extra, None)
+    with (d / "harvest.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=HARVEST_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    with (d / "first_draft.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIRST_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(table)
+    cost = nb.run_cost(args.run)
+    n = len(info["items"])
+    band = info.get("band", "")
+    summary = {"pool": "first-draft", "band": band, "functions": n, "matched": counted["match"],
+               "drafts": counted["draft"], "nothing": counted["nothing"], "candidates": len(jobs),
+               "built": built, "refused": refused, "did_not_build": failed, "dollars": round(cost, 4),
+               "dry_run": bool(args.dry_run), "harvested": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    (d / "harvest.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    print(f"{args.run}: {n} functions, {len(jobs)} candidates ({built} built, {failed} did not build, {refused} "
+          f"refused by the reading screen); {counted['match']} matched, {counted['draft']} drafts, "
+          f"{counted['nothing']} nothing; ${cost:.2f}" + (" (dry run: nothing written)" if args.dry_run else ""))
+    if band:
+        print(f"  band {band}: {fd.per_dollar(counted['match'], cost)}")
+    print(f"  {'function':40} {'size':>5} {'cands':>5}  {'best grade':28} kept")
+    for t in table:
+        print(f"  {t['function'][:40]:40} {t['size']:>5} {t['candidates']:>5}  {t['best_grade'][:28]:28} {t['kept']}")
+    print(f"  tables: {d / 'first_draft.csv'}, {d / 'harvest.csv'}")
+    if counted["match"] and not args.dry_run:
+        print("  run tools/check.py --update before committing the new src/ code")
+    return 0
+
+
+def write_first_match(run: str, m: dict, best: dict) -> str:
+    """Write a matched first draft where it was graded, after compiling it again against that file as it is now
+    (an earlier match of this harvest may have added to it); '' when it no longer matches there, or when its
+    own file has appeared meanwhile (never overwritten)."""
+    address = int(m["address"], 16)
+    appending = best["path"] == m["path"] and m["existing"]
+    if not appending and (ROOT / best["path"]).is_file():
+        return ""
+    path, text = first_texts({**m, "existing": appending}, best["code"])[0]
+    base = {}
+    if appending:
+        found = compile_source(ROOT / path, path, scratch(run, "write", m["custom_id"], "base.o"))
+        if isinstance(found, str):
+            return ""
+        base = {f["address"]: f["digest"] for f in found}
+    got = compile_text(text, path, scratch(run, "write", m["custom_id"]))
+    if isinstance(got, str):
+        return ""
+    mine = next((f for f in got if f["address"] == address), None)
+    after = {f["address"]: f["digest"] for f in got if f["address"] != address}
+    if mine is None or mine["difference"] != "match" or any(after.get(a) != dg for a, dg in base.items()):
+        return ""
+    (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+    (ROOT / path).write_text(text, encoding="utf-8", newline="\n")
+    return path
+
+
 # ---------------------------------------------------------------------------------------------------- commands
 
 
@@ -732,10 +1307,14 @@ def check_run_name(run: str) -> None:
         raise SystemExit(f"match_batch: run name {run!r}: match runs are named match-<something>")
 
 
-def cmd_build(args, client=None) -> int:
+def cmd_build(args, client=None, listing_source=None) -> int:
     check_run_name(args.run)
     init(args.version)
     skip = set() if args.again else asked_before(args.pool, exclude=args.run)
+    if args.pool == "first-draft":
+        return build_first(args, skip, client, listing_source)
+    if args.band:
+        raise SystemExit("match_batch: --band is for the first-draft pool")
     if args.pool == "clean":
         pool = clean_candidates(args.run, args.jobs, args.max_size, skip)
     else:
@@ -754,12 +1333,44 @@ def cmd_build(args, client=None) -> int:
     info = nb.write_run(args.run, KIND[args.pool], requests, meta,
                         {"ttl": "5m", "effort": args.effort, "model": args.model, "k": args.k,
                          "version": args.version, "pool_size": len(pool)}, client, args.dry_run)
+    report_build(args, info, requests, len(pool), len(chosen) - len(entries))
+    return 0
+
+
+def report_build(args, info: dict, requests: list[dict], pool: int, unaskable: int) -> None:
     est = info["estimate"]
-    print(f"{args.run}: {est['requests']} requests of pool {args.pool} ({len(pool)} in the pool, "
-          f"{len(chosen) - len(entries)} chosen but not askable), model {args.model}, K={args.k}; "
+    share = fd.cache_share(requests)
+    print(f"{args.run}: {est['requests']} requests of pool {args.pool} ({pool} in the pool, "
+          f"{unaskable} chosen but not askable), model {args.model}, K={args.k}; "
           f"~{est['input_tokens']:,} input tokens ({'counted' if info['counted_tokens'] else 'estimated'}); "
           f"batch cost worst ${est['worst_dollars']:.2f}, likely ${est['likely_dollars']:.2f}")
+    print(f"  a cache could serve {share['share']:.0%} of the input (shared prefixes, by characters; the "
+          f"earlier match runs got about 20%)")
+    caps = sorted(r["params"]["max_tokens"] for r in requests)
+    print(f"  output caps {caps[0]:,} to {caps[-1]:,} tokens")
     print(f"  requests: {nb.run_dir(args.run) / 'requests.jsonl'}")
+
+
+def build_first(args, skip: set[int], client=None, listing_source=None) -> int:
+    first_setup(args.version, listing_source)
+    chosen, never = first_pool(args, skip)
+    if args.only:
+        wanted = {int(a, 16) for a in args.only.split(",")}
+        chosen = [i for i in chosen if int(i["address"], 16) in wanted]
+    entries = [(i, c) for i in chosen if (c := first_context(i, args.version)) is not None]
+    if not entries:
+        print(f"match_batch: nothing to ask about in pool first-draft ({never} never attempted, {len(skip)} asked "
+              f"before, none passing the filters)")
+        return 1
+    requests, meta = build_first_requests(entries, args.k, args.model, args.effort, max_tokens=args.max_tokens)
+    band = fd.band_label(fd.parse_band(args.band)) if args.band else ""
+    info = nb.write_run(args.run, KIND[args.pool], requests, meta,
+                        {"ttl": "5m", "effort": args.effort, "model": args.model, "k": args.k,
+                         "version": args.version, "pool_size": never, "band": band,
+                         "filters": {"band": band, "ready": args.ready, "no_local_static": args.no_local_static,
+                                     "subsystem": args.subsystem, "unit": args.unit, "per_unit": args.per_unit,
+                                     "limit": args.limit}}, client, args.dry_run)
+    report_build(args, info, requests, never, len(chosen) - len(entries))
     return 0
 
 
@@ -774,6 +1385,13 @@ def cmd_submit(args, client=None, lock=None) -> int:
         print(f"match_batch: no requests for {args.run}; run build first")
         return 1
     info = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    if info.get("kind") == KIND["first-draft"] and info.get("band"):
+        ok, why = fd.band_gate(nb.STATE, info["band"], args.min_band_rate, exclude=args.run)
+        if not ok and not args.force_band:
+            print(f"match_batch: REFUSED: {why}. Another batch of this band waits for --force-band. "
+                  "Nothing was sent.")
+            return 2
+        print(f"match_batch: {why}" + ("; sent anyway (--force-band)" if not ok else ""))
     est = nb.estimate(nb.read_jsonl(d / "requests.jsonl"), info.get("counted_tokens") or None)
     spent, pending = my_spend(exclude=args.run)
     total = spent + pending + est["worst_dollars"]
@@ -800,9 +1418,10 @@ def cmd_fetch(args, client=None) -> int:
         for r in raw:
             fh.write(json.dumps(r, sort_keys=True) + "\n")
     total = {"input": 0, "write": 0, "read": 0, "output": 0, "write_1h": 0}
-    cost, good, succeeded, ncand = 0.0, 0, 0, 0
+    cost, good, succeeded, ncand, cut = 0.0, 0, 0, 0, 0
     statuses: dict[str, int] = {}
     for r in raw:
+        cut += stop_reason(r) == "max_tokens"
         cands, status = candidates_of(r)
         statuses[status] = statuses.get(status, 0) + 1
         good += bool(cands)
@@ -821,9 +1440,19 @@ def cmd_fetch(args, client=None) -> int:
                       "dollars": f"{cost:.4f}"})
     print(f"{args.run}: {len(raw)} results, {good} with candidates ({ncand} candidates); "
           + ", ".join(f"{s} {n}" for s, n in sorted(statuses.items())))
-    print(f"  tokens: input {total['input']:,}, cache write {total['write']:,}, cache read {total['read']:,}, "
-          f"output {total['output']:,}; ${cost:.2f}")
+    share = fd.usage_share(total["input"], total["write"], total["read"])
+    print(f"  tokens: input {total['input']:,}, cache write {total['write']:,}, cache read {total['read']:,} "
+          f"({share:.0%} of the input from the cache), output {total['output']:,}; ${cost:.2f}")
+    print(f"  cut off by max_tokens: {cut} of {len(raw)} requests")
+    (d / "fetch.json").write_text(json.dumps({"requests": len(raw), "cut_off": cut, "cached_share": round(share, 4),
+                                              "with_candidates": good, "candidates": ncand}, indent=1) + "\n",
+                                  encoding="utf-8")
     return 0
+
+
+def stop_reason(result: dict) -> str:
+    r = result.get("result") or {}
+    return (r.get("message") or {}).get("stop_reason", "") if r.get("type") == "succeeded" else ""
 
 
 def tree_types() -> set[str]:
@@ -874,6 +1503,8 @@ def cmd_harvest(args) -> int:
     d = nb.run_dir(args.run)
     info = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     by_id = {r["custom_id"]: r for r in nb.read_jsonl(d / "results.jsonl")}
+    if info["kind"] == KIND["first-draft"]:
+        return harvest_first(args, d, info, by_id)
     jobs = []
     bases: dict[str, tuple[str, list[dict] | str, str]] = {}
     rows = []
@@ -932,6 +1563,9 @@ def cmd_apply(args) -> int:
     init(args.version)
     d = nb.run_dir(args.run)
     info = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    if info["kind"] == KIND["first-draft"]:
+        print("match_batch: a first-draft run's harvest writes its matches and drafts itself; nothing to apply")
+        return 1
     by_id = {r["custom_id"]: r for r in nb.read_jsonl(d / "results.jsonl")}
     with (d / "harvest.csv").open(newline="", encoding="utf-8") as fh:
         kept = {}
@@ -963,8 +1597,10 @@ def cmd_apply(args) -> int:
 def cmd_cost(args) -> int:
     rows = [r for r in nb.ledger_rows() if r["kind"].startswith("match")]
     for r in rows:
+        share = fd.usage_share(int(r["input_tokens"] or 0), int(r["cache_write_tokens"] or 0),
+                               int(r["cache_read_tokens"] or 0))
         print(f"  {r['run']:16} {r['kind']:12} {r['requests']:>4} requests  {r['verdicts']:>4} with candidates  "
-              f"${float(r['dollars']):.2f}")
+              f"{share:4.0%} cached  ${float(r['dollars']):.2f}")
     mine = sum(float(r["dollars"]) for r in rows)
     spent, pending = nb.committed_spend()
     print(f"match runs: ${mine:.2f} (pending worst case ${my_spend()[1]:.2f}); whole ledger ${spent:.2f}, all "
@@ -990,16 +1626,33 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--again", action="store_true", help="also functions an earlier run asked about")
     b.add_argument("--jobs", type=int, default=8)
     b.add_argument("--dry-run", action="store_true", help="no token count through the API (no key needed)")
+    b.add_argument("--band", help="first-draft: a size band LOW-HIGH in bytes of code, recorded for the stop rule")
+    b.add_argument("--subsystem", help="first-draft: only this subsystem (and its sub-subsystems)")
+    b.add_argument("--unit", help="first-draft: only this unit of data/tu_map.csv (its index or a class it names)")
+    b.add_argument("--ready", action="store_true", help="first-draft: only functions whose callees are all done "
+                   "(tools/hubs.py --ready; needs the Ghidra export)")
+    b.add_argument("--no-local-static", action="store_true",
+                   help="first-draft: leave out functions that take an inline local static's guard")
+    b.add_argument("--per-unit", type=int, default=fd.DEFAULT_PER_UNIT,
+                   help="first-draft: functions taken from one unit together, so they share a cached block (1: plain "
+                        "smallest first)")
+    b.add_argument("--max-tokens", type=int, help="first-draft: one output cap for every request instead of one "
+                   "sized from the function")
     s = sub.add_parser("submit", help="create the batch")
     s.add_argument("--run", required=True)
     s.add_argument("--budget", type=float, default=nb.DEFAULT_BUDGET, help="the shared ledger's budget")
     s.add_argument("--cap", type=float, default=DEFAULT_CAP, help="dollars for all match runs together")
+    s.add_argument("--min-band-rate", type=float, default=fd.DEFAULT_BAND_RATE,
+                   help="first-draft: refuse a band whose last harvest matched under this share of its functions")
+    s.add_argument("--force-band", action="store_true", help="first-draft: send a batch of a band the stop rule closed")
     for name, text in (("status", "processing status"), ("fetch", "results and the ledger row")):
         p = sub.add_parser(name, help=text)
         p.add_argument("--run", required=True)
     h = sub.add_parser("harvest", help="compile every candidate and write harvest.csv")
     h.add_argument("--run", required=True)
     h.add_argument("--jobs", type=int, default=8)
+    h.add_argument("--dry-run", action="store_true", help="first-draft: grade and report, write nothing to src/ "
+                   "or drafts/")
     a = sub.add_parser("apply", help="write the kept candidates into their files")
     a.add_argument("--run", required=True)
     a.add_argument("--only", help="comma-separated custom ids")

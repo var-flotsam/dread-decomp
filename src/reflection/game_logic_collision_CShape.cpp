@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/game/logic/collision/CShape.h"
+#include "base/reflection/ValueOps.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -55,39 +56,17 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(game::logic::collision::CShape);
 void fn_7100d6c4d8();
 void fn_7100d6c540();
 void fn_7100d6c54c();
-void fn_7100d6c55c();
-void fn_7100d6c570();
-void fn_7100d6c578();
-void fn_7100d6c58c();
-void fn_7100d6c594();
-void fn_7100d6c5a0();
-void fn_7100d6c5ac();
-void fn_7100d6c5b0();
-void fn_7100d6c5c4();
-struct UnkRefl_fn_7100d6c368;
-struct UnkRefl_fn_7100d6a05c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100d6c368> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<game::logic::collision::CShape const*>::TypeOf(const void*) { return *base::reflection::PointerType<game::logic::collision::CShape const*>::Get(); }
+template struct base::reflection::ValueOps<game::logic::collision::CShape const*>;
+template <>
+struct base::reflection::PointerTypeDescription<game::logic::collision::CShape const*> : base::reflection::ValueOpsDescription<game::logic::collision::CShape const*> {
+    static constexpr const char* name = "game::logic::collision::CShape const*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100d6c58c;
-    static constexpr SlotFn copy_construct = &fn_7100d6c594;
-    static constexpr SlotFn move_construct = &fn_7100d6c5a0;
-    static constexpr SlotFn destroy = &fn_7100d6c5ac;
-    static constexpr SlotFn copy_assign = &fn_7100d6c5b0;
-    static constexpr SlotFn move_assign = &fn_7100d6c5c4;
-    static constexpr SlotFn equals = &fn_7100d6c55c;
-    static constexpr SlotFn hash = &fn_7100d6c570;
-    static constexpr SlotFn type_of = &fn_7100d6c578;
     static constexpr SlotFn get = &fn_7100d6c4d8;
     static constexpr SlotFn set = &fn_7100d6c540;
     static constexpr SlotFn increment = &fn_7100d6c54c;
     static const CType* pointee() { return game::logic::collision::CShape::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100d6a05c> {
-    static constexpr const char* name = "game::logic::collision::CShape const*";
-    using Init = UnkRefl_fn_7100d6c368;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100d6c368*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100d6a05c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, game::logic::collision::CShape const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::CShape const*>::Get();

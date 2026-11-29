@@ -950,7 +950,7 @@ address,size,name,name_source,subsystem,status
 0x7100220ae0,244,media::CMovieAudioStreamNx::refl_GetClass,reflection,media,O
 0x7100220bd4,4,media::CMovieAudioStreamNx::refl_AddFields,reflection,media,O
 0x7100220bd8,340,media::CMovieAudioStreamNx::refl_InitClass,reflection,media,O
-0x7100220d2c,964,CMovieAudioStreamNx_OpenAudioOut,inferred,media?,O
+0x7100220d2c,964,fn_7100220d2c,unknown,media?,O
 0x71002210f0,196,fn_71002210f0,unknown,media?,O
 0x71002211b4,596,fn_71002211b4,unknown,media?,O
 0x7100221408,264,fn_7100221408,unknown,media?,O
@@ -2446,7 +2446,7 @@ address,size,name,name_source,subsystem,status
 0x7100251cdc,48,fn_7100251cdc,unknown,unknown,O
 0x7100251d0c,260,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::MoveAssign",reflection,engine/reflection,O
 0x7100251e10,360,fn_7100251e10,unknown,unknown,O
-0x7100251f78,356,CActorComponent_ShrinkValueStrIdArraysToCount,inferred,unknown,O
+0x7100251f78,356,fn_7100251f78,unknown,unknown,O
 0x71002520dc,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::Begin",reflection,engine/reflection,O
 0x71002520e8,20,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::End",reflection,engine/reflection,O
 0x71002520fc,152,fn_71002520fc,unknown,unknown,O
@@ -2505,7 +2505,7 @@ address,size,name,name_source,subsystem,status
 0x7100255158,272,fn_7100255158,unknown,game?,O
 0x7100255268,60,fn_7100255268,unknown,game?,O
 0x71002552a4,144,CActorDef_FindComponentByType,inferred,game?,O
-0x7100255334,52,CActorDef_FindPartById,inferred,game?,O
+0x7100255334,52,fn_7100255334,unknown,game?,O
 0x7100255368,52,fn_7100255368,unknown,game?,O
 0x710025539c,2380,fn_710025539c,unknown,game?,U
 0x7100255ce8,1180,fn_7100255ce8,unknown,game?,U
@@ -3066,7 +3066,7 @@ address,size,name,name_source,subsystem,status
 0x7100268654,580,fn_7100268654,unknown,unknown,O
 0x7100268898,544,fn_7100268898,unknown,unknown,O
 0x7100268ab8,428,fn_7100268ab8,unknown,unknown,O
-0x7100268c64,340,CDynamicSmartLinkGroup_GetLinkEntryGrowingToIndex,inferred,unknown,O
+0x7100268c64,340,fn_7100268c64,unknown,unknown,O
 0x7100268db8,12,fn_7100268db8,unknown,unknown,O
 0x7100268dc4,20,fn_7100268dc4,unknown,unknown,O
 0x7100268dd8,224,fn_7100268dd8,unknown,ai/navmesh?,O
@@ -3085,7 +3085,7 @@ address,size,name,name_source,subsystem,status
 0x71002696e4,244,navmesh::CDynamicSmartLinkRule::refl_GetClass,reflection,ai/navmesh,O
 0x71002697d8,4,navmesh::CDynamicSmartLinkRule::refl_AddFields,reflection,ai/navmesh,O
 0x71002697dc,364,navmesh::CDynamicSmartLinkRule::refl_InitClass,reflection,ai/navmesh,O
-0x7100269948,220,fn_7100269948,unknown,engine/reflection?,O
+0x7100269948,220,base::reflection::refl_GetType<navmesh::CDynamicSmartLinkRule*>,reflection,engine/reflection,O
 0x7100269a24,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100269b00,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementConstIterator>,reflection,engine/reflection,O
 0x7100269bdc,900,fn_7100269bdc,unknown,engine/reflection?,O
@@ -3099,19 +3099,19 @@ address,size,name,name_source,subsystem,status
 0x710026a9fc,124,fn_710026a9fc,unknown,game/core?,O
 0x710026aa78,4,fn_710026aa78,unknown,linker,L
 0x710026aa7c,28,fn_710026aa7c,unknown,ai/navmesh?,O
-0x710026aa98,368,fn_710026aa98,unknown,ai/navmesh?,O
+0x710026aa98,368,base::reflection::refl_InitType<navmesh::CDynamicSmartLinkRule*>,reflection,engine/reflection,O
 0x710026ac08,104,fn_710026ac08,unknown,unknown,O
 0x710026ac70,12,fn_710026ac70,unknown,unknown,O
 0x710026ac7c,16,fn_710026ac7c,unknown,unknown,O
-0x710026ac8c,20,fn_710026ac8c,unknown,unknown,O
-0x710026aca0,8,fn_710026aca0,unknown,unknown,O
-0x710026aca8,20,fn_710026aca8,unknown,unknown,O
-0x710026acbc,8,fn_710026acbc,unknown,unknown,O
-0x710026acc4,12,fn_710026acc4,unknown,unknown,O
-0x710026acd0,12,fn_710026acd0,unknown,unknown,O
-0x710026acdc,4,fn_710026acdc,unknown,unknown,O
-0x710026ace0,20,fn_710026ace0,unknown,unknown,O
-0x710026acf4,20,fn_710026acf4,unknown,unknown,O
+0x710026ac8c,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Equals,reflection,engine/reflection,O
+0x710026aca0,8,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Hash,reflection,engine/reflection,O
+0x710026aca8,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::TypeOf,reflection,engine/reflection,O
+0x710026acbc,8,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Construct,reflection,engine/reflection,O
+0x710026acc4,12,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::CopyConstruct,reflection,engine/reflection,O
+0x710026acd0,12,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::MoveConstruct,reflection,engine/reflection,O
+0x710026acdc,4,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Destroy,reflection,engine/reflection,O
+0x710026ace0,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::CopyAssign,reflection,engine/reflection,O
+0x710026acf4,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::MoveAssign,reflection,engine/reflection,O
 0x710026ad08,360,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementIterator>,reflection,engine/reflection,O
 0x710026ae70,88,fn_710026ae70,unknown,engine/reflection?,O
 0x710026aec8,12,fn_710026aec8,unknown,unknown,O
@@ -3226,7 +3226,7 @@ address,size,name,name_source,subsystem,status
 0x710026cdcc,164,fn_710026cdcc,unknown,ai/navmesh?,O
 0x710026ce70,8,fn_710026ce70,unknown,ai/navmesh?,O
 0x710026ce78,1132,fn_710026ce78,unknown,ai/navmesh?,U
-0x710026d2e4,448,CDynamicSmartLinkRules_ParseSmartLinkKindMask,inferred,ai/navmesh?,O
+0x710026d2e4,448,fn_710026d2e4,unknown,ai/navmesh?,O
 0x710026d4a4,148,fn_710026d4a4,unknown,ai/navmesh?,O
 0x710026d538,28,fn_710026d538,unknown,ai/navmesh?,O
 0x710026d554,8,navmesh::CDynamicSmartLinkRules::refl_Equals,reflection,ai/navmesh,O
@@ -3255,7 +3255,7 @@ address,size,name,name_source,subsystem,status
 0x710026eb5c,140,CFixedDynamicSmartLinkRule_DestroyAndDelete,inferred,unknown,O
 0x710026ebe8,540,CFixedDynamicSmartLinkRule_ReadFromRntFile,inferred,ai/navmesh?,O
 0x710026ee04,1860,fn_710026ee04,unknown,unknown,U
-0x710026f548,252,CFixedDynamicSmartLinkRule_ParseSolidPortalHoleKindName,inferred,unknown,O
+0x710026f548,252,fn_710026f548,unknown,unknown,O
 0x710026f644,76,fn_710026f644,unknown,unknown,O
 0x710026f690,256,fn_710026f690,unknown,ai/navmesh?,O
 0x710026f790,3256,fn_710026f790,unknown,unknown,U
@@ -3382,7 +3382,7 @@ address,size,name,name_source,subsystem,status
 0x710027370c,164,fn_710027370c,unknown,unknown,O
 0x71002737b0,400,fn_71002737b0,unknown,unknown,O
 0x7100273940,404,fn_7100273940,unknown,unknown,O
-0x7100273ad4,220,CFixedDynamicSmartLinkRule_PushBackEntryByMove,inferred,unknown,O
+0x7100273ad4,220,fn_7100273ad4,unknown,unknown,O
 0x7100273bb0,272,fn_7100273bb0,unknown,unknown,U
 0x7100273cc0,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::Begin,reflection,engine/reflection,O
 0x7100273ccc,24,fn_7100273ccc,unknown,unknown,O
@@ -3403,19 +3403,19 @@ address,size,name,name_source,subsystem,status
 0x7100274694,4,navmesh::CNavMesh::refl_AddFields,reflection,ai/navmesh,O
 0x7100274698,352,navmesh::CNavMesh::refl_InitClass,reflection,ai/navmesh,O
 0x71002747f8,388,fn_71002747f8,unknown,ai/navmesh?,O
-0x710027497c,460,CNavMesh_ConstructLinkGroups,inferred,ai/navmesh?,O
+0x710027497c,460,fn_710027497c,unknown,ai/navmesh?,O
 0x7100274b48,680,fn_7100274b48,unknown,ai/navmesh?,O
 0x7100274df0,860,fn_7100274df0,unknown,ai/navmesh?,U
-0x710027514c,1228,CNavMesh_DestroyLinkGroups,inferred,ai/navmesh?,O
+0x710027514c,1228,fn_710027514c,unknown,ai/navmesh?,O
 0x7100275618,36,fn_7100275618,unknown,ai/navmesh?,O
 0x710027563c,16324,fn_710027563c,unknown,ai/navmesh?,m
-0x7100279600,444,CNavMesh_ReserveCellArray,inferred,ai/navmesh?,O
+0x7100279600,444,fn_7100279600,unknown,ai/navmesh?,O
 0x71002797bc,336,fn_71002797bc,unknown,ai/navmesh?,O
 0x710027990c,336,fn_710027990c,unknown,ai/navmesh?,O
 0x7100279a5c,336,fn_7100279a5c,unknown,ai/navmesh?,O
 0x7100279bac,244,fn_7100279bac,unknown,ai/navmesh?,O
 0x7100279ca0,308,PushBackNavMeshRecordCopy,inferred,ai/navmesh?,O
-0x7100279dd4,472,CNavMesh_GrowItemArrayAt,inferred,ai/navmesh?,O
+0x7100279dd4,472,fn_7100279dd4,unknown,ai/navmesh?,O
 0x7100279fac,672,fn_7100279fac,unknown,ai/navmesh?,U
 0x710027a24c,200,fn_710027a24c,unknown,ai/navmesh?,O
 0x710027a314,12,fn_710027a314,unknown,ai/navmesh?,O
@@ -3465,15 +3465,15 @@ address,size,name,name_source,subsystem,status
 0x710027e818,292,fn_710027e818,unknown,ai/navmesh?,O
 0x710027e93c,412,fn_710027e93c,unknown,ai/navmesh?,O
 0x710027ead8,268,fn_710027ead8,unknown,ai/navmesh?,O
-0x710027ebe4,596,CNavMesh_CopyConstructEdgeArray,inferred,ai/navmesh?,O
+0x710027ebe4,596,fn_710027ebe4,unknown,ai/navmesh?,O
 0x710027ee38,432,fn_710027ee38,unknown,ai/navmesh?,O
 0x710027efe8,432,fn_710027efe8,unknown,ai/navmesh?,O
 0x710027f198,432,fn_710027f198,unknown,ai/navmesh?,O
-0x710027f348,516,CNavMesh_ReserveCellRecordMapMap,inferred,ai/navmesh?,O
+0x710027f348,516,fn_710027f348,unknown,ai/navmesh?,O
 0x710027f54c,432,fn_710027f54c,unknown,ai/navmesh?,O
 0x710027f6fc,432,fn_710027f6fc,unknown,ai/navmesh?,O
-0x710027f8ac,292,CNavMesh_ClearMapOfRecordListMaps,inferred,ai/navmesh?,O
-0x710027f9d0,320,CNavMesh_ReserveRecordMapArray,inferred,ai/navmesh?,O
+0x710027f8ac,292,fn_710027f8ac,unknown,ai/navmesh?,O
+0x710027f9d0,320,fn_710027f9d0,unknown,ai/navmesh?,O
 0x710027fb10,376,fn_710027fb10,unknown,ai/navmesh?,O
 0x710027fc88,516,fn_710027fc88,unknown,ai/navmesh?,O
 0x710027fe8c,432,fn_710027fe8c,unknown,ai/navmesh?,O
@@ -3900,7 +3900,7 @@ address,size,name,name_source,subsystem,status
 0x71002b6920,64,fn_71002b6920,unknown,ai/querysystem?,O
 0x71002b6960,108,fn_71002b6960,unknown,ai/querysystem?,O
 0x71002b69d0,140,fn_71002b69d0,unknown,unknown,O
-0x71002b6a5c,220,fn_71002b6a5c,unknown,ai/querysystem?,O
+0x71002b6a5c,220,base::reflection::refl_GetType<querysystem::CEvaluator*>,reflection,engine/reflection,O
 0x71002b6b38,220,base::reflection::refl_GetType<std::unique_ptr<querysystem::CEvaluator>>,reflection,engine/reflection,O
 0x71002b6c14,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CEvaluator, std::__1::default_delete<querysystem::CEvaluator>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002b6cf0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CEvaluator, std::__1::default_delete<querysystem::CEvaluator>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -3921,19 +3921,19 @@ address,size,name,name_source,subsystem,status
 0x71002b80ec,116,CEvaluator_ComputeWeightedScore,inferred,ai/querysystem?,O
 0x71002b8160,28,fn_71002b8160,unknown,ai/querysystem?,O
 0x71002b817c,8,fn_71002b817c,unknown,unknown,O
-0x71002b8184,368,fn_71002b8184,unknown,ai/querysystem?,O
+0x71002b8184,368,base::reflection::refl_InitType<querysystem::CEvaluator*>,reflection,engine/reflection,O
 0x71002b82f4,104,fn_71002b82f4,unknown,unknown,O
 0x71002b835c,12,fn_71002b835c,unknown,unknown,O
 0x71002b8368,16,fn_71002b8368,unknown,unknown,O
-0x71002b8378,20,fn_71002b8378,unknown,unknown,O
-0x71002b838c,8,fn_71002b838c,unknown,unknown,O
-0x71002b8394,20,fn_71002b8394,unknown,unknown,O
-0x71002b83a8,8,fn_71002b83a8,unknown,unknown,O
-0x71002b83b0,12,fn_71002b83b0,unknown,unknown,O
-0x71002b83bc,12,fn_71002b83bc,unknown,unknown,O
-0x71002b83c8,4,fn_71002b83c8,unknown,unknown,O
-0x71002b83cc,20,fn_71002b83cc,unknown,unknown,O
-0x71002b83e0,20,fn_71002b83e0,unknown,unknown,O
+0x71002b8378,20,base::reflection::ValueOps<querysystem::CEvaluator*>::Equals,reflection,engine/reflection,O
+0x71002b838c,8,base::reflection::ValueOps<querysystem::CEvaluator*>::Hash,reflection,engine/reflection,O
+0x71002b8394,20,base::reflection::ValueOps<querysystem::CEvaluator*>::TypeOf,reflection,engine/reflection,O
+0x71002b83a8,8,base::reflection::ValueOps<querysystem::CEvaluator*>::Construct,reflection,engine/reflection,O
+0x71002b83b0,12,base::reflection::ValueOps<querysystem::CEvaluator*>::CopyConstruct,reflection,engine/reflection,O
+0x71002b83bc,12,base::reflection::ValueOps<querysystem::CEvaluator*>::MoveConstruct,reflection,engine/reflection,O
+0x71002b83c8,4,base::reflection::ValueOps<querysystem::CEvaluator*>::Destroy,reflection,engine/reflection,O
+0x71002b83cc,20,base::reflection::ValueOps<querysystem::CEvaluator*>::CopyAssign,reflection,engine/reflection,O
+0x71002b83e0,20,base::reflection::ValueOps<querysystem::CEvaluator*>::MoveAssign,reflection,engine/reflection,O
 0x71002b83f4,352,base::reflection::refl_InitType<std::unique_ptr<querysystem::CEvaluator>>,reflection,engine/reflection,O
 0x71002b8554,104,fn_71002b8554,unknown,engine/reflection?,O
 0x71002b85bc,36,fn_71002b85bc,unknown,engine/reflection?,O
@@ -4142,7 +4142,7 @@ address,size,name,name_source,subsystem,status
 0x71002bd978,60,querysystem::CFilterToEvaluator::refl_Construct,reflection,ai/querysystem,O
 0x71002bd9b4,12,querysystem::CFilterToEvaluator::refl_Destroy,reflection,ai/querysystem,O
 0x71002bd9c0,160,fn_71002bd9c0,unknown,unknown,O
-0x71002bda60,220,fn_71002bda60,unknown,ai/querysystem?,O
+0x71002bda60,220,base::reflection::refl_GetType<querysystem::CFilter*>,reflection,engine/reflection,O
 0x71002bdb3c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002bdc18,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementConstIterator>",reflection,engine/reflection,O
 0x71002bdcf4,900,fn_71002bdcf4,unknown,engine/reflection?,O
@@ -4161,19 +4161,19 @@ address,size,name,name_source,subsystem,status
 0x71002bee80,4,fn_71002bee80,unknown,linker,L
 0x71002bee84,60,fn_71002bee84,unknown,unknown,O
 0x71002beec0,28,fn_71002beec0,unknown,ai/querysystem?,O
-0x71002beedc,368,fn_71002beedc,unknown,ai/querysystem?,O
+0x71002beedc,368,base::reflection::refl_InitType<querysystem::CFilter*>,reflection,engine/reflection,O
 0x71002bf04c,104,fn_71002bf04c,unknown,unknown,O
 0x71002bf0b4,12,fn_71002bf0b4,unknown,unknown,O
 0x71002bf0c0,16,fn_71002bf0c0,unknown,unknown,O
-0x71002bf0d0,20,fn_71002bf0d0,unknown,unknown,O
-0x71002bf0e4,8,fn_71002bf0e4,unknown,unknown,O
-0x71002bf0ec,20,fn_71002bf0ec,unknown,unknown,O
-0x71002bf100,8,fn_71002bf100,unknown,unknown,O
-0x71002bf108,12,fn_71002bf108,unknown,unknown,O
-0x71002bf114,12,fn_71002bf114,unknown,unknown,O
-0x71002bf120,4,fn_71002bf120,unknown,unknown,O
-0x71002bf124,20,fn_71002bf124,unknown,unknown,O
-0x71002bf138,20,fn_71002bf138,unknown,unknown,O
+0x71002bf0d0,20,base::reflection::ValueOps<querysystem::CFilter*>::Equals,reflection,engine/reflection,O
+0x71002bf0e4,8,base::reflection::ValueOps<querysystem::CFilter*>::Hash,reflection,engine/reflection,O
+0x71002bf0ec,20,base::reflection::ValueOps<querysystem::CFilter*>::TypeOf,reflection,engine/reflection,O
+0x71002bf100,8,base::reflection::ValueOps<querysystem::CFilter*>::Construct,reflection,engine/reflection,O
+0x71002bf108,12,base::reflection::ValueOps<querysystem::CFilter*>::CopyConstruct,reflection,engine/reflection,O
+0x71002bf114,12,base::reflection::ValueOps<querysystem::CFilter*>::MoveConstruct,reflection,engine/reflection,O
+0x71002bf120,4,base::reflection::ValueOps<querysystem::CFilter*>::Destroy,reflection,engine/reflection,O
+0x71002bf124,20,base::reflection::ValueOps<querysystem::CFilter*>::CopyAssign,reflection,engine/reflection,O
+0x71002bf138,20,base::reflection::ValueOps<querysystem::CFilter*>::MoveAssign,reflection,engine/reflection,O
 0x71002bf14c,360,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002bf2b4,88,fn_71002bf2b4,unknown,engine/reflection?,O
 0x71002bf30c,12,fn_71002bf30c,unknown,unknown,O
@@ -5597,7 +5597,7 @@ address,size,name,name_source,subsystem,status
 0x71002ebe60,36,fn_71002ebe60,unknown,unknown,O
 0x71002ebe84,1152,fn_71002ebe84,unknown,unknown,U
 0x71002ec304,880,fn_71002ec304,unknown,unknown,U
-0x71002ec674,536,CPlaythrough_EraseKeyedRecordSwapLast,inferred,unknown,O
+0x71002ec674,536,fn_71002ec674,unknown,unknown,O
 0x71002ec88c,8,fn_71002ec88c,unknown,unknown,O
 0x71002ec894,464,CPlaythrough_ReadReflectedFieldsFromFile,inferred,engine/reflection?,O
 0x71002eca64,136,fn_71002eca64,unknown,unknown,O
@@ -5766,7 +5766,7 @@ address,size,name,name_source,subsystem,status
 0x71002ef4e4,100,fn_71002ef4e4,unknown,unknown,O
 0x71002ef548,116,fn_71002ef548,unknown,unknown,O
 0x71002ef5bc,176,fn_71002ef5bc,unknown,unknown,O
-0x71002ef66c,568,CPlaythrough_TruncateRecords,inferred,engine/reflection?,O
+0x71002ef66c,568,fn_71002ef66c,unknown,engine/reflection?,O
 0x71002ef8a4,400,fn_71002ef8a4,unknown,unknown,O
 0x71002efa40,1324,CPlaythrough_InitStatics,inferred,unknown,O
 0x71002eff6c,88,CPlaythroughDef::refl_AddAttributes,reflection,game/core,O
@@ -5792,7 +5792,7 @@ address,size,name,name_source,subsystem,status
 0x71002f20e0,480,fn_71002f20e0,unknown,engine/reflection?,O
 0x71002f22c0,220,fn_71002f22c0,unknown,engine/reflection?,O
 0x71002f239c,220,fn_71002f239c,unknown,engine/reflection?,O
-0x71002f2478,372,CPlaythroughDef_GetCheckpointTagsString,inferred,engine/reflection?,O
+0x71002f2478,372,fn_71002f2478,unknown,engine/reflection?,O
 0x71002f25ec,304,fn_71002f25ec,unknown,engine/reflection?,O
 0x71002f271c,600,fn_71002f271c,unknown,engine/reflection?,U
 0x71002f2974,288,fn_71002f2974,unknown,engine/reflection?,O
@@ -6127,7 +6127,7 @@ address,size,name,name_source,subsystem,status
 0x71002fd6bc,112,fn_71002fd6bc,unknown,unknown,O
 0x71002fd72c,72,fn_71002fd72c,unknown,unknown,O
 0x71002fd774,160,fn_71002fd774,unknown,game/components?,O
-0x71002fd814,304,CAbilityEnergyWave_RefreshOwnerComponentHandle,inferred,unknown,O
+0x71002fd814,304,fn_71002fd814,unknown,unknown,O
 0x71002fd944,268,fn_71002fd944,unknown,unknown,O
 0x71002fda50,368,fn_71002fda50,unknown,unknown,O
 0x71002fdbc0,532,fn_71002fdbc0,unknown,unknown,O
