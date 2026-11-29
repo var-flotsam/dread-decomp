@@ -16,7 +16,7 @@ namespace base::global {
 
 // The file-path pool's counterpart of EnsureStringPool (the same holder type, another pool).
 inline void EnsureFilePathPool() {
-    static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200);
+    static UnkStringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200);
     StringPool_InitHeap();
 }
 
@@ -34,7 +34,7 @@ struct FilePathStrIdBase {
 };
 
 // Tag for CFilePathStrId's second copy constructor.
-struct CopyByPointer {};
+struct UnkCopyByPointer {};
 
 class CFilePathStrId : public FilePathStrIdBase {
 public:
@@ -68,7 +68,7 @@ public:
     }
     // The same copy, reading the other id's pointer instead of copying its base whole: the form the
     // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
-    CFilePathStrId(CopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
+    CFilePathStrId(UnkCopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
         if (&g_pFilePathStrIdPool->empty != data)
             ++data->ref_count;
     }

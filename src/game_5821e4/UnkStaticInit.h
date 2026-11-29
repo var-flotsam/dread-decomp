@@ -42,7 +42,7 @@ __attribute__((always_inline)) inline void InitClassId(StrIdBase* id, const char
 }
 
 // A file path id built from a string.
-__attribute__((always_inline)) inline void InitPathId(FilePathStrIdBase* id, const char* str) {
+__attribute__((always_inline)) inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
     fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
 }

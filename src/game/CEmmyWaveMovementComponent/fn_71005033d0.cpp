@@ -8,8 +8,8 @@ struct UnkStatics_71005033d0 {
     HeaderIds ids;
     StrIdBase field_0x18;
     StrIdBase field_0x20;
-    FilePathStrIdBase field_0x28;
-    FilePathStrIdBase field_0x30;
+    UnkFilePathStrIdBase field_0x28;
+    UnkFilePathStrIdBase field_0x30;
     StrIdBase field_0x38;
     u8 pad_0x40[0x8];
     f32 field_0x48[2];

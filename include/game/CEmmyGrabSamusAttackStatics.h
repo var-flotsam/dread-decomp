@@ -13,10 +13,10 @@
 struct UnkEmmyGrabStatics {
     unk_static_init::HeaderIds ids;
     u8 pad_0x18[8];
-    unk_static_init::FilePathStrIdBase blockable_sound;       // 0x20 "gui/blockable_emmy.wav"
-    unk_static_init::FilePathStrIdBase kick_sound;            // 0x28
-    unk_static_init::FilePathStrIdBase melee_success_sound;   // 0x30
-    unk_static_init::FilePathStrIdBase blocking_end_effect;   // 0x38
+    unk_static_init::UnkFilePathStrIdBase blockable_sound;       // 0x20 "gui/blockable_emmy.wav"
+    unk_static_init::UnkFilePathStrIdBase kick_sound;            // 0x28
+    unk_static_init::UnkFilePathStrIdBase melee_success_sound;   // 0x30
+    unk_static_init::UnkFilePathStrIdBase blocking_end_effect;   // 0x38
     base::global::StrIdBase finger_node;                      // 0x40 "R01_Finger1_SKN"
     base::global::StrIdBase head_node;                        // 0x48 "C01_Head_SKN"
     base::global::StrIdBase attack_id;                        // 0x50 "EmmyGrabSamusAttack"
@@ -25,7 +25,7 @@ struct UnkEmmyGrabStatics {
     base::global::StrIdBase tunnel_near;                      // 0x68
     base::global::StrIdBase ignore_impact;                    // 0x70 "IgnoreImpactEmmyGrab"
     base::global::StrIdBase attack_id2;                       // 0x78 "EmmyGrabSamusAttack" again
-    unk_static_init::FilePathStrIdBase tutorial_camera;       // 0x80
+    unk_static_init::UnkFilePathStrIdBase tutorial_camera;       // 0x80
     u8 pad_0x88[0x70];
     f32 field_0xf8[2];
     bool field_0x100;

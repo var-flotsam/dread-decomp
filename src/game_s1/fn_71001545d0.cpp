@@ -7,8 +7,8 @@ using namespace unk_static_init;
 
 struct UnkStatics_71001545d0 {
     HeaderIds ids;
-    FilePathStrIdBase font;
-    FilePathStrIdBase font_small;
+    UnkFilePathStrIdBase font;
+    UnkFilePathStrIdBase font_small;
 };
 struct UnkMatrix44f {
     f32 m[4][4];

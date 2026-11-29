@@ -80,15 +80,15 @@ namespace base::global {
 
 // A weak function-local static (guard and object reached through the GOT) whose constructor
 // creates the pool: what the string-id constructor runs when there's no pool yet.
-struct StringPoolHolder {
+struct UnkStringPoolHolder {
     u8 unk_0x0[0xe8];
-    // Defined in src/base/global/StringPoolHolder.cpp.
-    StringPoolHolder(u32 a, StringPool** pool) asm("fn_710007fe68");
-    ~StringPoolHolder() asm("fn_7100080004");
+    // Defined in src/base/global/UnkStringPoolHolder.cpp.
+    UnkStringPoolHolder(u32 a, StringPool** pool) asm("fn_710007fe68");
+    ~UnkStringPoolHolder() asm("fn_7100080004");
 };
 
 inline void EnsureStringPool() {
-    static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108);
+    static UnkStringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108);
     StringPool_InitHeap();
 }
 

@@ -10,7 +10,7 @@ struct UnkStatics_7100661340 {
     u8 pad_0x18[0x8];
     StrIdBase field_0x20;
     StrIdBase field_0x28;
-    FilePathStrIdBase field_0x30;
+    UnkFilePathStrIdBase field_0x30;
     u8 pad_0x38[0x90];
     u8 field_0xc8[8];
 };
