@@ -5391,7 +5391,7 @@ address,size,name,name_source,subsystem,status
 0x71005fd9cc,420,fn_71005fd9cc,unknown,game/ai?,O
 0x71005fdb70,16,fn_71005fdb70,unknown,game/ai?,O
 0x71005fdb80,2456,fn_71005fdb80,unknown,game/ai?,U
-0x71005fe518,284,fn_71005fe518,unknown,game/ai?,U
+0x71005fe518,284,fn_71005fe518,unknown,game/ai?,O
 0x71005fe634,300,fn_71005fe634,unknown,game/ai?,O
 0x71005fe760,300,CKraidAIComponent_CloseMouth,inferred,game/ai?,O
 0x71005fe88c,336,fn_71005fe88c,unknown,game/ai?,O
