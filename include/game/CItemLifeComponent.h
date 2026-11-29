@@ -12,6 +12,9 @@ struct UnkStruct_710024fa0c;
 struct UnkStruct_7100233684;
 struct UnkProperty;
 struct UnkLifeComponent_A5_b71;
+struct UnkItemLifeUpdate_ovb0114;
+// The update: steps the colour towards its goal and hands it to the target object.
+void fn_71008e1174(UnkItemLifeUpdate_ovb0114* self, f32 dt);
 void fn_71008e04e8(UnkLifeComponent_A5_b71* self);
 void fn_71008e05e8(void* self);
 void fn_71008e0adc(UnkPowerUpLifeBase_ovb0126* self, CBlackboard* blackboard);

@@ -5,6 +5,7 @@
 // normal faces the direction closely enough.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"

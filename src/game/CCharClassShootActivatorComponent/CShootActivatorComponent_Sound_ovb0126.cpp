@@ -6,14 +6,13 @@
 // +0x450 (fn_7100d7c45c). Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
+#include "game/CItemLifeComponent.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
 struct UnkInterp_7100105d34;
 
-struct UnkItemLifeUpdate_ovb0114;
-void fn_71008e1174(UnkItemLifeUpdate_ovb0114* self, f32 dt);
 struct UnkActor;
 struct UnkStrIdPathPair;
 
