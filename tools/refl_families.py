@@ -29,11 +29,12 @@ macro makes (T::refl_GetClass and the descriptor constructor) it is the macro's 
 In reach: each identifier of the text is looked up in the source and the headers it includes (under include/
 and beside the source, followed through their own includes). A macro's definition is text of the same step.
 Step 1 is the declarations of those identifiers: a struct, class, union or enum's whole block, and the
-statement that declares a function, member, variable or alias of that name (not a constructor or destructor,
-which its type's block has, and not the statements inside a function's body). Step 2 is the blocks of the types
+statement that declares a function, member, variable or alias of that name (not a constructor, a destructor
+or a member defined out of its class, which the type's block has, and not the statements inside a function's body). Step 2 is the blocks of the types
 that the step-1 statements name (the type of a member the text names, the return and parameter types of a
-function it calls); a type's block is not followed further, so a base class or a member's type inside it is
-out of reach. A string DREAD_REFLECTED_FIELD_OF names a type by is looked up as the source does, in
+function it calls). A class's inherited members are its members, so every type block reached brings the blocks
+of its base classes, all the way up (the coordinator's review of #729); the types of the members inside a
+block are not followed. A string DREAD_REFLECTED_FIELD_OF names a type by is looked up as the source does, in
 src/reflection/ReflectedTypes.h (the statement after the comparison with that name). Lookups are by name
 only, with no scopes or overloads, so a name two headers declare brings both: the rule errs towards
 reflection-open.
@@ -159,8 +160,10 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
             m = _USING.match(chunk)
             named = _LABEL.sub(" ", chunk).rstrip()   # `T object asm("label")` declares `object`
             call = None if m else next((c for c in _BEFORE_PAREN.finditer(named) if c.group(1) not in _NOT_A_NAME), None)
-            if call and not _SPECIFIERS.sub("", named[:call.start(1)]).strip():
-                continue   # no type before the name: a constructor or destructor (its type's block has it), a macro's use
+            if call and (not _SPECIFIERS.sub("", named[:call.start(1)]).strip()
+                         or named[:call.start(1)].rstrip().endswith("::")):
+                continue   # no type before the name: a constructor or destructor (its type's block has it), a macro's
+                #            use; `T::name(`: a member's definition out of its class, which the class's block declares
             name = m.group(1) if m else call.group(1) if call else None
             if name is None:
                 m = _LAST_NAME.search(named)
@@ -271,8 +274,26 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int = DEPTH) 
                     found += [(step, t, name) for t in headers.facts(d)[0]]
                     if not is_type:
                         nxt.append(d)   # the rule goes on from what a statement names, not from a type's block
+                        continue
+                    bases = [(name, d)]   # but a class's inherited members are its members: its bases, all the way up
+                    while bases:
+                        via, block = bases.pop()
+                        for base in base_names(block):
+                            for path2, is_type2, b in headers.decls.get(base, ()):
+                                if is_type2 and path2 in visible and (b, True) not in seen:
+                                    seen.add((b, True))
+                                    found += [(step, t, f"{via} : {base}") for t in headers.facts(b)[0]]
+                                    bases.append((base, b))
         layer = nxt
     return found
+
+
+def base_names(block: str) -> list[str]:
+    """The names in the base list of a struct or class's block (`class A : public ns::B<C>, D {` gives ns, B, C, D:
+    by name only, as every lookup here)."""
+    head = block[:block.find("{")] if "{" in block else ""
+    m = re.search(r"(?<!:):(?!:)(.*)$", head, re.S)
+    return [n for n in _IDENT.findall(m.group(1)) if n not in _NOT_A_NAME] if m else []
 
 
 def class_of(name: str) -> tuple[str, str] | None:

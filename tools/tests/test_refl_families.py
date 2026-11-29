@@ -45,12 +45,15 @@ const base::reflection::CClass* Describe(const char* name, const base::reflectio
 
 HEADERS = {
     "include/shared.h": SHARED,
-    # a declared class with typed members; its base has a member nothing describes
+    # a declared class with typed members and a typed base (the parent its macro names, CBase, has a pad)
     "include/reflected/CGood.h": """\
 #include "reflected/CBase.h"
 #include "math/CVec.h"
 #include "math/CBlob.h"
-class CGood : public CBase {
+struct CPlain {
+    u32 nCount;
+};
+class CGood : public CPlain {
 public:
     static bool refl_Equals(const void* a, const void* b);
     static void refl_AddFields(base::reflection::CClass* cls);
@@ -66,6 +69,26 @@ public:
                                  "    u8 pad_0x8[0x10];\n};\n",
     "include/math/CVec.h": "struct CVec {\n    f32 x, y;\n};\n",
     "include/math/CBlob.h": "struct CBlob {\n    CBlob() asm(\"fn_7100000040\");\n    u32 count;\n};\n",
+    # a class whose own block is clean, two bases below one with a member nothing describes
+    "include/reflected/CChild.h": """\
+#include "reflected/CMid.h"
+class CChild : public game::CMid {
+public:
+    static s32 refl_Hash();
+    f32 fTime;
+};
+""",
+    "include/reflected/CMid.h": """\
+namespace game {
+struct CRoot {
+    u8 pad_0x8[0x10];
+};
+class CMid : public CRoot {
+public:
+    u32 nFlags;
+};
+}
+""",
     # a declared class with a member nothing describes
     "include/reflected/CPadded.h": "class CPadded {\npublic:\n    static s32 refl_Hash();\n    u8 pad_0x8[0x20];\n};\n",
     "src/reflection/ReflectedTypes.h": """\
@@ -84,6 +107,7 @@ SOURCE = """\
 #include "ReflectedTypes.h"
 #include "reflected/CGood.h"
 #include "reflected/CPadded.h"
+#include "reflected/CChild.h"
 using base::reflection::CClass;
 void fn_7100000050();
 
@@ -117,6 +141,10 @@ DREAD_REFLECTED_DECLARED_CLASS(CGood, CBase);
 s32 CPadded::refl_Hash() { return -1; }
 DREAD_REFLECTED_DECLARED_CLASS(CPadded, CBase);
 
+// CChild
+s32 CChild::refl_Hash() { return -1; }
+DREAD_REFLECTED_DECLARED_CLASS(CChild, game::CMid);
+
 // game::CBare
 namespace game::CBare {
 bool refl_Equals(const void* a, const void* b) { return a == b; }
@@ -136,6 +164,7 @@ NAMES = {
     "CGood::refl_Raw": "reflection-open",              # an offset cast in its own text
     "CGood::refl_GetClass": "reflection-open",         # the macro's line names CBase, which has a pad
     "base::reflection::CClass::CClass<CGood::refl_Description>": "reflection-open",
+    "CChild::refl_Hash": "reflection-open",            # an inherited member: a base of its base has a pad
     "CGood::refl_Invoke": "reflection-functions",
     "CPadded::refl_Hash": "reflection-open",           # its own class has a member nothing describes
     "game::CBare::refl_Equals": "reflection-undeclared",
@@ -176,6 +205,11 @@ class Classify(unittest.TestCase):
             self.assertEqual(why("CGood::refl_Raw")[1][0][0], 0)
             self.assertEqual(why("CPadded::refl_Hash")[1], [(1, "pad_0x8", "CPadded")])
             self.assertEqual(why("CGood::refl_GetClass")[1], [(1, "pad_0x8", "CBase")])
+            # a class's inherited members are its members: its bases are in reach, all the way up
+            self.assertEqual(why("CChild::refl_Hash")[1], [(1, "pad_0x8", "CMid : CRoot")])
+            self.assertEqual(rf.base_names("class A : public ns::B<C>, private D {"), ["ns", "B", "C", "D"])
+            self.assertEqual(rf.base_names("struct A {"), [])
+            self.assertEqual(rf.base_names("struct ns::A {"), [])
             # one step fewer does not see a type that a named declaration names; none sees only the text
             self.assertEqual(why("CGood::refl_Blob", 1)[0], "reflection-declared")
             self.assertEqual(why("CPadded::refl_Hash", 0)[0], "reflection-declared")
@@ -251,7 +285,7 @@ class Counted(unittest.TestCase):
         subs = n["subfamilies"]["reflection"]
         self.assertEqual(list(subs), list(rf.SUBFAMILIES))
         self.assertEqual({s: v["functions"] for s, v in subs.items()},
-                         {"reflection-declared": 2, "reflection-open": 7, "reflection-functions": 1,
+                         {"reflection-declared": 2, "reflection-open": 8, "reflection-functions": 1,
                           "reflection-undeclared": 2, "reflection-other": 3})
         self.assertEqual(sum(v["functions"] for v in subs.values()), n["generated"]["reflection"]["matching"]["functions"])
         self.assertEqual({v["state"] for v in subs.values()}, {"not read"})
@@ -302,7 +336,7 @@ class Counted(unittest.TestCase):
                       "placeholder in reach; matching): read and passed (2026-11-29, a sample of 20), counted | 2 | "
                       "0.00 MB | 2.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
-        self.assertIn("read and failed (2026-11-29, a sample of 20), not counted | 7 |", text)
+        self.assertIn("read and failed (2026-11-29, a sample of 20), not counted | 8 |", text)
         self.assertIn("matching): not read, not counted | 3 |", text)
         self.assertNotIn("Generated `src/reflection/`, clean, not yet read", text)
         self.assertNotIn("Generated, read and failed: `reflection", text)   # each is in its sub-family's row
