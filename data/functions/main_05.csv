@@ -315,7 +315,7 @@ address,size,name,name_source,subsystem,status
 0x710051270c,1160,fn_710051270c,unknown,ai/behaviortree?,U
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
 0x7100512e60,788,fn_7100512e60,unknown,ai/behaviortree?,U
-0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,U
+0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,O
 0x710051327c,556,fn_710051327c,unknown,ai/behaviortree?,U
 0x71005134a8,540,fn_71005134a8,unknown,ai/behaviortree?,U
 0x71005136c4,8,fn_71005136c4,unknown,ai/behaviortree?,O
