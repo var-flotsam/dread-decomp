@@ -40,6 +40,7 @@ import refl_attrs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "src" / "reflection_types"
+LOCAL_OUT = ROOT / "src" / "reflection"  # tools/gen_reflection.py's: the pointer types of a local class
 BASE = 0x7100000000
 REF_GETTER = 0x71000081E8          # refl_GetType<char const*>
 KIND_HASH = 0x7100001570
@@ -576,6 +577,32 @@ def keyed_pointers(named_ptrs: dict[int, str], pairs: list, inline_ptrs: list) -
             if POINTER_NAMES.get(names[g]) == 1 and names[g] not in inline}
 
 
+def keyed_local_pointers(orig: asmdiff.Original, local: list, pairs: list, inline_ptrs: list) -> dict[int, str]:
+    """{getter: T} of the pointer types with a local pointee (scan's local pairs, which
+    tools/gen_reflection.py writes in the pointee's file) that can be keyed by T itself there: a name that
+    parses (pointer_value_type), every CType slot a function no hand-written source defines, the name one
+    getter's in the original (POINTER_NAMES) and T no other pointer type's. Whether T's classes are declared
+    in that file is the file's to say (gen_reflection.local_pointers_by_type)."""
+    by_hand = defined_by_hand()
+    inline = {name for _, name, _ in inline_ptrs}
+    taken = {vt[0] for _, name, _, _ in pairs if (vt := pointer_value_type(name))}
+    out: dict[int, str] = {}
+    for g, name, init, _, _ in local:
+        vt = pointer_value_type(name)
+        slots = pointer_slots(orig, init)
+        if (vt and slots and not set(slots.values()) & by_hand and POINTER_NAMES.get(name) == 1
+                and name not in inline and vt[0] not in taken and vt[0] not in out.values()):
+            out[g] = vt[0]
+    return out
+
+
+def local_pointer_names(orig: asmdiff.Original, getter: int, init: int, canon: str) -> dict[int, str]:
+    """data/functions/ names of a type-keyed local pointer type: its getter (refl_GetType<T>), its descriptor
+    constructor (refl_InitType<T>) and its value operations (ValueOps<T>), as llvm-cxxfilt spells them."""
+    names = {**type_keyed_names(getter, init, canon), **pointer_ops_names(orig, init, canon)}
+    return {a: demangled_spelling(n) for a, n in names.items()}
+
+
 # A related type's getter (key, element, iterator, const_iterator, pointee) called by address, and the
 # explicit instantiation (definition or declaration) of a type-keyed getter, a pointer type's or a plain type's.
 RELATED_RE = re.compile(r"^(    static const CType\* \w+\(\) \{ return )fn_([0-9a-f]{10})\(\); \}$")
@@ -741,14 +768,16 @@ KEYED_PLAIN_RE = re.compile(r"^template const base::reflection::CType& base::ref
 
 def reflection_names(orig: asmdiff.Original, version: str, keyed: dict[int, str] | None = None) -> dict[int, str]:
     """data/functions/ names of the enums, flag sets, pointer and plain types written in their named form in
-    src/reflection_types/ (tools/gen_functions_csv.py). `keyed` receives those of the type-keyed descriptions'
-    getters and constructors (type_keyed_names), which replace the names reflection data gives them."""
+    src/reflection_types/, and of the pointer types of a local class written keyed by type in src/reflection/
+    (tools/gen_functions_csv.py). `keyed` receives those of the type-keyed descriptions' getters and
+    constructors (type_keyed_names), which replace the names reflection data gives them."""
     texts_all = [f.read_text(encoding="utf-8") for f in OUT.glob("*_types_*.cpp")]
     written = {m.group(1) for text in texts_all for m in ENUM_OPS_RE.finditer(text)}
     keyed_written = {m.group(1) for text in texts_all for m in KEYED_INIT_RE.finditer(text)}
     keyed_plain_written = {m.group(1) for text in texts_all for m in KEYED_PLAIN_RE.finditer(text)}
     keyed_found: dict[int, str] = {}
-    pairs, _, enums, _ = scan(orig)
+    pairs, local, enums, _ = scan(orig)
+    local_inits = {p[0]: p[2] for p in local}
     out = {}
     named = enum_names(orig, version, enums)
     for init, (name, _) in named.items():
@@ -767,6 +796,13 @@ def reflection_names(orig: asmdiff.Original, version: str, keyed: dict[int, str]
             out.update(pointer_ops_names(orig, inits[g], canon))
             if g in by_type and canon in keyed_written:
                 keyed_found.update(type_keyed_names(g, inits[g], canon))
+    # the pointer types of a local class that src/reflection/ writes keyed by type (tools/gen_reflection.py)
+    local_written = {m.group(1) for f in sorted(LOCAL_OUT.glob("*.cpp"))
+                     for m in KEYED_INIT_RE.finditer(f.read_text(encoding="utf-8"))}
+    for g, canon in keyed_local_pointers(orig, local, pairs, inline_ptrs).items():
+        if canon in local_written:
+            out.update(pointer_ops_names(orig, local_inits[g], canon))
+            keyed_found.update(type_keyed_names(g, local_inits[g], canon))
     named_prims = {g: v for g, b in prims if (v := primitive_value_type(b))}
     named_prims.update({g: c for g, b in prims if (c := primitive_class(b))})
     for g, v in keyed_primitives(named_prims).items():

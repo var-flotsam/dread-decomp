@@ -250,6 +250,30 @@ class TypeKeyed(unittest.TestCase):
             keyed = gt.keyed_pointers({1: "a::CFoo*", 2: "a::CBar*", 3: "a::CBaz*"}, pairs, [(9, "a::CBaz*", [])])
         self.assertEqual(keyed, {1: "a::CFoo*"})
 
+    def test_local_pointers_keyed_by_type(self):
+        # (getter, name, init, traits, pointee getter): a plain pointer, a name two getters have, an owning
+        # pointer (its name is not a T*), a type another file's pointer type already is, an inline getter's
+        # name, a slot a hand-written source defines
+        local = [(1, "a::CFoo*", 10, [], 100), (2, "a::CBar*", 20, [], 100), (3, "std::unique_ptr<a::CFoo>", 30, [], 100),
+                 (4, "a::CQux*", 40, [], 100), (5, "a::CBaz*", 50, [], 100), (6, "a::CHand*", 60, [], 100)]
+        names = {"a::CFoo*": 1, "a::CBar*": 2, "std::unique_ptr<a::CFoo>": 1, "a::CQux*": 1, "a::CBaz*": 1, "a::CHand*": 1}
+        with mock.patch.dict(gt.POINTER_NAMES, names, clear=True), \
+                mock.patch.object(gt, "pointer_slots", side_effect=lambda orig, init: {0x28: init + 1}), \
+                mock.patch.object(gt, "defined_by_hand", return_value={61}):
+            keyed = gt.keyed_local_pointers(None, local, [(7, "a::CQux *", 70, [])], [(9, "a::CBaz*", [])])
+            self.assertEqual(keyed, {1: "a::CFoo*"})
+            # without its slots (one holds no function), a type keeps its address form
+            with mock.patch.object(gt, "pointer_slots", return_value=None):
+                self.assertEqual(gt.keyed_local_pointers(None, local, [], []), {})
+
+    def test_local_pointer_names(self):
+        with mock.patch.object(gt, "pointer_slots", return_value={0x28: 11, 0x68: 12}):
+            names = gt.local_pointer_names(None, 1, 10, "a::CFoo const*")
+        self.assertEqual(names, {1: "base::reflection::refl_GetType<a::CFoo const*>",
+                                 10: "base::reflection::refl_InitType<a::CFoo const*>",
+                                 11: "base::reflection::ValueOps<a::CFoo const*>::Construct",
+                                 12: "base::reflection::ValueOps<a::CFoo const*>::TypeOf"})
+
     def test_related_types_by_type(self):
         block = ["template <>", "struct base::reflection::PointerTypeDescription<a::CFoo**> {",
                  "    static const CType* pointee() { return fn_7100000100(); }",

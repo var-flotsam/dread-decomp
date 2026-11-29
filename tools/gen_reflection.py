@@ -1276,6 +1276,69 @@ def without_unused_declared_usings(text: str) -> str:
     return chr(10).join(lines)
 
 
+# A pointer type of a local class in the address form (gen_types.emit): its description and getter under
+# UnkRefl_fn_<addr> tags.
+LOCAL_POINTER_RE = re.compile(
+    r"^struct UnkRefl_fn_(?P<init>[0-9a-f]+);\n"
+    r"struct UnkRefl_fn_(?P<getter>[0-9a-f]+);\n"
+    r"template <>\n"
+    r"struct base::reflection::PointerTypeDescription<UnkRefl_fn_(?P=init)> \{\n"
+    r"(?P<body>(?:    .*\n)+?)"
+    r"\};\n"
+    r"template <>\n"
+    r"struct base::reflection::PointerTypeGetter<UnkRefl_fn_(?P=getter)> \{\n"
+    r"    static constexpr const char\* name = .*;\n"
+    r"    using Init = UnkRefl_fn_(?P=init);\n"
+    r"\};\n"
+    r"template base::reflection::CPointerType::CPointerType\(const base::global::CStrId&, UnkRefl_fn_(?P=init)\*, void\*\);\n"
+    r"template const base::reflection::CType\* base::reflection::refl_GetPointerType<UnkRefl_fn_(?P=getter)>\(\);\n", re.M)
+
+
+def local_pointers_by_type(text: str, keyed: dict[int, tuple[str, str]], includes: dict[str, str]) -> tuple[str, set[int]]:
+    """(`text` with each pointer type of a local class in `keyed` ({getter: (T, the type's name)},
+    gen_types.keyed_local_pointers) keyed by T itself, the getters so written): PointerType<T>::Get
+    (base/reflection/CPointerType.h), its description and constructor instantiated for T, and its value
+    operations from ValueOps<T> (base/reflection/ValueOps.h) in place of nine slots by address. Only where the
+    text includes the header of every class T names (`includes`: class -> header); the declarations of the slots
+    it no longer names go."""
+    done: set[int] = set()
+    freed: set[str] = set()
+    extra: list[str] = []
+
+    def one(m: re.Match) -> str:
+        getter = int(m.group("getter"), 16)
+        if getter not in keyed:
+            return m.group(0)
+        canon, name = keyed[getter]
+        node = gen_types.pointer_value_type(canon)[1]
+        classes, _ = gen_types.type_names(node)
+        if not all(c in includes and f'#include "{includes[c]}"' in text for c in classes):
+            return m.group(0)
+        body = m.group("body").rstrip(chr(10)).split(chr(10))
+        lines = gen_types.emit_pointer_ops(getter, name, int(m.group("init"), 16), body, canon, keyed=True)
+        # the classes are the text's own; the specialisation's return type is named outside the class's scope
+        declared = {gen_types.declare_in(c.rpartition("::")[0], f"class {c.rpartition('::')[2]};") for c in classes}
+        lines = [line.replace("const CType& base::reflection::ValueOps<", "const base::reflection::CType& base::reflection::ValueOps<")
+                 for line in lines if line not in declared]
+        freed.update(n for line in body if line not in lines for n in re.findall(r"&(fn_[0-9a-f]+);", line))
+        if canon.startswith("base::reflection::CollectionTypeMapper<"):
+            # an element iterator is a member of its collection's mapper: the vector's header declares the vector
+            extra.extend(['#include "base/global/CRntVector.h"', '#include "base/reflection/CollectionTypeMapper.h"'])
+            lines = [line for line in lines if line != "namespace base::global { template <class> class CRntVector; }"]
+        done.add(getter)
+        return chr(10).join(lines) + chr(10)
+
+    new = LOCAL_POINTER_RE.sub(one, text)
+    if not done:
+        return text, done
+    for n in sorted(freed):
+        if len(re.findall(rf"\b{n}\b", new)) == 1:
+            new = new.replace(f"void {n}();{chr(10)}", "")
+    for include in ['#include "base/reflection/ValueOps.h"', *extra]:
+        new = with_include(new, include)
+    return new, done
+
+
 def unconverted_classes(texts: list[str], includes: dict[str, str]) -> list[str]:
     """The declared classes (`includes`) whose getter no text writes in the declared form: their source kept
     the namespace form, which their header's class would clash with."""
@@ -1427,7 +1490,7 @@ def main() -> int:
 
     # Types whose descriptor constructor uses a class of this TU (pointer types to it,
     # collections of it): (lines, addresses that must match, the class getter).
-    _, local_ptrs, _, ptr_decls = gen_types.scan(orig)
+    type_pairs, local_ptrs, _, ptr_decls = gen_types.scan(orig)
     _, local_colls = gen_types.scan_collections(orig, ptr_decls)
     items_by_getter: dict[int, list] = {}
     for p in local_ptrs:
@@ -1866,6 +1929,52 @@ def main() -> int:
         new = without_unused_declared_usings(with_declared_classes(new, *declared))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))
+    # Pointer types of a local class, by type, where the file now declares the class: each file that changes is
+    # compiled and compared first, and a type whose getter, constructor or value operations do not come out
+    # byte-identical keeps its address form.
+    local_keyed = gen_types.keyed_local_pointers(orig, local_ptrs, type_pairs, gen_types.scan_primitives(orig, set())[1])
+    local_names = {p[0]: gen_types.local_pointer_names(orig, p[0], p[2], local_keyed[p[0]])
+                   for p in local_ptrs if p[0] in local_keyed}
+    pointer_names = dict(readable_names)
+    for names_of_type in local_names.values():
+        for addr, n in names_of_type.items():
+            for key in [n, *asmdiff.name_aliases(n)]:
+                pointer_names[key] = addr
+    pointer_work = ROOT / "build" / "reflection_local_pointers"
+    pointer_work.mkdir(parents=True, exist_ok=True)
+
+    def matching(f: Path, text: str) -> set[int]:
+        trial, obj = f.with_name(f"{f.stem}.local_pointers.cpp"), pointer_work / f"{f.stem}.o"
+        trial.write_text(text, encoding="utf-8", newline=chr(10))
+        try:
+            if subprocess.run(buildcfg.cxx_command(trial, obj), capture_output=True, text=True).returncode != 0:
+                return set()
+        finally:
+            trial.unlink()
+        functions = asmdiff.read_object(obj)
+        demangled = asmdiff.demangle([fn.symbol for fn in functions], strip=False)
+        results = asmdiff.diff_functions(
+            functions, orig, lambda sym: pointer_names.get(asmdiff.strip_params(demangled.get(sym, sym))), strict=True)
+        return {res.address for res in results if res.matching}
+
+    def by_pointer_type(f: Path) -> int:
+        old = f.read_text(encoding="utf-8")
+        want = {p[0]: (local_keyed[p[0]], p[1]) for p in local_ptrs if p[0] in local_keyed}
+        for _ in range(2):
+            new, done = local_pointers_by_type(old, want, declared[0])
+            if not done:
+                return 0
+            ok = matching(f, new)
+            good = {g for g in done if set(local_names[g]) <= ok}
+            if good == done:
+                f.write_text(new, encoding="utf-8", newline=chr(10))
+                return len(done)
+            want = {g: want[g] for g in good}
+        return 0
+    with ThreadPoolExecutor() as pool:
+        pointers_by_type = sum(pool.map(by_pointer_type, sorted(OUT.glob("*.cpp"))))
+    print(f"pointer types of a local class keyed by type: {pointers_by_type} of {len(local_keyed)} whose name and "
+          f"slots allow it")
     missed = unconverted_classes([f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], declared[0])
     if missed:
         print(f"error: {len(missed)} classes tools/gen_classes.py declares kept the namespace form in "
