@@ -1,6 +1,6 @@
 // Unit 2737 (a scheduler of timed objects, no reliable name): three singly linked lists of objects
 // (all of them, those waiting to join, those that have finished): the move to the finished list, the
-// destruction of the finished objects and the destructor. Names and layouts are placeholders.
+// queueing of a new object, the destruction of the finished objects and the destructor. Names and layouts are placeholders.
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2662.h"
@@ -31,6 +31,9 @@ static_assert(sizeof(UnkList_b0253) == 0x30, "UnkList_b0253 layout");
 static_assert(__builtin_offsetof(UnkScheduler_b0253, next_id) == 0x90, "UnkScheduler_b0253 layout");
 
 extern char g_unk_7101cb5598[];  // the list base's vtable
+// A timed object's constructor (0x50 bytes), and what it does when its time has run out.
+void* fn_7101073b80(void* object, f32 time, u32 id, u32 a, u32 b, void* x, void* y, void* z);
+void fn_7101073c30(UnkTimed_b0253* object);
 
 // The position of a value in a list, or -1.
 static inline s32 IndexOf(UnkList_b0253& list, u64 value) {
@@ -82,6 +85,21 @@ void fn_71011a5958(UnkScheduler_b0253* self, UnkTimed_b0253* object) {
         self->finished.PushBack(value);
     if (IndexOf(self->pending, value) >= 0)
         RemoveValue(self->pending, value);
+}
+
+// Queues an object: at once as finished when it has no time, else as waiting.
+u32 fn_71011a5ac0(UnkScheduler_b0253* self, u32 a, u32 b, f32 time, void* x, void* y, void* z) {
+    u32 id = self->next_id;
+    self->next_id = id + 1;
+    UnkTimed_b0253* object = static_cast<UnkTimed_b0253*>(fn_71000839a0(0x50, 5));
+    fn_7101073b80(object, time, id, a & 1, b & 1, x, y, z);
+    if (time < 0.0f) {
+        fn_7101073c30(object);
+        fn_71011a5958(self, object);
+    } else {
+        self->pending.PushBack(reinterpret_cast<u64>(object));
+    }
+    return id;
 }
 
 // Frees the nodes of a list, leaving it empty.
