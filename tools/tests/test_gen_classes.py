@@ -110,6 +110,13 @@ class ExtraTables(unittest.TestCase):
         mid = {**FIELDS, "CMid": [(0x10, "sName", "base::global::CStrId")]}
         self.assertEqual(gc.data_size("CMid", TYPES, mid, extra), 0x18)
 
+    def test_a_root_keeps_a_class_pointer(self):
+        root = "base::core::CRoot"
+        extra = gc.Extra(members={root: [member(root, "0x8", "const base::reflection::CClass*", "cls")]})
+        lines, _ = gc.class_lines(root, TYPES, FIELDS, extra)
+        self.assertIn("    const base::reflection::CClass* cls;  // 0x8", lines)
+        self.assertFalse([line for line in lines if "pad_0x" in line])
+
     def test_init_row_and_overlaps(self):
         extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x1c", "bool", "bOn", init="true")]})
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, extra)[0])

@@ -26,7 +26,15 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CTrack();
-    u8 pad_0x8[0x10];
+    const base::reflection::CClass* cls;  // 0x8: the track's class, which a search by class compares (the name is inferred)
+    f32 start;  // 0x10: the time from which it covers its timeline (the name is inferred)
+    f32 end;  // 0x14: the time up to which it covers it (the name is inferred)
 };
 }  // namespace base::global::timeline
 static_assert(sizeof(base::global::timeline::CTrack) == 0x18, "base::global::timeline::CTrack size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::global::timeline::CTrack, cls) == 0x8, "base::global::timeline::CTrack::cls");
+static_assert(offsetof(base::global::timeline::CTrack, start) == 0x10, "base::global::timeline::CTrack::start");
+static_assert(offsetof(base::global::timeline::CTrack, end) == 0x14, "base::global::timeline::CTrack::end");
+#pragma GCC diagnostic pop
