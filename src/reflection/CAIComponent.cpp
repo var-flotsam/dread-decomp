@@ -38,7 +38,7 @@ namespace CAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddPresetLogicPath") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddPresetLogicPath", &base::reflection::TypeObject<void>::object, 0, fn_7101115758);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddPresetLogicPath", &base::reflection::TypeObject<void>::object, ByValue, fn_7101115758);
         fn_71011155bc(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Add Preset Navigation Path");
     }
@@ -64,7 +64,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<SFallBackPath>", "tFallbackPaths", 0x1390);
     DREAD_REFLECTED_FIELD_OF("IPath::EType", "ePathType", 0x13b8, (DefaultValue, 2));
     DREAD_REFLECTED_FIELD(bool, "bIndividualRequiresActivationPerception", 0x121c, (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreAttack_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7101115c1c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreAttack_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7101115c1c);
     DREAD_REFLECTED_FUNCTION("_m_bIgnoreAttack_SetterFunction")
         fn_71010f7fc0(fn, "_m_bIgnoreAttack_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreAttack", (DefaultValue, false), (Description, "Ignore Attack?"));

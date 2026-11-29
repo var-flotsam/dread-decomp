@@ -25,7 +25,7 @@ void fn_71008e70f4(CFunction* fn, const char* name);
 void CCharClassLightingComponent::refl_AddAttributes(CClass*) {}
 void CCharClassLightingComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sLightsDefPath", offsetof(CCharClassLightingComponent, sLightsDefPath));
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008e8694);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008e8694);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
         fn_71008e70f4(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));

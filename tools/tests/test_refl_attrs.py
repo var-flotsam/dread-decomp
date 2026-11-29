@@ -293,3 +293,27 @@ class ReadableFields(unittest.TestCase):
             "    field0->attrs.Add<s32>(fn_710025daa0(), &g_unk_71727bc110, 0);",
         ]
         self.assertEqual(ra.readable_fields(lines), lines)
+
+
+class ResultFlags(unittest.TestCase):
+    def test_the_16_bit_store_is_two_bools(self):
+        self.assertEqual(ra.result_flags(0x0), (False, False))
+        self.assertEqual(ra.result_flags(0x1), (True, False))    # the byte at +0xb2
+        self.assertEqual(ra.result_flags(0x100), (False, True))  # the byte at +0xb3
+        self.assertEqual(ra.result_flags(0x101), (True, True))
+
+    def test_other_values_are_not_flags(self):
+        for value in (0x2, 0x200, 0x102, 0xFFFF, 0x10001):
+            self.assertIsNone(ra.result_flags(value))
+            self.assertIsNone(ra.result_statements(value, "    "))
+
+    def test_statements_set_both_members_by_name(self):
+        self.assertEqual(ra.result_statements(0x101, "    "),
+                         ["    fn->returns_reference = true;", "    fn->returns_const = true;"])
+        self.assertEqual(ra.result_statements(0x100, "        "),
+                         ["        fn->returns_reference = false;", "        fn->returns_const = true;"])
+        self.assertEqual(ra.result_statements(0, ""), ["fn->returns_reference = false;", "fn->returns_const = false;"])
+
+    def test_every_pair_has_a_word(self):
+        self.assertEqual({ra.RESULT_WORDS[ra.result_flags(v)] for v in (0x0, 0x1, 0x100, 0x101)},
+                         {"ByValue", "ByReference", "ByConstValue", "ByConstReference"})

@@ -29,7 +29,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("pShape", true), base::reflection::PointerType<game::logic::collision::CShape*>::Get(), 0xffffffff, -1, -1);
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_pShape_GetterFunction", base::reflection::PointerType<game::logic::collision::CShape*>::Get(), 0, fn_7100d3f7f4);
+        DREAD_REFLECTED_FUNCTION_OF("_m_pShape_GetterFunction", base::reflection::PointerType<game::logic::collision::CShape*>::Get(), ByValue, fn_7100d3f7f4);
     }();
     fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("pShape")), cls->m_functions.size() - 1);
 }

@@ -21,7 +21,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 void fn_71008a34f0();
 void CLandmarkComponent::refl_AddAttributes(CClass*) {}
 void CLandmarkComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sLandmarkID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71008a34f0);
+    DREAD_REFLECTED_FUNCTION_OF("_sLandmarkID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71008a34f0);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sLandmarkID", (Persistence, 0), (Description, base::global::CRntString("Landmark ID")));
 }
 bool CLandmarkComponent::refl_Equals(const void*, const void*) { return false; }

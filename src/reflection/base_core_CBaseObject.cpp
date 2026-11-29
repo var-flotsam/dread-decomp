@@ -21,7 +21,7 @@ void fn_7100024edc();
 void base::core::CBaseObject::refl_AddAttributes(CClass*) {}
 void base::core::CBaseObject::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("PrintTypeLists") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("PrintTypeLists", &base::reflection::TypeObject<void>::object, 0, fn_7100024edc);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("PrintTypeLists", &base::reflection::TypeObject<void>::object, ByValue, fn_7100024edc);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Print type vars");
     }
 }

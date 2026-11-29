@@ -30,7 +30,7 @@ void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("AI", true));
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sLogicShapesEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_7100c13308);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sLogicShapesEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c13308);
     DREAD_REFLECTED_FUNCTION("_m_sLogicShapesEnabled_SetterFunction")
         fn_7100c12908(fn, "_m_sLogicShapesEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLogicShapesEnabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Logic Shapes Enabled"));

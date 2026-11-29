@@ -27,7 +27,7 @@ void fn_7100a12648(CFunction* fn, const char* name);
 namespace CSwifterSpawnGroupComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_eDirection_GetterFunction", &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, 0, fn_7100a13530);
+    DREAD_REFLECTED_FUNCTION_OF("_m_eDirection_GetterFunction", &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, ByValue, fn_7100a13530);
     DREAD_REFLECTED_FUNCTION("_m_eDirection_SetterFunction")
         fn_7100a12648(fn, "_m_eDirection_SetterFunction");
     CVariable* field0 = AddReflectedField(cls, CStrId("eDirection", true), &base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);

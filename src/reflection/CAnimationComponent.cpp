@@ -45,7 +45,7 @@ void CAnimationComponent::refl_AddFields(CClass* cls) {
         fn_71011755d8(fn, "IsPlayingAnim");
     DREAD_REFLECTED_FUNCTION("IsPlayingAnimLike")
         fn_710117568c(fn, "IsPlayingAnimLike");
-    DREAD_REFLECTED_FUNCTION_OF("ClearActions", &base::reflection::TypeObject<void>::object, 0, fn_710117c12c);
+    DREAD_REFLECTED_FUNCTION_OF("ClearActions", &base::reflection::TypeObject<void>::object, ByValue, fn_710117c12c);
     DREAD_REFLECTED_FUNCTION("SetActionFromEditor")
         fn_7101175740(fn, "SetActionFromEditor");
 }

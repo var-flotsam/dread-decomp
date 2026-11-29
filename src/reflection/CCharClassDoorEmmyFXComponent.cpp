@@ -22,7 +22,7 @@ void fn_71007b6f68();
 void fn_71007b5464(CFunction* fn, const char* name);
 void CCharClassDoorEmmyFXComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorEmmyFXComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fLockedTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71007b6f68);
+    DREAD_REFLECTED_FUNCTION_OF("_fLockedTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007b6f68);
     DREAD_REFLECTED_FUNCTION("_fLockedTime_SetterFunction")
         fn_71007b5464(fn, "_fLockedTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fLockedTime", (DefaultValue, 5.0f));

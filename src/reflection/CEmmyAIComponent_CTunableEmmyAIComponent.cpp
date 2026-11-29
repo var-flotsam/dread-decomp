@@ -73,7 +73,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTunnelWalkTransitionSpeedChasePhase2ProtectorOn", 0x6c, (DefaultValue, 2.0f));
     DREAD_REFLECTED_FIELD(f32, "fTunnelWalkTransitionSpeedChasePhase2ProtectorDestroyed", 0x70, (DefaultValue, 1.3f));
     DREAD_REFLECTED_FIELD(bool, "bDarknessEnabled", 0x74, (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_iMinimapMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_7100564f50);
+    DREAD_REFLECTED_FUNCTION_OF("_iMinimapMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100564f50);
     DREAD_REFLECTED_FUNCTION("_iMinimapMode_SetterFunction")
         fn_710053b4fc(fn, "_iMinimapMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMinimapMode", (DefaultValue, 3));
@@ -172,58 +172,58 @@ void fn_7100565c50();
 namespace CEmmyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sCurrentPatrol_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_7100565044);
+    DREAD_REFLECTED_FUNCTION_OF("_sCurrentPatrol_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100565044);
     DREAD_REFLECTED_FUNCTION("_sCurrentPatrol_SetterFunction")
         fn_710053d6e8(fn, "_sCurrentPatrol_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCurrentPatrol", (Description, "Current patrol"), (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bPerceptionFeedbackEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100565114);
+    DREAD_REFLECTED_FUNCTION_OF("_bPerceptionFeedbackEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100565114);
     DREAD_REFLECTED_FUNCTION("_bPerceptionFeedbackEnabled_SetterFunction")
         fn_710053d864(fn, "_bPerceptionFeedbackEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bPerceptionFeedbackEnabled", (Description, "Perception feedback enabled"), (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bShowBehaviorDebug_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71005651f8);
+    DREAD_REFLECTED_FUNCTION_OF("_bShowBehaviorDebug_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71005651f8);
     DREAD_REFLECTED_FUNCTION("_bShowBehaviorDebug_SetterFunction")
         fn_710053d9e0(fn, "_bShowBehaviorDebug_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bShowBehaviorDebug", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fPhaseDisplacementFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005652f8);
+    DREAD_REFLECTED_FUNCTION_OF("_fPhaseDisplacementFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005652f8);
     DREAD_REFLECTED_FUNCTION("_fPhaseDisplacementFactor_SetterFunction")
         fn_710053db5c(fn, "_fPhaseDisplacementFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPhaseDisplacementFactor", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fGrabQTEFailTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005653dc);
+    DREAD_REFLECTED_FUNCTION_OF("_fGrabQTEFailTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005653dc);
     DREAD_REFLECTED_FUNCTION("_fGrabQTEFailTime_SetterFunction")
         fn_710053dcd8(fn, "_fGrabQTEFailTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGrabQTEFailTime", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bPlayerNoiseEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71005654e4);
+    DREAD_REFLECTED_FUNCTION_OF("_bPlayerNoiseEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71005654e4);
     DREAD_REFLECTED_FUNCTION("_bPlayerNoiseEnabled_SetterFunction")
         fn_710053de54(fn, "_bPlayerNoiseEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bPlayerNoiseEnabled", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fPatrolSearchMaxTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005655dc);
+    DREAD_REFLECTED_FUNCTION_OF("_fPatrolSearchMaxTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005655dc);
     DREAD_REFLECTED_FUNCTION("_fPatrolSearchMaxTime_SetterFunction")
         fn_710053dfd0(fn, "_fPatrolSearchMaxTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPatrolSearchMaxTime", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005656c0);
+    DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005656c0);
     DREAD_REFLECTED_FUNCTION("_fGrabZoomOffset_SetterFunction")
         fn_710053e14c(fn, "_fGrabZoomOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomOffset", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005657a4);
+    DREAD_REFLECTED_FUNCTION_OF("_fGrabZoomTime_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005657a4);
     DREAD_REFLECTED_FUNCTION("_fGrabZoomTime_SetterFunction")
         fn_710053e2c8(fn, "_fGrabZoomTime_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGrabZoomTime", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bTargetDetectionEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100565888);
+    DREAD_REFLECTED_FUNCTION_OF("_bTargetDetectionEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100565888);
     DREAD_REFLECTED_FUNCTION("_bTargetDetectionEnabled_SetterFunction")
         fn_710053e444(fn, "_bTargetDetectionEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bTargetDetectionEnabled", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_bTargetInsideEmmyZone_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100565954);
+    DREAD_REFLECTED_FUNCTION_OF("_bTargetInsideEmmyZone_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100565954);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bTargetInsideEmmyZone", (Persistence, 0));
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>", "tOverrideGrabPosition", 0x2a610);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyOverrideDeathPositionDef>>", "tOverrideDeathPosition", 0x2a638);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>", "tAutoForbiddenEdges", 0x2a660);
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>", "tAutoGlobalSmartLinks", 0x2a688);
     DREAD_REFLECTED_FUNCTION("AddLastTargetPerception") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddLastTargetPerception", &base::reflection::TypeObject<void>::object, 0, fn_7100565b44);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddLastTargetPerception", &base::reflection::TypeObject<void>::object, ByValue, fn_7100565b44);
         fn_71005659a8(fn);
     }
-    DREAD_REFLECTED_FUNCTION_OF("ForceStartChase", &base::reflection::TypeObject<void>::object, 0, fn_7100565c1c);
-    DREAD_REFLECTED_FUNCTION_OF("ForceStopStagger", &base::reflection::TypeObject<void>::object, 0, fn_7100565c50);
+    DREAD_REFLECTED_FUNCTION_OF("ForceStartChase", &base::reflection::TypeObject<void>::object, ByValue, fn_7100565c1c);
+    DREAD_REFLECTED_FUNCTION_OF("ForceStopStagger", &base::reflection::TypeObject<void>::object, ByValue, fn_7100565c50);
     CVariable* field15 = AddReflectedField(cls, CStrId("tLogicShapesToAvoidCornerReposition", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x2a6c8, -1, -1);
     field15->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
     field15->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);

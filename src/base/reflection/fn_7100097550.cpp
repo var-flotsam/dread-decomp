@@ -104,7 +104,8 @@ struct UnkReflFunctionData {
         u32 field_0xb0_w;
         struct {
             u16 field_0xb0;
-            u16 field_0xb2;
+            bool returns_reference;
+            bool returns_const;
         };
     };
 
@@ -121,7 +122,9 @@ struct UnkReflFunctionData {
 static_assert(sizeof(UnkReflFunctionData) == sizeof(CFunction), "CFunction layout");
 static_assert(__builtin_offsetof(UnkReflFunctionData, return_type) == __builtin_offsetof(CFunction, return_type),
               "CFunction layout");
-static_assert(__builtin_offsetof(UnkReflFunctionData, field_0xb2) == __builtin_offsetof(CFunction, field_0xb2),
+static_assert(__builtin_offsetof(UnkReflFunctionData, returns_reference) == __builtin_offsetof(CFunction, returns_reference),
+              "CFunction layout");
+static_assert(__builtin_offsetof(UnkReflFunctionData, returns_const) == __builtin_offsetof(CFunction, returns_const),
               "CFunction layout");
 
 // An attribute value: stored in place, or through `ptr` when flagged (field_0x14 == 1) or

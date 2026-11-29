@@ -22,7 +22,7 @@ void fn_710009f1a4();
 void fn_710009c8a8(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("sName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x8, -1, -1);
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_sBaseTypeName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710009f1a4);
+        DREAD_REFLECTED_FUNCTION_OF("_sBaseTypeName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710009f1a4);
     }();
     CVariable* field1 = AddReflectedField(cls, CStrId("sBaseTypeName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
 }

@@ -35,7 +35,7 @@ void refl_AddFields(CClass* cls) {
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field2 = AddReflectedField(cls, CStrId("wpDeadCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x14e10, -1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FUNCTION_OF("NotifyAfterPresentation", &base::reflection::TypeObject<void>::object, 0, fn_7100698300);
+    DREAD_REFLECTED_FUNCTION_OF("NotifyAfterPresentation", &base::reflection::TypeObject<void>::object, ByValue, fn_7100698300);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }
