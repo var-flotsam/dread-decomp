@@ -113,7 +113,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
         field_0x0 = nullptr;
         type = nullptr;
         kind = 2;
-        fn_71000a18d4(this, base::reflection::UnkReflTypeOf<T>::Get(), &value, true);
+        fn_71000a18d4(this, base::reflection::ValueType<T>(), &value, true);
     }
     UnkOwnedValue_l0f17c8(UnkOwnedValue_l0f17c8&& other) { fn_71000a179c(this, &other); }
     ~UnkOwnedValue_l0f17c8() { fn_71000a1c60(this); }
