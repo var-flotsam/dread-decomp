@@ -38,7 +38,7 @@ struct UnkAltActionArrays_A3_b74 {
     u32 step;                        // 0x60
 };
 
-void CAlternativeActionPlayerComponent_ReserveEntryArrays(UnkAltActionArrays_A3_b74* arrays, u32 capacity);
+void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity);
 
 struct UnkAltActionLink_A3_b74 {
     u8 pad_0x0[0x18];
@@ -72,7 +72,7 @@ static inline void CAlternativeActionPlayerComponent_UnhookLink(UnkAltAction_A3_
 void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f32 a, f32 b) {
     UnkAltActionArrays_A3_b74* arrays = &self->arrays;
     if (arrays->count == arrays->capacity)
-        CAlternativeActionPlayerComponent_ReserveEntryArrays(arrays, arrays->step + arrays->count);
+        fn_710071263c(arrays, arrays->step + arrays->count);
     base::global::CStrId* dst = &arrays->ids[arrays->count];
     base::global::UnkStringData* data = id->data;
     __builtin_memcpy(dst, &data, sizeof(data));
@@ -88,7 +88,7 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
     UnkWeakTarget* track = self->owner->field_0x220;
     CAlternativeActionPlayerComponent_UnhookLink(self, link);
     if (track) {
-        CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+        fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     if (!self->set) {

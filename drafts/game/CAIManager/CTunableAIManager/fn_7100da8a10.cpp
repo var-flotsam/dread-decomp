@@ -20,13 +20,13 @@ struct UnkPoisonFlyReset_b66a4;
 struct UnkVulkranRefList_b66a4;
 struct UnkUnit1055Object_b66a4;
 struct UnkU1038Self_A4_b71;
-bool CPoisonFlyAIComponent_ReleaseNodesAndReloadTunable(UnkPoisonFlyReset_b66a4* self);
+bool fn_7100639ec0(UnkPoisonFlyReset_b66a4* self);
 bool CVulkranAttackManager_Clear(UnkVulkranRefList_b66a4* self);
 bool fn_71006bd074(UnkUnit1055Object_b66a4* self);
 bool fn_71006a1e04(UnkU1038Self_A4_b71* self);
 
 struct UnkSonarModel_ovb0085;
-void* CAbilitySonar_CreateModelInRenderPool(UnkRenderPool* pool, const CFilePathStrId* path, UnkSonarModel_ovb0085** out,
+void* fn_7100339900(UnkRenderPool* pool, const CFilePathStrId* path, UnkSonarModel_ovb0085** out,
                     const CStrId* name);
 
 struct UnkSwitchObject;
@@ -85,7 +85,7 @@ static inline UnkSlot_da8a10& At(UnkSlotArray_da8a10& array, u64 i) {
 }
 
 bool fn_7100da8a10(UnkAIManagerParts_da8a10* self) {
-    bool poison_fly = CPoisonFlyAIComponent_ReleaseNodesAndReloadTunable(reinterpret_cast<UnkPoisonFlyReset_b66a4*>(self->field_0x80));
+    bool poison_fly = fn_7100639ec0(reinterpret_cast<UnkPoisonFlyReset_b66a4*>(self->field_0x80));
     bool vulkran = CVulkranAttackManager_Clear(reinterpret_cast<UnkVulkranRefList_b66a4*>(self->field_0x368));
     bool unit1055_a = fn_71006bd074(reinterpret_cast<UnkUnit1055Object_b66a4*>(self->field_0x3f0));
     bool unit1055_b = fn_71006bd074(reinterpret_cast<UnkUnit1055Object_b66a4*>(self->field_0x470));
@@ -101,7 +101,7 @@ bool fn_7100da8a10(UnkAIManagerParts_da8a10* self) {
                 ModelManager();
                 UnkRenderManager* render = g_unk_7101d47300;
                 UnkSonarModel_ovb0085* model = nullptr;
-                CAbilitySonar_CreateModelInRenderPool(render->field_0x218, reinterpret_cast<const CFilePathStrId*>(&path), &model,
+                fn_7100339900(render->field_0x218, reinterpret_cast<const CFilePathStrId*>(&path), &model,
                               &g_unk_7101d470e0);
                 auto* overlay = reinterpret_cast<UnkOverlayModel*>(model);
                 fn_7100219ae0(render, overlay ? &overlay->node : nullptr, 0);

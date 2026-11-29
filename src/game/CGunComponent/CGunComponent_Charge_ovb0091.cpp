@@ -481,7 +481,7 @@ bool fn_710083e250(UnkGun_ovb0091* self, f32 value, bool flag) {
 
 // Ends a walk over the listeners: once the walk count is back to zero, the removed entries leave the list
 // and the added ones join it (as fn_710113831c).
-void CGunComponent_EndListenerWalkApplyPending(base::UnkCountedDeferredWalk<void>* walk) {
+void fn_7100841c4c(base::UnkCountedDeferredWalk<void>* walk) {
     --walk->set->lock;
     base::UnkCountedDeferredSet<void>* listeners = walk->set;
     if (listeners->lock > 0)
@@ -524,7 +524,7 @@ void fn_710083e33c(UnkChargeComponent_b47a3* charge, bool notify) {
                 if (!listener || !listener->callback || !listener->callback(listener->object, true))
                     fn_7100841838(&self->listeners, listener);
             }
-            CGunComponent_EndListenerWalkApplyPending(&walk);
+            fn_7100841c4c(&walk);
         }
     }
     CancelCharge(self);

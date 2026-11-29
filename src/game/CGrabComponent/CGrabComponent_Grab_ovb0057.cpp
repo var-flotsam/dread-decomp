@@ -329,7 +329,7 @@ static inline u64 SingletonHash(u32 offset) {
     return id->data->Key();
 }
 
-__attribute__((noinline)) void CGrabComponent_ConstructGrabState(UnkGrabParams_ovb0057* self) {
+__attribute__((noinline)) void fn_710113af2c(UnkGrabParams_ovb0057* self) {
     UnkGrabInfo_ovb0057& info = self->info;
     self->state = 0;
     self->grabbed = nullptr;
@@ -381,7 +381,7 @@ void fn_710113adb4(UnkGrabComponent_ovb0057* self) {
     self->field_0xd0 = nullptr;
     self->target = nullptr;
     self->target_set = false;
-    CGrabComponent_ConstructGrabState(&self->params);
+    fn_710113af2c(&self->params);
     self->field_0x190 = 0;
     self->field_0x198 = 0;
     self->field_0x1a0 = 0;

@@ -69,7 +69,7 @@ struct UnkAreaRefs_ovb0124 {
 // allocator: 0x20
 using UnkAreaMap_ovb0124 = base::global::CRntSmallDictionary<base::UnkStrIdMember, UnkAreaRefs_ovb0124>;
 
-__attribute__((noinline)) void CForcedMovementAreaComponent_ClearStrIdRefArrayMap(void* p) {
+__attribute__((noinline)) void fn_71007e9580(void* p) {
     UnkAreaMap_ovb0124* self = static_cast<UnkAreaMap_ovb0124*>(p);
     if (self->keys) {
         for (u64 i = 0; i < self->count; ++i)
@@ -90,7 +90,7 @@ struct UnkAreaMapOwned_ovb0124 {
     UnkAreaMap_ovb0124 map;
 
     ~UnkAreaMapOwned_ovb0124() {
-        CForcedMovementAreaComponent_ClearStrIdRefArrayMap(&map);
+        fn_71007e9580(&map);
         if (map.keys)
             map.allocator->vf_0x48(map.keys);
         if (map.values)
@@ -346,10 +346,8 @@ struct UnkUnit2547;
 struct UnkCentralUnit;
 struct UnkWeakTarget;
 struct UnkThermalComponent_ovb0097;
-void* fn_71007ea32c(void* actor);
 struct UnkEmmyAIComponent_b46a1;
 struct UnkManager;
-bool fn_7100eea7b0(void* manager);
 struct UnkForcedMovementArea_A5_b68e;
 
 struct UnkAreaUnitLink_ovb0124 {
@@ -558,7 +556,7 @@ static inline bool Overlaps_ovb0124(UnkAreaCollider_ovb0124* collider, const Unk
            AtLeast_ovb0124(b.min_y, box->max_y) && AtMost_ovb0124(b.max_y, box->min_y);
 }
 
-bool CForcedMovementAreaComponent_DoorOrForceMovementBoundsOverlapBox(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box) {
+bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box) {
     void* object = fn_710043acb4(self->owner);
     if (!object)
         return false;

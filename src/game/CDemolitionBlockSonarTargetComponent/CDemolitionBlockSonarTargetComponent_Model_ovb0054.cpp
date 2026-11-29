@@ -53,7 +53,7 @@ struct UnkDemolitionModelHolder;
 
 // Constructs the model named `name`.
 void fn_710014569c(void* self, base::global::CStrId* name);
-bool CDemolitionBlockSonarTargetComponent_LoadModelFromPath(UnkDemolitionModelHolder* self, const CFilePathStrId& path);
+bool fn_7100a0fff0(UnkDemolitionModelHolder* self, const CFilePathStrId& path);
 
 struct UnkSonarModel_ovb0054 {
     virtual void vf_0x0();
@@ -70,7 +70,7 @@ UnkSceneNode* fn_7100a0feac(UnkRenderPool* pool, CFilePathStrId* path, UnkOverla
     UnkSceneNode* result = nullptr;
     if (model) {
         if (path->data != &g_unk_7101d47200->empty &&
-            !CDemolitionBlockSonarTargetComponent_LoadModelFromPath(reinterpret_cast<UnkDemolitionModelHolder*>(model), *path)) {
+            !fn_7100a0fff0(reinterpret_cast<UnkDemolitionModelHolder*>(model), *path)) {
             reinterpret_cast<UnkSonarModel_ovb0054*>(model)->vf_0x8();
             return nullptr;
         }

@@ -8,6 +8,7 @@
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/navmesh/CDynamicSmartLinkRule.h"
+#include "base/reflection/ValueOps.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
 
@@ -35,39 +36,17 @@ DREAD_REFLECTED_DECLARED_CLASS(navmesh::CDynamicSmartLinkRule, CGameObject);
 void fn_710026ac08();
 void fn_710026ac70();
 void fn_710026ac7c();
-void fn_710026ac8c();
-void fn_710026aca0();
-void fn_710026aca8();
-void fn_710026acbc();
-void fn_710026acc4();
-void fn_710026acd0();
-void fn_710026acdc();
-void fn_710026ace0();
-void fn_710026acf4();
-struct UnkRefl_fn_710026aa98;
-struct UnkRefl_fn_7100269948;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710026aa98> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::TypeOf(const void*) { return *base::reflection::PointerType<navmesh::CDynamicSmartLinkRule*>::Get(); }
+template struct base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>;
+template <>
+struct base::reflection::PointerTypeDescription<navmesh::CDynamicSmartLinkRule*> : base::reflection::ValueOpsDescription<navmesh::CDynamicSmartLinkRule*> {
+    static constexpr const char* name = "navmesh::CDynamicSmartLinkRule*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710026acbc;
-    static constexpr SlotFn copy_construct = &fn_710026acc4;
-    static constexpr SlotFn move_construct = &fn_710026acd0;
-    static constexpr SlotFn destroy = &fn_710026acdc;
-    static constexpr SlotFn copy_assign = &fn_710026ace0;
-    static constexpr SlotFn move_assign = &fn_710026acf4;
-    static constexpr SlotFn equals = &fn_710026ac8c;
-    static constexpr SlotFn hash = &fn_710026aca0;
-    static constexpr SlotFn type_of = &fn_710026aca8;
     static constexpr SlotFn get = &fn_710026ac08;
     static constexpr SlotFn set = &fn_710026ac70;
     static constexpr SlotFn increment = &fn_710026ac7c;
     static const CType* pointee() { return navmesh::CDynamicSmartLinkRule::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100269948> {
-    static constexpr const char* name = "navmesh::CDynamicSmartLinkRule*";
-    using Init = UnkRefl_fn_710026aa98;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710026aa98*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100269948>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, navmesh::CDynamicSmartLinkRule**, void*);
+template const base::reflection::CType* base::reflection::PointerType<navmesh::CDynamicSmartLinkRule*>::Get();

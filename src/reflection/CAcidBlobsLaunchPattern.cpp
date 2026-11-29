@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CAcidBlobsLaunchPattern.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -119,15 +120,6 @@ DREAD_REFLECTED_CLASS(CCharClassKraidAcidBlobsAttack, CCharClassKraidAttack);
 void fn_71005d706c();
 void fn_71005d70d4();
 void fn_71005d70e0();
-void fn_71005d70f0();
-void fn_71005d7104();
-void fn_71005d710c();
-void fn_71005d7120();
-void fn_71005d7128();
-void fn_71005d7134();
-void fn_71005d7140();
-void fn_71005d7144();
-void fn_71005d7158();
 void fn_71005d72cc();
 void fn_71005d7334();
 void fn_71005d7358();
@@ -138,33 +130,20 @@ void fn_71005d738c();
 void fn_71005d7394();
 void fn_71005d73a4();
 void fn_71005d73c4();
-struct UnkRefl_fn_71005d6efc;
-struct UnkRefl_fn_71005d3ba0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71005d6efc> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::TypeOf(const void*) { return *base::reflection::PointerType<CAcidBlobsLaunchPattern*>::Get(); }
+template struct base::reflection::ValueOps<CAcidBlobsLaunchPattern*>;
+template <>
+struct base::reflection::PointerTypeDescription<CAcidBlobsLaunchPattern*> : base::reflection::ValueOpsDescription<CAcidBlobsLaunchPattern*> {
+    static constexpr const char* name = "CAcidBlobsLaunchPattern*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71005d7120;
-    static constexpr SlotFn copy_construct = &fn_71005d7128;
-    static constexpr SlotFn move_construct = &fn_71005d7134;
-    static constexpr SlotFn destroy = &fn_71005d7140;
-    static constexpr SlotFn copy_assign = &fn_71005d7144;
-    static constexpr SlotFn move_assign = &fn_71005d7158;
-    static constexpr SlotFn equals = &fn_71005d70f0;
-    static constexpr SlotFn hash = &fn_71005d7104;
-    static constexpr SlotFn type_of = &fn_71005d710c;
     static constexpr SlotFn get = &fn_71005d706c;
     static constexpr SlotFn set = &fn_71005d70d4;
     static constexpr SlotFn increment = &fn_71005d70e0;
     static const CType* pointee() { return CAcidBlobsLaunchPattern::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005d3ba0> {
-    static constexpr const char* name = "CAcidBlobsLaunchPattern*";
-    using Init = UnkRefl_fn_71005d6efc;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71005d6efc*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005d3ba0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CAcidBlobsLaunchPattern**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CAcidBlobsLaunchPattern*>::Get();
 struct UnkRefl_fn_71005d716c;
 struct UnkRefl_fn_71005d3c7c;
 template <>

@@ -23,8 +23,6 @@ using base::math::CVector3D;
 using base::reflection::UnkReflObject;
 
 struct UnkCentralUnitDoor_b46a2;
-void* fn_71007ea32c(void* actor);
-bool fn_7100eea7b0(void* manager);
 
 // An actor's position (its transform's translation).
 struct UnkTouchPos_l7e9ee8 {

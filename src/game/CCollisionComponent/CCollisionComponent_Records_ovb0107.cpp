@@ -188,7 +188,7 @@ void CCollisionComponent_SyncAnimationColliderTracks(UnkCollisionContainer* cont
 
 // Constructing the record array with a growth step, allocation flags and an initial capacity.
 
-void CCollisionComponent_InitRecordVector(char* self, u32 capacity, u32 step, u32 flags) {
+void fn_710086023c(char* self, u32 capacity, u32 step, u32 flags) {
     auto* records = reinterpret_cast<base::global::CRntVector<UnkCollisionRecord>*>(self);
     records->data = nullptr;
     records->count = 0;

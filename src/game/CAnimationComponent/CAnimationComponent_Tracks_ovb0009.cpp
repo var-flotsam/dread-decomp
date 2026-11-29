@@ -776,7 +776,7 @@ f32 fn_710117a994(UnkAnimComponent_a994* self, const UnkAnimTiming* timing, f32 
 // meanwhile (fn_710117ecb0).
 struct UnkAnimListenersWalk : base::UnkCountedDeferredWalk<void> {
     using UnkCountedDeferredWalk::UnkCountedDeferredWalk;
-    ~UnkAnimListenersWalk() { CAnimationComponent_EndListenersWalk(this); }
+    ~UnkAnimListenersWalk() { fn_710117ecb0(this); }
 };
 struct UnkPairOwner;
 struct UnkValueSource;

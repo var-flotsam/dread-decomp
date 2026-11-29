@@ -29,7 +29,7 @@ template <>
 base::reflection::UnkReflObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(void*);
 
-void CCameraToRailLogicAction_RemoveRailCameras(void* holder);
+void fn_7100a4dffc(void* holder);
 
 struct UnkCameraToRailAction_b53 {
     void* vtable;
@@ -59,7 +59,7 @@ void CCameraToRailLogicAction_SwitchCameraToOrFromRail(UnkCameraToRailAction_b53
     } else {
         if (!holder)
             return;
-        CCameraToRailLogicAction_RemoveRailCameras(holder);
+        fn_7100a4dffc(holder);
         fn_71010e4168(holder, reinterpret_cast<const CStrId*>(IdTable() + 0x17e0), false);
     }
 }

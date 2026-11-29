@@ -131,6 +131,6 @@ UnkPtrArrays_ovb0034* fn_7100d44054(UnkPtrArrays_ovb0034* self, const UnkPtrArra
         self->capacity = n;
     }
     for (const UnkPtrArray_ovb0034 *it = other->data, *end = it + other->count; it != end; ++it)
-        CCollider_PushBackArrayCopy(self, it);
+        fn_7100d43e70(self, it);
     return self;
 }

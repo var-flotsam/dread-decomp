@@ -212,7 +212,7 @@ static_assert(__builtin_offsetof(UnkSearch_b0068, mode) == 0x162c, "layout");
 
 struct UnkCollectOwner_A3_b70;
 struct UnkCollectList_A3_b70;
-void CEmmySearchingAction_ExpandSearchNode(UnkCollectOwner_A3_b70* self, bool flag, u32 mode, UnkCollectList_A3_b70* list);
+void fn_710051cdd8(UnkCollectOwner_A3_b70* self, bool flag, u32 mode, UnkCollectList_A3_b70* list);
 void fn_710051cc5c(UnkSearch_b0068* self);  // pops the open list's best node
 void fn_710051cf50(UnkSearch_b0068* self, UnkSearchNode_b0068* node);
 
@@ -243,7 +243,7 @@ bool fn_710051c9b0(UnkSearch_b0068* self) {
                     list.tail = nullptr;
                     list.allocator = GetDefaultAllocator();
                     list.tag = 0x13;
-                    CEmmySearchingAction_ExpandSearchNode(reinterpret_cast<UnkCollectOwner_A3_b70*>(top), self->flag, self->mode,
+                    fn_710051cdd8(reinterpret_cast<UnkCollectOwner_A3_b70*>(top), self->flag, self->mode,
                                   reinterpret_cast<UnkCollectList_A3_b70*>(&list));
                     for (UnkSearchNode_b0068* node = list.head; node; node = node->next)
                         fn_710051cf50(self, node);

@@ -159,12 +159,12 @@ void fn_71007b3740(UnkEmmyValve_A5_b64* self) {
         Request_A5_b64(self, 3);
         return;
     }
-    if (!CCharClassEmmyValveComponent_IsAnyActorOverlappingShape(reinterpret_cast<UnkSmBase_b60*>(self)))
+    if (!fn_71007b3318(reinterpret_cast<UnkSmBase_b60*>(self)))
         return;
     Request_A5_b64(self, 1);
 }
 
-void CCharClassEmmyValveComponent_SetForcedState(UnkEmmyValve_A5_b64* self, bool open, bool set) {
+void fn_71007b3db8(UnkEmmyValve_A5_b64* self, bool open, bool set) {
     if (set) {
         if (open)
             Request_A5_b64(self, 1);

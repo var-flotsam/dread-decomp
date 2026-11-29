@@ -61,7 +61,7 @@ void fn_71003e0aac(UnkBigFistStart_A2_b72* self) {
     UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
     UnhookTrackLink_A2_b72(self, link);
     if (track) {
-        CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+        fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     bool fired = false;

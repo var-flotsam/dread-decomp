@@ -49,7 +49,7 @@ struct UnkTunablePoisonFly_b66a4 {
     u32 field_0x4c;  // 0x4c
 };
 
-bool CPoisonFlyAIComponent_ReleaseNodesAndReloadTunable(UnkPoisonFlyReset_b66a4* self) {
+bool fn_7100639ec0(UnkPoisonFlyReset_b66a4* self) {
     for (UnkRefNode_b66a4p* n = self->head; n;) {
         UnkRefNode_b66a4p* cur = n;
         n = n->next;

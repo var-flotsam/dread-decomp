@@ -6,14 +6,13 @@
 // +0x450 (fn_7100d7c45c). Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
+#include "game/CItemLifeComponent.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
 struct UnkInterp_7100105d34;
 
-struct UnkItemLifeUpdate_ovb0114;
-void fn_71008e1174(UnkItemLifeUpdate_ovb0114* self, f32 dt);
 struct UnkActor;
 struct UnkStrIdPathPair;
 
@@ -85,7 +84,7 @@ static inline f32 Ramp(f32 min, f32 max, f32 amount) {
     return Clamp(min + max * amount, min, max);
 }
 
-void CCharClassShootActivatorComponent_PlayOrSetSoundPitchVolumeByAmount(UnkShootActivator_ovb0126* self, f32 amount) {
+void fn_71008923cc(UnkShootActivator_ovb0126* self, f32 amount) {
     if (self->sound.Playing()) {
         __builtin_memset(&self->field_0x570, 0, 1);
         auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
