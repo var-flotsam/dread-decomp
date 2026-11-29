@@ -32,7 +32,10 @@ helpers and attribute/field functions, which don't depend on the TU's statics.
 Pointer types whose pointee is one of a TU's classes (tools/gen_types.py, local pairs) are
 generated in that TU: their constructor uses the class descriptor's constant address in place
 of the getter call's result. Each such file is compiled and only byte-identical pointer
-getter/constructor pairs are kept.
+getter/constructor pairs are kept. Where the file declares the class (tools/gen_classes.py),
+a pointer type whose name parses is keyed by the type itself, PointerType<T>::Get, with its
+value operations from ValueOps<T> (local_pointers_by_type), when that form compiles to the
+same bytes.
 
 Usage: python tools/gen_reflection.py --version 2.1.0
 Generated files are outputs: regenerate, don't edit.
