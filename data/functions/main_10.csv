@@ -1510,7 +1510,7 @@ address,size,name,name_source,subsystem,status
 0x7101048280,84,fn_7101048280,unknown,script/bindings?,O
 0x71010482d4,332,fn_71010482d4,unknown,unknown,U
 0x7101048420,360,fn_7101048420,unknown,engine/reflection?,O
-0x7101048588,308,CBlackboard_SwapRemoveSectionArrayEntry,inferred,unknown,O
+0x7101048588,308,fn_7101048588,unknown,unknown,O
 0x71010486bc,356,fn_71010486bc,unknown,unknown,O
 0x7101048820,288,CBlackboard_CreateGroupWithNames,inferred,script/bindings?,O
 0x7101048940,132,fn_7101048940,unknown,script/bindings?,O

@@ -2237,7 +2237,7 @@ address,size,name,name_source,subsystem,status
 0x7100977b20,112,fn_7100977b20,unknown,game/characters?,O
 0x7100977b90,92,fn_7100977b90,unknown,game/characters?,O
 0x7100977bec,156,fn_7100977bec,unknown,game/characters?,O
-0x7100977c88,100,CCharacterMovement_GetNegatedShapeBoundsMinY,inferred,game/characters?,O
+0x7100977c88,100,fn_7100977c88,unknown,game/characters?,O
 0x7100977cec,356,fn_7100977cec,unknown,game/characters?,O
 0x7100977e50,1088,fn_7100977e50,unknown,game/characters?,m
 0x7100978290,212,fn_7100978290,unknown,game/characters?,O
@@ -2297,7 +2297,7 @@ address,size,name,name_source,subsystem,status
 0x710097a82c,12,CCharacterMovement::refl_Destroy,reflection,game/characters,O
 0x710097a838,12,fn_710097a838,unknown,game/characters?,O
 0x710097a844,12,fn_710097a844,unknown,game/characters?,O
-0x710097a850,312,CCharacterMovement_ReserveTimedRefList,inferred,game/characters?,O
+0x710097a850,312,fn_710097a850,unknown,game/characters?,O
 0x710097a990,232,fn_710097a990,unknown,game/characters?,O
 0x710097aa78,4,CCharClassMovementComponent::refl_AddAttributes,reflection,game/characters,O
 0x710097aa7c,244,CCharClassMovementComponent::refl_GetClass,reflection,game/characters,O

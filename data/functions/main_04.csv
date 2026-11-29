@@ -2429,7 +2429,7 @@ address,size,name,name_source,subsystem,status
 0x7100475394,160,fn_7100475394,unknown,game/ai?,O
 0x7100475434,252,fn_7100475434,unknown,game/ai?,U
 0x7100475530,52,fn_7100475530,unknown,unknown,O
-0x7100475564,160,CAIManager_FindLastActorBossAIComponent,inferred,unknown,O
+0x7100475564,160,fn_7100475564,unknown,unknown,O
 0x7100475604,1192,fn_7100475604,unknown,unknown,U
 0x7100475aac,104,fn_7100475aac,unknown,game/ai?,O
 0x7100475b20,140,fn_7100475b20,unknown,unknown,O
@@ -4851,7 +4851,7 @@ address,size,name,name_source,subsystem,status
 0x71004c57f0,48,CCooldownXBossLavaCarpetAttack::refl_MoveAssign,reflection,game/ai,O
 0x71004c5820,500,fn_71004c5820,unknown,game/ai?,O
 0x71004c5a14,536,fn_71004c5a14,unknown,game/ai?,m
-0x71004c5c2c,388,CCooldownXBossLavaCarpetAttack_AssignRecordArray,inferred,game/ai?,O
+0x71004c5c2c,388,fn_71004c5c2c,unknown,game/ai?,O
 0x71004c5db0,24,fn_71004c5db0,unknown,game/ai?,O
 0x71004c5dd0,280,fn_71004c5dd0,unknown,game/ai?,O
 0x71004c5ee8,4,CCooldownXBossLavaDropsAttack::refl_AddAttributes,reflection,game/ai,O
@@ -5053,7 +5053,7 @@ address,size,name,name_source,subsystem,status
 0x71004cedac,36,fn_71004cedac,unknown,game/characters?,O
 0x71004cedd0,160,fn_71004cedd0,unknown,game/characters?,O
 0x71004cee70,868,fn_71004cee70,unknown,game/ai?,U
-0x71004cf1d4,320,CCooldownXBossAIComponent_ReleaseFourStrIdArray,inferred,game/ai?,O
+0x71004cf1d4,320,fn_71004cf1d4,unknown,game/ai?,O
 0x71004cf314,4,CCooldownXBossAIComponent::refl_AddAttributes,reflection,game/ai,O
 0x71004cf318,244,CCooldownXBossAIComponent::refl_GetClass,reflection,game/ai,O
 0x71004cf40c,936,CCooldownXBossAIComponent::refl_AddFields,reflection,game/ai,O

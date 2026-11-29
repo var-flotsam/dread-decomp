@@ -99,12 +99,12 @@ struct UnkMapRegion_ovb0109 {
 };
 static_assert(sizeof(UnkMapRegion_ovb0109) == 0x58, "UnkMapRegion_ovb0109 size");
 
-__attribute__((noinline)) void CGlobalMapComposition_FreeRegionAreaLists(UnkMapRegion_ovb0109* self) {
+__attribute__((noinline)) void fn_7100b262f4(UnkMapRegion_ovb0109* self) {
     self->second.Free();
     self->first.Free();
 }
 
-inline UnkMapRegion_ovb0109::~UnkMapRegion_ovb0109() { CGlobalMapComposition_FreeRegionAreaLists(this); }
+inline UnkMapRegion_ovb0109::~UnkMapRegion_ovb0109() { fn_7100b262f4(this); }
 
 // The regions keyed by id: two parallel arrays sharing a count, capacity and allocator.
 using UnkMapRegions_ovb0109 = base::global::CRntSmallDictionary<UnkStrIdMember, UnkMapRegion_ovb0109>;

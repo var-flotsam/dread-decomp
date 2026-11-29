@@ -14,7 +14,7 @@ struct UnkMatStageVector_ovb0098;
 struct UnkMaterialDef_l1a5aa4;
 
 // As src/game/msapi/material/SAlpha.cpp and the files under SAlpha/ declare and define them.
-void SAlpha_ReserveStageArray(UnkMatStageVector_ovb0098* v, u32 n);  // Reserve
+void fn_71001a7a2c(UnkMatStageVector_ovb0098* v, u32 n);  // Reserve
 void fn_71001a5aa4(UnkMaterialDef_l1a5aa4* self);        // A stage's constructor
 
 struct UnkStage_l1a7310 {
@@ -33,7 +33,7 @@ struct UnkMaterialView_l1a7310 {
 };
 
 static inline void Reserve(UnkStages_l1a7310* stages, u32 n) {
-    SAlpha_ReserveStageArray(reinterpret_cast<UnkMatStageVector_ovb0098*>(stages), n);
+    fn_71001a7a2c(reinterpret_cast<UnkMatStageVector_ovb0098*>(stages), n);
 }
 
 // Adds a default stage and returns it.

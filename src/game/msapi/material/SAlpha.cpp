@@ -81,7 +81,7 @@ void fn_71001a6f54(void*, CRntFile* file, void*, UnkMaterialValuesVector* values
     fn_710007c70c(file, &n, 4);
     values->Reserve(n);
     for (s32 i = 0; i < n; ++i) {
-        SAlpha_ResizeValueBlockArray(values, values->count + 1);
+        fn_71001a9bd0(values, values->count + 1);
         UnkMaterialValues* e = values->Back();
         CRntFile_ReadCString(file, &name);
         CRntFile_Read(file, &e->d.field_0x10, 1, 1);

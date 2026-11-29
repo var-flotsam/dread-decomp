@@ -185,7 +185,7 @@ __attribute__((always_inline)) static inline void PushBack(base::global::CRntVec
     ++self->count;
 }
 
-void CCutsceneComponent_PushBackActorEntryCopy(base::global::CRntVector<Entry>* self, const Entry* value) {
+void fn_71007acd14(base::global::CRntVector<Entry>* self, const Entry* value) {
     PushBack(self, value);
 }
 
@@ -210,7 +210,7 @@ void fn_71007ac4ac(base::global::CRntVector<Entry>* self, const base::global::CR
 void fn_71007acb7c(base::global::CRntVector<Entry>* self, const Entry* value, u32 index) {
     u32 n = self->count;
     if (n == index) {
-        CCutsceneComponent_PushBackActorEntryCopy(self, value);
+        fn_71007acd14(self, value);
         return;
     }
     u32 cap = self->capacity;
