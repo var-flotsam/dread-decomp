@@ -65,7 +65,7 @@ static_assert(sizeof(UnkBTObserverEntry_ovb0055) == 0x80, "UnkBTObserverEntry_ov
 
 using UnkBTObserverEntries_ovb0055 = base::global::CRntSmallDictionary<u32, UnkBTObserverEntry_ovb0055>;
 
-__attribute__((noinline)) void CBTObserverComponent_ClearKeyedEntries(UnkBTObserverEntries_ovb0055* self) {
+__attribute__((noinline)) void fn_7100ca720c(UnkBTObserverEntries_ovb0055* self) {
     if (self->values) {
         for (u64 i = 0; i < self->count; ++i)
             self->values[i].~UnkBTObserverEntry_ovb0055();
@@ -90,7 +90,7 @@ __attribute__((noinline)) void CBTObserverComponent_MoveConstructEntry(UnkBTObse
     other->field_0x50.count = 0;
 }
 
-void CBTObserverComponent_ReserveEntries(base::UnkPairArrays* pairs, u32 capacity) {
+void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity) {
     auto* self = reinterpret_cast<UnkBTObserverEntries_ovb0055*>(pairs);
     if (self->capacity >= capacity)
         return;
@@ -577,7 +577,7 @@ struct UnkObserverNotify_ovb0055 {
 };
 
 // Tells the listener, then the observer `id` names; a hit it reports is passed on to the map.
-void CBTObserverComponent_NotifyListenerAndObserverById(UnkGameManagerSub_0x1af8* manager, u32 id, u32 a, u32 b) {
+void fn_7100ca7388(UnkGameManagerSub_0x1af8* manager, u32 id, u32 a, u32 b) {
     auto* self = reinterpret_cast<UnkObserverNotify_ovb0055*>(manager);
     if (self->listener)
         self->listener->vf_0x0(id, a, b);
@@ -612,7 +612,7 @@ void CBreakableTileManager_ClearTileGroups(UnkObserverReset_ovb0055* self) {
     }
     self->observer_count = 0;
     self->next_id = 1;
-    CBTObserverComponent_ClearKeyedEntries(&self->entries);
+    fn_7100ca720c(&self->entries);
 }
 
 // ---- Destruction and set-up ----
@@ -670,7 +670,7 @@ struct UnkObserverPairs_ovb0055 : base::UnkPairArrays {
 
 struct UnkObserverEntryPairs_ovb0055 : base::UnkPairArrays {
     __attribute__((always_inline)) ~UnkObserverEntryPairs_ovb0055() {
-        CBTObserverComponent_ClearKeyedEntries(reinterpret_cast<UnkBTObserverEntries_ovb0055*>(this));
+        fn_7100ca720c(reinterpret_cast<UnkBTObserverEntries_ovb0055*>(this));
         if (values)
             allocator->vf_0x48(values);
         if (keys)

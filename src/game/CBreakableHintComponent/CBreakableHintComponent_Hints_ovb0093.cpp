@@ -71,7 +71,7 @@ struct UnkHintRef_ovb0093 {
 // A flat map: values and keys in parallel arrays sharing a count and capacity.
 using UnkHintMap_ovb0093 = base::global::CRntSmallDictionary<u64, UnkHintRef_ovb0093>;
 
-__attribute__((noinline)) void CBreakableHintComponent_ReserveHintMap(UnkHintMap_ovb0093* self, u32 new_capacity) {
+__attribute__((noinline)) void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_capacity) {
     if (self->capacity >= new_capacity)
         return;
     UnkHintRef_ovb0093* values = static_cast<UnkHintRef_ovb0093*>(
@@ -99,7 +99,7 @@ __attribute__((noinline)) void CBreakableHintComponent_ReserveHintMap(UnkHintMap
 
 UnkHintRef_ovb0093* CBreakableHintComponent_AppendHintMapEntry(UnkHintMap_ovb0093* self, const u64& key, UnkHintRef_ovb0093&& value) {
     if (self->count == self->capacity)
-        CBreakableHintComponent_ReserveHintMap(self, self->count + self->step);
+        fn_7100752fbc(self, self->count + self->step);
     __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));
     new (&self->values[self->count]) UnkHintRef_ovb0093(static_cast<UnkHintRef_ovb0093&&>(value));
     u32 n = self->count + 1;

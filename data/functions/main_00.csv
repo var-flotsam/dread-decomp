@@ -423,8 +423,8 @@ address,size,name,name_source,subsystem,status
 0x710000e3ac,256,fn_710000e3ac,unknown,unknown,O
 0x710000e4ac,48,fn_710000e4ac,unknown,unknown,O
 0x710000e4dc,308,fn_710000e4dc,unknown,unknown,O
-0x710000e610,404,CBlendSpaceResource_ReserveTargets,inferred,unknown,O
-0x710000e7a4,236,CBlendSpaceResource_PushBackTargetCopy,inferred,unknown,O
+0x710000e610,404,fn_710000e610,unknown,unknown,O
+0x710000e7a4,236,fn_710000e7a4,unknown,unknown,O
 0x710000e890,304,fn_710000e890,unknown,unknown,O
 0x710000e9c0,544,fn_710000e9c0,unknown,unknown,O
 0x710000ebe0,576,fn_710000ebe0,unknown,unknown,O
@@ -654,13 +654,13 @@ address,size,name,name_source,subsystem,status
 0x7100017878,180,CAsset_GetResourceForIdAndPath,inferred,engine/base?,O
 0x710001792c,28,fn_710001792c,unknown,engine/base?,O
 0x7100017948,600,fn_7100017948,unknown,engine/base?,m
-0x7100017ba0,328,CAsset_CopyConstructRecord,inferred,engine/base?,O
+0x7100017ba0,328,fn_7100017ba0,unknown,engine/base?,O
 0x7100017ce8,1060,fn_7100017ce8,unknown,engine/base?,m
-0x710001810c,312,CAsset_CopyConstructPathIdPairMap,inferred,engine/base?,O
+0x710001810c,312,fn_710001810c,unknown,engine/base?,O
 0x7100018244,524,fn_7100018244,unknown,engine/base?,U
-0x7100018450,264,CAsset_ReserveFilePathIdVec,inferred,engine/base?,O
-0x7100018558,452,CAsset_CopyAssignIdRecordMap,inferred,engine/base?,O
-0x710001871c,616,CAsset_ShrinkIdRecordMapToCount,inferred,engine/base?,O
+0x7100018450,264,fn_7100018450,unknown,engine/base?,O
+0x7100018558,452,fn_7100018558,unknown,engine/base?,O
+0x710001871c,616,fn_710001871c,unknown,engine/base?,O
 0x7100018984,8,base::core::CAsset::refl_Equals,reflection,engine/base,O
 0x710001898c,8,base::core::CAsset::refl_Hash,reflection,engine/base,O
 0x7100018994,28,base::core::CAsset::refl_TypeOf,reflection,engine/base,O
@@ -1690,7 +1690,7 @@ address,size,name,name_source,subsystem,status
 0x7100074c60,476,fn_7100074c60,unknown,engine/base?,O
 0x7100074e3c,344,fn_7100074e3c,unknown,engine/base?,O
 0x7100074f94,140,fn_7100074f94,unknown,engine/base?,O
-0x7100075020,160,CTunableRumbleManager_SetChannelsPaused,inferred,engine/base?,O
+0x7100075020,160,fn_7100075020,unknown,engine/base?,O
 0x71000750c0,28,fn_71000750c0,unknown,engine/base?,O
 0x71000750dc,36,fn_71000750dc,unknown,engine/base?,O
 0x7100075100,4,fn_7100075100,unknown,engine/base?,O
@@ -2184,7 +2184,7 @@ address,size,name,name_source,subsystem,status
 0x71000864f8,16,fn_71000864f8,unknown,engine/base?,O
 0x7100086508,8,fn_7100086508,unknown,engine/base?,O
 0x7100086510,460,fn_7100086510,unknown,engine/base?,O
-0x71000866dc,308,CFileCacheDevice_EraseCacheSetNodeAtIterator,inferred,engine/base?,O
+0x71000866dc,308,fn_71000866dc,unknown,engine/base?,O
 0x7100086810,476,fn_7100086810,unknown,engine/base?,O
 0x71000869ec,4,base::file::CFileCacheDevice::refl_AddAttributes,reflection,engine/base,O
 0x71000869f0,448,base::file::CFileCacheDevice::refl_GetClass,reflection,engine/base,O
@@ -2303,7 +2303,7 @@ address,size,name,name_source,subsystem,status
 0x71000898c8,456,fn_71000898c8,unknown,engine/base?,O
 0x7100089a90,104,fn_7100089a90,unknown,engine/base?,O
 0x7100089af8,292,fn_7100089af8,unknown,engine/base?,O
-0x7100089c1c,220,CPackManagerDevice_LoadPackSetsFile,inferred,engine/base?,O
+0x7100089c1c,220,fn_7100089c1c,unknown,engine/base?,O
 0x7100089cf8,500,fn_7100089cf8,unknown,engine/base?,O
 0x7100089eec,8,fn_7100089eec,unknown,engine/base?,O
 0x7100089ef4,304,CPackManagerDevice_UnmountPackSetPacks,inferred,engine/base?,O
@@ -2365,7 +2365,7 @@ address,size,name,name_source,subsystem,status
 0x710008c70c,4,base::file::CPackSetManager::refl_Destroy,reflection,engine/base,O
 0x710008c710,196,RegisterCPackSetManagerClass,inferred,engine/base?,O
 0x710008c7d4,136,fn_710008c7d4,unknown,engine/base?,O
-0x710008c85c,192,CThreadSafeDevice_ClearChainedSetAndFlag,inferred,engine/base?,O
+0x710008c85c,192,fn_710008c85c,unknown,engine/base?,O
 0x710008c91c,188,fn_710008c91c,unknown,engine/base?,O
 0x710008c9d8,408,fn_710008c9d8,unknown,engine/base?,O
 0x710008cb70,120,fn_710008cb70,unknown,engine/base?,O
@@ -2535,7 +2535,7 @@ address,size,name,name_source,subsystem,status
 0x71000967ec,148,fn_71000967ec,unknown,engine/reflection?,O
 0x7100096880,4,fn_7100096880,unknown,engine/reflection?,O
 0x7100096884,720,fn_7100096884,unknown,engine/reflection?,U
-0x7100096b54,300,CClass_ShrinkKeyedB0ArrayToFit,inferred,engine/reflection?,O
+0x7100096b54,300,fn_7100096b54,unknown,engine/reflection?,O
 0x7100096c80,688,fn_7100096c80,unknown,engine/reflection?,U
 0x7100096f30,152,fn_7100096f30,unknown,engine/reflection?,O
 0x7100096fc8,648,fn_7100096fc8,unknown,engine/reflection?,U

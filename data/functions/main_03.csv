@@ -282,7 +282,7 @@ address,size,name,name_source,subsystem,status
 0x7100319ae0,4,fn_7100319ae0,unknown,game?,O
 0x7100319ae4,4,fn_7100319ae4,unknown,game?,O
 0x7100319ae8,4,fn_7100319ae8,unknown,game?,O
-0x7100319aec,460,CAbilityMultiLockon_GetFadingObjectAt,inferred,game?,O
+0x7100319aec,460,fn_7100319aec,unknown,game?,O
 0x7100319cb8,476,fn_7100319cb8,unknown,game?,O
 0x7100319e94,4,fn_7100319e94,unknown,game?,O
 0x7100319e98,676,fn_7100319e98,unknown,game?,O
@@ -750,9 +750,9 @@ address,size,name,name_source,subsystem,status
 0x7100339160,516,fn_7100339160,unknown,game?,O
 0x7100339370,668,fn_7100339370,unknown,game?,O
 0x7100339610,752,fn_7100339610,unknown,game?,m
-0x7100339900,332,CAbilitySonar_CreateModelInRenderPool,inferred,game?,O
+0x7100339900,332,fn_7100339900,unknown,game?,O
 0x7100339a50,760,fn_7100339a50,unknown,game?,O
-0x7100339d48,332,CAbilitySonar_CreateSwitchObjectInRenderPool,inferred,game?,O
+0x7100339d48,332,fn_7100339d48,unknown,game?,O
 0x7100339ea0,760,fn_7100339ea0,unknown,game?,O
 0x710033a1a0,376,fn_710033a1a0,unknown,game?,O
 0x710033a318,4,CAbilitySpeedBooster::refl_AddAttributes,reflection,game,O
@@ -3945,8 +3945,8 @@ address,size,name,name_source,subsystem,status
 0x71003b76d4,48,CAutclastChargeAttack::refl_MoveAssign,reflection,game/ai,O
 0x71003b7704,372,fn_71003b7704,unknown,game/ai?,U
 0x71003b7878,128,fn_71003b7878,unknown,game/ai?,O
-0x71003b78f8,364,CAutclastChargeAttack_ReserveChargeEntries,inferred,game/ai?,O
-0x71003b7a64,240,CAutclastChargeAttack_PushBackEntry,inferred,game/ai?,O
+0x71003b78f8,364,fn_71003b78f8,unknown,game/ai?,O
+0x71003b7a64,240,fn_71003b7a64,unknown,game/ai?,O
 0x71003b7b54,604,fn_71003b7b54,unknown,game/ai?,O
 0x71003b7db0,440,fn_71003b7db0,unknown,game/ai?,U
 0x71003b7f70,488,fn_71003b7f70,unknown,game/ai?,O
@@ -4338,7 +4338,7 @@ address,size,name,name_source,subsystem,status
 0x71003c6f78,4,base::reflection::ValueOps<CAutoolAIComponent::EThrusterMode>::Destroy,reflection,engine/reflection,O
 0x71003c6f7c,20,base::reflection::ValueOps<CAutoolAIComponent::EThrusterMode>::CopyAssign,reflection,engine/reflection,O
 0x71003c6f90,20,base::reflection::ValueOps<CAutoolAIComponent::EThrusterMode>::MoveAssign,reflection,engine/reflection,O
-0x71003c6fa4,456,CAutoolAIComponent_ReservePointDictionary,inferred,game/ai?,O
+0x71003c6fa4,456,fn_71003c6fa4,unknown,game/ai?,O
 0x71003c716c,192,fn_71003c716c,unknown,unknown,O
 0x71003c7230,552,CAutoolAIComponent_InitStatics,inferred,engine/reflection?,O
 0x71003c7458,4,CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddAttributes,reflection,game/characters,O

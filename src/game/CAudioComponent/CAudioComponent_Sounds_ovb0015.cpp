@@ -296,7 +296,7 @@ struct UnkAudioVector_ovb0015 {
 };
 
 // Makes room for `n` links: the links are copied into a new array and released in the old one.
-__attribute__((noinline)) void CAudioComponent_ReserveSoundLinks(UnkAudioVector_ovb0015<UnkAudioLink_ovb0015>* self, u32 n) {
+__attribute__((noinline)) void fn_7100719444(UnkAudioVector_ovb0015<UnkAudioLink_ovb0015>* self, u32 n) {
     if (self->capacity >= n)
         return;
     UnkAudioLink_ovb0015* p = static_cast<UnkAudioLink_ovb0015*>(
@@ -372,7 +372,7 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
         v.capacity = 0x80;
     }
     new (&self->links) UnkAudioVector_ovb0015<UnkAudioLink_ovb0015>(0x80);
-    CAudioComponent_ReserveSoundLinks(&self->links, 0x80);
+    fn_7100719444(&self->links, 0x80);
     new (&self->pairs) UnkAudioPairList_ovb0015();
     self->field_0xc0 = 0;
     self->field_0x158 = 0;

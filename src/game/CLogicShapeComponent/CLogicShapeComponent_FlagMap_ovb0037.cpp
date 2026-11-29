@@ -60,7 +60,7 @@ bool* CLogicShapeComponent_FlagMapEraseAt(UnkLogicShapeFlagMap_ovb0037* self, bo
     return self->values + index;
 }
 
-void CLogicShapeComponent_ShrinkStrIdBoolDictToFit(UnkLogicShapeFlagMap_ovb0037* self) {
+void fn_7100916b40(UnkLogicShapeFlagMap_ovb0037* self) {
     if (self->count == self->capacity)
         return;
     bool* values = static_cast<bool*>(self->allocator->vf_0x40(self->count, 8, self->flags));
@@ -92,7 +92,7 @@ UnkLogicShapeFlagMap_ovb0037* fn_71009169dc(UnkLogicShapeFlagMap_ovb0037* self, 
     self->count = 0;
     u32 count = other->count;
     if (count != self->capacity) {
-        CLogicShapeComponent_ShrinkStrIdBoolDictToFit(self);
+        fn_7100916b40(self);
         fn_71007531f8(self, other->count);
         count = other->count;
     }

@@ -2297,7 +2297,7 @@ address,size,name,name_source,subsystem,status
 0x710058bb50,172,fn_710058bb50,unknown,game?,O
 0x710058bbfc,132,fn_710058bbfc,unknown,game?,O
 0x710058bc80,620,fn_710058bc80,unknown,game?,U
-0x710058beec,324,CGoliathXBurstProjectionBombMovement_ConstructVec3ArrayFromValues,inferred,game?,O
+0x710058beec,324,fn_710058beec,unknown,game?,O
 0x710058c030,12,fn_710058c030,unknown,game?,O
 0x710058c03c,4,fn_710058c03c,unknown,game?,O
 0x710058c040,1148,fn_710058c040,unknown,game?,U

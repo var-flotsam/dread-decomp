@@ -80,7 +80,7 @@ void fn_71009d4a10(UnkPickPool_ovb0094* self, u32 n) {
     }
 }
 
-UnkPickEntry_ovb0094* CPickableItemComponent_AppendKeyedEntry(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094& value) {
+UnkPickEntry_ovb0094* fn_71009d4940(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094& value) {
     if (self->count == self->capacity)
         fn_71009d4a10(self, self->count + self->step);
     __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));

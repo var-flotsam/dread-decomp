@@ -228,13 +228,13 @@ __attribute__((always_inline)) inline void* Create(UnkRenderPool* pool, const CF
 static inline void PrepareModel(UnkSonarModel_ovb0085* object) { fn_71001c08d8(object->field_0x130); }
 static inline void PrepareSwitch(UnkSwitchObject* object) { fn_71002084a8(object->field_0x28); }
 
-void* CAbilitySonar_CreateModelInRenderPool(UnkRenderPool* pool, const CFilePathStrId* path, UnkSonarModel_ovb0085** out,
+void* fn_7100339900(UnkRenderPool* pool, const CFilePathStrId* path, UnkSonarModel_ovb0085** out,
                     const CStrId* name) {
     return Create<UnkSonarModel_ovb0085, fn_7100145bdc, 0x248, fn_7100339a50>(pool, path, out, name, PrepareModel);
 }
 
 // Declared with a void result in src/game/CScorpiusFXComponent/CScorpiusFXComponent_Gas_ovb0008.cpp.
-void* CAbilitySonar_CreateSwitchObjectInRenderPool(UnkRenderPool* pool, const CFilePathStrId* path, UnkSwitchObject** out, const CStrId* name) {
+void* fn_7100339d48(UnkRenderPool* pool, const CFilePathStrId* path, UnkSwitchObject** out, const CStrId* name) {
     return Create<UnkSwitchObject, fn_710014699c, 0x248, fn_7100339ea0>(pool, path, out, name, PrepareSwitch);
 }
 
@@ -258,7 +258,7 @@ UnkSonarModel_ovb0085* CAbilitySonar_CreateModelFromPath(UnkAbilitySonar_ovb0085
     }
     UnkRenderManager* render = g_unk_7101d47300;
     UnkSonarModel_ovb0085* model = nullptr;
-    CAbilitySonar_CreateModelInRenderPool(render->field_0x218, path, &model, &base::global::CStrId::Empty());
+    fn_7100339900(render->field_0x218, path, &model, &base::global::CStrId::Empty());
     fn_7100219ae0(render, model ? &model->node : nullptr, 0);
     UnkSonarModel_ovb0085* created = model;
     if (created) {
@@ -312,7 +312,7 @@ bool fn_710033652c(UnkSonarData_ovb0085* self, UnkSonarSource_ovb0085* source) {
     ModelManager();
     UnkRenderManager* render = g_unk_7101d47300;
     pulse = nullptr;
-    CAbilitySonar_CreateSwitchObjectInRenderPool(render->field_0x218, &path, &pulse, &base::global::CStrId::Empty());
+    fn_7100339d48(render->field_0x218, &path, &pulse, &base::global::CStrId::Empty());
     fn_7100219ae0(render, pulse ? &pulse->field_0x8 : nullptr, 0);
     UnkSwitchObject* created = pulse;
     if (created) {
