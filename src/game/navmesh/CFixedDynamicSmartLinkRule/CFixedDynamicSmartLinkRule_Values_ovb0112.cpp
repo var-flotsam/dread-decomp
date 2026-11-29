@@ -242,12 +242,12 @@ void fn_71002737b0(UnkNavRuleValues_A1_b75* self, const UnkNavRuleValue_A1_b75* 
 }
 
 struct UnkSmartLinkEntry;
-void CFixedDynamicSmartLinkRule_PushBackEntryByMove(UnkSmartLinkEntryArray* self, UnkSmartLinkEntry* value);
+void fn_7100273ad4(UnkSmartLinkEntryArray* self, UnkSmartLinkEntry* value);
 
 void fn_7100273940(UnkNavRuleValues_A1_b75* self, UnkNavRuleValue_A1_b75* value, u32 index) {
     u32 n = self->count;
     if (n == index) {
-        CFixedDynamicSmartLinkRule_PushBackEntryByMove(reinterpret_cast<UnkSmartLinkEntryArray*>(self), reinterpret_cast<UnkSmartLinkEntry*>(value));
+        fn_7100273ad4(reinterpret_cast<UnkSmartLinkEntryArray*>(self), reinterpret_cast<UnkSmartLinkEntry*>(value));
         return;
     }
     u32 capacity = self->capacity;

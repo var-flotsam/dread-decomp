@@ -423,6 +423,17 @@ python tools/name_check.py --version 2.1.0            # the report; exit 0
 python tools/name_check.py --version 2.1.0 --strict   # exit 1 when a name points to more than one address
 ```
 
+### `tools/name_prefix_check.py`
+
+Is a function named `Class_Method` shown to be a method of `Class`?
+
+```sh
+python tools/name_prefix_check.py --version 2.1.0                   # the table (TSV) and the counts
+python tools/name_prefix_check.py --version 2.1.0 --out FILE        # write the table to FILE
+python tools/name_prefix_check.py --version 2.1.0 --origin          # also the pull request that added each name
+python tools/name_prefix_check.py --version 2.1.0 --only d          # rows of one evidence class
+```
+
 ### `tools/rename.py`
 
 Give a function a readable name: the name map (data/names.csv), the function list and every hand-written use.

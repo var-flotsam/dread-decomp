@@ -34,7 +34,7 @@ struct UnkFXEffectEntry_l152988 {
 };
 
 struct UnkFXList_l1579c8;
-void CFXComponent_ReserveEffectListCapacity(UnkFXList_l1579c8* self, u32 capacity);
+void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity);
 
 struct UnkFXEffectList_l152988 {
     UnkFXEffectEntry_l152988* values;
@@ -45,7 +45,7 @@ struct UnkFXEffectList_l152988 {
 
     void Add(const CStrId& key, UnkFXEffect_l152988* effect, const UnkFXEffectInfo_l152988& info) {
         if (count == capacity)
-            CFXComponent_ReserveEffectListCapacity(reinterpret_cast<UnkFXList_l1579c8*>(this), count + step);
+            fn_71011579c8(reinterpret_cast<UnkFXList_l1579c8*>(this), count + step);
         new (&keys[count]) CStrId(key);
         UnkFXEffectEntry_l152988& entry = values[count];
         entry.effect = effect;

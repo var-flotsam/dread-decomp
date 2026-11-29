@@ -1443,7 +1443,7 @@ address,size,name,name_source,subsystem,status
 0x7100841838,404,fn_7100841838,unknown,game/components?,O
 0x71008419cc,320,fn_71008419cc,unknown,game/components?,O
 0x7100841b0c,320,fn_7100841b0c,unknown,game/components?,O
-0x7100841c4c,452,CGunComponent_EndListenerWalkApplyPending,inferred,game/components?,O
+0x7100841c4c,452,fn_7100841c4c,unknown,game/components?,O
 0x7100841e10,336,fn_7100841e10,unknown,game/components?,O
 0x7100841f60,796,fn_7100841f60,unknown,game/components?,U
 0x710084227c,336,fn_710084227c,unknown,game/components?,O
@@ -2082,7 +2082,7 @@ address,size,name,name_source,subsystem,status
 0x710085fff4,180,fn_710085fff4,unknown,game/components?,O
 0x71008600a8,196,fn_71008600a8,unknown,game/components?,O
 0x710086016c,208,fn_710086016c,unknown,game/components?,O
-0x710086023c,296,CCollisionComponent_InitRecordVector,inferred,game/components?,O
+0x710086023c,296,fn_710086023c,unknown,game/components?,O
 0x7100860364,448,fn_7100860364,unknown,game/components?,O
 0x7100860524,324,fn_7100860524,unknown,game/components?,O
 0x7100860668,36,fn_7100860668,unknown,game/components?,O
@@ -2261,9 +2261,9 @@ address,size,name,name_source,subsystem,status
 0x710086a654,244,CHeatableShieldComponent::refl_GetClass,reflection,game/components,O
 0x710086a748,780,CHeatableShieldComponent::refl_AddFields,reflection,game/components,O
 0x710086aa54,352,CHeatableShieldComponent::refl_InitClass,reflection,game/components,O
-0x710086abb4,368,CHeatableShieldComponent_InitListSets,inferred,game/components?,O
+0x710086abb4,368,fn_710086abb4,unknown,game/components?,O
 0x710086ad24,316,fn_710086ad24,unknown,game/components?,O
-0x710086ae60,988,CHeatableShieldComponent_ReleaseListSets,inferred,game/components?,O
+0x710086ae60,988,fn_710086ae60,unknown,game/components?,O
 0x710086b23c,36,fn_710086b23c,unknown,game/components?,O
 0x710086b260,8,fn_710086b260,unknown,game/components?,O
 0x710086b268,84,fn_710086b268,unknown,game/components?,O
@@ -2314,7 +2314,7 @@ address,size,name,name_source,subsystem,status
 0x710086df48,356,fn_710086df48,unknown,game/components?,O
 0x710086e0ac,476,DestroyHeatableShieldValueRecord,inferred,game/components?,O
 0x710086e288,392,DestroyStrIdArrayOf5,inferred,unknown,O
-0x710086e410,196,CHeatableShieldComponent_ResetEntry,inferred,game/components?,O
+0x710086e410,196,fn_710086e410,unknown,game/components?,O
 0x710086e4e0,140,fn_710086e4e0,unknown,unknown,O
 0x710086e56c,4,CHydrogigaGrabCameraCtrl::refl_AddAttributes,reflection,game,O
 0x710086e570,244,CHydrogigaGrabCameraCtrl::refl_GetClass,reflection,game,O
@@ -2707,7 +2707,7 @@ address,size,name,name_source,subsystem,status
 0x710087e2b4,196,fn_710087e2b4,unknown,game/components?,O
 0x710087e378,720,fn_710087e378,unknown,unknown,U
 0x710087e648,1008,fn_710087e648,unknown,game/components?,U
-0x710087ea38,364,CCharClassFanComponent_AddBombsInAreaToList,inferred,unknown,O
+0x710087ea38,364,fn_710087ea38,unknown,unknown,O
 0x710087eba4,428,fn_710087eba4,unknown,unknown,U
 0x710087ed50,4,fn_710087ed50,unknown,unknown,O
 0x710087ed54,76,fn_710087ed54,unknown,game/components?,O
@@ -4418,7 +4418,7 @@ address,size,name,name_source,subsystem,status
 0x71008db24c,164,fn_71008db24c,unknown,unknown,O
 0x71008db2f0,336,fn_71008db2f0,unknown,unknown,O
 0x71008db440,164,fn_71008db440,unknown,unknown,O
-0x71008db4e4,480,CDoorShieldLifeComponent_WriteChangeWhenVisibleAndNextStateToBlackboard,inferred,unknown,O
+0x71008db4e4,480,fn_71008db4e4,unknown,unknown,O
 0x71008db6c4,360,fn_71008db6c4,unknown,game/components?,O
 0x71008db82c,28,fn_71008db82c,unknown,game/components?,O
 0x71008db848,132,fn_71008db848,unknown,unknown,O
