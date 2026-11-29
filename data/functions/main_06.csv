@@ -397,7 +397,7 @@ address,size,name,name_source,subsystem,status
 0x71006107bc,188,fn_71006107bc,unknown,unknown,O
 0x7100610878,120,fn_7100610878,unknown,unknown,O
 0x71006108f0,128,fn_71006108f0,unknown,unknown,O
-0x7100610970,220,fn_7100610970,unknown,unknown,O
+0x7100610970,220,base::reflection::refl_GetType<COffset*>,reflection,engine/reflection,O
 0x7100610a4c,220,fn_7100610a4c,unknown,engine/reflection?,O
 0x7100610b28,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<COffset, std::__1::default_delete<COffset>>>>::TElementIterator>",reflection,engine/reflection,O
 0x7100610c04,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<COffset, std::__1::default_delete<COffset>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -527,19 +527,19 @@ address,size,name,name_source,subsystem,status
 0x7100616310,176,fn_7100616310,unknown,unknown,O
 0x71006163c0,176,fn_71006163c0,unknown,unknown,O
 0x7100616470,12,fn_7100616470,unknown,unknown,O
-0x710061647c,368,fn_710061647c,unknown,game?,O
+0x710061647c,368,base::reflection::refl_InitType<COffset*>,reflection,engine/reflection,O
 0x71006165ec,104,fn_71006165ec,unknown,unknown,O
 0x7100616654,12,fn_7100616654,unknown,unknown,O
 0x7100616660,16,fn_7100616660,unknown,unknown,O
-0x7100616670,20,fn_7100616670,unknown,unknown,O
-0x7100616684,8,fn_7100616684,unknown,unknown,O
-0x710061668c,20,fn_710061668c,unknown,unknown,O
-0x71006166a0,8,fn_71006166a0,unknown,unknown,O
-0x71006166a8,12,fn_71006166a8,unknown,unknown,O
-0x71006166b4,12,fn_71006166b4,unknown,unknown,O
-0x71006166c0,4,fn_71006166c0,unknown,unknown,O
-0x71006166c4,20,fn_71006166c4,unknown,unknown,O
-0x71006166d8,20,fn_71006166d8,unknown,unknown,O
+0x7100616670,20,base::reflection::ValueOps<COffset*>::Equals,reflection,engine/reflection,O
+0x7100616684,8,base::reflection::ValueOps<COffset*>::Hash,reflection,engine/reflection,O
+0x710061668c,20,base::reflection::ValueOps<COffset*>::TypeOf,reflection,engine/reflection,O
+0x71006166a0,8,base::reflection::ValueOps<COffset*>::Construct,reflection,engine/reflection,O
+0x71006166a8,12,base::reflection::ValueOps<COffset*>::CopyConstruct,reflection,engine/reflection,O
+0x71006166b4,12,base::reflection::ValueOps<COffset*>::MoveConstruct,reflection,engine/reflection,O
+0x71006166c0,4,base::reflection::ValueOps<COffset*>::Destroy,reflection,engine/reflection,O
+0x71006166c4,20,base::reflection::ValueOps<COffset*>::CopyAssign,reflection,engine/reflection,O
+0x71006166d8,20,base::reflection::ValueOps<COffset*>::MoveAssign,reflection,engine/reflection,O
 0x71006166ec,352,fn_71006166ec,unknown,game?,O
 0x710061684c,104,fn_710061684c,unknown,unknown,O
 0x71006168b4,36,fn_71006168b4,unknown,unknown,O

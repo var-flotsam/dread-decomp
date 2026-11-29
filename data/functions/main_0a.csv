@@ -2221,7 +2221,7 @@ address,size,name,name_source,subsystem,status
 0x7100a54724,240,CTriggerLogicAction::refl_GetClass,reflection,game/ai,O
 0x7100a54814,4,CTriggerLogicAction::refl_AddFields,reflection,game/ai,O
 0x7100a54818,372,CTriggerLogicAction::refl_InitClass,reflection,game/ai,O
-0x7100a5498c,220,fn_7100a5498c,unknown,engine/reflection?,O
+0x7100a5498c,220,base::reflection::refl_GetType<CTriggerLogicAction*>,reflection,engine/reflection,O
 0x7100a54a68,220,base::reflection::refl_GetType<std::unique_ptr<CTriggerLogicAction>>,reflection,engine/reflection,O
 0x7100a54b44,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTriggerLogicAction, std::__1::default_delete<CTriggerLogicAction>>>>::TElementIterator>",reflection,engine/reflection,O
 0x7100a54c20,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CTriggerLogicAction, std::__1::default_delete<CTriggerLogicAction>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -2239,19 +2239,19 @@ address,size,name,name_source,subsystem,status
 0x7100a55ac8,4,fn_7100a55ac8,unknown,engine/reflection?,O
 0x7100a55acc,4,fn_7100a55acc,unknown,engine/reflection?,O
 0x7100a55ad0,28,fn_7100a55ad0,unknown,engine/reflection?,O
-0x7100a55aec,368,fn_7100a55aec,unknown,engine/reflection?,O
+0x7100a55aec,368,base::reflection::refl_InitType<CTriggerLogicAction*>,reflection,engine/reflection,O
 0x7100a55c5c,104,fn_7100a55c5c,unknown,engine/reflection?,O
 0x7100a55cc4,12,fn_7100a55cc4,unknown,engine/reflection?,O
 0x7100a55cd0,16,fn_7100a55cd0,unknown,engine/reflection?,O
-0x7100a55ce0,20,fn_7100a55ce0,unknown,engine/reflection?,O
-0x7100a55cf4,8,fn_7100a55cf4,unknown,engine/reflection?,O
-0x7100a55cfc,20,fn_7100a55cfc,unknown,engine/reflection?,O
-0x7100a55d10,8,fn_7100a55d10,unknown,engine/reflection?,O
-0x7100a55d18,12,fn_7100a55d18,unknown,engine/reflection?,O
-0x7100a55d24,12,fn_7100a55d24,unknown,engine/reflection?,O
-0x7100a55d30,4,fn_7100a55d30,unknown,engine/reflection?,O
-0x7100a55d34,20,fn_7100a55d34,unknown,engine/reflection?,O
-0x7100a55d48,20,fn_7100a55d48,unknown,engine/reflection?,O
+0x7100a55ce0,20,base::reflection::ValueOps<CTriggerLogicAction*>::Equals,reflection,engine/reflection,O
+0x7100a55cf4,8,base::reflection::ValueOps<CTriggerLogicAction*>::Hash,reflection,engine/reflection,O
+0x7100a55cfc,20,base::reflection::ValueOps<CTriggerLogicAction*>::TypeOf,reflection,engine/reflection,O
+0x7100a55d10,8,base::reflection::ValueOps<CTriggerLogicAction*>::Construct,reflection,engine/reflection,O
+0x7100a55d18,12,base::reflection::ValueOps<CTriggerLogicAction*>::CopyConstruct,reflection,engine/reflection,O
+0x7100a55d24,12,base::reflection::ValueOps<CTriggerLogicAction*>::MoveConstruct,reflection,engine/reflection,O
+0x7100a55d30,4,base::reflection::ValueOps<CTriggerLogicAction*>::Destroy,reflection,engine/reflection,O
+0x7100a55d34,20,base::reflection::ValueOps<CTriggerLogicAction*>::CopyAssign,reflection,engine/reflection,O
+0x7100a55d48,20,base::reflection::ValueOps<CTriggerLogicAction*>::MoveAssign,reflection,engine/reflection,O
 0x7100a55d5c,352,base::reflection::refl_InitType<std::unique_ptr<CTriggerLogicAction>>,reflection,engine/reflection,O
 0x7100a55ebc,104,fn_7100a55ebc,unknown,unknown,O
 0x7100a55f24,36,fn_7100a55f24,unknown,unknown,O

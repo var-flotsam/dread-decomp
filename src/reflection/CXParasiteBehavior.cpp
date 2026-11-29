@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CXParasiteBehavior.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -50,15 +51,6 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CXParasiteBehavior);
 void fn_71007ca38c();
 void fn_71007ca3f4();
 void fn_71007ca400();
-void fn_71007ca410();
-void fn_71007ca424();
-void fn_71007ca42c();
-void fn_71007ca440();
-void fn_71007ca448();
-void fn_71007ca454();
-void fn_71007ca460();
-void fn_71007ca464();
-void fn_71007ca478();
 void fn_71007ca5ec();
 void fn_71007ca654();
 void fn_71007ca678();
@@ -69,33 +61,20 @@ void fn_71007ca6ac();
 void fn_71007ca6b4();
 void fn_71007ca6c4();
 void fn_71007ca6e4();
-struct UnkRefl_fn_71007ca21c;
-struct UnkRefl_fn_71007c9104;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71007ca21c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CXParasiteBehavior*>::TypeOf(const void*) { return *base::reflection::PointerType<CXParasiteBehavior*>::Get(); }
+template struct base::reflection::ValueOps<CXParasiteBehavior*>;
+template <>
+struct base::reflection::PointerTypeDescription<CXParasiteBehavior*> : base::reflection::ValueOpsDescription<CXParasiteBehavior*> {
+    static constexpr const char* name = "CXParasiteBehavior*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71007ca440;
-    static constexpr SlotFn copy_construct = &fn_71007ca448;
-    static constexpr SlotFn move_construct = &fn_71007ca454;
-    static constexpr SlotFn destroy = &fn_71007ca460;
-    static constexpr SlotFn copy_assign = &fn_71007ca464;
-    static constexpr SlotFn move_assign = &fn_71007ca478;
-    static constexpr SlotFn equals = &fn_71007ca410;
-    static constexpr SlotFn hash = &fn_71007ca424;
-    static constexpr SlotFn type_of = &fn_71007ca42c;
     static constexpr SlotFn get = &fn_71007ca38c;
     static constexpr SlotFn set = &fn_71007ca3f4;
     static constexpr SlotFn increment = &fn_71007ca400;
     static const CType* pointee() { return CXParasiteBehavior::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71007c9104> {
-    static constexpr const char* name = "CXParasiteBehavior*";
-    using Init = UnkRefl_fn_71007ca21c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71007ca21c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71007c9104>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CXParasiteBehavior**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CXParasiteBehavior*>::Get();
 struct UnkRefl_fn_71007ca48c;
 struct UnkRefl_fn_71007c91e0;
 template <>

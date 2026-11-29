@@ -3085,7 +3085,7 @@ address,size,name,name_source,subsystem,status
 0x71002696e4,244,navmesh::CDynamicSmartLinkRule::refl_GetClass,reflection,ai/navmesh,O
 0x71002697d8,4,navmesh::CDynamicSmartLinkRule::refl_AddFields,reflection,ai/navmesh,O
 0x71002697dc,364,navmesh::CDynamicSmartLinkRule::refl_InitClass,reflection,ai/navmesh,O
-0x7100269948,220,fn_7100269948,unknown,engine/reflection?,O
+0x7100269948,220,base::reflection::refl_GetType<navmesh::CDynamicSmartLinkRule*>,reflection,engine/reflection,O
 0x7100269a24,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100269b00,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementConstIterator>,reflection,engine/reflection,O
 0x7100269bdc,900,fn_7100269bdc,unknown,engine/reflection?,O
@@ -3099,19 +3099,19 @@ address,size,name,name_source,subsystem,status
 0x710026a9fc,124,fn_710026a9fc,unknown,game/core?,O
 0x710026aa78,4,fn_710026aa78,unknown,linker,L
 0x710026aa7c,28,fn_710026aa7c,unknown,ai/navmesh?,O
-0x710026aa98,368,fn_710026aa98,unknown,ai/navmesh?,O
+0x710026aa98,368,base::reflection::refl_InitType<navmesh::CDynamicSmartLinkRule*>,reflection,engine/reflection,O
 0x710026ac08,104,fn_710026ac08,unknown,unknown,O
 0x710026ac70,12,fn_710026ac70,unknown,unknown,O
 0x710026ac7c,16,fn_710026ac7c,unknown,unknown,O
-0x710026ac8c,20,fn_710026ac8c,unknown,unknown,O
-0x710026aca0,8,fn_710026aca0,unknown,unknown,O
-0x710026aca8,20,fn_710026aca8,unknown,unknown,O
-0x710026acbc,8,fn_710026acbc,unknown,unknown,O
-0x710026acc4,12,fn_710026acc4,unknown,unknown,O
-0x710026acd0,12,fn_710026acd0,unknown,unknown,O
-0x710026acdc,4,fn_710026acdc,unknown,unknown,O
-0x710026ace0,20,fn_710026ace0,unknown,unknown,O
-0x710026acf4,20,fn_710026acf4,unknown,unknown,O
+0x710026ac8c,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Equals,reflection,engine/reflection,O
+0x710026aca0,8,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Hash,reflection,engine/reflection,O
+0x710026aca8,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::TypeOf,reflection,engine/reflection,O
+0x710026acbc,8,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Construct,reflection,engine/reflection,O
+0x710026acc4,12,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::CopyConstruct,reflection,engine/reflection,O
+0x710026acd0,12,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::MoveConstruct,reflection,engine/reflection,O
+0x710026acdc,4,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::Destroy,reflection,engine/reflection,O
+0x710026ace0,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::CopyAssign,reflection,engine/reflection,O
+0x710026acf4,20,base::reflection::ValueOps<navmesh::CDynamicSmartLinkRule*>::MoveAssign,reflection,engine/reflection,O
 0x710026ad08,360,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CDynamicSmartLinkRule*>>::TElementIterator>,reflection,engine/reflection,O
 0x710026ae70,88,fn_710026ae70,unknown,engine/reflection?,O
 0x710026aec8,12,fn_710026aec8,unknown,unknown,O
@@ -3900,7 +3900,7 @@ address,size,name,name_source,subsystem,status
 0x71002b6920,64,fn_71002b6920,unknown,ai/querysystem?,O
 0x71002b6960,108,fn_71002b6960,unknown,ai/querysystem?,O
 0x71002b69d0,140,fn_71002b69d0,unknown,unknown,O
-0x71002b6a5c,220,fn_71002b6a5c,unknown,ai/querysystem?,O
+0x71002b6a5c,220,base::reflection::refl_GetType<querysystem::CEvaluator*>,reflection,engine/reflection,O
 0x71002b6b38,220,base::reflection::refl_GetType<std::unique_ptr<querysystem::CEvaluator>>,reflection,engine/reflection,O
 0x71002b6c14,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CEvaluator, std::__1::default_delete<querysystem::CEvaluator>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002b6cf0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CEvaluator, std::__1::default_delete<querysystem::CEvaluator>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -3921,19 +3921,19 @@ address,size,name,name_source,subsystem,status
 0x71002b80ec,116,CEvaluator_ComputeWeightedScore,inferred,ai/querysystem?,O
 0x71002b8160,28,fn_71002b8160,unknown,ai/querysystem?,O
 0x71002b817c,8,fn_71002b817c,unknown,unknown,O
-0x71002b8184,368,fn_71002b8184,unknown,ai/querysystem?,O
+0x71002b8184,368,base::reflection::refl_InitType<querysystem::CEvaluator*>,reflection,engine/reflection,O
 0x71002b82f4,104,fn_71002b82f4,unknown,unknown,O
 0x71002b835c,12,fn_71002b835c,unknown,unknown,O
 0x71002b8368,16,fn_71002b8368,unknown,unknown,O
-0x71002b8378,20,fn_71002b8378,unknown,unknown,O
-0x71002b838c,8,fn_71002b838c,unknown,unknown,O
-0x71002b8394,20,fn_71002b8394,unknown,unknown,O
-0x71002b83a8,8,fn_71002b83a8,unknown,unknown,O
-0x71002b83b0,12,fn_71002b83b0,unknown,unknown,O
-0x71002b83bc,12,fn_71002b83bc,unknown,unknown,O
-0x71002b83c8,4,fn_71002b83c8,unknown,unknown,O
-0x71002b83cc,20,fn_71002b83cc,unknown,unknown,O
-0x71002b83e0,20,fn_71002b83e0,unknown,unknown,O
+0x71002b8378,20,base::reflection::ValueOps<querysystem::CEvaluator*>::Equals,reflection,engine/reflection,O
+0x71002b838c,8,base::reflection::ValueOps<querysystem::CEvaluator*>::Hash,reflection,engine/reflection,O
+0x71002b8394,20,base::reflection::ValueOps<querysystem::CEvaluator*>::TypeOf,reflection,engine/reflection,O
+0x71002b83a8,8,base::reflection::ValueOps<querysystem::CEvaluator*>::Construct,reflection,engine/reflection,O
+0x71002b83b0,12,base::reflection::ValueOps<querysystem::CEvaluator*>::CopyConstruct,reflection,engine/reflection,O
+0x71002b83bc,12,base::reflection::ValueOps<querysystem::CEvaluator*>::MoveConstruct,reflection,engine/reflection,O
+0x71002b83c8,4,base::reflection::ValueOps<querysystem::CEvaluator*>::Destroy,reflection,engine/reflection,O
+0x71002b83cc,20,base::reflection::ValueOps<querysystem::CEvaluator*>::CopyAssign,reflection,engine/reflection,O
+0x71002b83e0,20,base::reflection::ValueOps<querysystem::CEvaluator*>::MoveAssign,reflection,engine/reflection,O
 0x71002b83f4,352,base::reflection::refl_InitType<std::unique_ptr<querysystem::CEvaluator>>,reflection,engine/reflection,O
 0x71002b8554,104,fn_71002b8554,unknown,engine/reflection?,O
 0x71002b85bc,36,fn_71002b85bc,unknown,engine/reflection?,O
@@ -4142,7 +4142,7 @@ address,size,name,name_source,subsystem,status
 0x71002bd978,60,querysystem::CFilterToEvaluator::refl_Construct,reflection,ai/querysystem,O
 0x71002bd9b4,12,querysystem::CFilterToEvaluator::refl_Destroy,reflection,ai/querysystem,O
 0x71002bd9c0,160,fn_71002bd9c0,unknown,unknown,O
-0x71002bda60,220,fn_71002bda60,unknown,ai/querysystem?,O
+0x71002bda60,220,base::reflection::refl_GetType<querysystem::CFilter*>,reflection,engine/reflection,O
 0x71002bdb3c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002bdc18,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementConstIterator>",reflection,engine/reflection,O
 0x71002bdcf4,900,fn_71002bdcf4,unknown,engine/reflection?,O
@@ -4161,19 +4161,19 @@ address,size,name,name_source,subsystem,status
 0x71002bee80,4,fn_71002bee80,unknown,linker,L
 0x71002bee84,60,fn_71002bee84,unknown,unknown,O
 0x71002beec0,28,fn_71002beec0,unknown,ai/querysystem?,O
-0x71002beedc,368,fn_71002beedc,unknown,ai/querysystem?,O
+0x71002beedc,368,base::reflection::refl_InitType<querysystem::CFilter*>,reflection,engine/reflection,O
 0x71002bf04c,104,fn_71002bf04c,unknown,unknown,O
 0x71002bf0b4,12,fn_71002bf0b4,unknown,unknown,O
 0x71002bf0c0,16,fn_71002bf0c0,unknown,unknown,O
-0x71002bf0d0,20,fn_71002bf0d0,unknown,unknown,O
-0x71002bf0e4,8,fn_71002bf0e4,unknown,unknown,O
-0x71002bf0ec,20,fn_71002bf0ec,unknown,unknown,O
-0x71002bf100,8,fn_71002bf100,unknown,unknown,O
-0x71002bf108,12,fn_71002bf108,unknown,unknown,O
-0x71002bf114,12,fn_71002bf114,unknown,unknown,O
-0x71002bf120,4,fn_71002bf120,unknown,unknown,O
-0x71002bf124,20,fn_71002bf124,unknown,unknown,O
-0x71002bf138,20,fn_71002bf138,unknown,unknown,O
+0x71002bf0d0,20,base::reflection::ValueOps<querysystem::CFilter*>::Equals,reflection,engine/reflection,O
+0x71002bf0e4,8,base::reflection::ValueOps<querysystem::CFilter*>::Hash,reflection,engine/reflection,O
+0x71002bf0ec,20,base::reflection::ValueOps<querysystem::CFilter*>::TypeOf,reflection,engine/reflection,O
+0x71002bf100,8,base::reflection::ValueOps<querysystem::CFilter*>::Construct,reflection,engine/reflection,O
+0x71002bf108,12,base::reflection::ValueOps<querysystem::CFilter*>::CopyConstruct,reflection,engine/reflection,O
+0x71002bf114,12,base::reflection::ValueOps<querysystem::CFilter*>::MoveConstruct,reflection,engine/reflection,O
+0x71002bf120,4,base::reflection::ValueOps<querysystem::CFilter*>::Destroy,reflection,engine/reflection,O
+0x71002bf124,20,base::reflection::ValueOps<querysystem::CFilter*>::CopyAssign,reflection,engine/reflection,O
+0x71002bf138,20,base::reflection::ValueOps<querysystem::CFilter*>::MoveAssign,reflection,engine/reflection,O
 0x71002bf14c,360,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<querysystem::CFilter, std::__1::default_delete<querysystem::CFilter>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71002bf2b4,88,fn_71002bf2b4,unknown,engine/reflection?,O
 0x71002bf30c,12,fn_71002bf30c,unknown,unknown,O

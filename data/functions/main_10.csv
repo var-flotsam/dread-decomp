@@ -927,8 +927,8 @@ address,size,name,name_source,subsystem,status
 0x7101034f48,380,fn_7101034f48,unknown,audio?,O
 0x71010350c4,380,fn_71010350c4,unknown,audio?,O
 0x7101035240,380,fn_7101035240,unknown,audio?,O
-0x71010353bc,220,fn_71010353bc,unknown,unknown,O
-0x7101035498,220,fn_7101035498,unknown,unknown,O
+0x71010353bc,220,base::reflection::refl_GetType<sound::CAudioPreset*>,reflection,engine/reflection,O
+0x7101035498,220,base::reflection::refl_GetType<sound::CAudioPreset const*>,reflection,engine/reflection,O
 0x7101035574,220,fn_7101035574,unknown,unknown,O
 0x7101035650,220,fn_7101035650,unknown,unknown,O
 0x710103572c,900,fn_710103572c,unknown,engine/reflection?,O
@@ -1009,32 +1009,32 @@ address,size,name,name_source,subsystem,status
 0x71010388e8,4,base::reflection::ValueOps<sound::CAudioPresetModifier const*>::Destroy,reflection,engine/reflection,O
 0x71010388ec,20,base::reflection::ValueOps<sound::CAudioPresetModifier const*>::CopyAssign,reflection,engine/reflection,O
 0x7101038900,20,base::reflection::ValueOps<sound::CAudioPresetModifier const*>::MoveAssign,reflection,engine/reflection,O
-0x7101038914,368,fn_7101038914,unknown,audio?,O
+0x7101038914,368,base::reflection::refl_InitType<sound::CAudioPreset*>,reflection,engine/reflection,O
 0x7101038a84,104,fn_7101038a84,unknown,unknown,O
 0x7101038aec,12,fn_7101038aec,unknown,unknown,O
 0x7101038af8,16,fn_7101038af8,unknown,unknown,O
-0x7101038b08,20,fn_7101038b08,unknown,unknown,O
-0x7101038b1c,8,fn_7101038b1c,unknown,unknown,O
-0x7101038b24,20,fn_7101038b24,unknown,unknown,O
-0x7101038b38,8,fn_7101038b38,unknown,unknown,O
-0x7101038b40,12,fn_7101038b40,unknown,unknown,O
-0x7101038b4c,12,fn_7101038b4c,unknown,unknown,O
-0x7101038b58,4,fn_7101038b58,unknown,unknown,O
-0x7101038b5c,20,fn_7101038b5c,unknown,unknown,O
-0x7101038b70,20,fn_7101038b70,unknown,unknown,O
-0x7101038b84,368,fn_7101038b84,unknown,audio?,O
+0x7101038b08,20,base::reflection::ValueOps<sound::CAudioPreset*>::Equals,reflection,engine/reflection,O
+0x7101038b1c,8,base::reflection::ValueOps<sound::CAudioPreset*>::Hash,reflection,engine/reflection,O
+0x7101038b24,20,base::reflection::ValueOps<sound::CAudioPreset*>::TypeOf,reflection,engine/reflection,O
+0x7101038b38,8,base::reflection::ValueOps<sound::CAudioPreset*>::Construct,reflection,engine/reflection,O
+0x7101038b40,12,base::reflection::ValueOps<sound::CAudioPreset*>::CopyConstruct,reflection,engine/reflection,O
+0x7101038b4c,12,base::reflection::ValueOps<sound::CAudioPreset*>::MoveConstruct,reflection,engine/reflection,O
+0x7101038b58,4,base::reflection::ValueOps<sound::CAudioPreset*>::Destroy,reflection,engine/reflection,O
+0x7101038b5c,20,base::reflection::ValueOps<sound::CAudioPreset*>::CopyAssign,reflection,engine/reflection,O
+0x7101038b70,20,base::reflection::ValueOps<sound::CAudioPreset*>::MoveAssign,reflection,engine/reflection,O
+0x7101038b84,368,base::reflection::refl_InitType<sound::CAudioPreset const*>,reflection,engine/reflection,O
 0x7101038cf4,104,fn_7101038cf4,unknown,unknown,O
 0x7101038d5c,12,fn_7101038d5c,unknown,unknown,O
 0x7101038d68,16,fn_7101038d68,unknown,unknown,O
-0x7101038d78,20,fn_7101038d78,unknown,unknown,O
-0x7101038d8c,8,fn_7101038d8c,unknown,unknown,O
-0x7101038d94,20,fn_7101038d94,unknown,unknown,O
-0x7101038da8,8,fn_7101038da8,unknown,unknown,O
-0x7101038db0,12,fn_7101038db0,unknown,unknown,O
-0x7101038dbc,12,fn_7101038dbc,unknown,unknown,O
-0x7101038dc8,4,fn_7101038dc8,unknown,unknown,O
-0x7101038dcc,20,fn_7101038dcc,unknown,unknown,O
-0x7101038de0,20,fn_7101038de0,unknown,unknown,O
+0x7101038d78,20,base::reflection::ValueOps<sound::CAudioPreset const*>::Equals,reflection,engine/reflection,O
+0x7101038d8c,8,base::reflection::ValueOps<sound::CAudioPreset const*>::Hash,reflection,engine/reflection,O
+0x7101038d94,20,base::reflection::ValueOps<sound::CAudioPreset const*>::TypeOf,reflection,engine/reflection,O
+0x7101038da8,8,base::reflection::ValueOps<sound::CAudioPreset const*>::Construct,reflection,engine/reflection,O
+0x7101038db0,12,base::reflection::ValueOps<sound::CAudioPreset const*>::CopyConstruct,reflection,engine/reflection,O
+0x7101038dbc,12,base::reflection::ValueOps<sound::CAudioPreset const*>::MoveConstruct,reflection,engine/reflection,O
+0x7101038dc8,4,base::reflection::ValueOps<sound::CAudioPreset const*>::Destroy,reflection,engine/reflection,O
+0x7101038dcc,20,base::reflection::ValueOps<sound::CAudioPreset const*>::CopyAssign,reflection,engine/reflection,O
+0x7101038de0,20,base::reflection::ValueOps<sound::CAudioPreset const*>::MoveAssign,reflection,engine/reflection,O
 0x7101038df4,364,fn_7101038df4,unknown,unknown,O
 0x7101038f60,96,fn_7101038f60,unknown,engine/reflection?,O
 0x7101038fc0,12,fn_7101038fc0,unknown,unknown,O
@@ -1901,8 +1901,8 @@ address,size,name,name_source,subsystem,status
 0x7101055ef0,244,SLogicPath::refl_GetClass,reflection,game,O
 0x7101055fe4,148,SLogicPath::refl_AddFields,reflection,game,O
 0x7101056078,388,SLogicPath::refl_InitClass,reflection,game,O
-0x71010561fc,220,fn_71010561fc,unknown,engine/reflection?,O
-0x71010562d8,220,fn_71010562d8,unknown,unknown,O
+0x71010561fc,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>,reflection,engine/reflection,O
+0x71010562d8,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>,reflection,engine/reflection,O
 0x71010563b4,912,fn_71010563b4,unknown,engine/reflection?,O
 0x7101056744,388,base::reflection::KeyElementValue<base::global::CRntVector<SLogicPathNode>>::refl_InitClass,reflection,engine/reflection,O
 0x71010568c8,220,fn_71010568c8,unknown,engine/reflection?,O
@@ -1966,32 +1966,32 @@ address,size,name,name_source,subsystem,status
 0x710105a448,8,fn_710105a448,unknown,unknown,O
 0x710105a450,16,fn_710105a450,unknown,unknown,O
 0x710105a460,232,fn_710105a460,unknown,unknown,O
-0x710105a548,368,fn_710105a548,unknown,game?,O
+0x710105a548,368,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>,reflection,engine/reflection,O
 0x710105a6b8,104,fn_710105a6b8,unknown,unknown,O
 0x710105a720,12,fn_710105a720,unknown,unknown,O
 0x710105a72c,16,fn_710105a72c,unknown,unknown,O
-0x710105a73c,20,fn_710105a73c,unknown,unknown,O
-0x710105a750,8,fn_710105a750,unknown,unknown,O
-0x710105a758,20,fn_710105a758,unknown,unknown,O
-0x710105a76c,8,fn_710105a76c,unknown,unknown,O
-0x710105a774,12,fn_710105a774,unknown,unknown,O
-0x710105a780,12,fn_710105a780,unknown,unknown,O
-0x710105a78c,4,fn_710105a78c,unknown,unknown,O
-0x710105a790,20,fn_710105a790,unknown,unknown,O
-0x710105a7a4,20,fn_710105a7a4,unknown,unknown,O
-0x710105a7b8,368,fn_710105a7b8,unknown,game?,O
+0x710105a73c,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Equals,reflection,engine/reflection,O
+0x710105a750,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Hash,reflection,engine/reflection,O
+0x710105a758,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::TypeOf,reflection,engine/reflection,O
+0x710105a76c,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Construct,reflection,engine/reflection,O
+0x710105a774,12,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::CopyConstruct,reflection,engine/reflection,O
+0x710105a780,12,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::MoveConstruct,reflection,engine/reflection,O
+0x710105a78c,4,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Destroy,reflection,engine/reflection,O
+0x710105a790,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::CopyAssign,reflection,engine/reflection,O
+0x710105a7a4,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::MoveAssign,reflection,engine/reflection,O
+0x710105a7b8,368,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>,reflection,engine/reflection,O
 0x710105a928,104,fn_710105a928,unknown,unknown,O
 0x710105a990,12,fn_710105a990,unknown,unknown,O
 0x710105a99c,16,fn_710105a99c,unknown,unknown,O
-0x710105a9ac,20,fn_710105a9ac,unknown,unknown,O
-0x710105a9c0,8,fn_710105a9c0,unknown,unknown,O
-0x710105a9c8,20,fn_710105a9c8,unknown,unknown,O
-0x710105a9dc,8,fn_710105a9dc,unknown,unknown,O
-0x710105a9e4,12,fn_710105a9e4,unknown,unknown,O
-0x710105a9f0,12,fn_710105a9f0,unknown,unknown,O
-0x710105a9fc,4,fn_710105a9fc,unknown,unknown,O
-0x710105aa00,20,fn_710105aa00,unknown,unknown,O
-0x710105aa14,20,fn_710105aa14,unknown,unknown,O
+0x710105a9ac,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Equals,reflection,engine/reflection,O
+0x710105a9c0,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Hash,reflection,engine/reflection,O
+0x710105a9c8,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::TypeOf,reflection,engine/reflection,O
+0x710105a9dc,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Construct,reflection,engine/reflection,O
+0x710105a9e4,12,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::CopyConstruct,reflection,engine/reflection,O
+0x710105a9f0,12,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::MoveConstruct,reflection,engine/reflection,O
+0x710105a9fc,4,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Destroy,reflection,engine/reflection,O
+0x710105aa00,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::CopyAssign,reflection,engine/reflection,O
+0x710105aa14,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::MoveAssign,reflection,engine/reflection,O
 0x710105aa28,364,fn_710105aa28,unknown,engine/reflection?,O
 0x710105ab94,60,fn_710105ab94,unknown,engine/reflection?,O
 0x710105abd0,4,fn_710105abd0,unknown,unknown,O
@@ -3931,7 +3931,7 @@ address,size,name,name_source,subsystem,status
 0x71010c2ba0,388,CComponent::refl_InitClass,reflection,game/components,O
 0x71010c2d24,380,fn_71010c2d24,unknown,game/components?,O
 0x71010c2ea0,380,fn_71010c2ea0,unknown,game/components?,O
-0x71010c301c,220,fn_71010c301c,unknown,engine/reflection?,O
+0x71010c301c,220,base::reflection::refl_GetType<CComponent*>,reflection,engine/reflection,O
 0x71010c30f8,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>>::TElementIterator>",reflection,engine/reflection,O
 0x71010c31d4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>>::TElementConstIterator>",reflection,engine/reflection,O
 0x71010c32b0,900,fn_71010c32b0,unknown,engine/reflection?,O
@@ -3954,19 +3954,19 @@ address,size,name,name_source,subsystem,status
 0x71010c424c,4,fn_71010c424c,unknown,unknown,O
 0x71010c4250,828,fn_71010c4250,unknown,game/components?,O
 0x71010c458c,28,fn_71010c458c,unknown,game/components?,O
-0x71010c45a8,368,fn_71010c45a8,unknown,game/components?,O
+0x71010c45a8,368,base::reflection::refl_InitType<CComponent*>,reflection,engine/reflection,O
 0x71010c4718,104,fn_71010c4718,unknown,unknown,O
 0x71010c4780,12,fn_71010c4780,unknown,unknown,O
 0x71010c478c,16,fn_71010c478c,unknown,unknown,O
-0x71010c479c,20,fn_71010c479c,unknown,unknown,O
-0x71010c47b0,8,fn_71010c47b0,unknown,unknown,O
-0x71010c47b8,20,fn_71010c47b8,unknown,unknown,O
-0x71010c47cc,8,fn_71010c47cc,unknown,unknown,O
-0x71010c47d4,12,fn_71010c47d4,unknown,unknown,O
-0x71010c47e0,12,fn_71010c47e0,unknown,unknown,O
-0x71010c47ec,4,fn_71010c47ec,unknown,unknown,O
-0x71010c47f0,20,fn_71010c47f0,unknown,unknown,O
-0x71010c4804,20,fn_71010c4804,unknown,unknown,O
+0x71010c479c,20,base::reflection::ValueOps<CComponent*>::Equals,reflection,engine/reflection,O
+0x71010c47b0,8,base::reflection::ValueOps<CComponent*>::Hash,reflection,engine/reflection,O
+0x71010c47b8,20,base::reflection::ValueOps<CComponent*>::TypeOf,reflection,engine/reflection,O
+0x71010c47cc,8,base::reflection::ValueOps<CComponent*>::Construct,reflection,engine/reflection,O
+0x71010c47d4,12,base::reflection::ValueOps<CComponent*>::CopyConstruct,reflection,engine/reflection,O
+0x71010c47e0,12,base::reflection::ValueOps<CComponent*>::MoveConstruct,reflection,engine/reflection,O
+0x71010c47ec,4,base::reflection::ValueOps<CComponent*>::Destroy,reflection,engine/reflection,O
+0x71010c47f0,20,base::reflection::ValueOps<CComponent*>::CopyAssign,reflection,engine/reflection,O
+0x71010c4804,20,base::reflection::ValueOps<CComponent*>::MoveAssign,reflection,engine/reflection,O
 0x71010c4818,360,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>>::TElementIterator>",reflection,engine/reflection,O
 0x71010c4980,88,fn_71010c4980,unknown,engine/reflection?,O
 0x71010c49d8,12,fn_71010c49d8,unknown,unknown,O
@@ -4468,8 +4468,8 @@ address,size,name,name_source,subsystem,status
 0x71010e144c,380,fn_71010e144c,unknown,game/components?,O
 0x71010e15c8,180,fn_71010e15c8,unknown,unknown,O
 0x71010e167c,376,fn_71010e167c,unknown,unknown,O
-0x71010e17f4,220,fn_71010e17f4,unknown,unknown,O
-0x71010e18d0,220,fn_71010e18d0,unknown,unknown,O
+0x71010e17f4,220,base::reflection::refl_GetType<CCameraComponent*>,reflection,engine/reflection,O
+0x71010e18d0,220,base::reflection::refl_GetType<CCameraComponent const*>,reflection,engine/reflection,O
 0x71010e19ac,404,fn_71010e19ac,unknown,game/components?,U
 0x71010e1b40,56,fn_71010e1b40,unknown,unknown,O
 0x71010e1b78,60,fn_71010e1b78,unknown,unknown,O
@@ -4545,32 +4545,32 @@ address,size,name,name_source,subsystem,status
 0x71010e6b60,4,base::reflection::ValueOps<CCameraCtrl*>::Destroy,reflection,engine/reflection,O
 0x71010e6b64,20,base::reflection::ValueOps<CCameraCtrl*>::CopyAssign,reflection,engine/reflection,O
 0x71010e6b78,20,base::reflection::ValueOps<CCameraCtrl*>::MoveAssign,reflection,engine/reflection,O
-0x71010e6b8c,368,fn_71010e6b8c,unknown,game/components?,O
+0x71010e6b8c,368,base::reflection::refl_InitType<CCameraComponent*>,reflection,engine/reflection,O
 0x71010e6cfc,104,fn_71010e6cfc,unknown,unknown,O
 0x71010e6d64,12,fn_71010e6d64,unknown,unknown,O
 0x71010e6d70,16,fn_71010e6d70,unknown,unknown,O
-0x71010e6d80,20,fn_71010e6d80,unknown,unknown,O
-0x71010e6d94,8,fn_71010e6d94,unknown,unknown,O
-0x71010e6d9c,20,fn_71010e6d9c,unknown,unknown,O
-0x71010e6db0,8,fn_71010e6db0,unknown,unknown,O
-0x71010e6db8,12,fn_71010e6db8,unknown,unknown,O
-0x71010e6dc4,12,fn_71010e6dc4,unknown,unknown,O
-0x71010e6dd0,4,fn_71010e6dd0,unknown,unknown,O
-0x71010e6dd4,20,fn_71010e6dd4,unknown,unknown,O
-0x71010e6de8,20,fn_71010e6de8,unknown,unknown,O
-0x71010e6dfc,368,fn_71010e6dfc,unknown,game/components?,O
+0x71010e6d80,20,base::reflection::ValueOps<CCameraComponent*>::Equals,reflection,engine/reflection,O
+0x71010e6d94,8,base::reflection::ValueOps<CCameraComponent*>::Hash,reflection,engine/reflection,O
+0x71010e6d9c,20,base::reflection::ValueOps<CCameraComponent*>::TypeOf,reflection,engine/reflection,O
+0x71010e6db0,8,base::reflection::ValueOps<CCameraComponent*>::Construct,reflection,engine/reflection,O
+0x71010e6db8,12,base::reflection::ValueOps<CCameraComponent*>::CopyConstruct,reflection,engine/reflection,O
+0x71010e6dc4,12,base::reflection::ValueOps<CCameraComponent*>::MoveConstruct,reflection,engine/reflection,O
+0x71010e6dd0,4,base::reflection::ValueOps<CCameraComponent*>::Destroy,reflection,engine/reflection,O
+0x71010e6dd4,20,base::reflection::ValueOps<CCameraComponent*>::CopyAssign,reflection,engine/reflection,O
+0x71010e6de8,20,base::reflection::ValueOps<CCameraComponent*>::MoveAssign,reflection,engine/reflection,O
+0x71010e6dfc,368,base::reflection::refl_InitType<CCameraComponent const*>,reflection,engine/reflection,O
 0x71010e6f6c,104,fn_71010e6f6c,unknown,unknown,O
 0x71010e6fd4,12,fn_71010e6fd4,unknown,unknown,O
 0x71010e6fe0,16,fn_71010e6fe0,unknown,unknown,O
-0x71010e6ff0,20,fn_71010e6ff0,unknown,unknown,O
-0x71010e7004,8,fn_71010e7004,unknown,unknown,O
-0x71010e700c,20,fn_71010e700c,unknown,unknown,O
-0x71010e7020,8,fn_71010e7020,unknown,unknown,O
-0x71010e7028,12,fn_71010e7028,unknown,unknown,O
-0x71010e7034,12,fn_71010e7034,unknown,unknown,O
-0x71010e7040,4,fn_71010e7040,unknown,unknown,O
-0x71010e7044,20,fn_71010e7044,unknown,unknown,O
-0x71010e7058,20,fn_71010e7058,unknown,unknown,O
+0x71010e6ff0,20,base::reflection::ValueOps<CCameraComponent const*>::Equals,reflection,engine/reflection,O
+0x71010e7004,8,base::reflection::ValueOps<CCameraComponent const*>::Hash,reflection,engine/reflection,O
+0x71010e700c,20,base::reflection::ValueOps<CCameraComponent const*>::TypeOf,reflection,engine/reflection,O
+0x71010e7020,8,base::reflection::ValueOps<CCameraComponent const*>::Construct,reflection,engine/reflection,O
+0x71010e7028,12,base::reflection::ValueOps<CCameraComponent const*>::CopyConstruct,reflection,engine/reflection,O
+0x71010e7034,12,base::reflection::ValueOps<CCameraComponent const*>::MoveConstruct,reflection,engine/reflection,O
+0x71010e7040,4,base::reflection::ValueOps<CCameraComponent const*>::Destroy,reflection,engine/reflection,O
+0x71010e7044,20,base::reflection::ValueOps<CCameraComponent const*>::CopyAssign,reflection,engine/reflection,O
+0x71010e7058,20,base::reflection::ValueOps<CCameraComponent const*>::MoveAssign,reflection,engine/reflection,O
 0x71010e706c,8,CCameraComponent::refl_Equals,reflection,game/components,O
 0x71010e7074,8,CCameraComponent::refl_Hash,reflection,game/components,O
 0x71010e707c,28,CCameraComponent::refl_TypeOf,reflection,game/components,O

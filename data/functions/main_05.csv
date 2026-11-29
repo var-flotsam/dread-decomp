@@ -1567,38 +1567,38 @@ address,size,name,name_source,subsystem,status
 0x710056af64,60,CEmmyAttackComponent::refl_Construct,reflection,game/components,O
 0x710056afa0,12,CEmmyAttackComponent::refl_Destroy,reflection,game/components,O
 0x710056afb0,160,fn_710056afb0,unknown,game/components?,O
-0x710056b050,220,fn_710056b050,unknown,game?,O
-0x710056b12c,220,fn_710056b12c,unknown,game?,O
+0x710056b050,220,base::reflection::refl_GetType<CEmmyConfiguration*>,reflection,engine/reflection,O
+0x710056b12c,220,base::reflection::refl_GetType<CEmmyConfiguration const*>,reflection,engine/reflection,O
 0x710056b208,4,CEmmyConfiguration::refl_AddAttributes,reflection,game,O
 0x710056b20c,240,CEmmyConfiguration::refl_GetClass,reflection,game,O
 0x710056b2fc,22560,CEmmyConfiguration::refl_AddFields,reflection,game,O
 0x7100570b1c,388,CEmmyConfiguration::refl_InitClass,reflection,game,O
-0x7100570ca0,368,fn_7100570ca0,unknown,game?,O
+0x7100570ca0,368,base::reflection::refl_InitType<CEmmyConfiguration*>,reflection,engine/reflection,O
 0x7100570e10,104,fn_7100570e10,unknown,game?,O
 0x7100570e78,12,fn_7100570e78,unknown,game?,O
 0x7100570e84,16,fn_7100570e84,unknown,game?,O
-0x7100570e94,20,fn_7100570e94,unknown,game?,O
-0x7100570ea8,8,fn_7100570ea8,unknown,game?,O
-0x7100570eb0,20,fn_7100570eb0,unknown,game?,O
-0x7100570ec4,8,fn_7100570ec4,unknown,game?,O
-0x7100570ecc,12,fn_7100570ecc,unknown,game?,O
-0x7100570ed8,12,fn_7100570ed8,unknown,game?,O
-0x7100570ee4,4,fn_7100570ee4,unknown,game?,O
-0x7100570ee8,20,fn_7100570ee8,unknown,game?,O
-0x7100570efc,20,fn_7100570efc,unknown,game?,O
-0x7100570f10,368,fn_7100570f10,unknown,game?,O
+0x7100570e94,20,base::reflection::ValueOps<CEmmyConfiguration*>::Equals,reflection,engine/reflection,O
+0x7100570ea8,8,base::reflection::ValueOps<CEmmyConfiguration*>::Hash,reflection,engine/reflection,O
+0x7100570eb0,20,base::reflection::ValueOps<CEmmyConfiguration*>::TypeOf,reflection,engine/reflection,O
+0x7100570ec4,8,base::reflection::ValueOps<CEmmyConfiguration*>::Construct,reflection,engine/reflection,O
+0x7100570ecc,12,base::reflection::ValueOps<CEmmyConfiguration*>::CopyConstruct,reflection,engine/reflection,O
+0x7100570ed8,12,base::reflection::ValueOps<CEmmyConfiguration*>::MoveConstruct,reflection,engine/reflection,O
+0x7100570ee4,4,base::reflection::ValueOps<CEmmyConfiguration*>::Destroy,reflection,engine/reflection,O
+0x7100570ee8,20,base::reflection::ValueOps<CEmmyConfiguration*>::CopyAssign,reflection,engine/reflection,O
+0x7100570efc,20,base::reflection::ValueOps<CEmmyConfiguration*>::MoveAssign,reflection,engine/reflection,O
+0x7100570f10,368,base::reflection::refl_InitType<CEmmyConfiguration const*>,reflection,engine/reflection,O
 0x7100571080,104,fn_7100571080,unknown,game?,O
 0x71005710e8,12,fn_71005710e8,unknown,game?,O
 0x71005710f4,16,fn_71005710f4,unknown,game?,O
-0x7100571104,20,fn_7100571104,unknown,game?,O
-0x7100571118,8,fn_7100571118,unknown,game?,O
-0x7100571120,20,fn_7100571120,unknown,game?,O
-0x7100571134,8,fn_7100571134,unknown,game?,O
-0x710057113c,12,fn_710057113c,unknown,game?,O
-0x7100571148,12,fn_7100571148,unknown,game?,O
-0x7100571154,4,fn_7100571154,unknown,game?,O
-0x7100571158,20,fn_7100571158,unknown,game?,O
-0x710057116c,20,fn_710057116c,unknown,game?,O
+0x7100571104,20,base::reflection::ValueOps<CEmmyConfiguration const*>::Equals,reflection,engine/reflection,O
+0x7100571118,8,base::reflection::ValueOps<CEmmyConfiguration const*>::Hash,reflection,engine/reflection,O
+0x7100571120,20,base::reflection::ValueOps<CEmmyConfiguration const*>::TypeOf,reflection,engine/reflection,O
+0x7100571134,8,base::reflection::ValueOps<CEmmyConfiguration const*>::Construct,reflection,engine/reflection,O
+0x710057113c,12,base::reflection::ValueOps<CEmmyConfiguration const*>::CopyConstruct,reflection,engine/reflection,O
+0x7100571148,12,base::reflection::ValueOps<CEmmyConfiguration const*>::MoveConstruct,reflection,engine/reflection,O
+0x7100571154,4,base::reflection::ValueOps<CEmmyConfiguration const*>::Destroy,reflection,engine/reflection,O
+0x7100571158,20,base::reflection::ValueOps<CEmmyConfiguration const*>::CopyAssign,reflection,engine/reflection,O
+0x710057116c,20,base::reflection::ValueOps<CEmmyConfiguration const*>::MoveAssign,reflection,engine/reflection,O
 0x7100571180,12,CEmmyConfiguration::refl_Equals,reflection,game,O
 0x710057118c,8,CEmmyConfiguration::refl_Hash,reflection,game,O
 0x7100571194,28,CEmmyConfiguration::refl_TypeOf,reflection,game,O
@@ -1700,7 +1700,7 @@ address,size,name,name_source,subsystem,status
 0x7100573f30,4444,fn_7100573f30,unknown,engine/reflection?,U
 0x710057508c,36,fn_710057508c,unknown,unknown,O
 0x71005750b0,140,fn_71005750b0,unknown,unknown,O
-0x710057513c,220,fn_710057513c,unknown,unknown,O
+0x710057513c,220,base::reflection::refl_GetType<CEnemyPreset*>,reflection,engine/reflection,O
 0x7100575218,220,base::reflection::refl_GetType<std::unique_ptr<CEnemyPreset>>,reflection,engine/reflection,O
 0x71005752f4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEnemyPreset, std::__1::default_delete<CEnemyPreset>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005753d0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEnemyPreset, std::__1::default_delete<CEnemyPreset>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -1722,19 +1722,19 @@ address,size,name,name_source,subsystem,status
 0x7100576a90,88,fn_7100576a90,unknown,unknown,O
 0x7100576ae8,220,fn_7100576ae8,unknown,unknown,O
 0x7100576bc4,28,fn_7100576bc4,unknown,game?,O
-0x7100576be0,368,fn_7100576be0,unknown,game?,O
+0x7100576be0,368,base::reflection::refl_InitType<CEnemyPreset*>,reflection,engine/reflection,O
 0x7100576d50,104,fn_7100576d50,unknown,unknown,O
 0x7100576db8,12,fn_7100576db8,unknown,unknown,O
 0x7100576dc4,16,fn_7100576dc4,unknown,unknown,O
-0x7100576dd4,20,fn_7100576dd4,unknown,unknown,O
-0x7100576de8,8,fn_7100576de8,unknown,unknown,O
-0x7100576df0,20,fn_7100576df0,unknown,unknown,O
-0x7100576e04,8,fn_7100576e04,unknown,unknown,O
-0x7100576e0c,12,fn_7100576e0c,unknown,unknown,O
-0x7100576e18,12,fn_7100576e18,unknown,unknown,O
-0x7100576e24,4,fn_7100576e24,unknown,unknown,O
-0x7100576e28,20,fn_7100576e28,unknown,unknown,O
-0x7100576e3c,20,fn_7100576e3c,unknown,unknown,O
+0x7100576dd4,20,base::reflection::ValueOps<CEnemyPreset*>::Equals,reflection,engine/reflection,O
+0x7100576de8,8,base::reflection::ValueOps<CEnemyPreset*>::Hash,reflection,engine/reflection,O
+0x7100576df0,20,base::reflection::ValueOps<CEnemyPreset*>::TypeOf,reflection,engine/reflection,O
+0x7100576e04,8,base::reflection::ValueOps<CEnemyPreset*>::Construct,reflection,engine/reflection,O
+0x7100576e0c,12,base::reflection::ValueOps<CEnemyPreset*>::CopyConstruct,reflection,engine/reflection,O
+0x7100576e18,12,base::reflection::ValueOps<CEnemyPreset*>::MoveConstruct,reflection,engine/reflection,O
+0x7100576e24,4,base::reflection::ValueOps<CEnemyPreset*>::Destroy,reflection,engine/reflection,O
+0x7100576e28,20,base::reflection::ValueOps<CEnemyPreset*>::CopyAssign,reflection,engine/reflection,O
+0x7100576e3c,20,base::reflection::ValueOps<CEnemyPreset*>::MoveAssign,reflection,engine/reflection,O
 0x7100576e50,352,base::reflection::refl_InitType<std::unique_ptr<CEnemyPreset>>,reflection,engine/reflection,O
 0x7100576fb0,104,fn_7100576fb0,unknown,engine/reflection?,O
 0x7100577018,36,fn_7100577018,unknown,engine/reflection?,O
@@ -3156,7 +3156,7 @@ address,size,name,name_source,subsystem,status
 0x71005add94,388,CPolypFallPattern::refl_InitClass,reflection,game,O
 0x71005adf18,4,fn_71005adf18,unknown,unknown,O
 0x71005adf1c,4,operator.delete,symbol,unknown,O
-0x71005adf20,220,fn_71005adf20,unknown,game/characters?,O
+0x71005adf20,220,base::reflection::refl_GetType<CPolypFallPattern*>,reflection,engine/reflection,O
 0x71005adffc,220,base::reflection::refl_GetType<std::unique_ptr<CPolypFallPattern>>,reflection,engine/reflection,O
 0x71005ae0d8,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CPolypFallPattern, std::__1::default_delete<CPolypFallPattern>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005ae1b4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CPolypFallPattern, std::__1::default_delete<CPolypFallPattern>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -3179,19 +3179,19 @@ address,size,name,name_source,subsystem,status
 0x71005afa1c,68,CCharClassHydrogigaPolypsAttack_PickUnbreakableClosePattern,inferred,game/ai?,O
 0x71005afa60,28,fn_71005afa60,unknown,game?,O
 0x71005afa7c,28,fn_71005afa7c,unknown,game/characters?,O
-0x71005afa98,368,fn_71005afa98,unknown,game?,O
+0x71005afa98,368,base::reflection::refl_InitType<CPolypFallPattern*>,reflection,engine/reflection,O
 0x71005afc08,104,fn_71005afc08,unknown,unknown,O
 0x71005afc70,12,fn_71005afc70,unknown,unknown,O
 0x71005afc7c,16,fn_71005afc7c,unknown,unknown,O
-0x71005afc8c,20,fn_71005afc8c,unknown,unknown,O
-0x71005afca0,8,fn_71005afca0,unknown,unknown,O
-0x71005afca8,20,fn_71005afca8,unknown,unknown,O
-0x71005afcbc,8,fn_71005afcbc,unknown,unknown,O
-0x71005afcc4,12,fn_71005afcc4,unknown,unknown,O
-0x71005afcd0,12,fn_71005afcd0,unknown,unknown,O
-0x71005afcdc,4,fn_71005afcdc,unknown,unknown,O
-0x71005afce0,20,fn_71005afce0,unknown,unknown,O
-0x71005afcf4,20,fn_71005afcf4,unknown,unknown,O
+0x71005afc8c,20,base::reflection::ValueOps<CPolypFallPattern*>::Equals,reflection,engine/reflection,O
+0x71005afca0,8,base::reflection::ValueOps<CPolypFallPattern*>::Hash,reflection,engine/reflection,O
+0x71005afca8,20,base::reflection::ValueOps<CPolypFallPattern*>::TypeOf,reflection,engine/reflection,O
+0x71005afcbc,8,base::reflection::ValueOps<CPolypFallPattern*>::Construct,reflection,engine/reflection,O
+0x71005afcc4,12,base::reflection::ValueOps<CPolypFallPattern*>::CopyConstruct,reflection,engine/reflection,O
+0x71005afcd0,12,base::reflection::ValueOps<CPolypFallPattern*>::MoveConstruct,reflection,engine/reflection,O
+0x71005afcdc,4,base::reflection::ValueOps<CPolypFallPattern*>::Destroy,reflection,engine/reflection,O
+0x71005afce0,20,base::reflection::ValueOps<CPolypFallPattern*>::CopyAssign,reflection,engine/reflection,O
+0x71005afcf4,20,base::reflection::ValueOps<CPolypFallPattern*>::MoveAssign,reflection,engine/reflection,O
 0x71005afd08,352,base::reflection::refl_InitType<std::unique_ptr<CPolypFallPattern>>,reflection,engine/reflection,O
 0x71005afe68,104,fn_71005afe68,unknown,unknown,O
 0x71005afed0,36,fn_71005afed0,unknown,unknown,O
@@ -4046,7 +4046,7 @@ address,size,name,name_source,subsystem,status
 0x71005d3a14,388,CAcidBlobsLaunchPattern::refl_InitClass,reflection,game,O
 0x71005d3b98,4,fn_71005d3b98,unknown,unknown,O
 0x71005d3b9c,4,operator.delete,symbol,unknown,O
-0x71005d3ba0,220,fn_71005d3ba0,unknown,game/characters?,O
+0x71005d3ba0,220,base::reflection::refl_GetType<CAcidBlobsLaunchPattern*>,reflection,engine/reflection,O
 0x71005d3c7c,220,base::reflection::refl_GetType<std::unique_ptr<CAcidBlobsLaunchPattern>>,reflection,engine/reflection,O
 0x71005d3d58,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CAcidBlobsLaunchPattern, std::__1::default_delete<CAcidBlobsLaunchPattern>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005d3e34,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CAcidBlobsLaunchPattern, std::__1::default_delete<CAcidBlobsLaunchPattern>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4082,19 +4082,19 @@ address,size,name,name_source,subsystem,status
 0x71005d6c90,564,fn_71005d6c90,unknown,engine/reflection?,O
 0x71005d6ec4,28,fn_71005d6ec4,unknown,game?,O
 0x71005d6ee0,28,fn_71005d6ee0,unknown,game/characters?,O
-0x71005d6efc,368,fn_71005d6efc,unknown,game?,O
+0x71005d6efc,368,base::reflection::refl_InitType<CAcidBlobsLaunchPattern*>,reflection,engine/reflection,O
 0x71005d706c,104,fn_71005d706c,unknown,unknown,O
 0x71005d70d4,12,fn_71005d70d4,unknown,unknown,O
 0x71005d70e0,16,fn_71005d70e0,unknown,unknown,O
-0x71005d70f0,20,fn_71005d70f0,unknown,unknown,O
-0x71005d7104,8,fn_71005d7104,unknown,unknown,O
-0x71005d710c,20,fn_71005d710c,unknown,unknown,O
-0x71005d7120,8,fn_71005d7120,unknown,unknown,O
-0x71005d7128,12,fn_71005d7128,unknown,unknown,O
-0x71005d7134,12,fn_71005d7134,unknown,unknown,O
-0x71005d7140,4,fn_71005d7140,unknown,unknown,O
-0x71005d7144,20,fn_71005d7144,unknown,unknown,O
-0x71005d7158,20,fn_71005d7158,unknown,unknown,O
+0x71005d70f0,20,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::Equals,reflection,engine/reflection,O
+0x71005d7104,8,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::Hash,reflection,engine/reflection,O
+0x71005d710c,20,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::TypeOf,reflection,engine/reflection,O
+0x71005d7120,8,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::Construct,reflection,engine/reflection,O
+0x71005d7128,12,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::CopyConstruct,reflection,engine/reflection,O
+0x71005d7134,12,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::MoveConstruct,reflection,engine/reflection,O
+0x71005d7140,4,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::Destroy,reflection,engine/reflection,O
+0x71005d7144,20,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::CopyAssign,reflection,engine/reflection,O
+0x71005d7158,20,base::reflection::ValueOps<CAcidBlobsLaunchPattern*>::MoveAssign,reflection,engine/reflection,O
 0x71005d716c,352,base::reflection::refl_InitType<std::unique_ptr<CAcidBlobsLaunchPattern>>,reflection,engine/reflection,O
 0x71005d72cc,104,fn_71005d72cc,unknown,unknown,O
 0x71005d7334,36,fn_71005d7334,unknown,unknown,O
@@ -4381,7 +4381,7 @@ address,size,name,name_source,subsystem,status
 0x71005dcf78,388,CBouncingCreaturesLaunchPattern::refl_InitClass,reflection,game,O
 0x71005dd0fc,4,fn_71005dd0fc,unknown,unknown,O
 0x71005dd100,4,operator.delete,symbol,unknown,O
-0x71005dd104,220,fn_71005dd104,unknown,game/characters?,O
+0x71005dd104,220,base::reflection::refl_GetType<CBouncingCreaturesLaunchPattern*>,reflection,engine/reflection,O
 0x71005dd1e0,220,base::reflection::refl_GetType<std::unique_ptr<CBouncingCreaturesLaunchPattern>>,reflection,engine/reflection,O
 0x71005dd2bc,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CBouncingCreaturesLaunchPattern, std::__1::default_delete<CBouncingCreaturesLaunchPattern>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005dd398,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CBouncingCreaturesLaunchPattern, std::__1::default_delete<CBouncingCreaturesLaunchPattern>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4415,19 +4415,19 @@ address,size,name,name_source,subsystem,status
 0x71005dff20,36,fn_71005dff20,unknown,unknown,O
 0x71005dff44,28,fn_71005dff44,unknown,game?,O
 0x71005dff60,28,fn_71005dff60,unknown,game/characters?,O
-0x71005dff7c,368,fn_71005dff7c,unknown,game?,O
+0x71005dff7c,368,base::reflection::refl_InitType<CBouncingCreaturesLaunchPattern*>,reflection,engine/reflection,O
 0x71005e00ec,104,fn_71005e00ec,unknown,unknown,O
 0x71005e0154,12,fn_71005e0154,unknown,unknown,O
 0x71005e0160,16,fn_71005e0160,unknown,unknown,O
-0x71005e0170,20,fn_71005e0170,unknown,unknown,O
-0x71005e0184,8,fn_71005e0184,unknown,unknown,O
-0x71005e018c,20,fn_71005e018c,unknown,unknown,O
-0x71005e01a0,8,fn_71005e01a0,unknown,unknown,O
-0x71005e01a8,12,fn_71005e01a8,unknown,unknown,O
-0x71005e01b4,12,fn_71005e01b4,unknown,unknown,O
-0x71005e01c0,4,fn_71005e01c0,unknown,unknown,O
-0x71005e01c4,20,fn_71005e01c4,unknown,unknown,O
-0x71005e01d8,20,fn_71005e01d8,unknown,unknown,O
+0x71005e0170,20,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::Equals,reflection,engine/reflection,O
+0x71005e0184,8,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::Hash,reflection,engine/reflection,O
+0x71005e018c,20,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::TypeOf,reflection,engine/reflection,O
+0x71005e01a0,8,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::Construct,reflection,engine/reflection,O
+0x71005e01a8,12,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::CopyConstruct,reflection,engine/reflection,O
+0x71005e01b4,12,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::MoveConstruct,reflection,engine/reflection,O
+0x71005e01c0,4,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::Destroy,reflection,engine/reflection,O
+0x71005e01c4,20,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::CopyAssign,reflection,engine/reflection,O
+0x71005e01d8,20,base::reflection::ValueOps<CBouncingCreaturesLaunchPattern*>::MoveAssign,reflection,engine/reflection,O
 0x71005e01ec,352,base::reflection::refl_InitType<std::unique_ptr<CBouncingCreaturesLaunchPattern>>,reflection,engine/reflection,O
 0x71005e034c,104,fn_71005e034c,unknown,unknown,O
 0x71005e03b4,36,fn_71005e03b4,unknown,unknown,O

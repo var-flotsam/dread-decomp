@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CChozoRobotSoldierCannonShotPattern.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -127,15 +128,6 @@ void refl_UnkStaticsUse_710045cd20(void** out) {
 void fn_710045f2f0();
 void fn_710045f358();
 void fn_710045f364();
-void fn_710045f374();
-void fn_710045f388();
-void fn_710045f390();
-void fn_710045f3a4();
-void fn_710045f3ac();
-void fn_710045f3b8();
-void fn_710045f3c4();
-void fn_710045f3c8();
-void fn_710045f3dc();
 void fn_710045f550();
 void fn_710045f5b8();
 void fn_710045f5dc();
@@ -146,33 +138,20 @@ void fn_710045f610();
 void fn_710045f618();
 void fn_710045f628();
 void fn_710045f648();
-struct UnkRefl_fn_710045f180;
-struct UnkRefl_fn_710045d1c0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710045f180> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CChozoRobotSoldierCannonShotPattern*>::TypeOf(const void*) { return *base::reflection::PointerType<CChozoRobotSoldierCannonShotPattern*>::Get(); }
+template struct base::reflection::ValueOps<CChozoRobotSoldierCannonShotPattern*>;
+template <>
+struct base::reflection::PointerTypeDescription<CChozoRobotSoldierCannonShotPattern*> : base::reflection::ValueOpsDescription<CChozoRobotSoldierCannonShotPattern*> {
+    static constexpr const char* name = "CChozoRobotSoldierCannonShotPattern*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710045f3a4;
-    static constexpr SlotFn copy_construct = &fn_710045f3ac;
-    static constexpr SlotFn move_construct = &fn_710045f3b8;
-    static constexpr SlotFn destroy = &fn_710045f3c4;
-    static constexpr SlotFn copy_assign = &fn_710045f3c8;
-    static constexpr SlotFn move_assign = &fn_710045f3dc;
-    static constexpr SlotFn equals = &fn_710045f374;
-    static constexpr SlotFn hash = &fn_710045f388;
-    static constexpr SlotFn type_of = &fn_710045f390;
     static constexpr SlotFn get = &fn_710045f2f0;
     static constexpr SlotFn set = &fn_710045f358;
     static constexpr SlotFn increment = &fn_710045f364;
     static const CType* pointee() { return CChozoRobotSoldierCannonShotPattern::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710045d1c0> {
-    static constexpr const char* name = "CChozoRobotSoldierCannonShotPattern*";
-    using Init = UnkRefl_fn_710045f180;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710045f180*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710045d1c0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CChozoRobotSoldierCannonShotPattern**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CChozoRobotSoldierCannonShotPattern*>::Get();
 struct UnkRefl_fn_710045f3f0;
 struct UnkRefl_fn_710045d29c;
 template <>

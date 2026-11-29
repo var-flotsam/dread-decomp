@@ -17,6 +17,7 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/CCameraComponent.h"
+#include "base/reflection/ValueOps.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
@@ -101,78 +102,34 @@ DREAD_REFLECTED_DECLARED_CLASS(CCameraComponent, CComponent);
 void fn_71010e6cfc();
 void fn_71010e6d64();
 void fn_71010e6d70();
-void fn_71010e6d80();
-void fn_71010e6d94();
-void fn_71010e6d9c();
-void fn_71010e6db0();
-void fn_71010e6db8();
-void fn_71010e6dc4();
-void fn_71010e6dd0();
-void fn_71010e6dd4();
-void fn_71010e6de8();
 void fn_71010e6f6c();
 void fn_71010e6fd4();
 void fn_71010e6fe0();
-void fn_71010e6ff0();
-void fn_71010e7004();
-void fn_71010e700c();
-void fn_71010e7020();
-void fn_71010e7028();
-void fn_71010e7034();
-void fn_71010e7040();
-void fn_71010e7044();
-void fn_71010e7058();
-struct UnkRefl_fn_71010e6b8c;
-struct UnkRefl_fn_71010e17f4;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71010e6b8c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CCameraComponent*>::TypeOf(const void*) { return *base::reflection::PointerType<CCameraComponent*>::Get(); }
+template struct base::reflection::ValueOps<CCameraComponent*>;
+template <>
+struct base::reflection::PointerTypeDescription<CCameraComponent*> : base::reflection::ValueOpsDescription<CCameraComponent*> {
+    static constexpr const char* name = "CCameraComponent*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71010e6db0;
-    static constexpr SlotFn copy_construct = &fn_71010e6db8;
-    static constexpr SlotFn move_construct = &fn_71010e6dc4;
-    static constexpr SlotFn destroy = &fn_71010e6dd0;
-    static constexpr SlotFn copy_assign = &fn_71010e6dd4;
-    static constexpr SlotFn move_assign = &fn_71010e6de8;
-    static constexpr SlotFn equals = &fn_71010e6d80;
-    static constexpr SlotFn hash = &fn_71010e6d94;
-    static constexpr SlotFn type_of = &fn_71010e6d9c;
     static constexpr SlotFn get = &fn_71010e6cfc;
     static constexpr SlotFn set = &fn_71010e6d64;
     static constexpr SlotFn increment = &fn_71010e6d70;
     static const CType* pointee() { return CCameraComponent::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCameraComponent**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCameraComponent*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010e17f4> {
-    static constexpr const char* name = "CCameraComponent*";
-    using Init = UnkRefl_fn_71010e6b8c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71010e6b8c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010e17f4>();
-struct UnkRefl_fn_71010e6dfc;
-struct UnkRefl_fn_71010e18d0;
+const base::reflection::CType& base::reflection::ValueOps<CCameraComponent const*>::TypeOf(const void*) { return *base::reflection::PointerType<CCameraComponent const*>::Get(); }
+template struct base::reflection::ValueOps<CCameraComponent const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71010e6dfc> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CCameraComponent const*> : base::reflection::ValueOpsDescription<CCameraComponent const*> {
+    static constexpr const char* name = "CCameraComponent const*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71010e7020;
-    static constexpr SlotFn copy_construct = &fn_71010e7028;
-    static constexpr SlotFn move_construct = &fn_71010e7034;
-    static constexpr SlotFn destroy = &fn_71010e7040;
-    static constexpr SlotFn copy_assign = &fn_71010e7044;
-    static constexpr SlotFn move_assign = &fn_71010e7058;
-    static constexpr SlotFn equals = &fn_71010e6ff0;
-    static constexpr SlotFn hash = &fn_71010e7004;
-    static constexpr SlotFn type_of = &fn_71010e700c;
     static constexpr SlotFn get = &fn_71010e6f6c;
     static constexpr SlotFn set = &fn_71010e6fd4;
     static constexpr SlotFn increment = &fn_71010e6fe0;
     static const CType* pointee() { return CCameraComponent::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010e18d0> {
-    static constexpr const char* name = "CCameraComponent const*";
-    using Init = UnkRefl_fn_71010e6dfc;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71010e6dfc*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010e18d0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCameraComponent const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCameraComponent const*>::Get();

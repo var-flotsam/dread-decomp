@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/game/logic/collision/COBoxShape2D.h"
+#include "base/reflection/ValueOps.h"
 namespace base::math { class CVector2D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector2D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -64,78 +65,34 @@ DREAD_REFLECTED_DECLARED_CLASS(game::logic::collision::COBoxShape2D, game::logic
 void fn_7100d689ec();
 void fn_7100d68a54();
 void fn_7100d68a60();
-void fn_7100d68a70();
-void fn_7100d68a84();
-void fn_7100d68a8c();
-void fn_7100d68aa0();
-void fn_7100d68aa8();
-void fn_7100d68ab4();
-void fn_7100d68ac0();
-void fn_7100d68ac4();
-void fn_7100d68ad8();
 void fn_7100d68c5c();
 void fn_7100d68cc4();
 void fn_7100d68cd0();
-void fn_7100d68ce0();
-void fn_7100d68cf4();
-void fn_7100d68cfc();
-void fn_7100d68d10();
-void fn_7100d68d18();
-void fn_7100d68d24();
-void fn_7100d68d30();
-void fn_7100d68d34();
-void fn_7100d68d48();
-struct UnkRefl_fn_7100d6887c;
-struct UnkRefl_fn_7100d68124;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100d6887c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>::TypeOf(const void*) { return *base::reflection::PointerType<game::logic::collision::COBoxShape2D*>::Get(); }
+template struct base::reflection::ValueOps<game::logic::collision::COBoxShape2D*>;
+template <>
+struct base::reflection::PointerTypeDescription<game::logic::collision::COBoxShape2D*> : base::reflection::ValueOpsDescription<game::logic::collision::COBoxShape2D*> {
+    static constexpr const char* name = "game::logic::collision::COBoxShape2D*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100d68aa0;
-    static constexpr SlotFn copy_construct = &fn_7100d68aa8;
-    static constexpr SlotFn move_construct = &fn_7100d68ab4;
-    static constexpr SlotFn destroy = &fn_7100d68ac0;
-    static constexpr SlotFn copy_assign = &fn_7100d68ac4;
-    static constexpr SlotFn move_assign = &fn_7100d68ad8;
-    static constexpr SlotFn equals = &fn_7100d68a70;
-    static constexpr SlotFn hash = &fn_7100d68a84;
-    static constexpr SlotFn type_of = &fn_7100d68a8c;
     static constexpr SlotFn get = &fn_7100d689ec;
     static constexpr SlotFn set = &fn_7100d68a54;
     static constexpr SlotFn increment = &fn_7100d68a60;
     static const CType* pointee() { return game::logic::collision::COBoxShape2D::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, game::logic::collision::COBoxShape2D**, void*);
+template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::COBoxShape2D*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100d68124> {
-    static constexpr const char* name = "game::logic::collision::COBoxShape2D*";
-    using Init = UnkRefl_fn_7100d6887c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100d6887c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100d68124>();
-struct UnkRefl_fn_7100d68aec;
-struct UnkRefl_fn_7100d68200;
+const base::reflection::CType& base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>::TypeOf(const void*) { return *base::reflection::PointerType<game::logic::collision::COBoxShape2D const*>::Get(); }
+template struct base::reflection::ValueOps<game::logic::collision::COBoxShape2D const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100d68aec> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<game::logic::collision::COBoxShape2D const*> : base::reflection::ValueOpsDescription<game::logic::collision::COBoxShape2D const*> {
+    static constexpr const char* name = "game::logic::collision::COBoxShape2D const*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100d68d10;
-    static constexpr SlotFn copy_construct = &fn_7100d68d18;
-    static constexpr SlotFn move_construct = &fn_7100d68d24;
-    static constexpr SlotFn destroy = &fn_7100d68d30;
-    static constexpr SlotFn copy_assign = &fn_7100d68d34;
-    static constexpr SlotFn move_assign = &fn_7100d68d48;
-    static constexpr SlotFn equals = &fn_7100d68ce0;
-    static constexpr SlotFn hash = &fn_7100d68cf4;
-    static constexpr SlotFn type_of = &fn_7100d68cfc;
     static constexpr SlotFn get = &fn_7100d68c5c;
     static constexpr SlotFn set = &fn_7100d68cc4;
     static constexpr SlotFn increment = &fn_7100d68cd0;
     static const CType* pointee() { return game::logic::collision::COBoxShape2D::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100d68200> {
-    static constexpr const char* name = "game::logic::collision::COBoxShape2D const*";
-    using Init = UnkRefl_fn_7100d68aec;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100d68aec*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100d68200>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, game::logic::collision::COBoxShape2D const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::COBoxShape2D const*>::Get();
