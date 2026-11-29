@@ -64,7 +64,7 @@ __attribute__((always_inline)) static inline bool Contains_b63a4(UnkKraidMouthVa
     return CRntString_Contains(reinterpret_cast<const base::global::CRntString*>(&d->text), o->text ? o->text : "");
 }
 
-void CKraidAIComponent_UpdateMouthCloseTimer(UnkKraidMouthAI_b63a4* self, f32 dt) {
+void fn_71005fd5cc(UnkKraidMouthAI_b63a4* self, f32 dt) {
     UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     UnkKraidMouthValue_b63a4* value =
         static_cast<UnkKraidMouthValue_b63a4*>(fn_7101177d2c(cls, 0x9317bfcf28edee2b));

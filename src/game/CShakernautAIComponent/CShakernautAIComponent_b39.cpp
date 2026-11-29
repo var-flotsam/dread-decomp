@@ -158,7 +158,7 @@ struct UnkShakernautAI2_sna {
     UnkShakernautActor2_sna* actor;  // 0x30
 };
 
-bool CShakernautAIComponent_IsTargetAboveMovementLimit(UnkShakernautAI2_sna* self) {
+bool fn_71006b1f04(UnkShakernautAI2_sna* self) {
     UnkEnemyMovement_sna* movement = self->actor->movement;
     if (movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) && fn_71010cc3a4(movement) == 1) {
         f32 limit = movement->limit;

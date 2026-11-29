@@ -84,7 +84,7 @@ extern UnkParseCallbacks g_unk_71729daf80 __attribute__((visibility("hidden")));
 static inline void Parse(UnkFileReader* reader, UnkReadTarget* target) {
     UnkParseContext ctx(g_unk_71729daf80, reader, target);
     UnkReadEntry* end = target->entries + target->count;
-    CBlendSpaceResource_ReadObjectAsStoredType(&ctx, target->count ? end[-1].field_0x0->field_0x10 : nullptr);
+    fn_710000f750(&ctx, target->count ? end[-1].field_0x0->field_0x10 : nullptr);
 }
 
 // The reader's first argument is an empty value (its caller leaves x0 as it is).
@@ -333,7 +333,7 @@ static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area
 static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : base::global::CStrId::Empty(); }
 
 // The camera holder fn_7100defcec gives and its current camera controller (game/UnkCameraCtrl.h).
-void CAutofocusAimCameraCtrl_RemoveAllFromCameraList(void* holder);
+void fn_7100723120(void* holder);
 
 
 void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& prev_b, const CStrId& cur_a,
@@ -362,7 +362,7 @@ void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, 
         if (UnkCameraCtrl* camera = fn_71010e2080(holder)) {
             const CStrId& id = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x868);
             if (camera->field_0x20.data == id.data) {
-                CAutofocusAimCameraCtrl_RemoveAllFromCameraList(holder);
+                fn_7100723120(holder);
                 camera = fn_71010e2080(holder);
                 if (!camera)
                     goto update;
@@ -775,7 +775,7 @@ static inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
     if ((s32)c <= (s32)n)
         for (;;) {
         }
-    CAsset_ReserveFilePathIdVec(v, c);
+    fn_7100018450(v, c);
     new (&v->data[v->count]) CFilePathStrId(id);
     ++v->count;
 }

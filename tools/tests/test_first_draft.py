@@ -1,0 +1,581 @@
+"""tools/match_batch.py's first-draft pool and tools/dread/first_draft.py: which functions are chosen, what a
+request carries and how a batch's requests share a cached prefix, the output cap, the reading screen (a test per
+hidden offset form and for the prefix test), harvest grading into src/ and drafts/, the cut-off count and the
+band stop rule. Made-up functions, units and sources and a fake listing source: no network, no key, no game
+data, no compiler."""
+import csv
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+from tools.tests import _path  # noqa: F401
+import drafts
+import match_batch as mb
+import name_batch as nb
+from dread import first_draft as fd
+
+A, B, C, D = 0x7100000100, 0x7100000200, 0x7100000300, 0x7100009000
+
+
+def row(address, size, status="U", name=None, subsystem="game", source="unknown"):
+    return {"address": f"0x{address:x}", "size": str(size), "name": name or f"fn_{address:x}",
+            "name_source": source, "subsystem": subsystem, "status": status}
+
+
+ROWS = [row(A, 300), row(B, 260, name="CFoo::Update", source="reflection"), row(C, 600),
+        row(D, 280, subsystem="engine/snd"), row(0x7100000400, 280, status="O"),
+        row(0x7100000500, 300, name="<EXTERNAL>::memcpy"), row(0x7100000600, 270)]
+UNITS = [{"index": 7, "start": "0x7100000000", "end": "0x7100001000", "start_i": 0x7100000000,
+          "end_i": 0x7100001000, "functions": 7, "bytes": 2000, "init_fn": "", "class_hint": "CFoo",
+          "hint_source": "reflection", "confidence": "high"},
+         {"index": 9, "start": "0x7100009000", "end": "0x710000a000", "start_i": 0x7100009000,
+          "end_i": 0x710000a000, "functions": 1, "bytes": 280, "init_fn": "", "class_hint": "",
+          "hint_source": "", "confidence": "low"}]
+
+
+def unit_of(a):
+    return next((u for u in UNITS if u["start_i"] <= a < u["end_i"]), None)
+
+
+class FakeListing:
+    """The listing source tests use: made-up instructions and references, no dump."""
+
+    def __init__(self, refs=None, lines=4):
+        self._refs = refs or {}
+        self.lines = lines
+        self.asked: list[int] = []
+
+    def code(self, a):
+        return b"\0" * 16
+
+    def listing(self, a):
+        return "\n".join(f"{a + 4 * i:x}: made-up instruction {i}" for i in range(self.lines))
+
+    def refs(self, a):
+        self.asked.append(a)
+        return self._refs.get(a, {"calls": set(), "imports": set(), "globals": set()})
+
+
+class Selection(unittest.TestCase):
+    def pool(self):
+        return fd.never_attempted(ROWS, drafted={0x7100000600})
+
+    def test_never_attempted_leaves_out_matched_imports_and_drafted(self):
+        self.assertEqual(sorted(f["address"] for f in self.pool()), [A, B, C, D])
+
+    def test_band_and_smallest_first(self):
+        got = fd.select(self.pool(), band=fd.parse_band("256-511"), per_unit=1)
+        self.assertEqual([f["address"] for f in got], [B, D, A])
+        with self.assertRaises(SystemExit):
+            fd.parse_band("511-256")
+
+    def test_subsystem_unit_ready_and_limit(self):
+        pool = self.pool()
+        self.assertEqual([f["address"] for f in fd.select(pool, subsystem="engine", per_unit=1)], [D])
+        self.assertEqual([f["address"] for f in fd.select(pool, unit="9", unit_of=unit_of, per_unit=1)], [D])
+        self.assertEqual([f["address"] for f in fd.select(pool, unit="CFoo", unit_of=unit_of, per_unit=1)],
+                         [B, A, C])
+        self.assertEqual([f["address"] for f in fd.select(pool, ready={A, C}, per_unit=1)], [A, C])
+        self.assertEqual(len(fd.select(pool, limit=2, per_unit=1)), 2)
+        self.assertEqual(len(fd.select(pool, limit=0, per_unit=1)), 4)
+
+    def test_local_static_is_asked_only_of_what_the_other_filters_keep(self):
+        src = FakeListing({A: {"calls": set(), "imports": {"__cxa_guard_acquire"}, "globals": set()}})
+        test = lambda a: bool(set(fd.GUARD_IMPORTS) & src.refs(a)["imports"])  # noqa: E731
+        got = fd.select(self.pool(), band=(256, 400), local_static=test, per_unit=1)
+        self.assertEqual([f["address"] for f in got], [B, D])
+        self.assertEqual(sorted(src.asked), [A, B, D])
+
+    def test_per_unit_takes_a_unit_at_a_time(self):
+        pool = [{"address": a, "size": s, "name": "", "subsystem": "game"}
+                for a, s in ((0x7100000100, 10), (0x7100009000, 11), (0x7100000200, 12), (0x7100009100, 13),
+                             (0x7100000300, 14), (0x7100000400, 15))]
+        got = fd.select(pool, unit_of=unit_of, per_unit=2, limit=0)
+        self.assertEqual([f["unit"] for f in got], [7, 7, 9, 9])
+        got = fd.select(pool, unit_of=unit_of, per_unit=3, limit=0)
+        self.assertEqual([f["unit"] for f in got], [7, 7, 7, 9, 9])
+
+
+class OutputCap(unittest.TestCase):
+    def test_grows_with_the_function_inside_its_bounds(self):
+        self.assertEqual(fd.max_tokens_for_size(16, 4), 32_000)
+        self.assertGreater(fd.max_tokens_for_size(1200, 4), fd.max_tokens_for_size(300, 4))
+        self.assertGreater(fd.max_tokens_for_size(500, 4), 32_000)
+        self.assertEqual(fd.max_tokens_for_size(100_000, 4), 64_000)
+
+
+# ---------------------------------------------------------------------------------------------------- the screen
+
+KNOWN = """\
+struct UnkFoo {
+    int count;  // 0x0
+    int limit;  // 0x4
+};
+class CFoo {
+public:
+    int value;
+};
+struct UnkOpaque;
+"""
+
+
+def checks(code, old=""):
+    return mb.form_checks(old, code, KNOWN + "\n// the function: fn_7100000100\n")
+
+
+class Screen(unittest.TestCase):
+    def test_a_typed_access_passes(self):
+        self.assertEqual(checks("int fn_7100000100(UnkFoo* self) {\n    return self->limit;\n}"), "")
+
+    def test_an_offset_through_a_byte_array(self):
+        for code in ("int fn_7100000100(UnkFoo* self) {\n    return ((u8*)self)[0x4];\n}",
+                     "int fn_7100000100(UnkFoo* self) {\n    return reinterpret_cast<const u8*>(self)[4];\n}"):
+            self.assertIn("byte array", checks(code), code)
+
+    def test_an_offset_through_pointer_arithmetic(self):
+        for code in ("int fn_7100000100(UnkFoo* self) {\n    return ((int*)self)[1];\n}",
+                     "int fn_7100000100(UnkFoo* self) {\n    return *((int*)self + 1);\n}",
+                     "float fn_7100000100(void* p) {\n    return reinterpret_cast<f32*>(p)[2];\n}"):
+            self.assertIn("pointer arithmetic", checks(code), code)
+
+    def test_an_offset_through_a_byte_pointer_local(self):
+        code = "int fn_7100000100(UnkFoo* self) {\n    u8* b = (u8*)self;\n    return *(int*)(b + 0x4);\n}"
+        self.assertIn("an offset through", checks(code))
+        self.assertEqual(fd.byte_local_offsets(nb.mask(code)), 1)
+
+    def test_a_second_view_of_a_struct_the_file_defines(self):
+        view = ("struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
+                "int fn_7100000100(UnkFoo* self) {\n"
+                "    return reinterpret_cast<UnkFooView_7100000100*>(self)->field_0x4;\n}")
+        self.assertIn("second view", checks(view))
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo)", checks(view))
+        self.assertEqual(checks(view.replace("UnkFoo* self", "UnkOpaque* self")), "")
+        self.assertEqual(checks(view.replace("UnkFoo* self", "void* self")), "")
+
+    def test_an_empty_struct_as_a_member_type(self):
+        code = ("struct UnkTag_7100000100 {};\nstruct UnkView_7100000100 {\n    u8 pad_0x0[0x8];\n"
+                "    UnkTag_7100000100 field_0x8;\n};\n\n"
+                "int fn_7100000100(void* p) {\n    return (int)(long)&((UnkView_7100000100*)p)->field_0x8;\n}")
+        self.assertIn("empty struct", checks(code))
+
+    def test_new_types_take_placeholder_names(self):
+        for code, what in (("struct TunablesView {\n    int field_0x4;\n};\nint fn_7100000100(void* p) {\n"
+                            "    return ((TunablesView*)p)->field_0x4;\n}", "type TunablesView"),
+                           ("struct UnkView_7100000100 {\n    u8 pad_0x0[0x4];\n    f32 speed;\n};\n"
+                            "float fn_7100000100(void* p) {\n    return ((UnkView_7100000100*)p)->speed;\n}",
+                            "member UnkView_7100000100::speed")):
+            self.assertIn(what, checks(code))
+        known_member = ("struct UnkView_7100000100 {\n    u8 pad_0x0[0x4];\n    int limit;\n};\n"
+                        "int fn_7100000100(void* p) {\n    return ((UnkView_7100000100*)p)->limit;\n}")
+        self.assertEqual(checks(known_member), "")
+
+    def test_forms_the_old_text_had_are_not_counted_against_it(self):
+        old = "int fn_7100000100(UnkFoo* self) {\n    return ((int*)self)[1];\n}"
+        self.assertEqual(checks(old, old=old), "")
+        self.assertIn("pointer arithmetic", checks(old.replace("[1]", "[1] + ((int*)self)[0]"), old=old))
+
+
+class Prefix(unittest.TestCase):
+    CLASSES = {"CFoo", "CFooBar", "CBaz"}
+
+    def test_classes_named(self):
+        self.assertEqual(fd.classes_named("CFoo_Update", self.CLASSES), ["CFoo"])
+        self.assertEqual(fd.classes_named("CFooBar_Update", self.CLASSES), ["CFooBar"])
+        self.assertEqual(fd.classes_named("UnkCBazView", self.CLASSES), ["CBaz"])
+        self.assertEqual(fd.classes_named("UpdateAll", self.CLASSES), [])
+
+    def test_prefix_ok(self):
+        self.assertTrue(fd.prefix_ok("CFoo", "CFoo*", set()))
+        self.assertTrue(fd.prefix_ok("CFoo", "const game::CFoo &", set()))
+        self.assertFalse(fd.prefix_ok("CFoo", "CBaz*", set()))
+        self.assertTrue(fd.prefix_ok("CFoo", "CBaz*", {"CFoo"}))
+        self.assertEqual(fd.first_param_type("int f(const CFoo* self, int n)", "f"), "const CFoo*")
+        self.assertEqual(fd.first_param_type("int f(void)", "f"), "")
+
+    def meta(self, name="fn_7100000100", vt=()):
+        return {"address": "0x7100000100", "name": name, "vt_classes": list(vt), "known_names": [],
+                "own": "src/game/CFoo/fn_7100000100.cpp"}
+
+    def first(self, code, **meta):
+        with mock.patch.dict(mb._state, {"decls": ({}, {"CFoo": "game/CFoo.h", "CBaz": "game/CBaz.h"})}):
+            return mb.screen_first(self.meta(**meta), code, KNOWN)
+
+    def test_a_name_that_passes_is_proposed_and_the_listed_name_is_used(self):
+        code, proposed, why = self.first("int CFoo_GetValue(CFoo* self) {\n    return self->value;\n}")
+        self.assertEqual(why, "")
+        self.assertEqual(proposed, "CFoo_GetValue")
+        self.assertIn("int fn_7100000100(CFoo* self)", code)
+
+    def test_a_name_that_fails_falls_back_to_the_placeholder(self):
+        code, proposed, why = self.first("int CBaz_GetValue(CFoo* self) {\n    return self->value;\n}")
+        self.assertEqual((proposed, why), ("", ""))
+        self.assertIn("int fn_7100000100(CFoo* self)", code)
+        code, proposed, why = self.first("int CBaz_GetValue(CFoo* self) {\n    return self->value;\n}",
+                                         vt={"CBaz"})
+        self.assertEqual(proposed, "CBaz_GetValue")
+
+    def test_a_type_name_that_fails_is_renamed(self):
+        code, _, why = self.first("struct UnkCBazView {\n    u8 pad_0x0[0x8];\n    int field_0x8;\n};\n"
+                                  "int fn_7100000100(void* p) {\n    return ((UnkCBazView*)p)->field_0x8;\n}")
+        self.assertEqual(why, "")
+        self.assertNotIn("UnkCBazView", code)
+        self.assertIn("struct Unk0_7100000100 {", code)
+        self.assertIn("((Unk0_7100000100*)p)", code)
+
+    def test_a_method_under_another_name_is_refused(self):
+        _, _, why = self.first("int CFoo::Other() {\n    return value;\n}", name="CFoo::GetValue")
+        self.assertIn("not CFoo::GetValue", why)
+
+    def test_the_listed_name_and_steering_forms(self):
+        code, proposed, why = self.first("int fn_7100000100(CFoo* self) {\n    return self->value;\n}")
+        self.assertEqual((proposed, why), ("", ""))
+        _, _, why = self.first("int fn_7100000100(CFoo* self) {\n    asm(\"\" : \"+r\"(self));\n"
+                               "    return self->value;\n}")
+        self.assertIn("inline asm", why)
+        _, _, why = self.first("int fn_7100000100(CFoo* self) {\n    return fn_7100000999(self);\n}")
+        self.assertIn("fn_7100000999", why)
+
+
+# ---------------------------------------------------------------------------------------------------- requests
+
+
+class Tree:
+    """A made-up repository for the context and request builders: headers under include/, the units' files."""
+
+    def __init__(self, existing=False):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "include" / "game").mkdir(parents=True)
+        (self.root / "include" / "types.h").write_text("typedef int s32;\n", encoding="utf-8")
+        (self.root / "include" / "game" / "CFoo.h").write_text(
+            "#pragma once\nclass CFoo {\npublic:\n    void Update();\n    int value;\n};\n", encoding="utf-8")
+        (self.root / "include" / "game" / "Calls.h").write_text("int fn_7100000700(int x);\n", encoding="utf-8")
+        if existing:
+            (self.root / "src" / "game" / "CFoo").mkdir(parents=True)
+            (self.root / "src" / "game" / "CFoo" / "CFoo.cpp").write_text(
+                '#include "game/CFoo.h"\n\nint fn_7100000400(CFoo* self) {\n    return self->value;\n}\n',
+                encoding="utf-8")
+
+    def state(self, listing):
+        rows = {int(r["address"], 16): r for r in ROWS}
+        rows[0x7100000700] = row(0x7100000700, 40, status="O")
+        return {"rows": rows, "units": UNITS, "starts": [u["start_i"] for u in UNITS],
+                "status": {a: r["status"] for a, r in rows.items()}, "sizes": {}, "listing": listing,
+                "decls": ({"fn_7100000700": "game/Calls.h"}, {"CFoo": "game/CFoo.h"}), "vtables": ({}, {}),
+                "orig": object()}
+
+    def patches(self, listing, sources=None):
+        sources = sources or {0x7100000400: ("src/game/CFoo/CFoo_Get.cpp", "int fn_7100000400(CFoo* self) {\n"
+                                             "    return self->value;\n}")}
+        return [mock.patch.object(mb, "ROOT", self.root),
+                mock.patch.dict(mb._state, self.state(listing), clear=True),
+                mock.patch.object(mb, "source_of", lambda a: sources.get(a)),
+                mock.patch.object(nb, "reflected_members", lambda cls: "")]
+
+
+def items(*addresses):
+    out = []
+    for a in addresses:
+        r = next(x for x in ROWS if int(x["address"], 16) == a)
+        path, own = mb.first_target(a)
+        out.append({"pool": "first-draft", "address": f"0x{a:x}", "name": r["name"], "size": int(r["size"]),
+                    "unit": unit_of(a)["index"], "path": path, "own": own, "band": "256-511"})
+    return out
+
+
+class Requests(unittest.TestCase):
+    def setUp(self):
+        self.tree = Tree()
+        self.listing = FakeListing({A: {"calls": {0x7100000700}, "imports": set(), "globals": {0x7100100000}}})
+        self.active = self.tree.patches(self.listing)
+        for p in self.active:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.active):
+            p.stop()
+        self.tree.tmp.cleanup()
+
+    def build(self, *addresses, **kw):
+        entries = [(i, mb.first_context(i, "2.1.0")) for i in items(*addresses)]
+        return mb.build_first_requests(entries, **kw)
+
+    def test_target_files(self):
+        self.assertEqual(mb.first_target(A), ("src/game/CFoo/CFoo.cpp", "src/game/CFoo/fn_7100000100.cpp"))
+        self.assertEqual(mb.first_target(D), ("src/game/UnkTU9/fn_7100009000.cpp",) * 2)
+
+    def test_context_names_callees_and_globals_and_finds_their_headers(self):
+        ctx = mb.first_context(items(A)[0], "2.1.0")
+        self.assertEqual(ctx["calls"], ["fn_7100000700"])
+        self.assertEqual(ctx["data"], ["g_unk_7100100000"])
+        self.assertEqual(ctx["headers"], ["game/Calls.h"])
+        self.assertEqual(ctx["known_names"], ["fn_7100000700", "g_unk_7100100000"])
+        method = mb.first_context(items(B)[0], "2.1.0")
+        self.assertEqual((method["class"], method["headers"]), ("CFoo", ["game/CFoo.h"]))
+
+    def test_a_listing_too_long_is_not_asked_about(self):
+        self.listing.lines = mb.FIRST_LISTING_MAX + 1
+        self.assertIsNone(mb.first_context(items(A)[0], "2.1.0"))
+
+    def test_shape_and_where_the_listing_goes(self):
+        reqs, meta = self.build(A, B, C)
+        self.assertEqual([r["custom_id"] for r in reqs], ["fd-7100000100", "fd-7100000200", "fd-7100000300"])
+        p = reqs[0]["params"]
+        shared, task = p["messages"][0]["content"]
+        self.assertIn("- FIRST:", p["system"][0]["text"])
+        self.assertIn("--- include/game/Calls.h ---", shared["text"])
+        self.assertIn("--- include/game/CFoo.h ---", shared["text"])
+        self.assertIn("CFoo_Get.cpp", shared["text"])            # a matched function of the unit
+        self.assertIn("Task: FIRST.", task["text"])
+        self.assertIn('#include "game/Calls.h"', task["text"])
+        self.assertIn("The original calls: fn_7100000700.", task["text"])
+        self.assertIn("7100000100: made-up instruction 0", task["text"])   # the listing: in the request, at its end
+        self.assertNotIn("made-up instruction", shared["text"])
+        self.assertNotIn("made-up instruction", json.dumps(meta))          # and nowhere else
+        self.assertEqual(p["max_tokens"], fd.max_tokens_for_size(300, 4))
+        self.assertEqual(self.build(A, max_tokens=50_000)[0][0]["params"]["max_tokens"], 50_000)
+
+    def test_one_units_requests_share_a_cached_block(self):
+        reqs, _ = self.build(D, A, B)
+        self.assertEqual([r["custom_id"] for r in reqs], ["fd-7100000100", "fd-7100000200", "fd-7100009000"])
+        blocks = [r["params"]["messages"][0]["content"][0] for r in reqs]
+        self.assertEqual(blocks[0], blocks[1])
+        if len(blocks[0]["text"]) / nb.CHARS_PER_TOKEN >= nb.MIN_CACHE_TOKENS:
+            self.assertIn("cache_control", blocks[0])
+        self.assertNotIn("cache_control", blocks[2])              # a unit of one: nothing to share
+        self.assertIn("cache_control", reqs[0]["params"]["system"][0])
+
+    def test_cache_share_counts_the_reused_prefixes(self):
+        def req(*texts):
+            content = [{"type": "text", "text": t, **({"cache_control": {"type": "ephemeral"}} if c else {})}
+                       for t, c in texts]
+            return {"params": {"system": [{"type": "text", "text": "R" * 100, "cache_control": {"type": "ephemeral"}}],
+                               "messages": [{"role": "user", "content": content}]}}
+        reqs = [req(("U" * 100, True), ("a" * 50, False)), req(("U" * 100, True), ("b" * 50, False)),
+                req(("V" * 100, False), ("c" * 50, False))]
+        got = fd.cache_share(reqs)
+        self.assertEqual(got["input_chars"], 750)
+        # the second request reads both of its breakpoints, the third only the rules
+        self.assertEqual(got["cached_chars"], 200 + 100)
+        self.assertAlmostEqual(fd.usage_share(100, 300, 600), 0.6)
+
+    def test_the_units_file_goes_in_the_shared_block_when_it_exists(self):
+        for p in reversed(self.active):
+            p.stop()
+        self.tree = Tree(existing=True)
+        self.active = self.tree.patches(self.listing)
+        for p in self.active:
+            p.start()
+        reqs, meta = self.build(A)
+        shared, task = reqs[0]["params"]["messages"][0]["content"]
+        self.assertIn("--- src/game/CFoo/CFoo.cpp ---", shared["text"])
+        self.assertIn("at the end of src/game/CFoo/CFoo.cpp", task["text"])
+        self.assertTrue(meta[0]["existing"])
+
+
+# ---------------------------------------------------------------------------------------------------- harvest
+
+
+def answer(cid, *codes, stop="end_turn"):
+    return {"custom_id": cid, "result": {"type": "succeeded", "message": {
+        "stop_reason": stop, "model": "claude-fable-5-2",
+        "content": [{"type": "text", "text": json.dumps({"candidates": [{"code": c, "change": f"try {i}"}
+                                                                         for i, c in enumerate(codes)]})}],
+        "usage": {"input_tokens": 1000, "output_tokens": 1000, "cache_read_input_tokens": 3000}}}}
+
+
+def fake_compile_text(text, path, where, keep=False):
+    """A made-up compiler: a function's grade is the marker in its body; BROKEN does not build; CHANGES in the
+    text changes the code of every function."""
+    import re
+    if "BROKEN" in text:
+        return "error: made up"
+    out = []
+    for m in re.finditer(r"int (fn_([0-9a-f]+))\([^)]*\) \{(.*?)\n\}", text, re.S):
+        body = m.group(3)
+        grade = ("match", 100.0, 0) if "MATCH" in body else ("registers or order", 97.5, 2) if "CLOSE" in body \
+            else ("operations", 60.0, 9)
+        out.append({"address": int(m.group(2), 16), "name": m.group(1), "difference": grade[0],
+                    "similarity": grade[1], "differing": grade[2],
+                    "digest": "changed" if "CHANGES" in text else "d-" + m.group(2)})
+    return out
+
+
+class Harvest(unittest.TestCase):
+    def setUp(self):
+        self.tree = Tree(existing=True)
+        tmp = self.tree.root / "build" / "name_batch"
+        listing = FakeListing()
+        self.active = self.tree.patches(listing) + [
+            mock.patch.object(nb, "STATE", tmp), mock.patch.object(nb, "LEDGER", tmp / "ledger.csv"),
+            mock.patch.object(mb, "compile_text", fake_compile_text),
+            mock.patch.object(mb, "compile_source", lambda src, source, obj, keep=False:
+                              fake_compile_text(src.read_text(encoding="utf-8"), source, None)),
+            mock.patch.object(mb, "tree_types", lambda: set()),
+            mock.patch.object(nb, "run_cost", lambda run: 2.0),
+            mock.patch.object(drafts, "init", lambda version: None),
+            mock.patch.object(drafts, "read_index", lambda: []),
+            mock.patch.object(drafts, "write_index", self.write_index),
+            mock.patch.object(drafts, "add", self.add),
+            mock.patch.object(drafts, "unit_folder", lambda a: "game/CFoo"),
+            mock.patch("sys.stdout", new_callable=io.StringIO)]
+        for p in self.active:
+            p.start()
+        self.added, self.index = [], None
+
+    def tearDown(self):
+        for p in reversed(self.active):
+            p.stop()
+        self.tree.tmp.cleanup()
+
+    def write_index(self, rows):
+        self.index = rows
+
+    def add(self, src, address, tag, note="", replace=False, remove=False, rows=None):
+        r = {"address": f"0x{address:x}", "file": f"drafts/game/CFoo/fn_{address:x}.cpp", "from": tag,
+             "text": src.read_text(encoding="utf-8")}
+        self.added.append(r)
+        rows.append(r)
+        return r
+
+    def run_harvest(self, results, dry_run=False, *addresses):
+        entries = [(i, mb.first_context(i, "2.1.0")) for i in items(*(addresses or (A, C, D)))]
+        reqs, meta = mb.build_first_requests(entries)
+        nb.write_run("match-fd", mb.KIND["first-draft"], reqs, meta, {"ttl": "5m", "band": "256-511"})
+        d = nb.run_dir("match-fd")
+        with (d / "results.jsonl").open("w", encoding="utf-8") as fh:
+            for r in results:
+                fh.write(json.dumps(r) + "\n")
+        self.assertEqual(mb.cmd_harvest(SimpleNamespace(run="match-fd", version="2.1.0", jobs=1,
+                                                        dry_run=dry_run)), 0)
+        with (d / "first_draft.csv").open(newline="", encoding="utf-8") as fh:
+            table = {r["address"]: r for r in csv.DictReader(fh)}
+        return table, json.loads((d / "harvest.json").read_text(encoding="utf-8"))
+
+    def test_match_draft_and_nothing(self):
+        results = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return 0;  // far\n}",
+                          "int fn_7100000100(CFoo* self) {\n    return self->value;  // MATCH\n}"),
+                   answer("fd-7100000300", "int fn_7100000300(int x) {\n    return x;  // far\n}",
+                          "int fn_7100000300(int x) {\n    return x + 0;  // CLOSE\n}",
+                          "int fn_7100000300(int x) {\n    return ((int*)x)[1];  // MATCH\n}"),
+                   answer("fd-7100009000", "int fn_7100009000(int x) {\n    return x;  // BROKEN\n}")]
+        table, summary = self.run_harvest(results)
+        self.assertEqual(table["0x7100000100"]["kept"], "match")
+        self.assertEqual(table["0x7100000100"]["file"], "src/game/CFoo/CFoo.cpp")
+        self.assertEqual(table["0x7100000100"]["candidates"], "2")
+        text = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
+        self.assertIn("int fn_7100000400(CFoo* self)", text)         # the file keeps what it had
+        self.assertTrue(text.rstrip().endswith("return self->value;  // MATCH\n}"))
+        self.assertEqual(table["0x7100000300"]["kept"], "draft")      # the MATCH one hides an offset: refused
+        self.assertEqual(table["0x7100000300"]["best_grade"], "registers or order 97.5% (2)")
+        self.assertEqual(self.added[0]["address"], "0x7100000300")
+        self.assertIn("CLOSE", self.added[0]["text"])
+        self.assertTrue(self.added[0]["text"].startswith('#include "types.h"'))
+        self.assertEqual(table["0x7100009000"]["kept"], "nothing")
+        self.assertEqual((summary["matched"], summary["drafts"], summary["nothing"]), (1, 1, 1))
+        self.assertEqual((summary["refused"], summary["did_not_build"]), (1, 1))
+        self.assertEqual(summary["band"], "256-511")
+        self.assertIsNotNone(self.index)
+        out = __import__("sys").stdout.getvalue()
+        self.assertIn("band 256-511: 0.50 matches per dollar", out)
+
+    def test_a_match_that_changes_the_units_file_goes_in_a_file_of_its_own(self):
+        results = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return 1;  // MATCH CHANGES\n}")]
+        table, _ = self.run_harvest(results, False, A)
+        # appended, it changes the code of the file's other function: its own file is used
+        self.assertEqual(table["0x7100000100"]["file"], "src/game/CFoo/fn_7100000100.cpp")
+        own = (self.tree.root / "src/game/CFoo/fn_7100000100.cpp").read_text(encoding="utf-8")
+        self.assertTrue(own.startswith('#include "types.h"\n'))
+
+    def test_dry_run_writes_nothing(self):
+        before = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
+        results = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return self->value;  // MATCH\n}"),
+                   answer("fd-7100000300", "int fn_7100000300(int x) {\n    return x;  // CLOSE\n}")]
+        table, summary = self.run_harvest(results, True)
+        self.assertEqual((table["0x7100000100"]["kept"], table["0x7100000300"]["kept"]), ("match", "draft"))
+        self.assertEqual((self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8"), before)
+        self.assertEqual(self.added, [])
+        self.assertIsNone(self.index)
+        self.assertTrue(summary["dry_run"])
+
+
+# ------------------------------------------------------------------------------------- fetch and the stop rule
+
+
+class StopRule(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.state = Path(self.tmp.name) / "name_batch"
+        self.active = [mock.patch.object(nb, "STATE", self.state),
+                       mock.patch.object(nb, "LEDGER", self.state / "ledger.csv"),
+                       mock.patch("sys.stdout", new_callable=io.StringIO)]
+        for p in self.active:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.active):
+            p.stop()
+        self.tmp.cleanup()
+
+    def harvested(self, run, band, functions, matched, when):
+        d = self.state / run
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "harvest.json").write_text(json.dumps({"pool": "first-draft", "band": band, "functions": functions,
+                                                    "matched": matched, "harvested": when}), encoding="utf-8")
+
+    def test_band_gate(self):
+        self.assertEqual(fd.band_gate(self.state, "256-511", 0.03)[0], True)
+        self.harvested("match-fd1", "256-511", 30, 0, "2026-11-29T10:00:00")
+        ok, why = fd.band_gate(self.state, "256-511", 0.03)
+        self.assertFalse(ok)
+        self.assertIn("matched 0 of 30", why)
+        self.assertTrue(fd.band_gate(self.state, "512-1023", 0.03)[0])
+        self.harvested("match-fd2", "256-511", 30, 2, "2026-11-29T12:00:00")
+        self.assertTrue(fd.band_gate(self.state, "256-511", 0.03)[0])   # the last harvest decides
+        self.assertFalse(fd.band_gate(self.state, "256-511", 0.10)[0])
+
+    def make_run(self, run, band):
+        reqs = [{"custom_id": "fd-7100000100", "params": {
+            "model": mb.MODEL, "max_tokens": 32_000, "thinking": nb.THINKING,
+            "output_config": {"effort": "high", "format": {"type": "json_schema", "schema": mb.SCHEMA}},
+            "system": [{"type": "text", "text": "r"}],
+            "messages": [{"role": "user", "content": [{"type": "text", "text": "t"}]}]}}]
+        nb.write_run(run, mb.KIND["first-draft"], reqs, [{"custom_id": "fd-7100000100", "address": "0x7100000100"}],
+                     {"ttl": "5m", "band": band})
+
+    def submit(self, run, force=False):
+        args = SimpleNamespace(run=run, budget=180.0, cap=80.0, min_band_rate=0.03, force_band=force)
+        with mock.patch.object(nb, "cmd_submit", lambda a, client=None, lock=None: 0) as _:
+            return mb.cmd_submit(args)
+
+    def test_submit_refuses_a_closed_band_unless_forced(self):
+        self.harvested("match-fd1", "256-511", 30, 0, "2026-11-29T10:00:00")
+        self.make_run("match-fd2", "256-511")
+        self.assertEqual(self.submit("match-fd2"), 2)
+        self.assertIn("REFUSED", __import__("sys").stdout.getvalue())
+        self.assertEqual(self.submit("match-fd2", force=True), 0)
+        self.make_run("match-fd3", "512-1023")
+        self.assertEqual(self.submit("match-fd3"), 0)
+
+    def test_fetch_counts_the_requests_cut_off(self):
+        self.make_run("match-fd2", "256-511")
+        (self.state / "match-fd2" / "batch.json").write_text(json.dumps({"id": "msgbatch_x"}), encoding="utf-8")
+        results = [answer("fd-7100000100", "int fn_7100000100() {\n}", stop="max_tokens"),
+                   answer("fd-7100000200", "int fn_7100000200() {\n    return 1;\n}")]
+        batches = SimpleNamespace(retrieve=lambda bid: SimpleNamespace(processing_status="ended"),
+                                  results=lambda bid: iter(results))
+        client = SimpleNamespace(messages=SimpleNamespace(batches=batches))
+        with mock.patch.object(nb, "batch_id", lambda run: "msgbatch_x"):
+            self.assertEqual(mb.cmd_fetch(SimpleNamespace(run="match-fd2"), client=client), 0)
+        got = json.loads((self.state / "match-fd2" / "fetch.json").read_text(encoding="utf-8"))
+        self.assertEqual((got["requests"], got["cut_off"]), (2, 1))
+        self.assertIn("cut off by max_tokens: 1 of 2", __import__("sys").stdout.getvalue())
+        self.assertEqual(mb.stop_reason(results[0]), "max_tokens")
+
+
+if __name__ == "__main__":
+    unittest.main()

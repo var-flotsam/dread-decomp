@@ -26,6 +26,6 @@ void fn_71011eec60(UnkGuiDisplayObject* label, u32 mode);
 struct UnkLabelGlyph;
 using UnkGlyphVector = base::global::CRntVector<UnkLabelGlyph>;
 void fn_71011f05d4(UnkGlyphVector* self, u32 capacity);
-UnkGlyphVector* CLabel_AssignGlyphArray(UnkGlyphVector* self, const UnkGlyphVector* other);
+UnkGlyphVector* fn_71011ee3b4(UnkGlyphVector* self, const UnkGlyphVector* other);
 void fn_71011ecfbc(UnkGuiDisplayObject* label, const char32_t* text);  // Sets the label's text.
 void fn_71011ec424(UnkGuiDisplayObject* label, const base::global::CRntString& text);

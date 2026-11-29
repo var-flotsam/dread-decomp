@@ -1510,7 +1510,7 @@ address,size,name,name_source,subsystem,status
 0x7101048280,84,fn_7101048280,unknown,script/bindings?,O
 0x71010482d4,332,fn_71010482d4,unknown,unknown,U
 0x7101048420,360,fn_7101048420,unknown,engine/reflection?,O
-0x7101048588,308,CBlackboard_SwapRemoveSectionArrayEntry,inferred,unknown,O
+0x7101048588,308,fn_7101048588,unknown,unknown,O
 0x71010486bc,356,fn_71010486bc,unknown,unknown,O
 0x7101048820,288,CBlackboard_CreateGroupWithNames,inferred,script/bindings?,O
 0x7101048940,132,fn_7101048940,unknown,script/bindings?,O
@@ -1862,11 +1862,11 @@ address,size,name,name_source,subsystem,status
 0x7101052c6c,224,fn_7101052c6c,unknown,unknown,O
 0x7101052d4c,224,fn_7101052d4c,unknown,unknown,O
 0x7101052e2c,80,fn_7101052e2c,unknown,unknown,O
-0x7101052e7c,236,CLogicCamera_ResolveHandleAsReflValue,inferred,engine/reflection?,O
+0x7101052e7c,236,fn_7101052e7c,unknown,engine/reflection?,O
 0x7101052f68,108,fn_7101052f68,unknown,unknown,O
 0x7101052fd4,252,fn_7101052fd4,unknown,unknown,O
 0x71010530d0,92,fn_71010530d0,unknown,unknown,O
-0x710105312c,412,CLogicCamera_CopyAssignGameLink,inferred,game?,O
+0x710105312c,412,fn_710105312c,unknown,game?,O
 0x71010532c8,20,fn_71010532c8,unknown,unknown,O
 0x71010532e0,880,CLogicCamera_InitStatics,inferred,engine/reflection?,O
 0x7101053650,464,fn_7101053650,unknown,engine/reflection?,O
@@ -4090,8 +4090,8 @@ address,size,name,name_source,subsystem,status
 0x71010c67b4,352,fn_71010c67b4,unknown,unknown,O
 0x71010c6914,252,fn_71010c6914,unknown,unknown,O
 0x71010c6a10,360,fn_71010c6a10,unknown,unknown,O
-0x71010c6b78,356,CActorComponent_ShrinkStrIdTableToCount,inferred,unknown,O
-0x71010c6cdc,308,CComponent_SwapEraseStrIdKeyedEntry,inferred,unknown,O
+0x71010c6b78,356,fn_71010c6b78,unknown,unknown,O
+0x71010c6cdc,308,fn_71010c6cdc,unknown,unknown,O
 0x71010c6e10,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>>::Begin",reflection,engine/reflection,O
 0x71010c6e1c,20,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CComponent*>>::End",reflection,engine/reflection,O
 0x71010c6e30,152,fn_71010c6e30,unknown,unknown,O
@@ -4528,7 +4528,7 @@ address,size,name,name_source,subsystem,status
 0x71010e63ec,132,fn_71010e63ec,unknown,game?,O
 0x71010e6470,52,fn_71010e6470,unknown,game?,O
 0x71010e64a4,184,fn_71010e64a4,unknown,game/ai?,O
-0x71010e655c,292,CCameraComponent_ReadControllerNameToStrIdValue,inferred,engine/reflection?,O
+0x71010e655c,292,fn_71010e655c,unknown,engine/reflection?,O
 0x71010e6680,532,fn_71010e6680,unknown,unknown,U
 0x71010e6894,28,fn_71010e6894,unknown,game/components?,O
 0x71010e68b0,132,fn_71010e68b0,unknown,unknown,O
@@ -4619,7 +4619,7 @@ address,size,name,name_source,subsystem,status
 0x71010ea518,36,fn_71010ea518,unknown,game?,O
 0x71010ea53c,656,fn_71010ea53c,unknown,game?,U
 0x71010ea7cc,8348,fn_71010ea7cc,unknown,game?,U
-0x71010ec868,216,CAnimatedCameraCtrl_GetInterpolationKindFromName,inferred,game?,O
+0x71010ec868,216,fn_71010ec868,unknown,game?,O
 0x71010ec940,8,fn_71010ec940,unknown,game?,O
 0x71010ec948,8,fn_71010ec948,unknown,game?,O
 0x71010ec950,28,fn_71010ec950,unknown,game?,O

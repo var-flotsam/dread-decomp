@@ -33,4 +33,4 @@ extern base::reflection::CType g_unk_7172733a70;
 void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkWaterPoolComponent_b0086* self);
 void fn_71009014a8(UnkLiquidPoolEnter_ovb0075* self, UnkVec3f pos);
 UnkLiquidPoolMover_ovb0075* fn_71009019bc(UnkLiquidPoolActor_ovb0075* actor);
-void* CCharClassLiquidPoolComponent_SwapEraseDictionaryEntry(base::UnkKeyedArray<UnkKeyedValues_71009046bc, u64, UnkValue_0x10>* a, UnkValue_0x10* value);  // erases one entry
+void* fn_7100901264(base::UnkKeyedArray<UnkKeyedValues_71009046bc, u64, UnkValue_0x10>* a, UnkValue_0x10* value);  // erases one entry
