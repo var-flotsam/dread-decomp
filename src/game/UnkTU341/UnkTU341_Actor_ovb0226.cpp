@@ -283,7 +283,7 @@ void fn_710023b1c0(UnkCallbackBase* self) {
 
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkNameHolder_b0161;
 
@@ -296,7 +296,7 @@ struct UnkActorIds_7100232fcc {
     u8 pad_0x0[0x18];
     base::global::UnkStringData* name;  // 0x18
     base::global::UnkStringData* path;  // 0x20
-    UnkReflObject* def;                 // 0x28
+    ReflectedObject* def;                 // 0x28
 };
 
 // The string id at +0x98 of the actor's definition (+0x28, cast to CActorDef), or the global empty
@@ -305,8 +305,8 @@ UnkNameHolder_b0161* fn_7100232fcc(void* object) {
     auto* self = static_cast<UnkActorIds_7100232fcc*>(object);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
     if (self->name != &g_unk_7101d47108->empty && self->path != &g_unk_7101d47200->empty) {
-        UnkReflObject* def = self->def;
-        if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->vf_0x0()),
+        ReflectedObject* def = self->def;
+        if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->refl_GetDynamicClass()),
                                   reinterpret_cast<const CType*>(fn_7100254b14())))
             def = nullptr;
         value = &reinterpret_cast<UnkActorDef_7100232fcc*>(def)->field_0x98;
@@ -411,7 +411,7 @@ struct UnkKeyedValues_71002eef6c;
 using UnkValuesByKey = base::UnkKeyedArray<UnkKeyedValues_71002eef6c, u64, u64>;
 u64* fn_71002332e0(UnkValuesByKey*, u64*);
 
-bool fn_7100233230(UnkActor_710023259c* self, base::reflection::UnkReflObject* component) {
+bool fn_7100233230(UnkActor_710023259c* self, base::reflection::ReflectedObject* component) {
     UnkActor_7100233230* actor = reinterpret_cast<UnkActor_7100233230*>(self);
     UnkSwapMap_7100233230* map = &actor->components;
     UnkComponent_7100233230* target = reinterpret_cast<UnkComponent_7100233230*>(component);
@@ -426,7 +426,7 @@ bool fn_7100233230(UnkActor_710023259c* self, base::reflection::UnkReflObject* c
 
 
 namespace base::reflection {
-class UnkReflObject;
+class ReflectedObject;
 }
 struct UnkStruct_7100233684;
 
@@ -629,21 +629,21 @@ bool fn_7100234320(void* self, UnkBlock_7100234320* dst) {
 struct lua_State;
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActor_7100233e4c {
     u8 pad_0x0[0xa0];
-    UnkReflObject** values;         // 0xa0
+    ReflectedObject** values;         // 0xa0
     base::global::CStrId* keys;     // 0xa8
     u32 count;                      // 0xb0
 };
 
 // Pushes the actor component that the id names onto the script stack, when there is one.
 bool fn_7100233e4c(UnkActor_7100233e4c* self, lua_State* L, const base::global::CStrId* key) {
-    UnkReflObject* component = UnkParallelFind(self, *key);
+    ReflectedObject* component = UnkParallelFind(self, *key);
     if (!component)
         return false;
-    if (!fn_710009d50c(reinterpret_cast<const CType*>(component->vf_0x0()),
+    if (!fn_710009d50c(reinterpret_cast<const CType*>(component->refl_GetDynamicClass()),
                        reinterpret_cast<const CType*>(fn_710024e3c8())))
         return false;
     fn_7100fbc4e0(L, component);

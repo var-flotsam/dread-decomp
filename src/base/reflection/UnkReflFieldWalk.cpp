@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 // What the accessor's read takes besides the object (cleared by the walk).
@@ -42,7 +42,7 @@ struct UnkReflAccessor {
 struct UnkReflField;
 
 // A class type as the walk sees it: its fields at +0xe8 and their count at +0xf8.
-struct UnkReflFieldClass : UnkReflObject {
+struct UnkReflFieldClass : ReflectedObject {
     u8 pad_0x8[0xe0];
     UnkReflField* fields;
     u8 pad_0xf0[0x8];
@@ -121,7 +121,7 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
         return result;
     }
     UnkReflFieldClass* cls = self->type;
-    if (cls && fn_710009d50c(cls->vf_0x0(), fn_7100096100())) {
+    if (cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_7100096100())) {
         if (self->offset != 0xFFFFFFFF || (self->accessor && self->accessor->HasValue())) {
             char* type;
             void* ptr;

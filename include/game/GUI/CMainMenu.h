@@ -9,4 +9,4 @@
 struct UnkMenuTarget;
 void fn_7100b364dc(UnkMenuTarget* target);
 extern char g_unk_7101a9c360[];  // The listeners' vtable.
-void fn_7100b35704(base::reflection::UnkReflObject*, u32, bool);
+void fn_7100b35704(base::reflection::ReflectedObject*, u32, bool);

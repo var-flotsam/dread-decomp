@@ -496,11 +496,11 @@ struct UnkTracker_b0188 {
 };
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-void fn_7101198450(void* gui, UnkReflObject* entity) {
+void fn_7101198450(void* gui, ReflectedObject* entity) {
     UnkTracker_b0188* self = static_cast<UnkTracker_b0188*>(gui);
     u64 key = reinterpret_cast<u64>(entity);
     if (UnkTrackedNode_b0188* n = self->field_0x98.Find(key))

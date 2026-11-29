@@ -5,7 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFlagsetVisitor_l0a346c {
     virtual void vf_0x0();
@@ -24,13 +24,13 @@ struct UnkFlagsetVisitor_l0a346c {
 };
 
 struct UnkTypedValue_l0a346c {
-    UnkReflObject* type;
+    ReflectedObject* type;
     void* ptr;
 };
 
 static inline const base::reflection::CFlagsetType* FlagsetOf(UnkTypedValue_l0a346c* value) {
-    UnkReflObject* type = value->type;
-    return fn_710009d50c(type->vf_0x0(), fn_710009a11c())
+    ReflectedObject* type = value->type;
+    return fn_710009d50c(type->refl_GetDynamicClass(), fn_710009a11c())
                ? static_cast<const base::reflection::CFlagsetType*>(reinterpret_cast<const base::reflection::CType*>(type))
                : nullptr;
 }

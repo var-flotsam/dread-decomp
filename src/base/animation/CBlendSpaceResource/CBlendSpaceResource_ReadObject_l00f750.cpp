@@ -29,12 +29,12 @@ static inline void ReadId(UnkFileReader* reader, u32 kind, UnkTypedRef* arg, u64
 }
 
 s32 CBlendSpaceResource_ReadObjectAsStoredType(UnkParseContext* self, void* root) {
-    base::reflection::UnkReflObject* obj = static_cast<base::reflection::UnkReflObject*>(root);
+    base::reflection::ReflectedObject* obj = static_cast<base::reflection::ReflectedObject*>(root);
     UnkTypedRef arg;
     u64 name = (u64)-1;
     ReadId(self->reader, 0, &arg, &name);
     const CType* type = fn_710009c640(obj);
-    if (fn_710009d50c(reinterpret_cast<const CType*>(obj->vf_0x0()),
+    if (fn_710009d50c(reinterpret_cast<const CType*>(obj->refl_GetDynamicClass()),
                       reinterpret_cast<const CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         ReadId(self->reader, 1, &arg, &id);

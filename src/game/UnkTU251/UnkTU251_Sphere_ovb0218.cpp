@@ -45,7 +45,7 @@ void fn_71001bdd50(UnkSphereOwner_b218* self, const UnkVec3f* position) {
 // ---- Source creation ----
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_710019fa64(void* self);
 
@@ -59,7 +59,7 @@ struct UnkSourceObject_b218 {
     CStrId id;  // 0x8
 };
 
-UnkSphereSource* fn_71001bd7bc(void* registry_, void* key, UnkReflObject* obj, u32 kind) {
+UnkSphereSource* fn_71001bd7bc(void* registry_, void* key, ReflectedObject* obj, u32 kind) {
     UnkSourceRegistry_b218* registry = static_cast<UnkSourceRegistry_b218*>(registry_);
     UnkSourceObject_b218* object = static_cast<UnkSourceObject_b218*>(fn_71000839a0(0x1c8, kind));
     fn_710019fa64(object);

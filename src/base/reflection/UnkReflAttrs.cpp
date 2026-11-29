@@ -1,6 +1,6 @@
 // From unit 70 of tools/tu_map.py (0x71000934b8-0x71000943bc; its initialiser,
 // src/game_s1/fn_7100094300.cpp, registers the "base::reflection::EAttributeTarget" enum): a
-// reflected element's attributes (UnkReflAttrs, base/reflection/ReflectedAttributes.h), values keyed
+// reflected element's attributes (Attributes, base/reflection/ReflectedAttributes.h), values keyed
 // by the attribute key's name, and the insertion every attribute registration goes through
 // (fn_71000934b8). Names and layouts are placeholders.
 #include <new>
@@ -15,10 +15,10 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
-using base::reflection::UnkReflAttrs;
+using base::reflection::AttributeKey;
+using base::reflection::Attributes;
 using base::reflection::UnkReflValue;
-using base::reflection::UnkReflValueRef;
+using base::reflection::TypedValueRef;
 
 // The attribute registry (GOT-reached): the known attribute keys by name in a keyed array at +0xc0
 // of 0x18-byte records, looked up by a shared out-of-line copy (src/clones/).
@@ -35,7 +35,7 @@ struct UnkReflAttrInfo {
     bool refused;
 };
 
-// UnkReflAttrs's layout: values and their keys' names side by side (CBlackboard.h's
+// Attributes's layout: values and their keys' names side by side (CBlackboard.h's
 // UnkPropertyArrays), the type a value gets without a known attribute, and the target the element
 // is (an EAttributeTarget).
 struct UnkReflAttrsMap {
@@ -58,10 +58,10 @@ struct UnkReflAttrsMap {
         return End();
     }
 };
-static_assert(sizeof(UnkReflAttrsMap) == 0x38, "UnkReflAttrs layout");
+static_assert(sizeof(UnkReflAttrsMap) == 0x38, "Attributes layout");
 
 // Whether a new value of `value`'s type may be added under `key`.
-static inline bool CanAdd(const UnkReflAttrsMap* attrs, const UnkReflAttrKey& key, const UnkReflValueRef& value,
+static inline bool CanAdd(const UnkReflAttrsMap* attrs, const AttributeKey& key, const TypedValueRef& value,
                           const UnkReflAttrInfo* info, bool known) {
     if (!g_unk_7101d4c8d0 && key.name.data == fn_710000d120().name.data)
         return true;
@@ -78,7 +78,7 @@ static inline bool CanAdd(const UnkReflAttrsMap* attrs, const UnkReflAttrKey& ke
 }
 
 // Adds an empty value under `key`; the new value (the first one when the count wraps).
-static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const UnkReflAttrKey& key) {
+static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const AttributeKey& key) {
     UnkReflValue empty;
     empty.field_0x0 = nullptr;
     empty.type = nullptr;
@@ -95,7 +95,7 @@ static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const UnkReflAttrKey&
 }
 
 // Stores `value` in `slot`, converted to `type` when that differs and can be copied.
-static inline void SetValue(UnkReflValue* slot, const CType* type, const UnkReflValueRef& value) {
+static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedValueRef& value) {
     const CType* from = value.type;
     if (type && from != type && type->m_copyConstruct) {
         UnkReflValue converted = fn_71000a1774(&value, type);
@@ -122,7 +122,7 @@ static inline void SetValue(UnkReflValue* slot, const CType* type, const UnkRefl
 // after the lookup (here the existing-key path does), keeps the attributes in x21 and the type in
 // x20 (swapped here), and tests the "refused" byte as (byte ^ 1) where this tests it for nonzero
 // (the same for a bool); the same calls with the same arguments (752 B original, 708 B here).
-void SetAttribute(UnkReflAttrs* attrs_, const UnkReflAttrKey& key, const UnkReflValueRef& value) {
+void SetAttribute(Attributes* attrs_, const AttributeKey& key, const TypedValueRef& value) {
     auto* attrs = reinterpret_cast<UnkReflAttrsMap*>(attrs_);
     UnkReflAttrInfo* info = nullptr;
     bool known = false;

@@ -46,8 +46,8 @@ void fn_7100c9f9bc(UnkQueryObj* tile);
 void fn_7100c9fc88(UnkQueryObj* tile);
 struct UnkStruct_7100861148_Collider;
 struct UnkTracker_71008618cc;
-struct UnkReflObject;
-void fn_7100d59994(UnkTracker_71008618cc* self, UnkReflObject* collider);
+struct ReflectedObject;
+void fn_7100d59994(UnkTracker_71008618cc* self, ReflectedObject* collider);
 
 // Moves the tile's render object (when it has one) to the tile's place and scale.
 void CBreakableTileGroup_ApplyTileTransformToRenderObject(UnkQueryObj* self) {
@@ -152,7 +152,7 @@ void fn_7100ca0b44(UnkTileGroup* self, bool enable) {
     if (enable) {
         if (self->field_0xd0 && g_unk_7101d47310->field_0x608)
             fn_7100d59994(static_cast<UnkTracker_71008618cc*>(g_unk_7101d47310->field_0x608->field_0x820),
-                          reinterpret_cast<UnkReflObject*>(self->field_0xd0));
+                          reinterpret_cast<ReflectedObject*>(self->field_0xd0));
         for (s64 i = 0; i < (s32)self->field_0x40; ++i)
             fn_7100c9f9bc(&self->field_0x48[i]);
     } else {

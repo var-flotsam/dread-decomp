@@ -27,7 +27,7 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::input::UnkRumbleManager;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Creates the object on first use: storage from the default allocator (flags 0x3f unless given),
 // built by its constructor function.
@@ -72,7 +72,7 @@ static inline void TimerCtor(UnkGfxFrameSource* self) {
 void fn_7100087380(UnkRegistry_0x70* self);
 
 // The pack manager device ("packs", base::file::CPackManagerDevice): the callback at +0x58.
-struct UnkPackManagerDevice : UnkReflObject {
+struct UnkPackManagerDevice : ReflectedObject {
     u8 unk_0x8[0x50];
     UnkStartupCallback field_0x58;
 };
@@ -123,12 +123,12 @@ void fn_7100015c70(const UnkStartupSettings* settings, CFilePathStrId root) {
     if (settings->field_0x10)
         settings->field_0x10(root);
     UnkRegistry_0x70* devices = Devices();
-    UnkReflObject* packs;
+    ReflectedObject* packs;
     {
         CStrId name("packs", true);
-        packs = static_cast<UnkReflObject*>(fn_7100087740(devices, &name));
+        packs = static_cast<ReflectedObject*>(fn_7100087740(devices, &name));
     }
-    if (packs && fn_710009d50c(packs->vf_0x0(), fn_710008a028()))
+    if (packs && fn_710009d50c(packs->refl_GetDynamicClass(), fn_710008a028()))
         static_cast<UnkPackManagerDevice*>(packs)->field_0x58 = settings->field_0x28;
     fn_710001fb94(settings->field_0x3b);
     fn_71000ea018();

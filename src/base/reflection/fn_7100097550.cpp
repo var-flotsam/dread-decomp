@@ -3,7 +3,7 @@
 // reflected function's move constructor, and a class attribute read with a default.
 //
 // The types here are local views of layouts the rest of the code only declares
-// (UntypedSmallDictionary in CClass.h, CFunction and UnkReflAttrs in ReflectedAttributes.h); the
+// (UntypedSmallDictionary in CClass.h, CFunction and Attributes in ReflectedAttributes.h); the
 // static_asserts tie them together. Names are placeholders.
 #include <new>
 
@@ -19,8 +19,8 @@ using base::global::CStrId;
 using base::global::UnkStringData;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
-using base::reflection::UnkReflAttrs;
+using base::reflection::AttributeKey;
+using base::reflection::Attributes;
 using base::reflection::CFunction;
 
 namespace refl_add_function {
@@ -133,13 +133,13 @@ struct UnkReflAttrValue {
     u32 field_0x14;
 };
 
-// UnkReflAttrs: values keyed by the attribute key's name.
+// Attributes: values keyed by the attribute key's name.
 struct UnkReflAttrsData {
     UnkKeyedArray<UnkReflAttrValue> values;
 
     // The value of `key` if there is one of type T (or derived), else `def`.
     template <class T>
-    const T& Get(const UnkReflAttrKey& key, const T& def) {
+    const T& Get(const AttributeKey& key, const T& def) {
         UnkReflAttrValue* v = values.Find(key.name);
         if (v == values.End())
             return def;

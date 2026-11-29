@@ -33,7 +33,7 @@ struct AttributeKey {
     base::global::CStrId name;
     const CType* type;  // the value type
     // What the attribute may be attached to, a bit per base::reflection::EAttributeTarget. An inference: no
-    // code that reads the key's own word is matched yet. The insertion (src/base/reflection/UnkReflAttrs.cpp)
+    // code that reads the key's own word is matched yet. The insertion (src/base/reflection/Attributes.cpp)
     // tests the registry's record of a known attribute, which has this layout (the type at +0x8, the targets
     // at +0x10, a flag at +0x14, 0x18 bytes), and the keys' values are small masks: 0x2 in most, then 0x1,
     // 0x8, 0x6, 0x3, 0xa, 0xf and 0x4.
@@ -346,7 +346,7 @@ struct TypedAttrKey {
 };
 
 // An element's attributes: values under their keys' names. Only its size is written here (its layout
-// is in src/base/reflection/UnkReflAttrs.cpp, which defines the insertion).
+// is in src/base/reflection/Attributes.cpp, which defines the insertion).
 struct Attributes {
     u8 unk_0x0[0x38];
 

@@ -13,7 +13,7 @@
 #include "game/UnkItemProperties.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInventory;
 
@@ -44,8 +44,8 @@ u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self) {
     if (fn_71011428bc(inventory, GetQualifiedId_b52(g_unk_717275ac18))) {
         key = 0x305528a169513e9cull;
         if (void* player = fn_7100defcec(g_unk_7101d47310)) {
-            UnkReflObject* object = fn_71010e37f4(player);
-            if (object && fn_710009d50c(object->vf_0x0(), fn_7100720464()) &&
+            ReflectedObject* object = fn_71010e37f4(player);
+            if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100720464()) &&
                 !reinterpret_cast<const bool*>(object)[0x240])
                 key = self->field_0x128 ? 0x105414068e66aae1ull : 0xcd4b23c335d17ffbull;
         }

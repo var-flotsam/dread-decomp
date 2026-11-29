@@ -120,7 +120,7 @@ struct UnkRumbleSource {
     virtual u64 vf_0x28();
 };
 
-struct UnkRumbleRes : base::reflection::UnkReflObject {
+struct UnkRumbleRes : base::reflection::ReflectedObject {
     u8 unk_0x8[0x50];
     UnkRumbleSource* source;  // 0x58
     u8 unk_0x60[8];
@@ -207,7 +207,7 @@ UnkRumbleFile* fn_710007454c(UnkRumbleManager* self, const void* name) {
         UnkResRef res = fn_71000ead80(g_unk_7101d472f8, &found, 1, nullptr);
         if (res.ptr) {
             UnkRumbleRes* r = reinterpret_cast<UnkRumbleRes*>(res.ptr);
-            r = fn_710009d50c(r->vf_0x0(), fn_71000e8a5c()) ? r : nullptr;
+            r = fn_710009d50c(r->refl_GetDynamicClass(), fn_71000e8a5c()) ? r : nullptr;
             file = new (GetDefaultAllocator()->vf_0x40(sizeof(UnkRumbleFile), 8, 1)) UnkRumbleFile();
             file->res = res;
             file->field_0x10 = (u32)r->field_0x68;

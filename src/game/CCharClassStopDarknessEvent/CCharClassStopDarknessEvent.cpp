@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStopDarknessEvent {
     u8 pad_0x0[0x10];
@@ -24,10 +24,10 @@ void CCharClassStopDarknessEvent_ApplyToCentralUnitComponents(UnkStopDarknessEve
         return;
     UnkCentralUnitList* list = fn_7100772c98();
     for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {
-        UnkReflObject* component = nullptr;
+        ReflectedObject* component = nullptr;
         if (*it) {
-            if (UnkReflObject* o = (*it)->object)
-                component = fn_710009d50c(o->vf_0x0(), fn_710076cf58()) ? o : nullptr;
+            if (ReflectedObject* o = (*it)->object)
+                component = fn_710009d50c(o->refl_GetDynamicClass(), fn_710076cf58()) ? o : nullptr;
         }
         fn_7100772698(component, &self->id, self->value);
     }

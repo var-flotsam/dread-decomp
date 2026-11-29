@@ -1,4 +1,4 @@
-// From unit 70 of tools/tu_map.py (the attributes of src/base/reflection/UnkReflAttrs.cpp): the
+// From unit 70 of tools/tu_map.py (the attributes of src/base/reflection/Attributes.cpp): the
 // reserve of the attribute arrays (CBlackboard.h's UnkPropertyArrays: 0x18-byte reflected values
 // and their keys' string ids), fn_7100093dd0. Larger arrays are allocated, each value copied
 // (fn_71000a179c) and destroyed (fn_71000a1c60), each key moved over (the old one left empty, then
