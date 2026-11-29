@@ -15,12 +15,12 @@ void CStrId_Destroy(void* id) {
 
 void fn_7100000c7c(void* id) {
     base::global::StringPoolEntry*& data = *static_cast<base::global::StringPoolEntry**>(id);
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         data = &pool->empty;

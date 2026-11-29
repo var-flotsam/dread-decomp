@@ -29,7 +29,7 @@ struct UnkRegistryString_b0248 {
 
 // A path id and the link to the next one.
 struct UnkListedPath_b0248 {
-    UnkStrIdMemberOf<g_unk_7101d47200> id;
+    UnkStrIdMemberOf<g_file_path_pool> id;
     UnkListedPath_b0248* next;
 };
 

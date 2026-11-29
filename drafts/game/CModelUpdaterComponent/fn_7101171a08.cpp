@@ -119,7 +119,7 @@ static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {
 // A file path id's copy assignment (as CFilePathStrId's).
 static inline void AssignPath(StringPoolEntry*& data, StringPoolEntry* d) {
     if (data != d) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (data != &pool->empty) {
@@ -135,10 +135,10 @@ static inline void AssignPath(StringPoolEntry*& data, StringPoolEntry* d) {
 struct UnkPathOf_l171a08 : FilePathStrIdBase {
     explicit UnkPathOf_l171a08(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkPathOf_l171a08() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty && --data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
             data = &pool->empty;
         }
@@ -147,10 +147,10 @@ struct UnkPathOf_l171a08 : FilePathStrIdBase {
 
 // The context's destructor: its path, its keys, its records, then the storage.
 static inline void DestroyContext(UnkIdRecordMapWithPath_b45a1& c) {
-    ReleaseId(c.path, g_unk_7101d47200);
+    ReleaseId(c.path, g_file_path_pool);
     if (c.keys) {
         for (u64 i = 0; i < c.count; ++i)
-            ReleaseId(c.keys[i], g_unk_7101d47108);
+            ReleaseId(c.keys[i], g_string_pool);
     }
     if (c.values) {
         for (u64 i = 0; i < c.count; ++i)
@@ -168,7 +168,7 @@ static inline void ReleaseModel(UnkModelUpdater_l171a08* self) {
     if (self->model) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(self->model->item),
                       self->layer);
-        ReleaseId(self->loaded_path.data, g_unk_7101d47200);
+        ReleaseId(self->loaded_path.data, g_file_path_pool);
         self->model = nullptr;
     }
 }

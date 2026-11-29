@@ -79,7 +79,7 @@ struct UnkElement {
     // Takes a reference to the id with an int-typed increment: the original keeps the pool pointer
     // in a register across it.
     void RefId() {
-        if (&g_unk_7101d47108->empty != id) {
+        if (&g_string_pool->empty != id) {
             s32* count = &id->ref_count;
             ++*count;
         }
@@ -103,14 +103,14 @@ struct UnkElement {
         field_0x30.field_0x10 = other.field_0x30.field_0x10;
     }
     ~UnkElement() {
-        base::global::StringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool) {
             base::global::StringPoolEntry* data = field_0x28.data;
             if (data && data != &pool->empty) {
                 --field_0x28.data->ref_count;
                 if (field_0x28.data->ref_count == 0) {
                     StringPool_Release(pool, field_0x28.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             field_0x28.data = &pool->empty;

@@ -40,9 +40,9 @@ void fn_7100a4b100(UnkDamageTriggerComponent_b52* self) {
     self->field_0x58 = true;
     self->vtable = g_unk_7101a8f020 + 0x10;
     self->path = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->path = &g_unk_7101d47200->empty;
+    self->path = &g_file_path_pool->empty;
     self->field_0x68 = 0;
     new (&self->sDamagePerTime) CStrId("", true);
     self->field_0x78 = 0;

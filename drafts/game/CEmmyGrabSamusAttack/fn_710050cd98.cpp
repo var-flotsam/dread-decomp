@@ -42,13 +42,13 @@ void fn_710050cd98(UnkSelf* self_) {
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
     StringPoolEntry* data = id.data;
-    if (data != &g_unk_7101d47108->empty)
+    if (data != &g_string_pool->empty)
         fn_710050a500(reinterpret_cast<UnkGrabAttack_b59a3*>(self), reinterpret_cast<const UnkGrabId_b59a3*>(&id));
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = &pool->empty;

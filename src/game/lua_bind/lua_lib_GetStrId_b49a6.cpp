@@ -22,12 +22,12 @@ bool fn_7100fbfd20(UnkLuaArgReader_b49a6* reader, StrIdBase* out) {
     if (!lua_isstring(L, index))
         return false;
     StrIdBase id(luaL_checkstring(L, index), true);
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (out->data && out->data != &pool->empty) {
             --out->data->ref_count;
             if (out->data->ref_count == 0) {
                 StringPool_Release(pool, out->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         out->data = &pool->empty;

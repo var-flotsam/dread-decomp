@@ -84,7 +84,7 @@ struct UnkModelEventList_l170f9c {
         vtable = g_unk_7101cb46a0 + 2;
         for (UnkModelEventNode_l170f9c* n = head; n;) {
             UnkModelEventNode_l170f9c* next = n->next;
-            ReleaseId(n->name, g_unk_7101d47108);
+            ReleaseId(n->name, g_string_pool);
             allocator->vf_0x48(n);
             n = next;
         }
@@ -121,7 +121,7 @@ static_assert(__builtin_offsetof(UnkModelUpdater_l170f9c, setup) == 0x160, "layo
 // Hands the loaded model back to the model cache when the owner is a character; false when the cache
 // does not take it.
 static inline bool ReturnToCache(UnkModelUpdater_l170f9c* self) {
-    if (self->loaded_path.data == &g_unk_7101d47200->empty)
+    if (self->loaded_path.data == &g_file_path_pool->empty)
         return false;
     UnkResourceCache_ca4ec* cache = ModelCache();
     UnkReflObject* object = static_cast<UnkModelOwner_l170f9c*>(self->field_0x30)->object;
@@ -148,8 +148,8 @@ void fn_7101170f9c(UnkModelUpdater_l170f9c* self) {
             shared->vf_0x10();
     }
     self->events.~UnkModelEventList_l170f9c();
-    ReleaseId(self->name, g_unk_7101d47108);
-    ReleaseId(self->path.data, g_unk_7101d47200);
-    ReleaseId(self->loaded_path.data, g_unk_7101d47200);
+    ReleaseId(self->name, g_string_pool);
+    ReleaseId(self->path.data, g_file_path_pool);
+    ReleaseId(self->loaded_path.data, g_file_path_pool);
     fn_71010c4194(self);
 }

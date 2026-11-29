@@ -24,7 +24,7 @@ struct UnkElem_l2ce1d0 {
 
     // Takes a reference to the id with an int-typed increment.
     void RefId() {
-        if (&g_unk_7101d47108->empty != id) {
+        if (&g_string_pool->empty != id) {
             s32* count = &id->ref_count;
             ++*count;
         }

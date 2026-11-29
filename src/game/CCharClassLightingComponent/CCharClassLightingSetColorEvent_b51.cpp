@@ -24,7 +24,7 @@ struct UnkLightingSetColorEvent_b51 {
 };
 
 void fn_7100bbd750(UnkLightingSetColorEvent_b51* self, void** target) {
-    if (self->light == &g_unk_7101d47108->empty)
+    if (self->light == &g_string_pool->empty)
         return;
     UnkUnit2186Object* lighting = *target ? fn_71008d5d2c(*target) : nullptr;
     if (!lighting)

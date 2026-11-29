@@ -14,15 +14,15 @@ using base::global::StringPool;
 // A string id that can be moved from; its destructor releases in two steps, as CStrId::Reset does.
 struct UnkMovableStrId_b5ba48 : StrIdBase {
     UnkMovableStrId_b5ba48(UnkMovableStrId_b5ba48&& other) : StrIdBase(other) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkMovableStrId_b5ba48() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -124,7 +124,7 @@ bool fn_71000898c8(UnkFileDevice* self) {
         --self->queued;
         UnkPackRequest request = slot;
         fn_7100066920(&self->mutex);
-        if (request.path.data != &g_unk_7101d47200->empty) {
+        if (request.path.data != &g_file_path_pool->empty) {
             bool mounted = self->field_0xb8 ? false
                                                                                         : reinterpret_cast<UnkPackMountFn>(fn_710008aa90)(
                                                   reinterpret_cast<UnkDevice*>(self->packs), request.path);

@@ -317,19 +317,19 @@ static_assert(sizeof(CEnvironmentData) == 0x3a8, "CEnvironmentData layout");
 // empty one, then the other's string taken and the other left empty (CFilePathStrId's move, on
 // CStrId's pool).
 static void MoveId(CStrId& self, CStrId& other) {
-    base::global::StringPool* pool = g_unk_7101d47108;
+    base::global::StringPool* pool = g_string_pool;
     if (pool) {
         if (self.data && self.data != &pool->empty) {
             --self.data->ref_count;
             if (self.data->ref_count == 0) {
                 StringPool_Release(pool, self.data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self.data = &pool->empty;
     }
     self.data = other.data;
-    other.data = &g_unk_7101d47108->empty;
+    other.data = &g_string_pool->empty;
 }
 
 struct UnkAssignedRecord_f78e68;

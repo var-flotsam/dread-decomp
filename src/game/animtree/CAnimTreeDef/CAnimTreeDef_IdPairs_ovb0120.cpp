@@ -47,7 +47,7 @@ struct UnkIdPairArray_ovb0120 {
         UnkIdPairRaw_ovb0120* slot = &data[count];
         StringPoolEntry* a = v.first;
         slot->first = a;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (empty != a)
             ++a->ref_count;
         StringPoolEntry** second = &slot->second;

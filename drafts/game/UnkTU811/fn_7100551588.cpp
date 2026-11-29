@@ -18,7 +18,7 @@ using base::global::StringPoolEntry;
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
-using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_file_path_pool>;
 __attribute__((visibility("hidden"))) extern UnkPathMember_l551588 g_unk_71726e2048;
 
 inline const UnkGameManagerIdTable& IdTable_l551588() {
@@ -31,7 +31,7 @@ struct UnkSoundName_l551588 {
     StringPoolEntry* data;
 
     explicit UnkSoundName_l551588(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -41,7 +41,7 @@ struct UnkSoundPath_l551588 {
     StringPoolEntry* data;
 
     explicit UnkSoundPath_l551588(const CFilePathStrId& id) : data(id.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     void operator=(const UnkPathMember_l551588& other) { *reinterpret_cast<UnkPathMember_l551588*>(this) = other; }

@@ -20,7 +20,7 @@ struct UnkEntry_l61d2c8 {
     UnkEntry_l61d2c8(const UnkEntry_l61d2c8& other) {
         vtable = reinterpret_cast<void (**)(UnkEntry_l61d2c8*)>(g_unk_7101a56178 + 0x10);
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         words = other.words;
     }

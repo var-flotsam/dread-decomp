@@ -62,7 +62,7 @@ u32 fn_71000fd308(void* member);
 UnkPlayingHandle_l1080b4 fn_71000fc98c(void* member, UnkSoundDesc_l1080b4* desc);
 
 UnkPlayingHandle_l1080b4 fn_71001080b4(UnkSoundSystemThrottle_l1080b4* self, UnkSoundDesc_l1080b4* desc) {
-    if (desc->path.data != &g_unk_7101d47200->empty) {
+    if (desc->path.data != &g_file_path_pool->empty) {
         s32 group = desc->Group();
         if (self->enabled[group]) {
             f32 now = reinterpret_cast<UnkFrameTimer_l1080b4*>(g_unk_7101d47328)->time;

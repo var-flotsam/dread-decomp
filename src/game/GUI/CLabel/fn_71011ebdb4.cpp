@@ -75,9 +75,9 @@ void fn_71011ebdb4(UnkStruct_71011ebdb4* self) {
     fn_7100066b38(&self->field_0x238, "");
     self->field_0x258 = true;
     self->field_0x260 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x260 = &g_unk_7101d47108->empty;
+    self->field_0x260 = &g_string_pool->empty;
     fn_710007e6c4(self->field_0x268);
     self->field_0x298 = nullptr;
     self->field_0x2a4 = 2;

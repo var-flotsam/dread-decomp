@@ -17,15 +17,15 @@ struct UnkTU2604FindRecordId {
 
     UnkTU2604FindRecordId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     UnkTU2604FindRecordId(UnkTU2604FindRecordId&& other) : data(other.data) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkTU2604FindRecordId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -36,7 +36,7 @@ struct UnkTU2604FindRecordId {
     UnkTU2604FindRecordId& operator=(const CStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

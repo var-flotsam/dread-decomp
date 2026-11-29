@@ -40,9 +40,9 @@ void fn_7100194a9c(UnkNode_b0253* self) {
     self->field_0x58 = nullptr;
     self->field_0x60 = nullptr;
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     new (&self->list) base::global::CRntVector<void*>(10);
 }
 
@@ -54,9 +54,9 @@ void fn_7100194ba4(UnkNode_b0253* self, UnkNode_b0253* other) {
     self->field_0x58 = other->field_0x58;
     self->field_0x60 = other->field_0x60;
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     self->list.data = other->list.data;
     self->list.count = other->list.count;
     self->list.capacity = other->list.capacity;

@@ -34,14 +34,14 @@ static inline UnkPathRegistry* GetManager() {
 
 void fn_7100416e80(UnkStruct_7100416e80* self) {
     self->vtable = g_unk_7101a34218 + 0x10;
-    if (self->sBehaviorTreePath.data != &g_unk_7101d47200->empty) {
+    if (self->sBehaviorTreePath.data != &g_file_path_pool->empty) {
         fn_7100db3f24(GetManager(), &self->sBehaviorTreePath);
         // Copy-assignment from the shared id, inlined (CFilePathStrId has none yet): retain the
         // new id, release the old one, as CStrId's on the other pool.
         StringPoolEntry*& data = self->sBehaviorTreePath.data;
         if (data != g_unk_7101d470e8.data) {
             StringPoolEntry* d = g_unk_7101d470e8.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -53,13 +53,13 @@ void fn_7100416e80(UnkStruct_7100416e80* self) {
         }
     }
     // The id's destructor, inlined (decrement and test in two steps).
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         StringPoolEntry*& data = self->sBehaviorTreePath.data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         data = &pool->empty;

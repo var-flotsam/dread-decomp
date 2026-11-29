@@ -20,11 +20,11 @@ struct UnkEntryId_b0129 {
 
     UnkEntryId_b0129() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
-    UnkEntryId_b0129(UnkEntryId_b0129&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkEntryId_b0129(UnkEntryId_b0129&& other) : data(other.data) { other.data = &g_string_pool->empty; }
 };
 
 struct UnkEntry_b0129 {

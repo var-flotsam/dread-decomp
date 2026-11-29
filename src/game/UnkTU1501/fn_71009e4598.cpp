@@ -75,7 +75,7 @@ struct UnkStealthMovement_l9e4598 {
 
 // Whether a query found a track with sources.
 static inline bool HasSources_l9e4598(const UnkTrackQuery& query) {
-    return query.result && query.result->sources.data != &g_unk_7101d47108->empty;
+    return query.result && query.result->sources.data != &g_string_pool->empty;
 }
 
 static inline UnkStealthTrack_l9e4598* Track_l9e4598(const UnkTrackQuery& query) {

@@ -103,7 +103,7 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     if (g_unk_7108b6ab60 == 1)
         return g_unk_7101d470e8;
     char* name = reinterpret_cast<char*>(id.data);
-    if (id.data == &g_unk_7101d47200->empty)
+    if (id.data == &g_file_path_pool->empty)
         return id;
     UnkIdMap* map = g_unk_7101d685c8;
     if (map && map->buckets.count) {
@@ -327,7 +327,7 @@ static inline const CRntString& PathString(const CFilePathStrId& id) {
 }
 static inline const char* PathChars(const CFilePathStrId& id) {
     const char* s = PathString(id).data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // Releases the sound file `path` names (made absolute with a leading '/', then sanitised by
@@ -347,7 +347,7 @@ bool fn_7100100b1c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
         found = false;
         {
             CRntString name(PathString(path));
-            if (path.data != &g_unk_7101d47200->empty && PathChars(path)[0] != '/') {
+            if (path.data != &g_file_path_pool->empty && PathChars(path)[0] != '/') {
                 CRntString_AssignCString(&name, "/");
                 CRntString_AppendCString(&name, PathChars(path));
             }
@@ -385,11 +385,11 @@ bool fn_7100100b1c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
                     }
                 }
             }
-            if (base::global::StringPool* pool = g_unk_7101d47200) {
+            if (base::global::StringPool* pool = g_file_path_pool) {
                 if (data && data != &pool->empty) {
                     if (--data->ref_count == 0) {
                         StringPool_Release(pool, data);
-                        pool = g_unk_7101d47200;
+                        pool = g_file_path_pool;
                     }
                 }
                 slot.id.data = &pool->empty;
@@ -438,11 +438,11 @@ f32 fn_71000fe1f8(UnkSoundSystemATK* self, const CFilePathStrId& path) {
         new (&slot.id) CFilePathStrId(fn_71000f63b0(path));
         base::global::StringPoolEntry* data = slot.id.data;
         u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(data) + 0x30);
-        if (base::global::StringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             slot.id.data = &pool->empty;

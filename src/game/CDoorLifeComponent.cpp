@@ -146,7 +146,7 @@ static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::S
 // ours keeps two copies, folds the previous state to null when there was no current one, and
 // post-increments the pointer of the state search.
 bool fn_71008d586c(UnkDoorLife* self, bool force, bool notify, const CStrId* id) {
-    if (id->data != &g_unk_7101d47108->empty)
+    if (id->data != &g_string_pool->empty)
         fn_710002fd10(&self->field_0xa18, const_cast<CStrId*>(id));
     if (UnkState_CDoorLifeComponent* current = self->field_0x420.current) {
         switch (current->id) {

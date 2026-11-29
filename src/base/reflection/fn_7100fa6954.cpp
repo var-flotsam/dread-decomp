@@ -19,13 +19,13 @@ UnkPathId_lfa6ad0 fn_7100fa6ad0(void* self, const UnkNamedId_lfa6ad0* area, cons
 // Takes `other`'s id as CStrId's move does (StrIdBase::MoveFrom), on the file-path pool:
 // released in two steps, with no empty id stored in between.
 inline void TakePath_lfa6954(CFilePathStrId& path, CFilePathStrId& other) {
-    base::global::StringPool* pool = g_unk_7101d47200;
+    base::global::StringPool* pool = g_file_path_pool;
     if (pool) {
         if (path.data && path.data != &pool->empty) {
             --path.data->ref_count;
             if (path.data->ref_count == 0) {
                 StringPool_Release(pool, path.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
     }

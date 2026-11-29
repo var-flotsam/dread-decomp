@@ -5,20 +5,20 @@
 
 void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CRntString& str, bool flag) {
     self->data = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    const char* text = str.data ? str.data : g_unk_710162e2ed;
+    const char* text = str.data ? str.data : g_empty_text;
     u32 length = str.length;
     if (length) {
         u64 hash = str.key;
-        self->data = StringPool_Find(g_unk_7101d47200, hash);
+        self->data = StringPool_Find(g_file_path_pool, hash);
         if (self->data)
             ++self->data->ref_count;
         else
-            self->data = StringPool_Insert(g_unk_7101d47200, hash, text, length, flag);
+            self->data = StringPool_Insert(g_file_path_pool, hash, text, length, flag);
     }
     if (!self->data)
-        self->data = &g_unk_7101d47200->empty;
+        self->data = &g_file_path_pool->empty;
 }
 
 // The constructor from a string (fn_71000166c8): the inline definition's out-of-line copy.

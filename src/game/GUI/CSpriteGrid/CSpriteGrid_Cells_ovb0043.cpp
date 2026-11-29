@@ -87,7 +87,7 @@ void fn_71011fcc54(UnkSpriteGridReset_ovb0043* self) {
     const CFilePathStrId* value = &g_unk_7101d470e8;
     if (path->data != value->data) {
         StringPoolEntry* d = value->data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

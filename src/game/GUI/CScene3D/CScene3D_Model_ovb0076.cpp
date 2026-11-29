@@ -171,7 +171,7 @@ void fn_7100b727c4(UnkScene3D_ovb0076* self) {
     self->field_0x2c4 = 0.0f;
     self->field_0x2bc = -1.0f;
     self->field_0x2dc = 0;
-    CRntString_AssignCString(&self->field_0x2e0, g_unk_710162e2ed);
+    CRntString_AssignCString(&self->field_0x2e0, g_empty_text);
     self->field_0x460 = 5.0f;
     self->field_0x464 = 5.0f;
     self->field_0x224 = -1.0f;
@@ -349,6 +349,6 @@ void fn_7100b72f64(UnkScene3D_ovb0076* self) {
                                   self->name),
                    ".bmssd"));
         Unload_ovb0076(FileDevice_ovb0076(), UnkScenePathId_ovb0076(path));
-        CRntString_AssignCString(&self->name, g_unk_710162e2ed);
+        CRntString_AssignCString(&self->name, g_empty_text);
     }
 }

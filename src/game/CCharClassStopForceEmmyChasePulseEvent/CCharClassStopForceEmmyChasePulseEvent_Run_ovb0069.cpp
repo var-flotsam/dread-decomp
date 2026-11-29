@@ -19,7 +19,7 @@ struct UnkCentralUnit;
 void CCharClassStopForceEmmyChasePulseEvent_StopForcedChasePulse(UnkChasePulseEvent_ovb0069* self, void** actor) {
     if (!*actor)
         return;
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {

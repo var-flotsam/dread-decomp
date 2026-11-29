@@ -10,7 +10,7 @@ using namespace unk_static_init;
 struct UnkStatics_7100ab95f0 {
     HeaderIds ids;
     u8 pad_0x18[0x18];
-    FilePathStrIdBase trail_material;  // 0x30
+    UnkFilePathStrIdBase trail_material;  // 0x30
     u8 pad_0x38[0x10];
     u8 field_0x48[8];
     u8 pad_0x50[0x130];

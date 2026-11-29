@@ -56,7 +56,7 @@ void fn_71002a6ab8(UnkRefTable_b0228* self, const UnkRefTable_b0228* other) {
         base::global::StringPoolEntry* d = other->ids[i].data;
         // Untyped store: the count is read again after it.
         __builtin_memcpy(&self->ids[i].data, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
 }

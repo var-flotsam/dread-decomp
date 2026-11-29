@@ -69,7 +69,7 @@ struct UnkRumbleParams_ovb0082 {
         StringPoolEntry* old = path.data;
         StringPoolEntry* d = other.data;
         if (d != old) {
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (old != &pool->empty) {

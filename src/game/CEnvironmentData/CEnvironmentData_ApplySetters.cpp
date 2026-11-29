@@ -160,7 +160,7 @@ UnkResult_0x18_eas fn_7100f6f928(void*, UnkEnvOwner_eas* owner, UnkValueSource_e
     CFilePathStrId* path = reinterpret_cast<CFilePathStrId*>(target + 8);
     if (path->data != value->data) {
         StringPoolEntry* d = value->data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

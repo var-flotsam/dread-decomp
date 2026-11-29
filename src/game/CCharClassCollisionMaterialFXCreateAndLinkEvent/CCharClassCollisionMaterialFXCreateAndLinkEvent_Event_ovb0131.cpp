@@ -64,14 +64,14 @@ struct UnkMaterialFXBlock_ovb0131 {
 struct UnkMaterialFXEventData_ovb0131 {
     void* vtable;
     u32 field_0x8;
-    UnkCopiedId_ovb0131<&g_unk_7101d47108> a;     // 0x10
+    UnkCopiedId_ovb0131<&g_string_pool> a;     // 0x10
     u32 field_0x18;
-    UnkCopiedId_ovb0131<&g_unk_7101d47200> path;  // 0x20
+    UnkCopiedId_ovb0131<&g_file_path_pool> path;  // 0x20
     u32 field_0x28;
-    UnkCopiedId_ovb0131<&g_unk_7101d47108> b;     // 0x30
+    UnkCopiedId_ovb0131<&g_string_pool> b;     // 0x30
     u64 field_0x38;
     UnkMaterialFXBlock_ovb0131 block;             // 0x40
-    UnkCopiedId_ovb0131<&g_unk_7101d47108> c;     // 0x60
+    UnkCopiedId_ovb0131<&g_string_pool> c;     // 0x60
     u64 field_0x68;
 };
 

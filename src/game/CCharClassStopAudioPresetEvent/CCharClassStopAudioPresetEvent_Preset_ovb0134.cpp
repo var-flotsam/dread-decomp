@@ -28,7 +28,7 @@ struct UnkPresetName_ovb0134 {
 
 struct UnkStopAudioPresetEvent_ovb0134 {
     u8 pad_0x0[0x10];
-    base::UnkStrIdMemberOf<g_unk_7101d47108> name;  // 0x10
+    base::UnkStrIdMemberOf<g_string_pool> name;  // 0x10
     UnkPresetName_ovb0134* Name() const { return reinterpret_cast<UnkPresetName_ovb0134*>(name.data); }
     UnkStrIdPathResource preset;   // 0x18
     f32 blend;                     // 0x30
@@ -40,7 +40,7 @@ struct UnkActorRef_ovb0134_be45dc {
 };
 
 static inline bool IsSet(const UnkStrIdPathResource* preset) {
-    return preset->ids.id.data != &g_unk_7101d47108->empty && preset->ids.path.data != &g_unk_7101d47200->empty;
+    return preset->ids.id.data != &g_string_pool->empty && preset->ids.path.data != &g_file_path_pool->empty;
 }
 
 // Resolves the preset ids from the name.
@@ -52,17 +52,17 @@ __attribute__((always_inline)) static inline void Resolve(UnkStopAudioPresetEven
 }
 
 // Sets the preset name and resolves the ids from it.
-void fn_7100be45dc(UnkStopAudioPresetEvent_ovb0134* self, const base::UnkStrIdMemberOf<g_unk_7101d47108>* name) {
+void fn_7100be45dc(UnkStopAudioPresetEvent_ovb0134* self, const base::UnkStrIdMemberOf<g_string_pool>* name) {
     UnkStrIdPathResource* preset = &self->preset;
     self->name = *name;
-    if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_unk_7101d47108->empty))
+    if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_string_pool->empty))
         Resolve(self, preset, self->Name());
 }
 
 void fn_7100be4760(UnkStopAudioPresetEvent_ovb0134* self, UnkActorRef_ovb0134_be45dc* ref) {
     UnkStrIdPathResource* preset = &self->preset;
     if (!IsSet(preset)) {
-        if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_unk_7101d47108->empty))
+        if (self->Name() != reinterpret_cast<UnkPresetName_ovb0134*>(&g_string_pool->empty))
             Resolve(self, preset, self->Name());
     }
     if (IsSet(preset))

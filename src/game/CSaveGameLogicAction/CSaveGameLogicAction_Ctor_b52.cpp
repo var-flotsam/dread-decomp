@@ -36,9 +36,9 @@ void fn_7100a41410(UnkSaveGameLogicAction_b52* self) {
     fn_7100a55aa4(reinterpret_cast<UnkChangeSetupLogicActionDef*>(self));
     self->vtable = g_unk_7101a8e640 + 0x10;
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     self->callbacks.vtable = g_unk_7101a20998 + 2;
     new (&self->callbacks.items) base::global::CRntVector<UnkSaveGameCallable_b52*>(0xf);
     self->callbacks.field_0x30 = 0;

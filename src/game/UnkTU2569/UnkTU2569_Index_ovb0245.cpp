@@ -15,17 +15,17 @@ template <bool kSwapped>
 struct UnkRawId_ovb0245 {
     StringPoolEntry* data;
     UnkRawId_ovb0245(const UnkRawId_ovb0245& o) : data(o.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkRawId_ovb0245(UnkRawId_ovb0245&& o) : data(o.data) { o.data = &g_unk_7101d47108->empty; }
+    UnkRawId_ovb0245(UnkRawId_ovb0245&& o) : data(o.data) { o.data = &g_string_pool->empty; }
     ~UnkRawId_ovb0245() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (kSwapped ? (data && &pool->empty != data) : (data && data != &pool->empty)) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

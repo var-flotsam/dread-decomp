@@ -43,12 +43,12 @@ struct UnkReqSlot_b189 {
     UnkReqExtra_b189 extra;
 
     void ResetId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
                     StringPool_Release(pool, id);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id = &pool->empty;
@@ -56,7 +56,7 @@ struct UnkReqSlot_b189 {
     }
     UnkReqSlot_b189(UnkReqSlot_b189&& other) {
         id = other.id;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         other.id = empty;
         __builtin_memcpy(&extra, &other.extra, 3);
     }
@@ -138,7 +138,7 @@ void fn_7100eecd08(UnkMgrReset_b189* self) {
 }
 
 // ---- fn_7100ee48ec ----
-using UnkPathIdMember_b189 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_b189 = base::UnkStrIdMemberOf<g_file_path_pool>;
 extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 struct UnkMgrPaths_b189 {
@@ -556,7 +556,7 @@ struct UnkSubAreaChange_b190;
 static inline const char* TextOf(const CStrId& id) {
     const UnkStrIdView_b189& v = reinterpret_cast<const UnkStrIdView_b189&>(id);
     ++v.data->uses;
-    return v.data->text ? v.data->text : g_unk_710162e2ed;
+    return v.data->text ? v.data->text : g_empty_text;
 }
 
 void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& prev_b, const CStrId& cur_a,

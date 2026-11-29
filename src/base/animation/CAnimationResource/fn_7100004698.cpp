@@ -75,7 +75,7 @@ static inline void Construct(UnkResTypeMembers* self, const char* name, const Un
 
     for (const UnkResFormatMembers* f = formats; f != formats + count; ++f) {
         self->formats.PushBack(*f);
-        if (f->extension.data != &g_unk_7101d47108->empty)
+        if (f->extension.data != &g_string_pool->empty)
             self->extensions.PushBack(f->extension);
         int n = f->sources.count;
         for (int i = 0; i < n; ++i)

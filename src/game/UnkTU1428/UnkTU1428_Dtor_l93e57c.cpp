@@ -35,8 +35,8 @@ struct UnkBallId_l93e57c {
         }
     }
 };
-using UnkBallStrId_l93e57c = UnkBallId_l93e57c<&g_unk_7101d47108>;
-using UnkBallPathId_l93e57c = UnkBallId_l93e57c<&g_unk_7101d47200>;
+using UnkBallStrId_l93e57c = UnkBallId_l93e57c<&g_string_pool>;
+using UnkBallPathId_l93e57c = UnkBallId_l93e57c<&g_file_path_pool>;
 
 // A counted reference (count at +0x8, vf_0x10 deletes).
 struct UnkBallRefSlot_l93e57c {

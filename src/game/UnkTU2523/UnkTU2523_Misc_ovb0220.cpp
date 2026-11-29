@@ -209,7 +209,7 @@ u64* fn_7100d86e94(UnkIdKeyMap_b0220* self, u64* pos) {
         CStrId* values = self->values;
         u32 last = self->count - 1;
         values[index].data = values[last].data;
-        values[last].data = &g_unk_7101d47108->empty;
+        values[last].data = &g_string_pool->empty;
         self->values[self->count - 1].Reset();
     }
     --self->count;
@@ -236,7 +236,7 @@ UnkIdKeyMap_b0220* fn_7100d86bc8(UnkIdKeyMap_b0220* self, UnkIdKeyMap_b0220* oth
         for (u64 i = 0; i < self->count; ++i) {
             base::global::StringPoolEntry* data = other->values[i].data;
             __builtin_memcpy(&self->values[i], &data, sizeof(data));
-            if (&g_unk_7101d47108->empty != data)
+            if (&g_string_pool->empty != data)
                 ++data->ref_count;
         }
     }

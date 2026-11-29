@@ -29,14 +29,14 @@ struct UnkPathNode_b0238 {
     void Destroy() {
         fn_71003aa538(reinterpret_cast<UnkTree_b0238*>(tree));
         fn_7101046ac0(reinterpret_cast<CBlackboard*>(board));
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             StringPoolEntry* d = key.data;
             if (d && d != &pool->empty) {
                 --d->ref_count;
                 if (key.data->ref_count == 0) {
                     StringPool_Release(pool, key.data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             key.data = &pool->empty;

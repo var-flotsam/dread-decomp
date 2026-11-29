@@ -928,7 +928,7 @@ struct UnkIdPairValue_b2de48 {
     };
     union {
         CFilePathStrId path_init;
-        base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+        base::UnkStrIdMemberOf<g_file_path_pool> path;
     };
 
     UnkIdPairValue_b2de48(const CStrId& a, const CFilePathStrId& b) : id(a) { new (&path_init) CFilePathStrId(b); }

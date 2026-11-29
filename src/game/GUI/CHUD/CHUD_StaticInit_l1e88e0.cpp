@@ -59,7 +59,7 @@ struct UnkHudParams_l1e88e0 {
     u16 field_0xd4;
 
     UnkHudParams_l1e88e0()
-        : field_0x0(0), field_0x8(0), field_0x10(0), name(g_unk_710162e2ed), field_0x48(0), field_0x50(1.0f),
+        : field_0x0(0), field_0x8(0), field_0x10(0), name(g_empty_text), field_0x48(0), field_0x50(1.0f),
           field_0x54(1.0f), field_0x58(1.0f), field_0xc8(0), field_0xd0(0), field_0xd4(1) {}
 };
 static_assert(__builtin_offsetof(UnkHudParams_l1e88e0, field_0xd4) == 0xd4, "UnkHudParams_l1e88e0 layout");

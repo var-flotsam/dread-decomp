@@ -45,7 +45,7 @@ void fn_7100096604(UnkClassDesc_ovb0115* self) {
     self->vtable = &g_unk_7101a1b2e0[2];
     if (self->function_names && self->function_count) {
         for (u64 i = 0; i < self->function_count; ++i) {
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (!pool)
                 continue;
             StringPoolEntry** names = self->function_names;
@@ -54,7 +54,7 @@ void fn_7100096604(UnkClassDesc_ovb0115* self) {
                 --data->ref_count;
                 if (names[i]->ref_count == 0) {
                     StringPool_Release(pool, names[i]);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             names[i] = &pool->empty;

@@ -10,7 +10,7 @@ struct UnkDropItemName_ovb0136 {
     UnkDropItemName_ovb0136& operator=(const UnkDropItemName_ovb0136& other) {
         if (data != other.data) {
             base::global::StringPoolEntry* d = other.data;
-            base::global::StringPool* pool = g_unk_7101d47108;
+            base::global::StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

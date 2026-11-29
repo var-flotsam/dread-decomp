@@ -25,7 +25,7 @@ struct UnkPickableComponent_b45a2 {
 
 void CPickableComponent_SendOnPickCaption(UnkPickableComponent_b45a2* self) {
     base::global::StringPoolEntry** name = &self->def->name;
-    if (*name != &g_unk_7101d47108->empty) {
+    if (*name != &g_string_pool->empty) {
         auto* entry = static_cast<UnkPickableEntry_b45a2*>(g_unk_7101d47310->field_0x2258);
         fn_7100b5fd6c(entry ? entry->object : nullptr, name, self->block, true, false);
     }

@@ -101,7 +101,7 @@ static inline UnkDemolitionModel* ModelOf(UnkDemolitionOwner* owner) {
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
 static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
-    if (name == &g_unk_7101d47108->empty)
+    if (name == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&name->String(), str);
 }
@@ -127,7 +127,7 @@ void CDemolitionBlockLifeComponent_SetupDebrisPartsAndColliders(UnkDemolitionBlo
             StringPoolEntry* const& name = collider->name;
             ++name->reads;
             bool enabled;
-            if (name != &g_unk_7101d47108->empty && CRntString_Contains(&name->String(), "_DEBRIS"))
+            if (name != &g_string_pool->empty && CRntString_Contains(&name->String(), "_DEBRIS"))
                 enabled = false;
             else
                 enabled = true;

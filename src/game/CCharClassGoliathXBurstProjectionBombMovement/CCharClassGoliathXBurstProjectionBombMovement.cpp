@@ -22,12 +22,12 @@ struct UnkObject_7100589b94 {
 
 void fn_7100589b94(UnkObject_7100589b94* self) {
     self->vtable = &g_unk_7101a4bcf8[2];
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {
                 StringPool_Release(pool, self->id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->id = &pool->empty;

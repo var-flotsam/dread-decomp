@@ -23,17 +23,17 @@ struct UnkEntryId {
 
     __attribute__((always_inline)) UnkEntryId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkEntryId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

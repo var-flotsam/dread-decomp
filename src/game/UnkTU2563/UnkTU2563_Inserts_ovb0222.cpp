@@ -17,7 +17,7 @@ using base::global::StringPoolEntry;
 static inline void CopyKey(CStrId* slot, const CStrId* key) {
     StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

@@ -193,7 +193,7 @@ base::UnkStrIdVec* fn_71000ce19c(base::UnkStrIdVec* self, const base::UnkStrIdVe
     return self;
 }
 
-using UnkPathIdMember_ovb0173 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_ovb0173 = base::UnkStrIdMemberOf<g_file_path_pool>;
 static inline void DestroyId(UnkPathIdMember_ovb0173* p) { p->~UnkPathIdMember_ovb0173(); }
 
 UnkResPathVec* fn_71000d0958(UnkResPathVec* self, const UnkResPathVec* other) {
@@ -214,7 +214,7 @@ UnkResPathVec* fn_71000d0958(UnkResPathVec* self, const UnkResPathVec* other) {
             CFilePathStrId* slot = &self->data[self->count];
             base::global::StringPoolEntry* d = p->data;
             __builtin_memcpy(slot, &d, 8);
-            if (&g_unk_7101d47200->empty != d)
+            if (&g_file_path_pool->empty != d)
                 ++d->ref_count;
             ++self->count;
         }
@@ -227,16 +227,16 @@ UnkResPathVec* fn_71000d0958(UnkResPathVec* self, const UnkResPathVec* other) {
 // A string id taken over bitwise by a move (the moved-from id left empty), released in two steps.
 struct UnkMovedId_ovb0173 : base::global::StrIdBase {
     __attribute__((always_inline)) UnkMovedId_ovb0173(UnkMovedId_ovb0173&& other) : StrIdBase(other) {
-        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         other.data = empty;
     }
     ~UnkMovedId_ovb0173() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -276,7 +276,7 @@ void ShrinkU32StrIdTableToFit(UnkStrIdTable<u32>* self);
 static inline void CopyId(base::global::StringPoolEntry** dst, base::global::StringPoolEntry* const* src) {
     base::global::StringPoolEntry* d = *src;
     __builtin_memcpy(dst, &d, sizeof(d));
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 

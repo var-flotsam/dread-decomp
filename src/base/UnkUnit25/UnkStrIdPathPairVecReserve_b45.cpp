@@ -35,8 +35,8 @@ struct UnkMovedId_b45a1 : base::UnkPooledString {
 };
 
 struct UnkMovedPair_b45a1 {
-    UnkMovedId_b45a1<g_unk_7101d47108> id;
-    UnkMovedId_b45a1<g_unk_7101d47200> path;
+    UnkMovedId_b45a1<g_string_pool> id;
+    UnkMovedId_b45a1<g_file_path_pool> path;
 };
 
 struct UnkStrIdPathPairVec_b45a1 {

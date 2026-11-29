@@ -12,8 +12,8 @@ namespace base {
 // A string id whose release decrements and tests the count in two steps (UnkTwoStepStrId).
 template <global::StringPool** Pool>
 using UnkStaticStrId = ::UnkTwoStepStrId<Pool>;
-using UnkStaticPathId = UnkStaticStrId<&g_unk_7101d47200>;
-using UnkStaticId = UnkStaticStrId<&g_unk_7101d47108>;
+using UnkStaticPathId = UnkStaticStrId<&g_file_path_pool>;
+using UnkStaticId = UnkStaticStrId<&g_string_pool>;
 
 template <class T, int N, T (&Array)[N]>
 __attribute__((always_inline)) inline void DestroyArray() {

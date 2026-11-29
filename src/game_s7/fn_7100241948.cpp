@@ -31,15 +31,15 @@ struct UnkReleasedStrId {
     UnkReleasedStrId(UnkReleasedStrId&& other) {
         StringPoolEntry* d = other.data;
         data = d;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkReleasedStrId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -156,7 +156,7 @@ struct UnkIdPairValue {
 __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 // Move-assignment of six values, an id and a half-word.
@@ -318,7 +318,7 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
         for (u32 i = 0; i < self->count; ++i, ++src) {
             StringPoolEntry* data = src->data;
             __builtin_memcpy(&keys[i], &data, sizeof(data));
-            if (&g_unk_7101d47108->empty != data)
+            if (&g_string_pool->empty != data)
                 ++data->ref_count;
             src->~UnkReleasedStrId();
         }
@@ -351,7 +351,7 @@ static inline UnkIdMap<V>* Assign(UnkIdMap<V>* self, const UnkIdMap<V>* other) {
         for (u32 i = 0; i < self->count; ++i) {
             StringPoolEntry* data = other->keys[i].data;
             self->keys[i] = data;
-            if (&g_unk_7101d47108->empty != data)
+            if (&g_string_pool->empty != data)
                 ++data->ref_count;
         }
     }
@@ -390,7 +390,7 @@ struct UnkRecord60_241948 {
         for (u32 i = 0; i < 10; ++i)
             field_0x0[i] = other.field_0x0[i];
         id_0x28 = other.id_0x28;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         other.id_0x28 = empty;
         id_0x30 = other.id_0x30;
         other.id_0x30 = empty;

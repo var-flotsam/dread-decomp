@@ -22,9 +22,9 @@ static_assert(__builtin_offsetof(UnkTrainUsable_la9948c, field_0x568) == 0x568, 
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100a9948c(void* object) {

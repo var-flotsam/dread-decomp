@@ -51,8 +51,8 @@ struct UnkTextId_l08de50 {
     }
 };
 using UnkTextPath_l08de50 =
-    UnkTextId_l08de50<g_unk_7101d47200, base::global::FilePathStrIdBase, fn_710001a270>;
-using UnkTextStrId_l08de50 = UnkTextId_l08de50<g_unk_7101d47108, base::global::StrIdBase, CStrId_ConstructFromRntString>;
+    UnkTextId_l08de50<g_file_path_pool, base::global::FilePathStrIdBase, fn_710001a270>;
+using UnkTextStrId_l08de50 = UnkTextId_l08de50<g_string_pool, base::global::StrIdBase, CStrId_ConstructFromRntString>;
 
 // Makes `id` share `other`'s string: the new string gains a reference before the old one is released.
 template <StringPool*& Pool, class Id, class Other>
@@ -99,25 +99,25 @@ bool fn_710008de50(const CFilePathStrId* path, CFilePathStrId* dir, CStrId* name
     if (dir) {
         if (slash >= 0) {
             u32 start = colon + 1;
-            Share<g_unk_7101d47200>(dir, UnkTextPath_l08de50(*UnkPart200_l08de50(text.data + start, slash - colon).Str()));
+            Share<g_file_path_pool>(dir, UnkTextPath_l08de50(*UnkPart200_l08de50(text.data + start, slash - colon).Str()));
         } else {
-            Share<g_unk_7101d47200>(dir, CFilePathStrId(g_unk_7101d470e8));
+            Share<g_file_path_pool>(dir, CFilePathStrId(g_unk_7101d470e8));
         }
     }
     if (ext) {
         if (dot >= 0) {
             u32 start = dot + 1;
             u32 length = text.length - start;
-            Share<g_unk_7101d47108>(ext, UnkTextStrId_l08de50(*UnkPart200_l08de50(text.data + start, length).Str()));
+            Share<g_string_pool>(ext, UnkTextStrId_l08de50(*UnkPart200_l08de50(text.data + start, length).Str()));
         } else {
-            Share<g_unk_7101d47108>(ext, CStrId(g_unk_7101d470e0));
+            Share<g_string_pool>(ext, CStrId(g_unk_7101d470e0));
         }
     }
     if (name) {
         u32 start = slash + 1;
         s32 end = dot == -1 ? (s32)text.length : dot;
         u32 length = end - start;
-        ReleaseAndTake<g_unk_7101d47108>(name, UnkTextStrId_l08de50(*UnkPart200_l08de50(text.data + start, length).Str()));
+        ReleaseAndTake<g_string_pool>(name, UnkTextStrId_l08de50(*UnkPart200_l08de50(text.data + start, length).Str()));
     }
     return true;
 }

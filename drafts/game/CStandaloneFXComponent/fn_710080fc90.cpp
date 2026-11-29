@@ -38,11 +38,11 @@ struct UnkFxTextId_l80fc90 {
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkFxTextId_l80fc90() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

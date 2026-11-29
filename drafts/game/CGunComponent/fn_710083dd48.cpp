@@ -108,7 +108,7 @@ struct UnkGunComponent_l83dd48 {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_unk_7101d47108->empty == id.data;
+    return &g_string_pool->empty == id.data;
 }
 
 // The distance from which the far animation is used.

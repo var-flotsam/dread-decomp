@@ -4,6 +4,11 @@
 // reflection: fn_7100009658 (refl_GetType<base::global::CStrId>) describes the values built by
 // fn_71000003d4. Reflection descriptors take their type name as one. Members keep
 // offset-based names.
+//
+// Every other name in this header is inferred from what matched code does with the thing, with no
+// source for it (no RTTI, no reflection, no string, nothing in mercury-engine-data-structures):
+// StringPoolEntry, StringPool, EnsureStringPool, StrIdInline, StrIdBase, and the globals
+// g_string_pool, g_file_path_pool and g_empty_text. None is the engine's name.
 
 #include "types.h"
 
@@ -53,19 +58,14 @@ struct StringPool {
 
 // The empty text an id with no string reads as (also what the CRntString constructors pass to the
 // pool for a string with no text; fn_7100000850, src/base/global/fn_71000003d4.cpp).
-extern const char g_unk_710162e2ed[] __attribute__((visibility("hidden")));
+// The three names below are inferred from what matched code does with the objects; each label is the
+// original's object, by address, which is how tools/check.py knows it.
+extern const char g_empty_text[] asm("g_unk_710162e2ed") __attribute__((visibility("hidden")));
 
-// The global string pool (reached through the GOT).
-extern base::global::StringPool* g_unk_7101d47108;
-extern base::global::StringPool* g_unk_7101d47200;  // CFilePathStrId's pool (base/global/CFilePathStrId.h)
-namespace base::global {
-// The two pools by name, for the id types: the objects declared by address above. Each is null until the
-// first id of its kind is built. A use of one of these references is a use of the object itself.
-inline constexpr StringPool*& g_pStrIdPool = g_unk_7101d47108;
-inline constexpr StringPool*& g_pFilePathStrIdPool = g_unk_7101d47200;
-// The empty text by name, likewise (the constant is the object's address).
-inline constexpr const char* g_szEmptyText = g_unk_710162e2ed;
-}  // namespace base::global
+// The global string pool (reached through the GOT): null until the first id is built.
+extern base::global::StringPool* g_string_pool asm("g_unk_7101d47108");
+// CFilePathStrId's pool (base/global/CFilePathStrId.h).
+extern base::global::StringPool* g_file_path_pool asm("g_unk_7101d47200");
 void StringPool_Release(base::global::StringPool* pool, base::global::StringPoolEntry* data);
 u64 StringCrc64(const char* str, u64 length);  // CRC64 of a string
 base::global::StringPoolEntry* StringPool_Find(base::global::StringPool* pool, u64 hash);  // lookup
@@ -79,20 +79,23 @@ void CStrId_Destroy(void* id);
 namespace base::global {
 
 // A weak function-local static (guard and object reached through the GOT) whose constructor
-// creates the pool: what the string-id constructor runs when there's no pool yet.
-struct StringPoolHolder {
+// creates the pool: what the string-id constructor runs when there's no pool yet. It is the pool's
+// own storage, built in place (base/global/UnkStringPoolBody.h; the constructor publishes `this`
+// as the StringPool*), so "holder" is a misnomer and the name stays a placeholder.
+struct UnkStringPoolHolder {
     u8 unk_0x0[0xe8];
-    // Defined in src/base/global/StringPoolHolder.cpp.
-    StringPoolHolder(u32 a, StringPool** pool) asm("fn_710007fe68");
-    ~StringPoolHolder() asm("fn_7100080004");
+    // Defined in src/base/global/UnkStringPoolHolder.cpp.
+    UnkStringPoolHolder(u32 a, StringPool** pool) asm("fn_710007fe68");
+    ~UnkStringPoolHolder() asm("fn_7100080004");
 };
 
 inline void EnsureStringPool() {
-    static StringPoolHolder s_holder(fn_7100080568(), &g_unk_7101d47108);
+    static UnkStringPoolHolder s_holder(fn_7100080568(), &g_string_pool);
     StringPool_InitHeap();
 }
 
-// Tag for the string-id constructor's inline definition. Game code calls it out of line
+// Tag for the string-id constructor's always-inline definition: a device of this tree to choose
+// between the two definitions, not an engine type. Game code calls the constructor out of line
 // (fn_71000003d4); a few base library getters (base::file, base::animation) have it inlined,
 // with the string length folded.
 struct StrIdInline {};
@@ -111,28 +114,28 @@ public:
     // The same constructor, defined inline (matches fn_71000003d4 out of line).
     __attribute__((always_inline)) StrIdBase(StrIdInline, const char* str, bool flag) {
         data = nullptr;
-        if (!g_pStrIdPool)
+        if (!g_string_pool)
             EnsureStringPool();
         if (str) {
             u64 length = __builtin_strlen(str);
             if (length) {
                 u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(g_pStrIdPool, hash);
+                data = StringPool_Find(g_string_pool, hash);
                 if (data)
                     ++data->ref_count;
                 else
-                    data = StringPool_Insert(g_pStrIdPool, hash, str, length, flag);
+                    data = StringPool_Insert(g_string_pool, hash, str, length, flag);
             }
         }
         if (!data)
-            data = &g_pStrIdPool->empty;
+            data = &g_string_pool->empty;
     }
     StrIdBase(const StrIdBase& other) = default;
 
     // The id's text, counting the read (inlined wherever an id is shown or compared as text).
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_szEmptyText;
+        return data->text ? data->text : g_empty_text;
     }
 
 protected:
@@ -144,18 +147,18 @@ protected:
     // two steps (the original reloads `data` and the count after the decrement). The
     // moved-from id gets the empty string of a freshly loaded pool.
     void MoveFrom(StrIdBase& other) {
-        StringPool* pool = g_pStrIdPool;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_pStrIdPool;
+                    pool = g_string_pool;
                 }
             }
         }
         data = other.data;
-        other.data = &g_pStrIdPool->empty;
+        other.data = &g_string_pool->empty;
     }
 };
 
@@ -171,7 +174,7 @@ public:
     static CStrId& Empty();
 
     CStrId(const CStrId& other) : StrIdBase(other) {
-        if (&g_pStrIdPool->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     CStrId& operator=(CStrId&& other) {
@@ -183,7 +186,7 @@ public:
     CStrId& operator=(const CStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_pStrIdPool;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -198,12 +201,12 @@ public:
     // The count is decremented, then tested (the dictionaries' clears and move-assignments reload it after
     // the store); where nothing is stored in between, both forms compile the same.
     ~CStrId() {
-        if (StringPool* pool = g_pStrIdPool) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_pStrIdPool;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -212,12 +215,12 @@ public:
     // The release part of ReleaseAndTake on its own (fn_71002ee65c): the same two-step release,
     // leaving the empty id.
     void Reset() {
-        if (StringPool* pool = g_pStrIdPool) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_pStrIdPool;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -227,18 +230,18 @@ public:
     // released like a destructor would, but in two steps (the original reloads `data` and the
     // count after the decrement), then takes the other's; the other gets the empty id.
     void ReleaseAndTake(CStrId& other) {
-        if (StringPool* pool = g_pStrIdPool) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_pStrIdPool;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_pStrIdPool->empty;
+        other.data = &g_string_pool->empty;
     }
     // ReleaseAndTake as the move of the keyed arrays' iterator values and of their records
     // (fn_7100e558f8, fn_7100e5ae40): the moved-from id gets the empty id through a store with no
@@ -251,7 +254,7 @@ public:
         union Slot {
             StringPoolEntry* p;
         };
-        reinterpret_cast<Slot*>(&other.data)->p = &g_pStrIdPool->empty;
+        reinterpret_cast<Slot*>(&other.data)->p = &g_string_pool->empty;
     }
     // The same take into a slot that holds no id yet (an array's grown or moved-into storage):
     // nothing is released first (fn_71002a6d38, fn_7100e6164c).
@@ -260,7 +263,7 @@ public:
         union Slot {
             StringPoolEntry* p;
         };
-        reinterpret_cast<Slot*>(&other.data)->p = &g_pStrIdPool->empty;
+        reinterpret_cast<Slot*>(&other.data)->p = &g_string_pool->empty;
     }
 
     // Ids are equal when they share the pooled string.
@@ -286,7 +289,7 @@ public:
         return *this;
     }
     ~UnkStrId() {
-        if (StringPool* pool = g_pStrIdPool) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

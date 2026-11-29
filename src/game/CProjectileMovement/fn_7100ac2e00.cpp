@@ -72,20 +72,20 @@ void fn_7100ac2e00(UnkComponent_0x5b8_ac2e00* self) {
     }
     self->field_0x5b0 = nullptr;
     self->field_0x5a8 = nullptr;
-    ReleaseId(&self->field_0x598, &g_unk_7101d47108);
+    ReleaseId(&self->field_0x598, &g_string_pool);
     fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&self->field_0x580));
     if (UnkCountedResource* p = self->field_0x590)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    ReleaseId(&self->field_0x588, &g_unk_7101d47200);
-    ReleaseId(&self->field_0x580, &g_unk_7101d47108);
+    ReleaseId(&self->field_0x588, &g_file_path_pool);
+    ReleaseId(&self->field_0x580, &g_string_pool);
     Release(self->field_0x530);
     Release(self->field_0x528);
     Release(self->field_0x4d0);
     Release(self->field_0x4b0);
     Release(self->field_0x4a8);
-    ReleaseId(&self->field_0x498, &g_unk_7101d47200);
-    ReleaseId(&self->field_0x490, &g_unk_7101d47200);
-    ReleaseId(&self->field_0x488, &g_unk_7101d47200);
+    ReleaseId(&self->field_0x498, &g_file_path_pool);
+    ReleaseId(&self->field_0x490, &g_file_path_pool);
+    ReleaseId(&self->field_0x488, &g_file_path_pool);
     fn_7100ac72a4(self);
 }

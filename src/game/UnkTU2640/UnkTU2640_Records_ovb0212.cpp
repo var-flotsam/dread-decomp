@@ -232,7 +232,7 @@ void fn_7100fee034(char* self) {
 }
 
 struct UnkIdRecord18_b0212 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> id;  // CFilePathStrId's pool
+    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
     u8 unk_0x8[0x10];
 };
 
@@ -412,7 +412,7 @@ struct UnkVecIdValue_b0212 {
         fn_7100f85c28(&vec_0x0, &other.vec_0x0);
         StringPoolEntry* v = other.id_0x28.data;
         id_0x28.data = v;
-        if (&g_unk_7101d47108->empty != v)
+        if (&g_string_pool->empty != v)
             ++v->ref_count;
     }
 };
@@ -433,7 +433,7 @@ struct UnkVecIdNode_b0212 {
     UnkVecIdNode_b0212(StringPoolEntry* const* k, const UnkVecIdValue_b0212& v) {
         StringPoolEntry* d = *k;
         key = d;
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         new (value) UnkVecIdValue_b0212(v);
         prev = nullptr;
@@ -444,7 +444,7 @@ struct UnkVecIdNode_b0212 {
     UnkVecIdNode_b0212(StringPoolEntry* const* k, UnkVecIdValue_b0212&& v) {
         StringPoolEntry* d = *k;
         key = d;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (empty != d)
             ++d->ref_count;
         UnkVecIdValue_b0212* dst = reinterpret_cast<UnkVecIdValue_b0212*>(value);

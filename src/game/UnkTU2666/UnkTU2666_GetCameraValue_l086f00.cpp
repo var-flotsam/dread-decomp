@@ -129,7 +129,7 @@ int GetCameraCtrlValue(lua_State* L) {
         UnkEmptyString_l086f00 value;
         if (ReadField(camera, key, value.Str())) {
             const char* text = value.Str()->data;
-            return fn_71010c0b40(L, "s", text ? text : g_unk_710162e2ed);
+            return fn_71010c0b40(L, "s", text ? text : g_empty_text);
         }
         break;
     }

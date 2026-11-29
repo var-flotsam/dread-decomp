@@ -96,9 +96,9 @@ void fn_71007fe1e4(UnkAreaFXCtor_ovb0081* self) {
     self->field_0x3e8 = nullptr;
     self->field_0x3f0 = 0;
     self->field_0x408 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x408 = &g_unk_7101d47108->empty;
+    self->field_0x408 = &g_string_pool->empty;
     self->field_0x418 = nullptr;
     self->field_0x420 = 0;
     self->field_0x428 = nullptr;

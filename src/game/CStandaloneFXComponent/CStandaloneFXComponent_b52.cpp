@@ -17,7 +17,7 @@ struct UnkStandaloneFxPath {
     UnkStandaloneFxPath& operator=(const UnkStandaloneFxPath& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -59,5 +59,5 @@ void fn_7100811e18(UnkStandaloneFx* self, const UnkStandaloneFxPath* path) {
         self->field_0x38 = nullptr;
     }
     self->path = *path;
-    if (self->path.data != &g_unk_7101d47200->empty && fn_710024fbc8(self->owner)) fn_7100811f28(self);
+    if (self->path.data != &g_file_path_pool->empty && fn_710024fbc8(self->owner)) fn_7100811f28(self);
 }

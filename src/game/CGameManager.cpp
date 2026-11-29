@@ -307,7 +307,7 @@ static inline const CRntString& IdText(const Id& id) {
     return reinterpret_cast<UnkIdTextData*>(id.data)->str;
 }
 static inline const char* CStr(const CRntString& s) {
-    return s.data ? s.data : g_unk_710162e2ed;
+    return s.data ? s.data : g_empty_text;
 }
 
 struct UnkListedPath {
@@ -339,7 +339,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
 static inline void AssignPath(CFilePathStrId* self, const CFilePathStrId& other) {
     if (self->data != other.data) {
         StringPoolEntry* d = other.data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         // The empty id's address computed as an integer (the original compares `d` with it in
         // this operand order).
         StringPoolEntry* empty = reinterpret_cast<StringPoolEntry*>(reinterpret_cast<u64>(pool) + 0x10);
@@ -392,7 +392,7 @@ void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path) {
 using base::global::StrIdBase;
 
 static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
-    if (def.qid.id.data == &g_unk_7101d47108->empty)
+    if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }
@@ -1105,7 +1105,7 @@ void fn_7100dee46c(UnkGameManager* self) {
             fn_7100000790("slots.SetDirtyByProfileID", "s", CStr(op->entries->id));
             CRntString* current = &reinterpret_cast<UnkGameManagerProfile_CGameManager*>(self)->field_0x7f0;
             if (Equal(&op->entries->id, current))
-                CRntString_AssignCString(current, g_unk_710162e2ed);
+                CRntString_AssignCString(current, g_empty_text);
             break;
         }
         case 4:
@@ -1256,7 +1256,7 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     }
     CStrId section = TableId(0x1bd0);
     if (StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(name)), "[MANTAIN]")) {
-        UnkBufferString<0x100, g_unk_7101a194b8> current(g_unk_710162e2ed);
+        UnkBufferString<0x100, g_unk_7101a194b8> current(g_empty_text);
         const UnkQualifiedId& id = DefId(g_unk_7172759a90);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395c38(s, &id, current.Str());

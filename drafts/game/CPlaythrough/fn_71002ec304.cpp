@@ -62,7 +62,7 @@ inline const CRntString* CountedString(const CStrId& id) {
 
 // The string's text, or the empty text.
 inline const char* CStr(const CRntString* str) {
-    return str->data ? str->data : g_unk_710162e2ed;
+    return str->data ? str->data : g_empty_text;
 }
 
 // Copies `src` into `dst` with A-Z turned into a-z.
@@ -88,12 +88,12 @@ struct UnkPathId_l2ec304 {
 
 // Releases `dst`'s id and takes `src`'s; `src` gets the empty id of the pool loaded first.
 inline void TakePathId(CFilePathStrId& dst, FilePathStrIdBase&& src) {
-    StringPool* pool = g_unk_7101d47200;
+    StringPool* pool = g_file_path_pool;
     if (pool) {
         StringPoolEntry* data = dst.data;
         if (data && data != &pool->empty && --data->ref_count == 0) {
             StringPool_Release(pool, data);
-            pool = g_unk_7101d47200;
+            pool = g_file_path_pool;
         }
     }
     dst.data = src.data;

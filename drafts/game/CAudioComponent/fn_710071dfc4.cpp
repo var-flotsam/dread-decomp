@@ -24,12 +24,12 @@ struct UnkAudioPathId_l71dfc4 {
     base::global::StringPoolEntry* data;
 
     void Reset() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

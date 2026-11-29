@@ -25,15 +25,15 @@ struct UnkEmptyBoundsArray {
 };
 
 UnkEmptyBoundsItem* fn_7100e45270(UnkEmptyBoundsArray* self, const CStrId* key) {
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         EnsureStringPool();
-    StringPoolEntry* empty = &g_unk_7101d47108->empty;
+    StringPoolEntry* empty = &g_string_pool->empty;
     if (self->count == self->capacity)
         fn_7100e5ba88(self, self->step + self->count);
     StringPoolEntry** slot = &self->keys[self->count];
     StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
     UnkEmptyBoundsItem* item = &self->items[self->count];
     item->field_0x0 = 0;
@@ -43,12 +43,12 @@ UnkEmptyBoundsItem* fn_7100e45270(UnkEmptyBoundsArray* self, const CStrId* key) 
     item->max_x = -3.4028235e38f;
     item->max_y = -3.4028235e38f;
     item->name = empty;
-    StringPool* before = g_unk_7101d47108;
+    StringPool* before = g_string_pool;
     __builtin_memset(&item->field_0x20, 0, sizeof(item->field_0x20));
     u32 n = self->count + 1;
     self->count = n;
     UnkEmptyBoundsItem* result = n != 0 ? &self->items[n] - 1 : self->items;
-    StringPool* after = g_unk_7101d47108;
+    StringPool* after = g_string_pool;
     if (after && before != after) {
         if (--before->empty.ref_count == 0)
             StringPool_Release(after, &before->empty);

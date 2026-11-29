@@ -40,10 +40,10 @@ struct UnkVolumeOverrideEvent_ovb0114 {
 
 void CCharClassSetCutsceneActorVolumeOverrideEvent_ApplyVolumeOverride(UnkVolumeOverrideEvent_ovb0114* self) {
     const CStrId* id = &self->actor;
-    if (id->data == &g_unk_7101d47108->empty)
+    if (id->data == &g_string_pool->empty)
         id = &GameManagerIdTable().field_0xd90;
     ++reinterpret_cast<UnkVolumeIdData_ovb0114*>(id->data)->uses;
     const char* text = reinterpret_cast<UnkVolumeIdData_ovb0114*>(id->data)->text;
-    u32 bit = fn_7100106820(text ? text : g_unk_710162e2ed);
+    u32 bit = fn_7100106820(text ? text : g_empty_text);
     SetVolume(self->target, 1u << bit, self->fVolume, self->fFadeTime);
 }

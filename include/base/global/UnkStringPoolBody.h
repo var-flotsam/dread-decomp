@@ -1,7 +1,7 @@
 #pragma once
 
-// The string pool's own layout (0xe8 bytes). g_unk_7101d47108 and g_unk_7101d47200 point at it, and
-// it is what base::global::StringPoolHolder (base/global/CStrId.h) is: the holder's constructor
+// The string pool's own layout (0xe8 bytes). g_string_pool and g_file_path_pool point at it, and
+// it is what base::global::UnkStringPoolHolder (base/global/CStrId.h) is: the holder's constructor
 // builds the pool in place and its destructor tears it down. The code that has the pool as a
 // pointer to bytes (src/base/global/fn_71000801e4.cpp, fn_71000803a4.cpp, ...) reaches the same
 // fields by offset; the layouts in base/global/StringPool.h are the placeholders for them. Names

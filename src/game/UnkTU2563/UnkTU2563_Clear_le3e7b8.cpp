@@ -22,7 +22,7 @@ template <base::global::StringPool** Pool, bool Reread>
 struct UnkReleasedStrIdT;
 template <class Value>
 struct UnkIdTable;
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47108, true>;
+using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool, true>;
 void fn_71000d99d0(UnkIdTable<UnkReleasedStrId>* self);
 
 // A table whose clear is out of line: values, string-id keys, count, capacity, step, flags, allocator.

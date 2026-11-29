@@ -121,7 +121,7 @@ struct UnkPathId_ovb0039 {
     base::global::StringPoolEntry* data;
     UnkPathId_ovb0039(const UnkPathId_ovb0039& other) {
         data = other.data;
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -156,7 +156,7 @@ struct UnkSoundPairList_ovb0039 {
 static inline void CopyId(CStrId* dst, const CStrId* src) {
     base::global::StringPoolEntry* data = src->data;
     dst->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

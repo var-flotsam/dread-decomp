@@ -52,7 +52,7 @@ bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it) {
         CStrId* keys = self->keys;
         u32 back = self->count - 1;
         keys[index].data = keys[back].data;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         keys[back].data = empty;
         self->keys[self->count - 1].Reset();
     }
@@ -102,7 +102,7 @@ UnkLogicShapeFlagMap_ovb0037* fn_71009169dc(UnkLogicShapeFlagMap_ovb0037* self, 
     for (u64 i = 0; i < self->count; ++i) {
         CStrId* key = &self->keys[i];
         __builtin_memcpy(key, &other->keys[i], sizeof(*key));
-        if (&g_unk_7101d47108->empty != key->data)
+        if (&g_string_pool->empty != key->data)
             ++key->data->ref_count;
     }
     return self;

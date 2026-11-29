@@ -25,7 +25,7 @@ static inline const CRntString& Str(const CStrId& id) {
 // Whether `name` is set and its text contains that of `part`.
 static inline bool Contains(const CStrId& name, const CStrId& part) {
     const CRntString& text = Str(name);
-    if (name.data == &g_unk_7101d47108->empty)
+    if (name.data == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&text, part.Text());
 }

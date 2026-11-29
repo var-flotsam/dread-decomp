@@ -1,4 +1,4 @@
-// The string pool's constructor and destructor (base::global::StringPoolHolder, the weak
+// The string pool's constructor and destructor (base::global::UnkStringPoolHolder, the weak
 // function-local static the string-id constructors create when there's no pool yet). The
 // constructor builds the pool in place: the empty string, the hash set with its node allocator,
 // and the empty string's node in the set; it publishes the pool in its global last. The destructor
@@ -17,10 +17,10 @@ using base::global::UnkPoolNode;
 using base::global::UnkPoolSetWithNodes;
 using base::global::StringPool;
 using base::global::UnkStringPoolBody;
-using base::global::StringPoolHolder;
+using base::global::UnkStringPoolHolder;
 using base::global::UnkStringPoolState;
 
-static_assert(sizeof(StringPoolHolder) == sizeof(UnkStringPoolBody), "the holder's storage is the pool body");
+static_assert(sizeof(UnkStringPoolHolder) == sizeof(UnkStringPoolBody), "the holder's storage is the pool body");
 
 // Clang 9, the matching compiler, ignores the asm labels on the holder's constructor and destructor
 // (base/global/CStrId.h) and emits their mangled symbols, so these aliases give the definitions the
@@ -31,14 +31,14 @@ static_assert(sizeof(StringPoolHolder) == sizeof(UnkStringPoolBody), "the holder
 // NON_MATCHING(minor): scheduling. Clang puts the move of the 0x25 flags constant one instruction
 // ahead of the pre-indexed store of the empty string's heap copy; the original has it after.
 #if defined(__clang__) && __clang_major__ <= 9
-void fn_710007fe68(StringPoolHolder*, u32, StringPool**)
-    __attribute__((alias("_ZN4base6global16StringPoolHolderC1EjPPNS0_10StringPoolE")));
-void fn_7100080004(StringPoolHolder*)
-    __attribute__((alias("_ZN4base6global16StringPoolHolderD1Ev")));
+void fn_710007fe68(UnkStringPoolHolder*, u32, StringPool**)
+    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderC1EjPPNS0_10StringPoolE")));
+void fn_7100080004(UnkStringPoolHolder*)
+    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderD1Ev")));
 #endif
 
 // The constructor (fn_710007fe68; its match status is annotated on the alias above).
-StringPoolHolder::StringPoolHolder(u32 a, StringPool** pool) {
+UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
     UnkStringPoolBody* self = reinterpret_cast<UnkStringPoolBody*>(this);
     self->slot = pool;
     self->field_0x8 = false;
@@ -98,7 +98,7 @@ StringPoolHolder::StringPoolHolder(u32 a, StringPool** pool) {
 
 // The destructor (fn_7100080004): frees every node, empties the set, clears the global the pool
 // was published in and destroys the empty string.
-StringPoolHolder::~StringPoolHolder() {
+UnkStringPoolHolder::~UnkStringPoolHolder() {
     UnkStringPoolBody* self = reinterpret_cast<UnkStringPoolBody*>(this);
     UnkStringPoolState& s = self->state;
     char* set = reinterpret_cast<char*>(&s.set);

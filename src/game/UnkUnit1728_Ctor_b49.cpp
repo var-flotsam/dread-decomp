@@ -59,9 +59,9 @@ void fn_7100b8970c(UnkUnit1728Big_b49* self) {
     self->field_0x30 = -1.0f;
     self->field_0x34 = 0;
     self->name.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    self->name.data = &g_string_pool->empty;
     self->field_0x40 = -1;
     self->field_0x48 = -1;
     self->field_0x50 = 0;

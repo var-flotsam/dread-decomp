@@ -29,8 +29,8 @@ struct UnkTwoStepStrId {
     }
 };
 
-using UnkStrIdTwoStep = UnkTwoStepStrId<&g_unk_7101d47108>;
-using UnkPathIdTwoStep = UnkTwoStepStrId<&g_unk_7101d47200>;
+using UnkStrIdTwoStep = UnkTwoStepStrId<&g_string_pool>;
+using UnkPathIdTwoStep = UnkTwoStepStrId<&g_file_path_pool>;
 
 // A string id moved by taking its pointer and leaving the other one empty (CStrId itself has no move
 // constructor: it would copy and take a reference). It has no destructor: its owner releases it
@@ -39,7 +39,7 @@ struct UnkMovedStrId {
     base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkMovedStrId(UnkMovedStrId&& other) : data(other.data) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
 };
 
@@ -51,8 +51,8 @@ struct UnkEmptyStrId {
 
     UnkEmptyStrId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
 };

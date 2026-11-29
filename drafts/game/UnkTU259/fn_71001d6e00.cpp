@@ -21,9 +21,9 @@ struct UnkEmptyStrId_l1d6e00 {
 
     UnkEmptyStrId_l1d6e00() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     // Takes a reference to `id` (CStrId's copy assignment).
     void Assign(const CStrId& id) { *reinterpret_cast<CStrId*>(this) = id; }

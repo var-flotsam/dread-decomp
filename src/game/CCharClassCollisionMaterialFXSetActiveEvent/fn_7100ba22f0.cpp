@@ -257,7 +257,7 @@ void fn_7100cb8310(UnkIdArrayRecord_ba22f0* self, const UnkIdArrayRecord_ba22f0*
         CStrId* slot = &ids->data[ids->count];
         base::global::StringPoolEntry* data = it->data;
         __builtin_memcpy(slot, &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
         ++ids->count;
     }

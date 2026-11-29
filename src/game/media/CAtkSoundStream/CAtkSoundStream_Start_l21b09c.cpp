@@ -17,7 +17,7 @@
 using base::global::CStrId;
 using base::global::UnkStringEntry;
 
-using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The file path of a string id's text (its use count at +0x44 goes up first).
 struct UnkStreamPath_l21b09c {
@@ -37,7 +37,7 @@ struct UnkStreamName_l21b09c {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l21b09c(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_l21b09c() {

@@ -18,13 +18,13 @@ struct UnkValveRecord_b44a2 {
 
 void fn_71007b4578(UnkValveRecord_b44a2* self) {
     self->field_0x10.~UnkOwnedStrIdTable();
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->field_0x8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

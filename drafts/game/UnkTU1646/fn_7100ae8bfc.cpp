@@ -52,7 +52,7 @@ struct UnkUpgrader_lae8bfc {
 
 static inline const UnkQualifiedId& DefId_lae8bfc(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), g_unk_7101d470e0);
     return qid;
 }

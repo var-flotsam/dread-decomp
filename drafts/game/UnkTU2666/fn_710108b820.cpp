@@ -31,11 +31,11 @@ struct UnkTextId_l08b820 {
         CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     ~UnkTextId_l08b820() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

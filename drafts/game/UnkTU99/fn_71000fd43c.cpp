@@ -139,7 +139,7 @@ struct UnkPathData_l0fd43c {
 static inline void AssignPath(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data != src.data) {
         StringPoolEntry* d = src.data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (dst.data != &pool->empty) {

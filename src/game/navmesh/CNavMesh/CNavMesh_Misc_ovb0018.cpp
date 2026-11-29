@@ -306,14 +306,14 @@ struct UnkNavTablesE5a0 {
 
 // Drops a string id's reference and points it at the pool's empty string.
 static inline void ResetName(UnkNavTablesE5a0* self, u64 i) {
-    StringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         StringPoolEntry*& data = self->names[i];
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;
@@ -364,14 +364,14 @@ struct UnkNavTablesE93c {
 
 // Drops a string id's reference and points it at the pool's empty string.
 static inline void ResetName(UnkNavTablesE93c* self, u64 i) {
-    StringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         StringPoolEntry*& data = self->names[i];
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;

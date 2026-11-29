@@ -106,7 +106,7 @@ void CBossAIComponent_OnStartCombat(UnkBossAI_l3b0754* self) {
     if (target && target->actor && fn_7100dfbe3c(g_unk_7101d47310)) {
         CRntString tag(StringOf(self->owner->name));
         CRntString_AppendCString(&tag, "_startcombat");
-        if (self->combat_id != &g_unk_7101d47108->empty)
+        if (self->combat_id != &g_string_pool->empty)
             fn_7100dfc344(g_unk_7101d47310, TextOf(self->combat_id), reinterpret_cast<const char* const&>(tag.data),
                           StringOf(self->Target()->actor->name), true);
         else

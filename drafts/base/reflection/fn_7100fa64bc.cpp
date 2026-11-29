@@ -68,10 +68,10 @@ void fn_7100fa64bc(void* self) {
     record->ids[6].Reset();
     record->ids[7].Reset();
     record->ids[8].Reset();
-    ClearIds(record->idArray, g_unk_7101d47108);
+    ClearIds(record->idArray, g_string_pool);
     record->name = g_unk_7101d470e0;
-    ClearIds(record->pathArray, g_unk_7101d47200);
-    ResetId(record->path, g_unk_7101d47200);
+    ClearIds(record->pathArray, g_file_path_pool);
+    ResetId(record->path, g_file_path_pool);
     record->field_0xc8 = -1.0f;
     record->field_0xcc = 0;
 }

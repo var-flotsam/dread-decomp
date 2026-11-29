@@ -15,11 +15,11 @@ using base::global::StringPool;
 struct UnkYamplotId_l6f1ed8 {
     StringPoolEntry* data;
     UnkYamplotId_l6f1ed8(const UnkYamplotId_l6f1ed8& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkYamplotId_l6f1ed8() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

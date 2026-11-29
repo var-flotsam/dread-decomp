@@ -132,9 +132,9 @@ s32 fn_7100df7528(UnkGameManager* manager, const CRntString& scenario, const CRn
         files.Free();
     }
     UnkUserDataOwner* owner = Singleton_ldf7528<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308);
-    CRntString project(g_unk_710162e2ed);
-    CRntString none2(g_unk_710162e2ed);
-    CRntString none3(g_unk_710162e2ed);
+    CRntString project(g_empty_text);
+    CRntString none2(g_empty_text);
+    CRntString none3(g_empty_text);
     return fn_71012033b0(owner, &scenario, &scenario_copy, &name, &name_copy, &blackboards,
                          reinterpret_cast<void (*)()>(&fn_7100df7468), false, &project, &none2, &none3);
 }

@@ -108,13 +108,13 @@ void fn_7100955564(UnkTU1436* self, s32* state, UnkTU1436Action* out) {
                         *out = fn_7100976944(target, true);
                         u64 id = out->id.value;
                         if (id == static_cast<u64>(-1) && *state != 2 &&
-                            self->field_0x50 != &g_unk_7101d47108->empty &&
+                            self->field_0x50 != &g_string_pool->empty &&
                             fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                                           reinterpret_cast<void*>(self->field_0x50->Key())) &&
                             !fn_710117ae38(animation, self->field_0x48->Key(), false)) {
                             out->id.value = self->field_0x50->Key();
                         } else if (id == static_cast<u64>(-1)) {
-                            if (self->field_0x50 != &g_unk_7101d47108->empty &&
+                            if (self->field_0x50 != &g_string_pool->empty &&
                                 fn_710117ae38(animation, self->field_0x50->Key(), false))
                                 out->id.value = self->field_0x50->Key();
                             else

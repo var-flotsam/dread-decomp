@@ -40,7 +40,7 @@ static_assert(sizeof(UnkDisplayObjectDef_ovb0108) == 0x90, "UnkDisplayObjectDef_
 void fn_7100b064bc(UnkDisplayObjectDef_ovb0108* self) {
     fn_7100023838(self);
     self->vtable = g_unk_7101a9a488 + 0x10;
-    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&self->name), g_unk_710162e2ed);
+    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&self->name), g_empty_text);
     new (&self->children) base::global::CRntVector<UnkDisplayChild_ovb0108*>(0xf);
     new (&self->items) base::global::CRntVector<UnkDisplayItem_ovb0108*>(0xc);
     self->items.Reserve(20);

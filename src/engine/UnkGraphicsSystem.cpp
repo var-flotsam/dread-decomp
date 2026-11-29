@@ -58,15 +58,15 @@ struct UnkGfxStrId {
 
     UnkGfxStrId(UnkGfxStrId&& other) {
         data = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkGfxStrId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -1546,7 +1546,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         // The named vectors, by name.
         UnkGfxNamedVectors& t = self->named_vectors;
         for (UnkGfxNamedVector* v = t.values; v != t.values + t.count; ++v) {
-            if (v->name.data != &g_unk_7101d47108->empty) {
+            if (v->name.data != &g_string_pool->empty) {
                 u64 named;
                 fn_71001aa0cc(self->field_0x317af70, 1, &v->name, &named);
                 if (named)

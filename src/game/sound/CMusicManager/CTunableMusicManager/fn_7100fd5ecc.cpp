@@ -75,12 +75,12 @@ struct UnkMusicMgr_lfd5ecc {
 // Releases a path id, leaving the empty id (the two-step release: the count is reread after the decrement).
 static inline void ResetPath_lfd5ecc(CFilePathStrId& id) {
     using namespace base::global;
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;
@@ -88,7 +88,7 @@ static inline void ResetPath_lfd5ecc(CFilePathStrId& id) {
 }
 
 static inline const char* CStr_lfd5ecc(const CRntString* s) {
-    return s->data ? s->data : g_unk_710162e2ed;
+    return s->data ? s->data : g_empty_text;
 }
 
 void fn_7100fd5ecc(UnkMusicMgr_lfd5ecc* self, u32 index, bool hold, f32 time) {

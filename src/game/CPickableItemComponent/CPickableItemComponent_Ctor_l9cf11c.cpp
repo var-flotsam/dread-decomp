@@ -72,9 +72,9 @@ static_assert(sizeof(UnkPickableItem_l9cf11c) == 0x2d0, "layout");
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71009cf11c(UnkPickableItem_l9cf11c* self) {
@@ -85,9 +85,9 @@ void fn_71009cf11c(UnkPickableItem_l9cf11c* self) {
     self->field_0xa8 = 0.0f;
     self->field_0xac = -1.0f;
     self->kind = 0;
-    new (&self->field_0xb8) CStrId(g_unk_710162e2ed, true);
-    new (&self->field_0xc0) CRntString(g_unk_710162e2ed);
-    new (&self->field_0xf0) CRntString(g_unk_710162e2ed);
+    new (&self->field_0xb8) CStrId(g_empty_text, true);
+    new (&self->field_0xc0) CRntString(g_empty_text);
+    new (&self->field_0xf0) CRntString(g_empty_text);
     MakeEmpty(&self->start_point);
     self->field_0x128 = true;
     self->field_0x129 = true;

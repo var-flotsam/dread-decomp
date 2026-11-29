@@ -21,12 +21,12 @@ void fn_71011f5eb4(UnkGuiRenderLayer* self) {
         self->item = nullptr;
     }
     fn_7100219804(g_unk_7101d47300, self->layer);
-    if (base::global::StringPool* pool = g_unk_7101d47108) {
+    if (base::global::StringPool* pool = g_string_pool) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {
                 StringPool_Release(pool, self->id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->id = &pool->empty;

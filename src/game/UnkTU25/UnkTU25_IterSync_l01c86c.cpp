@@ -17,7 +17,7 @@ struct UnkPathIter_01c86c {
         struct {
             u8 unk_0x0[8];
             base::UnkStrIdMember id;
-            base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+            base::UnkStrIdMemberOf<g_file_path_pool> path;
         } object;
         struct {
             void* first;

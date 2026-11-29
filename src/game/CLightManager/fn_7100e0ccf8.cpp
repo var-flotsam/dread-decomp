@@ -32,14 +32,14 @@ struct UnkClearedArray {
 extern void* g_unk_7101aa9140[];
 
 struct UnkPathArrayObj : UnkBase_0x58 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     UnkClearedArray array;
 
     __attribute__((always_inline)) ~UnkPathArrayObj() { vtable = &g_unk_7101aa9140[2]; }
 };
 
 struct UnkPathObjPair {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     UnkPathArrayObj obj;
 
     __attribute__((always_inline)) ~UnkPathObjPair() {}

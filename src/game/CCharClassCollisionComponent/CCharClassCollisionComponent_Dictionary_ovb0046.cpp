@@ -88,7 +88,7 @@ u32* fn_710079ccb8(UnkColMatDict_ovb0046* self, u32* it) {
         // The key is moved by hand; the emptied id is written untyped (the original reloads the count).
         UnkStrIdMember& from = self->keys[self->count - 1];
         self->keys[index].data = from.data;
-        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         from.data = empty;
         self->keys[self->count - 1].~UnkStrIdMember();
     }
@@ -119,7 +119,7 @@ UnkColMatDict_ovb0046* fn_710079c9ec(UnkColMatDict_ovb0046* self, const UnkColMa
     for (u64 i = 0; i < self->count; ++i) {
         base::global::StringPoolEntry* d = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
     return self;

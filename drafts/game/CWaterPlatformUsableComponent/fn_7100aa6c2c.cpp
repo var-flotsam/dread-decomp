@@ -73,7 +73,7 @@ void fn_7100aa6a2c(f32 value, UnkWaterPlatform_laa6c2c* self);
 
 // Starts the platform's curve towards `target`.
 static inline void StartCurve(UnkWaterPlatform_laa6c2c* self, f32 target) {
-    CRntString modifiers(g_unk_710162e2ed);
+    CRntString modifiers(g_empty_text);
     fn_7100075f78(0.0f, target, 0.0f, &self->curve, &modifiers);
 }
 
@@ -99,7 +99,7 @@ void fn_7100aa6c2c(UnkWaterPlatform_laa6c2c* self, CBlackboard* blackboard) {
         StartCurve(self, 0.5f);
         fn_7100aa6a2c(1.0f, self);
         if (UnkScriptCaller* script = self->owner->script)
-            fn_7100305088(script, "OnUseCompleted", g_unk_710162e2ed);
+            fn_7100305088(script, "OnUseCompleted", g_empty_text);
         light = StringCrc64("GUIDE_LGT_00", 12);
         CVector4D color = {15.0f, 15.0f, 15.0f, 1.0f};
         fn_710021a0b4(g_unk_7101d47300, &light, &color);

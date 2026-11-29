@@ -40,7 +40,7 @@ struct UnkEmptyString_l02eec8 {
     ~UnkEmptyString_l02eec8() { Str()->~CRntString(); }
 };
 
-static inline const char* Text_l02eec8(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* Text_l02eec8(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 // The directory part of a path.
 inline void SplitDirectory_l02eec8(const CRntString& path, CRntString* dir) {

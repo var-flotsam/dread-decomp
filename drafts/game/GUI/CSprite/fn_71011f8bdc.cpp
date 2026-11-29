@@ -47,11 +47,11 @@ struct UnkSpriteStrId_l1f8bdc {
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), *text.Str(), true);
     }
     ~UnkSpriteStrId_l1f8bdc() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -69,7 +69,7 @@ static inline const CRntString& TextOf(const UnkSpriteStrId_l1f8bdc& id) {
 
 void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
     UnkGuiSprite_l1f8bdc* sprite = static_cast<UnkGuiSprite_l1f8bdc*>(self);
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return;
 
     s32 slash = CRntString_FindChar(&base::reflection::refl_RntStringOf(id), '/', 0);

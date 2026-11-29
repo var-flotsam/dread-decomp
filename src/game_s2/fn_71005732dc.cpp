@@ -55,9 +55,9 @@ void fn_71005732dc(UnkComponent_5732dc* self, void* arg, const CFilePathStrId* p
     new (&self->field_0x68) CFilePathStrId(*path);
     // The empty path id, built by hand: its inline constructor reloads `data` after the pool is made.
     self->field_0x70.data = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->field_0x70.data = &g_unk_7101d47200->empty;
+    self->field_0x70.data = &g_file_path_pool->empty;
     self->field_0x78 = 0;
     new (&self->field_0x80) base::global::CRntVector<void*>(0xf);
     new (&self->field_0xa8) base::global::CRntVector<void*>(0xf);

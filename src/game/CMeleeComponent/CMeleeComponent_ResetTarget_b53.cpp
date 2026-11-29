@@ -31,13 +31,13 @@ void fn_710092b548(UnkMeleeTarget_b53* self) {
             fn_710117b3f0(handle->target, self->field_0xa8);
         ResetRef(&self->field_0xc0);
     }
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->field_0xd8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

@@ -53,11 +53,11 @@ bool fn_71000fe774(UnkSoundSystemATK* self, const CFilePathStrId& path, f32 valu
         base::global::StringPoolEntry* data = slot.id.data;
         u64 key = data->Key();
         // The sanitised id is released by hand, as the original does.
-        if (base::global::StringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             slot.id.data = &pool->empty;

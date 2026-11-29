@@ -719,7 +719,7 @@ struct UnkInner_b0228 {
         for (u64 i = 0; i < count; i++) {
             base::global::StringPoolEntry* d = o.ids[i].data;
             ids[i].data = d;
-            if (&g_unk_7101d47108->empty != d)
+            if (&g_string_pool->empty != d)
                 ++d->ref_count;
         }
     }
@@ -755,7 +755,7 @@ void fn_71002aa0a4(UnkOuterTable_b0228* self, const UnkOuterTable_b0228* other) 
     for (u64 i = 0; i < self->count; i++) {
         base::global::StringPoolEntry* d = other->ids[i].data;
         self->ids[i].data = d;
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
 }

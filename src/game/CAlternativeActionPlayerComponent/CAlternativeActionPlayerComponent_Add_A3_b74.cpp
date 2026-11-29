@@ -76,7 +76,7 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
     base::global::CStrId* dst = &arrays->ids[arrays->count];
     base::global::StringPoolEntry* data = id->data;
     __builtin_memcpy(dst, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
     UnkAltActionLink_A3_b74* link = &self->link;
     UnkAltActionRect_A3_b74* r = &arrays->rects[arrays->count];

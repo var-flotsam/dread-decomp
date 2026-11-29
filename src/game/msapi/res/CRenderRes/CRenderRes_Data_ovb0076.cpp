@@ -95,7 +95,7 @@ void fn_71001b1478(UnkResPathVec* self, const CFilePathStrId* ids, u64 count, u3
         CFilePathStrId* slot = &self->data[self->count];
         base::global::StringPoolEntry* value = id.data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++self->count;
     }

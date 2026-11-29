@@ -211,7 +211,7 @@ void fn_710021cd80(UnkCd80Player_b0246* self, UnkCd80Ref_b0246* ref) {
     u64* values = self->widgets.values;
     base::global::StringPoolEntry* name = res->name.data;
     __builtin_memcpy(&values[self->widgets.count], &name, 8);
-    if (&g_unk_7101d47108->empty != name)
+    if (&g_string_pool->empty != name)
         ++name->ref_count;
     u64* keys = self->widgets.keys;
     __builtin_memcpy(&keys[self->widgets.count], &widget, 8);

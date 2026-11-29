@@ -39,9 +39,9 @@ struct UnkEmptyStrId_lb37c90 {
 
     UnkEmptyStrId_lb37c90() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
 };
 

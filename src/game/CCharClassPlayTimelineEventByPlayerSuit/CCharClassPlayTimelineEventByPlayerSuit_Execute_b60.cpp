@@ -47,14 +47,14 @@ struct UnkTrackActionValue_b60d {
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemId_b60(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
 
 void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlayTimelineBySuitEvent_b60* self, UnkPlayTimelineBySuitTarget_b60* target) {
-    if (self->ids[0] == &g_unk_7101d47108->empty || self->ids[1] == &g_unk_7101d47108->empty ||
-        self->ids[2] == &g_unk_7101d47108->empty || self->ids[3] == &g_unk_7101d47108->empty)
+    if (self->ids[0] == &g_string_pool->empty || self->ids[1] == &g_string_pool->empty ||
+        self->ids[2] == &g_string_pool->empty || self->ids[3] == &g_string_pool->empty)
         return;
     UnkActor* actor = target->actor;
     if (!actor)

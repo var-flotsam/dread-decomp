@@ -42,7 +42,7 @@ __attribute__((always_inline)) inline void InitClassId(StrIdBase* id, const char
 }
 
 // A file path id built from a string.
-__attribute__((always_inline)) inline void InitPathId(FilePathStrIdBase* id, const char* str) {
+__attribute__((always_inline)) inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
     fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
 }
@@ -52,12 +52,12 @@ __attribute__((always_inline)) inline void InitPathId(FilePathStrIdBase* id, con
 struct UnkStrIdTmp : StrIdBase {
     using StrIdBase::StrIdBase;
     ~UnkStrIdTmp() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

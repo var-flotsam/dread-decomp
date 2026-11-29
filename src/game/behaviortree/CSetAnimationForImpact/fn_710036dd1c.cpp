@@ -26,9 +26,9 @@ void fn_710036dd1c(UnkNode_36dd1c* self) {
     new (&self->field_0x30) UnkStrId("", true);
     new (&self->field_0x38) UnkStrId("", true);
     self->field_0x40.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x40.data = &g_unk_7101d47108->empty;
+    self->field_0x40.data = &g_string_pool->empty;
     self->bWaitAnimEnd = false;
     self->bWaitIfFrozen = true;
     self->field_0x4a = false;

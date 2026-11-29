@@ -10,7 +10,7 @@
 
 struct UnkRumbleManager;
 
-using FileKey = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkFileHashNode {
     FileKey key;

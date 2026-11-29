@@ -31,7 +31,7 @@ static_assert(__builtin_offsetof(UnkNamed, id) == 0x48, "UnkNamed layout");
 static inline bool NameIs(UnkNamed* self, const char* str) {
     ++self->id->ref_count;
     UnkNameData* id = self->id;
-    UnkNameData* empty = reinterpret_cast<UnkNameData*>(&g_unk_7101d47108->empty);
+    UnkNameData* empty = reinterpret_cast<UnkNameData*>(&g_string_pool->empty);
     return id != empty && CRntString_Contains(&id->name, str);
 }
 

@@ -41,16 +41,16 @@ static_assert(__builtin_offsetof(UnkMissileMovement_laba0c0, field_0x618) == 0x6
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    *id = &g_unk_7101d47200->empty;
+    *id = &g_file_path_pool->empty;
 }
 
 // The header declares the movement opaquely; its layout as this constructor fills it is above.

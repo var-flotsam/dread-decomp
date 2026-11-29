@@ -8,11 +8,11 @@ struct UnkFxId_b0233 {
     base::global::StringPoolEntry* data;
 
     UnkFxId_b0233(const UnkFxId_b0233& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkFxId_b0233() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

@@ -23,11 +23,11 @@ struct UnkGoliathHitTarget_b55;
 struct UnkSclawkId_ovb0125 {
     StringPoolEntry* data;
     UnkSclawkId_ovb0125(StringPoolEntry* d) : data(d) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkSclawkId_ovb0125() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

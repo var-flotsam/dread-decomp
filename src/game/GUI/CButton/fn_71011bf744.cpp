@@ -81,9 +81,9 @@ struct UnkLabelId_l1bf744 {
 
     UnkLabelId_l1bf744() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkLabelId_l1bf744() { Id().~CStrId(); }
     CStrId& Id() { return *reinterpret_cast<CStrId*>(this); }
@@ -141,7 +141,7 @@ void fn_71011bf744(UnkGuiButtonIds* button, u32 state) {
     if (!container || !IsKindOf<fn_71011d7b84>(container))
         return;
     ++label.data->reads;
-    if (label.data == &g_unk_7101d47108->empty || !CRntString_Contains(&label.data->String(), ".")) {
+    if (label.data == &g_string_pool->empty || !CRntString_Contains(&label.data->String(), ".")) {
         // A plain name: a child of the container.
         if (UnkGuiDisplayObject* obj = fn_71011d94d4(container, label.Id())) {
             PlaySelectSound(self);

@@ -12,17 +12,17 @@ using base::global::StringPoolEntry;
 // the pointer and leave the pool's empty string.
 struct UnkSoundEventId_fcb874 : base::global::StrIdBase {
     UnkSoundEventId_fcb874(const UnkSoundEventId_fcb874& other) : StrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkSoundEventId_fcb874(UnkSoundEventId_fcb874&& other) : StrIdBase(other) { other.data = &g_unk_7101d47108->empty; }
+    UnkSoundEventId_fcb874(UnkSoundEventId_fcb874&& other) : StrIdBase(other) { other.data = &g_string_pool->empty; }
     ~UnkSoundEventId_fcb874() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

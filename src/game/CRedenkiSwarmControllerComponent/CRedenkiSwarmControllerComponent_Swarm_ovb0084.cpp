@@ -196,7 +196,7 @@ struct UnkRedenkiEntryCtrl_ovb0084 {
 UnkSwarmEntry_A5_b67 fn_7100650158(UnkRedenkiEntryCtrl_ovb0084* self, s32 index) {
     if (self->mode == 2) {
         UnkSwarmEntry_A5_b67 entry = self->tuning->entries[index];
-        if (entry.name.data != &g_unk_7101d47108->empty && entry.path.data != &g_unk_7101d47200->empty)
+        if (entry.name.data != &g_string_pool->empty && entry.path.data != &g_file_path_pool->empty)
             return entry;
     }
     return fn_710074e2c0(reinterpret_cast<UnkSwarmController_A5_b67*>(self), index);

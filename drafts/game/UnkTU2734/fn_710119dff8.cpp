@@ -31,10 +31,10 @@ struct UnkGuiKey_l19dff8 {
     StringPoolEntry* data;
 
     UnkGuiKey_l19dff8(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkGuiKey_l19dff8(UnkGuiKey_l19dff8&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkGuiKey_l19dff8(UnkGuiKey_l19dff8&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkGuiKey_l19dff8() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
 

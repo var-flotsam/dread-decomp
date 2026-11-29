@@ -57,15 +57,15 @@ struct UnkKeyId {
     StringPoolEntry* data;
 
     UnkKeyId(UnkKeyId&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkKeyIdSlot*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkKeyId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

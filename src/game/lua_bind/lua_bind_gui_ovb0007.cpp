@@ -58,23 +58,23 @@ void fn_71011ba2d4(UnkGuiRoot* root, const CRntString& name);
 
 namespace lua_bind {
 int LaunchMessageItemAdquired(lua_State* L) {
-    const char* a = g_unk_710162e2ed;
-    const char* b = g_unk_710162e2ed;
+    const char* a = g_empty_text;
+    const char* b = g_empty_text;
     fn_71010c0270(L, "ss", &a, &b);
     return 0;
 }
 
 int LaunchMessagePowerUpAdquired(lua_State* L) {
-    const char* a = g_unk_710162e2ed;
-    const char* b = g_unk_710162e2ed;
+    const char* a = g_empty_text;
+    const char* b = g_empty_text;
     fn_71010c0270(L, "ss", &a, &b);
     return 0;
 }
 
 int LaunchMessage(lua_State* L) {
-    const char* a = g_unk_710162e2ed;
-    const char* b = g_unk_710162e2ed;
-    const char* c = g_unk_710162e2ed;
+    const char* a = g_empty_text;
+    const char* b = g_empty_text;
+    const char* c = g_empty_text;
     fn_71010c0270(L, "sss", &a, &b, &c);
     return 0;
 }
@@ -112,9 +112,9 @@ struct UnkGuiRootLists_b0007 {
 namespace lua_bind {
 int AddSymbolGlyphTable(lua_State* L) {
     s32 index = 0;
-    const char* a = g_unk_710162e2ed;
-    const char* b = g_unk_710162e2ed;
-    const char* c = g_unk_710162e2ed;
+    const char* a = g_empty_text;
+    const char* b = g_empty_text;
+    const char* c = g_empty_text;
     if (fn_71010c0270(L, "isss", &index, &a, &b, &c))
         fn_710109c444(reinterpret_cast<UnkGuiRootLists_b0007*>(g_unk_717271e8f8)->field_0x188, index);
     return 0;
@@ -122,7 +122,7 @@ int AddSymbolGlyphTable(lua_State* L) {
 
 int AddSymbolTable(lua_State* L) {
     s32 index = 0;
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     if (fn_71010c0270(L, "is", &index, &name))
         fn_71011b892c(g_unk_717271e8f8, index, CRntString(name));
     return 0;
@@ -146,12 +146,12 @@ int StartDragNDrop(lua_State* L) {
 }
 
 int LaunchMessageAbilityAdquired(lua_State* L) {
-    const char* a = g_unk_710162e2ed;
-    const char* b = g_unk_710162e2ed;
+    const char* a = g_empty_text;
+    const char* b = g_empty_text;
     fn_71010c0270(L, "ss", &a, &b);
     UnkGameManager* manager = g_unk_7101d47310;
     CRntString name("AfterNewAbilityAcquired");
-    fn_7100dfaf88(manager, &name, CRntString(g_unk_710162e2ed), true);
+    fn_7100dfaf88(manager, &name, CRntString(g_empty_text), true);
     return 0;
 }
 }  // namespace lua_bind
@@ -204,7 +204,7 @@ int ResetIngameMenuGUI(lua_State* L) {
 }
 
 int ShowPowerUpInSamusMenu(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     if (fn_71010c0270(L, "s", &name)) {
         CStrId id(name, true);
         fn_7100b30454(fn_7100deac84(g_unk_7101d47310), reinterpret_cast<const UnkStrIdHandle&>(id));
@@ -256,7 +256,7 @@ UnkIngameSub_b0007* fn_7100b30d00(UnkIngameMenu* menu);
 
 namespace lua_bind {
 int SetSamusMenuCompositionLuaCallbackOnClosed(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     if (fn_71010c0270(L, "s", &name)) {
         if (UnkIngameSub_b0007* sub = fn_7100b30d00(fn_7100deac84(g_unk_7101d47310)))
             { CStrId id(name, true); sub->field_0x238.ReleaseAndTake(id); }
@@ -269,7 +269,7 @@ int fn_7101075ad0(lua_State* L, UnkGuiDisplayObject* object);
 
 namespace lua_bind {
 int CreateMSCPInstanceEx(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     if (fn_71010c0270(L, "s", &name)) {
         UnkGuiDisplayObject* object = GetGuiCompositionHandleByName(g_unk_717271e8f8, CRntString(name)).Get();
         if (object)
@@ -279,7 +279,7 @@ int CreateMSCPInstanceEx(lua_State* L) {
 }
 
 int DispatchEvent(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     s32 kind;
     UnkPropBag* bag = new (fn_71000839a0(sizeof(UnkPropBag), 0xc)) UnkPropBag;
     if (UnkGuiDisplayObject* object = fn_710109b870(L, 1)) {
@@ -308,9 +308,9 @@ struct UnkEmptyStrId_b0007 {
     base::global::StringPoolEntry* data;
     UnkEmptyStrId_b0007() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkEmptyStrId_b0007() { Id()->~CStrId(); }
     CStrId* Id() { return reinterpret_cast<CStrId*>(this); }
@@ -336,9 +336,9 @@ void fn_71011b81b4(UnkGuiRoot* root, const CStrId& id, const CFilePathStrId& pat
 
 namespace lua_bind {
 int AddFont(lua_State* L) {
-    const char* id = g_unk_710162e2ed;
-    const char* path = g_unk_710162e2ed;
-    const char* name = g_unk_710162e2ed;
+    const char* id = g_empty_text;
+    const char* path = g_empty_text;
+    const char* name = g_empty_text;
     u32 mode = 0;
     bool flag = false;
     if (fn_71010c0270(L, "sssib", &id, &path, &name, &mode, &flag)) {
@@ -353,8 +353,8 @@ UnkGuiHandle fn_71011b685c(UnkGuiRoot* root, const CRntString& name, const CRntS
 
 namespace lua_bind {
 int CreateCompInstanceEx(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
-    const char* path = g_unk_710162e2ed;
+    const char* name = g_empty_text;
+    const char* path = g_empty_text;
     UnkPropBag bag;
     if (fn_71010c0270(L, "sst", &name, &path, &bag)) {
         UnkGuiDisplayObject* object =
@@ -370,8 +370,8 @@ UnkGuiDisplayObject* fn_71011b5aa4(UnkGuiRoot* root, const CStrId& name, const C
 
 namespace lua_bind {
 int CreateDisplayObjectEx(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
-    const char* path = g_unk_710162e2ed;
+    const char* name = g_empty_text;
+    const char* path = g_empty_text;
     UnkPropBag bag;
     if (fn_71010c0270(L, "sst", &name, &path, &bag)) {
         UnkGuiDisplayObject* object = fn_71011b5aa4(g_unk_717271e8f8, CStrId(name, true), CRntString(path), &bag);
@@ -398,8 +398,8 @@ struct UnkCameraCtrl;
 
 namespace lua_bind {
 int CreateDisplayObject(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
-    const char* path = g_unk_710162e2ed;
+    const char* name = g_empty_text;
+    const char* path = g_empty_text;
     UnkPropBag bag;
     if (UnkGuiDisplayObject* parent = fn_710109b870(L, 1)) {
         if (fn_71010c0270(L, "_sst", &name, &path, &bag)) {
@@ -426,7 +426,7 @@ struct UnkGameManagerData_b0007 {
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -468,7 +468,7 @@ int WriteEmmyDeathToBlackboard(lua_State* L) {
 struct UnkListedId_b0007 {
     base::global::StringPoolEntry* data;
     UnkListedId_b0007(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkListedId_b0007() { reinterpret_cast<CStrId*>(this)->Reset(); }
@@ -478,11 +478,11 @@ struct UnkListedId_b0007 {
 struct UnkIdArg_b0007 {
     base::global::StringPoolEntry* data;
     UnkIdArg_b0007(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkIdArg_b0007() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && &pool->empty != data) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -510,7 +510,7 @@ struct UnkMlogMessage_b42a1;
 
 namespace lua_bind {
 int AddEmmyMissionLogEntry(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     if (fn_71010c0270(L, "s", &name)) {
         CStrId id(name, true);
         UnkIdRequest_b0007 request(id);
@@ -533,7 +533,7 @@ struct UnkWeakRef_b0007 {
 
 namespace lua_bind {
 int AddLuaEventHandler(lua_State* L) {
-    const char* name = g_unk_710162e2ed;
+    const char* name = g_empty_text;
     void* handler = nullptr;
     UnkGuiDisplayObject* object = fn_710109b870(L, 1);
     if (!object || !fn_71010c0ad0(L, 1, 1, "s", &name))

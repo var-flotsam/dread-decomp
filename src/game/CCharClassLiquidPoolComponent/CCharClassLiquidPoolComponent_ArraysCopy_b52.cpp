@@ -41,7 +41,7 @@ void fn_7100904b48(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     for (u64 i = 0; i < self->count; ++i) {
         StringPoolEntry* data = other->ids[i].data;
         __builtin_memcpy(&self->ids[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 }
@@ -71,14 +71,14 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(base::global::CStrId));
-                base::global::StringPool* pool = g_unk_7101d47108;
+                base::global::StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
-                if ((pool = g_unk_7101d47108)) {
+                if ((pool = g_string_pool)) {
                     if (old->data != &pool->empty) {
                         --old->data->ref_count;
                         if (old->data->ref_count == 0) {
                             StringPool_Release(pool, old->data);
-                            pool = g_unk_7101d47108;
+                            pool = g_string_pool;
                         }
                     }
                     old->data = &pool->empty;

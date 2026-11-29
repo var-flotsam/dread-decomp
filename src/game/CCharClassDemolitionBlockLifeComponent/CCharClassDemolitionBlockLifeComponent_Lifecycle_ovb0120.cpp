@@ -32,9 +32,9 @@ struct UnkDemolitionBlockLifeComponent_ovb0120 {
 
 static inline void InitEmptyId(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71008af84c(UnkDemolitionBlockLifeComponent_ovb0120* self) {

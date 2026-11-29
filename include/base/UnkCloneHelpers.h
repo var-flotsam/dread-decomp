@@ -32,9 +32,9 @@ void refl_StrIdListCtor(char* self) {
     self[0] = 0;
     StringPoolEntry** id = reinterpret_cast<StringPoolEntry**>(self + 8);
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
     *reinterpret_cast<u64*>(self + 0x10) = 0;
     *reinterpret_cast<u64*>(self + 0x18) = 0;
     *reinterpret_cast<u64*>(self + 0x20) = 0;
@@ -119,7 +119,7 @@ struct UnkCloneKeyedArray {
             for (u32 i = 0; i < count; ++i, ++src, ++dst) {
                 union Slot { global::StringPoolEntry* p; };
                 dst->data = src->data;
-                reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
+                reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
                 src->~UnkStrIdMember();
             }
             allocator->vf_0x48(keys);
@@ -142,7 +142,7 @@ struct UnkStrIdKey : UnkStrIdMember {
         this->~UnkStrIdKey();
         union Slot { global::StringPoolEntry* p; };
         reinterpret_cast<Slot*>(&data)->p = other.data;
-        reinterpret_cast<Slot*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<Slot*>(&other.data)->p = &g_string_pool->empty;
         return *this;
     }
 };
@@ -324,9 +324,9 @@ void refl_StrIdMemberCtor(char* self) {
     auto* id = reinterpret_cast<global::StringPoolEntry**>(self + Off);
     *id = nullptr;
     *reinterpret_cast<char**>(self) = UnkCtorTraits<Tag>::vtable() + 0x10;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 }  // namespace base
@@ -974,7 +974,7 @@ struct UnkPolyStrIdElem {
     UnkPolyStrIdElem(const UnkPolyStrIdElem& other) {
         vtable = UnkPolyStrIdTraits<Tag>::base_vtable() + 0x10;
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         vtable = UnkPolyStrIdTraits<Tag>::vtable() + 0x10;
         field_0x10 = other.field_0x10;
@@ -1883,7 +1883,7 @@ void refl_StrIdCopyCtor(char* self, const char* other) {
     *reinterpret_cast<char**>(self) = Traits::mid_vtable() + 0x10;
     global::StringPoolEntry* d = *reinterpret_cast<global::StringPoolEntry* const*>(other + 0x18);
     *reinterpret_cast<global::StringPoolEntry**>(self + 0x18) = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     __builtin_memcpy(self + 0x20, other + 0x20, 0x14);
     *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
@@ -2125,7 +2125,7 @@ void refl_CallWithOwnerId(char* self) {
         ~Id() { id.~UnkStrIdMember(); }
     } u;
     u.id.data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     UnkCallWithIdTraits<Tag>::call(m, &u.id);
 }

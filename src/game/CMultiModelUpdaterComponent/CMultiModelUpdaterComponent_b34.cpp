@@ -8,9 +8,9 @@
 
 using base::global::StringPool;
 
-template <StringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
+template <StringPool** Pool, bool Reread = Pool == &g_string_pool>
 struct UnkReleasedStrIdT;
-using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47200>;
+using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 template <class Value>
 struct UnkIdTable;
 void fn_71000db40c(UnkIdTable<UnkFilePathReleasedStrId>* self);

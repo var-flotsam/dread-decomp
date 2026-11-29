@@ -29,7 +29,7 @@ struct UnkPathRequestArgs {
 // A load request: a path id with a flag byte, a value (9 when empty) and two words (0x20 bytes).
 // The path is released and assigned in two steps (base/UnkDestructors.h).
 struct UnkPathSlot {
-    UnkStrIdMemberOf<g_unk_7101d47200> path;  // +0x0, built as a CFilePathStrId from the empty string
+    UnkStrIdMemberOf<g_file_path_pool> path;  // +0x0, built as a CFilePathStrId from the empty string
     u8 field_0x8;
     u8 pad_0x9[3];
     u32 field_0xc;  // 9

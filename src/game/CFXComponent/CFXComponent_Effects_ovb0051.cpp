@@ -396,7 +396,7 @@ void fn_7101156058(UnkFXComponent_ovb51* self, u64 hash, f32 x, f32 y, bool a, b
 }
 
 void fn_7101155f94(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     fn_7101156058(self, HashOf(msg->id), msg->x, msg->y, msg->a != 0, msg->b != 0, msg->z);
 }
@@ -439,14 +439,14 @@ static inline void Release(UnkFXComponent_ovb51* self, UnkFXEffect_ovb51* effect
 }
 
 void fn_7101155d44(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     if (UnkFXEffect_ovb51* effect = EffectNamed(self, HashOf(msg->id)))
         Release(self, effect);
 }
 
 void fn_7101155878(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     UnkFXEffect_ovb51* effect = EffectNamed(self, HashOf(msg->id));
     if (!effect || effect->kind != 6)
@@ -459,7 +459,7 @@ void fn_7101155878(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
 // Switches a named effect on or off (attaching a scene-bound one to the owner's scene when turning it
 // on, detaching it when turning it off), and restarts it when asked.
 void fn_7101155280(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     UnkFXEffect_ovb51* effect = EffectNamed(self, HashOf(msg->id));
     if (!effect)
@@ -494,14 +494,14 @@ void fn_710115372c(UnkFXComponent_ovb51* self) {
 static inline f32 NonNegative(f32 v) { return v <= 0.0f ? 0.0f : v; }
 
 void fn_7101156238(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     UnkFXEffect_ovb51* effect = EffectNamed(self, HashOf(msg->id));
     if (!effect || effect->kind != 5)
         return;
     f32 r = msg->color.r, g = msg->color.g, b = msg->color.b, a = msg->color.a;
     f32 values[4] = {NonNegative(r), NonNegative(g), NonNegative(b), NonNegative(a)};
-    if (msg->param == &g_unk_7101d47108->empty)
+    if (msg->param == &g_string_pool->empty)
         return;
     u64 hash = HashOf(msg->param);
     u32 n = msg->field_0x20;
@@ -510,7 +510,7 @@ void fn_7101156238(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
 
 // Shows one part of a named effect's model, picked at random, and hides the others.
 void CFXComponent_ShowRandomNodeOfNamedEffect(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
-    if (msg->id == &g_unk_7101d47108->empty)
+    if (msg->id == &g_string_pool->empty)
         return;
     UnkFXEffect_ovb51* effect = EffectNamed(self, HashOf(msg->id));
     if (!effect || effect->type != 5)

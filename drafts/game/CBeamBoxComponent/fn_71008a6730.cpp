@@ -135,7 +135,7 @@ void fn_71008a6730(UnkBeamBox_l8a6730* self) {
         base::reflection::UnkReflTypeIdArg mask;
         UnkBeamBoxOwner_l8a6730* owner = self->owner;
         void* holder = owner->field_0x220;
-        if (holder && self->track.data != &g_unk_7101d47108->empty) {
+        if (holder && self->track.data != &g_string_pool->empty) {
             mode.id = 0;
             mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(holder, self->track.data->Key(), 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,

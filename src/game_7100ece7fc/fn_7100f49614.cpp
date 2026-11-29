@@ -15,12 +15,12 @@ struct UnkIdValueBase_0x18 {
 
     __attribute__((always_inline)) ~UnkIdValueBase_0x18() {
         vtable = g_unk_7101cab1f8 + 0x10;
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
                     StringPool_Release(pool, id);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id = &pool->empty;

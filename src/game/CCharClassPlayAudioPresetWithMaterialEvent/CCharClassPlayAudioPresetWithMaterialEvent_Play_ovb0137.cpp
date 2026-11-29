@@ -55,13 +55,13 @@ struct UnkEventContext_m_ovb0137 {
 };
 
 static inline bool IsSet(const UnkStrIdPathResource& r) {
-    return r.ids.id.data != &g_unk_7101d47108->empty && r.ids.path.data != &g_unk_7101d47200->empty;
+    return r.ids.id.data != &g_string_pool->empty && r.ids.path.data != &g_file_path_pool->empty;
 }
 
 void CCharClassPlayAudioPresetWithMaterialEvent_ResolveAndPlayPreset(UnkAudioPresetEvent_m_ovb0137* self, UnkEventContext_m_ovb0137* ctx) {
     if (!ctx->owner || ctx->owner->field_0x1b5)
         return;
-    if (!IsSet(self->preset) && self->name != &g_unk_7101d47108->empty) {
+    if (!IsSet(self->preset) && self->name != &g_string_pool->empty) {
         UnkStringRecord_m_ovb0137* record = reinterpret_cast<UnkStringRecord_m_ovb0137*>(self->name);
         ++record->uses;
         fn_71000267f8(&self->preset,

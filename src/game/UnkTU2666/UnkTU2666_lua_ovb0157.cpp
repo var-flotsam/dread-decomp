@@ -149,7 +149,7 @@ s32 DoFile(lua_State* L) {
         base::UnkNamedEntry first;
         CRntString_ConstructFromCString(&first, name);
         base::UnkNamedEntry second;
-        CRntString_ConstructFromCString(&second, g_unk_710162e2ed);
+        CRntString_ConstructFromCString(&second, g_empty_text);
         fn_710109d390(&first, &second, false, true);
         CRntString_Destroy(reinterpret_cast<CRntString*>(&second));
         CRntString_Destroy(reinterpret_cast<CRntString*>(&first));

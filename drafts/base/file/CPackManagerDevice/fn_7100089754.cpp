@@ -12,7 +12,7 @@ using base::file::UnkFileDevice;
 using base::file::UnkPathRequestArgs;
 using base::file::UnkPathSlot;
 
-bool fn_7100089754(UnkFileDevice* self, const UnkStrIdMemberOf<g_unk_7101d47200>* path, bool a, u32 b,
+bool fn_7100089754(UnkFileDevice* self, const UnkStrIdMemberOf<g_file_path_pool>* path, bool a, u32 b,
                    const UnkPathRequestArgs* args) {
     fn_710006691c(&self->mutex);
     u32 index = self->next;
@@ -22,7 +22,7 @@ bool fn_7100089754(UnkFileDevice* self, const UnkStrIdMemberOf<g_unk_7101d47200>
     UnkPathSlot& slot = ring->slots[0];
     self->next = (index + 1) & 0x7f;
     ++self->queued;
-    UnkStrIdMemberOf<g_unk_7101d47200>* id = &slot.path;
+    UnkStrIdMemberOf<g_file_path_pool>* id = &slot.path;
     // keeps the id's address separate from the slot's
     asm("" : "+r"(id));
     *id = *path;

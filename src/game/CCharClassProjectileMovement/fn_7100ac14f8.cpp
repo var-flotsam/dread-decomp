@@ -29,9 +29,9 @@ void fn_7100ab38a0(UnkComponent_0x138* self);
 // CStrId's default constructor: the pool's empty string, creating the pool if needed.
 static inline void InitEmptyId(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100ac14f8(UnkComponent_0x138* self) {
@@ -39,7 +39,7 @@ void fn_7100ac14f8(UnkComponent_0x138* self) {
     self->vtable = &g_unk_7101a96758[2];
     StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0xf0.data = id;
-    if (&g_unk_7101d47108->empty != id)
+    if (&g_string_pool->empty != id)
         ++id->ref_count;
     self->bUseCheckBeforeCast = false;
     self->field_0xfc = 0;

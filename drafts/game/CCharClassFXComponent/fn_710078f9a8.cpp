@@ -66,7 +66,7 @@ struct UnkFxNewEntry_l78f9a8 {
 
     UnkFxNewEntry_l78f9a8(CFilePathStrId& from, u64 words) : words(words) {
         path.data = from.data;
-        from.data = &g_unk_7101d47200->empty;
+        from.data = &g_file_path_pool->empty;
     }
     ~UnkFxNewEntry_l78f9a8() { path.~CFilePathStrId(); }
 };
@@ -86,7 +86,7 @@ static inline void AddPath(base::global::CRntVector<UnkFxEntry_l78f700>& v, cons
     fn_710078fe5c(&v, cap);
     UnkFxEntry_l78f700* slot = &v.data[v.count];
     slot->path.data = entry.path.data;
-    entry.path.data = &g_unk_7101d47200->empty;
+    entry.path.data = &g_file_path_pool->empty;
     slot->field_0x8 = entry.words;
     ++v.count;
 }

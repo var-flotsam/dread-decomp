@@ -104,7 +104,7 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
     u32 kind = self->info->kind;
     UnkVec3f angle = AngleOf(Unscaled(actor->xform), kind);
     StringPoolEntry* frame = self->info->frame;
-    if (frame != &g_unk_7101d47108->empty) {
+    if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
             UnkMatrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {

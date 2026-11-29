@@ -188,10 +188,10 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
     self->field_0x130 = nullptr;
     self->field_0x120 = 0;
     self->field_0x128 = 0;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
     self->field_0x13c = 0;
-    self->field_0x130 = &g_unk_7101d47108->empty;
+    self->field_0x130 = &g_string_pool->empty;
     self->field_0x144 = -1;
     self->field_0x148 = 0;
     fn_710007e6c4(self->name);

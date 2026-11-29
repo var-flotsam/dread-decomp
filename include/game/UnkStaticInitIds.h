@@ -16,7 +16,7 @@ struct HeaderIds {
 };
 
 // Storage of a file path id (its destructor is registered separately).
-struct FilePathStrIdBase {
+struct UnkFilePathStrIdBase {
     base::global::StringPoolEntry* data;
 };
 

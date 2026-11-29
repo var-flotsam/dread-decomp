@@ -19,9 +19,9 @@ struct UnkUnit1436 {
 
 static inline __attribute__((always_inline)) void InitEmpty_1436(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_710095520c(UnkUnit1436* self, void* arg) {

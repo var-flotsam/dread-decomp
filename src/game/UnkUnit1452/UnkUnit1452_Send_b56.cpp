@@ -57,7 +57,7 @@ void fn_7100980234(UnkUnit1452_b56* self, UnkUnit1452Message_b56* msg) {
     if (!target || owner->field_0x2b0->field_0x360)
         return;
     base::global::StringPoolEntry* id = msg->field_0x10;
-    if (id == &g_unk_7101d47108->empty)
+    if (id == &g_string_pool->empty)
         return;
     u64 hash = id->Key();
     base::reflection::UnkReflTypeIdArg mask;

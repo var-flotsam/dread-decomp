@@ -14,10 +14,10 @@ using namespace unk_static_init;
 struct UnkStatics_71008da6c0 {
     HeaderIds ids;
     StrIdBase field_0x18;
-    FilePathStrIdBase field_0x20;
-    FilePathStrIdBase field_0x28;
-    FilePathStrIdBase field_0x30;
-    FilePathStrIdBase field_0x38;
+    UnkFilePathStrIdBase field_0x20;
+    UnkFilePathStrIdBase field_0x28;
+    UnkFilePathStrIdBase field_0x30;
+    UnkFilePathStrIdBase field_0x38;
     StrIdBase field_0x40;
     StrIdBase field_0x48;
     StrIdBase field_0x50;

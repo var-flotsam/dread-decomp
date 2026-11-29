@@ -47,7 +47,7 @@ struct UnkPoolId_b60 {
 };
 
 using UnkPathByIdIterValue_b60 =
-    base::UnkIterValue<UnkPoolId_b60<&g_unk_7101d47200>, UnkPoolId_b60<&g_unk_7101d47108>>;
+    base::UnkIterValue<UnkPoolId_b60<&g_file_path_pool>, UnkPoolId_b60<&g_string_pool>>;
 
 static inline __attribute__((always_inline)) UnkPathByIdIterValue_b60* MoveIterValue(
     UnkPathByIdIterValue_b60* self, const UnkPathByIdIterValue_b60* other) {
@@ -90,8 +90,8 @@ static inline __attribute__((always_inline)) base::UnkIterValue<T, K>* MoveAssig
     return self;
 }
 
-using UnkIdIterValue_b60 = base::UnkIterValue<UnkPoolId_b60<&g_unk_7101d47108>, u32>;
-using UnkPathIterValue_b60 = base::UnkIterValue<UnkPoolId_b60<&g_unk_7101d47200>, u32>;
+using UnkIdIterValue_b60 = base::UnkIterValue<UnkPoolId_b60<&g_string_pool>, u32>;
+using UnkPathIterValue_b60 = base::UnkIterValue<UnkPoolId_b60<&g_file_path_pool>, u32>;
 
 __attribute__((flatten)) UnkIdIterValue_b60* fn_71000cd7a8(UnkIdIterValue_b60* self, UnkIdIterValue_b60* other) {
     return MoveAssign(self, other);

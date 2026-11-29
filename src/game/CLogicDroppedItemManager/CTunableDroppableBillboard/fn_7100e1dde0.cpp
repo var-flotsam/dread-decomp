@@ -18,14 +18,14 @@ using base::global::CRntString;
 
 struct UnkStatics_le1dde0 {
     HeaderIds ids;
-    FilePathStrIdBase pick_effect;      // 0x18
+    UnkFilePathStrIdBase pick_effect;      // 0x18
     StrIdBase dissolve;                 // 0x20
     u8 pad_0x28[0x8];
-    FilePathStrIdBase textures[2];      // 0x30
-    FilePathStrIdBase ammo_material;    // 0x40
-    FilePathStrIdBase glow_material;    // 0x48
-    FilePathStrIdBase minix_material;   // 0x50
-    FilePathStrIdBase life_material;    // 0x58
+    UnkFilePathStrIdBase textures[2];      // 0x30
+    UnkFilePathStrIdBase ammo_material;    // 0x40
+    UnkFilePathStrIdBase glow_material;    // 0x48
+    UnkFilePathStrIdBase minix_material;   // 0x50
+    UnkFilePathStrIdBase life_material;    // 0x58
     f32 field_0x60;
     f32 field_0x64;
     bool field_0x68;
@@ -75,7 +75,7 @@ void CLogicDroppedItemManager_InitStatics() {
     InitId(&g_unk_71727c1078, "MINIX");
     InitId(&g_unk_71727c1080, "relax");
 
-    new (&g_unk_71727c1088[0]) CStrId(g_unk_710162e2ed, true);
+    new (&g_unk_71727c1088[0]) CStrId(g_empty_text, true);
     new (&g_unk_71727c1088[1]) CStrId("MoveUpDown", true);
     new (&g_unk_71727c1088[2]) CStrId("Spin", true);
     new (&g_unk_71727c1088[3]) CStrId("Scl", true);

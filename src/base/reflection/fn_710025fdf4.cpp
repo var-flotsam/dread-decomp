@@ -17,22 +17,22 @@ struct UnkId_710025fdf4 {
     StringPoolEntry* data;
 
     UnkId_710025fdf4(const UnkId_710025fdf4& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     // Moves bitwise: the original reloads the array count after the copy, which a typed
     // pointer store wouldn't force.
     UnkId_710025fdf4(UnkId_710025fdf4&& other) {
         __builtin_memcpy(this, &other, sizeof(*this));
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkId_710025fdf4() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

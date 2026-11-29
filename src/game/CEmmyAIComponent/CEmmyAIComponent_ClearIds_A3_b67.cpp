@@ -12,13 +12,13 @@ using base::global::StringPool;
 void fn_71002b2638(void* object);
 
 static inline __attribute__((always_inline)) void ResetId_A3_b67(StringPoolEntry*& data) {
-    StringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;

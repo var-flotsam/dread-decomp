@@ -21,9 +21,9 @@ struct UnkXParasiteGoToPointAction : UnkBehaviorTreeNodeBase {
 
 static inline __attribute__((always_inline)) void InitEmpty_xp(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71006e2404(UnkXParasiteGoToPointAction* self) {

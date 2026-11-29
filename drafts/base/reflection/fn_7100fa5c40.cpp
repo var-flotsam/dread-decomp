@@ -32,8 +32,8 @@ struct UnkMergeRecord_lfa5c40 {
 };
 static_assert(__builtin_offsetof(UnkMergeRecord_lfa5c40, field_0xcd) == 0xcd, "layout");
 
-static inline bool IsSet(const CStrId& id) { return &g_unk_7101d47108->empty != id.data; }
-static inline bool IsSet(const CFilePathStrId& id) { return &g_unk_7101d47200->empty != id.data; }
+static inline bool IsSet(const CStrId& id) { return &g_string_pool->empty != id.data; }
+static inline bool IsSet(const CFilePathStrId& id) { return &g_file_path_pool->empty != id.data; }
 
 void fn_7100fa5c40(void* self_, void* arg) {
     UnkMergeRecord_lfa5c40* self = static_cast<UnkMergeRecord_lfa5c40*>(self_);

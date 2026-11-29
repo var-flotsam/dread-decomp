@@ -78,7 +78,7 @@ UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledSt
     StringPoolEntry* cur = rec->name;
     if (cur != name->data) {
         StringPoolEntry* incoming = name->data;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (incoming != empty) {
             incoming->ref_count++;
             cur = rec->name;
@@ -86,7 +86,7 @@ UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledSt
         if (cur != empty) {
             cur->ref_count--;
             if (rec->name->ref_count == 0)
-                StringPool_Release(g_unk_7101d47108, rec->name);
+                StringPool_Release(g_string_pool, rec->name);
         }
         __builtin_memcpy(&rec->name, &incoming, sizeof(incoming));
     }

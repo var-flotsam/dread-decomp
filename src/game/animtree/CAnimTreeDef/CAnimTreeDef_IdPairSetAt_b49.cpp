@@ -22,7 +22,7 @@ struct UnkAnimTreeId_b49a1 {
     UnkAnimTreeId_b49a1& operator=(const UnkAnimTreeId_b49a1& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -36,18 +36,18 @@ struct UnkAnimTreeId_b49a1 {
     }
 
     UnkAnimTreeId_b49a1& operator=(UnkAnimTreeId_b49a1&& other) {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
         }
         reinterpret_cast<UnkAnimTreeIdSlot_b49a1*>(&data)->p = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
         return *this;
     }
 };

@@ -135,7 +135,7 @@ void CAbilityEnergyWave_EndAndNotifyScript(CAbilityEnergyWave* self, s32 reason)
     fn_71002fa068(reinterpret_cast<UnkSmLockon_A1_b64*>(self));
     if (reason != 2) {
         UnkEnergyWavePlayer2_ovb22* player = self->component->Owner<UnkEnergyWavePlayer2_ovb22>();
-        fn_7100305088(player->script, "OnAbilityEWEnd", g_unk_710162e2ed);
+        fn_7100305088(player->script, "OnAbilityEWEnd", g_empty_text);
     }
     if (UnkOwner* local = fn_7100defcd4(g_unk_7101d47310)) {
         if (UnkSamusGunComponent_b50* gun = reinterpret_cast<UnkEnergyWavePlayer2_ovb22*>(local)->gun) {

@@ -140,7 +140,7 @@ void SetStrIdPathResourceFromResource(UnkStrIdPathResource* self, UnkCountedReso
         new (&t.path) base::global::CFilePathStrId(g_unk_7101d470e8);
     }
     self->ids.id = reinterpret_cast<const base::UnkStrIdMember&>(t.id);
-    self->ids.path = reinterpret_cast<const base::UnkStrIdMemberOf<g_unk_7101d47200>&>(t.path);
+    self->ids.path = reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>&>(t.path);
     t.path.~CFilePathStrId();
     t.id.~CStrId();
 }

@@ -161,7 +161,7 @@ void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {
             }
             return;
         }
-        if (self->joint.data == &g_unk_7101d47108->empty) {
+        if (self->joint.data == &g_string_pool->empty) {
             UnkVec3f pos(self->owner->x, self->owner->y, self->owner->z);
             if (UnkSound* s = GetSound_l14c068(handle))
                 fn_7100105ebc(s, &pos);

@@ -20,9 +20,9 @@ static_assert(__builtin_offsetof(UnkCharClassBase_A5_b71, paths) == 0x60, "layou
 
 static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    *id = &g_unk_7101d47200->empty;
+    *id = &g_file_path_pool->empty;
 }
 
 void fn_71008fd5b0(UnkCharClassBase_A5_b71* self) {

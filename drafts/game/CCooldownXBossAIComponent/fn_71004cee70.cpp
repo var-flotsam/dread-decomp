@@ -15,9 +15,9 @@ struct UnkIdList4_l4cee70 {
 // An id that holds the pool's empty string (the pool is created first when there is none).
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_71004cee70(UnkIdList4_l4cee70* self, std::initializer_list<CStrId> list) {

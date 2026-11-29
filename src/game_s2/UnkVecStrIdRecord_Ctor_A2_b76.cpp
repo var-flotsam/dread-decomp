@@ -21,7 +21,7 @@ void fn_71003eea0c_A2_b76(UnkVecStrIdRecord_A2_b76* self) {
     __builtin_memset(self, 0, sizeof(*self));
     new (&self->field_0x0) base::global::CRntVector<void*>(0xf);
     self->field_0x28 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x28 = &g_unk_7101d47108->empty;
+    self->field_0x28 = &g_string_pool->empty;
 }

@@ -37,12 +37,12 @@ void fn_7100c8b894(UnkElem40Array_b42a3* self, const UnkElem40_b42a3* value) {
 }
 
 static inline void ResetFilePath(CFilePathStrId& id) {
-    if (base::global::StringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;
@@ -65,7 +65,7 @@ void* fn_7100c91450(void* dst, const void* src) {
     a->field_0x8 = b->field_0x8;
     if (a->field_0x10.data != b->field_0x10.data) {
         base::global::StringPoolEntry* d = b->field_0x10.data;
-        base::global::StringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (a->field_0x10.data != &pool->empty) {
@@ -88,7 +88,7 @@ void* fn_7100c91450(void* dst, const void* src) {
 static inline void TakeFilePath(CFilePathStrId& dst, CFilePathStrId& src) {
     ResetFilePath(dst);
     dst.data = src.data;
-    src.data = &g_unk_7101d47200->empty;
+    src.data = &g_file_path_pool->empty;
 }
 
 void* fn_7100c9165c(void* dst, const void* src) {
@@ -183,7 +183,7 @@ void fn_7100c8bd98(UnkStrIdMap_b239* self, const UnkStrIdMap_b239* other);
 static inline void CopyIdUntyped(CStrId* dst, const CStrId& src) {
     base::global::StringPoolEntry* d = src.data;
     dst->data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 
@@ -257,7 +257,7 @@ void fn_7100c902b4(void* dst_in, const void* src_in) {
     case 1:
         dst->kind = 1;
         dst->first.data = src->direct.first.data;
-        src->direct.first.data = &g_unk_7101d47108->empty;
+        src->direct.first.data = &g_string_pool->empty;
         new (&dst->second) CStrId(src->direct.second);
         new (&dst->third) CStrId(src->direct.third);
         dst->value = src->direct.value;
@@ -267,7 +267,7 @@ void fn_7100c902b4(void* dst_in, const void* src_in) {
         CStrId* first = src->refs.first;
         UnkIdTriple_b239* rest = src->refs.rest;
         dst->first.data = first->data;
-        first->data = &g_unk_7101d47108->empty;
+        first->data = &g_string_pool->empty;
         new (&dst->second) CStrId(rest->first);
         new (&dst->third) CStrId(rest->second);
         dst->value = rest->value;

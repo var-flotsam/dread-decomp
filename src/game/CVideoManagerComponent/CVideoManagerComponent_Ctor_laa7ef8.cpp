@@ -25,9 +25,9 @@ struct UnkVideoManager_laa7ef8 {
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100aa7ef8(UnkVideoManager_laa7ef8* self) {

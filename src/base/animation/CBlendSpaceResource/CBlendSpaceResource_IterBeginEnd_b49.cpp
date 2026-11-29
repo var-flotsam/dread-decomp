@@ -21,7 +21,7 @@ struct UnkBlendIterRef_b49a1 {
 
 struct UnkBlendIterEntry_b49a1 {
     u64 field_0x0;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> field_0x8;
+    base::UnkStrIdMemberOf<g_file_path_pool> field_0x8;
     UnkBlendIterRef_b49a1 field_0x10;
 };
 static_assert(sizeof(UnkBlendIterEntry_b49a1) == 0x18, "UnkBlendIterEntry_b49a1 layout");

@@ -45,9 +45,9 @@ void fn_71007fd04c(base::UnkStrIdVec* self, u32 count) {
             // An empty id, constructed in place.
             CStrId& id = self->data[i];
             id.data = nullptr;
-            if (!g_unk_7101d47108)
+            if (!g_string_pool)
                 base::global::EnsureStringPool();
-            id.data = &g_unk_7101d47108->empty;
+            id.data = &g_string_pool->empty;
         }
     } else if (self->count > count) {
         for (u64 i = count; i < self->count; ++i)
@@ -113,14 +113,14 @@ struct UnkFrozenAsPlatformInit_b0119 {
             u64 j = 0;
             for (u32 i = 0; i < v->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(base::UnkPooledString));
-                StringPool* pool = g_unk_7101d47108;
+                StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
-                if ((pool = g_unk_7101d47108)) {
+                if ((pool = g_string_pool)) {
                     if (old->data != &pool->empty) {
                         --old->data->ref_count;
                         if (old->data->ref_count == 0) {
                             StringPool_Release(pool, old->data);
-                            pool = g_unk_7101d47108;
+                            pool = g_string_pool;
                         }
                     }
                     old->data = &pool->empty;

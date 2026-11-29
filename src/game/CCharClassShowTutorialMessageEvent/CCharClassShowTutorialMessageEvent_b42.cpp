@@ -25,7 +25,7 @@ void fn_7100be1054(UnkShowTutorialMessageEvent_b42a3* self) {
     self->vtable = g_unk_7101aa1d88 + 0x10;
     new (&self->id_0x10) CStrId(base::global::CStrId::Empty());
     self->id_0x18.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id_0x18.data = &g_unk_7101d47108->empty;
+    self->id_0x18.data = &g_string_pool->empty;
 }

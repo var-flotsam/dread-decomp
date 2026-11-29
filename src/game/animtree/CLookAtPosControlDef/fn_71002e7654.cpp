@@ -11,7 +11,7 @@ using base::global::StringPoolEntry;
 // Copies a string id: the same string with one more reference (unless it is the empty one).
 static inline void CopyId(StringPoolEntry*& dst, StringPoolEntry* src) {
     dst = src;
-    if (&g_unk_7101d47108->empty != src)
+    if (&g_string_pool->empty != src)
         ++src->ref_count;
 }
 
@@ -48,7 +48,7 @@ struct UnkCopySelf {
         CopyId(field_0x8, other.field_0x8);
         vtable = &g_unk_7101a21af8[2];
         field_0x10 = other.field_0x10;
-        other.field_0x10 = &g_unk_7101d47108->empty;
+        other.field_0x10 = &g_string_pool->empty;
         __builtin_memcpy(&field_0x18, &other.field_0x18, 0x10);
         vtable = &g_unk_7101a21fc8[2];
         u64 a = other.field_0x28;

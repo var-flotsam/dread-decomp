@@ -413,7 +413,7 @@ void fn_7101104f9c(u8* raw) {
         }
         cur = next;
     }
-    if (self->id.data == &g_unk_7101d47108->empty && self->count) {
+    if (self->id.data == &g_string_pool->empty && self->count) {
         CStrId tmp(*reinterpret_cast<const CStrId*>(fn_7100360890(*reinterpret_cast<CAttack**>(self->entries))));
         self->id = tmp;
     }

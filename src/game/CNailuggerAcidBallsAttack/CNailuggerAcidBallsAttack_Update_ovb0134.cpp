@@ -83,14 +83,14 @@ void CNailuggerAcidBallsAttack_UpdateChargeThenPatternEntries(UnkNailAttack_ovb0
             {
                 base::global::StringPoolEntry* data = pattern->name.data;
                 base::UnkPooledString name = {data};
-                if (&g_unk_7101d47108->empty != data)
+                if (&g_string_pool->empty != data)
                     ++data->ref_count;
                 fn_71006250c0(self, entry, index, &name);
-                if (base::global::StringPool* pool = g_unk_7101d47108) {
+                if (base::global::StringPool* pool = g_string_pool) {
                     if (data && &pool->empty != data) {
                         if (--data->ref_count == 0) {
                             StringPool_Release(pool, data);
-                            pool = g_unk_7101d47108;
+                            pool = g_string_pool;
                         }
                     }
                     name.data = &pool->empty;

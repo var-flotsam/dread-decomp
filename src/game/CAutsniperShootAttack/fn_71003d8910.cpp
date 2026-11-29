@@ -11,10 +11,10 @@ struct UnkStatics_71003d8910 {
     StrIdBase field_0x20;
     StrIdBase field_0x28;
     StrIdBase field_0x30;
-    FilePathStrIdBase field_0x38;
-    FilePathStrIdBase field_0x40;
-    FilePathStrIdBase field_0x48;
-    FilePathStrIdBase field_0x50;
+    UnkFilePathStrIdBase field_0x38;
+    UnkFilePathStrIdBase field_0x40;
+    UnkFilePathStrIdBase field_0x48;
+    UnkFilePathStrIdBase field_0x50;
     StrIdBase field_0x58;
     StrIdBase field_0x60;
     u8 pad_0x68[0x10];

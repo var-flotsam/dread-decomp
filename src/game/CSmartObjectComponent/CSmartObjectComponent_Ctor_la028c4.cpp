@@ -74,9 +74,9 @@ static_assert(__builtin_offsetof(UnkSmartObjectComponent_la028c4, field_0x140) =
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100a028c4(void* p) {
@@ -85,14 +85,14 @@ void fn_7100a028c4(void* p) {
     self->vtable = g_unk_7101a8ad98 + 2;
     self->field_0x40 = 1.0f;
     for (CStrId& id : self->ids)
-        new (&id) CStrId(g_unk_710162e2ed, true);
+        new (&id) CStrId(g_empty_text, true);
     MakeEmpty(&self->field_0xa0);
     self->field_0xa8 = true;
     self->field_0xb0 = 0;
     self->field_0xb8 = 0;
     self->field_0xc0 = 1;
-    new (&self->field_0xc8) CStrId(g_unk_710162e2ed, true);
-    new (&self->field_0xd0) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0xc8) CStrId(g_empty_text, true);
+    new (&self->field_0xd0) CStrId(g_empty_text, true);
     MakeEmpty(&self->field_0xd8);
     self->field_0xe0 = false;
     self->field_0xe4 = 0;

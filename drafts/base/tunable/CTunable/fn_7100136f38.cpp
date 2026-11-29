@@ -36,7 +36,7 @@ static inline CRntString operator+(const CRntString& a, const char* b) { return 
 static inline CRntString operator+(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 
 void fn_7100136f38(UnkIdPair136f38* self) {
-    if (self->first.data != &g_unk_7101d47108->empty) {
+    if (self->first.data != &g_string_pool->empty) {
         self->joined = UnkNewId136f38(TextOf(self->first) + "|" + TextOf(self->second), true).Move();
     } else {
         self->joined = self->second;

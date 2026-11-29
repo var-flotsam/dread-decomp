@@ -22,11 +22,11 @@ struct UnkDredhedString_l4e5d74 {
 struct UnkDredhedId_l4e5d74 {
     UnkDredhedString_l4e5d74* data;
     UnkDredhedId_l4e5d74(const UnkDredhedId_l4e5d74& other) : data(other.data) {
-        if (Empty(g_unk_7101d47108) != data)
+        if (Empty(g_string_pool) != data)
             ++data->ref_count;
     }
     ~UnkDredhedId_l4e5d74() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != Empty(pool) && --data->ref_count == 0)
                 StringPool_Release(pool, reinterpret_cast<StringPoolEntry*>(data));
         }

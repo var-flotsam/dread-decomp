@@ -136,9 +136,9 @@ void fn_7100886138(UnkMorphBallLauncher_l886138* self) {
     callbacks.vtable = g_unk_7101a33fa0 + 2;
     callbacks.field_0x38 = 0;
     callbacks.id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    callbacks.id.data = &g_unk_7101d47108->empty;
+    callbacks.id.data = &g_string_pool->empty;
 
     self->field_0x300 = true;
     self->field_0x310 = 0;

@@ -17,12 +17,12 @@ struct UnkStatics_7101116680 {
     HeaderIds ids;
     StrIdBase field_0x18;
     StrIdBase field_0x20;
-    FilePathStrIdBase field_0x28;
+    UnkFilePathStrIdBase field_0x28;
     StrIdBase field_0x30;
-    FilePathStrIdBase field_0x38;
+    UnkFilePathStrIdBase field_0x38;
     StrIdBase field_0x40;
-    FilePathStrIdBase field_0x48;
-    FilePathStrIdBase field_0x50;
+    UnkFilePathStrIdBase field_0x48;
+    UnkFilePathStrIdBase field_0x50;
     StrIdBase field_0x58;
     StrIdBase field_0x60;
     StrIdBase field_0x68;
@@ -30,8 +30,8 @@ struct UnkStatics_7101116680 {
     StrIdBase field_0x78;
     StrIdBase field_0x80;
     StrIdBase field_0x88;
-    FilePathStrIdBase field_0x90;
-    FilePathStrIdBase field_0x98;
+    UnkFilePathStrIdBase field_0x90;
+    UnkFilePathStrIdBase field_0x98;
     StrIdBase field_0xa0;
     u8 pad_0xa8[0x58];
     f32 field_0x100;

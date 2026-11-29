@@ -12,7 +12,7 @@
 using base::global::CStrId;
 using base::global::UnkStringEntry;
 
-using UnkPathMember_l191198 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l191198 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkStreamPath_l191198 {
     base::global::StringPoolEntry* data;
@@ -30,7 +30,7 @@ struct UnkStreamName_l191198 {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l191198(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_l191198() {

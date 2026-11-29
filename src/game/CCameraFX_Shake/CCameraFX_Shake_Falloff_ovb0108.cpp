@@ -49,7 +49,7 @@ f32 fn_71010f3f20(UnkCameraShake_ovb0108* self, const UnkShakePos_ovb0108* pos, 
         f32 v = (self->factor - 1.0f) * Saturate((distance - self->inner) / (self->outer - self->inner)) + 1.0f;
         ++self->curve->use_count;
         const char* text = self->curve->text;
-        value = fn_7100076020(v, text ? text : g_unk_710162e2ed);
+        value = fn_7100076020(v, text ? text : g_empty_text);
     }
     return value * scale;
 }

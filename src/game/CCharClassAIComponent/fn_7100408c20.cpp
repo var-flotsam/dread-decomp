@@ -87,9 +87,9 @@ struct UnkEmptyStrIdValue {
 
     __attribute__((always_inline)) UnkEmptyStrIdValue() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkEmptyStrIdValue() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
     const CStrId& Get() const { return *reinterpret_cast<const CStrId*>(this); }

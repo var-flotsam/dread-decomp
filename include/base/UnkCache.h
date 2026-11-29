@@ -46,8 +46,8 @@ template <class Tag>
 void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
     using global::StringPoolEntry;
     char* s = reinterpret_cast<char*>(self);
-    if (*reinterpret_cast<StringPoolEntry* const*>(key) == &g_unk_7101d47108->empty ||
-        *reinterpret_cast<StringPoolEntry* const*>(key + 8) == &g_unk_7101d47200->empty)
+    if (*reinterpret_cast<StringPoolEntry* const*>(key) == &g_string_pool->empty ||
+        *reinterpret_cast<StringPoolEntry* const*>(key + 8) == &g_file_path_pool->empty)
         return nullptr;
     void* obj = self->vf_0x40(key);
     UnkLoadRequest request;
@@ -62,7 +62,7 @@ void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
         if (node) {
             StringPoolEntry* d = *reinterpret_cast<StringPoolEntry* const*>(key + 8);
             *reinterpret_cast<StringPoolEntry**>(node) = d;
-            if (&g_unk_7101d47200->empty != d)
+            if (&g_file_path_pool->empty != d)
                 ++d->ref_count;
             *reinterpret_cast<void**>(node + 8) = obj;
             *reinterpret_cast<char**>(node + 0x10) = nullptr;

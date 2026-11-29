@@ -12,19 +12,19 @@ using base::global::StringPool;
 // A file path whose move leaves the source empty.
 struct UnkPath_l1aaaf0 : base::global::FilePathStrIdBase {
     UnkPath_l1aaaf0(const UnkPath_l1aaaf0& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkPath_l1aaaf0(UnkPath_l1aaaf0&& other) : FilePathStrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkPath_l1aaaf0() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

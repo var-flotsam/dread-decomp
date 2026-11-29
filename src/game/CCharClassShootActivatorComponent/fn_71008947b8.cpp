@@ -20,25 +20,25 @@ using base::global::StringPool;
 struct UnkId : CStrId {
     UnkId(const UnkId& other) = default;
     __attribute__((always_inline)) ~UnkId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
         }
     }
     UnkId& operator=(UnkId&& other) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

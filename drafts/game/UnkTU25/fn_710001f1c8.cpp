@@ -15,18 +15,18 @@ union UnkIdSlot_l01f1c8 {
 struct UnkPairId_l01f1c8 : base::global::CStrId {
     UnkPairId_l01f1c8(const base::global::CStrId& other) : CStrId(other) {}
     UnkPairId_l01f1c8& operator=(UnkPairId_l01f1c8&& other) {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
         }
         reinterpret_cast<UnkIdSlot_l01f1c8*>(&data)->p = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
         return *this;
     }
 };
@@ -34,17 +34,17 @@ struct UnkPairId_l01f1c8 : base::global::CStrId {
 struct UnkPairPath_l01f1c8 : base::global::FilePathStrIdBase {
     UnkPairPath_l01f1c8(const base::global::CFilePathStrId& other) {
         data = other.data;
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkPairPath_l01f1c8& operator=(UnkPairPath_l01f1c8&& other) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

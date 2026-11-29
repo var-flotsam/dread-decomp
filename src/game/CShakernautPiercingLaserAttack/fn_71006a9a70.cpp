@@ -25,7 +25,7 @@ struct UnkStatics_71006a9a70 {
     StrIdBase field_0x90;
     StrIdBase field_0x98;
     StrIdBase field_0xa0;
-    FilePathStrIdBase field_0xa8;
+    UnkFilePathStrIdBase field_0xa8;
     u8 pad_0xb0[0x20];
     u8 field_0xd0[8];
 };

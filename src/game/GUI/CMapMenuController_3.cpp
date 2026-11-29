@@ -19,6 +19,6 @@ void fn_7100b43b30(UnkMapMenuController_b3d16c* self, const CStrId* id, void* ar
 void fn_7100b3d16c(UnkMapMenuController_b3d16c* self, const CStrId* id, void* arg) {
     fn_7100b43b30(self, id, arg);
     self->field_0x4b4 = true;
-    if (id->data == &g_unk_7101d47108->empty)
+    if (id->data == &g_string_pool->empty)
         unk_gui::fn_7100eb7358(self->field_0x618, 0, 1);
 }

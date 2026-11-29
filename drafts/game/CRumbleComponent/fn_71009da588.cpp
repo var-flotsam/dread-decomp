@@ -61,7 +61,7 @@ struct UnkRumbleStrId_l9da588 {
 
 // What a rumble is played from (0x48 bytes): its file and settings.
 struct UnkRumblePlayParams_l9da588 {
-    UnkRumbleStrId_l9da588<g_unk_7101d47200> path;
+    UnkRumbleStrId_l9da588<g_file_path_pool> path;
     u64 field_0x8;
     s32 scale_index;  // 0x10: the component's scale it takes, 0x7fffffff for none
     UnkVec3f pos;     // 0x14

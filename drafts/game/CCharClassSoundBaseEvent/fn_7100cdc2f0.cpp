@@ -117,7 +117,7 @@ UnkSoundHandle fn_7100cdc2f0(UnkCharClassSoundEvent_b0080* self, const void* a10
     s_desc.kind.field_0x0 = u98;
     s_desc.path = *path;
     const CStrId* name = static_cast<const CStrId*>(a88);
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         name = &GameManagerIdTable().field_0xd90;
     s_desc.kind.field_0x4 = fn_7100106820(name->Text());
     s_desc.field_0x38 = f58;

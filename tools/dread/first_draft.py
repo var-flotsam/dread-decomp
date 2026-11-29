@@ -66,7 +66,7 @@ def never_attempted(rows: list[dict], drafted: set[int]) -> list[dict]:
 def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: str | None = None,
            unit: str | None = None, unit_of=lambda a: None, ready: set[int] | None = None,
            local_static=None, skip: set[int] = frozenset(), limit: int = 30,
-           per_unit: int = DEFAULT_PER_UNIT) -> list[dict]:
+           per_unit: int = DEFAULT_PER_UNIT, whole_units: bool = False) -> list[dict]:
     """The functions of `pool` that pass every filter, smallest first, at most `limit` (0: all).
 
     `unit_of(address)` gives a function's unit as a row of data/tu_map.csv (tools/tu_map.py), or None; `unit`
@@ -77,7 +77,12 @@ def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: 
     With per_unit > 1 the functions are taken a unit at a time: the units in the order of their smallest
     function, up to per_unit of each (smallest first), so a batch holds runs of functions that share their
     unit's cached block (a request that shares nothing with its neighbours is mostly unique text, and an
-    earlier tool got about 20% of its input from the cache that way)."""
+    earlier tool got about 20% of its input from the cache that way).
+
+    With whole_units the batch is cut on unit boundaries instead: the units with the most functions first (a
+    unit's block is written to the cache once and read by each of its other requests, so the share a cache can
+    serve grows with the functions a unit has in the batch), each whole, and a unit that would pass `limit`
+    left for a later batch while a smaller one still fits. A unit larger than `limit` goes alone, whole."""
     kept = []
     for f in sorted(pool, key=lambda f: (f["size"], f["address"])):
         a = f["address"]
@@ -98,6 +103,18 @@ def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: 
         if local_static is not None and local_static(a):
             continue
         kept.append({**f, "unit": u["index"] if u else None})
+    if whole_units:
+        units: dict[object, list[dict]] = {}
+        for f in kept:
+            units.setdefault(f["unit"] if f["unit"] is not None else ("none", f["address"]), []).append(f)
+        ordered: list[dict] = []
+        for g in sorted(units.values(), key=lambda g: (-len(g), g[0]["address"])):
+            if limit > 0 and ordered and len(ordered) + len(g) > limit:
+                continue
+            ordered += g
+            if limit > 0 and len(ordered) >= limit:
+                break
+        return ordered
     if per_unit > 1:
         groups: dict[object, list[dict]] = {}
         for f in kept:
@@ -176,12 +193,15 @@ def rename_word(code: str, old: str, new: str) -> str:
 # ---------------------------------------------------------------------------------------------------- output cap
 
 
-def max_tokens_for_size(size: int, k: int) -> int:
+def max_tokens_for_size(size: int, k: int, refs: int = 0) -> int:
     """An output cap sized from the function's length: room to think (thinking counts toward max_tokens; it
     took over 12,000 tokens in half of an earlier pilot's requests, and 38 of 145 requests at the old caps were
-    cut off) that grows with the instructions to account for, plus K full texts with a view struct each."""
+    cut off) that grows with the instructions to account for, plus K full texts with a view struct each.
+    `refs` is how many callees, globals and imports the function names: beyond four, each adds room (the
+    first-draft pilot's one cut-off and its four longest answers were constructors and callers with many
+    references, whose types the model has to work out one by one)."""
     insns = max(1, size // 4)
-    thinking = 20_000 + 80 * insns
+    thinking = 20_000 + 80 * insns + 1_500 * max(0, refs - 4)
     texts = k * (600 + 8 * insns)
     return int(min(64_000, max(32_000, 1.25 * (thinking + texts))))
 
@@ -207,6 +227,29 @@ def grade_key(row: dict) -> tuple:
     return (GRADE_ORDER.get(row.get("difference", ""), 9), -sim, differing)
 
 
+def readability(masked: str) -> tuple:
+    """Sort key among candidates of the same grade, most readable first: fewest pointer casts (each is a place
+    where the text steps around a type), fewest types of its own, then the shortest text."""
+    casts = len(re.findall(r"\b(?:reinterpret|const)_cast\b|\(\s*(?:const\s+)?[A-Za-z_][\w:<>]*\s*\*+\s*\)\s*[\w(&]",
+                           masked))
+    return (casts, len(NEW_STRUCT.findall(masked)), len(masked.strip()))
+
+
+# The shape of a reflected function's invoker in the original's listing: the result goes through x8 (it is a
+# base::reflection::UnkReflValue, 0x18 bytes), and the empty value {0, 0, kind 2, 1} is built from a
+# two-word constant.
+INVOKER_RESULT = re.compile(r"\bmov x\d+, x8\b")
+INVOKER_KIND = re.compile(r"\bmovk x\d+, #1, lsl #32\b")
+INVOKER_TWO = re.compile(r"\bmov [xw]\d+, #2\b")
+
+
+def is_reflected_invoker(listing: str) -> bool:
+    """Whether a listing looks like a reflected function's invoker (a setter or a call wrapper that answers the
+    empty value): x8 kept as the result pointer near the start, and the constant 2 | 1 << 32 built for it."""
+    head = "\n".join(listing.split("\n")[:12])
+    return bool(INVOKER_RESULT.search(head) and INVOKER_KIND.search(listing) and INVOKER_TWO.search(listing))
+
+
 def best_grade(rows: list[dict]) -> dict | None:
     graded = [r for r in rows if r.get("difference")]
     return min(graded, key=grade_key) if graded else None
@@ -227,7 +270,7 @@ def harvests(state: Path) -> list[dict]:
     """Every first-draft harvest summary under build/name_batch/ (harvest.json), oldest first."""
     out = []
     if state.is_dir():
-        for p in state.glob("match-*/harvest.json"):
+        for p in state.glob("*/harvest.json"):
             try:
                 h = json.loads(p.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
@@ -333,11 +376,33 @@ def byte_local_offsets(code: str) -> int:
     return n
 
 
+# reinterpret_cast<void (*)(T*, f32)>(vtable[0x168 / 8])(this, v), ((void (*)(T*))self->vtable[45])(self): a
+# virtual call written as a call through an entry of a pointer table, the slot's offset standing in for a
+# virtual function's declaration
+TABLE_CALL = re.compile(r"(?:_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(|\(\s*[\w:\s*&]+\(\s*\*\s*\)\s*\([^;{}]*?\)\s*\))"
+                        r"\s*\(?\s*[A-Za-z_][\w.\->]*\s*\[")
+
+
+# `void (**vtable)(T*);` and `ref->vtable[2](ref)`: the same with the table typed, so that no cast is needed
+TYPED_TABLE = re.compile(r"\(\s*\*\s*\*\s*(?:const\s+)?[A-Za-z_]\w*\s*\)\s*\(")
+# reinterpret_cast<u8*>(p) + 0x1b00, (char*)p + 0x10 not dereferenced on the spot (tools/fakematch.py's offset
+# cast is the dereferenced form): the address of a member worked out from a byte pointer. A global plus 0x10
+# is not counted: `(char*)g_unk_<vtable> + 0x10` is how the tree writes a vtable's address point.
+BYTE_ARITH = re.compile(rf"(?:\(\s*{BYTE_TYPE}\s*\*\s*\)|(?:reinterpret|static)_cast\s*<\s*{BYTE_TYPE}\s*\*\s*>)"
+                        rf"\s*(?!\(?\s*&?\s*g_unk_\w+\s*\)?\s*\+\s*(?:0x10|16)\b){OPERAND}\s*\)?\s*[+-]\s*{NUMBER}\b")
+# reinterpret_cast<CVector4D* (*)(CVector4D*)>(&fn_710007b518)(&v): a function called as if it were declared
+# with another signature
+RETYPED_CALL = re.compile(r"_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(\s*&?\s*fn_[0-9a-f]+\s*\)")
+
+
 def offset_forms(code: str) -> dict[str, int]:
     """How many of each hidden offset form a (masked) text has."""
     return {"an offset through a byte array": len(BYTE_INDEX.findall(code)),
             "an offset through pointer arithmetic": len(TYPED_OFFSET.findall(code)),
-            "an offset through a byte-pointer local": byte_local_offsets(code)}
+            "an offset through a byte-pointer local": byte_local_offsets(code),
+            "an offset through byte-pointer arithmetic": len(BYTE_ARITH.findall(code)),
+            "a virtual call through an indexed table": len(TABLE_CALL.findall(code)) + len(TYPED_TABLE.findall(code)),
+            "a function called through a cast to another signature": len(RETYPED_CALL.findall(code))}
 
 
 NEW_STRUCT = re.compile(r"\b(struct|class|union)\s+([A-Za-z_]\w*)\s*(?::[^;{()]*)?\{")
@@ -372,21 +437,72 @@ def pointer_type_of(code: str, name: str) -> str:
     return m.group(1).split("::")[-1] if m else ""
 
 
+TYPE_WORDS = {"const", "struct", "class", "unsigned", "signed", "volatile", "typename"}
+
+
+def declared_types(code: str, name: str) -> set[str]:
+    """Every type name a (masked) text declares a pointer or reference `name` with, anywhere in it: the pointee
+    and, for a template, its arguments (`CRntVector<UnkElem>* array` gives both). All declarations count, so a
+    parameter of the same name in a helper does not hide the one a cast is applied to."""
+    out: set[str] = set()
+    for m in re.finditer(rf"\b([A-Za-z_][\w:]*(?:\s*<[^;(){{}}]*?>)?)\s*(?:const\s*)?[*&]+\s*(?:const\s+)?"
+                         rf"{re.escape(name)}\b\s*[,)=;]", code):
+        out |= {w.split("::")[-1] for w in re.findall(r"[A-Za-z_][\w:]*", m.group(1))}
+    return out - TYPE_WORDS
+
+
 def second_views(code: str, known: str) -> list[str]:
-    """`View (of Real)` for each cast of a pointer to a struct the candidate defines, where the pointer's own type
-    is a struct the file or the headers define whole: a second view of an object whose layout is already
-    written down (one earlier pilot's kept candidates did this with other member types). A pointer of an
-    opaque type, or void*, may be viewed."""
+    """`View (of Real)` for each cast to a struct the candidate defines (or to a template of it) of a pointer
+    whose own type is, or is a template of, a struct the file or the headers define whole: a second view of an
+    object whose layout is already written down (one earlier pilot's kept candidates did this with other member
+    types). The same for a cast of the address of a member of such a struct (`View (of a member of Real)`). A
+    pointer of an opaque type, or void*, may be viewed, and so may the value of a member (a pointer the struct
+    holds, whose type this does not resolve) and a struct the candidate itself defines (a value's inline
+    storage is read that way; a second view of its own object to reach what the first left in padding is for
+    the reader to refuse)."""
     mine = set(new_structs(code))
     whole = defined_types(known) | (defined_types(code) - mine)
     out = []
     for view in mine:
-        rx = re.compile(rf"(?:\(\s*(?:const\s+)?{view}\s*\*\s*\)\s*\(?\s*|(?:reinterpret|static)_cast\s*<\s*"
-                        rf"(?:const\s+)?{view}\s*\*\s*>\s*\(\s*)([A-Za-z_]\w*)")
+        target = (rf"(?:const\s+)?(?:[A-Za-z_][\w:]*\s*<[^;(){{}}]*?\b{view}\b[^;(){{}}]*?>|{view})"
+                  rf"\s*(?:const\s*)?[*&]+")
+        rx = re.compile(rf"(?:\(\s*{target}\s*\)\s*\(?\s*|(?:reinterpret|static)_cast\s*<\s*{target}\s*>\s*\(\s*)"
+                        rf"(&?)\s*([A-Za-z_]\w*)((?:\s*(?:->|\.)\s*\w+)*)")
         for m in rx.finditer(code):
-            real = pointer_type_of(code, m.group(1))
-            if real and real != view and real in whole:
-                out.append(f"{view} (of {real})")
+            types = declared_types(code, m.group(2)) - {view}
+            if m.group(3):
+                if m.group(1):
+                    out += [f"{view} (of a member of {real})" for real in types & whole]
+                continue
+            out += [f"{view} (of {real})" for real in types & whole]
+    return sorted(set(out))
+
+
+def member_types(body: str) -> list[str]:
+    """The types of a struct body's data members in order, written so two layouts compare: a pointer is `ptr`
+    whatever it points at, a name loses its namespace, an array keeps its size."""
+    flat = re.sub(r"\{[^{}]*\}", ";", body)
+    flat = re.sub(r"\([^()]*\)\s*(?:const\s*)?;", "();", flat)
+    out = []
+    for m in MEMBER.finditer(flat):
+        if "(" in m.group(0):
+            continue
+        kind = m.group(0)[:m.start(1) - m.start(0)]
+        kind = "ptr" if "*" in kind else " ".join(w.split("::")[-1] for w in kind.split() if w not in TYPE_WORDS)
+        out.append(kind + "".join(re.findall(r"\[[^\]]*\]", m.group(0)[m.start(1) - m.start(0):])).replace(" ", ""))
+    return out
+
+
+def duplicate_structs(code: str, usable: str) -> list[str]:
+    """`New (the members of Real)` for each struct a (masked) text defines with the member types, in order, of a
+    struct the headers shown define (four members or more): the existing type is the one to use."""
+    theirs = {name: member_types(body) for name, body in new_structs(usable).items()}
+    out = []
+    for name, body in new_structs(code).items():
+        layout = member_types(body)
+        if len(layout) < 4:
+            continue
+        out += [f"{name} (the members of {real})" for real, other in theirs.items() if other == layout and real != name]
     return sorted(set(out))
 
 
@@ -453,6 +569,50 @@ def cache_share(requests: list[dict]) -> dict:
         total += len(prefix)
         cached += read_upto
     return {"input_chars": total, "cached_chars": cached, "share": cached / total if total else 0.0}
+
+
+def shared_units(items: list[dict]) -> dict:
+    """How a batch's requests group by unit: {"requests", "shared" (requests whose unit has another request in
+    the batch), "units" (units with two or more), "largest"}."""
+    count: dict[object, int] = {}
+    for m in items:
+        if m.get("unit") is not None:
+            count[m["unit"]] = count.get(m["unit"], 0) + 1
+    several = [n for n in count.values() if n > 1]
+    return {"requests": len(items), "shared": sum(several), "units": len(several), "largest": max(several, default=0)}
+
+
+def invented_unions(code: str, usable: str) -> int:
+    """How many times a (masked) text writes `union` other than to name a union type that `usable` (the
+    headers a request showed, masked) defines: a definition, named or anonymous, counts; so does the name of
+    a union nothing shown defines."""
+    defined = set(re.findall(r"\bunion\s+([A-Za-z_]\w*)\s*\{", usable))
+    n = 0
+    for m in re.finditer(r"\bunion\b\s*([A-Za-z_]\w*)?\s*(.?)", code):
+        if not (m.group(1) in defined and m.group(2) not in ("{", ":")):
+            n += 1
+    return n
+
+
+STORAGE_WORDS = re.compile(r'\b(?:extern|static|inline|virtual)\b|"C"')
+SPECIFIER_WORDS = ("const", "unsigned", "signed", "struct", "class", "long", "short")
+
+
+def signature_key(declaration: str, name: str) -> str:
+    """A declaration of a function reduced to what a definition must agree with: the return type and each
+    parameter's type, without parameter names, storage words or spacing."""
+    text = STORAGE_WORDS.sub(" ", " ".join(declaration.replace(";", " ").split()))
+    m = re.search(rf"^(.*?)\b{re.escape(name)}\s*\((.*)\)", text)
+    if not m:
+        return re.sub(r"\s+", "", text)
+    params = []
+    for p in (m.group(2).split(",") if m.group(2).strip() not in ("", "void") else []):
+        p = p.split("=")[0].strip()
+        named = re.match(r"^(.*[\s*&])([A-Za-z_]\w*)$", p)
+        if named and named.group(1).strip() and named.group(1).strip().split()[-1] not in SPECIFIER_WORDS:
+            p = named.group(1)
+        params.append(re.sub(r"\s+", "", p))
+    return re.sub(r"\s+", "", m.group(1)) + "(" + ",".join(params) + ")"
 
 
 def usage_share(input_tokens: int, cache_write: int, cache_read: int) -> float:

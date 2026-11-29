@@ -26,9 +26,9 @@ struct UnkMatrixRecord {
         *reinterpret_cast<f32*>(p + 0x3c) = 1.0f;
         m00 = 1.0f;
         field_0x40 = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        field_0x40 = &g_unk_7101d47108->empty;
+        field_0x40 = &g_string_pool->empty;
     }
 };
 

@@ -149,7 +149,7 @@ struct UnkSoundLock_ovb0074 {
 // (fn_71001087a8). Returns the handle.
 UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_ovb0074* self, UnkSoundDesc_ovb0074* desc) {
     UnkPlayingHandle_ovb0074 handle;
-    if (desc->path == &g_unk_7101d47200->empty || !self->enabled[desc->group]) {
+    if (desc->path == &g_file_path_pool->empty || !self->enabled[desc->group]) {
         handle.ref = nullptr;
         handle.serial = ~0ull;
         return handle;
@@ -177,7 +177,7 @@ UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_
 // flag at +0x11b is set) and kept.
 UnkPlayingHandle_ovb0074 fn_71001088d4(UnkSoundSystemPlayView_ovb0074* self, UnkSoundDesc_ovb0074* desc, void* arg) {
     UnkPlayingHandle_ovb0074 handle;
-    if (desc->path == &g_unk_7101d47200->empty || !self->enabled[desc->group]) {
+    if (desc->path == &g_file_path_pool->empty || !self->enabled[desc->group]) {
         handle.ref = nullptr;
         handle.serial = ~0ull;
         return handle;

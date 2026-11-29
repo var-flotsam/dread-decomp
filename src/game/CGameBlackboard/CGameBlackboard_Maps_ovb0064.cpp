@@ -45,15 +45,15 @@ struct UnkReleasedId_ovb0064 {
     UnkReleasedId_ovb0064(UnkReleasedId_ovb0064&& other) {
         StringPoolEntry* d = other.data;
         data = d;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkReleasedId_ovb0064() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -65,7 +65,7 @@ struct UnkReleasedId_ovb0064 {
 static inline void CopyId(StringPoolEntry** dst, StringPoolEntry* const* src) {
     StringPoolEntry* d = *src;
     __builtin_memcpy(dst, &d, sizeof(d));
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 
@@ -270,7 +270,7 @@ UnkKeyedStrIds* fn_7100aef1d8(UnkIdMap_ovb0064<UnkKeyedStrIds>* self, UnkKeyedSt
         UnkReleasedId_ovb0064* keys = self->keys;
         last = self->count - 1;
         __builtin_memcpy(&keys[i], &keys[last], sizeof(UnkReleasedId_ovb0064));
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         __builtin_memcpy(&keys[last], &empty, sizeof(empty));
         self->keys[self->count - 1].~UnkReleasedId_ovb0064();
     }
@@ -287,7 +287,7 @@ UnkFloatsById_ovb0064* fn_7100aef070(UnkFloatsByIdMap_ovb0064* self, const CStrI
         StringPoolEntry** dst = &self->keys[self->count];
         StringPoolEntry* d = key.data;
         __builtin_memcpy(dst, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
     new (&self->values[self->count]) UnkFloatsById_ovb0064(value);

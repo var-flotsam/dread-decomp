@@ -9,7 +9,7 @@ using base::reflection::UnkReflValue;
 
 struct UnkComponent_71004166b8 {
     u8 pad_0x0[0x440];
-    base::UnkPooledStrId<g_unk_7101d47108> field_0x440;  // 0x440
+    base::UnkPooledStrId<g_string_pool> field_0x440;  // 0x440
     u8 pad_0x448[0x8];
     u32 field_0x450;  // 0x450
 };
@@ -24,12 +24,12 @@ struct UnkObject_71004166b8 {
 UnkReflValue fn_71004166b8(void*, UnkObject_71004166b8* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     UnkComponent_71004166b8* target = obj->field_0x8;
-    const base::UnkPooledStrId<g_unk_7101d47108>* value =
-        arg->type ? base::reflection::refl_ArgValue<base::UnkPooledStrId<g_unk_7101d47108>>(arg) : nullptr;
+    const base::UnkPooledStrId<g_string_pool>* value =
+        arg->type ? base::reflection::refl_ArgValue<base::UnkPooledStrId<g_string_pool>>(arg) : nullptr;
     target->field_0x440 = *value;
     // The id's text, counting the read.
     ++value->data->reads;
-    const char* text = value->data->text ? value->data->text : g_unk_710162e2ed;
+    const char* text = value->data->text ? value->data->text : g_empty_text;
     target->field_0x450 = fn_7100414070(text);
     return base::reflection::refl_EmptyValue();
 }

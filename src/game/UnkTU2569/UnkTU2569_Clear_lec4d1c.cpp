@@ -18,12 +18,12 @@ struct UnkIdRecord_lec4d1c {
 // Releases an id and leaves it empty, the count decremented, then tested (as CStrId::Reset).
 static inline void Release(base::global::StrIdBase* id) {
     using namespace base::global;
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id->data = &pool->empty;
@@ -33,11 +33,11 @@ static inline void Release(base::global::StrIdBase* id) {
 void fn_7100ec4d1c(UnkIdRecord_lec4d1c* self) {
     self->kind = 6;
     {
-        base::global::UnkStrId empty(g_unk_710162e2ed, true);
+        base::global::UnkStrId empty(g_empty_text, true);
         self->field_0x8 = static_cast<base::global::UnkStrId&&>(empty);
     }
     {
-        base::global::UnkStrId empty(g_unk_710162e2ed, true);
+        base::global::UnkStrId empty(g_empty_text, true);
         self->field_0x10 = static_cast<base::global::UnkStrId&&>(empty);
     }
     fn_7100ec4fd4(&self->entries, 0);

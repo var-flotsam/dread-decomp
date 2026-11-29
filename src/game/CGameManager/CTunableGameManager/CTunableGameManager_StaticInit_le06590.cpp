@@ -27,12 +27,12 @@ struct UnkStatics_le06590 {
     StrIdBase samus;                  // 0x38
     StrIdBase samus_zero_low;         // 0x40
     StrIdBase samus_deadsuit;         // 0x48
-    FilePathStrIdBase deadsuit_class;  // 0x50
-    FilePathStrIdBase common_pack;    // 0x58
-    FilePathStrIdBase power_pack;     // 0x60
-    FilePathStrIdBase varia_pack;     // 0x68
-    FilePathStrIdBase gravity_pack;   // 0x70
-    FilePathStrIdBase hyper_pack;     // 0x78
+    UnkFilePathStrIdBase deadsuit_class;  // 0x50
+    UnkFilePathStrIdBase common_pack;    // 0x58
+    UnkFilePathStrIdBase power_pack;     // 0x60
+    UnkFilePathStrIdBase varia_pack;     // 0x68
+    UnkFilePathStrIdBase gravity_pack;   // 0x70
+    UnkFilePathStrIdBase hyper_pack;     // 0x78
     StrIdBase ghost_aura;             // 0x80
     StrIdBase not_supported;          // 0x88
     StrIdBase magnetic;               // 0x90

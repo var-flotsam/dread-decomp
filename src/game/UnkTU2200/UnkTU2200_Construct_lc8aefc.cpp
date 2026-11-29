@@ -42,9 +42,9 @@ static_assert(__builtin_offsetof(UnkRecord_lc8aefc, field_0x108) == 0x108, "fiel
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100c8aefc(UnkRecord_lc8aefc* self) {

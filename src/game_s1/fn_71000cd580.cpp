@@ -43,10 +43,10 @@ struct UnkCopiedStrIdT {
     }
 };
 
-using UnkMovedStrId = UnkMovedStrIdT<&g_unk_7101d47108>;
-using UnkMovedFilePathStrId = UnkMovedStrIdT<&g_unk_7101d47200>;
-using UnkCopiedStrId = UnkCopiedStrIdT<&g_unk_7101d47108>;
-using UnkCopiedFilePathStrId = UnkCopiedStrIdT<&g_unk_7101d47200>;
+using UnkMovedStrId = UnkMovedStrIdT<&g_string_pool>;
+using UnkMovedFilePathStrId = UnkMovedStrIdT<&g_file_path_pool>;
+using UnkCopiedStrId = UnkCopiedStrIdT<&g_string_pool>;
+using UnkCopiedFilePathStrId = UnkCopiedStrIdT<&g_file_path_pool>;
 
 // Elements moved member by member.
 struct UnkWordPair_0cd580 {
@@ -240,8 +240,8 @@ struct UnkAssignedStrIdT {
         return *this;
     }
 };
-using UnkAssignedStrId = UnkAssignedStrIdT<&g_unk_7101d47108>;
-using UnkAssignedFilePathStrId = UnkAssignedStrIdT<&g_unk_7101d47200>;
+using UnkAssignedStrId = UnkAssignedStrIdT<&g_string_pool>;
+using UnkAssignedFilePathStrId = UnkAssignedStrIdT<&g_file_path_pool>;
 
 // Copy-assignment of a cached iterator value from another, as fn_7100f66180 does for 8-byte keys:
 // the index and the element are assigned through the state-dependent accessors.

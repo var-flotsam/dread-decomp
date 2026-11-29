@@ -25,11 +25,11 @@ void fn_710087f474(UnkFanDef* self) {
     self->field_0x58 = true;
     self->field_0x60 = 0;
     self->vtable = g_unk_7101a7b560 + 2;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->field_0x60 = (u64)&g_unk_7101d47200->empty;
+    self->field_0x60 = (u64)&g_file_path_pool->empty;
     self->field_0x68 = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->field_0x68 = &g_unk_7101d47200->empty;
+    self->field_0x68 = &g_file_path_pool->empty;
 }

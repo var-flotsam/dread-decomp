@@ -18,9 +18,9 @@ struct UnkChangeStageNavMeshItem_b52 {
 
 static inline __attribute__((always_inline)) void InitEmpty_csnm(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71009bafdc(UnkChangeStageNavMeshItem_b52* self) {

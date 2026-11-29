@@ -98,14 +98,14 @@ f32 fn_7100629368(UnkObsydomithonAttack_l629368* self) {
     if (!found)
         return -1.0f;
     UnkTrack* track = fn_7101177b68(animation, kTrackKind);
-    bool unnamed = name.data == &g_unk_7101d47108->empty;
+    bool unnamed = name.data == &g_string_pool->empty;
     if (!track || unnamed || !self->field_0x28)
         return -1.0f;
 
     if (!fn_710117b348(animation, fn_7100ceda9c())) {
         f32 result = 0.0f;
         const CStrId& id = self->vf_0xb0();
-        if (id.data != &g_unk_7101d47108->empty) {
+        if (id.data != &g_string_pool->empty) {
             if (UnkActionEntry_l629368* action = FindAction(animation, id))
                 result += action->length;
         }

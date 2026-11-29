@@ -148,7 +148,7 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
     if (UnkXParasiteModel_l6e9aa8* model = body->field_0x240) {
         UnkEntity* entity = body->field_0x228;
         const CStrId* name = fn_710110f224(model);
-        if (entity && name->data != &g_unk_7101d47108->empty) {
+        if (entity && name->data != &g_string_pool->empty) {
             UnkMatrix44 attachment = {};
             attachment.m[15] = 1.0f;
             attachment.m[10] = 1.0f;

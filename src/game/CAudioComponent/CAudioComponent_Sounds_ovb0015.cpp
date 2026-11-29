@@ -56,12 +56,12 @@ struct UnkAudioPathId_ovb0015 {
     base::global::StringPoolEntry* data;
 
     void Reset() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -84,8 +84,8 @@ struct UnkId_ovb0015 {
             ++data->ref_count;
     }
 };
-using UnkStrId_ovb0015 = UnkId_ovb0015<&g_unk_7101d47108>;
-using UnkPathIdCopy_ovb0015 = UnkId_ovb0015<&g_unk_7101d47200>;
+using UnkStrId_ovb0015 = UnkId_ovb0015<&g_string_pool>;
+using UnkPathIdCopy_ovb0015 = UnkId_ovb0015<&g_file_path_pool>;
 
 struct UnkShared_ovb0015 {
     u8 unk_0x0[0x54];

@@ -26,7 +26,7 @@ void fn_7100877574(UnkActionSwitcherDef_b44a2* self) {
     self->vtable = g_unk_7101a7aa50 + 2;
     StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0x58 = id;
-    bool counted = &g_unk_7101d47108->empty != id;
+    bool counted = &g_string_pool->empty != id;
     if (counted)
         ++id->ref_count;
     self->field_0x60 = id;

@@ -40,7 +40,7 @@ void fn_71007f3100(UnkFrozenIceInfo_b44a2* self) {
     // Both copies of the empty id: the id and the pool's empty one are read once.
     UnkIdData_b44a2* id = base::global::CStrId::Empty().data;
     self->field_0xb0 = id;
-    bool counted = &g_unk_7101d47108->empty != id;
+    bool counted = &g_string_pool->empty != id;
     if (counted)
         ++id->ref_count;
     self->field_0xb8 = id;
@@ -70,7 +70,7 @@ void fn_71007f1e6c(UnkFrozenIceRecord_b44a2* self) {
     self->vtable = g_unk_7101a73e10 + 2;
     UnkIdData_b44a2* id = base::global::CStrId::Empty().data;
     self->field_0x8 = id;
-    bool counted = &g_unk_7101d47108->empty != id;
+    bool counted = &g_string_pool->empty != id;
     if (counted)
         ++id->ref_count;
     self->field_0x10 = id;

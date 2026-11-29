@@ -45,7 +45,7 @@ static inline __attribute__((always_inline)) void MoveEntry_A5_b69(UnkCallbackEn
                                                                    UnkCallbackEntry_A5_b69* src) {
     fn_71007b1928(dst, src);
     dst->id.data = src->id.data;
-    src->id.data = &g_unk_7101d47108->empty;
+    src->id.data = &g_string_pool->empty;
 }
 
 static inline __attribute__((always_inline)) void EraseAt_A5_b69(base::global::CRntVector<UnkCallbackEntry_A5_b69>* self,

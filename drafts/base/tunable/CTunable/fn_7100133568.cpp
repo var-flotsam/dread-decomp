@@ -12,7 +12,7 @@
 struct UnkStr133568 {
     base::global::StringPoolEntry* data;
 
-    UnkStr133568(UnkStr133568&& o) : data(o.data) { o.data = &g_unk_7101d47108->empty; }
+    UnkStr133568(UnkStr133568&& o) : data(o.data) { o.data = &g_string_pool->empty; }
 };
 
 struct UnkEntry133568 {

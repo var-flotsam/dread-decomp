@@ -79,7 +79,7 @@ void fn_7100f088c8(UnkPlayerInfo_lf088c8* self) {
     fn_710002f67c(self->member_0x348);
     if (self->names && self->entry_count) {
         for (u64 i = 0; i < self->entry_count; ++i) {
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (!pool)
                 continue;
             StringPoolEntry** names = self->names;
@@ -88,7 +88,7 @@ void fn_7100f088c8(UnkPlayerInfo_lf088c8* self) {
                 --data->ref_count;
                 if (names[i]->ref_count == 0) {
                     StringPool_Release(pool, names[i]);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             names[i] = &pool->empty;

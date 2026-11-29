@@ -26,7 +26,7 @@ struct UnkFlagComponent_l8d0a08 {
 static inline bool NameContains(const CStrId* id, const CStrId* part) {
     ++id->data->reads;
     StringPoolEntry* data = id->data;
-    if (data == &g_unk_7101d47108->empty)
+    if (data == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&data->String(), part->Text());
 }

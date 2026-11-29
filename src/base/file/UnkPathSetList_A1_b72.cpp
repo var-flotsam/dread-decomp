@@ -36,7 +36,7 @@ struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
 };
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 
 struct UnkPathSetNode_A1b72 {
@@ -86,7 +86,7 @@ bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathLis
             continue;
         base::global::StringPoolEntry* d = id->data;
         n->id.data = d;
-        if (&g_unk_7101d47200->empty != d)
+        if (&g_file_path_pool->empty != d)
             ++d->ref_count;
         n->next = nullptr;
         u32 c;

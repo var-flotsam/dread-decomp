@@ -249,7 +249,7 @@ bool fn_710119d5f0(UnkUnusedArg_b49, UnkSweepEntry_b49* entry_, bool release) {
             }
         }
         for (u32 i = 0; i < entry->count; ++i)
-            if (g_unk_7101d47108)
+            if (g_string_pool)
                 entry->slots[i].id.Reset();
     }
     entry->count = 0;
@@ -345,9 +345,9 @@ struct UnkPoolOwner_b0231 {
 UnkPowerUpLifeEntry_b52* fn_710119e5b8(UnkUnusedArg_b49, UnkPoolOwner_b0231* owner) {
     char key[0x400];
     ++*reinterpret_cast<UnkAliasU32_b0231*>(&owner->name->field_0x44);
-    const char* first = owner->name->text ? owner->name->text : g_unk_710162e2ed;
+    const char* first = owner->name->text ? owner->name->text : g_empty_text;
     ++*reinterpret_cast<UnkAliasU32_b0231*>(&owner->name->field_0x44);
-    const char* second = owner->name->text ? owner->name->text : g_unk_710162e2ed;
+    const char* second = owner->name->text ? owner->name->text : g_empty_text;
     sprintf(key, "pool#%s@%s%d", first, second, owner->index);
     UnkActorDefFactory* factory = g_unk_71726a0220;
     base::UnkNamedEntry entry;

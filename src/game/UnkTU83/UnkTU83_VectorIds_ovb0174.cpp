@@ -90,12 +90,12 @@ __attribute__((always_inline)) inline void InsertCopy(Vec* self, const base::Unk
 }  // namespace
 
 void fn_71000ce300(base::UnkStrIdVec* self, const base::global::CStrId* value, u32 index) {
-    InsertCopy<base::UnkStrIdVec, &g_unk_7101d47108, fn_710000542c>(
+    InsertCopy<base::UnkStrIdVec, &g_string_pool, fn_710000542c>(
         self, reinterpret_cast<const base::UnkPooledString*>(value), index);
 }
 
 void fn_71000d0abc(UnkResPathVec* self, const base::global::CFilePathStrId* value, u32 index) {
-    InsertCopy<UnkResPathVec, &g_unk_7101d47200, fn_7100018450>(
+    InsertCopy<UnkResPathVec, &g_file_path_pool, fn_7100018450>(
         self, reinterpret_cast<const base::UnkPooledString*>(value), index);
 }
 
@@ -327,7 +327,7 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
         for (u64 i = 0; i < self->count; ++i) {
             base::global::StringPoolEntry* d = other->ids[i].data;
             __builtin_memcpy(&self->ids[i], &d, sizeof(d));
-            if (&g_unk_7101d47108->empty != d)
+            if (&g_string_pool->empty != d)
                 ++d->ref_count;
         }
     }
@@ -381,13 +381,13 @@ struct UnkIdPair_b0174 {
     }
 };
 
-using UnkStrPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_unk_7101d47108>, UnkMovedId_b0174<g_unk_7101d47108>>;
-using UnkPathPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_unk_7101d47200>, UnkMovedId_b0174<g_unk_7101d47108>>;
+using UnkStrPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_string_pool>, UnkMovedId_b0174<g_string_pool>>;
+using UnkPathPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_file_path_pool>, UnkMovedId_b0174<g_string_pool>>;
 
-UnkMovedId_b0174<g_unk_7101d47108>* SwapEraseStrIdValueKeyedByStrIdAt(UnkStrPair_b0174* self, UnkMovedId_b0174<g_unk_7101d47108>* pos) {
+UnkMovedId_b0174<g_string_pool>* SwapEraseStrIdValueKeyedByStrIdAt(UnkStrPair_b0174* self, UnkMovedId_b0174<g_string_pool>* pos) {
     return self->Erase(pos);
 }
-UnkMovedId_b0174<g_unk_7101d47200>* EraseKeyedFilePathIdSwappingLast(UnkPathPair_b0174* self, UnkMovedId_b0174<g_unk_7101d47200>* pos) {
+UnkMovedId_b0174<g_file_path_pool>* EraseKeyedFilePathIdSwappingLast(UnkPathPair_b0174* self, UnkMovedId_b0174<g_file_path_pool>* pos) {
     return self->Erase(pos);
 }
 
@@ -437,9 +437,9 @@ UnkIdRefPair_b0174* fn_71000da414(UnkIdRefPair_b0174* self, const UnkIdRefPair_b
     UnkIdRefPair_b0174* other = const_cast<UnkIdRefPair_b0174*>(other_);
     if (other != self) {
         StringPoolEntry** src = other->First<StringPoolEntry*>();
-        AssignId<g_unk_7101d47108>(self->First<StringPoolEntry*>(), src);
+        AssignId<g_string_pool>(self->First<StringPoolEntry*>(), src);
         src = other->Second<StringPoolEntry*>();
-        AssignId<g_unk_7101d47200>(self->Second<StringPoolEntry*>(), src);
+        AssignId<g_file_path_pool>(self->Second<StringPoolEntry*>(), src);
     }
     return self;
 }

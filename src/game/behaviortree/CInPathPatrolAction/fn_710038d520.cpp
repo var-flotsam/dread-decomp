@@ -41,7 +41,7 @@ u32 fn_710038d520(UnkHandler_38d520* self, UnkMessage* message) {
         id = inner ? &reinterpret_cast<UnkPayload*>(inner)->field_0x38 : id;
     }
     base::global::StringPoolEntry* data = id->data;
-    if (data == &g_unk_7101d47108->empty)
+    if (data == &g_string_pool->empty)
         return 1;
     u32 kind = message->field_0x0;
     if (kind != 2) {

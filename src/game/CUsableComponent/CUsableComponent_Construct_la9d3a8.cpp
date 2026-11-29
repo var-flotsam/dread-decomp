@@ -23,9 +23,9 @@ static_assert(__builtin_offsetof(UnkUsableTunable_la9d3a8, field_0x60) == 0x60, 
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100a9d3a8(UnkUsableTunable_la9d3a8* self) {

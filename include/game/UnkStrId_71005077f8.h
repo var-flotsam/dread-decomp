@@ -8,7 +8,7 @@
 struct UnkStrId_71005077f8 {
     base::global::StringPoolEntry* data;
     UnkStrId_71005077f8(const base::global::StrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     UnkStrId_71005077f8(const UnkStrId_71005077f8& other);

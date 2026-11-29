@@ -21,18 +21,18 @@ namespace base {
 template <global::StringPool*& Pool>
 struct UnkEmptyStrIdOf;
 template <>
-struct UnkEmptyStrIdOf<g_unk_7101d47108> {
+struct UnkEmptyStrIdOf<g_string_pool> {
     static global::StringPoolEntry* Data() { return base::global::CStrId::Empty().data; }
 };
 template <>
-struct UnkEmptyStrIdOf<g_unk_7101d47200> {
+struct UnkEmptyStrIdOf<g_file_path_pool> {
     static global::StringPoolEntry* Data() { return g_unk_7101d470e8.data; }
 };
 
 // A string id released in two steps (the original reloads the id and the count after the
 // decrement, and the pool after a release), unlike CStrId. Which engine type it is is unknown.
-// Pool is the global pool pointer: most use g_unk_7101d47108; some keyed collections use
-// CFilePathStrId's (g_unk_7101d47200).
+// Pool is the global pool pointer: most use g_string_pool; some keyed collections use
+// CFilePathStrId's (g_file_path_pool).
 template <global::StringPool*& Pool>
 struct UnkStrIdMemberOf {
     global::StringPoolEntry* data;
@@ -78,7 +78,7 @@ struct UnkStrIdMemberOf {
         }
     }
 };
-using UnkStrIdMember = UnkStrIdMemberOf<g_unk_7101d47108>;
+using UnkStrIdMember = UnkStrIdMemberOf<g_string_pool>;
 
 // An intrusively refcounted object (count at +8), deleted through its vtable.
 struct UnkRefCounted {

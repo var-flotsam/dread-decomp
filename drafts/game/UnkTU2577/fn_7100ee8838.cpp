@@ -48,12 +48,12 @@ static inline UnkCountedItem_lee8838* Item(const CFilePathStrId* id) {
 
 // Gives the id back to its pool (the count is read again after the decrement) and leaves the empty id.
 static inline void ResetId(CFilePathStrId* id) {
-    if (base::global::StringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id->data = &pool->empty;

@@ -356,7 +356,7 @@ static inline void CopyConstructVector(UnkNavElemVector_ovb0100* dst, const UnkN
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
     StringPoolEntry* d = src->data;
     dst->data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 
@@ -373,7 +373,7 @@ UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemV
         CStrId* keys = self->keys;
         u32 last_key = self->count - 1;
         keys[index].data = keys[last_key].data;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         keys[last_key].data = empty;
         self->keys[self->count - 1].Reset();
     }
@@ -605,7 +605,7 @@ struct UnkNavIdVecVariant_ovb0100 {
 static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     to.~UnkStrIdMemberOf();
     to.data = from.data;
-    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_string_pool->empty;
     from.data = empty;
 }
 

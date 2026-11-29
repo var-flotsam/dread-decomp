@@ -20,13 +20,13 @@ void fn_71004d9014(UnkNode_4d9014* self) {
     fn_710041a198(self);
     self->vtable = g_unk_7101a3fb70 + 2;
     self->field_0x538 = 0;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x538 = (u64)&g_unk_7101d47108->empty;
+    self->field_0x538 = (u64)&g_string_pool->empty;
     self->field_0x558 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x558 = &g_unk_7101d47108->empty;
+    self->field_0x558 = &g_string_pool->empty;
     self->field_0x40b = 1;
     self->field_0x4fc = 0x101;
     self->field_0x409 = 1;

@@ -31,7 +31,7 @@ struct UnkPickableItem_9cf8f8 {
 
     // The id's text, counting a use (the count is not given back).
     const CRntString& NameText() const {
-        if (name == &g_unk_7101d47108->empty)
+        if (name == &g_string_pool->empty)
             return g_unk_7101d58d10;
         UnkNamedData_9cf8f8* d = reinterpret_cast<UnkNamedData_9cf8f8*>(name);
         ++d->use_count;

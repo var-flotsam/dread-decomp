@@ -48,9 +48,9 @@ static_assert(__builtin_offsetof(UnkObject_lad8550, field_0x120) == 0x120, "layo
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100ad8550(UnkObject_lad8550* self) {

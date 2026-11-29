@@ -27,7 +27,7 @@ char* fn_710009bb18(char* p0, char* p1) {
     *(u64*)(((char*)(p1) + 8) + 0) = (u64)(u64)(0);
     *(u64*)(((char*)(p1) + 8) + 8) = (u64)(u64)(0);
     *(u64*)((char*)(p0) + 48) = (u64)(u64)(r17_8);
-    u64 r23_8 = (u64)&g_unk_7101d47108->empty;  // the moved-from CStrId becomes the empty string
+    u64 r23_8 = (u64)&g_string_pool->empty;  // the moved-from CStrId becomes the empty string
     *(u64*)((char*)(p1) + 48) = (u64)(u64)(r23_8);
     u64 r25_8 = (u64)*(u64*)((char*)(p1) + 56);
     *(u64*)((char*)(p0) + 56) = (u64)(u64)(r25_8);

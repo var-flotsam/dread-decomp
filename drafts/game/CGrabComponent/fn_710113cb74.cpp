@@ -88,7 +88,7 @@ void fn_710113cb74(UnkGrabComponent_l13cb74* self, UnkGrabActor_l13cb74* target,
                 if (self->link && self->link->target == target)
                     id = &self->linkedAction;
                 else
-                    id = self->action.data == &g_unk_7101d47108->empty ? &self->linkedAction : &self->action;
+                    id = self->action.data == &g_string_pool->empty ? &self->linkedAction : &self->action;
                 void* key = reinterpret_cast<void*>(id->data->Key());
                 placed = fn_7101179de0(static_cast<UnkAnimActionSetsOwner*>(anim), key, GrabBoneKey(), 0.0f,
                                        reinterpret_cast<UnkMtx44_b46a2*>(out), 2);

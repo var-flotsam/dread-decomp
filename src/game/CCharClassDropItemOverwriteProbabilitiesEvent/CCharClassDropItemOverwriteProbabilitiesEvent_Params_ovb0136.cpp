@@ -25,10 +25,10 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 static inline u32 ItemId(UnkDropItemDef_ovb0136* const& def) {
-    if ((u64)def != (u64)&g_unk_7101d47108->empty) {
+    if ((u64)def != (u64)&g_string_pool->empty) {
         ++def->ref_count;
         const char* name = def->name;
-        return fn_7100cb51a0(name ? name : g_unk_710162e2ed);
+        return fn_7100cb51a0(name ? name : g_empty_text);
     }
     return 0;
 }
@@ -96,7 +96,7 @@ struct UnkCopiedId_ovb0136 {
     __attribute__((always_inline)) UnkCopiedId_ovb0136& operator=(const UnkCopiedId_ovb0136& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

@@ -106,7 +106,7 @@ void fn_710082de94(UnkPullOffGrapplePoint_l82de94* self, CBlackboard* blackboard
     }
     CStrId anim = CStrId::Empty();
     fn_710051d464(section, &self->last_anim.Find(g_unk_7172724fd8)->id, &anim);
-    if (anim.data != &g_unk_7101d47108->empty) {
+    if (anim.data != &g_string_pool->empty) {
         base::reflection::UnkReflTypeIdArg mode;
         base::reflection::UnkReflTypeIdArg mask;
         if (self->state == 1) {

@@ -18,7 +18,7 @@ void fn_71008223f8(char* self) {
         ~Id() { id.~UnkStrIdMember(); }
     } u;
     u.id.data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     fn_710082248c(m, &u.id);
 }

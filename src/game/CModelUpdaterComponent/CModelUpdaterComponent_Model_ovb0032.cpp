@@ -222,12 +222,12 @@ void CModelUpdaterComponent_ApplyTransformToModel(UnkModelUpdater_ovb0032* self,
 
 // Releases the id in two steps (the original reloads it after the decrement) and leaves the empty one.
 static inline void ResetPath_ovb0032(CFilePathStrId& path) {
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         if (path.data && path.data != &pool->empty) {
             --path.data->ref_count;
             if (path.data->ref_count == 0) {
                 StringPool_Release(pool, path.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         path.data = &pool->empty;
@@ -255,16 +255,16 @@ class UnkEventName_ovb0032 : public base::global::StrIdBase {
 public:
     using StrIdBase::StrIdBase;
     UnkEventName_ovb0032(const UnkEventName_ovb0032& other) : StrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkEventName_ovb0032() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -281,7 +281,7 @@ struct UnkModelEvent_ovb0032 {
     u32 field_0x20;
 
     UnkModelEvent_ovb0032()
-        : position(0.0f, 0.0f, 0.0f), field_0xc{0.0f, 0.0f, 0.0f}, name(g_unk_710162e2ed, true), field_0x20(0) {}
+        : position(0.0f, 0.0f, 0.0f), field_0xc{0.0f, 0.0f, 0.0f}, name(g_empty_text, true), field_0x20(0) {}
 };
 
 struct UnkModelEventNode_ovb0032 {

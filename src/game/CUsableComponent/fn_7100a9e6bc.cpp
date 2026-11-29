@@ -93,13 +93,13 @@ void fn_7100a9e6bc(UnkStateObject_a9e6bc* self) {
     Release(self->field_0x530);
     Release(self->field_0x510);
     self->field_0x4d0.~UnkOwnedStrIdTable();
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->field_0x4c8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

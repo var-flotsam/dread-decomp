@@ -32,7 +32,7 @@ void fn_71009d2558(UnkPickableSpringBall_ov110* self);
 
 void fn_71009d5260(UnkPickableSpringBall_ov110* self) {
     fn_71009d2558(self);
-    if (self->item.data == &g_unk_7101d47108->empty)
+    if (self->item.data == &g_string_pool->empty)
         return;
     if (fabsf(self->amount) > 1.1920929e-7f) {
         UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));

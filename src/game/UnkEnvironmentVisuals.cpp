@@ -222,7 +222,7 @@ void fn_7100f991b4(f32 a, f32 b, f32 c, f32 time, UnkEnvironmentFade* self);
 void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool force) {
     if (!data)
         return;
-    if (self->field_0x18.data == &g_unk_7101d47108->empty || force) {
+    if (self->field_0x18.data == &g_string_pool->empty || force) {
         UnkEnvironmentFade* fade = self->Fade();
         fn_7100f97f64(0.0f, fade, &data->field_0x4);
         fn_7100f9800c(data->field_0x18, 0.0f, fade);

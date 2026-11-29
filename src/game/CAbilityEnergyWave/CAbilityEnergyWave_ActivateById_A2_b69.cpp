@@ -16,7 +16,7 @@ void fn_7100301860(CAbilityComponent* self, const CStrId* id) {
     for (CAbility** it = self->begin(); it != self->end(); ++it) {
         CAbility* ability = *it;
         UnkAbilityDef* def = ability->def;
-        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         base::global::StringPoolEntry* data = def->id.data;
         base::global::StringPoolEntry* wanted = id->data;
         if (!((data == empty) | (data != wanted)))

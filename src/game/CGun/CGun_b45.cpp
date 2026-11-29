@@ -22,7 +22,7 @@ struct UnkGun_b45a2 {
 };
 
 bool fn_7100835974(UnkGun_b45a2* self) {
-    if (self->ammo.id.data == &g_unk_7101d47108->empty)
+    if (self->ammo.id.data == &g_string_pool->empty)
         return true;
     UnkInventory* inventory = self->owner->inventory;
     if (!inventory) {

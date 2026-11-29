@@ -99,6 +99,21 @@ class Selection(unittest.TestCase):
         got = fd.select(pool, unit_of=unit_of, per_unit=3, limit=0)
         self.assertEqual([f["unit"] for f in got], [7, 7, 7, 9, 9])
 
+    def test_whole_units_cuts_a_batch_on_unit_boundaries(self):
+        pool = [{"address": a, "size": s, "name": "", "subsystem": "game"}
+                for a, s in ((0x7100009000, 10), (0x7100000200, 12), (0x7100009100, 13), (0x7100000300, 14),
+                             (0x7100000400, 15), (0x7100000100, 16))]
+        # the unit with the most functions first, whole, whatever --per-unit says
+        got = fd.select(pool, unit_of=unit_of, per_unit=2, limit=0, whole_units=True)
+        self.assertEqual([f["unit"] for f in got], [7, 7, 7, 7, 9, 9])
+        # a unit that would pass the limit waits for the next batch; a unit larger than the limit goes alone
+        self.assertEqual([f["unit"] for f in fd.select(pool, unit_of=unit_of, limit=5, whole_units=True)], [7] * 4)
+        self.assertEqual([f["unit"] for f in fd.select(pool, unit_of=unit_of, limit=3, whole_units=True)], [7] * 4)
+        rest = fd.select(pool, unit_of=unit_of, limit=5, whole_units=True, skip={f["address"] for f in got[:4]})
+        self.assertEqual([f["unit"] for f in rest], [9, 9])
+        self.assertEqual(fd.shared_units(got), {"requests": 6, "shared": 6, "units": 2, "largest": 4})
+        self.assertEqual(fd.shared_units(got[3:5]), {"requests": 2, "shared": 0, "units": 0, "largest": 0})
+
 
 class OutputCap(unittest.TestCase):
     def test_grows_with_the_function_inside_its_bounds(self):
@@ -106,6 +121,11 @@ class OutputCap(unittest.TestCase):
         self.assertGreater(fd.max_tokens_for_size(1200, 4), fd.max_tokens_for_size(300, 4))
         self.assertGreater(fd.max_tokens_for_size(500, 4), 32_000)
         self.assertEqual(fd.max_tokens_for_size(100_000, 4), 64_000)
+
+    def test_grows_with_what_the_function_refers_to(self):
+        self.assertEqual(fd.max_tokens_for_size(260, 4, refs=4), fd.max_tokens_for_size(260, 4))
+        self.assertGreater(fd.max_tokens_for_size(260, 4, refs=12), fd.max_tokens_for_size(260, 4) + 10_000)
+        self.assertEqual(fd.max_tokens_for_size(260, 4, refs=200), 64_000)
 
 
 # ---------------------------------------------------------------------------------------------------- the screen
@@ -177,6 +197,106 @@ class Screen(unittest.TestCase):
         old = "int fn_7100000100(UnkFoo* self) {\n    return ((int*)self)[1];\n}"
         self.assertEqual(checks(old, old=old), "")
         self.assertIn("pointer arithmetic", checks(old.replace("[1]", "[1] + ((int*)self)[0]"), old=old))
+
+    def test_a_hidden_extern_declaration_is_not_an_attribute_added(self):
+        code = ('extern UnkFoo g_unk_7100200000[] __attribute__((visibility("hidden")));\n\n'
+                "int fn_7100000100() {\n    return g_unk_7100200000[1].limit;\n}")
+        known = KNOWN + "\n// fn_7100000100 g_unk_7100200000\n"
+        self.assertEqual(mb.form_checks("", code, known), "")
+        for bad in (code.replace("int fn_", "__attribute__((noinline)) int fn_"),
+                    code.replace("extern UnkFoo", "#define HIDDEN __attribute__((visibility(\"hidden\")))\nextern UnkFoo")):
+            self.assertIn("an attribute", mb.form_checks("", bad, known))
+
+    VIEW = "struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
+
+    def test_a_union_is_refused_unless_a_header_shown_defines_it(self):
+        shown = nb.fence("include/game/UnkVariant.h", "union UnkVariant {\n    int i;  // 0x0\n    float f;  // 0x0\n};") \
+            + "\n// the function: fn_7100000100\n"
+        use = "float fn_7100000100(void* p) {\n    union UnkVariant* v = static_cast<UnkVariant*>(p);\n    return v->f;\n}"
+        self.assertEqual(mb.form_checks("", use, shown), "")
+        self.assertEqual(mb.form_checks("", use, KNOWN), "adds a union")           # nothing shown defines it
+        own = "union UnkBits_7100000100 {\n    int field_0x0;  // 0x0\n    float field_0x0f;  // 0x0\n};\n" + use
+        self.assertEqual(mb.form_checks("", own, shown), "adds a union")
+        inside = ("struct UnkValue_7100000100 {\n    union {\n        int field_0x0;  // 0x0\n    };\n};\n"
+                  "int fn_7100000100(UnkValue_7100000100* v) {\n    return v->field_0x0;\n}")
+        self.assertEqual(mb.form_checks("", inside, shown), "adds a union")
+        self.assertIn("Never define a union", mb.RULES)
+        self.assertIn("a header shown defines may be used", mb.RULES)
+
+    def test_a_second_view_through_a_template_argument(self):
+        code = (self.VIEW + "int fn_7100000100(CRntVector<UnkFoo>* array) {\n"
+                "    return reinterpret_cast<CRntVector<UnkFooView_7100000100>*>(array)->data[0].field_0x4;\n}")
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo)", checks(code))
+        self.assertEqual(checks(code.replace("CRntVector<UnkFoo>* array", "CRntVector<UnkOpaque>* array")), "")
+
+    def test_a_second_view_through_a_members_address(self):
+        code = (self.VIEW + "int fn_7100000100(CFoo* self) {\n"
+                "    return reinterpret_cast<UnkFooView_7100000100*>(&self->value)->field_0x4;\n}")
+        self.assertIn("UnkFooView_7100000100 (of a member of CFoo)", checks(code))
+        # the value of a member (a pointer the struct holds) may be viewed
+        self.assertEqual(checks(code.replace("(&self->value)", "(self->value)")), "")
+
+    def test_a_same_named_parameter_does_not_hide_a_second_view(self):
+        code = (self.VIEW + "static inline int Get(const UnkFooView_7100000100* self) {\n    return self->field_0x4;\n}\n\n"
+                "int fn_7100000100(UnkFoo* self) {\n"
+                "    return Get(reinterpret_cast<UnkFooView_7100000100*>(self));\n}")
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo)", checks(code))
+
+    def test_a_view_of_a_struct_of_its_own_passes(self):
+        # a value's inline storage read as the value: not told apart from two views of one object, so allowed
+        code = (self.VIEW + "struct UnkBase_7100000100 {\n    int field_0x0;  // 0x0\n};\n\n"
+                "int fn_7100000100(UnkFooView_7100000100* self) {\n"
+                "    return reinterpret_cast<UnkBase_7100000100*>(self)->field_0x0;\n}")
+        self.assertEqual(checks(code), "")
+
+    def test_a_struct_that_repeats_one_a_header_defines(self):
+        header = ("--- include/base/UnkValue.h ---\n```cpp\nstruct UnkValue {\n    void* field_0x0;\n"
+                  "    const char* type;\n    u32 kind;\n    u32 field_0x14;\n};\n```\n")
+        code = ("struct UnkAny_7100000100 {\n    void* field_0x0;  // 0x0\n    UnkOpaque* field_0x8;  // 0x8\n"
+                "    u32 field_0x10;  // 0x10\n    u32 field_0x14;  // 0x14\n};\n\n"
+                "u32 fn_7100000100(UnkAny_7100000100* self) {\n    return self->field_0x10;\n}")
+        why = mb.form_checks("", code, KNOWN + header + "// fn_7100000100\n")
+        self.assertIn("UnkAny_7100000100 (the members of UnkValue)", why)
+        # the same members in a matched function's own file are not usable: a copy of those is what is asked for
+        local = header.replace("--- include/base/UnkValue.h ---", "--- src/game/Other.cpp (fn_x at 0x1) ---")
+        self.assertEqual(mb.form_checks("", code, KNOWN + local + "// fn_7100000100\n"), "")
+        self.assertEqual(fd.member_types("u8 pad_0x0[0x18]; base::CStrId field_0x18; const void* p;"),
+                         ["u8[0x18]", "CStrId", "ptr"])
+
+    def test_a_virtual_call_through_an_indexed_table(self):
+        for call in ("reinterpret_cast<void (*)(UnkObj_7100000100*, f32)>(self->vtable[0x168 / 8])(self, 1.0f)",
+                     "((void (*)(UnkObj_7100000100*, f32))self->vtable[45])(self, 1.0f)"):
+            code = ("struct UnkObj_7100000100 {\n    void** vtable;\n};\n\n"
+                    f"void fn_7100000100(UnkObj_7100000100* self) {{\n    {call};\n}}")
+            self.assertIn("virtual call through an indexed table", checks(code), call)
+        real = ("struct UnkObj_7100000100 {\n    virtual void vf_0x0(f32 value);\n};\n\n"
+                "void fn_7100000100(UnkObj_7100000100* self) {\n    self->vf_0x0(1.0f);\n}")
+        self.assertEqual(checks(real), "")
+
+    def test_a_typed_table_a_byte_pointer_sum_and_a_retyped_function(self):
+        typed = ("struct UnkRef_7100000100 {\n    void (**vtable)(UnkRef_7100000100*);  // 0x0\n};\n\n"
+                 "void fn_7100000100(UnkRef_7100000100* ref) {\n    ref->vtable[2](ref);\n}")
+        self.assertIn("virtual call through an indexed table", checks(typed))
+        summed = ("void fn_7100000100(UnkOpaque* p) {\n"
+                  "    fn_7100000700(reinterpret_cast<UnkOpaque*>(reinterpret_cast<u8*>(p) + 0x1b00));\n}")
+        known = KNOWN + "\n// fn_7100000100 fn_7100000700\n"
+        self.assertIn("byte-pointer arithmetic", mb.form_checks("", summed, known))
+        # a vtable's address point is a global plus 0x10; any other offset from a global is counted
+        self.assertEqual(fd.BYTE_ARITH.findall("self->vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;"), [])
+        self.assertEqual(len(fd.BYTE_ARITH.findall("x = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1b00;")), 1)
+        retyped = ("int fn_7100000100(UnkFoo* a) {\n"
+                   "    return *reinterpret_cast<int* (*)(UnkFoo*)>(&fn_7100000700)(a);\n}")
+        self.assertIn("cast to another signature", mb.form_checks("", retyped, known))
+        # a callback the object holds is called through its own pointer: not this form
+        self.assertEqual(fd.RETYPED_CALL.findall("reinterpret_cast<void (*)(UnkFoo*)>(self->callback)(self);"), [])
+
+    def test_the_most_readable_of_equal_grades(self):
+        plain = "void fn_7100000100(UnkFoo* self) {\n    self->count = 0;\n}"
+        cast = "void fn_7100000100(void* p) {\n    reinterpret_cast<UnkFoo*>(p)->count = 0;\n}"
+        view = self.VIEW + plain
+        longer = plain.replace("= 0;", "= 0;\n    self->limit = 0;")
+        ranked = sorted([cast, view, longer, plain], key=lambda c: fd.readability(nb.mask(c)))
+        self.assertEqual(ranked, [plain, longer, view, cast])
 
 
 class Prefix(unittest.TestCase):
@@ -371,6 +491,60 @@ class Requests(unittest.TestCase):
         self.assertIn("No header declares these.", task)
         self.assertIn("bool fn_7100000800(UnkLocal* self, int count);", task)
 
+    def test_every_request_says_which_forms_of_the_sources_shown_not_to_copy(self):
+        reqs, _ = self.build(A, B, C, D)
+        for r in reqs:
+            task = r["params"]["messages"][0]["content"][-1]["text"]
+            self.assertIn(mb.NO_COPY, task)
+            self.assertLess(task.index(mb.NO_COPY), task.index("The original's code"))
+        for said in ("a virtual call through a pointer table indexed by the slot", "a union you define",
+                     "a cast of its address to another signature"):
+            self.assertIn(said, mb.NO_COPY)
+
+    def declared(self, files):
+        for rel, text in files.items():
+            (self.tree.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.tree.root / rel).write_text(text, encoding="utf-8")
+        order = sorted(files, key=lambda f: (not f.startswith("include/"), f))
+        with mock.patch.object(mb, "declaring_files", lambda ident: order):
+            item = items(A)[0]
+            ctx = mb.first_context(item, "2.1.0")
+            return ctx, mb.first_task(item, ctx, 4, [], False), mb.build_first_requests([(item, ctx)])[1][0]
+
+    def test_the_functions_own_declarations_fix_its_types(self):
+        ctx, task, meta = self.declared({
+            "include/game/Calls3.h": "struct UnkThing;\nbool fn_7100000100(UnkThing* self, int count);\n",
+            "src/game/CFoo/Caller.cpp": "bool fn_7100000100(UnkThing* thing,\n                   int n);\n\n"
+                                        "void fn_7100000800(UnkThing* t) {\n    if (fn_7100000100(t, 2)) {\n"
+                                        "        return;\n    }\n    fn_7100000100(t, 3);\n}\n"})
+        # the caller's copy differs in parameter names only: one declaration, the header's
+        self.assertEqual(ctx["declared_as"], [("include/game/Calls3.h", "bool fn_7100000100(UnkThing* self, int count);")])
+        self.assertIn(mb.DECLARED, task)
+        self.assertNotIn(mb.DECLARED_APART, task)
+        self.assertIn("bool fn_7100000100(UnkThing* self, int count);", task)
+        self.assertEqual(meta["declared_as"], [["include/game/Calls3.h", "bool fn_7100000100(UnkThing* self, int count);"]])
+
+    def test_callers_that_declare_it_differently_are_both_shown(self):
+        ctx, task, _ = self.declared({
+            "src/game/CFoo/One.cpp": "extern \"C\" void fn_7100000100(void* self);\n",
+            "src/game/CFoo/Two.cpp": "struct UnkThing;\nint fn_7100000100(UnkThing* self);\n"})
+        self.assertEqual([rel for rel, _ in ctx["declared_as"]], ["src/game/CFoo/One.cpp", "src/game/CFoo/Two.cpp"])
+        self.assertIn(mb.DECLARED_APART, task)
+        self.assertIn("void fn_7100000100(void* self);", task)
+        self.assertIn("int fn_7100000100(UnkThing* self);", task)
+        # nothing declares it: nothing is said
+        ctx, task, _ = self.declared({"src/game/CFoo/None.cpp": "int other();\n"})
+        self.assertEqual(ctx["declared_as"], [])
+        self.assertNotIn(mb.DECLARED, task)
+
+    def test_signature_key_ignores_names_and_spacing(self):
+        key = fd.signature_key
+        self.assertEqual(key("bool f(UnkThing* self, int count);", "f"), key("extern bool f(UnkThing *thing,int n);", "f"))
+        self.assertEqual(key("void f(unsigned int);", "f"), key("void f(unsigned int flags);", "f"))
+        self.assertNotEqual(key("void f(UnkThing* self);", "f"), key("void f(void* self);", "f"))
+        self.assertNotEqual(key("void f(int);", "f"), key("int f(int);", "f"))
+        self.assertEqual(key("void f();", "f"), key("void f(void);", "f"))
+
     def test_the_types_a_callees_declaration_names_bring_their_headers(self):
         ctx = self.refer({"game/Calls2.h": "struct UnkValue;\nvoid fn_7100000800(UnkValue* self, CFoo* owner);\n",
                           "base/UnkValue.h": "struct UnkValue {\n    int kind;  // 0x0\n};\n"},
@@ -402,6 +576,71 @@ class Requests(unittest.TestCase):
         self.assertIn("Headers left out for room: game/Big.h", block)
         self.assertEqual(includes, ['#include "types.h"', '#include "game/Big.h"', '#include "game/Calls.h"'])
 
+    def test_a_matched_function_comes_with_what_its_file_gives_it(self):
+        excerpt = "int fn_7100000400(UnkLocal_b1* self) {\n    return Twice_b1(self->count) + g_unk_7100200000;\n}"
+        short = '#include "types.h"\n\nstruct UnkLocal_b1 {\n    int count;\n};\n\n' + excerpt + "\n"
+        long = ('#include "types.h"\n\nstruct UnkLocal_b1 {\n    int count;\n};\n\nstruct UnkOther_b1 {\n'
+                "    int unrelated;\n};\n\nextern int g_unk_7100200000;\nint fn_7100000999(UnkOther_b1* other);\n\n"
+                "static inline int Half_b1(int v) {\n    return v / 2;\n}\n\n"
+                "static inline int Twice_b1(int v) {\n    return Half_b1(v) * 4;\n}\n\n"
+                + "// filler\n" * 400 + excerpt + "\n")
+        folder = self.tree.root / "src" / "game" / "CFoo"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "Short.cpp").write_text(short, encoding="utf-8")
+        (folder / "Long.cpp").write_text(long, encoding="utf-8")
+        self.assertEqual(mb.with_local_context("src/game/CFoo/Short.cpp", excerpt), short.strip())
+        got = mb.with_local_context("src/game/CFoo/Long.cpp", excerpt)
+        for part in ("struct UnkLocal_b1 {", "extern int g_unk_7100200000;", "int Twice_b1(int v)",
+                     "int Half_b1(int v)"):                 # what it uses, and what that uses
+            self.assertIn(part, got)
+        for part in ("UnkOther_b1", "fn_7100000999", "filler"):
+            self.assertNotIn(part, got)
+        self.assertTrue(got.endswith(excerpt))
+        self.assertEqual(mb.with_local_context("src/game/CFoo/Missing.cpp", excerpt), excerpt)
+        with mock.patch.object(mb, "source_of", lambda a: ("src/game/CFoo/Long.cpp", excerpt)):
+            block, _, _ = mb.unit_block(7, [(items(A)[0], mb.first_context(items(A)[0], "2.1.0"))])
+        self.assertIn("struct UnkLocal_b1 {", block)
+        self.assertIn("local to that file", block)
+
+    def test_a_reflected_invoker_gets_the_value_type_whole_and_an_example(self):
+        lines = ["7100000100: stp x20, x19, [sp, #-0x20]!", "7100000104: mov x19, x8", "7100000108: ldr x20, [x1, #8]",
+                 "710000010c: mov x8, #2", "7100000110: movk x8, #1, lsl #32", "7100000114: stp xzr, xzr, [x19]",
+                 "7100000118: str x8, [x19, #0x10]", "710000011c: ret"]
+        self.assertTrue(fd.is_reflected_invoker("\n".join(lines)))
+        self.assertFalse(fd.is_reflected_invoker("\n".join(lines[:1] + lines[2:])))     # x8 is not the result
+        self.assertFalse(fd.is_reflected_invoker("\n".join(lines[:4] + lines[5:])))     # no empty value
+        inc = self.tree.root / "include" / "base" / "reflection"
+        inc.mkdir(parents=True)
+        (inc / "UnkReflValue.h").write_text("struct UnkReflValue {\n    void* field_0x0;\n};\n" + "// more\n" * 900,
+                                            encoding="utf-8")
+        example = self.tree.root / mb.INVOKER_EXAMPLE
+        example.parent.mkdir(parents=True, exist_ok=True)
+        example.write_text("UnkReflValue fn_7100a4b41c() {\n    return refl_EmptyValue();\n}\n", encoding="utf-8")
+        self.listing.listing = lambda a: "\n".join(lines)
+        ctx = mb.first_context(items(A)[0], "2.1.0")
+        self.assertTrue(ctx["invoker"])
+        self.assertIn(mb.INVOKER_HEADER, ctx["headers"])
+        block, includes, _ = mb.unit_block(7, [(items(A)[0], ctx)])
+        self.assertIn("--- include/base/reflection/UnkReflValue.h ---", block)      # whole, not trimmed
+        self.assertIn(f'#include "{mb.INVOKER_HEADER}"', includes)
+        task = mb.first_task(items(A)[0], ctx, 4, includes, False)
+        self.assertIn("reflected function's invoker", task)
+        self.assertIn("refl_ArgValue<T>(arg)", task)
+        self.assertIn("return refl_EmptyValue();", task)                               # the matched example
+        self.listing.listing = lambda a: "7100000100: ret"
+        self.assertFalse(mb.first_context(items(A)[0], "2.1.0")["invoker"])
+
+    def test_the_cache_lifetime_and_the_cap_follow_the_request(self):
+        reqs, _ = self.build(A, B)
+        self.assertEqual(reqs[0]["params"]["system"][0]["cache_control"], {"type": "ephemeral", "ttl": "1h"})
+        reqs5, _ = self.build(A, B, ttl="5m")
+        self.assertEqual(reqs5[0]["params"]["system"][0]["cache_control"], {"type": "ephemeral"})
+        # a 1-hour write is estimated at its own price
+        self.assertGreater(nb.estimate(reqs, None, "1h")["worst_dollars"], nb.estimate(reqs5, None, "5m")["worst_dollars"])
+        many = {0x7100100000 + 8 * i for i in range(12)}
+        self.listing._refs[A] = {"calls": set(), "imports": set(), "globals": many}
+        self.assertEqual(self.build(A)[0][0]["params"]["max_tokens"], fd.max_tokens_for_size(300, 4, refs=12))
+
     def test_a_listing_too_long_is_not_asked_about(self):
         self.listing.lines = mb.FIRST_LISTING_MAX + 1
         self.assertIsNone(mb.first_context(items(A)[0], "2.1.0"))
@@ -412,6 +651,8 @@ class Requests(unittest.TestCase):
         p = reqs[0]["params"]
         shared, task = p["messages"][0]["content"]
         self.assertIn("- FIRST:", p["system"][0]["text"])
+        self.assertIn('__attribute__((visibility("hidden")))', p["system"][0]["text"])   # the one allowed
+        self.assertIn("a virtual call through a pointer table indexed by the slot", task["text"])
         self.assertIn("--- include/game/Calls.h ---", shared["text"])
         self.assertIn("--- include/game/CFoo.h ---", shared["text"])
         self.assertIn("CFoo_Get.cpp", shared["text"])            # a matched function of the unit
@@ -486,8 +727,14 @@ def fake_compile_text(text, path, where, keep=False):
             else ("operations", 60.0, 9)
         out.append({"address": int(m.group(2), 16), "name": m.group(1), "difference": grade[0],
                     "similarity": grade[1], "differing": grade[2],
-                    "digest": "changed" if "CHANGES" in text else "d-" + m.group(2)})
+                    "digest": "changed" if "CHANGES" in text else "d-" + m.group(2),
+                    # a made-up named reference: the vtable of the class the body constructs
+                    "named": [("_ZTV4CBar", 0x7100200000 if "OTHER" in body else 0x7100300000)]
+                    if "CBar" in body else []})
     return out
+
+
+TREE_NAMES = ({"_ZTV4CBar": {0x7100300000: 5}}, None)
 
 
 class Harvest(unittest.TestCase):
@@ -501,6 +748,7 @@ class Harvest(unittest.TestCase):
             mock.patch.object(mb, "compile_source", lambda src, source, obj, keep=False:
                               fake_compile_text(src.read_text(encoding="utf-8"), source, None)),
             mock.patch.object(mb, "tree_types", lambda: set()),
+            mock.patch.object(mb, "tree_names", lambda version: TREE_NAMES),
             mock.patch.object(nb, "run_cost", lambda run: 2.0),
             mock.patch.object(drafts, "init", lambda version: None),
             mock.patch.object(drafts, "read_index", lambda: []),
@@ -575,6 +823,41 @@ class Harvest(unittest.TestCase):
         self.assertEqual(table["0x7100000100"]["file"], "src/game/CFoo/fn_7100000100.cpp")
         own = (self.tree.root / "src/game/CFoo/fn_7100000100.cpp").read_text(encoding="utf-8")
         self.assertTrue(own.startswith('#include "types.h"\n'))
+
+    def test_of_several_matches_the_most_readable_is_kept(self):
+        table = ("struct UnkObj_7100000100 {\n    void* field_0x0;  // 0x0\n};\n\n"
+                 "int fn_7100000100(void* p) {\n    return *(int*)((UnkObj_7100000100*)p)->field_0x0;  // MATCH\n}")
+        results = [answer("fd-7100000100", table, "int fn_7100000100(CFoo* self) {\n    return self->value;  // MATCH\n}",
+                          "int fn_7100000100(CFoo* self) {\n    int value = self->value;\n    return value;  // MATCH\n}")]
+        table_, _ = self.run_harvest(results, False, A)
+        self.assertEqual(table_["0x7100000100"]["kept"], "match")
+        text = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
+        self.assertIn("return self->value;  // MATCH", text)
+        self.assertNotIn("UnkObj_7100000100", text)
+
+    def test_a_match_that_names_another_address_than_the_tree_is_a_wrong_reference(self):
+        # the bytes match either way; the first text's vtable is not where the tree's CBar vtable is
+        results = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return sizeof(CBar);  // MATCH OTHER\n}"),
+                   answer("fd-7100000300", "int fn_7100000300(int x) {\n    return sizeof(CBar) + x;  // MATCH OTHER\n}",
+                          "int fn_7100000300(int x) {\n    return x + sizeof(CBar) + 0;  // MATCH\n}")]
+        table, summary = self.run_harvest(results, False, A, C)
+        self.assertEqual(table["0x7100000100"]["kept"], "draft")
+        self.assertTrue(table["0x7100000100"]["best_grade"].startswith("wrong reference"))
+        self.assertEqual(table["0x7100000300"]["kept"], "match")      # the candidate that names the tree's
+        self.assertEqual(summary["matched"], 1)
+        with (nb.run_dir("match-fd") / "harvest.csv").open(newline="", encoding="utf-8") as fh:
+            why = [r["why"] for r in csv.DictReader(fh) if r["custom_id"] == "fd-7100000100"][0]
+        self.assertIn("0x7100200000 here and at 0x7100300000 in 5 reference(s) of the tree", why)
+
+    def test_stray_names(self):
+        tree = {"_ZTV4CBar": {0x10: 3, 0x20: 1}, "_ZN4CBarC1Ev": {0x40: 2}}
+        self.assertEqual(mb.stray_names([("_ZTV4CBar", 0x10), ("_ZTV4CNew", 0x99)], tree), [])
+        self.assertEqual(mb.stray_names([("_ZTV4CBar", 0x20)], tree), [])   # a use the tree has, though rarer
+        got = mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree)
+        self.assertEqual(got, ["_ZN4CBarC1Ev is at 0x48 here and at 0x40 in 2 reference(s) of the tree"])
+        # two addresses with the same code (one template, two instantiations) are one meaning
+        self.assertEqual(mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree, lambda a: b"same"), [])
+        self.assertEqual(len(mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree, lambda a: bytes([a]))), 1)
 
     def test_dry_run_writes_nothing(self):
         before = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
@@ -654,6 +937,46 @@ class StopRule(unittest.TestCase):
         self.make_run("match-fd3", "512-1023")
         self.assertEqual(self.submit("match-fd3"), 0)
 
+    def test_a_first_draft_run_may_be_named_fd(self):
+        self.harvested("fd-pilot1", "256-511", 30, 0, "2026-11-29T10:00:00")     # found by the stop rule too
+        self.make_run("fd-pilot2", "256-511")
+        self.assertEqual(self.submit("fd-pilot2"), 2)
+        self.assertEqual(self.submit("fd-pilot2", force=True), 0)
+        mb.check_run_name("fd-x", "first-draft")
+        mb.check_run_name("match-x", "first-draft")
+        for run, pool in (("fd-x", "clean"), ("prop-1", "first-draft")):
+            with self.assertRaises(SystemExit):
+                mb.check_run_name(run, pool)
+        (self.state / "fd-pilot2" / "batch.json").write_text(json.dumps({"id": "b"}), encoding="utf-8")
+        self.assertEqual(mb.asked_before("first-draft"), {0x7100000100})
+
+    def test_the_first_draft_cap_is_its_own(self):
+        self.make_run("fd-a", "512-1023")
+        nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "match-c1", "kind": "match-clean",
+                          "batch_id": "b1", "dollars": "83.11"})
+        args = SimpleNamespace(run="fd-a", budget=500.0, cap=None, min_band_rate=0.03, force_band=False)
+        with mock.patch.object(nb, "cmd_submit", lambda a, client=None, lock=None: 0):
+            self.assertEqual(mb.cmd_submit(args), 0)             # the clean runs' total is not this pool's
+            nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "fd-old", "kind": "match-first",
+                              "batch_id": "b2", "dollars": str(mb.POOL_CAP["first-draft"])})
+            self.assertEqual(mb.cmd_submit(args), 2)
+
+    def test_fetch_prices_a_one_hour_write_at_its_rate(self):
+        self.make_run("fd-b", "256-511")
+        (self.state / "fd-b" / "batch.json").write_text(json.dumps({"id": "msgbatch_y"}), encoding="utf-8")
+        r = answer("fd-7100000100", "int fn_7100000100() {\n    return 1;\n}")
+        r["result"]["message"]["usage"] = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0,
+                                           "cache_creation_input_tokens": 1_000_000,
+                                           "cache_creation": {"ephemeral_1h_input_tokens": 1_000_000}}
+        batches = SimpleNamespace(retrieve=lambda bid: SimpleNamespace(processing_status="ended"),
+                                  results=lambda bid: iter([r]))
+        with mock.patch.object(nb, "batch_id", lambda run: "msgbatch_y"):
+            mb.cmd_fetch(SimpleNamespace(run="fd-b"), client=SimpleNamespace(messages=SimpleNamespace(batches=batches)))
+        price = nb.price_of("claude-fable-5-2")
+        self.assertEqual(float(nb.ledger_rows()[-1]["dollars"]), price["cache_write_1h"] * nb.BATCH_DISCOUNT)
+        self.assertGreater(price["cache_write_1h"], price["cache_write_5m"])
+        self.assertIn("1,000,000 of them at the 1-hour rate", __import__("sys").stdout.getvalue())
+
     def test_fetch_counts_the_requests_cut_off(self):
         self.make_run("match-fd2", "256-511")
         (self.state / "match-fd2" / "batch.json").write_text(json.dumps({"id": "msgbatch_x"}), encoding="utf-8")
@@ -667,6 +990,12 @@ class StopRule(unittest.TestCase):
         got = json.loads((self.state / "match-fd2" / "fetch.json").read_text(encoding="utf-8"))
         self.assertEqual((got["requests"], got["cut_off"]), (2, 1))
         self.assertIn("cut off by max_tokens: 1 of 2", __import__("sys").stdout.getvalue())
+        # what the cut-off request cost is lost, and said: its usage at the batch rates
+        lost = nb.dollars(nb.usage_of(results[0]))
+        self.assertGreater(lost, 0)
+        self.assertEqual(got["cut_off_dollars"], round(lost, 4))
+        self.assertEqual(got["dollars"], round(2 * lost, 4))
+        self.assertIn(f"${lost:.2f} lost to them", __import__("sys").stdout.getvalue())
         self.assertEqual(mb.stop_reason(results[0]), "max_tokens")
 
 

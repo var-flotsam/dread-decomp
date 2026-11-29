@@ -79,11 +79,11 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
             break;
         }
         case 's': {
-            CRntString v(g_unk_710162e2ed);
+            CRntString v(g_empty_text);
             UnkObjValue value = {fn_7100007f84(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
-            unk_prop_bag::fn_710050e4dc(bag, name, v.data ? v.data : g_unk_710162e2ed);
+            unk_prop_bag::fn_710050e4dc(bag, name, v.data ? v.data : g_empty_text);
             break;
         }
         default:

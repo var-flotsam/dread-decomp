@@ -59,13 +59,13 @@ struct UnkLightPathId_ovb0060 {
     StringPoolEntry* data;
 
     __attribute__((always_inline)) void Take(UnkLightPathId_ovb0060& other) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -89,7 +89,7 @@ struct UnkLightValue_ovb0060 {
         fn_7100016ad8(this);
         vtable = &g_unk_7101aa9140[2];
         path.data = other.path.data;
-        other.path.data = &g_unk_7101d47200->empty;
+        other.path.data = &g_file_path_pool->empty;
         array.data = other.array.data;
         array.count = other.array.count;
         array.capacity = other.array.capacity;
@@ -164,7 +164,7 @@ void fn_7100e0e788(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key,
     auto* n = static_cast<UnkLightNode_ovb0060*>(self->allocator->vf_0x40(0xb0, 8, self->flags));
     StringPoolEntry* k = key->data;
     n->key = k;
-    if (&g_unk_7101d47200->empty != k)
+    if (&g_file_path_pool->empty != k)
         ++k->ref_count;
     n->value.ConstructFrom(*value);
     n->next = nullptr;

@@ -18,14 +18,14 @@ struct UnkIdSlot_eb498 {
     StringPoolEntry* data;
 
     UnkIdSlot_eb498() = default;
-    UnkIdSlot_eb498(UnkIdSlot_eb498&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkIdSlot_eb498(UnkIdSlot_eb498&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkIdSlot_eb498() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

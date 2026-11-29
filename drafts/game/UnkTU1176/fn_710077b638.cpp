@@ -730,7 +730,7 @@ struct UnkEnergyPlayer_b0230 {
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemId_b0230(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -862,17 +862,17 @@ UnkIdResult_b0230 fn_710077b638(void* unused, UnkIdTarget_b0230* target, UnkIdBu
         ids = buf->heap;
     {
         base::global::StrIdBase id(*ids);
-        if (&g_unk_7101d47108->empty != id.data)
+        if (&g_string_pool->empty != id.data)
             ++id.data->ref_count;
         fn_7100772cf8(object, reinterpret_cast<const CStrId*>(&id));
         // The id's destructor, with the null test and the pool compare evaluated together.
-        base::global::StringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool) {
             base::global::StringPoolEntry* d = id.data;
             if ((d != nullptr) & (d != &pool->empty)) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id.data = &pool->empty;

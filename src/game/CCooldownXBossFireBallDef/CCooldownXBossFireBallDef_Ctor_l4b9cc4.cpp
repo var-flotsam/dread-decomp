@@ -23,9 +23,9 @@ static_assert(sizeof(UnkFireBallAttackDef_l4b9cc4) == 0x148, "layout");
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71004b9cc4(UnkFireBallAttackDef_l4b9cc4* self) {

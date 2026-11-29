@@ -67,7 +67,7 @@ void fn_7100846b20(UnkHyperBeamGun_b56* self) {
     if (!query.result)
         return;
     base::global::StringPoolEntry* id = query.result->sources.data;
-    if (id == &g_unk_7101d47108->empty)
+    if (id == &g_string_pool->empty)
         return;
     // UnkSpitSend written out, so that its locals sit below the query as in the original.
     u64 hash = id->Key();
@@ -103,7 +103,7 @@ void fn_7100846ca0(UnkHyperBeamGun_b56* self) {
     if (!query.result)
         return;
     base::global::StringPoolEntry* id = query.result->sources.data;
-    if (id == &g_unk_7101d47108->empty)
+    if (id == &g_string_pool->empty)
         return;
     u64 hash = id->Key();
     mode.id = 0;

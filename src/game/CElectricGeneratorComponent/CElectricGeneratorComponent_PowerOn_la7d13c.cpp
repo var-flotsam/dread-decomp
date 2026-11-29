@@ -172,6 +172,6 @@ void CElectricGeneratorComponent_SwitchOnAffectedSubAreas(UnkElectricGenerator_l
         }
     }
 
-    if (self->script.data != &g_unk_7101d47108->empty)
+    if (self->script.data != &g_string_pool->empty)
         fn_7100000790(self->script.Text(), "o", self->owner);
 }

@@ -503,7 +503,7 @@ typedef u32 UnkAliasU32_v;
 static inline const char* PathText(const CFilePathStrId& id) {
     ++*reinterpret_cast<UnkAliasU32_v*>(&reinterpret_cast<UnkIdTextData_v*>(id.data)->reads);
     const char* s = reinterpret_cast<UnkIdTextData_v*>(id.data)->str.data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 struct UnkMinimapOwner_v {

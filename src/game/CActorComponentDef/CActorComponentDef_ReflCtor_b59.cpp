@@ -22,7 +22,7 @@ struct UnkComponentDefEntry_b59 {
 
 static inline void CopyId(CStrId* id, StringPoolEntry* data) {
     id->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

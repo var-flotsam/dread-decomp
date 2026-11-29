@@ -6,12 +6,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;  // a file-path id
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
 
 // The same holder as EnsureFilePathPool, as the original's own copy of that static.
 inline void UnkEnsureFilePathPool_l08c174() {
-    static base::global::StringPoolHolder s_holder asm("g_unk_7101d47208")(
-        fn_7100080570(), &g_unk_7101d47200);
+    static base::global::UnkStringPoolHolder s_holder asm("g_unk_7101d47208")(
+        fn_7100080570(), &g_file_path_pool);
     StringPool_InitHeap();
 }
 
@@ -28,9 +28,9 @@ UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, 
         for (u32 i = list->count; i < want; ++i) {
             UnkPathIdMember* slot = &list->data[i];
             slot->data = nullptr;
-            if (!g_unk_7101d47200)
+            if (!g_file_path_pool)
                 UnkEnsureFilePathPool_l08c174();
-            slot->data = &g_unk_7101d47200->empty;
+            slot->data = &g_file_path_pool->empty;
         }
         list->count = want;
     }

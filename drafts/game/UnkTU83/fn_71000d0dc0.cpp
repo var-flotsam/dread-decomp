@@ -13,12 +13,12 @@ using base::global::FilePathStrIdBase;
 
 // Releases the id and leaves the empty one.
 static inline void Reset(CFilePathStrId* id) {
-    if (base::global::StringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id->data = &pool->empty;
@@ -28,7 +28,7 @@ static inline void Reset(CFilePathStrId* id) {
 // Takes the id and leaves the empty one behind.
 static inline void MoveConstruct(CFilePathStrId* dst, CFilePathStrId* src) {
     new (dst) FilePathStrIdBase(*src);
-    src->data = &g_unk_7101d47200->empty;
+    src->data = &g_file_path_pool->empty;
 }
 
 CFilePathStrId* fn_71000d0dc0(base::global::CRntVector<CFilePathStrId>* self, CFilePathStrId* it) {

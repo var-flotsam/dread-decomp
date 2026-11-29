@@ -86,7 +86,7 @@ void* fn_71011b8470(UnkGuiPathCache* self, const CFilePathStrId* key);
 // pass it in x1), so it must be declared or the port drops it (tools/forwarded_args.py).
 void* CGUIManager_GetOrLoadCachedByPath(UnkGuiPathCache* self, const base::global::CStrId* name) {
     CFilePathStrId key = fn_71011b85fc(self, name);
-    if (key.data == &g_unk_7101d47200->empty)
+    if (key.data == &g_file_path_pool->empty)
         return nullptr;
     if (UnkGuiPathNode* n = self->map.Find(reinterpret_cast<UnkGuiPathKeyData*>(key.data)))
         return n->value;

@@ -30,7 +30,7 @@ UnkReflValue fn_71011fde48(void*, char* obj, UnkReflValue* const* args) {
     CFilePathStrId* path = &target->path;
     if (value->data != path->data) {
         StringPoolEntry* d = value->data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

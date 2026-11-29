@@ -98,12 +98,12 @@ void fn_71009f5730(char* p) {
     self->field_0x12c = 0.0f;
     self->field_0x130 = 0.0f;
     self->field_0x134 = false;
-    new (&self->field_0x138) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x138) CStrId(g_empty_text, true);
     self->field_0x140 = false;
     self->field_0x141 = false;
-    new (&self->field_0x148) CFilePathStrId(g_unk_710162e2ed, true);
-    new (&self->field_0x150) CFilePathStrId(g_unk_710162e2ed, true);
-    CRntString_ConstructFromCString(&self->field_0x158, g_unk_710162e2ed);
+    new (&self->field_0x148) CFilePathStrId(g_empty_text, true);
+    new (&self->field_0x150) CFilePathStrId(g_empty_text, true);
+    CRntString_ConstructFromCString(&self->field_0x158, g_empty_text);
     self->field_0x188 = 0;
     self->field_0x190 = false;
     self->field_0x194 = UnkPair2_l9f5730{1.0f, 0.0f, 0.0f, 1.0f};
@@ -118,9 +118,9 @@ void fn_71009f5730(char* p) {
     self->field_0x1d0 = 3.40282347e+38f;
     self->field_0x1d4 = -3.40282347e+38f;
     self->field_0x1d8.data = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->field_0x1d8.data = &g_unk_7101d47200->empty;
+    self->field_0x1d8.data = &g_file_path_pool->empty;
     self->field_0x1e4 = 0.0f;
     self->field_0x1e8 = 0.0f;
     self->field_0x1ec = 0.0f;

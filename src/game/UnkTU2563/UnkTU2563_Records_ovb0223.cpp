@@ -518,7 +518,7 @@ void fn_7100e56634(UnkRec60IdArray_b0223* self, const UnkRec60IdArray_b0223* oth
         // Stored bytewise (the original reloads the count after it), then retained.
         base::global::StringPoolEntry* id = other->ids[i].data;
         __builtin_memcpy(&self->ids[i], &id, sizeof(id));
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
     }
 }
@@ -564,7 +564,7 @@ UnkRec60IdArray_b0223* fn_7100e56a74(UnkRec60IdArray_b0223* self, const UnkRec60
             // Stored bytewise (the original reloads the count after it), then retained.
             base::global::StringPoolEntry* id = other->ids[i].data;
             __builtin_memcpy(&self->ids[i], &id, sizeof(id));
-            if (&g_unk_7101d47108->empty != id)
+            if (&g_string_pool->empty != id)
                 ++id->ref_count;
         }
     }
@@ -607,7 +607,7 @@ void fn_7100e5d924(UnkStrIdVecMap_b0223* self, const UnkStrIdVecMap_b0223* other
         // Stored bytewise (the original reloads the count after it), then retained.
         base::global::StringPoolEntry* id = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &id, sizeof(id));
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
     }
 }
@@ -626,7 +626,7 @@ UnkStrIdVecMap_b0223* fn_7100e5db10(UnkStrIdVecMap_b0223* self, const UnkStrIdVe
         for (u64 i = 0; i < self->count; ++i) {
             base::global::StringPoolEntry* id = other->keys[i].data;
             __builtin_memcpy(&self->keys[i], &id, sizeof(id));
-            if (&g_unk_7101d47108->empty != id)
+            if (&g_string_pool->empty != id)
                 ++id->ref_count;
         }
     }
@@ -719,15 +719,15 @@ struct UnkMinimapId_b0223 {
     UnkMinimapId_b0223(UnkMinimapId_b0223&& other) {
         StringPoolEntry* d = other.data;
         data = d;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkMinimapId_b0223() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -838,9 +838,9 @@ struct UnkListItem_b0223 {
           field_0xc(other.field_0xc), field_0x10(other.field_0x10), field_0x14(other.field_0x14),
           field_0x18(other.field_0x18), field_0x1c(other.field_0x1c), field_0x20(other.field_0x20),
           field_0x24(other.field_0x24), name0(other.name0) {
-        other.name0 = &g_unk_7101d47108->empty;
+        other.name0 = &g_string_pool->empty;
         name1 = other.name1;
-        other.name1 = &g_unk_7101d47108->empty;
+        other.name1 = &g_string_pool->empty;
         list.MoveFrom(&other.list);
     }
     ~UnkListItem_b0223();

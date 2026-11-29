@@ -43,7 +43,7 @@ struct UnkSetEndAnimAction_l371808 {
 };
 
 static inline bool IsSet(const CStrId* id) {
-    return id->data != &g_unk_7101d47108->empty;
+    return id->data != &g_string_pool->empty;
 }
 
 s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {

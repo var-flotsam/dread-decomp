@@ -9,8 +9,8 @@ struct UnkEmptyPathId {
 
     __attribute__((always_inline)) UnkEmptyPathId() {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        data = &g_file_path_pool->empty;
     }
 };

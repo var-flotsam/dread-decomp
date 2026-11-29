@@ -202,7 +202,7 @@ void fn_7100ec3068(UnkNavPairArray_a3068* self, u32 n) {
                 base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkIdMember_a3068();
         }
         a->allocator->vf_0x48(a->keys);

@@ -106,7 +106,7 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
         }
     }
     const StringPoolEntry* chosen = side->data;
-    if (chosen == &g_unk_7101d47108->empty)
+    if (chosen == &g_string_pool->empty)
         return;
 
     UnkBufferString<0x80, g_unk_7101a1b750> name;

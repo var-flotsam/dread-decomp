@@ -62,7 +62,7 @@ struct UnkShotManager_b0011 {
     base::global::CRntVector<UnkListedObj*> field_0x1238;  // the shot lights
     u32 field_0x1260;
 
-    bool HasPath(u32 type, u32 variant) { return field_0x6c8[type][variant].ids.path.data != &g_unk_7101d47200->empty; }
+    bool HasPath(u32 type, u32 variant) { return field_0x6c8[type][variant].ids.path.data != &g_file_path_pool->empty; }
 };
 static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x1a0) == 0x1a0, "UnkShotManager_b0011 layout");
 static_assert(__builtin_offsetof(UnkShotManager_b0011, field_0x240) == 0x240, "UnkShotManager_b0011 layout");
@@ -90,7 +90,7 @@ using UnkDropPlayAtFn_b0011 = UnkSoundHandle (*)(UnkDropTarget*, const UnkStrIdP
 // manager when there is no player; the empty handle when the sound has no id or path.
 UnkSoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type, u32 variant, u32 flags) {
     UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_unk_7101d47108->empty || !self->HasPath(type, variant))
+    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
         return g_unk_7108b6c460;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -102,7 +102,7 @@ UnkSoundHandle fn_7100ed6910(UnkShotManager_b0011* self, void* source, u32 type,
 // The same without a source.
 UnkSoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant) {
     UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_unk_7101d47108->empty || !self->HasPath(type, variant))
+    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
         return g_unk_7108b6c460;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -114,7 +114,7 @@ UnkSoundHandle fn_7100ed6a10(UnkShotManager_b0011* self, u32 type, u32 variant) 
 // Stops the sound of a shot type and variant (the drop manager's with a 0.2 blend).
 void fn_7100ed6af0(UnkShotManager_b0011* self, u32 type, u32 variant) {
     UnkShotSound_b0011& sound = self->field_0x6c8[type][variant];
-    if (sound.ids.id.data == &g_unk_7101d47108->empty || !self->HasPath(type, variant))
+    if (sound.ids.id.data == &g_string_pool->empty || !self->HasPath(type, variant))
         return;
     const UnkStrIdPathPair* ids = &sound.ids;
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310))
@@ -249,7 +249,7 @@ UnkKeyValueRef_b0011* fn_7100edc7cc(UnkKeyValueRef_b0011* self, UnkKeyValueRef_b
     return self;
 }
 
-using UnkPathMember_b0011 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_b0011 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // A key and a file-path id held here, or (kind 2) pointers to them elsewhere.
 struct UnkKeyPathRef_b0011 {

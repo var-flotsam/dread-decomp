@@ -22,7 +22,7 @@ using base::global::UnkStringEntry;
 
 struct lua_State;
 
-using UnkPathMember_l092720 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l092720 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkTuneMgrView_b0019;
 void fn_7100fdc3c4(UnkTuneMgrView_b0019* manager, const u64* path, s32* first, s32* second);
@@ -45,7 +45,7 @@ struct UnkStreamName_l092720 {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l092720(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_l092720() {

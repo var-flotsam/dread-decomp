@@ -30,13 +30,13 @@ struct UnkDropSpawnVec3_ovb0096 {
 // count after the decrement, then the pool).
 struct UnkDropName_ovb0096 : base::global::StrIdBase {
     UnkDropName_ovb0096(const UnkDropName_ovb0096& other) : StrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     UnkDropName_ovb0096& operator=(const UnkDropName_ovb0096& other) {
         if (data != other.data) {
             base::global::StringPoolEntry* d = other.data;
-            base::global::StringPool* pool = g_unk_7101d47108;
+            base::global::StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -49,12 +49,12 @@ struct UnkDropName_ovb0096 : base::global::StrIdBase {
         return *this;
     }
     ~UnkDropName_ovb0096() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

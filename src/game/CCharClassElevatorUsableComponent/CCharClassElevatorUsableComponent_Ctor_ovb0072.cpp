@@ -23,7 +23,7 @@ struct UnkElevatorUsableDef_ovb0072 {
 
 static inline void CopyId_ovb0072(CStrId* id, StringPoolEntry* data) {
     id->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

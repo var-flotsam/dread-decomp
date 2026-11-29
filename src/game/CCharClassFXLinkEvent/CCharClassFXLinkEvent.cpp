@@ -27,11 +27,11 @@ void fn_7100bb2894(UnkFXLinkEvent* self) {
     self->vtable = g_unk_7101aa0f58 + 2;
     new (&self->sName) CStrId("", true);
     self->field_0x20 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x20 = &g_unk_7101d47108->empty;
+    self->field_0x20 = &g_string_pool->empty;
     self->field_0x40.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x40.data = &g_unk_7101d47108->empty;
+    self->field_0x40.data = &g_string_pool->empty;
 }

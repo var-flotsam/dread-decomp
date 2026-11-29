@@ -16,13 +16,13 @@ struct UnkIdPairRecord_lc8fef0 {
     // The second id's move: it is released, then takes the other's; the other gets the empty id of the
     // pool loaded before the release.
     void TakeSecond(CStrId& other) {
-        base::global::StringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool) {
             if (second.data && second.data != &pool->empty) {
                 --second.data->ref_count;
                 if (second.data->ref_count == 0) {
                     StringPool_Release(pool, second.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             second.data = &pool->empty;

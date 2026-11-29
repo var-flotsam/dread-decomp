@@ -70,11 +70,11 @@ static inline void Set(UnkSpawnPointObject_l12812c* obj, u64 key, void* in) {
 struct UnkFieldId_l12812c : StrIdBase {
     using StrIdBase::StrIdBase;
     ~UnkFieldId_l12812c() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -176,7 +176,7 @@ UnkMapRecord_ovb0036* fn_71002613ac(UnkRecordMap_ovb0036* self, UnkMapRecord_ovb
         UnkMapKey_ovb0036* keys = self->keys;
         u32 last = self->count - 1;
         keys[index].data = keys[last].data;
-        keys[last].data = &g_unk_7101d47108->empty;
+        keys[last].data = &g_string_pool->empty;
         self->keys[self->count - 1].~UnkMapKey_ovb0036();
     }
     --self->count;
@@ -231,7 +231,7 @@ void fn_7100260164(UnkIdVirtualRecordMap* map) {
                 asm("" : "+r"(src));  // the old keys are walked by pointer
                 StringPoolEntry* data = src->data;
                 keys[j].data = data;
-                if (&g_unk_7101d47108->empty != data)
+                if (&g_string_pool->empty != data)
                     ++data->ref_count;
                 src->~UnkMapKey_ovb0036();
             }
@@ -271,14 +271,14 @@ struct UnkKeyData_ovb0036 {
 UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMapKey_ovb0036* key) {
     ++reinterpret_cast<UnkKeyData_ovb0036*>(key->data)->uses;
     const char* text = reinterpret_cast<UnkKeyData_ovb0036*>(key->data)->text;
-    UnkNewRecord_ovb0036 record(text ? text : g_unk_710162e2ed, self);
+    UnkNewRecord_ovb0036 record(text ? text : g_empty_text, self);
     UnkRecordMap_ovb0036* map = &self->map;
     if (map->count == map->capacity)
         fn_710025fdf4(reinterpret_cast<UnkIdVirtualRecordMap*>(map), map->step + map->count);
     UnkMapKey_ovb0036* slot = &map->keys[map->count];
     StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
     fn_7100262f74(&map->values[map->count], reinterpret_cast<UnkMapRecord_ovb0036*>(&record));
     u32 count = ++map->count;
@@ -373,7 +373,7 @@ base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, Stri
     if (node) {
         StringPoolEntry* data = *key;
         node->key = data;
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
         node->value.data = nullptr;
         node->value.count = 0;

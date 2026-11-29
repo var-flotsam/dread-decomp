@@ -174,7 +174,7 @@ void fn_7101119fec(UnkSpawnGroup_l119fec* self) {
     }
 
     UnkSpawnGroupTracker_l119fec* tracker;
-    if (self->shape_name.data == &g_unk_7101d47108->empty)
+    if (self->shape_name.data == &g_string_pool->empty)
         tracker = reinterpret_cast<UnkSpawnGroupTracker_l119fec*>(fn_710028aca8(self->owner));
     else
         tracker = reinterpret_cast<UnkSpawnGroupTracker_l119fec*>(fn_71009143d8(&self->shape_name));

@@ -121,7 +121,7 @@ void CGoliathXBurstProjectionBombMovement_SpawnBombOrTrackerFxAtOwner(UnkGoliath
     self->fx = nullptr;
 
     if (self->owner->field_0x280) {
-        const FilePathStrIdBase& source = self->field_0x7c > 0.0f ? g_unk_71726e5cb8 : g_unk_71726e5cb0;
+        const UnkFilePathStrIdBase& source = self->field_0x7c > 0.0f ? g_unk_71726e5cb8 : g_unk_71726e5cb0;
         CFilePathStrId path(reinterpret_cast<const CFilePathStrId&>(source));
         UnkFxObject_ovb0041* fx = fn_71003b7db0(ModelManager(), &path, false, true);
         self->fx = fx;

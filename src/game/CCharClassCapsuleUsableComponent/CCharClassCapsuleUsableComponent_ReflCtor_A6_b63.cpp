@@ -22,7 +22,7 @@ struct UnkCapsuleUsableDef_A6_b63 {
 
 static inline void CopyId_A6_b63(CStrId* id, StringPoolEntry* data) {
     id->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

@@ -143,8 +143,8 @@ void fn_7100a6c9f4(UnkAp_la6c9f4* self) {
     callbacks.field_0x30 = 0;
     callbacks.vtable = g_unk_7101a33fa0 + 2;
     callbacks.field_0x38 = 0;
-    new (&callbacks.id_0x40) CStrId(g_unk_710162e2ed, true);
-    new (&callbacks.id_0x48) CStrId(g_unk_710162e2ed, true);
+    new (&callbacks.id_0x40) CStrId(g_empty_text, true);
+    new (&callbacks.id_0x48) CStrId(g_empty_text, true);
     callbacks.field_0x50 = 0;
     new (&callbacks.id_0x58) CStrId(base::global::CStrId::Empty());
 
@@ -195,8 +195,8 @@ void fn_7100a6c9f4(UnkAp_la6c9f4* self) {
     fn_7100065efc(reinterpret_cast<char*>(self->field_0x978));
 
     self->name.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    self->name.data = &g_string_pool->empty;
     self->field_0x998 = false;
 }

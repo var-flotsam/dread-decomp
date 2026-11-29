@@ -43,7 +43,7 @@ static inline void SendHudEvent_ovb0103(UnkIngameMenuHud* hud, const char* name)
 }
 
 void CMissileBaseGun_ConsumeOneAmmo(UnkMissileGun_ovb0103* self) {
-    if (self->ammo.id.data == &g_unk_7101d47108->empty)
+    if (self->ammo.id.data == &g_string_pool->empty)
         return;
     f32 amount = fn_7101142928(self->owner->inventory, self->ammo) - 1.0f;
     if (amount <= 0.0f) {
@@ -97,7 +97,7 @@ bool CMissileBaseGun_CanFire(UnkLockOnMissileGun_b49a4* gun) {
         return false;
     if (!fn_7100835a14(reinterpret_cast<UnkPrimaryGun_A4_b76*>(self)))
         return false;
-    if (self->name.data == &g_unk_7101d47108->empty)
+    if (self->name.data == &g_string_pool->empty)
         return false;
     UnkSubAreaGuiCache* cache = GuiCache_ovb0103();
     return fn_710119db04(cache, reinterpret_cast<const base::global::CStrId*>(reinterpret_cast<u8*>(self) + 0x10)) > 0;

@@ -38,9 +38,9 @@ static_assert(__builtin_offsetof(UnkUsable_la7b494, fFadeInTime) == 0x1b0, "layo
 
 static inline void InitEmpty(base::global::StrIdBase* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100a7b494(UnkShipRechargeDef* def) {

@@ -131,7 +131,7 @@ struct UnkMusicDefCounted_dbd98 {
     u32 value;
 };
 
-using UnkPathId_dbd98 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathId_dbd98 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 static inline void ClearPaths(UnkPathVec_b0019& paths) {
     for (u64 i = 0; i < paths.count; ++i)
@@ -153,7 +153,7 @@ static inline UnkPathRecord_b0019& AddPath(UnkPathVec_b0019& paths) {
 static inline const char* KindName(s32 kind) {
     if ((u32)kind <= 7)
         return g_unk_7101cac300[kind];
-    return g_unk_710162e2ed;
+    return g_empty_text;
 }
 
 void fn_7100fdbd98(UnkMusicManagerDefs_dbd98* self, const void* unused, s32 kind, UnkMusicDefRequest_dbd98* first,

@@ -20,24 +20,24 @@ struct UnkBlendPath_ovb0000 : base::global::FilePathStrIdBase {
     // The empty path (as CFilePathStrId's default constructor).
     UnkBlendPath_ovb0000() {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        data = &g_file_path_pool->empty;
     }
     UnkBlendPath_ovb0000(const UnkBlendPath_ovb0000& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkBlendPath_ovb0000(UnkBlendPath_ovb0000&& other) : FilePathStrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkBlendPath_ovb0000() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

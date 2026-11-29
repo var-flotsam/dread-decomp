@@ -16,12 +16,12 @@ struct UnkMinimapEmptyStrId {
 
     __attribute__((always_inline)) UnkMinimapEmptyStrId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     __attribute__((always_inline)) UnkMinimapEmptyStrId(UnkMinimapEmptyStrId&& other) : data(other.data) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
 };
 
@@ -144,7 +144,7 @@ struct UnkMinimapKeyedItem {
     __attribute__((always_inline)) UnkMinimapKeyedItem(UnkMinimapKeyedItem&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc), name(other.name) {
-        other.name = &g_unk_7101d47108->empty;
+        other.name = &g_string_pool->empty;
         MoveList(&list0, &other.list0);
         MoveList(&list1, &other.list1);
         field_0x68 = other.field_0x68;
@@ -182,9 +182,9 @@ struct UnkMinimapKeyedItem2 {
           field_0xc(other.field_0xc), field_0x10(other.field_0x10), field_0x14(other.field_0x14),
           field_0x18(other.field_0x18), field_0x1c(other.field_0x1c), field_0x20(other.field_0x20),
           field_0x24(other.field_0x24), name0(other.name0) {
-        other.name0 = &g_unk_7101d47108->empty;
+        other.name0 = &g_string_pool->empty;
         name1 = other.name1;
-        other.name1 = &g_unk_7101d47108->empty;
+        other.name1 = &g_string_pool->empty;
         UnkMinimapKeyedItem::MoveList(&list, &other.list);
     }
 };
@@ -215,7 +215,7 @@ static_assert(sizeof(UnkMinimapKeyedItem3) == 0x60, "layout");
 static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrId* key) {
     base::global::StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 static inline void CopyKey(u64* slot, const u64* key) {
@@ -307,7 +307,7 @@ static inline void CopyIndices(base::global::CRntVector<u16>* list, const base::
 // Its move constructor: the id is taken, the arrays are copied.
 __attribute__((flatten)) void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimapPathItem* other) {
     self->name = other->name;
-    other->name = &g_unk_7101d47108->empty;
+    other->name = &g_string_pool->empty;
     fn_71000cbae4(reinterpret_cast<UnkPart48*>(self->points),
                   reinterpret_cast<const UnkPart48*>(other->points));
     CopyIndices(&self->indices, &other->indices);
@@ -322,7 +322,7 @@ struct UnkMinimapStrId {
     base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkMinimapStrId(const UnkMinimapStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };

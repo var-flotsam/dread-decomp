@@ -144,9 +144,9 @@ u32 fn_710037d2c4(UnkComputeAttackPosition_l37d2c4* self) {
     ComputePosition(self);
     if (!self->found)
         return 6;
-    if (self->found_record != &g_unk_7101d47108->empty)
+    if (self->found_record != &g_string_pool->empty)
         fn_7100395474(reinterpret_cast<UnkSelf*>(self), &self->found_record, self->field_0x48);
-    if (self->position_record != &g_unk_7101d47108->empty)
+    if (self->position_record != &g_string_pool->empty)
         fn_7100395600(reinterpret_cast<UnkSelf*>(self), &self->position_record, &self->position);
     return 5;
 }

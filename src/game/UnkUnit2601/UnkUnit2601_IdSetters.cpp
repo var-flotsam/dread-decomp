@@ -45,7 +45,7 @@ static inline __attribute__((always_inline)) const T* PickArg_ids(UnkValueSource
 static inline __attribute__((always_inline)) void AssignPath_ids(CFilePathStrId* self, const CFilePathStrId& other) {
     if (self->data != other.data) {
         StringPoolEntry* d = other.data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (self->data != &pool->empty) {
