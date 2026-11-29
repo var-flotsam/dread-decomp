@@ -297,7 +297,7 @@ address,size,name,name_source,subsystem,status
 0x71002095dc,212,fn_71002095dc,unknown,unknown,O
 0x71002096b0,36,fn_71002096b0,unknown,unknown,O
 0x71002096d4,120,fn_71002096d4,unknown,engine/reflection?,O
-0x710020974c,344,fn_710020974c,unknown,unknown,U
+0x710020974c,344,fn_710020974c,unknown,unknown,O
 0x71002098a4,188,fn_71002098a4,unknown,engine/reflection?,O
 0x7100209960,8,fn_7100209960,unknown,unknown,O
 0x7100209968,276,fn_7100209968,unknown,engine/reflection?,O
@@ -3849,7 +3849,7 @@ address,size,name,name_source,subsystem,status
 0x71002b2afc,116,fn_71002b2afc,unknown,game/components?,O
 0x71002b2b70,60,fn_71002b2b70,unknown,game/components?,O
 0x71002b2bac,212,fn_71002b2bac,unknown,game/components?,O
-0x71002b2c80,396,fn_71002b2c80,unknown,ai/navmesh?,U
+0x71002b2c80,396,fn_71002b2c80,unknown,ai/navmesh?,O
 0x71002b2e10,140,fn_71002b2e10,unknown,unknown,O
 0x71002b2e9c,204,ConstructNavMeshItem,inferred,ai/navmesh?,O
 0x71002b2f68,428,fn_71002b2f68,unknown,ai/navmesh?,m

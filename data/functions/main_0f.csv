@@ -313,7 +313,7 @@ address,size,name,name_source,subsystem,status
 0x7100f12504,1280,fn_7100f12504,unknown,unknown,U
 0x7100f12a04,4,fn_7100f12a04,unknown,game/ai?,O
 0x7100f12a08,272,fn_7100f12a08,unknown,unknown,O
-0x7100f12b18,344,fn_7100f12b18,unknown,unknown,U
+0x7100f12b18,344,fn_7100f12b18,unknown,unknown,O
 0x7100f12c70,28,fn_7100f12c70,unknown,unknown,O
 0x7100f12c8c,4,operator.delete,symbol,unknown,O
 0x7100f12c90,596,fn_7100f12c90,unknown,unknown,U
