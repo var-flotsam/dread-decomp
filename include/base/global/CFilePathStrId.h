@@ -41,59 +41,59 @@ public:
     // The global empty file-path id (g_unk_7101d470e8, below): default paths are copied from it.
     static CFilePathStrId& Empty();
 
-    CFilePathStrId(const char* str, bool flag) asm("fn_71000166c8");  // fn_71000166c8
+    CFilePathStrId(const char* str, bool flag);  // fn_71000166c8
     // The same constructor defined inline, on this pool (as StrIdBase's; reflected default
     // values inline it for the empty path, so only the pool check and the empty id remain).
     __attribute__((always_inline)) CFilePathStrId(StrIdInline, const char* str, bool flag) {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!FilePathStrIdPool())
             EnsureFilePathPool();
         if (str) {
             u64 length = __builtin_strlen(str);
             if (length) {
                 u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(g_unk_7101d47200, hash);
+                data = StringPool_Find(FilePathStrIdPool(), hash);
                 if (data)
                     ++data->ref_count;
                 else
-                    data = StringPool_Insert(g_unk_7101d47200, hash, str, length, flag);
+                    data = StringPool_Insert(FilePathStrIdPool(), hash, str, length, flag);
             }
         }
         if (!data)
-            data = &g_unk_7101d47200->empty;
+            data = &FilePathStrIdPool()->empty;
     }
     CFilePathStrId(const CFilePathStrId& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&FilePathStrIdPool()->empty != data)
             ++data->ref_count;
     }
     // The same copy, reading the other id's pointer instead of copying its base whole: the form the
     // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
     CFilePathStrId(CopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
-        if (&g_unk_7101d47200->empty != data)
+        if (&FilePathStrIdPool()->empty != data)
             ++data->ref_count;
     }
     // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = FilePathStrIdPool();
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = FilePathStrIdPool();
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &FilePathStrIdPool()->empty;
         return *this;
     }
     // As CStrId's, on this pool: the new string gains a reference before the old one is released.
     CFilePathStrId& operator=(const CFilePathStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = FilePathStrIdPool();
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -108,18 +108,18 @@ public:
     // The empty path, as the reflected default value builds it.
     CFilePathStrId() {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!FilePathStrIdPool())
             EnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        data = &FilePathStrIdPool()->empty;
     }
     // Releases in two steps, as CStrId's destructor does.
     ~CFilePathStrId() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = FilePathStrIdPool()) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = FilePathStrIdPool();
                 }
             }
             data = &pool->empty;
@@ -130,8 +130,7 @@ public:
     bool operator==(const CFilePathStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
     u32 Hash() const {
-        const UnkHashedString* string = static_cast<const UnkHashedString*>(data);
-        return string->hash[0] ^ string->hash[1];
+        return data->hash[0] ^ data->hash[1];
     }
 };
 

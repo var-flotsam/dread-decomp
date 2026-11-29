@@ -58,6 +58,11 @@ extern const char g_unk_710162e2ed[] __attribute__((visibility("hidden")));
 // The global string pool (reached through the GOT).
 extern base::global::StringPool* g_unk_7101d47108;
 extern base::global::StringPool* g_unk_7101d47200;  // CFilePathStrId's pool (base/global/CFilePathStrId.h)
+namespace base::global {
+// The two pools as the id types read them: each is null until the first id of its kind is built.
+inline StringPool* StrIdPool() { return g_unk_7101d47108; }
+inline StringPool* FilePathStrIdPool() { return g_unk_7101d47200; }
+}  // namespace base::global
 void StringPool_Release(base::global::StringPool* pool, base::global::StringPoolEntry* data);
 u64 StringCrc64(const char* str, u64 length);  // CRC64 of a string
 base::global::StringPoolEntry* StringPool_Find(base::global::StringPool* pool, u64 hash);  // lookup
@@ -103,28 +108,28 @@ public:
     // The same constructor, defined inline (matches fn_71000003d4 out of line).
     __attribute__((always_inline)) StrIdBase(StrIdInline, const char* str, bool flag) {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!StrIdPool())
             EnsureStringPool();
         if (str) {
             u64 length = __builtin_strlen(str);
             if (length) {
                 u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(g_unk_7101d47108, hash);
+                data = StringPool_Find(StrIdPool(), hash);
                 if (data)
                     ++data->ref_count;
                 else
-                    data = StringPool_Insert(g_unk_7101d47108, hash, str, length, flag);
+                    data = StringPool_Insert(StrIdPool(), hash, str, length, flag);
             }
         }
         if (!data)
-            data = &g_unk_7101d47108->empty;
+            data = &StrIdPool()->empty;
     }
     StrIdBase(const StrIdBase& other) = default;
 
     // The id's text, counting the read (inlined wherever an id is shown or compared as text).
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_unk_710162e2ed;
+        return data->text ? data->text : "";
     }
 
 protected:
@@ -136,18 +141,18 @@ protected:
     // two steps (the original reloads `data` and the count after the decrement). The
     // moved-from id gets the empty string of a freshly loaded pool.
     void MoveFrom(StrIdBase& other) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = StrIdPool();
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = StrIdPool();
                 }
             }
         }
         data = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &StrIdPool()->empty;
     }
 };
 
@@ -163,7 +168,7 @@ public:
     static CStrId& Empty();
 
     CStrId(const CStrId& other) : StrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&StrIdPool()->empty != data)
             ++data->ref_count;
     }
     CStrId& operator=(CStrId&& other) {
@@ -175,7 +180,7 @@ public:
     CStrId& operator=(const CStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = StrIdPool();
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -190,12 +195,12 @@ public:
     // The count is decremented, then tested (the dictionaries' clears and move-assignments reload it after
     // the store); where nothing is stored in between, both forms compile the same.
     ~CStrId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = StrIdPool()) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = StrIdPool();
                 }
             }
             data = &pool->empty;
@@ -204,12 +209,12 @@ public:
     // The release part of ReleaseAndTake on its own (fn_71002ee65c): the same two-step release,
     // leaving the empty id.
     void Reset() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = StrIdPool()) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = StrIdPool();
                 }
             }
             data = &pool->empty;
@@ -219,18 +224,18 @@ public:
     // released like a destructor would, but in two steps (the original reloads `data` and the
     // count after the decrement), then takes the other's; the other gets the empty id.
     void ReleaseAndTake(CStrId& other) {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = StrIdPool()) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = StrIdPool();
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &StrIdPool()->empty;
     }
     // ReleaseAndTake as the move of the keyed arrays' iterator values and of their records
     // (fn_7100e558f8, fn_7100e5ae40): the moved-from id gets the empty id through a store with no
@@ -243,7 +248,7 @@ public:
         union Slot {
             StringPoolEntry* p;
         };
-        reinterpret_cast<Slot*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<Slot*>(&other.data)->p = &StrIdPool()->empty;
     }
     // The same take into a slot that holds no id yet (an array's grown or moved-into storage):
     // nothing is released first (fn_71002a6d38, fn_7100e6164c).
@@ -252,15 +257,14 @@ public:
         union Slot {
             StringPoolEntry* p;
         };
-        reinterpret_cast<Slot*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<Slot*>(&other.data)->p = &StrIdPool()->empty;
     }
 
     // Ids are equal when they share the pooled string.
     bool operator==(const CStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
     u32 Hash() const {
-        const UnkHashedString* string = static_cast<const UnkHashedString*>(data);
-        return string->hash[0] ^ string->hash[1];
+        return data->hash[0] ^ data->hash[1];
     }
 };
 
@@ -279,7 +283,7 @@ public:
         return *this;
     }
     ~UnkStrId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = StrIdPool()) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
