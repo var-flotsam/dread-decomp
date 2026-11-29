@@ -70,7 +70,7 @@ void fn_71011787dc(UnkAnimTags_ovb0010* self, bool flag);
 void fn_7101178e08(UnkActorTarget* target, u32 value, bool apply, bool flag, f32 time);
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
 void fn_710117eb1c(base::UnkCountedDeferredSet<void>* self, void* value);
-void CAnimationComponent_EndListenersWalk(base::UnkCountedDeferredWalk<void>* walk);
+void fn_710117ecb0(base::UnkCountedDeferredWalk<void>* walk);
 void fn_7101179d08(UnkAnimationComponent* self, UnkStruct_71007142e8* motion, const void* key);
 
 struct UnkAnimationComponent;

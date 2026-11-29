@@ -22,6 +22,9 @@ using base::reflection::Destroy;
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCooldownXBossFireBallDef.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
@@ -184,27 +187,9 @@ void fn_71004ba8b4();
 void fn_71004bc620();
 void fn_71004bc688();
 void fn_71004bc694();
-void fn_71004bc6a4();
-void fn_71004bc6b8();
-void fn_71004bc6c0();
-void fn_71004bc6d4();
-void fn_71004bc6dc();
-void fn_71004bc6e8();
-void fn_71004bc6f4();
-void fn_71004bc6f8();
-void fn_71004bc70c();
 void fn_71004bc890();
 void fn_71004bc8f8();
 void fn_71004bc904();
-void fn_71004bc914();
-void fn_71004bc928();
-void fn_71004bc930();
-void fn_71004bc944();
-void fn_71004bc94c();
-void fn_71004bc958();
-void fn_71004bc964();
-void fn_71004bc968();
-void fn_71004bc97c();
 void fn_71004bfff0();
 void fn_71004bfff8();
 void fn_71004c0058();
@@ -227,60 +212,34 @@ void fn_71004c0b88();
 void fn_71004c0b94();
 void fn_71004c0bac();
 void fn_71004c0c54();
-struct UnkRefl_fn_71004bc4b0;
-struct UnkRefl_fn_71004b7e3c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004bc4b0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004bc6d4;
-    static constexpr SlotFn copy_construct = &fn_71004bc6dc;
-    static constexpr SlotFn move_construct = &fn_71004bc6e8;
-    static constexpr SlotFn destroy = &fn_71004bc6f4;
-    static constexpr SlotFn copy_assign = &fn_71004bc6f8;
-    static constexpr SlotFn move_assign = &fn_71004bc70c;
-    static constexpr SlotFn equals = &fn_71004bc6a4;
-    static constexpr SlotFn hash = &fn_71004bc6b8;
-    static constexpr SlotFn type_of = &fn_71004bc6c0;
     static constexpr SlotFn get = &fn_71004bc620;
     static constexpr SlotFn set = &fn_71004bc688;
     static constexpr SlotFn increment = &fn_71004bc694;
     static const CType* pointee() { return CCooldownXBossFireBallDef::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004b7e3c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementIterator";
-    using Init = UnkRefl_fn_71004bc4b0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004bc4b0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004b7e3c>();
-struct UnkRefl_fn_71004bc720;
-struct UnkRefl_fn_71004b7f18;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004bc720> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004bc944;
-    static constexpr SlotFn copy_construct = &fn_71004bc94c;
-    static constexpr SlotFn move_construct = &fn_71004bc958;
-    static constexpr SlotFn destroy = &fn_71004bc964;
-    static constexpr SlotFn copy_assign = &fn_71004bc968;
-    static constexpr SlotFn move_assign = &fn_71004bc97c;
-    static constexpr SlotFn equals = &fn_71004bc914;
-    static constexpr SlotFn hash = &fn_71004bc928;
-    static constexpr SlotFn type_of = &fn_71004bc930;
     static constexpr SlotFn get = &fn_71004bc890;
     static constexpr SlotFn set = &fn_71004bc8f8;
     static constexpr SlotFn increment = &fn_71004bc904;
     static const CType* pointee() { return CCooldownXBossFireBallDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004b7f18> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator";
-    using Init = UnkRefl_fn_71004bc720;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004bc720*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004b7f18>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossFireBallDef>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_71004b8bd4;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_71004b8bd4> {

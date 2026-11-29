@@ -14,6 +14,6 @@ struct UnkModelEntry_A5_b67;
 struct UnkMultiModel_A5_b67;
 bool fn_7100938fcc(UnkMultiModel_A5_b67* self, UnkModelEntry_A5_b67* entry);
 bool CMultiModelUpdaterComponent_SelectModelByName(void* updater, const u64* id);
-void CMultiModelUpdaterComponent_DestroyModelMapValue(UnkStrIdPathResource* self);
-void CMultiModelUpdaterComponent_CopyConstructModelMapValue(UnkModelValue_b0119* self, const UnkModelValue_b0119* other);
+void fn_7100938dec(UnkStrIdPathResource* self);
+void fn_7100939804(UnkModelValue_b0119* self, const UnkModelValue_b0119* other);
 bool CMultiModelUpdaterComponent_AddModel(UnkMultiModel_l93852c* self, const base::global::CStrId* name, const base::global::CFilePathStrId* path);

@@ -55,7 +55,7 @@ void fn_7101157530(UnkParentPoolList* self) {
 
 // Removes `node` and returns the node after it; after the first or the last node, the new first or
 // last one. A node that isn't in the list is left alone (null).
-UnkFXIdNode* CFXComponent_EraseIdListNode(UnkParentPoolList* self, UnkFXIdNode* node) {
+UnkFXIdNode* fn_7101157324(UnkParentPoolList* self, UnkFXIdNode* node) {
     if (Head(self) == node) {
         if (!node)
             return nullptr;

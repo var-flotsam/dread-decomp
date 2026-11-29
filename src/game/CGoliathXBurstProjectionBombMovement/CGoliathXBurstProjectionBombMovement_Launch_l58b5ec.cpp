@@ -24,7 +24,7 @@ void fn_7100146e0c(UnkSwitchObject* self, bool enable);
 struct UnkBurstBombKey_l58b5ec;
 extern UnkBurstBombKey_l58b5ec g_unk_710164a020;  // reached through the GOT
 
-void CGoliathXBurstProjectionBombMovement_ConstructVec3ArrayFromValues(UnkBombVector_b49* self, const UnkBombValue_b49* values, u64 count, u32 step,
+void fn_710058beec(UnkBombVector_b49* self, const UnkBombValue_b49* values, u64 count, u32 step,
                    base::IAllocator* allocator, u32 flags);
 
 // Takes over other's array, leaving it empty (CRntVector's move assignment).
@@ -112,7 +112,7 @@ void CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel(Un
         UnkBombVector_b49 directions;
         const UnkVec3f values[4] = {UnkVec3f(1.0f, 0.0f, 0.0f), UnkVec3f(-1.0f, 0.0f, 0.0f), UnkVec3f(0.0f, 1.0f, 0.0f),
                                     UnkVec3f(0.0f, -1.0f, 0.0f)};
-        CGoliathXBurstProjectionBombMovement_ConstructVec3ArrayFromValues(&directions, reinterpret_cast<const UnkBombValue_b49*>(values), 4, 10, nullptr, 0xf);
+        fn_710058beec(&directions, reinterpret_cast<const UnkBombValue_b49*>(values), 4, 10, nullptr, 0xf);
         MoveAssign(&self->directions, &directions);
         Free(&directions);
     }

@@ -4,11 +4,13 @@
 // trying once more with the other offset when asked. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
+#include "game/UnkTU2510.h"
 
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
@@ -26,10 +28,6 @@ struct UnkMorphVec3 {
 };
 
 UnkMorphVec3 fn_7100943118(UnkMorphMovement* self, bool flag);
-bool fn_7100d5bfbc(UnkTree* self, u32 mask, UnkBvhCollider* shape, void* arg, u32 arg2);
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const base::math::CVector3D* pos, base::math::CVector3D* out_point, UnkCollisionHit* out_hit,
-                   const base::math::CVector3D* dir);
 
 // What the tracked actor's movement hands out: its collision shape.
 struct UnkProbeBody_ldf34c8 {

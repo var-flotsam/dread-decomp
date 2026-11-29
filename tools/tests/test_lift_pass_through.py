@@ -210,6 +210,28 @@ class Definitions(unittest.TestCase):
         self.assertEqual(self.name('__attribute__((noinline)) __attribute__((visibility("hidden"))) u32 fn_7100001718(int x) {'),
                          "7100001718")
 
+    def test_a_definition_under_a_mapped_name(self):
+        """A function the name map names is defined with no address in the text (tools/rename.py renames the
+        definition): it counts as defined, or a generator defines it a second time (src/clones/ took
+        CStrId_Destroy, 0x710000051c, as a new candidate)."""
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "src" / "game"
+            src.mkdir(parents=True)
+            (src / "a.cpp").write_text(
+                "void CStrId_Destroy(void* id) {\n    Reset(id);\n}\n"            # a mapped free function
+                "u32 UnkFoo::Count(int x) const\n{\n    return Other(x);\n}\n"      # a mapped member
+                "void CStrId_Construct(void* id, const char* text);\n"             # a declaration only
+                "void f() {\n    CStrId_Hash(nullptr);\n}\n"                        # a call, not at the line's start
+                "// void CStrId_Find(void* id) {\n"                                # a comment
+                "void fn_7100001714() {}\n", encoding="utf-8")
+            mapped = {"CStrId_Destroy": 0x710000051C, "UnkFoo::Count": 0x7100000600, "CStrId_Construct": 0x71000003D4,
+                      "CStrId_Hash": 0x7100000700, "CStrId_Find": 0x7100000800, "Count": 0x7100000900}
+            with mock.patch.object(gen_lift, "ROOT", Path(tmp)), mock.patch.object(gen_lift, "_MAPPED_NAMES", mapped):
+                self.assertEqual(gen_lift.defined_outside(Path(tmp) / "src" / "lifted"),
+                                 {0x710000051C, 0x7100000600, 0x7100001714})
+
 
 if __name__ == "__main__":
     unittest.main()

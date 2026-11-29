@@ -54,7 +54,7 @@ void CEmmyGrabSamusAttack_InitStatics() {
     g.bands[3] = 100.0f;
     {
         UnkInlineStr50 strs[4] = {"4m", "3m", "2m", "1m"};
-        CEmmyGrabSamusAttack_InitInlineStrArray4FromList(g.band_names, strs, 4);
+        fn_7100505000(g.band_names, strs, 4);
     }
     __cxa_atexit(fn_710050512c, g.band_names, g_unk_7101a19000);
     InitInlineStr50(&g.tunnel_suffix, "_tunnel");

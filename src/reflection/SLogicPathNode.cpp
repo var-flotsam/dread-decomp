@@ -20,6 +20,9 @@ using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/SLogicPathNode.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
@@ -172,27 +175,9 @@ const base::reflection::CType* fn_7101057858();
 void fn_710105a6b8();
 void fn_710105a720();
 void fn_710105a72c();
-void fn_710105a73c();
-void fn_710105a750();
-void fn_710105a758();
-void fn_710105a76c();
-void fn_710105a774();
-void fn_710105a780();
-void fn_710105a78c();
-void fn_710105a790();
-void fn_710105a7a4();
 void fn_710105a928();
 void fn_710105a990();
 void fn_710105a99c();
-void fn_710105a9ac();
-void fn_710105a9c0();
-void fn_710105a9c8();
-void fn_710105a9dc();
-void fn_710105a9e4();
-void fn_710105a9f0();
-void fn_710105a9fc();
-void fn_710105aa00();
-void fn_710105aa14();
 void fn_710105b218();
 void fn_710105b280();
 void fn_710105b28c();
@@ -261,60 +246,34 @@ void fn_710105faec();
 void fn_710105faf8();
 void fn_710105fb10();
 void fn_710105fc24();
-struct UnkRefl_fn_710105a548;
-struct UnkRefl_fn_71010561fc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710105a548> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710105a76c;
-    static constexpr SlotFn copy_construct = &fn_710105a774;
-    static constexpr SlotFn move_construct = &fn_710105a780;
-    static constexpr SlotFn destroy = &fn_710105a78c;
-    static constexpr SlotFn copy_assign = &fn_710105a790;
-    static constexpr SlotFn move_assign = &fn_710105a7a4;
-    static constexpr SlotFn equals = &fn_710105a73c;
-    static constexpr SlotFn hash = &fn_710105a750;
-    static constexpr SlotFn type_of = &fn_710105a758;
     static constexpr SlotFn get = &fn_710105a6b8;
     static constexpr SlotFn set = &fn_710105a720;
     static constexpr SlotFn increment = &fn_710105a72c;
     static const CType* pointee() { return SLogicPathNode::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010561fc> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementIterator";
-    using Init = UnkRefl_fn_710105a548;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710105a548*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010561fc>();
-struct UnkRefl_fn_710105a7b8;
-struct UnkRefl_fn_71010562d8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710105a7b8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710105a9dc;
-    static constexpr SlotFn copy_construct = &fn_710105a9e4;
-    static constexpr SlotFn move_construct = &fn_710105a9f0;
-    static constexpr SlotFn destroy = &fn_710105a9fc;
-    static constexpr SlotFn copy_assign = &fn_710105aa00;
-    static constexpr SlotFn move_assign = &fn_710105aa14;
-    static constexpr SlotFn equals = &fn_710105a9ac;
-    static constexpr SlotFn hash = &fn_710105a9c0;
-    static constexpr SlotFn type_of = &fn_710105a9c8;
     static constexpr SlotFn get = &fn_710105a928;
     static constexpr SlotFn set = &fn_710105a990;
     static constexpr SlotFn increment = &fn_710105a99c;
     static const CType* pointee() { return SLogicPathNode::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010562d8> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator";
-    using Init = UnkRefl_fn_710105a7b8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710105a7b8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010562d8>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SLogicPathNode>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7101056f94;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7101056f94> {

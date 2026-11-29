@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CPolypFallPattern.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -81,15 +82,6 @@ DREAD_REFLECTED_CLASS(CCharClassHydrogigaPolypsAttack, CCharClassHydrogigaAttack
 void fn_71005afc08();
 void fn_71005afc70();
 void fn_71005afc7c();
-void fn_71005afc8c();
-void fn_71005afca0();
-void fn_71005afca8();
-void fn_71005afcbc();
-void fn_71005afcc4();
-void fn_71005afcd0();
-void fn_71005afcdc();
-void fn_71005afce0();
-void fn_71005afcf4();
 void fn_71005afe68();
 void fn_71005afed0();
 void fn_71005afef4();
@@ -100,33 +92,20 @@ void fn_71005aff28();
 void fn_71005aff30();
 void fn_71005aff40();
 void fn_71005aff60();
-struct UnkRefl_fn_71005afa98;
-struct UnkRefl_fn_71005adf20;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71005afa98> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CPolypFallPattern*>::TypeOf(const void*) { return *base::reflection::PointerType<CPolypFallPattern*>::Get(); }
+template struct base::reflection::ValueOps<CPolypFallPattern*>;
+template <>
+struct base::reflection::PointerTypeDescription<CPolypFallPattern*> : base::reflection::ValueOpsDescription<CPolypFallPattern*> {
+    static constexpr const char* name = "CPolypFallPattern*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71005afcbc;
-    static constexpr SlotFn copy_construct = &fn_71005afcc4;
-    static constexpr SlotFn move_construct = &fn_71005afcd0;
-    static constexpr SlotFn destroy = &fn_71005afcdc;
-    static constexpr SlotFn copy_assign = &fn_71005afce0;
-    static constexpr SlotFn move_assign = &fn_71005afcf4;
-    static constexpr SlotFn equals = &fn_71005afc8c;
-    static constexpr SlotFn hash = &fn_71005afca0;
-    static constexpr SlotFn type_of = &fn_71005afca8;
     static constexpr SlotFn get = &fn_71005afc08;
     static constexpr SlotFn set = &fn_71005afc70;
     static constexpr SlotFn increment = &fn_71005afc7c;
     static const CType* pointee() { return CPolypFallPattern::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005adf20> {
-    static constexpr const char* name = "CPolypFallPattern*";
-    using Init = UnkRefl_fn_71005afa98;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71005afa98*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005adf20>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CPolypFallPattern**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CPolypFallPattern*>::Get();
 struct UnkRefl_fn_71005afd08;
 struct UnkRefl_fn_71005adffc;
 template <>

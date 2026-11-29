@@ -37,9 +37,9 @@ struct UnkSoundRequest_b50;
 UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request);
 
 struct UnkStruct_710071faf4;
-void CAudioComponent_CopyConstructSoundSlot(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
+void fn_710071faf4(UnkStruct_710071faf4* self, const UnkStruct_710071faf4* other);
 struct UnkAudioSound_ovb0015;
-void CAudioComponent_ReleaseSoundSlotIds(UnkAudioSound_ovb0015* self);
+void fn_710071f878(UnkAudioSound_ovb0015* self);
 void fn_710010602c(UnkSoundObject_b50* object, u32 value);
 
 // The object a handle names while it is still the one the handle was made for.
@@ -248,9 +248,9 @@ UnkSoundHandle fn_710071b550(UnkEntitySoundComponent* component, const u32* para
             if (UnkAudioSlot_b550* src = slots.data) {
                 UnkAudioSlot_b550* dst = data;
                 for (u32 i = 0; i < slots.count; ++i, ++dst, ++src) {
-                    CAudioComponent_CopyConstructSoundSlot(reinterpret_cast<UnkStruct_710071faf4*>(dst),
+                    fn_710071faf4(reinterpret_cast<UnkStruct_710071faf4*>(dst),
                                   reinterpret_cast<UnkStruct_710071faf4*>(src));
-                    CAudioComponent_ReleaseSoundSlotIds(reinterpret_cast<UnkAudioSound_ovb0015*>(src));
+                    fn_710071f878(reinterpret_cast<UnkAudioSound_ovb0015*>(src));
                 }
                 slots.allocator->vf_0x48(slots.data);
             }

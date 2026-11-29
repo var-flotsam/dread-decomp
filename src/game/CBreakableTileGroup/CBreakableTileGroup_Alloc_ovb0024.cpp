@@ -113,7 +113,7 @@ struct UnkTileLists {
     base::global::CRntVector<u64> field_0x50;
 };
 
-void CBreakableTileGroup_DestroyCallbackLists(UnkTileLists* self) {
+void fn_7100c9da0c(UnkTileLists* self) {
     for (u64** it = self->field_0x0.data, **end = it + self->field_0x0.count; it != end; ++it)
         **it = 0;
     self->field_0x0.count = 0;
