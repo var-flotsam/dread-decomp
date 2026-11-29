@@ -5,6 +5,8 @@
 #include "base/global/CRntVector.h"
 #include "game/CStandaloneFXComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkModelManager.h"
+#include "game/UnkTU2739.h"
 #include "types.h"
 
 extern void* g_unk_7101a75008[];
@@ -52,16 +54,6 @@ void CStandaloneFXComponent_DestroyAndDelete(UnkFxComponent* self) {
     self->~UnkFxComponent();
     operator delete(self);
 }
-
-struct UnkFxInstance_ovb0103;
-struct UnkFxVector_ovb0103;
-struct UnkModelManager;
-
-void fn_7100815150(UnkFxInstance_ovb0103* self);
-void fn_7100815758(UnkFxVector_ovb0103* self, u32 n);
-void fn_71011a870c(UnkModelManager* self);
-bool fn_71011a91c4(UnkModelManager* self, void* handle, u32 id);
-extern UnkModelManager* g_unk_71726b0cd8;
 
 struct UnkFxDesc_7100812c1c {
     u8 pad_0x0[0x40];

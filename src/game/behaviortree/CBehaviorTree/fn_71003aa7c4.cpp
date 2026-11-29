@@ -65,7 +65,10 @@ struct UnkBehaviorTree_l3aa7c4 {
 
 // Makes sure an entry with no node is pending (state 1), then steps the tree until it stops or the
 // step limit is reached.
-void fn_71003aa7c4(UnkBehaviorTree_l3aa7c4* self, f32 dt) {
+struct UnkHelper_7100369c44;  // the tree, as its caller names it (src/game/CBehaviorTreeAIComponent/fn_7100369c44.cpp)
+
+void fn_71003aa7c4(UnkHelper_7100369c44* helper, f32 dt) {
+    UnkBehaviorTree_l3aa7c4* self = reinterpret_cast<UnkBehaviorTree_l3aa7c4*>(helper);
     if (!self->pending.Contains(nullptr)) {
         void* mem = self->pending.allocator->vf_0x40(sizeof(Unk3_71003aa7c4), 8, self->pending.flags);
         if (mem)

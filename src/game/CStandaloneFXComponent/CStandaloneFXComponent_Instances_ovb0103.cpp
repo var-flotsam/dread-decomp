@@ -171,9 +171,6 @@ struct UnkFxInstance_ovb0103 {
 };
 static_assert(sizeof(UnkFxInstance_ovb0103) == 0x40, "UnkFxInstance_ovb0103 layout");
 
-struct UnkFxVector_ovb0103;
-void fn_7100815758(UnkFxVector_ovb0103* self, u32 n);
-void fn_7100815150(UnkFxInstance_ovb0103* self);
 struct UnkStandaloneFx;
 struct UnkFxCache;
 struct UnkMorphBallLauncher_b57;

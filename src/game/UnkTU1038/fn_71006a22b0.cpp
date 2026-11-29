@@ -33,7 +33,12 @@ struct Unk2_71006a22b0 {
     u32 field_0x300;                       // 0x300
 };
 
-bool fn_71006a22b0(Unk2_71006a22b0* self, UnkWeakTarget* target) {
+struct UnkActor;
+
+// Declared by its caller (CScourgeTongueSlashAttack_Tongue_ovb0115.cpp) with an untyped list and an actor.
+bool fn_71006a22b0(void* list, UnkActor* actor) {
+    Unk2_71006a22b0* self = static_cast<Unk2_71006a22b0*>(list);
+    UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(actor);
     {
         UnkRefPtr ref;
         ref.field_0x0 = nullptr;

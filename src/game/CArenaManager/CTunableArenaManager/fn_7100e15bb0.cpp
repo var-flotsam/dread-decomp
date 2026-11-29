@@ -78,12 +78,17 @@ struct UnkArenaEntry_7100e15bb0 {
     }
 };
 
-UnkArenaItemDef_7100e15bb0* fn_7100e15bb0(UnkArenaEntry_7100e15bb0* self, const CStrId& name) {
+// The entry and the item definition, as the caller names them (CTunableArenaManager_Entries_ovb0108.cpp).
+struct UnkArenaEntry_ovb0108;
+struct UnkArenaItemDef_ovb0108;
+
+UnkArenaItemDef_ovb0108* fn_7100e15bb0(UnkArenaEntry_ovb0108* entry, const CStrId& name) {
+    UnkArenaEntry_7100e15bb0* self = reinterpret_cast<UnkArenaEntry_7100e15bb0*>(entry);
     Unk5_7100e15bb0* it = self->Find(name);
     if (it == self->end())
         return nullptr;
     Unk5_7100e15bb0 ref(*it);
     if (!ref.field_0x0)
         return nullptr;
-    return ref.field_0x0->field_0x10;
+    return reinterpret_cast<UnkArenaItemDef_ovb0108*>(ref.field_0x0->field_0x10);
 }

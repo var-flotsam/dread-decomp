@@ -66,7 +66,11 @@ static inline void PushBack(Unk2_71006a20a0* self, UnkRefPtr ref) {
     ++self->field_0x268;
 }
 
-void fn_71006a20a0(Unk2_71006a20a0* self, Unk3_71006a20a0* target) {
+struct UnkMemberD_b0025;  // the owner, as its caller names it (CTunableAIManager_Lists_ovb0025.cpp)
+
+void fn_71006a20a0(UnkMemberD_b0025* owner, void* item) {
+    Unk2_71006a20a0* self = reinterpret_cast<Unk2_71006a20a0*>(owner);
+    Unk3_71006a20a0* target = static_cast<Unk3_71006a20a0*>(item);
     if (!target)
         return;
     base::reflection::UnkReflObject* ai = target->field_0x240;

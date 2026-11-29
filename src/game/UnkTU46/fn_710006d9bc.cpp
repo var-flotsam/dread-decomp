@@ -50,7 +50,16 @@ static inline void MoveEntry(UnkInputEntry_710006d9bc& dst, UnkInputEntry_710006
     src.field_0xc = 0;
 }
 
-UnkInputEntry_710006d9bc* fn_710006d9bc(UnkInputEntryMap_710006d9bc* self, UnkInputEntry_710006d9bc* it) {
+// The map and its entries as the caller that declares this function names them
+// (src/base/input/UnkInputMap_Remove_b67a1.cpp, where an entry is 0x28 bytes it does not read).
+struct UnkInputEntryMap_b67a1;
+struct UnkInputEntry_b67a1;
+
+// Removes the entry `at` points to: frees its array, moves the last entry and its key into its place.
+// Returns the entry now at that position.
+UnkInputEntry_b67a1* fn_710006d9bc(UnkInputEntryMap_b67a1* map, UnkInputEntry_b67a1* at) {
+    UnkInputEntryMap_710006d9bc* self = reinterpret_cast<UnkInputEntryMap_710006d9bc*>(map);
+    UnkInputEntry_710006d9bc* it = reinterpret_cast<UnkInputEntry_710006d9bc*>(at);
     u64 index = static_cast<u32>(it - self->field_0x0);
     FreeEntry(self->field_0x0[index]);
     if (static_cast<u32>(index) != self->field_0x10 - 1) {
@@ -59,5 +68,5 @@ UnkInputEntry_710006d9bc* fn_710006d9bc(UnkInputEntryMap_710006d9bc* self, UnkIn
         self->field_0x8[index] = self->field_0x8[self->field_0x10 - 1];
     }
     --self->field_0x10;
-    return &self->field_0x0[index];
+    return reinterpret_cast<UnkInputEntry_b67a1*>(&self->field_0x0[index]);
 }

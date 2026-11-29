@@ -22,7 +22,12 @@ struct Unk0_7100b03c88 {
 extern f32 g_unk_710164b8c8;
 void fn_7100b0452c(Unk1_7100b03c88* track, s32 frame, bool looped, Unk0_7100b03c88* player, void* arg);
 
-void fn_7100b03c88(Unk0_7100b03c88* self, void* arg, f32 dt) {
+// The player and the object it animates, as the caller names them (GUI/CDisplayObject/CDisplayObject_Update_b44.cpp).
+struct UnkGuiObjectSub_b44a3;
+struct UnkGuiDisplayObject;
+
+void fn_7100b03c88(UnkGuiObjectSub_b44a3* sub, UnkGuiDisplayObject* arg, f32 dt) {
+    Unk0_7100b03c88* self = reinterpret_cast<Unk0_7100b03c88*>(sub);
     Unk1_7100b03c88* track = self->field_0x0;
     if (track == nullptr)
         return;

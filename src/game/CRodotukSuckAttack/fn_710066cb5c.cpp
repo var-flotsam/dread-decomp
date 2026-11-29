@@ -1,6 +1,5 @@
 #include "types.h"
-
-void fn_7100d62ca8(void* self, const void* other);
+#include "game/logic/collision/CPolygonCollectionShape.h"
 
 struct Unk4_710066cb5c {
     virtual void vf_0x0();
