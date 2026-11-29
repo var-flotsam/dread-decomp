@@ -22,7 +22,7 @@ void fn_710090ee6c();
 void fn_710090e924(CFunction* fn, const char* name);
 void CSoundListenerComponent::refl_AddAttributes(CClass*) {}
 void CSoundListenerComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vLookAt_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0x101, fn_710090ee6c);
+    DREAD_REFLECTED_FUNCTION_OF("_vLookAt_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_710090ee6c);
     DREAD_REFLECTED_FUNCTION("_vLookAt_SetterFunction")
         fn_710090e924(fn, "_vLookAt_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLookAt", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 3), (bSkipDataFlowOrder, true), (Persistence, 0));

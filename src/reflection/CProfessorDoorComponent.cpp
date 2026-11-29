@@ -21,7 +21,7 @@ void fn_71007dde04();
 void fn_71007dd7fc(CFunction* fn, const char* name);
 void CProfessorDoorComponent::refl_AddAttributes(CClass*) {}
 void CProfessorDoorComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("TryLaunchEvent", &base::reflection::TypeObject<void>::object, 0, fn_71007dde04);
+    DREAD_REFLECTED_FUNCTION_OF("TryLaunchEvent", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dde04);
     DREAD_REFLECTED_FUNCTION("ChangeNavMeshStage")
         fn_71007dd7fc(fn, "ChangeNavMeshStage");
 }

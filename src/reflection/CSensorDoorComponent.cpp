@@ -20,7 +20,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 void fn_71007b9228();
 void CSensorDoorComponent::refl_AddAttributes(CClass*) {}
 void CSensorDoorComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, 0, fn_71007b9228);
+    DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b9228);
 }
 bool CSensorDoorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CSensorDoorComponent::refl_Hash() { return -1; }

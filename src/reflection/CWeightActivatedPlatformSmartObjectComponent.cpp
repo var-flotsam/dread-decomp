@@ -26,8 +26,8 @@ void CWeightActivatedPlatformSmartObjectComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sDustFX", offsetof(CWeightActivatedPlatformSmartObjectComponent, sDustFX), (DefaultValue, "dust"), (Description, "fx id"));
     DREAD_REFLECTED_FIELD(bool, "bDisableWhenEmmyNearby", offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenEmmyNearby), (DefaultValue, false), (Description, "Should disable (or prevent usability) when Emmy is nearby?"));
     DREAD_REFLECTED_FIELD(bool, "bDisableWhenUsed", offsetof(CWeightActivatedPlatformSmartObjectComponent, bDisableWhenUsed), (DefaultValue, false), (Description, "Should disable once is used?"));
-    DREAD_REFLECTED_FUNCTION_OF("SetStateAfterCutScene", &base::reflection::TypeObject<void>::object, 0, fn_7100a0d274);
-    DREAD_REFLECTED_FUNCTION_OF("SetStateDuringFakeAdamDialogueCutScene", &base::reflection::TypeObject<void>::object, 0, fn_7100a0d2a8);
+    DREAD_REFLECTED_FUNCTION_OF("SetStateAfterCutScene", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a0d274);
+    DREAD_REFLECTED_FUNCTION_OF("SetStateDuringFakeAdamDialogueCutScene", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a0d2a8);
 }
 bool CWeightActivatedPlatformSmartObjectComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CWeightActivatedPlatformSmartObjectComponent::refl_Hash() { return -1; }

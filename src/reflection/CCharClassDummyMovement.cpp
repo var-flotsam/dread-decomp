@@ -21,7 +21,7 @@ void fn_710078ef60();
 void fn_710078ed14(CFunction* fn, const char* name);
 void CCharClassDummyMovement::refl_AddAttributes(CClass*) {}
 void CCharClassDummyMovement::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710078ef60);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078ef60);
     DREAD_REFLECTED_FUNCTION("_m_bCanFall_SetterFunction")
         fn_710078ed14(fn, "_m_bCanFall_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanFall", (DefaultValue, true), (Description, "Can Fall"));

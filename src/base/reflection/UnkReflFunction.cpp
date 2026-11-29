@@ -17,7 +17,8 @@ void fn_7100a199a0();                            // the invoker (reached through
 void fn_7100a19530(CFunction* fn, const char* name) {
     fn->name = UnkStrId(name, true);
     fn->return_type = &base::reflection::TypeObject<void>::object;
-    fn->field_0xb2 = 0;
+    fn->returns_reference = false;
+    fn->returns_const = false;
     fn->field_0x40 = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_7100a199a0);
     fn->params.PushBack(fn_7100009658());

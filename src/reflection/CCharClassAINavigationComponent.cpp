@@ -38,27 +38,27 @@ namespace CCharClassAINavigationComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("EFollowPathRotationMode", "eFollowPathRotationMode", 0x58, (DefaultValue, 0), (Description, "None, VerticalRotationToMovement, InvertVerticalRotationToMovement, PositiveVerticalRotationToMovement or NegativeVerticalRotationToMovement"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71006f7b0c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationDist_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7b0c);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathVerticalRotationDist_SetterFunction")
         fn_71006f7008(fn, "_m_fFollowPathVerticalRotationDist_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathVerticalRotationDist", (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71006f7b9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathVerticalRotationFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7b9c);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathVerticalRotationFactor_SetterFunction")
         fn_71006f7184(fn, "_m_fFollowPathVerticalRotationFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathVerticalRotationFactor", (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathTargetReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71006f7c2c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathTargetReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7c2c);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathTargetReachedDistance_SetterFunction")
         fn_71006f7300(fn, "_m_fFollowPathTargetReachedDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathTargetReachedDistance", (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathLookAhead_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71006f7cbc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fFollowPathLookAhead_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7cbc);
     DREAD_REFLECTED_FUNCTION("_m_fFollowPathLookAhead_SetterFunction")
         fn_71006f747c(fn, "_m_fFollowPathLookAhead_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFollowPathLookAhead", (DefaultValue, 120.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71006f7d4c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71006f7d4c);
     DREAD_REFLECTED_FUNCTION("_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_SetterFunction")
         fn_71006f75f8(fn, "_m_bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bFollowPathUpdateDirWhenNotLookingAtDesiredViewDir", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fGotoPointReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71006f7ddc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fGotoPointReachedDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71006f7ddc);
     DREAD_REFLECTED_FUNCTION("_m_fGotoPointReachedDistance_SetterFunction")
         fn_71006f7774(fn, "_m_fGotoPointReachedDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fGotoPointReachedDistance", (DefaultValue, 10.0f));

@@ -2670,8 +2670,8 @@ address,size,name,name_source,subsystem,status
 0x710009b670,8,fn_710009b670,unknown,engine/reflection?,O
 0x710009b678,8,fn_710009b678,unknown,engine/reflection?,O
 0x710009b680,8,fn_710009b680,unknown,engine/reflection?,O
-0x710009b688,8,fn_710009b688,unknown,engine/reflection?,O
-0x710009b690,32,fn_710009b690,unknown,engine/reflection?,O
+0x710009b688,8,CFunction_ReturnsReference,inferred,engine/reflection?,O
+0x710009b690,32,CFunction_ReturnsMutableReference,inferred,engine/reflection?,O
 0x710009b6b0,8,fn_710009b6b0,unknown,engine/reflection?,O
 0x710009b6b8,8,fn_710009b6b8,unknown,engine/reflection?,O
 0x710009b6c0,16,fn_710009b6c0,unknown,engine/reflection?,O

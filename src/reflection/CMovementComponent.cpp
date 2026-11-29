@@ -20,7 +20,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 void fn_71010d499c();
 void CMovementComponent::refl_AddAttributes(CClass*) {}
 void CMovementComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71010d499c);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010d499c);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsFlying", (Persistence, 0), (EditorVisible, false));
 }
 bool CMovementComponent::refl_Equals(const void*, const void*) { return false; }

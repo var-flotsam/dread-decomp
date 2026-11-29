@@ -104,7 +104,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimeToUncoverBelly", 0x544, (DefaultValue, 15.0f));
     DREAD_REFLECTED_FIELD(f32, "fIgnoreOpenMouthTimeAfterCloseMouth", 0x548, (DefaultValue, 0.8f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToBellyDamage", 0x54c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fBellyButtonRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005faa98);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fBellyButtonRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005faa98);
     DREAD_REFLECTED_FUNCTION("_m_fBellyButtonRadius_SetterFunction")
         fn_71005fa5e4(fn, "_m_fBellyButtonRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fBellyButtonRadius", (DefaultValue, 150.0f));

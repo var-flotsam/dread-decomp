@@ -49,10 +49,10 @@ void fn_71007b4c44();
 void CEmmyValveComponent::refl_AddAttributes(CClass*) {}
 void CEmmyValveComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetState") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetState", &base::reflection::TypeObject<void>::object, 0, fn_71007b4bb0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetState", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b4bb0);
         fn_7100302d14(fn);
     }
-    DREAD_REFLECTED_FUNCTION_OF("CleanForceStateFlag", &base::reflection::TypeObject<void>::object, 0, fn_71007b4c44);
+    DREAD_REFLECTED_FUNCTION_OF("CleanForceStateFlag", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b4c44);
 }
 bool CEmmyValveComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEmmyValveComponent::refl_Hash() { return -1; }

@@ -237,7 +237,7 @@ def events(orig: asmdiff.Original, addr: int) -> list[Event] | None:
         elif m == "strh" and o[1].type == capstone.arm64.ARM64_OP_MEM and o[1].mem.disp == 0xb2 \
                 and cs.reg_name(o[1].mem.base) not in ("sp", "x29", "fp") \
                 and facts.get(_key(cs, o[0].reg), ("",))[0] == "imm":
-            # A reflected function's u16 at +0xb2 (0, or 0x101 for container accessors).
+            # A reflected function's two byte flags at +0xb2, set in one store (result_flags).
             out.append(Event("value", value=("u16store", (0xb2, facts[_key(cs, o[0].reg)][1] & 0xFFFF), 2)))
         elif m == "str" and o[1].type == capstone.arm64.ARM64_OP_MEM \
                 and cs.reg_name(o[1].mem.base) not in ("sp", "x29", "fp") \
@@ -285,6 +285,31 @@ def events(orig: asmdiff.Original, addr: int) -> list[Event] | None:
         facts.update(new)
         facts["zr"] = ("imm", 0)
     return out
+
+
+# A reflected function's two byte flags (CFunction::returns_reference at +0xb2 and returns_const at +0xb3, which a
+# registration sets in one 16-bit store), and the word a registration macro takes for them
+# (base::reflection::ResultPassing, base/reflection/ReflectedFields.h).
+RESULT_WORDS = {(False, False): "ByValue", (False, True): "ByConstValue",
+                (True, False): "ByReference", (True, True): "ByConstReference"}
+
+
+def result_flags(value: int) -> tuple[bool, bool] | None:
+    """(returns_reference, returns_const) of the 16-bit value stored at CFunction+0xb2; None when a byte of it is
+    neither 0 nor 1 (not two bools)."""
+    low, high = value & 0xFF, value >> 8 & 0xFF
+    if value >> 16 or low > 1 or high > 1:
+        return None
+    return bool(low), bool(high)
+
+
+def result_statements(value: int, indent: str) -> list[str] | None:
+    """The two statements that set a reflected function's flags from the stored 16-bit `value`, or None."""
+    flags = result_flags(value)
+    if flags is None:
+        return None
+    return [f"{indent}fn->returns_reference = {str(flags[0]).lower()};",
+            f"{indent}fn->returns_const = {str(flags[1]).lower()};"]
 
 
 def signed(v: int, width: int) -> int:
@@ -644,7 +669,8 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             flags = [v[1][1] for v in stores if v[0] == "u16store"]
             stores = [v for v in stores if v[0] != "u16store"]
             invoker = [v[1][1] for v in stores if v[0] == "ptrstore" and v[1][0] == 0x48]
-            if len(invoker) != 1 or len(stores) != 1 or len(flags) > 1:
+            result = result_statements(flags[0] if flags else 0, "        ")
+            if len(invoker) != 1 or len(stores) != 1 or len(flags) > 1 or result is None:
                 return None
             decls.append(f"void fn_{invoker[0]:x}();")
             r = function_attrs(k)
@@ -654,7 +680,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             return k, [head + " {",
                        f"        fn->name = base::global::UnkStrId({name}, true);",
                        f"        fn->return_type = {ret_expr};",
-                       f"        fn->field_0xb2 = {hex(flags[0]) if flags and flags[0] else 0};",
+                       *result,
                        "        fn->field_0x40 = nullptr;",
                        f"        fn->invoker = reinterpret_cast<void*>(&fn_{invoker[0]:x});",
                        *extra,
@@ -843,7 +869,8 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
     """(declarations, definition) of an out-of-line reflected-function initialiser, or None.
 
     fn_X(fn, name): name (move-assigned UnkStrId), return type (a global descriptor or a getter
-    call), invoker, the u16 at +0xb2, then zero or more parameter types pushed onto fn->params.
+    call), invoker, the two flags at +0xb2 (one 16-bit store), then zero or more parameter types pushed onto
+    fn->params.
     """
     cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     cs.detail = True
@@ -934,11 +961,14 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
     params = [type_expr(f) for f in pushes]
     if ret_expr is None or None in params:
         return None
+    result = result_statements(flag, "    ")
+    if result is None:
+        return None
     decls.append(f"void fn_{inv[1]:x}();")
     body = [f"void fn_{addr:x}(CFunction* fn, const char* name) {{",
             "    fn->name = base::global::UnkStrId(name, true);",
             f"    fn->return_type = {ret_expr};",
-            f"    fn->field_0xb2 = {flag:#x};",
+            *result,
             "    fn->field_0x40 = nullptr;",
             f"    fn->invoker = reinterpret_cast<void*>(&fn_{inv[1]:x});"]
     body += [f"    fn->params.PushBack({e});" for e in params]

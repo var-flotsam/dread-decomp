@@ -28,19 +28,19 @@ void fn_7101159e64(CFunction* fn, const char* name);
 namespace CEnemyLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sImpactBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710115dae8);
+    DREAD_REFLECTED_FUNCTION_OF("_sImpactBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710115dae8);
     DREAD_REFLECTED_FUNCTION("_sImpactBackAnim_SetterFunction")
         fn_7101159e64(fn, "_sImpactBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sImpactBackAnim", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_sDeadBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710115dae8);
+    DREAD_REFLECTED_FUNCTION_OF("_sDeadBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710115dae8);
     DREAD_REFLECTED_FUNCTION("_sDeadBackAnim_SetterFunction")
         fn_7101159e64(fn, "_sDeadBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadBackAnim", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_sDeadAirAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710115dae8);
+    DREAD_REFLECTED_FUNCTION_OF("_sDeadAirAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710115dae8);
     DREAD_REFLECTED_FUNCTION("_sDeadAirAnim_SetterFunction")
         fn_7101159e64(fn, "_sDeadAirAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirAnim", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_sDeadAirBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710115dae8);
+    DREAD_REFLECTED_FUNCTION_OF("_sDeadAirBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710115dae8);
     DREAD_REFLECTED_FUNCTION("_sDeadAirBackAnim_SetterFunction")
         fn_7101159e64(fn, "_sDeadAirBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirBackAnim", (Persistence, 0));

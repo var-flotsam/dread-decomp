@@ -118,7 +118,7 @@ static inline void SetValue(CBlackboard* blackboard, UnkPropertyName* name, T* v
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = base::reflection::UnkReflTypeOf<T>::Get();
+            v.type = base::reflection::ValueType<T>();
             v.value = value;
             fn_7100332c80(s, name, &v);
         }

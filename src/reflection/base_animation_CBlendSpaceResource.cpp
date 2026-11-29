@@ -240,10 +240,10 @@ using base::reflection::CFunction;
 void fn_710000dc30();
 void fn_710000dc80();
 void fn_71000099f0(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710000dc30);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710000dc30);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), 0x1, fn_710000dc80);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), ByReference, fn_710000dc80);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -255,10 +255,10 @@ using base::reflection::CFunction;
 void fn_710000ded4();
 void fn_710000df24();
 void fn_7100009fe0(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710000ded4);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710000ded4);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), 0x101, fn_710000df24);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), ByConstReference, fn_710000df24);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), base::animation::CBlendSpaceResource::SBlendTarget::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
