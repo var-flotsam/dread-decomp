@@ -23,7 +23,7 @@ UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a
 // The blackboard flags that ask for the two sounds, and the sounds' file path.
 extern CStrId g_unk_71726df1a8;
 extern CStrId g_unk_71726df1b8;
-__attribute__((visibility("hidden"))) extern base::UnkPooledStrId<g_unk_7101d47200> g_unk_71726df1e8;
+__attribute__((visibility("hidden"))) extern base::UnkPooledStrId<g_file_path_pool> g_unk_71726df1e8;
 
 struct UnkVec3_l516f9c {
     f32 x;
@@ -120,7 +120,7 @@ static inline UnkVec3_l516f9c Position_l516f9c(const UnkActor* actor) {
 
 // Plays `desc` with the path `path` at the actor's position.
 static inline void PlaySearchSound_l516f9c(UnkEmmySearchingAction_l516f9c* self, UnkSoundDesc_l516f9c* desc,
-                                           const base::UnkPooledStrId<g_unk_7101d47200>& path) {
+                                           const base::UnkPooledStrId<g_file_path_pool>& path) {
     desc->kind = 0;
     desc->name.path = path;
     desc->field_0x6d = true;

@@ -612,7 +612,7 @@ void fn_7100f33484(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_sTexturePath_SetterFunction")
         fn_7100f3404c(fn, "_sTexturePath_SetterFunction");
     CVariable* field2 = AddReflectedField(cls, CStrId("sTexturePath", true), &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    field2->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "", true));
+    field2->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(base::global::StrIdInline{}, "", true));
 }
 
 void fn_7100f35b38(CClass* cls) {

@@ -56,7 +56,7 @@ inline nn::Result AddEntry_lec4454(nn::prepo::PlayReport& play_report, UnkReport
         return play_report.Add(entry.key.Text(), entry.int_value);
     if (entry.float_value >= 0.0f)
         return PlayReportAddFloat_lec4454(&play_report, entry.key.Text(), entry.float_value);
-    if (entry.value.data == &g_unk_7101d47108->empty)
+    if (entry.value.data == &g_string_pool->empty)
         return nn::ResultSuccess();
     return play_report.Add(entry.key.Text(), entry.value.Text());
 }

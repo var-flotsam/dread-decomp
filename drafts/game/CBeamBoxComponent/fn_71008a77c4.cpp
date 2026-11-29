@@ -30,7 +30,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkTree;
 struct UnkShape;
@@ -237,7 +237,7 @@ struct UnkBeamBoxComponent_l8a77c4 {
     u32 mask;
     u8 pad_0x244[0x3c0 - 0x244];
     UnkBeamValue_l8a77c4* values;
-    UnkStringData** keys;
+    StringPoolEntry** keys;
     u32 count;
     u8 pad_0x3d4[0x428 - 0x3d4];
     u32 field_0x428;

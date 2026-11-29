@@ -375,7 +375,7 @@ def analyse(orig: asmdiff.Original, g: Getter, getters: set[int], ref_sig: str,
             if t in getters and t != g.address:
                 g.parent = t
             elif t == gen_types.KIND_HASH:
-                # The name's constructor is inlined (base::global::UnkStrIdInline): a few base
+                # The name's constructor is inlined (base::global::StrIdInline): a few base
                 # library getters. Their files are verified by compiling them.
                 g.inline_name = True
             elif inits and t in inits:

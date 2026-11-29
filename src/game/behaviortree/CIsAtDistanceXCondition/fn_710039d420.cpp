@@ -7,19 +7,19 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEntry_39d420 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     u64 field_0x8;
     u32 field_0x10;
     u8 pad_0x14[4];
 
     UnkEntry_39d420() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
         field_0x8 = 0;
         field_0x10 = 0;
     }

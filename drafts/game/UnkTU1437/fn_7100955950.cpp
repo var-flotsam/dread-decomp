@@ -108,7 +108,7 @@ struct UnkTurnOwner {
     UnkTurnNamesHolder* names;  // 0x40
 };
 
-static inline bool IsEmpty(const CStrId& id) { return id.data == &g_unk_7101d47108->empty; }
+static inline bool IsEmpty(const CStrId& id) { return id.data == &g_string_pool->empty; }
 
 static inline bool HasEntry(UnkAnimationComponent* animation, u64 key) {
     return fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(key)) != nullptr;

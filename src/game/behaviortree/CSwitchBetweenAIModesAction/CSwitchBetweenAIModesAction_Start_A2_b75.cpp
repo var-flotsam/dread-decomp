@@ -82,12 +82,12 @@ void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
         self->owner ? static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8) : nullptr;
     base::reflection::UnkReflTypeIdArg mask;
     u64 id;
-    if ((timeline != nullptr) & (self->enter.data != &g_unk_7101d47108->empty)) {
+    if ((timeline != nullptr) & (self->enter.data != &g_string_pool->empty)) {
         id = self->enter.data->Key();
         mask.id = UnkAll_SpitSend().value;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }
-    if ((timeline != nullptr) & (self->exit.data != &g_unk_7101d47108->empty)) {
+    if ((timeline != nullptr) & (self->exit.data != &g_string_pool->empty)) {
         id = self->exit.data->Key();
         fn_7100a2b7b8(timeline, &id);
     }
@@ -110,7 +110,7 @@ void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     self->current = self->name;
-    if (self->name.data == &g_unk_7101d47108->empty) {
+    if (self->name.data == &g_string_pool->empty) {
         if (UnkSwitchModesAI_A2_b75* ai = self->ai)
             reinterpret_cast<void (*)(UnkSwitchModesAI_A2_b75*, u32, u32, CStrId*)>(ai->vtable[0x610 / 8])(
                 ai, self->ePrefixToAdd, self->ePrefixToRemove, &self->current);

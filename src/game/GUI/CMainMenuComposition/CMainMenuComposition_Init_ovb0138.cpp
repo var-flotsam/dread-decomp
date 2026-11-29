@@ -33,7 +33,7 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
 }
 
 void fn_7100b36d20(UnkMainMenuComposition_ovb0138* self) {
-    if (self->name.data != &g_unk_7101d47108->empty) {
+    if (self->name.data != &g_string_pool->empty) {
         if (UnkPtrList_A6* list = fn_71011b90a8(g_unk_717271e8f8, &self->name))
             fn_7100b774b8(list);
     }

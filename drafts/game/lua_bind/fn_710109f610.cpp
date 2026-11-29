@@ -32,7 +32,7 @@ int fn_710109f610(lua_State* L) {
         if (fn_71010474f4(blackboard, section_id, handle.id)) {
             switch (fn_71010475d0(blackboard, section_id, handle.id)) {
             case 's': {
-                UnkTunableLine value(g_unk_710162e2ed);
+                UnkTunableLine value(g_empty_text);
                 if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
                     fn_7100395c38(s, &handle.id, value.Str());
                 return fn_71010c0b40(L, "s", value.CStr());

@@ -7,5 +7,5 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 extern UnkTunable g_unk_7172703e88;
-extern base::global::UnkStrIdBase g_unk_7172703ef8;
-extern base::global::UnkStrIdBase g_unk_7172703f00;
+extern base::global::StrIdBase g_unk_7172703ef8;
+extern base::global::StrIdBase g_unk_7172703f00;

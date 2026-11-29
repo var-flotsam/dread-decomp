@@ -250,7 +250,7 @@ struct UnkColliderObj_b152 {
 
 static inline const UnkQualifiedId& GetQualifiedId_b152(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -444,7 +444,7 @@ void fn_71009e7a5c(UnkMove_b152* self, UnkReq_b152* req) {
             fn_7100287954(&msg);
         }
         base::UnkPooledString* id = fn_71009e7870(self);
-        if (id->data != &g_unk_7101d47108->empty) {
+        if (id->data != &g_string_pool->empty) {
             req->key = id->data->Key();
             req->field_0x8 = -1;
             req->field_0x10 = 0x13df5c28full;

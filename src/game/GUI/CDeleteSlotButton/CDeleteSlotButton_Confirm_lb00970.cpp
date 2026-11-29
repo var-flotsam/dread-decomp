@@ -62,7 +62,7 @@ void CDeleteSlotButton_ShowDeleteConfirmPopUp(UnkDeleteSlotButton* self) {
     {
         CStrId back("#GUI_B_BACK", true);
         CStrId accept("#GUI_A_ACCEPT", true);
-        CStrId text(prompt->data ? prompt->data : g_unk_710162e2ed, true);
+        CStrId text(prompt->data ? prompt->data : g_empty_text, true);
         UnkDeleteSlotCallback_lb00970 accept_callback = {self, fn_7100b01090};
         UnkDeleteSlotCallback_lb00970 back_callback = {self, fn_7100b01094};
         CPopUpComposition_ShowAcceptBackPrompt(reinterpret_cast<UnkGuiComposition_ovb0090*>(popup), &text, &accept, &back,

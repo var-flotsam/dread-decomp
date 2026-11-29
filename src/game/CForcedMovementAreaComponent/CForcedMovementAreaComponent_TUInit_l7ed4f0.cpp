@@ -9,16 +9,16 @@ using namespace unk_static_init;
 
 struct UnkStatics_71007ed4f0 {
     HeaderIds ids;
-    UnkStrIdBase turnoff;     // 0x18
-    UnkStrIdBase turnon;      // 0x20
-    UnkStrIdBase running;     // 0x28
-    UnkStrIdBase name;        // 0x30
-    UnkStrIdBase field_0x38;  // 0x38, the class name again
+    StrIdBase turnoff;     // 0x18
+    StrIdBase turnon;      // 0x20
+    StrIdBase running;     // 0x28
+    StrIdBase name;        // 0x30
+    StrIdBase field_0x38;  // 0x38, the class name again
     CStrId id;                // 0x40
     u8 pad_0x48[8];
-    UnkStrIdBase forcemovement;       // 0x50
-    UnkStrIdBase door;                // 0x58
-    UnkStrIdBase blockforcemovement;  // 0x60
+    StrIdBase forcemovement;       // 0x50
+    StrIdBase door;                // 0x58
+    StrIdBase blockforcemovement;  // 0x60
     u8 field_0x68[8];
 };
 extern UnkStatics_71007ed4f0 g_unk_717271fd98 __attribute__((visibility("hidden")));

@@ -13,8 +13,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkTU2604Sound {  // CEnvironmentSoundData::SSound
     UnkMovedStrId id;
@@ -79,16 +79,16 @@ static_assert(__builtin_offsetof(UnkTU2604SoundData, sounds) == 0x30, "layout");
 
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 // A move of an id into one that is released first; the moved-from id gets the empty id of the pool as it
 // was read for the release (not read again).
 template <class Id>
-static inline void TakeId(Id* dst, Id* src, UnkStringPool* const& pool_global) {
-    UnkStringPool* pool = pool_global;
+static inline void TakeId(Id* dst, Id* src, StringPool* const& pool_global) {
+    StringPool* pool = pool_global;
     if (pool) {
         if (dst->data && dst->data != &pool->empty) {
             --dst->data->ref_count;
@@ -120,8 +120,8 @@ void fn_7100f8e1ac(UnkTU2604SoundData* self, UnkTU2604SoundData* other) {
     InitEmptyStrId(&self->field_0x10);
     InitSoundMap(&self->sounds);
     self->name.ReleaseAndTake(other->name);
-    TakeId(&self->path, &other->path, g_unk_7101d47200);
-    TakeId(&self->field_0x10, &other->field_0x10, g_unk_7101d47108);
+    TakeId(&self->path, &other->path, g_file_path_pool);
+    TakeId(&self->field_0x10, &other->field_0x10, g_string_pool);
     self->field_0x18 = other->field_0x18;
     self->field_0x20 = other->field_0x20;
     self->field_0x28 = other->field_0x28;

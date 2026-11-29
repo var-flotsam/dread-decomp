@@ -6,7 +6,7 @@
 // fn_7100de94cc, fn_7100debbc8, fn_7100dffc58, fn_7100e03a78 ... in unit 2553, whose reflected
 // classes are CGameManager::CTunableGameManager and its siblings), and the hand-written files
 // pass it to them and read the members below. The pointer sits in base::global's .bss between
-// the string pools' holders (g_unk_7101d47108, g_unk_7101d47200). Only the members the
+// the string pools' holders (g_string_pool, g_file_path_pool). Only the members the
 // hand-written files touch are spelled out; the names and the layout are placeholders, and the
 // object's size is unknown (0x29c0 is the largest offset read so far).
 

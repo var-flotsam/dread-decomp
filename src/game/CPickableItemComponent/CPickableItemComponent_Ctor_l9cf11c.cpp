@@ -15,7 +15,7 @@ using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPickableComponent;
 void fn_71009ccf7c(UnkPickableComponent* self);  // CPickableComponent's constructor
@@ -37,8 +37,8 @@ static inline void Construct(UnkListSet_l9cf11c* set) {
 struct UnkPickableItem_l9cf11c {
     void** vtable;
     u8 pad_0x8[0x90];
-    UnkStringData* field_0x98;
-    UnkStringData* field_0xa0;
+    StringPoolEntry* field_0x98;
+    StringPoolEntry* field_0xa0;
     f32 field_0xa8;
     f32 field_0xac;
     u32 kind;  // 0xb0
@@ -46,7 +46,7 @@ struct UnkPickableItem_l9cf11c {
     CStrId field_0xb8;
     CRntString field_0xc0;
     CRntString field_0xf0;
-    UnkStringData* start_point;  // 0x120
+    StringPoolEntry* start_point;  // 0x120
     bool field_0x128;
     bool field_0x129;
     bool field_0x12a;
@@ -70,11 +70,11 @@ static_assert(__builtin_offsetof(UnkPickableItem_l9cf11c, field_0x160) == 0x160,
 static_assert(__builtin_offsetof(UnkPickableItem_l9cf11c, list_sets) == 0x1d0, "layout");
 static_assert(sizeof(UnkPickableItem_l9cf11c) == 0x2d0, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_71009cf11c(UnkPickableItem_l9cf11c* self) {
@@ -85,9 +85,9 @@ void fn_71009cf11c(UnkPickableItem_l9cf11c* self) {
     self->field_0xa8 = 0.0f;
     self->field_0xac = -1.0f;
     self->kind = 0;
-    new (&self->field_0xb8) CStrId(g_unk_710162e2ed, true);
-    new (&self->field_0xc0) CRntString(g_unk_710162e2ed);
-    new (&self->field_0xf0) CRntString(g_unk_710162e2ed);
+    new (&self->field_0xb8) CStrId(g_empty_text, true);
+    new (&self->field_0xc0) CRntString(g_empty_text);
+    new (&self->field_0xf0) CRntString(g_empty_text);
     MakeEmpty(&self->start_point);
     self->field_0x128 = true;
     self->field_0x129 = true;

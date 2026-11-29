@@ -18,7 +18,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkEntityWithSound;
@@ -57,8 +57,8 @@ struct UnkSwarmAudioPreset_l74a6b8 : base::reflection::UnkReflObject {
 
 // A sound to play: its id, its path and the preset they resolve to.
 struct UnkSwarmSoundRecord_l74a6b8 {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
     UnkSwarmAudioPreset_l74a6b8* preset;
 
     ~UnkSwarmSoundRecord_l74a6b8() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }

@@ -10,7 +10,7 @@
 #include "game/UnkTU1501.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A point copied member by member (a user-written copy: fn_7100825258 returns it in memory).
 struct UnkHangPoint_b50 {
@@ -52,7 +52,7 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
 
 struct UnkGrappleSource_l825098 {
     u8 pad_0x0[0x20];
-    UnkStringData* field_0x20;
+    StringPoolEntry* field_0x20;
 };
 
 struct UnkGrappleSender_l825098 {
@@ -68,7 +68,7 @@ struct UnkGrappleMessage_l825098 {
 
 struct UnkGrappleDef_l825098 {
     u8 pad_0x0[0x70];
-    UnkStringData* field_0x70;  // CStrId
+    StringPoolEntry* field_0x70;  // CStrId
 };
 
 struct UnkHangSurface_l825098 {

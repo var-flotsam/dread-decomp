@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkCutsceneEntryRef_ovb0077;
 void fn_71007acd14(CRntVector<UnkCutsceneEntryRef_ovb0077>* self, const UnkCutsceneEntryRef_ovb0077* value);

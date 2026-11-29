@@ -49,9 +49,9 @@ struct UnkIdPair;
 
 // CFilePathStrId's copy constructor.
 struct UnkSoundPathId_b0038 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkSoundPathId_b0038(const UnkSoundPathId_b0038& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -110,22 +110,22 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
 // moved-from id is cleared through a union, then released in two steps.
 union UnkSoundKeyIdSlot_b0038 {
-    base::global::UnkStringData* p;
+    base::global::StringPoolEntry* p;
 };
 
 struct UnkSoundKeyId_b0038 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkSoundKeyId_b0038(UnkSoundKeyId_b0038&& other) : data(other.data) {
-        reinterpret_cast<UnkSoundKeyIdSlot_b0038*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkSoundKeyIdSlot_b0038*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkSoundKeyId_b0038() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -163,9 +163,9 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
 __attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
-    base::global::UnkStringData* data = src->data;
+    base::global::StringPoolEntry* data = src->data;
     dst->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 
@@ -207,7 +207,7 @@ void fn_7101029d40(UnkSoundIdTable_b0038* self, const UnkSoundIdTable_b0038* oth
         const UnkSoundIdResource_b0038* src = &other->values[i];
         new (&dst->id) CStrId(src->id);
         dst->path.data = src->path.data;
-        if (&g_unk_7101d47200->empty != dst->path.data)
+        if (&g_file_path_pool->empty != dst->path.data)
             ++dst->path.data->ref_count;
         dst->resource = nullptr;
         if (UnkCountedResource* r = src->resource) {
@@ -570,7 +570,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* se
                                                              UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_string_pool->empty;
     other->data = empty;
 }
 
@@ -674,7 +674,7 @@ void fn_7101025628(UnkDropTarget* self, UnkAudioPreset_b0038* preset, f32 blend,
 
 // Stops the sounds of the preset an id/path resource resolves to, when both ids are set.
 void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, f32 start) {
-    if (ids->id.data == &g_unk_7101d47108->empty || ids->path.data == &g_unk_7101d47200->empty)
+    if (ids->id.data == &g_string_pool->empty || ids->path.data == &g_file_path_pool->empty)
         return;
     auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
     UnkReflObject* preset = obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr;
@@ -695,18 +695,18 @@ struct UnkAudioPreset_b0038 {
 struct UnkSoundRequest_b0038 {
     u8 unk_0x0[0x18];
     u64 key;
-    base::global::UnkStringData* path;
+    base::global::StringPoolEntry* path;
 };
 
 UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
-    if (ids->id.data != &g_unk_7101d47108->empty && ids->path.data != &g_unk_7101d47200->empty) {
+    if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
         auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
         preset = reinterpret_cast<UnkAudioPreset_b0038*>(
             obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr);
     }
     if (fn_710102423c(self, preset) && request->key == preset->key &&
-        (request->path != &g_unk_7101d47200->empty || !(preset->field_0x5a8 > 0.0f))) {
+        (request->path != &g_file_path_pool->empty || !(preset->field_0x5a8 > 0.0f))) {
         UnkSoundHandle handle =
             fn_71001080b0(g_unk_7101d4d820, reinterpret_cast<const UnkSoundRequest_b50*>(request));
         if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial && handle.ref->object)

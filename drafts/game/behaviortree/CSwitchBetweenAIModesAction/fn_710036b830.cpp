@@ -106,13 +106,13 @@ static inline f32 TurnSign(UnkActor* owner) {
 u32 fn_710036b830(UnkSwitchModes_l36b830* self) {
     if (self->failed)
         return 6;
-    if (self->track_id.data == &g_unk_7101d47108->empty ||
+    if (self->track_id.data == &g_string_pool->empty ||
         (self->anim && self->first && fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->anim), self->first)))
         return 5;
     if (self->ai && self->ai->vf_0x608(self->first))
         return 2;
     if (!self->started) {
-        if (self->target_id.data != &g_unk_7101d47108->empty) {
+        if (self->target_id.data != &g_string_pool->empty) {
             UnkActor* target = fn_7100d7c990(self->owner);
             CVector3D to = {target->field_0x44, target->field_0x54, target->field_0x64};
             CVector3D from = {self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64};

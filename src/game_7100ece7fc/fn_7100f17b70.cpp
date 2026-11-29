@@ -9,17 +9,17 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStatics_71729dc370 {
     u32 field_0x0;
-    UnkStrIdBase ids[12];
+    StrIdBase ids[12];
     CRntString name;
 };
 extern UnkStatics_71729dc370 g_unk_71729dc370 __attribute__((visibility("hidden")));
 
-static inline void InitId(UnkStrIdBase* id, const char* str) {
-    new (id) UnkStrIdBase(str, true);
+static inline void InitId(StrIdBase* id, const char* str) {
+    new (id) StrIdBase(str, true);
     __cxa_atexit(CStrId_Destroy, id, g_unk_7101a19000);
 }
 

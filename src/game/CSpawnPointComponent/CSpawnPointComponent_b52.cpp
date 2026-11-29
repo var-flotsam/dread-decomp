@@ -16,7 +16,7 @@ struct UnkSpawnDefHolder_b52 {
 
 // Loads the actor definition `type` names (under the default allocator lock) when its id is set.
 void fn_710112b96c(UnkSpawnDefHolder_b52* self) {
-    if (self->type.data == &g_unk_7101d47108->empty)
+    if (self->type.data == &g_string_pool->empty)
         return;
     fn_71000839c0(true);
     self->def = fn_71011938bc(g_unk_71726a0220, &self->type, &g_unk_7101d470e8);

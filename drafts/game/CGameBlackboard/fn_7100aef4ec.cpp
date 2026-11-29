@@ -41,8 +41,8 @@ UnkOwnedEntry** fn_7100aef4ec(UnkEntryArrays* self, UnkOwnedEntry** pos) {
         base::global::CStrId* ids = self->ids;
         u32 end = self->count - 1;
         ids[index].data = ids[end].data;
-        ids[end].data = &g_unk_7101d47108->empty;
-        if (g_unk_7101d47108) {
+        ids[end].data = &g_string_pool->empty;
+        if (g_string_pool) {
             self->ids[self->count - 1].Reset();
         }
     }

@@ -143,7 +143,7 @@ UnkGrappleActionRequest_l99bab0 fn_710099bab0(UnkGrappleState_l99bab0* self) {
     u64 mirrored;
     bool stopping = false;
     auto* record = reinterpret_cast<UnkGrappleTrackRecord_l99bab0*>(query.result);
-    if (record && record->action.data != &g_unk_7101d47108->empty &&
+    if (record && record->action.data != &g_string_pool->empty &&
         (action = record->action.data->Key()) != (u64)-1) {
         mirrored = record->mirrored.data->Key();
     } else if (self->field_0xbad || self->field_0xbae) {

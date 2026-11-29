@@ -63,7 +63,7 @@ void fn_710006c598(UnkPointList_l06c598* self, const base::global::CStrId& key, 
             self->points.allocator->vf_0x40(sizeof(UnkPointNode_l06c598), 8, self->points.flags));
         if (node) {
             node->key.data = id.data;
-            id.data = &g_unk_7101d47108->empty;
+            id.data = &g_string_pool->empty;
             node->point = value;
             node->weight = -1.0f;
             node->next = nullptr;

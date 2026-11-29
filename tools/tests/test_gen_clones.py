@@ -76,7 +76,10 @@ class Collections(unittest.TestCase):
     def test_strid_member_and_ident(self):
         self.assertEqual(gc.strid_member(0x18, gc.STRID_POOL), "base::UnkStrIdAt<0x18>")
         self.assertEqual(gc.strid_member(0x8, gc.FILE_PATH_POOL),
-                         f"base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_{gc.FILE_PATH_POOL:x}>, 0x8>")
+                         "base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x8>")
+        # the pools go by the names base/global/CStrId.h declares; any other global by its address
+        self.assertEqual(gc.pool_name(gc.STRID_POOL), "g_string_pool")
+        self.assertEqual(gc.pool_name(0x7101d47300), "g_unk_7101d47300")
         self.assertEqual(gc.strid_ident("T", gc.STRID_POOL), "UnkCloneStrId<T>")
         self.assertEqual(gc.strid_ident("T", gc.FILE_PATH_POOL), "UnkCloneStrIdB<T>")
 

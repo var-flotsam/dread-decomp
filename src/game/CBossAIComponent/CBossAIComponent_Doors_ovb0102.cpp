@@ -473,5 +473,5 @@ void CBossAIComponent_OnBossDeath(UnkBossDeathAI_ovb0102* self) {
         }
     }
     const char* text = IdText(self->owner->name).data;
-    fn_7100000790("CurrentScenario.OnBossDeath", "s", text ? text : g_unk_710162e2ed);
+    fn_7100000790("CurrentScenario.OnBossDeath", "s", text ? text : g_empty_text);
 }

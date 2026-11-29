@@ -31,7 +31,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CHeatRoomConfig", "oHeatConfig", 0xbe4);
     DREAD_REFLECTED_FIELD_OF("CHeatRoomCoolConfig", "oCoolConfig", 0xc04);
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sEnterZoneSound", 0xc50, (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "levels/lava_pain_01.wav", true)));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sEnterZoneSound", 0xc50, (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "levels/lava_pain_01.wav", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sVisualPresetOverride", 0xc58, (DefaultValue, CStrId("HeatZone", true)));
     DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "pEnvironmentFXActor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     CVariable* field5 = AddReflectedField(cls, CStrId("vEnvironmentFXActors", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0xc28, -1, -1);

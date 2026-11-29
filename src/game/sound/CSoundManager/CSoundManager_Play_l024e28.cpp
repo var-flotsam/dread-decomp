@@ -61,7 +61,7 @@ inline UnkSound* GetSoundObject_l024e28(const UnkSoundHandle* handle) {
 UnkSoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const UnkStrIdPathPair* ids, void* a, u32 b) {
     const UnkSoundSource_l024e28* source = reinterpret_cast<const UnkSoundSource_l024e28*>(ids);
     UnkAudioPreset_l024e28* preset = nullptr;
-    if (source->id.data != &g_unk_7101d47108->empty && source->path.data != &g_unk_7101d47200->empty) {
+    if (source->id.data != &g_string_pool->empty && source->path.data != &g_file_path_pool->empty) {
         preset = source->preset;
         if (preset && !fn_710009d50c(preset->vf_0x0(), fn_710102df18()))
             preset = nullptr;
@@ -74,7 +74,7 @@ UnkSoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const Unk
     fn_7101037bc0(reinterpret_cast<UnkSoundDef*>(preset), &sound, static_cast<f32*>(a), index);
 
     UnkSoundHandle handle;
-    if (sound.path.data == &g_unk_7101d47200->empty && preset->field_0x5a8 > 0.0f) {
+    if (sound.path.data == &g_file_path_pool->empty && preset->field_0x5a8 > 0.0f) {
         handle = g_unk_7108b6c460;
     } else {
         if (preset->field_0x574)

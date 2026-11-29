@@ -67,7 +67,7 @@ static inline UnkScriptValue_ldfb330* FindValue_ldfb330(UnkPropBag& results, con
 
 static inline const UnkQualifiedId& DefId_ldfb330(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
@@ -97,7 +97,7 @@ CRntString fn_7100dfb330(UnkGameManager* self) {
 
     f32 progress = 0.0f;
     UnkPropBag results;
-    if (CallScriptFunctionByName(&results, "Scenario.GetGameProgressPctInTable", g_unk_710162e2ed)) {
+    if (CallScriptFunctionByName(&results, "Scenario.GetGameProgressPctInTable", g_empty_text)) {
         CStrId id("GameProgressPct", true);
         UnkScriptValue_ldfb330* it = FindValue_ldfb330(results, id);
         if (it != &Values_ldfb330(results)[results.values.count]) {
@@ -130,7 +130,7 @@ CRntString fn_7100dfb330(UnkGameManager* self) {
         UnkDialogText text = fn_710119d040(Language_ldfb330(), s_label);
         const u32* chars = text.Chars();
         sprintf(buffer, "%ls / %s / %3.0f%% ", chars ? chars : g_unk_7101648434,
-                time.Str()->data ? time.Str()->data : g_unk_710162e2ed, progress);
+                time.Str()->data ? time.Str()->data : g_empty_text, progress);
     }
     return CRntString(buffer);
 }

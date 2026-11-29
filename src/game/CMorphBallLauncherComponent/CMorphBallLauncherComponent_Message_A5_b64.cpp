@@ -171,7 +171,7 @@ bool fn_71008888d8(UnkLauncher_A5_b64* self, UnkLauncherMessage_A5_b64* message)
 // linked actor's +0x210 object and gives the actor the timeline key g_unk_710164aec0.
 void fn_7100888524(UnkLauncher_A5_b64* self) {
     UnkSpitSend(self->owner->field_0x220, 0x0cdb7b8dc45963ec, 0x71b15e29dc542a11);
-    if (self->field_0x2f8.data == &g_unk_7101d47108->empty) {
+    if (self->field_0x2f8.data == &g_string_pool->empty) {
         RequestState_A5m_b64<4, 5>(&self->machine, 1);
         ApplyPending_A5m_b64<4, 5>(&self->machine);
     }

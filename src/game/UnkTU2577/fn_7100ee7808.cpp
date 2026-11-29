@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkIdList;
 
@@ -22,7 +22,7 @@ struct UnkSubAreaFiles_lee7808 {
 };
 
 // The id's pooled string, counting the read.
-inline const UnkStringData* CountedString(const CFilePathStrId& id) {
+inline const StringPoolEntry* CountedString(const CFilePathStrId& id) {
     ++id.data->reads;
     return id.data;
 }
@@ -69,7 +69,7 @@ inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
 
 // Whether `id` is the table's own path (counting the reads, as the original does).
 inline bool IsTablePath(const CFilePathStrId& id) {
-    const UnkStringData* table = CountedString(GameManagerIdTable().field_0x5f8);
+    const StringPoolEntry* table = CountedString(GameManagerIdTable().field_0x5f8);
     CountedString(id);
     return CountedString(id)->Key() == table->Key();
 }

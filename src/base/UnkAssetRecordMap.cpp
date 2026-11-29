@@ -15,7 +15,7 @@
 // record's two maps and its paths (file-path pool). The two maps hold base/UnkStrIdPathPair.h's
 // pairs.
 using UnkAssetStrId = base::UnkStrIdMember;
-using UnkAssetPathId = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkAssetPathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // Values and keys in two arrays sharing one count (the layout of fn_7100018558.cpp's UnkIdMap).
 template <class V, class K>

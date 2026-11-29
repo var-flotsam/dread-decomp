@@ -11,13 +11,13 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // Copies a key into its slot, bitwise (the original reloads the count after the store) and retains it.
 static inline void CopyKey(CStrId* slot, const CStrId* key) {
-    UnkStringData* data = key->data;
+    StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

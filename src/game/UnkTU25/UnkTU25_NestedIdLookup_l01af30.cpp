@@ -37,8 +37,8 @@ struct UnkInnerEntry : UnkKeyedTable<UnkIdPair_l01af30> {
 // Copy-assignment of a file-path id (CFilePathStrId has none), as CStrId's, on its pool.
 inline void AssignPath(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data != src.data) {
-        base::global::UnkStringData* d = src.data;
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPoolEntry* d = src.data;
+        base::global::StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (dst.data != &pool->empty) {

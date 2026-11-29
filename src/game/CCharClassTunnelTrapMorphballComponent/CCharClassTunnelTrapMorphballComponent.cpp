@@ -10,15 +10,15 @@ void fn_7100a4386c(char* member, base::UnkStrIdMember* id);
 
 void CTunnelTrapMorphballComponent_BuildPropertyMap(char* self) {
     char* m = self + 0x70;
-    base::global::UnkStringData* d =
-        *reinterpret_cast<base::global::UnkStringData* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+    base::global::StringPoolEntry* d =
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
     union Id {
         base::UnkStrIdMember id;
         Id() {}
         ~Id() { id.~UnkStrIdMember(); }
     } u;
     u.id.data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     fn_7100a4386c(m, &u.id);
 }

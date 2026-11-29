@@ -62,10 +62,10 @@ struct UnkPackRequest_b0163 {
 void fn_7100da635c(char* self_) {
     UnkPackRequest_b0163* self = reinterpret_cast<UnkPackRequest_b0163*>(self_);
     using namespace base::global;
-    if (self->path.data != &g_unk_7101d47200->empty) {
+    if (self->path.data != &g_file_path_pool->empty) {
         self->field_0x9c.value = 0;
         
-        CRntString_AssignCString(reinterpret_cast<CRntString*>(self->name), g_unk_710162e2ed);
+        CRntString_AssignCString(reinterpret_cast<CRntString*>(self->name), g_empty_text);
         self->count = 0;
         UnkPackSlot_b0163 first;
         UnkPackSlot_b0163 second;
@@ -86,8 +86,8 @@ void fn_7100da635c(char* self_) {
             second.ref.~UnkPackRef_b0163();
         }
         if (self->path.data != g_unk_7101d470e8.data) {
-            UnkStringData* d = g_unk_7101d470e8.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = g_unk_7101d470e8.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (self->path.data != &pool->empty) {

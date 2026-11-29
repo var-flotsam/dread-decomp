@@ -63,7 +63,7 @@ struct UnkMovedRecord {
         field_0x38 = other.field_0x38;
         field_0x40.~UnkStrIdTwoStep();
         field_0x40.data = other.field_0x40.data;
-        other.field_0x40.data = &g_unk_7101d47108->empty;
+        other.field_0x40.data = &g_string_pool->empty;
         fn_710031d208(&field_0x48, &other.field_0x48);
         field_0x50 = other.field_0x50;
         field_0x54 = other.field_0x54;

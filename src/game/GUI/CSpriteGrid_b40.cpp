@@ -9,8 +9,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 struct UnkSpriteGrid_b40a3 {
@@ -29,8 +29,8 @@ UnkReflValue fn_71011fde48(void*, char* obj, UnkReflValue* const* args) {
     const CFilePathStrId* value = base::reflection::refl_ArgValue<CFilePathStrId>(args[0]);
     CFilePathStrId* path = &target->path;
     if (value->data != path->data) {
-        UnkStringData* d = value->data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = value->data;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

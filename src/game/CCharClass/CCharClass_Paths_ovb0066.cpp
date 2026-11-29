@@ -14,8 +14,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntFile;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101cb57b8[];
 

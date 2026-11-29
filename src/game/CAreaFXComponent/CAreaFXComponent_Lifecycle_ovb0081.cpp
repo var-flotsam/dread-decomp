@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a74498[];
 
@@ -73,7 +73,7 @@ struct UnkAreaFXCtor_ovb0081 {
     void* field_0x3e8;
     u32 field_0x3f0;
     u8 pad_0x3f4[0x14];
-    UnkStringData* field_0x408;  // a CStrId
+    StringPoolEntry* field_0x408;  // a CStrId
     u8 pad_0x410[0x8];
     void* field_0x418;
     u32 field_0x420;
@@ -96,9 +96,9 @@ void fn_71007fe1e4(UnkAreaFXCtor_ovb0081* self) {
     self->field_0x3e8 = nullptr;
     self->field_0x3f0 = 0;
     self->field_0x408 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x408 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x408 = &g_string_pool->empty;
     self->field_0x418 = nullptr;
     self->field_0x420 = 0;
     self->field_0x428 = nullptr;

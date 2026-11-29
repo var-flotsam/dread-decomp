@@ -139,7 +139,7 @@ u32 fn_71003849ec(UnkFleeFromTarget_l3849ec* self) {
     if (!self->field_0x7c)
         return result;
     if (self->field_0x44) {
-        CRntString name(g_unk_710162e2ed);
+        CRntString name(g_empty_text);
         self->id.Text();
         self->id.Text();
         if (self->id.data->Key() == static_cast<u64>(name.key) || self->field_0x88) {
@@ -148,7 +148,7 @@ u32 fn_71003849ec(UnkFleeFromTarget_l3849ec* self) {
             if (flag) {
                 if (self->field_0x89)
                     return result;
-                if (self->id.data == &g_unk_7101d47108->empty)
+                if (self->id.data == &g_string_pool->empty)
                     return result;
                 if (!self->owner)
                     return result;

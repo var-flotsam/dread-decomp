@@ -81,7 +81,7 @@ struct UnkScriptCall_l073c30 {
     CRntString types;                 // 0x18
     UnkScriptParams_l073c30* params;  // 0x48
 
-    const char* Types() const { return types.data ? types.data : g_unk_710162e2ed; }
+    const char* Types() const { return types.data ? types.data : g_empty_text; }
 };
 
 void fn_7101073c30(UnkScriptCall_l073c30* self) {

@@ -43,7 +43,7 @@ struct UnkParticleEnableEmission_b49 {
 void CParticleEnableEmission_FindFXAndSetEmission(UnkParticleEnableEmission_b49* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->done = false;
-    if (self->name.data == &g_unk_7101d47108->empty || !self->owner)
+    if (self->name.data == &g_string_pool->empty || !self->owner)
         return;
     UnkWorld* world = self->owner->world;
     if (!world)

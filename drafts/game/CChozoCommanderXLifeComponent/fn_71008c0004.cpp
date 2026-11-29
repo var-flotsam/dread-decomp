@@ -12,7 +12,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_71003327a4;
 struct UnkStruct_71003327a4_Node;
@@ -21,10 +21,10 @@ UnkStruct_71003327a4_Node** fn_7100332978(UnkMap_71003327a4* map, u32 index);
 
 // A string id built from a string (fn_7100000850).
 struct UnkSubIdName_8c0004 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSubIdName_8c0004(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkSubIdName_8c0004() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
     const CStrId& Id() const { return *reinterpret_cast<const CStrId*>(this); }

@@ -9,7 +9,7 @@
 
 using base::IAllocator;
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkAllocatorHandle_710025f17c {
     IAllocator* allocator = GetDefaultAllocator();

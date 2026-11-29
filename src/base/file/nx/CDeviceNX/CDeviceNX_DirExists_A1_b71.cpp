@@ -19,7 +19,7 @@ base::global::CRntString fn_710002df80(void* table, base::global::CRntString pat
 u32 fn_710002e168(void* table, base::global::CRntString* path) {
     base::global::CRntString full = fn_710002df80(table, *path);
     nn::fs::DirectoryHandle handle;
-    s32 result = nn::fs::OpenDirectory(&handle, full.data ? full.data : g_unk_710162e2ed, 1);
+    s32 result = nn::fs::OpenDirectory(&handle, full.data ? full.data : g_empty_text, 1);
     u32 ret;
     if (result != 0) {
         ret = (result & 0x3fffff) == 0x202 ? 1 : 4;

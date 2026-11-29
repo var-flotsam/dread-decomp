@@ -116,7 +116,7 @@ static inline UnkMapData_lb45e5c* MapData() {
 static inline void Refresh(UnkMapMenu_lb45e5c* menu, const CStrId* id) {
     fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(menu), id, 0);
     menu->field_0x4b4 = true;
-    if (id->data == &g_unk_7101d47108->empty)
+    if (id->data == &g_string_pool->empty)
         unk_gui::fn_7100eb7358(menu->field_0x618, 0, 1);
 }
 

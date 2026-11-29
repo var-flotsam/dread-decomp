@@ -6,7 +6,7 @@
 #include "base/global/UnkBucketSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
@@ -14,7 +14,7 @@
 
 using base::global::CStrId;
 using base::global::UnkPoolIter;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // As src/game/UnkTU2566/UnkTU2566_Minimap_ovb0200.cpp declares them.
 struct UnkKeyObject_b0200 {

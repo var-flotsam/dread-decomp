@@ -10,8 +10,8 @@
 #include "game_s2/UnkItem50.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // An element destroyed through its vtable (slot 1).
 struct UnkPolyElemDtor_ovb0222 {

@@ -71,7 +71,7 @@ UnkFXEntry* fn_7101156c6c(UnkFXEntryList* self, UnkFXEntry* it) {
         self->entries[self->count - 1].~UnkFXEntry();
         CStrId* ids = self->ids;
         ids[index].data = ids[self->count - 1].data;
-        ids[self->count - 1].data = &g_unk_7101d47108->empty;
+        ids[self->count - 1].data = &g_string_pool->empty;
         self->ids[self->count - 1].Reset();
     }
     self->count--;

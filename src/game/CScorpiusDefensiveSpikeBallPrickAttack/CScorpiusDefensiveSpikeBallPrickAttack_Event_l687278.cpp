@@ -22,7 +22,7 @@ struct UnkPrickNames_l687278 {
 };
 extern UnkPrickNames_l687278 g_unk_7172703018 __attribute__((visibility("hidden")));
 
-// The pooled string of an id (a CRntString at +0x10), counting the read as UnkStrIdBase::Text does.
+// The pooled string of an id (a CRntString at +0x10), counting the read as StrIdBase::Text does.
 static inline const CRntString& Str(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();
@@ -31,7 +31,7 @@ static inline const CRntString& Str(const CStrId& id) {
 // Whether `name` is set and its text contains that of `part`.
 static inline bool Contains(const CStrId& name, const CStrId& part) {
     const CRntString& text = Str(name);
-    if (name.data == &g_unk_7101d47108->empty)
+    if (name.data == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&text, part.Text());
 }

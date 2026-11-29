@@ -38,7 +38,7 @@ void fn_7100859d0c(UnkSamusGun_l859c30* self);
 
 static inline const UnkQualifiedId& GetQualifiedId_l859c30(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }

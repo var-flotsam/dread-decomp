@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UnkReflAttrKey;
@@ -88,7 +88,7 @@ CFunction* fn_71000979a0(CClass* self, CVariable* field, const UnkReflAttrKey& k
     UnkAttrValue_l0979a0 value = found != attrs->End() ? UnkAttrValue_l0979a0(*found) : UnkAttrValue_l0979a0();
     CFunction* function = nullptr;
     if (value.type) {
-        CStrId name(UnkStrIdInline(), nullptr, false);
+        CStrId name(StrIdInline(), nullptr, false);
         if (value.IsStrId()) {
             name = value.AsStrId();
             function = FindFunction(self, name);

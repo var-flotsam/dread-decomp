@@ -31,7 +31,7 @@ struct UnkAbility_b66a2 {
 
 bool fn_71002f927c(UnkAbility_b66a2* self) {
     UnkAbilityItem_b66a2* item = self->item;
-    if (item->id.id.data == &g_unk_7101d47108->empty) {
+    if (item->id.id.data == &g_string_pool->empty) {
         return true;
     }
     UnkInventory* inventory = self->owner->actor->inventory;

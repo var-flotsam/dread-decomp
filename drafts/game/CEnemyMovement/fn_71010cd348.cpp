@@ -30,7 +30,7 @@ static_assert(__builtin_offsetof(UnkEnemyMovement_l0cd348, state_machine.pending
 void fn_71010cd348(UnkEnemyMovement_l0cd348* self, UnkStateRequest_l0cd348* request) {
     ++request->object->ref_count;
     const char* name = request->object->name;
-    u32 state = fn_71010cc114(name ? name : g_unk_710162e2ed);
+    u32 state = fn_71010cc114(name ? name : g_empty_text);
     UnkDoorStateMachine_b58* machine = &self->state_machine;
     machine->pending = state;
     if ((state <= 6) & !machine->field_0xa8) {

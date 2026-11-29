@@ -28,4 +28,4 @@ u32 fn_710119882c(void* manager, const base::global::CFilePathStrId* path);
 void* fn_71011986a8(void* gui, const base::global::CStrId* id);
 void fn_710119780c(UnkObj_710119770c* self, const base::global::CStrId& id);
 // Tells the GUI root about a file-path id.
-void fn_710119a110(void* root, const base::UnkStrIdMemberOf<g_unk_7101d47200>* id);
+void fn_710119a110(void* root, const base::UnkStrIdMemberOf<g_file_path_pool>* id);

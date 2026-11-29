@@ -115,12 +115,12 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         break;
     }
     case 's': {
-        CRntString value(g_unk_710162e2ed);
+        CRntString value(g_empty_text);
         if (obj) {
             UnkFieldValueArg_l0e82a8 arg = {ValueType<CRntString>(), &value};
             GetField(self, obj, &arg);
         }
-        CRntString default_value(g_unk_710162e2ed);
+        CRntString default_value(g_empty_text);
         if (ValueIs<CRntString>(def))
             CRntString_Assign(&default_value, ValueAs<CRntString>(def));
         break;

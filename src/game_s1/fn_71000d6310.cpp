@@ -30,7 +30,7 @@ struct UnkValuePairRef {
 __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_string_pool->empty;
     other->data = empty;
 }
 

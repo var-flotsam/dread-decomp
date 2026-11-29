@@ -28,7 +28,7 @@ struct UnkCharClassVulkran_ovb0142 {
     UnkVulkranRecord_ovb0142 records[4];  // 0x570
     base::global::CRntVector<UnkVulkranRecord_ovb0142> list{15};  // 0x690
     u8 pad_0x6b8[0x20];
-    base::global::UnkStringData* id;  // 0x6d8
+    base::global::StringPoolEntry* id;  // 0x6d8
 };
 static_assert(__builtin_offsetof(UnkCharClassVulkran_ovb0142, id) == 0x6d8, "layout");
 
@@ -41,7 +41,7 @@ void fn_71006da644(UnkCharClassVulkran_ovb0142* self) {
     new (&self->records[3]) UnkVulkranRecord_ovb0142;
     new (&self->list) base::global::CRntVector<UnkVulkranRecord_ovb0142>(15);
     self->id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->id = &g_string_pool->empty;
 }

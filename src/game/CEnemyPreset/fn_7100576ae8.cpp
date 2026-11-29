@@ -8,7 +8,7 @@
 #include "game/UnkNamedString.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::reflection::UnkTunableRegistry;
 
 struct UnkSelf_576ae8 {
@@ -26,7 +26,7 @@ f32 fn_7100576ae8(UnkSelf_576ae8* self) {
     if (!(value < 0.0f))
         return value;
     UnkNamedString* group_data = self->group;
-    u64 empty = (u64)&g_unk_7101d47108->empty;
+    u64 empty = (u64)&g_string_pool->empty;
     if ((u64)group_data == empty || (u64)self->name == empty)
         return value;
     f32 found = -1.0f;

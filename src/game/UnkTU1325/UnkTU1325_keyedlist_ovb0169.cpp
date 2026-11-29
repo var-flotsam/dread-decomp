@@ -108,7 +108,7 @@ void fn_710086f9e0(UnkTimedList_b0169* self, UnkTimedEntry_b0169* other) {
     if (!node)
         return;
     node->id.data = other->id.data;
-    other->id.data = &g_unk_7101d47108->empty;
+    other->id.data = &g_string_pool->empty;
     node->timer = other->timer;
     node->inner.vtable = reinterpret_cast<char*>(g_unk_7101a46040) + 0x10;
     node->inner.count = 0;

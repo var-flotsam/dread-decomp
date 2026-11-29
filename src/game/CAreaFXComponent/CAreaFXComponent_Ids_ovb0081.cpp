@@ -5,8 +5,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkAreaFXIds_ovb0081 {
     u8 pad_0x0[0x90];
@@ -25,7 +25,7 @@ bool fn_7100802418(UnkAreaFXIdHolder_ovb0081* self, CStrId* first, CStrId* secon
     UnkAreaFXIds_ovb0081* ids = self->ids;
     if (!ids)
         return false;
-    UnkStringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if ((ids->first.data == &pool->empty) ^ (ids->second.data == &pool->empty))
         return false;
     *first = ids->first;

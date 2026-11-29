@@ -29,7 +29,7 @@ struct UnkHandler_38d520 {
     u8 pad_0x0[0x18];
     UnkOwner* field_0x18;
     u8 pad_0x20[0x50];
-    base::global::UnkStringData* field_0x70;
+    base::global::StringPoolEntry* field_0x70;
 };
 
 void fn_710038cd5c(UnkHandler_38d520* self);
@@ -40,8 +40,8 @@ u32 fn_710038d520(UnkHandler_38d520* self, UnkMessage* message) {
         UnkPayload* inner = message->field_0x8->field_0x10;
         id = inner ? &reinterpret_cast<UnkPayload*>(inner)->field_0x38 : id;
     }
-    base::global::UnkStringData* data = id->data;
-    if (data == &g_unk_7101d47108->empty)
+    base::global::StringPoolEntry* data = id->data;
+    if (data == &g_string_pool->empty)
         return 1;
     u32 kind = message->field_0x0;
     if (kind != 2) {

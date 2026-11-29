@@ -31,7 +31,7 @@ static inline bool LacksHyperSuit(UnkInventory* inventory) {
     if (!inventory)
         return false;
     UnkQualifiedId& id = ItemQualifiedId(g_unk_717275a418);
-    if (id.id.data == &g_unk_7101d47108->empty)
+    if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(g_unk_717275a418), base::global::CStrId::Empty());
     return !fn_71011428bc(inventory, id);
 }

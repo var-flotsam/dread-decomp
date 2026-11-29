@@ -41,7 +41,7 @@ struct UnkCountedStrData_b0166 {
 static inline const char* CStr(const CStrId& id) {
     auto* data = reinterpret_cast<UnkCountedStrData_b0166*>(id.data);
     ++data->field_0x44;
-    return data->str ? data->str : g_unk_710162e2ed;
+    return data->str ? data->str : g_empty_text;
 }
 
 bool fn_71000efb88(UnkTextWriter_b0166* self, UnkTypedValue_b0166* value) {
@@ -98,12 +98,12 @@ bool WriteFlagsetValueAsBitNamesText(UnkTextWriter_b0166* self, UnkTypedValue_b0
         auto* data = reinterpret_cast<UnkCountedStrData_b0166*>(it->name.data);
         ++data->field_0x44;
         auto* again = reinterpret_cast<UnkCountedStrData_b0166*>(it->name.data);
-        CRntString_AppendCString(&text, again->str ? again->str : g_unk_710162e2ed);
+        CRntString_AppendCString(&text, again->str ? again->str : g_empty_text);
         any = true;
     }
     if (text.length == 0)
         CRntString_AssignCString(reinterpret_cast<base::global::CRntString*>(&text), "0");
-    strncpy(self->text, text.data ? text.data : g_unk_710162e2ed, sizeof(self->text));
+    strncpy(self->text, text.data ? text.data : g_empty_text, sizeof(self->text));
     CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&text));
     return true;
 }

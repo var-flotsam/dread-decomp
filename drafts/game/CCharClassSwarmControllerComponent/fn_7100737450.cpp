@@ -12,7 +12,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkSwarmPaths_l737450 {
     UnkStrIdPathResource field_0x0;

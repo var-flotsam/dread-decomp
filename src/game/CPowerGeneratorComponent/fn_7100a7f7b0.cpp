@@ -18,9 +18,9 @@ struct UnkStatics_71004f1820 {
 extern UnkStatics_71004f1820 g_unk_7172750368 __attribute__((visibility("hidden")));
 extern UnkStatics_71004f1820 g_unk_7172739fb0 __attribute__((visibility("hidden")));
 extern UnkStatics_71004f1820 g_unk_7172735508 __attribute__((visibility("hidden")));
-extern UnkStrIdBase g_unk_71727502f0;
-extern UnkStrIdBase g_unk_7172739f38;
-extern UnkStrIdBase g_unk_7172735480;
+extern StrIdBase g_unk_71727502f0;
+extern StrIdBase g_unk_7172739f38;
+extern StrIdBase g_unk_7172735480;
 extern void* g_unk_7101a91118[];
 extern void* g_unk_7101a84c68[];
 extern void* g_unk_7101a814e8[];

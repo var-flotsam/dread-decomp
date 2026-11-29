@@ -26,13 +26,13 @@ struct base::UnkDtorTraits<UnkMusicTrigger2538_b44a3> {
 
 __attribute__((flatten)) void fn_7100da619c(char* self) {
     base::refl_Dtor<UnkMusicTrigger2538_b44a3, base::UnkMemberAt<base::global::CRntString, 0x68>,
-                    base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_7101d47200>, 0x58>>(self);
+                    base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x58>>(self);
 }
 
 // The deleting form.
 __attribute__((flatten)) void fn_7100da621c(char* self) {
     base::refl_DeletingDtor<UnkMusicTrigger2538_b44a3, base::UnkMemberAt<base::global::CRntString, 0x68>,
-                            base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_7101d47200>, 0x58>>(self);
+                            base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x58>>(self);
 }
 
 // Toggles the flag at 0x50 and returns whether it was clear.
@@ -44,12 +44,12 @@ bool fn_7100da6724(char* self) {
 
 struct UnkMusicTrigger2538Fields_b44a3 {
     u8 pad_0x0[0x58];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x58
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x58
     bool field_0x60;
 };
 
 // Sets the path and the flag; when the trigger is the game manager's mode holder, applies it.
-void fn_7100da62a4(UnkMusicTrigger2538Fields_b44a3* self, const base::UnkStrIdMemberOf<g_unk_7101d47200>* path,
+void fn_7100da62a4(UnkMusicTrigger2538Fields_b44a3* self, const base::UnkStrIdMemberOf<g_file_path_pool>* path,
                    bool flag) {
     self->path = *path;
     self->field_0x60 = flag;

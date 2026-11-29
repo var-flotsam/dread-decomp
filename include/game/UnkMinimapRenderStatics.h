@@ -16,16 +16,16 @@ struct UnkMinimapRenderStatics {
     u32 y_end;  // 0x14
     f32 field_0x18[3];
     u8 pad_0x24[0x4];
-    base::global::UnkStrIdBase binaries;  // 0x28
-    base::global::UnkStrIdBase sources;
-    base::global::UnkStrIdBase minimap_pass;
-    base::global::UnkStrIdBase minimap_mask_pass;
-    base::global::UnkStrIdBase minimap_zone_pass;
-    base::global::UnkStrIdBase minimap_color_pass;
-    base::global::UnkStrIdBase minimap_maproom_pass;
-    base::global::UnkStrIdBase minimap_2d_pass;
-    base::global::UnkStrIdBase minimap_filter_pass;
-    base::global::UnkStrIdBase minimap;
+    base::global::StrIdBase binaries;  // 0x28
+    base::global::StrIdBase sources;
+    base::global::StrIdBase minimap_pass;
+    base::global::StrIdBase minimap_mask_pass;
+    base::global::StrIdBase minimap_zone_pass;
+    base::global::StrIdBase minimap_color_pass;
+    base::global::StrIdBase minimap_maproom_pass;
+    base::global::StrIdBase minimap_2d_pass;
+    base::global::StrIdBase minimap_filter_pass;
+    base::global::StrIdBase minimap;
     u32* pixels;  // 0x78
 };
 static_assert(__builtin_offsetof(UnkMinimapRenderStatics, pixels) == 0x78, "UnkMinimapRenderStatics layout");

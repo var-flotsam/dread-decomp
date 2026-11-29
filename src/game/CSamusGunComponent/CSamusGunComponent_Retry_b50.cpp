@@ -19,7 +19,7 @@ void fn_7100858790(UnkSamusGunComponent_b50* self) {
     char* gun = fn_710083cd4c(self);
     if (gun == nullptr)
         return;
-    if (self->pending.data == &g_unk_7101d47108->empty)
+    if (self->pending.data == &g_string_pool->empty)
         return;
     if (!(self->timer < 0.01f))
         return;

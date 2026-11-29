@@ -16,13 +16,13 @@ using base::global::CStrId;
 
 struct UnkEntry_ovb0219 {
     void (**vtable)(UnkEntry_ovb0219*);
-    base::global::UnkStringData* id;  // released by the destructor behind vtable slot 1
+    base::global::StringPoolEntry* id;  // released by the destructor behind vtable slot 1
     u64 words[2];
 
     __attribute__((always_inline)) UnkEntry_ovb0219(const UnkEntry_ovb0219& other) {
         vtable = reinterpret_cast<void (**)(UnkEntry_ovb0219*)>(g_unk_7101a56178 + 0x10);
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         __builtin_memcpy(words, other.words, 16);
     }

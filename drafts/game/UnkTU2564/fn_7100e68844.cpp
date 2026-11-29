@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkIdRecordOwner_0xf0;
 using UnkIdElem = UnkCloneStrIdElem<UnkIdRecordOwner_0xf0, 0, 8, UnkCloneStrId<UnkIdRecordOwner_0xf0>>;
@@ -35,7 +35,7 @@ struct UnkIdList_le68844 {
     ~UnkIdList_le68844() { fn_71008600a8(reinterpret_cast<base::global::CRntVector<UnkIdElem>*>(this)); }
 };
 
-static inline const CStrId& AsId(const UnkStrIdBase& id) { return static_cast<const CStrId&>(id); }
+static inline const CStrId& AsId(const StrIdBase& id) { return static_cast<const CStrId&>(id); }
 
 // The scenario ids, in the order of the unit's globals.
 UnkIdList_le68844* fn_7100e68844() {

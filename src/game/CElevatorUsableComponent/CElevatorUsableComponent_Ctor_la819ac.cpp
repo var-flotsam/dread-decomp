@@ -5,25 +5,25 @@
 #include "game/CUsableComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a91580[];
 
 struct UnkElevatorUsable_la819ac {
     void** vtable;
     u8 pad_0x8[0x540 - 0x8];
-    UnkStringData* id;  // 0x540
+    StringPoolEntry* id;  // 0x540
     bool field_0x548;
     u8 pad_0x549[0xf];
-    UnkStringData* ids[3];  // 0x558
+    StringPoolEntry* ids[3];  // 0x558
 };
 static_assert(__builtin_offsetof(UnkElevatorUsable_la819ac, ids) == 0x558, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100a819ac(void* object) {

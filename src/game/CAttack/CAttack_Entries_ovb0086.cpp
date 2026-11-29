@@ -77,7 +77,7 @@ static inline UnkAttackEntry_b0086* GetEntry(UnkAttackTarget_b0086* target, u32 
 static inline UnkAttackEntry_b0086* FindEntry(UnkAttack_b0086* self, u32 value) {
     if (UnkActor* owner = self->owner) {
         if (UnkAttackAI_b0086* ai = static_cast<UnkAttackAI_b0086*>(owner->field_0x240)) {
-            if (reinterpret_cast<void*>(ai->id) != &g_unk_7101d47108->empty) {
+            if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
                 ++ai->id->use_count;
                 UnkIdData_b0086* id = ai->id;
                 UnkAttackTarget_b0086* target = self->target;
@@ -118,7 +118,7 @@ void CAttack_GetDistanceRange(UnkAttack_b0086* self, u32 value, f32* first, f32*
     UnkAttackTarget_b0086* target = self->target;
     if (UnkActor* owner = self->owner) {
         if (UnkAttackAI_b0086* ai = static_cast<UnkAttackAI_b0086*>(owner->field_0x240)) {
-            if (reinterpret_cast<void*>(ai->id) != &g_unk_7101d47108->empty) {
+            if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
                 ++ai->id->use_count;
                 UnkIdData_b0086* id = ai->id;
                 UnkAttackTarget_b0086* t = self->target;
@@ -145,7 +145,7 @@ void CAttack_GetDistanceRange(UnkAttack_b0086* self, u32 value, f32* first, f32*
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
 struct UnkInlineString_b0086 {
@@ -188,13 +188,13 @@ static inline const CRntString* UseText(UnkIdText_b0086* const* id) {
 // A string id as this function returns it (CStrId's layout and mangling-neutral return): built from a
 // string (fn_7100000850) or copied from another id.
 struct UnkAttackStrId_b0086 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkAttackStrId_b0086(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     explicit UnkAttackStrId_b0086(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkAttackStrId_b0086() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
@@ -282,7 +282,7 @@ void fn_71003606c8(UnkAttack4_b0086* self, UnkAttackPreset_b0086* preset) {
     self->preset = preset;
     if (!preset)
         return;
-    if (preset->vf_0x58()->data != &g_unk_7101d47108->empty) {
+    if (preset->vf_0x58()->data != &g_string_pool->empty) {
         self->hash = reinterpret_cast<UnkIdHash_b0086*>(self->preset->vf_0x58()->data)->hash;
         return;
     }

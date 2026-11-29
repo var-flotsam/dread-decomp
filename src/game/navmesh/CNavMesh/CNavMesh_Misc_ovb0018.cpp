@@ -289,8 +289,8 @@ void fn_710027e02c(UnkNavMesh* navmesh, UnkNode* link) {
         list->PushBack(link);
 }
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkNavKeyE5a0 {
     u32 field_0x0;
@@ -300,20 +300,20 @@ struct UnkNavKeyE5a0 {
 // Two parallel tables of `count` entries: key lists and string ids.
 struct UnkNavTablesE5a0 {
     base::global::CRntVector<UnkNavKeyE5a0>* lists;
-    UnkStringData** names;
+    StringPoolEntry** names;
     u32 count;
 };
 
 // Drops a string id's reference and points it at the pool's empty string.
 static inline void ResetName(UnkNavTablesE5a0* self, u64 i) {
-    UnkStringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
-        UnkStringData*& data = self->names[i];
+        StringPoolEntry*& data = self->names[i];
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;
@@ -333,8 +333,8 @@ void fn_710027e5a0(UnkNavTablesE5a0* self) {
     self->count = 0;
 }
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkNavLoadRecordMaps;  // the bucket, as src/game/navmesh/CNavMesh.cpp names it
 void fn_710027f8ac(UnkNavLoadRecordMaps* self);
@@ -358,20 +358,20 @@ struct UnkNavBucketE93c {
 // Two parallel tables of `count` entries: key lists and string ids.
 struct UnkNavTablesE93c {
     base::global::CRntVector<UnkNavBucketE93c>* lists;
-    UnkStringData** names;
+    StringPoolEntry** names;
     u32 count;
 };
 
 // Drops a string id's reference and points it at the pool's empty string.
 static inline void ResetName(UnkNavTablesE93c* self, u64 i) {
-    UnkStringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
-        UnkStringData*& data = self->names[i];
+        StringPoolEntry*& data = self->names[i];
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;

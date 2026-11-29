@@ -38,11 +38,11 @@ template <u32 Offset, auto Parse, auto ByName>
 static inline void SetKindFromId(char* self, const CStrId& id) {
     *reinterpret_cast<CStrId*>(self + Offset) = id;
     s32 kind;
-    if (id.data == &g_unk_7101d47108->empty) {
+    if (id.data == &g_string_pool->empty) {
         kind = 0;
     } else {
         ++Text(id)->field_0x44;
-        if (id.data != &g_unk_7101d47108->empty && CRntString_Contains(&Text(id)->str, "|")) {
+        if (id.data != &g_string_pool->empty && CRntString_Contains(&Text(id)->str, "|")) {
             ++Text(id)->field_0x44;
             const char* s = Text(id)->str.data;
             kind = Parse(s ? s : "");

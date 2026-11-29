@@ -218,7 +218,7 @@ struct UnkPlayerLife_l167348 {
 static_assert(__builtin_offsetof(UnkPlayerLife_l167348, path_0x328) == 0x328, "layout");
 static_assert(__builtin_offsetof(UnkPlayerLife_l167348, owner2) == 0x458, "layout");
 
-static inline bool IsEmpty(const CStrId& id) { return id.data == &g_unk_7101d47108->empty; }
+static inline bool IsEmpty(const CStrId& id) { return id.data == &g_string_pool->empty; }
 
 static inline UnkModelManager* ModelManager() {
     UnkModelManager* manager = g_unk_71726b0cd8;
@@ -278,7 +278,7 @@ void fn_7101167348(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage) {
         if (damage->IsKind3To5()) {
             if (!IsEmpty(self->id_0x300))
                 id = &self->id_0x300;
-            if (self->path_0x328.data != &g_unk_7101d47200->empty) {
+            if (self->path_0x328.data != &g_file_path_pool->empty) {
                 UnkModelManager* manager = ModelManager();
                 UnkVec3f position = damage->position;
                 UnkVec3f angle(0.0f, 0.0f, 0.0f);

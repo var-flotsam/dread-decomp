@@ -23,8 +23,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector4D;
 
 struct UnkStruct_71008651c8;
@@ -81,7 +81,7 @@ struct UnkItemLifeTint_l8e12dc {
 };
 
 struct UnkItemLifePart_l8e12dc {
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkItemLifeModelData_l8e12dc {
@@ -181,18 +181,18 @@ static_assert(__builtin_offsetof(UnkItemLife_l8e12dc, tint_time) == 0x384, "UnkI
 
 // A string id built from a string's text (fn_7100000850).
 struct UnkTextStrId_l8e12dc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l8e12dc(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l8e12dc() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -200,7 +200,7 @@ struct UnkTextStrId_l8e12dc {
     }
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_unk_710162e2ed;
+        return data->text ? data->text : g_empty_text;
     }
 };
 
@@ -211,9 +211,9 @@ static inline const CRntString& NameString(const CStrId& id) {
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
-static inline bool NameHas(UnkStringData* const& name, const char* str) {
+static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
-    if (name == &g_unk_7101d47108->empty)
+    if (name == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&name->String(), str);
 }
@@ -281,7 +281,7 @@ bool fn_71008e12dc(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) {
                 for (u32 i = 0; i < fn_71001c1440(data->parts); ++i) {
                     auto* part = reinterpret_cast<UnkItemLifePart_l8e12dc*>(fn_71001c1450(data->parts, i));
                     ++part->name->reads;
-                    if (part->name == &g_unk_7101d47108->empty)
+                    if (part->name == &g_string_pool->empty)
                         continue;
                     if (CRntString_Contains(&part->name->String(), suffix.Text())) {
                         u64 key = part->name->Key();

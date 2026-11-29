@@ -12,21 +12,21 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
 struct UnkReleasedStrId_eb1824 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedStrId_eb1824(const UnkReleasedStrId_eb1824& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkReleasedStrId_eb1824(UnkReleasedStrId_eb1824&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkReleasedStrId_eb1824(UnkReleasedStrId_eb1824&& other) : data(other.data) { other.data = &g_string_pool->empty; }
 
     ~UnkReleasedStrId_eb1824() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

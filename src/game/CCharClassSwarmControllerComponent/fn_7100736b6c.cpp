@@ -15,16 +15,16 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // An id and a path id (taken from the empty defaults) and no resource yet.
 struct UnkSwarmPath_l736b6c {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
     void* resource;
 
-    void Init(UnkStringData* default_id, UnkStringData* empty_id, UnkStringData* default_path,
-              UnkStringData* empty_path) {
+    void Init(StringPoolEntry* default_id, StringPoolEntry* empty_id, StringPoolEntry* default_path,
+              StringPoolEntry* empty_path) {
         id = default_id;
         if (empty_id != default_id)
             ++default_id->ref_count;
@@ -95,10 +95,10 @@ void fn_7100736b6c(UnkSwarmController_l736b6c* self) {
     fn_710007e6c4(&self->sMoveSoundSmallGroup);
     fn_710007e6c4(&self->sMoveSoundMediumGroup);
     fn_710007e6c4(&self->sMoveSoundLargeGroup);
-    UnkStringData* empty_id = &g_unk_7101d47108->empty;
-    UnkStringData* default_id = g_unk_7101d470e0.data;
-    UnkStringData* default_path = g_unk_7101d470e8.data;
-    UnkStringData* empty_path = &g_unk_7101d47200->empty;
+    StringPoolEntry* empty_id = &g_string_pool->empty;
+    StringPoolEntry* default_id = g_unk_7101d470e0.data;
+    StringPoolEntry* default_path = g_unk_7101d470e8.data;
+    StringPoolEntry* empty_path = &g_file_path_pool->empty;
     for (int i = 0; i < 6; ++i)
         self->paths[i].Init(default_id, empty_id, default_path, empty_path);
     self->iTotalDrops = 1;

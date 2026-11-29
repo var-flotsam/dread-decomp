@@ -33,7 +33,7 @@ static inline void PushBackMove(base::UnkStrIdVec* v, CStrId& id) {
         }
     v->Reserve(c);
     __builtin_memcpy(&v->data[v->count], &id.data, 8);
-    id.data = &g_unk_7101d47108->empty;
+    id.data = &g_string_pool->empty;
     ++v->count;
 }
 
@@ -42,7 +42,7 @@ void fn_7100d22174(UnkBumpTrack_b0141* self, const CStrId* src) {
     for (u32 i = 0; i < self->ids.count; ++i)
         self->ids.data[i].Reset();
     self->ids.count = 0;
-    if (src->data == &g_unk_7101d47108->empty)
+    if (src->data == &g_string_pool->empty)
         return;
     UnkIdTokens_b0141 tokens;
     tokens.count = 0;

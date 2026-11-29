@@ -51,7 +51,7 @@ inline UnkWeakTarget* FindObject(UnkGameManagerSub_0x608* table, u64 key) {
 
 bool fn_7100a03118(void* p) {
     auto* self = static_cast<UnkSmartObjectComponent_a03118*>(p);
-    if (!(self->target && self->target->target) && self->target_id.data != &g_unk_7101d47108->empty) {
+    if (!(self->target && self->target->target) && self->target_id.data != &g_string_pool->empty) {
         if (UnkWeakTarget* found = FindObject(g_unk_7101d47310->field_0x608, self->target_id.data->Key())) {
             UnkWeakHandle* handle = GetWeakHandle(found);
             AssignRef(&self->target, handle);

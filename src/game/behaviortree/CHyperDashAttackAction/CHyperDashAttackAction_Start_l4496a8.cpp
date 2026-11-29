@@ -72,7 +72,7 @@ void CHyperDashAttackAction_Start(UnkHyperDashAttackAction_l4496a8* self) {
     if (commander)
         commander->field_0x15ed0 = false;
     UnkDashName_l4496a8 name(*reinterpret_cast<const UnkDashName_l4496a8*>(&self->name));
-    if (self->name_property.data != &g_unk_7101d47108->empty)
+    if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
     UnkReflObject* target = CHyperDashAttackAction_GetNamedOrCurrentAttack(reinterpret_cast<UnkHyperDashNode_ovb0095*>(self));

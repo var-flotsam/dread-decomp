@@ -1,20 +1,20 @@
 // The string pool's insert: allocates a node for a string not in the pool yet, links it into
-// its bucket and fills its UnkStringData (reference count 1). With `copy` the pool keeps its
+// its bucket and fills its StringPoolEntry (reference count 1). With `copy` the pool keeps its
 // own heap copy of the string; otherwise it points at the caller's. Layouts in
-// base/global/UnkStringPool.h.
+// base/global/StringPool.h.
 #include <string.h>
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // NON_MATCHING(minor): register allocation. We keep the heap's GOT address in x28 across the
 // buffer compare (the original reloads it in each branch), which renames x22/x23 and moves the
 // `set` address computation ahead of the bucket count test.
-UnkStringData* StringPool_Insert(UnkStringPool* pool_, u64 hash, const char* str, u32 length, bool copy) {
+StringPoolEntry* StringPool_Insert(StringPool* pool_, u64 hash, const char* str, u32 length, bool copy) {
     char* pool = reinterpret_cast<char*>(pool_);
     if (!**reinterpret_cast<void***>(pool))
         return nullptr;
@@ -42,7 +42,7 @@ UnkStringData* StringPool_Insert(UnkStringPool* pool_, u64 hash, const char* str
     ++*reinterpret_cast<u32*>(set + 0x44);
 
     if (!node)
-        return reinterpret_cast<UnkStringData*>(pool + 0x10);
+        return reinterpret_cast<StringPoolEntry*>(pool + 0x10);
     char* data = node + 8;
     char* buffer = data + 0x10;
     char* old = *reinterpret_cast<char**>(data);
@@ -62,5 +62,5 @@ UnkStringData* StringPool_Insert(UnkStringPool* pool_, u64 hash, const char* str
     *reinterpret_cast<u32*>(data + 0x44) = 0;
     *reinterpret_cast<u8*>(data + 0x40) = copy;
     StringBuffer_Assign(buffer, s, length, hash);
-    return reinterpret_cast<UnkStringData*>(data);
+    return reinterpret_cast<StringPoolEntry*>(data);
 }

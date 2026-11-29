@@ -203,7 +203,7 @@ void fn_71010ed98c(UnkFixedCamera_fc* self, UnkArg_fc* arg, u32 flag) {
     self->vf_0xf8(0.0f);
     UnkCameraCtrl_ovb0049* me = reinterpret_cast<UnkCameraCtrl_ovb0049*>(self);
     fn_71010eea84(self->field_0xd8, &me);
-    if (self->script.data != &g_unk_7101d47108->empty) {
+    if (self->script.data != &g_string_pool->empty) {
         fn_7100000790(self->script.Text(), "o", self);
         self->script = g_unk_7101d470e0;
     }

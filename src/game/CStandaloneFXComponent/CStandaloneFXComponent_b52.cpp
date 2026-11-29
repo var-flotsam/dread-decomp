@@ -6,18 +6,18 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
 // for the release call (as CBlendSpaceResource_Assign.cpp's UnkBlendPathId).
 struct UnkStandaloneFxPath {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkStandaloneFxPath& operator=(const UnkStandaloneFxPath& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -59,5 +59,5 @@ void fn_7100811e18(UnkStandaloneFx* self, const UnkStandaloneFxPath* path) {
         self->field_0x38 = nullptr;
     }
     self->path = *path;
-    if (self->path.data != &g_unk_7101d47200->empty && fn_710024fbc8(self->owner)) fn_7100811f28(self);
+    if (self->path.data != &g_file_path_pool->empty && fn_710024fbc8(self->owner)) fn_7100811f28(self);
 }

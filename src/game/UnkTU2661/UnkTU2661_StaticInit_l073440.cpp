@@ -21,7 +21,7 @@ using base::reflection::CType;
 struct UnkStatics_7101073440 {
     HeaderIds ids;
     u8 pad_0x18[0x8];
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x20;
     f32 field_0x28;
     f32 field_0x2c;
     bool field_0x30;

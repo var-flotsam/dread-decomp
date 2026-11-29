@@ -17,7 +17,7 @@ struct UnkAttackComponent_l137bf8 {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 bool fn_7101137bf8(UnkAttackComponent_l137bf8* self, const CStrId* id, bool flag) {
-    if (id->data != &g_unk_7101d47108->empty) {
+    if (id->data != &g_string_pool->empty) {
         alignas(8) u32 mode = flag;
         if (!fn_7101178394(static_cast<UnkAnimComponent_ovb0009*>(self->owner->field_0x220), 0xf4061ff25a2163d6,
                            reinterpret_cast<void*>(id->data->Key()), &mode))

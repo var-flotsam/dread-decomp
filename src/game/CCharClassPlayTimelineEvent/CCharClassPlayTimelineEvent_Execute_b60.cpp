@@ -16,7 +16,7 @@ bool fn_7100bc8e88(const UnkModeCondition<0x18>* self, UnkModeActor* actor);
 
 struct UnkPlayTimelineEvent_b60 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* timeline;
+    base::global::StringPoolEntry* timeline;
 };
 
 struct UnkPlayTimelineTarget_b60 {
@@ -30,7 +30,7 @@ struct UnkTrackActionValue_b60 {
 };
 
 void CCharClassPlayTimelineEvent_PlayNamedTimelineOnActor(UnkPlayTimelineEvent_b60* self, UnkPlayTimelineTarget_b60* target) {
-    if (self->timeline == &g_unk_7101d47108->empty)
+    if (self->timeline == &g_string_pool->empty)
         return;
     UnkActor* actor = target->actor;
     if (!actor)

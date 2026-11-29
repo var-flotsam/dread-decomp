@@ -17,7 +17,7 @@ struct UnkSelf_sg41 {
 
 f32 fn_710085ccf4(UnkSelf_sg41* self) {
     UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
-    if (self->ammo.id.data != &g_unk_7101d47108->empty)
+    if (self->ammo.id.data != &g_string_pool->empty)
         return fn_7101142928(inventory, self->ammo);
     return 1.0f;
 }

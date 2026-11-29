@@ -1718,7 +1718,7 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_710041b1b8> {
     static char* vtable() { return g_unk_7101a34550; }
     static void base(char* p) { fn_7100416e80(p); }
 };
-template void base::refl_Dtor<UnkClone_fn_710041b1b8, base::UnkStrIdAt<0x518>, base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_7101d47200>, 0x510>>(char*);
+template void base::refl_Dtor<UnkClone_fn_710041b1b8, base::UnkStrIdAt<0x518>, base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x510>>(char*);
 struct UnkClone_fn_710041c188;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710041c188>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_710041e058;

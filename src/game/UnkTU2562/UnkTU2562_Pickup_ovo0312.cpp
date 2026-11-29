@@ -41,7 +41,7 @@ struct UnkDropRequest2_ovb0208 {
     base::color::CColor4F color1;  // 0x20
     u32 field_0x30;
     u32 field_0x34;
-    base::global::UnkFilePathStrIdBase path;  // 0x38
+    base::global::FilePathStrIdBase path;  // 0x38
     bool field_0x40;
     bool field_0x41;
     bool field_0x42;
@@ -53,18 +53,18 @@ struct UnkDropRequest2_ovb0208 {
     UnkDropRequest2_ovb0208()
         : field_0x0(0), field_0x4(0), field_0x8(0), color0(1.0f, 1.0f, 1.0f, 1.0f), field_0x1c(0),
           color1(1.0f, 1.0f, 1.0f, 1.0f), field_0x30(0), field_0x34(0), path{g_unk_7101d470e8.data} {
-        if (&g_unk_7101d47200->empty != path.data)
+        if (&g_file_path_pool->empty != path.data)
             ++path.data->ref_count;
     }
 
     // The two-step release the original does (it reloads the id after the decrement).
     void ReleasePath() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (path.data && path.data != &pool->empty) {
                 --path.data->ref_count;
                 if (path.data->ref_count == 0) {
                     StringPool_Release(pool, path.data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             path.data = &pool->empty;

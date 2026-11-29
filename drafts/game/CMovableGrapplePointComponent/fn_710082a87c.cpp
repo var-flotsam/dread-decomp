@@ -140,7 +140,7 @@ static inline void StartEffect_l82a87c(void* component, UnkFxObject_ovb0041* eff
                                        UnkVec3f rotation) {
     using Start = void (*)(void*, void*, u32, u32, const base::global::CStrId*, UnkVec3f, UnkVec3f, void*);
     reinterpret_cast<Start>(fn_710115217c)(component, effect, 0, 4, &g_unk_7101d470e0, offset, rotation,
-                                           const_cast<char*>(g_unk_710162e2ed));
+                                           const_cast<char*>(g_empty_text));
 }
 
 static inline u64 PartHash_l82a87c(u64 offset) {

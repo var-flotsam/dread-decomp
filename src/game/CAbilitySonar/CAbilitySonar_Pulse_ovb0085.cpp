@@ -35,9 +35,9 @@ struct UnkSonarVec_ovb0085 {
 
 __attribute__((always_inline)) static inline void InitEmptyId(base::UnkPooledString* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 struct UnkSonarTunable_ovb0085 {
@@ -213,7 +213,7 @@ __attribute__((always_inline)) inline void* Create(UnkRenderPool* pool, const CF
     void* node = nullptr;
     if (object) {
         prepare(object);
-        if (path->data != &g_unk_7101d47200->empty && !Load(reinterpret_cast<UnkResHolder*>(object), *path)) {
+        if (path->data != &g_file_path_pool->empty && !Load(reinterpret_cast<UnkResHolder*>(object), *path)) {
             reinterpret_cast<UnkDeletable_ovb0085*>(object)->Delete();
             return nullptr;
         }

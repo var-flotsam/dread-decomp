@@ -29,7 +29,7 @@ static inline f32 RandRange(f32 lo, f32 hi) {
 
 // The curve's value at the share of the run that has passed, 1 without a curve.
 static inline f32 CurveStrength(CCameraFX_RandShake* self) {
-    if (self->sFunction.data == &g_unk_7101d47108->empty)
+    if (self->sFunction.data == &g_string_pool->empty)
         return 1.0f;
     f32 t = self->field_0x50 / self->fTime;
     return fn_7100076020(t, self->sFunction.Text());

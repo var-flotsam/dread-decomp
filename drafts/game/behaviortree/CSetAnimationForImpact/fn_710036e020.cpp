@@ -27,7 +27,7 @@ struct UnkSetAnimationForImpact_l36e020 {
     bool started;           // 0x4a
 };
 
-// The pooled string of an id, counting the read as UnkStrIdBase::Text does.
+// The pooled string of an id, counting the read as StrIdBase::Text does.
 static inline const CRntString& Str(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();

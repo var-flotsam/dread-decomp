@@ -71,5 +71,5 @@ CFilePathStrId fn_7100d9b3e0(const CStrId& id) {
         Keep(path, path.Str()->data + start, length);
     }
     const char* text = path.Str()->data;
-    return CFilePathStrId(text ? text : g_unk_710162e2ed, true);
+    return CFilePathStrId(text ? text : g_empty_text, true);
 }

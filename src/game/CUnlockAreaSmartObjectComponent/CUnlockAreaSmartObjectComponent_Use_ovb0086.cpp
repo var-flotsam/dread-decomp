@@ -77,9 +77,9 @@ static_assert(__builtin_offsetof(UnkUnlockAreaSmartObject2_b0086, field_0x148) =
 void CUnlockAreaSmartObjectComponent_SendGrabRequest(UnkUnlockAreaSmartObject2_b0086* self) {
     auto* player = reinterpret_cast<UnkUnlockAreaPlayer_b0086*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->grabber) {
-        if (self->field_0x148.data != &g_unk_7101d47108->empty)
+        if (self->field_0x148.data != &g_string_pool->empty)
             self->grab.name = self->field_0x148;
-        else if (self->field_0x68.data != &g_unk_7101d47108->empty)
+        else if (self->field_0x68.data != &g_string_pool->empty)
             self->grab.name = self->field_0x68;
         else
             return;
@@ -176,7 +176,7 @@ void fn_7100a0746c(UnkUnlockAreaSmartObject3_b0086* self, const CStrId* name) {
     if (!input || !self->owner->field_0x220 || self->vf_0x188(false) || self->field_0x150 ||
         fn_710087238c(input))
         return;
-    if (name->data != &g_unk_7101d47108->empty) {
+    if (name->data != &g_string_pool->empty) {
         self->field_0x148 = *name;
         UnkGameManagerIdTable& table = GameManagerIdTable();
         ++reinterpret_cast<struct UnkIdData_b0086ua*>(table.field_0x2438.data)->use_count;

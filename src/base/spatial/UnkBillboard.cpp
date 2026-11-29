@@ -142,9 +142,9 @@ struct UnkGraphicsCounts {
 // The empty id (the pool created first if there is none yet).
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 // The constructor: the header words, the sphere, the drawable and its part, zeroed state with a few

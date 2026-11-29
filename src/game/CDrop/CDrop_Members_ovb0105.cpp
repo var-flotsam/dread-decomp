@@ -36,9 +36,9 @@ void fn_71007bf3f0(CDrop* self) {
     self->owner = nullptr;
     self->callback = nullptr;
     new (&self->table) UnkDropTable;
-    new (&self->item) CStrId(g_unk_710162e2ed, true);
+    new (&self->item) CStrId(g_empty_text, true);
     self->field_0x468 = 0;
-    new (&self->field_0x470) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x470) CStrId(g_empty_text, true);
     self->field_0x480 = 0;
     self->field_0x478 = 0;
     self->field_0x48c = 0;
@@ -72,7 +72,7 @@ static inline f32 ScaledAmount(f32 amount, f32 scale) {
 // The drop's amount; in game mode 3 scaled by the item's multiplier and rounded away from zero.
 f32 CDrop_GetEasyModeScaledAmount(CDrop* self) {
     if (fn_7100dffc58(g_unk_7101d47310) == 3) {
-        base::global::UnkStringData* item = self->item.data;
+        base::global::StringPoolEntry* item = self->item.data;
         if (item == g_unk_71727c1048.data)
             return ScaledAmount(self->amount, g_unk_7172a0a0a8.fEasyModeDropAmountFactor_Life);
         if (item == g_unk_71727c1050.data)
@@ -140,7 +140,7 @@ static char* FindObject(UnkDropEntity_b0105* entity) {
             return object;
     }
     const CStrId* name = fn_7100d7ba84(reinterpret_cast<UnkSpawnedActor_ovb0065*>(entity));
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         return nullptr;
     UnkGameManager* manager = g_unk_7101d47310;
     u64 id;

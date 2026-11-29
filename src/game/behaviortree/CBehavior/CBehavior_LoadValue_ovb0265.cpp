@@ -141,7 +141,7 @@ bool fn_7100394bdc(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, bool* out, 
         board = &ai->blackboard;
     }
     {
-        const base::global::CStrId& key = section->data == &g_unk_7101d47108->empty ? g_unk_71726b7cb8 : *section;
+        const base::global::CStrId& key = section->data == &g_string_pool->empty ? g_unk_71726b7cb8 : *section;
         if (CBlackboard::CSection* s = fn_7101047270(board, key)) {
             if (fn_710006d11c(s, reinterpret_cast<const base::global::CStrId*>(name), out))
                 return true;

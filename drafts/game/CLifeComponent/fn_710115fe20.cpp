@@ -22,7 +22,7 @@ void* fn_710115fe20(UnkLifeOwner_l15fe20* self) {
     if (!handle || !handle->target) {
         handle = nullptr;
         const base::global::CStrId* id = fn_7100d7ba84(self->owner);
-        if (reinterpret_cast<const void* const&>(*id) != &g_unk_7101d47108->empty) {
+        if (reinterpret_cast<const void* const&>(*id) != &g_string_pool->empty) {
             UnkGameManager* manager = g_unk_7101d47310;
             const u32* kind_source = &g_unk_71727bebb8;
             u64 key = *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(reinterpret_cast<const void* const&>(*id)) + 0x30);

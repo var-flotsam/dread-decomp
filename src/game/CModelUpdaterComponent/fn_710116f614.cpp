@@ -33,7 +33,7 @@ static inline f32 ClampPositive(f32 value) { return value <= 0.0f ? 0.0f : value
 // Takes a range's id, and its values when the id is set.
 static inline void SetRange(CStrId& id, f32* values, const UnkModelRangeDesc_l16f614& range) {
     id = range.id;
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         values[0] = ClampPositive(range.values[0]);
         values[1] = ClampPositive(range.values[1]);
         values[2] = ClampPositive(range.values[2]);

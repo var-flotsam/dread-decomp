@@ -22,7 +22,7 @@ struct UnkGrabCameraCtrl {
 
 void fn_710086eb44(UnkGrabCameraCtrl* self) {
     fn_71010edd64(self);
-    if (self->camera.data != &g_unk_7101d47108->empty) {
+    if (self->camera.data != &g_string_pool->empty) {
         fn_7100e03a78(g_unk_7101d47310, &self->camera);
         self->camera = base::global::CStrId::Empty();
     }

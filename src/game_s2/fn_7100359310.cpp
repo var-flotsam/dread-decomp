@@ -10,12 +10,12 @@ using namespace unk_static_init;
 
 struct UnkStatics_7100359310 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
-    UnkStrIdBase field_0x38;
-    UnkStrIdBase field_0x40;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
+    StrIdBase field_0x38;
+    StrIdBase field_0x40;
     u8 pad_0x48[0x180];
     u8 field_0x1c8[8];
     u8 pad_0x1d0[0x130];

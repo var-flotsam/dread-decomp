@@ -77,7 +77,7 @@ static inline UnkXParasiteHolder* ModelHolder(UnkActor* owner) {
 // the shape's slots, in the table at +0x14768, keyed by the value at +0x14724.
 struct UnkXParasiteBinding {
     u8 pad_0x0[0x10];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> effect;  // 0x10
+    base::UnkStrIdMemberOf<g_file_path_pool> effect;  // 0x10
     base::math::CVector4D first;   // 0x18
     base::math::CVector4D second;  // 0x28
 };

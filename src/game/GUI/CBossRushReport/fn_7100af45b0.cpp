@@ -18,7 +18,7 @@ UnkText fn_7100af45b0(s32 seconds, bool showPlus) {
     char buf[0x80];
     s32 v = seconds < 359999 ? seconds : 359999;
     v = v > -359999 ? v : -359999;
-    const char* sign = showPlus ? "+" : g_unk_710162e2ed;
+    const char* sign = showPlus ? "+" : g_empty_text;
     if (v < 0)
         sign = "-";
     fn_7100081040(v < 0 ? -v : v, &hms);

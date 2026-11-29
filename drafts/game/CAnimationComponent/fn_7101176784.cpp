@@ -236,7 +236,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_l176784, field_0x2c8) == 0x2c8
 
 void fn_7101176784(UnkAnimComponent_l176784* self) {
     UnkAnimSourceHolder_l176784* holder = self->owner->field_0x398;
-    if (holder && holder->source && holder->source->name.data != &g_unk_7101d47108->empty) {
+    if (holder && holder->source && holder->source->name.data != &g_string_pool->empty) {
         u64 id = holder->source->name.data->Key();
         u32 mask = UnkAll_SpitSend().value;
         self->Send(id, kMainTrack_l176784, 1, reinterpret_cast<const UnkS16&>(g_unk_710164b968),

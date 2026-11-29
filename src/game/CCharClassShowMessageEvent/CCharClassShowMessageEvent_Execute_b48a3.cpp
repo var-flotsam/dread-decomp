@@ -21,7 +21,7 @@ void CCharClassShowMessageEvent_ShowTextIfNotEmpty(UnkShowMessageEvent_b48a3* se
     auto* entry = static_cast<UnkMessageEntry_b48a3*>(g_unk_7101d47310->field_0x2258);
     if (!entry || !entry->composition)
         return;
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     fn_7100b5fd6c(entry->composition, &self->id.data, self->field_0x18, true, false);
 }

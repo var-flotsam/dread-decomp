@@ -28,13 +28,13 @@ static_assert(__builtin_offsetof(UnkRecord_ovb0259, flag_0x5f) == 0x5f, "UnkReco
 
 void fn_7100d9bffc(UnkRecord_ovb0259* self, void*) {
     self->id_0x8.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->id_0x8.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->id_0x8.data = &g_string_pool->empty;
     self->id_0x10.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->id_0x10.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->id_0x10.data = &g_string_pool->empty;
     self->flag_0x5f = false;
     __builtin_memset(&self->field_0x18[0], 0, 0x38);
 }

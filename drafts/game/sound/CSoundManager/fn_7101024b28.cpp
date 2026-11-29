@@ -78,8 +78,8 @@ UnkSoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, vo
     const UnkSoundSource_l024b28* sound_source = static_cast<const UnkSoundSource_l024b28*>(record);
     const f32* pos = static_cast<const f32*>(source);
     UnkAudioPreset_l024b28* preset = nullptr;
-    if (sound_source->id.data != &g_unk_7101d47108->empty &&
-        sound_source->path.data != &g_unk_7101d47200->empty) {
+    if (sound_source->id.data != &g_string_pool->empty &&
+        sound_source->path.data != &g_file_path_pool->empty) {
         preset = sound_source->preset;
         if (preset && !fn_710009d50c(preset->vf_0x0(), fn_710102df18()))
             preset = nullptr;
@@ -93,7 +93,7 @@ UnkSoundHandle fn_7101024b28(UnkDropTarget* self, void* record, void* source, vo
                   static_cast<f32*>(a), index);
 
     UnkSoundHandle handle;
-    if (sound.path.data == &g_unk_7101d47200->empty && preset->field_0x5a8 > 0.0f) {
+    if (sound.path.data == &g_file_path_pool->empty && preset->field_0x5a8 > 0.0f) {
         handle = g_unk_7108b6c460;
     } else {
         handle = Start_l024b28(preset, sound, pos);

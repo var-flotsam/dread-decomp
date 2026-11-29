@@ -4,6 +4,6 @@
 #include "types.h"
 
 struct UnkIdPair_7100a8e07c {
-    base::global::UnkStringData* field_0x0;
-    base::global::UnkStringData* field_0x8;
+    base::global::StringPoolEntry* field_0x0;
+    base::global::StringPoolEntry* field_0x8;
 };

@@ -47,7 +47,7 @@ bool fn_71000ef534(UnkTextWriter_b0166* self, const UnkTypedRef* value) {
     UnkReflValueRelease_l0ef534 release = {&converted};
     if (!converted.type)
         return false;
-    CStrId id(base::global::UnkStrIdInline(), nullptr, false);
+    CStrId id(base::global::StrIdInline(), nullptr, false);
     if (!GetStrId(&converted, id))
         return false;
     strncpy(self->text, id.Text(), sizeof(self->text));

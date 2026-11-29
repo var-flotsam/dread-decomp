@@ -91,11 +91,11 @@ void fn_71009f35b0(char* raw) {
     self->field_0x12c[1] = 0.0f;
     self->field_0x12c[2] = 0.0f;
     self->field_0x138 = false;
-    new (&self->field_0x140) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x140) CStrId(g_empty_text, true);
     self->field_0x148 = false;
     self->field_0x149 = false;
-    new (&self->field_0x150) CFilePathStrId(g_unk_710162e2ed, true);
-    CRntString_ConstructFromCString(&self->field_0x158, g_unk_710162e2ed);
+    new (&self->field_0x150) CFilePathStrId(g_empty_text, true);
+    CRntString_ConstructFromCString(&self->field_0x158, g_empty_text);
     self->field_0x188 = nullptr;
     self->field_0x190 = false;
     static const UnkFloat4_l9f35b0 kInitial = {1.0f, 0.0f, 0.0f, 1.0f};

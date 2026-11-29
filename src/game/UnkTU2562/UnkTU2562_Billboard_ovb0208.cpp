@@ -290,7 +290,7 @@ struct UnkDropPlayerInv_ovb0208 {
 
 static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -444,7 +444,7 @@ struct UnkDropRequest_ovb0208 {
     f32 field_0x20;
     u8 pad_0x24[4];
 
-    UnkDropRequest_ovb0208() : id(g_unk_710162e2ed, true) {
+    UnkDropRequest_ovb0208() : id(g_empty_text, true) {
         __builtin_memset(&field_0x8, 0, 0xd);
         field_0x20 = 1.0f;
     }

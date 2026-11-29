@@ -7,7 +7,7 @@
 
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/global/UnkStringPoolBody.h"
 
 using base::UnkNamedEntry;
@@ -15,7 +15,7 @@ using base::IAllocator;
 using base::global::CRntVector;
 using base::global::UnkPoolNode;
 using base::global::UnkPoolSetWithNodes;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::global::UnkStringPoolBody;
 using base::global::UnkStringPoolHolder;
 using base::global::UnkStringPoolState;
@@ -31,14 +31,14 @@ static_assert(sizeof(UnkStringPoolHolder) == sizeof(UnkStringPoolBody), "the hol
 // NON_MATCHING(minor): scheduling. Clang puts the move of the 0x25 flags constant one instruction
 // ahead of the pre-indexed store of the empty string's heap copy; the original has it after.
 #if defined(__clang__) && __clang_major__ <= 9
-void fn_710007fe68(UnkStringPoolHolder*, u32, UnkStringPool**)
-    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderC1EjPPNS0_13UnkStringPoolE")));
+void fn_710007fe68(UnkStringPoolHolder*, u32, StringPool**)
+    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderC1EjPPNS0_10StringPoolE")));
 void fn_7100080004(UnkStringPoolHolder*)
     __attribute__((alias("_ZN4base6global19UnkStringPoolHolderD1Ev")));
 #endif
 
 // The constructor (fn_710007fe68; its match status is annotated on the alias above).
-UnkStringPoolHolder::UnkStringPoolHolder(u32 a, UnkStringPool** pool) {
+UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
     UnkStringPoolBody* self = reinterpret_cast<UnkStringPoolBody*>(this);
     self->slot = pool;
     self->field_0x8 = false;
@@ -93,7 +93,7 @@ UnkStringPoolHolder::UnkStringPoolHolder(u32 a, UnkStringPool** pool) {
     node->next = *head;
     *head = node;
     ++s.set.node_count;
-    *self->slot = reinterpret_cast<UnkStringPool*>(self);
+    *self->slot = reinterpret_cast<StringPool*>(self);
 }
 
 // The destructor (fn_7100080004): frees every node, empties the set, clears the global the pool

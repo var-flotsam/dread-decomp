@@ -53,7 +53,7 @@ struct UnkPresetSound_l100544 {
 
     UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(this); }
     bool IsSet() const {
-        return type.data != &g_unk_7101d47108->empty && path.data != &g_unk_7101d47200->empty;
+        return type.data != &g_string_pool->empty && path.data != &g_file_path_pool->empty;
     }
 };
 
@@ -77,7 +77,7 @@ void fn_7101100544(UnkAI_l100544* self) {
         UnkTrackQuery query = {fn_7100c54e58(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
         UnkTrackRecord* record = query.result;
-        u64 effect = record && record->sources.data != &g_unk_7101d47108->empty
+        u64 effect = record && record->sources.data != &g_string_pool->empty
                          ? record->sources.data->Key()
                          : StringCrc64("blockableattackwarning", 22);
         fn_710114fe8c(fx, effect, 1, 1);
