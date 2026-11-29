@@ -183,6 +183,15 @@ class Screen(unittest.TestCase):
         self.assertEqual(checks(old, old=old), "")
         self.assertIn("pointer arithmetic", checks(old.replace("[1]", "[1] + ((int*)self)[0]"), old=old))
 
+    def test_a_hidden_extern_declaration_is_not_an_attribute_added(self):
+        code = ('extern UnkFoo g_unk_7100200000[] __attribute__((visibility("hidden")));\n\n'
+                "int fn_7100000100() {\n    return g_unk_7100200000[1].limit;\n}")
+        known = KNOWN + "\n// fn_7100000100 g_unk_7100200000\n"
+        self.assertEqual(mb.form_checks("", code, known), "")
+        for bad in (code.replace("int fn_", "__attribute__((noinline)) int fn_"),
+                    code.replace("extern UnkFoo", "#define HIDDEN __attribute__((visibility(\"hidden\")))\nextern UnkFoo")):
+            self.assertIn("an attribute", mb.form_checks("", bad, known))
+
     VIEW = "struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
 
     def test_a_second_view_through_a_template_argument(self):

@@ -302,9 +302,14 @@ def steering_in(path: str, text: str, lo: int, hi: int) -> list[tuple[int, str]]
                    if h.kind in STEERING and lo <= h.line <= hi})
 
 
+# `extern T g_unk_x __attribute__((visibility("hidden")));`: how the tree's own headers declare a global the
+# original addresses directly instead of through the GOT. A declaration, not a steering form.
+HIDDEN_EXTERN = re.compile(r"\bextern\b[^;{}()]*__attribute__\s*\(\(\s*visibility\s*\([^()]*\)\s*\)\)\s*;")
+
+
 def counts(text: str) -> dict[str, int]:
     import fakematch
-    code = fakematch.strip_comments(text)
+    code = HIDDEN_EXTERN.sub(";", fakematch.strip_comments(text))
     return {what: len(rx.findall(code)) for what, rx in FORBIDDEN.items()}
 
 
