@@ -28,11 +28,19 @@ include/reflected/ for a method's class layout), the unit's file when it exists 
 matched functions; and for each function its callees, its globals, a matched same-slot sibling
 (build/vtables/<version>/slots.csv) and the original's listing, from a listing source (BinaryListing in
 tools/dread/first_draft.py: the dump through tools/asmdiff.py, the lean kit's listing and tools/ref_check.py).
+It also carries the declarations the tree already has of the function itself (a header's, its callers'), which
+fix its parameter and return types, and the forms of the sources shown that a new text may not copy. A
+first-draft match must also name what the tree names: a reference to a name tools/check.py cannot resolve (a
+vtable by class name, a constructor) that points elsewhere than the tree's matching functions' references to
+that name is graded "wrong reference" (tools/name_check.py's test, on the objects tools/check.py built;
+tools/ref_check.py's applies to functions that do not match, so not here).
 
 Caching: requests are ordered so those that share a prefix are adjacent (the rules, then a file or a unit's
 block), with a breakpoint after each shared part; `build` prints the share a cache could serve and `fetch` and
 `cost` the share it did. The output cap grows with the function (thinking counts toward it); `fetch` counts the
-requests the cap cut off. Stop rule: `build --band LOW-HIGH` records a size band; `harvest` prints matches per
+requests the cap cut off and the dollars lost to them. `build --whole-units` cuts a first-draft batch on unit
+boundaries, the units with the most functions first, so a unit's requests share its block inside one batch.
+Stop rule: `build --band LOW-HIGH` records a size band; `harvest` prints matches per
 dollar for it; `submit` refuses another batch of a band whose last harvest matched under --min-band-rate of its
 functions (default 3%) unless --force-band.
 
@@ -52,8 +60,8 @@ Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
   python tools/match_batch.py --version 2.1.0 build --run match-n1 --pool near [--limit 30] [--min-similarity 95] [--dry-run]
   python tools/match_batch.py --version 2.1.0 build --run match-fd1 --pool first-draft --band 256-511 [--ready]
-         [--no-local-static] [--subsystem S] [--unit U] [--per-unit 3] [--limit 30] [--max-tokens N] [--ttl 1h]
-         [--dry-run]
+         [--no-local-static] [--subsystem S] [--unit U] [--per-unit 3 | --whole-units] [--limit 30]
+         [--max-tokens N] [--ttl 1h] [--dry-run]
   python tools/match_batch.py submit --run R [--budget 180] [--cap N] [--min-band-rate 0.03] [--force-band]
   python tools/match_batch.py status --run R
   python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
@@ -145,6 +153,8 @@ Readable source (the project's rules):
   `volatile`, an empty `if (...) {}`, an inlining attribute, a union around a member or a goto usually stands
   for a missing helper, a wrong member or local type, or two variables merged into one. Never add one of these.
 - No inline asm, no __attribute__, no #pragma, no new goto, no memcpy or memset standing in for a member store.
+- Never define a union, named or anonymous, whatever it would hold (two views of a member, a variant's
+  storage). A union type that a header shown defines may be used, by its name.
 - A local never set is never read, passed or returned.
 - Behaviour comes first: a candidate must do exactly what the function does now. Never change what is called,
   what is stored or the order of side effects to make the text prettier.
@@ -180,13 +190,36 @@ The kinds of task:
   declaration it needs that the headers lack: an `extern` declaration of a callee or global by the name the
   request gives it, a view struct named as above. The text goes where the request says (the end of the unit's
   file, or a new file that holds the include lines shown and your text) and cannot add includes. When you are
-  sure what the function or a class is, say so in `change`, not in a name. Two forms the sources shown may
-  have and a new text may not: a virtual function is called through a `virtual` declaration in your type
-  (vf_0x<offset>, the slots before it declared too), never through a pointer table indexed by the slot
-  (`vtable[0xa0 / 8]`, `vtable[2](p)`); the address of a member is never a byte pointer plus a constant. One
-  attribute is allowed: a global no header declares that the listing reaches directly (adrp and add, no GOT
-  slot) is declared `extern T g_unk_<address> __attribute__((visibility("hidden")));`.
+  sure what the function or a class is, say so in `change`, not in a name. One attribute is allowed: a global
+  no header declares that the listing reaches directly (adrp and add, no GOT slot) is declared
+  `extern T g_unk_<address> __attribute__((visibility("hidden")));`.
 """
+
+# Said in every first-draft request, beside the function (the sources shown are older than these rules, and a
+# second run's candidates copied their forms: 35% were refused for it).
+NO_COPY = """\
+Do not copy these forms from the sources shown. Older files of the project have them; a text that has one is \
+refused unread, however well it compiles:
+- a virtual call through a pointer table indexed by the slot (`vtable[0xa0 / 8]`, `(*(Fn**)obj)[2](obj)`): \
+declare the function `virtual` in your type (vf_0x<offset>, the slots before it declared too) and call it;
+- a union you define, an inlining or any other attribute, `volatile`, an asm barrier, an empty block, a goto;
+- an offset cast, a byte pointer plus a constant, a byte-array member that is not padding, memcpy or memset \
+for a member store: give the object a struct with typed members;
+- a callee called through a cast of its address to another signature: call it as it is declared;
+- a second struct for an object a header shown already describes, or a copy of such a struct under a new name."""
+
+DECLARED = """\
+The function is declared already, as below. Its return type and its parameter types are fixed by that: write \
+the definition with exactly these types (the callers compile against them), and where the body needs another \
+type for a parameter, convert inside the body (a static_cast or a typed local), not in the signature. A \
+declaration from a caller's file comes with the types of that file it names; those are local to that file: \
+forward-declare such a type before your function (`struct X;`, never a second definition of it) when the \
+declaration passes it by pointer or reference, and only when it passes or returns it by value define a type \
+of your own with the same members, and say so in `change`."""
+
+DECLARED_APART = """\
+The declarations do not agree with each other (all are shown). Take the header's when a header has one, else \
+the one most files use, and name the other in `change` so a person can reconcile it."""
 
 SCHEMA = {
     "type": "object",
@@ -360,10 +393,13 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     the project already uses. Each is counted against `old_fn`, the text the candidate replaces ('' for a new
     function)."""
     before, after = counts(old_fn), counts(code)
+    old_m, new_m, known_m = nb.mask(old_fn), nb.mask(code), nb.mask(known)
+    # a union is refused when the candidate invents it, not when it names one a header shown defines
+    usable = nb.mask(shown_headers(known))
+    before["a union"], after["a union"] = fd.invented_unions(old_m, usable), fd.invented_unions(new_m, usable)
     for what in FORBIDDEN:
         if after[what] > before[what]:
             return f"adds {what}"
-    old_m, new_m, known_m = nb.mask(old_fn), nb.mask(code), nb.mask(known)
     was, now = fd.offset_forms(old_m), fd.offset_forms(new_m)
     for what in now:
         if now[what] > was[what]:
@@ -381,7 +417,6 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     views = sorted(set(fd.second_views(new_m, known_m)) - set(fd.second_views(old_m, known_m)))
     if views:
         return f"a second view of a struct the file or headers define: {views[0]}"
-    usable = nb.mask(shown_headers(known))
     copies = sorted(set(fd.duplicate_structs(new_m, usable)) - set(fd.duplicate_structs(old_m, usable)))
     if copies:
         return f"a struct that repeats one a header shown defines: {copies[0]}"
@@ -523,19 +558,86 @@ def compile_source(src: Path, source: str, obj: Path, keep: bool = False) -> lis
                                                                   source=source)
     out = []
     for res in results:
+        named = []
         if res.bytes_match:
             bad = asmdiff.check_relocs(res, _state["orig"], targets).mismatches
             bad += check.special_mismatches(res, _state["orig"], targets, full_names, source, set(by_symbol))
             difference = "wrong reference" if bad else "match"
+            named = named_references(res, targets)
         else:
             kind = asmdiff.classify(_state["orig"].function(res.address), by_symbol[res.symbol].code).split(" ")[0]
             difference = drafts.KINDS.get(kind, kind)
         f = {"address": res.address, "name": names.get(res.symbol, res.symbol), "difference": difference,
              "similarity": round(res.score * 100, 1), "differing": len(res.diff_insns),
-             "digest": drafts.code_digest(by_symbol[res.symbol])}
+             "digest": drafts.code_digest(by_symbol[res.symbol]), "named": named}
         if keep:
             f["res"], f["code"] = res, by_symbol[res.symbol].code
         out.append(f)
+    return out
+
+
+def named_references(res, targets) -> list[tuple[str, int]]:
+    """(symbol, the address the original has there) for each reference of a byte-matching function to a name
+    tools/check.py cannot resolve (a vtable by class name, a named constructor): tools/name_check.py's
+    collection, for one function. Names local to an object are left out."""
+    import name_check
+    asmdiff = _state["asmdiff"]
+    orig = _state["orig"]
+    unresolved: set[str] = set()
+
+    def resolve(symbol: str) -> int:
+        address = targets(symbol)
+        if address is None:
+            unresolved.add(symbol)
+            return name_check.SENTINEL
+        return address
+
+    def word_at(address: int) -> int | None:
+        data = orig.data_at(address, 4)
+        return int.from_bytes(data, "little") if data else None
+    out = []
+    for m in asmdiff.check_relocs(res, orig, resolve).mismatches:
+        if m.symbol in unresolved and m.kind in name_check.WHOLE and m.actual is not None \
+                and m.expected is not None and not name_check.is_local(m.symbol):
+            target = m.actual - (m.expected - name_check.SENTINEL)
+            if m.kind in ("call26", "jump26"):
+                target = name_check.through_thunks(target, orig.sizes.get, word_at)
+            out.append((m.symbol, target))
+    return sorted(set(out))
+
+
+def tree_names(version: str) -> tuple[dict[str, dict[int, int]], object]:
+    """({symbol: {address: how many references of the tree's matching functions point there}}, code_of) from
+    the objects tools/check.py built (tools/name_check.py's collection; empty when check.py has not run)."""
+    if "tree_names" not in _state:
+        import name_check
+        uses, _names, code_of = name_check.collect(version)
+        table: dict[str, dict[int, int]] = {}
+        for (scope, symbol), refs in uses.items():
+            if scope == "":
+                for address, _src, _fn in refs:
+                    table.setdefault(symbol, {}).setdefault(address, 0)
+                    table[symbol][address] += 1
+        _state["tree_names"] = (table, code_of)
+    return _state["tree_names"]
+
+
+def stray_names(named: list[tuple[str, int]], tree: dict[str, dict[int, int]], code_of=None) -> list[str]:
+    """The references of a matching candidate that give a name another address than the tree's matching
+    functions give it (tools/name_check.py's test, before the candidate is in the tree): the wrong class's
+    vtable, the wrong constructor. The bytes agree either way; only the relocation's target tells. Addresses
+    that hold the same code (two instantiations of one template) count as one, as name_check counts them."""
+    out = []
+    for symbol, address in named:
+        usual = tree.get(symbol)
+        if not usual or address in usual:
+            continue
+        if code_of is not None:
+            codes = {code_of(a) for a in list(usual) + [address]}
+            if len(codes) == 1 and None not in codes:
+                continue
+        most = max(usual, key=lambda a: (usual[a], -a))
+        out.append(f"{symbol} is at {address:#x} here and at {most:#x} in {usual[most]} reference(s) of the tree")
     return out
 
 
@@ -975,6 +1077,32 @@ def source_declaration(ident: str) -> tuple[str, str] | None:
     return cache[ident]
 
 
+def declaring_files(ident: str) -> list[str]:
+    """The headers under include/ and hand-written sources under src/ that mention an identifier, headers
+    first."""
+    from progress import GENERATED_DIRS
+    out = subprocess.run(["git", "grep", "-l", "-w", "-F", ident, "--", "include/*.h", "src/*.cpp", "src/*.h"],
+                         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    files = [f for f in out.split() if f.startswith("include/") or f.split("/")[1] not in GENERATED_DIRS]
+    return sorted(files, key=lambda f: (not f.startswith("include/"), f))
+
+
+def own_declarations(ident: str) -> list[tuple[str, str]]:
+    """(file, declaration) for each different way the tree already declares a function nobody has written: by
+    a header, or by the files of its callers. One row per signature (parameter names and spacing aside), the
+    headers' first, with the first file that has it."""
+    seen: dict[str, tuple[str, str]] = {}
+    for rel in declaring_files(ident):
+        masked = nb.mask(read(rel))
+        for m in re.finditer(rf"^(?![ \t]*(?:#|return\b|typedef\b|using\b))[^;{{}}=]*\b{re.escape(ident)}[ \t]*\([^;{{}}=]*\)"
+                             rf"[^;{{}}=()]*;", masked, re.M):
+            text = " ".join(m.group(0).split())
+            if re.match(r"^[\w:<>,*&\s\"]+\b" + re.escape(ident) + r"\s*\(", text) is None or text.startswith(ident):
+                continue                     # a call statement, not a declaration
+            seen.setdefault(fd.signature_key(text, ident), (rel, text))
+    return list(seen.values())
+
+
 def reference(address: int) -> dict:
     """How a source names a callee or global of the original, and where it is declared: {name (the identifier
     to write), listed (the function list's name, which the listing shows), header (under include/, or ''),
@@ -1021,7 +1149,8 @@ def first_pool(args, skip: set[int]) -> tuple[list[dict], int]:
     src = _state["listing"]
     static = (lambda a: bool(set(fd.GUARD_IMPORTS) & src.refs(a)["imports"])) if args.no_local_static else None
     chosen = fd.select(pool, band=band, subsystem=args.subsystem, unit=args.unit, unit_of=unit_of, ready=ready,
-                       local_static=static, skip=skip, limit=args.limit, per_unit=args.per_unit)
+                       local_static=static, skip=skip, limit=args.limit, per_unit=args.per_unit,
+                       whole_units=getattr(args, "whole_units", False))
     out = []
     for f in chosen:
         path, own = first_target(f["address"])
@@ -1085,6 +1214,7 @@ def first_context(item: dict, version: str) -> dict | None:
             "whole": sorted(whole), "wanted": sorted(wanted),
             "class": cls, "layout": layout, "slot": slot, "vt_classes": sorted(vt_classes.get(a, ())),
             "invoker": bool(invoker), "refs": len(found) + len(refs["imports"]),
+            "declared_as": [] if "::" in item["name"] else own_declarations(item["name"]),
             "known_names": sorted({n for n in calls + data if PLACEHOLDER.fullmatch(n)}), "notes": []}
 
 
@@ -1237,6 +1367,11 @@ def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: boo
     parts = ["Task: FIRST.",
              f"Function: {ctx['name']} at {item['address']} ({item['size']} bytes of code). {where}",
              "\n".join(includes)]
+    declared = ctx.get("declared_as") or []
+    if declared:
+        parts.append(DECLARED + ("\n" + DECLARED_APART if len(declared) > 1 else "") + "\n"
+                     + "\n".join(nb.fence(rel, with_local_context(rel, text) if rel.startswith("src/") else text)
+                                 for rel, text in declared))
     listed = ctx.get("listed", {})
 
     def shown(n: str) -> str:      # the name to write, and the one the listing shows when it is another
@@ -1263,6 +1398,7 @@ def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: boo
         rel, text = source_of(ctx["slot"])
         parts.append("Another class's override of the virtual function this one overrides (the same signature; "
                      "it matches):\n" + nb.fence(rel, text))
+    parts.append(NO_COPY)
     parts.append("The original's code (read only: it stays in this request):\n" + ctx["listing"])
     parts.append(f"Return {k} different candidates in the JSON form required.")
     return "\n\n".join(parts)
@@ -1309,7 +1445,8 @@ def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: st
                          "own": item["own"], "existing": existing,
                          "sha": sha(read(item["path"])) if existing else "", "includes": includes,
                          "headers": ctx["headers"], "known_names": ctx["known_names"], "class": ctx["class"],
-                         "imports": ctx["imports"], "vt_classes": ctx["vt_classes"], "band": item["band"], "notes": ctx["notes"]})
+                         "imports": ctx["imports"], "vt_classes": ctx["vt_classes"], "band": item["band"],
+                         "declared_as": [list(d) for d in ctx.get("declared_as") or []], "notes": ctx["notes"]})
     ids = [r["custom_id"] for r in requests]
     if len(set(ids)) != len(ids) or not all(nb.CUSTOM_ID.match(i) for i in ids):
         raise SystemExit("match_batch: custom ids are not unique or not of the allowed form")
@@ -1378,9 +1515,20 @@ def first_texts(m: dict, code: str) -> list[tuple[str, str]]:
     return out
 
 
-def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: dict) -> dict:
+def asmdiff_names(text: str) -> str:
+    """A stray-name line with its mangled symbol demangled, for a report."""
+    symbol = text.split(" ", 1)[0]
+    try:
+        return text.replace(symbol, _state["asmdiff"].demangle([symbol], strip=False).get(symbol, symbol), 1)
+    except Exception:           # no demangler at hand: the mangled name still says which
+        return text
+
+
+def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: dict, names=None) -> dict:
     """One first-draft candidate: screened, then compiled at the end of the unit's file (when one exists and the
-    file's other functions keep their code) or in a file of its own. The row carries the grade."""
+    file's other functions keep their code) or in a file of its own. The row carries the grade. `names` is
+    tree_names(): with it a byte match whose named references (a vtable, a constructor) point elsewhere than
+    the tree's is graded "wrong reference"."""
     row = {"custom_id": m["custom_id"], "pool": m["pool"], "address": m["address"], "function": m["name"],
            "path": "", "candidate": index, "kept": "no", "why": "", "change": cand["change"][:300], "grade": None,
            "proposed": ""}
@@ -1405,8 +1553,15 @@ def judge_first(run: str, m: dict, index: int, cand: dict, known: str, bases: di
             if any(after.get(a) != d for a, d in base.items()):
                 errors.append("changes another function of the file")
                 continue
+        # a byte match that names another class's vtable or constructor is a wrong reference, not a match
+        if mine["difference"] == "match" and mine.get("named") and names is not None:
+            stray = stray_names(mine["named"], *names)
+            if stray:
+                mine = {**mine, "difference": "wrong reference", "stray": stray}
         row.update(path=path, code=code, grade=mine, why=fd.grade_text(mine),
                    kept="match" if mine["difference"] == "match" else "draft")
+        if mine.get("stray"):
+            row["why"] += "; " + asmdiff_names(mine["stray"][0])
         return row
     row["why"] = f"does not build: {errors[0]}" if errors else "does not build"
     return row
@@ -1434,9 +1589,13 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
         content = requests[m["custom_id"]]["params"]["messages"][0]["content"]
         knowns[m["custom_id"]] = content[0]["text"] if len(content) > 1 else ""
         jobs += [(m, i, c) for i, c in enumerate(cands)]
+    names = tree_names(args.version) if jobs else None
+    if names is not None and not names[0]:
+        print("match_batch: no objects of tools/check.py to read named references from: a match's vtables and "
+              "constructors are not checked against the tree (run tools/check.py, then tools/name_check.py)")
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        rows += list(ex.map(lambda j: judge_first(args.run, j[0], j[1], j[2], knowns[j[0]["custom_id"]], bases),
-                            jobs))
+        rows += list(ex.map(lambda j: judge_first(args.run, j[0], j[1], j[2], knowns[j[0]["custom_id"]], bases,
+                                                  names), jobs))
     rows.sort(key=lambda r: (r["custom_id"], str(r["candidate"])))
     table, index_rows = [], drafts.read_index()
     drafted = {int(r["address"], 16) for r in index_rows}
@@ -1599,6 +1758,11 @@ def report_build(args, info: dict, requests: list[dict], pool: int, unaskable: i
           f"batch cost worst ${est['worst_dollars']:.2f}, likely ${est['likely_dollars']:.2f}")
     print(f"  a cache could serve {share['share']:.0%} of the input (shared prefixes, by characters; the "
           f"earlier match runs got about 20%)")
+    shared_units = fd.shared_units(info["items"]) if args.pool == "first-draft" else None
+    if shared_units:
+        print(f"  {shared_units['shared']} of {shared_units['requests']} requests share their unit's block with "
+              f"another request of this batch ({shared_units['units']} such units, the largest "
+              f"{shared_units['largest']})")
     caps = sorted(r["params"]["max_tokens"] for r in requests)
     print(f"  output caps {caps[0]:,} to {caps[-1]:,} tokens")
     print(f"  requests: {nb.run_dir(args.run) / 'requests.jsonl'}")
@@ -1679,10 +1843,12 @@ def cmd_fetch(args, client=None) -> int:
         for r in raw:
             fh.write(json.dumps(r, sort_keys=True) + "\n")
     total = {"input": 0, "write": 0, "read": 0, "output": 0, "write_1h": 0}
-    cost, good, succeeded, ncand, cut = 0.0, 0, 0, 0, 0
+    cost, good, succeeded, ncand, cut, cut_cost = 0.0, 0, 0, 0, 0, 0.0
     statuses: dict[str, int] = {}
     for r in raw:
-        cut += stop_reason(r) == "max_tokens"
+        if stop_reason(r) == "max_tokens":       # an answer cut off is lost whole: what it cost bought nothing
+            cut += 1
+            cut_cost += nb.dollars(nb.usage_of(r))
         cands, status = candidates_of(r)
         statuses[status] = statuses.get(status, 0) + 1
         good += bool(cands)
@@ -1705,8 +1871,9 @@ def cmd_fetch(args, client=None) -> int:
     print(f"  tokens: input {total['input']:,}, cache write {total['write']:,} ({total['write_1h']:,} of them at "
           f"the 1-hour rate), cache read {total['read']:,} ({share:.0%} of the input from the cache), output "
           f"{total['output']:,}; ${cost:.2f}")
-    print(f"  cut off by max_tokens: {cut} of {len(raw)} requests")
+    print(f"  cut off by max_tokens: {cut} of {len(raw)} requests; ${cut_cost:.2f} lost to them")
     (d / "fetch.json").write_text(json.dumps({"requests": len(raw), "cut_off": cut, "cached_share": round(share, 4),
+                                              "cut_off_dollars": round(cut_cost, 4), "dollars": round(cost, 4),
                                               "cache_write_1h_tokens": total["write_1h"],
                                               "with_candidates": good, "candidates": ncand}, indent=1) + "\n",
                                   encoding="utf-8")
@@ -1899,6 +2066,10 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--per-unit", type=int, default=fd.DEFAULT_PER_UNIT,
                    help="first-draft: functions taken from one unit together, so they share a cached block (1: plain "
                         "smallest first)")
+    b.add_argument("--whole-units", action="store_true",
+                   help="first-draft: cut the batch on unit boundaries, the units with the most functions first, "
+                        "so every request of a unit shares its cached block inside this batch (--per-unit is "
+                        "not used)")
     b.add_argument("--ttl", choices=["5m", "1h"], help="first-draft: the cache lifetime of the shared prefixes "
                    f"(default {FIRST_TTL}: a batch's requests start minutes apart; a 1-hour write costs 2x input, "
                    "a 5-minute one 1.25x)")
