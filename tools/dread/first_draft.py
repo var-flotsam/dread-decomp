@@ -242,7 +242,8 @@ def band_gate(state: Path, band: str, threshold: float, exclude: str = "") -> tu
     closed until --force-band. A band with no harvest yet is open."""
     if not band:
         return True, "no band recorded"
-    last = [h for h in harvests(state) if h.get("band") == band and h["run"] != exclude]
+    # a dry-run harvest wrote nothing and may have graded a made-up or partial result: it closes no band
+    last = [h for h in harvests(state) if h.get("band") == band and h["run"] != exclude and not h.get("dry_run")]
     if not last:
         return True, f"band {band} has no harvest yet"
     h = last[-1]
@@ -295,8 +296,10 @@ class BinaryListing:
         if address not in self._refs:
             r = self.ref_check.original_refs(self.orig, address)
             data = set(r.direct) | {t for t in r.cells.values() if t is not None}
+            # a function whose address is taken (a callback, a table entry) is data here: the request has to
+            # name and declare it like any global, or a text that uses it names something nothing shown declares
             self._refs[address] = {"calls": set(r.calls), "imports": set(r.imports),
-                                   "globals": {a for a in data if a not in self.funcs}}
+                                   "globals": data - set(r.calls)}
         return self._refs[address]
 
 
