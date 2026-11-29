@@ -55,6 +55,6 @@ void fn_71001a7310(UnkMaterial* self, CRntFile* file, base::global::CRntVector<u
     CRntFile_Read(file, &count, sizeof(count), 1);
     Reserve(stages, count);
     for (s32 i = 0; i < count; ++i)
-        SAlpha_ReadReflectedFieldsFromFile(UnkNoArg(), file, &AddStage(stages));
+        fn_71001a69a0(UnkNoArg(), file, &AddStage(stages));
     reinterpret_cast<UnkMaterialView_l1a7310*>(self)->stage_count = count;
 }

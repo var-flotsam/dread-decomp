@@ -4838,7 +4838,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9d06c,4,fn_7100c9d06c,unknown,linker,L
 0x7100c9d070,780,fn_7100c9d070,unknown,engine/reflection?,O
 0x7100c9d380,1676,fn_7100c9d380,unknown,engine/reflection?,O
-0x7100c9da0c,268,CBreakableTileGroup_DestroyCallbackLists,inferred,unknown,O
+0x7100c9da0c,268,fn_7100c9da0c,unknown,unknown,O
 0x7100c9db18,520,fn_7100c9db18,unknown,game?,O
 0x7100c9dd20,692,fn_7100c9dd20,unknown,game?,O
 0x7100c9dfd4,700,fn_7100c9dfd4,unknown,game?,U
@@ -4962,8 +4962,8 @@ address,size,name,name_source,subsystem,status
 0x7100ca6f00,340,CBTObserverComponent_CreateObserverUnderId,inferred,game?,O
 0x7100ca7054,328,fn_7100ca7054,unknown,game?,U
 0x7100ca719c,112,fn_7100ca719c,unknown,unknown,O
-0x7100ca720c,380,CBTObserverComponent_ClearKeyedEntries,inferred,unknown,O
-0x7100ca7388,244,CBTObserverComponent_NotifyListenerAndObserverById,inferred,game?,O
+0x7100ca720c,380,fn_7100ca720c,unknown,unknown,O
+0x7100ca7388,244,fn_7100ca7388,unknown,game?,O
 0x7100ca747c,24,fn_7100ca747c,unknown,game?,O
 0x7100ca7494,124,CBTObserverComponent_FindFirstHitInEnabledObservers,inferred,game?,O
 0x7100ca7510,292,CBTObserverComponent_InsertEmptyVectorByStrId,inferred,unknown,O
@@ -5065,7 +5065,7 @@ address,size,name,name_source,subsystem,status
 0x7100ca8f94,56,fn_7100ca8f94,unknown,unknown,O
 0x7100ca8fcc,56,fn_7100ca8fcc,unknown,unknown,O
 0x7100ca9004,340,fn_7100ca9004,unknown,unknown,O
-0x7100ca9158,552,CBTObserverComponent_ReserveEntries,inferred,unknown,O
+0x7100ca9158,552,fn_7100ca9158,unknown,unknown,O
 0x7100ca9380,388,CBTObserverComponent_MoveConstructEntry,inferred,unknown,O
 0x7100ca9504,348,fn_7100ca9504,unknown,unknown,O
 0x7100ca9660,12,CBreakableTileManager::refl_Equals,reflection,game,O

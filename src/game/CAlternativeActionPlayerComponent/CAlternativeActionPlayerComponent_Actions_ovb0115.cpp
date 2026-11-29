@@ -91,7 +91,7 @@ using UnkAltActionArrays_ovb0115 = base::global::CRntSmallDictionary<CStrId, Unk
 struct UnkAltActionArrays_A3_b74;
 
 // Grows both arrays to `capacity`: the rectangles are copied, the ids moved.
-void CAlternativeActionPlayerComponent_ReserveEntryArrays(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
+void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
     UnkAltActionArrays_ovb0115* self = reinterpret_cast<UnkAltActionArrays_ovb0115*>(arrays);
     if (self->capacity >= capacity)
         return;

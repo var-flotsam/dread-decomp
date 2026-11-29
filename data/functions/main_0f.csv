@@ -243,7 +243,7 @@ address,size,name,name_source,subsystem,status
 0x7100f0f574,292,fn_7100f0f574,unknown,game/player?,O
 0x7100f0f698,248,fn_7100f0f698,unknown,game/player?,O
 0x7100f0f790,36,fn_7100f0f790,unknown,game/player?,O
-0x7100f0f7b4,460,CPlayerInfo_ReserveTimedEntryMap,inferred,game/player?,O
+0x7100f0f7b4,460,fn_7100f0f7b4,unknown,game/player?,O
 0x7100f0f980,400,fn_7100f0f980,unknown,game/player?,O
 0x7100f0fb10,680,fn_7100f0fb10,unknown,game/player?,O
 0x7100f0fdb8,4,CReserveTankInfo::refl_AddAttributes,reflection,game,O

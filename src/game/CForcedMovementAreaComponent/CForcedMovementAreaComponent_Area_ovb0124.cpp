@@ -69,7 +69,7 @@ struct UnkAreaRefs_ovb0124 {
 // allocator: 0x20
 using UnkAreaMap_ovb0124 = base::global::CRntSmallDictionary<base::UnkStrIdMember, UnkAreaRefs_ovb0124>;
 
-__attribute__((noinline)) void CForcedMovementAreaComponent_ClearStrIdRefArrayMap(void* p) {
+__attribute__((noinline)) void fn_71007e9580(void* p) {
     UnkAreaMap_ovb0124* self = static_cast<UnkAreaMap_ovb0124*>(p);
     if (self->keys) {
         for (u64 i = 0; i < self->count; ++i)
@@ -90,7 +90,7 @@ struct UnkAreaMapOwned_ovb0124 {
     UnkAreaMap_ovb0124 map;
 
     ~UnkAreaMapOwned_ovb0124() {
-        CForcedMovementAreaComponent_ClearStrIdRefArrayMap(&map);
+        fn_71007e9580(&map);
         if (map.keys)
             map.allocator->vf_0x48(map.keys);
         if (map.values)

@@ -168,7 +168,7 @@ struct UnkHyperBeamEntry_ovb0127 {
 
 using UnkHyperBeamEntries_ovb0127 = base::global::CRntVector<UnkHyperBeamEntry_ovb0127>;
 
-__attribute__((flatten)) UnkHyperBeamEntries_ovb0127* CHyperBeamGun_CopyAssignEntryVector(UnkHyperBeamEntries_ovb0127* self,
+__attribute__((flatten)) UnkHyperBeamEntries_ovb0127* fn_710084888c(UnkHyperBeamEntries_ovb0127* self,
                                                                     const UnkHyperBeamEntries_ovb0127* other) {
     if (self != other) {
         self->Clear();
@@ -179,7 +179,7 @@ __attribute__((flatten)) UnkHyperBeamEntries_ovb0127* CHyperBeamGun_CopyAssignEn
     return self;
 }
 
-UnkHyperBeamEntry_ovb0127* CHyperBeamGun_GrowEntryArrayAt(UnkHyperBeamEntries_ovb0127* self, u32 index) {
+UnkHyperBeamEntry_ovb0127* fn_7100848ab8(UnkHyperBeamEntries_ovb0127* self, u32 index) {
     return &self->GrowAt(index);
 }
 

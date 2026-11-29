@@ -1493,8 +1493,8 @@ address,size,name,name_source,subsystem,status
 0x7100847740,2740,fn_7100847740,unknown,game?,U
 0x71008481f4,404,CHyperBeamGun_QueryShapeHits,inferred,game?,O
 0x7100848390,1276,fn_7100848390,unknown,game?,U
-0x710084888c,556,CHyperBeamGun_CopyAssignEntryVector,inferred,game?,O
-0x7100848ab8,556,CHyperBeamGun_GrowEntryArrayAt,inferred,game?,O
+0x710084888c,556,fn_710084888c,unknown,game?,O
+0x7100848ab8,556,fn_7100848ab8,unknown,game?,O
 0x7100848ce4,28,fn_7100848ce4,unknown,game?,O
 0x7100848d00,8,fn_7100848d00,unknown,game?,O
 0x7100848d08,56,fn_7100848d08,unknown,game?,O
@@ -1959,7 +1959,7 @@ address,size,name,name_source,subsystem,status
 0x710085befc,164,fn_710085befc,unknown,game/player?,U
 0x710085bfa0,192,fn_710085bfa0,unknown,game/player?,O
 0x710085c060,728,fn_710085c060,unknown,game/player?,U
-0x710085c338,320,CSamusGunComponent_ReserveRefEntryVector,inferred,game/player?,O
+0x710085c338,320,fn_710085c338,unknown,game/player?,O
 0x710085c480,232,fn_710085c480,unknown,game/player?,O
 0x710085c568,4,CSecondaryGun::refl_AddAttributes,reflection,game,O
 0x710085c56c,244,CSecondaryGun::refl_GetClass,reflection,game,O
@@ -3049,7 +3049,7 @@ address,size,name,name_source,subsystem,status
 0x710088a4b8,244,CMushroomPlatformComponent::refl_GetClass,reflection,game/components,O
 0x710088a5ac,384,CMushroomPlatformComponent::refl_AddFields,reflection,game/components,O
 0x710088a72c,352,CMushroomPlatformComponent::refl_InitClass,reflection,game/components,O
-0x710088a88c,160,CCharClassMushroomPlatformComponent_StoreCharClassAndCopyRetractTimes,inferred,unknown,O
+0x710088a88c,160,fn_710088a88c,unknown,unknown,O
 0x710088a92c,268,fn_710088a92c,unknown,game/components?,O
 0x710088aa38,216,fn_710088aa38,unknown,game/components?,O
 0x710088ab10,736,fn_710088ab10,unknown,unknown,U
@@ -3174,7 +3174,7 @@ address,size,name,name_source,subsystem,status
 0x7100891ddc,964,fn_7100891ddc,unknown,unknown,U
 0x71008921a0,336,fn_71008921a0,unknown,game?,O
 0x71008922f0,220,fn_71008922f0,unknown,unknown,O
-0x71008923cc,312,CCharClassShootActivatorComponent_PlayOrSetSoundPitchVolumeByAmount,inferred,unknown,O
+0x71008923cc,312,fn_71008923cc,unknown,unknown,O
 0x7100892504,36,fn_7100892504,unknown,unknown,O
 0x7100892528,452,fn_7100892528,unknown,unknown,O
 0x71008926ec,152,CCharClassShootActivatorComponent_NotifyShootActivationCompleted,inferred,game/components?,O
@@ -3316,8 +3316,8 @@ address,size,name,name_source,subsystem,status
 0x7100895254,4,fn_7100895254,unknown,unknown,O
 0x7100895258,48,fn_7100895258,unknown,unknown,O
 0x7100895288,528,fn_7100895288,unknown,unknown,O
-0x7100895498,468,CCharClassShootActivatorComponent_ReserveCallbackEntryVector,inferred,game/components?,O
-0x710089566c,348,CCharClassShootActivatorComponent_EntryArrayPushBackCopy,inferred,unknown,O
+0x7100895498,468,fn_7100895498,unknown,game/components?,O
+0x710089566c,348,fn_710089566c,unknown,unknown,O
 0x71008957c8,524,fn_71008957c8,unknown,unknown,O
 0x71008959d4,832,fn_71008959d4,unknown,game/components?,O
 0x7100895d14,684,fn_7100895d14,unknown,game/components?,O

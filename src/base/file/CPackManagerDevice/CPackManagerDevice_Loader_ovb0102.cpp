@@ -56,7 +56,7 @@ bool fn_710008badc(void* base_object, UnkOpenedFile* file);
 
 // Opens the pack set table at `path` through the pack manager's device and reads it; a failed open
 // other than status 1 is reported to the registry.
-bool CPackManagerDevice_LoadPackSetsFile(UnkFileDevice* self, const CFilePathStrId& path) {
+bool fn_7100089c1c(UnkFileDevice* self, const CFilePathStrId& path) {
     UnkOpenedFile* file = nullptr;
     UnkPackSetManager* packs = reinterpret_cast<UnkPackSetManager*>(self->packs);
     u32 status = packs->device->vf_0x40(path, &file, 1, nullptr, 0, 3);

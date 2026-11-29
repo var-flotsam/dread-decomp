@@ -541,7 +541,7 @@ static inline bool Readable(UnkReadField_ovb0098* f) {
 
 // Reads the object's fields from the file in order: strings (char const*) as their text, plain
 // values, enums and flag sets as their bytes. The first argument is not read.
-void SAlpha_ReadReflectedFieldsFromFile(UnkNoArg, CRntFile* file, void* dst) {
+void fn_71001a69a0(UnkNoArg, CRntFile* file, void* dst) {
     UnkReadObject_ovb0098* obj = static_cast<UnkReadObject_ovb0098*>(dst);
     UnkReadClass_ovb0098* cls = obj->GetClass();
     for (UnkReadField_ovb0098* f = cls->fields; f != cls->fields + cls->count; ++f) {
