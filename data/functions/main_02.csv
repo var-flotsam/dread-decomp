@@ -2446,7 +2446,7 @@ address,size,name,name_source,subsystem,status
 0x7100251cdc,48,fn_7100251cdc,unknown,unknown,O
 0x7100251d0c,260,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::MoveAssign",reflection,engine/reflection,O
 0x7100251e10,360,fn_7100251e10,unknown,unknown,O
-0x7100251f78,356,CActorComponent_ShrinkValueStrIdArraysToCount,inferred,unknown,O
+0x7100251f78,356,fn_7100251f78,unknown,unknown,O
 0x71002520dc,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::Begin",reflection,engine/reflection,O
 0x71002520e8,20,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CActorComponent*>>::End",reflection,engine/reflection,O
 0x71002520fc,152,fn_71002520fc,unknown,unknown,O
@@ -3066,7 +3066,7 @@ address,size,name,name_source,subsystem,status
 0x7100268654,580,fn_7100268654,unknown,unknown,O
 0x7100268898,544,fn_7100268898,unknown,unknown,O
 0x7100268ab8,428,fn_7100268ab8,unknown,unknown,O
-0x7100268c64,340,CDynamicSmartLinkGroup_GetLinkEntryGrowingToIndex,inferred,unknown,O
+0x7100268c64,340,fn_7100268c64,unknown,unknown,O
 0x7100268db8,12,fn_7100268db8,unknown,unknown,O
 0x7100268dc4,20,fn_7100268dc4,unknown,unknown,O
 0x7100268dd8,224,fn_7100268dd8,unknown,ai/navmesh?,O
@@ -3382,7 +3382,7 @@ address,size,name,name_source,subsystem,status
 0x710027370c,164,fn_710027370c,unknown,unknown,O
 0x71002737b0,400,fn_71002737b0,unknown,unknown,O
 0x7100273940,404,fn_7100273940,unknown,unknown,O
-0x7100273ad4,220,CFixedDynamicSmartLinkRule_PushBackEntryByMove,inferred,unknown,O
+0x7100273ad4,220,fn_7100273ad4,unknown,unknown,O
 0x7100273bb0,272,fn_7100273bb0,unknown,unknown,U
 0x7100273cc0,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<navmesh::CFixedDynamicSmartLinkRule::SMask>>::Begin,reflection,engine/reflection,O
 0x7100273ccc,24,fn_7100273ccc,unknown,unknown,O
@@ -3409,13 +3409,13 @@ address,size,name,name_source,subsystem,status
 0x710027514c,1228,CNavMesh_DestroyLinkGroups,inferred,ai/navmesh?,O
 0x7100275618,36,fn_7100275618,unknown,ai/navmesh?,O
 0x710027563c,16324,fn_710027563c,unknown,ai/navmesh?,m
-0x7100279600,444,CNavMesh_ReserveCellArray,inferred,ai/navmesh?,O
+0x7100279600,444,fn_7100279600,unknown,ai/navmesh?,O
 0x71002797bc,336,fn_71002797bc,unknown,ai/navmesh?,O
 0x710027990c,336,fn_710027990c,unknown,ai/navmesh?,O
 0x7100279a5c,336,fn_7100279a5c,unknown,ai/navmesh?,O
 0x7100279bac,244,fn_7100279bac,unknown,ai/navmesh?,O
 0x7100279ca0,308,PushBackNavMeshRecordCopy,inferred,ai/navmesh?,O
-0x7100279dd4,472,CNavMesh_GrowItemArrayAt,inferred,ai/navmesh?,O
+0x7100279dd4,472,fn_7100279dd4,unknown,ai/navmesh?,O
 0x7100279fac,672,fn_7100279fac,unknown,ai/navmesh?,U
 0x710027a24c,200,fn_710027a24c,unknown,ai/navmesh?,O
 0x710027a314,12,fn_710027a314,unknown,ai/navmesh?,O
@@ -3465,15 +3465,15 @@ address,size,name,name_source,subsystem,status
 0x710027e818,292,fn_710027e818,unknown,ai/navmesh?,O
 0x710027e93c,412,fn_710027e93c,unknown,ai/navmesh?,O
 0x710027ead8,268,fn_710027ead8,unknown,ai/navmesh?,O
-0x710027ebe4,596,CNavMesh_CopyConstructEdgeArray,inferred,ai/navmesh?,O
+0x710027ebe4,596,fn_710027ebe4,unknown,ai/navmesh?,O
 0x710027ee38,432,fn_710027ee38,unknown,ai/navmesh?,O
 0x710027efe8,432,fn_710027efe8,unknown,ai/navmesh?,O
 0x710027f198,432,fn_710027f198,unknown,ai/navmesh?,O
-0x710027f348,516,CNavMesh_ReserveCellRecordMapMap,inferred,ai/navmesh?,O
+0x710027f348,516,fn_710027f348,unknown,ai/navmesh?,O
 0x710027f54c,432,fn_710027f54c,unknown,ai/navmesh?,O
 0x710027f6fc,432,fn_710027f6fc,unknown,ai/navmesh?,O
-0x710027f8ac,292,CNavMesh_ClearMapOfRecordListMaps,inferred,ai/navmesh?,O
-0x710027f9d0,320,CNavMesh_ReserveRecordMapArray,inferred,ai/navmesh?,O
+0x710027f8ac,292,fn_710027f8ac,unknown,ai/navmesh?,O
+0x710027f9d0,320,fn_710027f9d0,unknown,ai/navmesh?,O
 0x710027fb10,376,fn_710027fb10,unknown,ai/navmesh?,O
 0x710027fc88,516,fn_710027fc88,unknown,ai/navmesh?,O
 0x710027fe8c,432,fn_710027fe8c,unknown,ai/navmesh?,O
@@ -5766,7 +5766,7 @@ address,size,name,name_source,subsystem,status
 0x71002ef4e4,100,fn_71002ef4e4,unknown,unknown,O
 0x71002ef548,116,fn_71002ef548,unknown,unknown,O
 0x71002ef5bc,176,fn_71002ef5bc,unknown,unknown,O
-0x71002ef66c,568,CPlaythrough_TruncateRecords,inferred,engine/reflection?,O
+0x71002ef66c,568,fn_71002ef66c,unknown,engine/reflection?,O
 0x71002ef8a4,400,fn_71002ef8a4,unknown,unknown,O
 0x71002efa40,1324,CPlaythrough_InitStatics,inferred,unknown,O
 0x71002eff6c,88,CPlaythroughDef::refl_AddAttributes,reflection,game/core,O

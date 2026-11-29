@@ -12,7 +12,7 @@ void CCharClassFanComponent_RecreateHurricaneFX(UnkFan_A4_b74* self);
 void CCharClassFanComponent_RecreateWindEffect(UnkFan_A4_b74* self);
 void fn_710087e378(UnkFan_A4_b74* self);
 void fn_710087e648(UnkFan_A4_b74* self, f32 dt);
-void CCharClassFanComponent_AddBombsInAreaToList(UnkFan_A4_b74* self);
+void fn_710087ea38(UnkFan_A4_b74* self);
 void fn_710087eba4(UnkFan_A4_b74* self, f32 dt);
 
 struct UnkFan_A4_b74 {
@@ -39,6 +39,6 @@ void fn_710087e2b4(UnkFan_A4_b74* self, f32 dt) {
         fn_7101152c0c(self->object, self->effect_a, 1, 1);
     fn_710087e378(self);
     fn_710087e648(self, dt);
-    CCharClassFanComponent_AddBombsInAreaToList(self);
+    fn_710087ea38(self);
     fn_710087eba4(self, dt);
 }

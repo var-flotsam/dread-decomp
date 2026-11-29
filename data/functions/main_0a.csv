@@ -1898,7 +1898,7 @@ address,size,name,name_source,subsystem,status
 0x7100a47950,976,fn_7100a47950,unknown,unknown,U
 0x7100a47d20,104,fn_7100a47d20,unknown,unknown,O
 0x7100a47d88,120,fn_7100a47d88,unknown,unknown,O
-0x7100a47e00,264,CCharClassBaseTriggerComponent_IsPointInColliderBounds,inferred,unknown,O
+0x7100a47e00,264,fn_7100a47e00,unknown,unknown,O
 0x7100a47f08,2000,fn_7100a47f08,unknown,unknown,U
 0x7100a486d8,700,fn_7100a486d8,unknown,game?,U
 0x7100a48994,460,fn_7100a48994,unknown,unknown,M
@@ -1941,7 +1941,7 @@ address,size,name,name_source,subsystem,status
 0x7100a4ac34,372,CDamageTriggerComponent::refl_InitClass,reflection,game/components,O
 0x7100a4ada8,4,fn_7100a4ada8,unknown,unknown,O
 0x7100a4adac,36,fn_7100a4adac,unknown,unknown,O
-0x7100a4add0,396,CCharClassDamageTriggerComponent_InitAndCopyDamageSettings,inferred,unknown,O
+0x7100a4add0,396,fn_7100a4add0,unknown,unknown,O
 0x7100a4af5c,4,fn_7100a4af5c,unknown,unknown,O
 0x7100a4af60,36,fn_7100a4af60,unknown,unknown,O
 0x7100a4af84,4,fn_7100a4af84,unknown,unknown,O
@@ -3752,7 +3752,7 @@ address,size,name,name_source,subsystem,status
 0x7100a95588,68,fn_7100a95588,unknown,unknown,O
 0x7100a955cc,120,fn_7100a955cc,unknown,unknown,O
 0x7100a95644,116,fn_7100a95644,unknown,unknown,O
-0x7100a956b8,432,CCharClassWaterPoolComponent_ReserveCallbackSetArray,inferred,game/components?,O
+0x7100a956b8,432,fn_7100a956b8,unknown,game/components?,O
 0x7100a95868,312,PushCopyOntoCallbackSetArray,inferred,unknown,O
 0x7100a959a0,360,fn_7100a959a0,unknown,unknown,O
 0x7100a95b08,696,fn_7100a95b08,unknown,game/components?,U
@@ -4401,15 +4401,15 @@ address,size,name,name_source,subsystem,status
 0x7100ab67bc,28,fn_7100ab67bc,unknown,unknown,O
 0x7100ab67d8,44,fn_7100ab67d8,unknown,engine/reflection?,O
 0x7100ab6804,36,fn_7100ab6804,unknown,unknown,O
-0x7100ab6828,296,CCharClassLockOnMissileMovement_InitSpeedsAndTrailEffect,inferred,unknown,O
+0x7100ab6828,296,fn_7100ab6828,unknown,unknown,O
 0x7100ab6950,4,fn_7100ab6950,unknown,unknown,O
 0x7100ab6954,268,fn_7100ab6954,unknown,game?,O
 0x7100ab6a60,344,fn_7100ab6a60,unknown,game?,O
-0x7100ab6bb8,276,CCharClassLockOnMissileMovement_HandLockToMultiLockonAbility,inferred,unknown,O
+0x7100ab6bb8,276,fn_7100ab6bb8,unknown,unknown,O
 0x7100ab6ccc,828,fn_7100ab6ccc,unknown,unknown,U
 0x7100ab7008,556,fn_7100ab7008,unknown,game?,O
 0x7100ab7234,396,fn_7100ab7234,unknown,unknown,m
-0x7100ab73c0,884,CCharClassLockOnMissileMovement_CheckMissileThenExplosionCollider,inferred,unknown,O
+0x7100ab73c0,884,fn_7100ab73c0,unknown,unknown,O
 0x7100ab7734,64,fn_7100ab7734,unknown,unknown,O
 0x7100ab7774,2160,fn_7100ab7774,unknown,engine/reflection?,U
 0x7100ab7fe4,20,fn_7100ab7fe4,unknown,unknown,O
@@ -5390,7 +5390,7 @@ address,size,name,name_source,subsystem,status
 0x7100adeaf4,228,fn_7100adeaf4,unknown,game?,U
 0x7100adebd8,188,fn_7100adebd8,unknown,game?,O
 0x7100adec94,168,CTunableMenuHelperClass_InvokeSetInfo,inferred,game?,O
-0x7100aded3c,364,CTunableMenuHelperClass_ReserveItemVector,inferred,game?,O
+0x7100aded3c,364,fn_7100aded3c,unknown,game?,O
 0x7100adeeb0,240,fn_7100adeeb0,unknown,game?,O
 0x7100adefa0,140,fn_7100adefa0,unknown,unknown,O
 0x7100adf030,140,fn_7100adf030,unknown,unknown,O
@@ -5799,7 +5799,7 @@ address,size,name,name_source,subsystem,status
 0x7100af5878,4,fn_7100af5878,unknown,gui?,O
 0x7100af587c,236,CChangeMenuStateButton_UpdatePageArrowsAndScroll,inferred,gui?,O
 0x7100af5968,84,fn_7100af5968,unknown,gui?,O
-0x7100af59bc,528,CChangeMenuStateButton_CreateNumberedButtonInList,inferred,gui?,O
+0x7100af59bc,528,fn_7100af59bc,unknown,gui?,O
 0x7100af5bcc,1452,fn_7100af5bcc,unknown,gui?,U
 0x7100af6178,28,fn_7100af6178,unknown,gui?,O
 0x7100af6194,36,fn_7100af6194,unknown,gui?,O

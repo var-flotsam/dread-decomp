@@ -22,9 +22,9 @@ UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, 
         u32 capacity = list->capacity;
         if (capacity <= index && list->step != 0)
             capacity = list->GrownCapacity(index);
-        CAsset_ReserveFilePathIdVec(vec, capacity);
+        fn_7100018450(vec, capacity);
         u32 want = index + 1;
-        CAsset_ReserveFilePathIdVec(vec, want);
+        fn_7100018450(vec, want);
         for (u32 i = list->count; i < want; ++i) {
             UnkPathIdMember* slot = &list->data[i];
             slot->data = nullptr;

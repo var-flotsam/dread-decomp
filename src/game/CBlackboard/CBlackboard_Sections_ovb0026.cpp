@@ -114,7 +114,7 @@ void fn_7101048420(CBlackboard::CSection* self) {
 
 // Removes the entry in `slot`: its id is released and the last entry moved into its place.
 // Returns the slot. The moves are untyped (the original reloads the arrays after each).
-CBlackboard::CSection** CBlackboard_SwapRemoveSectionArrayEntry(UnkSectionArray_b0026* self, CBlackboard::CSection** slot) {
+CBlackboard::CSection** fn_7101048588(UnkSectionArray_b0026* self, CBlackboard::CSection** slot) {
     u32 i = slot - self->values;
     self->keys[i].Reset();
     u32 last = self->count - 1;

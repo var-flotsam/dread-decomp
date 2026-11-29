@@ -148,7 +148,7 @@ address,size,name,name_source,subsystem,status
 0x7100504e54,4,CEmmyGrabSamusAttack::refl_AddFields,reflection,game/ai,O
 0x7100504e58,388,CEmmyGrabSamusAttack::refl_InitClass,reflection,game/ai,O
 0x7100504fdc,36,fn_7100504fdc,unknown,game/ai?,O
-0x7100505000,300,CEmmyGrabSamusAttack_InitInlineStrArray4FromList,inferred,game/ai?,O
+0x7100505000,300,fn_7100505000,unknown,game/ai?,O
 0x710050512c,100,fn_710050512c,unknown,game/ai?,O
 0x7100505190,1460,fn_7100505190,unknown,game/ai?,U
 0x7100505744,844,fn_7100505744,unknown,game/ai?,O
@@ -1271,7 +1271,7 @@ address,size,name,name_source,subsystem,status
 0x7100560164,224,fn_7100560164,unknown,unknown,O
 0x7100560244,248,fn_7100560244,unknown,unknown,O
 0x710056033c,224,fn_710056033c,unknown,unknown,O
-0x710056041c,484,CEmmyAIComponent_PushBackInnerArrayCopy,inferred,unknown,O
+0x710056041c,484,fn_710056041c,unknown,unknown,O
 0x7100560600,748,fn_7100560600,unknown,unknown,U
 0x71005608ec,396,fn_71005608ec,unknown,unknown,O
 0x7100560a78,268,fn_7100560a78,unknown,unknown,O
@@ -1425,7 +1425,7 @@ address,size,name,name_source,subsystem,status
 0x7100563afc,140,CEmmyAutoGlobalSmartLinkDef::refl_CopyAssign,reflection,game,O
 0x7100563b88,140,CEmmyAutoGlobalSmartLinkDef::refl_MoveAssign,reflection,game,O
 0x7100563c14,376,fn_7100563c14,unknown,engine/reflection?,O
-0x7100563d8c,508,CEmmyAIComponent_CopyConstructObjectVector,inferred,unknown,O
+0x7100563d8c,508,fn_7100563d8c,unknown,unknown,O
 0x7100563f88,556,fn_7100563f88,unknown,game?,O
 0x71005641b4,144,"base::reflection::KeyElementValue<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoGlobalSmartLinkDef, std::__1::default_delete<CEmmyAutoGlobalSmartLinkDef>>>>::refl_Equals",reflection,engine/reflection,O
 0x7100564244,8,"base::reflection::KeyElementValue<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoGlobalSmartLinkDef, std::__1::default_delete<CEmmyAutoGlobalSmartLinkDef>>>>::refl_Hash",reflection,engine/reflection,O
@@ -2297,7 +2297,7 @@ address,size,name,name_source,subsystem,status
 0x710058bb50,172,fn_710058bb50,unknown,game?,O
 0x710058bbfc,132,fn_710058bbfc,unknown,game?,O
 0x710058bc80,620,fn_710058bc80,unknown,game?,U
-0x710058beec,324,CGoliathXBurstProjectionBombMovement_ConstructVec3ArrayFromValues,inferred,game?,O
+0x710058beec,324,fn_710058beec,unknown,game?,O
 0x710058c030,12,fn_710058c030,unknown,game?,O
 0x710058c03c,4,fn_710058c03c,unknown,game?,O
 0x710058c040,1148,fn_710058c040,unknown,game?,U
