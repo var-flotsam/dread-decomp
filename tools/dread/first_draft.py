@@ -66,7 +66,7 @@ def never_attempted(rows: list[dict], drafted: set[int]) -> list[dict]:
 def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: str | None = None,
            unit: str | None = None, unit_of=lambda a: None, ready: set[int] | None = None,
            local_static=None, skip: set[int] = frozenset(), limit: int = 30,
-           per_unit: int = DEFAULT_PER_UNIT) -> list[dict]:
+           per_unit: int = DEFAULT_PER_UNIT, whole_units: bool = False) -> list[dict]:
     """The functions of `pool` that pass every filter, smallest first, at most `limit` (0: all).
 
     `unit_of(address)` gives a function's unit as a row of data/tu_map.csv (tools/tu_map.py), or None; `unit`
@@ -77,7 +77,12 @@ def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: 
     With per_unit > 1 the functions are taken a unit at a time: the units in the order of their smallest
     function, up to per_unit of each (smallest first), so a batch holds runs of functions that share their
     unit's cached block (a request that shares nothing with its neighbours is mostly unique text, and an
-    earlier tool got about 20% of its input from the cache that way)."""
+    earlier tool got about 20% of its input from the cache that way).
+
+    With whole_units the batch is cut on unit boundaries instead: the units with the most functions first (a
+    unit's block is written to the cache once and read by each of its other requests, so the share a cache can
+    serve grows with the functions a unit has in the batch), each whole, and a unit that would pass `limit`
+    left for a later batch while a smaller one still fits. A unit larger than `limit` goes alone, whole."""
     kept = []
     for f in sorted(pool, key=lambda f: (f["size"], f["address"])):
         a = f["address"]
@@ -98,6 +103,18 @@ def select(pool: list[dict], *, band: tuple[int, int] | None = None, subsystem: 
         if local_static is not None and local_static(a):
             continue
         kept.append({**f, "unit": u["index"] if u else None})
+    if whole_units:
+        units: dict[object, list[dict]] = {}
+        for f in kept:
+            units.setdefault(f["unit"] if f["unit"] is not None else ("none", f["address"]), []).append(f)
+        ordered: list[dict] = []
+        for g in sorted(units.values(), key=lambda g: (-len(g), g[0]["address"])):
+            if limit > 0 and ordered and len(ordered) + len(g) > limit:
+                continue
+            ordered += g
+            if limit > 0 and len(ordered) >= limit:
+                break
+        return ordered
     if per_unit > 1:
         groups: dict[object, list[dict]] = {}
         for f in kept:
@@ -552,6 +569,50 @@ def cache_share(requests: list[dict]) -> dict:
         total += len(prefix)
         cached += read_upto
     return {"input_chars": total, "cached_chars": cached, "share": cached / total if total else 0.0}
+
+
+def shared_units(items: list[dict]) -> dict:
+    """How a batch's requests group by unit: {"requests", "shared" (requests whose unit has another request in
+    the batch), "units" (units with two or more), "largest"}."""
+    count: dict[object, int] = {}
+    for m in items:
+        if m.get("unit") is not None:
+            count[m["unit"]] = count.get(m["unit"], 0) + 1
+    several = [n for n in count.values() if n > 1]
+    return {"requests": len(items), "shared": sum(several), "units": len(several), "largest": max(several, default=0)}
+
+
+def invented_unions(code: str, usable: str) -> int:
+    """How many times a (masked) text writes `union` other than to name a union type that `usable` (the
+    headers a request showed, masked) defines: a definition, named or anonymous, counts; so does the name of
+    a union nothing shown defines."""
+    defined = set(re.findall(r"\bunion\s+([A-Za-z_]\w*)\s*\{", usable))
+    n = 0
+    for m in re.finditer(r"\bunion\b\s*([A-Za-z_]\w*)?\s*(.?)", code):
+        if not (m.group(1) in defined and m.group(2) not in ("{", ":")):
+            n += 1
+    return n
+
+
+STORAGE_WORDS = re.compile(r'\b(?:extern|static|inline|virtual)\b|"C"')
+SPECIFIER_WORDS = ("const", "unsigned", "signed", "struct", "class", "long", "short")
+
+
+def signature_key(declaration: str, name: str) -> str:
+    """A declaration of a function reduced to what a definition must agree with: the return type and each
+    parameter's type, without parameter names, storage words or spacing."""
+    text = STORAGE_WORDS.sub(" ", " ".join(declaration.replace(";", " ").split()))
+    m = re.search(rf"^(.*?)\b{re.escape(name)}\s*\((.*)\)", text)
+    if not m:
+        return re.sub(r"\s+", "", text)
+    params = []
+    for p in (m.group(2).split(",") if m.group(2).strip() not in ("", "void") else []):
+        p = p.split("=")[0].strip()
+        named = re.match(r"^(.*[\s*&])([A-Za-z_]\w*)$", p)
+        if named and named.group(1).strip() and named.group(1).strip().split()[-1] not in SPECIFIER_WORDS:
+            p = named.group(1)
+        params.append(re.sub(r"\s+", "", p))
+    return re.sub(r"\s+", "", m.group(1)) + "(" + ",".join(params) + ")"
 
 
 def usage_share(input_tokens: int, cache_write: int, cache_read: int) -> float:

@@ -99,6 +99,21 @@ class Selection(unittest.TestCase):
         got = fd.select(pool, unit_of=unit_of, per_unit=3, limit=0)
         self.assertEqual([f["unit"] for f in got], [7, 7, 7, 9, 9])
 
+    def test_whole_units_cuts_a_batch_on_unit_boundaries(self):
+        pool = [{"address": a, "size": s, "name": "", "subsystem": "game"}
+                for a, s in ((0x7100009000, 10), (0x7100000200, 12), (0x7100009100, 13), (0x7100000300, 14),
+                             (0x7100000400, 15), (0x7100000100, 16))]
+        # the unit with the most functions first, whole, whatever --per-unit says
+        got = fd.select(pool, unit_of=unit_of, per_unit=2, limit=0, whole_units=True)
+        self.assertEqual([f["unit"] for f in got], [7, 7, 7, 7, 9, 9])
+        # a unit that would pass the limit waits for the next batch; a unit larger than the limit goes alone
+        self.assertEqual([f["unit"] for f in fd.select(pool, unit_of=unit_of, limit=5, whole_units=True)], [7] * 4)
+        self.assertEqual([f["unit"] for f in fd.select(pool, unit_of=unit_of, limit=3, whole_units=True)], [7] * 4)
+        rest = fd.select(pool, unit_of=unit_of, limit=5, whole_units=True, skip={f["address"] for f in got[:4]})
+        self.assertEqual([f["unit"] for f in rest], [9, 9])
+        self.assertEqual(fd.shared_units(got), {"requests": 6, "shared": 6, "units": 2, "largest": 4})
+        self.assertEqual(fd.shared_units(got[3:5]), {"requests": 2, "shared": 0, "units": 0, "largest": 0})
+
 
 class OutputCap(unittest.TestCase):
     def test_grows_with_the_function_inside_its_bounds(self):
@@ -193,6 +208,20 @@ class Screen(unittest.TestCase):
             self.assertIn("an attribute", mb.form_checks("", bad, known))
 
     VIEW = "struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
+
+    def test_a_union_is_refused_unless_a_header_shown_defines_it(self):
+        shown = nb.fence("include/game/UnkVariant.h", "union UnkVariant {\n    int i;  // 0x0\n    float f;  // 0x0\n};") \
+            + "\n// the function: fn_7100000100\n"
+        use = "float fn_7100000100(void* p) {\n    union UnkVariant* v = static_cast<UnkVariant*>(p);\n    return v->f;\n}"
+        self.assertEqual(mb.form_checks("", use, shown), "")
+        self.assertEqual(mb.form_checks("", use, KNOWN), "adds a union")           # nothing shown defines it
+        own = "union UnkBits_7100000100 {\n    int field_0x0;  // 0x0\n    float field_0x0f;  // 0x0\n};\n" + use
+        self.assertEqual(mb.form_checks("", own, shown), "adds a union")
+        inside = ("struct UnkValue_7100000100 {\n    union {\n        int field_0x0;  // 0x0\n    };\n};\n"
+                  "int fn_7100000100(UnkValue_7100000100* v) {\n    return v->field_0x0;\n}")
+        self.assertEqual(mb.form_checks("", inside, shown), "adds a union")
+        self.assertIn("Never define a union", mb.RULES)
+        self.assertIn("a header shown defines may be used", mb.RULES)
 
     def test_a_second_view_through_a_template_argument(self):
         code = (self.VIEW + "int fn_7100000100(CRntVector<UnkFoo>* array) {\n"
@@ -462,6 +491,60 @@ class Requests(unittest.TestCase):
         self.assertIn("No header declares these.", task)
         self.assertIn("bool fn_7100000800(UnkLocal* self, int count);", task)
 
+    def test_every_request_says_which_forms_of_the_sources_shown_not_to_copy(self):
+        reqs, _ = self.build(A, B, C, D)
+        for r in reqs:
+            task = r["params"]["messages"][0]["content"][-1]["text"]
+            self.assertIn(mb.NO_COPY, task)
+            self.assertLess(task.index(mb.NO_COPY), task.index("The original's code"))
+        for said in ("a virtual call through a pointer table indexed by the slot", "a union you define",
+                     "a cast of its address to another signature"):
+            self.assertIn(said, mb.NO_COPY)
+
+    def declared(self, files):
+        for rel, text in files.items():
+            (self.tree.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.tree.root / rel).write_text(text, encoding="utf-8")
+        order = sorted(files, key=lambda f: (not f.startswith("include/"), f))
+        with mock.patch.object(mb, "declaring_files", lambda ident: order):
+            item = items(A)[0]
+            ctx = mb.first_context(item, "2.1.0")
+            return ctx, mb.first_task(item, ctx, 4, [], False), mb.build_first_requests([(item, ctx)])[1][0]
+
+    def test_the_functions_own_declarations_fix_its_types(self):
+        ctx, task, meta = self.declared({
+            "include/game/Calls3.h": "struct UnkThing;\nbool fn_7100000100(UnkThing* self, int count);\n",
+            "src/game/CFoo/Caller.cpp": "bool fn_7100000100(UnkThing* thing,\n                   int n);\n\n"
+                                        "void fn_7100000800(UnkThing* t) {\n    if (fn_7100000100(t, 2)) {\n"
+                                        "        return;\n    }\n    fn_7100000100(t, 3);\n}\n"})
+        # the caller's copy differs in parameter names only: one declaration, the header's
+        self.assertEqual(ctx["declared_as"], [("include/game/Calls3.h", "bool fn_7100000100(UnkThing* self, int count);")])
+        self.assertIn(mb.DECLARED, task)
+        self.assertNotIn(mb.DECLARED_APART, task)
+        self.assertIn("bool fn_7100000100(UnkThing* self, int count);", task)
+        self.assertEqual(meta["declared_as"], [["include/game/Calls3.h", "bool fn_7100000100(UnkThing* self, int count);"]])
+
+    def test_callers_that_declare_it_differently_are_both_shown(self):
+        ctx, task, _ = self.declared({
+            "src/game/CFoo/One.cpp": "extern \"C\" void fn_7100000100(void* self);\n",
+            "src/game/CFoo/Two.cpp": "struct UnkThing;\nint fn_7100000100(UnkThing* self);\n"})
+        self.assertEqual([rel for rel, _ in ctx["declared_as"]], ["src/game/CFoo/One.cpp", "src/game/CFoo/Two.cpp"])
+        self.assertIn(mb.DECLARED_APART, task)
+        self.assertIn("void fn_7100000100(void* self);", task)
+        self.assertIn("int fn_7100000100(UnkThing* self);", task)
+        # nothing declares it: nothing is said
+        ctx, task, _ = self.declared({"src/game/CFoo/None.cpp": "int other();\n"})
+        self.assertEqual(ctx["declared_as"], [])
+        self.assertNotIn(mb.DECLARED, task)
+
+    def test_signature_key_ignores_names_and_spacing(self):
+        key = fd.signature_key
+        self.assertEqual(key("bool f(UnkThing* self, int count);", "f"), key("extern bool f(UnkThing *thing,int n);", "f"))
+        self.assertEqual(key("void f(unsigned int);", "f"), key("void f(unsigned int flags);", "f"))
+        self.assertNotEqual(key("void f(UnkThing* self);", "f"), key("void f(void* self);", "f"))
+        self.assertNotEqual(key("void f(int);", "f"), key("int f(int);", "f"))
+        self.assertEqual(key("void f();", "f"), key("void f(void);", "f"))
+
     def test_the_types_a_callees_declaration_names_bring_their_headers(self):
         ctx = self.refer({"game/Calls2.h": "struct UnkValue;\nvoid fn_7100000800(UnkValue* self, CFoo* owner);\n",
                           "base/UnkValue.h": "struct UnkValue {\n    int kind;  // 0x0\n};\n"},
@@ -568,8 +651,8 @@ class Requests(unittest.TestCase):
         p = reqs[0]["params"]
         shared, task = p["messages"][0]["content"]
         self.assertIn("- FIRST:", p["system"][0]["text"])
-        for said in ("never through a pointer table indexed by the slot", '__attribute__((visibility("hidden")))'):
-            self.assertIn(said, p["system"][0]["text"])       # what the screen refuses and allows is said
+        self.assertIn('__attribute__((visibility("hidden")))', p["system"][0]["text"])   # the one allowed
+        self.assertIn("a virtual call through a pointer table indexed by the slot", task["text"])
         self.assertIn("--- include/game/Calls.h ---", shared["text"])
         self.assertIn("--- include/game/CFoo.h ---", shared["text"])
         self.assertIn("CFoo_Get.cpp", shared["text"])            # a matched function of the unit
@@ -644,8 +727,14 @@ def fake_compile_text(text, path, where, keep=False):
             else ("operations", 60.0, 9)
         out.append({"address": int(m.group(2), 16), "name": m.group(1), "difference": grade[0],
                     "similarity": grade[1], "differing": grade[2],
-                    "digest": "changed" if "CHANGES" in text else "d-" + m.group(2)})
+                    "digest": "changed" if "CHANGES" in text else "d-" + m.group(2),
+                    # a made-up named reference: the vtable of the class the body constructs
+                    "named": [("_ZTV4CBar", 0x7100200000 if "OTHER" in body else 0x7100300000)]
+                    if "CBar" in body else []})
     return out
+
+
+TREE_NAMES = ({"_ZTV4CBar": {0x7100300000: 5}}, None)
 
 
 class Harvest(unittest.TestCase):
@@ -659,6 +748,7 @@ class Harvest(unittest.TestCase):
             mock.patch.object(mb, "compile_source", lambda src, source, obj, keep=False:
                               fake_compile_text(src.read_text(encoding="utf-8"), source, None)),
             mock.patch.object(mb, "tree_types", lambda: set()),
+            mock.patch.object(mb, "tree_names", lambda version: TREE_NAMES),
             mock.patch.object(nb, "run_cost", lambda run: 2.0),
             mock.patch.object(drafts, "init", lambda version: None),
             mock.patch.object(drafts, "read_index", lambda: []),
@@ -744,6 +834,30 @@ class Harvest(unittest.TestCase):
         text = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
         self.assertIn("return self->value;  // MATCH", text)
         self.assertNotIn("UnkObj_7100000100", text)
+
+    def test_a_match_that_names_another_address_than_the_tree_is_a_wrong_reference(self):
+        # the bytes match either way; the first text's vtable is not where the tree's CBar vtable is
+        results = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return sizeof(CBar);  // MATCH OTHER\n}"),
+                   answer("fd-7100000300", "int fn_7100000300(int x) {\n    return sizeof(CBar) + x;  // MATCH OTHER\n}",
+                          "int fn_7100000300(int x) {\n    return x + sizeof(CBar) + 0;  // MATCH\n}")]
+        table, summary = self.run_harvest(results, False, A, C)
+        self.assertEqual(table["0x7100000100"]["kept"], "draft")
+        self.assertTrue(table["0x7100000100"]["best_grade"].startswith("wrong reference"))
+        self.assertEqual(table["0x7100000300"]["kept"], "match")      # the candidate that names the tree's
+        self.assertEqual(summary["matched"], 1)
+        with (nb.run_dir("match-fd") / "harvest.csv").open(newline="", encoding="utf-8") as fh:
+            why = [r["why"] for r in csv.DictReader(fh) if r["custom_id"] == "fd-7100000100"][0]
+        self.assertIn("0x7100200000 here and at 0x7100300000 in 5 reference(s) of the tree", why)
+
+    def test_stray_names(self):
+        tree = {"_ZTV4CBar": {0x10: 3, 0x20: 1}, "_ZN4CBarC1Ev": {0x40: 2}}
+        self.assertEqual(mb.stray_names([("_ZTV4CBar", 0x10), ("_ZTV4CNew", 0x99)], tree), [])
+        self.assertEqual(mb.stray_names([("_ZTV4CBar", 0x20)], tree), [])   # a use the tree has, though rarer
+        got = mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree)
+        self.assertEqual(got, ["_ZN4CBarC1Ev is at 0x48 here and at 0x40 in 2 reference(s) of the tree"])
+        # two addresses with the same code (one template, two instantiations) are one meaning
+        self.assertEqual(mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree, lambda a: b"same"), [])
+        self.assertEqual(len(mb.stray_names([("_ZN4CBarC1Ev", 0x48)], tree, lambda a: bytes([a]))), 1)
 
     def test_dry_run_writes_nothing(self):
         before = (self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8")
@@ -876,6 +990,12 @@ class StopRule(unittest.TestCase):
         got = json.loads((self.state / "match-fd2" / "fetch.json").read_text(encoding="utf-8"))
         self.assertEqual((got["requests"], got["cut_off"]), (2, 1))
         self.assertIn("cut off by max_tokens: 1 of 2", __import__("sys").stdout.getvalue())
+        # what the cut-off request cost is lost, and said: its usage at the batch rates
+        lost = nb.dollars(nb.usage_of(results[0]))
+        self.assertGreater(lost, 0)
+        self.assertEqual(got["cut_off_dollars"], round(lost, 4))
+        self.assertEqual(got["dollars"], round(2 * lost, 4))
+        self.assertIn(f"${lost:.2f} lost to them", __import__("sys").stdout.getvalue())
         self.assertEqual(mb.stop_reason(results[0]), "max_tokens")
 
 
