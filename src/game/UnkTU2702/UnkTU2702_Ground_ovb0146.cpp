@@ -7,7 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct CVector3D;
+using base::math::CVector3D;
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
 struct UnkShape;
@@ -15,8 +15,6 @@ struct UnkFlagged;
 template <u32 Offset>
 struct UnkWeakRefAt;
 
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 void SetWeakRefAt0ToObjectHandle(UnkWeakRefAt<0>* self, UnkWeakTarget* other);
 
 struct UnkGroundRef_ovb0146 {

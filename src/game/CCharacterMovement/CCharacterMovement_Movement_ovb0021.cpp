@@ -431,8 +431,6 @@ UnkTrackParams_ovb0021 fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced
 // ----
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 struct UnkMovementComponent_c4;
 struct UnkHeightOut_c4;
 void fn_71010d1ca4(UnkMovementComponent_c4* self, UnkHeightOut_c4* out);

@@ -346,10 +346,8 @@ struct UnkUnit2547;
 struct UnkCentralUnit;
 struct UnkWeakTarget;
 struct UnkThermalComponent_ovb0097;
-void* fn_71007ea32c(void* actor);
 struct UnkEmmyAIComponent_b46a1;
 struct UnkManager;
-bool fn_7100eea7b0(void* manager);
 struct UnkForcedMovementArea_A5_b68e;
 
 struct UnkAreaUnitLink_ovb0124 {

@@ -5,10 +5,13 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/CDropterDiveAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkDropterDive_ovb0132.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -50,40 +53,24 @@ struct UnkDiveSegment_l4ea104 {
     }
 };
 
-struct UnkDropterDive_l4ea104 {
-    void** vtable;
-    UnkActor* owner;  // 0x8
-    u8 pad_0x10[0x20];
-    f32 reach;     // 0x30: the squared distance that counts as there
-    f32 point[3];  // 0x34
-    u8 pad_0x40[0xc];
-    f32 dir[3];  // 0x4c
-    u8 pad_0x58[0xc];
-    s32 state;  // 0x64
-    bool blocked;  // 0x68
-};
-static_assert(__builtin_offsetof(UnkDropterDive_l4ea104, blocked) == 0x68, "layout");
-
-struct UnkSpitAttack;
-void fn_71003609a8(UnkSpitAttack* self, f32 dt);
-bool fn_71004ea344(UnkDropterDive_l4ea104* self, u32 kind, f32* dir, f32* reach);
-bool fn_71004ea588(UnkDropterDive_l4ea104* self);
-bool fn_71004ea7b0(UnkDropterDive_l4ea104* self);
-bool fn_71004ea914(UnkDropterDive_l4ea104* self);
-void fn_71004e9b20(UnkDropterDive_l4ea104* self, s32 state, bool flag);
+bool fn_71004ea344(UnkDropterDive_ovb0132* self, u32 kind, f32* dir, f32* reach);
+bool fn_71004ea588(UnkDropterDive_ovb0132* self);
+bool fn_71004ea7b0(UnkDropterDive_ovb0132* self);
+bool fn_71004ea914(UnkDropterDive_ovb0132* self);
 
 static inline f32 Sign(f32 v) { return (s32)((v > 0.0f) - (v < 0.0f)); }
 
-void fn_71004ea104(UnkDropterDive_l4ea104* self, f32 dt) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     switch (self->state) {
     case 0:
-        if (fn_71004ea344(self, 1, self->dir, &self->reach)) {
-            f32 x = self->dir[0];
-            f32 y = self->dir[1];
+        if (fn_71004ea344(self, 1, self->dive_dir, &self->reach)) {
+            f32 x = self->dive_dir[0];
+            f32 y = self->dive_dir[1];
             f32 a = fabsf(y);
             y = (a < 0.7f ? a : 0.7f) * Sign(y);
-            f32 z = self->dir[2];
+            f32 z = self->dive_dir[2];
             f32 inv = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
             void* navigation = self->owner->field_0x298;
             UnkDiveParams_l4ea104 params;
@@ -115,7 +102,7 @@ void fn_71004ea104(UnkDropterDive_l4ea104* self, f32 dt) {
         if (distance > self->reach) {
             UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
             CVector2D start = {ox, oy};
-            CVector2D end = {ox + self->dir[0] * 140.0f, oy + self->dir[1] * 140.0f};
+            CVector2D end = {ox + self->dive_dir[0] * 140.0f, oy + self->dive_dir[1] * 140.0f};
             UnkDiveSegment_l4ea104 segment(start, end);
             self->blocked = fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2);
             fn_71004e9b20(self, 2, false);

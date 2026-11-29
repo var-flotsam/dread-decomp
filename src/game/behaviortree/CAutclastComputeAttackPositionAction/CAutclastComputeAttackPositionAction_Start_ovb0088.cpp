@@ -9,6 +9,7 @@
 // placeholders.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "game/CAutclastChargeAttack.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/behaviortree/CBaseAction.h"
@@ -68,7 +69,6 @@ struct UnkAutclastAction_ovb0088 {
     u8 to_key[8];    // 0x48
 };
 
-bool fn_71003b514c(UnkAutclastBody_ovb0088* actor, const CVector2D* from, const CVector2D* to);
 void fn_71003b3288(UnkAutclastAction_ovb0088* self);
 
 static inline f32 DistSq(const UnkAutclastBody_ovb0088* a, const UnkAutclastBody_ovb0088* b) {

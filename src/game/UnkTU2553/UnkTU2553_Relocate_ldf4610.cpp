@@ -24,7 +24,7 @@ struct UnkMovement_71010d08d4;
 struct UnkMovementVec_71010d08d4;
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
-struct CVector3D;
+using base::math::CVector3D;
 
 struct UnkRelocateVec {
     f32 x, y, z;
@@ -176,8 +176,6 @@ static_assert(__builtin_offsetof(UnkRelocateManager, field_0x29c0) == 0x29c0, "l
 UnkVec3_sm42 fn_71009e83fc(UnkSamusMovement_sm42* self);
 void fn_7101167da0(char* p0);
 char* fn_71008721dc(char* p0);
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 void fn_7100a5fccc(UnkRelocateActor* actor);
 
 static inline UnkRelocateActor* TargetOf(UnkRelocateHandle* handle) {
