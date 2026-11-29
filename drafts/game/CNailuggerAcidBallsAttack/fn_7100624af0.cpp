@@ -14,7 +14,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_7100625b98();
@@ -52,7 +52,7 @@ struct UnkAcidBallsOwner_l624af0 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x50];
     void* navigation;  // 0x298
 };
@@ -66,7 +66,7 @@ struct UnkAcidBallsAttack_l624af0 {
     u32 state;                      // 0x50
     u8 pad_0x54[4];
     UnkAnimationComponent* animation;  // 0x58
-    UnkReflObject* ai;                 // 0x60
+    ReflectedObject* ai;                 // 0x60
     u32 field_0x68;
     bool field_0x6c;
     u8 pad_0x6d[3];
@@ -116,8 +116,8 @@ void fn_7100624af0(UnkAcidBallsAttack_l624af0* self) {
     self->field_0x68 = 0;
     self->field_0x70 = 0;
     self->field_0x78 = 0;
-    UnkReflObject* ai = self->owner->ai;
-    self->ai = ai && fn_710009d50c(ai->vf_0x0(), fn_710061f464()) ? ai : nullptr;
+    ReflectedObject* ai = self->owner->ai;
+    self->ai = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
     self->animation = self->owner->animation;
     if (!self->owner->animation)
         return;

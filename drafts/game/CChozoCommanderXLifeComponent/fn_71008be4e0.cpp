@@ -30,7 +30,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
 
 struct UnkStruct_710083e9d4;
@@ -145,7 +145,7 @@ static inline UnkItem_710083e9d4* HyperBeam(UnkStruct_710083e9d4* guns) {
         CStrId name("HyperBeam", true);
         gun = fn_710083e9d4(guns, reinterpret_cast<const u64*>(&name), true);
     }
-    if (gun && fn_710009d50c(reinterpret_cast<UnkReflObject*>(gun)->vf_0x0(), fn_71008424e8()))
+    if (gun && fn_710009d50c(reinterpret_cast<ReflectedObject*>(gun)->refl_GetDynamicClass(), fn_71008424e8()))
         return gun;
     return nullptr;
 }

@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGlaiveSpinAttack {
     u8 pad_0x0[0x8];
@@ -59,8 +59,8 @@ u32 fn_7100494c9c(UnkGlaiveSpinAttack* self, void* arg, u32 mode) {
     f32 dot = d.x * mx + d.y * my + d.z * mz;
     if (!(dot >= 0.0f))
         return 0;
-    UnkReflObject* component = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (component && fn_710009d50c(component->vf_0x0(), fn_7100497f2c()))
+    ReflectedObject* component = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_7100497f2c()))
         return !CChozoWarriorAIComponent_IsTargetAboveMinDistanceToFloor(reinterpret_cast<UnkWarriorAI*>(component));
     return 1;
 }

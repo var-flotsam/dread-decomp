@@ -15,7 +15,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_710060dd9c();
 
@@ -64,7 +64,7 @@ struct UnkNailongThornsAttack_l60b9b8 {
     u32 field_0x50;
     u32 pad_0x54;
     void* field_0x58;
-    UnkReflObject* ai;            // 0x60
+    ReflectedObject* ai;            // 0x60
     u64 field_0x68;
     bool field_0x70;
     u8 pad_0x71[0x80 - 0x71];
@@ -84,8 +84,8 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
     base::reflection::UnkReflTypeIdArg mask;
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x50 = 0;
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    self->ai = ai && fn_710009d50c(ai->vf_0x0(), fn_710061f464()) ? ai : nullptr;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    self->ai = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
     void* cls = self->owner->field_0x220;
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d2b3a8())) {
         turn_mode.id = 10;

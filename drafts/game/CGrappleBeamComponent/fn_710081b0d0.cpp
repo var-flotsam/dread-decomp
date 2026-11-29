@@ -176,9 +176,9 @@ struct UnkGrappleBeamPos_ovb0047;
 void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);
 struct UnkBeamVec_ovb0138;
 void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
-base::reflection::UnkReflObject* fn_710034dd54(void* object);
+base::reflection::ReflectedObject* fn_710034dd54(void* object);
 
-struct UnkGrappleAnimation_l81b0d0 : base::reflection::UnkReflObject {
+struct UnkGrappleAnimation_l81b0d0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
     u32 field_0x530;
 };
@@ -187,14 +187,14 @@ struct UnkGrappleActor_l81b0d0 {
     u8 pad_0x0[0x38];
     f32 transform[3][4];  // 0x38
     u8 pad_0x68[0x220 - 0x68];
-    base::reflection::UnkReflObject* animation;  // 0x220
+    base::reflection::ReflectedObject* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
     void* field_0x2b0;
 
     CVector3D Position() const { return CVector3D{transform[0][3], transform[1][3], transform[2][3]}; }
     u32 AnimationId() const {
-        base::reflection::UnkReflObject* a = animation;
-        if (a && fn_710009d50c(a->vf_0x0(), fn_7100713bb0()))
+        base::reflection::ReflectedObject* a = animation;
+        if (a && fn_710009d50c(a->refl_GetDynamicClass(), fn_7100713bb0()))
             return static_cast<UnkGrappleAnimation_l81b0d0*>(a)->field_0x530;
         return 0;
     }
@@ -205,14 +205,14 @@ struct UnkGrappleLink_l81b0d0 {
     UnkGrappleActor_l81b0d0* target;  // 0x10
 };
 
-struct UnkGrappleCollider_l81b0d0 : base::reflection::UnkReflObject {
+struct UnkGrappleCollider_l81b0d0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
 };
 
 struct UnkGrappleHitEntity_l81b0d0 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* component;  // 0x10
+    base::reflection::ReflectedObject* component;  // 0x10
 };
 
 struct UnkGrappleHitObject_l81b0d0 {
@@ -277,9 +277,9 @@ bool fn_710081b0d0(UnkGrappleBeam_l81b0d0* self, bool refresh) {
     UnkHitSegment_ovb0198u segment(end, nearest);
     if (!fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
         return false;
-    base::reflection::UnkReflObject* component =
+    base::reflection::ReflectedObject* component =
         reinterpret_cast<UnkGrappleHitObject_l81b0d0*>(query.hit.object.ptr)->entity->component;
-    if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return fn_710034dd54(static_cast<UnkGrappleCollider_l81b0d0*>(component)->owner) == nullptr;
     return true;
 }

@@ -14,7 +14,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAnimComponent_b52;
 void fn_7101178e08(UnkAnimComponent_b52* self, u32 value, bool apply, bool flag, f32 time);
@@ -86,7 +86,7 @@ struct UnkBoostSamusMovement_l33dec8 {
 
 struct UnkBoostPlayer_l33dec8 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
     u8 pad_0x18[0xf9 - 0x18];
     bool limited;  // 0xf9
     u8 pad_0xfa[0x200 - 0xfa];
@@ -169,8 +169,8 @@ void fn_710033dec8(UnkSpeedBooster_l33dec8* self) {
         }
         return;
     }
-    UnkReflObject* movement = player->movement;
-    auto* samus = movement && fn_710009d50c(movement->vf_0x0(), fn_7100795584())
+    ReflectedObject* movement = player->movement;
+    auto* samus = movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100795584())
                       ? reinterpret_cast<UnkBoostSamusMovement_l33dec8*>(movement)
                       : nullptr;
     UnkAnimationComponent* animation = actor->animation;

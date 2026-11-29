@@ -21,7 +21,7 @@
 
 using base::global::CStrId;
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAcidBlobsPattern_b45a2;
 struct UnkActorDefFactory;
@@ -75,7 +75,7 @@ struct UnkKraidAI_l5f131c {
 struct UnkAcidBlobMovement_l5f131c {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f dir;  // 0x40
     u8 pad_0x4c[0x30];
@@ -154,7 +154,7 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
     UnkAcidBlobMovement_l5f131c* movement = fn_71005f190c(blob);
     if (!movement || !movement->charclass)
         return;
-    if (!fn_710009d50c(movement->charclass->vf_0x0(), fn_71006023c0()))
+    if (!fn_710009d50c(movement->charclass->refl_GetDynamicClass(), fn_71006023c0()))
         return;
 
     // Where the blob leaves from: the model's point when it has one, else the owner's position.
@@ -224,9 +224,9 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
 
 void fn_71005f131c(UnkAcidBlobsAttack_l5f131c* self, f32 dt) {
     fn_71005f201c(reinterpret_cast<UnkKraidAttack*>(self), dt);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai) {
-        bool is_kraid = fn_710009d50c(ai->vf_0x0(), fn_71005fac74());
+        bool is_kraid = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74());
         UnkKraidAI_l5f131c* kraid = is_kraid ? reinterpret_cast<UnkKraidAI_l5f131c*>(ai) : nullptr;
         if (is_kraid && self->active) {
             self->total += dt;

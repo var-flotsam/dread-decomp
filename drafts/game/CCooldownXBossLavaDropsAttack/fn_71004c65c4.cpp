@@ -15,7 +15,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
 
 extern u64 g_unk_7101649ad0;  // reached through the GOT
@@ -152,10 +152,10 @@ static inline void SendTrack(void* anim, u64 kind, u32 flag, UnkReflTypeIdArg& m
 void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
     fn_71004c1944(reinterpret_cast<UnkSelf*>(self));
     self->machine.Request(1);
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!object)
         return;
-    object = fn_710009d50c(object->vf_0x0(), fn_71004cf318()) ? object : nullptr;
+    object = fn_710009d50c(object->refl_GetDynamicClass(), fn_71004cf318()) ? object : nullptr;
     if (!object)
         return;
     void* anim = self->owner->field_0x220;

@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTunable;
 extern UnkTunable g_unk_71726ce200;
@@ -103,7 +103,7 @@ struct UnkLandOwner_l482aec : UnkWeakTarget {
     u8 pad_0x8[0x30];
     UnkXform xform;  // 0x38
     u8 pad_0x94[0x1ac];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x10];
     void* field_0x258;
 };
@@ -122,10 +122,10 @@ static inline bool IsEmpty(const CStrId& id) {
 }
 
 void fn_7100482aec(UnkLandAttack_l482aec* self) {
-    UnkReflObject* object = self->owner->ai;
+    ReflectedObject* object = self->owner->ai;
     if (!object)
         return;
-    UnkWarriorXAI_l482aec* ai = fn_710009d50c(object->vf_0x0(), fn_710048db44())
+    UnkWarriorXAI_l482aec* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_710048db44())
                                     ? reinterpret_cast<UnkWarriorXAI_l482aec*>(object)
                                     : nullptr;
     if (!ai)

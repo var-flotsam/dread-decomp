@@ -12,7 +12,7 @@
 
 using base::global::CFilePathStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCubeMapComponent_l79fca8 {
     u8 pad_0x0[0x50];
@@ -34,8 +34,8 @@ static inline void SetRes_l79fca8(UnkResRef& ref, UnkCountedResource* res) {
 
 // The resource if it is a base::res::CRes, else null.
 static inline UnkCountedResource* AsRes_l79fca8(UnkCountedResource* res) {
-    UnkReflObject* obj = reinterpret_cast<UnkReflObject*>(res);
-    return res && fn_710009d50c(obj->vf_0x0(), reinterpret_cast<const CType*>(fn_71000e8a5c())) ? res : nullptr;
+    ReflectedObject* obj = reinterpret_cast<ReflectedObject*>(res);
+    return res && fn_710009d50c(obj->refl_GetDynamicClass(), reinterpret_cast<const CType*>(fn_71000e8a5c())) ? res : nullptr;
 }
 
 // Hands the texture to the render object, which is told of the change when there is one.

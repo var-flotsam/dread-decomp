@@ -16,7 +16,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern __attribute__((visibility("hidden"))) u64 g_unk_71726bfcb0;
 
@@ -62,7 +62,7 @@ struct UnkCallback_l3da7a4 {
 
 struct UnkNodeMap_l3da7a4 {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     u64* keys;               // 0x80
     u32 count;               // 0x88
 };
@@ -84,7 +84,7 @@ struct UnkAutsniperShape_l3da7a4 {
 
 struct UnkAutsniperOwner_l3da7a4 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x218 - 0x1f8];
     UnkAutsniperShape_l3da7a4* field_0x218;
     UnkActorTarget* animation;  // 0x220
@@ -120,7 +120,7 @@ struct UnkAutsniperAI_l3da7a4 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperAI_l3da7a4, handle) == 0x27278, "layout");
 
-static inline UnkReflObject** Find(UnkNodeMap_l3da7a4* map, const u64& key) {
+static inline ReflectedObject** Find(UnkNodeMap_l3da7a4* map, const u64& key) {
     for (u64 i = 0; i != map->count; ++i) {
         if (map->keys[i] == key) {
             return &map->values[i];
@@ -132,15 +132,15 @@ static inline UnkReflObject** Find(UnkNodeMap_l3da7a4* map, const u64& key) {
 // Forwards the weight to the animation's layer node under the unit's key, when it is a CLayerNode.
 static inline void ForwardToLayer(UnkAnimation_l3da7a4* animation, const f32& value) {
     UnkNodeMap_l3da7a4* map = animation->map;
-    UnkReflObject** it = Find(map, g_unk_71726bfcb0);
+    ReflectedObject** it = Find(map, g_unk_71726bfcb0);
     if (it == map->values + map->count)
         return;
-    UnkReflObject* node = *it;
+    ReflectedObject* node = *it;
     if (!node)
         return;
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002df4ec()))
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec()))
         return;
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002e43a4()))
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4()))
         return;
     fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), value);
 }
@@ -151,9 +151,9 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     // The shape's extent, asked for and not used.
     UnkVec3f extent = self->owner->field_0x218->vf_0x360();
 
-    UnkReflObject* movement = self->owner->movement;
+    ReflectedObject* movement = self->owner->movement;
     if (movement)
-        movement = fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+        movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     UnkEffectParams_b0117 effect;
     effect.field_0xc = 0;
     effect.field_0x14 = 0;

@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp has them.
 struct UnkSoundObject_b50;
@@ -59,7 +59,7 @@ struct UnkAudioLink_l71da58 {
     u8 pad_0x0[0x90];
     base::UnkPooledString name;  // 0x90
     base::UnkPooledString path;  // 0x98
-    UnkReflObject* resource;  // 0xa0
+    ReflectedObject* resource;  // 0xa0
     u8 pad_0xa8;
     bool released;  // 0xa9
     u8 pad_0xaa[0xb0 - 0xaa];
@@ -67,7 +67,7 @@ struct UnkAudioLink_l71da58 {
 static_assert(sizeof(UnkAudioLink_l71da58) == 0xb0, "UnkAudioLink_l71da58 layout");
 
 // A sound::CAudioPreset.
-struct UnkAudioPreset_l71da58 : UnkReflObject {
+struct UnkAudioPreset_l71da58 : ReflectedObject {
     u8 pad_0x8[0x58 - 0x8];
     base::UnkPooledString name;  // 0x58
     u8 pad_0x60[0x5b4 - 0x60];
@@ -127,8 +127,8 @@ void fn_710071da58(UnkAudioComponent_l71da58* self) {
             for (UnkAudioLink_l71da58 *link = self->links, *end = link + self->link_count; link != end; ++link) {
                 if (link->name.data == &g_unk_7101d47108->empty || link->path.data == &g_unk_7101d47200->empty)
                     continue;
-                UnkReflObject* resource = link->resource;
-                if (!resource || !fn_710009d50c(resource->vf_0x0(), fn_710102df18()))
+                ReflectedObject* resource = link->resource;
+                if (!resource || !fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()))
                     continue;
                 UnkAudioPreset_l71da58* preset = static_cast<UnkAudioPreset_l71da58*>(resource);
                 if (preset->name.data != it->name.data)

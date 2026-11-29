@@ -13,7 +13,7 @@
 
 using base::global::CStrId;
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_7172721120[] __attribute__((visibility("hidden")));
 extern char g_unk_7172721128[] __attribute__((visibility("hidden")));
@@ -47,12 +47,12 @@ struct UnkUnfreezeTrack_l7fa75c {
 // The animation's tree nodes by name (parallel key and value arrays).
 struct UnkUnfreezeNodeMap_l7fa75c {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     UnkStringData** keys;    // 0x80
     u32 count;               // 0x88
 };
 
-static inline UnkReflObject** FindNode_l7fa75c(UnkUnfreezeNodeMap_l7fa75c* map, UnkStringData* const& key) {
+static inline ReflectedObject** FindNode_l7fa75c(UnkUnfreezeNodeMap_l7fa75c* map, UnkStringData* const& key) {
     for (u32 i = 0; i < map->count; ++i)
         if (map->keys[i] == key)
             return &map->values[i];
@@ -149,11 +149,11 @@ void fn_71007fa75c(UnkFrozenComponent_l7fa75c* self) {
             return;
         if (!IsEmpty_l7fa75c(track) && !IsEmpty_l7fa75c(blend)) {
             UnkUnfreezeNodeMap_l7fa75c* map = reinterpret_cast<UnkUnfreezeNodeMap_l7fa75c*>(animation->field_0x40);
-            UnkReflObject** it = FindNode_l7fa75c(map, blend.data);
+            ReflectedObject** it = FindNode_l7fa75c(map, blend.data);
             if (it != &map->values[map->count]) {
-                UnkReflObject* node = *it;
-                if (node && fn_710009d50c(node->vf_0x0(), fn_71002df4ec()) &&
-                    fn_710009d50c(node->vf_0x0(), fn_71002e43a4())) {
+                ReflectedObject* node = *it;
+                if (node && fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec()) &&
+                    fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4())) {
                     self->start = self->value;
                     self->target = 1.0f;
                     self->duration = 0.1f;

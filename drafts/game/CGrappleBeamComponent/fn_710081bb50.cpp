@@ -11,13 +11,13 @@
 #include "game/UnkTU57.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-UnkReflObject* fn_710034dd54(void* object);
+ReflectedObject* fn_710034dd54(void* object);
 
 struct UnkTargetRefB_l81bb50 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 struct UnkTargetRefA_l81bb50 {
     u8 pad_0x0[0x10];
@@ -26,7 +26,7 @@ struct UnkTargetRefA_l81bb50 {
 struct UnkTargetHit_l81bb50 {
     UnkTargetRefA_l81bb50* ref;
 };
-struct UnkTargetCollider_l81bb50 : UnkReflObject {
+struct UnkTargetCollider_l81bb50 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
 };
@@ -45,14 +45,14 @@ struct UnkTargetKey_l81bb50 {
 
 struct UnkGrappleTarget_l81bb50 {
     u64 kind;
-    UnkReflObject* point;
+    ReflectedObject* point;
 };
 
 UnkGrappleTarget_l81bb50 fn_710081bb50(UnkTargetHit_l81bb50* hit) {
     UnkTargetCollider_l81bb50* collider = static_cast<UnkTargetCollider_l81bb50*>(hit->ref->ref->object);
-    if (collider && fn_710009d50c(collider->vf_0x0(), fn_710085fc44())) {
-        UnkReflObject* point = fn_710034dd54(collider->owner);
-        if (point && fn_710009d50c(point->vf_0x0(), fn_710082f310())) {
+    if (collider && fn_710009d50c(collider->refl_GetDynamicClass(), fn_710085fc44())) {
+        ReflectedObject* point = fn_710034dd54(collider->owner);
+        if (point && fn_710009d50c(point->refl_GetDynamicClass(), fn_710082f310())) {
             UnkTargetRefB_l81bb50* ref = hit->ref ? hit->ref->ref : nullptr;
             bool same;
             {

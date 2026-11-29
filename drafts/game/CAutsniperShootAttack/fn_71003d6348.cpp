@@ -11,7 +11,7 @@
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_7100208fa4(UnkXformNode* self, const UnkVec3f* v);
 
@@ -58,7 +58,7 @@ struct UnkSniperAI_l3d6348 {
 
 struct UnkSniperOwner_l3d6348 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240, a CAutsniperAIComponent
+    ReflectedObject* ai;  // 0x240, a CAutsniperAIComponent
     u8 pad_0x248[0x38];
     UnkWorld* fx;  // 0x280
     u8 pad_0x288[0x60];
@@ -155,8 +155,8 @@ void fn_71003d6348(UnkSniperShootAttack_l3d6348* self, f32 dt) {
         self->timer = 0.0f;
         if (self->state != 2) {
             self->state = 2;
-            UnkReflObject* ai = self->owner->ai;
-            UnkSniperAI_l3d6348* found = fn_710009d50c(ai->vf_0x0(), fn_71003da2e0())
+            ReflectedObject* ai = self->owner->ai;
+            UnkSniperAI_l3d6348* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0())
                                              ? reinterpret_cast<UnkSniperAI_l3d6348*>(ai)
                                              : nullptr;
             found->charged = true;

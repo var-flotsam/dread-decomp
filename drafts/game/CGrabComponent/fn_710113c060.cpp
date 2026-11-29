@@ -25,7 +25,7 @@ struct UnkStatics_710113f730 {
 extern UnkStatics_710113f730 g_unk_7172a090e8 __attribute__((visibility("hidden")));
 
 // A grab character class: the link flags at +0x90 (eight of them).
-struct UnkGrabCharClass_l13c060 : base::reflection::UnkReflObject {
+struct UnkGrabCharClass_l13c060 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x88];
     u32 link_flags;  // 0x90
 };
@@ -62,7 +62,7 @@ struct UnkGrabComponent_l13c060 {
 static inline UnkGrabCharClass_l13c060* AsGrabCharClass(UnkGrabCharClass_l13c060* obj) {
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), fn_7100790104()) ? obj : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100790104()) ? obj : nullptr;
 }
 
 static inline bool HasText(const CStrId& id) {

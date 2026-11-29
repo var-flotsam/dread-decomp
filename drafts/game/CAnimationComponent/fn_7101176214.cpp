@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A request's mode (passed by value, through memory).
 struct UnkFlags_7101176ea8 {
@@ -74,7 +74,7 @@ struct UnkAnimList_l176214 {
     }
 };
 
-struct UnkAnimCharClass_l176214 : UnkReflObject {
+struct UnkAnimCharClass_l176214 : ReflectedObject {
     u8 pad_0x8[0x58 - 0x8];
     CStrId start_action;    // 0x58
     CStrId default_action;  // 0x60
@@ -96,7 +96,7 @@ struct UnkAnimOwner_l176214 {
 
 struct UnkAnimComponent_l176214 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;
+    ReflectedObject* char_class;
     u8 pad_0x18[0x30 - 0x18];
     UnkAnimOwner_l176214* owner;
     u8 pad_0x38[0x8];
@@ -141,7 +141,7 @@ static inline bool SendAction(UnkAnimComponent_l176214* self, u64 id, u64 key, u
 void fn_7101176214(UnkAnimComponent_l176214* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     UnkAnimCharClass_l176214* char_class = static_cast<UnkAnimCharClass_l176214*>(self->char_class);
-    if (char_class && !fn_710009d50c(char_class->vf_0x0(), fn_71007105e4()))
+    if (char_class && !fn_710009d50c(char_class->refl_GetDynamicClass(), fn_71007105e4()))
         char_class = nullptr;
 
     fn_710002fa90(self->list_0x2d0);

@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const u64 g_unk_7101649ae0;  // reached through the GOT
 extern const u64 g_unk_7101649ae8;  // reached through the GOT
@@ -65,8 +65,8 @@ static inline void SetTimeline(UnkTimelineComponent* timeline, const u64* id,
 }
 
 void fn_71004c7324(UnkLavaDropsAttack_l4c7324* self) {
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    object = fn_710009d50c(object->vf_0x0(), fn_71004cf318()) ? object : nullptr;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    object = fn_710009d50c(object->refl_GetDynamicClass(), fn_71004cf318()) ? object : nullptr;
     UnkLavaDropList_l4c7324& drops = reinterpret_cast<UnkLavaDropsAI_l4c7324*>(object)->drops;
     UnkLavaDrop_l4c7324* end = drops.items + drops.count;
     for (UnkLavaDrop_l4c7324* drop = drops.items; drop != end; ++drop) {

@@ -15,7 +15,7 @@
 using base::reflection::CCollectionType;
 using base::reflection::CPointerType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
@@ -79,15 +79,15 @@ using GetFn = UnkReflTypedPtr (*)(void* iterator);
 using IncrementFn = void (*)(void* iterator);
 
 static inline const CCollectionType* AsCollection(char* type) {
-    auto* object = reinterpret_cast<UnkReflObject*>(type);
-    return object && fn_710009d50c(object->vf_0x0(), fn_71000986d0())
+    auto* object = reinterpret_cast<ReflectedObject*>(type);
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71000986d0())
                ? reinterpret_cast<const CCollectionType*>(object)
                : nullptr;
 }
 
 static inline const CPointerType* AsPointer(const char* type) {
-    auto* object = reinterpret_cast<const UnkReflObject*>(type);
-    return object && fn_710009d50c(object->vf_0x0(), fn_710009bedc())
+    auto* object = reinterpret_cast<const ReflectedObject*>(type);
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710009bedc())
                ? reinterpret_cast<const CPointerType*>(object)
                : nullptr;
 }

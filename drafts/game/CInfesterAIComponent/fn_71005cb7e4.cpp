@@ -17,7 +17,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInfesterAI_b57a3;
 void fn_71005cb6b4(UnkInfesterAI_b57a3* self, bool on);
@@ -30,8 +30,8 @@ extern u32 g_unk_7172a0ba4c;  // the actor definition type the factory is asked 
 // The name of the owner's node the projectile starts at.
 extern const char g_unk_710164a110[] __attribute__((visibility("hidden")));
 
-void fn_710057c3c8(UnkReflObject* ai, UnkActor* owner);  // CFulmiteBellyMineAIComponent
-void fn_71005cf028(UnkReflObject* ai, UnkActor* owner);  // CInfesterBallAIComponent
+void fn_710057c3c8(ReflectedObject* ai, UnkActor* owner);  // CFulmiteBellyMineAIComponent
+void fn_71005cf028(ReflectedObject* ai, UnkActor* owner);  // CInfesterBallAIComponent
 
 // The projectile's AI component.
 struct UnkSpawnedAI_l5cb7e4 {
@@ -58,8 +58,8 @@ struct UnkInfesterSpitAI_l5cb7e4 {
 };
 
 // Whether a spawned object is an entity.
-static inline bool IsEntity(UnkReflObject* spawned) {
-    return fn_710009d50c(spawned->vf_0x0(), fn_7100d70c20());
+static inline bool IsEntity(ReflectedObject* spawned) {
+    return fn_710009d50c(spawned->refl_GetDynamicClass(), fn_7100d70c20());
 }
 
 static inline CVector3D UnkTranslation(const UnkActor* actor) {
@@ -76,12 +76,12 @@ void fn_71005cb7e4(UnkInfesterSpitAI_l5cb7e4* self, bool mine) {
     fn_71005cb6b4(reinterpret_cast<UnkInfesterAI_b57a3*>(self), true);
     spit->field_0x5 = false;
     // The factory is asked for the actor by name; the result counts only when it is an entity.
-    UnkReflObject* spawned;
+    ReflectedObject* spawned;
     if (mine) {
         CStrId name("fulmitebellymine", true);
         UnkActorDefFactory* factory = g_unk_71726a0220;
         ++name.data->reads;
-        spawned = reinterpret_cast<UnkReflObject*>(
+        spawned = reinterpret_cast<ReflectedObject*>(
             fn_710119438c(factory, reinterpret_cast<const char*>(&name.data->String()), &name,
                           UnkPowerUpLifeType_b52{g_unk_7172a0ba4c}, nullptr));
         spawned = spawned && IsEntity(spawned) ? spawned : nullptr;
@@ -89,7 +89,7 @@ void fn_71005cb7e4(UnkInfesterSpitAI_l5cb7e4* self, bool mine) {
         CStrId name("infesterball", true);
         UnkActorDefFactory* factory = g_unk_71726a0220;
         ++name.data->reads;
-        spawned = reinterpret_cast<UnkReflObject*>(
+        spawned = reinterpret_cast<ReflectedObject*>(
             fn_710119438c(factory, reinterpret_cast<const char*>(&name.data->String()), &name,
                           UnkPowerUpLifeType_b52{g_unk_7172a0ba4c}, nullptr));
         spawned = spawned && IsEntity(spawned) ? spawned : nullptr;
@@ -116,11 +116,11 @@ void fn_71005cb7e4(UnkInfesterSpitAI_l5cb7e4* self, bool mine) {
     projectile->vf_0xd0(reinterpret_cast<const UnkVec3f*>(&pos), true);
     fn_71011a2770(g_unk_7101d47310->field_0x608, projectile);
 
-    UnkReflObject* ai = static_cast<UnkReflObject*>(projectile->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(projectile->field_0x240);
     if (mine)
-        fn_710057c3c8(ai && fn_710009d50c(ai->vf_0x0(), fn_710057c144()) ? ai : nullptr, self->owner);
+        fn_710057c3c8(ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710057c144()) ? ai : nullptr, self->owner);
     else
-        fn_71005cf028(ai && fn_710009d50c(ai->vf_0x0(), fn_71005ceda4()) ? ai : nullptr, self->owner);
+        fn_71005cf028(ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ceda4()) ? ai : nullptr, self->owner);
     if (ai)
         reinterpret_cast<UnkSpawnedAI_l5cb7e4*>(ai)->vf_0x508();
 }

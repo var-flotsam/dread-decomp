@@ -24,7 +24,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInventory;
 struct UnkActor;
@@ -54,7 +54,7 @@ struct UnkPowerBombOwner_l8567ec {
 };
 
 // The spawned bomb's actor.
-struct UnkPowerBombActor_l8567ec : UnkReflObject {
+struct UnkPowerBombActor_l8567ec : ReflectedObject {
     void SetPosition(const CVector3D* pos, bool flag) {
         reinterpret_cast<void (*)(UnkPowerBombActor_l8567ec*, const CVector3D*, bool)>(
             (*reinterpret_cast<void***>(this))[0xd0 / 8])(this, pos, flag);
@@ -153,7 +153,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
         actor = Spawn(factory, &GameManagerIdTable().field_0x1c68);
     if (!actor)
         return false;
-    if (!fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()))
+    if (!fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()))
         return false;
 
     if (self->owner && self->owner->inventory) {

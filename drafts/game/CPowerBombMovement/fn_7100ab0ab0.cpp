@@ -23,7 +23,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A counted object (count at +0x8, released through slot 0x10); the listener's link has its owner
 // at +0x10.
@@ -266,8 +266,8 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
             UnkPbParasite_lab0ab0* parasite = Parasite(*it);
             if (!parasite)
                 continue;
-            UnkReflObject* component = reinterpret_cast<UnkReflObject*>(parasite);
-            if (fn_710009d50c(component->vf_0x0(), fn_71006e5f28()))
+            ReflectedObject* component = reinterpret_cast<ReflectedObject*>(parasite);
+            if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71006e5f28()))
                 fn_71006eb6fc(reinterpret_cast<UnkXParasiteAI*>(parasite));
         }
     }
