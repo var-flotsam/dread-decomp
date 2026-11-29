@@ -21,7 +21,7 @@ void fn_710077f56c();
 void fn_710077f2f8(CFunction* fn, const char* name);
 void CCharClassAreaSoundComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAreaSoundComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710077f56c);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710077f56c);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
         fn_710077f2f8(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));

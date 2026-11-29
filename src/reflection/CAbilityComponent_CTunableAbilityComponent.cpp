@@ -86,12 +86,12 @@ void fn_7100302d14(CFunction* fn);
 namespace CAbilityComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAccurateAiming_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100302530);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAccurateAiming_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100302530);
     DREAD_REFLECTED_FUNCTION("_m_bAccurateAiming_SetterFunction")
         fn_71002fc5c0(fn, "_m_bAccurateAiming_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAccurateAiming", (DefaultValue, false), (Description, "Accurate aiming of the energy wave"));
     DREAD_REFLECTED_FUNCTION("SetAbilityUnlocked") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetAbilityUnlocked", &base::reflection::TypeObject<void>::object, 0, fn_71003028f0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetAbilityUnlocked", &base::reflection::TypeObject<void>::object, ByValue, fn_71003028f0);
         fn_71003025c0(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Set Ability Unlocked");
     }
@@ -100,7 +100,7 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Is Ability Active");
     }
     DREAD_REFLECTED_FUNCTION("IsAnyAbilityUnlocked") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IsAnyAbilityUnlocked", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100302aa4);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IsAnyAbilityUnlocked", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100302aa4);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Is Any Ability Active");
     }
     DREAD_REFLECTED_FUNCTION("TrySetSelectedAbility") {
@@ -108,7 +108,7 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Try to set an ability");
     }
     DREAD_REFLECTED_FUNCTION("DeactivateAllAbilities") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DeactivateAllAbilities", &base::reflection::TypeObject<void>::object, 0, fn_7100302eb0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DeactivateAllAbilities", &base::reflection::TypeObject<void>::object, ByValue, fn_7100302eb0);
         fn_7100302d14(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "deactivate all abilities");
     }

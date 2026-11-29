@@ -36,11 +36,11 @@ void refl_AddAttributes(CClass* cls) {
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", 0x58, (XmlAttribute, true));
     DREAD_REFLECTED_FIELD(CStrId, "sLevelID", 0x60, (XmlAttribute, true));
-    DREAD_REFLECTED_FUNCTION_OF("_aCheckpointDefs_GetterFunction", &g_unk_71726adc98, 0x1, fn_71002f4644);
+    DREAD_REFLECTED_FUNCTION_OF("_aCheckpointDefs_GetterFunction", &g_unk_71726adc98, ByReference, fn_71002f4644);
     CVariable* field2 = AddReflectedField(cls, CStrId("aCheckpointDefs", true), &g_unk_71726adc98, 0xffffffff, cls->m_functions.size() - 1, -1);
     DREAD_REFLECTED_FUNCTION("FindCheckpointDef")
         fn_71002f0664(fn, "FindCheckpointDef");
-    DREAD_REFLECTED_FUNCTION_OF("GetCheckpointDefs", &g_unk_71726adc98, 0x101, fn_71002f471c);
+    DREAD_REFLECTED_FUNCTION_OF("GetCheckpointDefs", &g_unk_71726adc98, ByConstReference, fn_71002f471c);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }
@@ -70,7 +70,7 @@ void refl_AddFields(CClass* cls) {
     CVariable* field2 = AddReflectedField(cls, CStrId("strDesc", true), &base::reflection::PrimitiveType<base::global::TRntString64>::Get(), 0x18, -1, -1);
     field2->attrs.Add<bool>(base::reflection::attr::XmlAttribute(), true);
     DREAD_REFLECTED_FIELD(CStrId, "sStartPoint", 0xa0, (XmlAttribute, true));
-    DREAD_REFLECTED_FUNCTION_OF("_strTags_GetterFunction", &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), 0, fn_71002f4f44);
+    DREAD_REFLECTED_FUNCTION_OF("_strTags_GetterFunction", &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), ByValue, fn_71002f4f44);
     DREAD_REFLECTED_FUNCTION("_strTags_SetterFunction")
         fn_71002f0f90(fn, "_strTags_SetterFunction");
     CVariable* field4 = AddReflectedField(cls, CStrId("strTags", true), &base::reflection::PrimitiveType<base::global::TRntString128>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);

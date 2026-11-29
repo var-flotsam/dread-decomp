@@ -27,13 +27,13 @@ void fn_71010c58b4();
 void fn_71010c2ea0(CFunction* fn, const char* name);
 void CComponent::refl_AddAttributes(CClass*) {}
 void CComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71010c57bc);
+    DREAD_REFLECTED_FUNCTION_OF("_bEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c57bc);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bEnabled", (DefaultValue, true), (Persistence, 0), (EditorVisible, false), (Description, base::global::CRntString("Enabled?")));
-    DREAD_REFLECTED_FUNCTION_OF("_bWantsEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71010c580c);
+    DREAD_REFLECTED_FUNCTION_OF("_bWantsEnabled_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c580c);
     DREAD_REFLECTED_FUNCTION("_bWantsEnabled_SetterFunction")
         fn_71010c2d24(fn, "_bWantsEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bWantsEnabled", (DefaultValue, true), (Description, base::global::CRntString("States if the component should be enabled at the begining")));
-    DREAD_REFLECTED_FUNCTION_OF("_bUseDefaultValues_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71010c58b4);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseDefaultValues_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010c58b4);
     DREAD_REFLECTED_FUNCTION("_bUseDefaultValues_SetterFunction")
         fn_71010c2ea0(fn, "_bUseDefaultValues_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseDefaultValues", (DefaultValue, true), (Description, base::global::CRntString("Use charclass values instead of specific values")));

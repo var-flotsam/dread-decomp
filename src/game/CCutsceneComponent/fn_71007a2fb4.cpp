@@ -59,7 +59,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sCutsceneName_GetterFunction", true))) {
         fn->name = base::global::UnkStrId("_m_sCutsceneName_GetterFunction", true);
         fn->return_type = fn_7100009658();
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeCutsceneNameGetter);
     }
@@ -72,7 +73,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vOriginalPos_GetterFunction", true))) {
         fn->name = base::global::UnkStrId("_m_vOriginalPos_GetterFunction", true);
         fn->return_type = fn_71000246e4();
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad5e8);
     }
@@ -83,7 +85,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vctCutscenesOffsets_GetterFunction", true))) {
         fn->name = base::global::UnkStrId("_m_vctCutscenesOffsets_GetterFunction", true);
         fn->return_type = &g_unk_7101d5c078;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad648);
     }
@@ -102,7 +105,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCutsceneForEditor", true))) {
         fn->name = base::global::UnkStrId("SetupCutsceneForEditor", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad78c);
     }
@@ -111,98 +115,112 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCurrentTakePositions", true))) {
         fn->name = base::global::UnkStrId("SetupCurrentTakePositions", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeSetupCurrentTakePositions);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetGlobalfreeCamera", true))) {
         fn->name = base::global::UnkStrId("SetGlobalfreeCamera", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad8d4);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LoadExtraInvolvedSubareas", true))) {
         fn->name = base::global::UnkStrId("LoadExtraInvolvedSubareas", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad8e8);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ShowAllExtraActors", true))) {
         fn->name = base::global::UnkStrId("ShowAllExtraActors", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad91c);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("HideAllExtraActors", true))) {
         fn->name = base::global::UnkStrId("HideAllExtraActors", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad950);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("RetrieveExtraActorsVisibleStatus", true))) {
         fn->name = base::global::UnkStrId("RetrieveExtraActorsVisibleStatus", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad984);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LaunchCutscene", true))) {
         fn->name = base::global::UnkStrId("LaunchCutscene", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad9b8);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LaunchCutsceneImmediate", true))) {
         fn->name = base::global::UnkStrId("LaunchCutsceneImmediate", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad9ec);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("HasCutsceneBeenPlayed", true))) {
         fn->name = base::global::UnkStrId("HasCutsceneBeenPlayed", true);
         fn->return_type = fn_710000d228();
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeHasCutsceneBeenPlayed);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("OnTakeChanged", true))) {
         fn->name = base::global::UnkStrId("OnTakeChanged", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb08);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ResetOffsets", true))) {
         fn->name = base::global::UnkStrId("ResetOffsets", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb3c);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("CreateExtraActor", true))) {
         fn->name = base::global::UnkStrId("CreateExtraActor", true);
         fn->return_type = (fn_71007a225c(), &g_unk_71727199c0);
-        fn->field_0xb2 = 0x1;
+        fn->returns_reference = true;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb50);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ContinueCutsceneIfTakeLooped", true))) {
         fn->name = base::global::UnkStrId("ContinueCutsceneIfTakeLooped", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007adba0);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("TryLaunchCutscene", true))) {
         fn->name = base::global::UnkStrId("TryLaunchCutscene", true);
         fn->return_type = fn_710000d228();
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&InvokeCutsceneComponentTryLaunchCutscene);
     }
@@ -211,7 +229,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetTakePlayMode", true))) {
         fn->name = base::global::UnkStrId("SetTakePlayMode", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ade14);
         PushSetTakePlayModeParamTypes(fn);
@@ -221,14 +240,16 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("GetCutscene", true))) {
         fn->name = base::global::UnkStrId("GetCutscene", true);
         fn->return_type = fn_71007adf30();
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ae270);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetExtraActorStatus", true))) {
         fn->name = base::global::UnkStrId("SetExtraActorStatus", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeSetExtraActorStatus);
         fn_7100302b38(fn);
@@ -240,7 +261,8 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("OnExtraActorVisibilityPerTakeChanged", true))) {
         fn->name = base::global::UnkStrId("OnExtraActorVisibilityPerTakeChanged", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeOnExtraActorVisibilityPerTakeChanged);
         fn_71007ae40c(fn);

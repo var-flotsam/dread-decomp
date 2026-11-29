@@ -32,11 +32,11 @@ void refl_AddAttributes(CClass* cls) {
 }
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sAction", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrame_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100d2c7f0);
+    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrame_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2c7f0);
     DREAD_REFLECTED_FUNCTION("_bMaintainFrame_SetterFunction")
         fn_7100d2c1e8(fn, "_bMaintainFrame_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bMaintainFrame", (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrameUsePercentage_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100d2c880);
+    DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrameUsePercentage_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2c880);
     DREAD_REFLECTED_FUNCTION("_bMaintainFrameUsePercentage_SetterFunction")
         fn_7100d2c364(fn, "_bMaintainFrameUsePercentage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bMaintainFrameUsePercentage", (DefaultValue, false));

@@ -23,7 +23,7 @@ void fn_71009ce3e4();
 void CPickableComponent::refl_AddAttributes(CClass*) {}
 void CPickableComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sOnPickFX", offsetof(CPickableComponent, sOnPickFX), (DefaultValue, "system/fx/generic/onpick_small.bcptl"), (Description, "fx on pick"));
-    DREAD_REFLECTED_FUNCTION_OF("OnPickUpAfterCutScene", &base::reflection::TypeObject<void>::object, 0, fn_71009ce3e4);
+    DREAD_REFLECTED_FUNCTION_OF("OnPickUpAfterCutScene", &base::reflection::TypeObject<void>::object, ByValue, fn_71009ce3e4);
 }
 bool CPickableComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CPickableComponent::refl_Hash() { return -1; }
