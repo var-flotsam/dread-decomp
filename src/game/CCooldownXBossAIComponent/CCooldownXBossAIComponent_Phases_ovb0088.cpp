@@ -53,7 +53,7 @@ struct UnkCooldownXRecord_ovb0088 {
     UnkRefObject* ref;  // 0x30
 };
 
-void CCooldownXBossAIComponent_DestroyRecordRefAndIds(UnkCooldownXRecord_ovb0088* self) {
+void fn_71004d0b00(UnkCooldownXRecord_ovb0088* self) {
     if (UnkRefObject* ref = self->ref) {
         if (--ref->ref_count == 0)
             ref->vf_0x10();
@@ -418,7 +418,7 @@ struct UnkCooldownXBoundsAI_ovb0088 {
     UnkCooldownXBoundsOwner_ovb0088* owner;  // 0x30
 };
 
-void CCooldownXBossAIComponent_UpdateHeadCollidersByLocatorHeight(UnkCooldownXBoundsAI_ovb0088* self) {
+void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self) {
     UnkCooldownXBoundsOwner_ovb0088* owner = self->owner;
     UnkCollisionContainer* container = owner->collision;
     UnkEntity* entity = owner->entity;

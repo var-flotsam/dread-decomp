@@ -85,7 +85,7 @@ struct UnkTileStateEvent {
 // A zero vector in .rodata (the rotation of a tile's render object).
 extern const UnkVec3f g_unk_710164ba64 __attribute__((visibility("hidden")));
 
-void CBreakableTileGroup_RecreateTileRenderObjectFromTypeModel(UnkQueryObj* self);
+void fn_7100c9ea2c(UnkQueryObj* self);
 void fn_7100c9eb08(UnkQueryObj* self, s32 old_state, s32 new_state, bool a, bool b);
 void fn_7100ca0118(UnkTileEventSet* set, const void* event);
 void fn_7100ca34f0(UnkTileGroup* self);
@@ -298,7 +298,7 @@ void fn_7100c9e6ac(UnkQueryObj* self, u32 state, bool a, bool b) {
     s32 old_state = self->state;
     self->state = state;
     if (state == 1) {
-        CBreakableTileGroup_RecreateTileRenderObjectFromTypeModel(self);
+        fn_7100c9ea2c(self);
         if (self->field_0x48 != kNoRenderObject) {
             UnkVec3f pos(0.0f, 0.0f, 0.0f);
             UnkVec3f scale(1.0f, 1.0f, 1.0f);

@@ -558,7 +558,7 @@ static inline bool Overlaps_ovb0124(UnkAreaCollider_ovb0124* collider, const Unk
            AtLeast_ovb0124(b.min_y, box->max_y) && AtMost_ovb0124(b.max_y, box->min_y);
 }
 
-bool CForcedMovementAreaComponent_DoorOrForceMovementBoundsOverlapBox(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box) {
+bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box) {
     void* object = fn_710043acb4(self->owner);
     if (!object)
         return false;

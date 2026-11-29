@@ -234,7 +234,7 @@ static inline void* HitManager() {
     return instance;
 }
 
-void CHyperBeamGun_QueryShapeHits(UnkHyperBeamGunHits_ovb0127* self, UnkShape* shape, void* arg) {
+void fn_71008481f4(UnkHyperBeamGunHits_ovb0127* self, UnkShape* shape, void* arg) {
     if (!shape)
         return;
     UnkBeamHitList_ovb0127 hits;

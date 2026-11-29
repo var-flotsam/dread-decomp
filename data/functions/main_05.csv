@@ -167,7 +167,7 @@ address,size,name,name_source,subsystem,status
 0x7100507a28,764,fn_7100507a28,unknown,game/ai?,O
 0x7100507d24,776,fn_7100507d24,unknown,game/ai?,O
 0x710050802c,320,fn_710050802c,unknown,game/ai?,U
-0x710050816c,880,CEmmyGrabSamusAttack_NameHashToKnownNameIndex,inferred,game/ai?,O
+0x710050816c,880,fn_710050816c,unknown,game/ai?,O
 0x71005084dc,3320,fn_71005084dc,unknown,game/ai?,U
 0x71005091d4,512,fn_71005091d4,unknown,game/ai?,O
 0x71005093d4,736,fn_71005093d4,unknown,game/ai?,U
@@ -466,7 +466,7 @@ address,size,name,name_source,subsystem,status
 0x710051cc48,4,operator.delete,symbol,ai/behaviortree?,O
 0x710051cc4c,16,fn_710051cc4c,unknown,ai/behaviortree?,O
 0x710051cc5c,380,fn_710051cc5c,unknown,ai/behaviortree?,U
-0x710051cdd8,376,CEmmySearchingAction_ExpandSearchNode,inferred,ai/behaviortree?,O
+0x710051cdd8,376,fn_710051cdd8,unknown,ai/behaviortree?,O
 0x710051cf50,996,fn_710051cf50,unknown,ai/behaviortree?,U
 0x710051d334,8,behaviortree::CEmmySearchingAction::refl_Equals,reflection,ai/behaviortree,O
 0x710051d33c,8,behaviortree::CEmmySearchingAction::refl_Hash,reflection,ai/behaviortree,O
@@ -2273,7 +2273,7 @@ address,size,name,name_source,subsystem,status
 0x7100589b68,8,CCharClassGoliathXBurstProjectionBombMovement::refl_CopyAssign,reflection,game/characters,O
 0x7100589b70,8,CCharClassGoliathXBurstProjectionBombMovement::refl_MoveAssign,reflection,game/characters,O
 0x7100589b78,28,fn_7100589b78,unknown,game/characters?,O
-0x7100589b94,140,CCharClassGoliathXBurstProjectionBombMovement_Destroy,inferred,game/characters?,O
+0x7100589b94,140,fn_7100589b94,unknown,game/characters?,O
 0x7100589c20,148,CCharClassGoliathXBurstProjectionBombMovement_DestroyAndDelete,inferred,game/characters?,O
 0x7100589cb4,4,fn_7100589cb4,unknown,game/characters?,O
 0x7100589cb8,148,fn_7100589cb8,unknown,game/characters?,O
@@ -4078,7 +4078,7 @@ address,size,name,name_source,subsystem,status
 0x71005d69b8,236,fn_71005d69b8,unknown,game/characters?,O
 0x71005d6aa4,368,fn_71005d6aa4,unknown,game/characters?,O
 0x71005d6c14,36,fn_71005d6c14,unknown,unknown,O
-0x71005d6c38,88,CAcidBlobsLaunchPattern_GetEntryAtRowColumn,inferred,game/ai?,O
+0x71005d6c38,88,fn_71005d6c38,unknown,game/ai?,O
 0x71005d6c90,564,fn_71005d6c90,unknown,engine/reflection?,O
 0x71005d6ec4,28,fn_71005d6ec4,unknown,game?,O
 0x71005d6ee0,28,fn_71005d6ee0,unknown,game/characters?,O
@@ -5385,7 +5385,7 @@ address,size,name,name_source,subsystem,status
 0x71005fd134,292,fn_71005fd134,unknown,game/ai?,U
 0x71005fd258,64,fn_71005fd258,unknown,game/ai?,O
 0x71005fd298,820,fn_71005fd298,unknown,game/ai?,U
-0x71005fd5cc,636,CKraidAIComponent_UpdateMouthCloseTimer,inferred,game/ai?,O
+0x71005fd5cc,636,fn_71005fd5cc,unknown,game/ai?,O
 0x71005fd848,120,fn_71005fd848,unknown,game/ai?,O
 0x71005fd8c0,268,fn_71005fd8c0,unknown,game/ai?,O
 0x71005fd9cc,420,fn_71005fd9cc,unknown,game/ai?,O
@@ -5394,7 +5394,7 @@ address,size,name,name_source,subsystem,status
 0x71005fe518,284,fn_71005fe518,unknown,game/ai?,U
 0x71005fe634,300,fn_71005fe634,unknown,game/ai?,O
 0x71005fe760,300,CKraidAIComponent_CloseMouth,inferred,game/ai?,O
-0x71005fe88c,336,CKraidAIComponent_RestartCloseMouthTimer,inferred,game/ai?,O
+0x71005fe88c,336,fn_71005fe88c,unknown,game/ai?,O
 0x71005fe9dc,44,fn_71005fe9dc,unknown,game/ai?,O
 0x71005fea08,64,fn_71005fea08,unknown,game/ai?,O
 0x71005fea48,604,fn_71005fea48,unknown,game/ai?,U

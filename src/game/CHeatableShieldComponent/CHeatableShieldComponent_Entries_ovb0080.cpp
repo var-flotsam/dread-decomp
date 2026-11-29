@@ -103,7 +103,7 @@ struct UnkHeatableEntry_b0080 {
 };
 static_assert(sizeof(UnkHeatableEntry_b0080) == 0xd0, "layout");
 
-__attribute__((flatten)) void CHeatableShieldComponent_CopyConstructEntry(UnkHeatableEntry_b0080* self, const UnkHeatableEntry_b0080* other) {
+__attribute__((flatten)) void fn_710086dbb0(UnkHeatableEntry_b0080* self, const UnkHeatableEntry_b0080* other) {
     new (self) UnkHeatableEntry_b0080(*other);
 }
 

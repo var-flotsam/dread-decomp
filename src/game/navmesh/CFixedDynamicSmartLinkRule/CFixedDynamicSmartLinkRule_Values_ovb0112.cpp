@@ -20,7 +20,7 @@
 #include "game/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
 
-s32 CFixedDynamicSmartLinkRule_ParseSolidPortalHoleKindName(const char* name) {
+s32 fn_710026f548(const char* name) {
     if (strcmp(name, "None") == 0)
         return 0;
     if (strcmp(name, "Solid") == 0)
@@ -123,8 +123,8 @@ void CFixedDynamicSmartLinkRule_ReadFromRntFile(UnkSmartLinkRuleData_ovb0112* se
         base::global::UnkStrId id(name, true);
         self->field_0x88 = static_cast<base::global::UnkStrId&&>(id);
     }
-    self->field_0x74 = CDynamicSmartLinkRules_ParseSmartLinkKindMask(from);
-    self->field_0x7c = CDynamicSmartLinkRules_ParseSmartLinkKindMask(to);
+    self->field_0x74 = fn_710026d2e4(from);
+    self->field_0x7c = fn_710026d2e4(to);
     if (*kind)
         self->link_kind = LinkKind(kind);
     fn_710026ee04(self, file, nullptr);

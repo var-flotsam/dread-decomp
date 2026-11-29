@@ -17,7 +17,7 @@
 #include "types.h"
 
 struct UnkLinkGroups;  // the member at +0x10 (src/game/navmesh/CNavMesh/fn_710027514c.cpp)
-void CNavMesh_ConstructLinkGroups(UnkLinkGroups* self);
+void fn_710027497c(UnkLinkGroups* self);
 
 struct UnkNavLoadCell;
 
@@ -66,7 +66,7 @@ static_assert(__builtin_offsetof(UnkNavMesh47f8, tree) == 0x400, "UnkNavMesh47f8
 void fn_71002747f8(UnkNavMesh47f8* self) {
     fn_7101043904(self);
     self->vtable = reinterpret_cast<void**>(g_unk_7101a20e58 + 0x10);
-    CNavMesh_ConstructLinkGroups(reinterpret_cast<UnkLinkGroups*>(self->field_0x10));
+    fn_710027497c(reinterpret_cast<UnkLinkGroups*>(self->field_0x10));
     new (&self->cells) base::global::CRntVector<UnkNavLoadCell>(0x57);
     fn_7100279600(&self->cells, 0);
     new (&self->vertices) base::global::CRntVector<u8>(0x57);

@@ -214,7 +214,7 @@ void fn_71007e0d60(UnkEventScenario_ovb0097* self) {
 }
 
 // Rebuilds the timer array: one timer per entry of the array at +0x108, each starting at -1.
-void CCharClassEventScenarioComponent_RebuildTimerArray(UnkEventScenario_ovb0097* self) {
+void fn_71007e2cf4(UnkEventScenario_ovb0097* self) {
     auto* timers = reinterpret_cast<UnkScenarioTimers_ovb0097*>(&self->timers);
     timers->count = 0;
     for (u32 i = 0; i < self->field_0x108.count; ++i)

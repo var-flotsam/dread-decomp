@@ -97,7 +97,7 @@ __attribute__((noinline)) void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_c
     self->capacity = new_capacity;
 }
 
-UnkHintRef_ovb0093* CBreakableHintComponent_AppendHintMapEntry(UnkHintMap_ovb0093* self, const u64& key, UnkHintRef_ovb0093&& value) {
+UnkHintRef_ovb0093* fn_7100752eec(UnkHintMap_ovb0093* self, const u64& key, UnkHintRef_ovb0093&& value) {
     if (self->count == self->capacity)
         fn_7100752fbc(self, self->count + self->step);
     __builtin_memcpy(&self->keys[self->count], &key, sizeof(u64));
@@ -107,7 +107,7 @@ UnkHintRef_ovb0093* CBreakableHintComponent_AppendHintMapEntry(UnkHintMap_ovb009
     return n == 0 ? self->values : &self->values[n] - 1;
 }
 
-UnkHintRef_ovb0093* CBreakableHintComponent_EraseHintMapEntryBySwapWithLast(UnkHintMap_ovb0093* self, UnkHintRef_ovb0093* it) {
+UnkHintRef_ovb0093* fn_7100752a78(UnkHintMap_ovb0093* self, UnkHintRef_ovb0093* it) {
     u32 index = it - self->values;
     self->values[index].~UnkHintRef_ovb0093();
     u32 last = self->count - 1;
@@ -259,7 +259,7 @@ void fn_7100752208(UnkBreakableHint_ovb0093* self) {
         if (!InArea(self->area, item->actor) || item->field_0x12b)
             continue;
         u64 key = reinterpret_cast<u64>(item);
-        UnkHintRef_ovb0093* ref = CBreakableHintComponent_AppendHintMapEntry(hints, key, UnkHintRef_ovb0093());
+        UnkHintRef_ovb0093* ref = fn_7100752eec(hints, key, UnkHintRef_ovb0093());
         ref->Assign(&item->hints, self, reinterpret_cast<void*>(CBreakableHintComponent_EraseItemEntry));
     }
     if (hints->count == 0) {

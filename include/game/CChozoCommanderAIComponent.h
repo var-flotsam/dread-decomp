@@ -17,4 +17,4 @@ struct UnkMlogMessage_b42a1;
 void fn_7100456b7c(void* callbacks, const UnkMlogMessage_b42a1* message);
 void fn_71004567dc(void*, void**);  // Unregisters.
 void CChozoCommanderAIComponent_StartKiGrabUnlessInUltimateGrab(UnkComponent_7100428010* component);
-void CChozoCommanderAIComponent_ConstructFilePathRecord(UnkPathRecord* self);
+void fn_7100456ac0(UnkPathRecord* self);

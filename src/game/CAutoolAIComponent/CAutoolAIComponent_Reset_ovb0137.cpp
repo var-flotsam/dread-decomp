@@ -78,7 +78,7 @@ void fn_71003c60c0(UnkAutoolAI_ovb0137* self) {
 
 // Sets collider `which` (0-2) for `mode`, then switches its two effects: both off in mode 0, the
 // second on in mode 1, the first on in mode 2.
-void CAutoolAIComponent_SetThruster(UnkAutoolAI_ovb0137* self, u32 which, u32 mode) {
+void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode) {
     if (!self->owner->collision)
         return;
     u64 b = ~0ull;

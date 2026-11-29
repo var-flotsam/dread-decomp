@@ -234,7 +234,7 @@ void fn_71003adc50(UnkBossColorAI_ovb0102* self, UnkBossColorLink_ovb0102* link,
 
 // Counts the timer at +0x14810 down by `dt` (or clears it without `counting`), then, when the value
 // from vf_0x820 changed, stores it and applies it (a drop restarts the timer at 0.75 while counting).
-void CBossAIComponent_UpdateColorChange(UnkBossColorAI_ovb0102* self, f32 dt, bool counting) {
+void fn_71003adb60(UnkBossColorAI_ovb0102* self, f32 dt, bool counting) {
     if (counting) {
         f32 t = self->timer;
         if (!(t > 0.0f))

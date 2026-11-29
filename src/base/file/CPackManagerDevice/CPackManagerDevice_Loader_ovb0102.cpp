@@ -162,7 +162,7 @@ struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
 };
 
 // Unmounts every pack of the pack set `path` (without forcing). False when the set can't be listed.
-bool CPackManagerDevice_UnmountPackSetPacks(base::file::UnkFileDevice* self, const base::global::UnkFilePathStrIdBase* path) {
+bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::UnkFilePathStrIdBase* path) {
     UnkFilePathList_71000839a0 list;
     bool ok = fn_710008c3bc(self->base_0x8, *static_cast<const CFilePathStrId*>(path), &list);
     if (ok) {
