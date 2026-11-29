@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 
 typedef u32 UnkAliasU32A1;
@@ -22,19 +22,19 @@ struct UnkStringHolderA1 {
 };
 
 
-static inline void BuildIdA1(base::UnkStrIdMember*, UnkStringData** out, const CRntString* str) {
-    CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(out), *str, true);
+static inline void BuildIdA1(base::UnkStrIdMember*, StringPoolEntry** out, const CRntString* str) {
+    CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(out), *str, true);
 }
-static inline void BuildIdA1(base::UnkStrIdMemberOf<g_unk_7101d47200>*, UnkStringData** out, const CRntString* str) {
-    fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(out), *str, true);
+static inline void BuildIdA1(base::UnkStrIdMemberOf<g_unk_7101d47200>*, StringPoolEntry** out, const CRntString* str) {
+    fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(out), *str, true);
 }
 
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 static inline base::UnkStrIdMemberOf<Pool>* AssignFromHolder(base::UnkStrIdMemberOf<Pool>* self,
                                                              UnkStringHolderA1** holder) {
     if (reinterpret_cast<void*>(holder) != reinterpret_cast<void*>(self)) {
         ++*reinterpret_cast<UnkAliasU32A1*>(&(*holder)->ref_count);
-        UnkStringData* data;
+        StringPoolEntry* data;
         BuildIdA1(self, &data, &(*holder)->str);
         using Id = base::UnkStrIdMemberOf<Pool>;
         self->~Id();

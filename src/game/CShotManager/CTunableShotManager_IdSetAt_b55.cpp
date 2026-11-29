@@ -8,12 +8,12 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 struct UnkIdElem_b55 {
     base::UnkStrIdMemberOf<Pool> id;
 };
 
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 static inline void IdSetAt_b55(UnkIdElem_b55<Pool>* data, const u32* index, UnkIdElem_b55<Pool>* value) {
     using Id = base::UnkStrIdMemberOf<Pool>;
     Id& e = data[*index].id;

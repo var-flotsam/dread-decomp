@@ -6,7 +6,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 
 // An entry with six words, a string id and a half-word.
@@ -28,7 +28,7 @@ struct UnkWordsIdEntry_le5ae40 {
         field_0x10 = other.field_0x10;
         field_0x14 = other.field_0x14;
         // Releases the id, then takes the other's; the other gets the empty id of the pool loaded here.
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;

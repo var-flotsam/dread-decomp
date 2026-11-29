@@ -46,7 +46,7 @@ struct UnkFootstepPlatform_l7e7e2c {
     f32 reset_time;   // 0xd4
     f32 reset_limit;  // 0xd8
     u32 pad_0xdc;
-    base::global::UnkStrIdBase script;  // 0xe0
+    base::global::StrIdBase script;  // 0xe0
 };
 static_assert(__builtin_offsetof(UnkFootstepPlatform_l7e7e2c, script) == 0xe0, "layout");
 

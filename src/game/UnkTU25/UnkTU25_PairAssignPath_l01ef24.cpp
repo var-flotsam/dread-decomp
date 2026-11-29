@@ -6,17 +6,17 @@
 #include "game/UnkTU25.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so the pool is reloaded after the store.
 union UnkIdSlot_l01ef24 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkPairId_l01ef24 : base::global::CStrId {
     UnkPairId_l01ef24& operator=(base::UnkStrIdMember&& other) {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -34,7 +34,7 @@ struct UnkPairId_l01ef24 : base::global::CStrId {
 
 struct UnkPairPath_l01ef24 : base::global::CFilePathStrId {
     UnkPairPath_l01ef24& operator=(base::UnkStrIdMemberOf<g_unk_7101d47200>&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

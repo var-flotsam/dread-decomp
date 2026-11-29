@@ -170,7 +170,7 @@ void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
             if (script_name && *script_name)
                 fn_7100305088(script, "OnDisable", g_unk_710162e2ed);
         }
-        if (reinterpret_cast<base::global::UnkStringData*>(self->name) != &g_unk_7101d47108->empty) {
+        if (reinterpret_cast<base::global::StringPoolEntry*>(self->name) != &g_unk_7101d47108->empty) {
             UnkTriggerScenario_ovb0067* scenario =
                 reinterpret_cast<UnkTriggerScenario_ovb0067*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"

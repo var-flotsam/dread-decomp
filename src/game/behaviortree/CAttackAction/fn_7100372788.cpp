@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkNode_372788 : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
@@ -25,7 +25,7 @@ void fn_7100372788(UnkNode_372788* self) {
     new (&self->sAttack) CRntString("");
     self->field_0x60.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x60.data = &g_unk_7101d47108->empty;
     self->field_0x68 = 1;
 }

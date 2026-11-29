@@ -7,17 +7,17 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
 // and is released like a CStrId.
 struct UnkMapNameId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMapNameId() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
@@ -30,8 +30,8 @@ struct UnkMapNameId {
 
 // Whether the id's text contains `str` (an empty id's does not); reading it counts a read of the id.
 static inline bool NameHas(const CStrId& id, const char* str) {
-    UnkStringData* string = id.data;
-    UnkStringData* empty = &g_unk_7101d47108->empty;
+    StringPoolEntry* string = id.data;
+    StringPoolEntry* empty = &g_unk_7101d47108->empty;
     ++string->reads;
     if (id.data == empty)
         return false;

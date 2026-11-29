@@ -9,8 +9,8 @@ using namespace unk_static_init;
 // The original's statics with the class type 0x10 bytes nearer.
 struct UnkStatics_7100a9a600 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
     u8 pad_0x28[0x8];
     u8 field_0x30[8];
 };

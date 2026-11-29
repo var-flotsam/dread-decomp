@@ -18,7 +18,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflTypeId;
 using base::reflection::UnkReflTypeIdTag;
 
@@ -26,7 +26,7 @@ using UnkPathMember_l843a50 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
 
 // A string id copied from another (retained), released in two steps.
 struct UnkSoundName_l843a50 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundName_l843a50(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -40,7 +40,7 @@ struct UnkSoundName_l843a50 {
 
 // A file path copied from another (retained), released in two steps.
 struct UnkSoundPath_l843a50 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundPath_l843a50(const CFilePathStrId& id) : data(id.data) {
         if (&g_unk_7101d47200->empty != data)

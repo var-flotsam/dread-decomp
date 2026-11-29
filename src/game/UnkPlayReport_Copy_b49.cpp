@@ -22,7 +22,7 @@ void* fn_7100ec55ac(base::global::CRntVector<UnkPlayReportRecord_b49>* self, con
 __attribute__((always_inline)) static inline void InitEmptyId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

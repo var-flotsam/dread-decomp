@@ -8,20 +8,20 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The pair's two ids share one base holding the string, base::UnkPooledString (so a store to one
 // pair's path may alias another's id: the original reloads the moved-from id after the new pair's
 // path is written), and the move's store to the new id is untyped (the original reloads the
 // array's count on every pass). Moves and releases as base::UnkStrIdMemberOf.
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 struct UnkMovedId_b45a1 : base::UnkPooledString {
     UnkMovedId_b45a1(UnkMovedId_b45a1&& other) {
         data = other.data;
         other.data = &Pool->empty;
     }
     ~UnkMovedId_b45a1() {
-        if (base::global::UnkStringPool* pool = Pool) {
+        if (base::global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

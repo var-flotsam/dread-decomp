@@ -15,7 +15,7 @@ using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPickableComponent;
 void fn_71009ccf7c(UnkPickableComponent* self);  // CPickableComponent's constructor
@@ -37,8 +37,8 @@ static inline void Construct(UnkListSet_l9cf11c* set) {
 struct UnkPickableItem_l9cf11c {
     void** vtable;
     u8 pad_0x8[0x90];
-    UnkStringData* field_0x98;
-    UnkStringData* field_0xa0;
+    StringPoolEntry* field_0x98;
+    StringPoolEntry* field_0xa0;
     f32 field_0xa8;
     f32 field_0xac;
     u32 kind;  // 0xb0
@@ -46,7 +46,7 @@ struct UnkPickableItem_l9cf11c {
     CStrId field_0xb8;
     CRntString field_0xc0;
     CRntString field_0xf0;
-    UnkStringData* start_point;  // 0x120
+    StringPoolEntry* start_point;  // 0x120
     bool field_0x128;
     bool field_0x129;
     bool field_0x12a;
@@ -70,10 +70,10 @@ static_assert(__builtin_offsetof(UnkPickableItem_l9cf11c, field_0x160) == 0x160,
 static_assert(__builtin_offsetof(UnkPickableItem_l9cf11c, list_sets) == 0x1d0, "layout");
 static_assert(sizeof(UnkPickableItem_l9cf11c) == 0x2d0, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

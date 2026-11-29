@@ -21,7 +21,7 @@ struct UnkSoundVoice2_b56;
 
 struct UnkNamedVoice {
     u8 pad_0x0[0x88];
-    base::global::UnkStringData* name;
+    base::global::StringPoolEntry* name;
     u8 pad_0x90[0x78];
     f32 value;
 };
@@ -52,8 +52,8 @@ UnkSoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool low
     UnkNamedVoice* found = nullptr;
     if (system->count_0x3f8 != 0) {
         UnkNamedVoice** voices = system->list_0x3f0;
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
-        base::global::UnkStringData* wanted = id.data;
+        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* wanted = id.data;
         if (lowest) {
             f32 best = FLT_MAX;
             for (u64 i = 0; i < system->count_0x3f8; ++i) {

@@ -121,7 +121,7 @@ void fn_71008e3a28(UnkPowerBombBlockLifeDie_l8e3a28* self, u32 kind, UnkHitInfo_
         u32 count = self->properties.count;
         if (count) {
             CStrId* keys = self->properties.keys;
-            base::global::UnkStringData* key = g_unk_71727325b0.name.data;
+            base::global::StringPoolEntry* key = g_unk_71727325b0.name.data;
             for (; index != count; ++index) {
                 if (keys[index].data == key)
                     break;

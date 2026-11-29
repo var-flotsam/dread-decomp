@@ -13,7 +13,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::UnkHashedString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 
 // As src/game/UnkAdamDialog.cpp declares it.
@@ -33,7 +33,7 @@ static inline void Append_l19d040(UnkDialogText* text, const void* chars) {
 
 // A node of the language's map (0x40 bytes): the key, the text, the insertion links and the bucket chain.
 struct UnkTextNode_l19d040 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     u8 text[0x20];  // 0x8
     UnkTextNode_l19d040* next;
     UnkTextNode_l19d040* prev;
@@ -53,7 +53,7 @@ struct UnkTextMap_l19d040 {
 static_assert(__builtin_offsetof(UnkTextMap_l19d040, loaded) == 0x5d, "loaded");
 
 // The bucket a key hashes to; null while there are none.
-inline UnkTextNode_l19d040** Bucket_l19d040(UnkTextMap_l19d040* map, UnkStringData* const& key) {
+inline UnkTextNode_l19d040** Bucket_l19d040(UnkTextMap_l19d040* map, StringPoolEntry* const& key) {
     if (!map->count)
         return nullptr;
     const UnkHashedString* hashed = static_cast<const UnkHashedString*>(key);
@@ -63,7 +63,7 @@ inline UnkTextNode_l19d040** Bucket_l19d040(UnkTextMap_l19d040* map, UnkStringDa
 }
 
 // The node of a key, or null.
-inline UnkTextNode_l19d040* Find_l19d040(UnkTextMap_l19d040* map, UnkStringData* const& key) {
+inline UnkTextNode_l19d040* Find_l19d040(UnkTextMap_l19d040* map, StringPoolEntry* const& key) {
     if (UnkTextNode_l19d040** b = Bucket_l19d040(map, key))
         for (UnkTextNode_l19d040* n = *b; n; n = n->chain)
             if (n->key == key)
@@ -110,13 +110,13 @@ inline UnkInlineString_l19d040 UpperCase_l19d040(const char* text) {
 
 // A string id built from a string (fn_7100000850), released as CStrId is.
 struct UnkTextId_l19d040 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextId_l19d040(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkTextId_l19d040() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

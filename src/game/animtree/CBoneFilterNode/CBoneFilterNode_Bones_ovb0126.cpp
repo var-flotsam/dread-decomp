@@ -27,19 +27,19 @@ struct UnkBoneFilterNode_ovb0126 {
     UnkBoneFilter_ovb0126* filter;  // 0x28
 };
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A copy of a bone's name id; its release has no null test (the id was read through).
 struct UnkBoneName_ovb0126 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkBoneName_ovb0126(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkBoneName_ovb0126() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

@@ -9,17 +9,17 @@
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The string id at +0xf0: its pointer is a union member (no type-based alias info), so the release
 // reloads it after the count decrement, as the original does.
 struct UnkPatternStrId_b56a3 {
     union {
-        UnkStringData* data;
+        StringPoolEntry* data;
     };
     __attribute__((always_inline)) void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

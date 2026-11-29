@@ -8,21 +8,21 @@
 #include "game/animtree/CAnimTreeDef.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so the pool is reloaded after the store.
 union UnkAnimTreeIdSlot_b49a1 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkAnimTreeId_b49a1 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkAnimTreeId_b49a1& operator=(const UnkAnimTreeId_b49a1& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47108;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -36,7 +36,7 @@ struct UnkAnimTreeId_b49a1 {
     }
 
     UnkAnimTreeId_b49a1& operator=(UnkAnimTreeId_b49a1&& other) {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

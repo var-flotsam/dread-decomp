@@ -28,15 +28,15 @@ struct UnkDropSpawnVec3_ovb0096 {
 
 // The settings' name: copied like CStrId, released in two steps (the original reloads `data` and the
 // count after the decrement, then the pool).
-struct UnkDropName_ovb0096 : base::global::UnkStrIdBase {
-    UnkDropName_ovb0096(const UnkDropName_ovb0096& other) : UnkStrIdBase(other) {
+struct UnkDropName_ovb0096 : base::global::StrIdBase {
+    UnkDropName_ovb0096(const UnkDropName_ovb0096& other) : StrIdBase(other) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     UnkDropName_ovb0096& operator=(const UnkDropName_ovb0096& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47108;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_unk_7101d47108;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -49,7 +49,7 @@ struct UnkDropName_ovb0096 : base::global::UnkStrIdBase {
         return *this;
     }
     ~UnkDropName_ovb0096() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

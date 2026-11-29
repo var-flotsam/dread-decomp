@@ -44,7 +44,7 @@ static inline base::file::UnkFileDevice* FileDevice_lb72b30() {
 }
 
 // A file-path id made from a string (fn_710001a270), released as CFilePathStrId is.
-struct UnkScenePathId_lb72b30 : base::global::UnkFilePathStrIdBase {
+struct UnkScenePathId_lb72b30 : base::global::FilePathStrIdBase {
     explicit UnkScenePathId_lb72b30(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkScenePathId_lb72b30() { reinterpret_cast<base::global::CFilePathStrId*>(this)->~CFilePathStrId(); }
 };

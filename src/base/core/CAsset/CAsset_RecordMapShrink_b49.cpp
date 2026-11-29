@@ -71,7 +71,7 @@ void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
                 asm("" : "+r"(src));  // the old keys are walked by pointer
-                base::global::UnkStringData* data = src->data;
+                base::global::StringPoolEntry* data = src->data;
                 keys[j].data = data;
                 if (&g_unk_7101d47108->empty != data)
                     ++data->ref_count;

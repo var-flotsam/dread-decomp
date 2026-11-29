@@ -8,7 +8,7 @@
 
 struct UnkStopCameraFXPresetEvent {
     u8 pad_0x0[0x10];
-    base::global::UnkStringData* preset;
+    base::global::StringPoolEntry* preset;
 };
 
 void CCharClassStopCameraFXPresetEvent_ForwardPresetToManagerIfSet(UnkStopCameraFXPresetEvent* self) {

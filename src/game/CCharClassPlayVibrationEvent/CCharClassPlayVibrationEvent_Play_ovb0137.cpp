@@ -10,22 +10,22 @@
 #include "game/UnkHyperBeamEffectHandle.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 
 // A file-path id (pool g_unk_7101d47200) whose count is a plain int.
 struct UnkVibrationPathId_ovb0137 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkVibrationPathId_ovb0137(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
+    explicit UnkVibrationPathId_ovb0137(const base::global::FilePathStrIdBase& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     UnkVibrationPathId_ovb0137& operator=(const UnkVibrationPathId_ovb0137& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -37,7 +37,7 @@ struct UnkVibrationPathId_ovb0137 {
         return *this;
     }
     ~UnkVibrationPathId_ovb0137() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

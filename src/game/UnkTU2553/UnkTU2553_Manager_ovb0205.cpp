@@ -411,7 +411,7 @@ static_assert(__builtin_offsetof(UnkTgmIdSetOwner_b205, set.head) == 0x2a08, "la
 
 // CStrId::Reset on the file-path pool.
 static inline void ResetPath(base::global::CFilePathStrId& id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_unk_7101d47200) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {

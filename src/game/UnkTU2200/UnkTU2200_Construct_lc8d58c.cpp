@@ -38,7 +38,7 @@ static_assert(sizeof(UnkElemA0_b42a3) == 0xa0, "UnkElemA0_b42a3 layout");
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

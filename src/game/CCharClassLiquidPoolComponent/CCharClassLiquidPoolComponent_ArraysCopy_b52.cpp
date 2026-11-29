@@ -7,7 +7,7 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 typedef u32 UnkAliasU32_b52;
 
@@ -39,7 +39,7 @@ void fn_7100904b48(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     }
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        UnkStringData* data = other->ids[i].data;
+        StringPoolEntry* data = other->ids[i].data;
         __builtin_memcpy(&self->ids[i], &data, sizeof(data));
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
@@ -71,7 +71,7 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(base::global::CStrId));
-                base::global::UnkStringPool* pool = g_unk_7101d47108;
+                base::global::StringPool* pool = g_unk_7101d47108;
                 old->data = &pool->empty;
                 if ((pool = g_unk_7101d47108)) {
                     if (old->data != &pool->empty) {

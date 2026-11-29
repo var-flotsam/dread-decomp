@@ -11,14 +11,14 @@ extern void* g_unk_7101a57008[];
 struct UnkNailuggerAcidBallMovement {
     void** vtable;
     u8 pad_0x8[0x5d8];
-    base::global::UnkStringData* field_0x5e0;
-    base::global::UnkStringData* field_0x5e8;
+    base::global::StringPoolEntry* field_0x5e0;
+    base::global::StringPoolEntry* field_0x5e8;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_na(base::global::UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_na(base::global::StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

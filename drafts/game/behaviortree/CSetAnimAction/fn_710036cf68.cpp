@@ -81,7 +81,7 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
     UnkInlineString_l36cf68 name(&self->name);
     if (self->name_ref.data != &g_unk_7101d47108->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self),
-                      static_cast<CStrId*>(static_cast<base::global::UnkStrIdBase*>(&self->name_ref)),
+                      static_cast<CStrId*>(static_cast<base::global::StrIdBase*>(&self->name_ref)),
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
 
     if (name.Str()->data && name.Str()->data[0] && self->actor) {

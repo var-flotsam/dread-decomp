@@ -8,12 +8,12 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void ReleaseAndTake(base::UnkStrIdMemberOf<Pool>* self,
                                                                  base::UnkStrIdMemberOf<Pool>* other) {
-    if (UnkStringPool* pool = Pool) {
+    if (StringPool* pool = Pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;
             if (self->data->ref_count == 0) {

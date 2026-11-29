@@ -282,8 +282,8 @@ void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt
 #include "base/global/CFilePathStrId.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The file device singleton (created on first use) and the sound manager.
 extern base::file::UnkFileDevice* g_unk_7101d4d828;
@@ -338,11 +338,11 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
 // The copy-assignment of a path id (CStrId's, on the file-path pool).
 static inline void AssignPath(CFilePathStrId* self, const CFilePathStrId& other) {
     if (self->data != other.data) {
-        UnkStringData* d = other.data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = other.data;
+        StringPool* pool = g_unk_7101d47200;
         // The empty id's address computed as an integer (the original compares `d` with it in
         // this operand order).
-        UnkStringData* empty = reinterpret_cast<UnkStringData*>(reinterpret_cast<u64>(pool) + 0x10);
+        StringPoolEntry* empty = reinterpret_cast<StringPoolEntry*>(reinterpret_cast<u64>(pool) + 0x10);
         if (d != empty)
             ++d->ref_count;
         if (self->data != empty) {
@@ -389,7 +389,7 @@ void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path) {
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_unk_7101d47108->empty)
@@ -1144,7 +1144,7 @@ void fn_7100dee46c(UnkGameManager* self) {
 
 // The profile values written to the blackboard (fn_7100dfc638) and what it reads.
 #include "../game_aca57c/UnkBufferString.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "game/UnkSubId_7100fc4b34.h"
 
 extern u32 g_unk_7101a20300;  // the build number (fn_7100000980's first store)

@@ -13,8 +13,8 @@
 #include "game/UnkDropItemVec3_ovb0136.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 static inline u32 ItemId(UnkDropItemDef_ovb0136* const& def) {
     if ((u64)def != (u64)&g_unk_7101d47108->empty) {

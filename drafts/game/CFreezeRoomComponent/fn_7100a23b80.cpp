@@ -15,8 +15,8 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::UnkStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
@@ -26,14 +26,14 @@ void* fn_7100d8efc0(void* manager, const CStrId* name);
 
 // A string id copied from another (retained) that takes a new one by move.
 struct UnkSoundName_la23b80 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundName_la23b80(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     UnkSoundName_la23b80& operator=(UnkStrId&& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

@@ -26,7 +26,7 @@
 #include "game/UnkTU2510.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::UnkReflObject;
@@ -589,7 +589,7 @@ struct UnkTreeSubTail_c96c {
 static_assert(sizeof(UnkTreeSubTail_c96c) == 0x88, "UnkTreeSubTail_c96c layout");
 
 struct UnkTreeSub_c96c {
-    UnkStringData* id;  // 0x0, a CStrId
+    StringPoolEntry* id;  // 0x0, a CStrId
     UnkTreeSubTail_c96c tail;
 };
 
@@ -607,7 +607,7 @@ __attribute__((flatten)) void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id
     UnkTreeSub_c96c* sub = base + n;
     sub->id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     sub->id = &g_unk_7101d47108->empty;
     UnkTreeSubTail_c96c* tail = new (&base[n].tail) UnkTreeSubTail_c96c();
     ++self->subCount;

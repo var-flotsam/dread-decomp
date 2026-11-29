@@ -318,12 +318,12 @@ static inline base::file::UnkFileDevice* FileDevice_ovb0076() {
 }
 
 // A file-path id made from a string (fn_710001a270), released as CFilePathStrId is.
-struct UnkScenePathId_ovb0076 : base::global::UnkFilePathStrIdBase {
+struct UnkScenePathId_ovb0076 : base::global::FilePathStrIdBase {
     explicit UnkScenePathId_ovb0076(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkScenePathId_ovb0076() { reinterpret_cast<base::global::CFilePathStrId*>(this)->~CFilePathStrId(); }
 };
 
-bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::UnkFilePathStrIdBase* path);  // unloads
+bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);  // unloads
 void fn_71011f5cd0(UnkGuiFrame* frame);
 
 static inline void Unload_ovb0076(base::file::UnkFileDevice* device, const UnkScenePathId_ovb0076& path) {

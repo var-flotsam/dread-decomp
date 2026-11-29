@@ -44,14 +44,14 @@ static_assert(sizeof(UnkModel_l939804) == sizeof(UnkModelValue_b0119), "model va
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 
 static inline void InitEmptyPath(CFilePathStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     id->data = &g_unk_7101d47200->empty;
 }
 

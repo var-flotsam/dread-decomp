@@ -27,8 +27,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflObject;
 
 // ---- Pool lists of render items
@@ -142,7 +142,7 @@ void fn_7100dabcc0(UnkItemListBase18_b0025* self) {
 
 // A named point: its name's string data (released in two steps, as CStrId::Reset does) and a position.
 struct UnkNamedPoint_b0025 {
-    UnkStringData* name;
+    StringPoolEntry* name;
     f32 x, y;
     f32 z;
     u32 unk_0x14;
@@ -153,7 +153,7 @@ struct UnkNamedPoint_b0025 {
         z = other.z;
     }
     ~UnkNamedPoint_b0025() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {

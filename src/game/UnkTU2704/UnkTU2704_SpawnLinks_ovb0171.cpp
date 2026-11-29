@@ -44,7 +44,7 @@ void fn_7101132a20(UnkSpawnIdList_ovb0171* self, u32 n) {
             CStrId* id = &self->ids[i];
             id->data = nullptr;
             if (!g_unk_7101d47108)
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
             id->data = &g_unk_7101d47108->empty;
         }
     } else if (self->count > n) {

@@ -20,7 +20,7 @@ struct UnkEmmyEvent_b63a3 {
     u8 pad_0x4[0x1e - 0x4];
     s16 field_0x1e;
     u8 pad_0x20[0x38 - 0x20];
-    base::global::UnkStringData* field_0x38;
+    base::global::StringPoolEntry* field_0x38;
     u8 pad_0x40[0xf8 - 0x40];
     UnkEmmyEventHolder_b63a3* field_0xf8;
 };

@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkNavMeshAnimObject_ov110 {
     u8 pad_0x0[0xa0];
@@ -39,16 +39,16 @@ struct UnkAnimationNavMeshItem_ov110 {
 // The id the animation lookup returns: starts as the pool's empty entry (making the pool if there is
 // none yet) and is released like a CStrId.
 struct UnkAnimId_ov110 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkAnimId_ov110() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkAnimId_ov110() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

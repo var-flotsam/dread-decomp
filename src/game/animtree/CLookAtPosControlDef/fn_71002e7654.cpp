@@ -6,10 +6,10 @@
 #include "types.h"
 #include "base/global/CStrId.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // Copies a string id: the same string with one more reference (unless it is the empty one).
-static inline void CopyId(UnkStringData*& dst, UnkStringData* src) {
+static inline void CopyId(StringPoolEntry*& dst, StringPoolEntry* src) {
     dst = src;
     if (&g_unk_7101d47108->empty != src)
         ++src->ref_count;
@@ -20,8 +20,8 @@ extern void* g_unk_7101a21fc8[];
 
 struct UnkCopySelf {
     void** vtable;
-    UnkStringData* field_0x8;
-    UnkStringData* field_0x10;
+    StringPoolEntry* field_0x8;
+    StringPoolEntry* field_0x10;
     u64 field_0x18;
     u64 field_0x20;
     u64 field_0x28;

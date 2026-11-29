@@ -83,12 +83,12 @@ struct SDeathImpactDisplacement {
 // pool exists, with no check of it in between (CStrId's inline constructor checks it). It is
 // released as a CStrId.
 struct UnkEmptyStrIdValue {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkEmptyStrIdValue() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkEmptyStrIdValue() { reinterpret_cast<CStrId*>(this)->~CStrId(); }

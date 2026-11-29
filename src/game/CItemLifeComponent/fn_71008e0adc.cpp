@@ -23,7 +23,7 @@
 #include "game/CDropComponent.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPowerBombCollider_ovb0127;
 struct UnkPowerBombColliders_ovb0127;
@@ -36,7 +36,7 @@ struct UnkItemLifeOwner_l8e0adc;
 
 
 struct UnkItemLifePart_l8e0adc {
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkItemLifeModelResource_l8e0adc;
@@ -62,7 +62,7 @@ struct UnkItemLifeModel_l8e0adc {
 
 struct UnkItemLifeCollider_l8e0adc {
     u8 pad_0x0[0x20];
-    UnkStringData* name;  // 0x20
+    StringPoolEntry* name;  // 0x20
 };
 
 struct UnkItemLifeOwner_l8e0adc {
@@ -109,7 +109,7 @@ static inline UnkItemLifeModel_l8e0adc* ModelOf(UnkItemLifeOwner_l8e0adc* owner)
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
-static inline bool NameHas(UnkStringData* const& name, const char* str) {
+static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
     if (name == &g_unk_7101d47108->empty)
         return false;
@@ -145,7 +145,7 @@ void fn_71008e0adc(UnkPowerUpLifeBase_ovb0126* self, CBlackboard* blackboard) {
         for (u32 i = 0; i < colliders->records.count; ++i) {
             auto* collider = reinterpret_cast<UnkItemLifeCollider_l8e0adc*>(
                 fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
-            UnkStringData* const& name = collider->name;
+            StringPoolEntry* const& name = collider->name;
             ++name->reads;
             bool enabled;
             if (name != &g_unk_7101d47108->empty && CRntString_Contains(&name->String(), "_DEBRIS"))

@@ -19,7 +19,7 @@ struct UnkTail_l2ce1d0 {
 
 struct UnkElem_l2ce1d0 {
     base::global::CRntVector<void*> list;  // 0x0
-    base::global::UnkStringData* id;       // 0x28
+    base::global::StringPoolEntry* id;       // 0x28
     UnkTail_l2ce1d0 field_0x30;
 
     // Takes a reference to the id with an int-typed increment.

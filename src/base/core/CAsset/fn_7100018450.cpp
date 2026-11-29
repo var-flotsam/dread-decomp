@@ -4,7 +4,7 @@
 #include "base/UnkResPathVec.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 void fn_7100018450(UnkResPathVec* self, u32 capacity) {
     if (self->capacity < capacity) {
@@ -16,7 +16,7 @@ void fn_7100018450(UnkResPathVec* self, u32 capacity) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(CFilePathStrId));
-                UnkStringPool* pool = g_unk_7101d47200;
+                StringPool* pool = g_unk_7101d47200;
                 old->data = &pool->empty;
                 if ((pool = g_unk_7101d47200)) {
                     if (old->data != &pool->empty) {

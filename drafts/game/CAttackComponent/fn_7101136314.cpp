@@ -157,7 +157,7 @@ static inline bool IsEmpty(const CStrId& id) {
 
 // Makes `id` refer to the string `other` refers to: the new one is held before the old one is released.
 static inline void Replace(CStrId& id, const CStrId& other) {
-    base::global::UnkStringData* data = other.data;
+    base::global::StringPoolEntry* data = other.data;
     if (data != &g_unk_7101d47108->empty)
         ++data->ref_count;
     id.Reset();

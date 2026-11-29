@@ -25,7 +25,7 @@
 #include <new>
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 using UnkLogicShapeFlagMap_ovb0037 = base::global::CRntSmallDictionary<CStrId, bool>;
 
@@ -52,7 +52,7 @@ bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it) {
         CStrId* keys = self->keys;
         u32 back = self->count - 1;
         keys[index].data = keys[back].data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         keys[back].data = empty;
         self->keys[self->count - 1].Reset();
     }

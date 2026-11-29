@@ -90,7 +90,7 @@ struct UnkBeamBox_l8a6730 {
     u8 pad_0x448[0x460 - 0x448];
     base::UnkDeferredSet<void>* set;  // 0x460
     u8 pad_0x468[0x478 - 0x468];
-    base::global::UnkStrIdBase track;  // 0x478
+    base::global::StrIdBase track;  // 0x478
 };
 static_assert(__builtin_offsetof(UnkBeamBox_l8a6730, set) == 0x460, "layout");
 static_assert(__builtin_offsetof(UnkBeamBox_l8a6730, track) == 0x478, "layout");

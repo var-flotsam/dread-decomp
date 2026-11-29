@@ -33,7 +33,7 @@ struct UnkBoundObj;
 struct UnkGuiOwned_b0231 {
     virtual const base::reflection::CType* vf_0x0();
     u8 pad_0x8[0x90];
-    base::global::UnkStringData* key;  // 0x98
+    base::global::StringPoolEntry* key;  // 0x98
     u8 pad_0xa0[0x28];
     bool field_0xc8;
 };
@@ -113,7 +113,7 @@ struct UnkGuiCacheView_b0231 {
     UnkGuiNode_b0231* tail;  // 0x38
     UnkGuiNode_b0231* head;  // 0x40
 
-    UnkGuiNode_b0231** BucketFor(base::global::UnkStringData* key) {
+    UnkGuiNode_b0231** BucketFor(base::global::StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
         const u32* hash = key->hash;

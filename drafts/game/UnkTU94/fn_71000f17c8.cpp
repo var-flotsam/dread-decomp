@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -18,9 +18,9 @@
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UnkReflAttrKey;
@@ -142,13 +142,13 @@ struct UnkAttrSet_l0f17c8 {
 
 // A string id made from a string's text out of line, released like CStrId.
 struct UnkTextStrId_l0f17c8 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l0f17c8(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l0f17c8() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

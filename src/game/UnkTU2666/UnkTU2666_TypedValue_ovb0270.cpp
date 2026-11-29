@@ -64,7 +64,7 @@ s32 fn_7101095cf0(lua_State* L) {
     CStrId& id = slot.id;
     id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id.data = &g_unk_7101d47108->empty;
     bool ok = false;
     {

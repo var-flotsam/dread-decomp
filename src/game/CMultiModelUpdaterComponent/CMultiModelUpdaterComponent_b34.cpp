@@ -6,9 +6,9 @@
 #include "game/CCharClassMultiModelUpdaterComponent.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
-template <UnkStringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
+template <StringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
 struct UnkReleasedStrIdT;
 using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47200>;
 template <class Value>

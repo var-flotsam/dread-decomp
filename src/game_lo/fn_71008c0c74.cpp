@@ -53,7 +53,7 @@ void fn_71008c0e30(UnkStruct_71008c0c74* self);
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

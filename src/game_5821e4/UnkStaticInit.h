@@ -22,18 +22,18 @@
 namespace unk_static_init {
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 __attribute__((always_inline)) inline void InitHeaderIds(HeaderIds* ids) {
     ids->field_0x0 = 6;
-    new (&ids->field_0x8) UnkStrIdBase("binaries", true);
+    new (&ids->field_0x8) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x8, g_unk_7101a19000);
-    new (&ids->field_0x10) UnkStrIdBase("sources", true);
+    new (&ids->field_0x10) StrIdBase("sources", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x10, g_unk_7101a19000);
 }
 
 // A string id built from a class name through fn_7100de8f78.
-__attribute__((always_inline)) inline void InitClassId(UnkStrIdBase* id, const char* name) {
+__attribute__((always_inline)) inline void InitClassId(StrIdBase* id, const char* name) {
     {
         CStrId n(name, true);
         new (id) CStrId(fn_7100de8f78(n));
@@ -42,17 +42,17 @@ __attribute__((always_inline)) inline void InitClassId(UnkStrIdBase* id, const c
 }
 
 // A file path id built from a string.
-__attribute__((always_inline)) inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
+__attribute__((always_inline)) inline void InitPathId(FilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
     fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
 }
 
 // A temporary string id (an element of an initializer list) whose release decrements and tests
 // the count in two steps; fn_710058a070 builds a vector of ids from such a list.
-struct UnkStrIdTmp : UnkStrIdBase {
-    using UnkStrIdBase::UnkStrIdBase;
+struct UnkStrIdTmp : StrIdBase {
+    using StrIdBase::StrIdBase;
     ~UnkStrIdTmp() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -65,11 +65,11 @@ struct UnkStrIdTmp : UnkStrIdBase {
     }
 };
 
-void fn_710058a070(void* self, const UnkStrIdBase* ids, u32 count);
+void fn_710058a070(void* self, const StrIdBase* ids, u32 count);
 
 // A string id built directly from a string.
-__attribute__((always_inline)) inline void InitId(UnkStrIdBase* id, const char* str) {
-    new (id) UnkStrIdBase(str, true);
+__attribute__((always_inline)) inline void InitId(StrIdBase* id, const char* str) {
+    new (id) StrIdBase(str, true);
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }
 

@@ -41,8 +41,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // ---- shared declarations ----
 
@@ -103,7 +103,7 @@ struct UnkSlideCollisionObject_ovb0004 {
 struct UnkSlideShape_ovb0004 {
     u8 pad_0x0[0x18];
     void* kind;
-    UnkStringData* name;
+    StringPoolEntry* name;
     u8 pad_0x28[0x130];
     UnkSlideBody_ovb0004* body;
 };
@@ -680,8 +680,8 @@ void fn_7100991b30(UnkFloorSlideStateData_ovb0004* self) {
 }
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
-static inline void ReleaseId_ovb0004(UnkStringData** id, UnkStringPool** global_pool) {
-    if (UnkStringPool* pool = *global_pool) {
+static inline void ReleaseId_ovb0004(StringPoolEntry** id, StringPool** global_pool) {
+    if (StringPool* pool = *global_pool) {
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

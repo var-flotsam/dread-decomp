@@ -33,7 +33,7 @@ struct UnkEmptyStrId_b56a3 {
     UnkEmptyStrId_b56a3() {
         id.data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         id.data = &g_unk_7101d47108->empty;
     }
     ~UnkEmptyStrId_b56a3() { id.~CStrId(); }

@@ -12,7 +12,7 @@ struct UnkFrozenIceBase_b44a2;
 
 typedef u64 UnkU64Align4_b44a2 __attribute__((aligned(4)));
 
-using UnkIdData_b44a2 = base::global::UnkStringData;
+using UnkIdData_b44a2 = base::global::StringPoolEntry;
 
 struct UnkFrozenIceInfo_b44a2 {
     void** vtable;

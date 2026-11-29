@@ -12,18 +12,18 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a841a8[];
 
 // A string id of the pool *Pool, released in two steps.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkBallId_l93e57c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

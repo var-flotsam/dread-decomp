@@ -8,8 +8,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 // A handle to a playing rumble (as in src/game/CAbilityEnergyWave/fn_71003053c4.cpp): current while the target's
@@ -37,16 +37,16 @@ static inline UnkRumbleManager* RumbleManager() {
 
 // A string id on `Pool`: copies retain, and the release is done in two steps (the id and the count
 // are reloaded after the decrement).
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkRumbleStrId_l9da588 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkRumbleStrId_l9da588(const UnkRumbleStrId_l9da588& other) : data(other.data) {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
     ~UnkRumbleStrId_l9da588() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

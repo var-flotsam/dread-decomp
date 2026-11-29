@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPartF84868_b56;
 
@@ -121,9 +121,9 @@ struct UnkStrDataHash_ovb0224 {
 UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key, UnkEntry_ovb0224* value) {
     UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)self->allocator->vf_0x40(sizeof(UnkEntryNode_ovb0224), 8, self->flags);
     if (node) {
-        UnkStringData* key_data = key->data;
+        StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         if (empty != key_data)
             ++key_data->ref_count;
         node->value.id.data = value->id.data;

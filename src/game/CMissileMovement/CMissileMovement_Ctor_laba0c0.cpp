@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::color::CColor4F;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a95fc0[];
 
@@ -26,12 +26,12 @@ struct UnkMissileMovement_laba0c0 {
     bool field_0x5d0;
     u8 pad_0x5d1[3];
     u32 field_0x5d4;
-    UnkStringData* ids[3];  // 0x5d8
+    StringPoolEntry* ids[3];  // 0x5d8
     u64 field_0x5f0;
     bool field_0x5f8;
     u8 field_0x5f9;
     u8 pad_0x5fa[6];
-    UnkStringData* path;  // 0x600
+    StringPoolEntry* path;  // 0x600
     bool field_0x608;
     u8 pad_0x609[7];
     u64 field_0x610;
@@ -39,17 +39,17 @@ struct UnkMissileMovement_laba0c0 {
 };
 static_assert(__builtin_offsetof(UnkMissileMovement_laba0c0, field_0x618) == 0x618, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 
-static inline void MakeEmptyPath(UnkStringData** id) {
+static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     *id = &g_unk_7101d47200->empty;
 }
 

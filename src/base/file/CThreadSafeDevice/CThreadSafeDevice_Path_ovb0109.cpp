@@ -64,7 +64,7 @@ struct UnkPathPart_ovb0109 : UnkBufferString<0x200, g_unk_7101a1a5a8> {
 
 // The empty id's text (its read count at +0x44 raised).
 static inline const CRntString* EmptyText() {
-    base::global::UnkStringData* data = base::global::CStrId::Empty().data;
+    base::global::StringPoolEntry* data = base::global::CStrId::Empty().data;
     ++data->reads;
     return &data->String();
 }

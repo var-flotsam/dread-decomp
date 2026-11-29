@@ -20,7 +20,7 @@ base::UnkStrIdMember* fn_71000ce740(base::global::CRntVector<base::UnkStrIdMembe
             base::UnkStrIdMember* slot = &list->data[i];
             slot->data = nullptr;
             if (!g_unk_7101d47108)
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
             slot->data = &g_unk_7101d47108->empty;
         }
         list->count = want;

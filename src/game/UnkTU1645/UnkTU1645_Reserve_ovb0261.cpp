@@ -16,15 +16,15 @@ using namespace base::global;
 // after the decrement). Its move stores the pointer bytewise, so the moved-from id's release
 // reloads the pool.
 struct UnkReleasedId_b0261 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedId_b0261(UnkReleasedId_b0261&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkReleasedId_b0261() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

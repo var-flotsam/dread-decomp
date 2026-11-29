@@ -8,23 +8,23 @@
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkCooldownXBossAttackDef;
 
 struct UnkFireBallAttackDef_l4b9cc4 {
     char* vtable;
     u8 pad_0x8[0xf8];
-    UnkStringData* ids[3];  // 0x100
+    StringPoolEntry* ids[3];  // 0x100
     u8 pad_0x118[0x8];
     base::global::CRntVector<UnkOwnedList> lists;  // 0x120
 };
 static_assert(sizeof(UnkFireBallAttackDef_l4b9cc4) == 0x148, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

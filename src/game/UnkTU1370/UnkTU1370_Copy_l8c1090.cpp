@@ -93,7 +93,7 @@ static_assert(__builtin_offsetof(UnkDamageRequest_l8c1090, field_0xf8) == 0xf8, 
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

@@ -15,16 +15,16 @@ using namespace unk_static_init;
 
 struct UnkStatics_7100a64bb0 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
     u8 pad_0x30[0x18];
     u8 field_0x48[8];
     u8 pad_0x50[0x130];
     u8 field_0x180[8];
 };
 extern UnkStatics_7100a64bb0 g_unk_717274e4b8 __attribute__((visibility("hidden")));
-extern UnkStrIdBase g_unk_717274d6c0;
+extern StrIdBase g_unk_717274d6c0;
 extern void* g_unk_7101a8f780[];
 void fn_7100a63000(UnkProperty* p);
 void fn_7100a59a00(void* p);

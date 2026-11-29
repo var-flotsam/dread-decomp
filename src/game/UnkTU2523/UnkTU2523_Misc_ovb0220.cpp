@@ -234,7 +234,7 @@ UnkIdKeyMap_b0220* fn_7100d86bc8(UnkIdKeyMap_b0220* self, UnkIdKeyMap_b0220* oth
         self->count = other->count;
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
-            base::global::UnkStringData* data = other->values[i].data;
+            base::global::StringPoolEntry* data = other->values[i].data;
             __builtin_memcpy(&self->values[i], &data, sizeof(data));
             if (&g_unk_7101d47108->empty != data)
                 ++data->ref_count;

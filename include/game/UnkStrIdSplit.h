@@ -101,7 +101,7 @@ __attribute__((always_inline)) inline void UnkSplitStrIds(const base::global::CS
                     base::global::CStrId& id = out->data[k];
                     id.data = nullptr;
                     if (!g_unk_7101d47108)
-                        base::global::UnkEnsureStringPool();
+                        base::global::EnsureStringPool();
                     id.data = &g_unk_7101d47108->empty;
                 }
                 out->count = n;

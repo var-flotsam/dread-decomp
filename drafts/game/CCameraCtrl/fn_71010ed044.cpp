@@ -96,7 +96,7 @@ void fn_71010ed044(UnkBase_7100763ed4* base) {
     self->field_0x18 = 0;
     self->name.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name.data = &g_unk_7101d47108->empty;
     ResetPose(&self->previous);
     ResetPose(&self->current);

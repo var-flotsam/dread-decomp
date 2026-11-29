@@ -32,7 +32,7 @@ void fn_71000d0634(UnkResPathVec* self, const UnkResPathVec* other) {
             }
         fn_7100018450(self, c);
         base::global::CFilePathStrId* slot = &self->data[self->count];
-        base::global::UnkStringData* d = p->data;
+        base::global::StringPoolEntry* d = p->data;
         __builtin_memcpy(slot, &d, 8);
         if (&g_unk_7101d47200->empty != d)
             ++d->ref_count;

@@ -104,8 +104,8 @@ void fn_71000733e4(UnkRumbleManager* self) {
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The rumble files' resource type.
 extern const UnkResType g_unk_7101d676d8;
@@ -128,15 +128,15 @@ struct UnkRumbleRes : base::reflection::UnkReflObject {
 };
 
 // A file-path id that starts empty (making the pool first if needed), assigned as CStrId is.
-struct UnkRumblePath : base::global::UnkFilePathStrIdBase {
+struct UnkRumblePath : base::global::FilePathStrIdBase {
     UnkRumblePath() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
+            base::global::EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
     ~UnkRumblePath() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -148,8 +148,8 @@ struct UnkRumblePath : base::global::UnkFilePathStrIdBase {
     }
     UnkRumblePath& operator=(const UnkRumblePath& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

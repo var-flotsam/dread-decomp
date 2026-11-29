@@ -471,7 +471,7 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
 void fn_7100eb3c08(void* self, u32 capacity);
 
 struct UnkMmBounds_b0199 {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     f32 min[2];
     f32 max[2];
     u64 field_0x18;
@@ -479,7 +479,7 @@ struct UnkMmBounds_b0199 {
     __attribute__((always_inline)) UnkMmBounds_b0199() {
         __builtin_memset(this, 0, sizeof(*this));
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         id = &g_unk_7101d47108->empty;
         u64 hi = 0x7f7fffff7f7fffffull;
         u64 lo = 0xff7fffffff7fffffull;
@@ -553,7 +553,7 @@ UnkMmCell_b0199* fn_7100e97f8c(UnkMmCellList_b0199* self, const CStrId* key) {
     if (self->count == self->capacity)
         fn_7100e97c60(self, self->step + self->count);
     CStrId* slot = &self->keys[self->count];
-    base::global::UnkStringData* d = key->data;
+    base::global::StringPoolEntry* d = key->data;
     __builtin_memcpy(slot, &d, 8);
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;

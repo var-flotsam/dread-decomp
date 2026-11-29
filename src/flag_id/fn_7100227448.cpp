@@ -6,15 +6,15 @@
 #include "reflected/CGameObject.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkName {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkName(const char* str, bool flag);
     ~UnkName() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

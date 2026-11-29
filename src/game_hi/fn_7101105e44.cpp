@@ -13,18 +13,18 @@
 
 using base::global::CStrId;
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id copied out of a track and released without a null check.
 struct UnkIdCopy_7101105e44 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     explicit UnkIdCopy_7101105e44(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkIdCopy_7101105e44() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

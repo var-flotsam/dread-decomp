@@ -9,8 +9,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkStrIdHandle;
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
@@ -20,14 +20,14 @@ void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 // A name's handle (an id and the object a registry has for it) as fn_7100ae986c builds it in place;
 // only the id is released.
 struct UnkNameHandle_ec6c58 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     void* object;
 
     explicit UnkNameHandle_ec6c58(const CStrId& name) {
         fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), name);
     }
     ~UnkNameHandle_ec6c58() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {

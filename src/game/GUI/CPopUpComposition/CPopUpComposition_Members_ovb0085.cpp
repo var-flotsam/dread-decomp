@@ -27,8 +27,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // As src/game_s7/UnkGuiS7.h declares them.
 using UnkGuiObj = UnkGuiDisplayObject;

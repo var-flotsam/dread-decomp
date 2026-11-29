@@ -6,7 +6,7 @@
 #include "game/UnkTU315.h"
 
 struct UnkGuiRenderLayer {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     u32 layer;
     u8 pad_0xc[0xc];
     char* item;  // 0x18: its +0x8 is handed to the render manager
@@ -21,7 +21,7 @@ void fn_71011f5eb4(UnkGuiRenderLayer* self) {
         self->item = nullptr;
     }
     fn_7100219804(g_unk_7101d47300, self->layer);
-    if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+    if (base::global::StringPool* pool = g_unk_7101d47108) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {

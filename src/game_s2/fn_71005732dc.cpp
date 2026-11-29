@@ -25,7 +25,7 @@ struct UnkComponent_5732dc {
     u32 field_0x5c;
     u8 field_0x60;
     CFilePathStrId field_0x68;
-    base::global::UnkFilePathStrIdBase field_0x70;
+    base::global::FilePathStrIdBase field_0x70;
     u16 field_0x78;
     base::global::CRntVector<void*> field_0x80;
     base::global::CRntVector<void*> field_0xa8;
@@ -56,7 +56,7 @@ void fn_71005732dc(UnkComponent_5732dc* self, void* arg, const CFilePathStrId* p
     // The empty path id, built by hand: its inline constructor reloads `data` after the pool is made.
     self->field_0x70.data = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->field_0x70.data = &g_unk_7101d47200->empty;
     self->field_0x78 = 0;
     new (&self->field_0x80) base::global::CRntVector<void*>(0xf);

@@ -6,8 +6,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 char* fn_7100da09f8(char*);
 
@@ -26,8 +26,8 @@ struct UnkLightValue_e0c0d4 {
 
     void SetPath(const CFilePathStrId& other) {
         if (path.data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (path.data != &pool->empty) {

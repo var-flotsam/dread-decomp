@@ -24,7 +24,7 @@ struct UnkTimelineId_ovb0089 {
     UnkTimelineIdData_ovb0089* data;
 
     bool IsEmpty() const {
-        return reinterpret_cast<base::global::UnkStringData*>(data) == &g_unk_7101d47108->empty;
+        return reinterpret_cast<base::global::StringPoolEntry*>(data) == &g_unk_7101d47108->empty;
     }
     u64 Hash() const { return static_cast<u64>(data->str.key); }
     const CRntString& Str() const {

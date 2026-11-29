@@ -15,13 +15,13 @@ struct UnkVulkranTarget_ovb0120 {
     s32 field_0x146e0;
 };
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern "C" int rand();
 struct UnkVulkranAnims_ovb0120;
 void fn_71006dcdc8(UnkVulkranTarget_ovb0120* target);
-UnkStringData** fn_71006dac40(UnkVulkranAnims_ovb0120* anims);
-UnkStringData** fn_71006dac4c(UnkVulkranAnims_ovb0120* anims);
+StringPoolEntry** fn_71006dac40(UnkVulkranAnims_ovb0120* anims);
+StringPoolEntry** fn_71006dac4c(UnkVulkranAnims_ovb0120* anims);
 
 struct UnkVulkranAnimsRange_ovb0120 {
     u8 pad_0x0[0x6b8];
@@ -31,7 +31,7 @@ struct UnkVulkranAnimsRange_ovb0120 {
 
 struct UnkVulkranEventSource_ovb0120 {
     u8 pad_0x0[0x38];
-    UnkStringData* name;  // 0x38
+    StringPoolEntry* name;  // 0x38
 };
 
 struct UnkVulkranEventHolder_ovb0120 {
@@ -48,18 +48,18 @@ struct UnkVulkranChaseEv_ovb0120 {
     u8 pad_0x0[0x30];
     UnkVulkranTarget_ovb0120* target;  // 0x30
     UnkVulkranAnims_ovb0120* anims;  // 0x38
-    UnkStringData* name;  // 0x40
+    StringPoolEntry* name;  // 0x40
     u8 pad_0x48[0x12];
     bool field_0x5a;
     u8 pad_0x5b[5];
     f32 delay;  // 0x60
 };
 
-static inline bool SameId(UnkStringData* const* a, UnkStringData* const* b) { return *a == *b; }
+static inline bool SameId(StringPoolEntry* const* a, StringPoolEntry* const* b) { return *a == *b; }
 
 bool fn_71006d808c(UnkVulkranChaseEv_ovb0120* self, const UnkVulkranEvent_ovb0120* event) {
     if (event->kind == 1 || event->kind == 2) {
-        UnkStringData* const* name = &g_unk_7101d470e0.data;
+        StringPoolEntry* const* name = &g_unk_7101d470e0.data;
         if (UnkVulkranEventHolder_ovb0120* holder = event->holder)
             name = holder->source ? &holder->source->name : &g_unk_7101d470e0.data;
         if (*name != &g_unk_7101d47108->empty && self->target && self->anims && *name == self->name) {

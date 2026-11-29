@@ -11,16 +11,16 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id on `Pool`: copies retain, moves leave the empty id behind, and the release is done in
 // two steps (the id and the count are reloaded after the decrement).
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkRumbleStrId_ovb0083 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumbleStrId_ovb0083(UnkStringData* d) : data(d) {
+    explicit UnkRumbleStrId_ovb0083(StringPoolEntry* d) : data(d) {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
@@ -28,7 +28,7 @@ struct UnkRumbleStrId_ovb0083 {
         other.data = &Pool->empty;
     }
     ~UnkRumbleStrId_ovb0083() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

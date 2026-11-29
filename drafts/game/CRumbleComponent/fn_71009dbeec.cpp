@@ -9,8 +9,8 @@
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Three floats copied one by one.
 struct UnkRumbleOffset_l9dbeec {
@@ -21,11 +21,11 @@ struct UnkRumbleOffset_l9dbeec {
 
 // A string id on `Pool`: copies retain, moves leave the empty id behind, and the release is done in
 // two steps (the id and the count are reloaded after the decrement).
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkRumbleStrId_l9dbeec {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumbleStrId_l9dbeec(UnkStringData* d) : data(d) {
+    explicit UnkRumbleStrId_l9dbeec(StringPoolEntry* d) : data(d) {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
@@ -33,7 +33,7 @@ struct UnkRumbleStrId_l9dbeec {
         other.data = &Pool->empty;
     }
     ~UnkRumbleStrId_l9dbeec() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

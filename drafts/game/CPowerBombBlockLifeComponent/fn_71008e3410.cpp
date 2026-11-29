@@ -85,7 +85,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
     u32 count = self->properties.count;
     if (count) {
         CStrId* keys = self->properties.keys;
-        base::global::UnkStringData* key = g_unk_71727325b0.name.data;
+        base::global::StringPoolEntry* key = g_unk_71727325b0.name.data;
         for (; index != count; ++index) {
             if (keys[index].data == key)
                 break;

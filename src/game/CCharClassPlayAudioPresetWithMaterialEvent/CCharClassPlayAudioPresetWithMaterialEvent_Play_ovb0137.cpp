@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkSoundHandle;
 struct UnkEntityWithSound;
@@ -35,7 +35,7 @@ struct UnkAudioPresetParams_m_ovb0137 {
 
 struct UnkAudioPresetEvent_m_ovb0137 {
     u8 pad_0x0[0x10];
-    UnkStringData* name;          // 0x10
+    StringPoolEntry* name;          // 0x10
     UnkStrIdPathResource preset;  // 0x18
     UnkAudioPresetParams_m_ovb0137 params;  // 0x30
 };

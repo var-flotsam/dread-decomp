@@ -9,8 +9,8 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a971b8[];
 extern void* g_unk_7101a97420[];
@@ -60,7 +60,7 @@ struct UnkWeightDtor_lac90a8 : UnkBaseComponent {
     u8 pad_0x154[0x1e0 - 0x154];
     UnkWeightListener_lac90a8 listener;  // 0x1e0
     u8 pad_0x200[8];
-    UnkStringData* id;  // 0x208
+    StringPoolEntry* id;  // 0x208
     UnkOwnedStrIdTable table;  // 0x210
 };
 static_assert(__builtin_offsetof(UnkWeightDtor_lac90a8, listener.link) == 0x1f8, "link");
@@ -70,8 +70,8 @@ void fn_7100ac90a8(UnkWeightDtor_lac90a8* self) {
     self->vtable = g_unk_7101a971b8 + 2;
     self->field_0x40 = g_unk_7101a971b8 + 0x34;
     self->table.~UnkOwnedStrIdTable();
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->id;
+    if (StringPool* pool = g_unk_7101d47108) {
+        StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

@@ -15,8 +15,8 @@
 #include "game/UnkTU2702.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose move-assignment releases the old string first (decrementing and testing the
 // count in two steps), then takes the other's and leaves it the empty string of the pool it
@@ -24,7 +24,7 @@ using base::global::UnkStringPool;
 struct UnkId : CStrId {
     UnkId(const UnkId& other) = default;
     __attribute__((always_inline)) ~UnkId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -36,7 +36,7 @@ struct UnkId : CStrId {
         }
     }
     UnkId& operator=(UnkId&& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

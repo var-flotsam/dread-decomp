@@ -11,7 +11,7 @@
 using namespace unk_static_init;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using PathId = base::global::UnkFilePathStrIdBase;
+using PathId = base::global::FilePathStrIdBase;
 
 struct UnkStatics_7100c9d380 {
     HeaderIds ids;

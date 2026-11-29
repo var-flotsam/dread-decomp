@@ -175,7 +175,7 @@ void fn_710114112c(UnkInvComponent_ovb0094* self) {
     self->map.ResizeBuckets(11);
     self->id.data = nullptr;
     {
-        base::global::UnkStrIdBase empty(base::global::UnkStrIdInline(), nullptr, true);
+        base::global::StrIdBase empty(base::global::StrIdInline(), nullptr, true);
         self->id.data = empty.data;
     }
     self->field_0x90 = nullptr;

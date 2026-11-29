@@ -142,7 +142,7 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
         UnkStrIdMember* dst = k;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             union Slot {
-                base::global::UnkStringData* p;
+                base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
             reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;

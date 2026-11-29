@@ -26,9 +26,9 @@ struct UnkElement {
         __builtin_memcpy(field_0x30, other.field_0x30, sizeof(field_0x30));
     }
     ~UnkElement() {
-        base::global::UnkStringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_unk_7101d47108;
         if (pool) {
-            base::global::UnkStringData* data = field_0x28.data;
+            base::global::StringPoolEntry* data = field_0x28.data;
             if (data && data != &pool->empty) {
                 --field_0x28.data->ref_count;
                 if (field_0x28.data->ref_count == 0) {

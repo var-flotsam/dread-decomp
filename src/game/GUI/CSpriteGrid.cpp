@@ -35,7 +35,7 @@ void fn_71011fca70(UnkGuiSpriteGrid* self) {
     self->path.data = nullptr;
     // The empty path, from the pool (made on first use).
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->path.data = &g_unk_7101d47200->empty;
     self->field_0x1a0 = 0;
     self->field_0x1a8 = 0;

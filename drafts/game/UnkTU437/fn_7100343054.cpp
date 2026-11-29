@@ -320,8 +320,8 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x4d0 = -1.0f;
     self->field_0x4d4 = 0;
     self->field_0x4d8 = false;
-    new (&self->field_0x4e0) CStrId(base::global::UnkStrIdInline(), "", true);
-    new (&self->field_0x4e8) CStrId(base::global::UnkStrIdInline(), "", true);
+    new (&self->field_0x4e0) CStrId(base::global::StrIdInline(), "", true);
+    new (&self->field_0x4e8) CStrId(base::global::StrIdInline(), "", true);
     for (u64& v : self->field_0x4f0)
         v = 0;
     self->field_0x528 = false;

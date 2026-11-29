@@ -30,7 +30,7 @@ using base::UnkRefPtrMember;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
@@ -191,7 +191,7 @@ static inline UnkQualifiedId& TutoLaunchedId() {
 static inline void PlaySlideSound(UnkEmmyProtoActor_l4fbd00* actor) {
     static UnkSoundDesc s_desc;
     s_desc.kind.field_0x0 = 0;
-    s_desc.path = CFilePathStrId(UnkStrIdInline(), "actors/samus/slomoslide.wav", true);
+    s_desc.path = CFilePathStrId(StrIdInline(), "actors/samus/slomoslide.wav", true);
     s_desc.field_0x6d = true;
     s_desc.position[0] = actor->transform[0][3];
     s_desc.position[1] = actor->transform[1][3];

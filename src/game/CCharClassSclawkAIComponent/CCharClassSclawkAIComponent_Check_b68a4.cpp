@@ -7,18 +7,18 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A copied string id whose destructor does not test for a null id.
 struct UnkSclawkId_b68a4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     UnkSclawkId_b68a4(const UnkSclawkId_b68a4& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkSclawkId_b68a4() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

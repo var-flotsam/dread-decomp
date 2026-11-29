@@ -10,8 +10,8 @@
 #include "game/UnkTU49.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 
 // Three floats assigned one by one (a defaulted copy constructor).
@@ -31,16 +31,16 @@ struct UnkRumbleParams;
 
 // A file-path id (pool g_unk_7101d47200) whose count is a plain int.
 struct UnkRumblePath_l9db2e0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumblePath_l9db2e0(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
+    explicit UnkRumblePath_l9db2e0(const base::global::FilePathStrIdBase& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     UnkRumblePath_l9db2e0& operator=(const UnkRumblePath_l9db2e0& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -52,7 +52,7 @@ struct UnkRumblePath_l9db2e0 {
         return *this;
     }
     ~UnkRumblePath_l9db2e0() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

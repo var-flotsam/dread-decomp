@@ -10,7 +10,7 @@ using base::global::CStrId;
 
 struct UnkSurvivalObject_b46a3 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* id;  // 0x18
+    base::global::StringPoolEntry* id;  // 0x18
 };
 
 struct UnkSurvivalStage_b46a3 {

@@ -294,8 +294,8 @@ struct UnkActorDef_7100232fcc {
 
 struct UnkActorIds_7100232fcc {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* name;  // 0x18
-    base::global::UnkStringData* path;  // 0x20
+    base::global::StringPoolEntry* name;  // 0x18
+    base::global::StringPoolEntry* path;  // 0x20
     UnkReflObject* def;                 // 0x28
 };
 
@@ -745,8 +745,8 @@ void fn_7100241a1c(void* dst, const void* src) {
 }
 
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern char g_unk_7101a207b0[];
 
@@ -1020,7 +1020,7 @@ void fn_7100233f84(UnkNode_7100233f84* self, const UnkXformRecord_7100233f84* sr
 
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkKeyedStrIdMapA_ovb0062;
 void SetStrIdPathResourceFromResource(UnkStrIdPathResource* self, UnkCountedResource* resource);
@@ -1151,7 +1151,7 @@ bool fn_7100232160(UnkActor_7100232160* self, const UnkSource_7100232160* other)
         if (self->count == self->capacity)
             fn_7100248ce8(reinterpret_cast<UnkKeyedStrIdMapA_ovb0062*>(&self->values), self->step + self->count);
         CStrId* keys = self->keys;
-        UnkStringData* data = def->name.data;
+        StringPoolEntry* data = def->name.data;
         __builtin_memcpy(&keys[self->count], &data, sizeof(data));
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;

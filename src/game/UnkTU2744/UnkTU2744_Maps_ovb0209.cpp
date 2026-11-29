@@ -42,7 +42,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using FilePathId = base::UnkStrIdMemberOf<g_unk_7101d47200>;
 
 // A string id's data as the maps hash it: two words at +0x30.

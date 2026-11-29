@@ -25,7 +25,7 @@ extern u8 g_unk_7101d676d0[];
 
 void fn_71000e88c0() {
     {
-        CStrId name(base::global::UnkStrIdInline{}, "base::reflection::CVariable", true);
+        CStrId name(base::global::StrIdInline{}, "base::reflection::CVariable", true);
         new (&g_unk_7101d67598) CClass(name, nullptr, nullptr, &fn_71000e8728, static_cast<UnkRefl_fn_71000e872c*>(nullptr));
     }
     fn_7100000250(fn_7100096604, &g_unk_7101d67598, &g_unk_7101a19000);

@@ -8,15 +8,15 @@
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a746f8[];
 
 struct UnkAreaFXComponent_b49a3 {
     void** vtable;
     u8 pad_0x8[0xcc0];
-    UnkStringData* path;  // 0xcc8, a CFilePathStrId
+    StringPoolEntry* path;  // 0xcc8, a CFilePathStrId
     u8 pad_0xcd0[0x8];
     u32 field_0xcd8;
     u8 pad_0xcdc[0x194];
@@ -30,8 +30,8 @@ __attribute__((always_inline)) static inline void Destroy_b49a3(UnkAreaFXCompone
         self->item = nullptr;
     }
     self->field_0xcd8 = 0;
-    if (UnkStringPool* pool = g_unk_7101d47200) {
-        UnkStringData** path = &self->path;
+    if (StringPool* pool = g_unk_7101d47200) {
+        StringPoolEntry** path = &self->path;
         if (*path && *path != &pool->empty) {
             --(*path)->ref_count;
             if ((*path)->ref_count == 0) {

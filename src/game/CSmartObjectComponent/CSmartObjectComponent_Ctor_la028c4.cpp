@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
 struct UnkSmartObjectStaticZero {
@@ -33,14 +33,14 @@ struct UnkSmartObjectComponent_la028c4 {
     f32 field_0x40;
     u8 unk_0x44[0x4];
     CStrId ids[11];             // 0x48
-    UnkStringData* field_0xa0;  // CStrId
+    StringPoolEntry* field_0xa0;  // CStrId
     bool field_0xa8;
     u64 field_0xb0;
     u64 field_0xb8;
     u32 field_0xc0;
     CStrId field_0xc8;
     CStrId field_0xd0;
-    UnkStringData* field_0xd8;  // CStrId
+    StringPoolEntry* field_0xd8;  // CStrId
     bool field_0xe0;
     u32 field_0xe4;
     bool field_0xe8;
@@ -72,10 +72,10 @@ static_assert(__builtin_offsetof(UnkSmartObjectComponent_la028c4, field_0xa0) ==
 static_assert(__builtin_offsetof(UnkSmartObjectComponent_la028c4, field_0xe4) == 0xe4, "layout");
 static_assert(__builtin_offsetof(UnkSmartObjectComponent_la028c4, field_0x140) == 0x140, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

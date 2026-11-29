@@ -519,7 +519,7 @@ __attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator
 __attribute__((always_inline)) static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
     self->~UnkPairReleasedStrId();
     self->data = other->data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
     other->data = empty;
 }
 

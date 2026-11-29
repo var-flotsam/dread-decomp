@@ -7,7 +7,7 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkTrailer {
     u64 field_0x0;
@@ -32,7 +32,7 @@ void fn_710037fe18(UnkNode_37fe18* self) {
     self->vtable = g_unk_7101a25e50 + 2;
     self->field_0x30.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x30.data = &g_unk_7101d47108->empty;
     self->bUpdateEachTick = 0;
     __builtin_memset(self->field_0x3c, 0, 13);

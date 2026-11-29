@@ -14,17 +14,17 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
 struct UnkReleasedStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
     // reloads the pool.
     UnkReleasedStrId(UnkReleasedStrId&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkReleasedStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

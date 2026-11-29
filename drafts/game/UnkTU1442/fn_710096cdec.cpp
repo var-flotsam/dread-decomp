@@ -27,22 +27,22 @@ using base::math::CVector2D;
 
 // ---- The smart-link entries (as src/game/navmesh/CDynamicSmartLinkGroup/CDynamicSmartLinkGroup_Links_ovb0128.cpp) ----
 
-struct UnkLinkPath_ovb0128 : UnkFilePathStrIdBase {
+struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
     UnkLinkPath_ovb0128() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            UnkEnsureFilePathPool();
+            EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
-    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : UnkFilePathStrIdBase(other) {
+    UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : UnkFilePathStrIdBase(other) {
+    UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
         other.data = &g_unk_7101d47200->empty;
     }
     ~UnkLinkPath_ovb0128() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

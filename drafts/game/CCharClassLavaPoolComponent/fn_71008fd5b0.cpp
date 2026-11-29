@@ -5,7 +5,7 @@
 #include "game/CCharClassComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a80a98[];
 
@@ -14,14 +14,14 @@ struct UnkCharClassBase_A5_b71 {
     u8 pad_0x8[0x58 - 0x8];
     bool field_0x58;
     u8 pad_0x59[7];
-    UnkStringData* paths[4];  // 0x60
+    StringPoolEntry* paths[4];  // 0x60
 };
 static_assert(__builtin_offsetof(UnkCharClassBase_A5_b71, paths) == 0x60, "layout");
 
-static inline void MakeEmptyPath(UnkStringData** id) {
+static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     *id = &g_unk_7101d47200->empty;
 }
 
@@ -29,6 +29,6 @@ void fn_71008fd5b0(UnkCharClassBase_A5_b71* self) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->field_0x58 = true;
     self->vtable = g_unk_7101a80a98 + 2;
-    for (UnkStringData*& path : self->paths)
+    for (StringPoolEntry*& path : self->paths)
         MakeEmptyPath(&path);
 }

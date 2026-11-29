@@ -11,7 +11,7 @@
 // A vtable, a counted string id and two words. Slot 1 of the vtable destroys it.
 struct UnkEntry_l61d2c8 {
     void (**vtable)(UnkEntry_l61d2c8*);
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     struct Words {
         u64 field_0x0;
         u64 field_0x8;

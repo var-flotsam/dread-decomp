@@ -8,13 +8,13 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 // A string id whose destructor decrements and tests in two steps.
 struct UnkId_710025fdf4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkId_710025fdf4(const UnkId_710025fdf4& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -27,7 +27,7 @@ struct UnkId_710025fdf4 {
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkId_710025fdf4() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -95,7 +95,7 @@ struct UnkDoorLife {
     u8 pad_0x628[0x48];
     // The component's named values: their names' ids (keys) and values, `count` of each.
     UnkDoorPropertyValue* values;
-    base::global::UnkStringData** keys;
+    base::global::StringPoolEntry** keys;
     u32 count;
     u8 pad_0x684[0x28];
     bool field_0x6ac;
@@ -128,7 +128,7 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
 }
 
 // The named value of the component whose name is `key` (one past the last when there is none).
-static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::UnkStringData* key) {
+static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::StringPoolEntry* key) {
     u64 i = 0;
     for (; i < self->count; ++i) {
         if (self->keys[i] == key)

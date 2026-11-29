@@ -13,8 +13,8 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 typedef u32 a_u32;
 
@@ -39,10 +39,10 @@ struct UnkPerceiverPtr_ovb0126 {
 
 // A string id whose release decrements and tests the count in two steps.
 struct UnkPerceptionStrId_ovb0126 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

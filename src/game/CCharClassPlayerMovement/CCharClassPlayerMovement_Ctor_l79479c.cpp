@@ -23,7 +23,7 @@ static_assert(__builtin_offsetof(UnkPlayerMovementClass_l79479c, sFrozenRestoreT
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

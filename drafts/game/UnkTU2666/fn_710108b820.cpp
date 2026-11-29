@@ -14,9 +14,9 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
-using base::global::UnkStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
+using base::global::StrIdBase;
 
 extern void* g_unk_7101a1b750[];
 
@@ -25,13 +25,13 @@ UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c,
 
 // A string id built from a string's text (fn_7100000850), released when it goes.
 struct UnkTextId_l08b820 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextId_l08b820(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     ~UnkTextId_l08b820() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

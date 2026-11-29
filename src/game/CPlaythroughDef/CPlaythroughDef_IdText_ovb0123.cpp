@@ -112,14 +112,14 @@ struct UnkPlaythroughIdData_ovb0123 {
 
 // A counted reference to an id's data, released without a null check.
 struct UnkPlaythroughIdRef_ovb0123 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkPlaythroughIdRef_ovb0123(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkPlaythroughIdRef_ovb0123() {
-        base::global::UnkStringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_unk_7101d47108;
         if (pool && data != &pool->empty && --data->ref_count == 0)
             StringPool_Release(pool, data);
     }

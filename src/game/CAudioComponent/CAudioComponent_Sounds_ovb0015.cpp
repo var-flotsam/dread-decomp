@@ -22,7 +22,7 @@
 #include "game/UnkSoundRef.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // ---- Shared declarations ----
 
@@ -53,10 +53,10 @@ extern const s32 g_unk_710164a8ec[8];
 
 // CStrId::Reset on the file-path pool.
 struct UnkAudioPathId_ovb0015 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     void Reset() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -76,11 +76,11 @@ struct UnkIdData_ovb0015 {
     s32 ref_count;
 };
 
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkId_ovb0015 {
     UnkIdData_ovb0015* data;
     UnkId_ovb0015(const UnkId_ovb0015& other) : data(other.data) {
-        if (&(*Pool)->empty != reinterpret_cast<base::global::UnkStringData*>(data))
+        if (&(*Pool)->empty != reinterpret_cast<base::global::StringPoolEntry*>(data))
             ++data->ref_count;
     }
 };

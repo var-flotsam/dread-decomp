@@ -18,10 +18,10 @@ struct UnkComponentDefEntry {
     void* field_0x28;
 };
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string id copied from a known data pointer: both copies take the empty id's data, read once.
-static inline void CopyId(CStrId* id, UnkStringData* data) {
+static inline void CopyId(CStrId* id, StringPoolEntry* data) {
     id->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -30,7 +30,7 @@ static inline void CopyId(CStrId* id, UnkStringData* data) {
 void fn_71002536b0(UnkComponentDefEntry* self) {
     fn_7100023838(self);
     self->vtable = g_unk_7101a20ba8 + 0x10;
-    UnkStringData* empty = base::global::CStrId::Empty().data;
+    StringPoolEntry* empty = base::global::CStrId::Empty().data;
     CopyId(&self->id_0x8, empty);
     CopyId(&self->id_0x10, empty);
     self->field_0x18 = 0;

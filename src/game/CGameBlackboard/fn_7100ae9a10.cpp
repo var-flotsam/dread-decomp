@@ -8,7 +8,7 @@
 #include "game/UnkStringUse.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.
 static inline const base::global::CRntString* UseStr(const CStrId& id) {
@@ -39,10 +39,10 @@ void fn_7100ae9a10(UnkQualifiedId* self, UnkIdSource* source, const CStrId& pref
     }
     CRntString_Append(str, UseStr(source->vf_0x28()));
     {
-        UnkStringData* tmp;
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(&tmp), *str, true);
+        StringPoolEntry* tmp;
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(&tmp), *str, true);
         // Move-assign: release the old id, then take over the new one.
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (self->id.data && self->id.data != &pool->empty) {
                 --self->id.data->ref_count;
                 if (self->id.data->ref_count == 0) {

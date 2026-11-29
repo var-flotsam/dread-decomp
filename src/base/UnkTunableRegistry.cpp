@@ -80,7 +80,7 @@ void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 // The moved-from id is cleared through a union, so its pool is reloaded.
                 union Slot {
-                    base::global::UnkStringData* p;
+                    base::global::StringPoolEntry* p;
                 };
                 dst->data = old->data;
                 reinterpret_cast<Slot*>(&old->data)->p = &g_unk_7101d47108->empty;

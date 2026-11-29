@@ -23,8 +23,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CType;
 using base::reflection::UnkReflObject;
 using base::reflection::UnkReflValue;
@@ -41,7 +41,7 @@ struct UnkCubeMapComponent_ovb0033 {
     UnkItemBase_71011a91c4* render_b;  // 0x60
     UnkCountedResource* res_b;         // 0x68
     u8 pad_0x70[0x18];
-    UnkStringData* name;  // 0x88, a CStrId
+    StringPoolEntry* name;  // 0x88, a CStrId
 };
 
 static inline void Release(UnkCountedResource* res) {
@@ -55,8 +55,8 @@ void fn_710079fa98(UnkCubeMapComponent_ovb0033* self) {
     fn_71002199d8(g_unk_7101d47300, self->render_b, 0);
     self->render_a = nullptr;
     self->render_b = nullptr;
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** name = &self->name;
+    if (StringPool* pool = g_unk_7101d47108) {
+        StringPoolEntry** name = &self->name;
         if (*name && *name != &pool->empty) {
             --(*name)->ref_count;
             if ((*name)->ref_count == 0) {

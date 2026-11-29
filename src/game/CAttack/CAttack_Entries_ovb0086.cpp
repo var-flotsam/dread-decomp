@@ -145,7 +145,7 @@ void CAttack_GetDistanceRange(UnkAttack_b0086* self, u32 value, f32* first, f32*
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes), as in src/base/UnkLuaDoString_b50.cpp.
 struct UnkInlineString_b0086 {
@@ -188,10 +188,10 @@ static inline const CRntString* UseText(UnkIdText_b0086* const* id) {
 // A string id as this function returns it (CStrId's layout and mangling-neutral return): built from a
 // string (fn_7100000850) or copied from another id.
 struct UnkAttackStrId_b0086 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkAttackStrId_b0086(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     explicit UnkAttackStrId_b0086(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)

@@ -85,6 +85,6 @@ void fn_71008a5fb0(UnkBeamBox_ovb0134* self) {
     // The empty id: the pool is made first if there is none.
     self->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id.data = &g_unk_7101d47108->empty;
 }

@@ -181,7 +181,7 @@ __attribute__((flatten)) void fn_710070d188(UnkTU1134_b257a* self) {
     self->field_0x28 = nullptr;
     self->field_0x30.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x30.data = &g_unk_7101d47108->empty;
     fn_7100714dac(self->field_0x38);
     fn_710002f4e4(self->field_0xb0);

@@ -6,22 +6,22 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The record's string id: new ones hold the pool's empty string, a move leaves it behind.
 struct UnkTU2571Id_ec9780 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkTU2571Id_ec9780() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     UnkTU2571Id_ec9780(UnkTU2571Id_ec9780&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
     ~UnkTU2571Id_ec9780() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

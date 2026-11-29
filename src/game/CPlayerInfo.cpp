@@ -8,8 +8,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The base class's constructor (stores its vtable and clears the word at +8).
 void fn_7100f10c4c(void* self);
@@ -19,13 +19,13 @@ void fn_7100f0f4d0();
 
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.
 struct UnkPlayerInfoId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    UnkPlayerInfoId(const base::global::UnkStrIdBase& other, UnkStringPool* const& pool) : data(other.data) {
+    UnkPlayerInfoId(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
     }
-    UnkPlayerInfoId(const base::global::UnkFilePathStrIdBase& other, UnkStringPool* const& pool) : data(other.data) {
+    UnkPlayerInfoId(const base::global::FilePathStrIdBase& other, StringPool* const& pool) : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
     }

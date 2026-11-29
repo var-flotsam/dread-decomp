@@ -18,24 +18,24 @@ namespace base {
 
 // The empty id of a pool, which a default id copies: base::global::CStrId::Empty() for the string pool,
 // g_unk_7101d470e8 for the file-path pool.
-template <global::UnkStringPool*& Pool>
+template <global::StringPool*& Pool>
 struct UnkEmptyStrIdOf;
 template <>
 struct UnkEmptyStrIdOf<g_unk_7101d47108> {
-    static global::UnkStringData* Data() { return base::global::CStrId::Empty().data; }
+    static global::StringPoolEntry* Data() { return base::global::CStrId::Empty().data; }
 };
 template <>
 struct UnkEmptyStrIdOf<g_unk_7101d47200> {
-    static global::UnkStringData* Data() { return g_unk_7101d470e8.data; }
+    static global::StringPoolEntry* Data() { return g_unk_7101d470e8.data; }
 };
 
 // A string id released in two steps (the original reloads the id and the count after the
 // decrement, and the pool after a release), unlike CStrId. Which engine type it is is unknown.
 // Pool is the global pool pointer: most use g_unk_7101d47108; some keyed collections use
 // CFilePathStrId's (g_unk_7101d47200).
-template <global::UnkStringPool*& Pool>
+template <global::StringPool*& Pool>
 struct UnkStrIdMemberOf {
-    global::UnkStringData* data;
+    global::StringPoolEntry* data;
 
     // A copy of the pool's empty id, as CStrId's copy constructor makes one (fn_71007bf3f0 builds
     // three, fn_7100e211cc seven, in UnkStrIdPathResource).
@@ -48,8 +48,8 @@ struct UnkStrIdMemberOf {
     UnkStrIdMemberOf(UnkStrIdMemberOf&& other) : data(other.data) { other.data = &Pool->empty; }
     UnkStrIdMemberOf& operator=(const UnkStrIdMemberOf& other) {
         if (data != other.data) {
-            global::UnkStringData* d = other.data;
-            global::UnkStringPool* pool = Pool;
+            global::StringPoolEntry* d = other.data;
+            global::StringPool* pool = Pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -66,7 +66,7 @@ struct UnkStrIdMemberOf {
     bool operator!=(const UnkStrIdMemberOf& other) const { return data != other.data; }
 
     ~UnkStrIdMemberOf() {
-        if (global::UnkStringPool* pool = Pool) {
+        if (global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

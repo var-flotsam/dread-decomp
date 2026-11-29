@@ -193,8 +193,8 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A text of 32-bit characters (game/UnkGuiLabel.h's UnkGuiText): the characters at +0x8, null when
 // empty, and their count at +0x10.
@@ -246,7 +246,7 @@ struct UnkGlyphId {
     UnkGlyphId(const char* str, bool flag) { new (&id) CStrId(str, flag); }
     UnkGlyphId(const UnkGlyphId& other) { new (&id) CStrId(other.id); }
     ~UnkGlyphId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
                 if (id.data->ref_count == 0) {

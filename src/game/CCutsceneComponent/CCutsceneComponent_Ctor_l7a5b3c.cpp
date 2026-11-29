@@ -12,7 +12,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkElem_0x88;
 struct UnkCutsceneEntry_l7a5b3c;
@@ -40,7 +40,7 @@ struct UnkCutsceneComponent_l7a5b3c {
     CRntVector<UnkCutsceneEntry_l7a5b3c> list_0xd0;
     CRntVector<UnkCutsceneEntry_l7a5b3c> list_0xf8;
     CRntVector<UnkCutsceneEntry_l7a5b3c> list_0x120;
-    UnkStringData* name;  // 0x148
+    StringPoolEntry* name;  // 0x148
     CFilePathStrId path;  // 0x150
     UnkCutsceneSub_l7a5b3c sub;  // 0x158
     u32 mask;  // 0x208
@@ -72,7 +72,7 @@ void fn_71007a5b3c(UnkCutsceneComponent_l7a5b3c* self) {
     new (&self->list_0x120) CRntVector<UnkCutsceneEntry_l7a5b3c>(15);
     self->name = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name = &g_unk_7101d47108->empty;
     new (&self->path) CFilePathStrId();
     fn_71007a8db0(reinterpret_cast<UnkElem_0x88*>(&self->sub));

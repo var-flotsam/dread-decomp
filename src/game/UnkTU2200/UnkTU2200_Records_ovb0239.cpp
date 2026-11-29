@@ -37,7 +37,7 @@ void fn_7100c8b894(UnkElem40Array_b42a3* self, const UnkElem40_b42a3* value) {
 }
 
 static inline void ResetFilePath(CFilePathStrId& id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_unk_7101d47200) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
@@ -64,8 +64,8 @@ void* fn_7100c91450(void* dst, const void* src) {
     a->field_0x0 = b->field_0x0;
     a->field_0x8 = b->field_0x8;
     if (a->field_0x10.data != b->field_0x10.data) {
-        base::global::UnkStringData* d = b->field_0x10.data;
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPoolEntry* d = b->field_0x10.data;
+        base::global::StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (a->field_0x10.data != &pool->empty) {
@@ -181,7 +181,7 @@ void fn_7100c8bd98(UnkStrIdMap_b239* self, const UnkStrIdMap_b239* other);
 
 // Copies an id with an untyped store of the pointer (the caller's loop bound is reloaded after it).
 static inline void CopyIdUntyped(CStrId* dst, const CStrId& src) {
-    base::global::UnkStringData* d = src.data;
+    base::global::StringPoolEntry* d = src.data;
     dst->data = d;
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;

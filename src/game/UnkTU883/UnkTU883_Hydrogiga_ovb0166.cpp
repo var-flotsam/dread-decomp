@@ -230,7 +230,7 @@ void ReserveHydrogigaKeyedTable(UnkHydrogigaTable_b0166* self, u32 n) {
         UnkHydrogigaEntry_b0166* dst = v;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             union Slot {
-                base::global::UnkStringData* p;
+                base::global::StringPoolEntry* p;
             };
             dst->field_0x0 = src->field_0x0;
             dst->field_0x8.data = src->field_0x8.data;
@@ -255,7 +255,7 @@ void ReserveHydrogigaKeyedTable(UnkHydrogigaTable_b0166* self, u32 n) {
         base::UnkStrIdMember* dst = k;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             union Slot {
-                base::global::UnkStringData* p;
+                base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
             reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;

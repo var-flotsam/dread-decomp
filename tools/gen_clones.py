@@ -1043,7 +1043,7 @@ def value_map_insert(orig, addr, tag, insns):
     m = f"base::UnkValueMap<{tag}, {int(size.group(1), 16) - 0x20:#x}, g_unk_{pool:x}>"
     return "\n".join([f"void fn_{copy:x}(void*, const void*);", f"template <> struct base::UnkValueMapTraits<{tag}> {{",
                       f"    static void copy(void* d, const void* s) {{ fn_{copy:x}(d, s); }}", "};",
-                      f"template void base::refl_ValueMapInsert({m}*, base::global::UnkStringData* const*, const void*);"])
+                      f"template void base::refl_ValueMapInsert({m}*, base::global::StringPoolEntry* const*, const void*);"])
 
 
 def shared_copy_ctor(orig, addr, tag, insns):

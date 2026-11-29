@@ -16,8 +16,8 @@ void fn_710090869c(char* member, UnkStrIdMember* id);
 void fn_71009085dc(char* self) {
     fn_7100878310(self);
     char* m = self + 0xcc0;
-    base::global::UnkStringData* d =
-        *reinterpret_cast<base::global::UnkStringData* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+    base::global::StringPoolEntry* d =
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
     {
         union Id {
             UnkStrIdMember id;

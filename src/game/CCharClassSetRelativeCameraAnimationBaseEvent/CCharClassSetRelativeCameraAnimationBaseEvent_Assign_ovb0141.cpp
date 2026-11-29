@@ -30,8 +30,8 @@ UnkCameraEvent_b0141* fn_7100bdb724(UnkCameraEvent_b0141* self, const UnkCameraE
     const UnkCameraEvent_b0141& other = *other_;
     self->field_0x8 = other.field_0x8;
     if (self->path.data != other.path.data) {
-        base::global::UnkStringData* d = other.path.data;
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPoolEntry* d = other.path.data;
+        base::global::StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (self->path.data != &pool->empty) {

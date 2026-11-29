@@ -8,8 +8,8 @@
 #include "game/UnkTU883.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Reference counted through a virtual release (count at +0x8, vf_0x10 deletes).
 struct UnkRefObject_ac2e00 {
@@ -22,9 +22,9 @@ struct UnkRefObject_ac2e00 {
 struct UnkComponent_0x5b8_ac2e00 {
     void** vtable;
     u8 unk_0x8[0x480];
-    UnkStringData* field_0x488;  // CFilePathStrId
-    UnkStringData* field_0x490;  // CFilePathStrId
-    UnkStringData* field_0x498;  // CFilePathStrId
+    StringPoolEntry* field_0x488;  // CFilePathStrId
+    StringPoolEntry* field_0x490;  // CFilePathStrId
+    StringPoolEntry* field_0x498;  // CFilePathStrId
     u8 unk_0x4a0[0x8];
     UnkRefObject_ac2e00* field_0x4a8;
     UnkRefObject_ac2e00* field_0x4b0;
@@ -34,10 +34,10 @@ struct UnkComponent_0x5b8_ac2e00 {
     UnkRefObject_ac2e00* field_0x528;
     UnkRefObject_ac2e00* field_0x530;
     u8 unk_0x538[0x48];
-    UnkStringData* field_0x580;  // CStrId
-    UnkStringData* field_0x588;  // CFilePathStrId
+    StringPoolEntry* field_0x580;  // CStrId
+    StringPoolEntry* field_0x588;  // CFilePathStrId
     UnkCountedResource* field_0x590;
-    UnkStringData* field_0x598;  // CStrId
+    StringPoolEntry* field_0x598;  // CStrId
     void* field_0x5a0;
     void* field_0x5a8;
     void* field_0x5b0;
@@ -46,8 +46,8 @@ struct UnkComponent_0x5b8_ac2e00 {
 void fn_7100ac72a4(UnkComponent_0x5b8_ac2e00* self);
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
-static inline void ReleaseId(UnkStringData** id, UnkStringPool** global_pool) {
-    if (UnkStringPool* pool = *global_pool) {
+static inline void ReleaseId(StringPoolEntry** id, StringPool** global_pool) {
+    if (StringPool* pool = *global_pool) {
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

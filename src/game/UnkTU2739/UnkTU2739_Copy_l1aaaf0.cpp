@@ -7,19 +7,19 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // A file path whose move leaves the source empty.
-struct UnkPath_l1aaaf0 : base::global::UnkFilePathStrIdBase {
-    UnkPath_l1aaaf0(const UnkPath_l1aaaf0& other) : UnkFilePathStrIdBase(other) {
+struct UnkPath_l1aaaf0 : base::global::FilePathStrIdBase {
+    UnkPath_l1aaaf0(const UnkPath_l1aaaf0& other) : FilePathStrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkPath_l1aaaf0(UnkPath_l1aaaf0&& other) : UnkFilePathStrIdBase(other) {
+    UnkPath_l1aaaf0(UnkPath_l1aaaf0&& other) : FilePathStrIdBase(other) {
         other.data = &g_unk_7101d47200->empty;
     }
     ~UnkPath_l1aaaf0() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

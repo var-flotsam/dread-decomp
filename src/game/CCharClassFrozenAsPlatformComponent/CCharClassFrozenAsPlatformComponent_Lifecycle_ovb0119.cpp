@@ -17,8 +17,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkModelEntity;
 
@@ -46,7 +46,7 @@ void fn_71007fd04c(base::UnkStrIdVec* self, u32 count) {
             CStrId& id = self->data[i];
             id.data = nullptr;
             if (!g_unk_7101d47108)
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
             id.data = &g_unk_7101d47108->empty;
         }
     } else if (self->count > count) {
@@ -113,7 +113,7 @@ struct UnkFrozenAsPlatformInit_b0119 {
             u64 j = 0;
             for (u32 i = 0; i < v->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(base::UnkPooledString));
-                UnkStringPool* pool = g_unk_7101d47108;
+                StringPool* pool = g_unk_7101d47108;
                 old->data = &pool->empty;
                 if ((pool = g_unk_7101d47108)) {
                     if (old->data != &pool->empty) {

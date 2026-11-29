@@ -23,8 +23,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector4D;
 
 struct UnkStruct_71008651c8;
@@ -81,7 +81,7 @@ struct UnkItemLifeTint_l8e12dc {
 };
 
 struct UnkItemLifePart_l8e12dc {
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkItemLifeModelData_l8e12dc {
@@ -181,13 +181,13 @@ static_assert(__builtin_offsetof(UnkItemLife_l8e12dc, tint_time) == 0x384, "UnkI
 
 // A string id built from a string's text (fn_7100000850).
 struct UnkTextStrId_l8e12dc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l8e12dc(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l8e12dc() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -211,7 +211,7 @@ static inline const CRntString& NameString(const CStrId& id) {
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
-static inline bool NameHas(UnkStringData* const& name, const char* str) {
+static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
     if (name == &g_unk_7101d47108->empty)
         return false;

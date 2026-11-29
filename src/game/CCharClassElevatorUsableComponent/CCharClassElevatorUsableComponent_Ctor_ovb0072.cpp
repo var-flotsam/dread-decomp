@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkShipRechargeDef;
 extern char g_unk_7101a91170[];
@@ -21,7 +21,7 @@ struct UnkElevatorUsableDef_ovb0072 {
     CStrId id_0x1d0;
 };
 
-static inline void CopyId_ovb0072(CStrId* id, UnkStringData* data) {
+static inline void CopyId_ovb0072(CStrId* id, StringPoolEntry* data) {
     id->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -30,7 +30,7 @@ static inline void CopyId_ovb0072(CStrId* id, UnkStringData* data) {
 static inline void Construct_ovb0072(UnkElevatorUsableDef_ovb0072* self) {
     fn_7100a7b494(reinterpret_cast<UnkShipRechargeDef*>(self));
     self->vtable = g_unk_7101a91170 + 0x10;
-    UnkStringData* empty = base::global::CStrId::Empty().data;
+    StringPoolEntry* empty = base::global::CStrId::Empty().data;
     CopyId_ovb0072(&self->id_0x1b8, empty);
     CopyId_ovb0072(&self->id_0x1c0, empty);
     CopyId_ovb0072(&self->id_0x1c8, empty);

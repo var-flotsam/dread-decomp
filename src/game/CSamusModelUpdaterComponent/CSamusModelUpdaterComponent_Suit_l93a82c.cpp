@@ -14,8 +14,8 @@
 #include "../CAccessPointCommanderComponent/UnkStrIdHashedInit.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkInventory;
 
@@ -37,11 +37,11 @@ struct UnkSamusModelUpdater_l93a82c {
 // A model name: a string id built from a literal whose length and hash the caller computed
 // (CStrId's layout).
 struct UnkModelName_l93a82c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkModelName_l93a82c(const char* str, u64 length, u64 hash, bool flag);  // fn_71000406dc
     ~UnkModelName_l93a82c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

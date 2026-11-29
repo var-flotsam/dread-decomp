@@ -71,7 +71,7 @@ static_assert(__builtin_offsetof(UnkAnimState_l1757f4, pool) == 0x4c0, "layout")
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

@@ -15,8 +15,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector4D;
 
 void fn_7100d8f1c0(char*);
@@ -159,8 +159,8 @@ UnkResult_0x18_eas fn_7100f6f928(void*, UnkEnvOwner_eas* owner, UnkValueSource_e
     const CFilePathStrId* value = PickArg_eas<CFilePathStrId>(src);
     CFilePathStrId* path = reinterpret_cast<CFilePathStrId*>(target + 8);
     if (path->data != value->data) {
-        UnkStringData* d = value->data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = value->data;
+        StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

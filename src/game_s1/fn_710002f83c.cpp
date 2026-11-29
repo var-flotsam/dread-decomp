@@ -10,16 +10,16 @@
 #include "game/nn/time.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose release decrements and tests the count in two steps.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkNodeId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     ~UnkNodeId() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -33,7 +33,7 @@ struct UnkNodeId {
 };
 
 // Gap: the bytes between the id and the next pointer.
-template <UnkStringPool*& Pool, u32 Gap>
+template <StringPool*& Pool, u32 Gap>
 struct UnkIdNode {
     UnkNodeId<Pool> id;
     u8 unk_0x8[Gap];

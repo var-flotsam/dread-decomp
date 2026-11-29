@@ -12,7 +12,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern "C" int rand();
 extern "C" float fmodf(float x, float y);
@@ -23,12 +23,12 @@ void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
 // Up to four animation ids, one for each mode.
 struct __attribute__((packed)) UnkScenarioIdList_l7e2ecc {
     u32 count;
-    UnkStringData* ids[4];  // 0x4, string ids
+    StringPoolEntry* ids[4];  // 0x4, string ids
 
     UnkScenarioIdList_l7e2ecc() { count = 0; }
     UnkScenarioIdList_l7e2ecc(const UnkScenarioIdList_l7e2ecc& other) {
         for (u64 i = 0; i < other.count; ++i) {
-            UnkStringData* id = other.ids[i];
+            StringPoolEntry* id = other.ids[i];
             ids[i] = id;
             if (&g_unk_7101d47108->empty != id)
                 ++id->ref_count;

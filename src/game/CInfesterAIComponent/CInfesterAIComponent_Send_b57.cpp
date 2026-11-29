@@ -61,12 +61,12 @@ void fn_71005cb424(UnkInfesterAI_b57a3* self, void* arg) {
         }
         self->field_0x146de = false;
         if (UnkFlagTarget* target = self->owner->field_0x228) {
-            base::global::UnkStringData* d = self->field_0x146c8->field_0x510.data;
+            base::global::StringPoolEntry* d = self->field_0x146c8->field_0x510.data;
             if (&g_unk_7101d47108->empty != d)
                 ++d->ref_count;
             hash = d->Key();
             fn_7101172780(target, reinterpret_cast<const char*>(&hash));
-            if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+            if (base::global::StringPool* pool = g_unk_7101d47108) {
                 if (d != &pool->empty && --d->ref_count == 0)
                     StringPool_Release(pool, d);
             }

@@ -22,8 +22,8 @@ void CFileCacheDevice_DestroyAndDelete(UnkObject_7100086e1c* self) {
     fn_7100085d68(self->member_0xb0);
     fn_71000853b8(self->member_0x18);
     // The id is released without being reset: the object is freed next.
-    if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
-        base::global::UnkStringData* data = self->id.data;
+    if (base::global::StringPool* pool = g_unk_7101d47108) {
+        base::global::StringPoolEntry* data = self->id.data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (self->id.data->ref_count == 0)

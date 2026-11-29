@@ -7,21 +7,21 @@
 #include "game/UnkTU1689.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPool;
 
 // A string id that can also be moved from (CStrId's copy; its destructor releases in two steps, as
 // CStrId::Reset does).
-struct UnkMovableStrId_eafcf4 : UnkStrIdBase {
-    UnkMovableStrId_eafcf4(const UnkMovableStrId_eafcf4& other) : UnkStrIdBase(other) {
+struct UnkMovableStrId_eafcf4 : StrIdBase {
+    UnkMovableStrId_eafcf4(const UnkMovableStrId_eafcf4& other) : StrIdBase(other) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
-    UnkMovableStrId_eafcf4(UnkMovableStrId_eafcf4&& other) : UnkStrIdBase(other) {
+    UnkMovableStrId_eafcf4(UnkMovableStrId_eafcf4&& other) : StrIdBase(other) {
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkMovableStrId_eafcf4() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

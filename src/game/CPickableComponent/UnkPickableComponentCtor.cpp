@@ -40,7 +40,7 @@ void fn_71009ccf7c(UnkPickableComponent* self) {
     // The empty file-path id, with the constructor's string lookup folded away.
     self->field_0x58.data = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->field_0x58.data = &g_unk_7101d47200->empty;
     self->field_0x60 = nullptr;
     self->field_0x68 = -1;

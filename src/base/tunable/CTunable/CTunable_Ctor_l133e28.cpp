@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkInlineString_l133e28 {
     base::global::CRntString str;
@@ -16,15 +16,15 @@ struct UnkInlineString_l133e28 {
 };
 
 struct UnkIdsInlineString_l133e28 {
-    UnkStringData* ids[3];
+    StringPoolEntry* ids[3];
     UnkInlineString_l133e28 str;  // 0x18
 };
 static_assert(__builtin_offsetof(UnkIdsInlineString_l133e28, str.field_0x140) == 0x158, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

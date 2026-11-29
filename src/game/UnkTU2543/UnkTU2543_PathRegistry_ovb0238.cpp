@@ -29,9 +29,9 @@ struct UnkPathNode_b0238 {
     void Destroy() {
         fn_71003aa538(reinterpret_cast<UnkTree_b0238*>(tree));
         fn_7101046ac0(reinterpret_cast<CBlackboard*>(board));
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
-            UnkStringData* d = key.data;
+            StringPoolEntry* d = key.data;
             if (d && d != &pool->empty) {
                 --d->ref_count;
                 if (key.data->ref_count == 0) {

@@ -99,7 +99,7 @@ void fn_7100a84d78(UnkMapAcquisition_la84d78* self) {
 
     self->name.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name.data = &g_unk_7101d47108->empty;
 
     UnkMapMachine_la84d78& machine = self->machine;

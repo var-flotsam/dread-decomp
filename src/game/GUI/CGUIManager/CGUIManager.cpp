@@ -35,7 +35,7 @@ UnkLabelVec2 fn_71011b80b8(s32 key, const UnkLabelVec2& v) {
 // the object at +0x8 and the chain at +0x20; ids hash by their data's 64-bit hash at +0x30, the two
 // halves xored, modulo the divisor at +0x114).
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkGuiPathKeyData {
     u8 pad_0x0[0x30];

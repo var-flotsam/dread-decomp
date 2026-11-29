@@ -6,8 +6,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 struct UnkEnumType;
@@ -31,7 +31,7 @@ UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
     pair.second = src->second;
     // A copy of the string id, released by hand: its data pointer stays in a register across the call.
     base::UnkPooledString name = *base::reflection::refl_ArgValue<base::UnkPooledString>(&a[3]);
-    UnkStringData* data = name.data;
+    StringPoolEntry* data = name.data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
     void* result = fn_7100758b14(self, first, second, &pair, reinterpret_cast<const CStrId*>(&name));
@@ -40,7 +40,7 @@ UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_unk_71727115d0), result, true);
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);

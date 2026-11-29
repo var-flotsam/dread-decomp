@@ -15,19 +15,19 @@ using base::global::UnkStringEntry;
 using UnkPathMember_l191198 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
 
 struct UnkStreamPath_l191198 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l191198(const CStrId& id) {
         UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
         ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(this), entry->buffer, true);
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
     }
     ~UnkStreamPath_l191198() { reinterpret_cast<UnkPathMember_l191198*>(this)->~UnkPathMember_l191198(); }
     void operator=(const UnkPathMember_l191198& other) { *reinterpret_cast<UnkPathMember_l191198*>(this) = other; }
 };
 
 struct UnkStreamName_l191198 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l191198(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)

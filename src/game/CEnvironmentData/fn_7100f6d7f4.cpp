@@ -53,14 +53,14 @@ UnkEnvU32IdValuesPair* fn_7100f6d7f4(UnkEnvU32IdValuesPair* self, UnkEnvU32IdVal
 
 // The same in unit 2640 (tools/tu_map.py), with the id from CFilePathStrId's pool.
 struct UnkEnvFilePathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEnvFilePathId& operator=(const UnkEnvFilePathId& other) {
-        using base::global::UnkStringData;
-        using base::global::UnkStringPool;
+        using base::global::StringPoolEntry;
+        using base::global::StringPool;
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

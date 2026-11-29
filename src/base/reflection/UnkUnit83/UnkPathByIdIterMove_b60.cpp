@@ -7,17 +7,17 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id released in two steps (decrement, then reload and test), in the given pool.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkPoolId_b60 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // Releases the id, then takes the other's, leaving it the pool's empty string.
     UnkPoolId_b60& operator=(UnkPoolId_b60&& other) {
-        UnkStringPool* pool = *Pool;
+        StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -33,7 +33,7 @@ struct UnkPoolId_b60 {
         return *this;
     }
     ~UnkPoolId_b60() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

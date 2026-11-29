@@ -14,8 +14,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 using base::math::CVector3D;
 
@@ -80,7 +80,7 @@ UnkHandle fn_7100074354(UnkRumbleManager* manager, const UnkRumbleParams* desc) 
     auto* params = reinterpret_cast<const UnkRumbleParams_l074354*>(desc);
     if (!self->enabled || !self->free_effects)
         return g_unk_7101d586c0;
-    // The path's text, counting the read (UnkStrIdBase::Text on the file-path id).
+    // The path's text, counting the read (StrIdBase::Text on the file-path id).
     ++params->path.data->reads;
     const char* name = params->path.data->text;
     auto* file = reinterpret_cast<UnkRumbleFile_l074354*>(fn_710007454c(manager, name ? name : g_unk_710162e2ed));
@@ -121,16 +121,16 @@ struct UnkRumbleOffset_l074c60 {
 
 // A file-path id (pool g_unk_7101d47200) whose count is a plain int.
 struct UnkRumblePath_l074c60 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumblePath_l074c60(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
+    explicit UnkRumblePath_l074c60(const base::global::FilePathStrIdBase& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     UnkRumblePath_l074c60& operator=(const UnkRumblePath_l074c60& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -142,7 +142,7 @@ struct UnkRumblePath_l074c60 {
         return *this;
     }
     ~UnkRumblePath_l074c60() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

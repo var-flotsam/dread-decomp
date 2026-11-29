@@ -172,8 +172,8 @@ struct UnkShootCamera_ovb0126 {
 // The id's move assignment: the old string released (count tested in two steps, the pool reloaded after a
 // release), then the other's taken, the other left the empty string of a freshly loaded pool.
 static inline void MoveId(base::global::UnkStrId* self, base::global::UnkStrId* other) {
-    using base::global::UnkStringPool;
-    UnkStringPool* pool = g_unk_7101d47108;
+    using base::global::StringPool;
+    StringPool* pool = g_unk_7101d47108;
     if (pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;

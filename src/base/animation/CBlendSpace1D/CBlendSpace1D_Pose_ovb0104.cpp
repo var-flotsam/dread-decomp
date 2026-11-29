@@ -64,7 +64,7 @@ void CBlendSpace1D_Construct(UnkBlendSpace1D13* self) {
     self->field_0x20 = 0;
     self->name.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name.data = &g_unk_7101d47108->empty;
     self->field_0x30 = 0;
     self->field_0x38 = 0;

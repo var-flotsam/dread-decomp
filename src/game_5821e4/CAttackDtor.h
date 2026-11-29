@@ -79,10 +79,10 @@ struct UnkAttackRefArray {
 
 // A string id member; its release decrements and tests the count in two steps.
 struct UnkAttackStrIdRaw {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     void Release() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

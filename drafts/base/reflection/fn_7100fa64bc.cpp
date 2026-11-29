@@ -6,20 +6,20 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 namespace {
 
 struct UnkIdArray {
-    UnkStringData** data;
+    StringPoolEntry** data;
     u32 count;
     u32 pad_0xc;
 };
 
 struct UnkReflRecord {
     u8 pad_0x0[0x20];
-    UnkStringData* path;  // an id of the file-path pool
+    StringPoolEntry* path;  // an id of the file-path pool
     CStrId name;
     CStrId ids[9];
     UnkIdArray idArray;
@@ -35,8 +35,8 @@ static_assert(__builtin_offsetof(UnkReflRecord, pathArray) == 0xa0);
 static_assert(__builtin_offsetof(UnkReflRecord, field_0xc8) == 0xc8);
 
 // Releases an id of the given pool in two steps and leaves the pool's empty id.
-inline void ResetId(UnkStringData*& data, UnkStringPool*& poolRef) {
-    if (UnkStringPool* pool = poolRef) {
+inline void ResetId(StringPoolEntry*& data, StringPool*& poolRef) {
+    if (StringPool* pool = poolRef) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
@@ -48,7 +48,7 @@ inline void ResetId(UnkStringData*& data, UnkStringPool*& poolRef) {
     }
 }
 
-inline void ClearIds(UnkIdArray& array, UnkStringPool*& poolRef) {
+inline void ClearIds(UnkIdArray& array, StringPool*& poolRef) {
     for (u64 i = 0; i < array.count; ++i)
         ResetId(array.data[i], poolRef);
     array.count = 0;

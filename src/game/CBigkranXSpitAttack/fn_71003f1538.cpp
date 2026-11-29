@@ -4,7 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBigkranXSpitAttack.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkSpitOwnerState {
     u8 pad_0x0[0x6f8];
@@ -28,13 +28,13 @@ struct UnkSpitAttackIds {
     UnkSpitOwner* field_0x8;
 };
 
-const UnkStrIdBase* CBigkranXSpitAttack_GetAttackInitAnimId(UnkSpitAttackIds* self) {
+const StrIdBase* CBigkranXSpitAttack_GetAttackInitAnimId(UnkSpitAttackIds* self) {
     UnkSpitOwner* owner = self->field_0x8;
     if (owner) {
         UnkSpitOwnerState* state = owner->field_0x218;
         UnkSpitOwnerTarget* target = owner->field_0x240;
         if (state && target) {
-            const UnkStrIdBase* ids = g_unk_71726c2888;
+            const StrIdBase* ids = g_unk_71726c2888;
             if (state->field_0x6f8 == 6 || state->field_0x6f8 == 1)
                 return target->field_0x14518 == 1 ? &ids[0] : &ids[1];
             return ids;

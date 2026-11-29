@@ -26,7 +26,7 @@ struct UnkInventory;
 
 struct UnkPlayTimelineBySuitEvent_b60 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* ids[4];
+    base::global::StringPoolEntry* ids[4];
 };
 
 struct UnkPlayTimelineBySuitTarget_b60 {
@@ -72,7 +72,7 @@ void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlay
             f32 varia = fn_7101142928(inventory, ItemId_b60(g_unk_717275a498));
             f32 gravity = fn_7101142928(inventory, ItemId_b60(g_unk_717275a458));
             f32 hyper = fn_7101142928(inventory, ItemId_b60(g_unk_717275a418));
-            base::global::UnkStringData* const* id;
+            base::global::StringPoolEntry* const* id;
             if (hyper > 0.0f)
                 id = &self->ids[3];
             else if (gravity > 0.0f)

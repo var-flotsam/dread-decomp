@@ -15,7 +15,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkLifeComponent_A5_b71;
 
@@ -44,12 +44,12 @@ struct UnkShootList_l88fce4 : UnkShootListBase_l88fce4 {
 
 // An empty string id: the pool is created if need be.
 struct UnkShootEmptyId_l88fce4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkShootEmptyId_l88fce4() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
 };

@@ -7,7 +7,7 @@
 #include "game/behaviortree/CInFuryPatrolAction.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkNode_388e20 : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
@@ -48,10 +48,10 @@ void fn_7100388e20(UnkNode_388e20* self) {
     self->field_0x88 = 0;
     self->field_0x90 = 0;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x90 = (u64)&g_unk_7101d47108->empty;
     self->field_0x98.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x98.data = &g_unk_7101d47108->empty;
 }

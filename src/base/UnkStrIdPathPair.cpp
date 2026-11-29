@@ -28,18 +28,18 @@ struct UnkPairText : UnkBufferString<0x100, g_unk_7101a194b8> {
 
 // The ids a string's text gives (fn_7100000850 on the default pool, fn_710001a270 on the
 // file-path pool), as temporaries that are moved out of.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkTextId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextId(const UnkPairText& text) {
         if (&Pool == &g_unk_7101d47108)
-            CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), *text.Str(), true);
+            CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *text.Str(), true);
         else
-            fn_710001a270(reinterpret_cast<UnkFilePathStrIdBase*>(this), *text.Str(), true);
+            fn_710001a270(reinterpret_cast<FilePathStrIdBase*>(this), *text.Str(), true);
     }
     ~UnkTextId() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -51,9 +51,9 @@ struct UnkTextId {
 
 // Releases an id in two steps (the id and its count reloaded after the decrement, the pool after
 // a release), leaving the empty id when there is a pool.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 static inline void UnkResetId(base::UnkStrIdMemberOf<Pool>& id) {
-    if (UnkStringPool* pool = Pool) {
+    if (StringPool* pool = Pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
@@ -73,10 +73,10 @@ static inline void UnkTakeId(base::UnkStrIdMember& id, UnkTextId<g_unk_7101d4710
     other.data = &g_unk_7101d47108->empty;
 }
 
-// The path's: the release without the reset (UnkStrIdBase::MoveFrom on the file-path pool).
+// The path's: the release without the reset (StrIdBase::MoveFrom on the file-path pool).
 static inline void UnkTakeId(base::UnkStrIdMemberOf<g_unk_7101d47200>& id,
                              UnkTextId<g_unk_7101d47200>&& other) {
-    UnkStringPool* pool = g_unk_7101d47200;
+    StringPool* pool = g_unk_7101d47200;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
@@ -162,7 +162,7 @@ void fn_710001acf8(UnkPathListTable* self, const CStrId* key,
         fn_7100018450(reinterpret_cast<UnkResPathVec*>(&list), new_capacity);
         // Copied bitwise, then the reference taken: the pool is reloaded after the store.
         CFilePathStrId* slot = &list.data[list.count];
-        UnkStringData* value = it->data;
+        StringPoolEntry* value = it->data;
         __builtin_memcpy(slot, &value, sizeof(value));
         if (&g_unk_7101d47200->empty != value)
             ++value->ref_count;

@@ -31,7 +31,7 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The object the component acts on.
 struct UnkTeleporterObject_b0233 {

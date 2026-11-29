@@ -29,8 +29,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkInventory;
 struct UnkStruct_71008c0c74;
@@ -171,7 +171,7 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
     self->id_0x328.data = nullptr;
     __builtin_memset(&self->field_0x310, 0, 0xd);
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->id_0x328.data = &g_unk_7101d47200->empty;
     self->field_0x330 = false;
     self->field_0x334 = 0.0f;
@@ -193,8 +193,8 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
 
 // Releases a string id in two steps (the count is reloaded after the decrement) and leaves the
 // pool's empty id.
-static inline void ReleaseId(UnkStringData** data, UnkStringPool** pools) {
-    if (UnkStringPool* pool = *pools) {
+static inline void ReleaseId(StringPoolEntry** data, StringPool** pools) {
+    if (StringPool* pool = *pools) {
         if (*data && *data != &pool->empty) {
             --(*data)->ref_count;
             if ((*data)->ref_count == 0) {

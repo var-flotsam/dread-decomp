@@ -16,26 +16,26 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // ---- Path records
 
 // A file-path id, released in two steps.
-struct UnkRecPath_b0213 : base::global::UnkFilePathStrIdBase {
+struct UnkRecPath_b0213 : base::global::FilePathStrIdBase {
     // The empty path (as CFilePathStrId's default constructor).
     __attribute__((always_inline)) UnkRecPath_b0213() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
+            base::global::EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
-    UnkRecPath_b0213(const UnkRecPath_b0213& other) : UnkFilePathStrIdBase(other) {
+    UnkRecPath_b0213(const UnkRecPath_b0213& other) : FilePathStrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     ~UnkRecPath_b0213() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -265,7 +265,7 @@ void* fn_7101000928(void* dst, const void* src) {
 struct UnkCollection_U2640x18_A6_b67;
 
 struct UnkPathPoint_b0213 {
-    UnkStringData* name;
+    StringPoolEntry* name;
     f32 x, y;
     f32 z;
     u32 unk_0x14;
@@ -276,7 +276,7 @@ struct UnkPathPoint_b0213 {
         z = other.z;
     }
     ~UnkPathPoint_b0213() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {
@@ -525,7 +525,7 @@ template <class Node>
 __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b0213<Node>* self) {
     self->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id.data = &g_unk_7101d47108->empty;
     self->allocator = GetDefaultAllocator();
     self->flags = 0xe;

@@ -8,7 +8,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A callback bound to an object: {unused, object, function}.
 struct UnkBoundCall {
@@ -49,8 +49,8 @@ struct UnkGuiObject_71011df648 {
     UnkBoundCall field_0x488;
     u32 field_0x4a0;
     bool field_0x4a4;
-    UnkStringData* field_0x4a8;  // CStrId
-    UnkStringData* field_0x4b0;  // CFilePathStrId
+    StringPoolEntry* field_0x4a8;  // CStrId
+    StringPoolEntry* field_0x4b0;  // CFilePathStrId
     void* field_0x4b8;
 };
 
@@ -105,11 +105,11 @@ void fn_71011df648(UnkGuiObject_71011df648* self) {
     Bind(&self->field_0x488, self, fn_71011e7ed8);
     self->field_0x4a0 = 0;
     self->field_0x4a4 = false;
-    UnkStringData* id = base::global::CStrId::Empty().data;
+    StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0x4a8 = id;
     if (&g_unk_7101d47108->empty != id)
         ++id->ref_count;
-    UnkStringData* path = g_unk_7101d470e8.data;
+    StringPoolEntry* path = g_unk_7101d470e8.data;
     self->field_0x4b0 = path;
     if (&g_unk_7101d47200->empty != path)
         ++path->ref_count;

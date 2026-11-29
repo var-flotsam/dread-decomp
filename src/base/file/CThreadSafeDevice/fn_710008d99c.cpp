@@ -16,12 +16,12 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 namespace {
 
-// The path's text, counting the read (UnkStrIdBase::Text, on a file-path id).
+// The path's text, counting the read (StrIdBase::Text, on a file-path id).
 inline const char* Chars(const CFilePathStrId& id) {
     ++id.data->reads;
     return id.data->text ? id.data->text : g_unk_710162e2ed;
@@ -38,13 +38,13 @@ struct UnkPart200_l08d99c : UnkString200_l08d99c {
 
 // A string id built from a string's text, out of line (fn_7100000850), moved out of.
 struct UnkTextStrId_l08d99c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l08d99c(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l08d99c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -55,9 +55,9 @@ struct UnkTextStrId_l08d99c {
 };
 
 // Releases `id` (leaving the pool's empty string), then takes `other`'s string, leaving `other` empty.
-template <UnkStringPool*& Pool, class Id, class Other>
+template <StringPool*& Pool, class Id, class Other>
 inline void ReleaseAndTake(Id* id, Other&& other) {
-    if (UnkStringPool* pool = Pool) {
+    if (StringPool* pool = Pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

@@ -20,19 +20,19 @@ using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
-template <UnkStringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
+template <StringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
 struct UnkReleasedStrIdT {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
     // reloads the pool.
     UnkReleasedStrIdT(UnkReleasedStrIdT&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &(*Pool)->empty;
     }
     ~UnkReleasedStrIdT() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -46,7 +46,7 @@ struct UnkReleasedStrIdT {
     // Releases the id, then takes the other's (a string id re-reads the pool for the other's empty
     // string, a file path id usually keeps the one read for the release).
     UnkReleasedStrIdT& operator=(UnkReleasedStrIdT&& other) {
-        UnkStringPool* pool = *Pool;
+        StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

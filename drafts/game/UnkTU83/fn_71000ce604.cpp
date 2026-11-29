@@ -7,11 +7,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // Takes the id and leaves the empty one behind.
 static inline void MoveConstruct(CStrId* dst, CStrId* src) {
-    new (dst) UnkStrIdBase(*src);
+    new (dst) StrIdBase(*src);
     src->data = &g_unk_7101d47108->empty;
 }
 

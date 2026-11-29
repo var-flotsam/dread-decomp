@@ -6,7 +6,7 @@
 #include <stddef.h>
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStrIdPair_l58a070 {
     CStrId ids[2];
@@ -16,18 +16,18 @@ struct UnkStrIdPair_l58a070 {
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 
-void fn_710058a070(void* self, const UnkStrIdBase* ids, size_t count) {
+void fn_710058a070(void* self, const StrIdBase* ids, size_t count) {
     UnkStrIdPair_l58a070* pair = static_cast<UnkStrIdPair_l58a070*>(self);
     for (u32 i = 0; i < 2; ++i)
         InitEmptyStrId(&pair->ids[i]);
     u64 n = static_cast<u32>(count);
     if (n < 3) {
         u32 i = 0;
-        for (const UnkStrIdBase* it = ids; it != ids + count; ++it, ++i) {
+        for (const StrIdBase* it = ids; it != ids + count; ++it, ++i) {
             CStrId id(static_cast<const CStrId&>(*it));
             pair->ids[i] = id;
         }

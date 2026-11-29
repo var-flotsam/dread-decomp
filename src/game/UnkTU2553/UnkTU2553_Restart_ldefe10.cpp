@@ -24,8 +24,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 struct UnkSoundMgr;
@@ -147,8 +147,8 @@ static inline void Assign(CRntString& dst, const CRntString& src) {
 static inline void Assign(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data == src.data)
         return;
-    UnkStringData* incoming = src.data;
-    UnkStringPool* pool = g_unk_7101d47200;
+    StringPoolEntry* incoming = src.data;
+    StringPool* pool = g_unk_7101d47200;
     if (incoming != &pool->empty)
         ++incoming->ref_count;
     if (dst.data != &pool->empty) {

@@ -6,7 +6,7 @@
 #include "types.h"
 
 struct UnkId_968a84 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkId_968a84(const UnkId_968a84& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)

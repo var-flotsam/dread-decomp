@@ -13,7 +13,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::UnkReflObject;
@@ -80,8 +80,8 @@ struct UnkComputeAttackPosition_l37d2c4 {
     u8 pad_0x3c[0xc];
     bool field_0x48;
     u8 pad_0x49[7];
-    UnkStringData* position_record;  // 0x50
-    UnkStringData* found_record;     // 0x58
+    StringPoolEntry* position_record;  // 0x50
+    StringPoolEntry* found_record;     // 0x58
 };
 
 static inline CVector3D Translation(const UnkAttackPositionActor_l37d2c4* actor) {

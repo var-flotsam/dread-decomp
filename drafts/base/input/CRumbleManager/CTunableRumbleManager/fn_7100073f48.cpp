@@ -90,7 +90,7 @@ static_assert(__builtin_offsetof(UnkRumbleManager_l073f48, field_0x21e0) == 0x21
 static inline bool Contains(const UnkFileHashMap* m, const FileKey* key) {
     if (!m->field_0x18)
         return false;
-    base::global::UnkStringData* k = key->data;
+    base::global::StringPoolEntry* k = key->data;
     u32 h = k->hash[0] ^ k->hash[1];
     u32 i = h % m->bucket_count;
     UnkFileHashNode** slot = m->buckets + i;

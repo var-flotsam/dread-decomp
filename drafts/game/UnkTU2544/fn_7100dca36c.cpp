@@ -68,7 +68,7 @@ struct UnkRushLevel_b0195 {
 
 struct UnkRushMessage_b0195 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* field_0x18;
+    base::global::StringPoolEntry* field_0x18;
 };
 
 // The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).

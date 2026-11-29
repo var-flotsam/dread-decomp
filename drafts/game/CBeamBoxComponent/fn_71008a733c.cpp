@@ -50,7 +50,7 @@ struct UnkBeamBox_l8a733c {
     UnkVec3_l8a733c from;  // 0x448
     UnkVec3_l8a733c to;    // 0x454
     u8 pad_0x460[0x478 - 0x460];
-    base::global::UnkStrIdBase track;  // 0x478
+    base::global::StrIdBase track;  // 0x478
 };
 static_assert(__builtin_offsetof(UnkBeamBox_l8a733c, track) == 0x478, "layout");
 

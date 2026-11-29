@@ -16,7 +16,7 @@ struct UnkPathObject_l19a110 {
     virtual void vf_0x10();
     s32 ref_count;  // 0x8
     u8 pad_0xc[0x304];
-    base::global::UnkStringData* path;  // 0x310
+    base::global::StringPoolEntry* path;  // 0x310
 };
 static_assert(__builtin_offsetof(UnkPathObject_l19a110, path) == 0x310, "layout");
 

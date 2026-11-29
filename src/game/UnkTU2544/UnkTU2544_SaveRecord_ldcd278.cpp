@@ -17,7 +17,7 @@
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 using unk_static_init::UnkEnumType;
 
 using UnkKeyedWords = base::global::CRntSmallDictionary<u32, u32>;

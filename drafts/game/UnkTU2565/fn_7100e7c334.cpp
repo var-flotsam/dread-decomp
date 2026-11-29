@@ -29,7 +29,7 @@ void fn_7100e7c334(UnkTable_e7c334* self) {
     memset(self, 0, 0x5f78);
     self->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id.data = &g_unk_7101d47108->empty;
     self->field_0x8 = 0;
     self->field_0x10 = 0;

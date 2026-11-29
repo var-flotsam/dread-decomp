@@ -10,7 +10,7 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
 struct UnkFXReleasedStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkFXReleasedStrId(const UnkFXReleasedStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -19,7 +19,7 @@ struct UnkFXReleasedStrId {
     UnkFXReleasedStrId(UnkFXReleasedStrId&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
 
     ~UnkFXReleasedStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

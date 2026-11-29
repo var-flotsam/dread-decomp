@@ -355,7 +355,7 @@ bool fn_7100100b1c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
             // that nothing below changes the id (its fn_71000f63b0 does not keep the address).
             UnkPathIdSlot_CSoundSystemATK slot;
             new (&slot.id) CFilePathStrId(fn_71000f63b0(UnkBuiltPathId(name).id));
-            base::global::UnkStringData* data = slot.id.data;
+            base::global::StringPoolEntry* data = slot.id.data;
             if (files->field_0x4d0) {
                 u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(data) + 0x30);
                 u32 key32 = key;
@@ -385,7 +385,7 @@ bool fn_7100100b1c(UnkSoundSystemATK* self, const CFilePathStrId& path) {
                     }
                 }
             }
-            if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+            if (base::global::StringPool* pool = g_unk_7101d47200) {
                 if (data && data != &pool->empty) {
                     if (--data->ref_count == 0) {
                         StringPool_Release(pool, data);
@@ -436,9 +436,9 @@ f32 fn_71000fe1f8(UnkSoundSystemATK* self, const CFilePathStrId& path) {
         fn_710006691c(mutex);
         UnkPathIdSlot_CSoundSystemATK slot;
         new (&slot.id) CFilePathStrId(fn_71000f63b0(path));
-        base::global::UnkStringData* data = slot.id.data;
+        base::global::StringPoolEntry* data = slot.id.data;
         u64 key = *reinterpret_cast<u64*>(reinterpret_cast<char*>(data) + 0x30);
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -873,7 +873,7 @@ bool fn_71000f7800(UnkSoundSystemATK* self) {
                                         nullptr,
                                         base::global::CStrId::Empty(),
                                         g_unk_7101d470e8,
-                                        base::global::CFilePathStrId(base::global::UnkStrIdInline(), nullptr, true),
+                                        base::global::CFilePathStrId(base::global::StrIdInline(), nullptr, true),
                                         nullptr,
                                         reinterpret_cast<void (*)()>(fn_71000204c4),
                                         nullptr,

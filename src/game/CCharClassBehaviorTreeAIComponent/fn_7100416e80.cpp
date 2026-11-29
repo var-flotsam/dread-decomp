@@ -8,8 +8,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100db3f24(UnkPathRegistry* self, CFilePathStrId* id);
 // The registry and the vtable come from UnkPathRegistry.h, the shared id g_unk_7101d470e8 from
@@ -38,10 +38,10 @@ void fn_7100416e80(UnkStruct_7100416e80* self) {
         fn_7100db3f24(GetManager(), &self->sBehaviorTreePath);
         // Copy-assignment from the shared id, inlined (CFilePathStrId has none yet): retain the
         // new id, release the old one, as CStrId's on the other pool.
-        UnkStringData*& data = self->sBehaviorTreePath.data;
+        StringPoolEntry*& data = self->sBehaviorTreePath.data;
         if (data != g_unk_7101d470e8.data) {
-            UnkStringData* d = g_unk_7101d470e8.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = g_unk_7101d470e8.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -53,8 +53,8 @@ void fn_7100416e80(UnkStruct_7100416e80* self) {
         }
     }
     // The id's destructor, inlined (decrement and test in two steps).
-    if (UnkStringPool* pool = g_unk_7101d47200) {
-        UnkStringData*& data = self->sBehaviorTreePath.data;
+    if (StringPool* pool = g_unk_7101d47200) {
+        StringPoolEntry*& data = self->sBehaviorTreePath.data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {

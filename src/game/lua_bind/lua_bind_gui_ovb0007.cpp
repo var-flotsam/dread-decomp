@@ -305,11 +305,11 @@ int DispatchEvent(lua_State* L) {
 
 // An empty string id: the pool is made first if needed.
 struct UnkEmptyStrId_b0007 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkEmptyStrId_b0007() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkEmptyStrId_b0007() { Id()->~CStrId(); }
@@ -466,7 +466,7 @@ int WriteEmmyDeathToBlackboard(lua_State* L) {
 
 // A string id released in two steps (the count is reloaded after the decrement), as CStrId::Reset.
 struct UnkListedId_b0007 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkListedId_b0007(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
@@ -476,13 +476,13 @@ struct UnkListedId_b0007 {
 
 // The request's id argument: a counted copy, released in one step.
 struct UnkIdArg_b0007 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkIdArg_b0007(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkIdArg_b0007() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && &pool->empty != data) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

@@ -10,17 +10,17 @@ using namespace base::global;
 
 // A file-path id whose destructor decrements and tests in two steps.
 struct UnkMovedFilePathId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
     // reloads the pool.
     UnkMovedFilePathId(UnkMovedFilePathId&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &g_unk_7101d47200->empty;
     }
     ~UnkMovedFilePathId() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

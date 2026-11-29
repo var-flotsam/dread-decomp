@@ -24,17 +24,17 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
 struct UnkReleasedStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
     // reloads the pool.
     UnkReleasedStrId(UnkReleasedStrId&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkReleasedStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -316,7 +316,7 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
     }
     if (UnkReleasedStrId* src = self->keys) {
         for (u32 i = 0; i < self->count; ++i, ++src) {
-            UnkStringData* data = src->data;
+            StringPoolEntry* data = src->data;
             __builtin_memcpy(&keys[i], &data, sizeof(data));
             if (&g_unk_7101d47108->empty != data)
                 ++data->ref_count;
@@ -349,7 +349,7 @@ static inline UnkIdMap<V>* Assign(UnkIdMap<V>* self, const UnkIdMap<V>* other) {
             AssignValue(&self->values[i], &other->values[i]);
         self->count = other->count;
         for (u32 i = 0; i < self->count; ++i) {
-            UnkStringData* data = other->keys[i].data;
+            StringPoolEntry* data = other->keys[i].data;
             self->keys[i] = data;
             if (&g_unk_7101d47108->empty != data)
                 ++data->ref_count;
@@ -375,9 +375,9 @@ void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
 // fn_7100e4a1d0 and copied by fn_7100e4fd1c, both in fn_7100e4fd1c.cpp).
 struct UnkRecord60_241948 {
     u32 field_0x0[10];
-    UnkStringData* id_0x28;
-    UnkStringData* id_0x30;
-    UnkStringData** ids;
+    StringPoolEntry* id_0x28;
+    StringPoolEntry* id_0x30;
+    StringPoolEntry** ids;
     u32 count;
     u32 capacity;
     u32 step;
@@ -390,7 +390,7 @@ struct UnkRecord60_241948 {
         for (u32 i = 0; i < 10; ++i)
             field_0x0[i] = other.field_0x0[i];
         id_0x28 = other.id_0x28;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         other.id_0x28 = empty;
         id_0x30 = other.id_0x30;
         other.id_0x30 = empty;

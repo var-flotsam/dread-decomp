@@ -19,21 +19,21 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // An id released in two steps (the original reloads the id and its count after the decrement).
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkRegistryEntryId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // Empty: the pointer is cleared before the pool is made sure of.
     UnkRegistryEntryId() : data(nullptr) {
         if (!*Pool) {
             if (Pool == &g_unk_7101d47200)
-                base::global::UnkEnsureFilePathPool();
+                base::global::EnsureFilePathPool();
             else
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
         }
         data = &(*Pool)->empty;
     }
@@ -50,7 +50,7 @@ struct UnkRegistryEntryId {
             ++data->ref_count;
     }
     ~UnkRegistryEntryId() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

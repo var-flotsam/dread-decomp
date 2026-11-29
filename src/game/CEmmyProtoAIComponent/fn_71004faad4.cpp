@@ -16,7 +16,7 @@ void fn_71004fd50c();
 
 struct UnkCallback {
     u64 field_0x0;
-    base::global::UnkStringData* field_0x8;
+    base::global::StringPoolEntry* field_0x8;
     u32 field_0x10;
     u64 field_0x18;
     UnkComponent_71004faad4* field_0x20;
@@ -25,7 +25,7 @@ struct UnkCallback {
 
     __attribute__((always_inline)) explicit UnkCallback(UnkComponent_71004faad4* owner) : field_0x0(0), field_0x8(nullptr) {
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         field_0x8 = &g_unk_7101d47108->empty;
         field_0x10 = 0;
         field_0x18 = 0;

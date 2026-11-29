@@ -17,13 +17,13 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPool;
 using base::snd::UnkSoundSystemATK;
 
 // A file-path id's pooled string (whose CRC-64 is the file's key). It is a whole CRntString in the
-// original; UnkStringData lays out only its text and key.
-static inline const CRntString& PooledString(const UnkFilePathStrIdBase& id) {
+// original; StringPoolEntry lays out only its text and key.
+static inline const CRntString& PooledString(const FilePathStrIdBase& id) {
     return id.data->String();
 }
 
@@ -38,10 +38,10 @@ static inline const char* PathChars(const CFilePathStrId& id) {
 }
 
 // A file-path id built from a string out of line (fn_710001a270) and released like one.
-struct UnkBuiltPathId_l100804 : UnkFilePathStrIdBase {
+struct UnkBuiltPathId_l100804 : FilePathStrIdBase {
     explicit UnkBuiltPathId_l100804(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkBuiltPathId_l100804() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -51,7 +51,7 @@ struct UnkBuiltPathId_l100804 : UnkFilePathStrIdBase {
             data = &pool->empty;
         }
     }
-    const CFilePathStrId& Id() const { return static_cast<const CFilePathStrId&>(static_cast<const UnkFilePathStrIdBase&>(*this)); }
+    const CFilePathStrId& Id() const { return static_cast<const CFilePathStrId&>(static_cast<const FilePathStrIdBase&>(*this)); }
 };
 
 // A loaded file of the sound system's map: its key, how many users it has, and the next node of its

@@ -112,7 +112,7 @@ static inline const CStrId& ArchivesSectionId() {
     return GameManagerIdTable().field_0x1be8;
 }
 
-static inline bool SameId(const base::global::UnkStrIdBase& a, const base::global::UnkStrIdBase& b) {
+static inline bool SameId(const base::global::StrIdBase& a, const base::global::StrIdBase& b) {
     return a.data == b.data;
 }
 

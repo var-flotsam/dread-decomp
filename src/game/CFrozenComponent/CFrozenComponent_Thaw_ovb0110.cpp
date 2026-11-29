@@ -17,8 +17,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct CFrozenComponent2;
 template <u32 Offset>
@@ -31,11 +31,11 @@ void fn_7101177a70(void* handle, u64 key);
 struct UnkFrozenNodeMap_ov110 {
     u8 pad_0x0[0x78];
     base::reflection::UnkReflObject** values;  // 0x78
-    UnkStringData** keys;                      // 0x80
+    StringPoolEntry** keys;                      // 0x80
     u32 count;                                 // 0x88
 };
 
-static inline base::reflection::UnkReflObject** Find_ov110(UnkFrozenNodeMap_ov110* map, UnkStringData* const& key) {
+static inline base::reflection::UnkReflObject** Find_ov110(UnkFrozenNodeMap_ov110* map, StringPoolEntry* const& key) {
     for (u32 i = 0; i < map->count; ++i)
         if (map->keys[i] == key)
             return &map->values[i];
@@ -92,7 +92,7 @@ void fn_71007facf4(UnkFrozenComponent_ov110* self) {
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetTrackIds(&track, &blend)) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (track.data != &pool->empty && blend.data != &pool->empty) {
             self->start = self->value;
             self->target = 0.0f;
@@ -109,7 +109,7 @@ void CFrozenComponent_TickLayerWeightLerp(UnkSmOwner_A5_b62<0x228>* owner, f32 d
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetThawIds(&track, &blend)) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (track.data != &pool->empty && blend.data != &pool->empty &&
             !fn_7101179c3c(self->owner->animation, Hash_ov110(track))) {
             f32 value = self->value;
@@ -136,7 +136,7 @@ void CFrozenComponent_SetBlendLayerNodeWeight(CFrozenComponent2* component, f32 
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetThawIds(&track, &blend)) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (track.data != &pool->empty && blend.data != &pool->empty) {
             UnkAnimationComponent* animation = self->owner->animation;
             if (animation) {

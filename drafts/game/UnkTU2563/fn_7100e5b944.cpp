@@ -3,18 +3,18 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkMinimapEntry {
     u32 field_0x0[6];
-    UnkStringData* name;
+    StringPoolEntry* name;
     u16 field_0x20;
     u8 pad_0x22[6];
 };
 
 struct UnkMinimapData {
     UnkMinimapEntry* entries;
-    UnkStringData** names;
+    StringPoolEntry** names;
     u32 count;
     u32 pad_0x14;
     u32 field_0x18;
@@ -24,7 +24,7 @@ struct UnkMinimapData {
 
 void fn_7100e5ba88(void*, u32);
 
-static inline void AddRef(UnkStringData* d) {
+static inline void AddRef(StringPoolEntry* d) {
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;
 }
@@ -55,7 +55,7 @@ void fn_7100e5b944(UnkMinimapData* self, const UnkMinimapData* src) {
     }
     self->count = src->count;
     for (u64 i = 0; i < self->count; ++i) {
-        UnkStringData* n = src->names[i];
+        StringPoolEntry* n = src->names[i];
         self->names[i] = n;
         AddRef(n);
     }

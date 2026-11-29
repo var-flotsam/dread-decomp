@@ -126,8 +126,8 @@ void fn_7100909368(UnkWaterPoolComponent_b0086* self) {
     AssignRef(&self->platform, GetWeakHandle(platform));
 }
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkCallbackSetVector;
 
@@ -154,8 +154,8 @@ struct UnkWaterPoolArray_b0086 {
 };
 
 // Releases a string id in two steps (the id and its count reloaded after the decrement).
-static inline void ReleaseId(UnkStringData** id) {
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+static inline void ReleaseId(StringPoolEntry** id) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
@@ -171,11 +171,11 @@ struct UnkWaterPoolComponent2_b0086 : UnkBaseComponent {
     u8 pad_0x40[0xc90 - 0x40];
     UnkWaterPoolArray_b0086 callbacks;  // 0xc90, the callback sets (fn_710090dbb4.cpp)
     u8 pad_0xcb8[0x10];
-    UnkStringData* field_0xcc8;  // CStrId
+    StringPoolEntry* field_0xcc8;  // CStrId
     UnkOwnedStrIdTable field_0xcd0;
     u8 pad_0xcf8[8];
     UnkWaterPoolArray_b0086 field_0xd00;
-    UnkStringData* field_0xd28;  // CStrId
+    StringPoolEntry* field_0xd28;  // CStrId
     u8 pad_0xd30[8];
     UnkCollisionObject* collision;  // 0xd38
 };

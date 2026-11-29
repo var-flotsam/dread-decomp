@@ -9,7 +9,7 @@
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkListener_4495a8 {
     void** vtable;
@@ -19,7 +19,7 @@ struct UnkListener_4495a8 {
 struct UnkNode_4495a8 : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
     base::UnkNamedEntry field_0x30;
-    UnkStrIdBase field_0x60;
+    StrIdBase field_0x60;
     u16 field_0x68;
     u8 pad_0x6a[10];
     UnkPacked<u64> field_0x74;
@@ -40,7 +40,7 @@ void fn_71004495a8(UnkNode_4495a8* self) {
     CRntString_ConstructFromCString(&self->field_0x30, "");
     self->field_0x60.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x60.data = &g_unk_7101d47108->empty;
     self->field_0x68 = 1;
     self->field_0x74.v = 0;

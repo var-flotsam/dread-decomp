@@ -7,7 +7,7 @@
 
 struct UnkGuiButtonIds {
     u8 unk_0x0[0x230];
-    base::global::UnkStringData* ids[2];  // CStrIds' data
+    base::global::StringPoolEntry* ids[2];  // CStrIds' data
 };
 
 void fn_71011bf71c(UnkGuiButtonIds* self) {

@@ -113,7 +113,7 @@ void fn_71007aa1d0(UnkCutsceneComponent_l7aa1d0* self) {
     if (self->subareas.count && !self->active_subareas.count) {
         UnkSubareaManager_l7aa1d0* manager = static_cast<UnkSubareaManager_l7aa1d0*>(SubareaManager());
         // An empty id the original builds and drops around the search without reading it.
-        CStrId none(base::global::UnkStrIdInline(), nullptr, false);
+        CStrId none(base::global::StrIdInline(), nullptr, false);
         for (UnkSubareaEntry_l7aa1d0& entry : manager->entries) {
             for (base::UnkStrIdMember* name = self->subareas.begin(); name != self->subareas.end(); ++name) {
                 if (entry.name.data == name->data) {

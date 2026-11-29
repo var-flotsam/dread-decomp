@@ -37,7 +37,7 @@ struct UnkDropEvent_ovb0267 {
 
 struct UnkDropNode_ovb0267 {
     u8 pad_0x0[0xe8];
-    base::global::UnkStringData* field_0xe8;
+    base::global::StringPoolEntry* field_0xe8;
     u8 field_0xf0[0x40];
 };
 

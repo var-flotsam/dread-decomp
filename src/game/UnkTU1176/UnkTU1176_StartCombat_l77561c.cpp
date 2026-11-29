@@ -15,23 +15,23 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The id's text, counting the read.
-static inline const char* const& TextOf(UnkStringData* const& id) {
+static inline const char* const& TextOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->text;
 }
 
 // The id's whole string, counting the read.
-static inline const CRntString& StringOf(UnkStringData* const& id) {
+static inline const CRntString& StringOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->String();
 }
 
 struct UnkCentralUnitActor_l77561c {
     u8 pad_0x0[0x30];
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkCentralUnitTarget_l77561c : base::UnkRefCounted {
@@ -48,7 +48,7 @@ struct UnkCentralUnitProto_l77561c {
     u32 state;
     u8 pad_0x9a4[4];
     base::UnkRefHandle handle;
-    UnkStringData* combat_id;
+    StringPoolEntry* combat_id;
 
     // The target behind the actor reference, resolving it first in state 1.
     UnkCentralUnitTarget_l77561c* Target() {

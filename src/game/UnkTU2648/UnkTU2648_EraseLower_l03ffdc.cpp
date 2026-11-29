@@ -8,7 +8,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::UnkHashedString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkIdMap_l03f804;
 struct UnkIdNode_l03f804;
@@ -16,7 +16,7 @@ UnkIdNode_l03f804* fn_710103f804(UnkIdMap_l03f804* self, const CStrId* key);
 
 // A node of the map: its key first, the bucket chain at +0x5e8.
 struct UnkIdNode_l03ffdc {
-    UnkStringData* key;
+    StringPoolEntry* key;
     u8 unk_0x8[0x5e0];
     UnkIdNode_l03ffdc* chain;  // 0x5e8
 };
@@ -30,7 +30,7 @@ struct UnkIdMap_l03ffdc {
 };
 
 // The bucket a key hashes to; null while there are none.
-inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, UnkStringData* const& key) {
+inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* const& key) {
     if (!map->count)
         return nullptr;
     const UnkHashedString* hashed = static_cast<const UnkHashedString*>(key);
@@ -40,7 +40,7 @@ inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, UnkStringData* 
 }
 
 // The node of a key, or null.
-inline UnkIdNode_l03ffdc* Find_l03ffdc(UnkIdMap_l03ffdc* map, UnkStringData* const& key) {
+inline UnkIdNode_l03ffdc* Find_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* const& key) {
     if (UnkIdNode_l03ffdc** b = Bucket_l03ffdc(map, key))
         for (UnkIdNode_l03ffdc* n = *b; n; n = n->chain)
             if (n->key == key)
@@ -87,13 +87,13 @@ inline UnkInlineString_l03ffdc LowerCase_l03ffdc(const char* text) {
 
 // A string id built from a string (fn_7100000850), released as CStrId is.
 struct UnkKeyId_l03ffdc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkKeyId_l03ffdc(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkKeyId_l03ffdc() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

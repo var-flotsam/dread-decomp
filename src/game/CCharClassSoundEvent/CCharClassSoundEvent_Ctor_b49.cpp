@@ -46,7 +46,7 @@ void fn_7100cde6ac(UnkSoundEvent_b49* self) {
         new (&id) CFilePathStrId("", true);
     self->sNode.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->sNode.data = &g_unk_7101d47108->empty;
     self->fVolume = 1.0f;
     self->fRadiusMinAttenuation = 500.0f;

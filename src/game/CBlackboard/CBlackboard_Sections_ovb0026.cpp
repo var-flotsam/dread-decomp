@@ -34,7 +34,7 @@ extern template void base::UnkCloneKeyedArray<UnkClone_fn_710104afb4>::Reserve(u
 
 template <class T>
 struct UnkKeyedArray_b62a1;
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
 using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
 void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity);
@@ -123,7 +123,7 @@ CBlackboard::CSection** fn_7101048588(UnkSectionArray_b0026* self, CBlackboard::
         CStrId* keys = self->keys;
         last = self->count - 1;
         __builtin_memcpy(&keys[i], &keys[last], sizeof(CStrId));
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
         __builtin_memcpy(&keys[last], &empty, sizeof(empty));
         self->keys[self->count - 1].Reset();
     }
@@ -180,7 +180,7 @@ struct UnkBuiltStrId_b0026 {
 // Constructs a copy of `src` at `dst`; the pointer is stored untyped (the original reloads the
 // array after it).
 static inline void CopyId(CStrId* dst, const CStrId& src) {
-    base::global::UnkStringData* data = src.data;
+    base::global::StringPoolEntry* data = src.data;
     __builtin_memcpy(dst, &data, sizeof(data));
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;

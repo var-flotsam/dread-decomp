@@ -11,13 +11,13 @@ using namespace base::global;
 char* fn_710104ff64(void*, u32);  // as src/clones/ declares it
 
 struct UnkFXPoolRecord_b42a3 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 value;
 };
 
 void fn_710104f7a4(void* self, const u32* key, UnkFXPoolRecord_b42a3* other) {
     auto* e = reinterpret_cast<UnkFXPoolRecord_b42a3*>(fn_710104ff64(self, *key));
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_unk_7101d47200) {
         if (e->id && e->id != &pool->empty) {
             --e->id->ref_count;
             if (e->id->ref_count == 0) {

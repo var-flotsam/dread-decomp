@@ -16,9 +16,9 @@ struct UnkIdRecord_lec4d1c {
 };
 
 // Releases an id and leaves it empty, the count decremented, then tested (as CStrId::Reset).
-static inline void Release(base::global::UnkStrIdBase* id) {
+static inline void Release(base::global::StrIdBase* id) {
     using namespace base::global;
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

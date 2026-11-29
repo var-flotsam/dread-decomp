@@ -19,7 +19,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassAreaFXComponent::refl_AddAttributes(CClass*) {}
 void CCharClassAreaFXComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CCharClassAreaFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "", true)));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CCharClassAreaFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "", true)));
     DREAD_REFLECTED_FIELD(f32, "fScale", offsetof(CCharClassAreaFXComponent, fScale), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fScaleRandom", offsetof(CCharClassAreaFXComponent, fScaleRandom), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vRotation", offsetof(CCharClassAreaFXComponent, vRotation), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));

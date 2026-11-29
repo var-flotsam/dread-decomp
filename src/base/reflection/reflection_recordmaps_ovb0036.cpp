@@ -229,7 +229,7 @@ void fn_7100260164(UnkIdVirtualRecordMap* map) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
                 asm("" : "+r"(src));  // the old keys are walked by pointer
-                UnkStringData* data = src->data;
+                StringPoolEntry* data = src->data;
                 keys[j].data = data;
                 if (&g_unk_7101d47108->empty != data)
                     ++data->ref_count;
@@ -276,7 +276,7 @@ UnkMapRecord_ovb0036* fn_710025bb90(UnkRecordMapOwner_ovb0036* self, const UnkMa
     if (map->count == map->capacity)
         fn_710025fdf4(reinterpret_cast<UnkIdVirtualRecordMap*>(map), map->step + map->count);
     UnkMapKey_ovb0036* slot = &map->keys[map->count];
-    UnkStringData* data = key->data;
+    StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -296,7 +296,7 @@ struct UnkHashedKeyData_ovb0036 {
 
 // The node's value: a vector, moved in.
 struct UnkKeyNode_ovb0036 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     base::global::CRntVector<u64> value;  // 0x8
     UnkKeyNode_ovb0036* prev;   // 0x30
     UnkKeyNode_ovb0036* next;   // 0x38
@@ -318,12 +318,12 @@ struct UnkKeyNodeMap_ovb0036 {
     UnkKeyNode_ovb0036* head;  // 0x40
     bool field_0x48;
 
-    static u32 Hash(UnkStringData* k) {
+    static u32 Hash(StringPoolEntry* k) {
         UnkHashedKeyData_ovb0036* d = reinterpret_cast<UnkHashedKeyData_ovb0036*>(k);
         return d->field_0x30 ^ d->field_0x34;
     }
 
-    __attribute__((always_inline)) void Erase(UnkStringData* k) {
+    __attribute__((always_inline)) void Erase(StringPoolEntry* k) {
         u32 b = Hash(k) % bucket_count;
         UnkKeyNode_ovb0036** slot = buckets + b;
         UnkKeyNode_ovb0036* n = *slot;
@@ -358,7 +358,7 @@ struct UnkKeyNodeOwner_ovb0036 {
     UnkKeyNodeMap_ovb0036 map;  // 0x30
 };
 
-base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, UnkStringData* const* key) {
+base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, StringPoolEntry* const* key) {
     UnkKeyNodeMap_ovb0036* map = &self->map;
     map->Erase(*key);
     base::IAllocator* allocator = GetDefaultAllocator();
@@ -371,7 +371,7 @@ base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, UnkS
     UnkKeyNode_ovb0036* node =
         static_cast<UnkKeyNode_ovb0036*>(map->allocator->vf_0x40(sizeof(UnkKeyNode_ovb0036), 8, map->flags));
     if (node) {
-        UnkStringData* data = *key;
+        StringPoolEntry* data = *key;
         node->key = data;
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;

@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkBurstBombObject_b52 {
     void** vtable;
@@ -19,12 +19,12 @@ struct UnkBurstBombObject_b52 {
     CRntString name_0x68;
     CRntString name_0x98;
     u8 unk_0xc8[0x10];
-    UnkStringData* id;
+    StringPoolEntry* id;
 };
 
 __attribute__((always_inline)) static inline void DeleteBurstBomb_b52(UnkBurstBombObject_b52* self) {
     self->vtable = &g_unk_7101a4bcf8[2];
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {

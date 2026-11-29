@@ -72,7 +72,7 @@ void fn_7100e3e25c(UnkMapData_e3e25c* self) {
     self->vtable = g_unk_7101aa9cf8 + 2;
     self->field_0x60.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x60.data = &g_unk_7101d47108->empty;
     self->field_0x68 = 0;
     self->field_0x70 = 0;

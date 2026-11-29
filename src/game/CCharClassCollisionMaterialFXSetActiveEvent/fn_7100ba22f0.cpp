@@ -255,7 +255,7 @@ void fn_7100cb8310(UnkIdArrayRecord_ba22f0* self, const UnkIdArrayRecord_ba22f0*
         fn_710000542c(ids, new_capacity);
         // A bitwise copy of the id (the original reloads the count after it), then the reference.
         CStrId* slot = &ids->data[ids->count];
-        base::global::UnkStringData* data = it->data;
+        base::global::StringPoolEntry* data = it->data;
         __builtin_memcpy(slot, &data, sizeof(data));
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;

@@ -89,19 +89,19 @@ struct UnkMapEvent_b0200 {
 // A string id and two words; moved with the id taken bitwise and the old one left empty, and released in
 // two steps.
 struct UnkIdWords_b0200 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     u32 field_0x8;
     u32 field_0xc;
 
     UnkIdWords_b0200(UnkIdWords_b0200&& other) {
         data = other.data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         other.data = empty;
         field_0x8 = other.field_0x8;
         field_0xc = other.field_0xc;
     }
     ~UnkIdWords_b0200() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -362,14 +362,14 @@ u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::UnkReflObject* object) 
 struct UnkIdValuesArray;
 
 struct UnkIdValues_b0200 {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     u32 field_0x8;
     u32 field_0xc;
 
     // The id is copied bitwise and retained; the values are stored through plain pointers (the original
     // reloads the array's count after them).
     UnkIdValues_b0200(const UnkIdValues_b0200& other) {
-        base::global::UnkStringData* d = other.id;
+        base::global::StringPoolEntry* d = other.id;
         id = d;
         if (&g_unk_7101d47108->empty != d)
             ++d->ref_count;
@@ -378,7 +378,7 @@ struct UnkIdValues_b0200 {
         values[1] = other.field_0xc;
     }
     ~UnkIdValues_b0200() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
@@ -470,19 +470,19 @@ void fn_7100e9128c(UnkMinimapTunable_b0200* self) {
 // A string id and two words; moved with the id taken bitwise and the old one left empty, released in
 // two steps.
 struct UnkIdWords_b0200c {
-    UnkStringData* data;
+    StringPoolEntry* data;
     u32 field_0x8;
     u32 field_0xc;
 
     UnkIdWords_b0200c(UnkIdWords_b0200c&& other) {
         data = other.data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         other.data = empty;
         field_0x8 = other.field_0x8;
         field_0xc = other.field_0xc;
     }
     ~UnkIdWords_b0200c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

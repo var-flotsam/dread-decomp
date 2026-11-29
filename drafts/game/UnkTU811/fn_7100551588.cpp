@@ -13,7 +13,7 @@
 
 using base::global::CStrId;
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
@@ -28,7 +28,7 @@ inline const UnkGameManagerIdTable& IdTable_l551588() {
 
 // A string id copied from another (retained).
 struct UnkSoundName_l551588 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundName_l551588(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -38,7 +38,7 @@ struct UnkSoundName_l551588 {
 
 // A file path copied from another (retained).
 struct UnkSoundPath_l551588 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundPath_l551588(const CFilePathStrId& id) : data(id.data) {
         if (&g_unk_7101d47200->empty != data)

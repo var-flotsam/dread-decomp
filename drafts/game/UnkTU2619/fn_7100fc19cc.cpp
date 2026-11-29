@@ -10,7 +10,7 @@
 // see the worker report.
 
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 struct UnkLuaWalker_b0253 {
     lua_State* L;  // 0x0
@@ -54,7 +54,7 @@ bool fn_7100fc19cc(UnkLuaWalker_b0253* self, const CStrId& key) {
     bool found = false;
     while (lua_next(self->L, index)) {
         if (lua_type(self->L, -2) == LUA_TSTRING) {
-            CStrId id(UnkStrIdInline(), nullptr, false);
+            CStrId id(StrIdInline(), nullptr, false);
             lua_State* L = self->L;
             if (lua_isstring(L, -2))
                 id = CStrId(luaL_checklstring(L, -2, nullptr), true);

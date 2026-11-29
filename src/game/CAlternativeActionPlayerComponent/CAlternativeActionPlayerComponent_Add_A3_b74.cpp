@@ -74,7 +74,7 @@ void fn_7100711e20(UnkAltAction_A3_b74* self, const base::global::CStrId* id, f3
     if (arrays->count == arrays->capacity)
         fn_710071263c(arrays, arrays->step + arrays->count);
     base::global::CStrId* dst = &arrays->ids[arrays->count];
-    base::global::UnkStringData* data = id->data;
+    base::global::StringPoolEntry* data = id->data;
     __builtin_memcpy(dst, &data, sizeof(data));
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;

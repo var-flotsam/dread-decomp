@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkBossCallbackSetBase_l3ac064 {
     void** vtable;

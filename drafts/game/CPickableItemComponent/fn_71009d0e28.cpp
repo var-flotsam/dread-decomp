@@ -18,7 +18,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStrIdHandle {
     CStrId id;
@@ -137,7 +137,7 @@ void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
             line = ReplaceAllSubstrings(line.Str(), "_CURRENT", g_unk_710162e2ed);
             // The id the name gives, built in place and destroyed by hand.
             alignas(CStrId) char storage[sizeof(CStrId)];
-            CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(storage), *line.Str(), true);
+            CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(storage), *line.Str(), true);
             CStrId& id = *reinterpret_cast<CStrId*>(storage);
             if (!fn_7100ae09a4(g_unk_71726ad550, id)) {
                 id = self->itemId;

@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 
 struct UnkComponentDefEntry_b59 {
@@ -20,7 +20,7 @@ struct UnkComponentDefEntry_b59 {
     void* field_0x28;
 };
 
-static inline void CopyId(CStrId* id, UnkStringData* data) {
+static inline void CopyId(CStrId* id, StringPoolEntry* data) {
     id->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -30,7 +30,7 @@ void fn_7100254584(void* obj) {
     UnkComponentDefEntry_b59* self = static_cast<UnkComponentDefEntry_b59*>(obj);
     fn_7100023838(self);
     self->vtable = g_unk_7101a20ba8 + 0x10;
-    UnkStringData* empty = base::global::CStrId::Empty().data;
+    StringPoolEntry* empty = base::global::CStrId::Empty().data;
     CopyId(&self->id_0x8, empty);
     CopyId(&self->id_0x10, empty);
     self->field_0x18 = 0;

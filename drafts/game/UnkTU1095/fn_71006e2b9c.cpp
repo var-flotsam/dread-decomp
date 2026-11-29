@@ -21,8 +21,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 using base::reflection::UnkReflObject;
 
@@ -57,13 +57,13 @@ struct UnkGoToPoint_l6e2b9c {
 
 // A string id built from a string out of line (fn_7100000850).
 struct UnkBuiltId_l6e2b9c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkBuiltId_l6e2b9c(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkBuiltId_l6e2b9c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

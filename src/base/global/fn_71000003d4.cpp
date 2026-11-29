@@ -1,4 +1,4 @@
-// The string-id constructors, out of line: from a C string (UnkStrIdBase(const char*, bool),
+// The string-id constructors, out of line: from a C string (StrIdBase(const char*, bool),
 // fn_71000003d4), which game code calls for every CStrId and UnkStrId it builds from a literal,
 // and from a CRntString (fn_7100000850), which reuses the string's cached CRC-64 as the pool hash.
 #include <new>
@@ -9,17 +9,17 @@
 #include "game/UnkTU0.h"
 
 using base::global::CRntString;
-using base::global::UnkStrIdBase;
-using base::global::UnkStrIdInline;
+using base::global::StrIdBase;
+using base::global::StrIdInline;
 
-void CStrId_Construct(UnkStrIdBase* self, const char* str, bool flag) {
-    new (self) UnkStrIdBase(UnkStrIdInline(), str, flag);
+void CStrId_Construct(StrIdBase* self, const char* str, bool flag) {
+    new (self) StrIdBase(StrIdInline(), str, flag);
 }
 
-void CStrId_ConstructFromRntString(UnkStrIdBase* self, const CRntString& str, bool flag) {
+void CStrId_ConstructFromRntString(StrIdBase* self, const CRntString& str, bool flag) {
     self->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     const char* text = str.data ? str.data : g_unk_710162e2ed;
     u32 length = str.length;
     if (length) {

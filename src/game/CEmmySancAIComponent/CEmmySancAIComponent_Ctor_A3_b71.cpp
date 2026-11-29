@@ -17,12 +17,12 @@ struct UnkComponent_71004faad4;
 
 // A file-path id copied in (as src/base/UnkUnit25/UnkIdPathIterAssign.cpp's UnkUnit25PathId).
 struct UnkSancPathId_A3_b71 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkSancPathId_A3_b71& operator=(const base::global::CFilePathStrId& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -78,7 +78,7 @@ struct UnkSanc_A3_b71 : UnkSancVt_A3_b71 {
     UnkSancList_A3_b71 second;
 
     UnkSanc_A3_b71() {
-        path = base::global::CFilePathStrId(base::global::UnkStrIdInline(),
+        path = base::global::CFilePathStrId(base::global::StrIdInline(),
                                             "actors/characters/emmy/fx/imats/conepatrolsearch_sanc_material.bsmat",
                                             true);
     }

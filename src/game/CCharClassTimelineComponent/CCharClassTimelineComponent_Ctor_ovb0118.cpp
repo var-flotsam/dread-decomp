@@ -25,7 +25,7 @@ void fn_7100797234(UnkCharClassTimeline_ovb0118* self) {
     self->eNextPolicy = 0;
     self->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id.data = &g_unk_7101d47108->empty;
     self->field_0x68 = 0;
     self->field_0x70 = base::reflection::refl_GetEnumZero<0x7101d57cc8>();

@@ -36,10 +36,10 @@ struct UnkUsable_la7b494 {
 };
 static_assert(__builtin_offsetof(UnkUsable_la7b494, fFadeInTime) == 0x1b0, "layout");
 
-static inline void InitEmpty(base::global::UnkStrIdBase* id) {
+static inline void InitEmpty(base::global::StrIdBase* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 extern char g_unk_7172721120[] __attribute__((visibility("hidden")));
@@ -48,11 +48,11 @@ struct UnkUnfreezeTrack_l7fa75c {
 struct UnkUnfreezeNodeMap_l7fa75c {
     u8 pad_0x0[0x78];
     UnkReflObject** values;  // 0x78
-    UnkStringData** keys;    // 0x80
+    StringPoolEntry** keys;    // 0x80
     u32 count;               // 0x88
 };
 
-static inline UnkReflObject** FindNode_l7fa75c(UnkUnfreezeNodeMap_l7fa75c* map, UnkStringData* const& key) {
+static inline UnkReflObject** FindNode_l7fa75c(UnkUnfreezeNodeMap_l7fa75c* map, StringPoolEntry* const& key) {
     for (u32 i = 0; i < map->count; ++i)
         if (map->keys[i] == key)
             return &map->values[i];

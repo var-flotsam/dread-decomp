@@ -147,7 +147,7 @@ UnkSoundSelectorMove_ovb56* fn_7100fcb500(UnkSoundSelectorMove_ovb56* self, UnkS
     return self;
 }
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkDropTarget;
 struct UnkIdPair;
@@ -168,8 +168,8 @@ struct UnkTypedObject_ovb56 {
 // The sound ids a selector picks (a string id and a file-path id, and their resource), released out
 // of line.
 struct UnkSelectedIds_ovb56 {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
     void* resource;
     ~UnkSelectedIds_ovb56() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
 };
@@ -268,14 +268,14 @@ struct UnkStringUse_ovb56 {
 };
 
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.
-static inline const CRntString* UseStr_ovb56(UnkStringData* const& data) {
+static inline const CRntString* UseStr_ovb56(StringPoolEntry* const& data) {
     ++reinterpret_cast<UnkStringUse_ovb56*>(data)->use_count;
     return reinterpret_cast<const CRntString*>(reinterpret_cast<char*>(data) + 0x10);
 }
 
 struct UnkSelectorEvent_ovb56 {
     u32 kind;
-    UnkStringData* id;
+    StringPoolEntry* id;
 };
 
 struct UnkSelectorEvents_ovb56 {

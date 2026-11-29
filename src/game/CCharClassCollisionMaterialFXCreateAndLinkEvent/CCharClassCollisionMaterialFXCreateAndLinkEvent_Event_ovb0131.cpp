@@ -13,8 +13,8 @@
 #include "game/CCharClassCollisionMaterialFXCreateAndLinkEvent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 struct UnkMaterialFXEvent_ovb0131 {
@@ -36,14 +36,14 @@ void fn_7100ba0ef4(UnkMaterialFXEvent_ovb0131* self) {
     fn_7100067ed4(self);
 }
 
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkCopiedId_ovb0131 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkCopiedId_ovb0131& operator=(const UnkCopiedId_ovb0131& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = *Pool;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = *Pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -99,7 +99,7 @@ void fn_7101154738(UnkLandingWorld_ovb0131* world, UnkMaterialFXLinkEvent_ovb013
 
 struct UnkMaterialFXLinkEvent_ovb0131 {
     u8 unk_0x0[0x20];
-    UnkStringData* path;  // 0x20
+    StringPoolEntry* path;  // 0x20
 };
 
 struct UnkLandingActor_ovb0131 {
@@ -112,9 +112,9 @@ void CCharClassCollisionMaterialFXCreateAndLinkEvent_PassToActorUnlessGroundLand
         return;
     static const CFilePathStrId landing("actors/characters/samus/fx/groundlanding.bcptl", true);
     static const CFilePathStrId landing_run("actors/characters/samus/fx/groundlandingrun.bcptl", true);
-    if (self->path == *reinterpret_cast<UnkStringData* const*>(&landing))
+    if (self->path == *reinterpret_cast<StringPoolEntry* const*>(&landing))
         return;
-    if (self->path == *reinterpret_cast<UnkStringData* const*>(&landing_run))
+    if (self->path == *reinterpret_cast<StringPoolEntry* const*>(&landing_run))
         return;
     UnkLandingWorld_ovb0131* fx = (*actor)->fx;
     if (!fx)

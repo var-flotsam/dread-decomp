@@ -17,8 +17,8 @@ struct UnkGrappleOwner_b56 {
 
 struct UnkGrappleIdHolder_b56 {
     u8 pad_0x0[0x88];
-    base::global::UnkStringData* field_0x88;  // CStrId
-    base::global::UnkStringData* field_0x90;  // CStrId
+    base::global::StringPoolEntry* field_0x88;  // CStrId
+    base::global::StringPoolEntry* field_0x90;  // CStrId
 };
 
 struct UnkGrappleSwitch_b56 {
@@ -30,14 +30,14 @@ struct UnkGrappleSwitch_b56 {
 
 void CActionSwitcherOnPullGrapplePointComponent_SendPullStartOrAbortAction(UnkGrappleSwitch_b56* self, void* arg, s32 state) {
     fn_710082cdb0(self, arg, state);
-    base::global::UnkStringData** slot;
+    base::global::StringPoolEntry** slot;
     if (state == 1)
         slot = &self->field_0x90->field_0x88;
     else if (state == 0)
         slot = &self->field_0x90->field_0x90;
     else
         return;
-    base::global::UnkStringData* id = *slot;
+    base::global::StringPoolEntry* id = *slot;
     if (id != &g_unk_7101d47108->empty)
         UnkSpitSend(self->owner->field_0x220, id->Key(),
                     0xf4061ff25a2163d6);

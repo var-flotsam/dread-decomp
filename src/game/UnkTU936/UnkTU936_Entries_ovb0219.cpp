@@ -16,7 +16,7 @@ using base::global::CStrId;
 
 struct UnkEntry_ovb0219 {
     void (**vtable)(UnkEntry_ovb0219*);
-    base::global::UnkStringData* id;  // released by the destructor behind vtable slot 1
+    base::global::StringPoolEntry* id;  // released by the destructor behind vtable slot 1
     u64 words[2];
 
     __attribute__((always_inline)) UnkEntry_ovb0219(const UnkEntry_ovb0219& other) {

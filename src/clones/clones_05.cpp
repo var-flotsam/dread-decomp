@@ -4651,13 +4651,13 @@ void fn_7100f8dca0(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_7100f96ec0> {
     static void copy(void* d, const void* s) { fn_7100f8dca0(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100f96ec0, 0x78, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100f96ec0, 0x78, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7100f96fc8;
 void fn_7100f8e1ac(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_7100f96fc8> {
     static void copy(void* d, const void* s) { fn_7100f8e1ac(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100f96fc8, 0x78, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100f96fc8, 0x78, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7100f9ca8c;
 extern char g_unk_71729e0568[];
 const base::reflection::CType* fn_710000d228();
@@ -5322,13 +5322,13 @@ void fn_7100fed7b0(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_71010046a0> {
     static void copy(void* d, const void* s) { fn_7100fed7b0(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71010046a0, 0x50, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71010046a0, 0x50, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_71010047a8;
 void fn_7100fed9dc(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_71010047a8> {
     static void copy(void* d, const void* s) { fn_7100fed9dc(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71010047a8, 0x50, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71010047a8, 0x50, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7101004fb8;
 extern char g_unk_71729f3268[];
 const base::reflection::CType* fn_710000d228();
@@ -5386,13 +5386,13 @@ void fn_7100fee244(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_7101005870> {
     static void copy(void* d, const void* s) { fn_7100fee244(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7101005870, 0x50, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7101005870, 0x50, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7101005978;
 void fn_7100fee558(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_7101005978> {
     static void copy(void* d, const void* s) { fn_7100fee558(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7101005978, 0x50, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7101005978, 0x50, g_unk_7101d47108>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7101018044;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_7101018044>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_710101a4b8;

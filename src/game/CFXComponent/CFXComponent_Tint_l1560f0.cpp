@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkFXName_l1560f0 {
     u8 pad_0x0[0x30];
@@ -46,8 +46,8 @@ struct UnkFXComponent_l1560f0 {
 
 struct UnkFXMessage_l1560f0 {
     u8 pad_0x0[0x10];
-    UnkStringData* id;      // 0x10
-    UnkStringData* param;   // 0x18
+    StringPoolEntry* id;      // 0x10
+    StringPoolEntry* param;   // 0x18
     u32 field_0x20;
     u32 field_0x24;
     f32 r, g, b, a;         // 0x28

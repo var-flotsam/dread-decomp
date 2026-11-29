@@ -8,7 +8,7 @@
 #include <utility>
 
 struct UnkStrIdField_71007c8028 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkStrIdField_71007c8028(const UnkStrIdField_71007c8028& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)

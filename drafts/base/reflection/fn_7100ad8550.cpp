@@ -6,7 +6,7 @@
 #include "game/UnkTU57.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkMaskZero_lad8550 {
     u32 value;
@@ -31,7 +31,7 @@ struct UnkObject_lad8550 {
     bool field_0x10;
     u8 pad_0x11[7];
     u8 strings[3][0x30];  // 0x18, CRntString
-    UnkStringData* ids[4];  // 0xa8
+    StringPoolEntry* ids[4];  // 0xa8
     u64 field_0xc8;
     u32 field_0xd0;
     u32 field_0xd4;
@@ -46,10 +46,10 @@ struct UnkObject_lad8550 {
 };
 static_assert(__builtin_offsetof(UnkObject_lad8550, field_0x120) == 0x120, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

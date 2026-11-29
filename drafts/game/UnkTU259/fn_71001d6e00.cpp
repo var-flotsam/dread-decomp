@@ -17,12 +17,12 @@ void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity);
 
 // A string id that starts as the pool's empty string.
 struct UnkEmptyStrId_l1d6e00 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEmptyStrId_l1d6e00() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     // Takes a reference to `id` (CStrId's copy assignment).

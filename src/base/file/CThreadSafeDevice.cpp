@@ -17,13 +17,13 @@ using base::global::CStrId;
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 static inline void InitEmpty(CFilePathStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     id->data = &g_unk_7101d47200->empty;
 }
 

@@ -258,7 +258,7 @@ struct UnkKeyPathRef_b0011 {
         u64* key_ref;
     };
     union {
-        base::global::UnkStringData* path;
+        base::global::StringPoolEntry* path;
         UnkPathMember_b0011* path_ref;
     };
     u32 kind;  // 0x10

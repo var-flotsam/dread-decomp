@@ -21,8 +21,8 @@ struct UnkActorDef_b61 {
 
 struct UnkActorIds_b61 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* name;  // 0x18
-    base::global::UnkStringData* path;  // 0x20
+    base::global::StringPoolEntry* name;  // 0x18
+    base::global::StringPoolEntry* path;  // 0x20
     UnkReflObject* def;                 // 0x28
 };
 

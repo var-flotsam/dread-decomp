@@ -14,11 +14,11 @@ struct UnkIdData_710071faf4 {
 };
 
 // Pool is the pool's global pointer: g_unk_7101d47108 for string ids, g_unk_7101d47200 for file-path ids.
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkId_710071faf4 {
     UnkIdData_710071faf4* data;
     UnkId_710071faf4(const UnkId_710071faf4& other) : data(other.data) {
-        if (&(*Pool)->empty != reinterpret_cast<base::global::UnkStringData*>(data))
+        if (&(*Pool)->empty != reinterpret_cast<base::global::StringPoolEntry*>(data))
             ++data->ref_count;
     }
 };

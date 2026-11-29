@@ -45,8 +45,8 @@ struct UnkUnlockIds_ldf8288 {
 };
 __attribute__((visibility("hidden"))) extern UnkUnlockIds_ldf8288 g_unk_71727bee38;
 
-extern base::global::UnkStrIdBase g_unk_71727bd268;  // "ShowBossRushPopUp"
-extern base::global::UnkStrIdBase g_unk_71727bd280;  // "ShowDreadRushPopUp"
+extern base::global::StrIdBase g_unk_71727bd268;  // "ShowBossRushPopUp"
+extern base::global::StrIdBase g_unk_71727bd280;  // "ShowDreadRushPopUp"
 
 extern UnkPropertyEx<> g_unk_717275ae78;  // "UnlockedRewards"
 extern UnkPropertyEx<> g_unk_717275aeb8;

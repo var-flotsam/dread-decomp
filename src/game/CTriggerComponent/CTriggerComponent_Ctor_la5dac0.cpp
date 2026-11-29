@@ -74,7 +74,7 @@ static_assert(__builtin_offsetof(UnkTriggerComponent_la5dac0, field_0x420) == 0x
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

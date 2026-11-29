@@ -7,14 +7,14 @@
 #include "game/UnkTU315.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a83cd0[];  // the component's vtable
 
 struct UnkModelInstanceComponent_b53 : UnkBaseComponent {
     u8 pad_0x40[0x8];
-    UnkStringData* field_0x48;  // CFilePathStrId
+    StringPoolEntry* field_0x48;  // CFilePathStrId
     u64 field_0x50;             // render object, 0xffffffff when none
 };
 
@@ -25,8 +25,8 @@ void fn_7100936cc0(UnkModelInstanceComponent_b53* self) {
         fn_7100219e10(g_unk_7101d47300, self->field_0x50);
         self->field_0x50 = 0xffffffffu;
     }
-    if (UnkStringPool* pool = g_unk_7101d47200) {
-        UnkStringData** id = &self->field_0x48;
+    if (StringPool* pool = g_unk_7101d47200) {
+        StringPoolEntry** id = &self->field_0x48;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

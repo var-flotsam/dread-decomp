@@ -8,7 +8,7 @@
 #include "game/UnkNamedString.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::reflection::UnkTunableRegistry;
 
 struct UnkSelf_576ae8 {

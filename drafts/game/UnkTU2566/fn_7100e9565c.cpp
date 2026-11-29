@@ -4,18 +4,18 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 struct UnkIdEntry_le9565c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkIdEntry_le9565c(UnkIdEntry_le9565c&& other) : data(other.data) {
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkIdEntry_le9565c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

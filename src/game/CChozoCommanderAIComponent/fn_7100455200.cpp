@@ -16,7 +16,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The pooled string of an id (a CRntString at +0x10), counting the read as UnkStrIdBase::Text does.
+// The pooled string of an id (a CRntString at +0x10), counting the read as StrIdBase::Text does.
 static inline const CRntString& Str(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();

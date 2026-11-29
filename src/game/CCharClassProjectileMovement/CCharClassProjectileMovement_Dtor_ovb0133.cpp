@@ -13,8 +13,8 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkProjectileMovementClass_ovb0133 {
     void** vtable;
@@ -22,7 +22,7 @@ struct UnkProjectileMovementClass_ovb0133 {
     CRntString name_0x68;
     CRntString name_0x98;
     u8 unk_0xc8[0x10];
-    UnkStringData* id;  // 0xd8
+    StringPoolEntry* id;  // 0xd8
     u8 unk_0xe0[0x10];
     base::UnkStrIdMember id_0xf0;
     u8 unk_0xf8[0x10];
@@ -37,7 +37,7 @@ void fn_7100ac1694(UnkProjectileMovementClass_ovb0133* self) {
     self->id_0x108.~UnkStrIdMemberOf();
     self->id_0xf0.~UnkStrIdMemberOf();
     self->vtable = &g_unk_7101a4bcf8[2];
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {

@@ -14,8 +14,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A text of 32-bit characters (game/UnkGuiLabel.h's UnkGuiText): the characters at +0x8, null when
 // empty, and their count at +0x10.
@@ -55,13 +55,13 @@ struct UnkLabelTexts {
 
 // A string id built from a string's text, out of line (fn_7100000850).
 struct UnkTextKeyId_l1ec468 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextKeyId_l1ec468(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextKeyId_l1ec468() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

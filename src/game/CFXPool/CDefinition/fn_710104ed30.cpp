@@ -24,8 +24,8 @@ __attribute__((always_inline)) static inline bool Equal(const UnkRecord80IterVal
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkPathWordPair {
     UnkPathIdTwoStep id;

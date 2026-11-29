@@ -21,21 +21,21 @@
 #include "types.h"
 
 using base::UnkIterValue;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id moved out by taking its data and leaving the pool's empty string.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkMovedStrIdT {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMovedStrIdT(UnkMovedStrIdT&& other) : data(other.data) { other.data = &(*Pool)->empty; }
 };
 
 // A string id copied by adding a reference (unless it is the empty string).
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkCopiedStrIdT {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkCopiedStrIdT(const UnkCopiedStrIdT& other) : data(other.data) {
         if (&(*Pool)->empty != data)
@@ -220,14 +220,14 @@ UNK_ITER_MOVE_NEW(710000ddb8, UnkWordPathRef<UnkCopiedFilePathStrId>, u32)
 
 // A string id or file path id copy-assigned as CStrId is (CStrId.h): the other's id gains a reference,
 // then the old one is released into its pool (in two steps, the count being a union member).
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkAssignedStrIdT {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkAssignedStrIdT& operator=(const UnkAssignedStrIdT& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         if (data != d) {
-            UnkStringPool* pool = *Pool;
+            StringPool* pool = *Pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

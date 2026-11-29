@@ -7,8 +7,8 @@
 #include "game/UnkBase_0x40.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkMember_0x48 {
     u8 unk_0x0[0x48];

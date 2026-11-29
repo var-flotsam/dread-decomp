@@ -10,8 +10,8 @@ using namespace unk_static_init;
 
 struct UnkStatics_7100690990 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
     u8 pad_0x28[0x10];
     u8 field_0x38[8];
     u8 pad_0x40[0x130];
@@ -30,7 +30,7 @@ void fn_71006907d0() __attribute__((visibility("hidden")));
 extern char g_unk_7172703e80[];
 extern void* g_unk_7101a60f28[];
 extern char g_unk_7172703ee9[];
-extern UnkStrIdBase g_unk_7172703ef0;
+extern StrIdBase g_unk_7172703ef0;
 
 void CCharClassScorpiusAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172703f08.ids);

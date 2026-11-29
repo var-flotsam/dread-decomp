@@ -119,7 +119,7 @@ void fn_71009f5730(char* p) {
     self->field_0x1d4 = -3.40282347e+38f;
     self->field_0x1d8.data = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->field_0x1d8.data = &g_unk_7101d47200->empty;
     self->field_0x1e4 = 0.0f;
     self->field_0x1e8 = 0.0f;

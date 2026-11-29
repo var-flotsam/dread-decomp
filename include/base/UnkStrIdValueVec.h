@@ -23,7 +23,7 @@ struct UnkStrIdValueElem {
     using Traits = UnkStrIdValueTraits<Tag>;
     char* vtable;
     union {
-        global::UnkStringData* id;
+        global::StringPoolEntry* id;
     };
     T value;
 
@@ -31,7 +31,7 @@ struct UnkStrIdValueElem {
         __builtin_memset(this, 0, sizeof(*this));
         vtable = Traits::base_vtable() + 0x10;
         if (!g_unk_7101d47108)
-            global::UnkEnsureStringPool();
+            global::EnsureStringPool();
         id = &g_unk_7101d47108->empty;
         vtable = Traits::vtable() + 0x10;
         Traits::init(value);
@@ -51,8 +51,8 @@ struct UnkStrIdValueElem {
     // then the value; the vtable stays (fn_7100f44fd8's vector copies).
     __attribute__((always_inline)) UnkStrIdValueElem& operator=(const UnkStrIdValueElem& other) {
         if (id != other.id) {
-            global::UnkStringData* d = other.id;
-            global::UnkStringPool* pool = g_unk_7101d47108;
+            global::StringPoolEntry* d = other.id;
+            global::StringPool* pool = g_unk_7101d47108;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (id != &pool->empty) {

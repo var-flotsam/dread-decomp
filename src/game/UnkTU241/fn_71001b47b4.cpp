@@ -66,7 +66,7 @@ u32 fn_71001b47b4(UnkNameList_71001b47b4* self, const char* name) {
         u32 i = 0;
         do {
             UnkNamedEntry_71001b47b4* entry = *fn_71001b459c(self->entries, i);
-            // The id's string compared whole (the CRntString at UnkStringData::text), counting the read.
+            // The id's string compared whole (the CRntString at StringPoolEntry::text), counting the read.
             ++entry->name.data->reads;
             bool same = fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(key.Str()),
                                       reinterpret_cast<const UnkCompared_0x30*>(&entry->name.data->text));

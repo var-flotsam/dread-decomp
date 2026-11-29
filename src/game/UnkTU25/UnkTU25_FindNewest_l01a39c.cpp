@@ -18,9 +18,9 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkRegistry_7100d92158;
 extern char g_unk_7101d4e578[] __attribute__((visibility("hidden")));
@@ -35,7 +35,7 @@ inline const CRntString& IdString(const Id& id) {
 
 struct UnkKey_l01a39c {
     base::UnkPooledString id;
-    UnkFilePathStrIdBase path;  // 0x8
+    FilePathStrIdBase path;  // 0x8
 };
 
 struct UnkNames_l01a39c {
@@ -52,13 +52,13 @@ struct UnkSearchEntry_l01a39c {
 
 // The string id of a pair: a copy takes a reference before the old string is released.
 struct UnkPairId_l01a39c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPairId_l01a39c& operator=(const UnkPairId_l01a39c& other) {
-        UnkStringData* old = data;
+        StringPoolEntry* old = data;
         if (old != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47108;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (old != &pool->empty) {
@@ -73,12 +73,12 @@ struct UnkPairId_l01a39c {
 
 // The file-path id of a pair, assigned as CFilePathStrId is.
 struct UnkPairPath_l01a39c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPairPath_l01a39c& operator=(const UnkPairPath_l01a39c& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -93,11 +93,11 @@ struct UnkPairPath_l01a39c {
 };
 
 // A file-path id built from a string (fn_710001a270).
-struct UnkBuiltPath_l01a39c : UnkFilePathStrIdBase {
+struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
     explicit UnkBuiltPath_l01a39c(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkBuiltPath_l01a39c() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
-            UnkStringData* d = data;
+        if (StringPool* pool = g_unk_7101d47200) {
+            StringPoolEntry* d = data;
             if (d && d != &pool->empty) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);
@@ -114,7 +114,7 @@ struct UnkPair_l01a39c {
     UnkPairPath_l01a39c path;
 
     UnkPair_l01a39c() { fn_710008d2a0(reinterpret_cast<UnkPathPairTemp_b45a1*>(this)); }
-    UnkPair_l01a39c(const void* tag, const UnkFilePathStrIdBase& path) {
+    UnkPair_l01a39c(const void* tag, const FilePathStrIdBase& path) {
         fn_710008d88c(reinterpret_cast<UnkStrIdPathPair*>(this), tag, &path);
     }
     UnkPair_l01a39c(const UnkPair_l01a39c& other) {

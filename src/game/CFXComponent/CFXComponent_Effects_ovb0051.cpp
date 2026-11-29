@@ -22,7 +22,7 @@
 #include "types.h"
 #include "base/UnkLinkedList.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern "C" int rand();
 void fn_7100206fac(void* part, f32 value, f32 limit, f32 fallback, bool refresh, bool flag);
@@ -44,7 +44,7 @@ struct UnkFXName_ovb51 {
     u64 hash;
 };
 
-static inline u64 HashOf(UnkStringData* id) { return reinterpret_cast<UnkFXName_ovb51*>(id)->hash; }
+static inline u64 HashOf(StringPoolEntry* id) { return reinterpret_cast<UnkFXName_ovb51*>(id)->hash; }
 
 // A named part of a model (0x20 bytes); its name sits behind +0x10.
 struct UnkFXModelPart_ovb51 {
@@ -124,17 +124,17 @@ struct UnkFXGroup_ovb51 {
 
 struct UnkFXGroups_ovb51 {
     UnkFXGroup_ovb51* values;
-    UnkStringData** keys;
+    StringPoolEntry** keys;
     u32 count;
 
     UnkFXGroup_ovb51* End() { return &values[count]; }
-    UnkFXGroup_ovb51* Find(UnkStringData* const& key) {
+    UnkFXGroup_ovb51* Find(StringPoolEntry* const& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];
         return End();
     }
-    UnkFXGroup_ovb51* Get(UnkStringData* const& key) {
+    UnkFXGroup_ovb51* Get(StringPoolEntry* const& key) {
         UnkFXGroup_ovb51* p = Find(key);
         return p == End() ? nullptr : p;
     }
@@ -360,7 +360,7 @@ struct UnkFXColor_ovb51 {
 // A message naming an effect by its string id (+0x10), with the values the different handlers read.
 struct UnkFXMessage_ovb51 {
     u8 pad_0x0[0x10];
-    UnkStringData* id;
+    StringPoolEntry* id;
     union {
         struct {
             f32 x, y, z;  // 0x18
@@ -379,7 +379,7 @@ struct UnkFXMessage_ovb51 {
             f32 value;  // 0x18
         };
         struct {
-            UnkStringData* param;  // 0x18
+            StringPoolEntry* param;  // 0x18
             u32 field_0x20;
             u32 field_0x24;
             UnkFXColor_ovb51 color;  // 0x28

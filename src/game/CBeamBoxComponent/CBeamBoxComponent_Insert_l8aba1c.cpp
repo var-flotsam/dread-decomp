@@ -12,8 +12,8 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkBeamSetBase_l8aba1c {
     char* vtable;
@@ -46,7 +46,7 @@ struct UnkBeamSet_l8aba1c : UnkBeamSetBase_l8aba1c {
 };
 
 struct UnkBeamId_l8aba1c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkBeamId_l8aba1c(const UnkBeamId_l8aba1c& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -54,7 +54,7 @@ struct UnkBeamId_l8aba1c {
     }
     UnkBeamId_l8aba1c(UnkBeamId_l8aba1c&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
     ~UnkBeamId_l8aba1c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

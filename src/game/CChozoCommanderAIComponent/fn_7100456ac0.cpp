@@ -4,7 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 
 struct UnkPathRecord {
-    base::global::UnkStringData* path;  // a CFilePathStrId
+    base::global::StringPoolEntry* path;  // a CFilePathStrId
     u32 field_0x8;
     s32 field_0xc;
     u32 field_0x10;
@@ -13,7 +13,7 @@ struct UnkPathRecord {
 void fn_7100456ac0(UnkPathRecord* self) {
     self->path = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->path = &g_unk_7101d47200->empty;
     self->field_0x8 = 0;
     self->field_0xc = -1;

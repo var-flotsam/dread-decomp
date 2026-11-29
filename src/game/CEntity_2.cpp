@@ -409,8 +409,8 @@ void fn_7100d78108(UnkEntityPaths* self) {
         fn_7100108094(g_unk_7101d4d820, n);
     for (UnkPathNode_CEntity_2* n = self->head; n;) {
         UnkPathNode_CEntity_2* next = n->next;
-        base::global::UnkStringData*& data = n->path.data;
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        base::global::StringPoolEntry*& data = n->path.data;
+        if (base::global::StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -496,8 +496,8 @@ void fn_7100d7cecc(UnkEntityDtor* self) {
     self->paths.vtable = g_unk_7101a1b030 + 2;
     for (UnkPathNode_CEntity_2* n = self->paths.head; n;) {
         UnkPathNode_CEntity_2* next = n->next;
-        base::global::UnkStringData*& data = n->path.data;
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        base::global::StringPoolEntry*& data = n->path.data;
+        if (base::global::StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

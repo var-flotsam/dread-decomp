@@ -37,7 +37,7 @@ __attribute__((always_inline)) inline UnkResPathVec::UnkResPathVec(const UnkResP
         fn_7100018450(this, new_capacity);
         // Copied bitwise, then the reference taken: count is reloaded after the store.
         CFilePathStrId* slot = &data[count];
-        base::global::UnkStringData* value = p->data;
+        base::global::StringPoolEntry* value = p->data;
         __builtin_memcpy(slot, &value, sizeof(value));
         if (&g_unk_7101d47200->empty != value)
             ++value->ref_count;

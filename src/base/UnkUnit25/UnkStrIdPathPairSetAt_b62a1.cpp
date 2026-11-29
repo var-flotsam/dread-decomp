@@ -12,19 +12,19 @@
 #include "game/UnkTU25.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so the pool is reloaded after the store.
 union UnkIdSlot_b62a1 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
-template <UnkStringPool*& Pool>
-inline void CopyAssignId_b62a1(UnkStringData*& data, UnkStringData* const& other) {
+template <StringPool*& Pool>
+inline void CopyAssignId_b62a1(StringPoolEntry*& data, StringPoolEntry* const& other) {
     if (data != other) {
-        UnkStringData* d = other;
-        UnkStringPool* pool = Pool;
+        StringPoolEntry* d = other;
+        StringPool* pool = Pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (data != &pool->empty) {
@@ -43,7 +43,7 @@ struct UnkPairId_b62a1 : base::global::CStrId {
         return *this;
     }
     UnkPairId_b62a1& operator=(UnkPairId_b62a1&& other) {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -59,14 +59,14 @@ struct UnkPairId_b62a1 : base::global::CStrId {
     }
 };
 
-struct UnkPairPath_b62a1 : base::global::UnkFilePathStrIdBase {
+struct UnkPairPath_b62a1 : base::global::FilePathStrIdBase {
     UnkPairPath_b62a1() {}
     UnkPairPath_b62a1& operator=(const UnkPairPath_b62a1& other) {
         CopyAssignId_b62a1<g_unk_7101d47200>(data, other.data);
         return *this;
     }
     UnkPairPath_b62a1& operator=(UnkPairPath_b62a1&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

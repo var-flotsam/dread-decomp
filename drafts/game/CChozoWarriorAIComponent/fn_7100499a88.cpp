@@ -126,7 +126,7 @@ static inline void Impact(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage
         query.value = -1.0f;
         fn_710117b08c(animation, &query);
         if (UnkTrackRecord* record = query.result) {
-            base::global::UnkStringData* name = record->sources.data;
+            base::global::StringPoolEntry* name = record->sources.data;
             if (name != &g_unk_7101d47108->empty)
                 self->field_0x14b40 = name->Key();
         }

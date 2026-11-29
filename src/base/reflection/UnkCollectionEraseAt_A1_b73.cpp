@@ -99,7 +99,7 @@ static inline __attribute__((always_inline)) void MovePair_A1_b73(UnkStrIdPathPa
     dst->id.data = src->id.data;
     src->id.data = &g_unk_7101d47108->empty;
     dst->path.data = src->path.data;
-    base::global::UnkStringData* empty = &g_unk_7101d47200->empty;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47200->empty;
     src->path.data = empty;
 }
 

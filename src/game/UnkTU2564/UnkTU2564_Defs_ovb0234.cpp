@@ -37,8 +37,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflObject;
 
 // ---- Reading a reflected resource from the file its path names ----
@@ -182,7 +182,7 @@ void fn_7100e6e4a0(void* self) { new (self) UnkIdTail_b0234(); }
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
 __attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
-    UnkStringData* data = src->data;
+    StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -306,17 +306,17 @@ using UnkKeyedArray_b0234 = base::global::CRntSmallDictionary<CStrId, T>;
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
 // moved-from id is cleared through a union, then released in two steps.
 union UnkKeyIdSlot_b0234 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkKeyId_b0234 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkKeyId_b0234(UnkKeyId_b0234&& other) : data(other.data) {
         reinterpret_cast<UnkKeyIdSlot_b0234*>(&other.data)->p = &g_unk_7101d47108->empty;
     }
     ~UnkKeyId_b0234() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

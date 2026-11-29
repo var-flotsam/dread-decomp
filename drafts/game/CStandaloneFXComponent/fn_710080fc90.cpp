@@ -12,8 +12,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The character that starts an extension.
 extern char g_unk_710164784c;
@@ -32,13 +32,13 @@ struct UnkFxPathPart_l80fc90 : UnkFxPathText_l80fc90 {
 
 // A string id built from a string's text, out of line (fn_7100000850).
 struct UnkFxTextId_l80fc90 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkFxTextId_l80fc90(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkFxTextId_l80fc90() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

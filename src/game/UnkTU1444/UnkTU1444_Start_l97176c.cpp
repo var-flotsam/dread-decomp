@@ -47,7 +47,7 @@ struct UnkOwner_l97176c {
 // The stored object's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it).
 struct UnkPayload_l97176c {
     u8 pad_0x0[0x38];
-    base::global::UnkStringData* name;  // 0x38
+    base::global::StringPoolEntry* name;  // 0x38
     u8 pad_0x40[0xc0];
 
     UnkPayload_l97176c() { fn_71002b57bc(Object()); }

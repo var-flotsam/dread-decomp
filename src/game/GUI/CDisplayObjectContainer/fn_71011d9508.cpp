@@ -8,14 +8,14 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CClass;
 
 // A string id built out of line (fn_7100000850) and released like CStrId.
 struct UnkIdHolder_71011d9508 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     ~UnkIdHolder_71011d9508() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -58,7 +58,7 @@ struct UnkChildLink_71011d9508 {
 struct UnkDisplayObject_71011d9508 {
     virtual const CClass* vf_0x0();
     u8 unk_0x8[0x128];
-    UnkStringData* name;
+    StringPoolEntry* name;
     u8 unk_0x138[0x98];
     UnkChildLink_71011d9508* children;
 };
@@ -95,7 +95,7 @@ UnkGuiDisplayObject* fn_71011d9508(UnkGuiDisplayObject* self, const char* const*
             break;
         }
         UnkIdHolder_71011d9508 id;
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(&id), tok->str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(&id), tok->str, true);
         UnkDisplayObject_71011d9508* found = nullptr;
         if (UnkChildLink_71011d9508* l = cur->children) {
             do {

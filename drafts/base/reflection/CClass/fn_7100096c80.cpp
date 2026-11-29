@@ -10,7 +10,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern char g_unk_7101a1b460[];  // CFunction's virtual table (its address point is +0x10)
 

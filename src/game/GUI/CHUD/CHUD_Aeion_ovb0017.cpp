@@ -20,7 +20,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPlayer;
 struct UnkLifeComponent;
@@ -126,7 +126,7 @@ void CHUD_SendAeionRechargeIfNotFull(UnkHud_ovb0017* self) {
 
 // The ids the Aeion gauge reacts to, built by fn_71011df1b0 on first use.
 struct UnkAeionIdEntry_ovb0017 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 field_0x8;
 };
 struct UnkAeionIdList_ovb0017 {

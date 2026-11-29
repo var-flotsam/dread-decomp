@@ -24,7 +24,7 @@ struct UnkStrIdTable_7100251f78 {
 // after the decrement).
 static inline void Release(CStrId* id) {
     using namespace base::global;
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

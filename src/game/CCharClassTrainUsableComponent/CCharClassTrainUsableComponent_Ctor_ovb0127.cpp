@@ -8,7 +8,7 @@
 struct UnkShipRechargeDef;
 extern void* g_unk_7101a93690[];  // the class's vtable
 
-using UnkTrainIdData_ovb0127 = base::global::UnkStringData;
+using UnkTrainIdData_ovb0127 = base::global::StringPoolEntry;
 
 struct UnkTrainUsableDef_ovb0127 {
     void** vtable;

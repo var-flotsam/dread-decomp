@@ -7,8 +7,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPool;
 
 struct UnkLuaArgReader_b49a6 {
     u8 pad_0x0[0x10];
@@ -16,13 +16,13 @@ struct UnkLuaArgReader_b49a6 {
     int index;
 };
 
-bool fn_7100fbfd20(UnkLuaArgReader_b49a6* reader, UnkStrIdBase* out) {
+bool fn_7100fbfd20(UnkLuaArgReader_b49a6* reader, StrIdBase* out) {
     lua_State* L = reader->L;
     int index = reader->index;
     if (!lua_isstring(L, index))
         return false;
-    UnkStrIdBase id(luaL_checkstring(L, index), true);
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    StrIdBase id(luaL_checkstring(L, index), true);
+    if (StringPool* pool = g_unk_7101d47108) {
         if (out->data && out->data != &pool->empty) {
             --out->data->ref_count;
             if (out->data->ref_count == 0) {

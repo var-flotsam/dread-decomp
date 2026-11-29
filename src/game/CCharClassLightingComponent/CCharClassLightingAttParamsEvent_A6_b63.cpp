@@ -17,7 +17,7 @@ struct UnkLightingAttParams_A6_b63 {
 
 struct UnkLightingAttParamsEvent_A6_b63 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* light;  // 0x10, a CStrId's data
+    base::global::StringPoolEntry* light;  // 0x10, a CStrId's data
     UnkLightingAttParams_A6_b63 params;  // 0x18
     f32 value;                           // 0x28
 };

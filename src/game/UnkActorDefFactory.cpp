@@ -26,8 +26,8 @@
 using base::UnkBlockPool;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // What the first map holds (only the flag fn_7101193370 sets is known).
 struct UnkActorDefFactoryItem {
@@ -104,17 +104,17 @@ void fn_7101192c5c(UnkActorDefFactory* self) {
 // The resource registry's entry (0x48 bytes), as src/base/UnkResFactoryRegistry.cpp lays it out: the
 // category's record and the factory, three ids and two callbacks. Its constructor is inlined here
 // (fn_710002003c out of line).
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkActorDefEntryId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // Empty: the pointer is cleared before the pool is made sure of.
     __attribute__((always_inline)) UnkActorDefEntryId() : data(nullptr) {
         if (!*Pool) {
             if (Pool == &g_unk_7101d47200)
-                base::global::UnkEnsureFilePathPool();
+                base::global::EnsureFilePathPool();
             else
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
         }
         data = &(*Pool)->empty;
     }
@@ -129,7 +129,7 @@ struct UnkActorDefEntryId {
     }
     // Released in two steps (the original reloads the id and its count after the decrement).
     __attribute__((always_inline)) ~UnkActorDefEntryId() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -243,7 +243,7 @@ base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const C
     UnkActorDefMap& map = self->map_0x10;
     if (map.buckets.count == 0)
         return nullptr;
-    const UnkStringData* data = id->data;
+    const StringPoolEntry* data = id->data;
     const u32* hash = data->hash;
     u32 bucket = (hash[0] ^ hash[1]) % map.buckets.capacity;
     if (bucket >= map.buckets.count)

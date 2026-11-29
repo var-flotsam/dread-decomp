@@ -11,7 +11,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
@@ -100,7 +100,7 @@ static inline void PlaySound(UnkBillboard_l728a34* self, const UnkBillboardSourc
 
     static UnkBillboardSoundDesc_l728a34 s_desc;
     s_desc.kind = 0;
-    s_desc.path = CFilePathStrId(UnkStrIdInline(), path, true);
+    s_desc.path = CFilePathStrId(StrIdInline(), path, true);
     s_desc.field_0x6d = true;
     s_desc.position[0] = source->position[0];
     s_desc.position[1] = source->position[1];

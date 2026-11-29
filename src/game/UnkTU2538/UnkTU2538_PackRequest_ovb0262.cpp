@@ -86,8 +86,8 @@ void fn_7100da635c(char* self_) {
             second.ref.~UnkPackRef_b0163();
         }
         if (self->path.data != g_unk_7101d470e8.data) {
-            UnkStringData* d = g_unk_7101d470e8.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = g_unk_7101d470e8.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (self->path.data != &pool->empty) {

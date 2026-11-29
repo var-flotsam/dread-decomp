@@ -7,8 +7,8 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 namespace base {
 struct UnkStrIdVec;
@@ -22,7 +22,7 @@ extern u32 g_unk_7101a6b7f0;  // the default for the object's word at +0xc
 
 // A name in the object's array: a string id that moves by handing over its string.
 struct UnkNameId_l6f8120 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkNameId_l6f8120(const UnkNameId_l6f8120& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -30,7 +30,7 @@ struct UnkNameId_l6f8120 {
     }
     UnkNameId_l6f8120(UnkNameId_l6f8120&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
     ~UnkNameId_l6f8120() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -11,13 +11,13 @@ namespace unk_static_init {
 // The header statics every unit repeats.
 struct HeaderIds {
     u32 field_0x0;
-    base::global::UnkStrIdBase field_0x8;
-    base::global::UnkStrIdBase field_0x10;
+    base::global::StrIdBase field_0x8;
+    base::global::StrIdBase field_0x10;
 };
 
 // Storage of a file path id (its destructor is registered separately).
-struct UnkFilePathStrIdBase {
-    base::global::UnkStringData* data;
+struct FilePathStrIdBase {
+    base::global::StringPoolEntry* data;
 };
 
 }  // namespace unk_static_init

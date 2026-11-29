@@ -13,7 +13,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_71003327a4;
 
@@ -51,10 +51,10 @@ struct UnkInlineString_l19a610 {
 
 // A string id built from a string's text.
 struct UnkNameId_l19a610 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkNameId_l19a610(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkNameId_l19a610() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
@@ -70,7 +70,7 @@ struct UnkIdText_l19a610 {
     };
 };
 
-static inline const CRntString* UseText(UnkStringData* data) {
+static inline const CRntString* UseText(StringPoolEntry* data) {
     UnkIdText_l19a610* text = reinterpret_cast<UnkIdText_l19a610*>(data);
     ++text->reads;
     return &text->text;

@@ -23,14 +23,14 @@ extern UnkResRegistry* g_unk_7101d472f8;
 
 // A path id whose release decrements and tests the count in two steps.
 struct UnkResPathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkResPathId(const base::global::CFilePathStrId& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     ~UnkResPathId() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

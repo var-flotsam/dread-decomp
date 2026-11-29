@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
@@ -31,7 +31,7 @@ struct UnkBaseObject_b49a1 {
 
 // A reflected field (0xb0 bytes) as read here: its name and its type.
 struct UnkCopyField {
-    const UnkStringData* name;
+    const StringPoolEntry* name;
     u8 pad_0x8[0x8];
     const CType* type;  // +0x10
     u8 pad_0x18[0x98];

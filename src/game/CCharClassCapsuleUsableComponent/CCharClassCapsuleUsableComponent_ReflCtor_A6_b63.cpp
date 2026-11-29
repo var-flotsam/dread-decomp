@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern char g_unk_7101a90b30[];
 void CCharClassElevatorUsableComponent_Construct(void* self);
@@ -20,7 +20,7 @@ struct UnkCapsuleUsableDef_A6_b63 {
     CStrId id_0x1e8;
 };
 
-static inline void CopyId_A6_b63(CStrId* id, UnkStringData* data) {
+static inline void CopyId_A6_b63(CStrId* id, StringPoolEntry* data) {
     id->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -30,7 +30,7 @@ void fn_7100a79630(void* obj) {
     UnkCapsuleUsableDef_A6_b63* self = static_cast<UnkCapsuleUsableDef_A6_b63*>(obj);
     CCharClassElevatorUsableComponent_Construct(self);
     self->vtable = g_unk_7101a90b30 + 0x10;
-    UnkStringData* empty = base::global::CStrId::Empty().data;
+    StringPoolEntry* empty = base::global::CStrId::Empty().data;
     CopyId_A6_b63(&self->id_0x1d8, empty);
     CopyId_A6_b63(&self->id_0x1e0, empty);
     CopyId_A6_b63(&self->id_0x1e8, empty);

@@ -14,27 +14,27 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkBossDoorAI_ovb0102;
 struct UnkCameraOwner;
 void CBossAIComponent_LockDoors(UnkBossDoorAI_ovb0102* self, bool locked);
 
 // The id's text, counting the read.
-static inline const char* const& TextOf(UnkStringData* const& id) {
+static inline const char* const& TextOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->text;
 }
 
 // The id's whole string, counting the read.
-static inline const CRntString& StringOf(UnkStringData* const& id) {
+static inline const CRntString& StringOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->String();
 }
 
 struct UnkBossActor_l3b0754 {
     u8 pad_0x0[0x30];
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkBossTarget_l3b0754 : base::UnkRefCounted {
@@ -64,7 +64,7 @@ struct UnkBossAI_l3b0754 {
     u32 state;
     u8 pad_0x14944[4];
     base::UnkRefHandle handle;
-    UnkStringData* combat_id;
+    StringPoolEntry* combat_id;
 
     // vf_0x2d8: whether the boss is busy.
     bool IsBusy() {

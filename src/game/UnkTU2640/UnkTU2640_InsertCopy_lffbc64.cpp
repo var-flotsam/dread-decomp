@@ -7,21 +7,21 @@
 #include "game/UnkTU2640PathData.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPool;
 
 // A file-path id that can be copied (retaining it) or moved from; its destructor releases in two
 // steps, as CStrId::Reset does.
-struct UnkMovablePathId_lffbc64 : UnkStrIdBase {
-    UnkMovablePathId_lffbc64(const UnkMovablePathId_lffbc64& other) : UnkStrIdBase(other) {
+struct UnkMovablePathId_lffbc64 : StrIdBase {
+    UnkMovablePathId_lffbc64(const UnkMovablePathId_lffbc64& other) : StrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkMovablePathId_lffbc64(UnkMovablePathId_lffbc64&& other) : UnkStrIdBase(other) {
+    UnkMovablePathId_lffbc64(UnkMovablePathId_lffbc64&& other) : StrIdBase(other) {
         other.data = &g_unk_7101d47200->empty;
     }
     ~UnkMovablePathId_lffbc64() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

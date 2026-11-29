@@ -7,8 +7,8 @@
 #include "base/global/timeline/CEvent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 extern void* g_unk_7101aa0f28[];
@@ -30,14 +30,14 @@ void fn_7100bb1740(UnkTrailEvent_ovb0121* self) {
 }
 
 
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkCopiedId_ovb0121 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkCopiedId_ovb0121& operator=(const UnkCopiedId_ovb0121& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = *Pool;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = *Pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

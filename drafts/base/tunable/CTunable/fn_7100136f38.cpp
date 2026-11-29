@@ -19,13 +19,13 @@ struct UnkIdPair136f38 {
 // A string id built from a string (fn_7100000850) and handed over by the move assignment, so it needs
 // no destructor of its own.
 struct UnkNewId136f38 {
-    base::global::UnkStringData* data;
-    UnkNewId136f38(const CRntString& str, bool flag) { CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, flag); }
+    base::global::StringPoolEntry* data;
+    UnkNewId136f38(const CRntString& str, bool flag) { CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, flag); }
     CStrId&& Move() { return static_cast<CStrId&&>(*reinterpret_cast<CStrId*>(this)); }
 };
 
 // The id's pooled string, counting the read. The pooled text is a whole CRntString in the original
-// (UnkStringData lays out only its text and key).
+// (StringPoolEntry lays out only its text and key).
 static inline const CRntString& TextOf(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();

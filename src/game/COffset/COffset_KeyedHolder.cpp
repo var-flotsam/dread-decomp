@@ -7,11 +7,11 @@
 #include "game/UnkTU936.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkOffsetIdValue {
     char* vtable;
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 value[2];
 
     UnkOffsetIdValue(UnkOffsetIdValue&& other) {

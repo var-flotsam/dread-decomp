@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkSoundMgr;
 struct UnkPathNode_CEntity_2;
@@ -91,7 +91,7 @@ struct UnkAreaSoundDtor_ovb0062 {
 };
 
 static inline void Release_ovb0062(CFilePathStrId* path) {
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_unk_7101d47200) {
         if (path->data && path->data != &pool->empty) {
             --path->data->ref_count;
             if (path->data->ref_count == 0) {

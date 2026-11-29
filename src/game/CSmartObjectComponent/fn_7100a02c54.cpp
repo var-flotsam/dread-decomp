@@ -6,15 +6,15 @@
 #include "types.h"
 #include "base/global/CStrId.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id member; its release decrements and tests the count in two steps.
 struct UnkStrIdField {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -22,7 +22,7 @@ struct UnkBigkranXSpitAttackDef {
     f32 fTimeOutOfFrustumToAbortAttack;
     u8 pad_0x100[0x48];
     base::global::CRntVector<void*> field_0x148;
-    base::global::UnkStringData* field_0x170;
+    base::global::StringPoolEntry* field_0x170;
 };
 
 void fn_71003f0aac(UnkBigkranXSpitAttackDef* self) {
@@ -36,6 +36,6 @@ void fn_71003f0aac(UnkBigkranXSpitAttackDef* self) {
     new (&self->field_0x148) base::global::CRntVector<void*>(0xf);
     self->field_0x170 = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x170 = &g_unk_7101d47108->empty;
 }

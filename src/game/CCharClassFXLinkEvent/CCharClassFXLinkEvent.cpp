@@ -8,14 +8,14 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkFXLinkEvent {
     void** vtable;
     u8 unk_0x8[0x8];
     CStrId sName;
     u8 unk_0x18[0x8];
-    UnkStringData* field_0x20;
+    StringPoolEntry* field_0x20;
     u8 unk_0x28[0x18];
     base::global::CStrId field_0x40;
 };
@@ -28,10 +28,10 @@ void fn_7100bb2894(UnkFXLinkEvent* self) {
     new (&self->sName) CStrId("", true);
     self->field_0x20 = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x20 = &g_unk_7101d47108->empty;
     self->field_0x40.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x40.data = &g_unk_7101d47108->empty;
 }

@@ -18,7 +18,7 @@ template <class Record>
 struct UnkRecordIdArray;
 struct UnkRecordA8_e4ed10;
 struct UnkRecord80_7100e4ed10;
-template <base::global::UnkStringPool** Pool, bool Reread>
+template <base::global::StringPool** Pool, bool Reread>
 struct UnkReleasedStrIdT;
 template <class Value>
 struct UnkIdTable;

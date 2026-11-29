@@ -14,8 +14,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CType;
 
 struct UnkStruct_7101176ea8;
@@ -75,14 +75,14 @@ struct UnkNamedRequest_l981c6c {
     UnkAnimBlend_l981c6c blend;
     u32 flags;
     u32 mask;
-    UnkStringData* name;
+    StringPoolEntry* name;
 
     UnkNamedRequest_l981c6c(const CStrId& name_, const UnkAltFlags_ovb0115& flags_, UnkAltDesc_ovb0115c desc,
                             UnkAltBlend_ovb0115c blend_) {
         fn_71007121e0(reinterpret_cast<UnkAltNamedRequest_ovb0115*>(this), name_, flags_, desc, blend_);
     }
     ~UnkNamedRequest_l981c6c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {

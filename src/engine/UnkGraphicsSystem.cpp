@@ -46,22 +46,22 @@
 #include "types.h"
 
 using base::color::CColor4F;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
 
 // A string id moved bitwise (the moved-from id gets the pool's empty string) and released in two
 // steps (the original reloads the id after the decrement).
 struct UnkGfxStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkGfxStrId(UnkGfxStrId&& other) {
         data = other.data;
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkGfxStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -956,7 +956,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     self->field_0x317af70 = nullptr;
     self->field_0x317af78 = 0;
     self->field_0x317af7c = false;
-    new (&self->field_0x317af80) base::global::CStrId(base::global::UnkStrIdInline{}, nullptr, false);
+    new (&self->field_0x317af80) base::global::CStrId(base::global::StrIdInline{}, nullptr, false);
     self->field_0x317af88 = 0;
     self->field_0x317af90 = 0;
     for (u32 i = 0; i < 3; ++i)

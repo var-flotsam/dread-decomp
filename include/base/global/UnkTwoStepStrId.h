@@ -11,12 +11,12 @@
 // and the count are reloaded in between (the string-id members of many destructors in game code,
 // fn_71002b24e8). `Pool` selects the pool the id belongs to (the CStrId pool or the file-path
 // pool). It has no constructor: the owners build it in place or copy the pointer.
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkTwoStepStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     ~UnkTwoStepStrId() {
-        if (base::global::UnkStringPool* pool = *Pool) {
+        if (base::global::StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -36,7 +36,7 @@ using UnkPathIdTwoStep = UnkTwoStepStrId<&g_unk_7101d47200>;
 // constructor: it would copy and take a reference). It has no destructor: its owner releases it
 // (CMinimapData's record, fn_7100e4e310).
 struct UnkMovedStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkMovedStrId(UnkMovedStrId&& other) : data(other.data) {
         other.data = &g_unk_7101d47108->empty;
@@ -47,12 +47,12 @@ struct UnkMovedStrId {
 // and the pool's empty string remain (CModelUpdaterComponent's set-up record, fn_7101170da0). It has
 // no destructor: its owner releases it.
 struct UnkEmptyStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEmptyStrId() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
 };

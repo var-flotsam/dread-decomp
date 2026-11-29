@@ -11,8 +11,8 @@
 #include "game/UnkShared54Ptr.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 template <char* Vtable>

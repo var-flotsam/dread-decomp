@@ -17,7 +17,7 @@ using base::global::CRntFile;
 using base::global::CRntVector;
 using base::global::CStrId;
 using base::global::UnkStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkCollisionClassDef;
 struct UnkDropTarget_ovb0208;
@@ -123,7 +123,7 @@ bool fn_710073043c(UnkBillboardClass_l73043c* self, CRntFile* file) {
                 CRntFile_Read(file, &offset, 0xc, 1);
                 record.offsets.PushBackCopy(offset);
             }
-            fn_7100e1cfec(BillboardManager(), static_cast<CStrId*>(static_cast<UnkStrIdBase*>(&self->record_name)), reinterpret_cast<UnkRecord_b218*>(&record));
+            fn_7100e1cfec(BillboardManager(), static_cast<CStrId*>(static_cast<StrIdBase*>(&self->record_name)), reinterpret_cast<UnkRecord_b218*>(&record));
         }
     }
     return result;

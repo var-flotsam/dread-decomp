@@ -76,16 +76,16 @@ struct UnkGunShotArray_ovb0070 : base::global::CRntVector<UnkGunShot_ovb0070> {
 
 // A string id released in two steps (the count is reloaded after the decrement), left empty.
 struct UnkGunId_ovb0070 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     void InitEmpty() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkGunId_ovb0070() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

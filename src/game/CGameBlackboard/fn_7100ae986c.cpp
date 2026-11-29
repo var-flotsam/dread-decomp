@@ -14,7 +14,7 @@ void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id) {
     // The id's default constructor: the empty string of the pool, created if needed.
     self->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id.data = &g_unk_7101d47108->empty;
     self->id = id;
     if (id.data == &g_unk_7101d47108->empty)

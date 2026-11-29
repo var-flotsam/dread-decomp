@@ -6,13 +6,13 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_71002b2638(void* object);
 
-static inline __attribute__((always_inline)) void ResetId_A3_b67(UnkStringData*& data) {
-    UnkStringPool* pool = g_unk_7101d47108;
+static inline __attribute__((always_inline)) void ResetId_A3_b67(StringPoolEntry*& data) {
+    StringPool* pool = g_unk_7101d47108;
     if (pool) {
         if (data && data != &pool->empty) {
             --data->ref_count;
@@ -27,7 +27,7 @@ static inline __attribute__((always_inline)) void ResetId_A3_b67(UnkStringData*&
 
 void fn_71005553a8(char* self, bool refresh) {
     u32& count = *reinterpret_cast<u32*>(self + 0x2a5a8);
-    UnkStringData** ids = reinterpret_cast<UnkStringData**>(self + 0x2a5ac);
+    StringPoolEntry** ids = reinterpret_cast<StringPoolEntry**>(self + 0x2a5ac);
     for (u64 i = 0; i < count; ++i)
         ResetId_A3_b67(ids[i]);
     count = 0;

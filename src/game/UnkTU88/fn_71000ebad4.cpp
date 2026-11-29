@@ -14,7 +14,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkSetNode_b257j;
 struct UnkFirstSetNode_l0ebad4;
@@ -56,7 +56,7 @@ static inline void DestroyDictionary(base::global::CRntSmallDictionary<CStrId, V
 
 // Releases a path id, leaving it the pool's empty id.
 static inline void ResetPath(CFilePathStrId* id) {
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_unk_7101d47200) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

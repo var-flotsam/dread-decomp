@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkElem78 {
     u8 unk_0x0[0x78];
@@ -19,7 +19,7 @@ struct UnkElem78 {
 
 // The record's string id: empty when built, released in one step.
 struct UnkRecordId_lfedc08 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkRecordId_lfedc08() = default;
     UnkRecordId_lfedc08(UnkRecordId_lfedc08&& other) : data(other.data) {
@@ -28,8 +28,8 @@ struct UnkRecordId_lfedc08 {
     // As CStrId's copy assignment.
     UnkRecordId_lfedc08& operator=(const CStrId& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47108;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -42,7 +42,7 @@ struct UnkRecordId_lfedc08 {
         return *this;
     }
     ~UnkRecordId_lfedc08() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -136,7 +136,7 @@ struct UnkIdArray78Records_lfedc08 {
 static void InitEmpty_lfedc08(UnkIdArray78Record_lfedc08* record) {
     record->id.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     record->id.data = &g_unk_7101d47108->empty;
     record->items.data = nullptr;
     record->items.count = 0;

@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkAudioSound_ovb0015;
 void fn_710071f878(UnkAudioSound_ovb0015* self);
@@ -28,10 +28,10 @@ static inline UnkSound* Resolve_l718dec(const UnkSoundHandle* handle) {
 
 // CStrId::Reset on the file-path pool.
 struct UnkAudioPathId_l718dec {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     void Reset() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

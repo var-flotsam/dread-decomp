@@ -12,7 +12,7 @@
 using namespace unk_prop;
 using base::global::CFilePathStrId;
 using base::global::CRntFile;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 struct UnkMultiModelUpdater_l93881c;
 
@@ -35,7 +35,7 @@ u32 CMultiModelUpdaterComponent_ReadProperty(UnkMultiModelUpdater_l93881c* self,
     if (file->position < file->size)
         CRntFile_ReadCString(file, &unused);
     CStrId name_id(name, true);
-    CFilePathStrId path_id(UnkStrIdInline(), path, true);
+    CFilePathStrId path_id(StrIdInline(), path, true);
     CMultiModelUpdaterComponent_AddModel(reinterpret_cast<UnkMultiModel_l93852c*>(self), &name_id, &path_id);
     return true;
 }

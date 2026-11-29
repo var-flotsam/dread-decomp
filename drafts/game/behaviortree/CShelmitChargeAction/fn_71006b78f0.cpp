@@ -92,7 +92,7 @@ bool fn_71006b78f0(UnkShelmitChargeAction_l6b78f0* self, UnkShelmitChargeEvent_l
     }
     void* target = self->owner ? self->owner->field_0x220 : nullptr;
 
-    base::global::UnkStringData* data = id.data;
+    base::global::StringPoolEntry* data = id.data;
     if (data == &g_unk_7101d47108->empty)
         return true;
 

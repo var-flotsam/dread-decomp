@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkModelSetup_ovb0032;
 void fn_7101170da0(UnkModelSetup_ovb0032* self);
@@ -38,7 +38,7 @@ struct UnkModelUpdater_l170b2c {
     u64 field_0x70;
     u64 field_0x78;
     u64 field_0x80;
-    UnkStringData* name;  // 0x88
+    StringPoolEntry* name;  // 0x88
     f32 scale;  // 0x90
     f32 field_0x94[5];
     f32 field_0xa8;
@@ -78,7 +78,7 @@ void fn_7101170b2c(UnkModelUpdater_l170b2c* self) {
     self->field_0x80 = 0;
     self->name = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name = &g_unk_7101d47108->empty;
     self->scale = 1.0f;
     for (int i = 0; i < 5; ++i)

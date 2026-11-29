@@ -4,8 +4,8 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkIdPair20 {
     UnkStrIdTwoStep a;

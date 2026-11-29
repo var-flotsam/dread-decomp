@@ -9,11 +9,11 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkFilePathStrIdBase;
+using base::global::FilePathStrIdBase;
 
 // Releases the id and leaves the empty one.
 static inline void Reset(CFilePathStrId* id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_unk_7101d47200) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
@@ -27,7 +27,7 @@ static inline void Reset(CFilePathStrId* id) {
 
 // Takes the id and leaves the empty one behind.
 static inline void MoveConstruct(CFilePathStrId* dst, CFilePathStrId* src) {
-    new (dst) UnkFilePathStrIdBase(*src);
+    new (dst) FilePathStrIdBase(*src);
     src->data = &g_unk_7101d47200->empty;
 }
 

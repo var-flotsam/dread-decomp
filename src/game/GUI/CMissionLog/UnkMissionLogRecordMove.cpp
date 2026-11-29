@@ -9,10 +9,10 @@ using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps.
 struct UnkMissionLogStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     ~UnkMissionLogStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -34,7 +34,7 @@ static inline UnkStrIdKeyedMap<V>* Assign(UnkStrIdKeyedMap<V>* self, const UnkSt
             AssignValue(&self->values[i], &other->values[i]);
         self->count = other->count;
         for (u32 i = 0; i < self->count; ++i) {
-            UnkStringData* data = other->keys[i].data;
+            StringPoolEntry* data = other->keys[i].data;
             __builtin_memcpy(&self->keys[i], &data, sizeof(data));
             if (&g_unk_7101d47108->empty != data)
                 ++data->ref_count;

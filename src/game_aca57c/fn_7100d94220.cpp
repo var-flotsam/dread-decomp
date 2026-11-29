@@ -27,7 +27,7 @@ struct UnkPathIdList_7100d94220 : base::global::CRntVector<CFilePathStrId> {
         Reserve(new_capacity);
         // Copied bitwise, then the reference taken: count is reloaded after the store.
         CFilePathStrId* slot = &data[count];
-        base::global::UnkStringData* value = id.data;
+        base::global::StringPoolEntry* value = id.data;
         __builtin_memcpy(slot, &value, sizeof(value));
         if (&g_unk_7101d47200->empty != value)
             ++value->ref_count;

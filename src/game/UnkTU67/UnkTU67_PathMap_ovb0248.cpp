@@ -9,8 +9,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkIdList_b0248 {
     CFilePathStrId* data;
@@ -23,7 +23,7 @@ struct UnkIdList_b0248 {
 
     // The id's destructor, with the decrement and the test in two steps.
     static void Release(CFilePathStrId& id) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
@@ -50,7 +50,7 @@ struct UnkIdList_b0248 {
 };
 
 struct UnkPathNode_b0248 {
-    UnkStringData* key;  // 0x0
+    StringPoolEntry* key;  // 0x0
     void* storage;       // 0x8: a list's array
     u32 unk_0x10;        // its count
     u32 unk_0x14;        // its capacity
@@ -108,7 +108,7 @@ void ClearStringKeyedListMapNodes(UnkPooledPathMap_b0248* self) {
             n->allocator->vf_0x48(n->storage);
             n->unk_0x14 = 0;
         }
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (n->key && n->key != &pool->empty) {
                 --n->key->ref_count;
                 if (n->key->ref_count == 0) {

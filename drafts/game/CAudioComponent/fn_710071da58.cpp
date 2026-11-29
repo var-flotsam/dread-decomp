@@ -12,7 +12,7 @@
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 // As src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp has them.

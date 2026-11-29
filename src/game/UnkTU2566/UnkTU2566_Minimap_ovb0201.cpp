@@ -17,7 +17,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "game/CBlackboard.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkBufferStringPool.h"

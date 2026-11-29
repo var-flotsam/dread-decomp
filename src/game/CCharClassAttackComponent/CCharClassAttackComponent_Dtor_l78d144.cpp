@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 
-template <base::global::UnkStringPool** Pool, bool Reread>
+template <base::global::StringPool** Pool, bool Reread>
 struct UnkReleasedStrIdT;
 template <class Value>
 struct UnkIdTable;

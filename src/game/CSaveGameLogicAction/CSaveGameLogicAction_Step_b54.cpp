@@ -78,7 +78,7 @@ void CSaveGameLogicAction_SaveCheckpointForDestination(UnkSaveGameAction_b54* se
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     if (g_unk_71726bc570->field_0xb8)
         return;
-    if (reinterpret_cast<base::global::UnkStringData*>(self->id) == &g_unk_7101d47108->empty)
+    if (reinterpret_cast<base::global::StringPoolEntry*>(self->id) == &g_unk_7101d47108->empty)
         return;
     if (!fn_7100dfbe3c(g_unk_7101d47310))
         return;

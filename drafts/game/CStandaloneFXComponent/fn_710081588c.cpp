@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkFxScale_ovb0103 {
     f32 x, y, z;
@@ -25,17 +25,17 @@ struct UnkFxDesc_ovb0103;
 
 // A file-path id (CFilePathStrId's pool) released in two steps, as base::UnkStrIdMemberOf.
 struct UnkFxPath_ovb0103 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkFxPath_ovb0103() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
+            base::global::EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
     UnkFxPath_ovb0103(UnkFxPath_ovb0103&& other) : data(other.data) { other.data = &g_unk_7101d47200->empty; }
     UnkFxPath_ovb0103& operator=(UnkFxPath_ovb0103&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -51,7 +51,7 @@ struct UnkFxPath_ovb0103 {
         return *this;
     }
     ~UnkFxPath_ovb0103() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -14,7 +14,7 @@ void fn_71002ef5bc(UnkStruct_71002ef5bc* self) {
     // The id's default constructor, inlined.
     self->field_0x0.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x0.data = &g_unk_7101d47108->empty;
     self->field_0x8 = 0;
 }

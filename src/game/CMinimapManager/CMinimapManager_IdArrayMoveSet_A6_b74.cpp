@@ -8,12 +8,12 @@
 
 // The string id's move: the old string is released and the id reset to the empty string of the pool as it
 // stands after the release, then the other's string is taken.
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkMovedId_A6_b74 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) void MoveFrom(UnkMovedId_A6_b74& other) {
-        base::global::UnkStringPool* pool = *Pool;
+        base::global::StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

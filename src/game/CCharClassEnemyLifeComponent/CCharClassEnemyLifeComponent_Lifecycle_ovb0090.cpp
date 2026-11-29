@@ -12,7 +12,7 @@
 
 extern void* g_unk_7101a7de00[];
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEnemyLifeComponent_ovb0090 {
     void** vtable;
@@ -30,10 +30,10 @@ struct UnkEnemyLifeComponent_ovb0090 {
     bool bDashMeleeAppliesNonLethalDamage;
 };
 
-static inline void InitEmptyId(UnkStringData** id) {
+static inline void InitEmptyId(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

@@ -15,8 +15,8 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern char unk_7101a19fc0[];
 extern char unk_7101a1f380[];
@@ -34,8 +34,8 @@ void fn_710002ddc0(UnkNamedId_710002ddc0* self) { self->~UnkNamedId_710002ddc0()
 
 // The id's release, without the reset.
 __attribute__((always_inline)) static inline void Release(base::UnkStrIdMember* id) {
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData*& data = id->data;
+    if (StringPool* pool = g_unk_7101d47108) {
+        StringPoolEntry*& data = id->data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0)

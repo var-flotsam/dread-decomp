@@ -92,11 +92,11 @@ static inline Node* FindNode(UnkChainedMap& map, const CStrId& id) {
 
 // Assigns a file path id (CStrId's assignment, on the file-path pool).
 inline void AssignPath_fd73a4(UnkPooledId<&g_unk_7101d47200>& dst, const UnkPooledId<&g_unk_7101d47200>& src) {
-    using base::global::UnkStringData;
-    using base::global::UnkStringPool;
+    using base::global::StringPoolEntry;
+    using base::global::StringPool;
     if (dst.data != src.data) {
-        UnkStringData* d = src.data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = src.data;
+        StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (dst.data != &pool->empty) {

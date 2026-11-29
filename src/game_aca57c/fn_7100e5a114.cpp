@@ -10,18 +10,18 @@
 #include "types.h"
 
 using base::IAllocator;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string id that is copied (taking a reference) and destroyed like base::UnkStrIdMember.
 struct UnkTableId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkTableId(const UnkTableId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkTableId() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -9,8 +9,8 @@
 #include "types.h"
 #include "base/UnkVtableList.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Signatures as src/game/CCharClassCollisionComponent/CCharClassCollisionComponent.cpp and
 // src/game/CUsableComponent/fn_7100a9e6bc.cpp declare them.
@@ -25,14 +25,14 @@ struct UnkGrabComponent_b49a3 {
     void** vtable;
     u8 pad_0x8[0x50];
     base::UnkVtableList<UnkListNode_grab_b49a3> list;  // 0x58
-    UnkStringData* id;  // 0x88, a CStrId
+    StringPoolEntry* id;  // 0x88, a CStrId
 };
 static_assert(__builtin_offsetof(UnkGrabComponent_b49a3, id) == 0x88, "UnkGrabComponent_b49a3 layout");
 
 void CCharClassGrabComponent_DestroyAndDelete(UnkGrabComponent_b49a3* self) {
     self->vtable = &g_unk_7101a6f508[2];
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->id;
+    if (StringPool* pool = g_unk_7101d47108) {
+        StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

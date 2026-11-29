@@ -32,24 +32,24 @@
 // ---- copy-inserts of id vectors (fn_71000ce300, fn_71000d0abc) ----
 namespace {
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
-template <class Vec, UnkStringPool** Pool, bool AtCount>
+template <class Vec, StringPool** Pool, bool AtCount>
 __attribute__((always_inline)) inline void Finish(Vec* self, const base::UnkPooledString* value, u32 index) {
-    auto** data = reinterpret_cast<UnkStringData***>(&self->data);
-    UnkStringData** slot = *data;
+    auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
+    StringPoolEntry** slot = *data;
     slot += AtCount ? self->count : index;
-    __builtin_memcpy(slot, &value->data, sizeof(UnkStringData*));
-    UnkStringData* d = *slot;
+    __builtin_memcpy(slot, &value->data, sizeof(StringPoolEntry*));
+    StringPoolEntry* d = *slot;
     if (&(*Pool)->empty != d)
         ++d->ref_count;
     ++self->count;
 }
 
-template <class Vec, UnkStringPool** Pool, void (*ReserveFn)(Vec*, u32)>
+template <class Vec, StringPool** Pool, void (*ReserveFn)(Vec*, u32)>
 __attribute__((always_inline)) inline void InsertCopy(Vec* self, const base::UnkPooledString* value, u32 index) {
-    auto** data = reinterpret_cast<UnkStringData***>(&self->data);
+    auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
     u32 n = self->count;
     u32 cap = self->capacity;
     if (n == index) {
@@ -66,11 +66,11 @@ __attribute__((always_inline)) inline void InsertCopy(Vec* self, const base::Unk
             cap = (n / self->step + 1) * self->step;
         ReserveFn(self, cap);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkStringData** q = &(*data)[i];
+            StringPoolEntry** q = &(*data)[i];
             q[1] = q[0];
             q[0] = &(*Pool)->empty;
-            if (UnkStringPool* pool = *Pool) {
-                UnkStringData** slot = &(*data)[i];
+            if (StringPool* pool = *Pool) {
+                StringPoolEntry** slot = &(*data)[i];
                 if (*slot && *slot != &pool->empty) {
                     --(*slot)->ref_count;
                     if ((*slot)->ref_count == 0) {
@@ -325,7 +325,7 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
         }
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
-            base::global::UnkStringData* d = other->ids[i].data;
+            base::global::StringPoolEntry* d = other->ids[i].data;
             __builtin_memcpy(&self->ids[i], &d, sizeof(d));
             if (&g_unk_7101d47108->empty != d)
                 ++d->ref_count;
@@ -337,14 +337,14 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
 // ---- erase of parallel id arrays (fn_71000d9de8, fn_71000db82c) ----
 // A string id over `Pool` taken over on a move (the moved-from id left empty through an untyped
 // store: the original reloads the count after it), released in two steps.
-template <base::global::UnkStringPool*& Pool>
-struct UnkMovedId_b0174 : base::global::UnkStrIdBase {
-    __attribute__((always_inline)) UnkMovedId_b0174(UnkMovedId_b0174&& other) : UnkStrIdBase(other) {
-        base::global::UnkStringData* empty = &Pool->empty;
+template <base::global::StringPool*& Pool>
+struct UnkMovedId_b0174 : base::global::StrIdBase {
+    __attribute__((always_inline)) UnkMovedId_b0174(UnkMovedId_b0174&& other) : StrIdBase(other) {
+        base::global::StringPoolEntry* empty = &Pool->empty;
         other.data = empty;
     }
     ~UnkMovedId_b0174() {
-        if (base::global::UnkStringPool* pool = Pool) {
+        if (base::global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -394,8 +394,8 @@ UnkMovedId_b0174<g_unk_7101d47200>* EraseKeyedFilePathIdSwappingLast(UnkPathPair
 // ---- assignments of id pairs (fn_71000da414, fn_71000d8b90, fn_71000da59c) ----
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 typedef u32 a_u32_b0174;
 
@@ -417,11 +417,11 @@ struct UnkIdRefPair_b0174 {
 };
 
 // Copy-assignment of an id over `Pool` (retain the new one, release the old one).
-template <UnkStringPool*& Pool>
-__attribute__((always_inline)) inline void AssignId(UnkStringData** dst, UnkStringData** src) {
+template <StringPool*& Pool>
+__attribute__((always_inline)) inline void AssignId(StringPoolEntry** dst, StringPoolEntry** src) {
     if (*dst != *src) {
-        UnkStringData* d = *src;
-        UnkStringPool* pool = Pool;
+        StringPoolEntry* d = *src;
+        StringPool* pool = Pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (*dst != &pool->empty) {
@@ -436,10 +436,10 @@ __attribute__((always_inline)) inline void AssignId(UnkStringData** dst, UnkStri
 UnkIdRefPair_b0174* fn_71000da414(UnkIdRefPair_b0174* self, const UnkIdRefPair_b0174* other_) {
     UnkIdRefPair_b0174* other = const_cast<UnkIdRefPair_b0174*>(other_);
     if (other != self) {
-        UnkStringData** src = other->First<UnkStringData*>();
-        AssignId<g_unk_7101d47108>(self->First<UnkStringData*>(), src);
-        src = other->Second<UnkStringData*>();
-        AssignId<g_unk_7101d47200>(self->Second<UnkStringData*>(), src);
+        StringPoolEntry** src = other->First<StringPoolEntry*>();
+        AssignId<g_unk_7101d47108>(self->First<StringPoolEntry*>(), src);
+        src = other->Second<StringPoolEntry*>();
+        AssignId<g_unk_7101d47200>(self->Second<StringPoolEntry*>(), src);
     }
     return self;
 }

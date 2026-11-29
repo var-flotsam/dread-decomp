@@ -28,7 +28,7 @@ struct UnkAIFollowName {
 
 struct UnkAIFollowAnchor {
     u8 pad_0x0[0x458];
-    base::global::UnkStringData* shape;  // 0x458
+    base::global::StringPoolEntry* shape;  // 0x458
     UnkVec3f offset;  // 0x460
 };
 
@@ -90,7 +90,7 @@ static inline bool NearZero(f32 v) {
 }
 
 // The frame of the shape named `shape`, found through its hash.
-static inline bool FindShape(UnkEntity* shapes, base::global::UnkStringData* shape, UnkMatrix44* frame) {
+static inline bool FindShape(UnkEntity* shapes, base::global::StringPoolEntry* shape, UnkMatrix44* frame) {
     u64 key = reinterpret_cast<UnkAIFollowName*>(shape)->hash;
     return fn_71011735e8(shapes, &key, frame, 0);
 }
@@ -107,7 +107,7 @@ void fn_710110e554(UnkStartSelf_i* component) {
     self->pos = PosOf(owner);
     if (UnkEntity* shapes = owner->shapes) {
         UnkAIFollowAnchor* anchor = self->anchor;
-        base::global::UnkStringData* shape = anchor->shape;
+        base::global::StringPoolEntry* shape = anchor->shape;
         if (shape != &g_unk_7101d47108->empty) {
             UnkMatrix44 frame;
             for (u32 i = 0; i < 16; ++i)

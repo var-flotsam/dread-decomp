@@ -13,7 +13,7 @@ extern void* g_unk_7101a811a8[];
 struct UnkCharClassWaterPoolCtor_A5_b71 {
     void** vtable;
     u8 pad_0x8[0x78];
-    base::global::UnkStringData* path;  // 0x80
+    base::global::StringPoolEntry* path;  // 0x80
     u64 field_0x88;
     u64 field_0x90;
     u32 field_0x98;
@@ -27,7 +27,7 @@ void fn_710090bba4_A5_b71(UnkCharClassWaterPoolCtor_A5_b71* self) {
     self->vtable = &g_unk_7101a811a8[2];
     self->path = nullptr;
     if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
+        base::global::EnsureFilePathPool();
     self->path = &g_unk_7101d47200->empty;
     self->field_0x88 = 0;
     self->field_0x90 = 0;

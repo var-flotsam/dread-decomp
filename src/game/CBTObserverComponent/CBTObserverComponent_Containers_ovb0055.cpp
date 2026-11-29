@@ -437,7 +437,7 @@ struct UnkIdVecVariant_ovb0055 {
 static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     to.~UnkStrIdMemberOf();
     to.data = from.data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
     from.data = empty;
 }
 

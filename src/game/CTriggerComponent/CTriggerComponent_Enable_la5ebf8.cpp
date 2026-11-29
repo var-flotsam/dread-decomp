@@ -125,7 +125,7 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
             if (script->name && *script->name)
                 fn_7100305088(reinterpret_cast<UnkScriptCaller*>(script), "OnEnable", g_unk_710162e2ed);
         }
-        if (reinterpret_cast<base::global::UnkStringData*>(self->enable_name) != &g_unk_7101d47108->empty) {
+        if (reinterpret_cast<base::global::StringPoolEntry*>(self->enable_name) != &g_unk_7101d47108->empty) {
             UnkTriggerScenario_la5ebf8* scenario =
                 reinterpret_cast<UnkTriggerScenario_la5ebf8*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"

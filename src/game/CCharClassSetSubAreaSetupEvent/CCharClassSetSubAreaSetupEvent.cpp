@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern char g_unk_7101aa62c0[];
 
@@ -19,7 +19,7 @@ struct UnkSubAreaSetupEvent {
     bool flag_0x20;
 };
 
-static inline void CopyEmptyId(CStrId* id, UnkStringData* data) {
+static inline void CopyEmptyId(CStrId* id, StringPoolEntry* data) {
     id->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -28,7 +28,7 @@ static inline void CopyEmptyId(CStrId* id, UnkStringData* data) {
 void fn_7100cd99ec(UnkSubAreaSetupEvent* self) {
     fn_7100067ea4(self);
     self->vtable = g_unk_7101aa62c0 + 0x10;
-    UnkStringData* empty = base::global::CStrId::Empty().data;
+    StringPoolEntry* empty = base::global::CStrId::Empty().data;
     CopyEmptyId(&self->id_0x10, empty);
     CopyEmptyId(&self->id_0x18, empty);
     self->flag_0x20 = false;

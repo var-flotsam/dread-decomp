@@ -12,24 +12,24 @@
 #include "game/UnkTU27.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so its pool is reloaded after the store.
 union UnkRegistryIdSlot_b49 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 // As UnkResFactoryRegistry.cpp's UnkRegistryEntryId: released in two steps.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkRegistryEntryId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkRegistryEntryId(UnkRegistryEntryId&& other) : data(other.data) {
         reinterpret_cast<UnkRegistryIdSlot_b49*>(&other.data)->p = &(*Pool)->empty;
     }
     ~UnkRegistryEntryId() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

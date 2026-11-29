@@ -12,13 +12,13 @@ struct UnkWeakTarget;
 
 struct UnkPlayEntityTimelineEvent {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* entity;
-    base::global::UnkStringData* timeline;
+    base::global::StringPoolEntry* entity;
+    base::global::StringPoolEntry* timeline;
 };
 
 void CCharClassPlayEntityTimelineEvent_FindEntityAndPlayTimeline(UnkPlayEntityTimelineEvent* self) {
-    base::global::UnkStringData* entity_name = self->entity;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* entity_name = self->entity;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
     if (entity_name == empty || self->timeline == empty)
         return;
     UnkGameManager* manager = g_unk_7101d47310;

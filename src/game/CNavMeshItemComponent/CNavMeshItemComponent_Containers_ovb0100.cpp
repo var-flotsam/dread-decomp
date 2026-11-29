@@ -36,7 +36,7 @@ using base::UnkDeferredCallback;
 using base::UnkDeferredSet;
 using base::UnkStrIdMember;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 using base::reflection::UnkReflValue;
@@ -354,7 +354,7 @@ static inline void CopyConstructVector(UnkNavElemVector_ovb0100* dst, const UnkN
 
 // A new reference to a key, stored bytewise (no alias info: the original reloads the count after it).
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
-    UnkStringData* d = src->data;
+    StringPoolEntry* d = src->data;
     dst->data = d;
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;
@@ -373,7 +373,7 @@ UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemV
         CStrId* keys = self->keys;
         u32 last_key = self->count - 1;
         keys[index].data = keys[last_key].data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         keys[last_key].data = empty;
         self->keys[self->count - 1].Reset();
     }
@@ -605,7 +605,7 @@ struct UnkNavIdVecVariant_ovb0100 {
 static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     to.~UnkStrIdMemberOf();
     to.data = from.data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
     from.data = empty;
 }
 

@@ -3,7 +3,7 @@
 
 struct CThermalDeviceComponent {
     u8 unk_0x0[0x590];
-    base::global::UnkStringData* name;  // a CStrId's data
+    base::global::StringPoolEntry* name;  // a CStrId's data
 };
 
 void* fn_7100a9f65c(CThermalDeviceComponent* self);

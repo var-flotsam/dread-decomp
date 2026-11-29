@@ -30,10 +30,10 @@ template <class Tag>
 void refl_StrIdListCtor(char* self) {
     using namespace global;
     self[0] = 0;
-    UnkStringData** id = reinterpret_cast<UnkStringData**>(self + 8);
+    StringPoolEntry** id = reinterpret_cast<StringPoolEntry**>(self + 8);
     *id = nullptr;
     if (!g_unk_7101d47108)
-        UnkEnsureStringPool();
+        EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
     *reinterpret_cast<u64*>(self + 0x10) = 0;
     *reinterpret_cast<u64*>(self + 0x18) = 0;
@@ -117,7 +117,7 @@ struct UnkCloneKeyedArray {
             UnkStrIdMember* src = keys;
             UnkStrIdMember* dst = k;
             for (u32 i = 0; i < count; ++i, ++src, ++dst) {
-                union Slot { global::UnkStringData* p; };
+                union Slot { global::StringPoolEntry* p; };
                 dst->data = src->data;
                 reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
                 src->~UnkStrIdMember();
@@ -140,7 +140,7 @@ template <class Tag>
 struct UnkStrIdKey : UnkStrIdMember {
     UnkStrIdKey& operator=(UnkStrIdKey&& other) {
         this->~UnkStrIdKey();
-        union Slot { global::UnkStringData* p; };
+        union Slot { global::StringPoolEntry* p; };
         reinterpret_cast<Slot*>(&data)->p = other.data;
         reinterpret_cast<Slot*>(&other.data)->p = &g_unk_7101d47108->empty;
         return *this;
@@ -257,7 +257,7 @@ struct UnkStrIdHashMap {
 template <class Tag>
 UnkStrIdHashNode<Tag>* refl_StrIdHashErase(UnkStrIdHashMap<Tag>* m, const UnkStrIdMember* key) {
     using Node = UnkStrIdHashNode<Tag>;
-    global::UnkStringData* k = key->data;
+    global::StringPoolEntry* k = key->data;
     const char* raw = reinterpret_cast<const char*>(k);
     u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
     u32 i = h % m->bucket_count;
@@ -321,11 +321,11 @@ struct UnkCtorTraits;  // vtable(), base(char*): the class's vtable and base con
 template <class Tag, u32 Off>
 void refl_StrIdMemberCtor(char* self) {
     UnkCtorTraits<Tag>::base(self);
-    auto* id = reinterpret_cast<global::UnkStringData**>(self + Off);
+    auto* id = reinterpret_cast<global::StringPoolEntry**>(self + Off);
     *id = nullptr;
     *reinterpret_cast<char**>(self) = UnkCtorTraits<Tag>::vtable() + 0x10;
     if (!g_unk_7101d47108)
-        global::UnkEnsureStringPool();
+        global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 
@@ -968,7 +968,7 @@ struct UnkPolyStrIdTraits;  // vtable(), base_vtable()
 template <class Tag, class T>
 struct UnkPolyStrIdElem {
     char* vtable;
-    global::UnkStringData* id;
+    global::StringPoolEntry* id;
     T field_0x10;
 
     UnkPolyStrIdElem(const UnkPolyStrIdElem& other) {
@@ -1224,8 +1224,8 @@ struct UnkTypeInitTraits;
 
 struct UnkTypeInitIds {
     u32 field_0x0;
-    global::UnkStrIdBase field_0x8;
-    global::UnkStrIdBase field_0x10;
+    global::StrIdBase field_0x8;
+    global::StrIdBase field_0x10;
 };
 
 template <class Tag>
@@ -1233,9 +1233,9 @@ void refl_TypeStaticInit() {
     using Traits = UnkTypeInitTraits<Tag>;
     UnkTypeInitIds* ids = Traits::ids();
     ids->field_0x0 = 6;
-    new (&ids->field_0x8) global::UnkStrIdBase(g_unk_7101618faa, true);
+    new (&ids->field_0x8) global::StrIdBase(g_unk_7101618faa, true);
     __cxa_atexit(CStrId_Destroy, &ids->field_0x8, g_unk_7101a19000);
-    new (&ids->field_0x10) global::UnkStrIdBase(g_unk_71015ba597, true);
+    new (&ids->field_0x10) global::StrIdBase(g_unk_71015ba597, true);
     __cxa_atexit(CStrId_Destroy, &ids->field_0x10, g_unk_7101a19000);
     {
         global::CStrId name(Traits::name(), true);
@@ -1881,8 +1881,8 @@ void refl_StrIdCopyCtor(char* self, const char* other) {
     *reinterpret_cast<char**>(self) = Traits::base_vtable() + 0x10;
     __builtin_memcpy(self + 8, other + 8, 16);
     *reinterpret_cast<char**>(self) = Traits::mid_vtable() + 0x10;
-    global::UnkStringData* d = *reinterpret_cast<global::UnkStringData* const*>(other + 0x18);
-    *reinterpret_cast<global::UnkStringData**>(self + 0x18) = d;
+    global::StringPoolEntry* d = *reinterpret_cast<global::StringPoolEntry* const*>(other + 0x18);
+    *reinterpret_cast<global::StringPoolEntry**>(self + 0x18) = d;
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;
     __builtin_memcpy(self + 0x20, other + 0x20, 0x14);
@@ -1979,16 +1979,16 @@ struct UnkHashedStringData {
     u32 hash_hi;
 };
 
-template <class Tag, u64 Size, global::UnkStringPool*& Pool>
+template <class Tag, u64 Size, global::StringPool*& Pool>
 struct UnkValueMapNode {
-    global::UnkStringData* key;
+    global::StringPoolEntry* key;
     UnkCloneBlock<Tag, Size> value;
     UnkValueMapNode* next;
     UnkValueMapNode* prev;
     UnkValueMapNode* chain;
 
-    UnkValueMapNode(global::UnkStringData* const* k, const void* v) {
-        global::UnkStringData* d = *k;
+    UnkValueMapNode(global::StringPoolEntry* const* k, const void* v) {
+        global::StringPoolEntry* d = *k;
         key = d;
         if (&Pool->empty != d)
             ++d->ref_count;
@@ -1999,7 +1999,7 @@ struct UnkValueMapNode {
     }
 };
 
-template <class Tag, u64 Size, global::UnkStringPool*& Pool>
+template <class Tag, u64 Size, global::StringPool*& Pool>
 struct UnkValueMap {
     using Node = UnkValueMapNode<Tag, Size, Pool>;
     IAllocator* allocator;
@@ -2014,7 +2014,7 @@ struct UnkValueMap {
     Node* tail;
     Node* head;
 
-    void Insert(global::UnkStringData* const* key, const void* value) {
+    void Insert(global::StringPoolEntry* const* key, const void* value) {
         Node** b = nullptr;
         if (bucket_used) {
             const auto* d = reinterpret_cast<const UnkHashedStringData*>(*key);
@@ -2039,8 +2039,8 @@ struct UnkValueMap {
     }
 };
 
-template <class Tag, u64 Size, global::UnkStringPool*& Pool>
-void refl_ValueMapInsert(UnkValueMap<Tag, Size, Pool>* m, global::UnkStringData* const* key, const void* value) {
+template <class Tag, u64 Size, global::StringPool*& Pool>
+void refl_ValueMapInsert(UnkValueMap<Tag, Size, Pool>* m, global::StringPoolEntry* const* key, const void* value) {
     m->Insert(key, value);
 }
 }  // namespace base
@@ -2117,8 +2117,8 @@ template <class Tag, u32 Offset>
 void refl_CallWithOwnerId(char* self) {
     UnkCallWithIdTraits<Tag>::base(self);
     char* m = self + Offset;
-    global::UnkStringData* d =
-        *reinterpret_cast<global::UnkStringData* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+    global::StringPoolEntry* d =
+        *reinterpret_cast<global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
     union Id {
         UnkStrIdMember id;
         Id() {}

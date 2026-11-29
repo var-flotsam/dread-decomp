@@ -196,7 +196,7 @@ void fn_7100a6c9f4(UnkAp_la6c9f4* self) {
 
     self->name.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name.data = &g_unk_7101d47108->empty;
     self->field_0x998 = false;
 }

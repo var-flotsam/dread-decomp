@@ -16,7 +16,7 @@ struct UnkUnit2545IdPair {
 __attribute__((always_inline)) static inline void InitEmptyId(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

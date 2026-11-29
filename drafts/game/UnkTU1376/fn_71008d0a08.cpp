@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 u32 fn_71011735a0(UnkFlagTarget* target);
 const CStrId* fn_7101173584(UnkFlagTarget* target, u32 index);
@@ -25,7 +25,7 @@ struct UnkFlagComponent_l8d0a08 {
 // Whether `id` names a string containing `part`'s text (an empty id contains nothing).
 static inline bool NameContains(const CStrId* id, const CStrId* part) {
     ++id->data->reads;
-    UnkStringData* data = id->data;
+    StringPoolEntry* data = id->data;
     if (data == &g_unk_7101d47108->empty)
         return false;
     return CRntString_Contains(&data->String(), part->Text());

@@ -8,8 +8,8 @@
 #include "game/navmesh/CFixedDynamicSmartLinkRule.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkBase_0x20 {
     void** vtable;

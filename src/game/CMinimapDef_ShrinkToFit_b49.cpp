@@ -17,8 +17,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 using UnkString40_b49 = UnkBufferString<0x40, g_unk_7101a1b678>;
 
@@ -107,7 +107,7 @@ void fn_7100e71e04(UnkKeyedArray<UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, 
 __attribute__((always_inline)) static inline void InitEmptyId(UnkMovedStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 
@@ -128,17 +128,17 @@ void fn_7100e6dfbc(UnkIdsString40_b49* self) {
 // A key as the Reserve moves it (as src/base/UnkResFactoryRegistry_Reserve_b49.cpp's
 // UnkRegistryEntryId): the moved-from id is cleared through a union, then released in two steps.
 union UnkKeyIdSlot_b49 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkKeyId_b49 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkKeyId_b49(UnkKeyId_b49&& other) : data(other.data) {
         reinterpret_cast<UnkKeyIdSlot_b49*>(&other.data)->p = &g_unk_7101d47108->empty;
     }
     ~UnkKeyId_b49() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

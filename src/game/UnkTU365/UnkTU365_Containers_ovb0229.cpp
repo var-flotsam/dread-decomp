@@ -70,7 +70,7 @@ struct UnkRawArray_ovb0229 {
 };
 
 struct UnkNavRecord_ovb0229 {
-    base::global::UnkStringData* id;  // 0x0, a CStrId
+    base::global::StringPoolEntry* id;  // 0x0, a CStrId
     u16 field_0x8;
     u8 field_0xa;
     UnkRawArray_ovb0229 first;  // 0x10

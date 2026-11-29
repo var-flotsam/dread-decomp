@@ -45,7 +45,7 @@
 #include "game/lua_lib.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "game/sound/CMusicManager.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -233,7 +233,7 @@ s32 HUDShowMessage(lua_State* L) {
             void* object = entry ? entry->composition : nullptr;
             CStrId a(first, true);
             CStrId b(second, true);
-            auto show = reinterpret_cast<bool (*)(void*, base::global::UnkStringData**, void*, bool, bool)>(
+            auto show = reinterpret_cast<bool (*)(void*, base::global::StringPoolEntry**, void*, bool, bool)>(
                 fn_7100b5fd6c);
             result = show(object, &a.data, &b, true, false);
         }

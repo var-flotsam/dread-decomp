@@ -12,14 +12,14 @@ extern char g_unk_7101a884a0[];
 struct UnkChangeStageNavMeshItem_b52 {
     void** vtable;
     u8 pad_0x8[0x50];
-    base::global::UnkStringData* field_0x58;
-    base::global::UnkStringData* field_0x60;
+    base::global::StringPoolEntry* field_0x58;
+    base::global::StringPoolEntry* field_0x60;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_csnm(base::global::UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_csnm(base::global::StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

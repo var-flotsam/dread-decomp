@@ -49,7 +49,7 @@ struct UnkIdPair;
 
 // CFilePathStrId's copy constructor.
 struct UnkSoundPathId_b0038 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkSoundPathId_b0038(const UnkSoundPathId_b0038& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
@@ -110,17 +110,17 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
 // A key as the growth moves it (as src/game/CMinimapDef_ShrinkToFit_b49.cpp's UnkKeyId_b49): the
 // moved-from id is cleared through a union, then released in two steps.
 union UnkSoundKeyIdSlot_b0038 {
-    base::global::UnkStringData* p;
+    base::global::StringPoolEntry* p;
 };
 
 struct UnkSoundKeyId_b0038 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkSoundKeyId_b0038(UnkSoundKeyId_b0038&& other) : data(other.data) {
         reinterpret_cast<UnkSoundKeyIdSlot_b0038*>(&other.data)->p = &g_unk_7101d47108->empty;
     }
     ~UnkSoundKeyId_b0038() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -163,7 +163,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
 __attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
-    base::global::UnkStringData* data = src->data;
+    base::global::StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -570,7 +570,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* se
                                                              UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
     other->data = empty;
 }
 
@@ -695,7 +695,7 @@ struct UnkAudioPreset_b0038 {
 struct UnkSoundRequest_b0038 {
     u8 unk_0x0[0x18];
     u64 key;
-    base::global::UnkStringData* path;
+    base::global::StringPoolEntry* path;
 };
 
 UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {

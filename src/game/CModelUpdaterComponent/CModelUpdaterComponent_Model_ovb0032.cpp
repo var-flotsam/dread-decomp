@@ -29,7 +29,7 @@ using base::IAllocator;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 extern "C" int rand();
 
@@ -222,7 +222,7 @@ void CModelUpdaterComponent_ApplyTransformToModel(UnkModelUpdater_ovb0032* self,
 
 // Releases the id in two steps (the original reloads it after the decrement) and leaves the empty one.
 static inline void ResetPath_ovb0032(CFilePathStrId& path) {
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_unk_7101d47200) {
         if (path.data && path.data != &pool->empty) {
             --path.data->ref_count;
             if (path.data->ref_count == 0) {
@@ -251,15 +251,15 @@ void CModelUpdaterComponent_ReleaseModelAndApplyPath(void* object, const void* p
 
 // A string id like CStrId whose destructor releases in two steps (the original reloads the id after
 // the decrement).
-class UnkEventName_ovb0032 : public base::global::UnkStrIdBase {
+class UnkEventName_ovb0032 : public base::global::StrIdBase {
 public:
-    using UnkStrIdBase::UnkStrIdBase;
-    UnkEventName_ovb0032(const UnkEventName_ovb0032& other) : UnkStrIdBase(other) {
+    using StrIdBase::StrIdBase;
+    UnkEventName_ovb0032(const UnkEventName_ovb0032& other) : StrIdBase(other) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkEventName_ovb0032() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

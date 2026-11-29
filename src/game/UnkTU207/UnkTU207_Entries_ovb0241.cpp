@@ -178,7 +178,7 @@ void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
     UnkEntry_u207* slot = v->data;
     n = v->count;
     __builtin_memcpy(&slot[n].target, &entry.target, sizeof(entry.target));
-    base::global::UnkStringData* data = entry.id.data;
+    base::global::StringPoolEntry* data = entry.id.data;
     __builtin_memcpy(&slot[n].id, &data, sizeof(data));
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;

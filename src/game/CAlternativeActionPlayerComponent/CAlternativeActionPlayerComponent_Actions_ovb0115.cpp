@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // As src/game/CAnimationComponent/fn_7101176ea8.cpp declares it (the key is a hash).
 struct UnkStruct_7101176ea8;
@@ -40,7 +40,7 @@ struct UnkAltActionMsg_ovb0115 {
 
 struct UnkAltActionClear_ovb0115 {
     u8 pad_0x0[0x50];
-    base::global::UnkStringData** ids;  // 0x50
+    base::global::StringPoolEntry** ids;  // 0x50
     u32 count;                          // 0x58
     u8 pad_0x5c[0x34];
     UnkAltActionRemoveSet_ovb0115* set;  // 0x90
@@ -51,11 +51,11 @@ bool CAlternativeActionPlayerComponent_ClearEntriesOnMessage(UnkAltActionClear_o
         return true;
     if (self->ids && self->count) {
         for (u64 i = 0; i < self->count; ++i) {
-            base::global::UnkStringPool* pool = g_unk_7101d47108;
+            base::global::StringPool* pool = g_unk_7101d47108;
             if (!pool)
                 continue;
-            base::global::UnkStringData** ids = self->ids;
-            base::global::UnkStringData* data = ids[i];
+            base::global::StringPoolEntry** ids = self->ids;
+            base::global::StringPoolEntry* data = ids[i];
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (ids[i]->ref_count == 0) {
@@ -105,11 +105,11 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
     if (CStrId* src = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
-            UnkStringData* data = src->data;
+            StringPoolEntry* data = src->data;
             __builtin_memcpy(&ids[j], &data, sizeof(data));
             src->data = &g_unk_7101d47108->empty;
             // The moved-from id's release, decrement and test in two steps.
-            if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+            if (base::global::StringPool* pool = g_unk_7101d47108) {
                 if (src->data && src->data != &pool->empty) {
                     --src->data->ref_count;
                     if (src->data->ref_count == 0) {
@@ -228,7 +228,7 @@ struct UnkAltNamedRequest_ovb0115 {
     }
     // The name's release, decrement and test in two steps.
     ~UnkAltNamedRequest_ovb0115() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (name.data && name.data != &pool->empty) {
                 --name.data->ref_count;
                 if (name.data->ref_count == 0) {
@@ -256,7 +256,7 @@ __attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const
     self->mask = mask;
     self->name.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->name.data = &g_unk_7101d47108->empty;
 }
 

@@ -10,7 +10,7 @@
 #include "game/animtree/CLookAtEntityControlDef.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // What CStrId's copy constructor does.
 __attribute__((always_inline)) static inline void CopyId(base::UnkPooledString& dst, const base::UnkPooledString& src) {

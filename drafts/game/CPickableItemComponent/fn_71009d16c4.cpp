@@ -15,8 +15,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 using base::math::CVector3D;
 
@@ -49,16 +49,16 @@ struct UnkHandle {
 
 // A file-path id (pool g_unk_7101d47200).
 struct UnkPickablePathId_l9d16c4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkPickablePathId_l9d16c4(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
+    explicit UnkPickablePathId_l9d16c4(const base::global::FilePathStrIdBase& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkPickablePathId_l9d16c4& operator=(const base::global::UnkFilePathStrIdBase& other) {
+    UnkPickablePathId_l9d16c4& operator=(const base::global::FilePathStrIdBase& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -70,7 +70,7 @@ struct UnkPickablePathId_l9d16c4 {
         return *this;
     }
     ~UnkPickablePathId_l9d16c4() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

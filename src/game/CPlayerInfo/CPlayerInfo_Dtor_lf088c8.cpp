@@ -10,8 +10,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100f110b0(void* member);
 
@@ -62,7 +62,7 @@ struct UnkPlayerInfo_lf088c8 {
     u8 pad_0x260[0x10];
     u8 member_0x270[0xb0];
     UnkPlayerInfoEntry_lf088c8* entries;              // 0x320
-    UnkStringData** names;                            // 0x328
+    StringPoolEntry** names;                            // 0x328
     u32 entry_count;                                  // 0x330
     u8 pad_0x334[0xc];
     base::IAllocator* allocator;                    // 0x340
@@ -79,11 +79,11 @@ void fn_7100f088c8(UnkPlayerInfo_lf088c8* self) {
     fn_710002f67c(self->member_0x348);
     if (self->names && self->entry_count) {
         for (u64 i = 0; i < self->entry_count; ++i) {
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_unk_7101d47108;
             if (!pool)
                 continue;
-            UnkStringData** names = self->names;
-            UnkStringData* data = names[i];
+            StringPoolEntry** names = self->names;
+            StringPoolEntry* data = names[i];
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (names[i]->ref_count == 0) {

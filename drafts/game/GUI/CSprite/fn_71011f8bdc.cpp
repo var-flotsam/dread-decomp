@@ -16,9 +16,9 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkGuiSprite_l1f8bdc : UnkGuiDisplayObject {
     u8 pad_0x198[0x30];
@@ -41,13 +41,13 @@ struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_unk_7101a194b8> {
 
 // The id a text gives (fn_7100000850), released as CStrId is.
 struct UnkSpriteStrId_l1f8bdc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSpriteStrId_l1f8bdc(const UnkSpriteText_l1f8bdc& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), *text.Str(), true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), *text.Str(), true);
     }
     ~UnkSpriteStrId_l1f8bdc() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

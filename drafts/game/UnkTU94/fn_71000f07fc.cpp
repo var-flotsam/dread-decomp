@@ -5,7 +5,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/reflection/CType.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -17,8 +17,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StrIdBase;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UntypedSmallDictionary;
@@ -92,10 +92,10 @@ struct UnkReaderName_f07fc {
 
 // A string id built from a string out of line (fn_7100000850), released like CStrId.
 struct UnkReaderId_f07fc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkReaderId_f07fc(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), str, true);
     }
     ~UnkReaderId_f07fc() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

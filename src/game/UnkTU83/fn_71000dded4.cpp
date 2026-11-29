@@ -13,7 +13,7 @@
 using base::global::CRntSmallDictionary;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace refl_function_erase_l0dded4 {
 

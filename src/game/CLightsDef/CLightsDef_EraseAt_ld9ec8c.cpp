@@ -11,18 +11,18 @@
 #include "game/UnkTU2528.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The element's move constructor (src/game_aca57c/fn_7100d9b18c.cpp).
 struct UnkIdRecord60;
 
 // A string id released in two steps (the count is decremented, then reread).
 struct UnkLightsId_ld9ec8c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

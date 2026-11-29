@@ -19,7 +19,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 #include "base/reflection/TypeObject.h"
 enum class EBreakableTileType : u32;
 template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileType>::object asm("g_unk_7172795ca8");
@@ -252,7 +252,7 @@ static inline void CopyAssignVector(UnkTileElemVector_ovb0028* dst, const UnkTil
 
 // A new reference to a key, stored bytewise (no alias info: the original reloads the count after it).
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
-    UnkStringData* d = src->data;
+    StringPoolEntry* d = src->data;
     dst->data = d;
     if (&g_unk_7101d47108->empty != d)
         ++d->ref_count;
@@ -272,7 +272,7 @@ UnkTileElemVector_ovb0028* fn_71007616e8(UnkTileStatesMap_ovb0028* self, UnkTile
         CStrId* keys = self->keys;
         u32 last_key = self->count - 1;
         keys[index].data = keys[last_key].data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         keys[last_key].data = empty;
         self->keys[self->count - 1].Reset();
     }
@@ -390,7 +390,7 @@ UnkTileStatesPair_ovb0028* fn_710075f8f0(UnkTileStatesPair_ovb0028* self, UnkTil
 // The key move of the move assignment: the id is released like CStrId::ReleaseAndTake, then the other's
 // is taken bytewise (no alias info: the original reloads the pair's state after it).
 static inline void MoveKey(CStrId* dst, CStrId* src) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+    if (base::global::StringPool* pool = g_unk_7101d47108) {
         if (dst->data && dst->data != &pool->empty) {
             --dst->data->ref_count;
             if (dst->data->ref_count == 0) {

@@ -14,11 +14,11 @@ extern void* g_unk_7101cb1550[];
 
 // An id made the pool's empty string (creating the pool first when there is none).
 struct UnkEmptyId_l0e81e8 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkEmptyId_l0e81e8() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
 };

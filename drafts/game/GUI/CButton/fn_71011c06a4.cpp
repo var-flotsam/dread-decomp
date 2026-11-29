@@ -10,8 +10,8 @@
 #include "game/UnkGuiDisplayObject.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkButtonContainerRef_l1c06a4 {
     u8 pad_0x0[0x10];
@@ -38,16 +38,16 @@ struct UnkButtonChild_l1c06a4 {
 
 // A string id held for the length of the call: empty at first, then a reference to a label.
 struct UnkLabelId_l1c06a4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkLabelId_l1c06a4() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkLabelId_l1c06a4() {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_unk_7101d47108;
         if (pool && data != &pool->empty) {
             if (--data->ref_count == 0)
                 StringPool_Release(pool, data);

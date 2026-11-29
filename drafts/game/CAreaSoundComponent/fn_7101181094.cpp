@@ -40,7 +40,7 @@ struct UnkPlayingHandle_ovb0074 {
 };
 
 // The text of a string id (its use count at +0x44 goes up first).
-static inline const CRntString* Text(base::global::UnkStringData* data) {
+static inline const CRntString* Text(base::global::StringPoolEntry* data) {
     UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(data);
     ++entry->tail.field_0x44;
     return &entry->buffer;
@@ -54,17 +54,17 @@ static inline const CRntString* PathText(const CFilePathStrId& path) {
 
 // The file path of a string id's text.
 struct UnkAreaStreamPath_l181094 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkAreaStreamPath_l181094(const CStrId& id) {
-        fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(this), *Text(id.data), true);
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), *Text(id.data), true);
     }
     void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }
 };
 
 // A string id copied from another (retained).
 struct UnkAreaStreamName_l181094 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkAreaStreamName_l181094(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)

@@ -9,7 +9,7 @@
 #include "game/CCharClassKraidAttack.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkGrowArray_71005d69b8 {
     void* data;
@@ -23,7 +23,7 @@ struct UnkGrowArray_71005d69b8 {
 struct UnkLaunchPattern_71005d69b8 {
     void** vtable;
     u8 unk_0x8[0xe8];
-    UnkStringData* field_0xf0;
+    StringPoolEntry* field_0xf0;
     u8 unk_0xf8[0x18];
     UnkGrowArray_71005d69b8 field_0x110;
 };
@@ -33,7 +33,7 @@ void fn_71005d69b8(UnkLaunchPattern_71005d69b8* self) {
     self->vtable = g_unk_7101a53428 + 2;
     self->field_0xf0 = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0xf0 = &g_unk_7101d47108->empty;
     self->field_0x110.capacity = 10;
     self->field_0x110.data = nullptr;
@@ -47,7 +47,7 @@ void fn_71005d69b8(UnkLaunchPattern_71005d69b8* self) {
 struct UnkLaunchPattern_71005dfcc4 {
     void** vtable;
     u8 unk_0x8[0xe8];
-    UnkStringData* field_0xf0;
+    StringPoolEntry* field_0xf0;
     UnkGrowArray_71005d69b8 field_0xf8;
 };
 
@@ -56,7 +56,7 @@ void fn_71005dfcc4(UnkLaunchPattern_71005dfcc4* self) {
     self->vtable = g_unk_7101a53618 + 2;
     self->field_0xf0 = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0xf8.data = nullptr;
     self->field_0xf0 = &g_unk_7101d47108->empty;
     self->field_0xf8.capacity = 10;

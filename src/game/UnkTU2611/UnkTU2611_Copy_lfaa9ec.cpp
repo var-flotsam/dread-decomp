@@ -55,7 +55,7 @@ static_assert(__builtin_offsetof(UnkSubAreaData_lfaa9ec, field_0x178) == 0x178, 
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

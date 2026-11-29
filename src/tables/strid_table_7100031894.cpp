@@ -16,11 +16,11 @@ struct UnkTable_fn_7100031894;
 // tests in two steps (ref_count is a union member, so the id and count are reloaded).
 template <class Tag>
 struct UnkStrIdHashed {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
     ~UnkStrIdHashed() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -1250,7 +1250,7 @@ template <class Tag>
 UnkStrIdHashed<Tag>::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag) {
     data = nullptr;
     if (!g_unk_7101d47108)
-        UnkEnsureStringPool();
+        EnsureStringPool();
     data = StringPool_Find(g_unk_7101d47108, hash);
     if (data)
         ++data->ref_count;

@@ -9,11 +9,11 @@ using namespace unk_static_init;
 
 struct UnkStatics_71004fd8f0 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
-    UnkStrIdBase field_0x38;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
+    StrIdBase field_0x38;
     u8 pad_0x40[0x90];
     u8 field_0xd0[8];
 };

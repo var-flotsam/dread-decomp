@@ -72,7 +72,7 @@ struct UnkElement {
     // Released by hand: the destructor decrements and tests in two steps, like CStrId's move.
     union {
         CStrId field_0x28;
-        base::global::UnkStringData* id;
+        base::global::StringPoolEntry* id;
     };
     UnkBlock24 field_0x30;
 
@@ -103,9 +103,9 @@ struct UnkElement {
         field_0x30.field_0x10 = other.field_0x30.field_0x10;
     }
     ~UnkElement() {
-        base::global::UnkStringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_unk_7101d47108;
         if (pool) {
-            base::global::UnkStringData* data = field_0x28.data;
+            base::global::StringPoolEntry* data = field_0x28.data;
             if (data && data != &pool->empty) {
                 --field_0x28.data->ref_count;
                 if (field_0x28.data->ref_count == 0) {

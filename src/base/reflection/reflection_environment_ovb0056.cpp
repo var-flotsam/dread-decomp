@@ -325,7 +325,7 @@ static_assert(__builtin_offsetof(UnkEnvironmentManagerInit_ovb56, field_0x4c2) =
 static inline void InitEmpty_ovb56(CStrId* id) {
     id->data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     id->data = &g_unk_7101d47108->empty;
 }
 

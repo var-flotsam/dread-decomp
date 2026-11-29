@@ -6,21 +6,21 @@
 #include "game/UnkTU2569.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A counted string id. `kSwapped` selects the operand order of its destructor's compare, which differs
 // between the vector reallocation and the other users.
 template <bool kSwapped>
 struct UnkRawId_ovb0245 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     UnkRawId_ovb0245(const UnkRawId_ovb0245& o) : data(o.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     UnkRawId_ovb0245(UnkRawId_ovb0245&& o) : data(o.data) { o.data = &g_unk_7101d47108->empty; }
     ~UnkRawId_ovb0245() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (kSwapped ? (data && &pool->empty != data) : (data && data != &pool->empty)) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

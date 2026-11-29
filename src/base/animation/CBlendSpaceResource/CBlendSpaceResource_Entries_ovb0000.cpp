@@ -12,27 +12,27 @@
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A file path whose move leaves the source empty.
-struct UnkBlendPath_ovb0000 : base::global::UnkFilePathStrIdBase {
+struct UnkBlendPath_ovb0000 : base::global::FilePathStrIdBase {
     // The empty path (as CFilePathStrId's default constructor).
     UnkBlendPath_ovb0000() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
+            base::global::EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
-    UnkBlendPath_ovb0000(const UnkBlendPath_ovb0000& other) : UnkFilePathStrIdBase(other) {
+    UnkBlendPath_ovb0000(const UnkBlendPath_ovb0000& other) : FilePathStrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkBlendPath_ovb0000(UnkBlendPath_ovb0000&& other) : UnkFilePathStrIdBase(other) {
+    UnkBlendPath_ovb0000(UnkBlendPath_ovb0000&& other) : FilePathStrIdBase(other) {
         other.data = &g_unk_7101d47200->empty;
     }
     ~UnkBlendPath_ovb0000() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

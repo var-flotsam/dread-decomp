@@ -11,7 +11,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes), as in src/game/UnkTU2553/fn_7100de9c74.cpp.
 struct UnkInlineString_lc87958 {
@@ -44,7 +44,7 @@ union UnkStrIdSlot_lc87958 {
 
 struct UnkCutSceneEntry_lc87958 {
     u8 pad_0x0[0x8];
-    UnkStringData* path;  // a file-path id
+    StringPoolEntry* path;  // a file-path id
     CStrId name;
     u8 pad_0x18[0x88];
 };

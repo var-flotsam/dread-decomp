@@ -37,7 +37,7 @@ struct UnkReflEntryRecord_ovb0078 {
 };
 
 static inline void ReleasePath(CFilePathStrId* id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_unk_7101d47200) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

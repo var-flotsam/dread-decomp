@@ -10,8 +10,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 void CModelUpdaterComponent_ReleaseModelAndApplyPath(void* object, const void* path, const CRntString* modifiers);
@@ -25,11 +25,11 @@ struct UnkPathData_A5_b67 {
 };
 
 // CStrId's copy assignment (base/global/CStrId.h) on the file-path pool.
-struct UnkPathId_A5_b67 : base::global::UnkFilePathStrIdBase {
+struct UnkPathId_A5_b67 : base::global::FilePathStrIdBase {
     UnkPathId_A5_b67& operator=(const UnkPathId_A5_b67& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

@@ -6,15 +6,15 @@
 #include "game/UnkTU2729.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Releases a string id on `*Pool` in two steps (decrement, then reload and test) and leaves the
 // pool's empty id, as CStrId::Reset does on the string pool.
-template <UnkStringPool** Pool>
-static inline void ResetId_b0246(UnkStringData** slot) {
-    if (UnkStringPool* pool = *Pool) {
-        UnkStringData* data = *slot;
+template <StringPool** Pool>
+static inline void ResetId_b0246(StringPoolEntry** slot) {
+    if (StringPool* pool = *Pool) {
+        StringPoolEntry* data = *slot;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if ((*slot)->ref_count == 0) {
@@ -27,8 +27,8 @@ static inline void ResetId_b0246(UnkStringData** slot) {
 }
 
 struct UnkMapNode_b0246 {
-    UnkStringData* name;  // 0x0
-    UnkStringData* path;  // 0x8
+    StringPoolEntry* name;  // 0x0
+    StringPoolEntry* path;  // 0x8
     UnkMapNode_b0246* next;  // 0x10
 };
 

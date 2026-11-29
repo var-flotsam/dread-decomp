@@ -16,7 +16,7 @@ bool fn_7100bc8e88(const UnkModeCondition<0x18>* self, UnkModeActor* actor);
 
 struct UnkPlayTimelineEvent_b60 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* timeline;
+    base::global::StringPoolEntry* timeline;
 };
 
 struct UnkPlayTimelineTarget_b60 {

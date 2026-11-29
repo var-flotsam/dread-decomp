@@ -12,12 +12,12 @@
 #include "types.h"
 
 using base::global::UnkHashedString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CType;
 
 // A path id and the resource loaded from it, chained in its bucket.
 struct UnkResLoadPathNode {
-    UnkStringData* path;
+    StringPoolEntry* path;
     UnkCountedResource* resource;
     UnkResLoadPathNode* next;
 };
@@ -27,7 +27,7 @@ using UnkResLoadPathMap = base::global::UnkBucketSet<UnkResLoadPathNode>;
 
 // A type's node: its name, its paths and the next node in the bucket.
 struct UnkResLoadTypeNode {
-    UnkStringData* type;
+    StringPoolEntry* type;
     UnkResLoadPathMap paths;  // 0x8
     UnkResLoadTypeNode* next;  // 0x58
 };
@@ -75,7 +75,7 @@ UnkSetNode_b257j** fn_71000ec52c(UnkNamedSet_b257j* set, u32 index);
 UnkResLoadTypeIter fn_71000eb300(UnkResLoadTypeMap* map, const UnkResKey* key, const void* tag, u32&& flags);
 __attribute__((visibility("hidden"))) extern const char g_unk_71016478c8[];
 
-static inline u32 IdHash(const UnkStringData* data) {
+static inline u32 IdHash(const StringPoolEntry* data) {
     const UnkHashedString* s = static_cast<const UnkHashedString*>(data);
     return s->hash[0] ^ s->hash[1];
 }
@@ -86,7 +86,7 @@ inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, UnkCountedReso
     UnkResLoadPathNode* node =
         static_cast<UnkResLoadPathNode*>(map->node_allocator->vf_0x40(sizeof(UnkResLoadPathNode), 8, map->node_flags));
     if (node) {
-        UnkStringData* path = key->path.data;
+        StringPoolEntry* path = key->path.data;
         node->path = path;
         if (&g_unk_7101d47200->empty != path)
             ++path->ref_count;
@@ -163,7 +163,7 @@ UnkCountedResource* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key
                     if (h < types->buckets.count) {
                         node = reinterpret_cast<UnkResLoadTypeNode*>(
                             *fn_71000ec52c(reinterpret_cast<UnkNamedSet_b257j*>(types), h));
-                        UnkStringData* name = key->type.data;
+                        StringPoolEntry* name = key->type.data;
                         while (node && node->type != name)
                             node = node->next;
                     }

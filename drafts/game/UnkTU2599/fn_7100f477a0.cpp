@@ -317,7 +317,7 @@ static_assert(sizeof(CEnvironmentData) == 0x3a8, "CEnvironmentData layout");
 // empty one, then the other's string taken and the other left empty (CFilePathStrId's move, on
 // CStrId's pool).
 static void MoveId(CStrId& self, CStrId& other) {
-    base::global::UnkStringPool* pool = g_unk_7101d47108;
+    base::global::StringPool* pool = g_unk_7101d47108;
     if (pool) {
         if (self.data && self.data != &pool->empty) {
             --self.data->ref_count;

@@ -14,9 +14,9 @@ u32 fn_7100080570();
 
 namespace base::global {
 
-// The file-path pool's counterpart of UnkEnsureStringPool (the same holder type, another pool).
-inline void UnkEnsureFilePathPool() {
-    static UnkStringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200);
+// The file-path pool's counterpart of EnsureStringPool (the same holder type, another pool).
+inline void EnsureFilePathPool() {
+    static StringPoolHolder s_holder(fn_7100080570(), &g_unk_7101d47200);
     StringPool_InitHeap();
 }
 
@@ -28,26 +28,26 @@ class CRntString;
 
 namespace base::global {
 
-// The pointer, copied as a whole (a defaulted copy, as UnkStrIdBase's).
-struct UnkFilePathStrIdBase {
-    UnkStringData* data;
+// The pointer, copied as a whole (a defaulted copy, as StrIdBase's).
+struct FilePathStrIdBase {
+    StringPoolEntry* data;
 };
 
 // Tag for CFilePathStrId's second copy constructor.
-struct UnkCopyByPointer {};
+struct CopyByPointer {};
 
-class CFilePathStrId : public UnkFilePathStrIdBase {
+class CFilePathStrId : public FilePathStrIdBase {
 public:
     // The global empty file-path id (g_unk_7101d470e8, below): default paths are copied from it.
     static CFilePathStrId& Empty();
 
     CFilePathStrId(const char* str, bool flag) asm("fn_71000166c8");  // fn_71000166c8
-    // The same constructor defined inline, on this pool (as UnkStrIdBase's; reflected default
+    // The same constructor defined inline, on this pool (as StrIdBase's; reflected default
     // values inline it for the empty path, so only the pool check and the empty id remain).
-    __attribute__((always_inline)) CFilePathStrId(UnkStrIdInline, const char* str, bool flag) {
+    __attribute__((always_inline)) CFilePathStrId(StrIdInline, const char* str, bool flag) {
         data = nullptr;
         if (!g_unk_7101d47200)
-            UnkEnsureFilePathPool();
+            EnsureFilePathPool();
         if (str) {
             u64 length = __builtin_strlen(str);
             if (length) {
@@ -62,19 +62,19 @@ public:
         if (!data)
             data = &g_unk_7101d47200->empty;
     }
-    CFilePathStrId(const CFilePathStrId& other) : UnkFilePathStrIdBase(other) {
+    CFilePathStrId(const CFilePathStrId& other) : FilePathStrIdBase(other) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
     // The same copy, reading the other id's pointer instead of copying its base whole: the form the
     // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
-    CFilePathStrId(UnkCopyByPointer, const CFilePathStrId& other) : UnkFilePathStrIdBase{other.data} {
+    CFilePathStrId(CopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    // As CStrId's (UnkStrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
+    // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -92,8 +92,8 @@ public:
     // As CStrId's, on this pool: the new string gains a reference before the old one is released.
     CFilePathStrId& operator=(const CFilePathStrId& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -109,12 +109,12 @@ public:
     CFilePathStrId() {
         data = nullptr;
         if (!g_unk_7101d47200)
-            UnkEnsureFilePathPool();
+            EnsureFilePathPool();
         data = &g_unk_7101d47200->empty;
     }
     // Releases in two steps, as CStrId's destructor does.
     ~CFilePathStrId() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -140,7 +140,7 @@ public:
 // The file-path id's constructor from a CRntString (fn_710001a270), out of line: the string's cached
 // CRC-64 (`key`) is the pool hash. The counterpart of fn_7100000850 on the file-path pool
 // (src/base/global/CFilePathStrId.cpp).
-void fn_710001a270(base::global::UnkFilePathStrIdBase* self, const base::global::CRntString& str, bool flag);
+void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CRntString& str, bool flag);
 
 // The global empty file-path id that default values copy (built by unit 1's static initialiser,
 // fn_7100001480, src/base/global/UnkEmptyFilePathStrId.cpp).

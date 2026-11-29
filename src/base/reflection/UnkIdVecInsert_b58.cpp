@@ -11,12 +11,12 @@
 
 namespace {
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
-template <class Vec, UnkStringPool** Pool, void (*ReserveFn)(Vec*, u32)>
+template <class Vec, StringPool** Pool, void (*ReserveFn)(Vec*, u32)>
 __attribute__((always_inline)) inline void Insert(Vec* self, base::UnkPooledString* value, u32 index) {
-    auto** data = reinterpret_cast<UnkStringData***>(&self->data);
+    auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
     u32 n = self->count;
     u32 cap = self->capacity;
     if (n == index) {
@@ -32,11 +32,11 @@ __attribute__((always_inline)) inline void Insert(Vec* self, base::UnkPooledStri
             cap = (n / self->step + 1) * self->step;
         ReserveFn(self, cap);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkStringData** q = &(*data)[i];
+            StringPoolEntry** q = &(*data)[i];
             q[1] = q[0];
             q[0] = &(*Pool)->empty;
-            if (UnkStringPool* pool = *Pool) {
-                UnkStringData** slot = &(*data)[i];
+            if (StringPool* pool = *Pool) {
+                StringPoolEntry** slot = &(*data)[i];
                 if (*slot && *slot != &pool->empty) {
                     --(*slot)->ref_count;
                     if ((*slot)->ref_count == 0) {
@@ -51,7 +51,7 @@ __attribute__((always_inline)) inline void Insert(Vec* self, base::UnkPooledStri
         }
     }
     // Copied bitwise: the original reloads the count after storing the id.
-    __builtin_memcpy(&(*data)[index], &value->data, sizeof(UnkStringData*));
+    __builtin_memcpy(&(*data)[index], &value->data, sizeof(StringPoolEntry*));
     value->data = &(*Pool)->empty;
     ++self->count;
 }

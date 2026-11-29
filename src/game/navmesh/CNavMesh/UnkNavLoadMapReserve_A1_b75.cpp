@@ -14,8 +14,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The types of CNavMesh.cpp's declarations.
 template <class V>
@@ -50,17 +50,17 @@ static_assert(sizeof(UnkInnerMap) == 0x28, "UnkInnerMap layout");
 // A key as the reserve moves it: the moved-from id is cleared through a union, then released in
 // two steps.
 union UnkKeyIdSlot {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkKeyId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkKeyId(UnkKeyId&& other) : data(other.data) {
         reinterpret_cast<UnkKeyIdSlot*>(&other.data)->p = &g_unk_7101d47108->empty;
     }
     ~UnkKeyId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

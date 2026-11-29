@@ -42,7 +42,7 @@ struct UnkIdValueNew_lf85380 {
 };
 
 inline UnkIdValueNew_lf85380::UnkIdValueNew_lf85380()
-    : vtable(g_unk_7101cab1f8 + 0x10), id(base::global::UnkStrIdInline(), nullptr, false) {
+    : vtable(g_unk_7101cab1f8 + 0x10), id(base::global::StrIdInline(), nullptr, false) {
     vtable = g_unk_7101cab400 + 0x10;
     field_0x1c = 0;
 }

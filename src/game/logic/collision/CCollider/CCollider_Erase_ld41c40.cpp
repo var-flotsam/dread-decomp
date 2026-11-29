@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHashedStr_ld41c40 {
     u8 pad_0x0[0x30];
@@ -39,7 +39,7 @@ struct UnkRefMap_ld41c40 {
 };
 
 UnkRefNode_ld41c40* fn_7100d41c40(UnkRefMap_ld41c40* self, const CStrId* key) {
-    UnkStringData* k = key->data;
+    StringPoolEntry* k = key->data;
     const UnkHashedStr_ld41c40* h = reinterpret_cast<const UnkHashedStr_ld41c40*>(k);
     u32 b = (h->hash_lo ^ h->hash_hi) % self->bucket_count;
     UnkRefNode_ld41c40** slot = self->buckets + b;

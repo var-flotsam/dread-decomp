@@ -18,8 +18,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct lua_State;
 
@@ -52,13 +52,13 @@ struct UnkInlineString_l08b410 {
 
 // A string id made from a string's text (fn_7100000850).
 struct UnkTextStrId_l08b410 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l08b410(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l08b410() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

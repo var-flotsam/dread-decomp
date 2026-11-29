@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkNode_2e753c {
     void** vtable;
@@ -32,7 +32,7 @@ void fn_71002e753c(UnkNode_2e753c* self) {
     self->vtable = g_unk_7101a21af8 + 2;
     self->field_0x10.field_0x0 = 0;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x10.field_0x0 = reinterpret_cast<u64>(&g_unk_7101d47108->empty);
     self->vtable = g_unk_7101a21fc8 + 2;
 }

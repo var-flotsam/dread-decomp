@@ -1,8 +1,8 @@
 #pragma once
 
-// The string pool's chained hash set (UnkStringPool+0x58) and the helpers its functions share
+// The string pool's chained hash set (StringPool+0x58) and the helpers its functions share
 // (src/base/global/). Layouts are placeholders inferred from the code. A node is the key (+0,
-// the string's CRC-64), its UnkStringData (+0x8) and the next node in its bucket (+0x50). The
+// the string's CRC-64), its StringPoolEntry (+0x8) and the next node in its bucket (+0x50). The
 // data keeps the heap copy of the string at +0, the reference count at +0x8, a string buffer
 // at +0x10 (pointer, 32-bit length, the key again at +0x20) and the copy flag at +0x40.
 // The set: bucket count +0x8, hash modulus +0xc, first non-empty bucket +0x28, first node

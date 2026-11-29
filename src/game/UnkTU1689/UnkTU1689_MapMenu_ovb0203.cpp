@@ -35,7 +35,7 @@
 #include "game/UnkMapData.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // A list of handles kept packed: the count and then the handles, from an offset that is only 4-aligned.
 struct __attribute__((packed)) UnkHandleList_ovb0203 {
@@ -146,7 +146,7 @@ struct UnkMapMenuController_ovb0203 {
     bool field_0x8e8;  // 0x8e8
     bool field_0x8e9;  // 0x8e9
     u8 pad_0x8ea[0x6];
-    base::global::UnkStringData** known_ids;  // 0x8f0
+    base::global::StringPoolEntry** known_ids;  // 0x8f0
     u32 known_count;  // 0x8f8
     u8 pad_0x8fc[0x2c];
     UnkMapMenuEntry_ovb0203* field_0x928;  // 0x928
@@ -632,7 +632,7 @@ bool fn_7100b475d4(UnkMapMenuStage_ovb0203* self) {
     // keeps the compiler from assuming the menu exists
     asm("" : "+r"(menu));
     u64 count = menu->known_count;
-    base::global::UnkStringData** id = menu->known_ids;
+    base::global::StringPoolEntry** id = menu->known_ids;
     for (; count != 0; --count, ++id) {
         if (*id == menu->id.data) {
             UnkIdPair_b49 ids;
@@ -763,7 +763,7 @@ struct UnkMapMenuTail_ovb0203 {
 };
 struct UnkMapMenuTail2_ovb0203 {
     u8 pad_0x0[0x10a0];
-    base::global::UnkStringData* field_0x10a0;
+    base::global::StringPoolEntry* field_0x10a0;
 };
 
 void fn_7100b42ff0(void* obj, u32 a, u32 b) {

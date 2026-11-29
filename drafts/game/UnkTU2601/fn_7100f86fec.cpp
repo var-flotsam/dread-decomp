@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPartF84868_b56;
 void fn_7100f84868(UnkPartF84868_b56* self, const UnkPartF84868_b56* other);
@@ -122,9 +122,9 @@ struct UnkStrDataHash_a {
 UnkEntryNode_a* fn_7100f87368(UnkEntryMap_a* self, const CStrId* key, UnkEntry_a* value) {
     UnkEntryNode_a* node = (UnkEntryNode_a*)self->allocator->vf_0x40(sizeof(UnkEntryNode_a), 8, self->flags);
     if (node) {
-        UnkStringData* key_data = key->data;
+        StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         if (empty != key_data)
             ++key_data->ref_count;
         node->value.id.data = value->id.data;

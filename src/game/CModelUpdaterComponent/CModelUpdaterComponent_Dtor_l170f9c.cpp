@@ -13,8 +13,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflObject;
 
 // The cache of loaded models, created on first use.
@@ -42,8 +42,8 @@ static inline UnkResourceCache_ca4ec* ModelCache() {
 }
 
 // A string id's destructor on the pool `global` points to (decrement and test in two steps).
-static inline void ReleaseId(UnkStringData*& data, UnkStringPool*& global) {
-    if (UnkStringPool* pool = global) {
+static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {
+    if (StringPool* pool = global) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
@@ -67,7 +67,7 @@ struct UnkModelOwner_l170f9c {
 
 struct UnkModelEventNode_l170f9c {
     u8 pad_0x0[0x18];
-    UnkStringData* name;  // 0x18
+    StringPoolEntry* name;  // 0x18
     u32 field_0x20;
     UnkModelEventNode_l170f9c* next;  // 0x28
 };
@@ -107,7 +107,7 @@ struct UnkModelUpdater_l170f9c : UnkBaseComponent {
     UnkModel_l170f9c* model;  // 0x50
     CFilePathStrId path;  // 0x58
     u8 pad_0x60[0x28];
-    UnkStringData* name;  // 0x88
+    StringPoolEntry* name;  // 0x88
     u8 pad_0x90[0x90];
     UnkModelEventList_l170f9c events;  // 0x120
     UnkShared_l170f9c* shared;  // 0x150

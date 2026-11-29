@@ -18,8 +18,8 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringPool;
-using base::global::UnkStrIdBase;
+using base::global::StringPool;
+using base::global::StrIdBase;
 using base::reflection::CEnumType;
 using base::reflection::CType;
 
@@ -64,10 +64,10 @@ struct UnkTyped_l043a04 {
 };
 
 // The enum value's name as an id: released as CStrId's, but the count is decremented and tested in one step.
-struct UnkEnumName_l043a04 : UnkStrIdBase {
-    using UnkStrIdBase::UnkStrIdBase;
+struct UnkEnumName_l043a04 : StrIdBase {
+    using StrIdBase::StrIdBase;
     ~UnkEnumName_l043a04() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

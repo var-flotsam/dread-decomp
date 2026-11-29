@@ -21,7 +21,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_7101176ea8;
 
@@ -105,7 +105,7 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
                 *side = sides.back_far;
         }
     }
-    const UnkStringData* chosen = side->data;
+    const StringPoolEntry* chosen = side->data;
     if (chosen == &g_unk_7101d47108->empty)
         return;
 

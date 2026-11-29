@@ -75,7 +75,7 @@ static_assert(__builtin_offsetof(UnkEnumType, attrs) == 0x88, "UnkEnumType place
 // A value's name: copied from a string id, moved by taking the other's string (leaving it the
 // empty one), released like CStrId.
 struct UnkEnumNameId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEnumNameId(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -121,7 +121,7 @@ struct UnkDefaultStrId {
     UnkDefaultStrId() {
         id.data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         id.data = &g_unk_7101d47108->empty;
     }
     ~UnkDefaultStrId() { id.~CStrId(); }

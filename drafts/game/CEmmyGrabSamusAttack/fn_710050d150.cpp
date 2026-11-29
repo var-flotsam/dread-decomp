@@ -11,9 +11,9 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 
 struct UnkHandleTarget;
@@ -39,16 +39,16 @@ struct UnkVibrationPath_l50d150 : CFilePathStrId {
 
 // A file-path id (pool g_unk_7101d47200) whose count is released in one step.
 struct UnkRumblePath_l50d150 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumblePath_l50d150(const UnkFilePathStrIdBase& other) : data(other.data) {
+    explicit UnkRumblePath_l50d150(const FilePathStrIdBase& other) : data(other.data) {
         if (&g_unk_7101d47200->empty != data)
             ++data->ref_count;
     }
-    UnkRumblePath_l50d150& operator=(const UnkFilePathStrIdBase& other) {
+    UnkRumblePath_l50d150& operator=(const FilePathStrIdBase& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -60,7 +60,7 @@ struct UnkRumblePath_l50d150 {
         return *this;
     }
     ~UnkRumblePath_l50d150() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);

@@ -15,8 +15,8 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a72d70[];  // CEmmyWakeUpComponent unit
 extern void* g_unk_7101a80778[];  // CCharClassLavaPoolComponent unit
@@ -25,7 +25,7 @@ extern void* g_unk_7101a80778[];  // CCharClassLavaPoolComponent unit
 template <u32 IdOffset>
 struct UnkActivatable_b44a2 : UnkBaseComponent {
     u8 pad_0x40[IdOffset - 0x40];
-    UnkStringData* field_0x48;  // CStrId
+    StringPoolEntry* field_0x48;  // CStrId
     UnkOwnedStrIdTable field_0x50;
 };
 
@@ -33,8 +33,8 @@ template <void** Vtable, void (*Base)(UnkBaseComponent*), u32 IdOffset>
 __attribute__((always_inline)) inline void UnkActivatableDtor_b44a2(UnkActivatable_b44a2<IdOffset>* self) {
     self->vtable = Vtable + 2;
     self->field_0x50.~UnkOwnedStrIdTable();
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->field_0x48;
+    if (StringPool* pool = g_unk_7101d47108) {
+        StringPoolEntry** id = &self->field_0x48;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {

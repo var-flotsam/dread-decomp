@@ -33,7 +33,7 @@ void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c
 
 // The name of the model node the AI component follows, and that node's offset.
 struct UnkCoreXNodeName_l4d9b88 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 };
 const UnkCoreXNodeName_l4d9b88* fn_710110f224(void* ai);
 const UnkVec3f* fn_710110f230(void* ai);

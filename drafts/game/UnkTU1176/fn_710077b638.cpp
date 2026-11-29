@@ -861,14 +861,14 @@ UnkIdResult_b0230 fn_710077b638(void* unused, UnkIdTarget_b0230* target, UnkIdBu
     if (buf->mode == 1 || buf->info->size >= 9)
         ids = buf->heap;
     {
-        base::global::UnkStrIdBase id(*ids);
+        base::global::StrIdBase id(*ids);
         if (&g_unk_7101d47108->empty != id.data)
             ++id.data->ref_count;
         fn_7100772cf8(object, reinterpret_cast<const CStrId*>(&id));
         // The id's destructor, with the null test and the pool compare evaluated together.
-        base::global::UnkStringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_unk_7101d47108;
         if (pool) {
-            base::global::UnkStringData* d = id.data;
+            base::global::StringPoolEntry* d = id.data;
             if ((d != nullptr) & (d != &pool->empty)) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);

@@ -8,8 +8,8 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkObject_7100589b94 {
     void** vtable;
@@ -17,12 +17,12 @@ struct UnkObject_7100589b94 {
     CRntString name_0x68;
     CRntString name_0x98;
     u8 unk_0xc8[0x10];
-    UnkStringData* id;
+    StringPoolEntry* id;
 };
 
 void fn_7100589b94(UnkObject_7100589b94* self) {
     self->vtable = &g_unk_7101a4bcf8[2];
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (self->id && self->id != &pool->empty) {
             --self->id->ref_count;
             if (self->id->ref_count == 0) {

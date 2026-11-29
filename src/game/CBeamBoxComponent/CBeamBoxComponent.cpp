@@ -5,7 +5,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace {
 struct UnkCallbackIdList {
@@ -19,7 +19,7 @@ struct UnkCallbackIdList {
     base::IAllocator* allocator;
     u32 field_0x30;
     void* field_0x38;
-    UnkStringData* id;
+    StringPoolEntry* id;
 };
 }  // namespace
 
@@ -36,6 +36,6 @@ void fn_71008a9c2c(void* p) {
     self->id = nullptr;
     self->vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->id = &g_unk_7101d47108->empty;
 }

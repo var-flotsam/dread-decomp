@@ -10,7 +10,7 @@
 namespace base {
 
 // A string id whose release decrements and tests the count in two steps (UnkTwoStepStrId).
-template <global::UnkStringPool** Pool>
+template <global::StringPool** Pool>
 using UnkStaticStrId = ::UnkTwoStepStrId<Pool>;
 using UnkStaticPathId = UnkStaticStrId<&g_unk_7101d47200>;
 using UnkStaticId = UnkStaticStrId<&g_unk_7101d47108>;

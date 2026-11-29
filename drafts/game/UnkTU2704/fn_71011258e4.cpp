@@ -15,7 +15,7 @@
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101cb28c8[];  // The spawn point component's vtable.
 void fn_710112ef98(char* self);   // base::refl_StrIdListCtor<..>, instantiated in src/clones
@@ -42,9 +42,9 @@ struct UnkSpawnPointComponent_l1258e4 {
     u64 field_0x40;
     CStrId field_0x48;
     u64 field_0x50;
-    UnkStringData* field_0x58;
+    StringPoolEntry* field_0x58;
     UnkCallbackSet_l1258e4 field_0x60;
-    UnkStringData* field_0xa0;
+    StringPoolEntry* field_0xa0;
     CRntString field_0xa8;
     CRntString field_0xd8;
     bool field_0x108;
@@ -90,10 +90,10 @@ static_assert(__builtin_offsetof(UnkSpawnPointComponent_l1258e4, field_0x2f0) ==
 static_assert(__builtin_offsetof(UnkSpawnPointComponent_l1258e4, field_0x358) == 0x358, "layout");
 static_assert(sizeof(UnkSpawnPointComponent_l1258e4) == 0x3b8, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

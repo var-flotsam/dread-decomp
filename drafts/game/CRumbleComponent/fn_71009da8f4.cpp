@@ -16,8 +16,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 struct CRumbleComponent;
@@ -60,8 +60,8 @@ static inline UnkRumbleManager* RumbleManager() {
 struct UnkRumblePath_l9da8f4 : CFilePathStrId {
     UnkRumblePath_l9da8f4& operator=(const UnkRumblePath_l9da8f4& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

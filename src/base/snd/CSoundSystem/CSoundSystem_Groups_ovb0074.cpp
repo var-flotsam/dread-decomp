@@ -16,7 +16,7 @@
 #include "game/UnkTU99.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkSoundSystemFlags_ovb0074 {
     void** vtable;
@@ -109,7 +109,7 @@ struct UnkPlayingSound_ovb0074 {
 struct UnkSoundDesc_ovb0074 {
     s32 group;
     u8 pad_0x4[4];
-    UnkStringData* path;  // 0x8, a CFilePathStrId
+    StringPoolEntry* path;  // 0x8, a CFilePathStrId
     u8 pad_0x10[0x24 - 0x10];
     u32 variant;  // 0x24
     u8 pad_0x28[4];
@@ -126,7 +126,7 @@ struct UnkSoundSystemPlayView_ovb0074 {
     nn::os::MutexType mutex;  // 0x400920
 };
 
-UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, UnkStringData** path, u32 flags);
+UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags);
 void fn_71000fd9f8(void* member, UnkPlayingRef_ovb0074* ref, u64 serial, UnkSoundDesc_ovb0074* desc);
 u32 fn_71000fef18(void* member, u32 mask);
 UnkPlayingHandle_ovb0074 fn_71000fd43c(void* member, UnkSoundDesc_ovb0074* desc);

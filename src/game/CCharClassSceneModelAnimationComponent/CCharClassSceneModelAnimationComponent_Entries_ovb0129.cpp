@@ -16,12 +16,12 @@ struct UnkEntry_b50a5;
 // A string id as the entry's constructors build it: null, then the pool's empty string (the pool
 // created first when missing); a move leaves the empty string behind.
 struct UnkEntryId_b0129 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEntryId_b0129() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     UnkEntryId_b0129(UnkEntryId_b0129&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }

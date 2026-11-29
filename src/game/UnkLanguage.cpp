@@ -22,9 +22,9 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // A localized text (0x20 bytes: the UTF-32 characters at +0x8, null when empty, and their count at
 // +0x10), with its constructors and destructor.
@@ -33,14 +33,14 @@ static_assert(sizeof(UnkLanguageText) == 0x20, "UnkLanguageText placeholder layo
 // A node's key: a string id released in two steps (the original reloads the id and its count after
 // the decrement).
 struct UnkLanguageKey {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkLanguageKey(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkLanguageKey() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

@@ -14,7 +14,7 @@ using namespace base::global;
 // A string id: moving leaves the pool's empty string behind; the destructor decrements and tests
 // in two steps (the original reloads the id after the decrement).
 struct UnkReleasedStrId_e5f348 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedStrId_e5f348(const UnkReleasedStrId_e5f348& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
@@ -22,7 +22,7 @@ struct UnkReleasedStrId_e5f348 {
     }
     UnkReleasedStrId_e5f348(UnkReleasedStrId_e5f348&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
     ~UnkReleasedStrId_e5f348() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

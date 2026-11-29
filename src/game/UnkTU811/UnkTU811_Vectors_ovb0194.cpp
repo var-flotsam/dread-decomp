@@ -75,7 +75,7 @@ struct UnkComponentBase_b0194;
 
 // A path id's release, with the count decremented and tested in two steps.
 static inline void Release(CFilePathStrId* id) {
-    base::global::UnkStringPool* pool = g_unk_7101d47200;
+    base::global::StringPool* pool = g_unk_7101d47200;
     if (pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;

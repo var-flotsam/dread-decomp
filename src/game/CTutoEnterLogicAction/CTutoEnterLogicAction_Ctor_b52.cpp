@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The base constructor, as src/game/CChangeSetupLogicAction/CChangeSetupLogicAction_b35.cpp declares it.
 struct UnkChangeSetupLogicActionDef;
@@ -30,10 +30,10 @@ struct UnkTutoEnterCallbackSet_b52 {
     void* owner;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_te52(UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_te52(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 

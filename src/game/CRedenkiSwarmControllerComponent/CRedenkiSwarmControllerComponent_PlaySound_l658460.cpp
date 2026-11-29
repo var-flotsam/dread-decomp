@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
 struct UnkStrIdPathPair;
@@ -23,8 +23,8 @@ using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStr
 // A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
 // UnkStrIdPathResource), each counted.
 struct UnkSoundRecord_l658460 {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
     UnkCountedResource* resource;
 
     UnkSoundRecord_l658460() {

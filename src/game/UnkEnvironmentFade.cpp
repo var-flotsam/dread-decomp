@@ -19,8 +19,8 @@
 using base::color::CColor4F;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The colours faded are vectors: their assignment is the vector's (fn_710007b518, as
 // src/game/CMinimapManager.cpp's colour), and a local one is zeroed and copied member-wise as the
@@ -224,8 +224,8 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
     if (own->data == path.data)
         return;
     {
-        UnkStringData* d = path.data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = path.data;
+        StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (own->data != &pool->empty) {

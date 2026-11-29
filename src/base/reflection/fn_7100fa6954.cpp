@@ -16,10 +16,10 @@ struct UnkNamedId_lfa6ad0;
 UnkPathId_lfa6ad0 fn_7100fa6ad0(void* self, const UnkNamedId_lfa6ad0* area, const UnkNamedId_lfa6ad0* first,
                                 const UnkNamedId_lfa6ad0* second);
 
-// Takes `other`'s id as CStrId's move does (UnkStrIdBase::MoveFrom), on the file-path pool:
+// Takes `other`'s id as CStrId's move does (StrIdBase::MoveFrom), on the file-path pool:
 // released in two steps, with no empty id stored in between.
 inline void TakePath_lfa6954(CFilePathStrId& path, CFilePathStrId& other) {
-    base::global::UnkStringPool* pool = g_unk_7101d47200;
+    base::global::StringPool* pool = g_unk_7101d47200;
     if (pool) {
         if (path.data && path.data != &pool->empty) {
             --path.data->ref_count;

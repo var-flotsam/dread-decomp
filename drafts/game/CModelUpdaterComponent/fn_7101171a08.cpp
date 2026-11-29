@@ -24,9 +24,9 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // As src/base/core/CAsset/UnkIdRecordMapCopy_b45.cpp defines them: a resource context.
 struct UnkRecord80Bytes_b45a1 {
@@ -35,13 +35,13 @@ struct UnkRecord80Bytes_b45a1 {
 
 struct UnkIdRecordMapWithPath_b45a1 {
     UnkRecord80Bytes_b45a1* values;
-    UnkStringData** keys;
+    StringPoolEntry** keys;
     u32 count;
     u32 capacity;
     u32 step;
     u32 flags;
     base::IAllocator* allocator;
-    UnkStringData* path;  // 0x28, a file path id
+    StringPoolEntry* path;  // 0x28, a file path id
 };
 
 void fn_7100016cfc(UnkIdRecordMapWithPath_b45a1* self, const UnkIdRecordMapWithPath_b45a1* other);
@@ -103,8 +103,8 @@ static inline UnkResourceCache_ca4ec* ModelCache() {
 }
 
 // A string id's destructor on the pool `global` points to (decrement and test in two steps).
-static inline void ReleaseId(UnkStringData*& data, UnkStringPool*& global) {
-    if (UnkStringPool* pool = global) {
+static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {
+    if (StringPool* pool = global) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
@@ -117,9 +117,9 @@ static inline void ReleaseId(UnkStringData*& data, UnkStringPool*& global) {
 }
 
 // A file path id's copy assignment (as CFilePathStrId's).
-static inline void AssignPath(UnkStringData*& data, UnkStringData* d) {
+static inline void AssignPath(StringPoolEntry*& data, StringPoolEntry* d) {
     if (data != d) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (data != &pool->empty) {
@@ -132,10 +132,10 @@ static inline void AssignPath(UnkStringData*& data, UnkStringData* d) {
 }
 
 // A file path id made from a string, released in one step when it goes.
-struct UnkPathOf_l171a08 : UnkFilePathStrIdBase {
+struct UnkPathOf_l171a08 : FilePathStrIdBase {
     explicit UnkPathOf_l171a08(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkPathOf_l171a08() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_unk_7101d47200) {
             if (data && data != &pool->empty && --data->ref_count == 0) {
                 StringPool_Release(pool, data);
                 pool = g_unk_7101d47200;
@@ -175,7 +175,7 @@ static inline void ReleaseModel(UnkModelUpdater_l171a08* self) {
 
 // Remembers the path of the model to load and returns the model the cache holds for it.
 static inline UnkLoadedModel_l171a08* SetPath(UnkModelUpdater_l171a08* self, const CRntString& path) {
-    UnkFilePathStrIdBase id;
+    FilePathStrIdBase id;
     fn_710001a270(&id, path, true);
     self->loaded_path = static_cast<CFilePathStrId&&>(id);
     return reinterpret_cast<UnkLoadedModel_l171a08*>(fn_7100ecaa8c(ModelCache(), &self->loaded_path));

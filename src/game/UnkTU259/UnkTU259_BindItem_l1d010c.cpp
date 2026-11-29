@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::color::CColor4F;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkGraphicsSystem;
@@ -44,7 +44,7 @@ struct UnkDrawItem_l1d010c {
 };
 
 struct UnkNamedConstant_l1d010c {
-    UnkStringData* name;
+    StringPoolEntry* name;
     f32 values[4];
 };
 

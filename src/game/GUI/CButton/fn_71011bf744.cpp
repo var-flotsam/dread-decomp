@@ -77,18 +77,18 @@ static_assert(__builtin_offsetof(UnkButtonSelect_l1bf744, container) == 0x270, "
 // An id that starts empty (the pool's empty string, making the pool if there is none yet) and can take a
 // reference to another; released as a CStrId.
 struct UnkLabelId_l1bf744 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkLabelId_l1bf744() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     ~UnkLabelId_l1bf744() { Id().~CStrId(); }
     CStrId& Id() { return *reinterpret_cast<CStrId*>(this); }
     void Take(const CStrId& id) {
-        base::global::UnkStringData* other = id.data;
+        base::global::StringPoolEntry* other = id.data;
         if (data != other) {
             ++other->ref_count;
             data = other;

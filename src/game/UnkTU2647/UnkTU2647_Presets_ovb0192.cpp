@@ -33,7 +33,7 @@ struct UnkPresetList_b0192 {
     }
     // The id's destructor, with the decrement and the test in two steps.
     static void Release(CFilePathStrId& id) {
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_unk_7101d47200;
         if (pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
@@ -179,7 +179,7 @@ struct UnkAudioPresetBank_h {
 
 // The id's destructor, with the decrement and the test in two steps.
 static inline void Release(CStrId& id) {
-    base::global::UnkStringPool* pool = g_unk_7101d47108;
+    base::global::StringPool* pool = g_unk_7101d47108;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;

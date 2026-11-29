@@ -11,7 +11,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntFile;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 u64 fn_7100b89f84(CRntFile* file, CFilePathStrId* out) {
     u16 length;
@@ -23,14 +23,14 @@ u64 fn_7100b89f84(CRntFile* file, CFilePathStrId* out) {
         buffer[size] = 0;
         u64 hash = StringCrc64(buffer, size);
         if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
-        UnkStringData* data = StringPool_Find(g_unk_7101d47200, hash);
+            base::global::EnsureFilePathPool();
+        StringPoolEntry* data = StringPool_Find(g_unk_7101d47200, hash);
         if (data)
             ++data->ref_count;
         else
             data = StringPool_Insert(g_unk_7101d47200, hash, buffer, size, true);
         total += read;
-        base::global::UnkFilePathStrIdBase raw;
+        base::global::FilePathStrIdBase raw;
         raw.data = data;
         *out = static_cast<CFilePathStrId&&>(reinterpret_cast<CFilePathStrId&>(raw));
     }
@@ -39,7 +39,7 @@ u64 fn_7100b89f84(CRntFile* file, CFilePathStrId* out) {
 
 using base::global::CStrId;
 using base::global::CRntFile;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, CStrId* out) {
     u16 length;
@@ -51,15 +51,15 @@ u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, CStrId* out) {
         buffer[size] = 0;
         u64 hash = StringCrc64(buffer, size);
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        UnkStringData* data = StringPool_Find(g_unk_7101d47108, hash);
+            base::global::EnsureStringPool();
+        StringPoolEntry* data = StringPool_Find(g_unk_7101d47108, hash);
         if (data)
             ++data->ref_count;
         else
             data = StringPool_Insert(g_unk_7101d47108, hash, buffer, size, true);
         total += read;
         struct {
-            UnkStringData* data;
+            StringPoolEntry* data;
         } raw;
         raw.data = data;
         out->ReleaseAndTake(reinterpret_cast<CStrId&>(raw));

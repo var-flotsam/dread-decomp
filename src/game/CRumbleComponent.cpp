@@ -12,8 +12,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 // The rumble manager, created on first use.
@@ -31,8 +31,8 @@ static inline UnkRumbleManager* RumbleManager() {
 struct UnkRumbleParamsPath : CFilePathStrId {
     UnkRumbleParamsPath& operator=(const UnkRumbleParamsPath& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_unk_7101d47200;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

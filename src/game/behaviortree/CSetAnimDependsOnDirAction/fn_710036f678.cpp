@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::UnkStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkInlineStr {
     u8 str[0x30];
@@ -39,7 +39,7 @@ struct UnkNode_36f678 : UnkBehaviorTreeNodeBase {
     u8 pad_0x8b;
     bool bCheckInTurn;
     u8 pad_0x8d[3];
-    UnkStrIdBase field_0x90;
+    StrIdBase field_0x90;
     UnkInlineStr field_0x98;
 };
 
@@ -63,7 +63,7 @@ void fn_710036f678(UnkNode_36f678* self) {
     self->bCheckInTurn = false;
     self->field_0x90.data = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     self->field_0x90.data = &g_unk_7101d47108->empty;
     CRntString_InitWithAllocator(reinterpret_cast<base::global::CRntString*>(&self->field_0x98),
                   reinterpret_cast<base::IAllocator*>(&self->field_0x98.vtable));

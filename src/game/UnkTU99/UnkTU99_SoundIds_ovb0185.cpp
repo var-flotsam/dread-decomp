@@ -26,7 +26,7 @@
 #include "game/sound/UnkSoundHandle.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::snd::UnkSoundSystemATK;
 
 void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 command, const void* payload);
@@ -34,7 +34,7 @@ void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 comman
 // A sound the system plays: the path id's data (its hash is at +0x30), three flags and a level.
 struct UnkSndVoice_b0185 {
     u8 pad_0x0[0x90];
-    UnkStringData* path;  // 0x90
+    StringPoolEntry* path;  // 0x90
     u8 pad_0x98[0x6c];
     f32 field_0x104;
     u8 pad_0x108[0x10];
@@ -77,13 +77,13 @@ union UnkPathIdSlot_b0185 {
 };
 
 // The hash of a pooled path id's data.
-static inline u64 Hash_b0185(UnkStringData* data) {
+static inline u64 Hash_b0185(StringPoolEntry* data) {
     return data->Key();
 }
 
 // Releases the id in `slot` (whose data pointer was read once as `data`) like its destructor.
 #define RELEASE_ID_b0185(slot, data)                            \
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) { \
+    if (base::global::StringPool* pool = g_unk_7101d47200) { \
         if (data && data != &pool->empty) {                     \
             if (--data->ref_count == 0) {                       \
                 StringPool_Release(pool, data);                      \
@@ -315,7 +315,7 @@ struct UnkSndPlaying_b0185 {
 // The handle of the first voice of the file path `*path` (sanitised by fn_71000f63b0) that is requested
 // and not stopped, with its level below zero: its slot in the voice statistics and that slot's serial;
 // the empty handle when the queue is off, and an invalid one (null, ~0) when no voice qualifies.
-UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, UnkStringData** path, u32 flags) {
+UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32 flags) {
     UnkSndSys_b0185* self = static_cast<UnkSndSys_b0185*>(member);
     if (g_unk_7108b6ab60 == 1)
         return {g_unk_7108b6c460.ref, static_cast<u64>(g_unk_7108b6c460.serial)};
@@ -324,7 +324,7 @@ UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, UnkStringData** path, u32 f
     fn_710006691c(mutex);
     UnkPathIdSlot_b0185 slot;
     new (&slot.id) CFilePathStrId(fn_71000f63b0(*reinterpret_cast<const CFilePathStrId*>(path)));
-    UnkStringData* data = slot.id.data;
+    StringPoolEntry* data = slot.id.data;
     u64 key = Hash_b0185(data);
     RELEASE_ID_b0185(slot, data)
     UnkPlayingHandle_ovb0074 result = {nullptr, ~0ull};

@@ -7,11 +7,11 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
-template <UnkStringPool*& Pool>
+using base::global::StringPool;
+template <StringPool*& Pool>
 using UnkIdsByKey = base::UnkKeyedArray<struct UnkIdsByKeyTag, u64, base::UnkStrIdMemberOf<Pool>>;
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void CopySet(UnkIdsByKey<Pool>* self, const u64* key,
                                                           const base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
@@ -19,12 +19,12 @@ __attribute__((always_inline)) static inline void CopySet(UnkIdsByKey<Pool>* sel
         *p = *value;
 }
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void MoveSet(UnkIdsByKey<Pool>* self, const u64* key,
                                                           base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
     if (p != self->End()) {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (p->data && p->data != &pool->empty) {
                 --p->data->ref_count;
                 if (p->data->ref_count == 0) {

@@ -11,7 +11,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkScenarioLayer_ovb0032;
 struct UnkScenarioKey_ovb0032;
@@ -20,11 +20,11 @@ void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_
 // A string id: moves take the id and leave the pool's empty string.
 struct UnkId_eb87c {
     union {
-        UnkStringData* data;
+        StringPoolEntry* data;
     };
     UnkId_eb87c(UnkId_eb87c&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
     ~UnkId_eb87c() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -49,7 +49,7 @@ struct UnkEmptyIdList_eb87c {
 
 // The ids kept under one key.
 struct UnkIdEntry_eb87c {
-    UnkStringData* key;
+    StringPoolEntry* key;
     UnkIdVector_eb87c ids;  // 0x8
 };
 
@@ -61,7 +61,7 @@ static_assert(__builtin_offsetof(UnkSubAreaMgr_eb87c, entries) == 0x888, "UnkSub
 
 struct UnkSceneObject_eb87c {
     u8 pad_0x0[0x28];
-    UnkStringData* id;  // 0x28
+    StringPoolEntry* id;  // 0x28
     u8 pad_0x30[0x20];
     UnkScenarioKey_ovb0032* key;  // 0x50
 };
@@ -85,7 +85,7 @@ struct UnkLayerEntries_eb87c {
     u32 count;
 };
 
-static inline const UnkIdVector_eb87c& FindIds(UnkSubAreaMgr_eb87c* self, UnkStringData* id) {
+static inline const UnkIdVector_eb87c& FindIds(UnkSubAreaMgr_eb87c* self, StringPoolEntry* id) {
     UnkIdEntry_eb87c** entries = self->entries.data;
     for (UnkIdEntry_eb87c **p = entries, **end = entries + self->entries.count; p != end; ++p) {
         if ((*p)->key == id)

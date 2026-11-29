@@ -15,7 +15,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkUnusedArg_b49 : UnkLeftoverReg {};
 struct UnkPowerUpLifeEntry_b52;
@@ -28,7 +28,7 @@ namespace {
 
 // A string id that is taken, not copied, when moved.
 struct UnkGuiKey_l19dff8 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkGuiKey_l19dff8(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)

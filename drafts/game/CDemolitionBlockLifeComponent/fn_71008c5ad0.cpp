@@ -38,8 +38,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
 using base::math::CVector4D;
 
 // The unit's data (its statics, merged into one block).
@@ -71,7 +71,7 @@ struct UnkPowerBombPartList_ovb0127;
 struct UnkPowerBombPart_ovb0127;
 
 struct UnkDemolitionPart {
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkDemolitionNodeTarget {
@@ -110,7 +110,7 @@ struct UnkDemolitionModel {
 
 struct UnkDemolitionCollider {
     u8 pad_0x0[0x20];
-    UnkStringData* name;  // 0x20
+    StringPoolEntry* name;  // 0x20
 };
 
 // The husk's collider: its name is a string id the block keeps a copy of.
@@ -203,7 +203,7 @@ static inline UnkDemolitionModel* ModelOf(UnkDemolitionLoadOwner* owner) {
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
-static inline bool NameHas(UnkStringData* const& name, const char* str) {
+static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
     if (name == &g_unk_7101d47108->empty)
         return false;
@@ -211,7 +211,7 @@ static inline bool NameHas(UnkStringData* const& name, const char* str) {
 }
 
 // The same, for the text of a string id, read only once the name is known not to be empty.
-static inline bool NameHas(UnkStringData* const& name, const CStrId& sub) {
+static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
     ++name->reads;
     if (name == &g_unk_7101d47108->empty)
         return false;
@@ -219,7 +219,7 @@ static inline bool NameHas(UnkStringData* const& name, const CStrId& sub) {
 }
 
 // The last of a name's `length` characters; reading it counts a use of the string.
-static inline char LastChar(UnkStringData* const& name, u32 length) {
+static inline char LastChar(StringPoolEntry* const& name, u32 length) {
     ++name->reads;
     const char* text = name->text ? name->text : g_unk_710162e2ed;
     return text[length - 1];
@@ -255,10 +255,10 @@ static inline UnkTunableLine ToUpper(const UnkTunableLine& text) {
 
 // A string id built from a string's text (fn_7100000850).
 struct UnkTextStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId(const UnkTunableLine& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), *text.Str(), true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *text.Str(), true);
     }
     ~UnkTextStrId() { reinterpret_cast<CStrId*>(this)->Reset(); }
     const CStrId& Id() const { return *reinterpret_cast<const CStrId*>(this); }
@@ -327,7 +327,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
             for (u32 i = 0; i < colliders->records.count; ++i) {
                 auto* collider = reinterpret_cast<UnkDemolitionCollider*>(
                     fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
-                UnkStringData* const& name = collider->name;
+                StringPoolEntry* const& name = collider->name;
                 ++name->reads;
                 bool enabled;
                 if (name != &g_unk_7101d47108->empty && CRntString_Contains(&name->String(), "_DEBRIS"))
@@ -400,7 +400,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
         if (name.data != &g_unk_7101d47108->empty) {
             // Hide the parts whose names contain the husk's suffix (from its last '_'), upper-cased.
             UnkTextStrId suffix(ToUpper(Tail(TextOf(name), CRntString_FindLastChar(&TextOf(name), '_', -1))));
-            UnkStringData* text = suffix.data;
+            StringPoolEntry* text = suffix.data;
             u32 length = text->String().length;
             if (length != 0) {
                 char last = LastChar(text, length);

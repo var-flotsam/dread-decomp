@@ -12,12 +12,12 @@
 
 // A string id built empty, as the id's default constructor does.
 struct UnkMinimapEmptyStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkMinimapEmptyStrId() {
         data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         data = &g_unk_7101d47108->empty;
     }
     __attribute__((always_inline)) UnkMinimapEmptyStrId(UnkMinimapEmptyStrId&& other) : data(other.data) {
@@ -132,7 +132,7 @@ struct UnkMinimapKeyedItem {
     u32 field_0x4;
     u32 field_0x8;
     u32 field_0xc;
-    base::global::UnkStringData* name;  // +0x10: a string id
+    base::global::StringPoolEntry* name;  // +0x10: a string id
     UnkMinimapList list0;               // +0x18
     UnkMinimapList list1;               // +0x40
     u32 field_0x68;
@@ -173,8 +173,8 @@ static_assert(sizeof(UnkMinimapKeyedItem) == 0x80, "layout");
 struct UnkMinimapKeyedItem2 {
     u32 field_0x0, field_0x4, field_0x8, field_0xc, field_0x10;
     u32 field_0x14, field_0x18, field_0x1c, field_0x20, field_0x24;
-    base::global::UnkStringData* name0;  // +0x28: string ids
-    base::global::UnkStringData* name1;  // +0x30
+    base::global::StringPoolEntry* name0;  // +0x28: string ids
+    base::global::StringPoolEntry* name1;  // +0x30
     UnkMinimapList list;                 // +0x38
 
     __attribute__((always_inline)) UnkMinimapKeyedItem2(UnkMinimapKeyedItem2&& other)
@@ -213,7 +213,7 @@ static_assert(sizeof(UnkMinimapKeyedItem3) == 0x60, "layout");
 // Copies a key into its slot, bitwise (the original reloads the count after the store); a string
 // id also takes a reference.
 static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrId* key) {
-    base::global::UnkStringData* data = key->data;
+    base::global::StringPoolEntry* data = key->data;
     __builtin_memcpy(slot, &data, sizeof(data));
     if (&g_unk_7101d47108->empty != data)
         ++data->ref_count;
@@ -279,7 +279,7 @@ struct UnkPart48;
 
 // An element with a string id, an array of vectors and an array of 16-bit values (0x68 bytes).
 struct UnkMinimapPathItem {
-    base::global::UnkStringData* name;
+    base::global::StringPoolEntry* name;
     u8 points[0x28];                // +0x8: copied by fn_71000cbae4
     base::global::CRntVector<u16> indices;  // +0x30
     u32 field_0x58;
@@ -319,7 +319,7 @@ __attribute__((flatten)) void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimap
 
 // A string id, copied in place (taking a reference).
 struct UnkMinimapStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkMinimapStrId(const UnkMinimapStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)

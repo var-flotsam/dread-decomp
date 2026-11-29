@@ -34,7 +34,7 @@ struct UnkEmptyStrId_l518684 {
     UnkEmptyStrId_l518684() {
         Id().data = nullptr;
         if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
+            base::global::EnsureStringPool();
         Id().data = &g_unk_7101d47108->empty;
     }
     ~UnkEmptyStrId_l518684() { Id().~CStrId(); }

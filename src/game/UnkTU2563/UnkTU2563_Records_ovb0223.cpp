@@ -516,7 +516,7 @@ void fn_7100e56634(UnkRec60IdArray_b0223* self, const UnkRec60IdArray_b0223* oth
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         // Stored bytewise (the original reloads the count after it), then retained.
-        base::global::UnkStringData* id = other->ids[i].data;
+        base::global::StringPoolEntry* id = other->ids[i].data;
         __builtin_memcpy(&self->ids[i], &id, sizeof(id));
         if (&g_unk_7101d47108->empty != id)
             ++id->ref_count;
@@ -562,7 +562,7 @@ UnkRec60IdArray_b0223* fn_7100e56a74(UnkRec60IdArray_b0223* self, const UnkRec60
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
             // Stored bytewise (the original reloads the count after it), then retained.
-            base::global::UnkStringData* id = other->ids[i].data;
+            base::global::StringPoolEntry* id = other->ids[i].data;
             __builtin_memcpy(&self->ids[i], &id, sizeof(id));
             if (&g_unk_7101d47108->empty != id)
                 ++id->ref_count;
@@ -605,7 +605,7 @@ void fn_7100e5d924(UnkStrIdVecMap_b0223* self, const UnkStrIdVecMap_b0223* other
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         // Stored bytewise (the original reloads the count after it), then retained.
-        base::global::UnkStringData* id = other->keys[i].data;
+        base::global::StringPoolEntry* id = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &id, sizeof(id));
         if (&g_unk_7101d47108->empty != id)
             ++id->ref_count;
@@ -624,7 +624,7 @@ UnkStrIdVecMap_b0223* fn_7100e5db10(UnkStrIdVecMap_b0223* self, const UnkStrIdVe
             new (&self->values[i]) UnkStrIdVec(other->values[i]);
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
-            base::global::UnkStringData* id = other->keys[i].data;
+            base::global::StringPoolEntry* id = other->keys[i].data;
             __builtin_memcpy(&self->keys[i], &id, sizeof(id));
             if (&g_unk_7101d47108->empty != id)
                 ++id->ref_count;
@@ -714,15 +714,15 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id after the
 // decrement). Its pointer is stored bytewise, so the destructor of the moved-from id reloads the pool.
 struct UnkMinimapId_b0223 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMinimapId_b0223(UnkMinimapId_b0223&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkMinimapId_b0223() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -829,8 +829,8 @@ struct UnkItemList_b0223 {
 struct UnkListItem_b0223 {
     u32 field_0x0, field_0x4, field_0x8, field_0xc, field_0x10;
     u32 field_0x14, field_0x18, field_0x1c, field_0x20, field_0x24;
-    UnkStringData* name0;  // 0x28
-    UnkStringData* name1;  // 0x30
+    StringPoolEntry* name0;  // 0x28
+    StringPoolEntry* name1;  // 0x30
     UnkItemList_b0223 list;  // 0x38
 
     __attribute__((always_inline)) UnkListItem_b0223(UnkListItem_b0223&& other)

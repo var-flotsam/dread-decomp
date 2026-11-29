@@ -6,16 +6,16 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkPooledId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkPooledId(const UnkPooledId& other) : data(other.data) {
         if (&(*Pool)->empty != data)
             ++data->ref_count;
     }
     ~UnkPooledId() {
-        if (base::global::UnkStringPool* pool = *Pool) {
+        if (base::global::StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

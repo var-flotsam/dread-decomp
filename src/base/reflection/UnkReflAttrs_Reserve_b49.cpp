@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
@@ -33,7 +33,7 @@ void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(CStrId));
-                UnkStringPool* pool = g_unk_7101d47108;
+                StringPool* pool = g_unk_7101d47108;
                 old->data = &pool->empty;
                 if ((pool = g_unk_7101d47108)) {
                     if (old->data != &pool->empty) {

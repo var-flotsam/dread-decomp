@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 extern void* g_unk_7101a56150[];  // COffset's vtable
 extern void* g_unk_7101a6c020[];  // CTentacle's vtable

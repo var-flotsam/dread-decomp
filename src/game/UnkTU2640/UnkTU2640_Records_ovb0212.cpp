@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // ---- 0x78-byte records (two arrays) ----
 
@@ -410,7 +410,7 @@ struct UnkVecIdValue_b0212 {
     ~UnkVecIdValue_b0212() {}
     UnkVecIdValue_b0212(const UnkVecIdValue_b0212& other) {
         fn_7100f85c28(&vec_0x0, &other.vec_0x0);
-        UnkStringData* v = other.id_0x28.data;
+        StringPoolEntry* v = other.id_0x28.data;
         id_0x28.data = v;
         if (&g_unk_7101d47108->empty != v)
             ++v->ref_count;
@@ -424,14 +424,14 @@ struct UnkHashedData_b0212 {
 };
 
 struct UnkVecIdNode_b0212 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     alignas(8) u8 value[0x30];
     UnkVecIdNode_b0212* next;   // 0x38
     UnkVecIdNode_b0212* prev;   // 0x40
     UnkVecIdNode_b0212* chain;  // 0x48
 
-    UnkVecIdNode_b0212(UnkStringData* const* k, const UnkVecIdValue_b0212& v) {
-        UnkStringData* d = *k;
+    UnkVecIdNode_b0212(StringPoolEntry* const* k, const UnkVecIdValue_b0212& v) {
+        StringPoolEntry* d = *k;
         key = d;
         if (&g_unk_7101d47108->empty != d)
             ++d->ref_count;
@@ -441,10 +441,10 @@ struct UnkVecIdNode_b0212 {
         next = nullptr;
     }
 
-    UnkVecIdNode_b0212(UnkStringData* const* k, UnkVecIdValue_b0212&& v) {
-        UnkStringData* d = *k;
+    UnkVecIdNode_b0212(StringPoolEntry* const* k, UnkVecIdValue_b0212&& v) {
+        StringPoolEntry* d = *k;
         key = d;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         if (empty != d)
             ++d->ref_count;
         UnkVecIdValue_b0212* dst = reinterpret_cast<UnkVecIdValue_b0212*>(value);
@@ -480,7 +480,7 @@ struct UnkVecIdMap_b0212 {
     UnkVecIdNode_b0212* head;
 
     template <class V>
-    __attribute__((always_inline)) UnkVecIdNode_b0212* Insert(UnkStringData* const* key, V&& value) {
+    __attribute__((always_inline)) UnkVecIdNode_b0212* Insert(StringPoolEntry* const* key, V&& value) {
         UnkVecIdNode_b0212** b = nullptr;
         if (bucket_used) {
             const auto* d = reinterpret_cast<const UnkHashedData_b0212*>(*key);
@@ -507,11 +507,11 @@ struct UnkVecIdMap_b0212 {
     }
 };
 
-UnkVecIdNode_b0212* fn_7100fffe60(UnkVecIdMap_b0212* m, UnkStringData* const* key, const UnkVecIdValue_b0212* value) {
+UnkVecIdNode_b0212* fn_7100fffe60(UnkVecIdMap_b0212* m, StringPoolEntry* const* key, const UnkVecIdValue_b0212* value) {
     return m->Insert(key, *value);
 }
 
-UnkVecIdNode_b0212* fn_7100ffff90(UnkVecIdMap_b0212* m, UnkStringData* const* key, UnkVecIdValue_b0212* value) {
+UnkVecIdNode_b0212* fn_7100ffff90(UnkVecIdMap_b0212* m, StringPoolEntry* const* key, UnkVecIdValue_b0212* value) {
     return m->Insert(key, static_cast<UnkVecIdValue_b0212&&>(*value));
 }
 

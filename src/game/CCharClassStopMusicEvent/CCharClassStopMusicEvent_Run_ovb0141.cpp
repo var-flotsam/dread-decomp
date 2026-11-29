@@ -22,7 +22,7 @@ static inline void* MusicManager() {
     return manager;
 }
 
-// A file path id's string data as a CRntString at +0x10 (base/global/CStrId.h's UnkStringData).
+// A file path id's string data as a CRntString at +0x10 (base/global/CStrId.h's StringPoolEntry).
 struct UnkPathString_b0141 {
     u8 pad_0x0[0x10];
     base::global::CRntString name;  // 0x10
@@ -36,8 +36,8 @@ struct UnkStopMusicEvent_b0141 {
 };
 
 void CCharClassStopMusicEvent_StopMusicWithFadeOut(UnkStopMusicEvent_b0141* self) {
-    base::global::UnkStringData* path = self->path.data;
-    base::global::UnkStringData* empty = &g_unk_7101d47200->empty;
+    base::global::StringPoolEntry* path = self->path.data;
+    base::global::StringPoolEntry* empty = &g_unk_7101d47200->empty;
     void* manager = MusicManager();
     if (path == empty) {
         UnkMask kind(self->bClearStack ? 4 : 2);

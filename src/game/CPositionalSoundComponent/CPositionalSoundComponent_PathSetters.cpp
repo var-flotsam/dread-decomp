@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkSoundMgr;
 struct UnkPathNode_CEntity_2;
@@ -59,8 +59,8 @@ static inline __attribute__((always_inline)) UnkResult_0x18_psc SetPath_psc(UnkP
     if (path->data != &g_unk_7101d47200->empty)
         fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(path));
     if (path->data != value->data) {
-        UnkStringData* d = value->data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = value->data;
+        StringPool* pool = g_unk_7101d47200;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

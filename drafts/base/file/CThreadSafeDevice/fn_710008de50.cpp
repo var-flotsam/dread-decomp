@@ -13,8 +13,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 namespace {
 
@@ -33,13 +33,13 @@ struct UnkPart200_l08de50 : UnkBufferString<0x200, g_unk_7101a1a5a8> {
 };
 
 // An id of the pool `Pool` built from a string's text, out of line (`Build`).
-template <UnkStringPool*& Pool, class Base, void (*Build)(Base*, const CRntString&, bool)>
+template <StringPool*& Pool, class Base, void (*Build)(Base*, const CRntString&, bool)>
 struct UnkTextId_l08de50 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextId_l08de50(const CRntString& text) { Build(reinterpret_cast<Base*>(this), text, true); }
     ~UnkTextId_l08de50() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -51,16 +51,16 @@ struct UnkTextId_l08de50 {
     }
 };
 using UnkTextPath_l08de50 =
-    UnkTextId_l08de50<g_unk_7101d47200, base::global::UnkFilePathStrIdBase, fn_710001a270>;
-using UnkTextStrId_l08de50 = UnkTextId_l08de50<g_unk_7101d47108, base::global::UnkStrIdBase, CStrId_ConstructFromRntString>;
+    UnkTextId_l08de50<g_unk_7101d47200, base::global::FilePathStrIdBase, fn_710001a270>;
+using UnkTextStrId_l08de50 = UnkTextId_l08de50<g_unk_7101d47108, base::global::StrIdBase, CStrId_ConstructFromRntString>;
 
 // Makes `id` share `other`'s string: the new string gains a reference before the old one is released.
-template <UnkStringPool*& Pool, class Id, class Other>
+template <StringPool*& Pool, class Id, class Other>
 inline void Share(Id* id, const Other& other) {
-    UnkStringData* old = id->data;
+    StringPoolEntry* old = id->data;
     if (old != other.data) {
-        UnkStringData* d = other.data;
-        UnkStringPool* pool = Pool;
+        StringPoolEntry* d = other.data;
+        StringPool* pool = Pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (id->data != &pool->empty) {
@@ -73,9 +73,9 @@ inline void Share(Id* id, const Other& other) {
 }
 
 // Releases `id` (leaving the pool's empty string), then takes `other`'s string, leaving `other` empty.
-template <UnkStringPool*& Pool, class Id, class Other>
+template <StringPool*& Pool, class Id, class Other>
 inline void ReleaseAndTake(Id* id, Other&& other) {
-    if (UnkStringPool* pool = Pool) {
+    if (StringPool* pool = Pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

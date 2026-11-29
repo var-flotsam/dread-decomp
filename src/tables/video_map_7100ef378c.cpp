@@ -28,8 +28,8 @@ struct UnkVideo {
 
 // A node's copy of an UnkVideo, moved in: the ids are taken over and the source's set to empty.
 struct UnkVideoValue {
-    UnkStringData* path;
-    UnkStringData* label;
+    StringPoolEntry* path;
+    StringPoolEntry* label;
     u8 unk_0x10;
     u8 unk_0x11;
     u8 unk_0x12;

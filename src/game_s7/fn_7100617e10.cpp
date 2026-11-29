@@ -7,16 +7,16 @@
 #include "game/UnkTU936.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkIdValueBase_0x18 {
     char* vtable;
-    UnkStringData* id;  // CStrId; released in two steps (decrement, then test)
+    StringPoolEntry* id;  // CStrId; released in two steps (decrement, then test)
 
     __attribute__((always_inline)) ~UnkIdValueBase_0x18() {
         vtable = g_unk_7101a56178 + 0x10;
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {

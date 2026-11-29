@@ -5,7 +5,7 @@
 #include "game/CCharClassProjectileMovement.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkComponent_0x138 {
     void** vtable;
@@ -27,17 +27,17 @@ struct UnkComponent_0x138 {
 void fn_7100ab38a0(UnkComponent_0x138* self);
 
 // CStrId's default constructor: the pool's empty string, creating the pool if needed.
-static inline void InitEmptyId(UnkStringData** id) {
+static inline void InitEmptyId(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+        base::global::EnsureStringPool();
     *id = &g_unk_7101d47108->empty;
 }
 
 void fn_7100ac14f8(UnkComponent_0x138* self) {
     fn_7100ab38a0(self);
     self->vtable = &g_unk_7101a96758[2];
-    UnkStringData* id = base::global::CStrId::Empty().data;
+    StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0xf0.data = id;
     if (&g_unk_7101d47108->empty != id)
         ++id->ref_count;

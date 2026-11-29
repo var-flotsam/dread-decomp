@@ -14,15 +14,15 @@ using namespace base::global;
 
 // As src/game/UnkTU1645/UnkTU1645_Reserve_ovb0261.cpp defines them (the map's Reserve takes them).
 struct UnkReleasedId_b0261 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedId_b0261(UnkReleasedId_b0261&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         __builtin_memcpy(&data, &d, sizeof(d));
         other.data = &g_unk_7101d47108->empty;
     }
     ~UnkReleasedId_b0261() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -81,7 +81,7 @@ UnkOwnedObj_b0261* fn_7100ae11b4(UnkPropertyOwner_lae11b4* self, const CStrId& n
     g_unk_71726db788 = property;
     fn_71002ef5bc(property->field_0x10);
     property->vtable = &g_unk_7101a97840[2];
-    new (&property->name) UnkStrIdBase(text, true);
+    new (&property->name) StrIdBase(text, true);
     property->value = value;
     property->field_0x38 = 0;
     if (property->vf_0x10() && !property->vf_0x18())

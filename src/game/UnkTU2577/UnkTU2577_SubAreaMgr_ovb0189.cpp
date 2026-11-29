@@ -25,8 +25,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 struct CSubAreaManager;
@@ -39,11 +39,11 @@ struct UnkReqExtra_b189 {
 };
 
 struct UnkReqSlot_b189 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     UnkReqExtra_b189 extra;
 
     void ResetId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
@@ -56,7 +56,7 @@ struct UnkReqSlot_b189 {
     }
     UnkReqSlot_b189(UnkReqSlot_b189&& other) {
         id = other.id;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_unk_7101d47108->empty;
         other.id = empty;
         __builtin_memcpy(&extra, &other.extra, 3);
     }
@@ -482,7 +482,7 @@ struct UnkHashMap_b189 {
 };
 
 UnkHashNode_b189* fn_7100eecb08(UnkHashMap_b189* m, const base::UnkStrIdMember* key) {
-    base::global::UnkStringData* k = key->data;
+    base::global::StringPoolEntry* k = key->data;
     const char* raw = reinterpret_cast<const char*>(k);
     u32 h = *reinterpret_cast<const u32*>(raw + 0x30) ^ *reinterpret_cast<const u32*>(raw + 0x34);
     u32 i = h % m->bucket_count;
@@ -670,7 +670,7 @@ void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bo
 }
 
 // ---- fn_7100eecca0 ----
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // The result is a done flag in w0; the existing declarations (src/game/UnkSubareaSetupState.cpp) return void.
 bool TryAcquire(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& id, bool arg3) asm("_Z15fn_71011a32d8P25UnkGameManagerSub_0x608jRKN4base6global5CStrIdEb");

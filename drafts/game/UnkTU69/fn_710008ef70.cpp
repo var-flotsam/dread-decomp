@@ -25,7 +25,7 @@ using base::reflection::UnkReflValue;
 
 // A value name, as fn_710009b050 returns them (src/base/reflection/UnkEnumValueNames.cpp).
 struct UnkEnumNameId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEnumNameId(const CStrId& id) : data(id.data) {
         if (&g_unk_7101d47108->empty != data)

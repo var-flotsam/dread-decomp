@@ -15,13 +15,13 @@ using base::global::CStrId;
 // A string id whose release decrements and tests in two steps (the original reloads the id and
 // its count after the decrement).
 struct UnkEventName_ovb0089 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkEventName_ovb0089(const CStrId& other) : data(other.data) {
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
     }
     ~UnkEventName_ovb0089() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

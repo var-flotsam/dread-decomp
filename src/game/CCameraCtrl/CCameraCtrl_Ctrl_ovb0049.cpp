@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkPlayer;
 
@@ -195,7 +195,7 @@ void fn_71010ed5d4(UnkCameraCtrl_ovb0049* self, UnkWeakTarget* target, const CSt
 // Releases a string id in two steps (the count is reloaded after the decrement) and leaves the
 // pool's empty id.
 static inline void ReleaseId(CStrId* id) {
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_unk_7101d47108) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {

@@ -18,8 +18,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The file device singleton (created on first use; src/game/CGameManager.cpp).
 extern base::file::UnkFileDevice* g_unk_7101d4d828;
@@ -44,8 +44,8 @@ struct UnkIdTextData_ecb00c {
 
 // The same release for a path id that stays (it is left the empty id).
 static inline void ResetPath(CFilePathStrId* id) {
-    UnkStringData*& data = id->data;
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    StringPoolEntry*& data = id->data;
+    if (StringPool* pool = g_unk_7101d47200) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {

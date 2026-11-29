@@ -15,7 +15,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkLifeComponent_A5_b71;
 

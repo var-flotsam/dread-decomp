@@ -158,8 +158,8 @@ struct UnkCamRef_b0101 {
 };
 
 // A file-path id released in two steps (the count reloaded after the decrement, as CStrId::Reset).
-static inline void ResetFilePath(base::global::UnkFilePathStrIdBase* id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+static inline void ResetFilePath(base::global::FilePathStrIdBase* id) {
+    if (base::global::StringPool* pool = g_unk_7101d47200) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
@@ -183,7 +183,7 @@ struct UnkAnimatedCameraEnd_b0101 {
     bool field_0x2a0;
     u8 pad_0x2a1[0x7];
     UnkItemBase_71011a91c4* field_0x2a8;
-    base::global::UnkFilePathStrIdBase field_0x2b0;
+    base::global::FilePathStrIdBase field_0x2b0;
     CStrId field_0x2b8;
     u8 pad_0x2c0[0x20];
     base::global::CRntString field_0x2e0;

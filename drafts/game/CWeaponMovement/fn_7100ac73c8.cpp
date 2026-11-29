@@ -12,8 +12,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflObject;
 
 bool fn_71010d0b00(char* s);
@@ -56,13 +56,13 @@ static_assert(__builtin_offsetof(UnkWeaponMovement_lac73c8, char_class) == 0x478
 
 // A string id built from a string's text, out of line (fn_7100000850).
 struct UnkTextStrId_lac73c8 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_lac73c8(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_lac73c8() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_unk_7101d47108) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
@@ -78,10 +78,10 @@ struct UnkTextStrId_lac73c8 {
 // pool's empty id, which needs no release.
 static inline void AssignText(CStrId& dst, const CRntString& text) {
     struct {
-        UnkStringData* data;
+        StringPoolEntry* data;
     } id;
-    CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(&id), text, true);
-    UnkStringPool* pool = g_unk_7101d47108;
+    CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(&id), text, true);
+    StringPool* pool = g_unk_7101d47108;
     if (pool) {
         if (dst.data && dst.data != &pool->empty) {
             --dst.data->ref_count;

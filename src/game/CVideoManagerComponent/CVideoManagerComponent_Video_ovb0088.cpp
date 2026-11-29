@@ -54,7 +54,7 @@ struct UnkVideoId_ovb0088 {
 };
 
 // A file path filled by fn_710001a270, released as a CFilePathStrId.
-struct UnkVideoPath_ovb0088 : base::global::UnkFilePathStrIdBase {
+struct UnkVideoPath_ovb0088 : base::global::FilePathStrIdBase {
     ~UnkVideoPath_ovb0088() { reinterpret_cast<CFilePathStrId*>(this)->~CFilePathStrId(); }
 };
 

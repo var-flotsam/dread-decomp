@@ -10,7 +10,7 @@
 #include "types.h"
 
 struct UnkStr133568 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkStr133568(UnkStr133568&& o) : data(o.data) { o.data = &g_unk_7101d47108->empty; }
 };

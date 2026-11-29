@@ -16,7 +16,7 @@
 #include "game/UnkTU83.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UnkReflAttrKey;
@@ -175,7 +175,7 @@ CFunction* AddReflectedFunction(CClass* cls, const CStrId& name) {
         // The name's copy: the pointer is stored bytewise (the original reloads the count and
         // the array after it on both paths), then the string is retained.
         CStrId* key = &fns.keys[fns.count];
-        UnkStringData* data = name.data;
+        StringPoolEntry* data = name.data;
         __builtin_memcpy(key, &data, sizeof(data));
         if (&g_unk_7101d47108->empty != data)
             ++data->ref_count;
