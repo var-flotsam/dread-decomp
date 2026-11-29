@@ -1645,7 +1645,7 @@ address,size,name,name_source,subsystem,status
 0x710084db70,8,CLockOnMissileGun::CTunableLockOnMissile::refl_CopyAssign,reflection,game,O
 0x710084db78,8,CLockOnMissileGun::CTunableLockOnMissile::refl_MoveAssign,reflection,game,O
 0x710084db80,68,fn_710084db80,unknown,game?,O
-0x710084dbc4,264,fn_710084dbc4,unknown,game?,U
+0x710084dbc4,264,fn_710084dbc4,unknown,game?,O
 0x710084dcd0,428,fn_710084dcd0,unknown,game?,O
 0x710084de7c,4,CMissileBaseGun::refl_AddAttributes,reflection,game,O
 0x710084de80,244,CMissileBaseGun::refl_GetClass,reflection,game,O
