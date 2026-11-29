@@ -71,13 +71,13 @@ struct UnkBuiltId_b21f20 {
 // Releases `id` and takes the built one's string; the built id is left with the empty string of the pool
 // last loaded.
 static inline void TakeId(CStrId& id, UnkBuiltId_b21f20&& other) {
-    base::global::StringPool* pool = g_unk_7101d47108;
+    base::global::StringPool* pool = g_string_pool;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = &pool->empty;
@@ -87,7 +87,7 @@ static inline void TakeId(CStrId& id, UnkBuiltId_b21f20&& other) {
 }
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 // The id's text, counted as read.
@@ -99,7 +99,7 @@ static inline const CRntString& TextOf(const CStrId& id) {
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }

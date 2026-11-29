@@ -32,7 +32,7 @@ template <class T>
 struct UnkKeyedArray_b62a1;
 template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
-using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
+using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 
 void fn_710025b068(char* self);
 void fn_7100de5f98(UnkPoolList_deb914* self, u32 n, u32 a, u32 flags, base::IAllocator* allocator);

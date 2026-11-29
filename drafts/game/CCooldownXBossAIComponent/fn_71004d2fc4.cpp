@@ -60,7 +60,7 @@ void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(self->owner->animation, &query);
-        if (query.result && query.result->sources.data != &g_unk_7101d47108->empty)
+        if (query.result && query.result->sources.data != &g_string_pool->empty)
             hash = query.result->sources.data->Key();
         // Sends the hash with mode 0 to the character class; done when it was taken.
         base::reflection::UnkReflTypeIdArg mode;

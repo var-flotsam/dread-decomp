@@ -125,7 +125,7 @@ bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* fie
     case 'i':
         return CopyAs<s32, fn_7100014768>(from, &source, to, &target);
     case 's': {
-        CRntString value(g_unk_710162e2ed);
+        CRntString value(g_empty_text);
         UnkCopyRef arg = {fn_7100007f84(), &value};
         if (GetField(from, &source, &arg)) {
             arg.type = fn_7100007f84();

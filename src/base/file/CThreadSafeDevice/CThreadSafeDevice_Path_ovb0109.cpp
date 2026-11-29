@@ -42,12 +42,12 @@ static inline const char* IdChars(const Id& id) {
     ++uses;
     __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
     const char* s = id.data->text;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // The full path, "device:path", or the path alone without a device.
 UnkPathId_ovb0109 fn_710008dd5c(const UnkDevicePath_ovb0109* self) {
-    if (self->device.data == &g_unk_7101d47108->empty)
+    if (self->device.data == &g_string_pool->empty)
         return UnkPathId_ovb0109(self->path);
     CRntString text(IdChars(self->device));
     CRntString_AppendChar(&text, ':');

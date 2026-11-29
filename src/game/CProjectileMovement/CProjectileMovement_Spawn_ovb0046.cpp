@@ -80,7 +80,7 @@ struct UnkSpawnedFx_ovb0046 {
 
 struct UnkProjectileFx_ovb0046 {
     u8 pad_0x0[0x490];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> effect;  // 0x490
+    base::UnkStrIdMemberOf<g_file_path_pool> effect;  // 0x490
 };
 
 static inline UnkModelManager* ModelManager() {
@@ -93,7 +93,7 @@ static inline UnkModelManager* ModelManager() {
 }
 
 void fn_7100ac46f0(UnkProjectileFx_ovb0046* self, const UnkVec3f* at, const UnkVec3f* angle) {
-    if (self->effect.data == &g_unk_7101d47200->empty)
+    if (self->effect.data == &g_file_path_pool->empty)
         return;
     UnkModelManager* manager = ModelManager();
     UnkVec3f position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);

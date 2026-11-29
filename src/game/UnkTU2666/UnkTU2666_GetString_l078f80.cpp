@@ -31,7 +31,7 @@ s32 GetProfileName(lua_State* L) {
     CRntString_ConstructFromCString(&key, name);
     new (&result.string) CRntString(fn_7100dfb1b0(manager, &key));
     CRntString_Destroy(reinterpret_cast<CRntString*>(&key));
-    const char* text = result.string.data ? result.string.data : g_unk_710162e2ed;
+    const char* text = result.string.data ? result.string.data : g_empty_text;
     s32 ret = fn_71010c0b40(L, "s", text);
     CRntString_Destroy(&result.string);
     return ret;

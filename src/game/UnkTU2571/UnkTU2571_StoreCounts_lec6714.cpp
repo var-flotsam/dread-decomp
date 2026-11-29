@@ -28,12 +28,12 @@ struct UnkNameHandle_ec6714 {
         fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), name);
     }
     ~UnkNameHandle_ec6714() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
                     StringPool_Release(pool, id);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id = &pool->empty;

@@ -119,6 +119,6 @@ void CTrainUsableComponent_SetLoadingScreenAndTravelToTarget(UnkTrainUsable_la99
     const CRntString& a = UseName(self->scenario);
     const CRntString& b = UseName(self->sScenarioName);
     const CRntString& c = UseName(self->sTargetSpawnPoint);
-    fn_7100df28d0(gm, a, b, c, CStrId(g_unk_710162e2ed, true), true, CRntString(g_unk_710162e2ed),
+    fn_7100df28d0(gm, a, b, c, CStrId(g_empty_text, true), true, CRntString(g_empty_text),
                   base::global::CStrId::Empty(), 0, nullptr, 0.0f);
 }

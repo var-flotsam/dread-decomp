@@ -33,7 +33,7 @@ struct UnkTextId {
     StringPoolEntry* data;
 
     explicit UnkTextId(const UnkPairText& text) {
-        if (&Pool == &g_unk_7101d47108)
+        if (&Pool == &g_string_pool)
             CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *text.Str(), true);
         else
             fn_710001a270(reinterpret_cast<FilePathStrIdBase*>(this), *text.Str(), true);
@@ -67,27 +67,27 @@ static inline void UnkResetId(base::UnkStrIdMemberOf<Pool>& id) {
 
 // The id's move-assignment: released as UnkResetId does, then the temporary's taken (CStrId's
 // ReleaseAndTake).
-static inline void UnkTakeId(base::UnkStrIdMember& id, UnkTextId<g_unk_7101d47108>&& other) {
+static inline void UnkTakeId(base::UnkStrIdMember& id, UnkTextId<g_string_pool>&& other) {
     UnkResetId(id);
     id.data = other.data;
-    other.data = &g_unk_7101d47108->empty;
+    other.data = &g_string_pool->empty;
 }
 
 // The path's: the release without the reset (StrIdBase::MoveFrom on the file-path pool).
-static inline void UnkTakeId(base::UnkStrIdMemberOf<g_unk_7101d47200>& id,
-                             UnkTextId<g_unk_7101d47200>&& other) {
-    StringPool* pool = g_unk_7101d47200;
+static inline void UnkTakeId(base::UnkStrIdMemberOf<g_file_path_pool>& id,
+                             UnkTextId<g_file_path_pool>&& other) {
+    StringPool* pool = g_file_path_pool;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
     }
     id.data = other.data;
-    other.data = &g_unk_7101d47200->empty;
+    other.data = &g_file_path_pool->empty;
 }
 
 // Splits `text` at its first ':' (a colon at the very start does not count) into the string id
@@ -95,17 +95,17 @@ static inline void UnkTakeId(base::UnkStrIdMemberOf<g_unk_7101d47200>& id,
 void fn_710001a8b4(UnkStrIdPathPair* self, const CRntString* text) {
     s32 colon = CRntString_FindChar(text, ':', 0);
     if (colon > 0) {
-        UnkTakeId(self->id, UnkTextId<g_unk_7101d47108>(UnkPairText(text->data, colon)));
+        UnkTakeId(self->id, UnkTextId<g_string_pool>(UnkPairText(text->data, colon)));
         u32 start = colon + 1;
         u32 rest = text->length - start;
-        UnkTakeId(self->path, UnkTextId<g_unk_7101d47200>(UnkPairText(text->data + start, rest)));
+        UnkTakeId(self->path, UnkTextId<g_file_path_pool>(UnkPairText(text->data + start, rest)));
     } else {
         UnkResetId(self->id);
         UnkResetId(self->path);
     }
 }
 
-typedef base::UnkStrIdMemberOf<g_unk_7101d47200> UnkPathId;
+typedef base::UnkStrIdMemberOf<g_file_path_pool> UnkPathId;
 
 // The table's value. The insert (fn_710001ab7c) builds the two tables at the start empty (the
 // layout of base/UnkPairArrays.h, growth step 10, flags 0xe) and the list with flags 9.
@@ -164,7 +164,7 @@ void fn_710001acf8(UnkPathListTable* self, const CStrId* key,
         CFilePathStrId* slot = &list.data[list.count];
         StringPoolEntry* value = it->data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++list.count;
     }

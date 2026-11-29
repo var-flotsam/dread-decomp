@@ -46,7 +46,7 @@ struct UnkPlayerProps_lf0e4e4 {
     void Clear() {
         if (ids && count) {
             for (u64 i = 0; i < count; ++i) {
-                StringPool* pool = g_unk_7101d47108;
+                StringPool* pool = g_string_pool;
                 if (!pool)
                     continue;
                 CStrId* list = ids;
@@ -55,7 +55,7 @@ struct UnkPlayerProps_lf0e4e4 {
                     --data->ref_count;
                     if (list[i].data->ref_count == 0) {
                         StringPool_Release(pool, list[i].data);
-                        pool = g_unk_7101d47108;
+                        pool = g_string_pool;
                     }
                 }
                 list[i].data = &pool->empty;

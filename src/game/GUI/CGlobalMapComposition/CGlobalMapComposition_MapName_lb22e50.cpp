@@ -36,9 +36,9 @@ struct UnkMapNameId {
 
     UnkMapNameId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
     // Releases the string held and takes the one `id` holds, leaving `id` empty.

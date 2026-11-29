@@ -34,7 +34,7 @@ void fn_710002ddc0(UnkNamedId_710002ddc0* self) { self->~UnkNamedId_710002ddc0()
 
 // The id's release, without the reset.
 __attribute__((always_inline)) static inline void Release(base::UnkStrIdMember* id) {
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry*& data = id->data;
         if (data && data != &pool->empty) {
             --data->ref_count;

@@ -23,13 +23,13 @@ struct UnkIdList_b0248 {
 
     // The id's destructor, with the decrement and the test in two steps.
     static void Release(CFilePathStrId& id) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
                 if (id.data->ref_count == 0) {
                     StringPool_Release(pool, id.data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             id.data = &pool->empty;
@@ -108,12 +108,12 @@ void ClearStringKeyedListMapNodes(UnkPooledPathMap_b0248* self) {
             n->allocator->vf_0x48(n->storage);
             n->unk_0x14 = 0;
         }
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (n->key && n->key != &pool->empty) {
                 --n->key->ref_count;
                 if (n->key->ref_count == 0) {
                     StringPool_Release(pool, n->key);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             n->key = &pool->empty;

@@ -28,7 +28,7 @@ struct UnkGridRowText_e78d08 {
     const char* text;
     u8 storage[0x240];
 
-    const char* CStr() const { return text ? text : g_unk_710162e2ed; }
+    const char* CStr() const { return text ? text : g_empty_text; }
     void Destroy() {
         CRntString_Clear(reinterpret_cast<CRntString*>(this));
         CRntString_Destroy(reinterpret_cast<CRntString*>(this));
@@ -94,7 +94,7 @@ static_assert(__builtin_offsetof(UnkGrid_e78d08, bounds) == 0xd63be0, "UnkGrid_e
 
 static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }

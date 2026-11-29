@@ -16,31 +16,31 @@ union UnkIdSlot_l01ef24 {
 
 struct UnkPairId_l01ef24 : base::global::CStrId {
     UnkPairId_l01ef24& operator=(base::UnkStrIdMember&& other) {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
         }
         reinterpret_cast<UnkIdSlot_l01ef24*>(&data)->p = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
         return *this;
     }
 };
 
 struct UnkPairPath_l01ef24 : base::global::CFilePathStrId {
-    UnkPairPath_l01ef24& operator=(base::UnkStrIdMemberOf<g_unk_7101d47200>&& other) {
-        StringPool* pool = g_unk_7101d47200;
+    UnkPairPath_l01ef24& operator=(base::UnkStrIdMemberOf<g_file_path_pool>&& other) {
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -60,7 +60,7 @@ UnkPair_l01ef24* AssignAssetIdFromString(UnkPair_l01ef24* self, const UnkInlineS
     if (reinterpret_cast<const void*>(other) != reinterpret_cast<const void*>(self)) {
         UnkPathIdsFromText ids(*reinterpret_cast<const base::global::CRntString*>(other));
         self->id = static_cast<base::UnkStrIdMember&&>(ids.ids.id);
-        self->path = static_cast<base::UnkStrIdMemberOf<g_unk_7101d47200>&&>(ids.ids.path);
+        self->path = static_cast<base::UnkStrIdMemberOf<g_file_path_pool>&&>(ids.ids.path);
     }
     return self;
 }

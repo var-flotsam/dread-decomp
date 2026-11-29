@@ -3,7 +3,7 @@
 // and from a CRntString (fn_7100000850), which reuses the string's cached CRC-64 as the pool hash.
 #include <new>
 
-#include "base/global/CFilePathStrId.h"  // g_unk_710162e2ed: the empty string passed when a CRntString has no text
+#include "base/global/CFilePathStrId.h"  // g_empty_text: the empty string passed when a CRntString has no text
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU0.h"
@@ -18,18 +18,18 @@ void CStrId_Construct(StrIdBase* self, const char* str, bool flag) {
 
 void CStrId_ConstructFromRntString(StrIdBase* self, const CRntString& str, bool flag) {
     self->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    const char* text = str.data ? str.data : g_unk_710162e2ed;
+    const char* text = str.data ? str.data : g_empty_text;
     u32 length = str.length;
     if (length) {
         u64 hash = str.key;
-        self->data = StringPool_Find(g_unk_7101d47108, hash);
+        self->data = StringPool_Find(g_string_pool, hash);
         if (self->data)
             ++self->data->ref_count;
         else
-            self->data = StringPool_Insert(g_unk_7101d47108, hash, text, length, flag);
+            self->data = StringPool_Insert(g_string_pool, hash, text, length, flag);
     }
     if (!self->data)
-        self->data = &g_unk_7101d47108->empty;
+        self->data = &g_string_pool->empty;
 }

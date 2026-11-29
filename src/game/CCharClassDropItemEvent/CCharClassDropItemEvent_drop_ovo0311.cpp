@@ -73,7 +73,7 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
             if (node) {
                 UnkEntity* shape = static_cast<UnkEntity*>(event->actor->field_0x228);
                 bool isDrop = fn_710009d50c(reinterpret_cast<UnkReflObject*>(node)->vf_0x0(), fn_71007be344());
-                if (shape && isDrop && node->field_0xe8 != &g_unk_7101d47108->empty) {
+                if (shape && isDrop && node->field_0xe8 != &g_string_pool->empty) {
                     UnkMatrix44 m = {};
                     m.m[15] = 1.0f;
                     m.m[10] = 1.0f;

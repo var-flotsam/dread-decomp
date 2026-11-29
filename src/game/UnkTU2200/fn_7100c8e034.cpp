@@ -50,7 +50,7 @@ struct UnkCutSceneTable_lc8e034 {
 };
 static_assert(sizeof(UnkCutSceneTable_lc8e034) == 0x28, "layout");
 
-using UnkPathIdMember_lc8e034 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_lc8e034 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkCutSceneEntry_lc8e034 {
     base::UnkStrIdMember field_0x0;

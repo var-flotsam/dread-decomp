@@ -120,7 +120,7 @@ s32 fn_7100728a34(UnkBillboard_l728a34* self, s32 index, const UnkBillboardSourc
     if (result != 1)
         return result;
     const CStrId& sound = self->config->sound;
-    if (sound.data != &g_unk_7101d47108->empty)
+    if (sound.data != &g_string_pool->empty)
         PlaySound(self, source, sound.Text());
     return result;
 }

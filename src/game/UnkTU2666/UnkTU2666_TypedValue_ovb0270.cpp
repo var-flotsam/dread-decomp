@@ -63,16 +63,16 @@ s32 fn_7101095cf0(lua_State* L) {
     } slot;
     CStrId& id = slot.id;
     id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id.data = &g_unk_7101d47108->empty;
+    id.data = &g_string_pool->empty;
     bool ok = false;
     {
         UnkTypedRef idRef = {fn_7100009658(), &id};
         UnkLuaReadScratch_b49a6 scratch = {};
         fn_7100fc22a0(L, 1, &idRef, 2, &scratch);
     }
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         const CType* type;
         {
                 UnkVersionRegistry* registry = g_unk_7101d4c8d0;

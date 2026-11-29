@@ -43,7 +43,7 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using FilePathId = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using FilePathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // A string id's data as the maps hash it: two words at +0x30.
 struct UnkIdHashData_b0209 {
@@ -393,7 +393,7 @@ struct UnkGuiNames_b0209 {
 void fn_71011b8be0(UnkGuiNames_b0209* self, const char* const* name) {
     const char* text = *name;
     if (!text)
-        text = g_unk_710162e2ed;
+        text = g_empty_text;
     CStrId id(text, true);
     const CStrId* p = self->ids.data;
     for (u64 n = self->ids.count; n; --n, ++p)

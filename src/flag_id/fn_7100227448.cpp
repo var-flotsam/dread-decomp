@@ -14,11 +14,11 @@ struct UnkName {
 
     UnkName(const char* str, bool flag);
     ~UnkName() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

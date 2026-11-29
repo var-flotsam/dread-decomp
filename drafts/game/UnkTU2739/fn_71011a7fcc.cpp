@@ -39,19 +39,19 @@ using UnkString_l1a7fcc = UnkBufferString<0x100, g_unk_7101a194b8>;
 struct UnkPath_l1a7fcc : FilePathStrIdBase {
     explicit UnkPath_l1a7fcc(const CRntString& str) { fn_710001a270(this, str, true); }
     UnkPath_l1a7fcc(const UnkPath_l1a7fcc& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkPath_l1a7fcc(UnkPath_l1a7fcc&& other) : FilePathStrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkPath_l1a7fcc() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -128,7 +128,7 @@ inline const CRntString& IdString(const FilePathStrIdBase& id) {
 inline const char* VariantName(u32 index) {
     if (index < 16)
         return g_unk_7101cb5738[index];
-    return g_unk_710162e2ed;
+    return g_empty_text;
 }
 
 // Copies `src` to `dst` in lower case.

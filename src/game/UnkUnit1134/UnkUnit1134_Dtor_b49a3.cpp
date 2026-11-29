@@ -23,13 +23,13 @@ struct UnkUnit1134Object_b49a3 {
 __attribute__((always_inline)) static inline void Destroy_b49a3(UnkUnit1134Object_b49a3* self) {
     self->vtable = g_unk_7101a6c048 + 2;
     fn_710002f67c(self->field_0xb0);
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

@@ -48,7 +48,7 @@ static inline void CopyConstructVector(UnkTileElemVector_ovb0028* dst, const Unk
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
     StringPoolEntry* d = src->data;
     dst->data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 

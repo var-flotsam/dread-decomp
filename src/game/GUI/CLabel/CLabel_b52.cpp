@@ -30,7 +30,7 @@ static inline UnkGuiObjectState* State(UnkLabelFontView_b52* self) {
 // The font the label's path names, looked up once in the GUI root's cache (the lookup takes the path
 // as a second argument). Null while the label has no frame or no path.
 static inline void* Font(UnkLabelFontView_b52* self) {
-    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_unk_7101d47108->empty) {
+    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_string_pool->empty) {
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
     }

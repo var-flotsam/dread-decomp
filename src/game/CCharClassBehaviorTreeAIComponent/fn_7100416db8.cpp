@@ -21,7 +21,7 @@ void fn_7100416db8(UnkObject_7100416db8* self) {
     self->field_0x4fc = 0;
     // The empty path: the id is cleared, the pool created if needed, then the empty string set.
     self->sBehaviorTreePath.data = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->sBehaviorTreePath.data = &g_unk_7101d47200->empty;
+    self->sBehaviorTreePath.data = &g_file_path_pool->empty;
 }

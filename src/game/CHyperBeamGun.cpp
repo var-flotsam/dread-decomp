@@ -54,18 +54,18 @@ struct UnkHyperBeamEffectRef {
 };
 inline void* UnkHyperBeamEffectHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->target; return nullptr; }
 
-// A file-path id (pool g_unk_7101d47200).
+// A file-path id (pool g_file_path_pool).
 struct UnkHyperBeamPathId {
     StringPoolEntry* data;
 
     explicit UnkHyperBeamPathId(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkHyperBeamPathId& operator=(const base::global::FilePathStrIdBase& other) {
         if (other.data != data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -77,11 +77,11 @@ struct UnkHyperBeamPathId {
         return *this;
     }
     ~UnkHyperBeamPathId() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

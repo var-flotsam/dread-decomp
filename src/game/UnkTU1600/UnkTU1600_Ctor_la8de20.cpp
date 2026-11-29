@@ -45,9 +45,9 @@ static_assert(__builtin_offsetof(UnkUsable_la8de20, callbacks) == 0x590, "layout
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100a8de20(UnkUsable_la8de20* self) {

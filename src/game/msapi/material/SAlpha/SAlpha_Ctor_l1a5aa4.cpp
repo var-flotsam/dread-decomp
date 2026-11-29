@@ -32,16 +32,16 @@ static_assert(__builtin_offsetof(UnkMaterialDef_l1a5aa4, field_0x80) == 0x80, "l
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    *id = &g_unk_7101d47200->empty;
+    *id = &g_file_path_pool->empty;
 }
 
 void fn_71001a5aa4(UnkMaterialDef_l1a5aa4* self) {

@@ -83,11 +83,11 @@ static inline u64 Hash_b0185(StringPoolEntry* data) {
 
 // Releases the id in `slot` (whose data pointer was read once as `data`) like its destructor.
 #define RELEASE_ID_b0185(slot, data)                            \
-    if (base::global::StringPool* pool = g_unk_7101d47200) { \
+    if (base::global::StringPool* pool = g_file_path_pool) { \
         if (data && data != &pool->empty) {                     \
             if (--data->ref_count == 0) {                       \
                 StringPool_Release(pool, data);                      \
-                pool = g_unk_7101d47200;                        \
+                pool = g_file_path_pool;                        \
             }                                                   \
         }                                                       \
         slot.id.data = &pool->empty;                            \

@@ -48,7 +48,7 @@ UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void*, char* obj) {
 static inline void Take(CStrId* self, UnkStrId&& other) {
     self->Reset();
     self->data = other.data;
-    other.data = &g_unk_7101d47108->empty;
+    other.data = &g_string_pool->empty;
 }
 
 // The id set from an unsigned number's decimal text.
@@ -433,7 +433,7 @@ void CCutsceneComponent_ResetActorsAndReleaseRecords(UnkCutsceneComponent_ovb007
         dst[2] = src[2];
     }
     if (self->records && __atomic_load_n(&self->records->ref_count, __ATOMIC_SEQ_CST) != 0) {
-        fn_710119a110(g_unk_7101d47330, reinterpret_cast<const base::UnkStrIdMemberOf<g_unk_7101d47200>*>(self->records->field_0x310));
+        fn_710119a110(g_unk_7101d47330, reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>*>(self->records->field_0x310));
         if (UnkCutsceneRecordList_ovb0077* p = self->records) {
             __atomic_fetch_sub(&p->ref_count, 1, __ATOMIC_SEQ_CST);
             if (__atomic_load_n(&p->ref_count, __ATOMIC_SEQ_CST) == 0)

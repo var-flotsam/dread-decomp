@@ -71,9 +71,9 @@ void fn_71007a5b3c(UnkCutsceneComponent_l7a5b3c* self) {
     new (&self->list_0xf8) CRntVector<UnkCutsceneEntry_l7a5b3c>(15);
     new (&self->list_0x120) CRntVector<UnkCutsceneEntry_l7a5b3c>(15);
     self->name = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name = &g_unk_7101d47108->empty;
+    self->name = &g_string_pool->empty;
     new (&self->path) CFilePathStrId();
     fn_71007a8db0(reinterpret_cast<UnkElem_0x88*>(&self->sub));
     self->sub.vtable = reinterpret_cast<void**>(g_unk_7101a70078 + 0x10);

@@ -13,7 +13,7 @@ struct UnkStrId_71008bca30 {
     // CStrId's copy constructor: retains unless the string is the pool's empty one.
     explicit UnkStrId_71008bca30(base::global::StringPoolEntry* d)
         : data(d) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };

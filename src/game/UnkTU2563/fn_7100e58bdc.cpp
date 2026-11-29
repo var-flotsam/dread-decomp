@@ -25,7 +25,7 @@ UnkPairRecords_le58bdc* fn_7100e58bdc(UnkPairRecordsMap_le58bdc* self, UnkPairRe
         // The key is moved: copied, and the last slot left holding the empty id.
         CStrId& moved = self->keys[self->count - 1];
         static_cast<base::global::StrIdBase&>(self->keys[index]) = moved;
-        moved.data = &g_unk_7101d47108->empty;
+        moved.data = &g_string_pool->empty;
         self->keys[self->count - 1].Reset();
     }
     self->count = self->count - 1;

@@ -459,7 +459,7 @@ s32 LoadScenario(lua_State* L) {
         CRntString c(s3);
         CStrId d(s4, true);
         u32 n = count;
-        CRntString e(g_unk_710162e2ed);
+        CRntString e(g_empty_text);
         // The count goes in as a word (the declaration above has the flag a caller passes as a constant).
         auto start = reinterpret_cast<void (*)(UnkGameManager*, const CRntString&, const CRntString&,
                                                const CRntString&, const CStrId&, u32, const CRntString&,

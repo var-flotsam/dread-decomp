@@ -20,12 +20,12 @@ struct UnkStrIdHashed {
 
     UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
     ~UnkStrIdHashed() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -1249,13 +1249,13 @@ template UnkStrIdTable<UnkTable_fn_7100031894>::UnkStrIdTable();
 template <class Tag>
 UnkStrIdHashed<Tag>::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag) {
     data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         EnsureStringPool();
-    data = StringPool_Find(g_unk_7101d47108, hash);
+    data = StringPool_Find(g_string_pool, hash);
     if (data)
         ++data->ref_count;
     else
-        data = StringPool_Insert(g_unk_7101d47108, hash, str, length, flag);
+        data = StringPool_Insert(g_string_pool, hash, str, length, flag);
 }
 template UnkStrIdH::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
 

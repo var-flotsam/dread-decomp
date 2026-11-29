@@ -71,5 +71,5 @@ void fn_7100b72b30(UnkScene3D_lb72b30* self, const CStrId& model) {
                     ".bmssd"));
     Load_lb72b30(FileDevice_lb72b30(), UnkScenePathId_lb72b30(path));
     fn_71000898c4(FileDevice_lb72b30());
-    fn_71002198cc(g_unk_7101d47300, g_unk_710162e2ed, "c50_gui", self->name.data, self->frame, true);
+    fn_71002198cc(g_unk_7101d47300, g_empty_text, "c50_gui", self->name.data, self->frame, true);
 }

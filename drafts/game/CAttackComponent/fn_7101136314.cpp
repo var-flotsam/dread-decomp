@@ -152,13 +152,13 @@ bool fn_71011368a0(UnkAttackComponent_l136314* self, const UnkHitMessage_l136314
                    UnkAttackQuery_l136314* query);
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 // Makes `id` refer to the string `other` refers to: the new one is held before the old one is released.
 static inline void Replace(CStrId& id, const CStrId& other) {
     base::global::StringPoolEntry* data = other.data;
-    if (data != &g_unk_7101d47108->empty)
+    if (data != &g_string_pool->empty)
         ++data->ref_count;
     id.Reset();
     id.data = data;

@@ -37,7 +37,7 @@ static inline u64 LookupKey(const base::global::CFilePathStrId& id) {
     } found(id);
     base::global::StringPoolEntry* data = found.id.data;
     u64 key = reinterpret_cast<UnkNameData_e56c*>(data)->key;
-    base::global::StringPool** slot = &g_unk_7101d47200;
+    base::global::StringPool** slot = &g_file_path_pool;
     // keeps the pool slot's address in a register across the release call, as the original does
     asm("" : "+r"(slot));
     if (base::global::StringPool* pool = *slot) {

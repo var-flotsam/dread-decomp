@@ -24,7 +24,7 @@ struct UnkDirectionPath_ovb0085 : CFilePathStrId {
     UnkDirectionPath_ovb0085& operator=(const UnkDirectionPath_ovb0085& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

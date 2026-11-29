@@ -51,20 +51,20 @@ struct UnkGrabAttack_l5096b4 {
 // Releases `id` and takes `other`'s string, leaving `other` the pool's empty id (CStrId's move
 // assignment, with the take written out on both paths).
 inline void Take_l5096b4(CStrId& id, CStrId& other) {
-    base::global::StringPool* pool = g_unk_7101d47108;
+    base::global::StringPool* pool = g_string_pool;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = other.data;
         other.data = &pool->empty;
     } else {
         id.data = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
 }
 

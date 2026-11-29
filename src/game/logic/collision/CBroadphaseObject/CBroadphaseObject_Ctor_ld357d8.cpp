@@ -77,9 +77,9 @@ void fn_7100d357d8(UnkBroadphaseObject_ld357d8* self) {
     self->field_0x10 = 0;
     self->field_0x18 = -1;
     self->name = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name = &g_unk_7101d47108->empty;
+    self->name = &g_string_pool->empty;
     self->field_0x28 = false;
     self->field_0x30 = 0;
     self->field_0x38 = -1;

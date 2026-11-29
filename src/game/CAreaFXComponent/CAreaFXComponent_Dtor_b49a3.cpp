@@ -30,13 +30,13 @@ __attribute__((always_inline)) static inline void Destroy_b49a3(UnkAreaFXCompone
         self->item = nullptr;
     }
     self->field_0xcd8 = 0;
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         StringPoolEntry** path = &self->path;
         if (*path && *path != &pool->empty) {
             --(*path)->ref_count;
             if ((*path)->ref_count == 0) {
                 StringPool_Release(pool, *path);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         *path = &pool->empty;

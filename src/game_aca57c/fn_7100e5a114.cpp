@@ -17,16 +17,16 @@ struct UnkTableId {
     StringPoolEntry* data;
 
     UnkTableId(const UnkTableId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkTableId() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

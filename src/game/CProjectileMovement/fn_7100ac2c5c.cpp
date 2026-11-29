@@ -111,14 +111,14 @@ void fn_7100ac2c5c(UnkComponent_0x5b8* self) {
     self->field_0x57c = 0;
     StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0x580 = id;
-    AddRef(id, g_unk_7101d47108);
+    AddRef(id, g_string_pool);
     StringPoolEntry* path = g_unk_7101d470e8.data;
     self->field_0x588 = path;
-    AddRef(path, g_unk_7101d47200);
+    AddRef(path, g_file_path_pool);
     self->field_0x590 = 0;
     StringPoolEntry* id2 = base::global::CStrId::Empty().data;
     self->field_0x598 = id2;
-    AddRef(id2, g_unk_7101d47108);
+    AddRef(id2, g_string_pool);
     self->field_0x5a0 = 0;
     self->field_0x5a8 = self;
     self->field_0x5b0 = &fn_7100ac6a44;

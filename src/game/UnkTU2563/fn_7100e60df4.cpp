@@ -40,7 +40,7 @@ void fn_7100e60df4(void* array, u32 new_capacity) {
             dst->field_0x8 = old->field_0x8;
             dst->field_0xc = old->field_0xc;
             new (&dst->id) StrIdBase(old->id);
-            old->id.data = &g_unk_7101d47108->empty;
+            old->id.data = &g_string_pool->empty;
             new (&dst->pair) UnkFreedVectorPair(static_cast<UnkFreedVectorPair&&>(old->pair));
             dst->field_0x78 = old->field_0x78;
             old->pair.~UnkFreedVectorPair();

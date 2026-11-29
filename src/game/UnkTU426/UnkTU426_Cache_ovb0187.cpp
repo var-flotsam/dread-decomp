@@ -62,7 +62,7 @@ UnkResRef_b0187q fn_71002f6d18(UnkResCache_b0187q* self, const char* const* key,
     CStrId* slot = &self->ids[self->count];
     base::global::StringPoolEntry* d = id->data;
     __builtin_memcpy(slot, &d, sizeof(d));
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     UnkCountedResource** refs = self->refs;
     u32 n = self->count;

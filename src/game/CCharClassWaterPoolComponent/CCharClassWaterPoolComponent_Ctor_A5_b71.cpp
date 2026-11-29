@@ -26,9 +26,9 @@ void fn_710090bba4_A5_b71(UnkCharClassWaterPoolCtor_A5_b71* self) {
     fn_71008fd5b0(reinterpret_cast<UnkCharClassBase_A5_b71*>(self));
     self->vtable = &g_unk_7101a811a8[2];
     self->path = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->path = &g_unk_7101d47200->empty;
+    self->path = &g_file_path_pool->empty;
     self->field_0x88 = 0;
     self->field_0x90 = 0;
     self->field_0x98 = 0;

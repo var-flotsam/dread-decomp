@@ -66,7 +66,7 @@ void fn_7100c87958(UnkCutSceneOwner_lc87958* self) {
         s32 dot = CRntString_FindLastChar(name.Str(), '.', -1);
         s32 slash = CRntString_FindLastChar(name.Str(), '/', -1);
         char* data = name.Str()->data;
-        const char* text = data ? data : g_unk_710162e2ed;
+        const char* text = data ? data : g_empty_text;
         u32 start;
         u32 end;
         if (strncmp(text + slash + 1, "actor", 5) != 0) {

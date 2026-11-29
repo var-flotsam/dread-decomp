@@ -35,11 +35,11 @@ struct UnkBoneName_ovb0126 {
     StringPoolEntry* data;
 
     explicit UnkBoneName_ovb0126(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkBoneName_ovb0126() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

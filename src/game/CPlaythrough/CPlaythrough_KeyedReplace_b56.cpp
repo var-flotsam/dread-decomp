@@ -59,7 +59,7 @@ void fn_71002eefd8(UnkRecordMapB56* map, const UnkKeyB56* key, UnkRecordB56*& re
     if (owned != nullptr) {
         owned->vf_0x10();
     }
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry* name = old->name;
         if (name && name != &pool->empty) {
             --old->name->ref_count;

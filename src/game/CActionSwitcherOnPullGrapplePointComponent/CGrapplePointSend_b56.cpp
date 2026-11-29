@@ -38,7 +38,7 @@ void CActionSwitcherOnPullGrapplePointComponent_SendPullStartOrAbortAction(UnkGr
     else
         return;
     base::global::StringPoolEntry* id = *slot;
-    if (id != &g_unk_7101d47108->empty)
+    if (id != &g_string_pool->empty)
         UnkSpitSend(self->owner->field_0x220, id->Key(),
                     0xf4061ff25a2163d6);
 }

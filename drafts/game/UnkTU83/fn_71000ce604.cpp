@@ -12,7 +12,7 @@ using base::global::StrIdBase;
 // Takes the id and leaves the empty one behind.
 static inline void MoveConstruct(CStrId* dst, CStrId* src) {
     new (dst) StrIdBase(*src);
-    src->data = &g_unk_7101d47108->empty;
+    src->data = &g_string_pool->empty;
 }
 
 CStrId* fn_71000ce604(base::global::CRntVector<CStrId>* self, CStrId* it) {

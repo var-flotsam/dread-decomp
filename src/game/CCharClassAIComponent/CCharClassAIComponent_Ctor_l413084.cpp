@@ -184,9 +184,9 @@ static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x4e8) == 0x4e8, 
 // An id of the default pool's empty string, the pool created first if needed.
 static inline void InitEmptyId(StrIdBase* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100413084(UnkObject_7100416db8* object) {
@@ -194,7 +194,7 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = g_unk_7101a34100 + 2;
     new (&self->field_0x58) base::global::CRntVector<void*>(0xf);
-    new (&self->field_0x80) CRntString(g_unk_710162e2ed);
+    new (&self->field_0x80) CRntString(g_empty_text);
     self->field_0xb0 = true;
     self->field_0xb4 = 0;
     self->field_0xb8 = false;
@@ -233,14 +233,14 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     self->field_0x144 = 1400.0f;
     self->field_0x148 = -1.0f;
     self->field_0x14c = 1300.0f;
-    new (&self->field_0x150) StrIdBase(g_unk_710162e2ed, true);
+    new (&self->field_0x150) StrIdBase(g_empty_text, true);
     self->field_0x158 = false;
     self->field_0x15c = 3;
     self->field_0x160 = 0;
     self->field_0x164 = 0;
     new (&self->field_0x168) StrIdBase("crazyend", true);
     self->field_0x170 = 0;
-    new (&self->field_0x178) StrIdBase(g_unk_710162e2ed, true);
+    new (&self->field_0x178) StrIdBase(g_empty_text, true);
     self->field_0x180 = 0;
     self->field_0x188 = 0;
     self->field_0x190 = 0;

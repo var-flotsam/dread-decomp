@@ -205,7 +205,7 @@ static inline UnkDemolitionModel* ModelOf(UnkDemolitionLoadOwner* owner) {
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
 static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
     ++name->reads;
-    if (name == &g_unk_7101d47108->empty)
+    if (name == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&name->String(), str);
 }
@@ -213,7 +213,7 @@ static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
 // The same, for the text of a string id, read only once the name is known not to be empty.
 static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
     ++name->reads;
-    if (name == &g_unk_7101d47108->empty)
+    if (name == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&name->String(), sub.Text());
 }
@@ -221,7 +221,7 @@ static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
 // The last of a name's `length` characters; reading it counts a use of the string.
 static inline char LastChar(StringPoolEntry* const& name, u32 length) {
     ++name->reads;
-    const char* text = name->text ? name->text : g_unk_710162e2ed;
+    const char* text = name->text ? name->text : g_empty_text;
     return text[length - 1];
 }
 
@@ -330,7 +330,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
                 StringPoolEntry* const& name = collider->name;
                 ++name->reads;
                 bool enabled;
-                if (name != &g_unk_7101d47108->empty && CRntString_Contains(&name->String(), "_DEBRIS"))
+                if (name != &g_string_pool->empty && CRntString_Contains(&name->String(), "_DEBRIS"))
                     enabled = true;
                 else
                     enabled = false;
@@ -397,7 +397,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
             self->sound = fn_7100d7c45c(reinterpret_cast<UnkEntityWithSound*>(self->owner), &self->dissolve_sound,
                                         nullptr, nullptr);
         }
-        if (name.data != &g_unk_7101d47108->empty) {
+        if (name.data != &g_string_pool->empty) {
             // Hide the parts whose names contain the husk's suffix (from its last '_'), upper-cased.
             UnkTextStrId suffix(ToUpper(Tail(TextOf(name), CRntString_FindLastChar(&TextOf(name), '_', -1))));
             StringPoolEntry* text = suffix.data;

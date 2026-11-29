@@ -58,7 +58,7 @@ struct UnkPairId_l01a39c {
         StringPoolEntry* old = data;
         if (old != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (old != &pool->empty) {
@@ -78,7 +78,7 @@ struct UnkPairPath_l01a39c {
     UnkPairPath_l01a39c& operator=(const UnkPairPath_l01a39c& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -96,12 +96,12 @@ struct UnkPairPath_l01a39c {
 struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
     explicit UnkBuiltPath_l01a39c(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkBuiltPath_l01a39c() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             StringPoolEntry* d = data;
             if (d && d != &pool->empty) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -167,7 +167,7 @@ UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key) {
     }
 
     UnkBufferString<0x100, g_unk_7101a194b8> dir;
-    if (entry->directory.data != &g_unk_7101d47200->empty) {
+    if (entry->directory.data != &g_file_path_pool->empty) {
         CRntString_Assign(dir.Str(), &IdString(entry->directory));
         // The key's file name: what follows the last '/' of its path.
         const CRntString& path = IdString(key->path);

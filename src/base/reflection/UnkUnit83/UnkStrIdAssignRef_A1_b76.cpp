@@ -25,7 +25,7 @@ struct UnkStringHolderA1 {
 static inline void BuildIdA1(base::UnkStrIdMember*, StringPoolEntry** out, const CRntString* str) {
     CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(out), *str, true);
 }
-static inline void BuildIdA1(base::UnkStrIdMemberOf<g_unk_7101d47200>*, StringPoolEntry** out, const CRntString* str) {
+static inline void BuildIdA1(base::UnkStrIdMemberOf<g_file_path_pool>*, StringPoolEntry** out, const CRntString* str) {
     fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(out), *str, true);
 }
 
@@ -43,7 +43,7 @@ static inline base::UnkStrIdMemberOf<Pool>* AssignFromHolder(base::UnkStrIdMembe
     return self;
 }
 
-base::UnkStrIdMemberOf<g_unk_7101d47200>* AssignFilePathStrIdFromRefCountedStringHandle(base::UnkStrIdMemberOf<g_unk_7101d47200>* self,
+base::UnkStrIdMemberOf<g_file_path_pool>* AssignFilePathStrIdFromRefCountedStringHandle(base::UnkStrIdMemberOf<g_file_path_pool>* self,
                                                          UnkStringHolderA1** holder) {
     return AssignFromHolder(self, holder);
 }

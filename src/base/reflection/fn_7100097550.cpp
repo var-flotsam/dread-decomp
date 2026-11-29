@@ -177,7 +177,7 @@ CFunction* AddReflectedFunction(CClass* cls, const CStrId& name) {
         CStrId* key = &fns.keys[fns.count];
         StringPoolEntry* data = name.data;
         __builtin_memcpy(key, &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
         new (&fns.data[fns.count]) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(init));
         ++fns.count;

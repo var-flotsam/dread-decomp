@@ -88,7 +88,7 @@ inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, UnkCountedReso
     if (node) {
         StringPoolEntry* path = key->path.data;
         node->path = path;
-        if (&g_unk_7101d47200->empty != path)
+        if (&g_file_path_pool->empty != path)
             ++path->ref_count;
         node->resource = resource;
         node->next = nullptr;
@@ -119,7 +119,7 @@ static inline UnkResLoadDesc* FindDesc(UnkResLoadRegistry* self, const UnkResKey
 
 UnkCountedResource* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key, u32 flag, void* a) {
     UnkResLoadRegistry* self = reinterpret_cast<UnkResLoadRegistry*>(registry);
-    if (key->type.data == &g_unk_7101d47108->empty || key->path.data == &g_unk_7101d47200->empty)
+    if (key->type.data == &g_string_pool->empty || key->path.data == &g_file_path_pool->empty)
         return nullptr;
 
     base::UnkLoadRequest request;

@@ -18,7 +18,7 @@ struct UnkPlayEntityTimelineEvent {
 
 void CCharClassPlayEntityTimelineEvent_FindEntityAndPlayTimeline(UnkPlayEntityTimelineEvent* self) {
     base::global::StringPoolEntry* entity_name = self->entity;
-    base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_string_pool->empty;
     if (entity_name == empty || self->timeline == empty)
         return;
     UnkGameManager* manager = g_unk_7101d47310;

@@ -71,7 +71,7 @@ void CGlobalMapComposition_InitStatics() {
     param->field_0x40 = g_unk_7101a1b5a0 + 2;
     param->field_0x68 = 0;
     param->field_0x70 = 0;
-    CRntString_AssignCString(str, g_unk_710162e2ed);
+    CRntString_AssignCString(str, g_empty_text);
     param->field_0x78 = 1;
     fn_7100000250(fn_7100b228e0, param, g_unk_7101a19000);
 

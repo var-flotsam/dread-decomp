@@ -89,9 +89,9 @@ __attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>*
 }  // namespace
 
 void fn_71001d7b64(base::global::CRntVector<u8>* vector, u32 capacity) {
-    Reserve<&g_unk_7101d47108>(vector, capacity);
+    Reserve<&g_string_pool>(vector, capacity);
 }
 
 void ReserveSmartLinkEntryVector(base::global::CRntVector<u8>* vector, u32 capacity) {
-    Reserve<&g_unk_7101d47200>(vector, capacity);
+    Reserve<&g_file_path_pool>(vector, capacity);
 }

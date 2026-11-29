@@ -39,9 +39,9 @@ void fn_71004495a8(UnkNode_4495a8* self) {
     self->vtable = &g_unk_7101a36838[2];
     CRntString_ConstructFromCString(&self->field_0x30, "");
     self->field_0x60.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x60.data = &g_unk_7101d47108->empty;
+    self->field_0x60.data = &g_string_pool->empty;
     self->field_0x68 = 1;
     self->field_0x74.v = 0;
     self->field_0x7c.v = 0;

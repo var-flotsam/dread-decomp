@@ -18,16 +18,16 @@ struct UnkPathId_l2204d8 {
     StringPoolEntry* data;
 
     UnkPathId_l2204d8() : data(g_unk_7101d470e8.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPathId_l2204d8() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

@@ -21,9 +21,9 @@ struct UnkPlayTimelineEventByPlayerSuit_lbca2a0 {
 
 inline void MakeEmpty_lbca2a0(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100bca2a0(UnkPlayTimelineEventByPlayerSuit_lbca2a0* self) {

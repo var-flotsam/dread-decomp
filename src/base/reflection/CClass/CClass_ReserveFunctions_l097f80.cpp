@@ -61,7 +61,7 @@ struct UnkReflFunctionData {
     // The name: moved, the source gets the pool's empty id.
     struct Name {
         StringPoolEntry* data;
-        Name(Name&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+        Name(Name&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     };
     // The two fields after the keyed array. Their copy is read before the array's source is
     // cleared and written after it (the order the original's move constructor has).

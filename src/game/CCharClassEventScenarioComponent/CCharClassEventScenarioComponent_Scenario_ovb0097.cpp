@@ -324,9 +324,9 @@ void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n) {
         for (u32 i = self->count; i < n; ++i) {
             CStrId* id = &self->ids[i];
             id->data = nullptr;
-            if (!g_unk_7101d47108)
+            if (!g_string_pool)
                 base::global::EnsureStringPool();
-            id->data = &g_unk_7101d47108->empty;
+            id->data = &g_string_pool->empty;
         }
     } else if (self->count > n) {
         for (u64 i = n; i < self->count; ++i)

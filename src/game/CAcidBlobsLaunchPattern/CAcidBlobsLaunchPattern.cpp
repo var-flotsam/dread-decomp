@@ -32,9 +32,9 @@ void fn_71005d69b8(UnkLaunchPattern_71005d69b8* self) {
     fn_71005dbdd4(self);
     self->vtable = g_unk_7101a53428 + 2;
     self->field_0xf0 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0xf0 = &g_unk_7101d47108->empty;
+    self->field_0xf0 = &g_string_pool->empty;
     self->field_0x110.capacity = 10;
     self->field_0x110.data = nullptr;
     self->field_0x110.field_0x8 = 0;
@@ -55,10 +55,10 @@ void fn_71005dfcc4(UnkLaunchPattern_71005dfcc4* self) {
     fn_71005dbdd4(self);
     self->vtable = g_unk_7101a53618 + 2;
     self->field_0xf0 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
     self->field_0xf8.data = nullptr;
-    self->field_0xf0 = &g_unk_7101d47108->empty;
+    self->field_0xf0 = &g_string_pool->empty;
     self->field_0xf8.capacity = 10;
     self->field_0xf8.field_0x14 = true;
     self->field_0xf8.field_0x8 = 0;

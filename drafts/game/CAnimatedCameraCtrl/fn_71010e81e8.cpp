@@ -17,9 +17,9 @@ struct UnkEmptyId_l0e81e8 {
     base::global::StringPoolEntry* data;
     UnkEmptyId_l0e81e8() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
 };
 
@@ -150,7 +150,7 @@ UnkAnimatedCameraCtrl_l0e81e8::UnkAnimatedCameraCtrl_l0e81e8() {
     field_0x658 = false;
     state = 0x7fff;
     field_0x9c = 1;
-    CRntString_AssignCString(field_0x2e0.Str(), g_unk_710162e2ed);
-    CRntString_AssignCString(script.Str(), g_unk_710162e2ed);
+    CRntString_AssignCString(field_0x2e0.Str(), g_empty_text);
+    CRntString_AssignCString(script.Str(), g_empty_text);
     ResetBlend();
 }

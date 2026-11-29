@@ -97,9 +97,9 @@ void fn_7100243850(base::global::CRntVector<UnkOwnedPtr_A1_b73>* self, const u32
 // Unit 25's copy: string id and file-path id pairs (base/UnkStrIdPathPair.h), moved and destroyed inline.
 static inline __attribute__((always_inline)) void MovePair_A1_b73(UnkStrIdPathPair* dst, UnkStrIdPathPair* src) {
     dst->id.data = src->id.data;
-    src->id.data = &g_unk_7101d47108->empty;
+    src->id.data = &g_string_pool->empty;
     dst->path.data = src->path.data;
-    base::global::StringPoolEntry* empty = &g_unk_7101d47200->empty;
+    base::global::StringPoolEntry* empty = &g_file_path_pool->empty;
     src->path.data = empty;
 }
 

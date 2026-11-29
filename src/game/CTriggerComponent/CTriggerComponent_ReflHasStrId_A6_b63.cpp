@@ -24,7 +24,7 @@ static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char*
     UnkReflValue* a = args[0];
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkReflValue* out = static_cast<UnkReflValue*>(ArgPtr_A6t_b63(&a[1]));
-    bool value = *reinterpret_cast<base::global::StringPoolEntry**>(self + Offset) != &g_unk_7101d47108->empty;
+    bool value = *reinterpret_cast<base::global::StringPoolEntry**>(self + Offset) != &g_string_pool->empty;
     const CType* t = fn_710000d228();
     const CType* cur = reinterpret_cast<const CType*>(out->type);
     if (cur && out->field_0x14 == 0 &&

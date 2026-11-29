@@ -141,7 +141,7 @@ bool fn_7100fd6f74(UnkMusicManager* self, const base::global::CRntString* name, 
         return true;
     bool result = false;
     if (first.files.count != 0 && playing[0].files.count != 0) {
-        if (first.files.data[0].path.data == &g_unk_7101d47200->empty || !(*mask & (1u << (playing[0].channel & 0x1f))) ||
+        if (first.files.data[0].path.data == &g_file_path_pool->empty || !(*mask & (1u << (playing[0].channel & 0x1f))) ||
             playing[0].files.data[0].path.data != first.files.data[0].path.data)
             return false;
         result = true;
@@ -150,7 +150,7 @@ bool fn_7100fd6f74(UnkMusicManager* self, const base::global::CRntString* name, 
         return true;
     if (second.files.count == 0 || playing[1].files.count == 0)
         return result;
-    if (second.files.data[0].path.data == &g_unk_7101d47200->empty ||
+    if (second.files.data[0].path.data == &g_file_path_pool->empty ||
         !(*mask & (1u << (playing[1].channel & 0x1f))) || playing[1].files.data[0].path.data != second.files.data[0].path.data)
         return false;
     return true;

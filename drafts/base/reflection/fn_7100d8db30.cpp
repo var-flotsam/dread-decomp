@@ -16,7 +16,7 @@
 using base::global::CStrId;
 using base::global::UnkStringEntry;
 
-using UnkPathMember_ovb0138 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_ovb0138 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The file path of a string id's text (its use count at +0x44 goes up first).
 struct UnkStreamPath_ovb0138 {
@@ -36,7 +36,7 @@ struct UnkStreamName_ovb0138 {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_ovb0138(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_ovb0138() {
@@ -149,7 +149,7 @@ void fn_7100d8db30(UnkUnit2525_b51* manager, void* resource, bool force) {
                       sound->field_0x18, sound->field_0x24);
     } else {
         StopCurrent(current);
-        if (self->sound_paused && sound->path.data != &g_unk_7101d47200->empty) {
+        if (self->sound_paused && sound->path.data != &g_file_path_pool->empty) {
             static UnkEnvStreamDesc_d8db30 s_desc asm("g_unk_71727b8d98");
             s_desc.volume = sound->field_0x24;
             s_desc.direction = -1;

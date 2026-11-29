@@ -22,7 +22,7 @@ struct UnkSancPathId_A3_b71 {
     UnkSancPathId_A3_b71& operator=(const base::global::CFilePathStrId& other) {
         if (data != other.data) {
             base::global::StringPoolEntry* d = other.data;
-            base::global::StringPool* pool = g_unk_7101d47200;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

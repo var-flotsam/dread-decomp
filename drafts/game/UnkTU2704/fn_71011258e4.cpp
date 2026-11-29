@@ -92,9 +92,9 @@ static_assert(sizeof(UnkSpawnPointComponent_l1258e4) == 0x3b8, "layout");
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_71011258e4(void* p) {

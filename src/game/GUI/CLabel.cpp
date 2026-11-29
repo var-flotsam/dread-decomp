@@ -246,12 +246,12 @@ struct UnkGlyphId {
     UnkGlyphId(const char* str, bool flag) { new (&id) CStrId(str, flag); }
     UnkGlyphId(const UnkGlyphId& other) { new (&id) CStrId(other.id); }
     ~UnkGlyphId() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
                 if (id.data->ref_count == 0) {
                     StringPool_Release(pool, id.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id.data = &pool->empty;
@@ -436,7 +436,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
     }
     void* font = self->font;
     if (!font) {
-        if (fn_71011cde14(display)->frame != 0x7fffffff && self->font_id.data != &g_unk_7101d47108->empty) {
+        if (fn_71011cde14(display)->frame != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
             font = CGUIManager_GetOrLoadCachedByPath(*root, &self->font_id);
             self->font = font;
         } else {

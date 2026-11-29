@@ -26,12 +26,12 @@ void fn_71003b3028(UnkNode_3b3028* self) {
     self->field_0x2c = 0;
     self->field_0x34 = 0;
     self->field_0x40 = 0;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x40 = (u64)&g_unk_7101d47108->empty;
+    self->field_0x40 = (u64)&g_string_pool->empty;
     self->field_0x48 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x48 = &g_unk_7101d47108->empty;
+    self->field_0x48 = &g_string_pool->empty;
     fn_71002acfe4(self->field_0x50);
 }

@@ -105,7 +105,7 @@ s32 fn_7101086030(lua_State* L) {
     if (count == 0)
         return 0;
     CStrId& current = component->current;
-    if (current.data == &g_unk_7101d47108->empty) {
+    if (current.data == &g_string_pool->empty) {
         SetName(current, forward ? states.items[0].p : states.items[count - 1].p);
         return 0;
     }

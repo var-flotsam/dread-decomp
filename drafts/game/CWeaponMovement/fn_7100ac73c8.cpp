@@ -62,11 +62,11 @@ struct UnkTextStrId_lac73c8 {
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_lac73c8() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -81,13 +81,13 @@ static inline void AssignText(CStrId& dst, const CRntString& text) {
         StringPoolEntry* data;
     } id;
     CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(&id), text, true);
-    StringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         if (dst.data && dst.data != &pool->empty) {
             --dst.data->ref_count;
             if (dst.data->ref_count == 0) {
                 StringPool_Release(pool, dst.data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
     }

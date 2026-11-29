@@ -81,18 +81,18 @@ struct UnkEntryTail_b0246 {
 };
 
 static inline void InitEntry_b0246(UnkLoadEntry_b0246* e) {
-    new (&e->scenario) CRntString(g_unk_710162e2ed);
-    new (&e->name) CRntString(g_unk_710162e2ed);
-    new (&e->project) CRntString(g_unk_710162e2ed);
-    new (&e->s2) CRntString(g_unk_710162e2ed);
-    new (&e->s3) CRntString(g_unk_710162e2ed);
+    new (&e->scenario) CRntString(g_empty_text);
+    new (&e->name) CRntString(g_empty_text);
+    new (&e->project) CRntString(g_empty_text);
+    new (&e->s2) CRntString(g_empty_text);
+    new (&e->s3) CRntString(g_empty_text);
     e->blackboards.vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
     e->blackboards.count = 0;
     e->blackboards.head = nullptr;
     e->blackboards.tail = nullptr;
     e->blackboards.allocator = GetDefaultAllocator();
     e->blackboards.flags = 3;
-    new (&e->c) CRntString(g_unk_710162e2ed);
+    new (&e->c) CRntString(g_empty_text);
     u8* raw = reinterpret_cast<u8*>(e);
     raw[0x150] = 1;
     raw[0x158] = 0;

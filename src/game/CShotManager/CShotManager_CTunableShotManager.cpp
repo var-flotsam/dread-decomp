@@ -79,8 +79,8 @@ struct UnkPathIter {
     }
 };
 
-using UnkFilePathElem = UnkPathElem<g_unk_7101d47200>;
-using UnkStrIdElem = UnkPathElem<g_unk_7101d47108>;
+using UnkFilePathElem = UnkPathElem<g_file_path_pool>;
+using UnkStrIdElem = UnkPathElem<g_string_pool>;
 
 template <class Elem, u32 N>
 struct UnkPathArray {

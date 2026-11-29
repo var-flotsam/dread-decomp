@@ -28,9 +28,9 @@ void fn_7100e7c334(UnkTable_e7c334* self) {
     UnkTableTail_e7c334* tail = &self->tail;
     memset(self, 0, 0x5f78);
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     self->field_0x8 = 0;
     self->field_0x10 = 0;
     self->vtable = g_unk_7101aa9d38 + 2;

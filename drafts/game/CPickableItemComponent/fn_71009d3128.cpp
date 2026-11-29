@@ -79,7 +79,7 @@ static void Append(UnkScenarioList_l9d3128* list, const CStrId& id) {
 // The property's qualified id, built on first use.
 static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -123,7 +123,7 @@ bool fn_71009d3128(UnkPickableItem_l9d3128* self) {
     s32 picked = 0;
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId scenario = fn_7100dfbda4(manager, *fn_7100de9bf8(manager));
-    if (self->field_0x1a0.id.data != &g_unk_7101d47108->empty) {
+    if (self->field_0x1a0.id.data != &g_string_pool->empty) {
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, scenario))
             fn_7100395a30(section, &self->field_0x1a0, &picked);
     }

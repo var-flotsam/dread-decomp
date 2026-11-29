@@ -146,7 +146,7 @@ bool refl_RegistryMapInit(UnkReflRegistryMap* self, const base::global::CStrId& 
             S::grow(&self->values, self->count + self->step);
         base::global::CStrId* k = &self->keys[self->count];
         __builtin_memcpy(k, &key, sizeof(*k));
-        if (&g_unk_7101d47108->empty != k->data)
+        if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
         S::construct(&self->values[self->count], item, name);
         ++self->count;

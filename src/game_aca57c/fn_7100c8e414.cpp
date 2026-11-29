@@ -16,8 +16,8 @@ struct UnkMovedStrId {
 
     UnkMovedStrId(UnkMovedStrId&& other) : data(other.data) { other.data = (u64)&(*Pool)->empty; }
 };
-using UnkMovedId = UnkMovedStrId<&g_unk_7101d47108>;
-using UnkMovedPath = UnkMovedStrId<&g_unk_7101d47200>;
+using UnkMovedId = UnkMovedStrId<&g_string_pool>;
+using UnkMovedPath = UnkMovedStrId<&g_file_path_pool>;
 
 // A buffer whose move takes the pointers and count and clears them in the source.
 struct UnkMovedBuffer {

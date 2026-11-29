@@ -47,7 +47,7 @@ static inline void PushBackMove(base::UnkStrIdVec* ids, CStrId& id) {
         }
     ids->Reserve(c);
     __builtin_memcpy(&ids->data[ids->count], &id.data, 8);
-    id.data = &g_unk_7101d47108->empty;
+    id.data = &g_string_pool->empty;
     ++ids->count;
 }
 
@@ -115,11 +115,11 @@ struct UnkPlaythroughIdRef_ovb0123 {
     base::global::StringPoolEntry* data;
 
     explicit UnkPlaythroughIdRef_ovb0123(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPlaythroughIdRef_ovb0123() {
-        base::global::StringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool && data != &pool->empty && --data->ref_count == 0)
             StringPool_Release(pool, data);
     }

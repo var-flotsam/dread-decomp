@@ -27,9 +27,9 @@ void fn_710072f1a4(UnkBillboardComponent_l72f1a4* self) {
     self->field_0x60 = 10.0f;
     new (&self->sPath) CFilePathStrId("", true);
     self->sBgPath.data = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->sBgPath.data = &g_unk_7101d47200->empty;
+    self->sBgPath.data = &g_file_path_pool->empty;
     self->field_0x78 = 1;
     self->field_0x7c = 1;
     self->field_0x80 = 1.0f;

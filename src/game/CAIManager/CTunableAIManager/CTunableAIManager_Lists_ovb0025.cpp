@@ -148,17 +148,17 @@ struct UnkNamedPoint_b0025 {
     u32 unk_0x14;
 
     UnkNamedPoint_b0025(UnkNamedPoint_b0025&& other) : name(other.name) {
-        other.name = &g_unk_7101d47108->empty;
+        other.name = &g_string_pool->empty;
         __builtin_memcpy(&x, &other.x, 8);
         z = other.z;
     }
     ~UnkNamedPoint_b0025() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {
                     StringPool_Release(pool, name);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             name = &pool->empty;

@@ -4,8 +4,8 @@
 #include "base/global/UnkPooledId.h"
 #include "types.h"
 
-using UnkId = UnkPooledId<&g_unk_7101d47108>;
-using UnkPathId = UnkPooledId<&g_unk_7101d47200>;
+using UnkId = UnkPooledId<&g_string_pool>;
+using UnkPathId = UnkPooledId<&g_file_path_pool>;
 
 struct UnkIdSet {
     base::global::CRntVector<UnkId> field_0x0;

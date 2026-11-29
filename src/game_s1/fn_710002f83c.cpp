@@ -71,27 +71,27 @@ struct UnkIdListOwner {
 };
 
 
-void fn_710002f83c(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode<g_unk_7101d47108, 8>, 0>& self) {
+void fn_710002f83c(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode<g_string_pool, 8>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_7100030c10(UnkIdListOwner<g_unk_7101a1a0b0, UnkIdNode<g_unk_7101d47108, 8>, 0>& self) {
+void fn_7100030c10(UnkIdListOwner<g_unk_7101a1a0b0, UnkIdNode<g_string_pool, 8>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_710006c364(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_unk_7101d47108, 0x10>, 0>& self) {
+void fn_710006c364(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_string_pool, 0x10>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_7100087cf8(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_unk_7101d47200, 0>, 0>& self) {
+void fn_7100087cf8(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_file_path_pool, 0>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
 // Deleting destructors (copies of fn_7100030300 in src/game_s7/fn_7100030300.cpp).
-void fn_710006c974(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_unk_7101d47108, 0x10>, 0>& self) {
+void fn_710006c974(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_string_pool, 0x10>, 0>& self) {
     delete &self;
 }
 
-void fn_710008883c(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_unk_7101d47200, 0>, 0>& self) {
+void fn_710008883c(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_file_path_pool, 0>, 0>& self) {
     delete &self;
 }

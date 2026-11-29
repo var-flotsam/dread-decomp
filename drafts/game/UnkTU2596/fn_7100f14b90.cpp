@@ -39,7 +39,7 @@ UnkRewardText_b0242 fn_7100f14db0() {
         CRntString name("REWARDS");
         fn_7100deab70(manager, name);
     }
-    const char* text = g_unk_710162e2ed;
+    const char* text = g_empty_text;
     if (fn_7100f14e80() <= 3) {
         Timer();
         fn_7100ec73b4(Timer());

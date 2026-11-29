@@ -31,8 +31,8 @@ void fn_71002e753c(UnkNode_2e753c* self) {
     new (&self->sName) CStrId(base::global::CStrId::Empty());
     self->vtable = g_unk_7101a21af8 + 2;
     self->field_0x10.field_0x0 = 0;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x10.field_0x0 = reinterpret_cast<u64>(&g_unk_7101d47108->empty);
+    self->field_0x10.field_0x0 = reinterpret_cast<u64>(&g_string_pool->empty);
     self->vtable = g_unk_7101a21fc8 + 2;
 }

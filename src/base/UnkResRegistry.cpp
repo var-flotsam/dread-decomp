@@ -46,7 +46,7 @@ __attribute__((always_inline)) inline UnkResPathVec::UnkResPathVec(const UnkResP
         CFilePathStrId* slot = &data[count];
         base::global::StringPoolEntry* value = p->data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++count;
     }
@@ -104,7 +104,7 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
                     base::global::StringPoolEntry* p;
                 };
                 dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_unk_7101d47108->empty;
+                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
             self->allocator->vf_0x48(self->keys);
@@ -217,7 +217,7 @@ UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u8 flag, voi
             result.ptr = res;
         } else {
             UnkResDesc* desc = FindDesc(self, key);
-            if (desc->name.data != &g_unk_7101d47108->empty && desc->field_0x18.data != &g_unk_7101d47200->empty) {
+            if (desc->name.data != &g_string_pool->empty && desc->field_0x18.data != &g_file_path_pool->empty) {
                 desc = &self->descs.values[FindDescIndex(self, key)];
                 if (desc->name.data != key->type.data || desc->field_0x18.data != key->path.data) {
                     // The other key's resource, copied into the result and released as the temporary.

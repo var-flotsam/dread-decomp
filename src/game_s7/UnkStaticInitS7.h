@@ -194,9 +194,9 @@ namespace unk_static_init {
 // or on its own with its destructor registered.
 __attribute__((always_inline)) inline void MakeEmptyId(StrIdBase* id) {
     id->data = nullptr;
-    if (!::g_unk_7101d47108)
+    if (!::g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &::g_unk_7101d47108->empty;
+    id->data = &::g_string_pool->empty;
 }
 
 __attribute__((always_inline)) inline void InitEmptyId(StrIdBase* id) {
@@ -232,9 +232,9 @@ struct UnkIdElem {
     UnkIdElem(const char* str, bool flag) { new (this) StrIdBase(str, flag); }
     explicit UnkIdElem(UnkEmptyIdTag) {
         data = nullptr;
-        if (!::g_unk_7101d47108)
+        if (!::g_string_pool)
             base::global::EnsureStringPool();
-        data = &::g_unk_7101d47108->empty;
+        data = &::g_string_pool->empty;
     }
     ~UnkIdElem() { reinterpret_cast<UnkStrIdTmp*>(this)->~UnkStrIdTmp(); }
 };

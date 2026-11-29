@@ -38,7 +38,7 @@ struct UnkInnerEntry : UnkKeyedTable<UnkIdPair_l01af30> {
 inline void AssignPath(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data != src.data) {
         base::global::StringPoolEntry* d = src.data;
-        base::global::StringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (dst.data != &pool->empty) {

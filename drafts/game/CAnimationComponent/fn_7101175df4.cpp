@@ -184,7 +184,7 @@ bool fn_7101175df4(UnkAnimComponent_l175df4* self) {
     UnkReflObject* obj = self->anim_class;
     UnkAnimClass_l175df4* anim_class =
         obj && fn_710009d50c(obj->vf_0x0(), fn_71007105e4()) ? reinterpret_cast<UnkAnimClass_l175df4*>(obj) : nullptr;
-    if (anim_class->path.data != &g_unk_7101d47200->empty) {
+    if (anim_class->path.data != &g_file_path_pool->empty) {
         if (!self->tracks.ptr)
             self->tracks = fn_7100db27a8(g_unk_7172758b18);
         fn_71002d589c(reinterpret_cast<char*>(self->tracks.ptr), reinterpret_cast<char*>(self->owner));

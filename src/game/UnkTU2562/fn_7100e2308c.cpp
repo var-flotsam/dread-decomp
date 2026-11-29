@@ -28,7 +28,7 @@ struct UnkRecord_e2308c {
     CRntVector<f32> alphas;                // 0x88
 
     UnkRecord_e2308c()
-        : id(g_unk_710162e2ed, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
+        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
     ~UnkRecord_e2308c() {
         alphas.Free();
         flags.Free();

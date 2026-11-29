@@ -304,7 +304,7 @@ struct UnkActorIds_7100232fcc {
 UnkNameHolder_b0161* fn_7100232fcc(void* object) {
     auto* self = static_cast<UnkActorIds_7100232fcc*>(object);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
-    if (self->name != &g_unk_7101d47108->empty && self->path != &g_unk_7101d47200->empty) {
+    if (self->name != &g_string_pool->empty && self->path != &g_file_path_pool->empty) {
         UnkReflObject* def = self->def;
         if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->vf_0x0()),
                                   reinterpret_cast<const CType*>(fn_7100254b14())))
@@ -1134,7 +1134,7 @@ struct UnkActor_7100232160 {
 
 // Takes the source's name and resource, then adds a component for each active entry the resource lists.
 bool fn_7100232160(UnkActor_7100232160* self, const UnkSource_7100232160* other) {
-    if (self->path_res.ids.id.data != &g_unk_7101d47108->empty && self->path_res.ids.path.data != &g_unk_7101d47200->empty)
+    if (self->path_res.ids.id.data != &g_string_pool->empty && self->path_res.ids.path.data != &g_file_path_pool->empty)
         return false;
     self->name = other->name;
     SetStrIdPathResourceFromResource(&self->path_res, reinterpret_cast<UnkCountedResource*>(other->resource));
@@ -1153,7 +1153,7 @@ bool fn_7100232160(UnkActor_7100232160* self, const UnkSource_7100232160* other)
         CStrId* keys = self->keys;
         StringPoolEntry* data = def->name.data;
         __builtin_memcpy(&keys[self->count], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
         self->values[self->count] = component;
         ++self->count;

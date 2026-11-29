@@ -13,13 +13,13 @@ using base::global::StringPool;
 
 // Releases the id as its destructor does (in two steps), leaving the empty id; returns the pool.
 static inline StringPool* ReleasePath_le0e0b8(CFilePathStrId& id) {
-    StringPool* pool = g_unk_7101d47200;
+    StringPool* pool = g_file_path_pool;
     if (pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;
@@ -35,7 +35,7 @@ static inline void TakePathReloading_le0e0b8(CFilePathStrId& id, CFilePathStrId&
     union Slot {
         StringPoolEntry* p;
     };
-    reinterpret_cast<Slot*>(&other.data)->p = &g_unk_7101d47200->empty;
+    reinterpret_cast<Slot*>(&other.data)->p = &g_file_path_pool->empty;
 }
 
 struct UnkLightArray_le0e0b8 {

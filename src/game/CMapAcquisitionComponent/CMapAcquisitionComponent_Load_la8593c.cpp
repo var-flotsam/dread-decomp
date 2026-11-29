@@ -29,7 +29,7 @@ void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);  /
 
 static inline const UnkQualifiedId& AcquiredId() {
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172750dd0);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172750dd0), g_unk_7101d470e0);
     return qid;
 }

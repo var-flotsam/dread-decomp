@@ -13,11 +13,11 @@ void* fn_7100ae09a4(void* registry, CStrId id);
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id) {
     // The id's default constructor: the empty string of the pool, created if needed.
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     self->id = id;
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         self->field_0x8 = nullptr;
     else
         self->field_0x8 = fn_7100ae09a4(g_unk_71726ad550, id);

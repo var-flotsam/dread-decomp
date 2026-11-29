@@ -33,13 +33,13 @@ struct UnkBreakableTileGroup_b52 : UnkBaseComponent {
 void fn_71007585b4(UnkBreakableTileGroup_b52* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101a6e3d8 + 0x10);
     self->field_0xd0.~UnkOwnedStrIdTable();
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->field_0xc8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

@@ -133,7 +133,7 @@ static inline T* Instance(T*& slot, u64 size, void (*construct)(T*)) {
 }
 
 static inline const char* Text(const char* str) {
-    return str ? str : g_unk_710162e2ed;
+    return str ? str : g_empty_text;
 }
 
 static inline CRntString Concat(const CRntString& a, const char* b) {
@@ -148,7 +148,7 @@ static inline void Assign(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data == src.data)
         return;
     StringPoolEntry* incoming = src.data;
-    StringPool* pool = g_unk_7101d47200;
+    StringPool* pool = g_file_path_pool;
     if (incoming != &pool->empty)
         ++incoming->ref_count;
     if (dst.data != &pool->empty) {
@@ -194,7 +194,7 @@ void fn_7100defe10(UnkGameManager* self) {
                                Text(view->field_0x4e8)),
                         ".bmssd"));
 
-    if (view->field_0x610.data != &g_unk_7101d47200->empty) {
+    if (view->field_0x610.data != &g_file_path_pool->empty) {
         fn_7100e00b48(self);
         Assign(view->field_0x610, g_unk_7101d470e8);
     }

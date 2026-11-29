@@ -17,24 +17,24 @@ using namespace base::global;
 struct UnkLinkPath_ovb0128 : FilePathStrIdBase {
     UnkLinkPath_ovb0128() {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             EnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        data = &g_file_path_pool->empty;
     }
     UnkLinkPath_ovb0128(const UnkLinkPath_ovb0128& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkLinkPath_ovb0128(UnkLinkPath_ovb0128&& other) : FilePathStrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkLinkPath_ovb0128() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

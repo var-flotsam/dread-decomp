@@ -129,14 +129,14 @@ void fn_71002ebc18(UnkPlaythrough_l2ebc18* self) {
     self->field_0x108.Reset();
     self->field_0x100.Reset();
     self->records.Free();
-    ReleaseId(&self->field_0xa8, &g_unk_7101d47108);
+    ReleaseId(&self->field_0xa8, &g_string_pool);
     self->table.Destroy();
     fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&self->field_0x60));
     if (UnkCountedResource* p = self->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    ReleaseId(&self->field_0x68, &g_unk_7101d47200);
-    ReleaseId(&self->field_0x60, &g_unk_7101d47108);
-    ReleaseId(&self->field_0x58, &g_unk_7101d47108);
+    ReleaseId(&self->field_0x68, &g_file_path_pool);
+    ReleaseId(&self->field_0x60, &g_string_pool);
+    ReleaseId(&self->field_0x58, &g_string_pool);
     fn_7100016f88(self);
 }

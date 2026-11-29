@@ -16,7 +16,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using UnkAssetPathId = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkAssetPathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 using base::global::CFilePathStrId;
 
@@ -39,7 +39,7 @@ __attribute__((always_inline)) inline UnkResPathVec::UnkResPathVec(const UnkResP
         CFilePathStrId* slot = &data[count];
         base::global::StringPoolEntry* value = p->data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++count;
     }

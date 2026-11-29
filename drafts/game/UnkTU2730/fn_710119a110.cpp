@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // A listed object: counted (atomically) and named by a file path.
 struct UnkPathObject_l19a110 {

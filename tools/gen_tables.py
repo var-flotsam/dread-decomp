@@ -222,12 +222,12 @@ struct UnkStrIdHashed {{
 
     UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
     ~UnkStrIdHashed() {{
-        if (StringPool* pool = g_unk_7101d47108) {{
+        if (StringPool* pool = g_string_pool) {{
             if (data && data != &pool->empty) {{
                 --data->ref_count;
                 if (data->ref_count == 0) {{
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }}
             }}
             data = &pool->empty;
@@ -256,13 +256,13 @@ template UnkStrIdTable<UnkTable_fn_{table_ctor:x}>::UnkStrIdTable();
 template <class Tag>
 UnkStrIdHashed<Tag>::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag) {{
     data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         EnsureStringPool();
-    data = StringPool_Find(g_unk_7101d47108, hash);
+    data = StringPool_Find(g_string_pool, hash);
     if (data)
         ++data->ref_count;
     else
-        data = StringPool_Insert(g_unk_7101d47108, hash, str, length, flag);
+        data = StringPool_Insert(g_string_pool, hash, str, length, flag);
 }}
 template UnkStrIdH::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
 
@@ -446,9 +446,9 @@ struct UnkVideoValue {{
 
     UnkVideoValue(UnkVideo& v) {{
         path = v.path.data;
-        v.path.data = &g_unk_7101d47200->empty;
+        v.path.data = &g_file_path_pool->empty;
         label = v.label.data;
-        v.label.data = &g_unk_7101d47108->empty;
+        v.label.data = &g_string_pool->empty;
         unk_0x10 = v.unk_0x10;
         unk_0x11 = v.unk_0x11;
         unk_0x12 = v.unk_0x12;

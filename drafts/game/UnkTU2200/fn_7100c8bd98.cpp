@@ -25,7 +25,7 @@ struct UnkRefTable {
 void fn_7100c8bec8(UnkRefTable* self, u32 count);
 
 static inline void AddRef(StringPoolEntry* d) {
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 

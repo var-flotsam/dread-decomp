@@ -40,7 +40,7 @@ void fn_710057345c(UnkPathLoad_b0258m* self) {
     }
     if (__builtin_expect(self->second == nullptr, 0)) {
         base::global::StringPoolEntry* d = self->path_b.data;
-        if (d != &g_unk_7101d47200->empty) {
+        if (d != &g_file_path_pool->empty) {
             CFilePathStrId* path = reinterpret_cast<CFilePathStrId*>(storage_b);
             path->data = d;
             ++d->ref_count;

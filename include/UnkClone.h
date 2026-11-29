@@ -151,7 +151,7 @@ struct UnkCloneStrId : base::UnkStrIdMember {};
 
 // The same, from CFilePathStrId's pool.
 template <class Tag>
-struct UnkCloneStrIdB : base::UnkStrIdMemberOf<g_unk_7101d47200> {};
+struct UnkCloneStrIdB : base::UnkStrIdMemberOf<g_file_path_pool> {};
 
 // An element of the given size whose only non-trivial member is a string id (Id, one of the
 // above) at Off.

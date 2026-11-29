@@ -124,7 +124,7 @@ void fn_71010e8c64(UnkAnimatedCameraCtrl_l0e8c64* self, f32 dt) {
                     f32 at = limit * (fn_710117808c(animation, key) / length);
                     if (at > self->field_0x2c4)
                         self->field_0x2c4 = at - limit;
-                } else if (self->field_0x2b8.data == &g_unk_7101d47108->empty) {
+                } else if (self->field_0x2b8.data == &g_string_pool->empty) {
                     self->field_0x2b8 = entry->id;
                 } else {
                     fn_71010e8ff8(reinterpret_cast<UnkAnimatedCameraEnd_b0101*>(self));

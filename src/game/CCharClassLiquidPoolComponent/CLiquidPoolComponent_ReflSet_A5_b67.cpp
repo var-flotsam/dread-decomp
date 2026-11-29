@@ -29,7 +29,7 @@ struct UnkPathId_A5_b67 : base::global::FilePathStrIdBase {
     UnkPathId_A5_b67& operator=(const UnkPathId_A5_b67& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -72,7 +72,7 @@ UnkReflValue fn_710090396c(void*, char* obj, UnkReflValue* const* args) {
     self->path = *value;
     if (self->owner) {
         if (void* object = self->owner->object) {
-            if (value->data != &g_unk_7101d47200->empty) {
+            if (value->data != &g_file_path_pool->empty) {
                 ++reinterpret_cast<UnkPathData_A5_b67*>(value->data)->count;
                 CModelUpdaterComponent_ReleaseModelAndApplyPath(object, reinterpret_cast<UnkPathData_A5_b67*>(value->data)->path, &g_unk_7101d58d10);
             }

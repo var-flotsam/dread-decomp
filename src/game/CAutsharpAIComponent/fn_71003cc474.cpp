@@ -58,14 +58,14 @@ struct UnkStruct_71003cc474 {
 
 void fn_71003cc474(UnkStruct_71003cc474* self) {
     self->vtable = &g_unk_7101a2e1e8[2];
-    ReleaseId(self->field_0x1d8, g_unk_7101d47200);
-    ReleaseId(self->field_0x1b0, g_unk_7101d47108);
+    ReleaseId(self->field_0x1d8, g_file_path_pool);
+    ReleaseId(self->field_0x1b0, g_string_pool);
     if (UnkRefCounted_71003cc474* p = self->field_0x188) {
         if (--p->ref_count == 0)
             p->vf_0x10();
     }
     CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&self->field_0x158));
-    ReleaseId(self->field_0x150, g_unk_7101d47200);
-    ReleaseId(self->field_0x140, g_unk_7101d47108);
+    ReleaseId(self->field_0x150, g_file_path_pool);
+    ReleaseId(self->field_0x140, g_string_pool);
     fn_71008c1558(&self->base);
 }

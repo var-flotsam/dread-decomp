@@ -112,7 +112,7 @@ void fn_7101109b84(UnkAI_l109b84* self) {
     self->has_attack = false;
     UnkAttackEntry_l109b84* entry = self->entry;
     UnkAttack_l109b84* attack;
-    if (entry->name.data == &g_unk_7101d47108->empty) {
+    if (entry->name.data == &g_string_pool->empty) {
         // No name: the first attack, if there is one.
         attack = self->count ? self->Attacks()[0] : nullptr;
         self->has_attack = true;

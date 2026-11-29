@@ -37,7 +37,7 @@ struct UnkPathIds_l023028 {
 
     UnkPathIds_l023028(UnkPathIds_l023028&& other) {
         first = other.first;
-        StringPoolEntry* empty = &g_unk_7101d47200->empty;
+        StringPoolEntry* empty = &g_file_path_pool->empty;
         other.first = empty;
         second = other.second;
         other.second = empty;
@@ -50,7 +50,7 @@ struct UnkRegistryEntryHead_l023028 {
 };
 
 struct UnkRegistryEntry_l023028 : UnkRegistryEntryHead_l023028 {
-    UnkMovedId_l023028<&g_unk_7101d47108> id;
+    UnkMovedId_l023028<&g_string_pool> id;
     UnkPathIds_l023028 paths;  // 0x18
     UnkRegistryCallback_l023028 field_0x28;
     UnkRegistryCallback_l023028 field_0x38;

@@ -37,7 +37,7 @@ bool fn_71003f3778(UnkSpitHandler* self, UnkSpitEvent* event) {
         name = source ? &source->field_0x38 : name;
     }
     base::global::StringPoolEntry* id = name->data;
-    if (id != &g_unk_7101d47108->empty && event->field_0x0 == 1 && id == g_unk_71726c2888[0].data) {
+    if (id != &g_string_pool->empty && event->field_0x0 == 1 && id == g_unk_71726c2888[0].data) {
         if (self->field_0x8) {
             if (void* target = self->field_0x8->field_0x220)
                 UnkSpitSend(target, 0x457b169dc49ad046, 0xf4061ff25a2163d6);

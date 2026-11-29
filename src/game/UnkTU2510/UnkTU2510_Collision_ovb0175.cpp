@@ -606,9 +606,9 @@ __attribute__((flatten)) void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id
     u32 n = self->subCount;
     UnkTreeSub_c96c* sub = base + n;
     sub->id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    sub->id = &g_unk_7101d47108->empty;
+    sub->id = &g_string_pool->empty;
     UnkTreeSubTail_c96c* tail = new (&base[n].tail) UnkTreeSubTail_c96c();
     ++self->subCount;
     *reinterpret_cast<CStrId*>(&sub->id) = *id;

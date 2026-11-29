@@ -36,8 +36,8 @@ struct UnkReleasedStrIdT {
     }
 };
 
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47108>;
-using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47200>;
+using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;
+using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 
 template <class T>
 static inline T* MoveAssign(T* self, T* other) {

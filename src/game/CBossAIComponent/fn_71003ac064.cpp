@@ -84,8 +84,8 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     fn_710036932c(reinterpret_cast<UnkComponent_71004076e4*>(self));
     self->vtable = g_unk_7101a29438 + 2;
     new (&self->field_0x146c8) base::global::CRntVector<void*>(0xf);
-    new (&self->landmark_id_0) CStrId(g_unk_710162e2ed, true);
-    new (&self->landmark_id_1) CStrId(g_unk_710162e2ed, true);
+    new (&self->landmark_id_0) CStrId(g_empty_text, true);
+    new (&self->landmark_id_1) CStrId(g_empty_text, true);
     self->height_tolerance = 0.0f;
     self->landmark_found_0 = false;
     self->landmark_pos_0 = {};

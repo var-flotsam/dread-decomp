@@ -47,8 +47,8 @@ UnkMapNode_b0246** fn_7101194aa8(UnkMap_b0246* self, u32 bucket);
 void fn_71011957b0(UnkMap_b0246* self, UnkMapNode_b0246* node) {
     if (!node)
         return;
-    ResetId_b0246<&g_unk_7101d47200>(&node->path);
-    ResetId_b0246<&g_unk_7101d47108>(&node->name);
+    ResetId_b0246<&g_file_path_pool>(&node->path);
+    ResetId_b0246<&g_string_pool>(&node->name);
     self->node_allocator->vf_0x48(node);
     self->version++;
 }

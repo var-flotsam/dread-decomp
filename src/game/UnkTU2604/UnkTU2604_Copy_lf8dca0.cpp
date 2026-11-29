@@ -89,9 +89,9 @@ static_assert(__builtin_offsetof(UnkTU2604CopySoundData, sounds) == 0x30, "layou
 
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 // The map's constructor: allocation flags 0xe and 11 empty buckets.

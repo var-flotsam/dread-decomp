@@ -70,13 +70,13 @@ void fn_7100ac90a8(UnkWeightDtor_lac90a8* self) {
     self->vtable = g_unk_7101a971b8 + 2;
     self->field_0x40 = g_unk_7101a971b8 + 0x34;
     self->table.~UnkOwnedStrIdTable();
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

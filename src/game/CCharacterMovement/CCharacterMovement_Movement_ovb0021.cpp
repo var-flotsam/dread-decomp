@@ -397,7 +397,7 @@ bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb
     auto* record = reinterpret_cast<UnkTrackParamRecord_ovb0021*>(query.result);
     if (!record || !fn_710009d50c(record->vf_0x0(), fn_7100d2a190()))
         return false;
-    if (record->state.data != &g_unk_7101d47108->empty) {
+    if (record->state.data != &g_string_pool->empty) {
         record->vf_0x18(params);
         if (forced)
             params->flags |= 1;

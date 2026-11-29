@@ -16,7 +16,7 @@ struct UnkBlendPathId {
     UnkBlendPathId& operator=(const UnkBlendPathId& other) {
         if (data != other.data) {
             base::global::StringPoolEntry* d = other.data;
-            base::global::StringPool* pool = g_unk_7101d47200;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

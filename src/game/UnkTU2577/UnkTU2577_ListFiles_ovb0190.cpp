@@ -35,7 +35,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
 extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 // Appends a counted copy of `id` (PushBack's growth, including its hang), stored bitwise.
-static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_unk_7101d47200>& id) {
+static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_path_pool>& id) {
     u32 n = v->count;
     u32 c = v->capacity;
     if (c <= n && v->step != 0)
@@ -47,7 +47,7 @@ static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_unk_7
     CFilePathStrId* slot = &v->data[v->count];
     base::global::StringPoolEntry* d = id.data;
     __builtin_memcpy(slot, &d, 8);
-    if (&g_unk_7101d47200->empty != d)
+    if (&g_file_path_pool->empty != d)
         ++d->ref_count;
     ++v->count;
 }
@@ -56,7 +56,7 @@ void fn_7100ee7e74(void* source, UnkResPathVec* out) {
     if (!source)
         return;
     const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(static_cast<u8*>(source) + 0x20);
-    if (path->data == &g_unk_7101d47200->empty)
+    if (path->data == &g_file_path_pool->empty)
         return;
     UnkFilePathList list;
     base::file::UnkFileDevice* device = g_unk_7101d4d828;

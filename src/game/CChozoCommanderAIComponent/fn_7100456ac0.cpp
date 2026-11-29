@@ -12,9 +12,9 @@ struct UnkPathRecord {
 
 void fn_7100456ac0(UnkPathRecord* self) {
     self->path = nullptr;
-    if (!g_unk_7101d47200)
+    if (!g_file_path_pool)
         base::global::EnsureFilePathPool();
-    self->path = &g_unk_7101d47200->empty;
+    self->path = &g_file_path_pool->empty;
     self->field_0x8 = 0;
     self->field_0xc = -1;
     self->field_0x10 = 1;

@@ -22,14 +22,14 @@ struct UnkId_eb87c {
     union {
         StringPoolEntry* data;
     };
-    UnkId_eb87c(UnkId_eb87c&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkId_eb87c(UnkId_eb87c&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkId_eb87c() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -112,11 +112,11 @@ void fn_7100eeb87c(UnkSubAreaMgr_eb87c* self, UnkSceneObject_eb87c* object, UnkI
     if (!object)
         return;
 
-    if (object->id != &g_unk_7101d47108->empty) {
+    if (object->id != &g_string_pool->empty) {
         fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(out),
                       reinterpret_cast<const UnkStruct_0x28*>(&FindIds(self, object->id)));
         for (u32 i = out->count; i != 0; --i) {
-            if (out->data[i - 1].data == &g_unk_7101d47108->empty)
+            if (out->data[i - 1].data == &g_string_pool->empty)
                 EraseAt(out, i - 1);
         }
     }

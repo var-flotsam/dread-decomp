@@ -92,7 +92,7 @@ void fn_71007facf4(UnkFrozenComponent_ov110* self) {
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetTrackIds(&track, &blend)) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (track.data != &pool->empty && blend.data != &pool->empty) {
             self->start = self->value;
             self->target = 0.0f;
@@ -109,7 +109,7 @@ void CFrozenComponent_TickLayerWeightLerp(UnkSmOwner_A5_b62<0x228>* owner, f32 d
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetThawIds(&track, &blend)) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (track.data != &pool->empty && blend.data != &pool->empty &&
             !fn_7101179c3c(self->owner->animation, Hash_ov110(track))) {
             f32 value = self->value;
@@ -136,7 +136,7 @@ void CFrozenComponent_SetBlendLayerNodeWeight(CFrozenComponent2* component, f32 
     CStrId track = base::global::CStrId::Empty();
     CStrId blend = base::global::CStrId::Empty();
     if (self->GetThawIds(&track, &blend)) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (track.data != &pool->empty && blend.data != &pool->empty) {
             UnkAnimationComponent* animation = self->owner->animation;
             if (animation) {

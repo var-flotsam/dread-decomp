@@ -51,6 +51,6 @@ void fn_71008e4b24(UnkPowerUpLife_ovb0126_8e4b24* self) {
     self->vtable = g_unk_7101a7f4c0 + 0x10;
     new (&self->list) UnkPowerUpLifeList_ovb0126_8e4b24;
     self->handle = nullptr;
-    new (&self->name) base::global::CStrId(g_unk_710162e2ed, true);
+    new (&self->name) base::global::CStrId(g_empty_text, true);
     new (&self->id) UnkEmptyStrId;
 }

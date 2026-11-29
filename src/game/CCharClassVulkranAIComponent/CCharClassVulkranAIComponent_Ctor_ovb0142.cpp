@@ -41,7 +41,7 @@ void fn_71006da644(UnkCharClassVulkran_ovb0142* self) {
     new (&self->records[3]) UnkVulkranRecord_ovb0142;
     new (&self->list) base::global::CRntVector<UnkVulkranRecord_ovb0142>(15);
     self->id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id = &g_unk_7101d47108->empty;
+    self->id = &g_string_pool->empty;
 }

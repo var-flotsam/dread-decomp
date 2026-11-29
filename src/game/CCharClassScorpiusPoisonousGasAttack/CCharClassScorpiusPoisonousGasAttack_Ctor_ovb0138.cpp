@@ -25,9 +25,9 @@ static_assert(__builtin_offsetof(UnkScorpiusGasAttack_ovb0138, ids) == 0xf8, "la
 
 static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 // Declared as src/game/CCharClassScorpiusAIComponent/CCharClassScorpiusAIComponent_b40.cpp declares it.

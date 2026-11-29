@@ -12,11 +12,11 @@ using base::global::CFilePathStrId;
 // Whether the path contains the text of `part` (an empty path contains nothing).
 static inline bool Contains(const CFilePathStrId& path, const CFilePathStrId& part) {
     ++path.data->reads;
-    if (path.data == &g_unk_7101d47200->empty)
+    if (path.data == &g_file_path_pool->empty)
         return false;
     const base::global::CRntString* str = &path.data->String();
     ++part.data->reads;
-    return CRntString_Contains(str, part.data->text ? part.data->text : g_unk_710162e2ed);
+    return CRntString_Contains(str, part.data->text ? part.data->text : g_empty_text);
 }
 
 u32 CRes_GetKindFromPathExtension(void* self, const CFilePathStrId& path, u32 fallback) {

@@ -19,7 +19,7 @@ struct UnkPackFile_b0231 {
 struct UnkPackDtor_b0231 {
     void* vtable;
     u8 pad_0x8[0x10];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x18
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x18
     UnkPackFile_b0231* file;                       // 0x20
     char reader[0xa0];                             // 0x28
 

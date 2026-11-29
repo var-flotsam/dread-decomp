@@ -47,18 +47,18 @@ struct UnkHandle {
     }
 };
 
-// A file-path id (pool g_unk_7101d47200).
+// A file-path id (pool g_file_path_pool).
 struct UnkPickablePathId_l9d16c4 {
     StringPoolEntry* data;
 
     explicit UnkPickablePathId_l9d16c4(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkPickablePathId_l9d16c4& operator=(const base::global::FilePathStrIdBase& other) {
         if (other.data != data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -70,11 +70,11 @@ struct UnkPickablePathId_l9d16c4 {
         return *this;
     }
     ~UnkPickablePathId_l9d16c4() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

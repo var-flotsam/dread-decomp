@@ -62,7 +62,7 @@ bool fn_71006d808c(UnkVulkranChaseEv_ovb0120* self, const UnkVulkranEvent_ovb012
         StringPoolEntry* const* name = &g_unk_7101d470e0.data;
         if (UnkVulkranEventHolder_ovb0120* holder = event->holder)
             name = holder->source ? &holder->source->name : &g_unk_7101d470e0.data;
-        if (*name != &g_unk_7101d47108->empty && self->target && self->anims && *name == self->name) {
+        if (*name != &g_string_pool->empty && self->target && self->anims && *name == self->name) {
             self->field_0x5a = true;
             fn_71006d7f78(reinterpret_cast<UnkVulkranChaseAction*>(self));
             fn_71006dcdc8(self->target);

@@ -42,12 +42,12 @@ struct UnkLabelId_l1c06a4 {
 
     UnkLabelId_l1c06a4() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkLabelId_l1c06a4() {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool && data != &pool->empty) {
             if (--data->ref_count == 0)
                 StringPool_Release(pool, data);
@@ -91,7 +91,7 @@ bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state) {
     if (!container || !IsKindOf<fn_71011d7b84>(container))
         return false;
     ++label.data->reads;
-    if (label.data == &g_unk_7101d47108->empty || !CRntString_Contains(&label.data->String(), "."))
+    if (label.data == &g_string_pool->empty || !CRntString_Contains(&label.data->String(), "."))
         return false;
     ++label.data->reads;
     auto* child = reinterpret_cast<UnkButtonChild_l1c06a4*>(fn_71011d9508(container, &label.data->text));

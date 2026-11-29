@@ -37,7 +37,7 @@ struct UnkStopMusicEvent_b0141 {
 
 void CCharClassStopMusicEvent_StopMusicWithFadeOut(UnkStopMusicEvent_b0141* self) {
     base::global::StringPoolEntry* path = self->path.data;
-    base::global::StringPoolEntry* empty = &g_unk_7101d47200->empty;
+    base::global::StringPoolEntry* empty = &g_file_path_pool->empty;
     void* manager = MusicManager();
     if (path == empty) {
         UnkMask kind(self->bClearStack ? 4 : 2);

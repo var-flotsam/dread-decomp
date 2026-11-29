@@ -108,7 +108,7 @@ void fn_710110e554(UnkStartSelf_i* component) {
     if (UnkEntity* shapes = owner->shapes) {
         UnkAIFollowAnchor* anchor = self->anchor;
         base::global::StringPoolEntry* shape = anchor->shape;
-        if (shape != &g_unk_7101d47108->empty) {
+        if (shape != &g_string_pool->empty) {
             UnkMatrix44 frame;
             for (u32 i = 0; i < 16; ++i)
                 frame.m[i] = 0.0f;

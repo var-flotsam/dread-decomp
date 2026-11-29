@@ -79,7 +79,7 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->started = false;
     UnkInlineString_l36cf68 name(&self->name);
-    if (self->name_ref.data != &g_unk_7101d47108->empty)
+    if (self->name_ref.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self),
                       static_cast<CStrId*>(static_cast<base::global::StrIdBase*>(&self->name_ref)),
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
@@ -103,11 +103,11 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
 
     UnkTimelineComponent* timeline =
         self->actor ? static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8) : nullptr;
-    if (timeline && self->timeline_set.data != &g_unk_7101d47108->empty) {
+    if (timeline && self->timeline_set.data != &g_string_pool->empty) {
         u64 key = self->timeline_set.data->Key();
         SetAll_l36cf68(timeline, &key);
     }
-    if (timeline && self->timeline_clear.data != &g_unk_7101d47108->empty) {
+    if (timeline && self->timeline_clear.data != &g_string_pool->empty) {
         u64 key = self->timeline_clear.data->Key();
         fn_7100a2b7b8(timeline, &key);
     }

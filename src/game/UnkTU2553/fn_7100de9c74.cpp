@@ -87,10 +87,10 @@ void fn_7100de9c74(UnkGameManager* self, const char* name, CRntString* out) {
             CRntString_AssignPrefix(prefix.Str(), text, length);
             CRntString_Assign(stem.Str(), prefix.Str());
         }
-        sprintf(buffer, "%s_%i", stem.Str()->data ? stem.Str()->data : g_unk_710162e2ed, ++suffix);
+        sprintf(buffer, "%s_%i", stem.Str()->data ? stem.Str()->data : g_empty_text, ++suffix);
         base::global::StrIdBase next(buffer, true);
         // The old string is released, but the id is not reset to the empty one before it takes the new.
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (id.data && id.data != &pool->empty && --id.data->ref_count == 0)
                 StringPool_Release(pool, id.data);
         }

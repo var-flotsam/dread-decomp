@@ -27,9 +27,9 @@ struct UnkSaveSnapshotCallbackSet_b52 {
 
 static inline __attribute__((always_inline)) void InitEmpty_ss52(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 struct UnkSaveSnapshotLogicAction_b52 {

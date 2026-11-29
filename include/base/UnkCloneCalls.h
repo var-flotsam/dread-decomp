@@ -344,7 +344,7 @@ void refl_KeyedArrayCopy(UnkKeyedCopyArray<Tag, Size>* self, const UnkKeyedCopyA
     for (u64 i = 0; i < self->count; ++i) {
         global::StringPoolEntry* d = other->keys[i];
         __builtin_memcpy(&self->keys[i], &d, 8);
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
 }

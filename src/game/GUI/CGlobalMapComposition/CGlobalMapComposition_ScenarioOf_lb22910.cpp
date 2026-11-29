@@ -16,9 +16,9 @@ struct UnkScenarioId {
 
     UnkScenarioId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkScenarioId() { reinterpret_cast<CStrId*>(this)->Reset(); }
     UnkScenarioId& operator=(const StrIdBase& id) {

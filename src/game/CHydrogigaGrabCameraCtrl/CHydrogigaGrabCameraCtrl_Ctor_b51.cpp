@@ -34,9 +34,9 @@ static_assert(__builtin_offsetof(UnkGrabCameraCtrlCtor, camera) == 0x1d8, "layou
 
 static inline __attribute__((always_inline)) void InitEmpty_hg(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    *id = &g_string_pool->empty;
 }
 
 void fn_710086e7c8(UnkGrabCameraCtrlCtor* self) {

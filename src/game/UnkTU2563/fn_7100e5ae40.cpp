@@ -28,13 +28,13 @@ struct UnkWordsIdEntry_le5ae40 {
         field_0x10 = other.field_0x10;
         field_0x14 = other.field_0x14;
         // Releases the id, then takes the other's; the other gets the empty id of the pool loaded here.
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
                 if (id.data->ref_count == 0) {
                     StringPool_Release(pool, id.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id.data = &pool->empty;

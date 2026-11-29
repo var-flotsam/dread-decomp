@@ -111,7 +111,7 @@ struct UnkActorDefEntryId {
     // Empty: the pointer is cleared before the pool is made sure of.
     __attribute__((always_inline)) UnkActorDefEntryId() : data(nullptr) {
         if (!*Pool) {
-            if (Pool == &g_unk_7101d47200)
+            if (Pool == &g_file_path_pool)
                 base::global::EnsureFilePathPool();
             else
                 base::global::EnsureStringPool();
@@ -150,9 +150,9 @@ struct UnkActorDefEntryCallback {
 struct UnkActorDefEntry {
     void* desc;
     void* factory;
-    UnkActorDefEntryId<&g_unk_7101d47108> id;
-    UnkActorDefEntryId<&g_unk_7101d47200> path_0x18;
-    UnkActorDefEntryId<&g_unk_7101d47200> path_0x20;
+    UnkActorDefEntryId<&g_string_pool> id;
+    UnkActorDefEntryId<&g_file_path_pool> path_0x18;
+    UnkActorDefEntryId<&g_file_path_pool> path_0x20;
     UnkActorDefEntryCallback field_0x28;
     UnkActorDefEntryCallback field_0x38;
 

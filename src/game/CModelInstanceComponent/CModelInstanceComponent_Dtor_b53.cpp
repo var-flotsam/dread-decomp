@@ -25,13 +25,13 @@ void fn_7100936cc0(UnkModelInstanceComponent_b53* self) {
         fn_7100219e10(g_unk_7101d47300, self->field_0x50);
         self->field_0x50 = 0xffffffffu;
     }
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         StringPoolEntry** id = &self->field_0x48;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         *id = &pool->empty;

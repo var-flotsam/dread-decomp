@@ -25,7 +25,7 @@ struct UnkSetTimelineAction_b60a2 {
 
 void CSetTimelineAction_SetOrClearTimelineOnOwner(UnkSetTimelineAction_b60a2* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    if (self->name.data == &g_unk_7101d47108->empty || !self->owner)
+    if (self->name.data == &g_string_pool->empty || !self->owner)
         return;
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     if (!timeline)

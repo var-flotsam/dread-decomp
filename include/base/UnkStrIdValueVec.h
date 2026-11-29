@@ -30,16 +30,16 @@ struct UnkStrIdValueElem {
     UnkStrIdValueElem() {
         __builtin_memset(this, 0, sizeof(*this));
         vtable = Traits::base_vtable() + 0x10;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             global::EnsureStringPool();
-        id = &g_unk_7101d47108->empty;
+        id = &g_string_pool->empty;
         vtable = Traits::vtable() + 0x10;
         Traits::init(value);
     }
     UnkStrIdValueElem(const UnkStrIdValueElem& other) {
         vtable = Traits::base_vtable() + 0x10;
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         vtable = Traits::vtable() + 0x10;
         value = other.value;
@@ -52,7 +52,7 @@ struct UnkStrIdValueElem {
     __attribute__((always_inline)) UnkStrIdValueElem& operator=(const UnkStrIdValueElem& other) {
         if (id != other.id) {
             global::StringPoolEntry* d = other.id;
-            global::StringPool* pool = g_unk_7101d47108;
+            global::StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (id != &pool->empty) {

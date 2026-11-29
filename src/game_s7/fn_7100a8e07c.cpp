@@ -9,13 +9,13 @@ using base::global::StringPoolEntry;
 
 static inline void Construct_7100a8e07c(UnkIdPair_7100a8e07c* self) {
     self->field_0x0 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x0 = &g_unk_7101d47108->empty;
+    self->field_0x0 = &g_string_pool->empty;
     self->field_0x8 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x8 = &g_unk_7101d47108->empty;
+    self->field_0x8 = &g_string_pool->empty;
 }
 
 void ConstructEmptyStrIdPair(UnkIdPair_7100a8e07c* self) {

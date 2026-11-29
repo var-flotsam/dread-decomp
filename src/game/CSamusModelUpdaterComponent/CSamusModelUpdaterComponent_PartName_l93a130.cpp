@@ -29,12 +29,12 @@ struct UnkModelName_l93a130 {
 
     UnkModelName_l93a130(const char* str, u64 length, u64 hash, bool flag);  // fn_71000406dc
     ~UnkModelName_l93a130() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -27,7 +27,7 @@ struct UnkLightValue_e0c0d4 {
     void SetPath(const CFilePathStrId& other) {
         if (path.data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (path.data != &pool->empty) {

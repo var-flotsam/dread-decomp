@@ -52,7 +52,7 @@ UnkSoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool low
     UnkNamedVoice* found = nullptr;
     if (system->count_0x3f8 != 0) {
         UnkNamedVoice** voices = system->list_0x3f0;
-        base::global::StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         base::global::StringPoolEntry* wanted = id.data;
         if (lowest) {
             f32 best = FLT_MAX;

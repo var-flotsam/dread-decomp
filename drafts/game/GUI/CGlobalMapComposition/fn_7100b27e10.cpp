@@ -25,9 +25,9 @@ struct UnkMapNameId {
 
     UnkMapNameId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
     // Releases the string held and takes the one `id` holds, leaving `id` empty.
@@ -134,7 +134,7 @@ void fn_7100b27e10(UnkGlobalMapView* self, f32 dt) {
         fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0238), self);
         UnkGuiDisplayObject* area = GlobalMapContainer(fn_71011d98ec(self->root, self->area_name.data->Key()));
         UnkGuiDisplayObject* map;
-        if (self->scenario.data != &g_unk_7101d47108->empty) {
+        if (self->scenario.data != &g_string_pool->empty) {
             UnkMapNameId name = CGlobalMapComposition_GetMapNameIdForId(self->scenario);
             map = GlobalMapContainer(fn_71011d98ec(self->root, name.data->Key()));
         } else {
@@ -151,7 +151,7 @@ void fn_7100b27e10(UnkGlobalMapView* self, f32 dt) {
     }
     case 2:
         if (elapsed) {
-            bool empty = self->next_scenario.data == &g_unk_7101d47108->empty;
+            bool empty = self->next_scenario.data == &g_string_pool->empty;
             self->machine.Request(empty ? 2 : 3);
         }
         break;

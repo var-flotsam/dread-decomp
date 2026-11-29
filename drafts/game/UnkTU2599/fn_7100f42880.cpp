@@ -193,9 +193,9 @@ static_assert(__builtin_offsetof(UnkEnvData_f42880, field_0x3a0) == 0x3a0, "UnkE
 
 UnkEnvData_f42880::UnkEnvData_f42880() {
     field_0x3a0 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    field_0x3a0 = &g_unk_7101d47108->empty;
+    field_0x3a0 = &g_string_pool->empty;
     field_0xa8.field_0x14 = 1.0f;
     field_0xa8.field_0x18 = 1.0f;
     field_0xa8.field_0x1c = 1000.0f;

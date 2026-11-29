@@ -32,8 +32,8 @@ struct UnkMovedId_b62a1 : base::global::StrIdBase {
         }
     }
 };
-using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
-using UnkMovedPathId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47200>;
+using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
+using UnkMovedPathId_b62a1 = UnkMovedId_b62a1<g_file_path_pool>;
 
 template <class T>
 struct UnkKeyedArray_b62a1 {

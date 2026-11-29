@@ -26,14 +26,14 @@ struct UnkElement {
         __builtin_memcpy(field_0x30, other.field_0x30, sizeof(field_0x30));
     }
     ~UnkElement() {
-        base::global::StringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool) {
             base::global::StringPoolEntry* data = field_0x28.data;
             if (data && data != &pool->empty) {
                 --field_0x28.data->ref_count;
                 if (field_0x28.data->ref_count == 0) {
                     StringPool_Release(pool, field_0x28.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             field_0x28.data = &pool->empty;

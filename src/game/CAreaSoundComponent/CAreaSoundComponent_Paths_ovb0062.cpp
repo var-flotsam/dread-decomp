@@ -33,7 +33,7 @@ struct UnkAreaSoundComponent_ovb0062 {
 bool fn_71011806b4(UnkAreaSoundComponent_ovb0062* self, UnkSteamJetArg* arg) {
     bool result = fn_7100a46e00(reinterpret_cast<UnkSteamJetComponent*>(self), arg);
     for (int i = 0; i < 3; ++i) {
-        if (self->paths[i].data != &g_unk_7101d47200->empty)
+        if (self->paths[i].data != &g_file_path_pool->empty)
             fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(&self->paths[i]));
     }
     return result;
@@ -41,7 +41,7 @@ bool fn_71011806b4(UnkAreaSoundComponent_ovb0062* self, UnkSteamJetArg* arg) {
 
 void fn_7101180754(UnkAreaSoundComponent_ovb0062* self) {
     for (int i = 0; i < 3; ++i) {
-        if (self->paths[i].data != &g_unk_7101d47200->empty)
+        if (self->paths[i].data != &g_file_path_pool->empty)
             fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(&self->paths[i]));
     }
     fn_710024f910(reinterpret_cast<UnkLightingComponent3*>(self));
@@ -91,12 +91,12 @@ struct UnkAreaSoundDtor_ovb0062 {
 };
 
 static inline void Release_ovb0062(CFilePathStrId* path) {
-    if (StringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         if (path->data && path->data != &pool->empty) {
             --path->data->ref_count;
             if (path->data->ref_count == 0) {
                 StringPool_Release(pool, path->data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         path->data = &pool->empty;

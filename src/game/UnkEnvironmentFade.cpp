@@ -225,7 +225,7 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
         return;
     {
         StringPoolEntry* d = path.data;
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (own->data != &pool->empty) {
@@ -235,7 +235,7 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
         }
         own->data = d;
     }
-    if (own->data == &g_unk_7101d47200->empty) {
+    if (own->data == &g_file_path_pool->empty) {
         if (UnkCountedResource* old = self->field_0x280.ptr) {
             if (--old->ref_count == 0)
                 fn_710001737c(old);
@@ -245,7 +245,7 @@ void fn_7100f989f0(UnkEnvironmentFade* self, const CFilePathStrId& path) {
         UnkResRegistry* registry = g_unk_7101d472f8;
         UnkResKey key(g_unk_716e4540f8.name, *own);
         UnkResKey found = fn_71000ea448(registry, &key, nullptr);
-        if (found.type.data != &g_unk_7101d47108->empty && found.path.data != &g_unk_7101d47200->empty)
+        if (found.type.data != &g_string_pool->empty && found.path.data != &g_file_path_pool->empty)
             Assign(&self->field_0x280, fn_71000ead80(registry, &found, 0x14, nullptr));
     }
     UnkTextureParam param;

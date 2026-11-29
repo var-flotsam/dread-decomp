@@ -82,11 +82,11 @@ s32 fn_7100fbde70(void* state, UnkTypedPair_b0157* value, s32 arg0, s32 arg1);
 struct UnkNameId_b0165 : StrIdBase {
     UnkNameId_b0165() : StrIdBase(base::global::StrIdInline(), nullptr, false) {}
     ~UnkNameId_b0165() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if ((&pool->empty != data) & (data != nullptr)) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -109,12 +109,12 @@ s32 fn_7101095fb0(lua_State* L) {
     UnkResolvedSlot_b0165 resolved;
     {
         StrIdBase id(luaL_checklstring(L, -1, nullptr), true);
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (name.data && name.data != &pool->empty) {
                 --name.data->ref_count;
                 if (name.data->ref_count == 0) {
                     StringPool_Release(pool, name.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             name.data = &pool->empty;

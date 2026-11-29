@@ -18,7 +18,7 @@ struct UnkRandomCondition_A2_b68 {
 
 bool CRandomCondition_RollChanceAgainstValue(UnkRandomCondition_A2_b68* self) {
     f32 probability = self->probability;
-    if (self->property.data != &g_unk_7101d47108->empty)
+    if (self->property.data != &g_string_pool->empty)
         fn_7100394e2c(reinterpret_cast<UnkSelf*>(self), &self->property, &probability);
     f32 lo = 0.0f;
     f32 hi = 1.0f;

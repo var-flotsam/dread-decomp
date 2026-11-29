@@ -30,7 +30,7 @@ inline const CRntString& IdString(const CStrId& id) {
 }
 
 void fn_7100a03790(UnkSmartObjectNames* self, const CStrId* name) {
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         self->other_name = g_unk_7172742db0;
     else
         self->other_name = *name;

@@ -30,7 +30,7 @@ using base::reflection::CClass;
 static inline const char* Text_ovb0032(const CStrId& id) {
     ++reinterpret_cast<UnkStrIdText_ovb0032*>(id.data)->uses;
     const char* text = reinterpret_cast<UnkStrIdText_ovb0032*>(id.data)->str.data;
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 struct UnkDisplayObject_ovb0032 {
@@ -55,7 +55,7 @@ static inline UnkDisplayObject_ovb0032* Child_ovb0032(UnkChildList_ovb0032::Node
 void fn_71011d9264(UnkDisplayObjectContainer_ovb0032* self, const CRntString* prefix) {
     UnkChildList_ovb0032::Node* n = self->children.head;
     while (n) {
-        if (strstr(Text_ovb0032(Child_ovb0032(n)->name), prefix->data ? prefix->data : g_unk_710162e2ed) ==
+        if (strstr(Text_ovb0032(Child_ovb0032(n)->name), prefix->data ? prefix->data : g_empty_text) ==
             Text_ovb0032(Child_ovb0032(n)->name)) {
             n = n->next;
             continue;

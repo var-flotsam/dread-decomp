@@ -34,10 +34,10 @@ struct UnkShapedEvaluator_A2_b68 {
 // (tools/forwarded_args.py).
 f32 CEvaluator_ComputeWeightedScore(UnkShapedEvaluator_A2_b68* self, void* a, void* b) {
     f32 t = self->vf_0x20(a, b);
-    if (reinterpret_cast<void*>(self->modifiers) != &g_unk_7101d47108->empty) {
+    if (reinterpret_cast<void*>(self->modifiers) != &g_string_pool->empty) {
         ++self->modifiers->use_count;
         const char* text = self->modifiers->text;
-        t = fn_7100076020(t, text ? text : g_unk_710162e2ed);
+        t = fn_7100076020(t, text ? text : g_empty_text);
     }
     return t * self->weight;
 }

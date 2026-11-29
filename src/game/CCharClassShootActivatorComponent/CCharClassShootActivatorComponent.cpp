@@ -33,7 +33,7 @@ void fn_7100893dc8(UnkCallbackIdList* self) {
     self->field_0x38 = nullptr;
     self->id = nullptr;
     self->vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id = &g_unk_7101d47108->empty;
+    self->id = &g_string_pool->empty;
 }

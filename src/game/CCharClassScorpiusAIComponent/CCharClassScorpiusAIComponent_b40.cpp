@@ -44,9 +44,9 @@ void fn_7100690498(UnkCharClassScorpiusAIComponent* self) {
     fn_710007e6c4(self->sHeadMovementFunction);
     fn_710007e6c4(self->field_0x558);
     self->field_0x598.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x598.data = &g_unk_7101d47108->empty;
+    self->field_0x598.data = &g_string_pool->empty;
     fn_71008c2da8(self->oGrabDamageSourceFactor);
     fn_7100685f90(self->oWhiplashAttackDef);
     fn_7100684150(self->oSpikeBallPrickAttackDef);

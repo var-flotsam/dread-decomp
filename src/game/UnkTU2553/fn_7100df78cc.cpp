@@ -153,7 +153,7 @@ s32 fn_7100df78cc(UnkGameManager* manager, const CRntString& name, bool second_b
         files.Free();
     }
     UnkUserDataOwner* owner = Singleton_ldf78cc<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308);
-    CRntString none(g_unk_710162e2ed);
+    CRntString none(g_empty_text);
     return fn_71012034b0(owner, 2, &self->field_0x7f0, &scenario, &blackboards, true,
                          reinterpret_cast<void (*)()>(&fn_7100df7468), flag, &none);
 }

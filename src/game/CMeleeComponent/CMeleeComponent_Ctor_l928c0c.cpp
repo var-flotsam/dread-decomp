@@ -62,9 +62,9 @@ static_assert(__builtin_offsetof(UnkMeleeComponent_l928c0c, field_0x288) == 0x28
 // An empty string id: the default constructor, inlined.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100928c0c(UnkMeleeComponent_l928c0c* self) {
@@ -90,7 +90,7 @@ void fn_7100928c0c(UnkMeleeComponent_l928c0c* self) {
     self->listener.field_0x10 = 0;
     self->listener.field_0x18 = 0;
     self->field_0xc8 = 0;
-    new (&self->name) CStrId(g_unk_710162e2ed, true);
+    new (&self->name) CStrId(g_empty_text, true);
     MakeEmpty(&self->field_0xd8);
     self->field_0xe0 = 0;
     self->field_0x164 = 0;

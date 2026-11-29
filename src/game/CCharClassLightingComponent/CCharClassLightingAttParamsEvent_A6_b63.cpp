@@ -23,7 +23,7 @@ struct UnkLightingAttParamsEvent_A6_b63 {
 };
 
 void fn_7100bbb590(UnkLightingAttParamsEvent_A6_b63* self, void** target) {
-    if (self->light == &g_unk_7101d47108->empty)
+    if (self->light == &g_string_pool->empty)
         return;
     UnkUnit2186Object* lighting = *target ? fn_71008d5d2c(*target) : nullptr;
     if (!lighting)

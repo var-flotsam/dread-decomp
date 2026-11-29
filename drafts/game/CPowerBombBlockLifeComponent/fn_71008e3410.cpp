@@ -105,7 +105,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
             UnkPowerBombNameEntry_ovb0127* const& name = collider->name;
             ++name->uses;
             bool broken;
-            if (name != reinterpret_cast<UnkPowerBombNameEntry_ovb0127*>(&g_unk_7101d47108->empty) &&
+            if (name != reinterpret_cast<UnkPowerBombNameEntry_ovb0127*>(&g_string_pool->empty) &&
                 CRntString_Contains(&name->buffer, "_BREAK"))
                 broken = true;
             else

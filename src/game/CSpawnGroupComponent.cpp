@@ -91,7 +91,7 @@ bool fn_710111c0fc(UnkSpawnGroupScript* self, UnkPropBag* results, const char* n
         if (*it == key)
             return false;
     }
-    const char* s = str.Str()->data ? str.Str()->data : g_unk_710162e2ed;
+    const char* s = str.Str()->data ? str.Str()->data : g_empty_text;
     if (fn_71010c0bb0(g_unk_7172a01d18, s) == 0) {
         self->missing.PushBack(key);
         return false;

@@ -67,7 +67,7 @@ struct UnkAreaStreamName_l181094 {
     base::global::StringPoolEntry* data;
 
     explicit UnkAreaStreamName_l181094(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -132,7 +132,7 @@ void fn_7101181094(UnkAreaSound_l181094* self, void* arg, const base::math::CVec
     if (self->owner->disabled || self->field_0x9b8)
         return;
 
-    if (self->paths[2].data != &g_unk_7101d47200->empty) {
+    if (self->paths[2].data != &g_file_path_pool->empty) {
         if (CRntString_Contains(PathText(self->paths[2]), "streams/")) {
             static UnkAreaStreamDesc_l181094 s_stream;
             s_stream.group = 5;

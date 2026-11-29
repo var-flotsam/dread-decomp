@@ -35,7 +35,7 @@ void fn_71003f0aac(UnkBigkranXSpitAttackDef* self) {
     self->fTimeOutOfFrustumToAbortAttack = -1.0f;
     new (&self->field_0x148) base::global::CRntVector<void*>(0xf);
     self->field_0x170 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x170 = &g_unk_7101d47108->empty;
+    self->field_0x170 = &g_string_pool->empty;
 }

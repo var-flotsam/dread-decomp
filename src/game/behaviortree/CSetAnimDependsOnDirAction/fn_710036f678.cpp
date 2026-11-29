@@ -62,9 +62,9 @@ void fn_710036f678(UnkNode_36f678* self) {
     self->bCheckInSmartlink = false;
     self->bCheckInTurn = false;
     self->field_0x90.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x90.data = &g_unk_7101d47108->empty;
+    self->field_0x90.data = &g_string_pool->empty;
     CRntString_InitWithAllocator(reinterpret_cast<base::global::CRntString*>(&self->field_0x98),
                   reinterpret_cast<base::IAllocator*>(&self->field_0x98.vtable));
     self->field_0x98.vtable = &g_unk_7101a194b8[2];

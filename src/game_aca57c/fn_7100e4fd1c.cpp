@@ -55,7 +55,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
         self->field_0x0[i] = other->field_0x0[i];
     StringPoolEntry* data = other->id_0x28.data;
     self->id_0x28.data = data;
-    StringPoolEntry* empty = &g_unk_7101d47108->empty;
+    StringPoolEntry* empty = &g_string_pool->empty;
     if (empty != data)
         ++data->ref_count;
     data = other->id_0x30.data;
@@ -84,7 +84,7 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
         UnkReleasedStrId* slot = &ids->data[ids->count];
         StringPoolEntry* d = it->data;
         __builtin_memcpy(slot, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         ++ids->count;
     }
@@ -117,7 +117,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrIdArr
 __attribute__((always_inline)) static inline void MoveId(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 UnkIdsRecord60* fn_7100e4fff8(UnkIdsRecord60* self, UnkIdsRecord60* other) {

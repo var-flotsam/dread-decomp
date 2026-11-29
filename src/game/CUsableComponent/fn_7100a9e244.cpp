@@ -132,9 +132,9 @@ void fn_7100a9e244(UnkStateObject* self) {
     new (&self->field_0x48) CStrId("", true);
     new (&self->field_0x50) CStrId("", true);
     self->field_0x58 = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x58 = &g_unk_7101d47108->empty;
+    self->field_0x58 = &g_string_pool->empty;
     self->field_0x60 = false;
     self->field_0x64 = 0;
     self->field_0x68 = false;

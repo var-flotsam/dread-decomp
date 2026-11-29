@@ -22,13 +22,13 @@ u64 fn_7100b89f84(CRntFile* file, CFilePathStrId* out) {
         u64 size = length;
         buffer[size] = 0;
         u64 hash = StringCrc64(buffer, size);
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
-        StringPoolEntry* data = StringPool_Find(g_unk_7101d47200, hash);
+        StringPoolEntry* data = StringPool_Find(g_file_path_pool, hash);
         if (data)
             ++data->ref_count;
         else
-            data = StringPool_Insert(g_unk_7101d47200, hash, buffer, size, true);
+            data = StringPool_Insert(g_file_path_pool, hash, buffer, size, true);
         total += read;
         base::global::FilePathStrIdBase raw;
         raw.data = data;
@@ -50,13 +50,13 @@ u64 ReadLengthPrefixedStrIdFromFile(CRntFile* file, CStrId* out) {
         u64 size = length;
         buffer[size] = 0;
         u64 hash = StringCrc64(buffer, size);
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        StringPoolEntry* data = StringPool_Find(g_unk_7101d47108, hash);
+        StringPoolEntry* data = StringPool_Find(g_string_pool, hash);
         if (data)
             ++data->ref_count;
         else
-            data = StringPool_Insert(g_unk_7101d47108, hash, buffer, size, true);
+            data = StringPool_Insert(g_string_pool, hash, buffer, size, true);
         total += read;
         struct {
             StringPoolEntry* data;

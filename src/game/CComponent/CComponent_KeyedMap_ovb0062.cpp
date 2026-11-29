@@ -44,7 +44,7 @@ UnkKeyedStrIdMap_ovb0062* fn_71010c6a10(UnkKeyedStrIdMap_ovb0062* self, const Un
         // Copy-constructs the key; the pointer is stored as bytes, so the count is reloaded.
         StringPoolEntry* data = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     return self;
@@ -60,15 +60,15 @@ struct UnkSwapKey_ovb0062 {
     StringPoolEntry* data;
 
     UnkSwapKey_ovb0062(UnkSwapKey_ovb0062&& other) : data(other.data) {
-        reinterpret_cast<UnkSwapKeySlot_ovb0062*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkSwapKeySlot_ovb0062*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkSwapKey_ovb0062() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -20,11 +20,11 @@ using base::global::StringPool;
 struct UnkIdCopy_7101105e44 {
     StringPoolEntry* data;
     explicit UnkIdCopy_7101105e44(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkIdCopy_7101105e44() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

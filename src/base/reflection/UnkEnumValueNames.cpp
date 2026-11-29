@@ -78,10 +78,10 @@ struct UnkEnumNameId {
     base::global::StringPoolEntry* data;
 
     UnkEnumNameId(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkEnumNameId(UnkEnumNameId&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkEnumNameId(UnkEnumNameId&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkEnumNameId() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
 
@@ -120,9 +120,9 @@ struct UnkDefaultStrId {
 
     UnkDefaultStrId() {
         id.data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        id.data = &g_unk_7101d47108->empty;
+        id.data = &g_string_pool->empty;
     }
     ~UnkDefaultStrId() { id.~CStrId(); }
 };

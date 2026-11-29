@@ -116,7 +116,7 @@ void fn_7100b599f0(void* self, u32 index, const UnkMissionLogButtonText_ovb0079*
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&name), "Button");
     fn_710007f688(&name, index);
     {
-        CStrId id(name.data ? name.data : g_unk_710162e2ed, true);
+        CStrId id(name.data ? name.data : g_empty_text, true);
         button->field_0x130 = id;
     }
     fn_71011ecfbc(fn_71011c08dc(button), text->text);

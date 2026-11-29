@@ -25,7 +25,7 @@ struct UnkMinimapData {
 void fn_7100e5ba88(void*, u32);
 
 static inline void AddRef(StringPoolEntry* d) {
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 

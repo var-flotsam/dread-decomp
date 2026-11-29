@@ -106,9 +106,9 @@ void fn_7100e71e04(UnkKeyedArray<UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, 
 // are left as they are.
 __attribute__((always_inline)) static inline void InitEmptyId(UnkMovedStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100e6dfbc(UnkIdsString40_b49* self) {
@@ -135,15 +135,15 @@ struct UnkKeyId_b49 {
     StringPoolEntry* data;
 
     UnkKeyId_b49(UnkKeyId_b49&& other) : data(other.data) {
-        reinterpret_cast<UnkKeyIdSlot_b49*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkKeyIdSlot_b49*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkKeyId_b49() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

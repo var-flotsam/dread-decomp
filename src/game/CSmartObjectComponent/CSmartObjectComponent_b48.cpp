@@ -50,7 +50,7 @@ void fn_7100a04ae0(UnkSmartObjectComponent_b48* self) {
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (!player)
         return;
-    if (reinterpret_cast<void*>(self->name) != &g_unk_7101d47108->empty) {
+    if (reinterpret_cast<void*>(self->name) != &g_string_pool->empty) {
         if (fn_71010c0bb0(g_unk_7172a01d18, self->NameStr())) {
             fn_7100fbc4e0(g_unk_7172a01d18, self->object);
             fn_7100fbc4e0(g_unk_7172a01d18, player);

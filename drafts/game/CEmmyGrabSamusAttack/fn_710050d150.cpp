@@ -37,18 +37,18 @@ struct UnkVibrationPath_l50d150 : CFilePathStrId {
     ~UnkVibrationPath_l50d150();  // fn_7100000c7c
 };
 
-// A file-path id (pool g_unk_7101d47200) whose count is released in one step.
+// A file-path id (pool g_file_path_pool) whose count is released in one step.
 struct UnkRumblePath_l50d150 {
     StringPoolEntry* data;
 
     explicit UnkRumblePath_l50d150(const FilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkRumblePath_l50d150& operator=(const FilePathStrIdBase& other) {
         if (other.data != data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -60,11 +60,11 @@ struct UnkRumblePath_l50d150 {
         return *this;
     }
     ~UnkRumblePath_l50d150() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

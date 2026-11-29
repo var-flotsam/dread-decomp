@@ -75,7 +75,7 @@ void CLogicDroppedItemManager_InitStatics() {
     InitId(&g_unk_71727c1078, "MINIX");
     InitId(&g_unk_71727c1080, "relax");
 
-    new (&g_unk_71727c1088[0]) CStrId(g_unk_710162e2ed, true);
+    new (&g_unk_71727c1088[0]) CStrId(g_empty_text, true);
     new (&g_unk_71727c1088[1]) CStrId("MoveUpDown", true);
     new (&g_unk_71727c1088[2]) CStrId("Spin", true);
     new (&g_unk_71727c1088[3]) CStrId("Scl", true);

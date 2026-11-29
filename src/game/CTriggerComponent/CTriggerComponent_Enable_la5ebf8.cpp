@@ -97,7 +97,7 @@ static inline const CRntString* Addr(const CRntString& s) {
 }
 
 static inline const char* CStr(const char* s) {
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // std::min's order: the second value when it is smaller.
@@ -123,9 +123,9 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
             return;
         if (self->run_script) {
             if (script->name && *script->name)
-                fn_7100305088(reinterpret_cast<UnkScriptCaller*>(script), "OnEnable", g_unk_710162e2ed);
+                fn_7100305088(reinterpret_cast<UnkScriptCaller*>(script), "OnEnable", g_empty_text);
         }
-        if (reinterpret_cast<base::global::StringPoolEntry*>(self->enable_name) != &g_unk_7101d47108->empty) {
+        if (reinterpret_cast<base::global::StringPoolEntry*>(self->enable_name) != &g_string_pool->empty) {
             UnkTriggerScenario_la5ebf8* scenario =
                 reinterpret_cast<UnkTriggerScenario_la5ebf8*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"

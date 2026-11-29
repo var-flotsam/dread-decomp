@@ -100,7 +100,7 @@ static_assert(__builtin_offsetof(UnkFrozenComponent_l7fa75c, value) == 0x39c, "l
 static constexpr u64 kEmptyKey = 0xf4061ff25a2163d6ull;
 
 inline bool IsEmpty_l7fa75c(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 inline u64 Key_l7fa75c(const CStrId& id) {

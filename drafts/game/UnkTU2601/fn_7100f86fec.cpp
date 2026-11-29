@@ -124,14 +124,14 @@ UnkEntryNode_a* fn_7100f87368(UnkEntryMap_a* self, const CStrId* key, UnkEntry_a
     if (node) {
         StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (empty != key_data)
             ++key_data->ref_count;
         node->value.id.data = value->id.data;
         value->id.data = empty;
         TakeVec_a(&node->value.records.vec, &value->records.vec);
         node->value.id2.data = value->id2.data;
-        value->id2.data = &g_unk_7101d47108->empty;
+        value->id2.data = &g_string_pool->empty;
         node->value.field_0x38 = value->field_0x38;
         TakeVec_a(&node->value.part, &value->part);
         node->next = nullptr;
@@ -295,7 +295,7 @@ UnkEntry_a* fn_7100f86150(UnkEntry_a* self, const UnkEntry_a* other) {
 }
 
 struct UnkPathEntry_a {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     u8 unk_0x8[0x10];
 };
 

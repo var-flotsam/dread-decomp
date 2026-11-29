@@ -81,8 +81,8 @@ struct UnkPathIter_A6_b75 {
     }
 };
 
-using UnkFilePathElem_A6_b75 = UnkPathElem_A6_b75<g_unk_7101d47200>;
-using UnkStrIdElem_A6_b75 = UnkPathElem_A6_b75<g_unk_7101d47108>;
+using UnkFilePathElem_A6_b75 = UnkPathElem_A6_b75<g_file_path_pool>;
+using UnkStrIdElem_A6_b75 = UnkPathElem_A6_b75<g_string_pool>;
 
 template <class Elem, u32 N>
 struct UnkPathArray_A6_b75 {

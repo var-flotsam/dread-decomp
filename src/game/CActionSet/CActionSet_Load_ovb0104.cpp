@@ -60,9 +60,9 @@ void fn_7100b8be4c(UnkActionSetCtor_b0104* self) {
     fn_7100016ad8(self);
     self->vtable = &g_unk_7101a9ff78[2];
     self->name.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    self->name.data = &g_string_pool->empty;
     self->field_0x60 = 0;
     self->allocator = GetDefaultAllocator();
     self->flags = 0x58;

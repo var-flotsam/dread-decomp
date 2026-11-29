@@ -17,7 +17,7 @@ struct UnkOffsetIdValue {
     UnkOffsetIdValue(UnkOffsetIdValue&& other) {
         vtable = g_unk_7101a56178 + 0x10;
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         __builtin_memcpy(value, other.value, sizeof(value));
     }

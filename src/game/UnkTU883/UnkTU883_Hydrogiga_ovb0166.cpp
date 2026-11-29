@@ -234,18 +234,18 @@ void ReserveHydrogigaKeyedTable(UnkHydrogigaTable_b0166* self, u32 n) {
             };
             dst->field_0x0 = src->field_0x0;
             dst->field_0x8.data = src->field_0x8.data;
-            reinterpret_cast<Slot*>(&src->field_0x8.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x8.data)->p = &g_string_pool->empty;
             __builtin_memcpy(dst->unk_0x10, src->unk_0x10, sizeof(dst->unk_0x10));
             dst->field_0x30.data = src->field_0x30.data;
-            reinterpret_cast<Slot*>(&src->field_0x30.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x30.data)->p = &g_string_pool->empty;
             dst->field_0x38.data = src->field_0x38.data;
-            reinterpret_cast<Slot*>(&src->field_0x38.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x38.data)->p = &g_string_pool->empty;
             dst->field_0x40.data = src->field_0x40.data;
-            reinterpret_cast<Slot*>(&src->field_0x40.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x40.data)->p = &g_string_pool->empty;
             dst->field_0x48.data = src->field_0x48.data;
-            reinterpret_cast<Slot*>(&src->field_0x48.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x48.data)->p = &g_string_pool->empty;
             dst->field_0x50.data = src->field_0x50.data;
-            reinterpret_cast<Slot*>(&src->field_0x50.data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->field_0x50.data)->p = &g_string_pool->empty;
             fn_71005bdf1c(src);
         }
         self->allocator->vf_0x48(self->values);
@@ -258,7 +258,7 @@ void ReserveHydrogigaKeyedTable(UnkHydrogigaTable_b0166* self, u32 n) {
                 base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkStrIdMemberOf();
         }
         self->allocator->vf_0x48(self->keys);

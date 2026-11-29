@@ -77,9 +77,9 @@ void fn_7101170b2c(UnkModelUpdater_l170b2c* self) {
     self->field_0x78 = 0;
     self->field_0x80 = 0;
     self->name = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name = &g_unk_7101d47108->empty;
+    self->name = &g_string_pool->empty;
     self->scale = 1.0f;
     for (int i = 0; i < 5; ++i)
         self->field_0x94[i] = 0.0f;

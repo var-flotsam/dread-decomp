@@ -32,7 +32,7 @@ struct UnkPresetId_l03edc0 {
         CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     UnkPresetId_l03edc0(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPresetId_l03edc0();
@@ -60,7 +60,7 @@ static inline void CopyLower(char* dst, const char* src) {
 }
 
 UnkPresetId_l03edc0 fn_710103edc0(const UnkPresetSource_l03edc0* self) {
-    if (self->name.data == &g_unk_7101d47108->empty || self->path.data == &g_unk_7101d47200->empty)
+    if (self->name.data == &g_string_pool->empty || self->path.data == &g_file_path_pool->empty)
         return g_unk_7101d470e0;
     char lower[0x200];
     const CRntString* text = Text(self->path);

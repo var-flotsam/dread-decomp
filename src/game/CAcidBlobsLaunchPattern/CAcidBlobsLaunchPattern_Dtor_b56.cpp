@@ -19,12 +19,12 @@ struct UnkPatternStrId_b56a3 {
         StringPoolEntry* data;
     };
     __attribute__((always_inline)) void Release() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -40,7 +40,7 @@ u32 CScaredAction_SetStateFromMessageId(UnkHandler_390860* self, UnkMessage* mes
         id = inner ? &inner->field_0x38 : id;
     }
     base::global::StringPoolEntry* data = id->data;
-    if (data == &g_unk_7101d47108->empty)
+    if (data == &g_string_pool->empty)
         return 1;
     u32 kind = message->field_0x0;
     if (kind == 3) {

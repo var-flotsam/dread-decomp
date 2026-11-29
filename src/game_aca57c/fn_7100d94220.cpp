@@ -29,7 +29,7 @@ struct UnkPathIdList_7100d94220 : base::global::CRntVector<CFilePathStrId> {
         CFilePathStrId* slot = &data[count];
         base::global::StringPoolEntry* value = id.data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++count;
     }

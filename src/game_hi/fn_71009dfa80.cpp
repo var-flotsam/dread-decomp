@@ -195,8 +195,8 @@ struct UnkHandlerDerived {
 };
 
 struct UnkResource {
-    UnkStrIdField<&g_unk_7101d47108> id;
-    UnkStrIdField<&g_unk_7101d47200> path;
+    UnkStrIdField<&g_string_pool> id;
+    UnkStrIdField<&g_file_path_pool> path;
     UnkCountedResource* res;
 
     __attribute__((always_inline)) void Destroy() {

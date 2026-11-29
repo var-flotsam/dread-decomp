@@ -7,7 +7,7 @@
 #include "types.h"
 
 struct UnkIdRecord18_b55 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> id;  // CFilePathStrId's pool
+    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
     u8 unk_0x8[0x10];
 };
 

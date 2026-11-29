@@ -30,7 +30,7 @@ struct UnkTrackActionValue_b60 {
 };
 
 void CCharClassPlayTimelineEvent_PlayNamedTimelineOnActor(UnkPlayTimelineEvent_b60* self, UnkPlayTimelineTarget_b60* target) {
-    if (self->timeline == &g_unk_7101d47108->empty)
+    if (self->timeline == &g_string_pool->empty)
         return;
     UnkActor* actor = target->actor;
     if (!actor)

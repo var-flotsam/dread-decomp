@@ -43,9 +43,9 @@ static_assert(__builtin_offsetof(UnkTU2604Named, slots) == 0x30, "layout");
 
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100f90d5c(UnkTU2604Named* self) {

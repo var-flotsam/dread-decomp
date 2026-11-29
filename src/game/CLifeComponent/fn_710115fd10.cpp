@@ -71,7 +71,7 @@ struct UnkLifeComponent_710115fd10 {
 // The item's qualified id, built on first use.
 static inline const UnkQualifiedId& BuiltItemQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& id = ItemQualifiedId(item);
-    if (id.id.data == &g_unk_7101d47108->empty)
+    if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(item), base::global::CStrId::Empty());
     return id;
 }

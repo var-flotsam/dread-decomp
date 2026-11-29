@@ -23,13 +23,13 @@ struct UnkRecordId_lfedc08 {
 
     UnkRecordId_lfedc08() = default;
     UnkRecordId_lfedc08(UnkRecordId_lfedc08&& other) : data(other.data) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     // As CStrId's copy assignment.
     UnkRecordId_lfedc08& operator=(const CStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -42,7 +42,7 @@ struct UnkRecordId_lfedc08 {
         return *this;
     }
     ~UnkRecordId_lfedc08() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -135,9 +135,9 @@ struct UnkIdArray78Records_lfedc08 {
 // empty array (allocator flags 0xf, growing by 10).
 static void InitEmpty_lfedc08(UnkIdArray78Record_lfedc08* record) {
     record->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    record->id.data = &g_unk_7101d47108->empty;
+    record->id.data = &g_string_pool->empty;
     record->items.data = nullptr;
     record->items.count = 0;
     record->items.capacity = 0;

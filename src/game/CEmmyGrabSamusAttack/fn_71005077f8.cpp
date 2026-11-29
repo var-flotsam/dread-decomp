@@ -35,20 +35,20 @@ struct UnkStrId_71005077f8 {
 
     // Releases `old` (the current id) and takes next's, leaving it the pool's empty id.
     void Replace(UnkStringData_71005077f8* old, UnkStrId_71005077f8&& next) {
-        StringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             UnkStringData_71005077f8* empty = reinterpret_cast<UnkStringData_71005077f8*>(&pool->empty);
             if (old && old != empty) {
                 if (--old->ref_count == 0) {
                     StringPool_Release(pool, reinterpret_cast<StringPoolEntry*>(old));
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = next.data;
             next.data = reinterpret_cast<UnkStringData_71005077f8*>(&pool->empty);
         } else {
             data = next.data;
-            next.data = reinterpret_cast<UnkStringData_71005077f8*>(&g_unk_7101d47108->empty);
+            next.data = reinterpret_cast<UnkStringData_71005077f8*>(&g_string_pool->empty);
         }
     }
 

@@ -126,10 +126,10 @@ void fn_71010edd64(UnkCameraCtrl_ovb0049* self) {
     self->vf_0x90();
     UnkCameraCtrl_ovb0049* ctrl = self;
     fn_71010eea84(&self->field_0x158, &ctrl);
-    if (self->on_reset.data != &g_unk_7101d47108->empty) {
+    if (self->on_reset.data != &g_string_pool->empty) {
         reinterpret_cast<UnkStringEntry_ovb0049*>(self->on_reset.data)->readers++;
         const char* name = reinterpret_cast<UnkStringEntry_ovb0049*>(self->on_reset.data)->text;
-        fn_7100000790(name ? name : g_unk_710162e2ed, "o", self);
+        fn_7100000790(name ? name : g_empty_text, "o", self);
         self->on_reset = base::global::CStrId::Empty();
     }
     if (reinterpret_cast<UnkCameraTarget_ovb0049*>(self->handle->target)->field_0xc40 > 0.0f)
@@ -195,12 +195,12 @@ void fn_71010ed5d4(UnkCameraCtrl_ovb0049* self, UnkWeakTarget* target, const CSt
 // Releases a string id in two steps (the count is reloaded after the decrement) and leaves the
 // pool's empty id.
 static inline void ReleaseId(CStrId* id) {
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id->data = &pool->empty;

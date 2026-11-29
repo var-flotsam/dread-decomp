@@ -51,7 +51,7 @@ void fn_710082bec4(UnkGrapplePoint_b54* self) {
 void CActionSwitcherOnPullGrapplePointComponent_PlayGrappleAttachAction(UnkGrapplePoint_b54* self) {
     fn_710082cce8(reinterpret_cast<UnkPullableGrapplePoint_b54*>(self));
     base::global::StringPoolEntry* id = self->field_0x90->id;
-    if (id != &g_unk_7101d47108->empty)
+    if (id != &g_string_pool->empty)
         UnkSpitSend(self->owner->field_0x220, StrIdHash_b54(id), 0xf4061ff25a2163d6);
 }
 

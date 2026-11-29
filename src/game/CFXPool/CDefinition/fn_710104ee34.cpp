@@ -46,9 +46,9 @@ struct UnkReleasedStrIdT {
         }
     }
 };
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47108>;
+using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;
 // The same id in CFilePathStrId's pool.
-using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47200>;
+using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 
 struct UnkRefObject_710104ee34 {
     virtual void vf_0x0();
@@ -160,7 +160,7 @@ struct UnkIdPairValue {
 __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 // Move-assignment of six values, an id and a half-word.
@@ -319,7 +319,7 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
         for (u32 i = 0; i < self->count; ++i, ++src) {
             StringPoolEntry* data = src->data;
             __builtin_memcpy(&keys[i], &data, sizeof(data));
-            if (&g_unk_7101d47108->empty != data)
+            if (&g_string_pool->empty != data)
                 ++data->ref_count;
             src->~UnkReleasedStrId();
         }
@@ -352,7 +352,7 @@ static inline UnkIdMap<V>* Assign(UnkIdMap<V>* self, const UnkIdMap<V>* other) {
         for (u32 i = 0; i < self->count; ++i) {
             StringPoolEntry* data = other->keys[i].data;
             self->keys[i] = data;
-            if (&g_unk_7101d47108->empty != data)
+            if (&g_string_pool->empty != data)
                 ++data->ref_count;
         }
     }
@@ -388,7 +388,7 @@ struct UnkRecord60_0104ee34 {
         for (u32 i = 0; i < 10; ++i)
             field_0x0[i] = other.field_0x0[i];
         id_0x28 = other.id_0x28;
-        StringPoolEntry* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         other.id_0x28 = empty;
         id_0x30 = other.id_0x30;
         other.id_0x30 = empty;

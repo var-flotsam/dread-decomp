@@ -62,7 +62,7 @@ UnkVec3f CAimComponent_GetActorTargetPosition(UnkAim_b49* self, UnkAimActor_b49*
     UnkAimCharClass_b49* char_class;
     if (actor->ai && (char_class = actor->ai->char_class) &&
         fn_710009d50c(char_class->vf_0x0(), fn_7100408b2c()) &&
-        char_class->aim_name.data != &g_unk_7101d47108->empty && actor->collision) {
+        char_class->aim_name.data != &g_string_pool->empty && actor->collision) {
         object = fn_71008640a4(actor->collision, &char_class->aim_name);
         if (!object)
             return result;

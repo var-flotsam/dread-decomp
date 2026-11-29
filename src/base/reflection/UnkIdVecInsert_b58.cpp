@@ -59,12 +59,12 @@ __attribute__((always_inline)) inline void Insert(Vec* self, base::UnkPooledStri
 }  // namespace
 
 void fn_71000ce49c(base::UnkStrIdVec* self, base::global::CStrId* value, u32 index) {
-    Insert<base::UnkStrIdVec, &g_unk_7101d47108, fn_710000542c>(
+    Insert<base::UnkStrIdVec, &g_string_pool, fn_710000542c>(
         self, reinterpret_cast<base::UnkPooledString*>(value), index);
 }
 
 void fn_71000d0c58(UnkResPathVec* self, base::global::CFilePathStrId* value, u32 index) {
-    Insert<UnkResPathVec, &g_unk_7101d47200, fn_7100018450>(
+    Insert<UnkResPathVec, &g_file_path_pool, fn_7100018450>(
         self, reinterpret_cast<base::UnkPooledString*>(value), index);
 }
 

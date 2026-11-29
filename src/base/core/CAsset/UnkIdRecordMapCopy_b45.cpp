@@ -50,12 +50,12 @@ void fn_7100016cfc(UnkIdRecordMapWithPath_b45a1* self, const UnkIdRecordMapWithP
     for (u64 i = 0; i < self->count; ++i) {
         StringPoolEntry* data = other->keys[i];
         self->keys[i] = data;
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     StringPoolEntry* path = other->path;
     self->path = path;
-    if (&g_unk_7101d47200->empty != path)
+    if (&g_file_path_pool->empty != path)
         ++path->ref_count;
 }
 
@@ -94,18 +94,18 @@ void fn_710001810c(UnkPathIdPairMap_b45a1* self, const UnkPathIdPairMap_b45a1* o
         const UnkIdPathValue_b45a1* src = &other->values[i];
         StringPoolEntry* id = src->id;
         dst->id = id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         StringPoolEntry* path = src->path;
         dst->path = path;
-        if (&g_unk_7101d47200->empty != path)
+        if (&g_file_path_pool->empty != path)
             ++path->ref_count;
     }
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         StringPoolEntry* data = other->keys[i];
         self->keys[i] = data;
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
 }
@@ -118,7 +118,7 @@ UnkIdRecordMap* fn_7100018558(UnkIdRecordMap* self, const UnkIdRecordMap* other)
 struct UnkAssetRecordHolder_b45a1 {
     void* vtable;
     base::UnkStrIdMember id;                                // 0x8
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;          // 0x10
+    base::UnkStrIdMemberOf<g_file_path_pool> path;          // 0x10
     UnkIdRecordMapWithPath_b45a1 records;                   // 0x18, its path at 0x40
     void* owned;                                            // 0x48
     bool flag;                                              // 0x50
@@ -137,8 +137,8 @@ UnkAssetRecordHolder_b45a1* CAsset_MoveAssign(UnkAssetRecordHolder_b45a1* self, 
     self->path = other->path;
     fn_7100018558(reinterpret_cast<UnkIdRecordMap*>(&self->records),
                   reinterpret_cast<const UnkIdRecordMap*>(&other->records));
-    reinterpret_cast<base::UnkStrIdMemberOf<g_unk_7101d47200>&>(self->records.path) =
-        reinterpret_cast<const base::UnkStrIdMemberOf<g_unk_7101d47200>&>(other->records.path);
+    reinterpret_cast<base::UnkStrIdMemberOf<g_file_path_pool>&>(self->records.path) =
+        reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>&>(other->records.path);
     self->owned = other->owned;
     other->owned = nullptr;
     return self;

@@ -159,5 +159,5 @@ void CFXComponent_OnPlayerChange(UnkFXPlayerComponent_pc* self, UnkFXPlayerActor
     } else {
         SwitchOff(self, kPlayerEffect);
     }
-    fn_7100000790("fxcallbacks.OnPlayerChange", g_unk_710162e2ed);
+    fn_7100000790("fxcallbacks.OnPlayerChange", g_empty_text);
 }

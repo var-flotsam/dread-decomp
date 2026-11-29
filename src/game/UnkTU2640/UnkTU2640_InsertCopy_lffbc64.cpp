@@ -14,19 +14,19 @@ using base::global::StringPool;
 // steps, as CStrId::Reset does.
 struct UnkMovablePathId_lffbc64 : StrIdBase {
     UnkMovablePathId_lffbc64(const UnkMovablePathId_lffbc64& other) : StrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkMovablePathId_lffbc64(UnkMovablePathId_lffbc64&& other) : StrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkMovablePathId_lffbc64() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

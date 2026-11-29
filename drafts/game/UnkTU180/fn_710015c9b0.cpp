@@ -378,7 +378,7 @@ void fn_710015c9b0(UnkShaderRecord_l15c9b0** out, u32 stage, u8* binary) {
                     // "name[0]": the first element under the bare name, then each element.
                     CRntString full(name);
                     s32 bracket = CRntString_FindLastChar(&full, '[', -1);
-                    strncpy(baseName, full.data ? full.data : g_unk_710162e2ed, bracket);
+                    strncpy(baseName, full.data ? full.data : g_empty_text, bracket);
                     baseName[bracket] = '\0';
                     AddUniform(rec, baseName, desc->offset == -1 ? 0 : desc->offset, size, desc);
                     for (u32 m = 0; m < desc->arraySize; m++) {

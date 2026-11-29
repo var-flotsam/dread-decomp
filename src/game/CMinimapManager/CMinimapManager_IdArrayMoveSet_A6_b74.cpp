@@ -30,7 +30,7 @@ struct UnkMovedId_A6_b74 {
 };
 
 struct UnkIdWords_A6_b74 {
-    UnkMovedId_A6_b74<&g_unk_7101d47108> id;
+    UnkMovedId_A6_b74<&g_string_pool> id;
     u32 field_0x8;
     u32 field_0xc;
 };
@@ -45,7 +45,7 @@ void fn_7100eaf68c(void* self, const u32* index, UnkIdWords_A6_b74* value) {
 }
 
 struct UnkPathIdWords_A6_b74 {
-    UnkMovedId_A6_b74<&g_unk_7101d47200> id;
+    UnkMovedId_A6_b74<&g_file_path_pool> id;
     struct Tail {
         u64 field_0x0;
         u32 field_0x8;

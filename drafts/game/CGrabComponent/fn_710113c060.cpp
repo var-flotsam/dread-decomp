@@ -66,7 +66,7 @@ static inline UnkGrabCharClass_l13c060* AsGrabCharClass(UnkGrabCharClass_l13c060
 }
 
 static inline bool HasText(const CStrId& id) {
-    return id.data != &g_unk_7101d47108->empty;
+    return id.data != &g_string_pool->empty;
 }
 
 // Eight link flags as bits.

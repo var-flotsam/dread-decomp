@@ -12,7 +12,7 @@ using base::global::StringPool;
 __attribute__((always_inline)) static inline void MoveId(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 // A string (base::global::CRntString) with its own inline storage behind it.

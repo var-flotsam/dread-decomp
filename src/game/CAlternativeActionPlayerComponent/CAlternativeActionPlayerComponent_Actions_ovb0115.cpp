@@ -51,7 +51,7 @@ bool CAlternativeActionPlayerComponent_ClearEntriesOnMessage(UnkAltActionClear_o
         return true;
     if (self->ids && self->count) {
         for (u64 i = 0; i < self->count; ++i) {
-            base::global::StringPool* pool = g_unk_7101d47108;
+            base::global::StringPool* pool = g_string_pool;
             if (!pool)
                 continue;
             base::global::StringPoolEntry** ids = self->ids;
@@ -60,7 +60,7 @@ bool CAlternativeActionPlayerComponent_ClearEntriesOnMessage(UnkAltActionClear_o
                 --data->ref_count;
                 if (ids[i]->ref_count == 0) {
                     StringPool_Release(pool, ids[i]);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             ids[i] = &pool->empty;
@@ -107,14 +107,14 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
         for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
             StringPoolEntry* data = src->data;
             __builtin_memcpy(&ids[j], &data, sizeof(data));
-            src->data = &g_unk_7101d47108->empty;
+            src->data = &g_string_pool->empty;
             // The moved-from id's release, decrement and test in two steps.
-            if (base::global::StringPool* pool = g_unk_7101d47108) {
+            if (base::global::StringPool* pool = g_string_pool) {
                 if (src->data && src->data != &pool->empty) {
                     --src->data->ref_count;
                     if (src->data->ref_count == 0) {
                         StringPool_Release(pool, src->data);
-                        pool = g_unk_7101d47108;
+                        pool = g_string_pool;
                     }
                 }
                 src->data = &pool->empty;
@@ -228,12 +228,12 @@ struct UnkAltNamedRequest_ovb0115 {
     }
     // The name's release, decrement and test in two steps.
     ~UnkAltNamedRequest_ovb0115() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (name.data && name.data != &pool->empty) {
                 --name.data->ref_count;
                 if (name.data->ref_count == 0) {
                     StringPool_Release(pool, name.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             name.data = &pool->empty;
@@ -255,9 +255,9 @@ __attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const
     self->flags = f;
     self->mask = mask;
     self->name.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    self->name.data = &g_string_pool->empty;
 }
 
 extern "C" int rand();

@@ -57,7 +57,7 @@ __attribute__((always_inline)) static inline bool Contains_b63a4(UnkKraidMouthVa
                                                              const UnkKraidMouthId_b63a4& other) {
     ++value->id.data->count;
     UnkKraidMouthIdData_b63a4* d = value->id.data;
-    if (d == reinterpret_cast<UnkKraidMouthIdData_b63a4*>(&g_unk_7101d47108->empty))
+    if (d == reinterpret_cast<UnkKraidMouthIdData_b63a4*>(&g_string_pool->empty))
         return false;
     UnkKraidMouthIdData_b63a4* o = other.data;
     ++o->count;

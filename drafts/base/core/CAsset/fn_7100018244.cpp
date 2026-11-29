@@ -44,8 +44,8 @@ struct UnkPooledId_l018244 : StrIdBase {
         }
     }
 };
-using UnkId_l018244 = UnkPooledId_l018244<g_unk_7101d47108>;
-using UnkPathId_l018244 = UnkPooledId_l018244<g_unk_7101d47200>;
+using UnkId_l018244 = UnkPooledId_l018244<g_string_pool>;
+using UnkPathId_l018244 = UnkPooledId_l018244<g_file_path_pool>;
 
 // A value as the map moves it.
 struct UnkIdPathPair_l018244 {

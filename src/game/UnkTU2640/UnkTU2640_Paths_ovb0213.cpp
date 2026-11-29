@@ -26,21 +26,21 @@ struct UnkRecPath_b0213 : base::global::FilePathStrIdBase {
     // The empty path (as CFilePathStrId's default constructor).
     __attribute__((always_inline)) UnkRecPath_b0213() {
         data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        data = &g_file_path_pool->empty;
     }
     UnkRecPath_b0213(const UnkRecPath_b0213& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkRecPath_b0213() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -121,7 +121,7 @@ UnkPathRecord_b0213* fn_7100ffc138(void* array, u32 index) {
 void fn_7100f85f00(UnkPathRecordVec_b56* self, const UnkPathRecordVec_b56* other);
 
 struct UnkPathEntry_b0213 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     u64 field_0x8[2];
 };
 
@@ -271,17 +271,17 @@ struct UnkPathPoint_b0213 {
     u32 unk_0x14;
 
     UnkPathPoint_b0213(UnkPathPoint_b0213&& other) : name(other.name) {
-        other.name = &g_unk_7101d47200->empty;
+        other.name = &g_file_path_pool->empty;
         __builtin_memcpy(&x, &other.x, 8);
         z = other.z;
     }
     ~UnkPathPoint_b0213() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {
                     StringPool_Release(pool, name);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             name = &pool->empty;
@@ -524,9 +524,9 @@ static_assert(sizeof(UnkIdMapValue_b0213) == 0x50, "UnkIdMapValue_b0213 layout")
 template <class Node>
 __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b0213<Node>* self) {
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    self->id.data = &g_string_pool->empty;
     self->allocator = GetDefaultAllocator();
     self->flags = 0xe;
     self->count = 0;

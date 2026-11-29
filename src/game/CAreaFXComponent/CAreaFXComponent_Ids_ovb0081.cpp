@@ -25,7 +25,7 @@ bool fn_7100802418(UnkAreaFXIdHolder_ovb0081* self, CStrId* first, CStrId* secon
     UnkAreaFXIds_ovb0081* ids = self->ids;
     if (!ids)
         return false;
-    StringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if ((ids->first.data == &pool->empty) ^ (ids->second.data == &pool->empty))
         return false;
     *first = ids->first;

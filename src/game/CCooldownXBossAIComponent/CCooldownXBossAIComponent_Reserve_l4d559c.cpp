@@ -40,7 +40,7 @@ struct UnkCountedRef_l4d559c {
 struct UnkMovedId_l4d559c {
     StringPoolEntry* data;
 
-    UnkMovedId_l4d559c(UnkMovedId_l4d559c&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkMovedId_l4d559c(UnkMovedId_l4d559c&& other) : data(other.data) { other.data = &g_string_pool->empty; }
 };
 
 struct UnkMovedIds_l4d559c {

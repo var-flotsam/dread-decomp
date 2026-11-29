@@ -28,7 +28,7 @@ struct UnkInlineString_b0269 {
 
     CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
     const char* Data() const { return reinterpret_cast<const CRntString*>(str)->data; }
-    const char* CStr() const { return Data() ? Data() : g_unk_710162e2ed; }
+    const char* CStr() const { return Data() ? Data() : g_empty_text; }
     UnkInlineString_b0269() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
         storage_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);

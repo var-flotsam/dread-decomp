@@ -16,7 +16,7 @@ void fn_7100db3adc(UnkPathRegistry* registry, u64* id);
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool fn_7100416fe0(UnkSelf_416fe0* self, void* arg) {
     bool ok = fn_7100413ef8(self, arg);
-    if (ok && self->field_0x500 != (u64)&g_unk_7101d47200->empty) {
+    if (ok && self->field_0x500 != (u64)&g_file_path_pool->empty) {
         UnkPathRegistry* registry = g_unk_71726b3240;
         if (!registry) {
             registry = static_cast<UnkPathRegistry*>(fn_71000839a0(0x70, 0x3f));

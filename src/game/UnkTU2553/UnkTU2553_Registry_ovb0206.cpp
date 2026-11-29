@@ -90,7 +90,7 @@ static inline char* MusicManager_df5cec() {
 void fn_7100df5cec(UnkGameManager* self, void* target) {
     CStrId id = *static_cast<const CStrId*>(target);
     if (id.data != self->field_0x2238.data) {
-        if (self->field_0x2238.data != &g_unk_7101d47108->empty) {
+        if (self->field_0x2238.data != &g_string_pool->empty) {
             fn_7100fdb9e0(reinterpret_cast<UnkMgr_0xf18*>(MusicManager_df5cec()), 1, 0, -1.0f, 0.0f);
             fn_7100fd0e74(MusicManager_df5cec() + 0x2b8);
         }
@@ -535,7 +535,7 @@ using base::global::CStrId;
 // The property's qualified id, built on first use.
 static inline const UnkQualifiedId& Qid_dfbba8(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

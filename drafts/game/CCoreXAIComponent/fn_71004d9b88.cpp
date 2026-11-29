@@ -125,7 +125,7 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
         void* ai = actor->field_0x240;
         if (ai) {
             UnkEntity* shape = static_cast<UnkEntity*>(actor->field_0x228);
-            bool named = fn_710110f224(ai)->data != &g_unk_7101d47108->empty;
+            bool named = fn_710110f224(ai)->data != &g_string_pool->empty;
             if ((shape != nullptr) & named) {
                 UnkMatrix44 m = {};
                 m.m[15] = 1.0f;

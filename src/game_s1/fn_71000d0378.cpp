@@ -20,7 +20,7 @@ using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
-template <StringPool** Pool, bool Reread = Pool == &g_unk_7101d47108>
+template <StringPool** Pool, bool Reread = Pool == &g_string_pool>
 struct UnkReleasedStrIdT {
     StringPoolEntry* data;
 
@@ -66,9 +66,9 @@ struct UnkReleasedStrIdT {
     }
 };
 
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47108>;
+using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;
 // The same id in CFilePathStrId's pool.
-using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47200>;
+using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 
 struct UnkIdArrayOwner_0d0378 {
     u64 field_0x0;
@@ -407,7 +407,7 @@ UnkWordPathRes* fn_710000f674(UnkWordPathRes* self, UnkWordPathRes* other) {
 // The move-assignment of iterator values over such pairs (as fn_710000da34 above), where the path
 // id re-reads its pool for the other's empty string: fn_7100267684.
 struct UnkRereadPathRes {
-    UnkReleasedStrIdT<&g_unk_7101d47200, true> path;
+    UnkReleasedStrIdT<&g_file_path_pool, true> path;
     UnkAssignedRef54 shared;
 };
 

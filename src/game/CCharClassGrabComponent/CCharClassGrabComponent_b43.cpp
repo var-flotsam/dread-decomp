@@ -33,13 +33,13 @@ static_assert(__builtin_offsetof(UnkGrabComponent_b43a2, id) == 0x88, "UnkGrabCo
 
 void CCharClassGrabComponent_Destroy(UnkGrabComponent_b43a2* self) {
     self->vtable = &g_unk_7101a6f508[2];
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

@@ -14,7 +14,7 @@ using base::global::StringPoolEntry;
 static inline void BuildId(base::UnkStrIdMember*, StringPoolEntry** out, const CRntString* str) {
     CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(out), *str, true);
 }
-static inline void BuildId(base::UnkStrIdMemberOf<g_unk_7101d47200>*, StringPoolEntry** out, const CRntString* str) {
+static inline void BuildId(base::UnkStrIdMemberOf<g_file_path_pool>*, StringPoolEntry** out, const CRntString* str) {
     fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(out), *str, true);
 }
 
@@ -35,7 +35,7 @@ base::UnkStrIdMember* AssignStrIdFromRntString(base::UnkStrIdMember* self, const
     return AssignFromString(self, str);
 }
 
-base::UnkStrIdMemberOf<g_unk_7101d47200>* AssignFilePathStrIdFromRntString(base::UnkStrIdMemberOf<g_unk_7101d47200>* self,
+base::UnkStrIdMemberOf<g_file_path_pool>* AssignFilePathStrIdFromRntString(base::UnkStrIdMemberOf<g_file_path_pool>* self,
                                                          const CRntString* str) {
     return AssignFromString(self, str);
 }

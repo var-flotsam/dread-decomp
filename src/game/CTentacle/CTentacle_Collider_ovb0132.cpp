@@ -77,9 +77,9 @@ struct UnkTentacleEmptyId_ovb0132 {
 
     UnkTentacleEmptyId_ovb0132() {
         data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        data = &g_string_pool->empty;
     }
     ~UnkTentacleEmptyId_ovb0132() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

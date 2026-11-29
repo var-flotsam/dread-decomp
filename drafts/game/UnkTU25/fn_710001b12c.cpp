@@ -38,7 +38,7 @@ inline const CRntString& StringOf(StringPoolEntry* data) {
 }
 inline const char* TextOf(StringPoolEntry* data) {
     ++data->reads;
-    return data->text ? data->text : g_unk_710162e2ed;
+    return data->text ? data->text : g_empty_text;
 }
 
 inline bool IsEmpty(const CRntString& str) { return !str.data || !str.data[0]; }
@@ -48,16 +48,16 @@ struct UnkPathTemp_l01b12c : FilePathStrIdBase {
     explicit UnkPathTemp_l01b12c(const CRntString& str) { fn_710001a270(this, str, true); }
     // Another reference to a path.
     UnkPathTemp_l01b12c(const FilePathStrIdBase& other) : FilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPathTemp_l01b12c() {
-        if (StringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             StringPoolEntry* d = data;
             if (d && d != &pool->empty) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -70,7 +70,7 @@ struct UnkPairId_l01b12c {
 
     UnkPairId_l01b12c() = default;
     UnkPairId_l01b12c(const StrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -80,23 +80,23 @@ struct UnkPairPath_l01b12c {
 
     UnkPairPath_l01b12c() = default;
     UnkPairPath_l01b12c(const FilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     // Releases the path, then takes the other's, which keeps the empty one.
     UnkPairPath_l01b12c& operator=(UnkPathTemp_l01b12c&& other) {
-        StringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
 };
@@ -170,12 +170,12 @@ UnkPair_l01b12c fn_710001b12c(UnkTable_l01b12c* self, const UnkKey_l01b12c* key,
 
     UnkPair_l01b12c name(key->path);
     UnkPathString_l01b12c found;
-    if (e->dir.data != &g_unk_7101d47200->empty) {
+    if (e->dir.data != &g_file_path_pool->empty) {
         UnkPathTemp_l01b12c dirs[2] = {self->dir, *dir};
         for (const UnkPathTemp_l01b12c& d : dirs) {
-            if (result.id.data != &g_unk_7101d47108->empty && result.path.data != &g_unk_7101d47200->empty)
+            if (result.id.data != &g_string_pool->empty && result.path.data != &g_file_path_pool->empty)
                 break;
-            if (d.data == &g_unk_7101d47200->empty)
+            if (d.data == &g_file_path_pool->empty)
                 continue;
             // The directory's text up to and including its last '/'.
             s32 slash = CRntString_FindLastChar(&StringOf(d.data), '/', -1);

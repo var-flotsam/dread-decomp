@@ -15,7 +15,7 @@ struct UnkTU2640PathElem {
     UnkTU2640PathData data;  // 0x8
 
     UnkTU2640PathElem(UnkTU2640PathElem&& other) : path(other.path), data(other.data) {
-        other.path.data = &g_unk_7101d47200->empty;
+        other.path.data = &g_file_path_pool->empty;
     }
 };
 

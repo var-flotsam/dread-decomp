@@ -49,12 +49,12 @@ void fn_7100d35944(UnkBroadphaseHandlerOwner* self) {
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    if (StringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (self->name && self->name != &pool->empty) {
             --self->name->ref_count;
             if (self->name->ref_count == 0) {
                 StringPool_Release(pool, self->name);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->name = &pool->empty;

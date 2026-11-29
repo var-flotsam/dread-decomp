@@ -69,9 +69,9 @@ void CBoolTunableButton_ToggleValue(UnkBoolTunableButton_b0119* self) {
         }
     }
     UnkScriptName_b0119* script = self->script;
-    if (script != reinterpret_cast<UnkScriptName_b0119*>(&g_unk_7101d47108->empty)) {
+    if (script != reinterpret_cast<UnkScriptName_b0119*>(&g_string_pool->empty)) {
         ++script->use_count;
         const char* name = self->script->text;
-        fn_7100000790(name ? name : g_unk_710162e2ed, "b", self->value);
+        fn_7100000790(name ? name : g_empty_text, "b", self->value);
     }
 }

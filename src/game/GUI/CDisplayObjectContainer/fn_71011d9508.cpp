@@ -15,11 +15,11 @@ using base::reflection::CClass;
 struct UnkIdHolder_71011d9508 {
     StringPoolEntry* data;
     ~UnkIdHolder_71011d9508() {
-        if (base::global::StringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

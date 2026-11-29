@@ -127,7 +127,7 @@ static inline void* UnkGetManager() {
 }
 
 __attribute__((always_inline)) static inline void ResolveTarget(UnkComponent_0x5d0* self, const CStrId& id, UnkWeakHandle** out) {
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return;
     UnkCollisionContainer* registry = self->owner->field_0x2a0;
     if (!registry)

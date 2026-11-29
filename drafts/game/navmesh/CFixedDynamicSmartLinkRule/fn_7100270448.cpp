@@ -65,7 +65,7 @@ static inline CVector2D MirroredX_l270448(const CVector2D& v) {
 
 void fn_7100270448(UnkFixedRule_l270448* self, UnkFixedRuleActor_l270448* actor, UnkNavMesh* mesh, u32 a,
                    u16 cell, u32 b, const CVector2D* from, const CVector2D* to, void* c, void* d, u32 e, u32 f) {
-    if (static_cast<u8>(b) == 0xff || cell == 0xffff || !actor || self->name.data == &g_unk_7101d47108->empty)
+    if (static_cast<u8>(b) == 0xff || cell == 0xffff || !actor || self->name.data == &g_string_pool->empty)
         return;
 
     bool reverse = false;

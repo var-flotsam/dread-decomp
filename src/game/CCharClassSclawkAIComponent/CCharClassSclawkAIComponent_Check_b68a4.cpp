@@ -14,11 +14,11 @@ using base::global::StringPool;
 struct UnkSclawkId_b68a4 {
     StringPoolEntry* data;
     UnkSclawkId_b68a4(const UnkSclawkId_b68a4& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkSclawkId_b68a4() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

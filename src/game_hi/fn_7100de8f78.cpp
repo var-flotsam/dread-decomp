@@ -11,7 +11,7 @@ using base::global::StringPoolEntry;
 
 // The empty id is the string pool's empty entry (0x10 past the pool) and is never counted.
 static inline bool IsCounted(StringPoolEntry* p) {
-    return p != &g_unk_7101d47108->empty;
+    return p != &g_string_pool->empty;
 }
 
 struct UnkRefRegistry {

@@ -139,7 +139,7 @@ void fn_7100911ac0(UnkLogicLookAtPlayer_l911ac0* self, f32 dt) {
     CStrId bone(base::global::StrIdInline(), nullptr, false);
     bool cloaked = IsPlayerCloaked();
     const CStrId& named = self->def->bone;
-    if (named.data != &g_unk_7101d47108->empty)
+    if (named.data != &g_string_pool->empty)
         bone = named;
     else
         bone = g_unk_7172735a28;

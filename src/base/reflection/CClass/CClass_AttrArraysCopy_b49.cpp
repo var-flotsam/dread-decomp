@@ -47,7 +47,7 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     for (u64 i = 0; i < self->count; ++i) {
         StringPoolEntry* data = other->ids[i].data;
         __builtin_memcpy(&self->ids[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 }

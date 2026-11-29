@@ -29,7 +29,7 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
             ~Id() { id.~CStrId(); }
         } u;
         u.id.data = d;
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a5e2f4>(
             reinterpret_cast<base::reflection::UnkReflRegistryMap*>(m), u.id);

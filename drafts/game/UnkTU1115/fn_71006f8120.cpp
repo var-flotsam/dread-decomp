@@ -25,17 +25,17 @@ struct UnkNameId_l6f8120 {
     StringPoolEntry* data;
 
     UnkNameId_l6f8120(const UnkNameId_l6f8120& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkNameId_l6f8120(UnkNameId_l6f8120&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkNameId_l6f8120(UnkNameId_l6f8120&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkNameId_l6f8120() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

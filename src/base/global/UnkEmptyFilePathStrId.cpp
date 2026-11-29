@@ -11,9 +11,9 @@ extern u64 g_unk_7101d470f8;
 void fn_7100001480() {
     if (!(*reinterpret_cast<u8*>(&g_unk_7101d470f8) & 1)) {
         g_unk_7101d470e8.data = nullptr;
-        if (!g_unk_7101d47200)
+        if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
-        g_unk_7101d470e8.data = &g_unk_7101d47200->empty;
+        g_unk_7101d470e8.data = &g_file_path_pool->empty;
         fn_7100000250(fn_7100000c7c, &g_unk_7101d470e8, g_unk_7101a19000);
         g_unk_7101d470f8 = 1;
     }

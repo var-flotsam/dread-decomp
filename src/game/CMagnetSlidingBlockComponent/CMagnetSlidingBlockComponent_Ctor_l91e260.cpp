@@ -165,9 +165,9 @@ void fn_710091e260(UnkMagnetSlidingBlock_l91e260* self) {
     self->field_0x414 = 1.0f;
 
     self->field_0x418.data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->field_0x418.data = &g_unk_7101d47108->empty;
+    self->field_0x418.data = &g_string_pool->empty;
     self->field_0x420 = false;
 
     self->field_0x428.Init();

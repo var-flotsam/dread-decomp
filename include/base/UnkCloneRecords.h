@@ -88,7 +88,7 @@ struct UnkStrIdVec {
         global::CStrId* slot = &data[count];
         global::StringPoolEntry* d = v.data;
         __builtin_memcpy(slot, &d, 8);
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         ++count;
     }

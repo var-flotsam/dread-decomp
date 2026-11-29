@@ -15,7 +15,7 @@ using base::global::StringPoolEntry;
 struct UnkAnimName_l9549c0 {
     StringPoolEntry* data;
 
-    bool IsSet() const { return data != &g_unk_7101d47108->empty; }
+    bool IsSet() const { return data != &g_string_pool->empty; }
     u64 Key() const { return data->Key(); }
 };
 

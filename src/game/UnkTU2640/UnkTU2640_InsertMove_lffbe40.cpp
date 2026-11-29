@@ -9,11 +9,11 @@
 
 // A file-path id and its data; a move takes the other's id.
 struct UnkPathRecord_lffbe40 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> id;  // CFilePathStrId's pool
+    base::UnkStrIdMemberOf<g_file_path_pool> id;  // CFilePathStrId's pool
     UnkTU2640PathData data;                       // 0x8
 
     UnkPathRecord_lffbe40(UnkPathRecord_lffbe40&& other)
-        : id(static_cast<base::UnkStrIdMemberOf<g_unk_7101d47200>&&>(other.id)), data(other.data) {}
+        : id(static_cast<base::UnkStrIdMemberOf<g_file_path_pool>&&>(other.id)), data(other.data) {}
 };
 static_assert(sizeof(UnkPathRecord_lffbe40) == 0x18);
 

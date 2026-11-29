@@ -26,16 +26,16 @@ struct UnkResPathId {
     base::global::StringPoolEntry* data;
 
     UnkResPathId(const base::global::CFilePathStrId& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkResPathId() {
-        if (base::global::StringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -142,7 +142,7 @@ __attribute__((always_inline)) inline bool UnkResHolderLoad(Self* self, const ba
     u8 flag = self->flag;
     UnkResKey key(Type.name, path);
     UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
-    if (found.type.data == &g_unk_7101d47108->empty || found.path.data == &g_unk_7101d47200->empty)
+    if (found.type.data == &g_string_pool->empty || found.path.data == &g_file_path_pool->empty)
         return false;
     resource = fn_71000ead80(g_unk_7101d472f8, &found, flag, nullptr);
     if (!resource.ptr)

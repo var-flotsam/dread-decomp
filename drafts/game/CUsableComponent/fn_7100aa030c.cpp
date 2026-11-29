@@ -153,7 +153,7 @@ void fn_7100aa4780(UnkUsable_laa030c* self);
 
 // `id`, or `fallback` when `id` is empty.
 static inline const CStrId* OrFallback(const CStrId* id, const CStrId* fallback) {
-    return id->data == &g_unk_7101d47108->empty ? fallback : id;
+    return id->data == &g_string_pool->empty ? fallback : id;
 }
 
 // Hands the player's movement the access transition.

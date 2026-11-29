@@ -254,7 +254,7 @@ s32 fn_7101092ca0(lua_State* L) {
 
 static inline const UnkQualifiedId& GetQualifiedId_b0162(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -267,7 +267,7 @@ static inline void SetFlag_b0162(UnkPropertyEx<>& property) {
     CBlackboard* blackboard = &manager->field_0x968;
     const CStrId& section_id = GameManagerIdTable().field_0x1148;
     UnkQualifiedId& qid = ItemQualifiedId(property);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(property), g_unk_7101d470e0);
     bool value = true;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
@@ -623,7 +623,7 @@ s32 GetScenarioBlackboardSectionID(lua_State* L) {
     CStrId mapped = fn_7100dfbda4(manager, CStrId(name, true));
     ++reinterpret_cast<UnkIdTextData_b0162*>(mapped.data)->reads;
     const char* text = reinterpret_cast<UnkIdTextData_b0162*>(mapped.data)->text;
-    return fn_71010c0b40(L, "s", text ? text : g_unk_710162e2ed);
+    return fn_71010c0b40(L, "s", text ? text : g_empty_text);
 }
 }  // namespace lua_bind
 
@@ -769,11 +769,11 @@ s32 RefreshSelectedAIAttackPreset(lua_State*) {
         if (UnkAttackActor_b0162* actor = holder->actor) {
             if (UnkAttackAI_b0162* ai = actor->ai) {
                 u32 index = 0;
-                if (reinterpret_cast<void*>(ai->id) != &g_unk_7101d47108->empty) {
+                if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
                     ++ai->id->reads;
                     const char* text = ai->id->text;
                     CAttack* attack = fn_7101105148(reinterpret_cast<UnkAttackListSelf_b0143*>(ai),
-                                                    text ? text : g_unk_710162e2ed);
+                                                    text ? text : g_empty_text);
                     if (attack) {
                         for (s32 i = 0; i < fn_71003623a4(attack); ++i) {
                             UnkAttackEntry_b0162* entry = GetEntry_b0162(attack, i);

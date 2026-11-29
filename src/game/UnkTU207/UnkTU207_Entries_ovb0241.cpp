@@ -125,7 +125,7 @@ void ResetRefsMatchingIdAndAppendTargetEntry(UnkController_u207* self, UnkTarget
     // the element is stored bitwise and its id then retained, as the copy constructor does
     slot[n].target = target;
     __builtin_memcpy(&slot[n].id, &tmp, sizeof(tmp));
-    if (&g_unk_7101d47108->empty != tmp.data)
+    if (&g_string_pool->empty != tmp.data)
         ++tmp.data->ref_count;
     ++v->count;
 }
@@ -164,7 +164,7 @@ void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
             *reinterpret_cast<s32*>(state + 0xac) = 2;
         }
     }
-    UnkLocalEntry_aa9c entry(target, g_unk_710162e2ed);
+    UnkLocalEntry_aa9c entry(target, g_empty_text);
     auto* v = &self->entries;
     u32 n = v->count;
     u32 cap = v->capacity;
@@ -180,7 +180,7 @@ void fn_710016aa9c(UnkController_u207* self, UnkTarget_aa9c* target) {
     __builtin_memcpy(&slot[n].target, &entry.target, sizeof(entry.target));
     base::global::StringPoolEntry* data = entry.id.data;
     __builtin_memcpy(&slot[n].id, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
     ++v->count;
 }

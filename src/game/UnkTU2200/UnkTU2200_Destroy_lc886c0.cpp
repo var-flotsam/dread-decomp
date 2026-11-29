@@ -9,7 +9,7 @@
 #include "game/UnkTU2200.h"
 #include "types.h"
 
-using UnkPathIdMember_lc886c0 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_lc886c0 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkCutSceneEntry_lc886c0 {
     base::UnkStrIdMember field_0x0;

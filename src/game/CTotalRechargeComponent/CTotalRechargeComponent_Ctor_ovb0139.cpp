@@ -13,9 +13,9 @@ static_assert(__builtin_offsetof(UnkRecharge_ovb0139, id_0x550) == 0x550, "layou
 
 static inline void UnkSetEmptyId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100a96f10(UnkRecharge_ovb0139* self) {

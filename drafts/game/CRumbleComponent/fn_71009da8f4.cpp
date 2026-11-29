@@ -61,7 +61,7 @@ struct UnkRumblePath_l9da8f4 : CFilePathStrId {
     UnkRumblePath_l9da8f4& operator=(const UnkRumblePath_l9da8f4& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -178,7 +178,7 @@ UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* component, const UnkHyp
     UnkVec3f point(0.0f, 0.0f, 0.0f);
     bool found = false;
     // The name gives a point of its own when it is set and is neither of two ids of the table.
-    if (name->data != &g_unk_7101d47108->empty) {
+    if (name->data != &g_string_pool->empty) {
         void* target = self->owner->field_0x228;
         if (!SameId(*name, IdTableSlot2128()) && !SameId(*name, GameManagerIdTable().field_0xd40) && target) {
             u64 key = name->data->Key();

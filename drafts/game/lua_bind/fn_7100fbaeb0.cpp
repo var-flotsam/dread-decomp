@@ -85,11 +85,11 @@ struct UnkNameId_lfbaeb0 {
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkNameId_lfbaeb0() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -106,21 +106,21 @@ struct UnkPairId_lfbaeb0 {
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     UnkPairId_lfbaeb0(const UnkPairId_lfbaeb0& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     explicit UnkPairId_lfbaeb0(const UnkNameId_lfbaeb0& name) : data(name.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkPairId_lfbaeb0(UnkPairId_lfbaeb0&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkPairId_lfbaeb0(UnkPairId_lfbaeb0&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkPairId_lfbaeb0() {
-        if (StringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && &pool->empty != data) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

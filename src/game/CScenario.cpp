@@ -81,7 +81,7 @@ struct UnkScenarioDef : UnkIdSource {
     UnkQualifiedId qid;
 };
 static inline const UnkQualifiedId& Qid(UnkScenarioDef& def) {
-    if (def.qid.id.data == &g_unk_7101d47108->empty)
+    if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }
@@ -97,9 +97,9 @@ struct UnkScenarioEmptyStrId {
 
     UnkScenarioEmptyStrId() {
         id.data = nullptr;
-        if (!g_unk_7101d47108)
+        if (!g_string_pool)
             base::global::EnsureStringPool();
-        id.data = &g_unk_7101d47108->empty;
+        id.data = &g_string_pool->empty;
     }
     ~UnkScenarioEmptyStrId() { id.~CStrId(); }
 };
@@ -115,7 +115,7 @@ void fn_71011a2500(UnkGameManagerSub_0x608* self) {
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710051d464(s, &name, &setup.id);
     }
-    if (setup.id.data == &g_unk_7101d47108->empty)
+    if (setup.id.data == &g_string_pool->empty)
         setup.id = *reinterpret_cast<const CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0xb40);
     fn_71011a2fd0(self, setup.id, false);
 }

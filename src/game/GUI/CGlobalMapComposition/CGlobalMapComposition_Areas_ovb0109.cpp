@@ -145,7 +145,7 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
                 base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkStrIdMember();
         }
         self->allocator->vf_0x48(self->keys);

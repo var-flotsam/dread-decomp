@@ -30,7 +30,7 @@ struct __attribute__((packed)) UnkScenarioIdList_l7e2ecc {
         for (u64 i = 0; i < other.count; ++i) {
             StringPoolEntry* id = other.ids[i];
             ids[i] = id;
-            if (&g_unk_7101d47108->empty != id)
+            if (&g_string_pool->empty != id)
                 ++id->ref_count;
         }
         count = other.count;

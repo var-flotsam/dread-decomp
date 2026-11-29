@@ -40,7 +40,7 @@ extern UnkCooldownXIdBlock_l4d048c g_unk_71726d86d8 __attribute__((visibility("h
 // A record's id: copied and assigned as a CStrId, released by the record's destructor (fn_71004d0b00).
 struct UnkPartId_l4d048c : base::global::StrIdBase {
     UnkPartId_l4d048c(const StrIdBase& other) : StrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     UnkPartId_l4d048c(const UnkPartId_l4d048c& other) : UnkPartId_l4d048c(static_cast<const StrIdBase&>(other)) {}

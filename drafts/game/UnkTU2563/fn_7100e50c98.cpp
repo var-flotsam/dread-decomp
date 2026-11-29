@@ -37,10 +37,10 @@ static_assert(sizeof(UnkLayerRecord_e50c98) == 0x138, "placeholder layout");
 
 void fn_7100e50c98(UnkLayerRecord_e50c98* self) {
     self->id = nullptr;
-    if (!g_unk_7101d47108)
+    if (!g_string_pool)
         base::global::EnsureStringPool();
     self->field_0x8 = 0;
-    self->id = &g_unk_7101d47108->empty;
+    self->id = &g_string_pool->empty;
     self->field_0x10 = g_unk_7101cac938 + 2;
     new (&self->first) base::global::CRntVector<void*>(0xf);
     self->field_0x40 = true;
