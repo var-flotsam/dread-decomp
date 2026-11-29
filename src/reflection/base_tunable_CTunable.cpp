@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/base/tunable/CTunable.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -49,39 +50,17 @@ DREAD_REFLECTED_DECLARED_CLASS(base::tunable::CTunable, base::core::CBaseObject)
 void fn_7100137208();
 void fn_7100137270();
 void fn_710013727c();
-void fn_710013728c();
-void fn_71001372a0();
-void fn_71001372a8();
-void fn_71001372bc();
-void fn_71001372c4();
-void fn_71001372d0();
-void fn_71001372dc();
-void fn_71001372e0();
-void fn_71001372f4();
-struct UnkRefl_fn_7100137098;
-struct UnkRefl_fn_7100135da0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100137098> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::tunable::CTunable*>::TypeOf(const void*) { return *base::reflection::PointerType<base::tunable::CTunable*>::Get(); }
+template struct base::reflection::ValueOps<base::tunable::CTunable*>;
+template <>
+struct base::reflection::PointerTypeDescription<base::tunable::CTunable*> : base::reflection::ValueOpsDescription<base::tunable::CTunable*> {
+    static constexpr const char* name = "base::tunable::CTunable*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71001372bc;
-    static constexpr SlotFn copy_construct = &fn_71001372c4;
-    static constexpr SlotFn move_construct = &fn_71001372d0;
-    static constexpr SlotFn destroy = &fn_71001372dc;
-    static constexpr SlotFn copy_assign = &fn_71001372e0;
-    static constexpr SlotFn move_assign = &fn_71001372f4;
-    static constexpr SlotFn equals = &fn_710013728c;
-    static constexpr SlotFn hash = &fn_71001372a0;
-    static constexpr SlotFn type_of = &fn_71001372a8;
     static constexpr SlotFn get = &fn_7100137208;
     static constexpr SlotFn set = &fn_7100137270;
     static constexpr SlotFn increment = &fn_710013727c;
     static const CType* pointee() { return base::tunable::CTunable::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100135da0> {
-    static constexpr const char* name = "base::tunable::CTunable*";
-    using Init = UnkRefl_fn_7100137098;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100137098*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100135da0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::tunable::CTunable**, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::tunable::CTunable*>::Get();

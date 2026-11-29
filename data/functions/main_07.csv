@@ -4044,7 +4044,7 @@ address,size,name,name_source,subsystem,status
 0x71007c8a94,240,CXParasiteBehavior::refl_GetClass,reflection,game,O
 0x71007c8b84,1020,CXParasiteBehavior::refl_AddFields,reflection,game,O
 0x71007c8f80,388,CXParasiteBehavior::refl_InitClass,reflection,game,O
-0x71007c9104,220,fn_71007c9104,unknown,engine/reflection?,O
+0x71007c9104,220,base::reflection::refl_GetType<CXParasiteBehavior*>,reflection,engine/reflection,O
 0x71007c91e0,220,base::reflection::refl_GetType<std::unique_ptr<CXParasiteBehavior>>,reflection,engine/reflection,O
 0x71007c92bc,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CXParasiteBehavior, std::__1::default_delete<CXParasiteBehavior>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71007c9398,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CXParasiteBehavior, std::__1::default_delete<CXParasiteBehavior>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4055,19 +4055,19 @@ address,size,name,name_source,subsystem,status
 0x71007c9ddc,388,"base::reflection::ConstKeyElementValue<base::global::CRntVector<std::__1::unique_ptr<CXParasiteBehavior, std::__1::default_delete<CXParasiteBehavior>>>>::refl_InitClass",reflection,engine/reflection,O
 0x71007c9f60,220,fn_71007c9f60,unknown,engine/reflection?,O
 0x71007ca03c,480,"base::reflection::refl_InitType<base::global::CRntVector<std::__1::unique_ptr<CXParasiteBehavior, std::__1::default_delete<CXParasiteBehavior>>>>",reflection,engine/reflection,O
-0x71007ca21c,368,fn_71007ca21c,unknown,engine/reflection?,O
+0x71007ca21c,368,base::reflection::refl_InitType<CXParasiteBehavior*>,reflection,engine/reflection,O
 0x71007ca38c,104,fn_71007ca38c,unknown,engine/reflection?,O
 0x71007ca3f4,12,fn_71007ca3f4,unknown,engine/reflection?,O
 0x71007ca400,16,fn_71007ca400,unknown,engine/reflection?,O
-0x71007ca410,20,fn_71007ca410,unknown,engine/reflection?,O
-0x71007ca424,8,fn_71007ca424,unknown,engine/reflection?,O
-0x71007ca42c,20,fn_71007ca42c,unknown,engine/reflection?,O
-0x71007ca440,8,fn_71007ca440,unknown,engine/reflection?,O
-0x71007ca448,12,fn_71007ca448,unknown,engine/reflection?,O
-0x71007ca454,12,fn_71007ca454,unknown,engine/reflection?,O
-0x71007ca460,4,fn_71007ca460,unknown,engine/reflection?,O
-0x71007ca464,20,fn_71007ca464,unknown,engine/reflection?,O
-0x71007ca478,20,fn_71007ca478,unknown,engine/reflection?,O
+0x71007ca410,20,base::reflection::ValueOps<CXParasiteBehavior*>::Equals,reflection,engine/reflection,O
+0x71007ca424,8,base::reflection::ValueOps<CXParasiteBehavior*>::Hash,reflection,engine/reflection,O
+0x71007ca42c,20,base::reflection::ValueOps<CXParasiteBehavior*>::TypeOf,reflection,engine/reflection,O
+0x71007ca440,8,base::reflection::ValueOps<CXParasiteBehavior*>::Construct,reflection,engine/reflection,O
+0x71007ca448,12,base::reflection::ValueOps<CXParasiteBehavior*>::CopyConstruct,reflection,engine/reflection,O
+0x71007ca454,12,base::reflection::ValueOps<CXParasiteBehavior*>::MoveConstruct,reflection,engine/reflection,O
+0x71007ca460,4,base::reflection::ValueOps<CXParasiteBehavior*>::Destroy,reflection,engine/reflection,O
+0x71007ca464,20,base::reflection::ValueOps<CXParasiteBehavior*>::CopyAssign,reflection,engine/reflection,O
+0x71007ca478,20,base::reflection::ValueOps<CXParasiteBehavior*>::MoveAssign,reflection,engine/reflection,O
 0x71007ca48c,352,base::reflection::refl_InitType<std::unique_ptr<CXParasiteBehavior>>,reflection,engine/reflection,O
 0x71007ca5ec,104,fn_71007ca5ec,unknown,unknown,O
 0x71007ca654,36,fn_71007ca654,unknown,unknown,O
@@ -5071,7 +5071,7 @@ address,size,name,name_source,subsystem,status
 0x71007eee34,388,CBarelyFrozenIceInfo::refl_InitClass,reflection,game,O
 0x71007eefb8,192,fn_71007eefb8,unknown,unknown,O
 0x71007ef078,196,fn_71007ef078,unknown,unknown,O
-0x71007ef13c,220,fn_71007ef13c,unknown,unknown,O
+0x71007ef13c,220,base::reflection::refl_GetType<CBarelyFrozenIceInfo*>,reflection,engine/reflection,O
 0x71007ef218,220,base::reflection::refl_GetType<std::unique_ptr<CBarelyFrozenIceInfo>>,reflection,engine/reflection,O
 0x71007ef2f4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CBarelyFrozenIceInfo, std::__1::default_delete<CBarelyFrozenIceInfo>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71007ef3d0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CBarelyFrozenIceInfo, std::__1::default_delete<CBarelyFrozenIceInfo>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -5090,19 +5090,19 @@ address,size,name,name_source,subsystem,status
 0x71007f0b64,36,fn_71007f0b64,unknown,unknown,O
 0x71007f0b88,28,fn_71007f0b88,unknown,game?,O
 0x71007f0ba4,28,fn_71007f0ba4,unknown,game/characters?,O
-0x71007f0bc0,368,fn_71007f0bc0,unknown,game?,O
+0x71007f0bc0,368,base::reflection::refl_InitType<CBarelyFrozenIceInfo*>,reflection,engine/reflection,O
 0x71007f0d30,104,fn_71007f0d30,unknown,unknown,O
 0x71007f0d98,12,fn_71007f0d98,unknown,unknown,O
 0x71007f0da4,16,fn_71007f0da4,unknown,unknown,O
-0x71007f0db4,20,fn_71007f0db4,unknown,unknown,O
-0x71007f0dc8,8,fn_71007f0dc8,unknown,unknown,O
-0x71007f0dd0,20,fn_71007f0dd0,unknown,unknown,O
-0x71007f0de4,8,fn_71007f0de4,unknown,unknown,O
-0x71007f0dec,12,fn_71007f0dec,unknown,unknown,O
-0x71007f0df8,12,fn_71007f0df8,unknown,unknown,O
-0x71007f0e04,4,fn_71007f0e04,unknown,unknown,O
-0x71007f0e08,20,fn_71007f0e08,unknown,unknown,O
-0x71007f0e1c,20,fn_71007f0e1c,unknown,unknown,O
+0x71007f0db4,20,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::Equals,reflection,engine/reflection,O
+0x71007f0dc8,8,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::Hash,reflection,engine/reflection,O
+0x71007f0dd0,20,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::TypeOf,reflection,engine/reflection,O
+0x71007f0de4,8,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::Construct,reflection,engine/reflection,O
+0x71007f0dec,12,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::CopyConstruct,reflection,engine/reflection,O
+0x71007f0df8,12,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::MoveConstruct,reflection,engine/reflection,O
+0x71007f0e04,4,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::Destroy,reflection,engine/reflection,O
+0x71007f0e08,20,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::CopyAssign,reflection,engine/reflection,O
+0x71007f0e1c,20,base::reflection::ValueOps<CBarelyFrozenIceInfo*>::MoveAssign,reflection,engine/reflection,O
 0x71007f0e30,352,base::reflection::refl_InitType<std::unique_ptr<CBarelyFrozenIceInfo>>,reflection,engine/reflection,O
 0x71007f0f90,104,fn_71007f0f90,unknown,unknown,O
 0x71007f0ff8,36,fn_71007f0ff8,unknown,unknown,O
