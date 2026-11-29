@@ -13,7 +13,7 @@ void fn_7100e71984(UnkKeyedArray<UnkIdWords4>* self, u32 capacity);
 // Gives a slot that holds no id yet another reference to the other's string.
 static inline void CopyId(base::global::CStrId* slot, const base::global::CStrId& other) {
     slot->data = other.data;
-    if (&g_unk_7101d47108->empty != slot->data)
+    if (&g_string_pool->empty != slot->data)
         ++slot->data->ref_count;
 }
 

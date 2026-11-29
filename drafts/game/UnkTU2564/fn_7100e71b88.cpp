@@ -15,14 +15,14 @@ void fn_7100e71cc4(UnkIdRecordTable<UnkIdRecord18>* self);
 
 // A value of the array: an id and four words.
 struct Unk1_7100e71b88 {
-    base::global::UnkStringData* field_0x0;  // 0x0
+    base::global::StringPoolEntry* field_0x0;  // 0x0
     u32 field_0x8[4];                        // 0x8
 };
 
 // Parallel arrays of values and id keys.
 struct Unk0_7100e71b88 {
     Unk1_7100e71b88* field_0x0;           // 0x0
-    base::global::UnkStringData** field_0x8;  // 0x8
+    base::global::StringPoolEntry** field_0x8;  // 0x8
     u32 field_0x10;                           // 0x10
     u32 field_0x14;                           // 0x14
 };
@@ -41,16 +41,16 @@ Unk0_7100e71b88* fn_7100e71b88(Unk0_7100e71b88* self, const Unk0_7100e71b88* oth
             Unk1_7100e71b88* dst = &self->field_0x0[i];
             const Unk1_7100e71b88* src = &other->field_0x0[i];
             dst->field_0x0 = src->field_0x0;
-            if (&g_unk_7101d47108->empty != dst->field_0x0)
+            if (&g_string_pool->empty != dst->field_0x0)
                 ++dst->field_0x0->ref_count;
             for (u32 j = 0; j < 4; ++j)
                 dst->field_0x8[j] = src->field_0x8[j];
         }
         self->field_0x10 = other->field_0x10;
         for (u64 i = 0; i < self->field_0x10; ++i) {
-            base::global::UnkStringData* d = other->field_0x8[i];
+            base::global::StringPoolEntry* d = other->field_0x8[i];
             self->field_0x8[i] = d;
-            if (&g_unk_7101d47108->empty != d)
+            if (&g_string_pool->empty != d)
                 ++d->ref_count;
         }
     }

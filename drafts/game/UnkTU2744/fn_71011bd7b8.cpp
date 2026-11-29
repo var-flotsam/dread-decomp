@@ -52,7 +52,7 @@ UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const bas
     UnkTaggedWidgetObject* obj = static_cast<UnkTaggedWidgetObject*>(fn_71000839a0(0x130, 0x38));
     fn_7100147d9c(obj, arg);
     if (obj) {
-        if (path.data != &g_unk_7101d47200->empty) {
+        if (path.data != &g_file_path_pool->empty) {
             if (!fn_71011bd900(reinterpret_cast<UnkResHolder2*>(obj), path)) {
                 fn_7100147df4(reinterpret_cast<UnkHolder_b0187a*>(obj));
                 fn_7100083c00(obj);
