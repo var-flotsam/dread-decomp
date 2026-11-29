@@ -59,7 +59,7 @@ inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
 // Whether `type` (not null) is T's type or derives from it.
 template <class T>
 inline bool IsKindOf(const CType* type) {
-    const CType* base = base::reflection::UnkReflTypeOf<T>::Get();
+    const CType* base = base::reflection::ValueType<T>();
     do {
         if (type == base)
             return true;

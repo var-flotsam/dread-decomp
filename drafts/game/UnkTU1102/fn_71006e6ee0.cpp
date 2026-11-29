@@ -29,7 +29,7 @@
 using base::global::CStrId;
 using base::math::CVector3D;
 using base::reflection::UnkReflTypeIdArg;
-using base::reflection::UnkReflTypeOf;
+using base::reflection::ValueType;
 
 u32 XParasiteAI_PickWeightedChoice(UnkXParasiteAI* self);
 void SetXParasiteEffectAndBindingSlots(UnkXParasiteAI* self, bool on);
@@ -142,7 +142,7 @@ static inline void Publish(CBlackboard* blackboard, UnkPropertyName* name, T* va
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = UnkReflTypeOf<T>::Get();
+            v.type = ValueType<T>();
             v.value = value;
             fn_7100332c80(section, name, &v);
         }

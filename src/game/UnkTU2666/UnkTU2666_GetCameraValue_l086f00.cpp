@@ -17,7 +17,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
-using base::reflection::UnkReflTypeOf;
+using base::reflection::ValueType;
 
 struct lua_State;
 
@@ -75,7 +75,7 @@ inline bool ReadField(UnkCameraObject_l086f00* obj, u64 key, T* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkCameraValue_l086f00 value = {UnkReflTypeOf<T>::Get(), out};
+    UnkCameraValue_l086f00 value = {ValueType<T>(), out};
     UnkCameraField_l086f00* field = cls->FindField(key);
     return field && ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field),
                                   reinterpret_cast<const UnkReflFieldObject*>(&typed),

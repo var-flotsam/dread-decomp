@@ -32,7 +32,7 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
     if (CBlackboard::CSection* found = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = base::reflection::UnkReflTypeOf<T>::Get();
+            v.type = base::reflection::ValueType<T>();
             v.value = &value;
             fn_7100332c80(found, reinterpret_cast<UnkPropertyName*>(&name), &v);
         }

@@ -36,7 +36,7 @@ template <class T>
 static inline void SetProperty(CBlackboard* blackboard, const CStrId& section_id, UnkStrIdHandle* name, T value) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8)
-            Write(section, name, base::reflection::UnkReflTypeOf<T>::Get(), &value);
+            Write(section, name, base::reflection::ValueType<T>(), &value);
     }
 }
 
