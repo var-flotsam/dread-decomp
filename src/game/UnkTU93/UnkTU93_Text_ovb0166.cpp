@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTextWriter_b0166 {
     u8 unk_0x0[0xc];
@@ -22,11 +22,11 @@ struct UnkTextWriter_b0166 {
 };
 
 struct UnkTypedValue_b0166 {
-    UnkReflObject* type;
+    ReflectedObject* type;
     u32* ptr;
 };
 
-CStrId CEnumType_GetNameOfValue(UnkReflObject* enum_type, u32 value);
+CStrId CEnumType_GetNameOfValue(ReflectedObject* enum_type, u32 value);
 
 struct UnkCountedStrData_b0166 {
     u8 pad_0x0[0x10];
@@ -46,8 +46,8 @@ static inline const char* CStr(const CStrId& id) {
 
 bool fn_71000efb88(UnkTextWriter_b0166* self, UnkTypedValue_b0166* value) {
     char* text = self->text;
-    UnkReflObject* type = value->type;
-    UnkReflObject* enum_type = type && fn_710009d50c(type->vf_0x0(), fn_710009921c()) ? type : nullptr;
+    ReflectedObject* type = value->type;
+    ReflectedObject* enum_type = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
     CStrId name = CEnumType_GetNameOfValue(enum_type, *value->ptr);
     strncpy(text, CStr(name), sizeof(self->text));
     return true;
@@ -65,8 +65,8 @@ struct UnkEnumEntry_b0166 {
 };
 
 static inline const base::reflection::CFlagsetType* FlagsetOf(UnkTypedValue_b0166* value) {
-    UnkReflObject* type = value->type;
-    return type && fn_710009d50c(type->vf_0x0(), fn_710009a11c())
+    ReflectedObject* type = value->type;
+    return type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009a11c())
                ? static_cast<const base::reflection::CFlagsetType*>(reinterpret_cast<const base::reflection::CType*>(type))
                : nullptr;
 }

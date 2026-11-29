@@ -271,7 +271,7 @@ struct UnkKiGrabTarget_A2_b65 {
 
 struct UnkKiGrabAiHolder_A2_b65 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* ai;
+    base::reflection::ReflectedObject* ai;
 };
 
 struct UnkKiGrabOwner_A2_b65 {
@@ -342,8 +342,8 @@ struct UnkChozoCommanderAI_710043e880 {
 void fn_710043e880(UnkKiGrab_A2_b65* self) {
     fn_710042692c(reinterpret_cast<UnkCommanderAttack_A2_b65*>(self));
     if (UnkKiGrabAiHolder_A2_b65* holder = self->owner->field_0x240) {
-        if (base::reflection::UnkReflObject* ai = holder->ai) {
-            if (fn_710009d50c(ai->vf_0x0(), fn_710044d0c0())) {
+        if (base::reflection::ReflectedObject* ai = holder->ai) {
+            if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044d0c0())) {
                 UnkChozoCommanderAI_710043e880* commander = reinterpret_cast<UnkChozoCommanderAI_710043e880*>(ai);
                 if (UnkKiGrabTarget_A2_b65* target = self->owner->field_0x1d0)
                     target->vf_0x168(true, commander->field_0x15a8);
@@ -400,16 +400,16 @@ void fn_7100440f5c(UnkKiGrab_A2_b65* self) {
     bool grabbed = self->field_0x13a;
     UnkKiGrabAiHolder_A2_b65* holder = self->owner->field_0x240;
     if (grabbed) {
-        base::reflection::UnkReflObject* component = reinterpret_cast<base::reflection::UnkReflObject*>(holder);
-        char* cast = fn_710009d50c(component->vf_0x0(), fn_710044e708()) ? reinterpret_cast<char*>(component)
+        base::reflection::ReflectedObject* component = reinterpret_cast<base::reflection::ReflectedObject*>(holder);
+        char* cast = fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? reinterpret_cast<char*>(component)
                                                                           : nullptr;
         cast[0x15ed2] = self->field_0x13a;
         self->owner->field_0x1d0->vf_0x180(true, false);
         return;
     }
     if (holder) {
-        if (base::reflection::UnkReflObject* ai = holder->ai) {
-            if (fn_710009d50c(ai->vf_0x0(), fn_710044d0c0())) {
+        if (base::reflection::ReflectedObject* ai = holder->ai) {
+            if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044d0c0())) {
                 if (UnkKiGrabTarget_A2_b65* target = self->owner->field_0x1d0)
                     target->vf_0x168(true, *reinterpret_cast<f32*>(reinterpret_cast<char*>(ai) + 0x15a8));
             }

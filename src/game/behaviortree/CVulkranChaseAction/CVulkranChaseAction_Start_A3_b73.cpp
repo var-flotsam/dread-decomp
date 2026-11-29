@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSelf;
 struct UnkStruct_0x68;
@@ -30,8 +30,8 @@ struct UnkVulkranChase_A3_b73 {
     u8 pad_0x0[0x18];
     char* owner;
     u8 pad_0x20[0x10];
-    UnkReflObject* ai;     // 0x30
-    UnkReflObject* cls;    // 0x38
+    ReflectedObject* ai;     // 0x30
+    ReflectedObject* cls;    // 0x38
     CStrId id;             // 0x40
     bool field_0x48;
     bool field_0x49;
@@ -64,11 +64,11 @@ void fn_71006d73f0(UnkVulkranChase_A3_b73* self) {
     self->field_0x5c = -1.0f;
     self->field_0x60 = -1.0f;
     self->id = base::global::CStrId::Empty();
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
-    UnkReflObject* vulkran = ai && fn_710009d50c(ai->vf_0x0(), fn_71006db2b8()) ? ai : nullptr;
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* vulkran = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006db2b8()) ? ai : nullptr;
     self->ai = vulkran;
-    UnkReflObject* cls = vulkran ? *reinterpret_cast<UnkReflObject**>(reinterpret_cast<char*>(vulkran) + 0x10) : nullptr;
-    self->cls = cls && fn_710009d50c(cls->vf_0x0(), fn_71006d85b4()) ? cls : nullptr;
+    ReflectedObject* cls = vulkran ? *reinterpret_cast<ReflectedObject**>(reinterpret_cast<char*>(vulkran) + 0x10) : nullptr;
+    self->cls = cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_71006d85b4()) ? cls : nullptr;
     if (*reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220)) {
         UnkVulkranTrackLink_A3_b73* link = &self->link;
         link->context = self;

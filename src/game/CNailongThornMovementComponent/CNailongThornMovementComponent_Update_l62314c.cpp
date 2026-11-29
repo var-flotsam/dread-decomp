@@ -18,7 +18,7 @@ struct UnkNailongTunables_l62314c {
     f32 range;  // 0x4d8
 };
 
-struct UnkNailongAI_l62314c : base::reflection::UnkReflObject {
+struct UnkNailongAI_l62314c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1608];
     UnkNailongTunables_l62314c* tunables;  // 0x1610
 };
@@ -49,7 +49,7 @@ void fn_710062314c(UnkThorn_l62314c* self, f32 dt) {
     if (!shooter)
         return;
     auto* ai = static_cast<UnkNailongAI_l62314c*>(shooter->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710061f464()))
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()))
         return;
     UnkActor* owner = self->owner;
     shooter = self->link->shooter;

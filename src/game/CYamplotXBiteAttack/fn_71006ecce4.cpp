@@ -21,7 +21,7 @@ using base::global::CStrId;
 using base::global::UnkStringData;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAIPathFollower;
 
@@ -60,7 +60,7 @@ struct UnkBiteOwner_l6ecce4 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
     UnkBiteAI_l6ecce4* ai;  // 0x240
 };
@@ -104,8 +104,8 @@ static inline void Flatten(CVector2D* out, const CVector3D& v) {
 
 CStrId CYamplotXBiteAttack_GetDistanceSuffixedName(UnkYamplotXBite_b57a4* attack) {
     UnkYamplotXBiteAttack_l6ecce4* self = reinterpret_cast<UnkYamplotXBiteAttack_l6ecce4*>(attack);
-    UnkReflObject* mv = self->owner->movement;
-    UnkReflObject* movement_obj = mv && fn_710009d50c(mv->vf_0x0(), fn_71010c74e0()) ? mv : nullptr;
+    ReflectedObject* mv = self->owner->movement;
+    ReflectedObject* movement_obj = mv && fn_710009d50c(mv->refl_GetDynamicClass(), fn_71010c74e0()) ? mv : nullptr;
     UnkBiteMovement_l6ecce4* movement = reinterpret_cast<UnkBiteMovement_l6ecce4*>(movement_obj);
 
     bool blocked;  // unset in the original (the search sets it)

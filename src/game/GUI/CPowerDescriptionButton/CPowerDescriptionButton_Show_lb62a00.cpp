@@ -24,7 +24,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727656e8;
 // The in-game menu's slot holding the power description composition.
 struct UnkPowerDescSlot_b62a00 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* composition;
+    base::reflection::ReflectedObject* composition;
 };
 struct UnkIngameMenuView_b62a00 {
     u8 pad_0x0[0x488];
@@ -52,10 +52,10 @@ void CPowerDescriptionButton_ApplyPowerDescription(UnkPowerDescriptionButton_b62
     UnkPowerDescSlot_b62a00* slot = menu->power_description;
     if (!slot)
         return;
-    base::reflection::UnkReflObject* composition = slot->composition;
+    base::reflection::ReflectedObject* composition = slot->composition;
     if (!composition)
         return;
-    if (!fn_710009d50c(composition->vf_0x0(), fn_7100b6343c()))
+    if (!fn_710009d50c(composition->refl_GetDynamicClass(), fn_7100b6343c()))
         return;
     if (HasText(self->name) && self->name_label)
         fn_71011ec424(self->name_label, self->name);

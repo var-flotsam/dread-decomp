@@ -49,7 +49,7 @@ struct UnkEmmyNodeSet_b55 {
     UnkNodeList_b55<UnkEmmyNode_b55> list;
 };
 
-struct UnkEmmyAI_b55 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_b55 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146c8];
     UnkEmmyNodeSet_b55 nodes;  // 0x146d0
 };
@@ -81,7 +81,7 @@ void fn_7100515cc8(UnkPatrolBase_b55* self) {
     self->field_0xa8 = 0;
     self->field_0xd0 = 0;
     UnkEmmyAI_b55* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())) {
         UnkEmmyNodeSet_b55* nodes = &ai->nodes;
         UnkEmmyNode_b55** ends = &ai->nodes.list.head;
         asm("" : "+r"(nodes), "+r"(ends));

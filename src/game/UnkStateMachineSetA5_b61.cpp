@@ -179,7 +179,7 @@ struct UnkLauncherSmA5_b61 {
 
 struct UnkMsgNode3A5_b61 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 struct UnkMsgNode2A5_b61 {
     u8 pad_0x0[0x10];
@@ -196,8 +196,8 @@ struct UnkMsgObjectA5_b61 {
 };
 
 bool fn_7100888aa8(UnkLauncherSmA5_b61* self, const UnkMsgA5_b61* message) {
-    base::reflection::UnkReflObject* obj = message->field_0x10->field_0x10->field_0x10;
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_710085fc44()))
+    base::reflection::ReflectedObject* obj = message->field_0x10->field_0x10->field_0x10;
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     void* owner = reinterpret_cast<UnkMsgObjectA5_b61*>(obj)->field_0x30;
     if (owner != (self->field_0x310 ? self->field_0x310->field_0x10 : nullptr))

@@ -96,10 +96,10 @@ struct UnkEmmyComponent_l545c8c {
 bool fn_7100546074(UnkEmmyComponent_l545c8c* self, UnkInlineString_l545c8c* name, bool* chase);
 
 static inline UnkEmmyAI_l545c8c* AsEmmyAI(void* component) {
-    base::reflection::UnkReflObject* object = static_cast<base::reflection::UnkReflObject*>(component);
+    base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(component);
     if (!object)
         return nullptr;
-    const base::reflection::CType* type = object->vf_0x0();
+    const base::reflection::CType* type = object->refl_GetDynamicClass();
     // Faithful to the original: the getter is in this unit, so its result (the class) is known and
     // the call stays only for building the class on first use.
     fn_710053b934();
@@ -107,10 +107,10 @@ static inline UnkEmmyAI_l545c8c* AsEmmyAI(void* component) {
 }
 
 static inline void* AsMovement(void* component) {
-    base::reflection::UnkReflObject* object = static_cast<base::reflection::UnkReflObject*>(component);
+    base::reflection::ReflectedObject* object = static_cast<base::reflection::ReflectedObject*>(component);
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), fn_710057134c()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_710057134c()) ? object : nullptr;
 }
 
 template <class T>

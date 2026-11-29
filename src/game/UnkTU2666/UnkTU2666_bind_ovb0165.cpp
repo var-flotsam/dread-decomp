@@ -80,7 +80,7 @@ struct UnkEntityNode_b0165 {
 struct UnkBossAi_b0165 {
     void** vtable;
     u8 pad_0x8[8];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x1140 - 0x18];
     s32 field_0x1140;
 
@@ -127,8 +127,8 @@ s32 KillCurrentBoss(lua_State* L) {
          node; node = node->next) {
         UnkEntity_b0165* entity = node->entity;
         if (UnkBossAi_b0165* boss = static_cast<UnkBossAi_b0165*>(fn_7100362248(entity))) {
-            base::reflection::UnkReflObject* part = boss->field_0x10;
-            if (part && fn_710009d50c(part->vf_0x0(), fn_71004186ec())) {
+            base::reflection::ReflectedObject* part = boss->field_0x10;
+            if (part && fn_710009d50c(part->refl_GetDynamicClass(), fn_71004186ec())) {
                 s32 next_phase = boss->field_0x1140 + 1;
                 if (next_phase < fn_7100413fe0(part)) {
                     boss->vf_0x208(next_phase, true);

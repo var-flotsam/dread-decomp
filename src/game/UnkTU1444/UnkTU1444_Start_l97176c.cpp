@@ -18,7 +18,7 @@
 using base::global::CStrId;
 
 // The enemy movement (CCharClassEnemyMovement) and its flag.
-struct UnkMovement_l97176c : base::reflection::UnkReflObject {
+struct UnkMovement_l97176c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1b0];
     bool field_0x1b8;
 };
@@ -96,7 +96,7 @@ void fn_710097176c(UnkState_l97176c* self) {
     self->state = UnkStartState_l97176c();
     if (UnkMovementHolder_l97176c* holder = self->holder) {
         UnkMovement_l97176c* movement = holder->movement;
-        if (movement && fn_710009d50c(movement->vf_0x0(), fn_710095629c()) && movement->field_0x1b8)
+        if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710095629c()) && movement->field_0x1b8)
             fn_71009719e0(self);
     }
     UnkPayload_l97176c payload;

@@ -30,7 +30,7 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" float sqrtf(float);
 
@@ -66,8 +66,8 @@ void CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget(UnkPoisonFlyDive3_ovb01
     self->field_0x58 = true;
     self->state = 1;
     self->field_0x5c = 0;
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    fn_710111094c(ai && fn_710009d50c(ai->vf_0x0(), fn_7100638be0()) ? ai : nullptr, 1);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    fn_710111094c(ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100638be0()) ? ai : nullptr, 1);
     UnkActor* other = fn_7100d7c990(self->owner);
     CVector3D d = Pos(other) - Pos(self->owner);
     f32 inv = InvLengthEps(d);
@@ -126,8 +126,8 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
         UnkPosWords_ovb0133 pos = {x, y, z};
         ok = fn_710063a7ec(registry, owner, &pos);
     }
-    if (UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240)) {
-        auto* cast = fn_710009d50c(ai->vf_0x0(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAICounter_ovb0133*>(ai)
+    if (ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240)) {
+        auto* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAICounter_ovb0133*>(ai)
                                                                   : nullptr;
         if (!(ok | (cast == nullptr))) {
             if (cast->counter >= 1)

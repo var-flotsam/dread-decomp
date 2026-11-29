@@ -60,7 +60,7 @@ __attribute__((noinline)) void* fn_71006cae2c(UnkRenderPool* pool, const CFilePa
     return node;
 }
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAbilityMultiLockon/CAbilityMultiLockon_Targets_ovb0092.cpp declares them.
 template <class Tag>
@@ -93,7 +93,7 @@ struct UnkVulkranAI_ovb0130 {
 
 struct UnkSpittailActor_ovb0130 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkSpittailLink_ovb0130 {
@@ -118,8 +118,8 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
     UnkSpittailLink_ovb0130* link = self->spawner;
     if (!link || !link->actor)
         return;
-    UnkReflObject* o = link->actor->ai;
-    if (!o || !fn_710009d50c(o->vf_0x0(), fn_71006db2b8()))
+    ReflectedObject* o = link->actor->ai;
+    if (!o || !fn_710009d50c(o->refl_GetDynamicClass(), fn_71006db2b8()))
         return;
     base::global::CRntVector<UnkHandlePtr_ovb0130>& v = reinterpret_cast<UnkVulkranAI_ovb0130*>(o)->balls;
     UnkHandleRef_ovb0130 ref(fn_7100d78378(self->owner));
@@ -140,7 +140,7 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAreaFXComponent/CAreaFXComponent_Models_ovb0081.cpp declares them.
 // As src/game/CVulkranMagmaBallMovementComponent/CVulkranMagmaBallMovementComponent.cpp defines it.
@@ -162,11 +162,11 @@ struct UnkSpittailBuiltId_ovb0130 {
 
 struct UnkSpittailBall_ovb0130 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x2e8];
     CStrId field_0x300;
     u8 pad_0x308[0x2d8];
-    UnkReflObject* field_0x5e0;
+    ReflectedObject* field_0x5e0;
     UnkModel* model;  // 0x5e8
 };
 static_assert(__builtin_offsetof(UnkSpittailBall_ovb0130, model) == 0x5e8, "layout");
@@ -177,8 +177,8 @@ static inline UnkSceneNode* Node_ovb0130(UnkModel* model) {
 
 bool CSpittailMagmaBallMovementComponent_CacheCharClassAndCreateModel(UnkSpittailBall_ovb0130* self, UnkKraidCreatureArg* arg) {
     bool result = fn_71006df684(reinterpret_cast<UnkVulkranMagmaBallMovement*>(self), arg);
-    UnkReflObject* obj = self->field_0x10;
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_71006c9848())) {
+    ReflectedObject* obj = self->field_0x10;
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006c9848())) {
         self->field_0x5e0 = nullptr;
     } else {
         self->field_0x5e0 = obj;

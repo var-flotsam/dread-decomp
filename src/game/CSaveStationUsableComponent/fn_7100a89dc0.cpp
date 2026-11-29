@@ -39,7 +39,7 @@ struct UnkSaveStationClass_la89dc0 {
 
 struct UnkSaveStation_la89dc0 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* char_class;  // 0x10
+    base::reflection::ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x18];
     UnkEntityWithSound* entity;  // 0x30
     u8 pad_0x38[0xb0];
@@ -50,8 +50,8 @@ struct UnkSaveStation_la89dc0 {
     u32 field_0x558;
 
     UnkSaveStationClass_la89dc0* CharClass() {
-        base::reflection::UnkReflObject* object = char_class;
-        return fn_710009d50c(object->vf_0x0(), fn_7100a8886c())
+        base::reflection::ReflectedObject* object = char_class;
+        return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a8886c())
                    ? reinterpret_cast<UnkSaveStationClass_la89dc0*>(object)
                    : nullptr;
     }

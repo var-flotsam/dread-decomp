@@ -56,7 +56,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMode_b152;
 struct UnkRunInfo_b152;
@@ -506,9 +506,9 @@ bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, boo
     if (void* gun = self->actor->field_0x2a8) {
         const base::global::CStrId* current = fn_71008407fc(static_cast<UnkGunComponent*>(gun));
         if (SameId_b152(*current, GameManagerIdTable().field_0x1848)) {
-            UnkReflObject* beam =
-                static_cast<UnkReflObject*>(fn_710083cd30(static_cast<UnkComponent_710035131c*>(gun)));
-            if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
+            ReflectedObject* beam =
+                static_cast<ReflectedObject*>(fn_710083cd30(static_cast<UnkComponent_710035131c*>(gun)));
+            if (beam && !fn_710009d50c(beam->refl_GetDynamicClass(), fn_71008424e8()))
                 beam = nullptr;
             if (fn_7100845fac(beam))
                 fn_7100846e64(beam, 0x10);
@@ -600,9 +600,9 @@ bool IsCapsuleSweepAheadInFacingDirectionClear(UnkMove_b152* self) {
 }
 
 void fn_71009ec7b4(UnkMove_b152* self) {
-    UnkReflObject* gun = static_cast<UnkReflObject*>(
+    ReflectedObject* gun = static_cast<ReflectedObject*>(
         self->actor->field_0x2a8);
-    if (gun && fn_710009d50c(gun->vf_0x0(), fn_7100857564()))
+    if (gun && fn_710009d50c(gun->refl_GetDynamicClass(), fn_7100857564()))
         fn_710085b76c(gun, true);
     UnkAirTarget_B71a6* target = reinterpret_cast<UnkAirTarget_B71a6*>(self->field_0x2cf8);
     CallVf<void>(self->mode, 0x60);
@@ -618,12 +618,12 @@ void fn_71009ec94c(UnkMove_b152* self) {
 UnkHitFlags_b152 fn_71009ecd98(UnkMove_b152* self, UnkHitInfo_b152* hit) {
     u32 flags = StaticZero_b152().value;
     UnkHitFlags_b152 result(flags);
-    base::reflection::UnkReflObject* tile =
-        reinterpret_cast<base::reflection::UnkReflObject*>(hit->field_0x0->field_0x10->field_0x10);
-    if (tile && fn_710009d50c(tile->vf_0x0(), fn_7100ca0484())) {
-        UnkReflObject* gun = static_cast<UnkReflObject*>(
+    base::reflection::ReflectedObject* tile =
+        reinterpret_cast<base::reflection::ReflectedObject*>(hit->field_0x0->field_0x10->field_0x10);
+    if (tile && fn_710009d50c(tile->refl_GetDynamicClass(), fn_7100ca0484())) {
+        ReflectedObject* gun = static_cast<ReflectedObject*>(
             self->actor->field_0x2a8);
-        if (gun && fn_710009d50c(gun->vf_0x0(), fn_7100857564()) && fn_710085aa5c(gun, tile, hit)) {
+        if (gun && fn_710009d50c(gun->refl_GetDynamicClass(), fn_7100857564()) && fn_710085aa5c(gun, tile, hit)) {
             flags |= 1;
             result.bits = flags;
         }

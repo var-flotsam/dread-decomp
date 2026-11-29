@@ -143,7 +143,7 @@ struct UnkDoor_b0251;
 void fn_71008d1944(UnkDoor_b0251* self, bool on);
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkDoorLock;
 struct UnkDoorFlag_b0251 {
@@ -157,7 +157,7 @@ extern CType g_unk_7172731af8 __attribute__((visibility("hidden")));
 
 struct UnkDoorLink_b0251 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;
+    ReflectedObject* object;
 };
 
 void fn_71008cde78(UnkDoorFlag_b0251* self, bool on) {
@@ -173,8 +173,8 @@ void fn_71008cde78(UnkDoorFlag_b0251* self, bool on) {
         auto* h = reinterpret_cast<UnkDoorLink_b0251**>(list->data)[i];
         if (!h || !h->object)
             continue;
-        UnkReflObject* obj = h->object;
-        const CType* type = obj->vf_0x0();
+        ReflectedObject* obj = h->object;
+        const CType* type = obj->refl_GetDynamicClass();
         fn_71008cb078();
         if (fn_710009d50c(type, &g_unk_7172731af8))
             BreakDoorVignettesAndNotifyDoorOpened(reinterpret_cast<UnkDoorLock*>(obj));

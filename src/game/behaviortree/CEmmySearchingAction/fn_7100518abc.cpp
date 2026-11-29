@@ -41,7 +41,7 @@ struct UnkEmptyStrId_l518abc {
     CStrId& Id() { return *reinterpret_cast<CStrId*>(storage); }
 };
 
-struct UnkEmmyAI_l518abc : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l518abc : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1258];
     CBlackboard blackboard;  // 0x1260
 };
@@ -99,7 +99,7 @@ void fn_7100518abc(UnkEmmySearchingAction_l518abc* self) {
 
     UnkWeakTarget* animation = self->actor->animation;
     UnkEmmyAI_l518abc* ai = self->actor->ai;
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
 
     UnkEmptyStrId_l518abc empty;

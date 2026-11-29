@@ -393,14 +393,14 @@ struct UnkMmOwner3_b0199 {
     base::global::CRntVector<CStrId> hidden_kinds;
 };
 
-bool fn_7100e9d578(UnkMmOwner3_b0199* self, base::reflection::UnkReflObject* obj) {
+bool fn_7100e9d578(UnkMmOwner3_b0199* self, base::reflection::ReflectedObject* obj) {
     if (!obj)
         return false;
-    if (fn_710009d50c(obj->vf_0x0(), fn_71008259c4())) {
+    if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_71008259c4())) {
         base::global::CRntVector<CStrId>* kinds = &self->hidden_kinds;
         fn_7100e9565c(kinds, &g_unk_71727c8358);
         fn_7100e9565c(kinds, &g_unk_71727c8360);
-    } else if (fn_710009d50c(obj->vf_0x0(), fn_710082d5b8())) {
+    } else if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_710082d5b8())) {
         base::global::CRntVector<CStrId>* kinds = &self->hidden_kinds;
         fn_7100e9565c(kinds, &g_unk_71727c8368);
         fn_7100e9565c(kinds, &g_unk_71727c8370);

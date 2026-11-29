@@ -19,12 +19,12 @@
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // This unit's parser callbacks.
 extern UnkParseCallbacks g_unk_71726ad6b8 __attribute__((visibility("hidden")));
 
-struct UnkPlaythroughFile_l2ec894 : UnkReflObject {
+struct UnkPlaythroughFile_l2ec894 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -59,7 +59,7 @@ bool CPlaythrough_ReadReflectedFieldsFromFile(UnkPlaythroughFile_l2ec894* self, 
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

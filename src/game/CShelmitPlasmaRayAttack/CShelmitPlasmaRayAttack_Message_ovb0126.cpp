@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlasmaRaySender_ovb0126 {
     u8 pad_0x0[0x38];
@@ -30,7 +30,7 @@ struct UnkPlasmaRayMessage_ovb0126 {
 
 struct UnkPlasmaRayOwner_ovb0126 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;
+    ReflectedObject* ai;
 };
 
 struct UnkPlasmaRayTarget_ovb0126 {
@@ -64,8 +64,8 @@ bool fn_71006b6540(UnkPlasmaRayAttack_ovb0126* self, const UnkPlasmaRayMessage_o
     UnkPlasmaRayOwner_ovb0126* owner = self->owner;
     if (!owner)
         return true;
-    UnkReflObject* ai = owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71006b98c0()))
+    ReflectedObject* ai = owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006b98c0()))
         return true;
     if (!self->target || id->data == &g_unk_7101d47108->empty)
         return true;

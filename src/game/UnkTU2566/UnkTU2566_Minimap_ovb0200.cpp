@@ -320,7 +320,7 @@ struct UnkUsableInfo_b0200 {
     u8 pad_0x0[0x30];
 };
 
-struct UnkUsable_b0200 : base::reflection::UnkReflObject {
+struct UnkUsable_b0200 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     UnkUsableInfo_b0200* info;  // 0x18
     u8 pad_0x20[0xc0];
@@ -330,8 +330,8 @@ struct UnkUsable_b0200 : base::reflection::UnkReflObject {
 struct UnkSelf_b0200;
 void fn_7100e9af80(UnkSelf_b0200* self, UnkUsableInfo_b0200* info);
 
-u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::UnkReflObject* object) {
-    if (object && fn_710009d50c(object->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(fn_7100a9bcec()))) {
+u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::ReflectedObject* object) {
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(fn_7100a9bcec()))) {
         UnkUsable_b0200* usable = static_cast<UnkUsable_b0200*>(object);
         UnkTypedValue v;
         UnkGameManager* manager = g_unk_7101d47310;

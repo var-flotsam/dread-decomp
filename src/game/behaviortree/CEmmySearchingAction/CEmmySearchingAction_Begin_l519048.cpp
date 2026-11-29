@@ -36,7 +36,7 @@ struct UnkEmmyTarget_l519048 {
     UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(this); }
 };
 
-struct UnkEmmyMovement_l519048 : base::reflection::UnkReflObject {
+struct UnkEmmyMovement_l519048 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1868];
     UnkObject_0x100 target;  // 0x1870
     bool hasTarget;          // 0x1970
@@ -45,7 +45,7 @@ struct UnkEmmyMovement_l519048 : base::reflection::UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkEmmyMovement_l519048, listener) == 0x19e0, "layout");
 
-struct UnkEmmyAI_l519048 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l519048 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x29410];
     u8 timer[0xb0c];  // 0x29418
     bool busy;        // 0x29f24
@@ -76,7 +76,7 @@ static_assert(__builtin_offsetof(UnkEmmySearchingAction_l519048, listener) == 0x
 
 void fn_7100519048(UnkEmmySearchingAction_l519048* self) {
     UnkEmmyAI_l519048* ai = self->actor->ai;
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
     if (self->searching)
         return;
@@ -87,7 +87,7 @@ void fn_7100519048(UnkEmmySearchingAction_l519048* self) {
 
     bool canLeave = CEmmySearchingAction_ShouldDeferSearchStart(reinterpret_cast<UnkEmmySearchingAction_A3_b67*>(self));
     UnkEmmyMovement_l519048* movement = self->actor->movement;
-    if (movement && !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+    if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     if (canLeave) {
         if (movement) {

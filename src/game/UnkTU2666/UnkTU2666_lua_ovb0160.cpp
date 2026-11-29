@@ -52,7 +52,7 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 #include "base/reflection/TypeObject.h"
@@ -564,7 +564,7 @@ s32 AddEntityToUpdateInCutscene(lua_State* L) {
             owner = FindById(manager, id, g_unk_71727bebb8);
         }
         if (owner)
-            fn_71011991c4(g_unk_7101d47330, reinterpret_cast<UnkReflObject*>(owner));
+            fn_71011991c4(g_unk_7101d47330, reinterpret_cast<ReflectedObject*>(owner));
     }
     return 0;
 }
@@ -579,7 +579,7 @@ s32 RemoveEntityToUpdateInCutscene(lua_State* L) {
             owner = FindById(manager, id, g_unk_71727bebb8);
         }
         if (owner)
-            fn_7101198450(g_unk_7101d47330, reinterpret_cast<UnkReflObject*>(owner));
+            fn_7101198450(g_unk_7101d47330, reinterpret_cast<ReflectedObject*>(owner));
     }
     return 0;
 }

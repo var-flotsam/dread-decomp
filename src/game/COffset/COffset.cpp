@@ -5,13 +5,13 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_7100622194(UnkReflObject* ai);
+bool fn_7100622194(ReflectedObject* ai);
 
 struct UnkNailongOther {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;
+    ReflectedObject* ai;
 };
 
 struct UnkNailongOffsets {
@@ -22,8 +22,8 @@ struct UnkNailongOffsets {
 };
 
 f32 fn_7100615118(UnkNailongOffsets* self, UnkNailongOther* other) {
-    UnkReflObject* ai = other->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710061f464()) && fn_7100622194(ai))
+    ReflectedObject* ai = other->ai;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) && fn_7100622194(ai))
         return self->field_0x76c;
     return self->field_0x414;
 }

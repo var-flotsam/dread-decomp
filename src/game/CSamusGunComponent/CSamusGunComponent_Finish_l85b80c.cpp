@@ -93,8 +93,8 @@ void fn_710085b80c(UnkSamusGun_l85b80c* self) {
     ApplyReset(self);
     ApplyBeamChange(self);
     fn_7100839d70(reinterpret_cast<UnkGun_ovb0091*>(self));
-    auto* animation = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x220);
-    if (animation && fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+    auto* animation = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x220);
+    if (animation && fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         base::reflection::refl_EmitU32(animation, 0xa218d351a57ec697, 0x5d523009b8f43e5f, 0x82, &g_unk_710164b958,
                                        &g_unk_717276974c);
 }

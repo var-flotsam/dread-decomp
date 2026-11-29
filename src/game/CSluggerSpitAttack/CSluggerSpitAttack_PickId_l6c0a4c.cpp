@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_7172707bd0[4];
 
@@ -26,7 +26,7 @@ struct UnkSluggerMovementPart {
 
 struct UnkSluggerMovement {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 
 struct UnkSluggerSpitAttack_PickId {
@@ -39,9 +39,9 @@ const CStrId* CSluggerSpitAttack_SelectAcidballInitAnim(UnkSluggerSpitAttack_Pic
         return &base::global::CStrId::Empty();
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     UnkSluggerMovement* movement = static_cast<UnkSluggerMovement*>(self->owner->field_0x218);
-    UnkReflObject* part = movement ? movement->field_0x10 : nullptr;
+    ReflectedObject* part = movement ? movement->field_0x10 : nullptr;
     UnkSluggerMovementPart* enemy = nullptr;
-    if (part && fn_710009d50c(part->vf_0x0(), fn_710095629c()))
+    if (part && fn_710009d50c(part->refl_GetDynamicClass(), fn_710095629c()))
         enemy = reinterpret_cast<UnkSluggerMovementPart*>(part);
     if (!self->owner)
         return &base::global::CStrId::Empty();

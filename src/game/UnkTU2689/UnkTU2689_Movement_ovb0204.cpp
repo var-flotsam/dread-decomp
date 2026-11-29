@@ -101,7 +101,7 @@ struct UnkPlayer;
 
 struct UnkHitLink1_b0204 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
 struct UnkHitLink0_b0204 {
     u8 pad_0x0[0x10];
@@ -142,10 +142,10 @@ bool fn_71010d9638(UnkHitOwner_b0204* self, UnkHit_b0204* hit, UnkTileQuery_A3_b
     UnkHitLink0_b0204* l0 = hit->link;
     if (!l0->link)
         return false;
-    base::reflection::UnkReflObject* group = l0->link->object;
+    base::reflection::ReflectedObject* group = l0->link->object;
     if (!group)
         return false;
-    if (!fn_710009d50c(group->vf_0x0(), fn_7100ca0484()))
+    if (!fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return false;
     union {
         f32 f[3];
@@ -195,7 +195,7 @@ struct UnkSceneLink_b0204 {
 
 struct UnkBossActor_b0204 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkBossComponent_b0204 {
@@ -215,10 +215,10 @@ void fn_71010db084(void* unused, void* arg) {
     auto* actor = static_cast<UnkBossActor_b0204*>(link->field_0x10);
     if (!actor)
         return;
-    base::reflection::UnkReflObject* c = actor->field_0x240;
+    base::reflection::ReflectedObject* c = actor->field_0x240;
     if (!c)
         return;
-    if (fn_710009d50c(c->vf_0x0(), fn_71003ab524())) {
+    if (fn_710009d50c(c->refl_GetDynamicClass(), fn_71003ab524())) {
         auto* b = reinterpret_cast<UnkBossComponent_b0204*>(c);
         reinterpret_cast<void (*)(UnkBossComponent_b0204*, void*)>(b->vtable[0x7b8 / 8])(b, arg);
     }
@@ -373,7 +373,7 @@ void fn_71010da468(UnkMoveCopy_b0204* self, UnkMoveSource_b0204* other) {
         return;
     UnkMoveCopy_b0204* dst = other->field_0x1f0;
     if (dst) {
-        const base::reflection::CClass* cls = reinterpret_cast<base::reflection::UnkReflObject*>(dst)->vf_0x0();
+        const base::reflection::CClass* cls = reinterpret_cast<base::reflection::ReflectedObject*>(dst)->refl_GetDynamicClass();
         fn_71010d68bc();
         if (!fn_710009d50c(cls, &g_unk_7172a03fd0))
             dst = nullptr;

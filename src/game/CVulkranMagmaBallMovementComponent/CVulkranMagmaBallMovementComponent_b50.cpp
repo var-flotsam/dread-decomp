@@ -11,16 +11,16 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkMagmaArea_b50 : UnkReflObject {
+struct UnkMagmaArea_b50 : ReflectedObject {
     u8 pad_0x8[0xca9];
     bool disabled;  // 0xcb1
 };
 
 struct UnkMagmaHandle_b50 {
     u8 pad_0x0[0x10];
-    UnkReflObject* target;
+    ReflectedObject* target;
 };
 
 struct UnkMagmaList_b50 {
@@ -60,8 +60,8 @@ bool CVulkranMagmaBallMovementComponent_IsInLavaPool(UnkMagmaBall_b50* self) {
         UnkMagmaHandle_b50* handle = *it;
         if (!handle)
             continue;
-        UnkReflObject* target = handle->target;
-        if (!target || !fn_710009d50c(target->vf_0x0(), fn_71008fb79c()))
+        ReflectedObject* target = handle->target;
+        if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), fn_71008fb79c()))
             continue;
         UnkMagmaArea_b50* area = static_cast<UnkMagmaArea_b50*>(target);
         if (area->disabled)

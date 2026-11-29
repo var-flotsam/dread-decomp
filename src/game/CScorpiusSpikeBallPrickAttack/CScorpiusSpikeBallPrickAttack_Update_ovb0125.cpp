@@ -13,13 +13,13 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHelper;
 struct UnkGasAttack;
 extern __attribute__((visibility("hidden"))) char g_unk_71727037a0[];
 
-struct UnkScorpiusPathAI_ovb0125 : UnkReflObject {
+struct UnkScorpiusPathAI_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x60];
     UnkVec3f* points;  // 0x68
     u32 count;         // 0x70
@@ -50,16 +50,16 @@ struct UnkScorpiusSpikeBallPrickAttack_ovb0125 {
     f32 distance;   // 0x34
 };
 
-struct UnkScorpiusModeAI_ovb0125 : UnkReflObject {
+struct UnkScorpiusModeAI_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x1138];
     s32 mode;  // 0x1140
 };
 
 static inline UnkScorpiusPathAI_ovb0125* ScorpiusAI(UnkActor* actor) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(actor->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(actor->field_0x240);
     if (!ai)
         return nullptr;
-    return fn_710009d50c(ai->vf_0x0(), fn_7100690c74()) ? static_cast<UnkScorpiusPathAI_ovb0125*>(ai) : nullptr;
+    return fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100690c74()) ? static_cast<UnkScorpiusPathAI_ovb0125*>(ai) : nullptr;
 }
 
 void fn_710068b9a0(UnkScorpiusSpikeBallPrickAttack_ovb0125* self, void* unused, UnkActor* target) {
@@ -85,8 +85,8 @@ void fn_710068b9a0(UnkScorpiusSpikeBallPrickAttack_ovb0125* self, void* unused, 
 static inline void Restart(UnkScorpiusSpikeBallPrickAttack_ovb0125* self) {
     f32 x = self->owner->field_0x44;
     f32 dx = __builtin_fabsf(x - fn_7100d7c990(self->owner)->field_0x44);
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    auto* ai = fn_710009d50c(object->vf_0x0(), fn_7100690c74()) ? static_cast<UnkScorpiusModeAI_ovb0125*>(object) : nullptr;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    auto* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_7100690c74()) ? static_cast<UnkScorpiusModeAI_ovb0125*>(object) : nullptr;
     s32 r;
     switch (ai->mode) {
     case 0:

@@ -15,13 +15,13 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGrappleAnswer_b50;
 
 
-struct UnkBeamAnimation_ovb0138 : UnkReflObject {
-    u8 pad[0x530 - sizeof(UnkReflObject)];
+struct UnkBeamAnimation_ovb0138 : ReflectedObject {
+    u8 pad[0x530 - sizeof(ReflectedObject)];
     u32 field_0x530;
 };
 
@@ -46,7 +46,7 @@ struct UnkSPBOwner_l85db1c {
     u8 pad_0x68[0x1e0 - 0x68];
     UnkScriptCaller* script;  // 0x1e0
     u8 pad_0x1e8[0x220 - 0x1e8];
-    UnkReflObject* animation;  // 0x220
+    ReflectedObject* animation;  // 0x220
     void* field_0x228;
     u8 pad_0x230[0x2b0 - 0x230];
     void* field_0x2b0;
@@ -124,8 +124,8 @@ bool CSPBGun_FireShotSpread(UnkSPBGun_l85db1c* self, UnkSPBShot_l85db1c* shot) {
         dir.y = 0.0f;
         dir.z = 0.0f;
         u32 id = 0;
-        if (UnkReflObject* animation = self->owner->animation) {
-            if (fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+        if (ReflectedObject* animation = self->owner->animation) {
+            if (fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
                 id = static_cast<UnkBeamAnimation_ovb0138*>(animation)->field_0x530;
             fn_710034f54c(self->owner->field_0x2b0, id, &dir);
         }

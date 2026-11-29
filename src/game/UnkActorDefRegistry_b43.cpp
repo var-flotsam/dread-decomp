@@ -21,7 +21,7 @@ struct UnkActorDefKey_b43a3 {
     u32 hash_hi;
 };
 
-struct UnkActorDef_b43a3 : base::reflection::UnkReflObject {
+struct UnkActorDef_b43a3 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x90];
     UnkActorDefKey_b43a3* key;  // 0x98
 };
@@ -68,7 +68,7 @@ bool fn_710119dd94(UnkActorTable_b43a3* self, UnkActorWithDef_b43a3* actor) {
     UnkActorDef_b43a3* def = actor->def;
     if (!def)
         return false;
-    if (!fn_710009d50c(def->vf_0x0(), fn_7100254b14()))
+    if (!fn_710009d50c(def->refl_GetDynamicClass(), fn_7100254b14()))
         return false;
     if (self->count == 0)
         return false;

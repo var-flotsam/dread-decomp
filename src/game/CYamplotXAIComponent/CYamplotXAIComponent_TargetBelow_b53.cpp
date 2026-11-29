@@ -11,7 +11,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkYamplotLimits_b53 {
     u8 pad_0x0[0x90];
@@ -29,14 +29,14 @@ static inline CVector3D GetPosition_b53(const UnkActor* actor) {
     return CVector3D{x, y, z};
 }
 
-static inline UnkReflObject* GetMovement_b53(UnkActor* actor) {
-    return *reinterpret_cast<UnkReflObject**>(reinterpret_cast<char*>(actor) + 0x1f0);
+static inline ReflectedObject* GetMovement_b53(UnkActor* actor) {
+    return *reinterpret_cast<ReflectedObject**>(reinterpret_cast<char*>(actor) + 0x1f0);
 }
 
 bool fn_71006f230c(UnkYamplotXAIComponent_b53* self) {
     UnkActor* target = fn_7100d7c990(self->actor);
-    UnkReflObject* movement = GetMovement_b53(self->actor);
-    if (movement && !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movement = GetMovement_b53(self->actor);
+    if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     UnkYamplotLimits_b53* limits = fn_71010cc3a4(movement) == 1
         ? reinterpret_cast<UnkYamplotLimits_b53*>(reinterpret_cast<char*>(movement) + 0x8e8)

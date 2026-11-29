@@ -20,7 +20,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const UnkTakumakuDir_b58 g_unk_710164a7a0 __attribute__((visibility("hidden")));
 extern const UnkTakumakuDir_b58 g_unk_710164a7ac __attribute__((visibility("hidden")));
@@ -75,11 +75,11 @@ struct __attribute__((packed)) UnkTakumakuTarget_ovb0135 {
 // The Takumaku AI component (CTakumakuAIComponent).
 struct UnkTakumakuAI_ovb0135 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x13d4 - 0x18];
     f32 field_0x13d4;
     u8 pad_0x13d8[0x1610 - 0x13d8];
-    UnkReflObject* field_0x1610;
+    ReflectedObject* field_0x1610;
     u8 pad_0x1618[0x14699 - 0x1618];
     UnkTakumakuTarget_ovb0135 target;  // 0x14699
     u8 pad_0x146a8[0x14759 - 0x146a8];
@@ -123,8 +123,8 @@ static inline f32 Sign(f32 v) {
 }
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline bool IsA(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), Getter());
+static inline bool IsA(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), Getter());
 }
 
 // The target's position: the AI component's target point when it has one.
@@ -259,9 +259,9 @@ bool fn_71006d0494(UnkTakumakuDash_ovb0135* self, const UnkTakumakuMessage_ovb01
     switch (message->kind) {
     case 3: {
         UnkTakumakuCharClass_ovb0135* char_class = nullptr;
-        auto* ai_obj = static_cast<UnkReflObject*>(self->actor->field_0x240);
+        auto* ai_obj = static_cast<ReflectedObject*>(self->actor->field_0x240);
         if (ai_obj && IsA<fn_71006d3ba8>(ai_obj)) {
-            UnkReflObject* obj = reinterpret_cast<UnkTakumakuAI_ovb0135*>(ai_obj)->field_0x1610;
+            ReflectedObject* obj = reinterpret_cast<UnkTakumakuAI_ovb0135*>(ai_obj)->field_0x1610;
             if (obj && IsA<fn_71006d2174>(obj))
                 char_class = reinterpret_cast<UnkTakumakuCharClass_ovb0135*>(obj);
         }

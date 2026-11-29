@@ -12,17 +12,17 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_710062ae0c();
-void fn_710062cd74(UnkReflObject* ai, f32 value);
+void fn_710062cd74(ReflectedObject* ai, f32 value);
 
 struct UnkObsydomithonOwner_A3_b73 {
     u8 pad_0x0[0x220];
     UnkWeakTarget* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkObsydomithonTrackLink_A3_b73 {
@@ -47,10 +47,10 @@ struct UnkObsydomithonAttack_A3_b73 {
 
 void fn_7100629b14(UnkObsydomithonAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* ai = nullptr;
+    ReflectedObject* ai = nullptr;
     if (self->owner) {
         ai = self->owner->field_0x240;
-        if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710062c51c()))
+        if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c()))
             ai = nullptr;
     }
     UnkWeakTarget* track = self->owner ? self->owner->field_0x220 : nullptr;

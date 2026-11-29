@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71006a5d94();
@@ -46,8 +46,8 @@ void fn_71006a441c(UnkShakernautAttack_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 0;
     self->field_0x34 = 0;
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
-    UnkReflObject* shakernaut = fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()) ? ai : nullptr;
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* shakernaut = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? ai : nullptr;
     f32* pair = reinterpret_cast<f32*>(reinterpret_cast<char*>(shakernaut) + 0x14810);
     self->field_0x34 = pair[0] + pair[1] * 0.0f > 0.0f ? 2 : 1;
     self->anim = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);

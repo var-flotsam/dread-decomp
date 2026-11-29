@@ -31,7 +31,7 @@ struct UnkUnit1452Owner_b56 {
 
 struct UnkUnit1452_b56;
 
-struct UnkUnit1452Message_b56 : base::reflection::UnkReflObject {
+struct UnkUnit1452Message_b56 : base::reflection::ReflectedObject {
     base::global::UnkStringData* field_0x8;
     base::global::UnkStringData* field_0x10;  // CStrId
 };
@@ -50,7 +50,7 @@ static inline void SendParams_b56(void* target, u64 hash, UnkSendMode_b56 mode, 
 }
 
 void fn_7100980234(UnkUnit1452_b56* self, UnkUnit1452Message_b56* msg) {
-    if (!fn_710009d50c(msg->vf_0x0(), fn_7100cc21a8()))
+    if (!fn_710009d50c(msg->refl_GetDynamicClass(), fn_7100cc21a8()))
         return;
     UnkUnit1452Owner_b56* owner = fn_710097f1b8(self);
     void* target = owner->field_0x220;

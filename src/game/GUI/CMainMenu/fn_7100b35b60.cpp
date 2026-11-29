@@ -114,8 +114,8 @@ static inline UnkBagValue_lb35b60* FindValue_lb35b60(UnkPropBag* bag, u64 key) {
     return std::find_if(first, last, [key](const UnkBagValue_lb35b60& v) { return v.key == key; }).p;
 }
 
-static inline base::reflection::UnkReflObject* Owner(UnkMainMenu_lb35b60* self) {
-    return reinterpret_cast<base::reflection::UnkReflObject*>(self);
+static inline base::reflection::ReflectedObject* Owner(UnkMainMenu_lb35b60* self) {
+    return reinterpret_cast<base::reflection::ReflectedObject*>(self);
 }
 
 void CMainMenu_HandleGuiEvent(UnkMainMenu_lb35b60* self, UnkMenuEvent_lb35b60* ev) {
