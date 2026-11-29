@@ -5614,7 +5614,7 @@ address,size,name,name_source,subsystem,status
 0x7100df31b8,328,fn_7100df31b8,unknown,unknown,O
 0x7100df3300,280,fn_7100df3300,unknown,game/components?,O
 0x7100df3418,176,fn_7100df3418,unknown,game/player?,O
-0x7100df34c8,1212,fn_7100df34c8,unknown,unknown,U
+0x7100df34c8,1212,fn_7100df34c8,unknown,unknown,O
 0x7100df3984,3176,fn_7100df3984,unknown,unknown,U
 0x7100df45ec,36,fn_7100df45ec,unknown,game/player?,O
 0x7100df4610,796,fn_7100df4610,unknown,unknown,m
