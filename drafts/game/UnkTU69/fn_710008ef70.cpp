@@ -17,10 +17,10 @@
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 // A value name, as fn_710009b050 returns them (src/base/reflection/UnkEnumValueNames.cpp).
@@ -51,7 +51,7 @@ struct UnkEnumNames : base::global::CRntVector<UnkEnumName> {
 
 struct UnkEnumType;
 UnkEnumNames fn_710009b050(const UnkEnumType* type);
-CFunction* fn_71000979a0(CClass* self, CVariable* field, const UnkReflAttrKey& key);
+CFunction* fn_71000979a0(CClass* self, CVariable* field, const AttributeKey& key);
 
 // An attribute's value: its type, and the value inline when it fits in 8 bytes (else through
 // field_0x0).
@@ -88,7 +88,7 @@ struct UnkAttrSet_l08ef70 {
     const void** keys;
     u32 count;
 
-    const UnkAttrValue_l08ef70* Find(const UnkReflAttrKey& key) const {
+    const UnkAttrValue_l08ef70* Find(const AttributeKey& key) const {
         for (u32 i = 0; i < count; ++i)
             if (keys[i] == key.name.data)
                 return &values[i];
@@ -97,7 +97,7 @@ struct UnkAttrSet_l08ef70 {
     const UnkAttrValue_l08ef70* End() const { return values + count; }
 
     // A copy of the value under `key` (an empty value without one).
-    UnkAttrValue_l08ef70 Get(const UnkReflAttrKey& key) const {
+    UnkAttrValue_l08ef70 Get(const AttributeKey& key) const {
         const UnkAttrValue_l08ef70* found = Find(key);
         return found != End() ? UnkAttrValue_l08ef70(*found) : UnkAttrValue_l08ef70();
     }
@@ -107,7 +107,7 @@ struct UnkAttrSet_l08ef70 {
 // A member field of a class (0xb0 bytes): its type object and its attributes.
 struct UnkClassField_l08ef70 {
     u8 pad_0x0[0x10];
-    UnkReflObject* type;  // 0x10
+    ReflectedObject* type;  // 0x10
     u8 pad_0x18[0x20];
     UnkAttrSet_l08ef70 attrs;  // 0x38
     u8 pad_0x50[0x60];
@@ -117,12 +117,12 @@ static_assert(sizeof(UnkClassField_l08ef70) == 0xb0, "UnkClassField_l08ef70 layo
 // A collection type: its element's type object at +0xf0.
 struct UnkCollectionType_l08ef70 {
     u8 pad_0x0[0xf0];
-    UnkReflObject* element;
+    ReflectedObject* element;
 };
 
 // Whether the type object is of the class `get` returns (its dynamic class asked first).
 static inline bool IsA(const CType* type, const CClass* (*get)()) {
-    const CClass* dynamic = reinterpret_cast<const UnkReflObject*>(type)->vf_0x0();
+    const CClass* dynamic = reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass();
     return fn_710009d50c(dynamic, get());
 }
 

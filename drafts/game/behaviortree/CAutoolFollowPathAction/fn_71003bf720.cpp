@@ -17,7 +17,7 @@
 #include <math.h>
 
 using base::global::CRntVector;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264d0[];
 extern f32* g_unk_71726beb18;
@@ -130,7 +130,7 @@ struct UnkAutoolState_l3bf720 {
     u32 field_0x108;
 };
 
-struct UnkAutoolAI_l3bf720 : UnkReflObject {
+struct UnkAutoolAI_l3bf720 : ReflectedObject {
     u8 pad_0x8[0x14670];
     UnkAutoolState_l3bf720 state;  // 0x14678
 };
@@ -146,10 +146,10 @@ static bool UnkIsNearZero(f32 v) {
 
 void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->actor->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->actor->field_0x240);
     if (!object)
         return;
-    UnkAutoolAI_l3bf720* ai = fn_710009d50c(object->vf_0x0(), fn_71003c2a94())
+    UnkAutoolAI_l3bf720* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_71003c2a94())
                                   ? static_cast<UnkAutoolAI_l3bf720*>(object)
                                   : nullptr;
     if (!ai)
@@ -240,9 +240,9 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
     params.has_0x44 = true;
     params.field_0x18 = state->field_0x108;
     params.has_0x18 = true;
-    UnkReflObject* ai_class = *reinterpret_cast<UnkReflObject**>(reinterpret_cast<u8*>(ai) + 0x10);
+    ReflectedObject* ai_class = *reinterpret_cast<ReflectedObject**>(reinterpret_cast<u8*>(ai) + 0x10);
     if (ai_class)
-        fn_710009d50c(ai_class->vf_0x0(), fn_71003c855c());
+        fn_710009d50c(ai_class->refl_GetDynamicClass(), fn_71003c855c());
     params.field_0x4c = *reinterpret_cast<u32*>(g_unk_71726beb18 + 0xf);
     params.has_0x4c = true;
     UnkPart48 part(*reinterpret_cast<UnkPart48*>(reinterpret_cast<u8*>(ai) + 0x14730));

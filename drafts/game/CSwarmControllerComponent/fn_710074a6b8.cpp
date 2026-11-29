@@ -50,7 +50,7 @@ struct UnkSwarmSoundHandle_l74a6b8 {
 };
 
 // A sound preset (sound::CAudioPreset when the class check passes): its name.
-struct UnkSwarmAudioPreset_l74a6b8 : base::reflection::UnkReflObject {
+struct UnkSwarmAudioPreset_l74a6b8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x50];
     CStrId name;  // 0x58
 };
@@ -66,7 +66,7 @@ struct UnkSwarmSoundRecord_l74a6b8 {
     // The preset's name, or the empty id when there is no preset.
     const CStrId& PresetName() const {
         UnkSwarmAudioPreset_l74a6b8* p = preset;
-        if (p && fn_710009d50c(p->vf_0x0(), fn_710102df18()))
+        if (p && fn_710009d50c(p->refl_GetDynamicClass(), fn_710102df18()))
             return p->name;
         return g_unk_7101d470e0;
     }

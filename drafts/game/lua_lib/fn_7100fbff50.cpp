@@ -15,7 +15,7 @@ using base::global::UnkStrIdBase;
 using base::global::UnkStringPool;
 using base::reflection::CEnumType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLuaArgReader_lfbff50 {
     u8 pad_0x0[0x10];
@@ -54,7 +54,7 @@ static inline bool ReadStrId(lua_State* L, int index, UnkStrIdBase* out) {
 static inline const CEnumType* AsEnumType(void* type) {
     if (!type)
         return nullptr;
-    const CType* cls = reinterpret_cast<const CType*>(static_cast<UnkReflObject*>(type)->vf_0x0());
+    const CType* cls = reinterpret_cast<const CType*>(static_cast<ReflectedObject*>(type)->refl_GetDynamicClass());
     if (fn_710009d50c(cls, fn_710009921c()))
         return static_cast<const CEnumType*>(type);
     return nullptr;

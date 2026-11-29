@@ -18,7 +18,7 @@ using base::global::CStrId;
 
 extern char g_unk_71726fd320[] __attribute__((visibility("hidden")));
 
-struct UnkRobotLife_l662110 : base::reflection::UnkReflObject {
+struct UnkRobotLife_l662110 : base::reflection::ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -77,7 +77,7 @@ void fn_7100662110(UnkRobotAI_l662110* self, void* arg) {
     if (!slot)
         return;
     UnkRobotLife_l662110* life = slot->life;
-    if (!life || !fn_710009d50c(life->vf_0x0(), fn_71008bbf8c()))
+    if (!life || !fn_710009d50c(life->refl_GetDynamicClass(), fn_71008bbf8c()))
         return;
     if (life->vf_0x40(self->owner)->data != &g_unk_7101d47108->empty)
         return;

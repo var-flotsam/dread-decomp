@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
@@ -147,7 +147,7 @@ void fn_7100233a38(void* object, UnkCommand_b0163* command) {
     UnkReflTypedPtr target;
     target.type = type;
     target.ptr = component;
-    char* cls = type && fn_710009d50c(reinterpret_cast<UnkReflObject*>(type)->vf_0x0(), fn_7100096100()) ? type
+    char* cls = type && fn_710009d50c(reinterpret_cast<ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100()) ? type
                                                                                                           : nullptr;
     auto* function = static_cast<UnkReflFunction_l233a38*>(base::refl_KeyedFind<UnkClone_fn_71000978e4, 0x110, 0xb8>(
         cls, reinterpret_cast<const base::UnkStrIdMember*>(&call->function)));

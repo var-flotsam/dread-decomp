@@ -19,17 +19,17 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The objects fn_7100552d7c lists (as src/game/CBreakableTileGroup.cpp sees them): a component at +0x10.
 struct UnkListedItem {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 struct UnkCentralUnitEntry {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;
+    ReflectedObject* object;
 };
 
 struct UnkCentralUnitList {
@@ -56,7 +56,7 @@ struct UnkCentralUnit_le19f84 {
 
 struct UnkBossActor_le19f84 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkBossHolder_le19f84 {
@@ -71,8 +71,8 @@ struct UnkGameManagerView_le19f84 {
 
 // Whether the object is of the class (or derives from it) that the getter returns.
 template <const base::reflection::CClass* (*GetClass)()>
-static inline bool IsA_le19f84(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), GetClass());
+static inline bool IsA_le19f84(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
 // Reads the float `def` names in the blackboard section `section` into `out`, when the section exists.
@@ -90,7 +90,7 @@ s32 fn_7100e19f84() {
     for (UnkListedItem **it = items->data, **end = items->data + items->count; it != end; ++it) {
         if (!*it)
             continue;
-        UnkReflObject* component = (*it)->field_0x10;
+        ReflectedObject* component = (*it)->field_0x10;
         if (!component)
             continue;
         if (IsA_le19f84<fn_710053b934>(component) && fn_710024fbc8(component)) {
@@ -119,7 +119,7 @@ s32 fn_7100e19f84() {
     }
     if (UnkBossHolder_le19f84* holder = *reinterpret_cast<UnkBossHolder_le19f84**>(manager + 0x100)) {
         if (UnkBossActor_le19f84* actor = holder->actor) {
-            if (UnkReflObject* ai = actor->ai) {
+            if (ReflectedObject* ai = actor->ai) {
                 if (IsA_le19f84<fn_71003ab524>(ai))
                     return 3;
             }
@@ -130,7 +130,7 @@ s32 fn_7100e19f84() {
     for (UnkCentralUnitEntry **it = units->data, **end = units->data + units->count; it != end; ++it) {
         if (!*it)
             continue;
-        UnkReflObject* object = (*it)->object;
+        ReflectedObject* object = (*it)->object;
         if (!object)
             continue;
         UnkCentralUnitState_le19f84* state = reinterpret_cast<UnkCentralUnit_le19f84*>(object)->field_0x40;

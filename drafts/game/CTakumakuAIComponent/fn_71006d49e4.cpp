@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTakumakuRequest;
 struct UnkTakumakuSettings;
@@ -56,14 +56,14 @@ struct UnkTakumakuDamage_l6d49e4 {
 };
 static_assert(__builtin_offsetof(UnkTakumakuDamage_l6d49e4, kind) == 0xc8, "layout");
 
-struct UnkTakumakuAttack_l6d49e4 : UnkReflObject {
+struct UnkTakumakuAttack_l6d49e4 : ReflectedObject {
     u8 pad_0x8[0x50];
     CStrId id;  // 0x58
 };
 
 struct UnkTakumakuAttackSlot_l6d49e4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkTakumakuOwner_l6d49e4 {
@@ -111,8 +111,8 @@ void fn_71006d49e4(UnkTakumakuAI_l6d49e4* self, void* arg, UnkTakumakuDamage_l6d
     bool onSpikes = owner && owner->animation && fn_710117b348(owner->animation, fn_7100c51c88());
     if (!onSpikes && fn_71006d01fc(self->field_0x146d0)) {
         UnkTakumakuAttackSlot_l6d49e4* slot = self->owner->attack;
-        UnkReflObject* component = slot ? slot->component : nullptr;
-        if (component && fn_710009d50c(component->vf_0x0(), fn_710078a054())) {
+        ReflectedObject* component = slot ? slot->component : nullptr;
+        if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710078a054())) {
             UnkTakumakuQuery_l6d49e4 query;
             fn_71006d4d4c(reinterpret_cast<UnkTakumakuRequest*>(&query), damage->source,
                           reinterpret_cast<const UnkTakumakuSettings*>(damage->settings), damage->other);

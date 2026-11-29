@@ -17,8 +17,8 @@
 using base::global::CRntVector;
 using base::reflection::CCollectionType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
-using base::reflection::UnkReflObjectB;
+using base::reflection::ReflectedObject;
+using base::reflection::ReflectedObjectDestructorFirst;
 using base::reflection::UnkReflValue;
 
 extern UnkReflType g_unk_7101d67ec0;  // SObjectContext's class descriptor
@@ -69,7 +69,7 @@ static_assert(sizeof(UnkBaseContext_l0f0f38) == 0x80, "SBaseContext layout");
 // base::serialization::CTypedRefWriter::SObjectContext.
 struct UnkObjectContext_l0f0f38 : UnkBaseContext_l0f0f38 {
     u64 field_0x80;
-    std::unique_ptr<UnkReflObjectB> field_0x88;
+    std::unique_ptr<ReflectedObjectDestructorFirst> field_0x88;
 
     UnkObjectContext_l0f0f38(const CType* value_type, u32 kind, UnkBaseContext_l0f0f38* parent)
         : UnkBaseContext_l0f0f38(value_type, kind, parent), field_0x80(0) {}
@@ -79,7 +79,7 @@ struct UnkObjectContext_l0f0f38 : UnkBaseContext_l0f0f38 {
 struct UnkCollectionContext_l0f0f38 : UnkBaseContext_l0f0f38 {
     const CType* element_type;  // 0x80
     void* function;             // 0x88
-    std::unique_ptr<UnkReflObjectB> call;
+    std::unique_ptr<ReflectedObjectDestructorFirst> call;
     bool field_0x98;
     UnkContextValue_l0f0f38 key;  // 0xa0
     bool field_0xb8;
@@ -87,7 +87,7 @@ struct UnkCollectionContext_l0f0f38 : UnkBaseContext_l0f0f38 {
 
     UnkCollectionContext_l0f0f38(const CCollectionType* value_type, u32 kind, UnkBaseContext_l0f0f38* parent)
         : UnkBaseContext_l0f0f38(value_type, kind, parent),
-          element_type(fn_710009c640(reinterpret_cast<UnkReflObject*>(const_cast<CType*>(value_type->m_element)))),
+          element_type(fn_710009c640(reinterpret_cast<ReflectedObject*>(const_cast<CType*>(value_type->m_element)))),
           function(nullptr), field_0x98(false), key(kind), field_0xb8(false), field_0xc0(0) {}
 };
 static_assert(sizeof(UnkCollectionContext_l0f0f38) == 0xc8, "SCollectionContext layout");
@@ -181,10 +181,10 @@ UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* holder, const char* type_name) {
         u32 top = count - 1;
         parent = self->entries()[top].held.Cast<UnkBaseContext_l0f0f38>();
     }
-    const auto* object = reinterpret_cast<const UnkReflObject*>(type);
-    if (fn_710009d50c(object->vf_0x0(), fn_7100096100())) {
+    const auto* object = reinterpret_cast<const ReflectedObject*>(type);
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100096100())) {
         self->Push(UnkObjectContext_l0f0f38(type, self->kind, parent));
-    } else if (fn_710009d50c(object->vf_0x0(), fn_71000986d0())) {
+    } else if (fn_710009d50c(object->refl_GetDynamicClass(), fn_71000986d0())) {
         self->Push(UnkCollectionContext_l0f0f38(static_cast<const CCollectionType*>(type), self->kind, parent));
     } else {
         self->Push(UnkBaseContext_l0f0f38(type, self->kind, parent));

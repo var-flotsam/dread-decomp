@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_71008651c8_Entry;
 struct UnkStruct_71008651c8;
@@ -78,7 +78,7 @@ struct UnkMoveBody_la04768 {
     UnkMoveShape_la04768* shape;  // 0x158
 };
 
-struct UnkSmartMovement_la04768 : UnkReflObject {
+struct UnkSmartMovement_la04768 : ReflectedObject {
     u8 pad_0x8[0x3b0];
     UnkMoveBody_la04768* body;          // 0x3b8
     UnkMoveBody_la04768* body_override; // 0x3c0
@@ -89,7 +89,7 @@ static_assert(__builtin_offsetof(UnkSmartMovement_la04768, body_override) == 0x3
 
 struct UnkSmartPlayer_la04768 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
 };
 
 struct UnkSmartOwner_la04768 {
@@ -108,8 +108,8 @@ bool fn_7100a04768(UnkPlatformSm_A5_b72* component) {
     if (!player)
         return false;
 
-    UnkReflObject* object = player->movement;
-    auto* movement = object && fn_710009d50c(object->vf_0x0(), fn_7100975b3c())
+    ReflectedObject* object = player->movement;
+    auto* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100975b3c())
                          ? static_cast<UnkSmartMovement_la04768*>(object)
                          : nullptr;
 

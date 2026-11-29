@@ -16,14 +16,14 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHydrogigaAttack;
-void fn_71005b3978(UnkHydrogigaAttack* self, UnkReflObject* arg);
-void CHydrogigaMaelstormAttack_InitAndAddTentacleIds(UnkHydrogigaAttack* self, UnkReflObject* arg);
-void fn_71005b542c(UnkHydrogigaAttack* self, UnkReflObject* arg);
-void CHydrogigaTentacleBashAttack_InitFromCharClass(UnkHydrogigaAttack* self, UnkReflObject* arg);
-void CHydrogigaTongueSwirlAttack_InitFromCharClass(UnkHydrogigaAttack* self, UnkReflObject* arg);
+void fn_71005b3978(UnkHydrogigaAttack* self, ReflectedObject* arg);
+void CHydrogigaMaelstormAttack_InitAndAddTentacleIds(UnkHydrogigaAttack* self, ReflectedObject* arg);
+void fn_71005b542c(UnkHydrogigaAttack* self, ReflectedObject* arg);
+void CHydrogigaTentacleBashAttack_InitFromCharClass(UnkHydrogigaAttack* self, ReflectedObject* arg);
+void CHydrogigaTongueSwirlAttack_InitFromCharClass(UnkHydrogigaAttack* self, ReflectedObject* arg);
 
 struct UnkStrIdHandle {
     union {
@@ -59,7 +59,7 @@ struct __attribute__((packed, aligned(4))) UnkHydrogigaAttackList_l5bb568 {
 
 struct UnkHydrogigaAI_l5bb568 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // +0x10
+    ReflectedObject* object;  // +0x10
     u8 pad_0x18[0x1618 - 0x18];
     UnkHydrogigaAttackList_l5bb568 attacks;  // +0x1618
     u8 pad_0x1660[0x149a0 - 0x1660];
@@ -81,8 +81,8 @@ static inline UnkHydrogigaAttack* Attack(u8* storage) {
     return reinterpret_cast<UnkHydrogigaAttack*>(storage);
 }
 
-static inline UnkReflObject* Data(u8* part) {
-    return reinterpret_cast<UnkReflObject*>(part);
+static inline ReflectedObject* Data(u8* part) {
+    return reinterpret_cast<ReflectedObject*>(part);
 }
 
 static inline UnkManager* SubAreaManager() {
@@ -98,8 +98,8 @@ static inline UnkManager* SubAreaManager() {
 // `arg` reaches the base step untouched.
 u32 fn_71005bb568(UnkHydrogigaAI_l5bb568* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    UnkReflObject* object = self->object;
-    self->char_class = object && fn_710009d50c(object->vf_0x0(), fn_71005b8aac())
+    ReflectedObject* object = self->object;
+    self->char_class = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71005b8aac())
                            ? reinterpret_cast<UnkHydrogigaCharClass_l5bb568*>(object)
                            : nullptr;
     self->attacks.Add(Attack(self->attack_0));

@@ -193,7 +193,7 @@ static inline void SetUpRead(UnkReadTarget* target, void* def, u32 mode) {
 static inline UnkAssetResRef AsActionSet(const UnkAssetResRef& found) {
     UnkAssetResRef set;
     UnkCountedResource* r = found.ptr;
-    if (r && fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(r)->vf_0x0(), fn_7100b8bbf4())) {
+    if (r && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(r)->refl_GetDynamicClass(), fn_7100b8bbf4())) {
         ++r->ref_count;
         set.ptr = r;
     }

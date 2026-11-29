@@ -13,7 +13,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPolyline108_b67a1;
 bool IsPolylineClockwiseXY(const UnkPolyline108_b67a1* self);
@@ -21,13 +21,13 @@ bool fn_710035e53c(const UnkPolyline108_b67a1* self);
 
 struct UnkInfesterActor_l5c885c {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x20];
     void* field_0x218;
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkInfesterAI_l5c885c : UnkReflObject {
+struct UnkInfesterAI_l5c885c : ReflectedObject {
     u8 pad_0x8[0x60];
     u8 path[0x11b8];  // 0x68
     bool field_0x1220;
@@ -63,7 +63,7 @@ struct UnkInfesterBounds_l5c885c {
     f32 y;  // 0x90
 };
 
-struct UnkInfesterMovement_l5c885c : UnkReflObject {
+struct UnkInfesterMovement_l5c885c : ReflectedObject {
     u8 pad_0x8[0x8e0];
     UnkInfesterBounds_l5c885c field_0x8e8;
 };
@@ -93,8 +93,8 @@ struct UnkInfesterFleeFromTargetAction_l5c885c {
 void fn_71005c8160(UnkInfesterFleeFromTargetAction_l5c885c* self, bool flag);
 
 static inline UnkInfesterMovement_l5c885c* Movement(UnkInfesterActor_l5c885c* actor) {
-    UnkReflObject* movement = actor->movement;
-    if (movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movement = actor->movement;
+    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         return static_cast<UnkInfesterMovement_l5c885c*>(movement);
     return nullptr;
 }
@@ -124,7 +124,7 @@ static inline void InitKind5(UnkParams* params) {
 }
 
 static inline bool IsInfesterReady(UnkInfesterAI_l5c885c* ai) {
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_71005ca678()) && !ai->field_0x146dd;
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ca678()) && !ai->field_0x146dd;
 }
 
 u32 fn_71005c885c(UnkInfesterFleeFromTargetAction_l5c885c* self, f32 dt) {

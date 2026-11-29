@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPointB56 {
     f32 x;
@@ -31,7 +31,7 @@ struct UnkAutoolOwner_l3c1e04 {
     u8 pad_0x0[0x220];
     UnkWeakTarget* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkAutoolListener_l3c1e04 {
@@ -52,8 +52,8 @@ struct UnkAutoolGoToRepairPoint_l3c1e04 {
 static_assert(__builtin_offsetof(UnkAutoolGoToRepairPoint_l3c1e04, field_0x3a8) == 0x3a8, "layout");
 
 void fn_71003c1e04(UnkAutoolGoToRepairPoint_l3c1e04* self) {
-    UnkReflObject* component = self->owner->field_0x240;
-    bool isAutool = component ? fn_710009d50c(component->vf_0x0(), fn_71003c2a94()) : false;
+    ReflectedObject* component = self->owner->field_0x240;
+    bool isAutool = component ? fn_710009d50c(component->refl_GetDynamicClass(), fn_71003c2a94()) : false;
     UnkAutoolB56* ai = isAutool ? reinterpret_cast<UnkAutoolB56*>(component) : nullptr;
     if (!isAutool)
         return;

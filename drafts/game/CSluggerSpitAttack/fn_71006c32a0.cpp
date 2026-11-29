@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The slugger AI's character class: vtable slot 0xd8 names the projectile to spawn.
 struct UnkSluggerAIClass_l6c32a0 {
@@ -29,7 +29,7 @@ struct UnkSluggerAIClass_l6c32a0 {
 struct UnkSluggerAI_l6c32a0 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* charclass;  // +0x10
+    ReflectedObject* charclass;  // +0x10
 };
 
 struct UnkSpitAttack_l6c32a0 {
@@ -41,7 +41,7 @@ struct UnkSpitAttack_l6c32a0 {
 struct UnkSpitEntity_l6c32a0 {
     void** vtable;
     u8 pad_0x8[0x1e8];
-    UnkReflObject* movement;  // +0x1f0
+    ReflectedObject* movement;  // +0x1f0
 
     // vtable slot 0xd0: places the entity at `pos`.
     void SetPosition(const UnkVec3f* pos, bool flag) {
@@ -83,17 +83,17 @@ static_assert(__builtin_offsetof(UnkProjectileMovement_l6c32a0, field_0x570) == 
 
 // Whether `obj` is of the class `Get` returns (the object's class is read first).
 template <const base::reflection::CClass* (*Get)()>
-inline bool IsA(UnkReflObject* obj) {
-    const base::reflection::CClass* cls = obj->vf_0x0();
+inline bool IsA(ReflectedObject* obj) {
+    const base::reflection::CClass* cls = obj->refl_GetDynamicClass();
     return fn_710009d50c(cls, Get());
 }
 
 // The id of the projectile the slugger's character class names, or the empty id.
 static inline const CStrId* ProjectileId(UnkSpitAttack_l6c32a0* self) {
     if (UnkActor* actor = self->actor) {
-        UnkReflObject* ai = static_cast<UnkReflObject*>(actor->field_0x240);
+        ReflectedObject* ai = static_cast<ReflectedObject*>(actor->field_0x240);
         if (ai && IsA<fn_71006c577c>(ai)) {
-            UnkReflObject* charclass = reinterpret_cast<UnkSluggerAI_l6c32a0*>(ai)->charclass;
+            ReflectedObject* charclass = reinterpret_cast<UnkSluggerAI_l6c32a0*>(ai)->charclass;
             if (charclass && IsA<fn_71006c4de4>(charclass))
                 return reinterpret_cast<UnkSluggerAIClass_l6c32a0*>(charclass)->ProjectileId();
         }
@@ -104,12 +104,12 @@ static inline const CStrId* ProjectileId(UnkSpitAttack_l6c32a0* self) {
 bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const UnkSpitDirection_l6c32a0* direction,
                    UnkWeakHandle** out, f32 speed, f32 height) {
     CStrId id(*ProjectileId(self));
-    UnkReflObject* spawned = nullptr;
+    ReflectedObject* spawned = nullptr;
     if (id.data != &g_unk_7101d47108->empty) {
         UnkActorDefFactory* factory = g_unk_71726a0220;
         ++id.data->reads;
         u32 type = g_unk_7172a0ba48;
-        spawned = reinterpret_cast<UnkReflObject*>(
+        spawned = reinterpret_cast<ReflectedObject*>(
             fn_710119438c(factory, reinterpret_cast<const char*>(&id.data->String()), &id,
                           reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
     }
@@ -119,10 +119,10 @@ bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const 
     UnkProjectileMovement_l6c32a0* movement = nullptr;
     UnkProjectileMovementClass_l6c32a0* movement_class = nullptr;
     if (entity) {
-        UnkReflObject* component = entity->movement;
+        ReflectedObject* component = entity->movement;
         if (component && IsA<fn_7100ac2434>(component)) {
             movement = reinterpret_cast<UnkProjectileMovement_l6c32a0*>(component);
-            UnkReflObject* charclass = reinterpret_cast<UnkSluggerAI_l6c32a0*>(component)->charclass;
+            ReflectedObject* charclass = reinterpret_cast<UnkSluggerAI_l6c32a0*>(component)->charclass;
             if (charclass && IsA<fn_7100ac0730>(charclass))
                 movement_class = reinterpret_cast<UnkProjectileMovementClass_l6c32a0*>(charclass);
         }

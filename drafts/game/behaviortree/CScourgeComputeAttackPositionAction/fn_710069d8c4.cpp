@@ -20,7 +20,7 @@ bool fn_71006a1238(void* state, UnkActor* actor, bool* moving, CVector3D* pos, u
 bool fn_71006a249c(void* list, UnkActor* actor, bool flag);
 void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
 
-struct UnkScourgeAI_l69d8c4 : base::reflection::UnkReflObject {
+struct UnkScourgeAI_l69d8c4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14750 - 0x8];
     u8 field_0x14750[1];
 };
@@ -69,7 +69,7 @@ s32 fn_710069d8c4(UnkScourgeAttackPos_l69d8c4* self) {
     UnkScourgeAI_l69d8c4* ai = nullptr;
     if (self->owner) {
         ai = static_cast<UnkScourgeAI_l69d8c4*>(self->owner->field_0x240);
-        if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710069ef44()))
+        if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44()))
             ai = nullptr;
     }
     UnkOwnerComponent_l69d8c4* comp = nullptr;

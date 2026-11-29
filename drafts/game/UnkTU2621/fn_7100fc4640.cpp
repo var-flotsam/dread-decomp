@@ -21,7 +21,7 @@
 using base::global::CRntString;
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 struct UnkGameBlackboard_ovb0064;
 struct UnkOwner_7100fc4b34;
@@ -29,7 +29,7 @@ struct UnkTuning_7100fc4b34;
 
 void fn_7101046974(CBlackboard* blackboard);
 void fn_7100aebde8(UnkGameBlackboard_ovb0064* self);
-bool fn_71010477f0(base::reflection::UnkReflObject* self, const base::global::CRntFile* file);
+bool fn_71010477f0(base::reflection::ReflectedObject* self, const base::global::CRntFile* file);
 bool fn_7100fc4b34(UnkOwner_7100fc4b34* self, CBlackboard* a, CBlackboard* b, UnkTuning_7100fc4b34* out);
 extern void* g_unk_7101a978b8[];
 extern const char* g_unk_7101aa99b0;
@@ -110,7 +110,7 @@ static inline u32 ReadFile(CRntString* path, UnkOwnedSaveBuffer_fc4640* owner) {
 static inline bool Parse(UnkGameBlackboard_fc4640* blackboard, UnkSaveBuffer_fc4640* buffer) {
     base::global::CRntFile file;
     fn_710007c080(&file, buffer, 0x16, 0);
-    bool ok = fn_71010477f0(reinterpret_cast<base::reflection::UnkReflObject*>(blackboard), &file);
+    bool ok = fn_71010477f0(reinterpret_cast<base::reflection::ReflectedObject*>(blackboard), &file);
     fn_710007c144(&file);
     fn_710007c0e4(&file);
     return ok;

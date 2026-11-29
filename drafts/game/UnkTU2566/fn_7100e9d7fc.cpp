@@ -22,7 +22,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSetFlagDef_b0200 : UnkIdSource {
     u64 field_0x8;
@@ -40,7 +40,7 @@ struct UnkNamedDef_le9d7fc {
     CStrId name;  // 0x30
 };
 
-struct UnkCentralUnit_le9d7fc : UnkReflObject {
+struct UnkCentralUnit_le9d7fc : ReflectedObject {
     u8 pad_0x8[0x10];
     UnkNamedDef_le9d7fc* def;  // 0x18
     u8 pad_0x20[0x418];
@@ -50,7 +50,7 @@ struct UnkCentralUnit_le9d7fc : UnkReflObject {
 
 struct UnkEntry_le9d7fc {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkEntryList_le9d7fc {
@@ -107,8 +107,8 @@ struct UnkPlayerXf_le9d7fc {
 };
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline bool IsA(UnkReflObject* object) {
-    const base::reflection::CType* type = object->vf_0x0();
+static inline bool IsA(ReflectedObject* object) {
+    const base::reflection::CType* type = object->refl_GetDynamicClass();
     return fn_710009d50c(type, Getter());
 }
 
@@ -126,7 +126,7 @@ void fn_7100e9d7fc(UnkMapData* map) {
     UnkEntryList_le9d7fc* list = reinterpret_cast<UnkEntryList_le9d7fc*>(fn_7100772c98());
     CBlackboard* blackboard = &manager->field_0x968;
     for (UnkEntry_le9d7fc **it = list->data, **end = list->data + list->count; it != end; ++it) {
-        UnkReflObject* object = *it ? (*it)->object : nullptr;
+        ReflectedObject* object = *it ? (*it)->object : nullptr;
         UnkCentralUnit_le9d7fc* unit =
             object && IsA<fn_710076cf58>(object) ? static_cast<UnkCentralUnit_le9d7fc*>(object) : nullptr;
         UnkSlot_le9d7fc* slot =

@@ -14,7 +14,7 @@
 
 using base::reflection::CPointerType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 // A resolved value (0x30 bytes), as src/base/reflection/UnkReflResolve.cpp defines it, built here from a
@@ -69,7 +69,7 @@ static inline void* DataOf(UnkReflValue& value) {
 }
 
 static inline const CType* DynamicTypeOf(const CType* type) {
-    return reinterpret_cast<const UnkReflObject*>(type)->vf_0x0();
+    return reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass();
 }
 
 static inline const CType* TypeOf(const UnkReflValue& value) {

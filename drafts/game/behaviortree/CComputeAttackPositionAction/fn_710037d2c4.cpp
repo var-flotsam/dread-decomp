@@ -16,7 +16,7 @@
 using base::global::UnkStringData;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSelf;
 struct UnkAIPathFollower;
@@ -63,7 +63,7 @@ struct UnkAttackPositionActor_l37d2c4 {
     u8 pad_0x58[0xc];
     f32 field_0x64;
     u8 pad_0x68[0x188];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
     UnkAttackPositionAI_l37d2c4* ai;  // 0x240
 };
@@ -100,8 +100,8 @@ inline void ComputePosition(UnkComputeAttackPosition_l37d2c4* self) {
     if (!ai)
         return;
     self->found = ai->wants_position;
-    UnkReflObject* m = actor->movement;
-    UnkReflObject* cast = m && fn_710009d50c(m->vf_0x0(), fn_71010c74e0()) ? m : nullptr;
+    ReflectedObject* m = actor->movement;
+    ReflectedObject* cast = m && fn_710009d50c(m->refl_GetDynamicClass(), fn_71010c74e0()) ? m : nullptr;
     auto* movement = reinterpret_cast<UnkAttackPositionMovement_l37d2c4*>(cast);
     if (fn_71010cc3a4(cast) != 1)
         return;

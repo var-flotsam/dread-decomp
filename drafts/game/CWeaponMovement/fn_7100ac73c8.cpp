@@ -14,7 +14,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::UnkStringData;
 using base::global::UnkStringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 bool fn_71010d0b00(char* s);
 
@@ -45,7 +45,7 @@ static_assert(sizeof(UnkWeaponDamage_lac73c8) == 0x100, "UnkWeaponDamage_lac73c8
 
 struct UnkWeaponMovement_lac73c8 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class_object;  // 0x10
+    ReflectedObject* char_class_object;  // 0x10
     u8 pad_0x18[0x230];
     UnkWeaponDamage_lac73c8 damage;       // 0x248
     UnkWeaponDamage_lac73c8 last_damage;  // 0x348
@@ -95,8 +95,8 @@ static inline void AssignText(CStrId& dst, const CRntString& text) {
     id.data = &pool->empty;
 }
 
-static inline UnkReflObject* AsWeaponCharClass(UnkReflObject* obj) {
-    return obj && fn_710009d50c(obj->vf_0x0(), fn_7100ab25ec()) ? obj : nullptr;
+static inline ReflectedObject* AsWeaponCharClass(ReflectedObject* obj) {
+    return obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100ab25ec()) ? obj : nullptr;
 }
 
 bool fn_7100ac73c8(UnkWeaponMovement_lac73c8* self) {

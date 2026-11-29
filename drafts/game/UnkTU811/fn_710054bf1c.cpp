@@ -179,10 +179,10 @@ f32 fn_710054bf1c(UnkEmmyAI_l54bf1c* self) {
                 if (self->Speeds()->followsPath) {
                     fn_7100d7c990(self->owner);
                     UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(self));
-                    auto* path = navigation ? reinterpret_cast<base::reflection::UnkReflObject*>(
+                    auto* path = navigation ? reinterpret_cast<base::reflection::ReflectedObject*>(
                                                   fn_71006f4e78(reinterpret_cast<UnkNavComponent_b66a4*>(navigation)))
                                             : nullptr;
-                    if (path && fn_710009d50c(path->vf_0x0(), fn_71002acd74())) {
+                    if (path && fn_710009d50c(path->refl_GetDynamicClass(), fn_71002acd74())) {
                         f32 length = reinterpret_cast<UnkNavPathView_l54bf1c*>(path)->length;
                         f32 nearLength = self->Speeds()->pathNear;
                         f32 range = self->Speeds()->pathFar - nearLength;

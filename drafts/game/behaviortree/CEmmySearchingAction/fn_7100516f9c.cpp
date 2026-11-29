@@ -69,7 +69,7 @@ struct UnkSoundDesc_l516f9c {
 };
 static_assert(__builtin_offsetof(UnkSoundDesc_l516f9c, field_0x6c) == 0x6c, "layout");
 
-struct UnkEmmyAI_l516f9c : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l516f9c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1258];
     CBlackboard blackboard;  // 0x1260
 };
@@ -145,7 +145,7 @@ void fn_7100516f9c(UnkEmmySearchingAction_l516f9c* self) {
     self->targetAnimation = ~0ull;
 
     UnkEmmyAI_l516f9c* ai = static_cast<UnkEmmyAI_l516f9c*>(self->actor->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
     CBlackboard* blackboard = &ai->blackboard;
 

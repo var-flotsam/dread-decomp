@@ -16,7 +16,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // An edge of a shape: its two ends. Returned through x8: its copy constructor is not trivial.
 struct UnkEdge_l944ca0 {
@@ -33,15 +33,15 @@ struct UnkActor_l944ca0 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // +0x38
     u8 pad_0x78[0x240 - 0x78];
-    UnkReflObject* ai;  // +0x240
+    ReflectedObject* ai;  // +0x240
 };
 
-struct UnkCharClass_l944ca0 : UnkReflObject {
+struct UnkCharClass_l944ca0 : ReflectedObject {
     u8 pad_0x8[0xc9 - 0x8];
     bool field_0xc9;
 };
 
-struct UnkCollisionComponent_l944ca0 : UnkReflObject {
+struct UnkCollisionComponent_l944ca0 : ReflectedObject {
     u8 pad_0x8[0x10 - 0x8];
     UnkCharClass_l944ca0* char_class;  // +0x10
     u8 pad_0x18[0x30 - 0x18];
@@ -108,8 +108,8 @@ struct UnkBallMovement_l944ca0 {
 static_assert(__builtin_offsetof(UnkBallMovement_l944ca0, time) == 0x2654, "UnkBallMovement_l944ca0 layout");
 
 template <const CClass* (*GetClass)()>
-static inline bool IsA(const UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), GetClass());
+static inline bool IsA(const ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), GetClass());
 }
 
 // -1, 0 or 1 by the sign of v.

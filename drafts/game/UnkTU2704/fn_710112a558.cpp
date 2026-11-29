@@ -26,7 +26,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEmmyCheckActor_b0025;
 struct UnkObjectSet;
@@ -38,7 +38,7 @@ struct UnkActor;
 bool fn_710112a3bc(void* holder);
 bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
-UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
+ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 void fn_710112ab08(CSpawnPointComponent* self, UnkVec3f* pos, UnkVec3f* angle);
 
@@ -87,7 +87,7 @@ struct UnkSpawnOwner_l12a558 {
 };
 
 // The character class's collision component: the box's centre offset.
-struct UnkCollisionDef_l12a558 : UnkReflObject {
+struct UnkCollisionDef_l12a558 : ReflectedObject {
     u8 pad_0x8[0x84];
     f32 field_0x8c;
     f32 field_0x90;
@@ -199,11 +199,11 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
             auto* char_class = reinterpret_cast<UnkCharClassDef_l12a558*>(
                 fn_7101193ee0(g_unk_71726a0220, &self->field_0x48));
             if (char_class) {
-                UnkReflObject* component = reinterpret_cast<UnkReflObject*>(
+                ReflectedObject* component = reinterpret_cast<ReflectedObject*>(
                     CActorDef_FindComponentByType(reinterpret_cast<UnkActorDef_A1b71*>(char_class), Kind_COLLISION().Text()));
                 f32 x = 0.0f;
                 f32 y = 0.0f;
-                if (component && fn_710009d50c(component->vf_0x0(), fn_710079a218())) {
+                if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710079a218())) {
                     x = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x8c;
                     y = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x90;
                 }

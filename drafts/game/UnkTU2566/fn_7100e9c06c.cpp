@@ -8,7 +8,7 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -36,9 +36,9 @@ struct UnkMinimapOwner_j {
 
 void fn_7100e9565c(UnkHiddenKinds_j* kinds, const CStrId* kind);
 void fn_7100e957a8(UnkMinimapOwner_j* self);
-bool fn_71008d2684(UnkReflObject* object);
+bool fn_71008d2684(ReflectedObject* object);
 
-struct UnkActorDef_j : UnkReflObject {
+struct UnkActorDef_j : ReflectedObject {
     u8 unk_0x8[0x90];
     base::global::UnkStringData* field_0x98;
 };
@@ -52,11 +52,11 @@ struct UnkDoorOwner_j {
 };
 
 template <const CClass* (*Getter)()>
-__attribute__((always_inline)) static inline bool IsA(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), Getter());
+__attribute__((always_inline)) static inline bool IsA(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), Getter());
 }
 
-bool fn_7100e9c06c(UnkMinimapOwner_j* self, UnkReflObject* object) {
+bool fn_7100e9c06c(UnkMinimapOwner_j* self, ReflectedObject* object) {
     if (object && IsA<fn_71008cb078>(object)) {
         UnkStaticIdSlot_j& slot = g_unk_71729cdb18;
         if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&slot.guard), __ATOMIC_ACQUIRE) & 1), 0)) {

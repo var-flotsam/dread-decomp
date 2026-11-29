@@ -17,7 +17,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkWarLotusAI;
 
@@ -59,7 +59,7 @@ struct UnkSluggerAction_l6c66e4 {
     u64 id;
 };
 
-struct UnkSluggerMovement_l6c66e4 : UnkReflObject {
+struct UnkSluggerMovement_l6c66e4 : ReflectedObject {
     u8 pad_0x8[0x88];
     UnkSluggerAction_l6c66e4* action;  // 0x90
 };
@@ -93,7 +93,7 @@ static inline UnkSluggerMovement_l6c66e4* MovementOf(UnkSluggerOwner_l6c66e4* ow
     UnkSluggerMovement_l6c66e4* movement = owner->movement_slot->movement;
     if (!movement)
         return nullptr;
-    return fn_710009d50c(movement->vf_0x0(), fn_710095629c()) ? movement : nullptr;
+    return fn_710009d50c(movement->refl_GetDynamicClass(), fn_710095629c()) ? movement : nullptr;
 }
 
 struct UnkSluggerPos_l6c66e4 {

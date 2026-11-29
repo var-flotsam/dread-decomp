@@ -12,8 +12,8 @@
 using base::global::CName;
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
-using base::reflection::UnkReflValueRef;
+using base::reflection::ReflectedObject;
+using base::reflection::TypedValueRef;
 
 struct UnkWriterEntry_b0202 {
     u64 key;     // 0x0: the type
@@ -35,8 +35,8 @@ static inline UnkWriterEntry_b0202* Entries(UnkWriter_b0202* self) {
     return reinterpret_cast<UnkWriterEntry_b0202*>(self->entries_0x4);
 }
 
-void fn_71000ed480(UnkWriter_b0202* self, const UnkReflValueRef* ref);
-bool CType_ObjectIsKindOf(const UnkReflObject* obj, const CType* type);
+void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref);
+bool CType_ObjectIsKindOf(const ReflectedObject* obj, const CType* type);
 
 s32 fn_71000ed2b8(UnkWriter_b0202* self, const CType* type) {
     u32 count = self->count;
@@ -48,11 +48,11 @@ s32 fn_71000ed2b8(UnkWriter_b0202* self, const CType* type) {
     CRntFile_Write(self->file, &root, sizeof(root));
 
     CStrId name = g_unk_7101d470e0;
-    if (CType_ObjectIsKindOf(reinterpret_cast<const UnkReflObject*>(type), reinterpret_cast<const CType*>(fn_710009bedc())))
+    if (CType_ObjectIsKindOf(reinterpret_cast<const ReflectedObject*>(type), reinterpret_cast<const CType*>(fn_710009bedc())))
         name = type->sName;
     if (name.data != &g_unk_7101d47108->empty) {
         CName hashed(base::global::UnkNameHash(), name.data->Key());
-        UnkReflValueRef value = {fn_710000fd7c(), &hashed};
+        TypedValueRef value = {fn_710000fd7c(), &hashed};
         fn_71000ed480(self, &value);
     }
     return 1;

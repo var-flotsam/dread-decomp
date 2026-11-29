@@ -23,7 +23,7 @@
 #include "types.h"
 
 using base::math::UnkVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 __attribute__((visibility("hidden"))) extern u32 g_unk_71727153e0;  // the frame the colour was last set
 __attribute__((visibility("hidden"))) extern f32 g_unk_71727153dc;  // the alarm pulse's phase
@@ -45,14 +45,14 @@ struct UnkAlarmTunable_l771ea4 {
     bool enabled;  // 0x64
 };
 
-struct UnkEmmyClass_l771ea4 : UnkReflObject {
+struct UnkEmmyClass_l771ea4 : ReflectedObject {
     u8 pad_0x8[0x608];
     bool alarm;  // 0x610
 };
 
-struct UnkEmmyAI_l771ea4 : UnkReflObject {
+struct UnkEmmyAI_l771ea4 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x14c1d];
     bool field_0x14c35;
     u8 pad_0x14c36[0x12aea];
@@ -65,7 +65,7 @@ struct UnkEmmyActor_l771ea4 {
     u8 pad_0x0[0x1b4];
     bool field_0x1b4;
     u8 pad_0x1b5[0x8b];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkEmmyRef_l771ea4 {
@@ -121,17 +121,17 @@ void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
     UnkEmmyRef_l771ea4* emmy = self->emmy;
     if (!emmy || !emmy->actor)
         return;
-    UnkReflObject* ai_object = emmy->actor->ai;
+    ReflectedObject* ai_object = emmy->actor->ai;
     if (!ai_object)
         return;
     const UnkAlarmTunable_l771ea4& tunable = reinterpret_cast<const UnkAlarmTunable_l771ea4&>(g_unk_71726e0aa8);
     f32 interval = tunable.interval;
     f32 speed = tunable.speed;
-    if (!fn_710009d50c(ai_object->vf_0x0(), fn_710053b934()))
+    if (!fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710053b934()))
         return;
     UnkEmmyAI_l771ea4* ai = static_cast<UnkEmmyAI_l771ea4*>(ai_object);
-    UnkReflObject* class_object = ai->char_class;
-    if (!class_object || !fn_710009d50c(class_object->vf_0x0(), fn_710051e010()))
+    ReflectedObject* class_object = ai->char_class;
+    if (!class_object || !fn_710009d50c(class_object->refl_GetDynamicClass(), fn_710051e010()))
         return;
 
     bool alarmed = false;

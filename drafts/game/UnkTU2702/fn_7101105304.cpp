@@ -140,8 +140,8 @@ bool fn_7101105304(UnkEventSelf_b0143* event_self, CStrId* id, f32 chance, bool 
         ok = ok && InWindow(d, max_dy, min_dy);
     }
     if (ok && check_boss) {
-        base::reflection::UnkReflObject* obj = reinterpret_cast<base::reflection::UnkReflObject*>(self);
-        if (fn_710009d50c(obj->vf_0x0(), fn_71003ab524()))
+        base::reflection::ReflectedObject* obj = reinterpret_cast<base::reflection::ReflectedObject*>(self);
+        if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_71003ab524()))
             ok = ok && self->boss_ready != 0;
     }
     if (ok && (max_path_dx > 0 || min_path_dx > 0)) {

@@ -10,7 +10,7 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkDoorCentral_A4_b76;
 struct UnkItemLife_l8e0f30;
@@ -22,18 +22,18 @@ struct UnkDoorLife_l8d1604;
 void fn_71008d1b4c(UnkDoorLife_l8d1604* self, void* data);
 
 // A shield or demolition block life component: each keeps a list that the door joins.
-struct UnkDoorShieldLife_l8d1604 : UnkReflObject {
+struct UnkDoorShieldLife_l8d1604 : ReflectedObject {
     u8 pad_0x8[0x408 - 0x8];
     UnkLinkList* list;  // 0x408 (its address is the list)
 };
-struct UnkDemolitionBlockLife_l8d1604 : UnkReflObject {
+struct UnkDemolitionBlockLife_l8d1604 : ReflectedObject {
     u8 pad_0x8[0x3e8 - 0x8];
     UnkLinkList* list;  // 0x3e8 (its address is the list)
 };
 
 struct UnkLinkedEntity_l8d1604 {
     u8 pad_0x0[0x1b8];
-    UnkReflObject* life;  // 0x1b8
+    ReflectedObject* life;  // 0x1b8
 };
 
 struct UnkLinkHandle_l8d1604 {
@@ -59,7 +59,7 @@ struct UnkEntityLink_l8d1604 {
         }
     }
     // The linked entity's life component, null when there is none.
-    UnkReflObject* Life() {
+    ReflectedObject* Life() {
         Resolve();
         UnkLinkHandle_l8d1604* h = reinterpret_cast<UnkLinkHandle_l8d1604*>(handle.ptr);
         if (!h || !h->entity)
@@ -116,14 +116,14 @@ void fn_71008d1604(UnkDoorCentral_A4_b76* door) {
     self->vf_0x140(&g_unk_7101d47310->field_0x968);
     // Each link joins the linked entity's shield list, or else its demolition block list.
     for (u32 i = 0; i < 2; ++i) {
-        if (UnkReflObject* life = self->links[i].Life()) {
-            if (fn_710009d50c(life->vf_0x0(), fn_71008ddcf0())) {
+        if (ReflectedObject* life = self->links[i].Life()) {
+            if (fn_710009d50c(life->refl_GetDynamicClass(), fn_71008ddcf0())) {
                 self->joined[i].Join(reinterpret_cast<UnkLinkList*>(&static_cast<UnkDoorShieldLife_l8d1604*>(life)->list));
                 continue;
             }
         }
-        if (UnkReflObject* life = self->links[i].Life()) {
-            if (fn_710009d50c(life->vf_0x0(), fn_71008c4688()))
+        if (ReflectedObject* life = self->links[i].Life()) {
+            if (fn_710009d50c(life->refl_GetDynamicClass(), fn_71008c4688()))
                 self->joined[i].Join(reinterpret_cast<UnkLinkList*>(&static_cast<UnkDemolitionBlockLife_l8d1604*>(life)->list));
         }
     }

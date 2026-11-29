@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkEntity;
@@ -41,7 +41,7 @@ struct alignas(8) UnkActorDefType_l63d920 {
 };
 
 // The projectile's class: its spread angle in degrees.
-struct UnkProjectileClass_l63d920 : UnkReflObject {
+struct UnkProjectileClass_l63d920 : ReflectedObject {
     u8 pad_0x8[0x138];
     f32 spread;  // 0x140
 };
@@ -49,7 +49,7 @@ struct UnkProjectileClass_l63d920 : UnkReflObject {
 struct UnkProjectileMovement_l63d920 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f direction;  // 0x40
     u8 pad_0x4c[0x598];
@@ -124,9 +124,9 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
     if (!movement)
         return;
 
-    UnkReflObject* char_class = movement->char_class;
+    ReflectedObject* char_class = movement->char_class;
     UnkProjectileClass_l63d920* cls =
-        fn_710009d50c(char_class->vf_0x0(), fn_7100640b04()) ? static_cast<UnkProjectileClass_l63d920*>(char_class)
+        fn_710009d50c(char_class->refl_GetDynamicClass(), fn_7100640b04()) ? static_cast<UnkProjectileClass_l63d920*>(char_class)
                                                               : nullptr;
     f32 spread = DegToRad(cls->spread);
     UnkVec3f aim = RotateVec3AboutZ(dir, self->side * spread);

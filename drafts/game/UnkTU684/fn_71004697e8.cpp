@@ -20,7 +20,7 @@
 
 using base::global::CStrId;
 using base::math::CVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkTunable;
 
 extern UnkTunable g_unk_71726cb3f8;
@@ -45,7 +45,7 @@ struct UnkAttackTunables_l4697e8 {
     f32 boosted_damage;  // 0xf8
 };
 
-struct UnkChozoRobotSoldierAI_l4697e8 : UnkReflObject {
+struct UnkChozoRobotSoldierAI_l4697e8 : ReflectedObject {
     u8 pad_0x8[0x27790 - 0x8];
     bool boosted;  // 0x27790
 };
@@ -131,9 +131,9 @@ void fn_71004697e8(CAttack* self) {
     desc.kind = 1;
     desc.angle = angle;
 
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
     auto* ai = static_cast<UnkChozoRobotSoldierAI_l4697e8*>(
-        fn_710009d50c(object->vf_0x0(), fn_710046ea2c()) ? object : nullptr);
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_710046ea2c()) ? object : nullptr);
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&desc.damage), SetEffect(&desc, ai->boosted));
     desc.field_0x1a4 = true;
     desc.tinted = true;

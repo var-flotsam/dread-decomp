@@ -78,7 +78,7 @@ void fn_710096b334(UnkUnit1442Start* self) {
         target = self->target;
     }
     if (target) {
-        if (fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(target)->vf_0x0(), fn_710057134c()))
+        if (fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(target)->refl_GetDynamicClass(), fn_710057134c()))
             fn_7100571660(reinterpret_cast<UnkEmmyMovement_A3_b66*>(target));
     }
     UnkVec3f v = self->target->vf_0x370();

@@ -70,7 +70,7 @@ struct UnkContactShapeVtable_l858818 {
 struct UnkContactShape_l858818 {
     UnkContactShapeVtable_l858818* vtable;
     u8 pad_0x8[0x8];
-    base::reflection::UnkReflObject* component;
+    base::reflection::ReflectedObject* component;
 };
 
 struct UnkContactBody_l858818 : UnkRefObject {
@@ -177,7 +177,7 @@ struct UnkGunOwner_l858818 {
     u8 pad_0x1c0[0x48];
     UnkFlagged* field_0x208;
     u8 pad_0x210[0x10];
-    base::reflection::UnkReflObject* field_0x220;  // the animation component
+    base::reflection::ReflectedObject* field_0x220;  // the animation component
     u8 pad_0x228[0x30];
     UnkContactTarget_l858818* field_0x258;
     u8 pad_0x260[0x10];
@@ -311,8 +311,8 @@ static inline void SendContacts_l858818(UnkSamusGun_l858818* self) {
             continue;
 
         // The original tests the component's class and goes on whatever the answer (an assertion).
-        base::reflection::UnkReflObject* component = contacts.At(i).body.ptr->shape->component;
-        fn_710009d50c(component->vf_0x0(), fn_710085fc44());
+        base::reflection::ReflectedObject* component = contacts.At(i).body.ptr->shape->component;
+        fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44());
         UnkGunOwner_l858818* actor = reinterpret_cast<UnkCollisionComponent_l858818*>(component)->owner;
         if (actor->field_0x1b5)
             continue;
@@ -329,7 +329,7 @@ static inline void SendContacts_l858818(UnkSamusGun_l858818* self) {
     }
 }
 
-static inline void SendAnimation_l858818(base::reflection::UnkReflObject* animation, u64 action) {
+static inline void SendAnimation_l858818(base::reflection::ReflectedObject* animation, u64 action) {
     base::reflection::refl_EmitU32(animation, action, 0x5d523009b8f43e5f, 0x80, &g_unk_710164b958,
                                    &g_unk_7172769740);
 }
@@ -361,8 +361,8 @@ void fn_7100858818(UnkSamusGun_l858818* self, f32 dt) {
         }
     }
 
-    base::reflection::UnkReflObject* animation = self->owner->field_0x220;
-    if (!animation || !fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+    base::reflection::ReflectedObject* animation = self->owner->field_0x220;
+    if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
 
     bool had_energy = self->field_0x388;
@@ -375,8 +375,8 @@ void fn_7100858818(UnkSamusGun_l858818* self, f32 dt) {
     bool was_aiming = self->field_0x389;
     bool aiming = false;
     if (void* camera = fn_7100defcec(g_unk_7101d47310)) {
-        if (base::reflection::UnkReflObject* ctrl = fn_71010e37f4(camera)) {
-            if (fn_710009d50c(ctrl->vf_0x0(), fn_7100720464()))
+        if (base::reflection::ReflectedObject* ctrl = fn_71010e37f4(camera)) {
+            if (fn_710009d50c(ctrl->refl_GetDynamicClass(), fn_7100720464()))
                 aiming = !reinterpret_cast<UnkAimCameraCtrl_l858818*>(ctrl)->field_0x240;
         }
     }

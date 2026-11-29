@@ -72,7 +72,7 @@ struct UnkTriggerCondition_la5ee80 {
     bool done;  // 0x58: "ConditionDone"
 };
 
-struct UnkTriggerCharClass_la5ee80 : base::reflection::UnkReflObject {
+struct UnkTriggerCharClass_la5ee80 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x90];
     CStrId name;  // 0x98
 };
@@ -166,7 +166,7 @@ void fn_7100a5ee80(UnkTriggerComponent_ovb0067* component, s32 kind, UnkTriggerA
 
         if (!IsEmpty(condition->class_name)) {
             UnkTriggerCharClass_la5ee80* char_class = actor->char_class;
-            if (!char_class || !fn_710009d50c(char_class->vf_0x0(), fn_71011abbd4()) ||
+            if (!char_class || !fn_710009d50c(char_class->refl_GetDynamicClass(), fn_71011abbd4()) ||
                 StringOf(char_class->name).key != StringOf(condition->class_name).key)
                 continue;
         }

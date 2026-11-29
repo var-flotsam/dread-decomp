@@ -151,7 +151,7 @@ static inline bool InState2(UnkAimComponent_l34e490* self) {
 static bool HyperBeamReady(UnkAimGun_l34e490* gun) {
     if (!(*fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun)) == GameManagerIdTable().field_0x1848))
         return false;
-    auto* beam = static_cast<base::reflection::UnkReflObject*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
+    auto* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
     if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
         beam = nullptr;
     return fn_7100845fac(beam);
@@ -162,7 +162,7 @@ static inline bool GrappleBusy(UnkAimGun_l34e490* gun) {
         fn_710083cd4c(reinterpret_cast<UnkSamusGunComponent*>(gun)));
     if (!current || !(current->id == GameManagerIdTable().field_0x1240))
         return false;
-    if (!fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(current)->vf_0x0(), fn_7100832034()))
+    if (!fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(current)->refl_GetDynamicClass(), fn_7100832034()))
         return false;
     UnkAimGrappleHolder_l34e490* holder = current->field_0x1888;
     if (!holder || !holder->field_0x10)

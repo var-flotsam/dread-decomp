@@ -60,7 +60,7 @@ struct UnkSegment_l0dc54c {
     f32 field_0x2c;
 };
 
-struct UnkCollision_l0dc54c : base::reflection::UnkReflObject {
+struct UnkCollision_l0dc54c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     UnkWeakTarget* owner;  // 0x18
 };
@@ -130,7 +130,7 @@ void fn_71010dc54c(UnkMove_b152* movement, UnkSpanArg_b152* span) {
         UnkCollision_l0dc54c* collision = link->collision;
         if (!collision)
             continue;
-        if (!fn_710009d50c(collision->vf_0x0(), fn_710085fc44()))
+        if (!fn_710009d50c(collision->refl_GetDynamicClass(), fn_710085fc44()))
             continue;
         UnkWeakTarget* actor = collision->owner;
         if (!actor)

@@ -17,18 +17,18 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInventory;
 
-struct UnkHitCharClass_l8d65d0 : UnkReflObject {
+struct UnkHitCharClass_l8d65d0 : ReflectedObject {
     u8 pad_0x8[0x98 - 0x8];
     CStrId field_0x98;
 };
 
 struct UnkHitEntity_l8d65d0 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
     u8 pad_0x30[0x44 - 0x30];
     f32 x;  // 0x44
     u8 pad_0x48[0x54 - 0x48];
@@ -91,8 +91,8 @@ static inline f32 Dot(f32 x, f32 y, f32 z, f32 ox, f32 oy, f32 oz) {
     return x * ox + y * oy + z * oz;
 }
 
-static inline bool IsCharClass(UnkReflObject* object) {
-    return object && fn_710009d50c(object->vf_0x0(), fn_71011abbd4());
+static inline bool IsCharClass(ReflectedObject* object) {
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71011abbd4());
 }
 
 // Whether the hit comes from the side: anything but straight up or down.
@@ -136,7 +136,7 @@ bool fn_71008d65d0(UnkDoorLife_l8d65d0* self, UnkDoorHit_l8d65d0* hit) {
         dz = self->z - entity->z;
     }
     if (hit->source && hit->source->entity && IsCharClass(hit->source->entity->char_class)) {
-        UnkReflObject* object = hit->source->entity->char_class;
+        ReflectedObject* object = hit->source->entity->char_class;
         auto* char_class = static_cast<UnkHitCharClass_l8d65d0*>(IsCharClass(object) ? object : nullptr);
         if (char_class->field_0x98 == GameManagerIdTable().field_0x1c68) {
             // Of this class, only where the source stands across the door counts.

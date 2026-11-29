@@ -17,7 +17,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAIPathFollower;
 
@@ -67,7 +67,7 @@ struct UnkPathOwner_l37e690 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
     UnkPathAI_l37e690* ai;  // 0x240
 };
@@ -144,8 +144,8 @@ s32 fn_710037e690(UnkComputeTargetPosition_l37e690* self) {
     }
     if (!found)
         return 6;
-    UnkReflObject* mv = self->owner->movement;
-    UnkReflObject* movement_obj = mv && fn_710009d50c(mv->vf_0x0(), fn_71010c74e0()) ? mv : nullptr;
+    ReflectedObject* mv = self->owner->movement;
+    ReflectedObject* movement_obj = mv && fn_710009d50c(mv->refl_GetDynamicClass(), fn_71010c74e0()) ? mv : nullptr;
     UnkPathMovement_l37e690* movement = reinterpret_cast<UnkPathMovement_l37e690*>(movement_obj);
     if (fn_71010cc3a4(movement) != 1)
         return 6;
