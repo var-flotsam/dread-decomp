@@ -116,7 +116,7 @@ class Screen(unittest.TestCase):
 
     def test_a_new_view_keeps_placeholder_names_and_needs_a_free_type_name(self):
         view = ("struct UnkFooView_7100000100 {\n    u8 pad_0x0[0x4];\n    int field_0x4;  // 0x4\n};\n\n"
-                "int fn_7100000100(UnkFoo* self) {\n"
+                "int fn_7100000100(void* self) {\n"
                 "    return reinterpret_cast<UnkFooView_7100000100*>(self)->field_0x4;\n}")
         self.assertEqual(self.screen(view)[1], "")
         text, why = mb.screen("src/game/CFoo/CFoo.cpp", FILE, "fn_7100000100", view, "clean", FILE,
