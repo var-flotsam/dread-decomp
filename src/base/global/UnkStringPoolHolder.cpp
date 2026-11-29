@@ -32,9 +32,9 @@ static_assert(sizeof(StringPoolHolder) == sizeof(UnkStringPoolBody), "the holder
 // ahead of the pre-indexed store of the empty string's heap copy; the original has it after.
 #if defined(__clang__) && __clang_major__ <= 9
 void fn_710007fe68(StringPoolHolder*, u32, StringPool**)
-    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderC1EjPPNS0_13UnkStringPoolE")));
+    __attribute__((alias("_ZN4base6global16StringPoolHolderC1EjPPNS0_10StringPoolE")));
 void fn_7100080004(StringPoolHolder*)
-    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderD1Ev")));
+    __attribute__((alias("_ZN4base6global16StringPoolHolderD1Ev")));
 #endif
 
 // The constructor (fn_710007fe68; its match status is annotated on the alias above).

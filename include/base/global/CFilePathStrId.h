@@ -46,54 +46,54 @@ public:
     // values inline it for the empty path, so only the pool check and the empty id remain).
     __attribute__((always_inline)) CFilePathStrId(StrIdInline, const char* str, bool flag) {
         data = nullptr;
-        if (!FilePathStrIdPool())
+        if (!g_pFilePathStrIdPool)
             EnsureFilePathPool();
         if (str) {
             u64 length = __builtin_strlen(str);
             if (length) {
                 u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(FilePathStrIdPool(), hash);
+                data = StringPool_Find(g_pFilePathStrIdPool, hash);
                 if (data)
                     ++data->ref_count;
                 else
-                    data = StringPool_Insert(FilePathStrIdPool(), hash, str, length, flag);
+                    data = StringPool_Insert(g_pFilePathStrIdPool, hash, str, length, flag);
             }
         }
         if (!data)
-            data = &FilePathStrIdPool()->empty;
+            data = &g_pFilePathStrIdPool->empty;
     }
     CFilePathStrId(const CFilePathStrId& other) : FilePathStrIdBase(other) {
-        if (&FilePathStrIdPool()->empty != data)
+        if (&g_pFilePathStrIdPool->empty != data)
             ++data->ref_count;
     }
     // The same copy, reading the other id's pointer instead of copying its base whole: the form the
     // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
     CFilePathStrId(CopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
-        if (&FilePathStrIdPool()->empty != data)
+        if (&g_pFilePathStrIdPool->empty != data)
             ++data->ref_count;
     }
     // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
-        StringPool* pool = FilePathStrIdPool();
+        StringPool* pool = g_pFilePathStrIdPool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = FilePathStrIdPool();
+                    pool = g_pFilePathStrIdPool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &FilePathStrIdPool()->empty;
+        other.data = &g_pFilePathStrIdPool->empty;
         return *this;
     }
     // As CStrId's, on this pool: the new string gains a reference before the old one is released.
     CFilePathStrId& operator=(const CFilePathStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
-            StringPool* pool = FilePathStrIdPool();
+            StringPool* pool = g_pFilePathStrIdPool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -108,18 +108,18 @@ public:
     // The empty path, as the reflected default value builds it.
     CFilePathStrId() {
         data = nullptr;
-        if (!FilePathStrIdPool())
+        if (!g_pFilePathStrIdPool)
             EnsureFilePathPool();
-        data = &FilePathStrIdPool()->empty;
+        data = &g_pFilePathStrIdPool->empty;
     }
     // Releases in two steps, as CStrId's destructor does.
     ~CFilePathStrId() {
-        if (StringPool* pool = FilePathStrIdPool()) {
+        if (StringPool* pool = g_pFilePathStrIdPool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = FilePathStrIdPool();
+                    pool = g_pFilePathStrIdPool;
                 }
             }
             data = &pool->empty;
