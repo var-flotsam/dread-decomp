@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CEmmyConfiguration.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -180,78 +181,34 @@ DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyConfiguration);
 void fn_7100570e10();
 void fn_7100570e78();
 void fn_7100570e84();
-void fn_7100570e94();
-void fn_7100570ea8();
-void fn_7100570eb0();
-void fn_7100570ec4();
-void fn_7100570ecc();
-void fn_7100570ed8();
-void fn_7100570ee4();
-void fn_7100570ee8();
-void fn_7100570efc();
 void fn_7100571080();
 void fn_71005710e8();
 void fn_71005710f4();
-void fn_7100571104();
-void fn_7100571118();
-void fn_7100571120();
-void fn_7100571134();
-void fn_710057113c();
-void fn_7100571148();
-void fn_7100571154();
-void fn_7100571158();
-void fn_710057116c();
-struct UnkRefl_fn_7100570ca0;
-struct UnkRefl_fn_710056b050;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100570ca0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CEmmyConfiguration*>::TypeOf(const void*) { return *base::reflection::PointerType<CEmmyConfiguration*>::Get(); }
+template struct base::reflection::ValueOps<CEmmyConfiguration*>;
+template <>
+struct base::reflection::PointerTypeDescription<CEmmyConfiguration*> : base::reflection::ValueOpsDescription<CEmmyConfiguration*> {
+    static constexpr const char* name = "CEmmyConfiguration*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100570ec4;
-    static constexpr SlotFn copy_construct = &fn_7100570ecc;
-    static constexpr SlotFn move_construct = &fn_7100570ed8;
-    static constexpr SlotFn destroy = &fn_7100570ee4;
-    static constexpr SlotFn copy_assign = &fn_7100570ee8;
-    static constexpr SlotFn move_assign = &fn_7100570efc;
-    static constexpr SlotFn equals = &fn_7100570e94;
-    static constexpr SlotFn hash = &fn_7100570ea8;
-    static constexpr SlotFn type_of = &fn_7100570eb0;
     static constexpr SlotFn get = &fn_7100570e10;
     static constexpr SlotFn set = &fn_7100570e78;
     static constexpr SlotFn increment = &fn_7100570e84;
     static const CType* pointee() { return CEmmyConfiguration::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CEmmyConfiguration**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CEmmyConfiguration*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710056b050> {
-    static constexpr const char* name = "CEmmyConfiguration*";
-    using Init = UnkRefl_fn_7100570ca0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100570ca0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710056b050>();
-struct UnkRefl_fn_7100570f10;
-struct UnkRefl_fn_710056b12c;
+const base::reflection::CType& base::reflection::ValueOps<CEmmyConfiguration const*>::TypeOf(const void*) { return *base::reflection::PointerType<CEmmyConfiguration const*>::Get(); }
+template struct base::reflection::ValueOps<CEmmyConfiguration const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100570f10> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CEmmyConfiguration const*> : base::reflection::ValueOpsDescription<CEmmyConfiguration const*> {
+    static constexpr const char* name = "const CEmmyConfiguration*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100571134;
-    static constexpr SlotFn copy_construct = &fn_710057113c;
-    static constexpr SlotFn move_construct = &fn_7100571148;
-    static constexpr SlotFn destroy = &fn_7100571154;
-    static constexpr SlotFn copy_assign = &fn_7100571158;
-    static constexpr SlotFn move_assign = &fn_710057116c;
-    static constexpr SlotFn equals = &fn_7100571104;
-    static constexpr SlotFn hash = &fn_7100571118;
-    static constexpr SlotFn type_of = &fn_7100571120;
     static constexpr SlotFn get = &fn_7100571080;
     static constexpr SlotFn set = &fn_71005710e8;
     static constexpr SlotFn increment = &fn_71005710f4;
     static const CType* pointee() { return CEmmyConfiguration::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710056b12c> {
-    static constexpr const char* name = "const CEmmyConfiguration*";
-    using Init = UnkRefl_fn_7100570f10;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100570f10*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710056b12c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CEmmyConfiguration const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CEmmyConfiguration const*>::Get();

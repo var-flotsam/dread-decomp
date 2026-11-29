@@ -1172,15 +1172,15 @@ address,size,name,name_source,subsystem,status
 0x7100137208,104,fn_7100137208,unknown,engine/reflection?,O
 0x7100137270,12,fn_7100137270,unknown,unknown,O
 0x710013727c,16,fn_710013727c,unknown,unknown,O
-0x710013728c,20,fn_710013728c,unknown,unknown,O
-0x71001372a0,8,fn_71001372a0,unknown,unknown,O
-0x71001372a8,20,fn_71001372a8,unknown,engine/reflection?,O
-0x71001372bc,8,fn_71001372bc,unknown,unknown,O
-0x71001372c4,12,fn_71001372c4,unknown,unknown,O
-0x71001372d0,12,fn_71001372d0,unknown,unknown,O
-0x71001372dc,4,fn_71001372dc,unknown,unknown,O
-0x71001372e0,20,fn_71001372e0,unknown,unknown,O
-0x71001372f4,20,fn_71001372f4,unknown,unknown,O
+0x710013728c,20,base::reflection::ValueOps<base::tunable::CTunable*>::Equals,reflection,engine/reflection,O
+0x71001372a0,8,base::reflection::ValueOps<base::tunable::CTunable*>::Hash,reflection,engine/reflection,O
+0x71001372a8,20,base::reflection::ValueOps<base::tunable::CTunable*>::TypeOf,reflection,engine/reflection,O
+0x71001372bc,8,base::reflection::ValueOps<base::tunable::CTunable*>::Construct,reflection,engine/reflection,O
+0x71001372c4,12,base::reflection::ValueOps<base::tunable::CTunable*>::CopyConstruct,reflection,engine/reflection,O
+0x71001372d0,12,base::reflection::ValueOps<base::tunable::CTunable*>::MoveConstruct,reflection,engine/reflection,O
+0x71001372dc,4,base::reflection::ValueOps<base::tunable::CTunable*>::Destroy,reflection,engine/reflection,O
+0x71001372e0,20,base::reflection::ValueOps<base::tunable::CTunable*>::CopyAssign,reflection,engine/reflection,O
+0x71001372f4,20,base::reflection::ValueOps<base::tunable::CTunable*>::MoveAssign,reflection,engine/reflection,O
 0x7100137308,360,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>>::TElementIterator>",reflection,engine/reflection,O
 0x7100137470,88,fn_7100137470,unknown,engine/reflection?,O
 0x71001374c8,12,fn_71001374c8,unknown,unknown,O

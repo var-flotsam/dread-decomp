@@ -17,6 +17,7 @@ using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "reflected/sound/CAudioPreset.h"
+#include "base/reflection/ValueOps.h"
 namespace base::snd { enum class EAttenuationCurve : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
 namespace base::snd { enum class EPositionalType : u32; }
@@ -264,78 +265,34 @@ void refl_UnkStaticsUse_710102df18(void** out) {
 void fn_7101038a84();
 void fn_7101038aec();
 void fn_7101038af8();
-void fn_7101038b08();
-void fn_7101038b1c();
-void fn_7101038b24();
-void fn_7101038b38();
-void fn_7101038b40();
-void fn_7101038b4c();
-void fn_7101038b58();
-void fn_7101038b5c();
-void fn_7101038b70();
 void fn_7101038cf4();
 void fn_7101038d5c();
 void fn_7101038d68();
-void fn_7101038d78();
-void fn_7101038d8c();
-void fn_7101038d94();
-void fn_7101038da8();
-void fn_7101038db0();
-void fn_7101038dbc();
-void fn_7101038dc8();
-void fn_7101038dcc();
-void fn_7101038de0();
-struct UnkRefl_fn_7101038914;
-struct UnkRefl_fn_71010353bc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7101038914> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<sound::CAudioPreset*>::TypeOf(const void*) { return *base::reflection::PointerType<sound::CAudioPreset*>::Get(); }
+template struct base::reflection::ValueOps<sound::CAudioPreset*>;
+template <>
+struct base::reflection::PointerTypeDescription<sound::CAudioPreset*> : base::reflection::ValueOpsDescription<sound::CAudioPreset*> {
+    static constexpr const char* name = "sound::CAudioPreset*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7101038b38;
-    static constexpr SlotFn copy_construct = &fn_7101038b40;
-    static constexpr SlotFn move_construct = &fn_7101038b4c;
-    static constexpr SlotFn destroy = &fn_7101038b58;
-    static constexpr SlotFn copy_assign = &fn_7101038b5c;
-    static constexpr SlotFn move_assign = &fn_7101038b70;
-    static constexpr SlotFn equals = &fn_7101038b08;
-    static constexpr SlotFn hash = &fn_7101038b1c;
-    static constexpr SlotFn type_of = &fn_7101038b24;
     static constexpr SlotFn get = &fn_7101038a84;
     static constexpr SlotFn set = &fn_7101038aec;
     static constexpr SlotFn increment = &fn_7101038af8;
     static const CType* pointee() { return sound::CAudioPreset::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, sound::CAudioPreset**, void*);
+template const base::reflection::CType* base::reflection::PointerType<sound::CAudioPreset*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010353bc> {
-    static constexpr const char* name = "sound::CAudioPreset*";
-    using Init = UnkRefl_fn_7101038914;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7101038914*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010353bc>();
-struct UnkRefl_fn_7101038b84;
-struct UnkRefl_fn_7101035498;
+const base::reflection::CType& base::reflection::ValueOps<sound::CAudioPreset const*>::TypeOf(const void*) { return *base::reflection::PointerType<sound::CAudioPreset const*>::Get(); }
+template struct base::reflection::ValueOps<sound::CAudioPreset const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7101038b84> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<sound::CAudioPreset const*> : base::reflection::ValueOpsDescription<sound::CAudioPreset const*> {
+    static constexpr const char* name = "sound::CAudioPreset const*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7101038da8;
-    static constexpr SlotFn copy_construct = &fn_7101038db0;
-    static constexpr SlotFn move_construct = &fn_7101038dbc;
-    static constexpr SlotFn destroy = &fn_7101038dc8;
-    static constexpr SlotFn copy_assign = &fn_7101038dcc;
-    static constexpr SlotFn move_assign = &fn_7101038de0;
-    static constexpr SlotFn equals = &fn_7101038d78;
-    static constexpr SlotFn hash = &fn_7101038d8c;
-    static constexpr SlotFn type_of = &fn_7101038d94;
     static constexpr SlotFn get = &fn_7101038cf4;
     static constexpr SlotFn set = &fn_7101038d5c;
     static constexpr SlotFn increment = &fn_7101038d68;
     static const CType* pointee() { return sound::CAudioPreset::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7101035498> {
-    static constexpr const char* name = "sound::CAudioPreset const*";
-    using Init = UnkRefl_fn_7101038b84;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7101038b84*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7101035498>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, sound::CAudioPreset const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<sound::CAudioPreset const*>::Get();

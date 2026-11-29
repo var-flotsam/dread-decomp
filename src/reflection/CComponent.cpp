@@ -16,6 +16,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "reflected/CComponent.h"
+#include "base/reflection/ValueOps.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CComponent
@@ -62,39 +63,17 @@ DREAD_REFLECTED_DECLARED_CLASS(CComponent, CActorComponent);
 void fn_71010c4718();
 void fn_71010c4780();
 void fn_71010c478c();
-void fn_71010c479c();
-void fn_71010c47b0();
-void fn_71010c47b8();
-void fn_71010c47cc();
-void fn_71010c47d4();
-void fn_71010c47e0();
-void fn_71010c47ec();
-void fn_71010c47f0();
-void fn_71010c4804();
-struct UnkRefl_fn_71010c45a8;
-struct UnkRefl_fn_71010c301c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71010c45a8> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CComponent*>::TypeOf(const void*) { return *base::reflection::PointerType<CComponent*>::Get(); }
+template struct base::reflection::ValueOps<CComponent*>;
+template <>
+struct base::reflection::PointerTypeDescription<CComponent*> : base::reflection::ValueOpsDescription<CComponent*> {
+    static constexpr const char* name = "CComponent*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71010c47cc;
-    static constexpr SlotFn copy_construct = &fn_71010c47d4;
-    static constexpr SlotFn move_construct = &fn_71010c47e0;
-    static constexpr SlotFn destroy = &fn_71010c47ec;
-    static constexpr SlotFn copy_assign = &fn_71010c47f0;
-    static constexpr SlotFn move_assign = &fn_71010c4804;
-    static constexpr SlotFn equals = &fn_71010c479c;
-    static constexpr SlotFn hash = &fn_71010c47b0;
-    static constexpr SlotFn type_of = &fn_71010c47b8;
     static constexpr SlotFn get = &fn_71010c4718;
     static constexpr SlotFn set = &fn_71010c4780;
     static constexpr SlotFn increment = &fn_71010c478c;
     static const CType* pointee() { return CComponent::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71010c301c> {
-    static constexpr const char* name = "CComponent*";
-    using Init = UnkRefl_fn_71010c45a8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71010c45a8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71010c301c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CComponent**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CComponent*>::Get();

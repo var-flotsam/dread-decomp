@@ -11,6 +11,7 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CBarelyFrozenIceInfo.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -78,15 +79,6 @@ DREAD_REFLECTED_CLASS(CCharClassFrozenAsFrostbiteComponent, CCharClassFrozenComp
 void fn_71007f0d30();
 void fn_71007f0d98();
 void fn_71007f0da4();
-void fn_71007f0db4();
-void fn_71007f0dc8();
-void fn_71007f0dd0();
-void fn_71007f0de4();
-void fn_71007f0dec();
-void fn_71007f0df8();
-void fn_71007f0e04();
-void fn_71007f0e08();
-void fn_71007f0e1c();
 void fn_71007f0f90();
 void fn_71007f0ff8();
 void fn_71007f101c();
@@ -97,33 +89,20 @@ void fn_71007f1050();
 void fn_71007f1058();
 void fn_71007f1068();
 void fn_71007f1088();
-struct UnkRefl_fn_71007f0bc0;
-struct UnkRefl_fn_71007ef13c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71007f0bc0> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CBarelyFrozenIceInfo*>::TypeOf(const void*) { return *base::reflection::PointerType<CBarelyFrozenIceInfo*>::Get(); }
+template struct base::reflection::ValueOps<CBarelyFrozenIceInfo*>;
+template <>
+struct base::reflection::PointerTypeDescription<CBarelyFrozenIceInfo*> : base::reflection::ValueOpsDescription<CBarelyFrozenIceInfo*> {
+    static constexpr const char* name = "CBarelyFrozenIceInfo*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71007f0de4;
-    static constexpr SlotFn copy_construct = &fn_71007f0dec;
-    static constexpr SlotFn move_construct = &fn_71007f0df8;
-    static constexpr SlotFn destroy = &fn_71007f0e04;
-    static constexpr SlotFn copy_assign = &fn_71007f0e08;
-    static constexpr SlotFn move_assign = &fn_71007f0e1c;
-    static constexpr SlotFn equals = &fn_71007f0db4;
-    static constexpr SlotFn hash = &fn_71007f0dc8;
-    static constexpr SlotFn type_of = &fn_71007f0dd0;
     static constexpr SlotFn get = &fn_71007f0d30;
     static constexpr SlotFn set = &fn_71007f0d98;
     static constexpr SlotFn increment = &fn_71007f0da4;
     static const CType* pointee() { return CBarelyFrozenIceInfo::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71007ef13c> {
-    static constexpr const char* name = "CBarelyFrozenIceInfo*";
-    using Init = UnkRefl_fn_71007f0bc0;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71007f0bc0*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71007ef13c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CBarelyFrozenIceInfo**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CBarelyFrozenIceInfo*>::Get();
 struct UnkRefl_fn_71007f0e30;
 struct UnkRefl_fn_71007ef218;
 template <>
