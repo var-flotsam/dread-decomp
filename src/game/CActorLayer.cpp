@@ -17,7 +17,7 @@
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using unk_static_init::UnkEnumType;
@@ -80,8 +80,8 @@ extern UnkEnumType g_unk_717269c300;
 static inline const CType* AnyListType() { return reinterpret_cast<const CType*>(fn_710025d654()); }
 
 // Attribute keys used only here (their strings are unknown).
-const base::reflection::UnkReflAttrKey& fn_710025d550();
-const base::reflection::UnkReflAttrKey& fn_710025dcc0();
+const base::reflection::AttributeKey& fn_710025d550();
+const base::reflection::AttributeKey& fn_710025dcc0();
 
 // The getters' invokers and the functions' set-up (each given the function's name).
 void fn_7100260928();

@@ -158,9 +158,9 @@ UnkList_kr* fn_71009526a4();
 bool fn_71005ff92c() {
     UnkList_kr* list = fn_71009526a4();
     for (UnkCounted_b40 **it = list->data, **end = list->data + list->count; it != end; ++it) {
-        base::reflection::UnkReflObject* o =
-            static_cast<base::reflection::UnkReflObject*>(*it ? (*it)->field_0x10 : nullptr);
-        if (o && fn_710009d50c(o->vf_0x0(), fn_71006081c4()))
+        base::reflection::ReflectedObject* o =
+            static_cast<base::reflection::ReflectedObject*>(*it ? (*it)->field_0x10 : nullptr);
+        if (o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71006081c4()))
             return true;
     }
     return false;
@@ -193,11 +193,11 @@ static inline __attribute__((always_inline)) void Register_kr(char* self, u32 of
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CKraidAIComponent_InitAndRegisterAttacks(char* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    base::reflection::UnkReflObject* object = *reinterpret_cast<base::reflection::UnkReflObject**>(self + 0x10);
-    base::reflection::UnkReflObject* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_71005f9734()))
+    base::reflection::ReflectedObject* object = *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x10);
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71005f9734()))
         component = object;
-    *reinterpret_cast<base::reflection::UnkReflObject**>(self + 0x14a30) = component;
+    *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x14a30) = component;
     Register_kr(self, 0x14a38, fn_71005f662c, 0x630);
     Register_kr(self, 0x14aa0, fn_71005f2614, 0x770);
     Register_kr(self, 0x14ad8, fn_71005f4208, 0x860);

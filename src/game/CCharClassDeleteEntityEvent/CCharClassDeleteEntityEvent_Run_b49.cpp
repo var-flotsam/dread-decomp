@@ -15,11 +15,11 @@
 #include "types.h"
 
 struct UnkNodeSet695_b43a1;
-base::reflection::UnkReflObject* CAIManager_FindLastActorBossAIComponent(UnkNodeSet695_b43a1* self);
+base::reflection::ReflectedObject* CAIManager_FindLastActorBossAIComponent(UnkNodeSet695_b43a1* self);
 
 struct UnkDeleteEntityActor {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkDeleteEntityContext {
@@ -46,7 +46,7 @@ void CCharClassDeleteEntityEvent_DeleteActorAfterTimeToDelete(UnkDeleteEntityEve
     if (!actor)
         return;
     if (g_unk_71726bc570->field_0xb8 && actor->ai &&
-        fn_710009d50c(actor->ai->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(fn_710046ea2c()))) {
+        fn_710009d50c(actor->ai->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(fn_710046ea2c()))) {
         UnkManager_71726af468* manager = GetManager();
         if (!CAIManager_FindLastActorBossAIComponent(reinterpret_cast<UnkNodeSet695_b43a1*>(manager->pad_0x0 + 0x228))) {
             fn_7100d7b054(context->actor, 10.0f);

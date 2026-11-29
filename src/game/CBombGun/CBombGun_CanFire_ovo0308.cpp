@@ -56,7 +56,7 @@ struct UnkBombGun_b0266 {
 
 struct UnkKraidActor_b0266 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkKraidHolder_b0266 {
@@ -98,8 +98,8 @@ bool fn_7100830d38(UnkBombGun_b0266* self) {
     }
     if (UnkKraidHolder_b0266* holder = *reinterpret_cast<UnkKraidHolder_b0266**>(manager + 0x100)) {
         if (UnkKraidActor_b0266* actor = holder->actor) {
-            if (base::reflection::UnkReflObject* ai = actor->ai) {
-                if (fn_710009d50c(ai->vf_0x0(), fn_71005fac74()))
+            if (base::reflection::ReflectedObject* ai = actor->ai) {
+                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
                     count = count - reinterpret_cast<UnkKraidAI_b0266*>(ai)->field_0x149f0;
             }
         }

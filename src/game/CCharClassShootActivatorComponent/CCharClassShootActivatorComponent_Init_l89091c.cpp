@@ -8,20 +8,20 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 bool fn_71008e0804(char* s);
 
 // CCharClassShootActivatorComponent's class (what fn_710088daec returns).
 __attribute__((visibility("hidden"))) extern base::reflection::CClass g_unk_717272d0c8;
 
-struct UnkShootCharClass_l89091c : UnkReflObject {
+struct UnkShootCharClass_l89091c : ReflectedObject {
     u8 pad_0x8[0x114];
     u32 field_0x11c;
     u32 field_0x120;
 };
 
-struct UnkAudioPreset_l89091c : UnkReflObject {
+struct UnkAudioPreset_l89091c : ReflectedObject {
     u8 pad_0x8[0x580];
     u32 field_0x588;
     u8 pad_0x58c[0x4];
@@ -38,7 +38,7 @@ struct UnkShootActivatorVtable_l89091c {
 struct UnkShootActivator_l89091c {
     UnkShootActivatorVtable_l89091c* vtable;  // 0x0
     u8 pad_0x8[0x8];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0x42e];
@@ -59,8 +59,8 @@ bool fn_710089091c(UnkShootActivator_l89091c* self) {
     bool result = fn_71008e0804(reinterpret_cast<char*>(self));
 
     UnkShootCharClass_l89091c* char_class = nullptr;
-    if (UnkReflObject* owner = self->owner) {
-        const base::reflection::CClass* type = owner->vf_0x0();
+    if (ReflectedObject* owner = self->owner) {
+        const base::reflection::CClass* type = owner->refl_GetDynamicClass();
         // The class getter runs for its registration; the class itself is compared.
         fn_710088daec();
         if (fn_710009d50c(type, &g_unk_717272d0c8))
@@ -77,8 +77,8 @@ bool fn_710089091c(UnkShootActivator_l89091c* self) {
 
     if (self->sound.ids.id.data != &g_unk_7101d47108->empty &&
         self->sound.ids.path.data != &g_unk_7101d47200->empty) {
-        if (UnkReflObject* resource = reinterpret_cast<UnkReflObject*>(self->sound.resource)) {
-            if (fn_710009d50c(resource->vf_0x0(), fn_710102df18())) {
+        if (ReflectedObject* resource = reinterpret_cast<ReflectedObject*>(self->sound.resource)) {
+            if (fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18())) {
                 UnkAudioPreset_l89091c* preset = static_cast<UnkAudioPreset_l89091c*>(resource);
                 self->field_0x4c8 = preset->field_0x590;
                 self->field_0x4cc = preset->field_0x588;

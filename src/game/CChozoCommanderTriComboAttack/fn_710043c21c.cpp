@@ -28,7 +28,7 @@ struct UnkSendTime_l43c21c {
     f32 value;
 };
 
-struct UnkTriComboAI_l43c21c : base::reflection::UnkReflObject {
+struct UnkTriComboAI_l43c21c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x15ef8];
     bool field_0x15f00;
 };
@@ -100,7 +100,7 @@ start:
     }
     CStrId current = *fn_7101177ae8(animation, track);
     auto* ai = static_cast<UnkTriComboAI_l43c21c*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()))
         ai->field_0x15f00 = true;
     self->link.context = self;
     self->link.callback = fn_710043ce18;

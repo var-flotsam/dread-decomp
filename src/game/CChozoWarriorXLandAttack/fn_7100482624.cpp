@@ -19,7 +19,7 @@
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTimeline.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 
@@ -42,7 +42,7 @@ struct UnkStrIdOut_b0266 {
     }
 };
 
-struct UnkWarriorXAI_l482624 : base::reflection::UnkReflObject {
+struct UnkWarriorXAI_l482624 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x149a4];
     f32 land_scale;  // 0x149ac
 };
@@ -54,7 +54,7 @@ struct UnkLandOwner_l482624 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 // A listener on an animation: the callback with its context, and the weak handle of what it listens to.
@@ -91,10 +91,10 @@ struct UnkLandAttack_l482624 {
 
 void fn_7100482624(UnkLandAttack_l482624* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* object = self->owner->ai;
+    ReflectedObject* object = self->owner->ai;
     if (!object)
         return;
-    UnkWarriorXAI_l482624* ai = fn_710009d50c(object->vf_0x0(), fn_710048db44())
+    UnkWarriorXAI_l482624* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_710048db44())
                                     ? reinterpret_cast<UnkWarriorXAI_l482624*>(object)
                                     : nullptr;
     if (!ai)
@@ -103,7 +103,7 @@ void fn_7100482624(UnkLandAttack_l482624* self) {
     if (!animation)
         return;
 
-    UnkStrIdOut_b0266 id = fn_710049c59c(reinterpret_cast<UnkReflObject*>(ai));
+    UnkStrIdOut_b0266 id = fn_710049c59c(reinterpret_cast<ReflectedObject*>(ai));
     id.Release();
     const u64 track = 0x6dda625e7c0919e0;
     const u64 kind = 0xf4061ff25a2163d6;

@@ -11,7 +11,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71003eb3cc();
@@ -26,7 +26,7 @@ struct UnkMagmaRainOwner_A2_b72 {
     u8 pad_0x0[0x220];
     UnkWeakTarget* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkMagmaRainAttack_A2_b72 {
@@ -60,7 +60,7 @@ void CBigkranXMagmaRainAttack_Start(UnkMagmaRainAttack_A2_b72* self) {
     self->field_0x34 = 1;
     if (UnkMagmaRainOwner_A2_b72* owner = self->owner) {
         UnkWeakTarget* track = owner->field_0x220;
-        UnkReflObject* ai = owner->field_0x240;
+        ReflectedObject* ai = owner->field_0x240;
         if (track) {
             UnkMagmaRainLink_A2_b72* link = &self->link;
             link->context = self;

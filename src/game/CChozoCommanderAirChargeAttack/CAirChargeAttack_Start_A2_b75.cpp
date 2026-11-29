@@ -16,7 +16,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTakumakuComponent;
 
@@ -59,10 +59,10 @@ void fn_7100425b98(UnkAirChargeAttack_A2_b75* self, f32 dt) {
         return;
     if (!fn_710117b348(static_cast<UnkAnimationComponent*>(anim), fn_7100c0ccc8()))
         return;
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
-    UnkReflObject* commander = nullptr;
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* commander = nullptr;
     if (ai)
-        commander = fn_710009d50c(ai->vf_0x0(), fn_710044e708()) ? ai : nullptr;
+        commander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
     const f32* range = reinterpret_cast<const f32*>(reinterpret_cast<char*>(commander) + 0x15d1c);
     f32 margin = *reinterpret_cast<const f32*>(reinterpret_cast<char*>(&g_unk_71726c5150) + 0x2c);
     bool high = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 4);

@@ -13,7 +13,7 @@
 #include "game/UnkTU56.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 static inline bool Parse(UnkFileReader* reader, UnkReadTarget* target) {
     UnkParseContext ctx(g_unk_71729fd068, reader, target);
@@ -21,7 +21,7 @@ static inline bool Parse(UnkFileReader* reader, UnkReadTarget* target) {
     return CBlendSpaceResource_ReadObjectAsStoredType(&ctx, target->count ? end[-1].field_0x0->field_0x10 : nullptr) != 0;
 }
 
-bool fn_71010477f0(UnkReflObject* self, const base::global::CRntFile* file) {
+bool fn_71010477f0(ReflectedObject* self, const base::global::CRntFile* file) {
     UnkFileReader reader;
     fn_710007beac(&reader.file, file, 0x16, nullptr);
     reader.field_0x3c = 2;
@@ -31,7 +31,7 @@ bool fn_71010477f0(UnkReflObject* self, const base::global::CRntFile* file) {
     if (reader.field_0x38 == 0) {
         UnkReadTarget target;
         {
-            const base::reflection::CClass* type = self->vf_0x0();
+            const base::reflection::CClass* type = self->refl_GetDynamicClass();
             base::reflection::UnkReflValue value;
             value.field_0x0 = nullptr;
             value.type = nullptr;

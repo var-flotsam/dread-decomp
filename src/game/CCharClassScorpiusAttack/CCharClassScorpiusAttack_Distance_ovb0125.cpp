@@ -8,14 +8,14 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkScorpiusCharClass_ovb0125 : UnkReflObject {
+struct UnkScorpiusCharClass_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x11c];
     f32 reach;  // 0x124
 };
 
-struct UnkScorpiusAI_ovb0125 : UnkReflObject {
+struct UnkScorpiusAI_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x1608];
     UnkScorpiusCharClass_ovb0125* charclass;  // 0x1610
 
@@ -33,12 +33,12 @@ struct UnkScorpiusBody_ovb0125 {
 };
 
 template <class T>
-static inline T* Cast(UnkReflObject* object, const base::reflection::CClass* (*getter)()) {
-    return fn_710009d50c(object->vf_0x0(), getter()) ? static_cast<T*>(object) : nullptr;
+static inline T* Cast(ReflectedObject* object, const base::reflection::CClass* (*getter)()) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), getter()) ? static_cast<T*>(object) : nullptr;
 }
 
 void fn_710067e048(void* self, UnkActor* actor, f32* distance) {
-    auto* ai = Cast<UnkScorpiusAI_ovb0125>(static_cast<UnkReflObject*>(actor->field_0x240), fn_7100690c74);
+    auto* ai = Cast<UnkScorpiusAI_ovb0125>(static_cast<ReflectedObject*>(actor->field_0x240), fn_7100690c74);
     UnkScorpiusCharClass_ovb0125* cc = ai->charclass;
     if (cc)
         cc = Cast<UnkScorpiusCharClass_ovb0125>(cc, fn_710068f63c);

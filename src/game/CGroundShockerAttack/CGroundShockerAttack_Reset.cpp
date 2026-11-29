@@ -8,7 +8,7 @@
 #include "game_s2/UnkWeakHandle.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGroundShockerListener {
     void* vtable;
@@ -27,10 +27,10 @@ struct UnkGroundShockerAttack : UnkAttackBase {
 
 struct UnkGroundShockerActor {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
-void fn_71005a50ec(UnkReflObject* ai);
+void fn_71005a50ec(ReflectedObject* ai);
 
 void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
     fn_71003609b8(self);
@@ -49,7 +49,7 @@ void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
 done:
     self->field_0x38 = -1.0f;
     self->field_0x3c = -1.0f;
-    UnkReflObject* ai = reinterpret_cast<UnkGroundShockerActor*>(self->field_0x8)->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005a4004()))
+    ReflectedObject* ai = reinterpret_cast<UnkGroundShockerActor*>(self->field_0x8)->ai;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004()))
         fn_71005a50ec(ai);
 }

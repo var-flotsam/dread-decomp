@@ -20,7 +20,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/engine/HostArguments.cpp, src/game/CGrappleBeamComponent/CGrappleBeamComponent_b50.cpp and
 // src/game/CFreezeRoomComponent/CFreezeRoomComponent_Pools_ovb0106.cpp declare them.
@@ -37,7 +37,7 @@ struct UnkIcePlayer_ovb0122 {
 
 struct UnkIceLavaEntry_ovb0122 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkIceLavaList_ovb0122 {
@@ -69,10 +69,10 @@ void fn_7100ab46ac(UnkIceMissileMovement_ovb0122* self) {
         UnkIceLavaList_ovb0122* list = reinterpret_cast<UnkIceLavaList_ovb0122*>(fn_71008fbdb4());
         for (UnkIceLavaEntry_ovb0122 **it = list->data, **end = list->data + list->count; it != end; ++it) {
             UnkIceLavaEntry_ovb0122* entry = *it;
-            UnkReflObject* component = entry ? entry->component : nullptr;
+            ReflectedObject* component = entry ? entry->component : nullptr;
             UnkIceLavaPool_ovb0122* pool = nullptr;
             if (component)
-                pool = fn_710009d50c(component->vf_0x0(), fn_71008fb79c()) ? reinterpret_cast<UnkIceLavaPool_ovb0122*>(component) : nullptr;
+                pool = fn_710009d50c(component->refl_GetDynamicClass(), fn_71008fb79c()) ? reinterpret_cast<UnkIceLavaPool_ovb0122*>(component) : nullptr;
             if (pool->frozen)
                 continue;
             CVector2D point;

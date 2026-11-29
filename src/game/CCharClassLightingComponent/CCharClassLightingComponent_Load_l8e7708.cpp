@@ -21,7 +21,7 @@ struct UnkLightDef_l8e7708 {
     u8 pad_0x4[0x5c];
 };
 
-struct UnkLightsDef_l8e7708 : base::reflection::UnkReflObject {
+struct UnkLightsDef_l8e7708 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x58];
     base::global::CRntVector<UnkLightDef_l8e7708> lights;  // 0x60
 };
@@ -74,7 +74,7 @@ void fn_71008e7708(UnkLightingComponent_l8e7708* self) {
     if (self->name.data == &g_unk_7101d47108->empty || self->path.data == &g_unk_7101d47200->empty)
         return;
     UnkLightsDef_l8e7708* def = self->def;
-    if (!def || !fn_710009d50c(def->vf_0x0(), fn_7100d9cf20()))
+    if (!def || !fn_710009d50c(def->refl_GetDynamicClass(), fn_7100d9cf20()))
         return;
 
     self->lights.Reserve(def->lights.count);

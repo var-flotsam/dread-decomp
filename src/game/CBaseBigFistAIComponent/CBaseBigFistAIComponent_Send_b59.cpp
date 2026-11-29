@@ -19,7 +19,7 @@ struct UnkBigFistIdData_b59 {
     u64 hash;
 };
 
-struct UnkBigFistLife_b59 : base::reflection::UnkReflObject {
+struct UnkBigFistLife_b59 : base::reflection::ReflectedObject {
     UnkBigFistIdData_b59** vf_0x40(void* owner) {
         return reinterpret_cast<UnkBigFistIdData_b59** (*)(UnkBigFistLife_b59*, void*)>(
             (*reinterpret_cast<void***>(this))[0x40 / 8])(this, owner);
@@ -48,7 +48,7 @@ void fn_71003e5ef8(UnkBigFistAI_b59* self, void* arg) {
     if (UnkBigFistLifeSlot_b59* slot = owner->field_0x1b8) {
         if (UnkBigFistLife_b59* life = slot->field_0x10) {
             UnkAnimationComponent* anim = owner->field_0x220;
-            bool isa = fn_710009d50c(life->vf_0x0(), fn_71008bbf8c());
+            bool isa = fn_710009d50c(life->refl_GetDynamicClass(), fn_71008bbf8c());
             UnkBigFistLife_b59* cast = isa ? life : nullptr;
             if (anim && isa) {
                 if (!fn_710117b348(anim, fn_7100c1181c()))

@@ -38,7 +38,7 @@ struct UnkGroundShockerMsg_A3_b71 {
 
 struct UnkGroundShockerOwner_A3_b71 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;
+    base::reflection::ReflectedObject* ai;
 };
 
 struct UnkGroundShockerAttack_A3_b71 {
@@ -66,8 +66,8 @@ bool fn_71005a1010(UnkGroundShockerAttack_A3_b71* self, UnkGroundShockerMsg_A3_b
             if (ev->name->hash == 0xf05d756d06130ba3) {
                 if (self->target)
                     self->field_0x3c = *reinterpret_cast<u32*>(tunable + 0x30);
-                if (base::reflection::UnkReflObject* ai = self->owner->ai) {
-                    if (fn_710009d50c(ai->vf_0x0(), fn_71005a4004()))
+                if (base::reflection::ReflectedObject* ai = self->owner->ai) {
+                    if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004()))
                         fn_71005a50c8(reinterpret_cast<UnkGroundShockerAI_A3_b71*>(ai));
                 }
                 self->step = 5;

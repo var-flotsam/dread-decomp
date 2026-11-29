@@ -11,14 +11,14 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSphereEntry {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
-struct UnkChozoSphereMovement_l450290 : UnkReflObject {
+struct UnkChozoSphereMovement_l450290 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
 };
@@ -41,8 +41,8 @@ static inline void Unlink(UnkWeakHandle** slot, void* link) {
 
 template <const CClass* (*Getter)()>
 static inline UnkChozoSphereMovement_l450290* SphereAs(UnkSphereEntry* entry) {
-    UnkReflObject* object = entry ? entry->object : nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), Getter()))
+    ReflectedObject* object = entry ? entry->object : nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), Getter()))
         return static_cast<UnkChozoSphereMovement_l450290*>(object);
     return nullptr;
 }

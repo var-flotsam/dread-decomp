@@ -18,7 +18,7 @@
 #include "types.h"
 #include "game/UnkStruct_71007142e8.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTakumakuComponent;
 
@@ -36,7 +36,7 @@ struct UnkChargeActor_ovb0113 {
     u8 pad_0x0[0x220];
     UnkTakumakuComponent* field_0x220;
     u8 pad_0x228[0x240 - 0x228];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkChargeTarget_ovb0113 {
@@ -63,9 +63,9 @@ bool CChozoCommanderAirChargeAttack_CanStart(UnkChargeAttack_ovb0113* self, void
         return false;
     if (!target->field_0x208 || !fn_71009e84e4(target->field_0x208))
         return true;
-    UnkReflObject* o = self->actor->ai;
+    ReflectedObject* o = self->actor->ai;
     auto* ai = reinterpret_cast<UnkChargeAI_ovb0113*>(
-        o && fn_710009d50c(o->vf_0x0(), fn_710044e708()) ? o : nullptr);
+        o && fn_710009d50c(o->refl_GetDynamicClass(), fn_710044e708()) ? o : nullptr);
     f32 x = fn_7101178e6c(self->actor->field_0x220, 4) ? ai->field_0x15d1c : ai->field_0x15d24;
     return __builtin_fabsf(target->x - x) >= 160.0f;
 }

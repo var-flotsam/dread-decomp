@@ -9,14 +9,14 @@
 
 extern "C" int rand();
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGrappleBeam_ovb0047;
 void CGrappleBeamComponent_SpawnHitEffect(UnkGrappleBeam_ovb0047* self, const UnkVec3f* at, const UnkVec3f* rotation);
 
 struct UnkGrappleHitRefB_ovb0047 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 struct UnkGrappleHitRefA_ovb0047 {
     u8 pad_0x0[0x10];
@@ -65,10 +65,10 @@ struct UnkGrappleCollider_ovb0047 {
     void* field_0x30;
 };
 
-void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, UnkReflObject* tiles, void* a, void* b,
+void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, ReflectedObject* tiles, void* a, void* b,
                    UnkGrappleHitData_ovb0047* hit);
-UnkReflObject* fn_710034dd54(void* object);
-void fn_710081c220(UnkGrappleBeamHit_ovb0047* self, UnkGrappleHitData_ovb0047* hit, UnkReflObject* point);
+ReflectedObject* fn_710034dd54(void* object);
+void fn_710081c220(UnkGrappleBeamHit_ovb0047* self, UnkGrappleHitData_ovb0047* hit, ReflectedObject* point);
 
 // A random value in [min, max] from rand()'s 15 bits.
 static inline f32 RandomRange_ovb0047(f32 min, f32 max) {
@@ -77,27 +77,27 @@ static inline f32 RandomRange_ovb0047(f32 min, f32 max) {
 }
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline UnkReflObject* Cast_ovb0047(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), Getter()) ? object : nullptr;
+static inline ReflectedObject* Cast_ovb0047(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), Getter()) ? object : nullptr;
 }
 
 // What a grapple beam does on a hit: scenario hits are reported, breakable tile groups are hit, grapple
 // points are attached to; anything else that does not refuse it gets a spark turned at random.
 bool fn_710081bcd0(UnkGrappleBeamHit_ovb0047* self, void* a, void* b, UnkGrappleHitData_ovb0047* hit) {
-    UnkReflObject* object = hit->ref->ref->object;
-    const base::reflection::CClass* cls = object->vf_0x0();
+    ReflectedObject* object = hit->ref->ref->object;
+    const base::reflection::CClass* cls = object->refl_GetDynamicClass();
     if (fn_710009d50c(cls, fn_710119ea84())) {
         self->listener->OnHit(self->id, &hit->position, (hit->flags & 0x40) ? hit->material : 0, nullptr);
         self->field_0x714 = true;
     }
     if (fn_710009d50c(cls, fn_7100ca0484())) {
-        UnkReflObject* tiles = object ? Cast_ovb0047<fn_7100ca0484>(object) : nullptr;
+        ReflectedObject* tiles = object ? Cast_ovb0047<fn_7100ca0484>(object) : nullptr;
         self->listener->OnHit(self->id, &hit->position, 1, nullptr);
         fn_7100ac7db8(self, tiles, a, b, hit);
         self->field_0x714 = true;
     } else if (fn_710009d50c(cls, fn_710085fc44())) {
         void* owner = reinterpret_cast<UnkGrappleCollider_ovb0047*>(Cast_ovb0047<fn_710085fc44>(object))->field_0x30;
-        if (UnkReflObject* point = fn_710034dd54(owner)) {
+        if (ReflectedObject* point = fn_710034dd54(owner)) {
             fn_710081c220(self, hit, point);
             u32 state = self->pending;
             if (state == 5) {

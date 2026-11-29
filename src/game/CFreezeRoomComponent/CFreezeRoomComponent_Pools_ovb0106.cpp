@@ -19,7 +19,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMagmaArea_b50;
 
@@ -33,7 +33,7 @@ struct UnkFreezeOwner_ovb0106 {
 };
 
 // A water pool as the freeze room sees it: its owner and the freeze setter (slot 0x218).
-struct UnkFreezePool_ovb0106 : UnkReflObject {
+struct UnkFreezePool_ovb0106 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkFreezeOwner_ovb0106* owner;  // 0x30
 
@@ -45,7 +45,7 @@ struct UnkFreezePool_ovb0106 : UnkReflObject {
 
 struct UnkFreezeHandle_ovb0106 {
     u8 pad_0x0[0x10];
-    UnkReflObject* target;
+    ReflectedObject* target;
 };
 
 struct UnkFreezeList_ovb0106 {
@@ -65,8 +65,8 @@ void fn_7100a238f4(UnkFreezeRoom_ovb0106* self) {
         UnkFreezeHandle_ovb0106* handle = *it;
         if (!handle)
             continue;
-        UnkReflObject* target = handle->target;
-        if (!target || !fn_710009d50c(target->vf_0x0(), fn_7100906bcc()))
+        ReflectedObject* target = handle->target;
+        if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), fn_7100906bcc()))
             continue;
         UnkFreezePool_ovb0106* pool = static_cast<UnkFreezePool_ovb0106*>(target);
         UnkFreezeOwner_ovb0106* owner = pool->owner;
@@ -100,7 +100,7 @@ static inline UnkEnvironmentManager* EnvironmentManager() {
 
 struct UnkFreezeRoomOwner_ovb0106 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
     u8 field_0x30[8];
 };
 
@@ -136,7 +136,7 @@ void fn_7100a23fd0(UnkFreezeRoomEnter_ovb0106* self, UnkFreezeActor_ovb0106* act
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
     u8* manager_0x38 = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x38;
-    UnkReflObject* c = self->owner->char_class;
-    c = c && fn_710009d50c(c->vf_0x0(), fn_71011abbd4()) ? c : nullptr;
+    ReflectedObject* c = self->owner->char_class;
+    c = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71011abbd4()) ? c : nullptr;
     fn_7100f0e98c(manager_0x38, reinterpret_cast<u8*>(c) + 0x98, self->owner->field_0x30, actor->field_0x30);
 }

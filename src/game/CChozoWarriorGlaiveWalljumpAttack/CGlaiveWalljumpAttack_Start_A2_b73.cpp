@@ -17,7 +17,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 struct UnkEffectSink;
@@ -64,10 +64,10 @@ static inline void WalljumpDetachLink(UnkWalljumpStart_A2_b73* self, UnkWalljump
 
 void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     if (ai) {
         UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
-        if (fn_710009d50c(ai->vf_0x0(), fn_7100497f2c()) && sink) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100497f2c()) && sink) {
             UnkWalljumpParams_A2_b73 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;

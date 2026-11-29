@@ -11,13 +11,13 @@
 
 using namespace unk_prop;
 using base::global::UnkStringData;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The actor component's property handler.
 u32 fn_710024fc10(UnkBaseComponent* self, UnkComponentProp* prop);
 
 // A character class object: its name at +0x98.
-struct UnkCharClass_c4250 : UnkReflObject {
+struct UnkCharClass_c4250 : ReflectedObject {
     u8 unk_0x8[0x90];
     UnkStringData* name;  // a CStrId's data
 };
@@ -26,15 +26,15 @@ static_assert(__builtin_offsetof(UnkCharClass_c4250, name) == 0x98, "UnkCharClas
 // The component's owner (UnkBaseComponent::field_0x30): the object at +0x28.
 struct UnkOwner_c4250 {
     u8 unk_0x0[0x28];
-    UnkReflObject* object;
+    ReflectedObject* object;
 };
 
 static inline UnkOwner_c4250* Owner(UnkBaseComponent* self) {
     return static_cast<UnkOwner_c4250*>(self->field_0x30);
 }
 
-static inline bool IsCharClass(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_71011abbd4());
+static inline bool IsCharClass(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4());
 }
 
 u32 fn_71010c4250(UnkBaseComponent* self, UnkComponentProp* prop) {
@@ -46,7 +46,7 @@ u32 fn_71010c4250(UnkBaseComponent* self, UnkComponentProp* prop) {
     if (Is(p, Key(0xaa8)) && !p->set) {
         char buf[0x80];
         if (self->field_0x30 && Owner(self)->object && IsCharClass(Owner(self)->object)) {
-            UnkReflObject* obj = Owner(self)->object;
+            ReflectedObject* obj = Owner(self)->object;
             UnkCharClass_c4250* cls = static_cast<UnkCharClass_c4250*>(IsCharClass(obj) ? obj : nullptr);
             ++cls->name->reads;
             const char* text = cls->name->text;

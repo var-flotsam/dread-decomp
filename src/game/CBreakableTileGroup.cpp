@@ -108,7 +108,7 @@ struct UnkBox2D {
 // The hits of a collision query: an inline array of up to eight 0x48-byte records after the count,
 // each starting with two reference-counted pointers (the hit object's handle first). The
 // destructor (vtable g_unk_7101a23478) releases both, as fn_7100331700 does.
-struct UnkHitComponent : base::reflection::UnkReflObject {
+struct UnkHitComponent : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* field_0x30;
 };
@@ -222,7 +222,7 @@ bool fn_7100c9e2a8(UnkQueryObj* self) {
                     UnkHitRecord* end = hits.end();
                     while (ok && it != end) {
                         UnkHitComponent* c = it->field_0x0->field_0x10->field_0x10;
-                        if (!c || !fn_710009d50c(c->vf_0x0(), fn_710085fc44()))
+                        if (!c || !fn_710009d50c(c->refl_GetDynamicClass(), fn_710085fc44()))
                             ok = false;
                         else
                             ok = fn_7100c9ff5c(c->field_0x30) != nullptr;

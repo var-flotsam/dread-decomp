@@ -36,7 +36,7 @@ struct UnkBreakablePart;
 
 struct UnkHeatOwner_ovb0083 {
     u8 pad_0x0[0x28];
-    base::reflection::UnkReflObject* char_class;  // 0x28
+    base::reflection::ReflectedObject* char_class;  // 0x28
     u8 field_0x30[8];
 };
 
@@ -214,8 +214,8 @@ void CHeatRoomComponent_RestorePreviousVisualPreset(UnkHeatRoom_ovb0083* self, U
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
     u8* manager_0x38 = reinterpret_cast<u8*>(g_unk_7101d47310) + 0x38;
-    base::reflection::UnkReflObject* c = self->owner->char_class;
-    c = c && fn_710009d50c(c->vf_0x0(), fn_71011abbd4()) ? c : nullptr;
+    base::reflection::ReflectedObject* c = self->owner->char_class;
+    c = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71011abbd4()) ? c : nullptr;
     fn_7100f0e98c(manager_0x38, reinterpret_cast<u8*>(c) + 0x98, self->owner->field_0x30, actor->field_0x30);
 }
 

@@ -26,7 +26,7 @@ using base::global::CFilePathStrId;
 using base::global::UnkStringData;
 using base::global::UnkStringPool;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkCubeMapArg;
@@ -190,7 +190,7 @@ UnkReflValue fn_71007a0b7c(void*, char* obj, UnkReflValue* const* args) {
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-struct UnkCubeMapRes_ovb0033 : UnkReflObject {
+struct UnkCubeMapRes_ovb0033 : ReflectedObject {
     u8 pad_0x8[0x8];
     CFilePathStrId path;  // 0x10
 };
@@ -218,7 +218,7 @@ extern UnkEmptyPathSlot_ovb0033 g_unk_7172718d90 __attribute__((visibility("hidd
 extern UnkEmptyPathSlot_ovb0033 g_unk_7172718da0 __attribute__((visibility("hidden")));
 
 static inline bool IsRes(UnkCubeMapRes_ovb0033* res) {
-    return fn_710009d50c(res->vf_0x0(), reinterpret_cast<const CType*>(fn_71000e8a5c()));
+    return fn_710009d50c(res->refl_GetDynamicClass(), reinterpret_cast<const CType*>(fn_71000e8a5c()));
 }
 
 static inline UnkCubeMapRes_ovb0033* AsRes(UnkCubeMapRes_ovb0033* res) {

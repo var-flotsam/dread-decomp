@@ -17,13 +17,13 @@
 
 using base::global::CRntFile;
 using base::global::CRntString;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBlackboardUser_b0026;
 struct UnkBlackboardStrings_b0026;
 void fn_7101047b2c(UnkBlackboardUser_b0026* self, CRntString* out);
 void fn_71010476a0(UnkBlackboardStrings_b0026* self, CRntString* out);
-bool fn_71010477f0(UnkReflObject* self, const CRntFile* file);
+bool fn_71010477f0(ReflectedObject* self, const CRntFile* file);
 
 // The users listed from +0x70 (the nodes of the map at +0x30, whose count is at +0x3c).
 struct UnkBlackboardUserNode_l047ca8 {
@@ -63,7 +63,7 @@ bool fn_7101047ca8(CBlackboard* self) {
                 fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&s));
             }
             if (opened) {
-                ok = fn_71010477f0(reinterpret_cast<UnkReflObject*>(self), &file);
+                ok = fn_71010477f0(reinterpret_cast<ReflectedObject*>(self), &file);
                 fn_710007c144(&file);
                 any = true;
             }
@@ -91,7 +91,7 @@ bool fn_7101047ca8(CBlackboard* self) {
     }
     bool ok = false;
     if (opened) {
-        ok = fn_71010477f0(reinterpret_cast<UnkReflObject*>(self), &file);
+        ok = fn_71010477f0(reinterpret_cast<ReflectedObject*>(self), &file);
         fn_710007c144(&file);
     }
     fn_710007c0e4(&file);

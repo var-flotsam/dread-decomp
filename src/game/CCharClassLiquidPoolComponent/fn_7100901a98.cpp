@@ -32,17 +32,17 @@ static inline const CStrId& LiquidId_l901a98() {
 }
 
 // The movement if it is a CMorphBallMovement, else null.
-static inline base::reflection::UnkReflObject* AsMorphBallMovement(base::reflection::UnkReflObject* movement) {
+static inline base::reflection::ReflectedObject* AsMorphBallMovement(base::reflection::ReflectedObject* movement) {
     if (!movement)
         return nullptr;
-    return fn_710009d50c(movement->vf_0x0(), fn_710093b204()) ? movement : nullptr;
+    return fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204()) ? movement : nullptr;
 }
 
 struct UnkLiquidPoolToucher_l901a98 {
     u8 pad_0x0[0x1b5];
     bool field_0x1b5;  // 0x1b5
     u8 pad_0x1b6[0x3a];
-    base::reflection::UnkReflObject* movement;  // 0x1f0
+    base::reflection::ReflectedObject* movement;  // 0x1f0
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolToucher_l901a98, movement) == 0x1f0, "layout");
 
@@ -97,7 +97,7 @@ void fn_7100901a98(UnkLiquidPoolTouch_l901a98* self, UnkLiquidPoolToucher_l901a9
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
 
-    base::reflection::UnkReflObject* morph_ball = AsMorphBallMovement(actor->movement);
+    base::reflection::ReflectedObject* morph_ball = AsMorphBallMovement(actor->movement);
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkFlagList_A6_b72* flags =
         reinterpret_cast<UnkFlagList_A6_b72*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38);

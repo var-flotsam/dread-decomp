@@ -61,8 +61,8 @@ void CChozoCommanderKiCounterAttack_UpdateAndSendLaunchRequests(UnkKiCounter_l42
     base::reflection::UnkReflTypeIdArg modeA, maskA, modeB, maskB, closeMode, closeMask;
 start:
     fn_710042bb44(self, dt);
-    auto* component = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
-    auto* commander = component && fn_710009d50c(component->vf_0x0(), fn_710044e708()) ? component : nullptr;
+    auto* component = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* commander = component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!commander || !target)
         return;

@@ -16,7 +16,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSource_7100286798;
 struct UnkFlagged;
@@ -45,7 +45,7 @@ struct UnkGooplotOwner_l596bd0 {
     u8 pad_0x0[0x38];
     UnkXform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x20];
     UnkFlagged* field_0x218;
     u8 pad_0x220[0x20];
@@ -138,9 +138,9 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
     const f32 half_pi = 1.57079637f;
     UnkGooplotAI_l596bd0* ai = self->owner->ai;
     fn_710059ae78(ai);
-    UnkReflObject* object = self->owner->movement;
+    ReflectedObject* object = self->owner->movement;
     UnkGooplotMovement_l596bd0* movement =
-        object && fn_710009d50c(object->vf_0x0(), fn_71010c74e0())
+        object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71010c74e0())
             ? reinterpret_cast<UnkGooplotMovement_l596bd0*>(object)
             : nullptr;
 

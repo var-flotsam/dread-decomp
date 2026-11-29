@@ -15,7 +15,7 @@
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSoundMgr;
 
@@ -33,14 +33,14 @@ struct UnkSoundRequest_b50 {
 
 u32 fn_7100108254(UnkSoundMgr* mgr, const void* kind);
 
-struct UnkSoundLimiter_b50 : UnkReflObject {
+struct UnkSoundLimiter_b50 : ReflectedObject {
     u8 pad_0x8[0x154];
     s32 limit;  // 0x15c
 };
 
 struct UnkAudioOwner_b50 {
     u8 pad_0x0[0x28];
-    UnkReflObject* field_0x28;
+    ReflectedObject* field_0x28;
 };
 
 struct UnkAudio_b50 {
@@ -102,8 +102,8 @@ struct UnkAudio_b50 {
 UnkSoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* self, const UnkSoundRequest_b50* request) {
     if (!self->vf_47())
         return g_unk_7108b6c460;
-    UnkReflObject* component = self->owner->field_0x28;
-    if (component && fn_710009d50c(component->vf_0x0(), fn_71011abbd4())) {
+    ReflectedObject* component = self->owner->field_0x28;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_71011abbd4())) {
         s32 limit = static_cast<UnkSoundLimiter_b50*>(component)->limit;
         if (limit >= 0 && fn_7100108254(g_unk_7101d4d820, request->field_0x20) >= (u32)limit)
             return g_unk_7108b6c460;

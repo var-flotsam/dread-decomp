@@ -16,7 +16,7 @@ struct UnkQueryObj;
 
 struct UnkTileHitLink1_A3_b64 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
 struct UnkTileHitLink0_A3_b64 {
     u8 pad_0x0[0x10];
@@ -32,7 +32,7 @@ struct UnkTileHit_A3_b64 {
 
 struct UnkTileHitOwner_A3_b64 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;
+    base::reflection::ReflectedObject* ai;
     u8 pad_0x248[0x18];
     void* field_0x260;
 };
@@ -45,13 +45,13 @@ struct UnkEmmyAttackComponent_A3_b64 {
 bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit);
 
 bool fn_710056ab74(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
-    base::reflection::UnkReflObject* group = hit->link->link->object;
-    if (!group || !fn_710009d50c(group->vf_0x0(), fn_7100ca0484()))
+    base::reflection::ReflectedObject* group = hit->link->link->object;
+    if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return fn_7101137c8c(self, hit);
     void* part = self->owner->field_0x260;
-    base::reflection::UnkReflObject* ai = self->owner->ai;
+    base::reflection::ReflectedObject* ai = self->owner->ai;
     if (ai)
-        ai = fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? ai : nullptr;
+        ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
     if (part && !fn_710113d83c(part) && ai) {
         char* emmy = reinterpret_cast<char*>(ai);
         if (!fn_710002fb70(emmy + 0x29418) && !*reinterpret_cast<bool*>(emmy + 0x29f26)) {

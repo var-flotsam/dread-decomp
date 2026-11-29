@@ -9,7 +9,7 @@
 #include "types.h"
 #include "game/UnkComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLightingDesc3 {
     u8 pad_0x0[0x30];
@@ -32,13 +32,13 @@ struct UnkLightingLight3 {
 
 struct UnkLightingComponent3 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x30];
     UnkStrIdPathResource field_0x48;
     UnkLightingLight3** lights;  // 0x60
     u32 count;                   // 0x68
     u8 pad_0x6c[0x1c];
-    UnkReflObject* lighting;  // 0x88, the object as a CCharClassLightingComponent
+    ReflectedObject* lighting;  // 0x88, the object as a CCharClassLightingComponent
 };
 
 void FadeCharClassLightScalarValue(UnkLightingLight3* light, f32 a, f32 b);
@@ -90,9 +90,9 @@ extern __attribute__((visibility("hidden"))) base::reflection::CClass g_unk_7172
 // +0x88 and passes its +0x58 to fn_71008e756c, else clears the cache.
 bool fn_71008e74f0(UnkLightingComponent3* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->object;
+    ReflectedObject* object = self->object;
     if (object) {
-        const base::reflection::CClass* type = object->vf_0x0();
+        const base::reflection::CClass* type = object->refl_GetDynamicClass();
         fn_71008e6bd0();
         if (fn_710009d50c(type, &g_unk_7172732948)) {
             self->lighting = object;

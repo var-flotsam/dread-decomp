@@ -39,8 +39,8 @@ u32 fn_71006b92b8(void* self, UnkActor* actor, UnkActor* other, const UnkShelmit
         return result;
     UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(actor->field_0x220);
     CStrId name(Name(info));
-    auto* ai = static_cast<base::reflection::UnkReflObject*>(actor->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71006b98c0()))
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(actor->field_0x240);
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006b98c0()))
         ai = nullptr;
     if (track && fn_710117b348(track, fn_7100ce9338()))
         return 2;

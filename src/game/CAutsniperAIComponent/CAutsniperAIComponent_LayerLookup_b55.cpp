@@ -7,13 +7,13 @@
 
 extern __attribute__((visibility("hidden"))) u64 g_unk_71726bfcb0;
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLayerNode;
 
 struct UnkNodeMapB55 {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     u64* keys;               // 0x80
     u32 count;               // 0x88
 };
@@ -33,7 +33,7 @@ struct UnkSelfB55 {
     UnkOwnerB55* owner;  // 0x30
 };
 
-static inline UnkReflObject** Find(UnkNodeMapB55* map, const u64& key) {
+static inline ReflectedObject** Find(UnkNodeMapB55* map, const u64& key) {
     for (u64 i = 0; i != map->count; ++i) {
         if (map->keys[i] == key) {
             return &map->values[i];
@@ -48,18 +48,18 @@ static inline __attribute__((always_inline)) void ForwardToLayer(UnkSelfB55* sel
         return;
     }
     UnkNodeMapB55* map = tree->map;
-    UnkReflObject** it = Find(map, g_unk_71726bfcb0);
+    ReflectedObject** it = Find(map, g_unk_71726bfcb0);
     if (it == map->values + map->count) {
         return;
     }
-    UnkReflObject* node = *it;
+    ReflectedObject* node = *it;
     if (node == nullptr) {
         return;
     }
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002df4ec())) {
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec())) {
         return;
     }
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002e43a4())) {
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4())) {
         return;
     }
     fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), value);

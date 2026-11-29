@@ -13,7 +13,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" f32 sqrtf(f32);
 
@@ -52,10 +52,10 @@ bool fn_7100495740(UnkWalljumpAttack* self, void* arg, u32 mode) {
         if (!(life->field_0x54 > 0.0f))
             return false;
     }
-    UnkReflObject* component = static_cast<UnkReflObject*>(owner->field_0x240);
+    ReflectedObject* component = static_cast<ReflectedObject*>(owner->field_0x240);
     if (!component)
         return true;
-    if (!fn_710009d50c(component->vf_0x0(), fn_7100497f2c()))
+    if (!fn_710009d50c(component->refl_GetDynamicClass(), fn_7100497f2c()))
         return true;
     UnkWarriorAI* ai = reinterpret_cast<UnkWarriorAI*>(component);
     f32 reach;

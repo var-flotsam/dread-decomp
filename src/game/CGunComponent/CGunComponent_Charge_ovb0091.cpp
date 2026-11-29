@@ -28,7 +28,7 @@
 
 using base::global::CRntFile;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As other units declare them.
 struct UnkSamusGunComponent_b50;
@@ -57,7 +57,7 @@ struct UnkGunActor_ovb0091 {
     u8 pad_0x0[0x208];
     UnkFlagged* flagged;  // 0x208
     u8 pad_0x210[0x10];
-    UnkReflObject* animation;  // 0x220
+    ReflectedObject* animation;  // 0x220
     u8 pad_0x228[0x38];
     void* field_0x260;  // 0x260
     u8 pad_0x268[0x8];
@@ -553,15 +553,15 @@ void fn_710083ed38(UnkGun_ovb0091* self) {
         CacheShotOrientationAxis(actor->field_0x2b0);
     actor = self->actor;
     if (actor) {
-        UnkReflObject* animation = actor->animation;
-        if (animation && fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))  // CSamusAnimationComponent
+        ReflectedObject* animation = actor->animation;
+        if (animation && fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))  // CSamusAnimationComponent
             reinterpret_cast<UnkSamusAnimation_ovb0091*>(animation)->field_0x530 = 3;
     }
     if (!self->charging)
         return;
     if (self->charge >= self->charge_full) {
         actor = self->actor;
-        UnkReflObject* animation = actor ? actor->animation : nullptr;
+        ReflectedObject* animation = actor ? actor->animation : nullptr;
         // CCharClassGunUnpossessCheckCantFireTrack
         if (!animation ||
             !fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(animation), fn_7100d01a98())) {

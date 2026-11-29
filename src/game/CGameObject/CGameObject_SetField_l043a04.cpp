@@ -27,7 +27,7 @@ bool CEnumType_TryGetValueByNameId(const CEnumType* self, const base::global::CS
 
 struct UnkField_l043a04 {
     u8 pad_0x0[0x10];
-    const base::reflection::UnkReflObject* type;  // 0x10, a reflected type descriptor
+    const base::reflection::ReflectedObject* type;  // 0x10, a reflected type descriptor
     u8 pad_0x18[0x98];
 };
 static_assert(sizeof(UnkField_l043a04) == 0xb0, "layout");
@@ -107,8 +107,8 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
         UnkField_l043a04* field = Fields_l043a04(controller)->FindField(key);
         if (!field)
             return false;
-        const base::reflection::UnkReflObject* type = field->type;
-        if (!type || !fn_710009d50c(type->vf_0x0(), fn_710009921c()))
+        const base::reflection::ReflectedObject* type = field->type;
+        if (!type || !fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()))
             return false;
         const CEnumType* enumType = reinterpret_cast<const CEnumType*>(type);
         s32 value;

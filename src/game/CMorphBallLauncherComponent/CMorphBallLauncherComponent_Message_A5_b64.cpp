@@ -104,7 +104,7 @@ struct UnkLauncherTarget_A5_b64 {
     void* field_0x210;
 };
 
-struct UnkLauncherCollision_A5_b64 : base::reflection::UnkReflObject {
+struct UnkLauncherCollision_A5_b64 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     UnkLauncherTarget_A5_b64* owner;  // 0x30
 };
@@ -153,7 +153,7 @@ extern const u64 g_unk_710164aec0 __attribute__((visibility("hidden")));  // a t
 
 bool fn_71008888d8(UnkLauncher_A5_b64* self, UnkLauncherMessage_A5_b64* message) {
     UnkLauncherCollision_A5_b64* object = message->data->body->object;
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_710085fc44()))
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     UnkLauncherTarget_A5_b64* owner = object->owner;
     if (!owner || !owner->field_0x210)

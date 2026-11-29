@@ -17,10 +17,10 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_71005f3e4c();
-bool fn_7100600c90(UnkReflObject* ai);
+bool fn_7100600c90(ReflectedObject* ai);
 
 struct UnkTunable;
 
@@ -88,8 +88,8 @@ void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b6
         CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
-    UnkReflObject* kraid = ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ? ai : nullptr;
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
+    ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
     self->field_0x44 = fn_7100600c90(kraid);
     s32 index = *reinterpret_cast<s32*>(reinterpret_cast<char*>(&g_unk_71726ef3f0) + 0x24);
     if (index == -1) {
