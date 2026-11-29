@@ -563,6 +563,17 @@ python tools/sample_review.py                                   # the last 7 day
 python tools/sample_review.py --since 2026-11-05 --count 20 --seed 2026-W46
 ```
 
+### `tools/refl_families.py`
+
+The sub-families of the generated reflection sources (src/reflection/*.cpp), for the sampled read.
+
+```sh
+python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
+python tools/refl_families.py --census                               # placeholders in reach, by how far
+python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
+python tools/refl_families.py --sample reflection-declared --seed N [--count 20]   # a read's sample
+```
+
 ### `tools/dashboard_export.py`
 
 Tables for the private progress dashboard, written to build/dashboard/ (counts only, no code).
