@@ -36,19 +36,25 @@ requests the cap cut off. Stop rule: `build --band LOW-HIGH` records a size band
 dollar for it; `submit` refuses another batch of a band whose last harvest matched under --min-band-rate of its
 functions (default 3%) unless --force-band.
 
-State lives in build/name_batch/<run>/ beside tools/name_batch.py's runs (run names start with `match-`):
+A first-draft batch's cache entries take the 1-hour lifetime (--ttl; its requests start minutes apart, and a
+1-hour write is priced at 2x input, which the estimate and the ledger's dollars use).
+
+State lives in build/name_batch/<run>/ beside tools/name_batch.py's runs (run names start with `match-`, or
+`fd-` for a first-draft run):
 requests.jsonl, meta.json, batch.json, results.jsonl, harvest.csv (one row per candidate: kept or not, why) and
 kept/<custom_id>.cpp (first-draft: first_draft.csv, one row per function, and harvest.json). The ledger, the
 submit lock and the budget check are name_batch's own (build/name_batch/ledger.csv, kinds `match-clean`,
-`match-near` and `match-first`); `submit` also refuses when the match runs together would pass --cap. The key
+`match-near` and `match-first`); `submit` also refuses when the runs of the run's own pool together would
+pass that pool's cap (--cap; clean 80, near 80, first-draft 150). The key
 comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
 
 Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
   python tools/match_batch.py --version 2.1.0 build --run match-n1 --pool near [--limit 30] [--min-similarity 95] [--dry-run]
   python tools/match_batch.py --version 2.1.0 build --run match-fd1 --pool first-draft --band 256-511 [--ready]
-         [--no-local-static] [--subsystem S] [--unit U] [--per-unit 3] [--limit 30] [--max-tokens N] [--dry-run]
-  python tools/match_batch.py submit --run R [--budget 180] [--cap 80] [--min-band-rate 0.03] [--force-band]
+         [--no-local-static] [--subsystem S] [--unit U] [--per-unit 3] [--limit 30] [--max-tokens N] [--ttl 1h]
+         [--dry-run]
+  python tools/match_batch.py submit --run R [--budget 180] [--cap N] [--min-band-rate 0.03] [--force-band]
   python tools/match_batch.py status --run R
   python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
   python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] [--dry-run]  # compile every candidate
@@ -81,7 +87,8 @@ from dread.paths import ROOT  # noqa: E402
 MODEL = "claude-fable-5-2"
 EFFORT = "high"
 K = 4
-DEFAULT_CAP = 80.0           # dollars for all match runs together, inside the shared ledger's budget
+DEFAULT_CAP = 80.0           # dollars for the runs of one pool together, inside the shared ledger's budget
+POOL_CAP = {"clean": DEFAULT_CAP, "near": DEFAULT_CAP, "first-draft": 150.0}
 KIND = {"clean": "match-clean", "near": "match-near", "first-draft": "match-first"}
 PREFIX = {"clean": "cl", "near": "nm", "first-draft": "fd"}
 
@@ -92,6 +99,11 @@ LISTING_MAX = 220            # instructions of the original shown for a clean-po
 DIFF_MAX = 160               # rows of a diff excerpt
 FIRST_LISTING_MAX = 640      # instructions of the original a first-draft request shows (2,560 bytes of code)
 SIBLINGS = 3                 # matched functions of the unit a first-draft request shows as examples
+SIBLING_WHOLE = 3_500        # a shorter file of a matched function is shown whole
+SIBLING_MAX = 7_000          # a matched function with the parts of its file it uses, at most (else alone)
+FIRST_TTL = "1h"             # the cache lifetime of a first-draft batch's shared prefixes
+INVOKER_HEADER = "base/reflection/UnkReflValue.h"
+INVOKER_EXAMPLE = "src/game/CCharClassDamageTriggerComponent/fn_7100a4b41c.cpp"
 STEERING = ("offset-cast", "volatile", "empty-block", "barrier")
 REGISTERS = "registers or order"
 
@@ -320,6 +332,15 @@ def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str
     return new_text, ""
 
 
+HEADER_FENCE = re.compile(r"^--- include/[^\n]* ---\n```cpp\n(.*?)\n```$", re.M | re.S)
+
+
+def shown_headers(known: str) -> str:
+    """The headers a request's shared block shows (its `--- include/... ---` fences): the types a candidate can
+    use, as against the ones it only sees in a matched function's own file."""
+    return "\n".join(HEADER_FENCE.findall(known))
+
+
 def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[str] = frozenset()) -> str:
     """Why a candidate may not be compiled, or '': it may add none of the FORBIDDEN forms and none of the hidden
     offset forms (tools/dread/first_draft.py: through a byte array, pointer arithmetic on a cast, a byte-pointer
@@ -350,6 +371,10 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     views = sorted(set(fd.second_views(new_m, known_m)) - set(fd.second_views(old_m, known_m)))
     if views:
         return f"a second view of a struct the file or headers define: {views[0]}"
+    usable = nb.mask(shown_headers(known))
+    copies = sorted(set(fd.duplicate_structs(new_m, usable)) - set(fd.duplicate_structs(old_m, usable)))
+    if copies:
+        return f"a struct that repeats one a header shown defines: {copies[0]}"
     empty = sorted(set(fd.empty_member_types(new_m)) - set(fd.empty_member_types(old_m)))
     if empty:
         return f"an empty struct as a member type: {empty[0]}"
@@ -563,7 +588,7 @@ def asked_before(pool: str, exclude: str = "") -> set[int]:
     """Addresses earlier runs of this pool already asked about."""
     out: set[int] = set()
     if nb.STATE.is_dir():
-        for m in nb.STATE.glob("match-*/meta.json"):
+        for m in nb.STATE.glob("*/meta.json"):
             if m.parent.name == exclude or not (m.parent / "batch.json").exists():
                 continue
             info = json.loads(m.read_text(encoding="utf-8"))
@@ -1032,7 +1057,13 @@ def first_context(item: dict, version: str) -> dict | None:
             type_headers.add(classes[t])
             type_names.add(t)
     whole = {classes[cls]} if cls in classes and classes[cls].startswith("reflected/") else set()
-    layout = "" if whole or not cls else nb.reflected_members(cls)
+    # a reflected function's invoker is written with the tree's own value type and its two helpers, whole
+    invoker = fd.is_reflected_invoker(text) and (ROOT / "include" / INVOKER_HEADER).is_file()
+    if invoker:
+        headers.add(INVOKER_HEADER)
+        type_headers.discard(INVOKER_HEADER)
+        whole.add(INVOKER_HEADER)
+    layout = "" if cls in classes and classes[cls].startswith("reflected/") or not cls else nb.reflected_members(cls)
     siblings, vt_classes = vtable_info(version)
     slot = next((s for s in sorted(siblings.get(a, ())) if s != a and _state["status"].get(s) == "O"
                  and source_of(s)), None)
@@ -1043,6 +1074,7 @@ def first_context(item: dict, version: str) -> dict | None:
             "undeclared": sorted({r["declared"] for r in found if r["declared"]}),
             "whole": sorted(whole), "wanted": sorted(wanted),
             "class": cls, "layout": layout, "slot": slot, "vt_classes": sorted(vt_classes.get(a, ())),
+            "invoker": bool(invoker), "refs": len(found) + len(refs["imports"]),
             "known_names": sorted({n for n in calls + data if PLACEHOLDER.fullmatch(n)}), "notes": []}
 
 
@@ -1061,6 +1093,68 @@ def unit_siblings(unit: int | None, asked: set[int]) -> list[int]:
             if len(out) == SIBLINGS:
                 break
     return out
+
+
+def defined_names(piece: str) -> set[str]:
+    """The names a (masked) declaration at namespace scope defines or declares: a type, a function, a global,
+    an alias."""
+    head = piece.split("{")[0]
+    names = set(re.findall(r"\b(?:struct|class|union|enum(?:\s+class)?)\s+([A-Za-z_]\w*)", head))
+    names |= set(re.findall(r"\busing\s+(?:[\w:]*::)?([A-Za-z_]\w*)\s*[=;]", head))
+    call = re.search(r"([A-Za-z_]\w*)\s*\(", head)
+    if call:
+        names.add(call.group(1))
+    elif "{" not in piece:
+        last = re.search(r"([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?:=[^;]*)?;\s*$", head.strip())
+        if last:
+            names.add(last.group(1))
+    return names
+
+
+def source_pieces(text: str) -> list[tuple[int, int]]:
+    """(start, end) of each declaration or definition at the top level of a source: up to a `;` outside braces,
+    or to the brace that closes a body (with the `;` after it, for a type). Namespace braces are not followed:
+    a namespace's contents come as one piece."""
+    m = nb.mask(text)
+    out, start, depth = [], 0, 0
+    for i, c in enumerate(m):
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0 and not m[i + 1:].lstrip().startswith(";"):
+                out.append((start, i + 1))
+                start = i + 1
+        elif c == ";" and depth == 0:
+            out.append((start, i + 1))
+            start = i + 1
+    return [(s, e) for s, e in out if m[s:e].strip()]
+
+
+def with_local_context(rel: str, excerpt: str) -> str:
+    """A matched function as a request shows it: its whole file when that is short, else the function after the
+    types, helpers and declarations of its file that it uses (and those they use). Without them an example reads
+    `self->Reserve(n)` with no struct, and the model invents the object the unit already describes."""
+    if not (ROOT / rel).is_file():
+        return excerpt
+    text = read(rel)
+    if len(text) <= SIBLING_WHOLE:
+        return text.strip()
+    m = nb.mask(text)
+    at = text.find(excerpt)
+    pieces = [(s, e) for s, e in source_pieces(text) if not (at >= 0 and s <= at < e)
+              and not (at >= 0 and at <= s < at + len(excerpt))]
+    wanted = set(re.findall(r"[A-Za-z_]\w*", nb.mask(excerpt)))
+    chosen: set[int] = set()
+    for _ in range(3):
+        new = {i for i, (s, e) in enumerate(pieces) if i not in chosen and defined_names(m[s:e]) & wanted}
+        if not new:
+            break
+        chosen |= new
+        for i in new:
+            wanted |= set(re.findall(r"[A-Za-z_]\w*", m[pieces[i][0]:pieces[i][1]]))
+    out = "\n\n".join([text[s:e].strip() for i, (s, e) in enumerate(pieces) if i in chosen] + [excerpt])
+    return out if len(out) <= SIBLING_MAX else excerpt
 
 
 def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, list[str], str]:
@@ -1112,9 +1206,13 @@ def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, l
     sib = unit_siblings(unit, {int(i["address"], 16) for i, _ in group})
     if sib:
         parts.append("Functions of this unit that already match: our source, as examples of how this compiler's "
-                     "output was written as source and of the declarations the unit uses. A guide, not a template:\n"
-                     + "\n".join(nb.fence(f"{source_of(a)[0]} ({ref_name(a)} at 0x{a:x})", source_of(a)[1])
-                                 for a in sib))
+                     "output was written as source and of the declarations the unit uses, each with the types and "
+                     "helpers of its own file that it uses. A guide, not a template. A type or helper defined in "
+                     "one of these files is local to that file: your text cannot use it, so where your function "
+                     "works on the same object, define your own type for it, named as the rules say, with the "
+                     "same members:\n"
+                     + "\n".join(nb.fence(f"{source_of(a)[0]} ({ref_name(a)} at 0x{a:x})",
+                                          with_local_context(*source_of(a))) for a in sib))
     if notes:
         parts.append("Headers left out for room: " + ", ".join(notes))
     known = existing + "\n".join(body for _, body, _ in shown) + "\n".join(layouts)
@@ -1142,6 +1240,15 @@ def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: boo
                      "them the same way before your function (forward-declare a type they name that nothing "
                      "shown defines, and do not define it):\n"
                      + "\n".join(nb.fence(rel, text) for rel, text in ctx["undeclared"]))
+    if ctx.get("invoker"):
+        example = read(INVOKER_EXAMPLE) if (ROOT / INVOKER_EXAMPLE).is_file() else ""
+        parts.append("The listing has the shape of a reflected function's invoker: the result is a "
+                     "base::reflection::UnkReflValue returned through x8, and the third parameter an array of "
+                     f"UnkReflValue*. Write it with that type (include/{INVOKER_HEADER}, shown above), not a struct "
+                     "of your own with its members: refl_ArgValue<T>(arg) gives an argument's value (behind "
+                     "`arg->type ?` when the original tests the type for null first), refl_EmptyValue() the empty "
+                     "result, and a setter's stores are usually one inlined member function of the object."
+                     + ("\nOne that matches:\n" + nb.fence(INVOKER_EXAMPLE, example) if example else ""))
     if ctx["slot"] is not None:
         rel, text = source_of(ctx["slot"])
         parts.append("Another class's override of the virtual function this one overrides (the same signature; "
@@ -1152,10 +1259,13 @@ def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: boo
 
 
 def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: str = MODEL, effort: str = EFFORT,
-                         cache: bool = True, max_tokens: int | None = None) -> tuple[list[dict], list[dict]]:
+                         cache: bool = True, max_tokens: int | None = None, ttl: str = FIRST_TTL) \
+        -> tuple[list[dict], list[dict]]:
     """First-draft requests, ordered by unit and address so the functions of one unit are adjacent. The rules
     (system) are the first cached prefix; the unit's block (headers, layouts, its matched functions, its file)
-    is the second when more than one request of the batch shares it; each function's listing comes last."""
+    is the second when more than one request of the batch shares it; each function's listing comes last.
+    `ttl` is the cache entries' lifetime: a batch's requests start minutes apart, in no order, so the default is
+    the 1-hour one (a write costs 2x input instead of 1.25x; tools/name_batch.py prices both)."""
     entries = sorted(entries, key=lambda e: (e[0]["unit"] if e[0]["unit"] is not None else -1,
                                              int(e[0]["address"], 16)))
     groups: dict[object, list[tuple[dict, dict]]] = {}
@@ -1163,13 +1273,13 @@ def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: st
         groups.setdefault(item["unit"] if item["unit"] is not None else item["address"], []).append((item, ctx))
     system = [{"type": "text", "text": RULES}]
     if cache and len(entries) > 1 and len(RULES) / nb.CHARS_PER_TOKEN >= nb.MIN_CACHE_TOKENS:
-        system[0]["cache_control"] = nb.cache_control("5m")
+        system[0]["cache_control"] = nb.cache_control(ttl)
     requests, meta = [], []
     for key, group in groups.items():
         block, includes, _ = unit_block(group[0][0]["unit"], group)
         shared = {"type": "text", "text": block}
         if cache and len(group) > 1 and len(block) / nb.CHARS_PER_TOKEN >= nb.MIN_CACHE_TOKENS:
-            shared["cache_control"] = nb.cache_control("5m")
+            shared["cache_control"] = nb.cache_control(ttl)
         for item, ctx in group:
             existing = (ROOT / item["path"]).is_file()
             cid = custom_id(item["pool"], item["address"])
@@ -1177,7 +1287,7 @@ def build_first_requests(entries: list[tuple[dict, dict]], k: int = K, model: st
             content = [shared, tail] if block else [tail]
             params = {
                 "model": model,
-                "max_tokens": max_tokens or fd.max_tokens_for_size(item["size"], k),
+                "max_tokens": max_tokens or fd.max_tokens_for_size(item["size"], k, ctx.get("refs", 0)),
                 "thinking": nb.THINKING,
                 "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
                 "system": system,
@@ -1328,7 +1438,8 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
         refused += sum(r["why"].startswith("screen:") for r in mine)
         failed += sum(r["why"].startswith("does not build") for r in mine)
         built += len(ok)
-        best = min(ok, key=lambda r: fd.grade_key(r["grade"])) if ok else None
+        # among candidates of one grade (several may match) the most readable, not the first
+        best = min(ok, key=lambda r: (fd.grade_key(r["grade"]), fd.readability(nb.mask(r["code"])))) if ok else None
         kept, where = "nothing", ""
         address = int(m["address"], 16)
         if best is not None and best["kept"] == "match":
@@ -1423,13 +1534,24 @@ def write_first_match(run: str, m: dict, best: dict) -> str:
 # ---------------------------------------------------------------------------------------------------- commands
 
 
-def check_run_name(run: str) -> None:
-    if not run.startswith("match-"):
-        raise SystemExit(f"match_batch: run name {run!r}: match runs are named match-<something>")
+RUN_PREFIXES = {"clean": ("match-",), "near": ("match-",), "first-draft": ("match-", "fd-")}
+
+
+def check_run_name(run: str, pool: str) -> None:
+    """A run's name starts with its pool's prefix, so the runs of tools/name_batch.py's own kinds, which share
+    build/name_batch/, cannot be taken for it: match-<something>, or fd-<something> for a first-draft run."""
+    allowed = RUN_PREFIXES[pool]
+    if not run.startswith(allowed):
+        raise SystemExit(f"match_batch: run name {run!r}: a {pool} run is named "
+                         + " or ".join(f"{p}<something>" for p in allowed))
+
+
+def pool_of(kind: str) -> str:
+    return next((p for p, k in KIND.items() if k == kind), "clean")
 
 
 def cmd_build(args, client=None, listing_source=None) -> int:
-    check_run_name(args.run)
+    check_run_name(args.run, args.pool)
     init(args.version)
     skip = set() if args.again else asked_before(args.pool, exclude=args.run)
     if args.pool == "first-draft":
@@ -1483,10 +1605,12 @@ def build_first(args, skip: set[int], client=None, listing_source=None) -> int:
         print(f"match_batch: nothing to ask about in pool first-draft ({never} never attempted, {len(skip)} asked "
               f"before, none passing the filters)")
         return 1
-    requests, meta = build_first_requests(entries, args.k, args.model, args.effort, max_tokens=args.max_tokens)
+    ttl = getattr(args, "ttl", None) or FIRST_TTL
+    requests, meta = build_first_requests(entries, args.k, args.model, args.effort, max_tokens=args.max_tokens,
+                                          ttl=ttl)
     band = fd.band_label(fd.parse_band(args.band)) if args.band else ""
     info = nb.write_run(args.run, KIND[args.pool], requests, meta,
-                        {"ttl": "5m", "effort": args.effort, "model": args.model, "k": args.k,
+                        {"ttl": ttl, "effort": args.effort, "model": args.model, "k": args.k,
                          "version": args.version, "pool_size": never, "band": band,
                          "filters": {"band": band, "ready": args.ready, "no_local_static": args.no_local_static,
                                      "subsystem": args.subsystem, "unit": args.unit, "per_unit": args.per_unit,
@@ -1495,17 +1619,20 @@ def build_first(args, skip: set[int], client=None, listing_source=None) -> int:
     return 0
 
 
-def my_spend(exclude: str = "") -> tuple[float, float]:
-    return nb.committed_spend(exclude=exclude, kinds="match")
+def my_spend(exclude: str = "", kind: str = "match") -> tuple[float, float]:
+    """(spent, pending worst case) of the match runs, or of one pool's runs when `kind` is its ledger kind."""
+    return nb.committed_spend(exclude=exclude, kinds=kind)
 
 
 def cmd_submit(args, client=None, lock=None) -> int:
-    check_run_name(args.run)
+    check_run_name(args.run, "first-draft")      # any pool's prefix; the run's own pool is checked below
     d = nb.run_dir(args.run)
     if not (d / "requests.jsonl").exists():
         print(f"match_batch: no requests for {args.run}; run build first")
         return 1
     info = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    pool = pool_of(info.get("kind", ""))
+    check_run_name(args.run, pool)
     if info.get("kind") == KIND["first-draft"] and info.get("band"):
         ok, why = fd.band_gate(nb.STATE, info["band"], args.min_band_rate, exclude=args.run)
         if not ok and not args.force_band:
@@ -1513,13 +1640,16 @@ def cmd_submit(args, client=None, lock=None) -> int:
                   "Nothing was sent.")
             return 2
         print(f"match_batch: {why}" + ("; sent anyway (--force-band)" if not ok else ""))
-    est = nb.estimate(nb.read_jsonl(d / "requests.jsonl"), info.get("counted_tokens") or None)
-    spent, pending = my_spend(exclude=args.run)
+    est = nb.estimate(nb.read_jsonl(d / "requests.jsonl"), info.get("counted_tokens") or None,
+                      info.get("ttl", "5m"))
+    # the cap is the pool's own: what another pool's runs spent does not count against this one
+    cap = args.cap if getattr(args, "cap", None) is not None else POOL_CAP[pool]
+    spent, pending = my_spend(exclude=args.run, kind=KIND[pool])
     total = spent + pending + est["worst_dollars"]
-    if total > args.cap:
-        print(f"match_batch: REFUSED: match runs ${spent:.2f} + their pending batches ${pending:.2f} + this "
-              f"batch's worst case ${est['worst_dollars']:.2f} = ${total:.2f}, over the match cap of "
-              f"${args.cap:.2f}. Nothing was sent.")
+    if total > cap:
+        print(f"match_batch: REFUSED: {pool} runs ${spent:.2f} + their pending batches ${pending:.2f} + this "
+              f"batch's worst case ${est['worst_dollars']:.2f} = ${total:.2f}, over the {pool} cap of "
+              f"${cap:.2f}. Nothing was sent.")
         return 2
     # name_batch re-reads the ledger under its submit lock and checks the overall budget
     return nb.cmd_submit(argparse.Namespace(run=args.run, budget=args.budget), client=client, lock=lock)
@@ -1562,10 +1692,12 @@ def cmd_fetch(args, client=None) -> int:
     print(f"{args.run}: {len(raw)} results, {good} with candidates ({ncand} candidates); "
           + ", ".join(f"{s} {n}" for s, n in sorted(statuses.items())))
     share = fd.usage_share(total["input"], total["write"], total["read"])
-    print(f"  tokens: input {total['input']:,}, cache write {total['write']:,}, cache read {total['read']:,} "
-          f"({share:.0%} of the input from the cache), output {total['output']:,}; ${cost:.2f}")
+    print(f"  tokens: input {total['input']:,}, cache write {total['write']:,} ({total['write_1h']:,} of them at "
+          f"the 1-hour rate), cache read {total['read']:,} ({share:.0%} of the input from the cache), output "
+          f"{total['output']:,}; ${cost:.2f}")
     print(f"  cut off by max_tokens: {cut} of {len(raw)} requests")
     (d / "fetch.json").write_text(json.dumps({"requests": len(raw), "cut_off": cut, "cached_share": round(share, 4),
+                                              "cache_write_1h_tokens": total["write_1h"],
                                               "with_candidates": good, "candidates": ncand}, indent=1) + "\n",
                                   encoding="utf-8")
     return 0
@@ -1757,12 +1889,16 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--per-unit", type=int, default=fd.DEFAULT_PER_UNIT,
                    help="first-draft: functions taken from one unit together, so they share a cached block (1: plain "
                         "smallest first)")
+    b.add_argument("--ttl", choices=["5m", "1h"], help="first-draft: the cache lifetime of the shared prefixes "
+                   f"(default {FIRST_TTL}: a batch's requests start minutes apart; a 1-hour write costs 2x input, "
+                   "a 5-minute one 1.25x)")
     b.add_argument("--max-tokens", type=int, help="first-draft: one output cap for every request instead of one "
                    "sized from the function")
     s = sub.add_parser("submit", help="create the batch")
     s.add_argument("--run", required=True)
     s.add_argument("--budget", type=float, default=nb.DEFAULT_BUDGET, help="the shared ledger's budget")
-    s.add_argument("--cap", type=float, default=DEFAULT_CAP, help="dollars for all match runs together")
+    s.add_argument("--cap", type=float, help="dollars for the runs of this run's pool together (default: "
+                   + ", ".join(f"{p} {c:.0f}" for p, c in POOL_CAP.items()) + ")")
     s.add_argument("--min-band-rate", type=float, default=fd.DEFAULT_BAND_RATE,
                    help="first-draft: refuse a band whose last harvest matched under this share of its functions")
     s.add_argument("--force-band", action="store_true", help="first-draft: send a batch of a band the stop rule closed")
