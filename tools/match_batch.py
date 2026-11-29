@@ -891,6 +891,84 @@ def ref_name(address: int) -> str:
     return row["name"].removeprefix("<EXTERNAL>::") if row else f"g_unk_{address:x}"
 
 
+# A function declared at the start of a line of a header (a call inside an inline body is indented).
+NAMED_DECL = re.compile(r"^(?!return\b|else\b|typedef\b|using\b|template\b)(?:[\w:<>,]+[ \t*&]+)+([A-Za-z_]\w*)[ \t]*\(",
+                        re.M)
+
+
+def named_declarations() -> dict[str, str]:
+    """Unqualified function name -> the header under include/ that declares it at namespace scope: where a
+    callee the function list has a real name for (StringPool_Release) is declared."""
+    if "named_decls" not in _state:
+        found: dict[str, str] = {}
+        for p in sorted((ROOT / "include").rglob("*.h")):
+            rel = p.relative_to(ROOT / "include").as_posix()
+            for m in NAMED_DECL.finditer(nb.mask(p.read_text(encoding="utf-8", errors="replace"))):
+                found.setdefault(m.group(1), rel)
+        _state["named_decls"] = found
+    return _state["named_decls"]
+
+
+def source_files(ident: str) -> list[str]:
+    """The hand-written sources under src/ that mention an identifier."""
+    from progress import GENERATED_DIRS
+    out = subprocess.run(["git", "grep", "-l", "-w", "-F", ident, "--", "src/*.cpp"], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    return sorted(f for f in out.split() if f.split("/")[1] not in GENERATED_DIRS)
+
+
+def source_declaration(ident: str) -> tuple[str, str] | None:
+    """(file, declaration) of a function or global no header declares, as a hand-written source writes it: the
+    signature of its definition when a source defines it, else the first declaration a source has of it."""
+    cache = _state.setdefault("src_decls", {})
+    if ident not in cache:
+        declared = None
+        cache[ident] = None
+        for rel in source_files(ident):
+            text = read(rel)
+            masked = nb.mask(text)
+            span = definition_span(text, ident)
+            brace = masked.find("{", span[0]) if span else -1
+            if brace >= 0 and "(" in masked[span[0]:brace]:
+                cache[ident] = (rel, " ".join(text[span[0]:brace].split()) + ";")
+                break
+            m = re.search(rf"^(?![ \t#}}])[^;{{}}]*\b{re.escape(ident)}\b[^;{{}}=]*;", masked, re.M)
+            if m and declared is None:
+                declared = (rel, " ".join(text[m.start():m.end()].split()))
+        else:
+            cache[ident] = declared
+    return cache[ident]
+
+
+def reference(address: int) -> dict:
+    """How a source names a callee or global of the original, and where it is declared: {name (the identifier
+    to write), listed (the function list's name, which the listing shows), header (under include/, or ''),
+    declared ((file, text) from src/ when no header has it, else None)}. A function a header declares by its
+    fn_<address> placeholder is written that way whatever the function list calls it (a class getter of
+    include/base/reflection/UnkClassGetters.h); a method is declared by its class's header; a named free
+    function by the header that declares that name."""
+    names, classes = declarations()
+    row = _state["rows"].get(address)
+    listed = ref_name(address)
+    out = {"name": listed, "listed": listed, "header": "", "declared": None}
+    if row is not None and fd.is_import(row):
+        return out
+    own = fd.placeholder(address) if row is not None else listed
+    if own in names:
+        return {**out, "name": own, "header": names[own]}
+    if listed != own:
+        cls = fd.class_of(listed)
+        if cls and cls in classes:
+            return {**out, "header": classes[cls]}
+        if cls == "" and listed.split("::")[-1] in named_declarations():
+            return {**out, "header": named_declarations()[listed.split("::")[-1]]}
+    for ident in dict.fromkeys((own, listed.split("::")[-1])):
+        found = source_declaration(ident)
+        if found:
+            return {**out, "name": ident if ident == own else listed, "declared": found}
+    return out
+
+
 def first_pool(args, skip: set[int]) -> tuple[list[dict], int]:
     """(the never-attempted functions every filter of the command line keeps, as build items; how many functions
     were never attempted)."""
@@ -927,23 +1005,42 @@ def first_context(item: dict, version: str) -> dict | None:
         return None
     refs = src.refs(a)
     names, classes = declarations()
-    calls = [ref_name(c) for c in sorted(refs["calls"])]
-    data = [ref_name(g) for g in sorted(refs["globals"])]
+    found = [reference(c) for c in sorted(refs["calls"])] + [reference(g) for g in sorted(refs["globals"])]
+    calls = [r["name"] for r in found[:len(refs["calls"])]]
+    data = [r["name"] for r in found[len(refs["calls"]):]]
     cls = fd.class_of(item["name"])
     wanted = {n.split("::")[-1] for n in calls + data} | {cls} - {""}
-    headers = {names[n] for n in calls + data + [item["name"]] if n in names}   # the unit's header may declare it
-    for n in calls + data + [item["name"]]:
+    headers = {r["header"] for r in found if r["header"]}
+    if item["name"] in names:
+        headers.add(names[item["name"]])                 # the unit's header may declare the function itself
+    for n in [r["listed"] for r in found] + [item["name"]]:
         c = fd.class_of(n)
         if c and c in classes:
             headers.add(classes[c])
             wanted.add(c)
+    # the types the callees' and globals' declarations name: a person writing the call needs their layouts
+    shown = "\n".join(r["declared"][1] for r in found if r["declared"])
+    for r in found:
+        if r["header"] and (ROOT / "include" / r["header"]).is_file():
+            header = (ROOT / "include" / r["header"]).read_text(encoding="utf-8", errors="replace")
+            shown += "\n" + "\n".join(ln for ln in header.splitlines()
+                                      if re.search(rf"\b{re.escape(r['name'].split('::')[-1])}\b", ln))
+    type_headers, type_names = set(), set()
+    for t in sorted(set(re.findall(r"\b[A-Z]\w+", nb.mask(shown)))):
+        if t in classes and classes[t] not in headers:
+            type_headers.add(classes[t])
+            type_names.add(t)
     whole = {classes[cls]} if cls in classes and classes[cls].startswith("reflected/") else set()
     layout = "" if whole or not cls else nb.reflected_members(cls)
     siblings, vt_classes = vtable_info(version)
     slot = next((s for s in sorted(siblings.get(a, ())) if s != a and _state["status"].get(s) == "O"
                  and source_of(s)), None)
     return {"name": item["name"], "listing": text, "calls": calls, "imports": sorted(refs["imports"]),
-            "data": data, "headers": sorted(headers), "whole": sorted(whole), "wanted": sorted(wanted),
+            "data": data, "headers": sorted(headers), "type_headers": sorted(type_headers),
+            "type_names": sorted(type_names),
+            "listed": {r["name"]: r["listed"] for r in found if r["listed"] != r["name"]},
+            "undeclared": sorted({r["declared"] for r in found if r["declared"]}),
+            "whole": sorted(whole), "wanted": sorted(wanted),
             "class": cls, "layout": layout, "slot": slot, "vt_classes": sorted(vt_classes.get(a, ())),
             "known_names": sorted({n for n in calls + data if PLACEHOLDER.fullmatch(n)}), "notes": []}
 
@@ -970,11 +1067,18 @@ def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, l
     every declaration shown, for the screen)."""
     wanted = set().union(*(set(c["wanted"]) for _, c in group))
     headers = sorted(set().union(*(set(c["headers"]) for _, c in group)))
-    whole = set().union(*(set(c["whole"]) for _, c in group))
+    # after them (they are the first to go when there is no room): the headers of the types those name
+    types = set().union(*(set(c.get("type_headers", ())) for _, c in group)) - set(headers)
+    type_names = set().union(*(set(c.get("type_names", ())) for _, c in group))
+    headers += sorted(types)
+    whole =set().union(*(set(c["whole"]) for _, c in group))
     used, shown, notes = 0, [], []
     for rel in headers:
         raw = (ROOT / "include" / rel).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
-        body, dropped = (raw, False) if rel in whole else trim_header(raw, wanted)
+        # a type's header is trimmed to the type, the others to the callees (a type's name would keep every
+        # declaration that mentions it)
+        body, dropped = (raw, False) if rel in whole else \
+            trim_header(raw, wanted | type_names if rel in types else wanted)
         if used + len(body) > HEADERS_MAX:
             notes.append(rel)
             continue
@@ -1014,15 +1118,24 @@ def unit_block(unit: int | None, group: list[tuple[dict, dict]]) -> tuple[str, l
 def first_task(item: dict, ctx: dict, k: int, includes: list[str], existing: bool) -> str:
     where = (f"It goes at the end of {item['path']} (shown above); if it cannot, in a file of its own, "
              f"{item['own']}, which starts with the include lines below." if existing else
-             f"It goes in a new file, {item['path']}, which starts with these lines (and holds nothing else "
+             f"It goes in a new file, {item['own']}, which starts with these lines (and holds nothing else "
              f"but your text):")
     parts = ["Task: FIRST.",
              f"Function: {ctx['name']} at {item['address']} ({item['size']} bytes of code). {where}",
              "\n".join(includes)]
+    listed = ctx.get("listed", {})
+
+    def shown(n: str) -> str:      # the name to write, and the one the listing shows when it is another
+        return f"{n} (the listing's {listed[n]})" if n in listed else n
     if ctx["calls"] or ctx["imports"]:
-        parts.append("The original calls: " + ", ".join(ctx["calls"] + ctx["imports"]) + ".")
+        parts.append("The original calls: " + ", ".join([shown(n) for n in ctx["calls"]] + ctx["imports"]) + ".")
     if ctx["data"]:
-        parts.append("It refers to data: " + ", ".join(ctx["data"]) + ".")
+        parts.append("It refers to data: " + ", ".join(shown(n) for n in ctx["data"]) + ".")
+    if ctx.get("undeclared"):
+        parts.append("No header declares these. The sources that define or use them write them as below: declare "
+                     "them the same way before your function (forward-declare a type they name that nothing "
+                     "shown defines, and do not define it):\n"
+                     + "\n".join(nb.fence(rel, text) for rel, text in ctx["undeclared"]))
     if ctx["slot"] is not None:
         rel, text = source_of(ctx["slot"])
         parts.append("Another class's override of the virtual function this one overrides (the same signature; "

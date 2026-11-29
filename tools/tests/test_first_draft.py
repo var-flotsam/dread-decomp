@@ -317,6 +317,62 @@ class Requests(unittest.TestCase):
         method = mb.first_context(items(B)[0], "2.1.0")
         self.assertEqual((method["class"], method["headers"]), ("CFoo", ["game/CFoo.h"]))
 
+    def refer(self, headers, rows, sources=None):
+        """first_context for A calling `rows` (address -> function list name), with extra headers and sources."""
+        inc = self.tree.root / "include"
+        for rel, text in headers.items():
+            (inc / rel).parent.mkdir(parents=True, exist_ok=True)
+            (inc / rel).write_text(text, encoding="utf-8")
+        for rel, text in (sources or {}).items():
+            (self.tree.root / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.tree.root / rel).write_text(text, encoding="utf-8")
+        for a, name in rows.items():
+            mb._state["rows"][a] = row(a, 40, status="O", name=name)
+        mb._state.pop("decls")                       # read the headers written above
+        self.listing._refs[A] = {"calls": set(rows), "imports": set(), "globals": set()}
+        with mock.patch.object(mb, "source_files", lambda ident: sorted(sources or {})):
+            return mb.first_context(items(A)[0], "2.1.0")
+
+    def test_a_callee_is_named_as_its_header_declares_it(self):
+        # a getter a header declares by its placeholder, whatever the function list calls it; a named free
+        # function, found by the header that declares that name (not the one that only calls it)
+        ctx = self.refer({"game/Getters.h": "const void* fn_7100000800();  // CBar::refl_GetClass\n",
+                          "base/Inline.h": "inline void Drop(void* p) {\n    Pool_Release(p);\n}\n",
+                          "base/Pool.h": "void Pool_Release(void* data);\n"},
+                         {0x7100000800: "CBar::refl_GetClass", 0x7100000900: "Pool_Release"})
+        self.assertEqual(ctx["calls"], ["fn_7100000800", "Pool_Release"])
+        self.assertEqual(ctx["headers"], ["base/Pool.h", "game/Getters.h"])
+        self.assertEqual(ctx["listed"], {"fn_7100000800": "CBar::refl_GetClass"})
+        self.assertIn("fn_7100000800", ctx["known_names"])
+        task = mb.first_task(items(A)[0], ctx, 4, [], False)
+        self.assertIn("The original calls: fn_7100000800 (the listing's CBar::refl_GetClass), Pool_Release.", task)
+        self.assertIn("a new file, src/game/CFoo/fn_7100000100.cpp", task)     # where harvest writes it
+
+    def test_a_callee_no_header_declares_is_shown_as_its_source_writes_it(self):
+        ctx = self.refer({}, {0x7100000800: "fn_7100000800", 0x7100000900: "fn_7100000900"},
+                         {"src/game/CFoo/Other.cpp": "struct UnkLocal;\nint fn_7100000900(UnkLocal* self);\n\n"
+                                                     "// what it does\nbool fn_7100000800(UnkLocal* self,\n"
+                                                     "                   int count) {\n"
+                                                     "    return fn_7100000900(self) > count;\n}\n"})
+        self.assertEqual(ctx["headers"], [])
+        self.assertEqual(ctx["undeclared"], [("src/game/CFoo/Other.cpp", "bool fn_7100000800(UnkLocal* self, int count);"),
+                                             ("src/game/CFoo/Other.cpp", "int fn_7100000900(UnkLocal* self);")])
+        task = mb.first_task(items(A)[0], ctx, 4, [], False)
+        self.assertIn("No header declares these.", task)
+        self.assertIn("bool fn_7100000800(UnkLocal* self, int count);", task)
+
+    def test_the_types_a_callees_declaration_names_bring_their_headers(self):
+        ctx = self.refer({"game/Calls2.h": "struct UnkValue;\nvoid fn_7100000800(UnkValue* self, CFoo* owner);\n",
+                          "base/UnkValue.h": "struct UnkValue {\n    int kind;  // 0x0\n};\n"},
+                         {0x7100000800: "fn_7100000800"})
+        self.assertEqual(ctx["headers"], ["game/Calls2.h"])
+        self.assertEqual(ctx["type_headers"], ["base/UnkValue.h", "game/CFoo.h"])
+        self.assertEqual(ctx["type_names"], ["CFoo", "UnkValue"])
+        self.assertNotIn("UnkValue", ctx["wanted"])      # the callees' headers are not trimmed to the type
+        block, includes, _ = mb.unit_block(7, [(items(A)[0], ctx)])
+        self.assertLess(block.index("--- include/game/Calls2.h ---"), block.index("--- include/base/UnkValue.h ---"))
+        self.assertIn('#include "base/UnkValue.h"', includes)
+
     def test_a_listing_too_long_is_not_asked_about(self):
         self.listing.lines = mb.FIRST_LISTING_MAX + 1
         self.assertIsNone(mb.first_context(items(A)[0], "2.1.0"))
@@ -537,6 +593,14 @@ class StopRule(unittest.TestCase):
         self.harvested("match-fd2", "256-511", 30, 2, "2026-11-29T12:00:00")
         self.assertTrue(fd.band_gate(self.state, "256-511", 0.03)[0])   # the last harvest decides
         self.assertFalse(fd.band_gate(self.state, "256-511", 0.10)[0])
+
+    def test_a_dry_run_harvest_closes_no_band(self):
+        d = self.state / "match-fd1"
+        d.mkdir(parents=True)
+        (d / "harvest.json").write_text(json.dumps({"pool": "first-draft", "band": "256-511", "functions": 30,
+                                                    "matched": 0, "dry_run": True,
+                                                    "harvested": "2026-11-29T10:00:00"}), encoding="utf-8")
+        self.assertTrue(fd.band_gate(self.state, "256-511", 0.03)[0])
 
     def make_run(self, run, band):
         reqs = [{"custom_id": "fd-7100000100", "params": {
