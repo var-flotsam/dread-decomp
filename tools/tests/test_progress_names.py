@@ -187,17 +187,18 @@ class FamilyReads(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
-    """names_report over a made-up cache and tree."""
+    """names_report over a made-up cache and tree. Its generated directory is one read whole (`tables`): a
+    directory read as sub-families (`reflection`, progress.SPLIT) is in tools/tests/test_refl_families.py."""
 
     def test_rows(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "src" / "game").mkdir(parents=True)
-            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "src" / "tables").mkdir(parents=True)
             (root / "src" / "game" / "Thing.cpp").write_text(SOURCE, encoding="utf-8")
-            (root / "src" / "reflection" / "Clean.cpp").write_text("// fn_7100000001\nvoid CA::refl_Get() {}\n",
+            (root / "src" / "tables" / "Clean.cpp").write_text("// fn_7100000001\nvoid CA::refl_Get() {}\n",
                                                                      encoding="utf-8")
-            (root / "src" / "reflection" / "Dirty.cpp").write_text("void fn_7100000020() {}\n", encoding="utf-8")
+            (root / "src" / "tables" / "Dirty.cpp").write_text("void fn_7100000020() {}\n", encoding="utf-8")
             reads = root / "family_reads.csv"
             reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\n", encoding="utf-8")
             rows = [{"address": f"{a:x}", "size": "16"} for a in range(0x10, 0x16)]
@@ -207,9 +208,9 @@ class Report(unittest.TestCase):
                 (Path("game/Thing.o.diff.json"), [{"address": 0x10, "name": "CThing::Update"},
                                                   {"address": 0x11, "name": "CThing::Reset"},
                                                   {"address": 0x12, "name": "CThing::Poke"}]),
-                (Path("reflection/Clean.o.diff.json"), [{"address": 0x13, "name": "CA::refl_Get"},
+                (Path("tables/Clean.o.diff.json"), [{"address": 0x13, "name": "CA::refl_Get"},
                                                         {"address": 0x13, "name": "CA::refl_Get"}]),
-                (Path("reflection/Dirty.o.diff.json"), [{"address": 0x14, "name": "fn_7100000020"},
+                (Path("tables/Dirty.o.diff.json"), [{"address": 0x14, "name": "fn_7100000020"},
                                                         {"address": 0x15, "name": "fn_7100000021"}])]
             qa = {0x10: ("complete", False), 0x11: ("complete", False), 0x12: ("complete", False),
                   0x13: ("match_generated", False), 0x14: ("match_generated", False), 0x15: ("unproven", False)}
@@ -217,12 +218,12 @@ class Report(unittest.TestCase):
             progress.ROOT = root
             try:
                 n = progress.names_report("test", rows, qa, reads)
-                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/reflection/Clean.cpp,abc,2026-11-23,"
+                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/tables/Clean.cpp,abc,2026-11-23,"
                                  "20,pass,reader,\n", encoding="utf-8")
                 passed = progress.names_report("test", rows, qa, reads, CURRENT)
                 changed = progress.names_report("test", rows, qa, reads, CHANGED)
-                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/reflection/Clean.cpp,abc,2026-11-23,"
-                                 "20,pass,reader,\nrefl,src/reflection/*.cpp,def,2026-11-24,12,fail,reader,\n",
+                reads.write_text(",".join(progress.FAMILY_COLUMNS) + "\nrefl,src/tables/Clean.cpp,abc,2026-11-23,"
+                                 "20,pass,reader,\nrefl,src/tables/*.cpp,def,2026-11-24,12,fail,reader,\n",
                                  encoding="utf-8")
                 failed = progress.names_report("test", rows, qa, reads, CURRENT)
             finally:
@@ -230,19 +231,19 @@ class Report(unittest.TestCase):
                 del progress._CACHE_OBJECTS["test"]
         self.assertEqual(n["loose"], {"functions": 2, "bytes": 32})
         self.assertEqual(n["strict"], {"functions": 1, "bytes": 16})
-        self.assertEqual(n["generated"]["reflection"]["matching"]["functions"], 2)
-        self.assertEqual(n["generated"]["reflection"]["clean"], {"functions": 1, "bytes": 16})
+        self.assertEqual(n["generated"]["tables"]["matching"]["functions"], 2)
+        self.assertEqual(n["generated"]["tables"]["clean"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["read_passed"]["functions"], 0)
         self.assertEqual(passed["read_passed"], {"functions": 1, "bytes": 16})
-        self.assertEqual(passed["generated"]["reflection"]["clean"]["functions"], 0)
+        self.assertEqual(passed["generated"]["tables"]["clean"]["functions"], 0)
         # a pass whose generator changed since: its own row, not counted, not "not yet read" either
         self.assertEqual(changed["read_passed"]["functions"], 0)
-        self.assertEqual(changed["generated"]["reflection"]["clean"]["functions"], 0)
+        self.assertEqual(changed["generated"]["tables"]["clean"]["functions"], 0)
         self.assertEqual(changed["read_stale"]["refl"]["functions"], 1)
         self.assertEqual(changed["read_stale"]["refl"]["state"], "changed")
         # the family's later read failed: its own row with the read's date and sample, out of "not yet read"
         self.assertEqual(failed["read_passed"]["functions"], 0)
-        self.assertEqual(failed["generated"]["reflection"]["clean"]["functions"], 0)
+        self.assertEqual(failed["generated"]["tables"]["clean"]["functions"], 0)
         self.assertEqual({k: failed["read_failed"]["refl"][k] for k in ("functions", "bytes", "date", "sample_size")},
                          {"functions": 1, "bytes": 16, "date": "2026-11-24", "sample_size": "12"})
         self.assertEqual(failed["read_stale"], {})
@@ -251,7 +252,7 @@ class Report(unittest.TestCase):
             if k not in ("generated", "read_failed", "read_stale", "read_passed"):
                 self.assertEqual((k, failed[k]), (k, n[k]))
                 self.assertEqual((k, changed[k]), (k, n[k]))
-        self.assertEqual(failed["generated"]["reflection"]["matching"], n["generated"]["reflection"]["matching"])
+        self.assertEqual(failed["generated"]["tables"]["matching"], n["generated"]["tables"]["matching"])
         self.assertEqual(n["named_sourced"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["named_inferred"], {"functions": 1, "bytes": 16})
         self.assertEqual(n["named_unlisted"]["functions"], 0)
