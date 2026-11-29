@@ -23,7 +23,7 @@ void fn_710097b0d4(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassMovementComponent::refl_AddAttributes(CClass*) {}
 void CCharClassMovementComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fPhysicsVelocityFriction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_710097b370);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fPhysicsVelocityFriction_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710097b370);
     DREAD_REFLECTED_FUNCTION("_m_fPhysicsVelocityFriction_SetterFunction")
         fn_710097b0d4(fn, "_m_fPhysicsVelocityFriction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPhysicsVelocityFriction", (DefaultValue, 0.0f), (Description, "Physics Velocity Friction"));

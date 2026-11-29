@@ -24,11 +24,11 @@ void fn_7100d61c30();
 void fn_7100d614e8(CFunction* fn, const char* name);
 void game::logic::collision::CCircleShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CCircleShape2D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100d61b7c);
+    DREAD_REFLECTED_FUNCTION_OF("_fRadius_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100d61b7c);
     DREAD_REFLECTED_FUNCTION("_fRadius_SetterFunction")
         fn_7100d6136c(fn, "_fRadius_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRadius", (DefaultValue, 150.0f), (Description, base::global::CRntString("Radius")));
-    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100d61c30);
+    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d61c30);
     DREAD_REFLECTED_FUNCTION("_bOutwardsNormal_SetterFunction")
         fn_7100d614e8(fn, "_bOutwardsNormal_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOutwardsNormal", (DefaultValue, false));

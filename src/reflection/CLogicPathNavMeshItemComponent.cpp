@@ -29,7 +29,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateLogicPathStage")
         fn_71009bcc50(fn, "CreateLogicPathStage");
     DREAD_REFLECTED_FUNCTION("AddStageColliderWithOffSet") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &base::reflection::TypeObject<void>::object, 0, fn_71009bd120);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &base::reflection::TypeObject<void>::object, ByValue, fn_71009bd120);
         fn_7100500260(fn);
     }
 }

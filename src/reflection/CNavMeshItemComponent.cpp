@@ -42,11 +42,11 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateStage")
         fn_71009be288(fn, "CreateStage");
     DREAD_REFLECTED_FUNCTION("AddStageCollider") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageCollider", &base::reflection::TypeObject<void>::object, 0, fn_71009c29f0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageCollider", &base::reflection::TypeObject<void>::object, ByValue, fn_71009c29f0);
         fn_7100500260(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetStageSide") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetStageSide", &base::reflection::TypeObject<void>::object, 0, fn_71009c2b04);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetStageSide", &base::reflection::TypeObject<void>::object, ByValue, fn_71009c2b04);
         fn_7100500260(fn);
     }
     DREAD_REFLECTED_FUNCTION("ChangeStage")

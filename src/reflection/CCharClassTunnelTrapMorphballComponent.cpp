@@ -56,7 +56,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", 0xa8);
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &base::reflection::TypeObject<void>::object, 0, fn_7100a44fc0);
+        DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a44fc0);
     }();
     DREAD_REFLECTED_FIELD(bool, "bDisableCloseTrapSensor", 0xd8);
 }

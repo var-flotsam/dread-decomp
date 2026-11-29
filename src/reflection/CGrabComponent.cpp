@@ -25,7 +25,7 @@ void fn_710113f59c();
 namespace CGrabComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710113f59c);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710113f59c);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, 0), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", 0xc4, (DefaultValue, 1), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
 }

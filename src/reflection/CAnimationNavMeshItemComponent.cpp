@@ -29,7 +29,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateAnimationStage")
         fn_71009b7998(fn, "CreateAnimationStage");
     DREAD_REFLECTED_FUNCTION("AddStageColliderWithOffSet") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &base::reflection::TypeObject<void>::object, 0, fn_71009b84d0);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddStageColliderWithOffSet", &base::reflection::TypeObject<void>::object, ByValue, fn_71009b84d0);
         fn_7100500260(fn);
     }
 }

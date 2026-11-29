@@ -41,7 +41,7 @@ void fn_7101054b10(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void SLogicPathNode::refl_AddAttributes(CClass*) {}
 void SLogicPathNode::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0x101, fn_710105cdb4);
+    DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_710105cdb4);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
         fn_7101054b10(fn, "_vPos_SetterFunction");
     CVariable* field0 = AddReflectedField(cls, CStrId("vPos", true), &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
@@ -82,8 +82,8 @@ void fn_7101055d70(CFunction* fn, const char* name);
 namespace SLogicSubPath {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("AfterNodesDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_710105d0a8);
-    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_710105d0bc);
+    DREAD_REFLECTED_FUNCTION_OF("AfterNodesDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0a8);
+    DREAD_REFLECTED_FUNCTION_OF("AfterSegmentDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d0bc);
     DREAD_REFLECTED_FUNCTION("CreateElement") {
         fn_7101055b34(fn, "CreateElement");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Node At Index");
@@ -93,7 +93,7 @@ void refl_AddFields(CClass* cls) {
         fn->ParamAttrs(1)->Add<CStrId>(base::reflection::attr::Name(), CStrId("vPos", true));
     }
     DREAD_REFLECTED_FUNCTION("InsertElement") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &base::reflection::TypeObject<void>::object, 0, fn_710105d328);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("InsertElement", &base::reflection::TypeObject<void>::object, ByValue, fn_710105d328);
         fn_710105d188(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Insert Node At Index");
         ResizeParameterAttributes(fn, fn->params.count);
@@ -402,10 +402,10 @@ using base::reflection::CFunction;
 void fn_710105db6c();
 void fn_710105dbbc();
 void fn_71010563b4(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710105db6c);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105db6c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicPathNode::refl_GetClass(), 0x1, fn_710105dbbc);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicPathNode::refl_GetClass(), ByReference, fn_710105dbbc);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), SLogicPathNode::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -417,10 +417,10 @@ using base::reflection::CFunction;
 void fn_710105dd24();
 void fn_710105dd74();
 void fn_71010569a4(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710105dd24);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105dd24);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicPathNode::refl_GetClass(), 0x101, fn_710105dd74);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicPathNode::refl_GetClass(), ByConstReference, fn_710105dd74);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), SLogicPathNode::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -432,10 +432,10 @@ using base::reflection::CFunction;
 void fn_710105ea20();
 void fn_710105ea70();
 void fn_7101057344(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710105ea20);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105ea20);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicSubPath::refl_GetClass(), 0x1, fn_710105ea70);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicSubPath::refl_GetClass(), ByReference, fn_710105ea70);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), SLogicSubPath::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -447,10 +447,10 @@ using base::reflection::CFunction;
 void fn_710105ec80();
 void fn_710105ecd0();
 void fn_7101057934(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710105ec80);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710105ec80);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicSubPath::refl_GetClass(), 0x101, fn_710105ecd0);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", SLogicSubPath::refl_GetClass(), ByConstReference, fn_710105ecd0);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), SLogicSubPath::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }

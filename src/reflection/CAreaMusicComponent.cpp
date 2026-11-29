@@ -31,7 +31,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fEnterFadeOut", 0xad0, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fExitFadeIn", 0xad4, (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(f32, "fExitFadeOut", 0xad8, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_sPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71007161c4);
+    DREAD_REFLECTED_FUNCTION_OF("_sPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007161c4);
     DREAD_REFLECTED_FUNCTION("_sPreset_SetterFunction")
         fn_7100715c7c(fn, "_sPreset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPreset");

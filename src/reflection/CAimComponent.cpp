@@ -40,24 +40,24 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sLaserFX", 0x4e0, (DefaultValue, "lasertarget"), (Description, "Laser target ID"));
     DREAD_REFLECTED_FIELD(CStrId, "sAutoAimLaserFX", 0x4e8, (DefaultValue, "lasertargeautoaim"), (Description, "Autoaim laser target ID"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoAimActive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100353e98);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoAimActive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100353e98);
     DREAD_REFLECTED_FUNCTION("_m_bAutoAimActive_SetterFunction")
         fn_7100340cac(fn, "_m_bAutoAimActive_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoAimActive", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bLockOnSoundAllowed_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100353f28);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bLockOnSoundAllowed_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100353f28);
     DREAD_REFLECTED_FUNCTION("_m_bLockOnSoundAllowed_SetterFunction")
         fn_7100340e28(fn, "_m_bLockOnSoundAllowed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bLockOnSoundAllowed", (DefaultValue, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100353fb8);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100353fb8);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentAutoAimWidth_SetterFunction")
         fn_7100340fa4(fn, "_m_fCurrentAutoAimWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCurrentAutoAimWidth", (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimConeLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100354048);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentAutoAimConeLength_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100354048);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentAutoAimConeLength_SetterFunction")
         fn_7100341120(fn, "_m_fCurrentAutoAimConeLength_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fCurrentAutoAimConeLength", (DefaultValue, 0.0f));
     DREAD_REFLECTED_FUNCTION("ForceAimPressed") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceAimPressed", &base::reflection::TypeObject<void>::object, 0, fn_7100354274);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceAimPressed", &base::reflection::TypeObject<void>::object, ByValue, fn_7100354274);
         fn_71003540d8(fn);
     }
 }

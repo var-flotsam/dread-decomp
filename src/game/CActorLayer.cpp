@@ -9,6 +9,7 @@
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/reflection/ReflectedFields.h"
 #include "game/UnkTU2536.h"
 #include "game/UnkTU69.h"
 #include "game/UnkTUInit.h"
@@ -95,17 +96,6 @@ void fn_710025973c(CFunction* fn, const char* name);
 static inline const CType* TypeOf(UnkReflType& t) { return reinterpret_cast<const CType*>(&t); }
 static inline const CType* TypeOf(UnkEnumType& t) { return reinterpret_cast<const CType*>(&t); }
 
-// The getter function of a dictionary member, returning `type` through `invoker`.
-static inline void AddGetter(CClass* cls, const char* name, const CType* type, void (*invoker)()) {
-    if (CFunction* fn = AddReflectedFunction(cls, CStrId(name, true))) {
-        fn->name = base::global::UnkStrId(name, true);
-        fn->return_type = type;
-        fn->field_0xb2 = 1;
-        fn->field_0x40 = nullptr;
-        fn->invoker = reinterpret_cast<void*>(invoker);
-    }
-}
-
 // A function that takes a sublayer's name (parameter 0, tagged "sName").
 static inline void AddByNameFunction(CClass* cls, const char* name, void (*setup)(CFunction*, const char*),
                                      const char* description) {
@@ -128,7 +118,8 @@ void fn_71002584a0(CClass* cls) {
     TypeAttributes(cls)->AddTyped<UnkReflAnyList, AnyListType>(
         fn_710025d550(), UnkReflAnyList(UnkReflAnyValue(CStrId("sName", true), fn_7100009658())));
 
-    AddGetter(cls, "_m_dctSublayers_GetterFunction", TypeOf(g_unk_71726a0628), fn_7100260928);
+    // Each dictionary member's getter function returns the dictionary by reference.
+    DREAD_REFLECTED_FUNCTION_OF("_m_dctSublayers_GetterFunction", TypeOf(g_unk_71726a0628), ByReference, fn_7100260928);
     CVariable* sublayers = AddReflectedField(cls, CStrId("dctSublayers", true), TypeOf(g_unk_71726a0628), 0xffffffff,
                                             cls->m_functions.size() - 1, -1);
     sublayers->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateNewSublayer", true));
@@ -139,7 +130,7 @@ void fn_71002584a0(CClass* cls) {
     sublayers->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterSublayerDeserialization");
     sublayers->attrs_0x70.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);
 
-    AddGetter(cls, "_m_dctActorGroups_GetterFunction", TypeOf(g_unk_717269c300), fn_7100260950);
+    DREAD_REFLECTED_FUNCTION_OF("_m_dctActorGroups_GetterFunction", TypeOf(g_unk_717269c300), ByReference, fn_7100260950);
     CVariable* groups = AddReflectedField(cls, CStrId("dctActorGroups", true), TypeOf(g_unk_717269c300), 0xffffffff,
                                          cls->m_functions.size() - 1, -1);
     groups->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorGroupDeserialization");
