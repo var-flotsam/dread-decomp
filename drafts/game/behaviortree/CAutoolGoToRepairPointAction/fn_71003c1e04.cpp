@@ -72,7 +72,7 @@ void fn_71003c1e04(UnkAutoolGoToRepairPoint_l3c1e04* self) {
             fn_710117b3f0(old, &listener);
         ResetRef(&listener.handle);
     }
-    CAbilityGhostAura_AssignWeakHandleToRef(target, &listener.handle);
+    fn_7100316018(target, &listener.handle);
     fn_710117b3e8(listener.handle ? listener.handle->target : nullptr, &listener);
 
     pos = {0.0f, 0.0f, 0.0f};

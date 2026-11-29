@@ -36,7 +36,7 @@ struct UnkLink_ovb0130 {
 static_assert(sizeof(UnkLink_ovb0130) == 0x40, "UnkLink_ovb0130 layout");
 
 // fn_7100a30948: whether the list holds a link to the target of `link`.
-bool CSoundProofTriggerComponent_ActorsToIgnoreContains(base::global::CRntVector<UnkLink_ovb0130>* self, UnkLink_ovb0130* link) {
+bool fn_7100a30948(base::global::CRntVector<UnkLink_ovb0130>* self, UnkLink_ovb0130* link) {
     for (u64 i = 0; i < self->count; ++i) {
         UnkLink_ovb0130& entry = self->data[i];
         void* target = link->Get();
@@ -66,7 +66,7 @@ struct UnkTargetLink_ovb0130 : UnkLinkBase_ovb0130 {
 static_assert(sizeof(UnkTargetLink_ovb0130) == 0x40, "UnkTargetLink_ovb0130 layout");
 
 // fn_7100a30a9c: constructs a link already resolved (state 2) to the weak handle of `target`.
-void CCharClassSoundProofTriggerComponent_ConstructResolvedLinkToTarget(UnkTargetLink_ovb0130* self, UnkWeakTarget* target) {
+void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target) {
     self->vtable = &g_unk_7101a20998[2];
     self->data = nullptr;
     self->count = 0;

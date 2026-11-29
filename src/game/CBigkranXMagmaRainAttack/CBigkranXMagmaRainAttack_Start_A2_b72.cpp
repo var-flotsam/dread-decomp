@@ -66,7 +66,7 @@ void CBigkranXMagmaRainAttack_Start(UnkMagmaRainAttack_A2_b72* self) {
             link->context = self;
             link->callback = fn_71003eb3cc;
             UnhookTrackLink(self, link);
-            CAbilityGhostAura_AssignWeakHandleToRef(track, &self->handle);
+            fn_7100316018(track, &self->handle);
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
         }
         if (ai)

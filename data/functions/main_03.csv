@@ -13,13 +13,13 @@ address,size,name,name_source,subsystem,status
 0x7100300ebc,4,fn_7100300ebc,unknown,game/player?,O
 0x7100300ec0,516,fn_7100300ec0,unknown,unknown,O
 0x71003010c4,28,fn_71003010c4,unknown,script/bindings?,O
-0x71003010e0,536,CAbilityEnergyWave_SelectAbilityByName,inferred,unknown,O
+0x71003010e0,536,fn_71003010e0,unknown,unknown,O
 0x71003012f8,244,fn_71003012f8,unknown,unknown,U
 0x71003013ec,244,fn_71003013ec,unknown,unknown,U
 0x71003014e0,268,fn_71003014e0,unknown,game/components?,O
 0x71003015ec,4,fn_71003015ec,unknown,unknown,O
 0x71003015f0,16,fn_71003015f0,unknown,unknown,O
-0x7100301600,256,CAbilityEnergyWave_SetEffectEnabledByHash,inferred,unknown,O
+0x7100301600,256,fn_7100301600,unknown,unknown,O
 0x7100301700,28,fn_7100301700,unknown,game?,O
 0x710030171c,52,fn_710030171c,unknown,unknown,O
 0x7100301750,80,fn_7100301750,unknown,game/player?,O
@@ -137,7 +137,7 @@ address,size,name,name_source,subsystem,status
 0x7100306c64,6312,CAbilityGhostAura::CTunableAbilityGhostAura::refl_AddFields,reflection,game,O
 0x710030850c,388,CAbilityGhostAura::CTunableAbilityGhostAura::refl_InitClass,reflection,game,O
 0x7100308690,696,fn_7100308690,unknown,game?,O
-0x7100308950,320,CAbilityGhostAura_ComputeTimelineTranslationLength,inferred,game?,O
+0x7100308950,320,fn_7100308950,unknown,game?,O
 0x7100308a90,484,fn_7100308a90,unknown,game?,O
 0x7100308c74,128,fn_7100308c74,unknown,game?,O
 0x7100308cf4,20,fn_7100308cf4,unknown,game?,O
@@ -250,7 +250,7 @@ address,size,name,name_source,subsystem,status
 0x7100315658,960,fn_7100315658,unknown,game?,U
 0x7100315a18,1532,fn_7100315a18,unknown,game?,U
 0x7100316014,4,fn_7100316014,unknown,game?,O
-0x7100316018,260,CAbilityGhostAura_AssignWeakHandleToRef,inferred,game?,O
+0x7100316018,260,fn_7100316018,unknown,game?,O
 0x7100316120,392,fn_7100316120,unknown,game?,O
 0x71003162a8,524,fn_71003162a8,unknown,game?,O
 0x71003164b4,384,base::reflection::refl_InitType<CAbilityMultiLockon::SSubState>,reflection,engine/reflection,O
@@ -474,7 +474,7 @@ address,size,name,name_source,subsystem,status
 0x7100325130,8,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_CopyAssign,reflection,game,O
 0x7100325138,8,CAbilityOpticCamouflage::CTunableAbilityOpticCamouflage::refl_MoveAssign,reflection,game,O
 0x7100325140,68,fn_7100325140,unknown,game?,O
-0x7100325184,260,CAbilityOpticCamouflage_GetWeakHandle,inferred,game?,O
+0x7100325184,260,fn_7100325184,unknown,game?,O
 0x7100325290,784,CAbilityOpticCamouflage_InitStatics,inferred,game?,O
 0x71003255a0,4,CAbilityShinespark::refl_AddAttributes,reflection,game,O
 0x71003255a4,244,CAbilityShinespark::refl_GetClass,reflection,game,O
@@ -668,7 +668,7 @@ address,size,name,name_source,subsystem,status
 0x7100332978,476,fn_7100332978,unknown,game/components?,O
 0x7100332b54,300,fn_7100332b54,unknown,unknown,O
 0x7100332c80,324,fn_7100332c80,unknown,unknown,O
-0x7100332dc4,376,CAbilityShinespark_SetOrAddSectionPropertyValue,inferred,engine/reflection?,O
+0x7100332dc4,376,fn_7100332dc4,unknown,engine/reflection?,O
 0x7100332f40,1540,CAbilityShinespark_InitStatics,inferred,engine/reflection?,O
 0x7100333544,180,fn_7100333544,unknown,game?,O
 0x71003335f8,4,CAbilitySonar::refl_AddAttributes,reflection,game,O
@@ -910,7 +910,7 @@ address,size,name,name_source,subsystem,status
 0x7100344190,1844,fn_7100344190,unknown,game/components?,U
 0x71003448c4,8,fn_71003448c4,unknown,game/components?,O
 0x71003448cc,8,fn_71003448cc,unknown,game/components?,O
-0x71003448d4,24,CAimComponent_ForceAimPressed,inferred,game/components?,O
+0x71003448d4,24,fn_71003448d4,unknown,game/components?,O
 0x71003448ec,24,fn_71003448ec,unknown,game/components?,O
 0x7100344904,2172,fn_7100344904,unknown,game/components?,U
 0x7100345180,72,fn_7100345180,unknown,game/components?,O
@@ -1473,7 +1473,7 @@ address,size,name,name_source,subsystem,status
 0x71003696d4,60,fn_71003696d4,unknown,game/ai?,O
 0x7100369710,60,fn_7100369710,unknown,game/ai?,O
 0x710036974c,164,fn_710036974c,unknown,game/ai?,O
-0x71003697f0,1108,CBehaviorTreeAIComponent_SendCrazyEnd,inferred,game/ai?,O
+0x71003697f0,1108,fn_71003697f0,unknown,game/ai?,O
 0x7100369c44,316,fn_7100369c44,unknown,game/ai?,O
 0x7100369d80,56,fn_7100369d80,unknown,game/ai?,O
 0x7100369db8,444,fn_7100369db8,unknown,game/ai?,O
@@ -3767,7 +3767,7 @@ address,size,name,name_source,subsystem,status
 0x71003adaf8,4,fn_71003adaf8,unknown,game/ai?,O
 0x71003adafc,60,fn_71003adafc,unknown,game/ai?,O
 0x71003adb38,40,fn_71003adb38,unknown,game/ai?,O
-0x71003adb60,240,CBossAIComponent_UpdateColorChange,inferred,game/ai?,O
+0x71003adb60,240,fn_71003adb60,unknown,game/ai?,O
 0x71003adc50,1292,fn_71003adc50,unknown,game/ai?,U
 0x71003ae15c,716,fn_71003ae15c,unknown,game/ai?,O
 0x71003ae428,1072,fn_71003ae428,unknown,game/ai?,U
@@ -3918,7 +3918,7 @@ address,size,name,name_source,subsystem,status
 0x71003b47bc,508,fn_71003b47bc,unknown,game/ai?,U
 0x71003b49b8,708,fn_71003b49b8,unknown,game/ai?,U
 0x71003b4c7c,1096,fn_71003b4c7c,unknown,game/ai?,U
-0x71003b50c4,136,CAutclastChargeAttack_SnapCoordToGrid,inferred,game/ai?,O
+0x71003b50c4,136,fn_71003b50c4,unknown,game/ai?,O
 0x71003b514c,2248,fn_71003b514c,unknown,game/ai?,U
 0x71003b5a14,776,fn_71003b5a14,unknown,game/ai?,U
 0x71003b5d1c,84,fn_71003b5d1c,unknown,game/ai?,U
@@ -4307,7 +4307,7 @@ address,size,name,name_source,subsystem,status
 0x71003c4a7c,220,fn_71003c4a7c,unknown,game/ai?,O
 0x71003c4b58,780,fn_71003c4b58,unknown,game/ai?,U
 0x71003c4e64,332,fn_71003c4e64,unknown,game/ai?,O
-0x71003c4fb0,440,CAutoolAIComponent_SetThruster,inferred,game/ai?,O
+0x71003c4fb0,440,fn_71003c4fb0,unknown,game/ai?,O
 0x71003c5168,836,fn_71003c5168,unknown,game/ai?,U
 0x71003c54ac,1564,fn_71003c54ac,unknown,game/ai?,U
 0x71003c5ac8,72,fn_71003c5ac8,unknown,game/ai?,O

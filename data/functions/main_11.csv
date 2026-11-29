@@ -1029,7 +1029,7 @@ address,size,name,name_source,subsystem,status
 0x710113ab6c,484,fn_710113ab6c,unknown,game/components?,O
 0x710113ad50,100,fn_710113ad50,unknown,game/components?,O
 0x710113adb4,376,fn_710113adb4,unknown,game/components?,O
-0x710113af2c,584,CGrabComponent_ConstructGrabState,inferred,game/components?,O
+0x710113af2c,584,fn_710113af2c,unknown,game/components?,O
 0x710113b174,740,fn_710113b174,unknown,game/components?,O
 0x710113b458,36,fn_710113b458,unknown,game/components?,O
 0x710113b47c,112,fn_710113b47c,unknown,game/components?,O
@@ -1693,7 +1693,7 @@ address,size,name,name_source,subsystem,status
 0x71011729a8,12,fn_71011729a8,unknown,game/components?,O
 0x71011729b4,824,fn_71011729b4,unknown,game/components?,U
 0x7101172cec,244,fn_7101172cec,unknown,game/components?,O
-0x7101172de0,336,CModelUpdaterComponent_RestartWithRandomAxisOffsets,inferred,game/components?,O
+0x7101172de0,336,fn_7101172de0,unknown,game/components?,O
 0x7101172f30,16,fn_7101172f30,unknown,game/components?,O
 0x7101172f40,872,fn_7101172f40,unknown,game/components?,U
 0x71011732a8,708,fn_71011732a8,unknown,game/components?,U
@@ -3536,7 +3536,7 @@ address,size,name,name_source,subsystem,status
 0x71011e4ac8,132,fn_71011e4ac8,unknown,game/components?,O
 0x71011e4b4c,356,fn_71011e4b4c,unknown,unknown,O
 0x71011e4cb0,732,CHUD_StepMissileCounterAnimation,inferred,unknown,O
-0x71011e4f8c,732,CHUD_AdvanceBombCounterAnimation,inferred,unknown,O
+0x71011e4f8c,732,fn_71011e4f8c,unknown,unknown,O
 0x71011e5268,780,fn_71011e5268,unknown,unknown,U
 0x71011e5574,28,fn_71011e5574,unknown,gui?,O
 0x71011e5590,28,fn_71011e5590,unknown,gui?,O
@@ -3699,7 +3699,7 @@ address,size,name,name_source,subsystem,status
 0x71011e7414,144,fn_71011e7414,unknown,unknown,O
 0x71011e74a4,184,fn_71011e74a4,unknown,unknown,O
 0x71011e755c,420,fn_71011e755c,unknown,unknown,O
-0x71011e7700,292,CHUD_EmplaceBackOwnedPtr,inferred,unknown,O
+0x71011e7700,292,fn_71011e7700,unknown,unknown,O
 0x71011e7824,12,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<GUI::CHUD::SResourceAnimation, std::__1::default_delete<GUI::CHUD::SResourceAnimation>>>>::Begin",reflection,engine/reflection,O
 0x71011e7830,20,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<GUI::CHUD::SResourceAnimation, std::__1::default_delete<GUI::CHUD::SResourceAnimation>>>>::End",reflection,engine/reflection,O
 0x71011e7844,260,fn_71011e7844,unknown,unknown,O
@@ -3784,7 +3784,7 @@ address,size,name,name_source,subsystem,status
 0x71011ef2e8,156,fn_71011ef2e8,unknown,gui?,O
 0x71011ef384,20,fn_71011ef384,unknown,gui?,O
 0x71011ef398,136,fn_71011ef398,unknown,gui?,O
-0x71011ef420,292,CLabel_DestroyRun,inferred,gui?,O
+0x71011ef420,292,fn_71011ef420,unknown,gui?,O
 0x71011ef544,8,fn_71011ef544,unknown,gui?,O
 0x71011ef54c,8,fn_71011ef54c,unknown,gui?,O
 0x71011ef554,32,fn_71011ef554,unknown,gui?,O

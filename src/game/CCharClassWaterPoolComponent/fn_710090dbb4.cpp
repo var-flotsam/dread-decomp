@@ -250,7 +250,7 @@ void fn_7100a959a0(UnkCallbackSetVector* v, u32 size) {
     v->Truncate(size);
 }
 
-void CCharClassWaterPoolComponent_EraseArrayElementAtIndex(UnkCallbackSetVector* v, u32 index) {
+void fn_710090d944(UnkCallbackSetVector* v, u32 index) {
     v->Erase(index);
 }
 

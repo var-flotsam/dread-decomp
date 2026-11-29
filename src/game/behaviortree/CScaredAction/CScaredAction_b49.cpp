@@ -57,7 +57,7 @@ void CScaredAction_StartAndSubscribeMessageHandler(UnkScaredAction_b49* self) {
         }
     take:
         if (animation) {
-            CAbilityGhostAura_AssignWeakHandleToRef(animation, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<char*>(self) + 0x50));
+            fn_7100316018(animation, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<char*>(self) + 0x50));
             fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
         }
     }
