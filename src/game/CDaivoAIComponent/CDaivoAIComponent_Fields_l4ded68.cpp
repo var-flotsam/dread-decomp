@@ -43,6 +43,6 @@ void fn_71004ded68(CClass* cls) {
     path->attrs.Add<CStrId>(attr::DisplayName(), CStrId("Swarm path", true));
 
     CVariable* distance = AddReflectedField(cls, CStrId("fChaseForcedDistanceToWall", true),
-                                               base::reflection::UnkReflTypeOf<f32>::Get(), 0x14888, -1, -1);
+                                               base::reflection::ValueType<f32>(), 0x14888, -1, -1);
     distance->attrs.Add<f32>(attr::DefaultValue(), -1.0f);
 }

@@ -143,7 +143,7 @@ struct UnkReflAttrsData {
         UnkReflAttrValue* v = values.Find(key.name);
         if (v == values.End())
             return def;
-        if (!v->type || !fn_710009d50c(v->type, base::reflection::UnkReflTypeOf<T>::Get()))
+        if (!v->type || !fn_710009d50c(v->type, base::reflection::ValueType<T>()))
             return def;
         if (v->field_0x14 == 1 || v->type->m_size >= 9)
             return *static_cast<const T*>(v->ptr);
