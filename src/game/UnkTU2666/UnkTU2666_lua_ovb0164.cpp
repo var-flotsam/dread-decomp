@@ -20,6 +20,7 @@
 #include "../../game_s7/UnkPropBagS7.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLuaVec3_b0164.h"
+#include "game/UnkStrIdHash_b0164.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2666.h"
@@ -46,11 +47,6 @@ static inline void* FindByName(UnkGameManager* manager, const char* name) {
     return fn_7100deba8c(manager, &hash, &kind);
 }
 
-// A string id's pool hash (the u64 at +0x30 of its entry).
-struct UnkStrIdHash_b0164 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
 struct UnkWeakTarget;
 
 // A handle made from a string id (fn_7100ae986c).

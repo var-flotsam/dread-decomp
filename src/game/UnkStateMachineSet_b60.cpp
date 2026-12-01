@@ -14,38 +14,15 @@
 #include "game/CComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CHydrogigaPolypsAttack.h"
+#include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmOther_b60.h"
+#include "game/UnkSmOwner_b60.h"
 #include "game/UnkSmState_b60.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-typedef UnkSmState_b60* __attribute__((aligned(4))) UnkSmStatePtr_b60;
-
-struct UnkSmMachine_b60 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b60* previous, UnkSmState_b60* next);
-    virtual void vf_0x28(UnkSmState_b60* current, UnkSmState_b60* next);
-
-    u64 field_0x8;
-    UnkSmState_b60* current;
-    UnkSmState_b60* previous;
-    u32 count;
-    UnkSmStatePtr_b60 states[16];
-    u32 pending;
-    bool busy;
-};
-
-template <u32 Offset>
-struct UnkSmOwner_b60 {
-    u8 pad_0x0[Offset];
-    UnkSmMachine_b60 machine;
-};
 
 static inline bool FindState_b60(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = FindStateById(self->states, self->count, id);

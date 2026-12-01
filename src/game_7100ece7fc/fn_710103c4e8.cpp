@@ -4,19 +4,11 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkPathIdTable_710103c4e8.h"
 #include "game/UnkTU2647.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
-
-struct UnkPathIdListPair_710103a240 {
-    base::global::CRntVector<CFilePathStrId> first{0xf};
-    base::global::CRntVector<CFilePathStrId> second{0xf};
-};
-
-struct UnkPathIdTable_710103c4e8 {
-    UnkPathIdListPair_710103a240 slots[16];
-};
 
 void fn_710103c4e8(UnkPathIdTable_710103c4e8* self, const UnkPathIdTable_710103c4e8* other) {
     new (&self->slots[0]) UnkPathIdListPair_710103a240;

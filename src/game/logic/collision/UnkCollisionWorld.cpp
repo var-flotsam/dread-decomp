@@ -14,6 +14,7 @@
 #include "game/UnkBvhShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU55.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
@@ -276,12 +277,6 @@ UnkColliderResult fn_7100d5823c(UnkReflObject* objA, UnkReflObject* objB, const 
         return result;
     }
 }
-
-// A tree node: its box, then the index of the next node outside its subtree (>= 0) or a leaf (< 0).
-struct UnkBvhNode {
-    f32 minX, minY, maxX, maxY;
-    s32 index;
-};
 
 // What the leaf visitor of a sweep query receives.
 struct UnkBvhSweepQuery {

@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
+#include "game/UnkShootTunable_ovb0126.h"
+#include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -19,20 +21,6 @@ struct UnkStrIdPathPair;
 struct UnkSoundHandle;
 struct UnkEntityWithSound;
 
-// CShootActivatorComponent::CTunableShootActivatorComponent's fields (reflection).
-struct UnkShootTunable_ovb0126 {
-    u8 pad_0x0[0x24];
-    f32 volume_min;               // fVolumeMin
-    f32 decrease_volume_factor;   // fDecreaseVolumeFactor
-    f32 pitch_min;                // fPitchMin
-};
-
-// A sound handle as src/game/CEntity_2.cpp returns it: the sound's record (its own serial at +8) and the
-// serial it had.
-struct UnkSoundRef_ovb0126 {
-    UnkInterp_7100105d34* sound;
-    s64 serial;
-};
 struct UnkSoundHandle_ovb0126 {
     UnkSoundRef_ovb0126* ref;
     s64 serial;

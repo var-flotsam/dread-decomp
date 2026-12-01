@@ -4,6 +4,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -14,18 +15,6 @@
 
 using base::global::CStrId;
 
-typedef base::UnkDeferredSet<base::UnkDeferredCallback<bool>> UnkFlagWatchers_ldf2b68;
-
-struct UnkCooldownManager_ldf2b68 {
-    u8 pad_0x0[0x968];
-    CBlackboard blackboard;  // 0x968
-    u8 pad_0xa58[0x13d0];
-    UnkFlagWatchers_ldf2b68 cooldown_watchers;  // 0x1e28
-    UnkFlagWatchers_ldf2b68 field_0x1ea8;       // 0x1ea8
-    u8 pad_0x1f28[0x519];
-    bool cooldown;      // 0x2441
-    bool field_0x2442;  // 0x2442
-};
 static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown_watchers) == 0x1e28, "layout");
 static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown) == 0x2441, "layout");
 

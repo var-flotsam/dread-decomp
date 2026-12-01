@@ -20,6 +20,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
@@ -80,10 +81,6 @@ static inline UnkLeafCollider_b0175* LeafCollider(UnkLeafTable_b0175* table, s32
 }
 
 struct UnkQueryCtx;
-struct UnkBvhNode {
-    f32 minX, minY, maxX, maxY;
-    s32 index;
-};
 
 // ---- box query
 struct UnkBoxCtx_b0175 {

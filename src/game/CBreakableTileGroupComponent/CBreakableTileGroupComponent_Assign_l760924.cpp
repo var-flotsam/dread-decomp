@@ -6,23 +6,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTileElem_ovb0028.h"
+#include "game/UnkTileStatesMap_ovb0028.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-using UnkTileElemVector_ovb0028 = base::global::CRntVector<UnkTileElem_ovb0028>;
-
-struct UnkTileStatesMap_ovb0028 {
-    UnkTileElemVector_ovb0028* values;  // 0x0
-    CStrId* keys;                       // 0x8
-    u32 count;                          // 0x10
-    u32 capacity;                       // 0x14
-    u32 step;                           // 0x18
-    u32 flags;                          // 0x1c
-    base::IAllocator* allocator;      // 0x20
-};
 
 template <class V>
 struct UnkIdMap;

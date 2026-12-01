@@ -1,6 +1,8 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLuaVec3_b0164.h"
+#include "game/UnkStrIdHash_b0164.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
@@ -9,15 +11,6 @@
 using base::global::CStrId;
 
 struct lua_State;
-
-struct UnkLuaVec3_b0164 {
-    f32 x, y, z;
-    UnkLuaVec3_b0164() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-struct UnkStrIdHash_b0164 {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
 
 struct UnkTarget_b0164;
 struct UnkTargetVTable_b0164 {

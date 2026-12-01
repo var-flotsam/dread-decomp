@@ -6,24 +6,17 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "game/UnkBoundMap_b260.h"
 #include "game/UnkBoundObject_b260.h"
+#include "game/UnkIdMap_b260.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkBoundObject_b260;
 
-// The bound objects by id, and a word after them.
-struct UnkIdMap_b260 : base::global::CRntDictionary<CStrId, UnkBoundObject_b260*> {
-    u64 field_0x48;
-};
 using UnkIdNode_b260 = UnkIdMap_b260::TNode;
 
-struct UnkBoundMap_b260 {
-    void* vtable;                   // 0x0
-    CStrId name;                    // 0x8
-    UnkIdMap_b260 map;              // 0x10
-};
 static_assert(__builtin_offsetof(UnkBoundMap_b260, map.first) == 0x50, "layout");
 
 using UnkIdDictionary_b260 = base::global::CRntDictionary<CStrId, UnkBoundObject_b260*>;

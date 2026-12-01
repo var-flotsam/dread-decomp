@@ -2,37 +2,10 @@
 // their defaults, and an embedded sub-object at +0x58.
 #include "base/UnkCloneHelpers.h"
 #include "base/file/UnkFileDevice.h"
+#include "game/UnkState_0xb0.h"
 #include "types.h"
 
 using base::IAllocator;
-
-struct UnkState_0xb0 {
-    IAllocator* alloc_0x0;
-    s32 field_0x8;
-    s32 field_0xc, field_0x10, field_0x14, field_0x18, field_0x1c;
-    s32 field_0x20;
-    u8 field_0x24;
-    u8 pad_0x25[3];
-    s32 field_0x28;
-    u8 pad_0x2c[4];
-    IAllocator* alloc_0x30;
-    void* field_0x38;
-    void* field_0x40;
-    void* vtable_0x48;
-    void* field_0x50;
-    UnkBlockFreeList sub_0x58;
-    s32 field_0x80;
-    u8 field_0x84;
-    u8 pad_0x85[3];
-    void* field_0x88;
-    void* field_0x90;
-    s32 field_0x98;
-    u8 field_0x9c;
-    u8 pad_0x9d[3];
-    s32 field_0xa0;
-    u8 pad_0xa4[4];
-    IAllocator* alloc_0xa8;
-};
 
 void fn_710008b88c(UnkState_0xb0* self) {
     self->alloc_0x0 = GetDefaultAllocator();
