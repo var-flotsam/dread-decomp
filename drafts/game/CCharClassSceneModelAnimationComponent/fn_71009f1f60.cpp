@@ -10,6 +10,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/CCharClassSceneModelAnimationComponent.h"
 #include "game/UnkTU56.h"
 #include "types.h"

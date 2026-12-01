@@ -2,6 +2,7 @@
 // counterpart of fn_7100000850 (src/base/global/fn_71000003d4.cpp) on the file-path pool.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "base/global/StrIdInline.h"
 
 void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CRntString& str, bool flag) {
     self->data = nullptr;

@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"  // g_empty_text: the empty string passed when a CRntString has no text
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkTU0.h"
 
 using base::global::CRntString;

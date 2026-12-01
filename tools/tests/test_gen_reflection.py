@@ -607,6 +607,32 @@ class RegistryInclude(unittest.TestCase):
         self.assertIn(inc, gr.with_registry_include('#include "a.h"\nvoid f(base::tunable::CTunableManager* manager);'))
 
 
+class StrIdInlineInclude(unittest.TestCase):
+    """base/global/StrIdInline.h goes only into the files that call a string-id constructor it defines."""
+
+    def test_added_where_the_tag_is_built(self):
+        inc = gr.STRID_INLINE_INCLUDE
+        calls = '#include "a.h"\nauto v = CStrId(base::global::StrIdInline{}, "x", true);'
+        self.assertEqual(gr.with_strid_inline_include(calls).split(chr(10))[:2], ['#include "a.h"', inc])
+        self.assertEqual(gr.with_strid_inline_include(gr.with_strid_inline_include(calls)).count(inc), 1)
+
+    def test_added_where_a_class_macro_inlines_the_name(self):
+        for macro in ("DREAD_REFLECTED_CLASS_INLINE_NAME(base::file::CDeviceQueue, base::file::IDevice)",
+                      'DREAD_REFL_ROOT_CLASS_GETTER_INLINE_NAME(7100000100, 7100000200, "X", 7100000300, 7100000400);'):
+            self.assertIn(gr.STRID_INLINE_INCLUDE, gr.with_strid_inline_include('#include "a.h"\n' + macro))
+
+    def test_not_added_elsewhere(self):
+        for text in ('#include "a.h"\nDREAD_REFLECTED_CLASS(CActor, CObject)\nauto v = CStrId("x", true);',
+                     '#include "a.h"\n// the name is inlined (base::global::StrIdInline) in DREAD_REFLECTED_CLASS_INLINE_NAME(T)'):
+            self.assertEqual(gr.with_strid_inline_include(text), text)
+
+    def test_the_final_pass_adds_both(self):
+        text = '#include "a.h"\nvoid f() { g(base::tunable::TunableManager(), CStrId(base::global::StrIdInline{}, "", 0)); }'
+        lines = gr.with_final_includes(text).split(chr(10))
+        self.assertIn(gr.STRID_INLINE_INCLUDE, lines)
+        self.assertIn('#include "base/tunable/CTunableManager.h"', lines)
+
+
 
 class ClassStatics(unittest.TestCase):
     TEXT = "\n".join([

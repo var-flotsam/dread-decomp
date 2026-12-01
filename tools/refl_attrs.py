@@ -1053,8 +1053,11 @@ def _compile(version: str, candidates: dict[int, tuple[list[str], str]], workdir
             if line not in seen:
                 seen.add(line)
                 decls.append(line)
-    # The global tunable manager's helper, which registrations call (base/tunable/CTunableManager.h).
-    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"'] + decls + [s for _, s in candidates.values()]
+    # The global tunable manager's helper, which registrations call (base/tunable/CTunableManager.h), and the
+    # string-id constructors defined inline (base/global/StrIdInline.h), which default values build: the
+    # generator includes each only in the files that use it (gen_reflection.with_final_includes).
+    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"', '#include "base/global/StrIdInline.h"'] + decls \
+        + [s for _, s in candidates.values()]
     src.write_text("\n".join(text) + "\n", encoding="utf-8")
     r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
     if r.returncode != 0:

@@ -12,6 +12,7 @@
 #include "base/UnkStrIdValueVec.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

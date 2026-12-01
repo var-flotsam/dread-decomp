@@ -1219,6 +1219,24 @@ def with_registry_include(text: str) -> str:
     return text
 
 
+STRID_INLINE_INCLUDE = '#include "base/global/StrIdInline.h"'
+# A line of code (not a comment) that builds a string id with its constructor inlined: the tag itself, or a class
+# macro of CClass.h or ReflectedClass.h that passes it (DREAD_..._INLINE_NAME).
+_STRID_INLINE_USE = re.compile(r"^(?![ \t]*//).*(?:\bStrIdInline\b|\b\w+_INLINE_NAME\s*\()", re.M)
+
+
+def with_strid_inline_include(text: str) -> str:
+    """`text` with base/global/StrIdInline.h, the always-inline definitions of the string-id constructors that
+    take base::global::StrIdInline, when it calls one; only those files include it (the attribute there steers
+    the code that calls them, and nothing else)."""
+    return with_include(text, STRID_INLINE_INCLUDE) if _STRID_INLINE_USE.search(text) else text
+
+
+def with_final_includes(text: str) -> str:
+    """`text` with the headers the final pass adds by what it uses: the tunable manager's and StrIdInline.h."""
+    return with_strid_inline_include(with_registry_include(text))
+
+
 # The declared-class form of a class block, as text (tools/dread/declared_class.py; tools/gen_classes.py
 # uses it too, without this module's binary dependencies).
 from dread.declared_class import CLASS_BLOCK, DECLARED_PARENT, declared_class_block  # noqa: E402,F401
@@ -1742,8 +1760,8 @@ def main() -> int:
                     readable_names[key] = addr
 
     def checked_text(name: str) -> str:
-        # The include the final pass adds to a file that calls the tunable registry's helper.
-        return with_registry_include(text(*files[name], file_getters.get(name)))
+        # The includes the final pass adds (the tunable registry's helper, the inlined string-id constructors).
+        return with_final_includes(text(*files[name], file_getters.get(name)))
 
     def check_file(name: str) -> set[int]:
         src, obj = work / f"{name}.cpp", work / f"{name}.o"
@@ -1915,7 +1933,7 @@ def main() -> int:
 
     def builds(f: Path, text: str) -> bool:
         trial = f.with_name(f"{f.stem}.type_objects.cpp")
-        trial.write_text(with_registry_include(text), encoding="utf-8", newline=chr(10))
+        trial.write_text(with_final_includes(text), encoding="utf-8", newline=chr(10))
         try:
             return subprocess.run(buildcfg.cxx_command(trial, work / f"{f.stem}.o"), capture_output=True, text=True).returncode == 0
         finally:
@@ -1935,7 +1953,7 @@ def main() -> int:
     declared = declared_classes()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
-        new = with_registry_include(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys))))
+        new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys))))
         new = without_unused_declared_usings(with_declared_classes(new, *declared))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))

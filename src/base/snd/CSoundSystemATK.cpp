@@ -649,6 +649,7 @@ void fn_71000ffa68(UnkSoundSystemATK* self, UnkSoundHandle_0faac4* sound, bool i
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/math/UnkZeroVector3.h"
 
 // The audio output types the check at the start uses. The matching build's SDK headers have no

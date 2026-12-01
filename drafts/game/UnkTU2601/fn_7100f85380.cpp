@@ -7,6 +7,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkTU2601.h"
 #include "types.h"
 

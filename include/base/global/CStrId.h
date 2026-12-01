@@ -119,10 +119,10 @@ inline void EnsureStringPool() {
     StringPool_InitHeap();
 }
 
-// Tag for the string-id constructor's always-inline definition: a device of this tree to choose
-// between the two definitions, not an engine type. Game code calls the constructor out of line
-// (fn_71000003d4); a few base library getters (base::file, base::animation) have it inlined,
-// with the string length folded.
+// Tag for the string-id constructors' always-inline definitions (base/global/StrIdInline.h): a device
+// of this tree to choose between the two definitions, not an engine type. Game code calls the
+// constructor out of line (fn_71000003d4); a few base library getters (base::file, base::animation)
+// have it inlined, with the string length folded.
 struct StrIdInline {};
 
 }  // namespace base::global
@@ -136,25 +136,8 @@ public:
     StringPoolEntry* data;
 
     StrIdBase(const char* str, bool flag);  // fn_71000003d4
-    // The same constructor, defined inline (matches fn_71000003d4 out of line).
-    __attribute__((always_inline)) StrIdBase(StrIdInline, const char* str, bool flag) {
-        data = nullptr;
-        if (!g_string_pool)
-            EnsureStringPool();
-        if (str) {
-            u64 length = __builtin_strlen(str);
-            if (length) {
-                u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(g_string_pool, hash);
-                if (data)
-                    ++data->ref_count;
-                else
-                    data = StringPool_Insert(g_string_pool, hash, str, length, flag);
-            }
-        }
-        if (!data)
-            data = &g_string_pool->empty;
-    }
+    // The same constructor, defined inline in base/global/StrIdInline.h (matches fn_71000003d4 out of line).
+    StrIdBase(StrIdInline, const char* str, bool flag);
     StrIdBase(const StrIdBase& other) = default;
 
     // The id's text, counting the read (inlined wherever an id is shown or compared as text).
@@ -190,9 +173,8 @@ protected:
 class CStrId : public StrIdBase {
 public:
     using StrIdBase::StrIdBase;
-    // Not inherited: an inheriting constructor wouldn't be inlined.
-    __attribute__((always_inline)) CStrId(StrIdInline tag, const char* str, bool flag)
-        : StrIdBase(tag, str, flag) {}
+    // Not inherited: an inheriting constructor wouldn't be inlined. Defined in base/global/StrIdInline.h.
+    CStrId(StrIdInline tag, const char* str, bool flag);
     // From a string, out of line (fn_7100000850, below).
     CStrId(const CRntString& str, bool flag);
     // The global empty string id (g_empty_str_id, below): default ids are copied from it.

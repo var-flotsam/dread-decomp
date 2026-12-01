@@ -8,6 +8,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/CType.h"

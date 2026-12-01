@@ -6,6 +6,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 

@@ -5,6 +5,7 @@
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 

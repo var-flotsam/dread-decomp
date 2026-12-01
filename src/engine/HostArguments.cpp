@@ -120,6 +120,7 @@ void fn_7100000610() {
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkRenderManager.h"
 
 using base::global::CFilePathStrId;

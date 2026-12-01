@@ -4,6 +4,7 @@
 #include "../../../lib/lua/lua.h"
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "types.h"
 
 using base::global::CStrId;

@@ -64,7 +64,6 @@ bool fn_710070a5f8(void* self, f32 width, const CVector3D* a, const CVector3D* b
 }
 
 using base::global::CStrId;
-using base::global::StrIdInline;
 
 using UnkTentacleCreateCollider_ovb0132 = UnkCollisionObject* (*)(UnkCollisionContainer*, const CStrId*,
                                                                   const CStrId*, const CStrId*, const CStrId*, u32,
