@@ -20,30 +20,30 @@ struct UnkBufferString {
     u32 field_tail_count;
 
     // The string part (not a member: the string's constructor and destructor run by hand).
-    __attribute__((always_inline)) base::global::CRntString* Str() {
+    base::global::CRntString* Str() {
         return reinterpret_cast<base::global::CRntString*>(this);
     }
-    __attribute__((always_inline)) const base::global::CRntString* Str() const {
+    const base::global::CRntString* Str() const {
         return reinterpret_cast<const base::global::CRntString*>(this);
     }
 
-    __attribute__((always_inline)) void Init() {
+    void Init() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage));
         storage.vtable = Vtable + 2;
         field_tail = 0;
         field_tail_count = 0;
     }
 
-    __attribute__((always_inline)) UnkBufferString() { Init(); }
-    __attribute__((always_inline)) explicit UnkBufferString(const char* str) {
+    UnkBufferString() { Init(); }
+    explicit UnkBufferString(const char* str) {
         Init();
         CRntString_AssignCString(Str(), str);
     }
-    __attribute__((always_inline)) UnkBufferString(const UnkBufferString& other) {
+    UnkBufferString(const UnkBufferString& other) {
         Init();
         CRntString_Assign(Str(), other.Str());
     }
-    __attribute__((always_inline)) ~UnkBufferString() {
+    ~UnkBufferString() {
         CRntString_Clear(Str());
         CRntString_Destroy(Str());
     }

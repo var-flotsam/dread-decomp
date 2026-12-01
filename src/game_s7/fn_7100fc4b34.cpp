@@ -59,8 +59,8 @@ struct UnkString_7100fc4b34 {
 bool fn_7100ec50e4(CBlackboard::CSection* section, const void* name, UnkString_7100fc4b34* out);
 
 template <auto Reader, class T, class N>
-__attribute__((always_inline)) inline void Get(CBlackboard* set, const CStrId& section,
-                                               const N& name, T* out) {
+inline void Get(CBlackboard* set, const CStrId& section,
+                const N& name, T* out) {
     if (CBlackboard::CSection* s = fn_7101047270(set, section))
         Reader(s, reinterpret_cast<const CStrId*>(&name), out);  // every name starts with its CStrId
 }

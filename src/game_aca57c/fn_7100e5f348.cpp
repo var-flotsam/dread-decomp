@@ -51,7 +51,7 @@ struct UnkRecordA8 {
     u32 field_0xa4;
 
     // The bounds are reset, not moved.
-    __attribute__((always_inline)) UnkRecordA8(UnkRecordA8&& other)
+    UnkRecordA8(UnkRecordA8&& other)
         : field_0x0(static_cast<UnkArray&&>(other.field_0x0)), field_0x28(other.field_0x28),
           field_0x2c(other.field_0x2c), field_0x2d(true), field_0x40(other.field_0x40),
           field_0x48(static_cast<UnkArray&&>(other.field_0x48)), field_0x70(static_cast<UnkArray&&>(other.field_0x70)),

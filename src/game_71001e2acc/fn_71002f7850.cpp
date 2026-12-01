@@ -22,7 +22,7 @@ struct UnkSetHolder_71002f7850 {
 };
 
 template <char* Vtable, class Set, void (*Clear)(Set*)>
-__attribute__((always_inline)) inline void Destroy(UnkSetHolder_71002f7850* self) {
+inline void Destroy(UnkSetHolder_71002f7850* self) {
     self->vtable = Vtable + 0x10;
     Clear((Set*)&self->data);
     if (self->data) {

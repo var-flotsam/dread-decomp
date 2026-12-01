@@ -68,7 +68,7 @@ struct UnkRegistry_A1b72 {
     void (*on_error)(void* context, UnkRegistryHandler_A1b72* handler, u32 result);  // 0x68
 
     template <bool B>
-    __attribute__((always_inline)) UnkRegistryHandler_A1b72** Slot(UnkRegistryString_A1b72* const* pkey) {
+    UnkRegistryHandler_A1b72** Slot(UnkRegistryString_A1b72* const* pkey) {
         UnkRegistryString_A1b72* key = *pkey;
         auto* empty = reinterpret_cast<UnkRegistryString_A1b72*>(g_unk_7101d592c8.data);
         if (key != empty) {
@@ -87,7 +87,7 @@ struct UnkRegistry_A1b72 {
         return B ? &default_b : &default_a;
     }
 
-    __attribute__((always_inline)) bool Done(UnkRegistryHandler_A1b72* handler, u32 result) {
+    bool Done(UnkRegistryHandler_A1b72* handler, u32 result) {
         if (result == 0)
             return true;
         if (result != 1 && on_error)

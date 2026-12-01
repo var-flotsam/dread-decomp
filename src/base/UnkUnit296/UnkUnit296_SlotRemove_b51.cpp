@@ -10,7 +10,7 @@ struct UnkSlotItem {
 };
 
 template <typename Pool, typename Item>
-__attribute__((always_inline)) static inline void SwapRemove(Pool* pool, Item* item) {
+static inline void SwapRemove(Pool* pool, Item* item) {
     s32 slot = item->slot;
     if (slot < 0)
         return;

@@ -40,7 +40,7 @@ struct UnkChainedMap_b54a1 {
         return &buckets[i];
     }
 
-    __attribute__((always_inline)) UnkMapNode_b54a1* Erase(const u64* key) {
+    inline UnkMapNode_b54a1* Erase(const u64* key) {
         UnkMapNode_b54a1** bucket = At(Hash(*key) % bucket_capacity);
         UnkMapNode_b54a1* n = *bucket;
         if (!n)

@@ -23,7 +23,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
     virtual void vf8();
     base::UnkRefHandle owner;
 
-    __attribute__((always_inline)) UnkCallbackSet_7101a20950_011141e8& operator=(UnkCallbackSet_7101a20950_011141e8&& other) {
+    UnkCallbackSet_7101a20950_011141e8& operator=(UnkCallbackSet_7101a20950_011141e8&& other) {
         fn_710031d208(&owner, &other.owner);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&callbacks, &other.callbacks);
@@ -37,7 +37,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
         return *this;
     }
 
-    __attribute__((always_inline)) ~UnkCallbackSet_7101a20950_011141e8() {
+    ~UnkCallbackSet_7101a20950_011141e8() {
         if (base::UnkRefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 delete p;
@@ -46,7 +46,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
 
     UnkCallbackSet_7101a20950_011141e8(UnkCallbackSet_7101a20950_011141e8&& other);  // fn_71002458a4
 
-    __attribute__((always_inline)) UnkCallbackSet_7101a20950_011141e8& operator=(const UnkCallbackSet_7101a20950_011141e8& other) {
+    UnkCallbackSet_7101a20950_011141e8& operator=(const UnkCallbackSet_7101a20950_011141e8& other) {
         const base::UnkRefHandle* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
@@ -104,7 +104,7 @@ struct UnkHolder_011141e8 {
     const UnkEntry& Entry() const { return kind == 2 ? *Ref().entry : Pair().entry; }
 };
 
-static inline __attribute__((always_inline)) void CopyHolder(UnkHolder_011141e8* self, const UnkHolder_011141e8* other) {
+static inline void CopyHolder(UnkHolder_011141e8* self, const UnkHolder_011141e8* other) {
     self->kind = 0;
     if (other->kind == 1) {
         self->kind = 1;
@@ -226,7 +226,7 @@ struct UnkMovedPair {
 };
 
 // Moves either form into an owned pair.
-static inline __attribute__((always_inline)) void MoveHolder(UnkHolder_011141e8* self, UnkHolder_011141e8* other) {
+static inline void MoveHolder(UnkHolder_011141e8* self, UnkHolder_011141e8* other) {
     self->kind = 0;
     UnkMovedPair* pair = reinterpret_cast<UnkMovedPair*>(self->storage);
     if (other->kind == 1) {
@@ -244,17 +244,17 @@ static inline __attribute__((always_inline)) void MoveHolder(UnkHolder_011141e8*
 }
 
 template <UnkEntry* (*Get)(void*, u32)>
-static inline __attribute__((always_inline)) void SetEntry(void* self, const u32* key, UnkEntry* value) {
+static inline void SetEntry(void* self, const u32* key, UnkEntry* value) {
     *Get(self, *key) = static_cast<UnkEntry&&>(*value);
 }
 
-static inline __attribute__((always_inline)) UnkEntry* MoveAssign(UnkEntry* self, UnkEntry* other) {
+static inline UnkEntry* MoveAssign(UnkEntry* self, UnkEntry* other) {
     if (self != other)
         *self = static_cast<UnkEntry&&>(*other);
     return self;
 }
 
-static inline __attribute__((always_inline)) UnkHolder_011141e8* AssignHolder(UnkHolder_011141e8* self, const UnkHolder_011141e8* other) {
+static inline UnkHolder_011141e8* AssignHolder(UnkHolder_011141e8* self, const UnkHolder_011141e8* other) {
     if (self != other) {
         self->Value() = other->Value();
         self->Entry() = other->Entry();

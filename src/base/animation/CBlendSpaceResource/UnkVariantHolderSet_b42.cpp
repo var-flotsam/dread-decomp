@@ -43,7 +43,7 @@ struct UnkIdRefVariant_b42a1 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             id_ref.~UnkIdRef_b42a1<Skip>();
@@ -55,7 +55,7 @@ struct UnkIdRefVariant_b42a1 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         // Read through a plain pointer: the original does not merge this read with Reset's.
         s32* p = &state;
         switch (*p) {
@@ -79,7 +79,7 @@ struct UnkVariantHolder_b42a1 {
     void* value;
     UnkIdRefVariant_b42a1<Skip> variant;
 
-    __attribute__((always_inline)) void Update() {
+    void Update() {
         if (void* v = value)
             variant.SetPair(this, v);
         else
