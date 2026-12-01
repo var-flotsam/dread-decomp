@@ -114,7 +114,7 @@ static inline u64 NameKey_ovb0053(const CType* t) {
 
 // Releases the type's attribute container (CType+0x80): the keys, the values, the arrays and the container.
 __attribute__((always_inline)) void fn_710009cee0(CType* type) {
-    auto* attrs = static_cast<UnkTypeAttrs_ovb0053*>(type->m_attributes);
+    auto* attrs = reinterpret_cast<UnkTypeAttrs_ovb0053*>(type->m_attributes);
     if (!attrs)
         return;
     if (attrs->keys) {
@@ -184,7 +184,7 @@ UnkReflTypedPtr fn_710009ee40(UnkReflHolder_ovb0053& holder) {
 // The value an attribute holds under `key`, or an empty value when the type has none.
 UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key) {
     UnkReflValue r;
-    if (auto* attrs = static_cast<UnkAttrTable_ovb0053*>(type->m_attributes)) {
+    if (auto* attrs = reinterpret_cast<UnkAttrTable_ovb0053*>(type->m_attributes)) {
         UnkReflValue* it = attrs->Find(key);
         if (it != &attrs->values[attrs->count]) {
             r.field_0x0 = nullptr;
@@ -332,7 +332,7 @@ void fn_710009d1ec(CType* type, base::global::CRntVector<CType*>* out, bool flag
 
 // The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
 static inline Attributes* AttrsOf_ovb0053(CType* type) {
-    auto* attrs = static_cast<UnkReflAttrsInit_ovb0053*>(type->m_attributes);
+    auto* attrs = reinterpret_cast<UnkReflAttrsInit_ovb0053*>(type->m_attributes);
     if (!attrs) {
         attrs = static_cast<UnkReflAttrsInit_ovb0053*>(fn_71000839a0(0x38, 0x3e));
         attrs->values = nullptr;
@@ -344,7 +344,7 @@ static inline Attributes* AttrsOf_ovb0053(CType* type) {
         attrs->allocator = GetDefaultAllocator();
         attrs->field_0x28 = nullptr;
         attrs->field_0x30 = 0;
-        type->m_attributes = attrs;
+        type->m_attributes = reinterpret_cast<base::reflection::Attributes*>(attrs);
     }
     return reinterpret_cast<Attributes*>(attrs);
 }

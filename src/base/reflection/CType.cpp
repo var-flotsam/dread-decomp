@@ -94,7 +94,7 @@ bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTyp
 
 #include "base/reflection/ReflectedAttributes.h"
 
-extern void* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
+extern base::reflection::CType* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
 using base::reflection::AttributeKey;
 
 // The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
@@ -110,7 +110,7 @@ struct UnkReflAttrsInit {
     u32 field_0x30;
 };
 static inline base::reflection::Attributes* AttrsOf(base::reflection::CType* type) {
-    auto* attrs = static_cast<UnkReflAttrsInit*>(type->m_attributes);
+    auto* attrs = reinterpret_cast<UnkReflAttrsInit*>(type->m_attributes);
     if (!attrs) {
         attrs = static_cast<UnkReflAttrsInit*>(fn_71000839a0(0x38, 0x3e));
         attrs->values = nullptr;
@@ -122,7 +122,7 @@ static inline base::reflection::Attributes* AttrsOf(base::reflection::CType* typ
         attrs->allocator = GetDefaultAllocator();
         attrs->field_0x28 = nullptr;
         attrs->field_0x30 = 0;
-        type->m_attributes = attrs;
+        type->m_attributes = reinterpret_cast<base::reflection::Attributes*>(attrs);
     }
     return reinterpret_cast<base::reflection::Attributes*>(attrs);
 }
