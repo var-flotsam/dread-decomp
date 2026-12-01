@@ -45,7 +45,7 @@ PY = sys.executable
 RETRY_AT = 75
 VERSION = "2.1.0"
 CFG = json.loads((OUT / "config.json").read_text()) if (OUT / "config.json").exists() else {}
-STATUS = {"match": "matched", "registers": "registers", "minor": "registers"}
+STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
 
 
 def load():
