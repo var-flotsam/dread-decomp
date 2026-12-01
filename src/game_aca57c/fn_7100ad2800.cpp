@@ -34,7 +34,7 @@ void fn_7100c8f61c(const base::global::CRntVector<UnkElementA0>* v, UnkElementA0
 
 // Erase: destroys the element at the iterator's index and moves the later ones down.
 template <class T>
-__attribute__((always_inline)) static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollectionIter<T>* it) {
+static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollectionIter<T>* it) {
     u32 index = it->index;
     if (index < v->count) {
         u64 i = index;

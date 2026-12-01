@@ -20,8 +20,8 @@ struct UnkMovedString {
     UnkMovedString(UnkMovedString&& other);
     ~UnkMovedString();
 };
-__attribute__((always_inline)) inline UnkMovedString::~UnkMovedString() { CRntString_Destroy(reinterpret_cast<CRntString*>(this)); }
-__attribute__((always_inline)) inline UnkMovedString::UnkMovedString(UnkMovedString&& other) {
+inline inline UnkMovedString::~UnkMovedString() { CRntString_Destroy(reinterpret_cast<CRntString*>(this)); }
+inline inline UnkMovedString::UnkMovedString(UnkMovedString&& other) {
     CRntString_MoveConstruct(reinterpret_cast<CRntString*>(this), reinterpret_cast<CRntString*>(&other));
 }
 
@@ -39,11 +39,11 @@ struct UnkStrBuffer_7100eae77c {
     UnkStrBuffer_7100eae77c(const UnkStrBuffer_7100eae77c& other);
     ~UnkStrBuffer_7100eae77c();
 };
-__attribute__((always_inline)) inline UnkStrBuffer_7100eae77c::~UnkStrBuffer_7100eae77c() {
+inline inline UnkStrBuffer_7100eae77c::~UnkStrBuffer_7100eae77c() {
     CRntString_Clear(reinterpret_cast<CRntString*>(this));
     CRntString_Destroy(reinterpret_cast<CRntString*>(this));
 }
-__attribute__((always_inline)) inline UnkStrBuffer_7100eae77c::UnkStrBuffer_7100eae77c(const UnkStrBuffer_7100eae77c& other) {
+inline inline UnkStrBuffer_7100eae77c::UnkStrBuffer_7100eae77c(const UnkStrBuffer_7100eae77c& other) {
     CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(this), reinterpret_cast<IAllocator*>(&storage));
     storage.vtable = g_unk_7101a1b5a0 + 2;
     storage.field_0x28 = nullptr;

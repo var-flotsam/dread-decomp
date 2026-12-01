@@ -26,7 +26,7 @@ static inline void StoreSlot(T* slot, T value) {
 
 // An array of owning event pointers (base::global::CRntVector's layout), moved when it grows.
 struct UnkEventArray : base::global::CRntVector<UnkTimelineEvent_068f5c*> {
-    __attribute__((always_inline)) void Grow(u32 n) {
+    void Grow(u32 n) {
         if (capacity < n) {
             auto** p = static_cast<UnkTimelineEvent_068f5c**>(allocator->Allocate((u64)n * 8, 8, flags));
             if (data) {
@@ -47,7 +47,7 @@ struct UnkEventArray : base::global::CRntVector<UnkTimelineEvent_068f5c*> {
             capacity = n;
         }
     }
-    __attribute__((always_inline)) void Append(UnkTimelineEvent_068f5c* e) {
+    inline void Append(UnkTimelineEvent_068f5c* e) {
         u32 c = count;
         u32 cap = capacity;
         if (cap <= c && step != 0)

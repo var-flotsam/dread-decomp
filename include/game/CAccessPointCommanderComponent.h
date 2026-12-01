@@ -5,3 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101a8fa30[];
+extern void* g_unk_717274ea80;
+extern __attribute__((visibility("hidden"))) char g_unk_717274eab0[];

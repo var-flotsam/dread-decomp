@@ -11,7 +11,7 @@ using base::global::CFilePathStrId;
 struct UnkPathIdList_710103a240 : base::global::CRntVector<CFilePathStrId> {
     void Reserve(u32 capacity) { fn_7100018450(reinterpret_cast<UnkResPathVec*>(this), capacity); }
 
-    __attribute__((always_inline)) void Append(const CFilePathStrId& id) {
+    void Append(const CFilePathStrId& id) {
         u32 n = count;
         u32 new_capacity = capacity;
         if (new_capacity <= n && step != 0)
@@ -29,7 +29,7 @@ struct UnkPathIdList_710103a240 : base::global::CRntVector<CFilePathStrId> {
         ++count;
     }
 
-    __attribute__((always_inline)) void CopyFrom(const UnkPathIdList_710103a240& other) {
+    void CopyFrom(const UnkPathIdList_710103a240& other) {
         data = nullptr;
         count = 0;
         capacity = 0;

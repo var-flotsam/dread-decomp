@@ -48,7 +48,7 @@ struct UnkIdRecordTable {
 };
 
 template <class Value>
-__attribute__((always_inline)) static inline void Clear(UnkIdRecordTable<Value>* self) {
+static inline void Clear(UnkIdRecordTable<Value>* self) {
     if (self->keys && self->count) {
         for (u64 i = 0; i < self->count; ++i)
             self->keys[i].~UnkReleasedStrId();
@@ -65,7 +65,7 @@ template <class T, void (*Destroy)(T*)>
 struct UnkOwned {
     T* ptr;
 
-    __attribute__((always_inline)) ~UnkOwned() {
+    inline ~UnkOwned() {
         T* p = ptr;
         ptr = nullptr;
         if (p) {
@@ -84,8 +84,8 @@ void fn_71004f11f8(UnkIdRecordTable<UnkIdRecord10>* self) { Clear(self); }
 
 // Begin and End: the iterator value is pointed at the first key and value, or one past the last.
 template <class Value>
-__attribute__((always_inline)) static inline void SetRef(base::UnkIterValue<Value, UnkReleasedStrId>* out,
-                                                         const UnkReleasedStrId* index, Value* element) {
+static inline void SetRef(base::UnkIterValue<Value, UnkReleasedStrId>* out,
+                          const UnkReleasedStrId* index, Value* element) {
     // base::UnkIterValue::SetRef, inlined.
     using Pair = typename base::UnkIterValue<Value, UnkReleasedStrId>::Value;
     if (out->state == 2) {
@@ -100,14 +100,14 @@ __attribute__((always_inline)) static inline void SetRef(base::UnkIterValue<Valu
 }
 
 template <class Value>
-__attribute__((always_inline)) static inline void Begin(const UnkIdRecordTable<Value>* self,
-                                                        base::UnkIterValue<Value, UnkReleasedStrId>* out) {
+static inline void Begin(const UnkIdRecordTable<Value>* self,
+                         base::UnkIterValue<Value, UnkReleasedStrId>* out) {
     SetRef(out, self->keys, self->values);
 }
 
 template <class Value>
-__attribute__((always_inline)) static inline void End(const UnkIdRecordTable<Value>* self,
-                                                      base::UnkIterValue<Value, UnkReleasedStrId>* out) {
+static inline void End(const UnkIdRecordTable<Value>* self,
+                       base::UnkIterValue<Value, UnkReleasedStrId>* out) {
     SetRef(out, self->keys + self->count, self->values + self->count);
 }
 
@@ -185,8 +185,8 @@ void fn_7100e4cd88(UnkKeyedThreeArrays* self) { self->~UnkKeyedThreeArrays(); }
 // destroyed, then the state and the reference are copied.
 using UnkArrayRecord60IterValue = base::UnkIterValue<UnkArrayRecord60, UnkReleasedStrId>;
 
-__attribute__((always_inline)) static inline void TakeRef(UnkArrayRecord60IterValue* self,
-                                                          const UnkArrayRecord60IterValue* other) {
+inline static inline void TakeRef(UnkArrayRecord60IterValue* self,
+                                  const UnkArrayRecord60IterValue* other) {
     using Pair = UnkArrayRecord60IterValue::Value;
     if (self->state == 2) {
         self->state = 0;

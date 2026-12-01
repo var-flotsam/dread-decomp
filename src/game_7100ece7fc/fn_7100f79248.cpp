@@ -46,7 +46,7 @@ struct UnkIdMapStorage_3b0 : UnkIdMap<0x3b0, fn_7100d8f9e4> {
 // A map destroyed through its storage after clearing.
 template <class Storage>
 struct UnkOwnedIdMap : Storage {
-    __attribute__((always_inline)) ~UnkOwnedIdMap() { this->Clear(); }
+    inline ~UnkOwnedIdMap() { this->Clear(); }
 };
 
 void fn_7100f963c8(UnkOwnedIdMap<UnkIdMapStorage_80>* self) {

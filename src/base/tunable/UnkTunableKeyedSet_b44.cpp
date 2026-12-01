@@ -24,7 +24,7 @@ static u64* Find(UnkKeyed30Array_b44a1* self, const UnkKey30_b44a1* key) {
     });
 }
 
-__attribute__((always_inline)) static inline void Set(UnkKeyed30Array_b44a1* self, const UnkKey30_b44a1* key,
+inline static inline void Set(UnkKeyed30Array_b44a1* self, const UnkKey30_b44a1* key,
                                                        const u64* value) {
     u64* p = Find(self, key);
     if (p != self->End())

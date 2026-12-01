@@ -16,9 +16,9 @@ struct UnkResourceStatics {
     u8 type[8];  // the class type, built by the class getter
 };
 
-__attribute__((always_inline)) inline void InitResource(UnkResourceStatics* s, const base::reflection::CClass* (*get_class)(), char* list,
-                                                        const char* name, const char* ext, const char* source,
-                                                        void* registry, const char* category) {
+inline inline void InitResource(UnkResourceStatics* s, const base::reflection::CClass* (*get_class)(), char* list,
+                                const char* name, const char* ext, const char* source,
+                                void* registry, const char* category) {
     new (&s->sources) StrIdBase("sources", true);
     __cxa_atexit(CStrId_Destroy, &s->sources, g_unk_7101a19000);
     new (&s->binaries) StrIdBase("binaries", true);

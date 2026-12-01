@@ -58,7 +58,7 @@ using UnkVariantB = UnkStrIdPairVariant<0x8, 0x20>;
 
 // Frees parallel arrays of keys (at 0) and string ids (at 8) sharing a count and an allocator;
 // the ids are released first (fn_7100ae2df8 and its copies).
-__attribute__((always_inline)) static inline void Free(UnkKeyedStrIds* self) {
+inline static inline void Free(UnkKeyedStrIds* self) {
     if (self->ids && self->count)
         for (u64 i = 0; i < self->count; ++i)
             self->ids[i].~UnkStrIdMember();

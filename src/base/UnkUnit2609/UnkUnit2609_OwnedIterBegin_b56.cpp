@@ -28,7 +28,7 @@ struct UnkOwnedIdxIter_b56 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1: {
             UnkNamedIds* p = object.owned;
@@ -46,7 +46,7 @@ struct UnkOwnedIdxIter_b56 {
         }
     }
 
-    __attribute__((always_inline)) UnkOwnedIdxIter_b56(u32 i, void** c) : index(i), current(c), state(0) {
+    UnkOwnedIdxIter_b56(u32 i, void** c) : index(i), current(c), state(0) {
         if (c) {
             Reset();
             state = 2;
@@ -56,7 +56,7 @@ struct UnkOwnedIdxIter_b56 {
             Reset();
         }
     }
-    __attribute__((always_inline)) ~UnkOwnedIdxIter_b56() { Reset(); }
+    ~UnkOwnedIdxIter_b56() { Reset(); }
 };
 
 struct UnkPtrArray_b56 {
@@ -64,7 +64,7 @@ struct UnkPtrArray_b56 {
     u32 count;
 };
 
-__attribute__((always_inline)) inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
+inline inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
     UnkOwnedIdxIter_b56 it(i, c);
     UnkOwnedIdxIter_b56* o = reinterpret_cast<UnkOwnedIdxIter_b56*>(out);
     if (o != &it) {

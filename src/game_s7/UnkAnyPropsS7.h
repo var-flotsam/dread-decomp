@@ -46,7 +46,7 @@ struct UnkWeakRef {
     WeakHandle* h;
     UnkWeakRef(const UnkWeakRef& o) : h(nullptr) { AssignRef(&h, o.h); }
     // Out of line without the attribute.
-    __attribute__((always_inline)) UnkWeakRef& operator=(const UnkWeakRef& o) {
+    inline UnkWeakRef& operator=(const UnkWeakRef& o) {
         if (this != &o)
             CopyWeakRef(&h, o.h);
         return *this;
