@@ -46,6 +46,20 @@ class IrSignature(unittest.TestCase):
         self.assertEqual(self.sig("fn_7100000a00")[0], "x16")
         self.assertIsNone(self.sig("fn_7100000b00"))
 
+    def test_a_named_aggregate_of_floats(self):
+        ll = ("%struct.Q = type { %struct.V, float }\n%struct.V = type { [3 x float] }\n"
+              "%struct.P = type { i32, i32 }\n"
+              "define %struct.Q @_Z1fPK1Q(%struct.Q* nocapture readonly, %struct.V) #0 {\n}\n"
+              "define %struct.P @_Z1gv() #0 {\n}\n")
+        self.assertEqual(equiv_test.ir_signature(ll, "_Z1fPK1Q"),
+                         ("f32*4", frozenset({("x", 0), ("v", 0), ("v", 1), ("v", 2)})))
+        self.assertEqual(equiv_test.ir_signature(ll, "_Z1gv")[0], equiv_test.UNKNOWN)
+
+    def test_a_constructor_alias(self):
+        ll = ("@_ZN1AC1Ev = unnamed_addr alias void (%struct.A*), void (%struct.A*)* @_ZN1AC2Ev\n"
+              "define void @_ZN1AC2Ev(%struct.A*) unnamed_addr #0 align 2 {\n}\n")
+        self.assertEqual(equiv_test.ir_signature(ll, "_ZN1AC1Ev"), (None, frozenset({("x", 0)})))
+
     def test_arguments(self):
         x, v = (lambda n: ("x", n)), (lambda n: ("v", n))
         self.assertEqual(self.sig("fn_7100000100")[1], {x(0)})

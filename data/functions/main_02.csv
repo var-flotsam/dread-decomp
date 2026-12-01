@@ -6117,7 +6117,7 @@ address,size,name,name_source,subsystem,status
 0x71002fc5c0,380,fn_71002fc5c0,unknown,game/components?,O
 0x71002fc73c,376,fn_71002fc73c,unknown,game/components?,O
 0x71002fc8b4,180,fn_71002fc8b4,unknown,game/components?,O
-0x71002fc970,1280,fn_71002fc970,unknown,game/components?,M
+0x71002fc970,1280,fn_71002fc970,unknown,game/components?,U
 0x71002fce70,1084,fn_71002fce70,unknown,game/components?,O
 0x71002fd2ac,4,fn_71002fd2ac,unknown,linker,L
 0x71002fd2b0,512,fn_71002fd2b0,unknown,game/components?,O

@@ -599,6 +599,8 @@ class Machine:
     junk_at: int | None = None
     junk_why: str | None = None
     sreads: set | None = None  # (__init__; the arguments read as s<n>, Machine.call)
+    clobber = False  # (__init__: CLOBBER in the input; a bare Machine's callees write nothing)
+    epoch = 0
     entry_v: dict = {}  # (setup; never written in place)
     vtag: dict = {}  # (setup; a bare Machine tracks no argument copies)
     vwide: set = frozenset()

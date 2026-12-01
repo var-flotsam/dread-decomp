@@ -286,12 +286,19 @@ def _ir_split(text: str) -> list[str]:
     return out
 
 
-def _ir_type(t: str) -> tuple[str, int, int] | None:
+def _ir_type(t: str, types: dict | None = None) -> tuple[str, int, int] | None:
     """(class "x" or "v", registers, bytes of each) an IR type takes in registers under AAPCS64, or None when
     not known here. A pointer, an integer up to 64 bits: one x register; i128: two; float, double: one v
     register; a 64-bit vector: one v register of 8 bytes; an array or struct of one such type (the form clang
-    coerces a small class to): one register each, up to 4 (x registers up to 2)."""
+    coerces a small class to, or a named struct of floats: a homogeneous aggregate), flattened: one register
+    each, up to 4 (x registers up to 2). `types`: the module's named types (%name -> its body)."""
     t = " ".join(t.split())
+    if t.startswith("%") and not t.endswith("*"):
+        body = (types or {}).get(t)
+        if body is None:
+            return None
+        flat = _ir_flatten(body, types)
+        return _ir_type("{ " + ", ".join(flat) + " }") if flat else None
     if t.endswith("*"):
         return ("x", 1, 8)
     if t in _IR_INT:
@@ -318,6 +325,30 @@ def _ir_type(t: str) -> tuple[str, int, int] | None:
     return (one[0], n, one[2]) if n <= (2 if one[0] == "x" else 4) else None
 
 
+def _ir_flatten(t: str, types: dict | None, depth: int = 0) -> list[str] | None:
+    """The scalar members of a (named, nested) struct or array type, in order; None for anything else."""
+    t = " ".join(t.split())
+    if depth > 8:
+        return None
+    if t.startswith("%") and not t.endswith("*"):
+        body = (types or {}).get(t)
+        return _ir_flatten(body, types, depth + 1) if body is not None else None
+    m = re.fullmatch(r"\[(\d+) x (.+)\]", t)
+    if m:
+        one = _ir_flatten(m.group(2), types, depth + 1)
+        return one * int(m.group(1)) if one is not None else None
+    m = re.fullmatch(r"<?\{ ?(.*?) ?\}>?", t)
+    if m:
+        out: list[str] = []
+        for part in _ir_split(m.group(1)):
+            one = _ir_flatten(part, types, depth + 1)
+            if one is None:
+                return None
+            out += one
+        return out
+    return [t] if (t in _IR_INT or t in ("float", "double") or t.endswith("*")) else None
+
+
 def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | None:
     """(result kind, argument registers) of the definition of `symbol` in an LLVM IR listing, or None when it has
     no such definition. The result kind is what pcode_emu.compare compares: None (void, or a result returned in
@@ -327,7 +358,9 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
     here (every argument register may then hold an argument)."""
     m = re.search(rf'^define ([^\n]*?)@"?{re.escape(symbol)}"?\(', ll, re.M)
     if not m:
-        return None
+        # (a constructor's complete-object symbol is an alias of its base-object one: -mconstructor-aliases)
+        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*\balias [^\n]*@"?([\w.$]+)"?\s*$', ll, re.M)
+        return ir_signature(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
     depth, i = 1, m.end()
     while depth and i < len(ll):
         depth += {"(": 1, ")": -1}.get(ll[i], 0)
@@ -335,10 +368,11 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
     params = _ir_split(ll[m.end():i - 1])
     rtype = _IR_SKIP.sub(" ", m.group(1)).strip()
     rtype = " ".join(rtype.split())
+    types = {k: v for k, v in re.findall(r'^(%[\w.$]+|%"[^"\n]+") = type (.+?)\s*$', ll, re.M)}
     if rtype == "void":
         kind = None
     else:
-        shape = _ir_type(rtype)
+        shape = _ir_type(rtype, types)
         if shape is None:
             kind = UNKNOWN
         elif shape[0] == "x":
@@ -356,7 +390,7 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
             args.add(("x", 8))
             continue
         ptype = _IR_SKIP.sub(" ", re.sub(r"\s%[\w.$]+$", "", p)).strip()
-        shape = _ir_type(ptype)
+        shape = _ir_type(ptype, types)
         if shape is None:
             args = None
             break
