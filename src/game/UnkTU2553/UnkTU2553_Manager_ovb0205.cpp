@@ -761,7 +761,6 @@ void fn_7100dffd48(UnkGameManager* manager) {
 
 // ---- fn_7100e00900
 struct UnkSoundMgr;
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 extern const CStrId g_unk_71727bedd0 __attribute__((visibility("hidden")));
 
 static inline base::file::UnkFileDevice* FileDevice() {

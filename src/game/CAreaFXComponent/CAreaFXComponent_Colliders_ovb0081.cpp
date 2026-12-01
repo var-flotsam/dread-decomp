@@ -14,8 +14,6 @@ using base::reflection::UnkReflObject;
 struct UnkStruct_7100861148_Collider;
 
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc*, UnkReflObject*);
-void fn_7100d5a304(UnkTracker_71008618cc*, UnkReflObject*);
 
 struct UnkAreaFXCollider_ovb0081 : UnkReflObject {
     virtual void vf_0x18();

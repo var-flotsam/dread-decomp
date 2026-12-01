@@ -17,6 +17,7 @@
 #include "game/UnkMusicMode.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2577.h"
@@ -522,7 +523,6 @@ s32 AddCameraFXPreset(lua_State* L) {
 }
 }  // namespace lua_bind
 
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 void fn_71000898b4(base::file::UnkFileDevice* self, const base::global::CFilePathStrId& path);
 
 namespace lua_bind {

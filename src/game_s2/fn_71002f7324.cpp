@@ -2,6 +2,7 @@
 // (its hash is the xor of two words at +0x30), and returns a counted reference to it. A missing entry is
 // created through the table's vtable slot at +0x48.
 #include "base/UnkCache.h"
+#include "base/core/CAsset.h"
 #include "game/UnkTU426.h"
 #include "game_s2/UnkKey.h"
 #include "game_s2/UnkKeyBody.h"
@@ -38,8 +39,6 @@ struct UnkTable {
     u32 field_0x10;
     u32 field_0x14;
 };
-
-void fn_7100017390(UnkRefCounted_2f7324* object, base::UnkLoadRequest* visitor);
 
 UnkRef_71002f7324 fn_71002f7324(UnkTable* self, UnkKey* key, u32 a, void* b) {
     UnkRefCounted_2f7324* found;

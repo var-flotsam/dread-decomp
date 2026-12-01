@@ -5,8 +5,10 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkXformNode.h"
+#include "base/reflection/UnkReflNames.h"
 #include "types.h"
 
+struct UnkTracker_71008618cc;
 struct UnkLavaDropsShape_A2_b71;
 
 namespace base::reflection {
@@ -48,3 +50,7 @@ UnkColliderResult fn_7100d5823c(base::reflection::UnkReflObject* objA, base::ref
 bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self, void* body, void* other, void* out, u32 flags);
 // Queries the tree for what `shape` touches under `mask` (src/game_hi/fn_7100d5bfbc.cpp).
 bool fn_7100d5bfbc(UnkTree* self, u32 mask, UnkBvhCollider* shape, void* arg, u32 arg2);
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_7100d59994(UnkTracker_71008618cc*, base::reflection::UnkReflObject*);
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_7100d5a304(UnkTracker_71008618cc*, base::reflection::UnkReflObject*);

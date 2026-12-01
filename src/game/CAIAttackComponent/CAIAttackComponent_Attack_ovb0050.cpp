@@ -12,6 +12,7 @@
 #include "game/CAINavigationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU56.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
@@ -56,9 +57,6 @@ fetch:
     fn_71010cb2f4(self->handle ? self->handle->target : nullptr, link);
     return true;
 }
-
-// As src/game/CTargetComponent/CTargetComponent_c2_2.cpp declares it.
-void fn_710007ca94(CRntFile* file, char* buf);
 
 struct UnkAIAttackComponent3_ovb0050 {
     u8 pad_0x0[0x138];
