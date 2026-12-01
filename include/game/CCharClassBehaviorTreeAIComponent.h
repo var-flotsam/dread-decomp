@@ -10,4 +10,4 @@ struct UnkStruct_7100416e80;
 void fn_7100416db8(UnkObject_7100416db8* self);
 void fn_7100416e80(UnkStruct_7100416e80* self);
 
-extern void* g_unk_7101a64f60[];  // The base AI component vtable shared by several char-class AI components.
+extern void* g_unk_7101a64f60[];  // A vtable stored by several char-class AI components (owning class not yet known).
