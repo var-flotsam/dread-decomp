@@ -46,7 +46,8 @@ class ScanTest(unittest.TestCase):
     def test_member_defined_in_its_struct(self):
         src = ("struct UnkQuery {\n    u32 a;\n    void Set(u32 v) {\n"
                "        __builtin_memcpy(&a, &v, 4);\n    }\n};\n")
-        self.assertEqual(kinds(src), [(4, "untyped-store", "UnkQuery::(member)")])
+        self.assertEqual(kinds(src), [(4, "fixed-store", "UnkQuery::(member)"),
+                                      (4, "untyped-store", "UnkQuery::(member)")])
 
     def test_inlining_attributes(self):
         src = ("__attribute__((flatten)) u32* fn_7100000100(Vec* v, u32 i) {\n    return &v->GrowAt(i);\n}\n"
@@ -222,6 +223,81 @@ class ScanTest(unittest.TestCase):
                 fakematch.ROOT = old
                 fakematch._LOCAL_HELPERS.clear()
         self.assertEqual(hits, [(4, "barrier", "fn_7100000100", "Touch")])
+
+    def test_a_helper_with_a_form_of_its_own_passes_on_its_callees_forms(self):
+        # #810's gap: Both has a volatile of its own and calls Peek (a barrier); a caller of Both gets both kinds
+        src = ("static inline void Peek(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n"
+               "static inline u32 Both(Foo* f) {\n    volatile u32 k = f->kind;\n    Peek(k);\n    return k;\n}\n"
+               "void fn_7100000100(Foo* f) {\n    Use(Both(f));\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertIn((11, "barrier", "fn_7100000100", "Both"), hits)
+        self.assertIn((11, "volatile", "fn_7100000100", "Both"), hits)
+
+    def test_an_offset_helper_steers_its_callers(self):
+        # the review's example shape (CRotationalPlatformComponent's constructor): stores through At<T>(self, 0x..)
+        src = ("template <class T>\nstatic inline T& At(void* base, u64 offset) {\n"
+               "    return *reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);\n}\n"
+               "void fn_7100000100(Foo* self) {\n    At<void**>(self, 0x40) = nullptr;\n    At<u32>(self, 0x60) = 10;\n}\n"
+               "void fn_7100000200(Foo* self) {\n    self->count = 0;\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(3, "offset-helper", "At", None), (6, "offset-helper", "fn_7100000100", "At")])
+
+    def test_offset_helper_look_alikes(self):
+        # a function of the game that takes an offset is no helper; an inline function adding a local is none either
+        src = ("void* fn_7100000100(void* base, u64 offset) {\n    return reinterpret_cast<char*>(base) + offset;\n}\n"
+               "static inline Entry* EraseAt(Entry* base, const u32* it) {\n    u64 offset = *it * 0x18;\n"
+               "    return reinterpret_cast<Entry*>(reinterpret_cast<char*>(base) + offset);\n}\n"
+               "void fn_7100000200(Foo* self) {\n    Use(fn_7100000100(self, 0x40), EraseAt(self->items, &self->at));\n}\n")
+        self.assertEqual(kinds(src), [])
+
+    def test_offset_forms(self):
+        src = ("bool fn_7100000100(u8* self, Foo* other) {\n"
+               "    u32 a = reinterpret_cast<u8*>(other)[0x50c];\n"
+               "    u32 b = *reinterpret_cast<u32*>(self + 0x58);\n"
+               "    u8* raw = other->bytes;\n"
+               "    return self[0x146f9] && raw[0x10] && reinterpret_cast<char*>(other) + 0x1b00;\n}\n")
+        # the last is an offset cast already; the byte pointers beside it are the line's offset form
+        self.assertEqual(kinds(src), [(2, "offset-form", "fn_7100000100"), (3, "offset-form", "fn_7100000100"),
+                                      (5, "offset-cast", "fn_7100000100"), (5, "offset-form", "fn_7100000100")])
+
+    def test_offset_form_look_alikes(self):
+        src = ("u32 fn_7100000100(const char* name, const char* colon, Block* b, Foo* x, u32* p) {\n"
+               "    char text[0x80];\n"
+               "    Use(name[0], colon + 1, reinterpret_cast<Header*>(b) + 1, (u32*)p[4], text[0x10]);\n"
+               "    Use(reinterpret_cast<void**>(g_unk_7101a20f88 + 0x10), reinterpret_cast<T*>(x->items[2]));\n"
+               "    return fn_7100000200(reinterpret_cast<Ability*>(x)) - 3;\n}\n")
+        self.assertEqual(kinds(src), [])
+
+    def test_an_offset_cast_is_not_an_offset_form_too(self):
+        src = "u32 fn_7100000100(void* p) {\n    return *(u32*)((char*)p + 0x10);\n}\n"
+        self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])
+
+    def test_goto_needs_its_comment(self):
+        src = ("void fn_7100000100(Foo* f) {\n    if (!f)\n        goto done;\n"                     # 3: bare
+               "    // the original jumps over the second call\n    if (f->a)\n        goto done;\n"   # 6: above its if
+               "    // straight to the end\n    goto done;\n"                                          # 8: above
+               "    goto done;  // as the original\n"                                                 # 9: trailing
+               "done:\n    Use(f);\n}\n")
+        self.assertEqual([(ln, k) for ln, k, _ in kinds(src)],
+                         [(3, "goto"), (3, "goto-no-comment"), (6, "goto"), (8, "goto"), (9, "goto")])
+
+    def test_fixed_size_stores(self):
+        src = ("void fn_7100000100(Foo* self, const Foo& o) {\n"
+               "    __builtin_memset(&self->field_0x1c0, 0, 0x23);\n"
+               "    __builtin_memcpy(&self->pos, &o.pos, sizeof(self->pos));\n"
+               "    __builtin_memcpy(self->data, o.data, (u64)o.count * sizeof(u64));\n}\n"
+               "template <u64 N>\nvoid Copy(u8* bytes, const u8* other) {\n    __builtin_memcpy(bytes, other, N);\n}\n")
+        self.assertEqual([(ln, k) for ln, k, _ in kinds(src)],
+                         [(2, "fixed-store"), (2, "untyped-store"), (3, "fixed-store"), (3, "untyped-store"),
+                          (4, "untyped-store"), (8, "untyped-store")])
+
+    def test_the_new_kinds_steer_the_headline(self):
+        import progress
+        for k in ("offset-form", "offset-helper", "goto-no-comment"):
+            self.assertIn(k, progress.STEERING)
+        self.assertNotIn("goto", progress.STEERING)
+        self.assertNotIn("untyped-store", progress.STEERING)
+        self.assertEqual("fixed-store" in progress.STEERING, progress.COUNT_FIXED_STORES)
 
     def test_a_union_steers_the_headline(self):
         import progress
