@@ -36,9 +36,6 @@ struct FilePathStrIdBase {
     StringPoolEntry* data;
 };
 
-// Tag for CFilePathStrId's second copy constructor: a matching device, not a type with a meaning.
-struct UnkCopyByPointer {};
-
 class CFilePathStrId : public FilePathStrIdBase {
 public:
     // The global empty file-path id (g_unk_7101d470e8, below): default paths are copied from it.
@@ -52,12 +49,10 @@ public:
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
-    // The same copy, reading the other id's pointer instead of copying its base whole: the form the
-    // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
-    CFilePathStrId(UnkCopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
+    // The same copy in another form, which a tag picks. Each tag and its definition are in a header of their
+    // own that only the code using it includes (game/sound/SoundPathCopyTag.h).
+    template <class Tag>
+    CFilePathStrId(Tag, const CFilePathStrId& other);
     // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
         StringPool* pool = g_file_path_pool;
