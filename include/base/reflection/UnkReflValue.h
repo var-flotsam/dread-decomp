@@ -68,7 +68,7 @@ template <class Tag, class T>
 UnkReflValue refl_GetIterElementDynValue(void*, char* obj) {
     auto* v = *reinterpret_cast<UnkIterValue<T>**>(obj + 8);
     T* element = &v->Element();
-    const CType* type = reinterpret_cast<UnkReflObject*>(element)->vf_0x0();
+    const CType* type = reinterpret_cast<ReflectedObject*>(element)->refl_GetDynamicClass();
     UnkReflValue r;
     r.field_0x0 = nullptr;
     r.type = nullptr;

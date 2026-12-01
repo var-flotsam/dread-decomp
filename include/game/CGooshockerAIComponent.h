@@ -8,4 +8,4 @@
 
 struct UnkGooshockerState;
 void fn_710059e4f0(UnkGooshockerState* self, bool mode);
-void fn_710059f058(base::reflection::UnkReflObject* ai);
+void fn_710059f058(base::reflection::ReflectedObject* ai);

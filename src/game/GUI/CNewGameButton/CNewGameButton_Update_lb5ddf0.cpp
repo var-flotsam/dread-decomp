@@ -27,7 +27,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // nn::util's UUID and formatter (as src/game/UnkPlayReport.cpp declares them).
 namespace nn::util {
@@ -71,9 +71,9 @@ void CNewGameButton_UpdateAndCreatePendingNewGame(UnkNewGameButton* self, f32 dt
     fn_71011d8fe4(reinterpret_cast<UnkNewGameScreen*>(self), dt);
     if (!self->field_0x2a1 || fn_7101053a98(g_unk_7101d47310->field_0x1040))
         return;
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
     if (menu)
-        menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
+        menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
     fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(menu), true);
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172765228);
     fn_7100000790("Init.CreateAndInitNewGame", "iss", fn_7100dffc58(g_unk_7101d47310), "s010_cave",

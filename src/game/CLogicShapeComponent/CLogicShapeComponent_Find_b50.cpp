@@ -11,18 +11,18 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_7172736760 __attribute__((visibility("hidden")));  // CLogicShapeComponent's id
 extern CType g_unk_7172736768 __attribute__((visibility("hidden")));   // its type
 
-UnkReflObject* fn_71009143d8(void* key) {
+ReflectedObject* fn_71009143d8(void* key) {
     UnkGameManagerIdList* list =
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172736760));
-    UnkReflObject* obj = fn_710024e2e8(list, key);
+    ReflectedObject* obj = fn_710024e2e8(list, key);
     if (obj == nullptr)
         return nullptr;
-    const CType* type = obj->vf_0x0();
+    const CType* type = obj->refl_GetDynamicClass();
     fn_7100912a38();
     return fn_710009d50c(type, &g_unk_7172736768) ? obj : nullptr;
 }

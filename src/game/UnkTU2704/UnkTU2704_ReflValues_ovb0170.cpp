@@ -29,7 +29,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkBoundObj;
@@ -196,12 +196,12 @@ bool fn_710112c3dc(CSpawnPointComponent* self) {
 extern CStrId g_unk_7172a086a8 __attribute__((visibility("hidden")));                    // the class id
 extern base::reflection::CType g_unk_7172a086d8 __attribute__((visibility("hidden")));  // its type
 
-UnkReflObject* fn_7101126814(const CStrId* id) {
+ReflectedObject* fn_7101126814(const CStrId* id) {
     UnkGameManagerIdList* list = fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172a086a8));
-    UnkReflObject* obj = fn_710024e2e8(list, const_cast<CStrId*>(id));
+    ReflectedObject* obj = fn_710024e2e8(list, const_cast<CStrId*>(id));
     if (obj == nullptr)
         return nullptr;
-    const base::reflection::CType* type = obj->vf_0x0();
+    const base::reflection::CType* type = obj->refl_GetDynamicClass();
     fn_7101123918();
     return fn_710009d50c(type, &g_unk_7172a086d8) ? obj : nullptr;
 }

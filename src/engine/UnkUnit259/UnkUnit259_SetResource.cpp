@@ -7,9 +7,9 @@
 #include "game/UnkTU239.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkCountedObject259 : UnkReflObject {
+struct UnkCountedObject259 : ReflectedObject {
     u8 pad_0x8[0x4c];
     union {
         s32 ref_count;  // 0x54, as UnkCountedResource's
@@ -34,7 +34,7 @@ void fn_71001d5434(char* self, UnkCountedObject259* const* source) {
     }
     void* converted;
     if (p)
-        converted = fn_71001b363c(fn_710009d50c(p->vf_0x0(), fn_71001b122c()) ? p : nullptr);
+        converted = fn_71001b363c(fn_710009d50c(p->refl_GetDynamicClass(), fn_71001b122c()) ? p : nullptr);
     else
         converted = nullptr;
     slot->converted = converted;

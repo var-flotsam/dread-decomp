@@ -51,18 +51,18 @@ void fn_710044b4cc(UnkHyperDashAction_ovb0095* self) {
     fn_7100393ea0(self);
 }
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkScorpiusAI_b69a4;
 
 struct UnkHyperDashActor_ovb0095 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkHyperDashAI_ovb0095 {
     u8 pad_0x0[0x1148];
-    UnkReflObject* attack;  // 0x1148
+    ReflectedObject* attack;  // 0x1148
 };
 
 struct UnkHyperDashNode_ovb0095 {
@@ -72,22 +72,22 @@ struct UnkHyperDashNode_ovb0095 {
     const char* attack_name;  // 0x30
 };
 
-static inline UnkReflObject* AsGroundAttack(UnkReflObject* attack) {
+static inline ReflectedObject* AsGroundAttack(ReflectedObject* attack) {
     if (!attack)
         return nullptr;
-    return fn_710009d50c(attack->vf_0x0(), fn_710042b82c()) ? attack : nullptr;
+    return fn_710009d50c(attack->refl_GetDynamicClass(), fn_710042b82c()) ? attack : nullptr;
 }
 
 // The CChozoCommanderGroundAttack the action works with: the owner's CChozoCommanderAIComponent attack
 // named at +0x30 (fn_7101109df4), or its current one (+0x1148) when no name is set.
-UnkReflObject* CHyperDashAttackAction_GetNamedOrCurrentAttack(UnkHyperDashNode_ovb0095* self) {
-    UnkReflObject* ai = nullptr;
+ReflectedObject* CHyperDashAttackAction_GetNamedOrCurrentAttack(UnkHyperDashNode_ovb0095* self) {
+    ReflectedObject* ai = nullptr;
     if (self->actor) {
-        if (UnkReflObject* component = self->actor->ai)
-            ai = fn_710009d50c(component->vf_0x0(), fn_710044e708()) ? component : nullptr;
+        if (ReflectedObject* component = self->actor->ai)
+            ai = fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr;
     }
     if (self->attack_name && self->attack_name[0])
-        return AsGroundAttack(static_cast<UnkReflObject*>(
+        return AsGroundAttack(static_cast<ReflectedObject*>(
             fn_7101109df4(reinterpret_cast<UnkScorpiusAI_b69a4*>(ai), &self->attack_name)));
     if (!ai)
         return nullptr;

@@ -13,7 +13,7 @@ using base::global::CStrId;
 using base::global::StrIdInline;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::UnkReflValue;
@@ -51,7 +51,7 @@ struct UnkAttrSet_l0979a0 {
     const void** keys;
     u32 count;
 
-    const UnkAttrValue_l0979a0* Find(const UnkReflAttrKey& key) const {
+    const UnkAttrValue_l0979a0* Find(const AttributeKey& key) const {
         for (u32 i = 0; i < count; ++i)
             if (keys[i] == key.name.data)
                 return &values[i];
@@ -82,7 +82,7 @@ static inline CFunction* FindFunction(CClass* cls, const CStrId& name) {
     return it == set->End() ? nullptr : it;
 }
 
-CFunction* fn_71000979a0(CClass* self, CVariable* field, const UnkReflAttrKey& key) {
+CFunction* fn_71000979a0(CClass* self, CVariable* field, const AttributeKey& key) {
     const auto* attrs = reinterpret_cast<const UnkAttrSet_l0979a0*>(&field->attrs);
     const UnkAttrValue_l0979a0* found = attrs->Find(key);
     UnkAttrValue_l0979a0 value = found != attrs->End() ? UnkAttrValue_l0979a0(*found) : UnkAttrValue_l0979a0();
