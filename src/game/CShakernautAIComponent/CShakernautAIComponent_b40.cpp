@@ -11,7 +11,7 @@
 #include "game/UnkBehaviorTree.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGobblerComponent;
 bool fn_71006ae480(void* self, bool first);
@@ -30,7 +30,7 @@ struct UnkAIComponent_sh {
 
 struct UnkOwner_sh {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;
+    ReflectedObject* ai;
 };
 
 struct UnkTimers_sh {
@@ -70,8 +70,8 @@ static inline __attribute__((always_inline)) void Step_sh(UnkShakernautAICompone
 void CShakernautAIComponent_UpdateTimersAndRepeatedActions(UnkShakernautAIComponent* self, f32 dt) {
     UnkTimers_sh* t = &self->timers;
     fn_7100369c44(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);  // with `dt`, as the original
-    UnkReflObject* ai = self->owner->ai;
-    const CClass* cls = ai->vf_0x0();
+    ReflectedObject* ai = self->owner->ai;
+    const CClass* cls = ai->refl_GetDynamicClass();
     fn_71006ad0a4();
     UnkAIComponent_sh* comp =
         fn_710009d50c(cls, &g_unk_7172706520) ? reinterpret_cast<UnkAIComponent_sh*>(ai) : nullptr;

@@ -22,7 +22,7 @@
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The id and path pair (base/UnkStrIdPathPair.h) the reader opens.
 
@@ -31,7 +31,7 @@ using base::reflection::UnkReflObject;
 // This unit's parser callbacks.
 extern UnkParseCallbacks g_unk_71726ae5a8 __attribute__((visibility("hidden")));
 
-struct UnkPlaythroughDefFile_ovb0123 : UnkReflObject {
+struct UnkPlaythroughDefFile_ovb0123 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -66,7 +66,7 @@ bool CPlaythroughDef_ReadFromFile(UnkPlaythroughDefFile_ovb0123* self, const Unk
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

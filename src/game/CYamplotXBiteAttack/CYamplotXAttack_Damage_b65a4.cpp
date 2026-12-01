@@ -34,7 +34,7 @@ struct UnkYamplotAI_b65a4 {
 
 struct UnkYamplotOwner_b65a4 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x80];
     void* field_0x2c8;
 };
@@ -55,8 +55,8 @@ __attribute__((always_inline)) static inline void SetUpDamage_b65a4(UnkYamplotAt
                                                                      UnkYamplotRequest_b65a4* request,
                                                                      CStrId* ids) {
     request->id = ids[0];
-    base::reflection::UnkReflObject* ai = self->owner->ai;
-    UnkYamplotAI_b65a4* cast = fn_710009d50c(ai->vf_0x0(), fn_71006ef064())
+    base::reflection::ReflectedObject* ai = self->owner->ai;
+    UnkYamplotAI_b65a4* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ef064())
                                    ? reinterpret_cast<UnkYamplotAI_b65a4*>(ai)
                                    : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(request),

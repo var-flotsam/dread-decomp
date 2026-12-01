@@ -7,7 +7,7 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 char* fn_71009f9808(char* p0, char* p1, char* p2, char* p3);
 
@@ -40,15 +40,15 @@ struct UnkShotComponent_ovb0066 : UnkBaseComponent {
     u64 field_0x48;
     char* (*callback)(char*, char*, char*, char*);  // 0x50
 
-    UnkReflObject* Owner() const { return *reinterpret_cast<UnkReflObject* const*>(unk_0x8 + 0x8); }
+    ReflectedObject* Owner() const { return *reinterpret_cast<ReflectedObject* const*>(unk_0x8 + 0x8); }
 };
 
 bool fn_71009f922c(UnkShotComponent_ovb0066* self, void* arg) {
     if (!fn_71010c41bc(self, arg))
         return false;
-    UnkReflObject* owner = self->Owner();
+    ReflectedObject* owner = self->Owner();
     UnkShotDef_ovb0066* def = nullptr;
-    if (owner && fn_710009d50c(owner->vf_0x0(), fn_71009f87dc()))
+    if (owner && fn_710009d50c(owner->refl_GetDynamicClass(), fn_71009f87dc()))
         def = reinterpret_cast<UnkShotDef_ovb0066*>(owner);
     self->def = def;
     if (!def)

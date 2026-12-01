@@ -35,7 +35,7 @@ struct UnkNameReader_b0249 {
     void* reader;
 };
 
-s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::UnkReflObject* obj) {
+s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::ReflectedObject* obj) {
     UnkReadArg_b0249 arg;
     u64 name = (u64)-1;
     void* reader = self->reader;
@@ -43,7 +43,7 @@ s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::UnkReflObject* ob
     arg.value = &name;
     fn_7100fc29e8(reader, 0, &arg, &base::global::CStrId::Empty());
     const base::reflection::CType* type = fn_710009c640(obj);
-    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->vf_0x0()),
+    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->refl_GetDynamicClass()),
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         reader = self->reader;
@@ -96,7 +96,7 @@ bool fn_7100fc24d0(UnkLuaArgs_b0249* self, UnkReadTarget* target, const UnkParse
     UnkParseContext ctx(*callbacks, reinterpret_cast<UnkFileReader*>(self), target);
     UnkReadEntry* end = target->entries + target->count;
     return fn_7100fc2600(reinterpret_cast<UnkNameReader_b0249*>(&ctx),
-                         target->count ? reinterpret_cast<base::reflection::UnkReflObject*>(end[-1].field_0x0->field_0x10)
+                         target->count ? reinterpret_cast<base::reflection::ReflectedObject*>(end[-1].field_0x0->field_0x10)
                                        : nullptr) != 0;
 }
 

@@ -12,7 +12,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 using UnkModelPaths_l938390 = base::global::CRntSmallDictionary<CStrId, CFilePathStrId>;
 
@@ -30,7 +30,7 @@ struct UnkModelPathIter_l938390 {
     bool operator!=(const CStrId* end) const { return current.ref.index != end; }
 };
 
-struct UnkCharClassMultiModel_l938390 : UnkReflObject {
+struct UnkCharClassMultiModel_l938390 : ReflectedObject {
     u8 pad_0x8[0x78];
     UnkModelPaths_l938390 models;  // 0x80
 };
@@ -38,7 +38,7 @@ static_assert(__builtin_offsetof(UnkCharClassMultiModel_l938390, models) == 0x80
 
 struct UnkMultiModelUpdater_l938390 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
 };
 
 bool fn_71011715d0(UnkMultiModelUpdater_l938390* self);
@@ -48,8 +48,8 @@ struct UnkMultiModel_l93852c;
 bool fn_7100938390(UnkMultiModelUpdater_l938390* self) {
     if (!fn_71011715d0(self))
         return false;
-    UnkReflObject* object = self->char_class;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_71007934a4())) {
+    ReflectedObject* object = self->char_class;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71007934a4())) {
         UnkModelPaths_l938390& models = static_cast<UnkCharClassMultiModel_l938390*>(object)->models;
         for (UnkModelPathIter_l938390 it(models.keys, models.values); it != &models.keys[models.count]; ++it)
             CMultiModelUpdaterComponent_AddModel(reinterpret_cast<UnkMultiModel_l93852c*>(self), &it.current.Index(),

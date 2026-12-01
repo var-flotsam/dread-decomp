@@ -37,7 +37,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct lua_State;
 
@@ -351,7 +351,7 @@ s32 EnableDebugMinimap(lua_State* L) {
 // ---- every trigger component's enabled state ----
 struct UnkTriggerEntry_b0159 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 struct UnkTriggerList_b0159 {
     UnkTriggerEntry_b0159** data;
@@ -366,10 +366,10 @@ s32 SetCheckpointTriggersEnabled(lua_State* L) {
     if (fn_71010c0270(L, "b", &enabled)) {
         UnkTriggerList_b0159* list = fn_7100a5e1f4();
         for (UnkTriggerEntry_b0159 **it = list->data, **end = it + list->count; it != end; ++it) {
-            UnkReflObject* object = nullptr;
+            ReflectedObject* object = nullptr;
             if (UnkTriggerEntry_b0159* entry = *it) {
-                if (UnkReflObject* c = entry->field_0x10)
-                    object = fn_710009d50c(c->vf_0x0(), fn_7100a5bab0()) ? c : nullptr;
+                if (ReflectedObject* c = entry->field_0x10)
+                    object = fn_710009d50c(c->refl_GetDynamicClass(), fn_7100a5bab0()) ? c : nullptr;
             }
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(object), enabled);
         }
@@ -393,7 +393,7 @@ struct UnkGuiHolder_b0159 {
     u8 pad_0x0[0x40];
     struct {
         u8 pad_0x0[0x10];
-        UnkReflObject* field_0x10;
+        ReflectedObject* field_0x10;
     }* field_0x40;
 };
 

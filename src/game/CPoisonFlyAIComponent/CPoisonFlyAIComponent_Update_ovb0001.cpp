@@ -20,7 +20,7 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPoisonFlyCharClass_ovb0001 {
     u8 pad_0x0[0x608];
@@ -145,5 +145,5 @@ void fn_710063970c(UnkPoisonFlyAI2_ovb0001* self, void* arg) {
         dir = -dir;
     if (void* movement = self->owner->field_0x218)
         (*reinterpret_cast<void (***)(void*, CVector3D*)>(movement))[0x208 / 8](movement, &dir);
-    fn_710111094c(reinterpret_cast<UnkReflObject*>(self), 1);
+    fn_710111094c(reinterpret_cast<ReflectedObject*>(self), 1);
 }

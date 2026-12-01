@@ -239,7 +239,7 @@ void fn_7101193370(UnkActorDefFactory* self, bool flag) {
 // The item the first map holds under the string id `*id` when it is a CCharClass, else null. The
 // bucket is the id's 64-bit hash (+0x30 of its pool entry), its halves xor-ed, modulo the bucket
 // array's capacity; a bucket past the count is empty.
-base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id) {
+base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id) {
     UnkActorDefMap& map = self->map_0x10;
     if (map.buckets.count == 0)
         return nullptr;
@@ -250,10 +250,10 @@ base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const C
         return nullptr;
     for (UnkActorDefMapNode* node = map.buckets.data[bucket]; node; node = node->next) {
         if (node->key == reinterpret_cast<u64>(data)) {
-            auto* item = reinterpret_cast<base::reflection::UnkReflObject*>(node->value);
+            auto* item = reinterpret_cast<base::reflection::ReflectedObject*>(node->value);
             if (!item)
                 return nullptr;
-            return fn_710009d50c(item->vf_0x0(), fn_71011abbd4()) ? item : nullptr;
+            return fn_710009d50c(item->refl_GetDynamicClass(), fn_71011abbd4()) ? item : nullptr;
         }
     }
     return nullptr;

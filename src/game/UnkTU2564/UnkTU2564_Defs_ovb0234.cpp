@@ -39,7 +39,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Reading a reflected resource from the file its path names ----
 
@@ -49,7 +49,7 @@ using base::reflection::UnkReflObject;
 extern UnkParseCallbacks g_unk_71727c8d90 __attribute__((visibility("hidden")));
 
 // A reflected resource and its path.
-struct UnkMinimapResource_b0234 : UnkReflObject {
+struct UnkMinimapResource_b0234 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -85,7 +85,7 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

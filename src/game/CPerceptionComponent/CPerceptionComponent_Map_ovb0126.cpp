@@ -134,7 +134,7 @@ struct UnkCharClassPerception_ovb0126 {
 struct UnkPerceptionComponent_ovb0126 {
     char* vtable;
     u8 pad_0x8[0x8];
-    base::reflection::UnkReflObject* owner;  // 0x10
+    base::reflection::ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x28];
     UnkCharClassPerception_ovb0126* char_class;  // 0x40
     UnkPerceptionMap_ovb0126 map;  // 0x48
@@ -142,9 +142,9 @@ struct UnkPerceptionComponent_ovb0126 {
 
 bool CPerceptionComponent_CreatePerceiversFromCharClass(UnkPerceptionComponent_ovb0126* self, void* arg) {
     bool r = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    base::reflection::UnkReflObject* o = self->owner;
+    base::reflection::ReflectedObject* o = self->owner;
     auto* cls = reinterpret_cast<UnkCharClassPerception_ovb0126*>(
-        o && fn_710009d50c(o->vf_0x0(), fn_71009c77f0()) ? o : nullptr);
+        o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71009c77f0()) ? o : nullptr);
     self->char_class = cls;
     for (UnkPerceptionEntry_ovb0126 **it = cls->entries, **end = it + cls->count; it != end; ++it) {
         UnkPerceptionEntry_ovb0126* entry = *it;

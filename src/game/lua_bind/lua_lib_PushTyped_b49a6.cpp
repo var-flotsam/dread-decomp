@@ -14,21 +14,21 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkTypedValue_b49a6 {
-    UnkReflObject* type;
+    ReflectedObject* type;
     void* ptr;
 };
 
 void fn_710109cfb0(UnkReflValue* value);
 
-static inline bool HandsOn(UnkReflObject* type, u32 owned) {
-    const CType* cls = type->vf_0x0();
+static inline bool HandsOn(ReflectedObject* type, u32 owned) {
+    const CType* cls = type->refl_GetDynamicClass();
     if (cls == fn_710009c7b8() || cls == fn_710009921c() || cls == fn_710009a11c())
         return false;
-    bool pointer = fn_710009d50c(type->vf_0x0(), fn_710009bedc());
+    bool pointer = fn_710009d50c(type->refl_GetDynamicClass(), fn_710009bedc());
     return owned || pointer;
 }
 
@@ -40,7 +40,7 @@ s32 fn_7100fbd320(lua_State* L, UnkTypedValue_b49a6* value, u32 owned, s32 mode)
     v->field_0x14 = 1;
     luaL_getmetatable(L, "__TypedValueType");
     lua_setmetatable(L, -2);
-    UnkReflObject* type = value->type;
+    ReflectedObject* type = value->type;
     void* ptr = value->ptr;
     fn_71000a1c60(v);
     fn_71000a18d4(v, reinterpret_cast<const CType*>(type), ptr, owned);
@@ -55,7 +55,7 @@ struct UnkPointerType_b49a6 {
     u8 pad_0x0[0xe0];
     u8 owned;
     u8 pad_0xe1[7];
-    UnkReflObject* pointee;
+    ReflectedObject* pointee;
 };
 
 struct UnkLuaPusher_b49a6 {
@@ -69,8 +69,8 @@ struct UnkLuaPusher_b49a6 {
 bool fn_71010befa0(lua_State* L, void* object);
 bool fn_71010befc0(lua_State* L, void* object);
 
-static inline UnkPointerType_b49a6* AsPointerType(UnkReflObject* type) {
-    return fn_710009d50c(type->vf_0x0(), fn_710009bedc()) ? reinterpret_cast<UnkPointerType_b49a6*>(type)
+static inline UnkPointerType_b49a6* AsPointerType(ReflectedObject* type) {
+    return fn_710009d50c(type->refl_GetDynamicClass(), fn_710009bedc()) ? reinterpret_cast<UnkPointerType_b49a6*>(type)
                                                              : nullptr;
 }
 
@@ -79,7 +79,7 @@ static inline UnkPointerType_b49a6* AsPointerType(UnkReflObject* type) {
 bool fn_7100fbf55c(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {
     lua_State* L = self->L;
     s32 mode = self->mode;
-    UnkReflObject* pointee = AsPointerType(value->type)->pointee;
+    ReflectedObject* pointee = AsPointerType(value->type)->pointee;
     bool ok;
     if (fn_710009d50c(reinterpret_cast<const CType*>(pointee), fn_71011c3868())) {
         ok = fn_71010befa0(L, *static_cast<void**>(value->ptr));
@@ -98,7 +98,7 @@ bool fn_7100fbf55c(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {
 // Pushes an enum value as its name (fn_71000999cc on the enum type, CEnumType fn_710009921c); counts it.
 using base::global::CStrId;
 
-CStrId CEnumType_GetNameOfValue(UnkReflObject* enum_type, u32 value);
+CStrId CEnumType_GetNameOfValue(ReflectedObject* enum_type, u32 value);
 
 struct UnkCountedStrData_b49a6 {
     u8 pad_0x0[0x10];
@@ -118,8 +118,8 @@ static inline const char* CStr(const CStrId& id) {
 
 bool fn_7100fbf690(UnkLuaPusher_b49a6* self, UnkTypedValue_b49a6* value) {
     lua_State* L = self->L;
-    UnkReflObject* type = value->type;
-    UnkReflObject* enum_type = type && fn_710009d50c(type->vf_0x0(), fn_710009921c()) ? type : nullptr;
+    ReflectedObject* type = value->type;
+    ReflectedObject* enum_type = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()) ? type : nullptr;
     {
         CStrId name = CEnumType_GetNameOfValue(enum_type, *static_cast<u32*>(value->ptr));
         lua_pushstring(L, CStr(name));

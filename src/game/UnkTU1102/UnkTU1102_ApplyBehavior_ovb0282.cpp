@@ -17,7 +17,7 @@ using base::global::CStrId;
 
 struct UnkWeakTarget;
 
-struct UnkParasiteBehavior_b0282 : base::reflection::UnkReflObject {
+struct UnkParasiteBehavior_b0282 : base::reflection::ReflectedObject {
     bool flag;  // 0x8
     u8 unk_0x9[7];
     f32 param_0x10;
@@ -46,10 +46,10 @@ void XParasiteAI_ApplyBehavior(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* 
         weights->weight_1 = behavior->param_0x1c;
     s32 kind = behavior->vf_0x18();
     if (kind == 4) {
-        u8* cast = fn_710009d50c(behavior->vf_0x0(), fn_71007cc85c()) ? reinterpret_cast<u8*>(behavior) : nullptr;
+        u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007cc85c()) ? reinterpret_cast<u8*>(behavior) : nullptr;
         RebuildXParasiteEntriesFromList(self, cast + 0x20);
     } else if (kind == 5) {
-        u8* cast = fn_710009d50c(behavior->vf_0x0(), fn_71007ccf84()) ? reinterpret_cast<u8*>(behavior) : nullptr;
+        u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007ccf84()) ? reinterpret_cast<u8*>(behavior) : nullptr;
         RebuildXParasiteEntriesFromList(self, cast + 0x60);
         UnkGameManager* manager = g_unk_7101d47310;
         UnkWeakTarget* entity;

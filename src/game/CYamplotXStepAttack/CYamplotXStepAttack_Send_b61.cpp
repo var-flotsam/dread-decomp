@@ -11,7 +11,7 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_71006ed934(UnkAttackBase* self) {
     // Declared past a goto (no lifetime markers), so each keeps its own slot.
@@ -22,7 +22,7 @@ void fn_71006ed934(UnkAttackBase* self) {
     base::reflection::UnkReflTypeIdArg mask2;
 start:
     fn_71003608ac(self);
-    fn_710111094c(static_cast<UnkReflObject*>(self->field_0x8->field_0x240), 1);
+    fn_710111094c(static_cast<ReflectedObject*>(self->field_0x8->field_0x240), 1);
     void* cls = self->field_0x8->field_0x220;
     UnkActor* target = fn_7100d7c990(self->field_0x8);
     f32 tx = target->field_0x44;

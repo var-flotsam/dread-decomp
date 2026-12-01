@@ -8,7 +8,7 @@
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkParent_71007455dc;
 
@@ -70,9 +70,9 @@ static inline f32 GroupPlanarDistanceSq(UnkGroup_l74d808* group, const base::mat
 
 void fn_710074d808(UnkSwarmNear_l74d808* self, f32 extra, const base::math::CVector2D* point,
                    UnkGroupCallback_l74d808* callback) {
-    UnkReflObject* object = reinterpret_cast<UnkReflObject*>(self->def->groups->billboard);
+    ReflectedObject* object = reinterpret_cast<ReflectedObject*>(self->def->groups->billboard);
     UnkBillboard_l74d808* billboard =
-        fn_710009d50c(object->vf_0x0(), fn_710072be34()) ? reinterpret_cast<UnkBillboard_l74d808*>(object) : nullptr;
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_710072be34()) ? reinterpret_cast<UnkBillboard_l74d808*>(object) : nullptr;
     f32 reach = billboard->radius + extra;
     f32 reach_sq = reach * reach;
     for (s32 i = 0; i < self->def->groups->count; ++i) {

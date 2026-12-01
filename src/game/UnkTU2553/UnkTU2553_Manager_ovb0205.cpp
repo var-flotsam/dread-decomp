@@ -60,7 +60,7 @@ using base::UnkDeferredSet;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkCompared_0x30;
@@ -85,7 +85,7 @@ struct UnkTgm_b205 {
     UnkTgmHandle_b205* field_0x29b8;
 };
 
-UnkReflObject* fn_7100df554c(UnkTgm_b205* self) {
+ReflectedObject* fn_7100df554c(UnkTgm_b205* self) {
     UnkTgmHandle_b205* handle = self->field_0x29b8;
     if (!handle)
         return nullptr;
@@ -95,14 +95,14 @@ UnkReflObject* fn_7100df554c(UnkTgm_b205* self) {
     UnkAbilitySet* abilities = player->abilities;
     if (!abilities)
         return nullptr;
-    UnkReflObject* ability =
-        reinterpret_cast<UnkReflObject*>(fn_71003012f8(abilities, reinterpret_cast<u64>(g_unk_71727bee18)));
+    ReflectedObject* ability =
+        reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, reinterpret_cast<u64>(g_unk_71727bee18)));
     if (!ability)
         return nullptr;
-    return fn_710009d50c(ability->vf_0x0(), fn_7100306914()) ? ability : nullptr;
+    return fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100306914()) ? ability : nullptr;
 }
 
-UnkReflObject* fn_7100df5460(UnkTgm_b205* self) {
+ReflectedObject* fn_7100df5460(UnkTgm_b205* self) {
     UnkTgmHandle_b205* handle = self->field_0x29b8;
     if (!handle)
         return nullptr;
@@ -112,11 +112,11 @@ UnkReflObject* fn_7100df5460(UnkTgm_b205* self) {
     UnkAbilitySet* abilities = player->abilities;
     if (!abilities)
         return nullptr;
-    UnkReflObject* ability = reinterpret_cast<UnkReflObject*>(
+    ReflectedObject* ability = reinterpret_cast<ReflectedObject*>(
         fn_71003012f8(abilities, reinterpret_cast<u64>(&GameManagerIdTable().field_0xf18)));
     if (!ability)
         return nullptr;
-    return fn_710009d50c(ability->vf_0x0(), fn_7100303134()) ? ability : nullptr;
+    return fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100303134()) ? ability : nullptr;
 }
 void fn_7100df2b68(void* self);
 void fn_7100dec7a0(void* self);
@@ -337,7 +337,7 @@ void fn_7100e015b8(UnkGameManager* self) {
 }
 
 // ---- fn_7100deb830
-struct UnkTgmCharClass_b205 : base::reflection::UnkReflObject {
+struct UnkTgmCharClass_b205 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x90];
     u64 field_0x98;
 };
@@ -345,7 +345,7 @@ struct UnkTgmEntityState_b205 {
     u8 pad_0x0[0x70];
     s32 field_0x70;
 };
-struct UnkTgmEntityObj_b205 : base::reflection::UnkReflObject {
+struct UnkTgmEntityObj_b205 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x20];
     UnkTgmCharClass_b205* field_0x28;
     u8 pad_0x30[0x188];
@@ -371,11 +371,11 @@ s32 fn_7100deb830(UnkGameManager* manager, const CStrId& id) {
         UnkTgmEntityObj_b205* object = n->object;
         if (!object)
             continue;
-        if (!fn_710009d50c(object->vf_0x0(), fn_7100d70c20()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         UnkTgmCharClass_b205* component = object->field_0x28;
         UnkTgmCharClass_b205* typed =
-            fn_710009d50c(component->vf_0x0(), fn_71011abbd4()) ? component : nullptr;
+            fn_710009d50c(component->refl_GetDynamicClass(), fn_71011abbd4()) ? component : nullptr;
         if (typed->field_0x98 != reinterpret_cast<u64>(id.data))
             continue;
         if (UnkTgmEntityState_b205* state = object->field_0x1b8) {

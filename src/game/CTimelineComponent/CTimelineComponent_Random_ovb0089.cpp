@@ -8,7 +8,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int rand();
 
@@ -25,14 +25,14 @@ struct UnkTimelineEvents_ovb0089 : UnkCountedResource {
     UnkTimelineEventNode_ovb0089* head;  // 0xa8
 };
 
-struct UnkTimelineCharClass_ovb0089 : UnkReflObject {
+struct UnkTimelineCharClass_ovb0089 : ReflectedObject {
     u8 pad_0x8[0xf8 - 0x8];
     UnkTimelineEvents_ovb0089* events;  // 0xf8
 };
 
 struct UnkTimelineOwner_ovb0089 {
     u8 pad_0x0[0x28];
-    UnkReflObject* def;
+    ReflectedObject* def;
 };
 
 struct UnkTimelineRandom_ovb0089 {
@@ -43,8 +43,8 @@ struct UnkTimelineRandom_ovb0089 {
 };
 
 void fn_7100a2b9a8(UnkTimelineRandom_ovb0089* self, const u32* value) {
-    UnkReflObject* def = self->owner->def;
-    UnkTimelineCharClass_ovb0089* cc = fn_710009d50c(def->vf_0x0(), fn_71011abbd4())
+    ReflectedObject* def = self->owner->def;
+    UnkTimelineCharClass_ovb0089* cc = fn_710009d50c(def->refl_GetDynamicClass(), fn_71011abbd4())
                                            ? static_cast<UnkTimelineCharClass_ovb0089*>(def)
                                            : nullptr;
     UnkTimelineEvents_ovb0089* events = cc->events;

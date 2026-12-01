@@ -176,7 +176,7 @@ struct UnkAimIdHolder_ovb0198f {
     UnkAimIdSlot_ovb0198f* slot;
 };
 
-struct UnkAimCollisionObject_ovb0198f : base::reflection::UnkReflObject {
+struct UnkAimCollisionObject_ovb0198f : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     void* named;  // 0x18
 };
@@ -219,7 +219,7 @@ bool fn_710033fe10(UnkAimTarget_ovb0198f* target) {
     UnkAimCollisionObject_ovb0198f* collision = target->collision;
     if (!collision)
         return false;
-    if (!fn_710009d50c(collision->vf_0x0(), fn_710085fc44()))
+    if (!fn_710009d50c(collision->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     if (!collision->named)
         return false;

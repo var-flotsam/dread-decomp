@@ -17,11 +17,11 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_710069cd7c();
-void fn_710069f43c(UnkReflObject* ai);
+void fn_710069f43c(ReflectedObject* ai);
 
 struct UnkScourgeOwner_A3_b73;
 void SetWeakTargetUnlessCurrentAlive(void* registry, UnkScourgeOwner_A3_b73* owner);
@@ -30,7 +30,7 @@ struct UnkScourgeOwner_A3_b73 {
     u8 pad_0x0[0x220];
     UnkWeakTarget* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
     u8 pad_0x248[0x298 - 0x248];
     void* field_0x298;  // the navigation object
 };
@@ -94,8 +94,8 @@ void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
         params.field_0x1c = 1;
         fn_71006f4b0c(nav, &params, 1);
     }
-    if (UnkReflObject* ai = self->owner->field_0x240) {
-        if (fn_710009d50c(ai->vf_0x0(), fn_710069ef44())) {
+    if (ReflectedObject* ai = self->owner->field_0x240) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44())) {
             u32* pair = reinterpret_cast<u32*>(reinterpret_cast<char*>(ai) + 0x14740);
             self->field_0x64 = pair[0];
             self->field_0x68 = pair[1];

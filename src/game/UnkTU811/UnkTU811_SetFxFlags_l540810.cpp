@@ -30,7 +30,7 @@ void fn_7100540810(UnkEmmyActor_afc* self, bool flag) {
     u8 value = flag;
     typedef void (*SlotFn)(UnkEmmyActor_afc*, const u8*);
     reinterpret_cast<SlotFn>(self->vtable[0x860 / 8])(self, &value);
-    if (self && fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(self)->vf_0x0(), fn_71004fa488()))
+    if (self && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(self)->refl_GetDynamicClass(), fn_71004fa488()))
         return;
     UnkEnergyWaveFxComp_b49* fx = self->owner->effects;
     if (!fx)

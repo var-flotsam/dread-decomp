@@ -86,7 +86,7 @@ struct UnkNavGroupName_a0dc4 {
 
 struct UnkNavGroupNode_a0dc4 {
     u8 pad_0x0[0x8];
-    base::reflection::UnkReflObject* group;  // 0x8
+    base::reflection::ReflectedObject* group;  // 0x8
     UnkNavGroupNode_a0dc4* next;             // 0x10
 };
 
@@ -95,15 +95,15 @@ struct UnkNavGroupList_a0dc4 {
     UnkNavGroupNode_a0dc4* head;
 };
 
-UnkNavGroupName_a0dc4** fn_7100266264(base::reflection::UnkReflObject* group);
+UnkNavGroupName_a0dc4** fn_7100266264(base::reflection::ReflectedObject* group);
 
 void* fn_7100ec0dc4(UnkNavMeshManager* self, const CStrId* key) {
     UnkNavGroupNode_a0dc4* node = reinterpret_cast<UnkNavGroupList_a0dc4*>(self)->head;
     while (node) {
-        base::reflection::UnkReflObject* obj = node->group;
-        base::reflection::UnkReflObject* group = nullptr;
+        base::reflection::ReflectedObject* obj = node->group;
+        base::reflection::ReflectedObject* group = nullptr;
         if (obj)
-            group = fn_710009d50c(obj->vf_0x0(), fn_7100264814()) ? obj : nullptr;
+            group = fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100264814()) ? obj : nullptr;
         UnkNavGroupName_a0dc4** holder = fn_7100266264(group);
         ++(*holder)->uses;
         base::global::StringPoolEntry* data;
