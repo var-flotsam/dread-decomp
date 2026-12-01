@@ -23,7 +23,7 @@ struct UnkActorListIter_b49a1 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             state = 0;
@@ -33,7 +33,7 @@ struct UnkActorListIter_b49a1 {
             break;
         }
     }
-    __attribute__((always_inline)) void SetRef(const u32* i, UnkActorListNode_b49a1* n) {
+    void SetRef(const u32* i, UnkActorListNode_b49a1* n) {
         s32* p = &state;
         switch (*p) {
         case 1:

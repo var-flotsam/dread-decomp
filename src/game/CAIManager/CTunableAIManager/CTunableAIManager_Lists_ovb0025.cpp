@@ -5,6 +5,7 @@
 // and a timed weak reference at +0x2410. The pool lists of render items (0x18- and 0x20-byte nodes)
 // drop each node's item from the render manager before freeing it. Names and layouts are placeholders.
 #include "base/UnkVtableList.h"
+#include "game/CCutsceneComponent.h"
 #include "game/UnkTU1501.h"
 #include <new>
 
@@ -79,7 +80,7 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
             n = next;
         }
     }
-    __attribute__((always_inline)) ~UnkItemListBase_b0025() {
+    ~UnkItemListBase_b0025() {
         this->vtable = BaseVtable + 0x10;
         FreeNodes();
         this->count = 0;
@@ -301,8 +302,6 @@ struct UnkTimedRefOwner_b0025 {
     u8 field_0x2428[0x80];
     u8 field_0x24a8[0x28];
 };
-
-void fn_71007aa604(void* component);
 
 static inline UnkWeakTarget* RefTarget(WeakHandle* handle) {
     return handle ? handle->target : nullptr;

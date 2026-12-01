@@ -9,6 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game_s2/UnkSpitAttack.h"
+#include "reflected/CCharClassHydrogigaCancelAttackActionTrack.h"
 #include "types.h"
 
 
@@ -50,7 +51,7 @@ void fn_71005b2d14(UnkHydrogigaAttack_b57a3* self, f32 dt) {
     fn_710117b08c(animation, &query);
     if (!query.result)
         return;
-    u64 hash = query.result->sources.data->Key();
+    u64 hash = static_cast<CCharClassHydrogigaCancelAttackActionTrack*>(query.result)->sCancelAction.data->Key();
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 1;
     base::reflection::UnkReflTypeIdArg mask;

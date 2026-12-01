@@ -16,7 +16,7 @@ struct UnkSpitAttack_A2_b70 : UnkBaseComponent {
 };
 static_assert(__builtin_offsetof(UnkSpitAttack_A2_b70, name) == 0x170, "UnkSpitAttack_A2_b70 layout");
 
-__attribute__((always_inline)) static inline void Destroy_A2_b70(UnkSpitAttack_A2_b70* self) {
+inline static inline void Destroy_A2_b70(UnkSpitAttack_A2_b70* self) {
     self->vtable = g_unk_7101a312d0 + 2;
     self->name.base::global::CStrId::~CStrId();
     self->list.Free();

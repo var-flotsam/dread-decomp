@@ -18,7 +18,7 @@ struct UnkDroppable {
 };
 
 template <void** Vtable>
-__attribute__((always_inline)) inline void ConstructDroppable(UnkDroppable* self) {
+inline void ConstructDroppable(UnkDroppable* self) {
     fn_71007ba0d8(reinterpret_cast<UnkDroppableBase*>(self));
     self->vtable = Vtable + 2;
     fn_71002ef5bc(self->field_0xa8);

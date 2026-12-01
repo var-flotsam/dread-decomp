@@ -545,6 +545,21 @@ def native(w: int) -> bool:
 # --- the machine -----------------------------------------------------------------------------------
 
 MAX_COMPARES = 64  # register compares a tracked run records (Machine.compares)
+MAX_RELOADS = 64   # words a tracked run loads again after a call (Machine.reloads)
+
+
+def fcmp_regs(w: int) -> tuple[int, int | None, int] | None:
+    """(n, m, size) of an `fcmp`/`fcmpe` (m None: against #0.0) or an `fccmp`/`fccmpe` on s or d registers;
+    None for any other instruction word."""
+    size = {0: 4, 1: 8}.get((w >> 22) & 3)
+    if size is None:
+        return None
+    n, m = (w >> 5) & 31, (w >> 16) & 31
+    if (w & 0xFF20FC07) == 0x1E202000:  # fcmp, fcmpe (bit 3: against zero)
+        return n, (None if w & 8 else m), size
+    if (w & 0xFF200C00) == 0x1E200400:  # fccmp, fccmpe
+        return n, m, size
+    return None
 
 class Machine:
     res_read: set | None = None  # (__init__; a Machine built bare, as the tests do, tracks nothing)
@@ -598,9 +613,14 @@ class Machine:
         # (room for every recorded call: the real run made them all, the last before its return)
         self.calls_room = len(self.snap.calls) if self.snap is not None else 0
         self.mem_ovr: dict[int, list[tuple[int, int]]] = {}
+        # ("w", (n, address of an 8-byte word)) -> the word as the n-th call leaves it: a callee's write to
+        # memory the function reads again after it (Machine.call); ("f", n) -> the n-th call's f32 result
+        self.callee_writes: dict[int, list[tuple[int, int]]] = {}
         for (kind, k), v in self.overrides.items():
             if kind == "m":
                 self.mem_ovr.setdefault(k // PAGE, []).append((k % PAGE, v))
+            elif kind == "w":
+                self.callee_writes.setdefault(k[0], []).append((k[1], v))
         self.track, self.read_words, self._read_seen = track, [], set()
         self.read_at: dict[int, int] = {}  # each read word's byte where it was first read (a mutation goes there)
         # (each read word's coverage when it was first read: a run cut off in a loop read its bound
@@ -710,6 +730,13 @@ class Machine:
         # (address, first value, second value) of each register-to-register compare (`cmp x, x`), the first
         # MAX_COMPARES, when reads are tracked: what a caller sets equal to reach a pointer-equality branch.
         self.compares: list[tuple[int, int, int]] = []
+        # The same for float compares (fcmp, fccmp; the bits of each side, the size), and (call count, word,
+        # byte read) of each word loaded again, or loaded after the function wrote it, once a call was made:
+        # what a callee might have changed (the ("w", ...) inputs).
+        self.fcompares: list[tuple[int, int, int, int]] = []
+        self.reloads: list[tuple[int, int, int]] = []
+        self._reload_seen: set = set()
+        self._first_read: dict[int, int] = {}  # word -> the call count when it was first read
         for a, v in preset.items():
             self.store(a, 1, v, track=False)
         self.own = lift.data if lift else (0, 0)
@@ -761,12 +788,22 @@ class Machine:
             self._loaded.update(range(a, a + size))
         if self.track:
             w = a & ~7
-            if w not in self._read_seen and not STACK_LO <= w < ENTRY_SP and not self.own[0] <= w < self.own[1]:
-                self._read_seen.add(w)
-                if w not in self.dirty and w not in self.stack_written:
-                    self.read_words.append(w)
-                    self.read_at[w] = a - w
-                    self.read_cov.append(len(self.visited))
+            if not STACK_LO <= w < ENTRY_SP and not self.own[0] <= w < self.own[1]:
+                if w not in self._read_seen:
+                    self._read_seen.add(w)
+                    if w not in self.dirty and w not in self.stack_written:
+                        self.read_words.append(w)
+                        self.read_at[w] = a - w
+                        self.read_cov.append(len(self.visited))
+                # (a word read before the last call, or one the function wrote: a callee may have changed it)
+                calls, first = getattr(self, "calls", 0), self.__dict__.setdefault("_first_read", {})
+                reloads = self.__dict__.setdefault("reloads", [])
+                seen = self.__dict__.setdefault("_reload_seen", set())
+                if calls and len(reloads) < MAX_RELOADS and (calls, w) not in seen \
+                        and (first.get(w, calls) < calls or a in self.dirty):
+                    seen.add((calls, w))
+                    reloads.append((calls, w, a - w))
+                first.setdefault(w, calls)
         o = a % PAGE
         if o + size <= PAGE:
             return int.from_bytes(self.page(a // PAGE)[o:o + size], "little")
@@ -1171,7 +1208,20 @@ class Machine:
                             self.dirty[x] = b
                             self._touched.add(x)
         else:
-            self.regs[Q0:Q0 + 16] = f_to(n + 0.5, 4).to_bytes(16, "little")  # an f32 result (the game's floats)
+            # an f32 result (the game's floats); ("f", n) sets it, as ("c", n) sets x0
+            fv = self.overrides.get(("f", n), f_to(n + 0.5, 4))
+            self.regs[Q0:Q0 + 16] = (fv & 0xFFFFFFFF).to_bytes(16, "little")
+        for w, v in getattr(self, "callee_writes", {}).get(n, ()):
+            # ("w", (n, w)): the callee leaves the word so (a write of its own, as a recorded call's: not the
+            # function's, though it replaces the bytes the function wrote there)
+            for i, b in enumerate((v & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")):
+                x = w + i
+                self.page(x // PAGE)[x % PAGE] = b
+                self.before.pop(x, None)
+                self.putback.pop(x, None)
+                if x in self.dirty:
+                    self.dirty[x] = b
+                    self._touched.add(x)
         self.state[0] = "written"
         # A float argument counts only when the caller's own code set it: a result left in v0 and
         # read by the next callee is indistinguishable from garbage it does not read (liveness
@@ -1338,6 +1388,7 @@ class Machine:
         self.pages, self.dirty, self.stack_written, self.uniq, self._read_seen = {}, {}, set(), {}, set()
         self.before, self._loaded, self._all_loads, self.putback, self.stale = {}, None, set(), {}, set()
         self._ckpt, self._touched, self._loaded_before, self.unsure = {}, set(), set(), set()
+        self._reload_seen, self._first_read = set(), {}
         self.track = False  # (a later load, a repair's look at a word, must not move read_at: peek)
         self.__dict__.pop("exec", None)  # (track_counts' binding: the run is over)
 
@@ -1413,6 +1464,12 @@ class Machine:
                     if n != 31 and m != 31:
                         size = 8 if w >> 31 else 4
                         self.compares.append((pc, self.reg(X0 + 8 * n, size), self.reg(X0 + 8 * m, size)))
+                elif (w >> 24) == 0x1E and self.track and len(self.fcompares) < MAX_COMPARES:
+                    f = fcmp_regs(w)
+                    if f is not None:  # fcmp, fccmp: both sides' bits, as they are now (#0.0: zero)
+                        n, m, size = f
+                        self.fcompares.append((pc, self.reg(Q0 + QSTRIDE * n, size),
+                                               0 if m is None else self.reg(Q0 + QSTRIDE * m, size), size))
                 if w == TRAP_WORD or (w & 0xFFE0001F) == 0xD4200000:  # LLVM's trap word, brk (__builtin_trap)
                     self.finish("trap")  # (an end both runs must reach after the same events)
                     return

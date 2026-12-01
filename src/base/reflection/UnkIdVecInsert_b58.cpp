@@ -15,7 +15,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 template <class Vec, StringPool** Pool, void (*ReserveFn)(Vec*, u32)>
-__attribute__((always_inline)) inline void Insert(Vec* self, base::UnkPooledString* value, u32 index) {
+inline void Insert(Vec* self, base::UnkPooledString* value, u32 index) {
     auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
     u32 n = self->count;
     u32 cap = self->capacity;

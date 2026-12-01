@@ -11,12 +11,12 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-// The entry's destructor chain, written out with always_inline so the erase inlines it as the original does
+// The entry's destructor chain, written out so the erase inlines it as the original does
 // (the out-of-line copy is base::UnkCallbackEntry's, fn_71008933d4).
 struct UnkCallbackListBase_A5_b69 {
     char* vtable;
     base::global::CRntVector<base::UnkCallable> callables;
-    __attribute__((always_inline)) ~UnkCallbackListBase_A5_b69() {
+    ~UnkCallbackListBase_A5_b69() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         if (callables.data) {
             for (u64 i = 0; i < callables.count; ++i)
@@ -30,26 +30,26 @@ struct UnkCallbackListBase_A5_b69 {
 struct UnkCallbackList_A5_b69 : UnkCallbackListBase_A5_b69 {
     u64 field_0x30;
     base::UnkRefPtrMember owner;
-    __attribute__((always_inline)) ~UnkCallbackList_A5_b69() {
+    ~UnkCallbackList_A5_b69() {
         this->vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
     }
 };
 struct UnkCallbackEntry_A5_b69 {
     UnkCallbackList_A5_b69 list;
     base::UnkStrIdMember id;
-    __attribute__((always_inline)) ~UnkCallbackEntry_A5_b69() {}
+    inline ~UnkCallbackEntry_A5_b69() {}
 };
 static_assert(sizeof(UnkCallbackEntry_A5_b69) == 0x48, "UnkCallbackEntry_A5_b69 layout");
 
-static inline __attribute__((always_inline)) void MoveEntry_A5_b69(UnkCallbackEntry_A5_b69* dst,
-                                                                   UnkCallbackEntry_A5_b69* src) {
+static inline void MoveEntry_A5_b69(UnkCallbackEntry_A5_b69* dst,
+                                    UnkCallbackEntry_A5_b69* src) {
     fn_71007b1928(dst, src);
     dst->id.data = src->id.data;
     src->id.data = &g_string_pool->empty;
 }
 
-static inline __attribute__((always_inline)) void EraseAt_A5_b69(base::global::CRntVector<UnkCallbackEntry_A5_b69>* self,
-                                                                 u32 index) {
+static inline void EraseAt_A5_b69(base::global::CRntVector<UnkCallbackEntry_A5_b69>* self,
+                                  u32 index) {
     if (index >= self->count)
         return;
     self->data[index].~UnkCallbackEntry_A5_b69();

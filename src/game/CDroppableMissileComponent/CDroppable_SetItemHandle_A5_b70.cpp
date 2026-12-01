@@ -10,7 +10,7 @@ using base::global::CStrId;
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 
 template <u32 Offset>
-static inline __attribute__((always_inline)) void SetHandle_A5_b70(char* self, const CStrId& id) {
+static inline void SetHandle_A5_b70(char* self, const CStrId& id) {
     alignas(UnkStrIdHandle) char storage[sizeof(UnkStrIdHandle)];
     UnkStrIdHandle& h = *reinterpret_cast<UnkStrIdHandle*>(storage);
     fn_7100ae986c(&h, id);

@@ -19,7 +19,7 @@ struct UnkCutsceneComponent_A3_b72 {
     CFilePathStrId path;  // 0x150
 };
 
-static inline __attribute__((always_inline)) bool IsLoaded_A3_b72(UnkCutsceneComponent_A3_b72* self) {
+static inline bool IsLoaded_A3_b72(UnkCutsceneComponent_A3_b72* self) {
     void* manager = g_unk_7101d47330;
     CFilePathStrId path(self->path);
     return fn_71011986e0(manager, &path) != 0;

@@ -71,7 +71,7 @@ void fn_710048a474(UnkSelf_710048a474* self, f32 delta) {
     fn_710117b08c(attack, &query);
     if (!query.result)
         return;
-    f32 limit = query.result->field_0x14;
+    f32 limit = query.result->end;
     f32 elapsed = fn_7101177ea0(attack, 0xf4061ff25a2163d6ull);
     player = fn_7100dec788(g_unk_7101d47310);
     if (!player)

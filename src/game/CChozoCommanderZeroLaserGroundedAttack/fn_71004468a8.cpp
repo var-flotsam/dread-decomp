@@ -4,6 +4,7 @@
 // 0xb8 and releases it.
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderZeroLaserAttack.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCounted.h"
 #include "game/UnkSwitchObject.h"
@@ -30,7 +31,6 @@ struct UnkSelf {
 };
 
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c8da8;
-void** fn_7100443d5c(void* list, u32 index);
 
 void fn_71004468a8(UnkSelf* self) {
     fn_7100426b54(reinterpret_cast<UnkChozoCommanderAttack*>(self), 0xd20a8883f919f07eull, false);

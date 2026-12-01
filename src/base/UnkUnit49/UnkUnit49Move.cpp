@@ -12,7 +12,7 @@ namespace {
 struct UnkUnit49Ref {
     UnkCountedResource* ptr;
 
-    __attribute__((always_inline)) UnkUnit49Ref& operator=(const UnkUnit49Ref& other) {
+    UnkUnit49Ref& operator=(const UnkUnit49Ref& other) {
         UnkCountedResource* p = other.ptr;
         if (ptr != p) {
             if (p)
@@ -31,7 +31,7 @@ struct UnkUnit49Ref {
 struct UnkUnit49PathId {
     base::global::StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkUnit49PathId& operator=(UnkUnit49PathId&& other) {
+    UnkUnit49PathId& operator=(UnkUnit49PathId&& other) {
         base::global::StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {

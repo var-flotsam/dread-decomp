@@ -15,7 +15,7 @@ struct UnkObject_710019506c {
     base::UnkStrIdMember id;
     base::global::CRntVector<u32> values;
 
-    __attribute__((always_inline)) ~UnkObject_710019506c() {
+    inline ~UnkObject_710019506c() {
         if (block_0x60) {
             operator delete(block_0x60);
             block_0x60 = nullptr;

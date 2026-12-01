@@ -48,7 +48,7 @@ void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
             self->buckets.capacity = n;
         }
         for (u32 i = c; i < n; ++i)
-            __builtin_memset(&self->buckets.data[i], 0, 8);
+            self->buckets.data[i] = {};
         self->buckets.count = n;
     } else if (c > n) {
         self->buckets.count = n;

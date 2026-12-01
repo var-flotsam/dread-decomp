@@ -21,7 +21,7 @@ struct UnkCooldownXBossAttackDef {
     CStrId end;    // 0xf8
 };
 
-static inline __attribute__((always_inline)) void Construct(UnkCooldownXBossAttackDef* self) {
+static inline void Construct(UnkCooldownXBossAttackDef* self) {
     fn_71003641fc(reinterpret_cast<UnkStruct_71003641fc*>(self));
     self->vtable = g_unk_7101a3de78 + 2;
     self->fLaserWidth = 250.0f;

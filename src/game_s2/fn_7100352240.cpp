@@ -37,12 +37,12 @@ void fn_7100352240(UnkAimComponent_352240* self, UnkAimOutput* out) {
     fn_710117b08c(self->field_0x30->field_0x220, &query);
     f32 delta;
     if (query.result) {
-        f32 value = fn_7101177ea0(self->field_0x30->field_0x220, 0xf4061ff25a2163d6) - query.result->field_0x10;
+        f32 value = fn_7101177ea0(self->field_0x30->field_0x220, 0xf4061ff25a2163d6) - query.result->start;
         if (!(value > 0.0f))
             return;
-        f32 hi = query.result->field_0x14;
+        f32 hi = query.result->end;
         f32 total = self->field_0x670;
-        delta = value * (total / (hi - query.result->field_0x10)) - self->field_0x674;
+        delta = value * (total / (hi - query.result->start)) - self->field_0x674;
         if (delta + 0.001f >= 0.0f && delta - 0.001f <= 0.0f)
             return;
     } else {

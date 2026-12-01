@@ -21,7 +21,7 @@ struct UnkIterEntry_A4_b73 {
     base::UnkRefHandle owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         id.Reset();
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         if (base::UnkRefCounted* p = owner.ptr) {
@@ -54,25 +54,23 @@ struct UnkEntryIterValue_A4_b73 {
     s32 state;
 
     UnkEntryIterValue_A4_b73() : state(0) {}
-    __attribute__((always_inline)) ~UnkEntryIterValue_A4_b73() {
-        if (state == 2) {
-        } else if (state == 1) {
+    inline ~UnkEntryIterValue_A4_b73() {
+        if (state == 1) {
             value.element.Destroy();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
     }
-    __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+    inline void Reset() {
+        if (state == 1) {
             DestroyPair(reinterpret_cast<char*>(this));
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
     }
-    __attribute__((always_inline)) void SetRef(const u32* i, UnkIterEntry_A4_b73* e) {
+    inline void SetRef(const u32* i, UnkIterEntry_A4_b73* e) {
         Reset();
         state = 2;
         ref.index = i;
@@ -86,11 +84,11 @@ struct UnkEntryIter_A4_b73 {
     UnkIterEntry_A4_b73* element;
     UnkEntryIterValue_A4_b73<DestroyPair> current;
 
-    __attribute__((always_inline)) UnkEntryIter_A4_b73(u32 i, UnkIterEntry_A4_b73* e) : index(i), element(e) {
+    inline UnkEntryIter_A4_b73(u32 i, UnkIterEntry_A4_b73* e) : index(i), element(e) {
         if (e)
             current.SetRef(&index, e);
     }
-    __attribute__((always_inline)) UnkEntryIter_A4_b73& operator=(const UnkEntryIter_A4_b73& other) {
+    inline UnkEntryIter_A4_b73& operator=(const UnkEntryIter_A4_b73& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;

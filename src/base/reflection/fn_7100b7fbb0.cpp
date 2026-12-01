@@ -19,7 +19,7 @@ struct UnkWordVector {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    void Reserve(u32 n) {
         if (capacity < n) {
             u64* p = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
             if (data) {
@@ -31,7 +31,7 @@ struct UnkWordVector {
         }
     }
 
-    __attribute__((always_inline)) UnkWordVector(const UnkWordVector& other)
+    UnkWordVector(const UnkWordVector& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
           flags(other.flags), allocator(other.allocator) {
         Reserve(other.capacity);

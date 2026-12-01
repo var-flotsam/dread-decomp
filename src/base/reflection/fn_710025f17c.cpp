@@ -22,7 +22,7 @@ struct UnkResizedVector_710025f17c : CRntVector<T> {
     using CRntVector<T>::CRntVector;
 
     // Resizes to n entries, zeroing the new ones.
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (this->count < n) {
             T* p;
             if (this->capacity >= n) {

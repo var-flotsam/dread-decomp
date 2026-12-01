@@ -17,7 +17,7 @@ struct UnkKeyedPtrs_b52 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Grow(u32 new_capacity) {
+    inline void Grow(u32 new_capacity) {
         if (count >= new_capacity)
             return;
         void** new_values = static_cast<void**>(allocator->Allocate((u64)new_capacity * sizeof(void*), 8, flags));

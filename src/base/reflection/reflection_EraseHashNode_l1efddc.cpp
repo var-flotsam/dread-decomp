@@ -37,7 +37,7 @@ struct UnkHashTable_l1efddc {
     UnkHashNode_l1efddc* tail;
 };
 
-static inline __attribute__((always_inline)) UnkHashNode_l1efddc* EraseNode(UnkHashTable_l1efddc* self, const u64* key) {
+static inline UnkHashNode_l1efddc* EraseNode(UnkHashTable_l1efddc* self, const u64* key) {
     u64 k = *key;
     u32 i = (u32)(k >> 32) ^ (u32)k;
     i %= self->modulus;

@@ -13,13 +13,13 @@
 struct UnkMember_b40 {
     char storage[0x58];
 
-    __attribute__((always_inline)) ~UnkMember_b40() { fn_7100216934(storage); }
+    ~UnkMember_b40() { fn_7100216934(storage); }
 };
 
 struct UnkCountedRef_b40 {
     UnkCountedResource* counted;
 
-    __attribute__((always_inline)) ~UnkCountedRef_b40() {
+    ~UnkCountedRef_b40() {
         if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
@@ -28,7 +28,7 @@ struct UnkCountedRef_b40 {
 // An owned array: its elements destroyed, then the storage handed back to its allocator.
 template <class T>
 struct UnkOwnedVector_b40 : base::global::CRntVector<T> {
-    __attribute__((always_inline)) ~UnkOwnedVector_b40() { this->Free(); }
+    ~UnkOwnedVector_b40() { this->Free(); }
 };
 
 template <int Offset>
@@ -74,13 +74,13 @@ void fn_71001c3a8c(UnkCountedObject_b40<0x78>* self) { self->~UnkCountedObject_b
 struct UnkSubA_b40 {
     char storage[0x130];
 
-    __attribute__((always_inline)) ~UnkSubA_b40() { fn_710019adec(storage); }
+    ~UnkSubA_b40() { fn_710019adec(storage); }
 };
 
 struct UnkSubB_b40 {
     char storage[0x138];
 
-    __attribute__((always_inline)) ~UnkSubB_b40() { fn_7100196e7c(storage); }
+    ~UnkSubB_b40() { fn_7100196e7c(storage); }
 };
 
 struct UnkObject241b_b40 {
@@ -100,7 +100,7 @@ void fn_710016a714(char* self);
 struct UnkSubC_b40 {
     char storage[0x58];
 
-    __attribute__((always_inline)) ~UnkSubC_b40() { fn_710016a714(storage); }
+    ~UnkSubC_b40() { fn_710016a714(storage); }
 };
 
 struct UnkObject247_b40 {

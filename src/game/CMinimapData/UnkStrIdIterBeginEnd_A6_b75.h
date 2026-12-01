@@ -23,19 +23,18 @@ struct UnkStrIdIterValue_A6_b75 {
     };
     s32 state;
 
-    __attribute__((always_inline)) UnkStrIdIterValue_A6_b75(base::global::CStrId* k, E* e) {
+    UnkStrIdIterValue_A6_b75(base::global::CStrId* k, E* e) {
         state = 2;
         ref.key = k;
         ref.element = e;
     }
-    __attribute__((always_inline)) ~UnkStrIdIterValue_A6_b75() { Reset(); }
+    ~UnkStrIdIterValue_A6_b75() { Reset(); }
 
-    __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+    void Reset() {
+        if (state == 1) {
             value.element.~E();
             value.key.Reset();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

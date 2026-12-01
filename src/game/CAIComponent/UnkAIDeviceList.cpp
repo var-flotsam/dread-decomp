@@ -20,7 +20,7 @@ struct UnkAIDeviceList {
 };
 
 void fn_710111521c(UnkAIDeviceList* self) {
-    __builtin_memset(self, 0, sizeof(*self));
+    *self = {};
     self->vtable = g_unk_7101a20998 + 2;
     self->field_0x8 = 0;
     self->field_0x10 = 0;

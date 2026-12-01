@@ -1672,7 +1672,7 @@ address,size,name,name_source,subsystem,status
 0x7100572908,320,fn_7100572908,unknown,ai/behaviortree?,U
 0x7100572a48,32,fn_7100572a48,unknown,unknown,O
 0x7100572a68,316,fn_7100572a68,unknown,unknown,m
-0x7100572ba4,1152,fn_7100572ba4,unknown,game/components?,U
+0x7100572ba4,1152,fn_7100572ba4,unknown,game/components?,O
 0x7100573024,36,fn_7100573024,unknown,unknown,O
 0x7100573048,4,fn_7100573048,unknown,unknown,O
 0x7100573050,180,fn_7100573050,unknown,unknown,O
@@ -3428,7 +3428,7 @@ address,size,name,name_source,subsystem,status
 0x71005b548c,100,CHydrogigaPolypsAttack_InitWaveCountAndTimer,inferred,game/ai?,O
 0x71005b54f0,24,fn_71005b54f0,unknown,game/ai?,O
 0x71005b5508,204,fn_71005b5508,unknown,game/ai?,U
-0x71005b55d4,1328,fn_71005b55d4,unknown,game/ai?,U
+0x71005b55d4,1328,fn_71005b55d4,unknown,game/ai?,O
 0x71005b5b04,1904,fn_71005b5b04,unknown,game/ai?,U
 0x71005b6274,164,fn_71005b6274,unknown,game/ai?,O
 0x71005b6318,8,fn_71005b6318,unknown,game/ai?,O
@@ -3530,7 +3530,7 @@ address,size,name,name_source,subsystem,status
 0x71005ba18c,384,CHydrogigaAIComponent::refl_AddFields,reflection,game/ai,O
 0x71005ba30c,356,CHydrogigaAIComponent::refl_InitClass,reflection,game/ai,O
 0x71005ba470,1476,fn_71005ba470,unknown,game/ai?,U
-0x71005baa34,2760,fn_71005baa34,unknown,game/ai?,U
+0x71005baa34,2760,fn_71005baa34,unknown,game/ai?,O
 0x71005bb4fc,28,fn_71005bb4fc,unknown,game/ai?,O
 0x71005bb518,44,fn_71005bb518,unknown,game/ai?,O
 0x71005bb544,36,fn_71005bb544,unknown,game/ai?,O
@@ -5405,4 +5405,4 @@ address,size,name,name_source,subsystem,status
 0x71005ff90c,32,fn_71005ff90c,unknown,game/ai?,O
 0x71005ff92c,148,fn_71005ff92c,unknown,game/ai?,O
 0x71005ff9c0,384,fn_71005ff9c0,unknown,game/ai?,O
-0x71005ffb40,1620,fn_71005ffb40,unknown,game/ai?,U
+0x71005ffb40,1620,fn_71005ffb40,unknown,game/ai?,O

@@ -53,8 +53,8 @@ struct UnkSampler_710016de34 {
 };
 
 template <class V, void (*Make)(V*, f32), V* UnkTarget_710016de34::*Values>
-__attribute__((always_inline)) inline void SampleIndexed(UnkSampler_710016de34<V>* self, const u32* indices,
-                                                         u32 count) {
+inline void SampleIndexed(UnkSampler_710016de34<V>* self, const u32* indices,
+                          u32 count) {
     if (!count)
         return;
     do {

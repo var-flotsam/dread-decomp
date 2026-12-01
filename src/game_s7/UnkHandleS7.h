@@ -52,7 +52,7 @@ struct UnkHandle : UnkRefCounted {
 // The object's handle, created if it has none yet; null when the object has no slot. T has
 // the slot getter, GetHandleSlot, at vtable offset 0x28.
 template <class T>
-__attribute__((always_inline)) inline UnkRefCounted* Handle(T* obj) {
+inline UnkRefCounted* Handle(T* obj) {
     UnkRefCounted* handle = nullptr;
     if (UnkRefPtr* slot = obj->GetHandleSlot()) {
         handle = slot->ptr;

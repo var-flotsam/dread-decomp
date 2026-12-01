@@ -15,7 +15,7 @@ extern template void UnkSListA_A6_b76::InsertBefore(const u64&, UnkSListA_A6_b76
 extern template void UnkSListB_A6_b76::InsertBefore(const u64&, UnkSListB_A6_b76::Node*);
 
 template <class List>
-static inline __attribute__((always_inline)) void SetAt_A6_b76(List* self, const u32* it, const u64* v) {
+static inline void SetAt_A6_b76(List* self, const u32* it, const u64* v) {
     u32 i = *it;
     if (i >= self->count) {
     push:

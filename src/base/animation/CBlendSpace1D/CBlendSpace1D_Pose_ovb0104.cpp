@@ -96,7 +96,7 @@ struct UnkBlendSlots13 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkBlendSlots13() {
+    ~UnkBlendSlots13() {
         for (u64 i = 0; i < count; ++i)
             data[i].~UnkBlendSpaceSlot13();
         count = 0;
@@ -115,7 +115,7 @@ struct UnkBlendSpace1DDtor13 {
     u8 pad_0x30[0x18];
     UnkBlendSlots13 slots;  // 0x48
 
-    __attribute__((always_inline)) ~UnkBlendSpace1DDtor13() { vtable = &g_unk_7101a19158[2]; }
+    inline ~UnkBlendSpace1DDtor13() { vtable = &g_unk_7101a19158[2]; }
 };
 static_assert(__builtin_offsetof(UnkBlendSpace1DDtor13, slots) == 0x48, "layout");
 
@@ -219,8 +219,8 @@ struct UnkSharedFnPtr {
 
 // shared_ptr<T>'s constructor from a unique_ptr<T, std::function<void(T*)>>&&.
 template <class T, char* Vtable>
-__attribute__((always_inline)) static inline void ConstructShared(UnkSharedFnPtr<T>* self,
-                                                                  std::unique_ptr<T, std::function<void(T*)>>* r) {
+static inline void ConstructShared(UnkSharedFnPtr<T>* self,
+                                   std::unique_ptr<T, std::function<void(T*)>>* r) {
     self->ptr = r->get();
     if (self->ptr == nullptr)
         self->ctrl = nullptr;

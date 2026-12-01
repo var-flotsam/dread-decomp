@@ -16,7 +16,7 @@ struct UnkLightParent {
 };
 
 template <u32 Slot>
-__attribute__((always_inline)) static inline void CallEach(UnkLightParent* self) {
+static inline void CallEach(UnkLightParent* self) {
     UnkLightChild** end = self->children + self->count;
     for (UnkLightChild** p = self->children; p != end; ++p)
         reinterpret_cast<void (*)(UnkLightChild*)>((*p)->vtable[Slot / 8])(*p);
