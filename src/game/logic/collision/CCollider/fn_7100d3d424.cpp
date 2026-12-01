@@ -10,8 +10,10 @@
 #include "base/global/CStrId.h"
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
+#include "game/UnkIdValues.h"
 #include "game/UnkRecord118.h"
 #include "game/UnkRecord60.h"
+#include "game/UnkReleasedStrId.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkUnionRefObject.h"
@@ -19,32 +21,6 @@
 #include "types.h"
 
 using namespace base::global;
-
-// A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement).
-struct UnkReleasedStrId {
-    StringPoolEntry* data;
-
-    // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
-    // reloads the pool.
-    UnkReleasedStrId(UnkReleasedStrId&& other) {
-        StringPoolEntry* d = other.data;
-        data = d;
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkReleasedStrId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkRefObject_7100d3d424 {
     virtual void vf_0x0();
@@ -111,15 +87,6 @@ void fn_7100de4928(UnkCountedIds* self) {
         self->ids[i].~UnkReleasedStrId();
     self->count = 0;
 }
-
-struct UnkIdValues {
-    UnkReleasedStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-
-    UnkIdValues(UnkIdValues&& other)
-        : id(static_cast<UnkReleasedStrId&&>(other.id)), field_0x8(other.field_0x8), field_0xc(other.field_0xc) {}
-};
 
 UnkIdValues* fn_7100ead030(UnkIdValues* self, UnkIdValues* other) {
     if (self != other) {
