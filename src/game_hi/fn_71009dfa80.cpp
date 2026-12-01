@@ -8,6 +8,7 @@
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CSamusHangMovementState/CParams.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAllocator.h"
 #include "game/UnkListener.h"
 #include "game/UnkListenerOwner.h"
@@ -42,8 +43,6 @@ struct UnkStrIdField {
 };
 
 struct UnkLinkList;
-void fn_71009a1f40(void* p);
-void fn_71009b0800(void* p);
 void fn_71009b349c(void* p);
 void fn_71009a61c8(void* p);
 void fn_71009a3fd8(void* p);

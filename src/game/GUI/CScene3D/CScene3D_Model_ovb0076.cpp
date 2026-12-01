@@ -8,6 +8,7 @@
 
 #include "base/UnkChainedMap.h"
 #include "base/UnkSList.h"
+#include "base/file/CPackManagerDevice.h"
 #include "base/global/CRntVector.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
@@ -20,6 +21,7 @@
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU315.h"
@@ -306,8 +308,6 @@ static inline CRntString Concat_ovb0076(const CRntString& a, const char* b) { re
 
 static inline void Assign_ovb0076(CRntString* self, const CRntString& other) { CRntString_Assign(self, &other); }
 
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
-
 static inline base::file::UnkFileDevice* FileDevice_ovb0076() {
     if (!g_unk_7101d4d828) {
         auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
@@ -323,7 +323,6 @@ struct UnkScenePathId_ovb0076 : base::global::FilePathStrIdBase {
     ~UnkScenePathId_ovb0076() { reinterpret_cast<base::global::CFilePathStrId*>(this)->~CFilePathStrId(); }
 };
 
-bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);  // unloads
 void fn_71011f5cd0(UnkGuiFrame* frame);
 
 static inline void Unload_ovb0076(base::file::UnkFileDevice* device, const UnkScenePathId_ovb0076& path) {

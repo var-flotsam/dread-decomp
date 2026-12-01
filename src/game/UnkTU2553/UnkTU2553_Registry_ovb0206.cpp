@@ -154,7 +154,6 @@ void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
 void fn_71011a2dac(UnkGameManagerSub_0x608* env);
 void fn_7100dea304(UnkGameManager* self, void* object);
 void fn_7100dec088(UnkGameManager* self);
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 struct UnkNode_decc8c {
     struct UnkEntry {
@@ -328,9 +327,6 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         }
     }
 };
-
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
-bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);
 
 static inline base::file::UnkFileDevice* PackSets_e00b48() {
     base::file::UnkFileDevice* object = g_unk_7101d4d828;

@@ -4,12 +4,12 @@
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU23.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 
 // As src/game/CSubAreaManager.cpp declares it.
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 void fn_7100089850(base::file::UnkFileDevice* self, const CFilePathStrId* path, u32 flags);
 
 struct UnkSubAreaPaths_b49a6 {

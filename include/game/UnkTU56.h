@@ -21,3 +21,5 @@ void fn_710007c080(base::global::CRntFile* file, void* data, u32 flags, u64 size
 s64 CRntFile_WriteFormat(void* stream, const char* format, ...);
 u64 fn_710007c70c(base::global::CRntFile* file, void* dest, u64 size);
 bool fn_710007c1ac(UnkFileReader* self, const UnkStrPair_0x10* path, const base::global::CRntString* mode);
+// Reads a string from the stream into `buf`.
+void fn_710007ca94(base::global::CRntFile* file, char* buf);

@@ -7,3 +7,7 @@
 
 struct UnkRequester;
 bool fn_7100424b50(UnkRequester* self, void* request, u32 flag);
+
+// CChozoCommanderAirAttack's vtable (stored after CChozoCommanderAttack's by the copy constructors of
+// the air attacks).
+extern void* g_unk_7101a35018[];

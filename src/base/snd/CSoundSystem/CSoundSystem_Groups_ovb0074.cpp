@@ -65,8 +65,7 @@ void fn_7100107eb8(UnkSoundSystemFlags_ovb0074* self, bool on, s32 index) {
 }
 
 void fn_71000fd0cc(void* member, bool on, const u32* mask);
-struct UnkSoundSystemATK;
-void fn_71000fbce0(UnkSoundSystemATK* self, bool on, const s32* mask);
+using base::snd::UnkSoundSystemATK;
 
 struct UnkSoundSystemMasks_ovb0074 {
     void** vtable;

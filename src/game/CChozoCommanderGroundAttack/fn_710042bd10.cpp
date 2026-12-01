@@ -1,9 +1,8 @@
 // Copy constructor of a layered class.
+#include "game/CAttack.h"
+#include "game/CChozoCommanderAttack.h"
+#include "game/CChozoCommanderGroundAttack.h"
 #include "types.h"
-
-extern void* g_unk_7101a24060[];
-extern void* g_unk_7101a35248[];
-extern void* g_unk_7101a356c8[];
 
 void fn_710042bd10(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];

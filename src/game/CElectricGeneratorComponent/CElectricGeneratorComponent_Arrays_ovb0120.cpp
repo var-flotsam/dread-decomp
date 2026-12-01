@@ -43,7 +43,6 @@ void fn_7100a7c7b0(UnkElectricGenerator_ovb0120* self) {
 }
 
 struct UnkSubAreaRecord_0x188;
-void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 
 // A 0x188-byte record built, moved and destroyed out of line.
 struct UnkGeneratorRecord_ovb0120;
