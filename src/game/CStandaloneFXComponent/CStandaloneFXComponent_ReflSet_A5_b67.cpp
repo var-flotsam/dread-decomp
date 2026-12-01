@@ -85,7 +85,7 @@ UnkReflValue fn_7100815304(void*, char* obj, UnkReflValue* const* args) {
     self->pos[2] = v[2];
     if (self->fx) {
         UnkMatrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
-                                      reinterpret_cast<const UnkVec3f&>(g_unk_71016477a8));
+                                      reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);
     }
@@ -102,7 +102,7 @@ UnkReflValue fn_710081541c(void*, char* obj, UnkReflValue* const* args) {
     angle[2] = v[2];
     if (self->fx) {
         UnkMatrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
-                                      reinterpret_cast<const UnkVec3f&>(g_unk_71016477a8));
+                                      reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);
     }

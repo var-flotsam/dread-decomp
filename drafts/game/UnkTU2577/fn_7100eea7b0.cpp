@@ -17,7 +17,7 @@
 
 struct UnkRefl_fn_7100a48b60;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(void*);
 
 struct UnkZoneLogicShape_leea7b0 {

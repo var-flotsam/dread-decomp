@@ -200,8 +200,10 @@ _normaliser: SymbolNormaliser | None = None
 
 
 def normalise_symbol(symbol: str) -> str:
-    """SymbolNormaliser over data/names.csv, read once."""
+    """SymbolNormaliser over data/names.csv, read once; then a global data/global_names.csv names is spelled as
+    its g_unk_<addr> placeholder (tools/dread/global_names.py)."""
     global _normaliser
     if _normaliser is None:
         _normaliser = SymbolNormaliser(read())
-    return _normaliser(symbol)
+    from dread import global_names
+    return global_names.normalise_symbol(_normaliser(symbol))

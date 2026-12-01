@@ -1364,8 +1364,8 @@ struct UnkCastRegisterList {
 template <class Tag, u32 Src, u32 Dst, u32 Sub, u32 Off>
 bool refl_CallAndCastFieldRegister(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
-    UnkReflObject* o = *reinterpret_cast<UnkReflObject**>(self + Src);
-    *reinterpret_cast<UnkReflObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
+    ReflectedObject* o = *reinterpret_cast<ReflectedObject**>(self + Src);
+    *reinterpret_cast<ReflectedObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
     char* sub = self + Sub;
     reinterpret_cast<UnkCastRegisterList*>(self + 0x1618)->Push(sub);
     // Loaded after the push: the store may alias the cached pointer.

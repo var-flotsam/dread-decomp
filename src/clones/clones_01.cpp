@@ -1038,12 +1038,12 @@ struct UnkClone_fn_71003bcc38;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71003bcc38>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71003bdae8;
 const base::reflection::CType* fn_71003be47c();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71003bdae8> {
     static const CType* type() { return fn_71003be47c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003bdae8, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003bdae8, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003becb8;
 const base::reflection::CType* fn_71003beff4();
 bool fn_710066193c(char* s);
@@ -1085,7 +1085,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71003c24cc> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71003c24cc>*);
 struct UnkClone_fn_71003c2564;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71003c2564>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71003c2564>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003c2df0;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_71003c2df0(void* e) {
@@ -1143,12 +1143,12 @@ void fn_71003d3450(void* e) {
 }
 struct UnkClone_fn_71003d38f8;
 const base::reflection::CType* fn_71003d8d48();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71003d38f8> {
     static const CType* type() { return fn_71003d8d48(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003d38f8, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003d38f8, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003da67c;
 const base::reflection::CType* fn_71003db8dc();
 bool fn_710066193c(char* s);
@@ -1190,12 +1190,12 @@ void fn_71003e0250(void* e) {
 }
 struct UnkClone_fn_71003e08a8;
 const base::reflection::CType* fn_71003e1af4();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71003e08a8> {
     static const CType* type() { return fn_71003e1af4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003e08a8, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003e08a8, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003e12a0;
 extern char g_unk_7101a2fa38[];
 extern char g_unk_7101a22d48[];
@@ -1353,12 +1353,12 @@ void fn_71003ea178(void* e) {
 }
 struct UnkClone_fn_71003ea558;
 const base::reflection::CType* fn_71003ef1a4();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71003ea558> {
     static const CType* type() { return fn_71003ef1a4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003ea558, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71003ea558, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003eae48;
 extern char g_unk_7101a31160[];
 extern char g_unk_7101a22d48[];
@@ -1483,7 +1483,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71003fe580> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71003fe580>*);
 struct UnkClone_fn_71003fe618;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71003fe618>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71003fe618>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003ff338;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71003ff338>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71003ffafc;
@@ -1747,20 +1747,20 @@ template <> struct base::reflection::UnkFieldTraits<UnkClone_fn_7100422470> {
 template base::reflection::UnkReflValue base::reflection::refl_GetFieldValue<UnkClone_fn_7100422470, u32, 0xfc>(void*, char*);
 struct UnkClone_fn_7100424af0;
 const base::reflection::CType* fn_710041b5b4();
-void fn_710042673c(char* s, base::reflection::UnkReflObject* a);
+void fn_710042673c(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100424af0> {
     static const CType* type() { return fn_710041b5b4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042673c(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042673c(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100424af0, 0x48>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100424af0, 0x48>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004250ac;
 const base::reflection::CType* fn_710041b994();
-void fn_7100424af0(char* s, base::reflection::UnkReflObject* a);
+void fn_7100424af0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004250ac> {
     static const CType* type() { return fn_710041b994(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100424af0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100424af0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004250ac, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004250ac, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100425e24;
 extern char g_unk_7101a35130[];
 extern char g_unk_7101a22d48[];
@@ -1791,20 +1791,20 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_7100425eb4> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_7100425eb4, 0x68>(char*);
 struct UnkClone_fn_710042673c;
 const base::reflection::CType* fn_710041c7bc();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042673c> {
     static const CType* type() { return fn_710041c7bc(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042673c, 0x30>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042673c, 0x30>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100427ac4;
 const base::reflection::CType* fn_710041ce24();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100427ac4> {
     static const CType* type() { return fn_710041ce24(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100427ac4, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100427ac4, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100427fb4;
 const base::reflection::CType* fn_710044e708();
 void fn_7100453dcc(char*);
@@ -1815,12 +1815,12 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100427fb4> {
 template void base::refl_CastThenCall<UnkClone_fn_7100427fb4, 0x240>(char*);
 struct UnkClone_fn_710042879c;
 const base::reflection::CType* fn_710041d204();
-void fn_7100424af0(char* s, base::reflection::UnkReflObject* a);
+void fn_7100424af0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042879c> {
     static const CType* type() { return fn_710041d204(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100424af0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100424af0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042879c, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042879c, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042a1ec;
 extern char g_unk_7101a35498[];
 extern char g_unk_7101a22d48[];
@@ -1851,12 +1851,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_710042a27c> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_710042a27c, 0x88>(char*);
 struct UnkClone_fn_710042ab7c;
 const base::reflection::CType* fn_710041e5bc();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042ab7c> {
     static const CType* type() { return fn_710041e5bc(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042ab7c, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042ab7c, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042b2d0;
 extern char g_unk_7101a355b0[];
 void fn_71003606c0(char*);
@@ -1867,28 +1867,28 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_710042b2d0> {
 template void base::refl_Dtor<UnkClone_fn_710042b2d0, base::UnkRefPtrAt<0x58>>(char*);
 struct UnkClone_fn_710042bad8;
 const base::reflection::CType* fn_710041eb34();
-void fn_710042673c(char* s, base::reflection::UnkReflObject* a);
+void fn_710042673c(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042bad8> {
     static const CType* type() { return fn_710041eb34(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042673c(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042673c(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042bad8, 0x48>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042bad8, 0x48>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042c190;
 const base::reflection::CType* fn_710041f164();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042c190> {
     static const CType* type() { return fn_710041f164(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042c190, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042c190, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042c980;
 const base::reflection::CType* fn_710041f6d4();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042c980> {
     static const CType* type() { return fn_710041f6d4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042c980, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042c980, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042dd54;
 extern char g_unk_7101a358f8[];
 extern char g_unk_7101a22d48[];
@@ -1919,12 +1919,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_710042dde4> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_710042dde4, 0x78>(char*);
 struct UnkClone_fn_710042e670;
 const base::reflection::CType* fn_710041fd04();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710042e670> {
     static const CType* type() { return fn_710041fd04(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042e670, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710042e670, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710042f998;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_710042f998(void* e) {
@@ -1957,7 +1957,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_7100433738> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_7100433738>*);
 struct UnkClone_fn_71004337d0;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71004337d0>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71004337d0>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100434b3c;
 template void base::refl_AddF32<UnkClone_fn_7100434b3c, 0x140>(char*, f32);
 struct UnkClone_fn_7100434b7c;
@@ -1970,20 +1970,20 @@ struct UnkClone_fn_7100434c78;
 template void base::refl_AddF32<UnkClone_fn_7100434c78, 0x140>(char*, f32);
 struct UnkClone_fn_7100435160;
 const base::reflection::CType* fn_7100420884();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100435160> {
     static const CType* type() { return fn_7100420884(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100435160, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100435160, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004374d0;
 const base::reflection::CType* fn_7100421184();
-void fn_7100424af0(char* s, base::reflection::UnkReflObject* a);
+void fn_7100424af0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004374d0> {
     static const CType* type() { return fn_7100421184(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100424af0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100424af0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004374d0, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004374d0, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100438074;
 extern char g_unk_7101a35e48[];
 extern char g_unk_7101a22d48[];
@@ -2014,20 +2014,20 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_7100438104> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_7100438104, 0x60>(char*);
 struct UnkClone_fn_71004389e4;
 const base::reflection::CType* fn_7100421904();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004389e4> {
     static const CType* type() { return fn_7100421904(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004389e4, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004389e4, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710043a36c;
 const base::reflection::CType* fn_71004225d4();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710043a36c> {
     static const CType* type() { return fn_71004225d4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710043a36c, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710043a36c, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710043adac;
 extern char g_unk_7101a36078[];
 void fn_71003606c0(char*);
@@ -2038,12 +2038,12 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_710043adac> {
 template void base::refl_Dtor<UnkClone_fn_710043adac, base::UnkRefPtrAt<0x58>>(char*);
 struct UnkClone_fn_710043b630;
 const base::reflection::CType* fn_7100422b24();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710043b630> {
     static const CType* type() { return fn_7100422b24(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710043b630, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710043b630, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710043c8d8;
 extern char g_unk_7101a36190[];
 extern char g_unk_7101a22d48[];
@@ -2111,7 +2111,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_7100441a20> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_7100441a20>*);
 struct UnkClone_fn_7100441ab8;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_7100441ab8>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_7100441ab8>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710044317c;
 template void base::refl_AddF32<UnkClone_fn_710044317c, 0x140>(char*, f32);
 struct UnkClone_fn_71004431c0;
@@ -2132,30 +2132,30 @@ struct UnkClone_fn_71004435a8;
 template void base::refl_AddF32<UnkClone_fn_71004435a8, 0x140>(char*, f32);
 struct UnkClone_fn_7100443b24;
 const base::reflection::CType* fn_71004232e4();
-void fn_7100424af0(char* s, base::reflection::UnkReflObject* a);
+void fn_7100424af0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100443b24> {
     static const CType* type() { return fn_71004232e4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100424af0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100424af0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100443b24, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100443b24, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100443d5c;
 template UnkCloneElem<UnkClone_fn_7100443d5c, 8>& base::global::CRntVector<UnkCloneElem<UnkClone_fn_7100443d5c, 8>>::GrowAt(u32);
 struct UnkClone_fn_7100446170;
 const base::reflection::CType* fn_7100423d24();
-void fn_710042673c(char* s, base::reflection::UnkReflObject* a);
+void fn_710042673c(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100446170> {
     static const CType* type() { return fn_7100423d24(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042673c(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042673c(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100446170, 0x48>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100446170, 0x48>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100446744;
 const base::reflection::CType* fn_71004240d4();
-void fn_710042bad8(char* s, base::reflection::UnkReflObject* a);
+void fn_710042bad8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100446744> {
     static const CType* type() { return fn_71004240d4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710042bad8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710042bad8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100446744, 0x50>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100446744, 0x50>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710044ce04;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710044ce04>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71004567dc;
@@ -2280,12 +2280,12 @@ struct UnkClone_fn_71004639d0;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71004639d0>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71004649f0;
 const base::reflection::CType* fn_710045eb2c();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004649f0> {
     static const CType* type() { return fn_710045eb2c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004649f0, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004649f0, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004677a0;
 extern char g_unk_7101a383a0[];
 void fn_71003606c0(char*);
@@ -2296,20 +2296,20 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_71004677a0> {
 template void base::refl_Dtor<UnkClone_fn_71004677a0, base::UnkRefPtrAt<0x60>>(char*);
 struct UnkClone_fn_7100468248;
 const base::reflection::CType* fn_7100461944();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100468248> {
     static const CType* type() { return fn_7100461944(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100468248, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100468248, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004696bc;
 const base::reflection::CType* fn_71004626bc();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004696bc> {
     static const CType* type() { return fn_71004626bc(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004696bc, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004696bc, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100469c04;
 extern char g_unk_7101a24060[];
 extern char g_unk_7101a38590[];
@@ -2328,12 +2328,12 @@ template <> struct base::UnkCallTraits<UnkClone_fn_7100469c40> {
 template void base::refl_CopyCtor2<UnkClone_fn_7100469c40>(char*, const char*);
 struct UnkClone_fn_710046a1c8;
 const base::reflection::CType* fn_7100463c8c();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710046a1c8> {
     static const CType* type() { return fn_7100463c8c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710046a1c8, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710046a1c8, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710046d724;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710046d724>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_710046e2e0;
@@ -2396,12 +2396,12 @@ struct UnkClone_fn_710047fc00;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710047fc00>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_710048069c;
 const base::reflection::CType* fn_710047b830();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710048069c> {
     static const CType* type() { return fn_710047b830(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710048069c, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710048069c, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100480f00;
 extern char g_unk_7101a3b040[];
 extern char g_unk_7101a22d48[];
@@ -2432,12 +2432,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_7100480f90> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_7100480f90, 0x48>(char*);
 struct UnkClone_fn_7100481794;
 const base::reflection::CType* fn_710047c45c();
-void fn_7100494c30(char* s, base::reflection::UnkReflObject* a);
+void fn_7100494c30(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100481794> {
     static const CType* type() { return fn_710047c45c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100494c30(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100494c30(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100481794, 0x48>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100481794, 0x48>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100481cf8;
 extern char g_unk_7101a3b140[];
 extern char g_unk_7101a22d48[];
@@ -2468,12 +2468,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_7100481d88> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_7100481d88, 0x50>(char*);
 struct UnkClone_fn_71004825c4;
 const base::reflection::CType* fn_710047d5d8();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004825c4> {
     static const CType* type() { return fn_710047d5d8(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004825c4, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004825c4, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710048327c;
 extern char g_unk_7101a3b240[];
 extern char g_unk_7101a22d48[];
@@ -2504,12 +2504,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_710048330c> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_710048330c, 0x48>(char*);
 struct UnkClone_fn_7100483b88;
 const base::reflection::CType* fn_710047e440();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100483b88> {
     static const CType* type() { return fn_710047e440(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100483b88, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100483b88, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100485270;
 extern char g_unk_7101a3b338[];
 extern char g_unk_7101a22d48[];
@@ -2577,7 +2577,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_710048a9d0> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_710048a9d0>*);
 struct UnkClone_fn_710048aa68;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710048aa68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710048aa68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710048c28c;
 template void base::refl_AddF32<UnkClone_fn_710048c28c, 0x138>(char*, f32);
 struct UnkClone_fn_710048c2f4;
@@ -2594,12 +2594,12 @@ struct UnkClone_fn_710048c56c;
 template void base::refl_AddF32<UnkClone_fn_710048c56c, 0x138>(char*, f32);
 struct UnkClone_fn_710048cb88;
 const base::reflection::CType* fn_710047febc();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710048cb88> {
     static const CType* type() { return fn_710047febc(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710048cb88, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710048cb88, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100490624;
 const base::reflection::CType* fn_710048ffac();
 bool fn_7100ac3108(char* s);
@@ -2628,36 +2628,36 @@ struct UnkClone_fn_7100492bb4;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_7100492bb4>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_7100493640;
 const base::reflection::CType* fn_7100490a88();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100493640> {
     static const CType* type() { return fn_7100490a88(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100493640, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100493640, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710049418c;
 const base::reflection::CType* fn_7100491578();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710049418c> {
     static const CType* type() { return fn_7100491578(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710049418c, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710049418c, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100494c30;
 const base::reflection::CType* fn_710049219c();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100494c30> {
     static const CType* type() { return fn_710049219c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100494c30, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100494c30, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100495474;
 const base::reflection::CType* fn_7100492e70();
-void fn_7100493640(char* s, base::reflection::UnkReflObject* a);
+void fn_7100493640(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100495474> {
     static const CType* type() { return fn_7100492e70(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100493640(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100493640(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100495474, 0x40>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100495474, 0x40>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710049604c;
 extern char g_unk_7101a3c9b0[];
 extern char g_unk_7101a22d48[];
@@ -2709,12 +2709,12 @@ void fn_710049e0e0(void* e) {
 }
 struct UnkClone_fn_710049e518;
 const base::reflection::CType* fn_710049da88();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710049e518> {
     static const CType* type() { return fn_710049da88(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710049e518, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710049e518, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710049ed68;
 extern char g_unk_7101a3d4d0[];
 extern char g_unk_7101a22d48[];
@@ -3188,20 +3188,20 @@ struct UnkClone_fn_71004c0358;
 template base::global::CRntVector<UnkClonePolyElem<UnkClone_fn_71004c0358, UnkClonePolyB, 0x18>>& base::global::CRntVector<UnkClonePolyElem<UnkClone_fn_71004c0358, UnkClonePolyB, 0x18>>::operator=(base::global::CRntVector<UnkClonePolyElem<UnkClone_fn_71004c0358, UnkClonePolyB, 0x18>>&&);
 struct UnkClone_fn_71004c18e0;
 const base::reflection::CType* fn_71004a0534();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004c18e0> {
     static const CType* type() { return fn_71004a0534(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c18e0, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c18e0, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c26ec;
 const base::reflection::CType* fn_71004a13bc();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004c26ec> {
     static const CType* type() { return fn_71004a13bc(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c26ec, 0x68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c26ec, 0x68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c2b54;
 const base::reflection::CType* fn_71004cf318();
 void fn_71004d499c(char*);
@@ -3240,20 +3240,20 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_71004c2c5c> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_71004c2c5c, 0x78>(char*);
 struct UnkClone_fn_71004c3604;
 const base::reflection::CType* fn_71004a4bb4();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004c3604> {
     static const CType* type() { return fn_71004a4bb4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c3604, 0x68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c3604, 0x68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c6564;
 const base::reflection::CType* fn_71004add20();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004c6564> {
     static const CType* type() { return fn_71004add20(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c6564, 0x118>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c6564, 0x118>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c8824;
 extern char g_unk_7101a3e820[];
 template <> struct base::UnkValueHolderTraits<UnkClone_fn_71004c8824> {
@@ -3273,17 +3273,17 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71004c886c> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71004c886c>*);
 struct UnkClone_fn_71004c8904;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71004c8904>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71004c8904>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c9340;
 template void base::refl_AddF32<UnkClone_fn_71004c9340, 0x2e8>(char*, f32);
 struct UnkClone_fn_71004c987c;
 const base::reflection::CType* fn_71004b4060();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004c987c> {
     static const CType* type() { return fn_71004b4060(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c987c, 0x68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004c987c, 0x68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004c9d5c;
 extern char g_unk_7101a3e8b8[];
 extern char g_unk_7101a22d48[];
@@ -3314,12 +3314,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_71004c9dec> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_71004c9dec, 0x70>(char*);
 struct UnkClone_fn_71004ca6a0;
 const base::reflection::CType* fn_71004b4bc4();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004ca6a0> {
     static const CType* type() { return fn_71004b4bc4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004ca6a0, 0x68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004ca6a0, 0x68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004caa48;
 const base::reflection::CType* fn_71004cf318();
 void fn_71004d499c(char*);
@@ -3358,12 +3358,12 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_71004cab50> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_71004cab50, 0x78>(char*);
 struct UnkClone_fn_71004cb4f4;
 const base::reflection::CType* fn_71004b9584();
-void fn_71004c18e0(char* s, base::reflection::UnkReflObject* a);
+void fn_71004c18e0(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004cb4f4> {
     static const CType* type() { return fn_71004b9584(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71004c18e0(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71004c18e0(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004cb4f4, 0x68>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004cb4f4, 0x68>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004cdb44;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71004cdb44>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71004d732c;
@@ -3460,12 +3460,12 @@ template <> struct base::UnkDtorCallTraits<UnkClone_fn_71004e3c24> {
 template void base::refl_DtorCallClear<UnkClone_fn_71004e3c24, u64, 0x468>(char*);
 struct UnkClone_fn_71004e4478;
 const base::reflection::CType* fn_71004e3d14();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004e4478> {
     static const CType* type() { return fn_71004e3d14(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004e4478, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004e4478, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004e64a0;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_71004e64a0(void* e) {
@@ -3497,12 +3497,12 @@ template <> struct base::reflection::UnkCastRegisterTraits<UnkClone_fn_71004e7a7
 template bool base::reflection::refl_CallAndCastFieldRegister<UnkClone_fn_71004e7a7c, 0x10, 0x14730, 0x146d0, 0x510>(char*);
 struct UnkClone_fn_71004e8ea0;
 const base::reflection::CType* fn_71004e8674();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71004e8ea0> {
     static const CType* type() { return fn_71004e8674(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004e8ea0, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71004e8ea0, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71004eafa0;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_71004eafa0(void* e) {
@@ -3693,7 +3693,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71005103a4> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71005103a4>*);
 struct UnkClone_fn_710051043c;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710051043c>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710051043c>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100513e80;
 extern char g_unk_7101a47aa0[];
 extern char g_unk_7101a22d48[];
@@ -4476,12 +4476,12 @@ template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710057f9a4> {
 template bool base::reflection::refl_CallAndCastField<UnkClone_fn_710057f9a4, 0x10, 0x5d0>(char*);
 struct UnkClone_fn_7100580288;
 const base::reflection::CType* fn_710057fbf4();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100580288> {
     static const CType* type() { return fn_710057fbf4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100580288, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100580288, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005813a0;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71005813a0>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_7100581878;
@@ -4508,20 +4508,20 @@ template <> struct base::reflection::UnkCastRegisterTraits<UnkClone_fn_7100581d3
 template bool base::reflection::refl_CallAndCastFieldRegister<UnkClone_fn_7100581d30, 0x10, 0x14700, 0x146c8, 0x510>(char*);
 struct UnkClone_fn_7100583e14;
 const base::reflection::CType* fn_7100583110();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100583e14> {
     static const CType* type() { return fn_7100583110(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100583e14, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100583e14, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005869d0;
 const base::reflection::CType* fn_7100583724();
-void fn_710058e428(char* s, base::reflection::UnkReflObject* a);
+void fn_710058e428(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005869d0> {
     static const CType* type() { return fn_7100583724(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_710058e428(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_710058e428(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005869d0, 0x70>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005869d0, 0x70>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710058a5f8;
 const base::reflection::CType* fn_71005893b8();
 bool fn_7100ac73c8(char* s);
@@ -4543,12 +4543,12 @@ void fn_710058dd38(void* e) {
 }
 struct UnkClone_fn_710058e428;
 const base::reflection::CType* fn_710058cb04();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_710058e428> {
     static const CType* type() { return fn_710058cb04(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710058e428, 0x30>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_710058e428, 0x30>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_710059015c;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710059015c>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71005906e0;
@@ -4607,20 +4607,20 @@ template <> struct base::UnkLinkTraits<UnkClone_fn_7100594400> {
 template void base::refl_LinkedDeletingDtor<UnkClone_fn_7100594400, 0x38>(char*);
 struct UnkClone_fn_7100594488;
 const base::reflection::CType* fn_7100592874();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_7100594488> {
     static const CType* type() { return fn_7100592874(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100594488, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_7100594488, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005968b4;
 const base::reflection::CType* fn_710059347c();
-void fn_7100594488(char* s, base::reflection::UnkReflObject* a);
+void fn_7100594488(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005968b4> {
     static const CType* type() { return fn_710059347c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_7100594488(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_7100594488(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005968b4, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005968b4, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100598718;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_7100598718>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71005989d0;
@@ -4701,12 +4701,12 @@ void fn_71005a0488(void* e) {
 }
 struct UnkClone_fn_71005a09e8;
 const base::reflection::CType* fn_710059f360();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005a09e8> {
     static const CType* type() { return fn_710059f360(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005a09e8, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005a09e8, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005a1138;
 extern char g_unk_7101a4e298[];
 extern char g_unk_7101a22d48[];
@@ -4876,12 +4876,12 @@ struct UnkClone_fn_71005b1c14;
 template void base::refl_End(const base::global::CRntVector<UnkCloneOwner<UnkClone_fn_71005b1c14>>*, base::UnkCollectionIter<UnkCloneOwner<UnkClone_fn_71005b1c14>>*);
 struct UnkClone_fn_71005b2bf8;
 const base::reflection::CType* fn_71005acc60();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005b2bf8> {
     static const CType* type() { return fn_71005acc60(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b2bf8, 0x58>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b2bf8, 0x58>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005b3090;
 extern char g_unk_7101a504d0[];
 void fn_71003606c0(char*);
@@ -4900,12 +4900,12 @@ template <> struct base::UnkCallTraits<UnkClone_fn_71005b3168> {
 template void base::refl_StrIdVecDeletingDtor<UnkClone_fn_71005b3168, 0x28>(char*);
 struct UnkClone_fn_71005b3978;
 const base::reflection::CType* fn_71005ad144();
-void fn_71005b2bf8(char* s, base::reflection::UnkReflObject* a);
+void fn_71005b2bf8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005b3978> {
     static const CType* type() { return fn_71005ad144(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71005b2bf8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71005b2bf8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b3978, 0x60>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b3978, 0x60>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005b4018;
 extern char g_unk_7101a505c8[];
 extern char g_unk_7101a22d48[];
@@ -4950,12 +4950,12 @@ template <> struct base::UnkCopyCtorTraits<UnkClone_fn_71005b4eac> {
 template void base::refl_StrIdVecRecordCopyCtor<UnkClone_fn_71005b4eac>(char*, const char*);
 struct UnkClone_fn_71005b542c;
 const base::reflection::CType* fn_71005af03c();
-void fn_71005b2bf8(char* s, base::reflection::UnkReflObject* a);
+void fn_71005b2bf8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005b542c> {
     static const CType* type() { return fn_71005af03c(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71005b2bf8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71005b2bf8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b542c, 0x60>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005b542c, 0x60>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005b6610;
 extern char g_unk_7101a504d0[];
 void fn_71003606c0(char*);
@@ -5041,19 +5041,19 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71005c3fd8> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71005c3fd8>*);
 struct UnkClone_fn_71005c4070;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71005c4070>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71005c4070>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005c41bc;
 template void base::UnkDeferredSet<UnkClone_fn_71005c41bc>::Add(UnkClone_fn_71005c41bc*);
 struct UnkClone_fn_71005c4828;
 template void base::UnkDeferredSet<UnkClone_fn_71005c4828>::Remove(UnkClone_fn_71005c4828*);
 struct UnkClone_fn_71005c5478;
 const base::reflection::CType* fn_71005c49d4();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005c5478> {
     static const CType* type() { return fn_71005c49d4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005c5478, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005c5478, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005c5818;
 extern char g_unk_7101a515e8[];
 extern char g_unk_7101a22d48[];
@@ -5092,12 +5092,12 @@ void fn_71005c6058(void* e) {
 }
 struct UnkClone_fn_71005c63d0;
 const base::reflection::CType* fn_71005c4db4();
-void fn_71003606c8(char* s, base::reflection::UnkReflObject* a);
+void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);
 template <> struct base::reflection::UnkCastTraits<UnkClone_fn_71005c63d0> {
     static const CType* type() { return fn_71005c4db4(); }
-    static void base(char* s, base::reflection::UnkReflObject* a) { fn_71003606c8(s, a); }
+    static void base(char* s, base::reflection::ReflectedObject* a) { fn_71003606c8(s, a); }
 };
-template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005c63d0, 0x28>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_CallAndCastArg<UnkClone_fn_71005c63d0, 0x28>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71005c7290;
 extern char g_unk_7101a516e0[];
 extern char g_unk_7101a22d48[];

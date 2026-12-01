@@ -51,6 +51,10 @@ jobs:
       # hand-written code still using a renamed function's fn_<addr> placeholder.
       - name: Name map
         run: python tools/rename.py --check
+      # The global name map (data/global_names.csv, tools/rename_global.py): valid rows, and no hand-written
+      # code still spelling a named global's g_unk_<addr> placeholder or asm label.
+      - name: Global name map
+        run: python tools/rename_global.py --check
       - name: Command index current (docs/commands.md)
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)

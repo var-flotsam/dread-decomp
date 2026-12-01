@@ -20,7 +20,8 @@ data/data_map.csv columns: section,start,end,unit,anchors
 
 Usage:
   python tools/data_map.py --version 2.1.0        # scan the original, write data/data_map.csv, print the evidence
-  python tools/data_map.py --address 7101a1e1b8   # the unit of a data address (reads data/ only)
+  python tools/data_map.py --address 7101a1e1b8   # the unit of a data address (reads data/ only); also
+                                                  # g_unk_<addr>, or a name data/global_names.csv gives
 The scan reads the user's own dump; the query mode needs no game data.
 """
 
@@ -196,13 +197,28 @@ def scan(version: str) -> tuple[dict[int, set[int]], dict[str, tuple[int, int]]]
     return named, sections
 
 
+def parse_address(text: str) -> int | None:
+    """A data address from `text`: hex (0x optional), g_unk_<addr>/unk_<addr>, or a global's name in
+    data/global_names.csv (tools/rename_global.py)."""
+    from dread import global_names
+    hit = global_names.address(text)
+    if hit is not None:
+        return hit
+    try:
+        return int(text.removeprefix("g_unk_").removeprefix("unk_"), 16)
+    except ValueError:
+        return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", help="scan orig/<version> and write data/data_map.csv")
     ap.add_argument("--address", help="print the unit of a data address")
     args = ap.parse_args()
     if args.address:
-        address = int(args.address.removeprefix("g_unk_").removeprefix("unk_"), 16)
+        address = parse_address(args.address)
+        if address is None:
+            ap.error(f"{args.address}: not an address, g_unk_<addr> or a name data/global_names.csv gives")
         unit = finder(load())(address)
         if unit is None:
             print(f"0x{address:x}: in no unit's span (between two units, or outside .data and .bss)")

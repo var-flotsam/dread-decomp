@@ -14,7 +14,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkRefl_fn_710031cd8c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
 s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);

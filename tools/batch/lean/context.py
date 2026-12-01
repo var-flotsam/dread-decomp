@@ -14,6 +14,24 @@ SYM_RE = re.compile(r"\b(fn|g_unk)_([0-9a-f]{10})\b")
 DECL_STOP = re.compile(r"(if|return|for|while|else|do|switch|case)|[{}]")
 
 
+def global_label(address):
+    """How the sources spell the global at `address`: its data/global_names.csv name, else g_unk_<addr>."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import global_names
+    return global_names.label(address)
+
+
+def symbol_re():
+    """(SYM_RE with the globals data/global_names.csv names, by the identifier their declarations spell;
+    {that identifier: the global's qualified name})."""
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import global_names
+    full = {r["name"].rpartition("::")[2]: r["name"] for r in global_names.read()}
+    return re.compile("|".join([SYM_RE.pattern, *(rf"\b{re.escape(n)}\b" for n in sorted(full))])), full
+
+
 def load_functions():
     """address -> (size, name, status) from data/functions."""
     funcs = {}
@@ -68,7 +86,7 @@ class Binary:
         lines, pages, syms = [], {}, set()
 
         def name(a):
-            n = funcs[a][1] if a in funcs else f"g_unk_{a:x}"
+            n = funcs[a][1] if a in funcs else global_label(a)
             syms.add(n)
             return n
 
@@ -104,20 +122,23 @@ class Binary:
 
 
 def header_index():
-    """fn_/g_unk_ name -> (header relative to include/, its declaration line), first declaration wins."""
+    """fn_/g_unk_ name (or a named global's, as disasm spells it) -> (header relative to include/, its declaration
+    line), first declaration wins."""
     idx = {}
+    sym_re, full = symbol_re()
     for p in sorted((ROOT / "include").rglob("*.h")):
         rel = p.relative_to(ROOT / "include").as_posix()
         for ln in p.read_text(encoding="utf-8", errors="replace").splitlines():
             s = ln.strip()
             if s.startswith("//"):
                 continue
-            for m in SYM_RE.finditer(s):
+            for m in sym_re.finditer(s):
                 key = m.group(0)
                 code = s.split("//")[0].strip()
                 is_decl = code.startswith("extern") or (
                     "(" in code and code.endswith(";") and not DECL_STOP.match(code)
                     and re.search(r"[\w>*&]\s+[*&]*" + key + r"\s*\(", code))
+                key = full.get(key, key)
                 if key not in idx and is_decl:
                     idx[key] = (rel, s)
     return idx

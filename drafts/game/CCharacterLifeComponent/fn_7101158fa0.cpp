@@ -10,7 +10,7 @@
 
 struct UnkRefl_fn_710032df00;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710032df00>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710032df00>(void*);
 
 // A position returned in memory (not a plain vector: the original builds it through x8).
 struct UnkSluggerPos {
