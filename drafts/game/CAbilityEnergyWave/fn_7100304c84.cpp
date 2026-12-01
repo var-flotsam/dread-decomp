@@ -81,7 +81,7 @@ static inline bool IsLocalGunBusy(UnkOwner* owner) {
     if (fn_7100defcd4(g_unk_7101d47310) != owner)
         return false;
     auto* player = reinterpret_cast<UnkEnergyWavePlayer_l304c84*>(owner);
-    return player->gun && fn_710083cd4c(player->gun);
+    return player->gun && fn_710083cd4c(reinterpret_cast<UnkSamusGunComponent_b50*>(player->gun));
 }
 
 // The qualified id of an item property, built on first use.

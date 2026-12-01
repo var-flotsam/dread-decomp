@@ -131,7 +131,7 @@ void fn_71011a12b0(UnkScenario_l1a12b0* self) {
     }
     fn_7101196f4c(g_unk_7101d47330);
     for (UnkListedPath* node = self->paths.head; node; node = node->next)
-        fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode*>(node));
+        fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(node));
     self->paths.ClearDestroying();
     CSubAreaManager_Reset(Instance<UnkManager, void, fn_7100ee1f34>(g_unk_7101d47360, 0xae8));
     ReleaseGui(self->gui_a);

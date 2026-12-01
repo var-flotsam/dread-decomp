@@ -18,6 +18,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
+#include "reflected/CCharClassIgnoreOpticCamouflageTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -121,7 +122,7 @@ static inline bool EmmyNearby() {
 
 static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
     if (UnkAnimationComponent* animation = owner->animation)
-        if (fn_710117b348(animation, fn_7100c32708()))
+        if (fn_710117b348(animation, CCharClassIgnoreOpticCamouflageTrack::refl_GetClass()))
             return false;
     if (self->holder && self->holder->field_0xe8) {
         UnkFall_l32366c* fall = owner->field_0x1c0;

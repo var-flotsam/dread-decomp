@@ -86,5 +86,5 @@ void fn_710031a29c(UnkMultiLockon_l31a29c* self, bool forced) {
             self->mark_count = 0;
         }
     }
-    fn_71002f9460(reinterpret_cast<UnkSelf*>(self), false);
+    fn_71002f9460(reinterpret_cast<UnkSelf_710030c0c0*>(self), false);
 }

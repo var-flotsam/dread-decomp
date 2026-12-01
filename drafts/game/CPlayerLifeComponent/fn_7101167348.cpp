@@ -23,6 +23,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "reflected/CCharClassConvertToMbOnDamageTrack.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -246,7 +247,7 @@ void fn_7101167348(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage) {
     if (UnkLifeAim_l167348* aim = self->owner->aim)
         fn_7100347864(aim);
     if (UnkAnimationComponent* animation = self->owner->animation) {
-        if (fn_710117b348(animation, fn_7100cf2ff8()))
+        if (fn_710117b348(animation, CCharClassConvertToMbOnDamageTrack::refl_GetClass()))
             fn_7100df3418(g_unk_7101d47310, true, false, nullptr);
     }
 

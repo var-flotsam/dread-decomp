@@ -27,7 +27,7 @@ inline UnkVec3f Column(const UnkMatrix44& m, int i) {
 }
 
 UnkVec3f fn_71010d2cf4(UnkMovement_l0d2cf4* self, const UnkVec3f* angles) {
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkMatrix44&>(*angles));
+    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(*angles));
     UnkVec3f up = self->up;
     UnkVec3f forward = Column(rotation, 1);
     UnkVec3f side = Cross(forward, up);

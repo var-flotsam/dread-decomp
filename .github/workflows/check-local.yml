@@ -33,14 +33,18 @@
 # the runner hold game-derived data, and the hard rules forbid publishing it. Only check.py's own
 # status lines (function addresses, names, percentages) reach the Actions log.
 #
-# Pull requests from forks never run here. The job executes the pull request's own tools/check.py,
+# Pull requests from forks must never run here. The job executes the pull request's own tools/check.py,
 # CMake files and Python on the PC that holds orig/ (the dump) and sits next to the keys, which is
-# the hazard GitHub documents for self-hosted runners, so the job condition also requires the head
-# repository to be this repository (github.event.pull_request.head.repo.full_name == github.repository).
-# A fork's pull request then shows this job as skipped, which branch protection counts as passing even
-# when the job is required: run tools/check.py locally on a fork's branch before merging it, and the
-# push run on main covers the merge itself. Keep "Require approval for all outside collaborators"
-# (Settings > Actions > General) on as the second guard for the hosted policy workflow.
+# the hazard GitHub documents for self-hosted runners. What keeps them off is NOT this file: for a
+# pull_request event the workflow comes from the pull request, so a fork can delete any condition
+# written here. The boundary is the repository setting Settings > Actions > General > "Approval for
+# running fork pull request workflows from contributors" = "Require approval for all external
+# contributors" (verified 2026-12-01; docs/maintaining.md): no fork workflow runs until the maintainer
+# approves that run, and approving one executes whatever the fork's .github/ holds, so its workflow
+# diff is read first. The job condition below (github.event.pull_request.head.repo.full_name ==
+# github.repository) is a convenience on top: an honest fork's pull request shows this job as skipped,
+# which branch protection counts as passing even when the job is required. Run tools/check.py locally
+# on a fork's branch before merging it; the push run on main covers the merge itself.
 #
 # Which runs check what (the byte-match guarantee is unchanged wherever the decomp can change):
 #   - pull request: the `changes` job (hosted, no data) lists the files the pull request changes.
@@ -163,7 +167,8 @@ jobs:
     name: check
     needs: changes
     # Skipped (reported as passing) unless the repository variable is set and the code under test is this
-    # repository's own: a pull request from a fork never reaches the self-hosted runner (see the header).
+    # repository's own: an honest fork's pull request skips the self-hosted runner. A fork can edit this
+    # condition, so the boundary is the fork approval setting, not this line (see the header).
     # A pull request or a push also skips it when it changes nothing in DECOMP_PATHS; on any other outcome
     # of `changes` (failed, or skipped on schedule/dispatch) the check runs.
     if: >-

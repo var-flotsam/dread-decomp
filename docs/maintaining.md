@@ -40,7 +40,7 @@ Rulesets need a public repository (or a paid plan):
 | Default branch | `main` | |
 | Merge methods | Merge commits only | The history so far uses merge commits; the ruleset allows only `merge` |
 | Automatically delete head branches | On | Keeps upstream to `main` plus open work |
-| Actions: fork pull request workflows | Require approval for first-time contributors | Workflows from strangers run only after a look |
+| Actions: fork pull request workflows | Require approval for all external contributors (set by the owner and read back through the API on 2026-12-01: `approval_policy` is `all_external_contributors`) | The boundary between a fork and the self-hosted runner (below). "First-time contributors", the value until that day, stops asking once one commit of theirs is merged |
 | Actions: workflow permissions | Read repository contents | The only workflow needs nothing more |
 | Private vulnerability reporting | On | A private channel to report leaked data |
 | Wiki / Projects | Off (unless wanted) | Fewer places for data to leak into |
@@ -61,7 +61,7 @@ gh api repos/var-flotsam/dread-decomp/rulesets --method POST --input .github/rul
 | Block force pushes | History on `main` can't be rewritten |
 | Require a pull request | No direct pushes; no approving review required (every PR is opened under the maintainer's account, so a code-owner approval could never be given); all review threads resolved; merge commits only |
 | Require status checks | `policy` (`.github/workflows/policy.yml`), `compile` (`build.yml`) and `check` (`check-local.yml`, self-hosted: it stays pending while the runner is offline, and reports as passing when `SELF_HOSTED_CHECK` is unset) must pass |
-| Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never use it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it |
+| Bypass | Repository admins, **through a pull request only**: the maintainer can merge their own PR without a second reviewer, but still can't push to `main` directly. The bypass also skips the required checks, so sessions never ask for it (`gh pr merge --admin`; `CLAUDE.md`, "Pushing and merging"): with the last-push approval off (2026-11-11) a green pull request merges without it. **It is also used without being asked for** (found 2026-12-01): a plain `gh pr merge <n> --merge` from the admin account merges a pull request that is behind `main`, and GitHub records the push as a bypass of the strict rule; 40 of the 88 most recent rule evaluations on `main` were such bypasses, #782 and #800 among them, which merged into a tree that did not build. While the bypass actor stays in the ruleset, merge only when `gh pr view <n> --json mergeStateStatus` says `CLEAN` (up to date and green), with `--match-head-commit <sha>` |
 
 When there are other maintainers, require one approving code-owner review again and remove the bypass, so
 every change gets a second pair of eyes. Until then the required checks are the review, and the coordinator of
@@ -108,9 +108,20 @@ did not match practice).
 
 `.github/workflows/check-local.yml` runs `tools/check.py --update` on a runner you host on the PC
 that holds the dump, so merges can rely on a green check instead of a local run. It runs only
-while the repository variable `SELF_HOSTED_CHECK` is `true` (set on 2026-10-24) and only for
-pull requests from this repository, never from forks. The job never uploads artifacts or logs;
-only `check.py`'s own status lines reach GitHub.
+while the repository variable `SELF_HOSTED_CHECK` is `true` (set on 2026-10-24). The job never
+uploads artifacts or logs; only `check.py`'s own status lines reach GitHub.
+
+**Forks and the runner (review finding S1, 2026-12-01).** The job's `if:` skips pull requests
+from forks, but that is a convenience so an honest fork does not wait on a job it cannot run:
+for a `pull_request` event the workflow file comes from the pull request, so a fork can delete
+the condition or add a job of its own that asks for the runner. The boundary is the Actions
+setting in the table above: no workflow of an external contributor's pull request runs until the
+maintainer approves that run, every time. **Approving a fork's run executes whatever its
+`.github/` holds on the PC that holds the dump, so read the pull request's workflow diff before
+approving**, and approve nothing that changes `.github/` without a reason you can state. The
+review also recommended moving the runner to a dedicated Windows account with nothing of the
+owner's in reach; the owner decided against it on 2026-12-01, so the runner stays the signed-in
+user (below) and the approval setting is the only thing between a fork and that account.
 
 **When it runs (since 2026-10-28).** A pull request runs it only when it changes an input of the
 matching build: `src/`, `include/`, `lib/`, `data/functions/`, the toolchain pins, `check.py` and

@@ -2,7 +2,7 @@
 // normal faces against the ability's direction, checks the angle against the tunable range and the player's
 // movement, and either starts the bounce (moves the player, stops the charge, hands the movement a transition)
 // or falls back to the plain contact response. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -21,7 +21,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkFrostbiteComponent;
@@ -170,9 +170,9 @@ struct UnkShinesparkSelf_l32b448 {
     u8 pad_0xc8[0x3ac - 0xc8];
     UnkVec3_l32b448 dir;  // 0x3ac
     u8 pad_0x3b8[0x3d0 - 0x3b8];
-    UnkWeakHandle* handle_a;  // 0x3d0 (its link at 0x3b8)
+    WeakHandle* handle_a;  // 0x3d0 (its link at 0x3b8)
     u8 pad_0x3d8[0x3f0 - 0x3d8];
-    UnkWeakHandle* handle_b;  // 0x3f0 (its link at 0x3d8)
+    WeakHandle* handle_b;  // 0x3f0 (its link at 0x3d8)
     u8 pad_0x3f8[0x438 - 0x3f8];
     s64 field_0x438;
     bool field_0x440;
@@ -243,8 +243,8 @@ static inline f32 SignOf(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
-static inline void ReleaseHandle(UnkWeakHandle** slot, void* link) {
-    if (UnkWeakHandle* handle = *slot) {
+static inline void ReleaseHandle(WeakHandle** slot, void* link) {
+    if (WeakHandle* handle = *slot) {
         if (handle->target)
             fn_710117b3f0(handle->target, link);
         ResetRef(slot);

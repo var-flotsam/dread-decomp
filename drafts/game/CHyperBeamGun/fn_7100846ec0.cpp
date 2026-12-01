@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassHyperBeamRecoilTrack.h"
 #include "types.h"
 
 struct UnkHyperBeamCooldown_l846ec0 {
@@ -73,7 +74,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation) {
         if (self->recoil_id != -1) {
-            if (fn_710117ae38(animation, self->recoil_id, false) && fn_710117b348(animation, fn_7100c25008())) {
+            if (fn_710117ae38(animation, self->recoil_id, false) && fn_710117b348(animation, CCharClassHyperBeamRecoilTrack::refl_GetClass())) {
                 if (fn_7101177f58(animation, kEmptyKey_l846ec0) > 3.0f) {
                     s64 id = self->recoil_id;
                     recoil_mode.id = 2;
@@ -91,7 +92,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
         if (self->recoil_id == -1 && fn_710117b348(animation, fn_7100cf6ef8())) {
             UnkTrackQuery query = {fn_7100cf6ef8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
-            if (query.result->sources.data != &g_string_pool->empty) {
+            if (static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty) {
                 UnkRecoilRequest_l846ec0 request;
                 const UnkRecoilDesc_l846ec0* desc = reinterpret_cast<const UnkRecoilDesc_l846ec0*>(&g_unk_710164b958);
                 u64 desc0 = desc->words[0];

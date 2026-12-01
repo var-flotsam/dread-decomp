@@ -9,6 +9,9 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassIgnoreMeleeHitReactionDamageTrack.h"
+#include "reflected/CCharClassMeleeHitReactionTrack.h"
+#include "reflected/CCharClassRotateToInstigatorHitColliderTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -170,8 +173,8 @@ bool fn_7101136314(UnkAttackComponent_l136314* self, UnkAttackActor_l136314* tar
     if (self->owner == target)
         return false;
     UnkAnimationComponent* animation = self->owner->animation;
-    if (animation && fn_710117b348(animation, fn_7100d19858())) {
-        if (target->animation && fn_710117b348(target->animation, fn_7100d0e1d8()))
+    if (animation && fn_710117b348(animation, CCharClassMeleeHitReactionTrack::refl_GetClass())) {
+        if (target->animation && fn_710117b348(target->animation, CCharClassIgnoreMeleeHitReactionDamageTrack::refl_GetClass()))
             return false;
     } else if (!target) {
         return false;
@@ -202,7 +205,7 @@ bool fn_7101136314(UnkAttackComponent_l136314* self, UnkAttackActor_l136314* tar
         request.rotate_to_instigator = true;
     } else {
         UnkAnimationComponent* own = self->owner->animation;
-        request.rotate_to_instigator = own && fn_710117b348(own, fn_7100c484f8());
+        request.rotate_to_instigator = own && fn_710117b348(own, CCharClassRotateToInstigatorHitColliderTrack::refl_GetClass());
     }
     request.field_0xb0 = self->config->field_0x70;
     request.field_0x21 = self->config->field_0x74;

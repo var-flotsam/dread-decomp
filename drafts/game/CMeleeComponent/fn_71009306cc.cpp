@@ -6,6 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassIgnoreAirMovementTrack.h"
 #include "types.h"
 
 bool fn_71009e12d0(void*);
@@ -129,7 +130,7 @@ bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306c
         CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                       reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 
-        UnkTrackQuery query = {fn_7100d04b78(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassIgnoreAirMovementTrack::refl_GetClass(), nullptr, -1.0f};
         if (fn_710117b08c(animation, &query) && reinterpret_cast<UnkMeleeAirTrack_l9306cc*>(query.result)->stop) {
             UnkMeleeFailMovement_l9306cc* movement = self->owner->movement;
             UnkMeleeFailVec_l9306cc velocity = {0.0f, movement->field_0x1dc, movement->field_0x1e0};

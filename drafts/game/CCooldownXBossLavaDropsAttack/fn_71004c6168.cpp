@@ -169,7 +169,7 @@ static inline void Bind(UnkLavaDropsAttack_l4c6168* self, UnkLavaDropsState_l4c6
 struct UnkNode;
 
 void fn_71004c6168(UnkLavaDropsAttack_l4c6168* self) {
-    fn_71004c1894(reinterpret_cast<UnkNode*>(self));
+    fn_71004c1894(reinterpret_cast<UnkNode_71004c3590*>(self));
     self->vtable = g_unk_7101a3e6c0 + 2;
 
     UnkLavaDropsMachine_l4c6168& machine = self->machine;

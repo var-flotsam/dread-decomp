@@ -12,6 +12,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassIgnoreModifyForceDamageTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -91,7 +92,7 @@ inline bool TakesForceDamage(UnkAIAttackComponent_l135434* self, UnkAttackTarget
         return false;
     if (target->field_0x208) {
         UnkAnimationComponent* anim = target->field_0x220;
-        if (!anim || !fn_710117b348(anim, fn_7100c321f8()))
+        if (!anim || !fn_710117b348(anim, CCharClassIgnoreModifyForceDamageTrack::refl_GetClass()))
             return true;
     }
     if (!target->field_0x210 || !target->field_0x1d8)

@@ -2,7 +2,7 @@
 // it waits for the owner's AI to be in reach of the target, then launches (phase 5) or strikes; in phase 4 it
 // starts the strike animation once in range. The distance the AI may still cover goes to the owner's effect sink.
 // Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

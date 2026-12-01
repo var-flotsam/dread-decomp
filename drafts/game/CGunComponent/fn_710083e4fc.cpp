@@ -152,7 +152,7 @@ void fn_710083e4fc(UnkGunComponent_l83e4fc* self, f32 dt) {
         }
     }
     if (charging && self->secondary_charge >= self->secondary_full && previous < self->secondary_full) {
-        fn_710083f32c(reinterpret_cast<UnkSamusGunComponent*>(self), &GameManagerIdTable().field_0x4c8, false,
+        fn_710083f32c(reinterpret_cast<UnkSamusGunComponent_b50*>(self), &GameManagerIdTable().field_0x4c8, false,
                       false, false);
         if (timeline) {
             fn_7100a2b7b8(timeline, &g_unk_710164ac60);

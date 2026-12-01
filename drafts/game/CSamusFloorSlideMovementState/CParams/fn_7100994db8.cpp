@@ -18,6 +18,7 @@
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClassDashMeleeTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -114,7 +115,7 @@ static inline s32 Sign(f32 v) {
 
 void fn_7100994db8(UnkSlideState_ovb0004* state, bool keep) {
     auto* self = reinterpret_cast<UnkDashState_l994db8*>(state);
-    bool melee = fn_710117b348(self->owner->animation, fn_7100cf4438());
+    bool melee = fn_710117b348(self->owner->animation, CCharClassDashMeleeTrack::refl_GetClass());
     CVector3D push = self->movement->velocity;
     f32 speed = melee ? 0.0f : self->tunables->speed;
     push.x = speed * Sign(fn_710002614c(&self->owner->transform).m[2]);

@@ -18,6 +18,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassOverrideMeleeCameraFXPresetTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -162,7 +163,7 @@ void fn_7100352b14(void* body_field, UnkActor* owner, u32 flag) {
         if (melee->State() != 2)
             return;
         UnkMeleeDir_l352b14 dir = self->TargetDirection();
-        UnkTrackQuery query = {fn_7100d233f8(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass(), nullptr, -1.0f};
         fn_7100e038b0(g_unk_7101d47310, const_cast<CStrId*>(self->Preset(&query)), reinterpret_cast<UnkVec*>(&dir), 0);
         UnkGameManager* manager = g_unk_7101d47310;
         base::global::CRntString name(g_unk_71726b16c8.Text());
@@ -190,7 +191,7 @@ void fn_7100352b14(void* body_field, UnkActor* owner, u32 flag) {
     camera->field_0x2f8 = UnkVec3f(100.0f, 50.0f, 0.0f);
     camera->field_0x308 = config->field_0x144;
     UnkMeleeDir_l352b14 dir = self->TargetDirection();
-    UnkTrackQuery query = {fn_7100d233f8(), nullptr, -1.0f};
+    UnkTrackQuery query = {CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass(), nullptr, -1.0f};
     camera->preset = *self->Preset(&query);
     camera->direction.x = dir.x;
     camera->direction.y = dir.y;

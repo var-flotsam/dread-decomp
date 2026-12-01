@@ -9,6 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClassIgnoreUsableInterpolationTrack.h"
 #include "types.h"
 
 struct UnkUsablePos_laa2cf4 {
@@ -95,7 +96,7 @@ void fn_7100aa2cf4(UnkUsable_laa2cf4* self, f32 dt) {
     auto* player = reinterpret_cast<UnkUsablePlayer_laa2cf4*>(fn_7100dec788(g_unk_7101d47310));
     if (Interpolating(*self, player)) {
         UnkAnimationComponent* animation = player->animation;
-        if (animation && !fn_710117b348(animation, fn_7100c36de8())) {
+        if (animation && !fn_710117b348(animation, CCharClassIgnoreUsableInterpolationTrack::refl_GetClass())) {
             self->elapsed += dt;
             f32 duration = self->vf_0x2f0();
             f32 t = 1.0f;

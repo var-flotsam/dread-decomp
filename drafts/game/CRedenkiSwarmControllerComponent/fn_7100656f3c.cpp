@@ -62,7 +62,7 @@ static inline f32 Dot(const CVector3D& a, const CVector3D& b) {
 }
 
 static inline void AddPoint(UnkDaivoSwarm_b0012* self, UnkRedenkiPath_ovb0084* path, const CVector3D* point) {
-    fn_71010592b0(reinterpret_cast<UnkMinimapPath*>(path), point);
+    fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), point);
     CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(reinterpret_cast<UnkFlockingSwarm_fsc*>(self), path->Count() - 1,
                   reinterpret_cast<UnkSwarmList_fsc*>(path));
 }

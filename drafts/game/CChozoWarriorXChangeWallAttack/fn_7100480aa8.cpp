@@ -2,8 +2,8 @@
 // id it sends the owner's tracked object a mode-2 request under the AI's id and unhooks the attack's link;
 // on a named "attack_walljump_end" event it hands the effect sink a kind-3 block and sends a fixed request.
 // Names and layouts are placeholders.
-#include "../../game_5821e4/CAttackDtor.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_5821e4/CAttackDtor.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

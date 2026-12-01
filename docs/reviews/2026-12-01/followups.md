@@ -10,7 +10,7 @@ when the list is empty.
 
 | Item | Decision |
 |---|---|
-| S1, the runner's fork guard | The owner changes the Actions setting for fork pull requests later; the dedicated runner account follows. Nothing below waits for it |
+| S1, the runner's fork guard | **Done, 2026-12-01.** The owner set fork pull request workflows to "Require approval for all external contributors" (read back through the API); `docs/maintaining.md` and `check-local.yml` now agree that the setting is the boundary and the job's `if:` a convenience. The dedicated runner account is not adopted (owner, 2026-12-01): the runner stays the signed-in user |
 | S5, a user name in public history | Accepted as it is (owner, 2026-12-01: the name is anonymous). No history rewrite. The pre-push hook that runs the policy patterns over every pushed blob is still worth adding |
 | F3, a second runner | Allowed, but the second machine is rarely on; register it with the same `dread` label so `check` jobs go to whichever runner is free. Its setup is optional |
 | F1, merge `main` only on a conflict | Not adopted as written: on 2026-12-01 two pull requests, each green against a different `main`, merged into a tree that did not build (#782 with #800, fixed by #814). Use GitHub's merge queue instead, which tests each pull request combined with those ahead of it and needs no manual branch updates |
@@ -24,6 +24,10 @@ when the list is empty.
    #718, #720, #743, #795). Fix the tool (scope-limited rewrite, compiler-driven completion, `objsame.py` on
    the symbol table, a test with the `attr::Name` shape), then audit every revert since #685 for collateral:
    for each reverted name, find occurrences changed in the revert commit that were not the function's own.
+   **The audit is done (2026-12-01): no collateral.** 11 revert commits (the list above plus #701, #705 and
+   #707), 416 names, 1,843 rewritten occurrences, each line its old text with only the reverted identifier
+   swapped. None of the names had a scope or a short last component (the shortest has 14 characters), so the
+   whole-word rewrite met nothing else. The tool fix is still owed.
 2. **V2, then V3.** Split "registers" from "order" in `asmdiff.py`; prove pure register renamings by a block
    walk instead of the emulator; harden the emulator for the rest (callees write reachable memory, overlapping
    pointers, coverage only from compared inputs, result shape from the IR, whole stack objects); add
@@ -32,10 +36,19 @@ when the list is empty.
 3. **S3.** Add `tools/equiv_test.py`, `tools/ref_check.py`, `data/equivalence.csv` and `data/global_names.csv`
    to `DECOMP_PATHS`, and `--no-renames` in both workflows, with a test that derives `check.py`'s import
    closure. The same rename blind spot is in `fakematch.py --base`: a file moved out of `drafts/` is skipped
-   (seen on #807); fix it in the same pull request.
+   (seen on #807); fix it in the same pull request. **Done in #825** (2026-12-01): the closure test added 12
+   more tools and 6 more data files to the list; of the `--base` tools only `fakematch.py` had the blind spot.
 4. **V1.** Ratchet the unchecked relocation count (71,246 on 2026-12-01: 71,075 unresolved, 162 section,
    9 string); run `name_check.py --strict` on the runner; then shrink the set.
-5. **The merge queue** (replaces F1), and the second runner when that machine is on (F3).
+5. **The merge queue** (replaces F1), and the second runner when that machine is on (F3). Found on
+   2026-12-01: GitHub offers merge queues only on repositories owned by an organization, and this one belongs
+   to a user account. Until the owner decides whether to move it, merges go one at a time under the ruleset's
+   strict "branch up to date" rule (update the branch, wait for all three checks, merge). That rule does not
+   enforce itself: the ruleset's admin bypass applies silently to a plain `gh pr merge --merge`, which is how
+   #782 and #800 merged while behind `main` (40 of the 88 most recent rule evaluations on `main` were
+   bypasses). Merge only when `mergeStateStatus` is `CLEAN`, with `--match-head-commit`
+   (`docs/maintaining.md`, "Bypass"). Removing the bypass actor from the ruleset would make GitHub enforce it;
+   that is the owner's setting.
 6. **Q2's missing kinds.** `fakematch.py` has gained `inlining` (#777), `union` (#784), inline-helper
    propagation (#810) and `tag` (#817); still missing are untyped stores (decide them explicitly), uncommented
    `goto`, and offset access through a helper such as `At<T>(self, 0x..)`.
