@@ -21,6 +21,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkBoundValueArray.h"
+#include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
 #include "game/UnkIdValues2.h"
 #include "game/UnkIdsValue.h"
@@ -155,12 +156,6 @@ UnkBoundValueArray* fn_7100d3f514(UnkBoundValueArray* self, const UnkBoundValueA
 UnkBoundValueArray* fn_7100d3f5d4(UnkBoundValueArray* self, const UnkBoundValueArray* other) { return Assign(self, other); }
 
 inline UnkFreedString::~UnkFreedString() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
-
-struct UnkBoundValueString {
-    u32 value;
-    UnkFreedString* string;
-    UnkValuePairRef<u32, UnkFreedString> pair;
-};
 
 static inline UnkBoundValueString* Assign(UnkBoundValueString* self, const UnkBoundValueString* other) {
     if (self != other) {

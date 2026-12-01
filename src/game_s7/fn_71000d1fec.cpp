@@ -23,6 +23,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkBoundValueArray.h"
+#include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
 #include "game/UnkIdValues2.h"
 #include "game/UnkIdsValue.h"
@@ -154,12 +155,6 @@ static inline UnkBoundValueArray* Assign(UnkBoundValueArray* self, const UnkBoun
     }
     return self;
 }
-
-struct UnkBoundValueString {
-    u32 value;
-    UnkFreedString* string;
-    UnkValuePairRef<u32, UnkFreedString> pair;
-};
 
 static inline UnkBoundValueString* Assign(UnkBoundValueString* self, const UnkBoundValueString* other) {
     if (self != other) {
