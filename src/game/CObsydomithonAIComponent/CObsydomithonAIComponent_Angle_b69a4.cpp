@@ -18,7 +18,7 @@ struct UnkObsydomithonAI_b69a4 {
     UnkVec2_b69a4 offset;  // 0x1479c
 };
 
-static inline __attribute__((always_inline)) bool AngleToTarget_b69a4(UnkObsydomithonAI_b69a4* self,
+static inline bool AngleToTarget_b69a4(UnkObsydomithonAI_b69a4* self,
                                                                        const UnkVec2_b69a4* offset, f32* angle) {
     UnkActor* target = fn_7100d7c990(self->actor);
     f32 tx = target->field_0x44;

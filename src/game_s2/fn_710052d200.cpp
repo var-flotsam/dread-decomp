@@ -19,7 +19,7 @@ struct UnkStateIds {
     CStrId walkend;
     CStrId backend;
 
-    __attribute__((always_inline)) UnkStateIds()
+    UnkStateIds()
         : vtable(g_unk_7101a38c40 + 2),
           relax("relax", true),
           walk("walk", true),

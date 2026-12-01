@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/CInputComponent.h"
+#include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1428.h"
@@ -19,7 +20,6 @@ struct UnkWeakTarget;
 struct UnkPlatformUpdate_A5_b76;
 bool fn_710117ad58(UnkAnimationComponent* self);
 f32 fn_7101178134(UnkAnimationComponent* self, u64 key);
-bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);
 
 struct UnkWapHandle_la0ad9c {
     u8 pad_0x0[0x10];

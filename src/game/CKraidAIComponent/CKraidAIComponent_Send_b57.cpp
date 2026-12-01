@@ -27,7 +27,7 @@ static inline u64 HashOf_b57a4(const void* obj, u32 offset) {
     return id->data->Key();
 }
 
-static inline __attribute__((always_inline)) void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
+static inline void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;

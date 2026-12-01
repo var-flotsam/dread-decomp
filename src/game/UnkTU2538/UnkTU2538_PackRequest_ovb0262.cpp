@@ -81,8 +81,8 @@ void fn_7100da635c(char* self_) {
             new (&second.ref) UnkPackRef_b0163(fn_7101197008(manager, self->path, id, false));
             second.ref.~UnkPackRef_b0163();
         }
-        if (self->path.data != g_unk_7101d470e8.data) {
-            StringPoolEntry* d = g_unk_7101d470e8.data;
+        if (self->path.data != g_empty_file_path_id.data) {
+            StringPoolEntry* d = g_empty_file_path_id.data;
             StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;

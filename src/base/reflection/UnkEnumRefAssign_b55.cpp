@@ -18,7 +18,7 @@ struct UnkEnumRef {
 };
 
 template <const CType* (*GetType)()>
-static __attribute__((always_inline)) bool AssignEnumRef(const void* a, const void* b) {
+static bool AssignEnumRef(const void* a, const void* b) {
     const UnkEnumRef* ref = static_cast<const UnkEnumRef*>(a);
     const char* type = ref->type;
     UnkTypedRef dst;

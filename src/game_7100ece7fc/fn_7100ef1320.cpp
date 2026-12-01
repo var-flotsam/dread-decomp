@@ -42,7 +42,7 @@ struct UnkIdRing_7100ef1320 {
     u64 count;
     UnkRingEntry_0x10 entries[64];
 
-    __attribute__((always_inline)) ~UnkIdRing_7100ef1320() {
+    ~UnkIdRing_7100ef1320() {
         vtable = &g_unk_7101caa1d8[2];
         for (UnkRingEntry_0x10* p = head; p != tail;) {
             p->id.Release();

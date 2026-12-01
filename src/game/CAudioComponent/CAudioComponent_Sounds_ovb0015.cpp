@@ -153,7 +153,7 @@ struct UnkAudioSound_ovb0015 {
 static_assert(sizeof(UnkAudioSound_ovb0015) == 0xd0, "UnkAudioSound_ovb0015 layout");
 
 // Releases the slot's ids: the id pair, then the file-path id and the string ids, left empty.
-__attribute__((noinline)) void fn_710071f878(UnkAudioSound_ovb0015* self) {
+void fn_710071f878(UnkAudioSound_ovb0015* self) {
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(self->field_0x98));
     self->field_0x28.Reset();
     self->field_0x20.Reset();
@@ -241,7 +241,7 @@ struct UnkAudioLinkNew_ovb0015 {
     UnkAudioLinkNew_ovb0015(UnkSoundHandle h, const UnkAudioIdRes_ovb0015& s)
         : handle(h), field_0x10(g_unk_7101d586c0), field_0x20(0), field_0x28(0), field_0x30(0),
           field_0x38(reinterpret_cast<const UnkStrId_ovb0015&>(base::global::CStrId::Empty())),
-          field_0x40(reinterpret_cast<const UnkPathIdCopy_ovb0015&>(g_unk_7101d470e8)),
+          field_0x40(reinterpret_cast<const UnkPathIdCopy_ovb0015&>(g_empty_file_path_id)),
           field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f), field_0x58(1.0f),
           field_0x5c(500.0f), field_0x60(2000.0f), field_0x64(1.0f), field_0x68(0.0f), field_0x6c(0.0f),
           field_0x70(0.0f), field_0x74(-1.0f), field_0x78(-1.0f), field_0x7c(-1.0f), field_0x80(0.5f),
@@ -271,7 +271,7 @@ struct UnkAudioLink_ovb0015 {
     bool stopped;  // 0xa9
     u8 pad_0xaa[0x6];
 
-    __attribute__((always_inline)) void Release() {
+    inline void Release() {
         fn_7100026f70(reinterpret_cast<UnkIdPair*>(field_0x90));
         field_0x40.Reset();
         field_0x38.Reset();

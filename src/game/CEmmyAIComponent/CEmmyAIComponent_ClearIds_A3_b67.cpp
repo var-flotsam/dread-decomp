@@ -11,7 +11,7 @@ using base::global::StringPool;
 
 void fn_71002b2638(void* object);
 
-static inline __attribute__((always_inline)) void ResetId_A3_b67(StringPoolEntry*& data) {
+static inline void ResetId_A3_b67(StringPoolEntry*& data) {
     StringPool* pool = g_string_pool;
     if (pool) {
         if (data && data != &pool->empty) {

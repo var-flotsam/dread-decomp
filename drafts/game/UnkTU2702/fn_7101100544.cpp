@@ -49,7 +49,7 @@ struct UnkPresetSound_l100544 {
     CFilePathStrId path;
     UnkCountedResource* resource;
 
-    UnkPresetSound_l100544() : type(g_empty_str_id), path(g_unk_7101d470e8), resource(nullptr) {}
+    UnkPresetSound_l100544() : type(g_empty_str_id), path(g_empty_file_path_id), resource(nullptr) {}
 
     UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(this); }
     bool IsSet() const {

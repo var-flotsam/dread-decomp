@@ -15,7 +15,7 @@ struct UnkPathArrayObj : UnkBase_0x58 {
     base::UnkStrIdMemberOf<g_file_path_pool> path;
     UnkClearedArray array;
 
-    __attribute__((always_inline)) ~UnkPathArrayObj() { vtable = &g_unk_7101aa9140[2]; }
+    ~UnkPathArrayObj() { vtable = &g_unk_7101aa9140[2]; }
 };
 
 struct UnkPathObjPair {

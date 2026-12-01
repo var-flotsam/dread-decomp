@@ -17,8 +17,8 @@ void fn_7100a3bbc8(UnkCallbackSetVector* v, u32 size);
 namespace {
 template <void (*Truncate)(UnkCallbackSetVector*, u32), void (*Reserve)(UnkCallbackSetVector*, u32),
           void (*PushBack)(UnkCallbackSetVector*, const UnkCallbackSetElem*)>
-__attribute__((always_inline)) inline UnkCallbackSetVector* Assign(UnkCallbackSetVector* self,
-                                                                   const UnkCallbackSetVector* other) {
+inline UnkCallbackSetVector* Assign(UnkCallbackSetVector* self,
+                                    const UnkCallbackSetVector* other) {
     if (self != other) {
         Truncate(self, 0);
         Reserve(self, other->capacity);

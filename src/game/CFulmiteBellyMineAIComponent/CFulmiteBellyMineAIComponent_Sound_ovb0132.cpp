@@ -25,7 +25,7 @@ struct UnkStrIdPathRecord_b48;
 struct UnkMineSoundId_ovb0132 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) ~UnkMineSoundId_ovb0132() {
+    ~UnkMineSoundId_ovb0132() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
@@ -41,7 +41,7 @@ struct UnkMineSoundId_ovb0132 {
 struct UnkMineSoundResource_ovb0132 {
     UnkCountedResource* ptr;
 
-    __attribute__((always_inline)) ~UnkMineSoundResource_ovb0132() {
+    ~UnkMineSoundResource_ovb0132() {
         if (UnkCountedResource* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
@@ -58,7 +58,7 @@ struct UnkMineSoundRecord_ovb0132 {
     explicit UnkMineSoundRecord_ovb0132(const UnkStrIdPathRecord_b48* other) {
         fn_7100027464(reinterpret_cast<UnkStrIdPathRecord_b48*>(this), other);
     }
-    __attribute__((always_inline)) ~UnkMineSoundRecord_ovb0132() {
+    inline ~UnkMineSoundRecord_ovb0132() {
         fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(this));
     }
 };

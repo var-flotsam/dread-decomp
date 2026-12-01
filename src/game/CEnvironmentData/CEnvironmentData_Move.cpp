@@ -164,7 +164,7 @@ struct UnkTransitionTag {};
         static char* base_vtable() { return g_unk_7101cab1f8; }                                         \
         static char* vtable() { return VTABLE; }                                                        \
         static void resize(Vec* v, u32 n) { RESIZE(v, n); }                                             \
-        __attribute__((always_inline)) static UnkStrIdValueElem<UnkTransitionTag<ID, T>, T>& grow_at(Vec* v, u32 i) {                  \
+        inline static UnkStrIdValueElem<UnkTransitionTag<ID, T>, T>& grow_at(Vec* v, u32 i) {                  \
             return base::refl_StrIdValueGrowAtInline(v, i);                                                  \
         }                                                                                               \
     };

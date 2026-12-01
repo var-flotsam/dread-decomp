@@ -2,7 +2,7 @@
 // type) of an array (base::global::CRntVector's layout) of string id and file-path id pairs, in the shape of
 // src/game/animtree/CAnimTreeDef/CAnimTreeDef_IdPairSetAt_b49.cpp: an index past the end of a
 // growable array first reserves (fn_710001e4e8) and constructs the new pairs as copies of the empty
-// ids (base::global::CStrId::Empty(), g_unk_7101d470e8), then the pair is assigned member by member. Names and
+// ids (base::global::CStrId::Empty(), g_empty_file_path_id), then the pair is assigned member by member. Names and
 // layouts are placeholders.
 #include <new>
 
@@ -90,7 +90,7 @@ struct UnkIdPathPair_b62a1 {
     // The path is copied from the empty path id in the body (its load comes before the member's
     // address).
     UnkIdPathPair_b62a1() {
-        path.data = g_unk_7101d470e8.data;
+        path.data = g_empty_file_path_id.data;
         if (&g_file_path_pool->empty != path.data)
             ++path.data->ref_count;
     }

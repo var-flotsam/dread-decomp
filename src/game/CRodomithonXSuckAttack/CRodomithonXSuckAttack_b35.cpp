@@ -8,7 +8,7 @@ struct UnkRodomithonXSuckParams {
     u8 field_0x28[0x14];
 };
 
-static inline __attribute__((always_inline)) UnkRodomithonXSuckParams* AssignParams(
+static inline UnkRodomithonXSuckParams* AssignParams(
     UnkRodomithonXSuckParams* self, const UnkRodomithonXSuckParams* other) {
     if (self != other) {
         __builtin_memcpy(self->field_0x8, other->field_0x8, sizeof(self->field_0x8));

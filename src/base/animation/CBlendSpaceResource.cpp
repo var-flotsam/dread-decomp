@@ -71,7 +71,7 @@ bool fn_710000ccd8(UnkFileReader* self) {
 // Parses a value of `type` (nothing for void) with the context's callbacks and file into a target of
 // its own (with `Parse`), and destroys what was read.
 template <s32 (*Parse)(UnkParseContext*, const CType*, void*)>
-__attribute__((always_inline)) static inline void SkipValue(const UnkParseContext* ctx, const CType* type) {
+static inline void SkipValue(const UnkParseContext* ctx, const CType* type) {
     if (type == &base::reflection::TypeObject<void>::object)
         return;
     UnkReflValue value;
@@ -173,7 +173,7 @@ struct UnkAnimIds {
 };
 
 // Keeps the resource the lookup found when it is an asset.
-__attribute__((always_inline)) static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
+inline static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
     // The resource, kept (counted) only when it is an asset.
     UnkAssetResRef kept{nullptr};
     if (UnkCountedResource* r = found.ptr) {

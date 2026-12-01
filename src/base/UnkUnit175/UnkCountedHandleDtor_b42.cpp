@@ -8,7 +8,7 @@
 struct UnkCountedHandle_b42a1 {
     UnkCountedResource* ptr;
 
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (UnkCountedResource* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);

@@ -17,7 +17,7 @@ struct UnkHydrogigaAttack {
     base::reflection::ReflectedObject* field_0x60;
 };
 
-static inline __attribute__((always_inline)) void PushMove(base::UnkStrIdVec* ids, base::global::CStrId&& v) {
+static inline void PushMove(base::UnkStrIdVec* ids, base::global::CStrId&& v) {
     u32 n = ids->count;
     u32 c = ids->capacity;
     if (c <= n && ids->step != 0)
@@ -32,8 +32,8 @@ static inline __attribute__((always_inline)) void PushMove(base::UnkStrIdVec* id
 }
 
 template <const base::reflection::CClass* (*Class)()>
-static inline __attribute__((always_inline)) void InitHydrogigaAttack(UnkHydrogigaAttack* self,
-                                                                      base::reflection::ReflectedObject* arg) {
+static inline void InitHydrogigaAttack(UnkHydrogigaAttack* self,
+                                       base::reflection::ReflectedObject* arg) {
     fn_71005b2bf8(reinterpret_cast<char*>(self), arg);
     if (arg)
         self->field_0x60 = fn_710009d50c(arg->refl_GetDynamicClass(), Class()) ? arg : nullptr;

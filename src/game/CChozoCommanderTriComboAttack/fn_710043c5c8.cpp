@@ -34,7 +34,7 @@ struct UnkHandoffSelf {
 };
 
 template <class Base, void (*BaseDtor)(Base*), u32 Offset>
-__attribute__((always_inline)) static inline void HandOff(UnkHandoffSelf<Offset>* self) {
+static inline void HandOff(UnkHandoffSelf<Offset>* self) {
     BaseDtor(reinterpret_cast<Base*>(self));
     if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)

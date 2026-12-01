@@ -23,7 +23,7 @@ struct UnkPlaythroughList_A2_b71 {
     u32 count;                          // 0x70
 };
 
-__attribute__((always_inline)) static inline UnkPlaythroughEntry_A2_b71* Find_A2_b71(
+inline static inline UnkPlaythroughEntry_A2_b71* Find_A2_b71(
     UnkPlaythroughList_A2_b71* self, const CStrId* key) {
     for (UnkPlaythroughEntry_A2_b71 **p = self->data, **end = p + self->count; p != end; ++p) {
         if ((*p)->id == *reinterpret_cast<const u64*>(key))

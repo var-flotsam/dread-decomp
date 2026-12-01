@@ -41,7 +41,7 @@ struct UnkEntityComponents {
 };
 
 template <u32 Offset, class... A>
-static inline __attribute__((always_inline)) void ForEachComponent(UnkEntityComponents* self, A... args) {
+static inline void ForEachComponent(UnkEntityComponents* self, A... args) {
     for (UnkEntityComponent** it = self->data; it != self->data + self->count; ++it) {
         UnkEntityComponent* c = *it;
         if (c && fn_710009d50c(c->vf_0x0(), fn_71010c23d0())) {

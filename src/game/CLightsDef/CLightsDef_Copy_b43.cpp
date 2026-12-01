@@ -14,8 +14,8 @@
 // As src/game/CLightManager/fn_7100e0ccf8.cpp declares it.
 struct UnkClearedArray;
 
-static inline __attribute__((always_inline)) void AppendAll_b43a3(UnkLightsArray_b42a3* self,
-                                                                  const UnkLightsArray_b42a3* other) {
+static inline void AppendAll_b43a3(UnkLightsArray_b42a3* self,
+                                   const UnkLightsArray_b42a3* other) {
     fn_7100da1508(self, other->capacity);
     for (const UnkLightsElem_b42a3 *it = other->data, *end = it + other->count; it != end; ++it) {
         u32 n = self->count;

@@ -9,14 +9,14 @@
 
 using UnkPairPtrArray_A6_b76 = UnkSecondPtrArray<UnkFreedVectorPair>;
 
-static inline __attribute__((always_inline)) void Clear_A6_b76(UnkPairPtrArray_A6_b76* self) {
+static inline void Clear_A6_b76(UnkPairPtrArray_A6_b76* self) {
     if (self->data)
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkFreedVectorPair();
     self->count = 0;
 }
 
-static inline __attribute__((always_inline)) void MoveFrom_A6_b76(UnkPairPtrArray_A6_b76* self,
+static inline void MoveFrom_A6_b76(UnkPairPtrArray_A6_b76* self,
                                                                    UnkPairPtrArray_A6_b76* o) {
     Clear_A6_b76(self);
     self->allocator = o->allocator;

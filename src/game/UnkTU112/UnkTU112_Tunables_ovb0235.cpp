@@ -111,13 +111,13 @@ static_assert(sizeof(UnkTunableField) == 0xb0, "");
 bool fn_71000e750c(UnkTunableFieldHandle* field);  // whether the field can be read
 UnkTunableLine fn_710013a828(const UnkTunableReflValue* value);  // the value as text
 
-static inline __attribute__((always_inline)) UnkTunableLine EmptyLine() {
+static inline UnkTunableLine EmptyLine() {
     UnkTunableLine line;
-    line = g_unk_7101d58d10;
+    line = g_empty_rnt_string;
     return line;
 }
 
-static inline __attribute__((always_inline)) UnkReflTypedPtr Refined(const UnkReflTypedPtr* obj) {
+static inline UnkReflTypedPtr Refined(const UnkReflTypedPtr* obj) {
     char* type = obj->type;
     void* ptr = obj->ptr;
     UnkReflTypedPtr typed;
@@ -126,8 +126,8 @@ static inline __attribute__((always_inline)) UnkReflTypedPtr Refined(const UnkRe
     return typed;
 }
 
-static inline __attribute__((always_inline)) UnkTunableReflValue Read(UnkTunableFieldHandle* field,
-                                                                      const UnkReflTypedPtr&& typed) {
+static inline UnkTunableReflValue Read(UnkTunableFieldHandle* field,
+                                       const UnkReflTypedPtr&& typed) {
     return fn_71000e76dc(field, &typed);
 }
 

@@ -326,7 +326,7 @@ void fn_710029b5dc(void* self, UnkNavLinkRules_l29b5dc* out) {
         UnkNavActor_l29b5dc* actor = (*it)->actor;
         if (!actor || !HasBreakableTarget(actor))
             continue;
-        UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->type, &g_unk_7101d470e8);
+        UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->type, &g_empty_file_path_id);
         if (!def.ptr)
             continue;
         if (!Contains(defs, def.ptr)) {

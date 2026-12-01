@@ -71,7 +71,7 @@ struct CDynamicSmartLinkGroupValue {
     UnkSmartLinkGroupPathId field_0x0;
     UnkSmartLinkGroupRef field_0x8;
 
-    __attribute__((always_inline)) CDynamicSmartLinkGroupValue& operator=(const CDynamicSmartLinkGroupValue& other) {
+    CDynamicSmartLinkGroupValue& operator=(const CDynamicSmartLinkGroupValue& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             field_0x8 = other.field_0x8;
@@ -79,7 +79,7 @@ struct CDynamicSmartLinkGroupValue {
         return *this;
     }
     // The move assignment copies the reference.
-    __attribute__((always_inline)) CDynamicSmartLinkGroupValue& operator=(CDynamicSmartLinkGroupValue&& other) {
+    CDynamicSmartLinkGroupValue& operator=(CDynamicSmartLinkGroupValue&& other) {
         if (this != &other) {
             field_0x0 = static_cast<UnkSmartLinkGroupPathId&&>(other.field_0x0);
             field_0x8 = other.field_0x8;

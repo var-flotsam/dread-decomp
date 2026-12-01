@@ -21,7 +21,7 @@ struct UnkListIter_b46a1_271 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             state = 0;
@@ -32,7 +32,7 @@ struct UnkListIter_b46a1_271 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -47,7 +47,7 @@ struct UnkListIter_b46a1_271 {
         pair.second = second;
     }
 
-    __attribute__((always_inline)) void Set(UnkListNode_b46a1_271* n) {
+    void Set(UnkListNode_b46a1_271* n) {
         node = n;
         if (n)
             SetPair(n, n->field_0x8);
@@ -55,12 +55,12 @@ struct UnkListIter_b46a1_271 {
             Reset();
     }
 
-    __attribute__((always_inline)) UnkListIter_b46a1_271& Next() {
+    UnkListIter_b46a1_271& Next() {
         Set(node->next);
         return *this;
     }
 
-    __attribute__((always_inline)) UnkListIter_b46a1_271& Assign(const UnkListIter_b46a1_271& other) {
+    UnkListIter_b46a1_271& Assign(const UnkListIter_b46a1_271& other) {
         if (this != &other)
             Set(other.node);
         return *this;

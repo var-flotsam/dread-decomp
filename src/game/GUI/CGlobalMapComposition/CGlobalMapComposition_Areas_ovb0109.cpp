@@ -99,7 +99,7 @@ struct UnkMapRegion_ovb0109 {
 };
 static_assert(sizeof(UnkMapRegion_ovb0109) == 0x58, "UnkMapRegion_ovb0109 size");
 
-__attribute__((noinline)) void fn_7100b262f4(UnkMapRegion_ovb0109* self) {
+void fn_7100b262f4(UnkMapRegion_ovb0109* self) {
     self->second.Free();
     self->first.Free();
 }

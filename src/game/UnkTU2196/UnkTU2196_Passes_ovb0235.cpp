@@ -36,7 +36,7 @@ struct UnkPassTail_b0235 {
     u64 zero;
 };
 
-__attribute__((always_inline)) void fn_7100c7f50c(UnkSampleParams* params) {
+void fn_7100c7f50c(UnkSampleParams* params) {
     auto* self = reinterpret_cast<UnkPassHead_b0235*>(params);
     f32 value = self->values->field_0x10;
     fn_7100219294(g_unk_7101d47300, 0x38bb3d82ecfaffaaull, &value, 0);

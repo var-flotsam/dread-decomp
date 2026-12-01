@@ -554,7 +554,7 @@ struct UnkSpawnHolderBase_ovb0065 {
 struct UnkSpawnHolderMoved_ovb0065 : UnkSpawnHolderBase_ovb0065 {
     base::UnkRefHandle handle;  // 0x38
 
-    __attribute__((always_inline)) UnkSpawnHolderMoved_ovb0065(UnkSpawnHolderMoved_ovb0065& other) {
+    inline UnkSpawnHolderMoved_ovb0065(UnkSpawnHolderMoved_ovb0065& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101cb2880) + 0x10;
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);

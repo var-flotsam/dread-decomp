@@ -46,7 +46,7 @@ struct UnkPathIterValue {
     };
     s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
 
-    __attribute__((always_inline)) ~UnkPathIterValue() {
+    ~UnkPathIterValue() {
         if (state == 1) {
             value.~Value();
         } else if (state != 2) {
@@ -62,13 +62,13 @@ struct UnkPathIter {
     Elem* element;
     UnkPathIterValue<Elem> current;
 
-    __attribute__((always_inline)) UnkPathIter(u64 index, Elem* element) : index(index), element(element) {
+    inline UnkPathIter(u64 index, Elem* element) : index(index), element(element) {
         current.state = 2;
         current.ref.index = &this->index;
         current.ref.element = element;
     }
 
-    __attribute__((always_inline)) UnkPathIter& operator=(const UnkPathIter& other) {
+    inline UnkPathIter& operator=(const UnkPathIter& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;

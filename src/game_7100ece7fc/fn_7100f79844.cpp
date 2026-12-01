@@ -28,7 +28,7 @@ struct UnkMapIter {
 
     void Advance();
 
-    __attribute__((always_inline)) ~UnkMapIter() {
+    inline ~UnkMapIter() {
         switch (kind) {
         case 1:
             Destroy(entry.value);

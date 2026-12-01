@@ -10,7 +10,7 @@ struct UnkPolyPoint_1196d8 {
 struct UnkPolygonBase_71001196d8 {
     UnkPolyPoint_1196d8* vertices;
     u32 count;
-    __attribute__((always_inline)) UnkSegment2D Edge(u32 i) const {
+    UnkSegment2D Edge(u32 i) const {
         UnkPolyPoint_1196d8* v = vertices;
         const UnkPolyPoint_1196d8* cur = &v[i];
         const UnkPolyPoint_1196d8* next = count - 1 == i ? v : &v[i + 1];

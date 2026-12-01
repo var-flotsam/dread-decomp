@@ -7,7 +7,7 @@ static inline f32 UnkFabs_A2_b68(f32 v) {
     return __builtin_fabsf(v);
 }
 
-static inline __attribute__((always_inline)) void UnkSnap_A2_b68(f32* v) {
+static inline void UnkSnap_A2_b68(f32* v) {
     s32 q = (s32)*v / 100 * 100;
     s32 sign = (q > 0) - (q < 0);
     *v = (f32)(q + sign * 50);

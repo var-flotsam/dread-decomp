@@ -1032,7 +1032,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1df48,256,fn_7100b1df48,unknown,gui?,O
 0x7100b1e048,136,fn_7100b1e048,unknown,gui?,O
 0x7100b1e0d0,292,fn_7100b1e0d0,unknown,gui?,O
-0x7100b1e1f4,344,fn_7100b1e1f4,unknown,gui?,U
+0x7100b1e1f4,344,fn_7100b1e1f4,unknown,gui?,O
 0x7100b1e34c,176,fn_7100b1e34c,unknown,gui?,O
 0x7100b1e3fc,448,DispatchEventToHandlersForKey,inferred,gui?,O
 0x7100b1e5bc,100,fn_7100b1e5bc,unknown,gui?,O
@@ -1459,7 +1459,7 @@ address,size,name,name_source,subsystem,status
 0x7100b38610,316,fn_7100b38610,unknown,unknown,O
 0x7100b3874c,328,fn_7100b3874c,unknown,unknown,O
 0x7100b38894,484,fn_7100b38894,unknown,unknown,O
-0x7100b38a78,2788,fn_7100b38a78,unknown,engine/reflection?,U
+0x7100b38a78,2788,fn_7100b38a78,unknown,engine/reflection?,O
 0x7100b3955c,160,fn_7100b3955c,unknown,unknown,m
 0x7100b395fc,68,fn_7100b395fc,unknown,unknown,m
 0x7100b39640,212,fn_7100b39640,unknown,unknown,m

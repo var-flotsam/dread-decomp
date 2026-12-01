@@ -280,6 +280,17 @@ python tools/trymatch.py --version 2.1.0 scratch.cpp -v              # side-by-s
 python tools/trymatch.py --version 2.1.0 scratch.cpp -- -fno-inline  # extra compiler flags
 ```
 
+### `tools/unit_try.py`
+
+Build a draft inside its translation unit, as the original compiled it, and diff the draft's functions.
+
+```sh
+python tools/unit_try.py --version 2.1.0 drafts/game/UnkTU2553/fn_7100df492c.cpp
+python tools/unit_try.py --version 2.1.0 0x7100df492c --with-drafts -v   # a draft (or src file) by address
+python tools/unit_try.py --version 2.1.0 0x710015ddc0 --unit 180 --add src/game/UnkTU181/foo.cpp
+python tools/unit_try.py --version 2.1.0 src/game/CGameManager.cpp --only 0x7100df19c0 --minimal
+```
+
 ### `tools/asmdiff.py`
 
 Compare functions in a compiled AArch64 object file against the original binary.
@@ -550,6 +561,7 @@ python tools/permute.py --version 2.1.0 FILE.cpp [...]      # every registers-on
 python tools/permute.py --version 2.1.0 FILE.cpp:ADDR       # one function
 python tools/permute.py --version 2.1.0 --minor             # every NON_MATCHING(minor) file under src/
 python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/INDEX.csv
+python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts/INDEX.csv rows of these files
 ```
 
 ### `tools/drafts.py`
@@ -575,6 +587,7 @@ python tools/fakematch.py --strict            # exit 1 on any barrier-no-comment
 python tools/fakematch.py --unset [PATH...]   # every read of a variable that is not set, by the project
 python tools/fakematch.py --unset --strict --base origin/main
 python tools/fakematch.py --unneeded-barriers [--write] [--list] [PATH...]
+python tools/fakematch.py --unneeded-inlining [--write] [--list] [PATH...]
 python tools/fakematch.py PATH...             # only these files or directories
 ```
 

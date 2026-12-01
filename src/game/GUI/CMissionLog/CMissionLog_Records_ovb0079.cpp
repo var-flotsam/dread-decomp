@@ -22,7 +22,7 @@ struct UnkMissionLogRecordDtor_ovb0079 {
     u8 unk_0x20[0x10];
     IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkMissionLogRecordDtor_ovb0079() {
+    inline ~UnkMissionLogRecordDtor_ovb0079() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkStrIdMember();

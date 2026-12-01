@@ -24,7 +24,7 @@ extern const u32 g_unk_7101a67df0;
 extern const u32 g_unk_7101a67df4;
 extern const u32 g_unk_7101a67df8;
 
-static inline __attribute__((always_inline)) void Add_tk(void* self, u32 index, const u32* value) {
+static inline void Add_tk(void* self, u32 index, const u32* value) {
     u64 key = g_unk_7172709b78[index]->key;
     fn_71006d4fdc(self, &key, value);
 }

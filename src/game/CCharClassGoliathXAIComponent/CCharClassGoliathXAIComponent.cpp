@@ -21,7 +21,7 @@ struct UnkGoliathXAI {
     u8 oGoliathXBurstProjectionBombsAttackDef[0xf8];
     u8 field_0x720[0x8];
 
-    __attribute__((always_inline)) ~UnkGoliathXAI() {
+    ~UnkGoliathXAI() {
         vtable = g_unk_7101a4b340 + 2;
         fn_71005839ac(field_0x720);
         fn_71005835c0(oGoliathXBurstProjectionBombsAttackDef);

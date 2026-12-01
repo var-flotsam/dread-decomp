@@ -17,7 +17,7 @@ struct UnkPairedArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkPairedArray(UnkPairedArray&& other)
+    UnkPairedArray(UnkPairedArray&& other)
         : data(other.data), field_0x8(other.field_0x8), count(other.count), capacity(other.capacity),
           step(other.step), flags(other.flags), allocator(other.allocator) {
         other.count = 0;
@@ -29,7 +29,7 @@ struct UnkPairedArray {
 using UnkPairedArrayValue = base::UnkIterValue<UnkPairedArray, UnkMovedStrId>;
 
 // (base::UnkIterValue's move constructor, inlined.)
-__attribute__((always_inline)) static inline void Move(UnkPairedArrayValue* self, UnkPairedArrayValue* other) {
+inline static inline void Move(UnkPairedArrayValue* self, UnkPairedArrayValue* other) {
     using Pair = UnkPairedArrayValue::Value;
     self->state = 0;
     if (other->state == 1) {

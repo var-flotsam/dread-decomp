@@ -29,11 +29,11 @@ struct UnkGrabTick_A3_b64 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) const T* Addr_A3_b64(const T& value) {
+static inline const T* Addr_A3_b64(const T& value) {
     return &value;
 }
 
-static inline __attribute__((always_inline)) void Tick_A3_b64(UnkGrabTick_A3_b64* self, f32 dt) {
+static inline void Tick_A3_b64(UnkGrabTick_A3_b64* self, f32 dt) {
     self->timer += dt;
     f32 level = self->level + dt * -0.8f;
     level = level < 0.0f ? 0.0f : level;
@@ -43,7 +43,7 @@ static inline __attribute__((always_inline)) void Tick_A3_b64(UnkGrabTick_A3_b64
                   Addr_A3_b64(UnkColor_710050f26c{1.0f, 0.0f, 0.0f, level}), 0.2f);
 }
 
-static inline __attribute__((always_inline)) void CountDown_A3_b64(UnkGrabTick_A3_b64* self, f32 dt) {
+static inline void CountDown_A3_b64(UnkGrabTick_A3_b64* self, f32 dt) {
     f32 t = self->countdown;
     if (t >= 0.0f) {
         t -= dt;

@@ -25,7 +25,7 @@ void fn_7100267254(UnkSmartLinkRules_b58* self) {
     __builtin_memset(self, 0, sizeof(*self));
     fn_7100016ad8(self);
     self->vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a20cc0) + 0x10);
-    new (&self->field_0x58) base::global::CFilePathStrId(g_unk_7101d470e8);
+    new (&self->field_0x58) base::global::CFilePathStrId(g_empty_file_path_id);
     new (&self->field_0x60) base::global::CRntVector<void*>(0xf);
     self->field_0x88 = false;
     reinterpret_cast<void (*)(UnkSmartLinkRules_b58*)>(self->vtable[3])(self);

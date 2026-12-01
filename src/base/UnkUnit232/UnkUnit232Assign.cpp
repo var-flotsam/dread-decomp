@@ -9,7 +9,7 @@ namespace {
 struct UnkUnit232Ref {
     UnkCountedResource* ptr;
 
-    __attribute__((always_inline)) UnkUnit232Ref& operator=(const UnkUnit232Ref& other) {
+    UnkUnit232Ref& operator=(const UnkUnit232Ref& other) {
         UnkCountedResource* p = other.ptr;
         if (ptr != p) {
             if (p)
@@ -33,7 +33,7 @@ struct UnkUnit232Value {
         u64 words[2];
     } field_0x28;
 
-    __attribute__((always_inline)) UnkUnit232Value& operator=(const UnkUnit232Value& other) {
+    UnkUnit232Value& operator=(const UnkUnit232Value& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             field_0x18 = other.field_0x18;

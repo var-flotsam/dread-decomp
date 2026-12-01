@@ -60,7 +60,7 @@ struct UnkSwarmAttack_A3_b72 {
 u32 fn_710074b41c(UnkSwarmController_A3_b72* controller, const CVector3D* point, f32 radius);
 void fn_7101136bb4(UnkSwarmAttack_A3_b72* self, void* a1, UnkSwarmRequest_A3_b72* request, void* a3, void* a4);
 
-static inline __attribute__((always_inline)) UnkSwarmController_A3_b72* Controller_A3_b72(
+static inline UnkSwarmController_A3_b72* Controller_A3_b72(
     UnkSwarmAttack_A3_b72* self) {
     return self->holder ? self->holder->controller : nullptr;
 }

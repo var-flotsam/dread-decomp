@@ -10,7 +10,7 @@ struct UnkTransitionRec_A6 {
     u64 field_0x14;
 } __attribute__((packed, aligned(4)));
 
-static inline __attribute__((always_inline)) UnkTransitionRec_A6* Assign(UnkTransitionRec_A6* self, const UnkTransitionRec_A6* other) {
+static inline UnkTransitionRec_A6* Assign(UnkTransitionRec_A6* self, const UnkTransitionRec_A6* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
         Assign(self->color, other->color);

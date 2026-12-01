@@ -67,7 +67,7 @@ static_assert(__builtin_offsetof(UnkEnvironmentManager_ovb56, pending_c) == 0x4b
 // Stops (fading out, or quickly when `quick`) the environment sound; with none, the sound kind 5.
 void fn_7100d8e020(UnkEnvironmentManager_ovb56* self, bool quick) {
     if (UnkEnvSound_ovb56* sound = self->sound) {
-        if (sound->path.data == g_unk_7101d470e8.data)
+        if (sound->path.data == g_empty_file_path_id.data)
             return;
         UnkHandle_7100fdd2b4* handle = reinterpret_cast<UnkHandle_7100fdd2b4*>(&sound->path);
         if (quick)
@@ -218,7 +218,7 @@ struct UnkPathGroupVec_ovb56 {
 };
 
 // Shrinks the array to `n`, releasing the entries of every dropped group.
-__attribute__((noinline)) void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
+void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
     UnkPathGroupVec_ovb56* self = reinterpret_cast<UnkPathGroupVec_ovb56*>(vec);
     for (u64 i = n; i < self->count; ++i) {
         UnkPathGroup_ovb56* group = &self->data[i];

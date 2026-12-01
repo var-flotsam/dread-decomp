@@ -17,7 +17,7 @@ struct UnkPtrArray_b70a1 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (count < n) {
             if (capacity < n) {
                 void** p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
@@ -46,7 +46,7 @@ struct UnkPtrArrayHolder_b70a1 {
 
     // `far`: the holder lies past +0xff in its owner, where the original keeps the holder's address
     // in a register and stores the array's unaligned run of fields through it.
-    __attribute__((always_inline)) explicit UnkPtrArrayHolder_b70a1(bool far) {
+    inline explicit UnkPtrArrayHolder_b70a1(bool far) {
         UnkPtrArrayHolder_b70a1* t = this;
         if (far)
             asm("" : "+r"(t));

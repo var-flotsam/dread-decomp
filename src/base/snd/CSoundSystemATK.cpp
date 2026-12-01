@@ -101,7 +101,7 @@ extern char g_unk_7108b6b910[] __attribute__((visibility("hidden")));
 CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     fn_7100132cd0();
     if (g_unk_7108b6ab60 == 1)
-        return g_unk_7101d470e8;
+        return g_empty_file_path_id;
     char* name = reinterpret_cast<char*>(id.data);
     if (id.data == &g_file_path_pool->empty)
         return id;
@@ -873,7 +873,7 @@ bool fn_71000f7800(UnkSoundSystemATK* self) {
             UnkSoundRegistryEntry entry{g_unk_7108b6ad30,
                                         nullptr,
                                         base::global::CStrId::Empty(),
-                                        g_unk_7101d470e8,
+                                        g_empty_file_path_id,
                                         base::global::CFilePathStrId(base::global::StrIdInline(), nullptr, true),
                                         nullptr,
                                         reinterpret_cast<void (*)()>(fn_71000204c4),
@@ -1059,7 +1059,7 @@ void fn_7101205f54(void* listener, const f32 (*matrix)[4]);
 extern u8 g_unk_7108b6aec0[] __attribute__((visibility("hidden")));
 
 // Two rows of a matrix from the interleaved halves of two vectors: {a.x, b.x, a.y, b.y}.
-__attribute__((always_inline)) static inline base::math::simd::Vec4 Interleave(base::math::simd::Vec2 a,
+inline static inline base::math::simd::Vec4 Interleave(base::math::simd::Vec2 a,
                                                                                 base::math::simd::Vec2 b) {
     return __builtin_shufflevector(a, b, 0, 2, 1, 3);
 }

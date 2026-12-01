@@ -67,7 +67,7 @@ void fn_71011d9264(UnkDisplayObjectContainer_ovb0032* self, const CRntString* pr
 }
 
 // Removes the first node holding `value` and frees it (as src/game/CScenario/CScenario_Lists_b52.cpp).
-static inline __attribute__((always_inline)) void Remove_ovb0032(UnkChildList_ovb0032& list, u64 value) {
+static inline void Remove_ovb0032(UnkChildList_ovb0032& list, u64 value) {
     UnkChildList_ovb0032::Node* node = list.head;
     for (; node; node = node->next) {
         if (node->value == value)

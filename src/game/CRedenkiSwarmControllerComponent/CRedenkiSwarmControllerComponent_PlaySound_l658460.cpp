@@ -30,7 +30,7 @@ struct UnkSoundRecord_l658460 {
         id = base::global::CStrId::Empty().data;
         if (&g_string_pool->empty != id)
             ++id->ref_count;
-        path = g_unk_7101d470e8.data;
+        path = g_empty_file_path_id.data;
         if (&g_file_path_pool->empty != path)
             ++path->ref_count;
         resource = nullptr;

@@ -4,6 +4,7 @@
 // is enabled; fn_710021a114 and fn_7100218b68 set pass parameters. Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU258.h"
 #include "game/UnkTU280.h"
 #include "game/UnkTU311.h"
 #include "types.h"
@@ -60,7 +61,6 @@ void fn_710021a114(UnkRenderManager* self) {
 }
 
 // The vectors the pass parameters take in each mode.
-extern const base::math::CVector4D g_unk_7101647b1c __attribute__((visibility("hidden")));
 extern const base::math::CVector4D g_unk_7101647b8c __attribute__((visibility("hidden")));
 extern const base::math::CVector4D g_unk_7101647c0c __attribute__((visibility("hidden")));
 

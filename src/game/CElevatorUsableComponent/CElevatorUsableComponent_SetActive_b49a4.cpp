@@ -16,7 +16,7 @@ struct UnkTransportUsable_b49a4 {
 
     void Call(u32 offset) { reinterpret_cast<void (*)(UnkTransportUsable_b49a4*)>(vtable[offset / 8])(this); }
 
-    __attribute__((always_inline)) void SetActive(bool on) {
+    void SetActive(bool on) {
         if (on) {
             active = true;
             Call(0x3a0);

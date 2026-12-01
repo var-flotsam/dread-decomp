@@ -10,15 +10,15 @@
 
 struct UnkEmmyRegistry_b55;
 
-static inline __attribute__((always_inline)) const UnkGrabVec_b58a3* Addr_A5_b73(const UnkGrabVec_b58a3& v) {
+static inline const UnkGrabVec_b58a3* Addr_A5_b73(const UnkGrabVec_b58a3& v) {
     return &v;
 }
 
-static inline __attribute__((always_inline)) UnkGrabVec_b58a3 Dir_A5_b73(const UnkMatrix44& m) {
+static inline UnkGrabVec_b58a3 Dir_A5_b73(const UnkMatrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
-static inline __attribute__((always_inline)) UnkGrabVec_b58a3 Pos_A5_b73(const UnkActor* a) {
+static inline UnkGrabVec_b58a3 Pos_A5_b73(const UnkActor* a) {
     return {a->field_0x44, a->field_0x54, a->field_0x64};
 }
 

@@ -91,7 +91,7 @@ struct UnkMainMenu_ovb0186 : UnkMainMenuBase_ovb0186 {
     }
 
     // Tells the playing sound to fade out and forgets it.
-    __attribute__((always_inline)) void FadeOutSound() {
+    void FadeOutSound() {
         UnkSoundRef* ref = sound.ref;
         if (ref && ref->serial == sound.serial && sound.serial != -1 && ref->object) {
             fn_7100105a80(ref->object, 0.0f, 0.0f);

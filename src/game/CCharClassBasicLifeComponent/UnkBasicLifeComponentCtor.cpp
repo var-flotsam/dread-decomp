@@ -17,7 +17,7 @@ struct UnkBasicLifeComponent {
     bool bDestroyOnDead;
 };
 
-static inline __attribute__((always_inline)) void InitBasicLife(UnkBasicLifeComponent* self) {
+static inline void InitBasicLife(UnkBasicLifeComponent* self) {
     fn_71008bca30(self);
     self->vtable = g_unk_7101a7db40 + 2;
     fn_71008c2da8(self->oDamageSourceFactor);

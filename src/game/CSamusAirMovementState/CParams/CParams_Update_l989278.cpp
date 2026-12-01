@@ -170,10 +170,11 @@ void fn_7100989278(void* object, void* arg) {
             query.result = nullptr;
             query.value = -1.0f;
             fn_710117b08c(self->owner->animation, &query);
-            UnkTrackRecord* record = query.result;
+            // A CCharClassTweakJumpToFallAction, whose declaration is not generated yet.
+            UnkTrackRecord* record = static_cast<UnkTrackRecord*>(query.result);
             void* target = self->owner->animation;
             if (record) {
-                u64 track = record->sources.data->Key();
+                u64 track = record->sAction.data->Key();
                 mode.id = 0;
                 mask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(target, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,

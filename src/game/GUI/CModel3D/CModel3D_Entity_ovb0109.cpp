@@ -202,7 +202,7 @@ void fn_71011f4350(UnkGuiModel3D_ovb0109* self, f32 dt) {
 
 void* CModel3D_CreateEntityByCharClassId(UnkGuiModel3D_ovb0109* self, const CStrId* type, const CRntString& name) {
     fn_71011cde14(Display(self));
-    UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, type, &g_unk_7101d470e8);
+    UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, type, &g_empty_file_path_id);
     if (!def.ptr)
         return nullptr;
     void* entity = AsKind<fn_7100d70c20>(
@@ -232,7 +232,7 @@ void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
             UnkModelUpdaterView_ovb0109* updater = self->entity->updater;
             updater->frame = state->frame;
             fn_7101171a08(reinterpret_cast<UnkModelUpdater_ovb0032*>(updater), &self->model_path,
-                          &g_unk_7101d58d10);
+                          &g_empty_rnt_string);
             fn_71002325f8(self->entity);
             fn_710023272c(self->entity);
         }

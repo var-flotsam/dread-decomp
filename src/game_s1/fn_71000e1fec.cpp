@@ -15,7 +15,7 @@ struct UnkVectorAt {
 
 struct UnkTreeNode_0x50 {
     u8 unk_0x0[0x50];
-    __attribute__((always_inline)) ~UnkTreeNode_0x50() { fn_710026ead0(this); }
+    ~UnkTreeNode_0x50() { fn_710026ead0(this); }
 };
 
 void fn_71000e1fec(UnkVectorAt<base::global::CRntString, 0x8>* self) { self->items.Free(); }

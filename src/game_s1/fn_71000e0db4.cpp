@@ -11,7 +11,7 @@
 #include "types.h"
 
 template <class Y>
-__attribute__((always_inline)) static inline void AssignBound(Y* const* src, UnkBoundRef<Y>* out) {
+static inline void AssignBound(Y* const* src, UnkBoundRef<Y>* out) {
     *out = UnkBoundRef<Y>(*src);
 }
 
@@ -19,7 +19,7 @@ template <u32 Size, void (*Destroy)(void*)>
 struct UnkDestroyed {
     u64 unk_0x0[Size / 8];
 
-    __attribute__((always_inline)) ~UnkDestroyed() { Destroy(this); }
+    inline ~UnkDestroyed() { Destroy(this); }
 };
 
 // The 0x30-byte values are strings (base/global/CRntString.h).

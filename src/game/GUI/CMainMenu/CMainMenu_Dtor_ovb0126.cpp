@@ -24,7 +24,7 @@ void fn_7100b52460(UnkMainMenuMember2f8_ovb0126* self);
 struct UnkMainMenuListener_ovb0126 {
     char* vtable;
     u64 field_0x8;
-    __attribute__((always_inline)) ~UnkMainMenuListener_ovb0126() {
+    ~UnkMainMenuListener_ovb0126() {
         vtable = g_unk_7101a9c360 + 0x10;
         field_0x8 = 0;
     }
@@ -41,7 +41,7 @@ struct UnkMainMenuRefObj_ovb0126 {
 
 struct UnkMainMenuRef_ovb0126 {
     UnkMainMenuRefObj_ovb0126* ptr;
-    __attribute__((always_inline)) ~UnkMainMenuRef_ovb0126() {
+    ~UnkMainMenuRef_ovb0126() {
         if (UnkMainMenuRefObj_ovb0126* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
@@ -52,39 +52,39 @@ struct UnkMainMenuRef_ovb0126 {
 struct UnkMainMenuRefPair_ovb0126 : UnkMainMenuListener_ovb0126 {
     UnkMainMenuRef_ovb0126 field_0x10;
     UnkMainMenuRef_ovb0126 field_0x18;
-    __attribute__((always_inline)) ~UnkMainMenuRefPair_ovb0126() { vtable = g_unk_7101a9cf08 + 0x10; }
+    ~UnkMainMenuRefPair_ovb0126() { vtable = g_unk_7101a9cf08 + 0x10; }
 };
 
 struct UnkMainMenuMember3e0Holder_ovb0126 {
     u8 storage[0xf8];
-    __attribute__((always_inline)) ~UnkMainMenuMember3e0Holder_ovb0126() {
+    ~UnkMainMenuMember3e0Holder_ovb0126() {
         fn_7100b49a64(reinterpret_cast<UnkMainMenuMember3e0_ovb0126*>(this));
     }
 };
 
 struct UnkMainMenuMember2f8Holder_ovb0126 {
     u8 storage[0x48];
-    __attribute__((always_inline)) ~UnkMainMenuMember2f8Holder_ovb0126() {
+    ~UnkMainMenuMember2f8Holder_ovb0126() {
         fn_7100b52460(reinterpret_cast<UnkMainMenuMember2f8_ovb0126*>(this));
     }
 };
 
 struct UnkMainMenuString_ovb0126 {
     u8 storage[0x30];
-    __attribute__((always_inline)) ~UnkMainMenuString_ovb0126() {
+    ~UnkMainMenuString_ovb0126() {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this));
     }
 };
 
 struct UnkMainMenuPtrList_ovb0126 : base::global::CRntVector<void*> {
-    __attribute__((always_inline)) ~UnkMainMenuPtrList_ovb0126() { Free(); }
+    ~UnkMainMenuPtrList_ovb0126() { Free(); }
 };
 
 struct UnkMainMenuCallback_ovb0126 {
     base::UnkDeferredSet<void>* set;
     void* owner;
     void (*fn)();
-    __attribute__((always_inline)) ~UnkMainMenuCallback_ovb0126() {
+    ~UnkMainMenuCallback_ovb0126() {
         if (set) {
             fn_71004f3ea4(set, &set);
             set = nullptr;
@@ -97,7 +97,7 @@ struct UnkMainMenuCallback_ovb0126 {
 struct UnkMainMenuBase_ovb0126 {
     char* vtable;
     u8 pad_0x8[0x228];
-    __attribute__((always_inline)) ~UnkMainMenuBase_ovb0126() {
+    ~UnkMainMenuBase_ovb0126() {
         fn_71011d8e90(reinterpret_cast<UnkGuiDisplayObject*>(this));
     }
 };

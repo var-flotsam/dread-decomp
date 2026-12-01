@@ -35,7 +35,7 @@ struct UnkPowerUpLifeRefObj_ovb0126 {
 // A counted pointer released (not cleared) by its destructor.
 struct UnkPowerUpLifeRef_ovb0126 {
     UnkPowerUpLifeRefObj_ovb0126* ptr;
-    __attribute__((always_inline)) ~UnkPowerUpLifeRef_ovb0126() {
+    ~UnkPowerUpLifeRef_ovb0126() {
         if (UnkPowerUpLifeRefObj_ovb0126* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
@@ -46,7 +46,7 @@ struct UnkPowerUpLifeRef_ovb0126 {
 struct UnkPowerUpLifeListBase_ovb0126 {
     char* vtable;
     UnkOwnedErasedVector callables;
-    __attribute__((always_inline)) ~UnkPowerUpLifeListBase_ovb0126() {
+    ~UnkPowerUpLifeListBase_ovb0126() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
     }
 };
@@ -54,7 +54,7 @@ struct UnkPowerUpLifeListBase_ovb0126 {
 struct UnkPowerUpLifeList_ovb0126 : UnkPowerUpLifeListBase_ovb0126 {
     u32 field_0x30;
     UnkPowerUpLifeRef_ovb0126 owner;
-    __attribute__((always_inline)) ~UnkPowerUpLifeList_ovb0126() {
+    ~UnkPowerUpLifeList_ovb0126() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
     }
 };

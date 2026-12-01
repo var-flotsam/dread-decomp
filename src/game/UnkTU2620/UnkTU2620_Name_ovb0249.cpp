@@ -76,7 +76,7 @@ struct UnkLuaArgs_b0249 {
     };
 
     UnkLuaArgs_b0249(lua_State* L_, u32 first_) { fn_7100fc17d0(this, L_, first_); }
-    __attribute__((always_inline)) ~UnkLuaArgs_b0249() {
+    inline ~UnkLuaArgs_b0249() {
         names.Free();
         field_0x18.~UnkStrIdMember();
     }

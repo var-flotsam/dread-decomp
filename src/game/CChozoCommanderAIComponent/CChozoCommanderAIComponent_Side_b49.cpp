@@ -26,7 +26,7 @@ struct UnkLazySide_b49 {
     u32 pad;
     base::UnkRefHandle handle;
 
-    __attribute__((always_inline)) void* Object() {
+    void* Object() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);

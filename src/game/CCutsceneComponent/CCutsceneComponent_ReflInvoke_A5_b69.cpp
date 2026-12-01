@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 
 void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* self, u32 a, u32 b, bool flag);
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;
@@ -42,7 +42,7 @@ struct UnkCutsceneOwner_A5_b69 {
 
 void fn_71007a95f8(UnkCutsceneOwner_A5_b69* self, u32 index, bool a, bool b, bool c);
 
-static inline __attribute__((always_inline)) void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

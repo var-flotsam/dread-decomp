@@ -109,7 +109,7 @@ void fn_71011df648(UnkGuiObject_71011df648* self) {
     self->field_0x4a8 = id;
     if (&g_string_pool->empty != id)
         ++id->ref_count;
-    StringPoolEntry* path = g_unk_7101d470e8.data;
+    StringPoolEntry* path = g_empty_file_path_id.data;
     self->field_0x4b0 = path;
     if (&g_file_path_pool->empty != path)
         ++path->ref_count;

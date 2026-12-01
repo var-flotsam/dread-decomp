@@ -63,14 +63,14 @@ struct UnkFloat3_eas {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) const T* PickValue_eas(UnkValueSource_eas* src) {
+static inline const T* PickValue_eas(UnkValueSource_eas* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<const T*>(src->holder);
     return reinterpret_cast<const T*>(src);
 }
 
 template <class T>
-static inline __attribute__((always_inline)) const T* PickArg_eas(UnkValueSource_eas* src) {
+static inline const T* PickArg_eas(UnkValueSource_eas* src) {
     if (!src->set)
         return nullptr;
     if (src->kind == 1 || src->set->count >= 9)
@@ -78,7 +78,7 @@ static inline __attribute__((always_inline)) const T* PickArg_eas(UnkValueSource
     return reinterpret_cast<const T*>(src);
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_eas ApplyAndReturn_eas() {
+static inline UnkResult_0x18_eas ApplyAndReturn_eas() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
         manager = fn_71000839a0(0x4c8, 3);
@@ -92,8 +92,8 @@ static inline __attribute__((always_inline)) UnkResult_0x18_eas ApplyAndReturn_e
 }
 
 template <u32 Offset>
-static inline __attribute__((always_inline)) UnkResult_0x18_eas SetVector4D_eas(UnkEnvOwner_eas* owner,
-                                                                                UnkValueSource_eas** source) {
+static inline UnkResult_0x18_eas SetVector4D_eas(UnkEnvOwner_eas* owner,
+                                                 UnkValueSource_eas** source) {
     char* target = owner->target;
     const CVector4D* value = PickArg_eas<CVector4D>(*source);
     Assign(*reinterpret_cast<CVector4D*>(target + Offset), *value);
@@ -101,8 +101,8 @@ static inline __attribute__((always_inline)) UnkResult_0x18_eas SetVector4D_eas(
 }
 
 template <class T, u32 Offset>
-static inline __attribute__((always_inline)) UnkResult_0x18_eas SetValue_eas(UnkEnvOwner_eas* owner,
-                                                                             UnkValueSource_eas** source) {
+static inline UnkResult_0x18_eas SetValue_eas(UnkEnvOwner_eas* owner,
+                                              UnkValueSource_eas** source) {
     UnkValueSource_eas* src = *source;
     char* target = owner->target;
     *reinterpret_cast<T*>(target + Offset) = *PickValue_eas<T>(src);

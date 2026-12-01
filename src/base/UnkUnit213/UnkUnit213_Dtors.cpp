@@ -19,7 +19,7 @@ struct UnkPassBase213 {
     char* vtable;
     u8 pad_0x8[0x18];
 
-    __attribute__((always_inline)) ~UnkPassBase213() {
+    ~UnkPassBase213() {
         fn_710019e82c(this);
     }
 };
@@ -30,7 +30,7 @@ struct UnkPass213 : UnkPassBase213 {
     UnkObj_71001541a0* field_0x30;
     bool active;  // 0x38
 
-    __attribute__((always_inline)) ~UnkPass213() {
+    ~UnkPass213() {
         vtable = g_unk_7101a1dfe8 + 0x10;
         if (active) {
             active = false;

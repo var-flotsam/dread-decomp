@@ -39,7 +39,7 @@ struct UnkShinespark_b55 {
     UnkShinesparkLink_b55* link;
 };
 
-static inline __attribute__((always_inline)) void Send_b55sh(void* target, u64 hash) {
+static inline void Send_b55sh(void* target, u64 hash) {
     UnkSpitSend(target, hash, 0xf4061ff25a2163d6);
 }
 

@@ -35,5 +35,5 @@ void CVulkranMagmaBallMovementComponent_Update(UnkVulkranMagmaBall* self, f32 dt
     shot->field_0x24 = 0.0f;
     shot->field_0x28 = 40;
     UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx));
-    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a808, &g_unk_7101d470e8);
+    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a808, &g_empty_file_path_id);
 }

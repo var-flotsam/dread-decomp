@@ -10,7 +10,7 @@ struct RefSlot_b43a3 {
         base::UnkRefCounted* ptr;
     };
 
-    __attribute__((always_inline)) void Assign(base::UnkRefCounted* p) {
+    void Assign(base::UnkRefCounted* p) {
         if (p) {
             ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
@@ -20,7 +20,7 @@ struct RefSlot_b43a3 {
             ptr = p;
         }
     }
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (base::UnkRefCounted* old = ptr) {
             if (--old->ref_count == 0)
                 delete old;
@@ -38,7 +38,7 @@ struct RefSlotArray_b43a3 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    inline void Reserve(u32 n) {
         if (capacity < n) {
             RefSlot_b43a3* p =
                 static_cast<RefSlot_b43a3*>(allocator->Allocate((u64)n * sizeof(RefSlot_b43a3), 8, flags));

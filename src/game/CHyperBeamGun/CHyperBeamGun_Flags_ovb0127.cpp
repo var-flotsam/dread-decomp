@@ -166,8 +166,8 @@ struct UnkHyperBeamEntry_ovb0127 {
 
 using UnkHyperBeamEntries_ovb0127 = base::global::CRntVector<UnkHyperBeamEntry_ovb0127>;
 
-__attribute__((flatten)) UnkHyperBeamEntries_ovb0127* fn_710084888c(UnkHyperBeamEntries_ovb0127* self,
-                                                                    const UnkHyperBeamEntries_ovb0127* other) {
+UnkHyperBeamEntries_ovb0127* fn_710084888c(UnkHyperBeamEntries_ovb0127* self,
+                                           const UnkHyperBeamEntries_ovb0127* other) {
     if (self != other) {
         self->Clear();
         self->Reserve(other->capacity);

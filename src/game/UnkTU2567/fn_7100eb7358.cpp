@@ -30,7 +30,7 @@ void fn_7100eb7358(void* object, u32 a, u32 b) {
     f32 target = self->*end;
 
     if (immediately) {
-        fn_7100075f78(target, target, 0.0f, &self->curve, &g_unk_7101d58d10);
+        fn_7100075f78(target, target, 0.0f, &self->curve, &g_empty_rnt_string);
         self->value = target;
         self->on = on;
         return;

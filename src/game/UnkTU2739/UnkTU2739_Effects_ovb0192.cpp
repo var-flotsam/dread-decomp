@@ -113,7 +113,7 @@ struct UnkSwitchModel_ovb0192 {
 // The render pool's creator for a 0x2a0-byte switch object (fn_7100140bbc constructs it with its name),
 // loaded from `path` by fn_71011ab410 unless the path is empty (a failed load deletes it), then added to
 // the pool's chained hash set keyed by its scene node and returned as that node; `out` gets the object.
-__attribute__((noinline)) UnkSceneNode* fn_71011ab2c0(UnkRenderPool* pool, CFilePathStrId* path, UnkSwitchModel_ovb0192** out, CStrId* id) {
+UnkSceneNode* fn_71011ab2c0(UnkRenderPool* pool, CFilePathStrId* path, UnkSwitchModel_ovb0192** out, CStrId* id) {
     UnkModelSet_ovb0192* set = reinterpret_cast<UnkModelSet_ovb0192*>(pool);
     auto* model = static_cast<UnkSwitchModel_ovb0192*>(fn_71000839a0(0x2a0, 0x38));
     fn_7100140bbc(reinterpret_cast<UnkTaggedObject116_ovb0168*>(model), id);
@@ -132,11 +132,11 @@ __attribute__((noinline)) UnkSceneNode* fn_71011ab2c0(UnkRenderPool* pool, CFile
     return result;
 }
 
-__attribute__((noinline)) void fn_71011ab708(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 count) {
+void fn_71011ab708(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 count) {
     Fill<UnkOverlayModel, fn_7100a0feac, fn_7100145818>(self, path, count);
 }
 
-__attribute__((noinline)) void fn_71011ab88c(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 count) {
+void fn_71011ab88c(UnkFxObjectPool_ovb0192* self, CFilePathStrId* path, u32 count) {
     Fill<UnkSwitchModel_ovb0192, fn_71011ab2c0, fn_7100140e4c>(self, path, count);
 }
 

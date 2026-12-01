@@ -131,7 +131,7 @@ void fn_7100ad2fb0(UnkErasedVector* self, const UnkErasedVector* other) {
 // The value as it is returned: in memory (the copy is never made); destroyed through its type.
 struct UnkReturnedValue_b0217 : UnkValue {
     template <class T>
-    __attribute__((always_inline)) UnkReturnedValue_b0217(const T& v, UnkReflType* (*get_type)())
+    UnkReturnedValue_b0217(const T& v, UnkReflType* (*get_type)())
         : UnkValue(v, get_type) {}
     UnkReturnedValue_b0217(const UnkReturnedValue_b0217&);
     ~UnkReturnedValue_b0217() {
@@ -150,7 +150,7 @@ union UnkStrIdSlot_b0217 {
 };
 
 // The value a piece of text stands for: "[number]" is an unsigned, anything else a string id.
-__attribute__((noinline)) UnkReturnedValue_b0217 ParseValueFromBracketedNumberOrStrId(UnkNoArg, const CRntString* text) {
+UnkReturnedValue_b0217 ParseValueFromBracketedNumberOrStrId(UnkNoArg, const CRntString* text) {
     const char* data = text->data;
     if (data[0] == '[' && data[(s32)(text->length - 1)] == ']') {
         u32 number = strtol(data + 1, nullptr, 10);
@@ -163,7 +163,7 @@ __attribute__((noinline)) UnkReturnedValue_b0217 ParseValueFromBracketedNumberOr
 
 // A counted part of a string, on 0x100 bytes of inline storage.
 struct UnkPieceText_b0217 : UnkString100 {
-    __attribute__((always_inline)) UnkPieceText_b0217(const char* str, u32 length) {
+    UnkPieceText_b0217(const char* str, u32 length) {
         CRntString_AssignPrefix(Str(), str, length);
     }
 };
@@ -226,7 +226,7 @@ struct UnkStringOut_b0217 {
 };
 
 // A value as text; an unsigned one in brackets.
-__attribute__((noinline)) UnkStringOut_b0217 fn_7100ad370c(UnkNoArg, UnkPathValue_b0217* value) {
+UnkStringOut_b0217 fn_7100ad370c(UnkNoArg, UnkPathValue_b0217* value) {
     UnkStringOut_b0217 out;
     CRntString& result = out.str;
     if (value->type == base::reflection::ValueType<u32>()) {

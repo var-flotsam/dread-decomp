@@ -101,7 +101,7 @@ bool fn_710008de50(const CFilePathStrId* path, CFilePathStrId* dir, CStrId* name
             u32 start = colon + 1;
             Share<g_file_path_pool>(dir, UnkTextPath_l08de50(*UnkPart200_l08de50(text.data + start, slash - colon).Str()));
         } else {
-            Share<g_file_path_pool>(dir, CFilePathStrId(g_unk_7101d470e8));
+            Share<g_file_path_pool>(dir, CFilePathStrId(g_empty_file_path_id));
         }
     }
     if (ext) {

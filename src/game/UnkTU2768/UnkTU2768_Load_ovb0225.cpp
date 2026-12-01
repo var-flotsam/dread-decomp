@@ -96,7 +96,7 @@ s32 fn_71012033b0(UnkUserDataOwner* self, const CRntString* scenario, const CRnt
     return Finish(self, b);
 }
 
-__attribute__((always_inline)) static inline void Construct(UnkUserDataOwner* self) {
+inline static inline void Construct(UnkUserDataOwner* self) {
     self->field_0x0 = false;
     fn_7100fc71ac(&self->loader);
     self->field_0x48 = false;

@@ -20,7 +20,7 @@ struct UnkRequestListNode {
 };
 
 struct UnkRequestList : base::UnkVtableList<UnkRequestListNode> {
-    __attribute__((always_inline)) ~UnkRequestList() {
+    ~UnkRequestList() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();
     }
@@ -38,7 +38,7 @@ struct UnkScenarioLoadEntry {
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;
 
-    __attribute__((always_inline)) ~UnkScenarioLoadEntry() {}
+    inline ~UnkScenarioLoadEntry() {}
 };
 static_assert(sizeof(UnkScenarioLoadEntry) == 0x208, "UnkScenarioLoadEntry placeholder layout");
 
@@ -115,7 +115,7 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const CRntString* scenario, con
     CRntString_Assign(&e->scenario, scenario);
     CRntString_Assign(&e->name, name);
     CopyBlackboards(e, blackboards);
-    CRntString_Assign(&e->c, &g_unk_7101d58d10);
+    CRntString_Assign(&e->c, &g_empty_rnt_string);
     CRntString_Assign(&e->project, project);
     CRntString_Assign(&e->s2, s2);
     CRntString_Assign(&e->s3, s3);
@@ -124,10 +124,10 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const CRntString* scenario, con
     CRntString_Assign(&second->scenario, scenario2);
     CRntString_Assign(&second->name, name2);
     second->blackboards.Clear();
-    CRntString_Assign(&second->c, &g_unk_7101d58d10);
-    CRntString_Assign(&second->project, &g_unk_7101d58d10);
-    CRntString_Assign(&second->s2, &g_unk_7101d58d10);
-    CRntString_Assign(&second->s3, &g_unk_7101d58d10);
+    CRntString_Assign(&second->c, &g_empty_rnt_string);
+    CRntString_Assign(&second->project, &g_empty_rnt_string);
+    CRntString_Assign(&second->s2, &g_empty_rnt_string);
+    CRntString_Assign(&second->s3, &g_empty_rnt_string);
 
     self->pending = true;
 }

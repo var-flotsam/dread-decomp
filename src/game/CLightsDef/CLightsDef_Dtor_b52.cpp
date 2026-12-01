@@ -16,7 +16,7 @@ struct UnkClearedArray;
 struct UnkLightsDefBase_b52 {
     void** vtable;
     u8 unk_0x8[0x50];
-    __attribute__((always_inline)) ~UnkLightsDefBase_b52() { fn_7100016f88(this); }
+    ~UnkLightsDefBase_b52() { fn_7100016f88(this); }
 };
 
 // base::global::CRntVector's layout; cleared out of line before its storage is freed.
@@ -29,7 +29,7 @@ struct UnkLightsDefArray_b52 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkLightsDefArray_b52() {
+    ~UnkLightsDefArray_b52() {
         if (data) {
             fn_7100da0870(reinterpret_cast<UnkClearedArray*>(this), 0);
             allocator->Free(data);
@@ -42,7 +42,7 @@ struct UnkLightsDefObj_b52 : UnkLightsDefBase_b52 {
     base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x58
     UnkLightsDefArray_b52 array;                    // 0x60
 
-    __attribute__((always_inline)) ~UnkLightsDefObj_b52() { vtable = &g_unk_7101aa9140[2]; }
+    ~UnkLightsDefObj_b52() { vtable = &g_unk_7101aa9140[2]; }
 };
 
 void CLightsDef_Destroy(UnkLightsDefObj_b52* self) {

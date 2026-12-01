@@ -31,8 +31,8 @@ struct UnkUpdateFn : UnkLeftoverReg {};
 
 // FromValue: the update function gets the new value instead of the field.
 template <u32 Offset, void (*Update)(UnkUpdateFn, const CStrId*, void*), bool FromValue = false>
-__attribute__((always_inline)) static inline UnkSetStatus SetStrId(void* self, UnkValueHolder* holder,
-                                                                   UnkValueArg_c1334c* const* arg) {
+static inline UnkSetStatus SetStrId(void* self, UnkValueHolder* holder,
+                                    UnkValueArg_c1334c* const* arg) {
     char* owner = holder->owner;
     const CStrId& value = (*arg)->Get<CStrId>();
     CStrId* id = reinterpret_cast<CStrId*>(owner + Offset);

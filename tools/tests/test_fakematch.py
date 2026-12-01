@@ -172,6 +172,22 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(hits, [(3, "View::(member)", None), (10, "operator=", "Assign"), (13, "Assign", None),
                                 (17, "fn_7100000100", "operator="), (24, "fn_7100000300", "operator=")])
 
+    def test_an_assignment_to_a_container_of_the_type_is_not_the_operator(self):
+        src = ("struct Element {\n    union {\n        s32 ref_count;\n    };\n"
+               "    Element& operator=(const Element& o) {\n        ref_count = o.ref_count;\n        return *this;\n    }\n};\n"
+               "typedef Vector<Element> Elements;\n"
+               "typedef Element Item;\n"
+               "Elements* fn_7100000100(Elements* v, Elements* o) { return &(*v = static_cast<Elements&&>(*o)); }\n"
+               "void fn_7100000200(Item* a, const Element& b) {\n    *a = b;\n}\n")
+        hits = [(h.line, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set()) if h.kind == "union"]
+        self.assertEqual(hits, [(2, "Element::(member)", None), (6, "operator=", None),
+                                (14, "fn_7100000200", "operator=")])   # not fn_7100000100: Vector's own operator=
+
+    def test_aliases_of_a_type(self):
+        code = ("using A = ns::Element;\ntypedef const A B;\ntypedef Vector<Element> C;\nusing D = Element*;\n"
+                "typedef struct Element E;\n")
+        self.assertEqual(fakematch.aliases_of(code, "Element"), {"Element", "A", "B", "E"})
+
     def test_a_constructor_helper_is_called_by_building_one(self):
         src = ("struct Slot {\n    u32 v;\n    Slot(void* p) : v(*(u32*)((char*)p + 8)) {}\n};\n"
                "void fn_7100000100(void* p) {\n    Slot s(p);\n    Use(s);\n}\n"
@@ -212,6 +228,46 @@ class ScanTest(unittest.TestCase):
         src = ("__attribute__((visibility(\"hidden\"))) void fn_7100000100(void* p) {\n"
                "    *(u8*)((u8*)p + 3) = 0;\n}\n")
         self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])
+
+
+class InliningRemoval(unittest.TestCase):
+    TEXT = ("// keeps __attribute__((noinline)) in a comment\n"
+            "static inline __attribute__((always_inline)) u32 Peek(Foo* f) { return f->a; }\n"
+            "__attribute__((noinline))\n"
+            "void fn_7100000100(Foo* f) {\n    Use(Peek(f));\n}\n"
+            "void fn_7100000200(Foo* f) __attribute__((flatten));\n"
+            "[[gnu::always_inline]] void Poke(Foo* f) { f->a = 0; }\n")
+
+    def edits(self, hint=False):
+        found = fakematch.inlining_attributes(self.TEXT)
+        return [fakematch.without_attribute(self.TEXT, s, e, hint).split("\n") for s, e, _ in found]
+
+    def test_attributes_found_outside_comments(self):
+        found = fakematch.inlining_attributes(self.TEXT)
+        self.assertEqual([w for _, _, w in found], ["always_inline", "noinline", "flatten", "always_inline"])
+        self.assertEqual([self.TEXT[:s].count("\n") + 1 for s, _, _ in found], [2, 3, 7, 8])
+
+    def test_each_edit(self):
+        inline, alone, after, gnu = self.edits()
+        self.assertEqual(inline[1], "static inline u32 Peek(Foo* f) { return f->a; }")
+        self.assertEqual(alone[2], "void fn_7100000100(Foo* f) {")   # its line goes
+        self.assertEqual(len(alone), len(self.TEXT.split("\n")) - 1)
+        self.assertEqual(after[6], "void fn_7100000200(Foo* f);")
+        self.assertEqual(gnu[7], "void Poke(Foo* f) { f->a = 0; }")
+        self.assertEqual(fakematch.inlining_attributes("\n".join(gnu)), fakematch.inlining_attributes(self.TEXT)[:3])
+
+    def test_continuation_lines_move_with_the_parenthesis(self):
+        text = ("static inline __attribute__((always_inline)) void Move(Foo* dst,\n"
+                + " " * 55 + "Foo* src) {\n"
+                "    Use(dst, src);\n}\n")
+        (s, e, _), = fakematch.inlining_attributes(text)
+        self.assertEqual(fakematch.without_attribute(text, s, e),
+                         "static inline void Move(Foo* dst,\n                        Foo* src) {\n    Use(dst, src);\n}\n")
+
+    def test_the_inline_hint(self):
+        self.assertEqual(self.edits(hint=True)[3][7], "inline void Poke(Foo* f) { f->a = 0; }")
+        found = fakematch.inlining_attributes(self.TEXT)
+        self.assertEqual([fakematch.needs_hint(self.TEXT, s) for s, _, _ in found], [False, True, True, True])
 
 
 class BarrierRemoval(unittest.TestCase):
