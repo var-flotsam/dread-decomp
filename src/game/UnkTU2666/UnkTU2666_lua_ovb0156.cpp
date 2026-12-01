@@ -212,14 +212,14 @@ s32 SaveProfile(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void CGameManager_SetSceneBrightness(void* self, u32 index, s32 level);
+void fn_7100df9358(void* self, u32 index, s32 level);
 
 namespace lua_bind {
 s32 SetSceneBrightness(lua_State* L) {
     s32 index = 0;
     s32 level = 0;
     if (fn_71010c0270(L, "ii", &index, &level))
-        CGameManager_SetSceneBrightness(g_unk_7101d47310, index, level);
+        fn_7100df9358(g_unk_7101d47310, index, level);
     return 0;
 }
 

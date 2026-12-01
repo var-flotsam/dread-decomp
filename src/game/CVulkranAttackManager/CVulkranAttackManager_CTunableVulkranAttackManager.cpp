@@ -12,7 +12,7 @@ struct UnkObject_71006de820 {
     u8 field_0x18[0x10];
 };
 
-void CVulkranAttackManager_DestroyAndDelete(UnkObject_71006de820* self) {
+void fn_71006de820(UnkObject_71006de820* self) {
     self->vtable = g_unk_7101a69098 + 2;
     fn_710059c7b8(self->field_0x18);
     if (UnkRefObject* p = self->field_0x8) {

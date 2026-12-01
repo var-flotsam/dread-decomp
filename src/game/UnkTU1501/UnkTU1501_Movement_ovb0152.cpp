@@ -381,7 +381,7 @@ bool fn_71009e69c4(UnkMove_b152* self) {
     return !fn_7100df5a4c(*manager);
 }
 
-bool GetMovementSpeedLimitAndDecayRate(UnkMove_b152* self, UnkVec2_b152* out) {
+bool fn_71009e73cc(UnkMove_b152* self, UnkVec2_b152* out) {
     out->x = 0.0f;
     out->y = 10.0f;
     UnkTrackQuery query = {fn_7100d2caa8(), nullptr, -1.0f};
@@ -655,7 +655,7 @@ UnkHitFlags_b152 fn_71009ecd98(UnkMove_b152* self, UnkHitInfo_b152* hit) {
     return result;
 }
 
-void SetSamusLegOverrideKeyActive(UnkSamusMovement* movement, const u64* key, bool active, bool flag) {
+void fn_71009eee34(UnkSamusMovement* movement, const u64* key, bool active, bool flag) {
     UnkMove_b152* self = reinterpret_cast<UnkMove_b152*>(movement);
     UnkGuiKeyList* list = reinterpret_cast<UnkGuiKeyList*>(self->timer);
     base::global::CStrId* id = reinterpret_cast<base::global::CStrId*>(const_cast<u64*>(key));

@@ -68,7 +68,7 @@ inline void InitValueList_d90cd0(UnkErasedVector* list, const UnkValue& from) {
         UnkValueCopy_d90cd0 copy(from);
         ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(list), reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);
     }
-    fn_7100000250(DestroyOpsEntryVector, list, &g_unk_7101a19000);
+    fn_7100000250(fn_7100d8ce3c, list, &g_unk_7101a19000);
 }
 
 void fn_7100d90cd0() {

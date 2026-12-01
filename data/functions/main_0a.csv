@@ -3550,12 +3550,12 @@ address,size,name,name_source,subsystem,status
 0x7100a8d7c8,1236,CTeleporterUsableComponent::refl_AddFields,reflection,game/components,O
 0x7100a8dc9c,388,CTeleporterUsableComponent::refl_InitClass,reflection,game/components,O
 0x7100a8de20,604,fn_7100a8de20,unknown,game/components?,O
-0x7100a8e07c,332,ConstructEmptyStrIdPair,inferred,game/components?,O
+0x7100a8e07c,332,fn_7100a8e07c,unknown,game/components?,O
 0x7100a8e1c8,688,fn_7100a8e1c8,unknown,game/components?,O
 0x7100a8e478,36,fn_7100a8e478,unknown,game/components?,O
 0x7100a8e49c,36,fn_7100a8e49c,unknown,game/components?,O
 0x7100a8e4c0,340,fn_7100a8e4c0,unknown,game/components?,O
-0x7100a8e614,924,DisableAllModeTableIdsOnActorComponent,inferred,game/components?,O
+0x7100a8e614,924,fn_7100a8e614,unknown,game/components?,O
 0x7100a8e9b0,4,fn_7100a8e9b0,unknown,game/components?,O
 0x7100a8e9b4,392,fn_7100a8e9b4,unknown,game/components?,O
 0x7100a8eb3c,96,fn_7100a8eb3c,unknown,game/components?,O
@@ -3753,7 +3753,7 @@ address,size,name,name_source,subsystem,status
 0x7100a955cc,120,fn_7100a955cc,unknown,unknown,O
 0x7100a95644,116,fn_7100a95644,unknown,unknown,O
 0x7100a956b8,432,fn_7100a956b8,unknown,game/components?,O
-0x7100a95868,312,PushCopyOntoCallbackSetArray,inferred,unknown,O
+0x7100a95868,312,fn_7100a95868,unknown,unknown,O
 0x7100a959a0,360,fn_7100a959a0,unknown,unknown,O
 0x7100a95b08,696,fn_7100a95b08,unknown,game/components?,U
 0x7100a95dc0,560,fn_7100a95dc0,unknown,game/components?,O
@@ -5001,7 +5001,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad2d00,140,fn_7100ad2d00,unknown,unknown,O
 0x7100ad2d8c,4,fn_7100ad2d8c,unknown,unknown,O
 0x7100ad2d90,144,fn_7100ad2d90,unknown,unknown,O
-0x7100ad2e20,396,GetPathRootIdValue,inferred,engine/reflection?,O
+0x7100ad2e20,396,fn_7100ad2e20,unknown,engine/reflection?,O
 0x7100ad2fac,4,fn_7100ad2fac,unknown,game?,O
 0x7100ad2fb0,296,fn_7100ad2fb0,unknown,unknown,O
 0x7100ad30d8,64,fn_7100ad30d8,unknown,unknown,O
@@ -5010,7 +5010,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad3404,388,ConstructErasedValueVectorFromArray,inferred,engine/reflection?,O
 0x7100ad3588,140,fn_7100ad3588,unknown,unknown,O
 0x7100ad3614,248,JoinValueListIntoSeparatedString,inferred,game?,O
-0x7100ad370c,180,FormatValueAsTextPieceBracketingUnsigned,inferred,engine/reflection?,O
+0x7100ad370c,180,fn_7100ad370c,unknown,engine/reflection?,O
 0x7100ad37c0,172,fn_7100ad37c0,unknown,unknown,O
 0x7100ad386c,364,fn_7100ad386c,unknown,unknown,U
 0x7100ad39e0,772,fn_7100ad39e0,unknown,engine/reflection?,O

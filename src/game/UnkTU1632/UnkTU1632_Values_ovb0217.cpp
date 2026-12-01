@@ -88,7 +88,7 @@ struct UnkIdValueHolder_b0217 {
     }
 };
 
-UnkReflPathArg_ovb0106* GetPathRootIdValue() {
+UnkReflPathArg_ovb0106* fn_7100ad2e20() {
     static UnkIdValueHolder_b0217 holder;
     return reinterpret_cast<UnkReflPathArg_ovb0106*>(&holder.value);
 }
@@ -226,7 +226,7 @@ struct UnkStringOut_b0217 {
 };
 
 // A value as text; an unsigned one in brackets.
-__attribute__((noinline)) UnkStringOut_b0217 FormatValueAsTextPieceBracketingUnsigned(UnkNoArg, UnkPathValue_b0217* value) {
+__attribute__((noinline)) UnkStringOut_b0217 fn_7100ad370c(UnkNoArg, UnkPathValue_b0217* value) {
     UnkStringOut_b0217 out;
     CRntString& result = out.str;
     if (value->type == fn_7100005178()) {
@@ -260,9 +260,9 @@ UnkStringOut_b0217 JoinValueListIntoSeparatedString(void* source) {
     }
     UnkPathValue_b0217* it = values->data;
     // fn_7100ad370c's first argument carries nothing: the original leaves that register as it was.
-    UnkStringOut_b0217 joined_text = FormatValueAsTextPieceBracketingUnsigned(UnkNoArg(), it);
+    UnkStringOut_b0217 joined_text = fn_7100ad370c(UnkNoArg(), it);
     for (++it; it != values->data + values->count; ++it) {
-        Append(joined_text.str, Concat(CRntString(g_unk_710164b8a9), FormatValueAsTextPieceBracketingUnsigned(UnkNoArg(), it)));
+        Append(joined_text.str, Concat(CRntString(g_unk_710164b8a9), fn_7100ad370c(UnkNoArg(), it)));
     }
     new (&out.str) CRntString(static_cast<CRntString&&>(joined_text.str));
     return out;
