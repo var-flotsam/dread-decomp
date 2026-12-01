@@ -11,26 +11,26 @@ template <void (*Move)(void*, void*), u64 Size>
 struct UnkMovedElem {
     u64 words[Size / 8];
 
-    __attribute__((always_inline)) UnkMovedElem(UnkMovedElem&& other) { Move(this, &other); }
+    inline UnkMovedElem(UnkMovedElem&& other) { Move(this, &other); }
 };
 
 void fn_7100097d18(void* self, void* other);
 void fn_710025b278(void* self, void* other);
 void fn_7100260718(void* self, void* other);
 
-__attribute__((flatten)) void fn_71000dbc34(void* dst, const void* src) {
+void fn_71000dbc34(void* dst, const void* src) {
     base::refl_IterValueMove<UnkMovedElem<fn_7100097d18, 0xb0>, u64>(dst, src);
 }
 
-__attribute__((flatten)) void fn_71000dbd7c(void* dst, const void* src) {
+void fn_71000dbd7c(void* dst, const void* src) {
     base::refl_IterValueMove<UnkMovedElem<fn_71000e6fd8, 0xb0>, u64>(dst, src);
 }
 
-__attribute__((flatten)) void fn_7100260bd0(void* dst, const void* src) {
+void fn_7100260bd0(void* dst, const void* src) {
     base::refl_IterValueMove<UnkMovedElem<fn_710025b278, 0xc8>, u64>(dst, src);
 }
 
-__attribute__((flatten)) void fn_7100260df8(void* dst, const void* src) {
+void fn_7100260df8(void* dst, const void* src) {
     base::refl_IterValueMove<UnkMovedElem<fn_7100260718, 0xc8>, u64>(dst, src);
 }
 
@@ -41,6 +41,6 @@ static void CopyPathIdListPair(void* self, void* other) {
     fn_710103a240(static_cast<UnkPathIdListPair_710103a240*>(self), static_cast<const UnkPathIdListPair_710103a240*>(other));
 }
 
-__attribute__((flatten)) void fn_710103c0d4(void* dst, const void* src) {
+void fn_710103c0d4(void* dst, const void* src) {
     base::refl_IterValueMove<UnkMovedElem<CopyPathIdListPair, 0x50>, u64>(dst, src);
 }

@@ -19,7 +19,7 @@ struct UnkGfxVec4 {
 };
 
 template <auto MapId, u32 kStage>
-static __attribute__((always_inline)) void SetUniform4(UnkGfxUniformTarget* self, u32 index, const UnkGfxVec4* value) {
+static void SetUniform4(UnkGfxUniformTarget* self, u32 index, const UnkGfxVec4* value) {
     void* program = self->field_0x317af70;
     u64 location;
     if (fn_71001aa0b4(program, kStage, MapId(index), &location)) {

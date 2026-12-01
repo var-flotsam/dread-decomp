@@ -49,7 +49,7 @@ static_assert(__builtin_offsetof(UnkRenderLists, field_0xa8) == 0xa8, "");
 
 // CRntVector::PushBack, with growth expected to be rare.
 template <class T>
-__attribute__((always_inline)) inline void Push(CRntVector<T>& v, T value) {
+inline void Push(CRntVector<T>& v, T value) {
     u32 n = v.count;
     u32 old_capacity = v.capacity;
     u32 new_capacity = old_capacity;

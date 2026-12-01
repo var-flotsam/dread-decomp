@@ -18,7 +18,7 @@ struct UnkWeakRefAt<0> {
 };
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline void SetWeakRef(UnkWeakRefAt<Offset>* self, UnkWeakTarget* other) {
+static inline void SetWeakRef(UnkWeakRefAt<Offset>* self, UnkWeakTarget* other) {
     WeakHandle* handle = other ? GetWeakHandle(other) : nullptr;
     AssignRef(&self->ref, handle);
 }

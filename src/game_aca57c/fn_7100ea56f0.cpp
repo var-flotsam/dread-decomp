@@ -19,7 +19,7 @@ using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 struct UnkAssignedStrId {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) void operator=(base::UnkPooledString&& other) {
+    void operator=(base::UnkPooledString&& other) {
         StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
@@ -45,7 +45,7 @@ struct UnkNumberedIds {
 };
 
 struct UnkTempStrIdT : base::UnkPooledString {
-    __attribute__((always_inline)) UnkTempStrIdT(const UnkString20& str) {
+    UnkTempStrIdT(const UnkString20& str) {
         CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *str.Str(), true);
     }
 };

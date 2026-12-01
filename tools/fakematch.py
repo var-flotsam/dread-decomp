@@ -72,6 +72,11 @@ Usage:
                                                 # compile each file without each barrier: one that changes no
                                                 # function's code is not needed (--write removes it; --list also
                                                 # shows what each needed one prevents). Needs the dump; a minute
+  python tools/fakematch.py --unneeded-inlining [--write] [--list] [PATH...]
+                                                # the same for inlining attributes: one whose removal leaves every
+                                                # function of the object as it was (for a header, of every source
+                                                # including it) is not needed; an always_inline that `inline` can
+                                                # replace is replaced (--write). Needs the compiler, not the dump
   python tools/fakematch.py PATH...             # only these files or directories
 """
 
@@ -478,6 +483,19 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
     return sorted(hits, key=lambda h: (h.line, h.kind))
 
 
+def aliases_of(code: str, tail: str) -> set[str]:
+    """`tail` (a type's name) and the names `code` declares as that very type (`using X = ns::T;`,
+    `typedef const T X;`), not as a type built from it (`typedef Vector<T> Ts;`, `using P = T*;`)."""
+    names = {tail}
+    while True:
+        any_ = r"(?:const\s+)?(?:[A-Za-z_]\w*\s*::\s*)*(?:" + "|".join(map(re.escape, sorted(names))) + r")(?:\s+const)?"
+        more = set(re.findall(r"\busing\s+(\w+)\s*=\s*(?:typename\s+)?" + any_ + r"\s*;", code))
+        more |= set(re.findall(r"\btypedef\s+(?:struct\s+|class\s+)?" + any_ + r"\s+(\w+)\s*;", code))
+        if more <= names:
+            return names
+        names |= more
+
+
 def carriers_of(code: str, found: list[Block], tail: str, by_value: bool = False) -> set[str]:
     """`tail` (a type's name) and the names of `code` that carry one: a type of the file whose block names one
     (holds one, derives from one), an alias of one (`using X = ...`, `typedef ... X;`). Empty for no type.
@@ -620,10 +638,12 @@ def _call(h: Helper, carriers: set[str], code: str):
         rx = re.compile({"=": r"(?<![=!<>+\-*/%&|^])=(?!=)", "()": r"\)\s*\("}.get(op, re.escape(op) or types))
     named = re.compile(types)
     # For an assignment: what it assigns to must be of the type, as far as the text shows: a name the file
-    # declares with a carrying type by value or reference (`x = `, `a.x = `), a pointer so declared and
-    # dereferenced (`*p = `, `p[i] = `), or a call's result (`self->Element() = `: no declaration says otherwise).
-    # A declaration with an initializer (`T* p = ...`) is no assignment.
-    declared = re.compile(types + r"\s*(?:<[^<>;{}]*>\s*)?(?:const\s*)?([*&]*)\s*(?:const\s+)?([A-Za-z_]\w*)\s*[;,=)({\[]")
+    # declares with the type itself or an alias of it by value or reference (`x = `, `a.x = `), a pointer so
+    # declared and dereferenced (`*p = `, `p[i] = `), or a call's result (`self->Element() = `: no declaration
+    # says otherwise). A carrier that is not the type (a container of it, `typedef Vector<T> Ts;`) assigns with
+    # its own operator, not the helper. A declaration with an initializer (`T* p = ...`) is no assignment.
+    own = r"\b(?:" + "|".join(map(re.escape, sorted(aliases_of(code, h.type)))) + r")\b"
+    declared = re.compile(own + r"\s*(?:<[^<>;{}]*>\s*)?(?:const\s*)?([*&]*)\s*(?:const\s+)?([A-Za-z_]\w*)\s*[;,=)({\[]")
     values = {n for s, n in declared.findall(code) if "*" not in s}
     pointers = {n for s, n in declared.findall(code) if "*" in s}
 
@@ -850,7 +870,201 @@ def unneeded_barriers(files: list[Path], version: str, write: bool, jobs: int = 
     return sorted(rows, key=lambda r: (r["file"], r["line"]))
 
 
-UNSET_FLAGS = ["-fsyntax-only", "-Wuninitialized", "-Wsometimes-uninitialized"]
+def inlining_attributes(text: str) -> list[tuple[int, int, str]]:
+    """Every inlining attribute of `text` (PATTERNS' `inlining`, outside comments and strings): [(start, end,
+    which)], `which` being always_inline, noinline or flatten."""
+    return [(m.start(), m.end(), re.search(r"always_inline|noinline|flatten", m.group()).group())
+            for m in PATTERNS["inlining"].finditer(strip_comments(text))]
+
+
+def without_attribute(text: str, start: int, end: int, hint: bool = False) -> str:
+    """`text` (lines ending in `\\n`) without the attribute at [start, end): with the blanks after it, or before
+    it when it ends what precedes it on its line, and with its line when nothing else is on it. hint: `inline`
+    in its place instead (Clang's ordinary inline hint, not a command). Lines that continue the line's open `(`,
+    aligned under it, move with it."""
+    ls = text.rfind("\n", 0, start) + 1
+    le = text.find("\n", end)
+    le = len(text) if le < 0 else le
+    before, after = text[ls:start], text[end:le]
+    if hint:
+        line = before + "inline" + after
+    elif not before.strip() and not after.strip():
+        return text[:ls] + text[le + 1:]
+    elif after[:1].isspace() or not before.strip():
+        line = before + after.lstrip(" \t")
+    else:
+        line = before.rstrip(" \t") + after
+    old, opened = text[ls:le], []
+    for i, c in enumerate(old):
+        if c == "(":
+            opened.append(i)
+        elif c == ")" and opened:
+            opened.pop()
+    rest = text[le:].split("\n")   # rest[0] is what follows the line on it: nothing
+    delta = len(line) - len(old)
+    if opened and opened[-1] >= end - ls and delta:
+        col = opened[-1] + 1
+        for k in range(1, len(rest)):
+            if len(rest[k]) - len(rest[k].lstrip(" ")) != col or not rest[k].strip():
+                break
+            rest[k] = " " * (col + delta) + rest[k][col:]
+    return text[:ls] + line + "\n".join(rest)
+
+
+def needs_hint(text: str, start: int) -> bool:
+    """Whether the declaration the attribute at `start` is in (from the `;`, `{` or `}` before it to the next
+    `(`) has no `inline` of its own: for an attribute that asks for inlining, `inline` is the honest form to try
+    when taking the attribute out changes the code."""
+    code = strip_comments(text)
+    lo = max(code.rfind(c, 0, start) for c in ";{}") + 1
+    hi = code.find("(", start)
+    return not re.search(r"\binline\b", code[lo:hi if hi >= 0 else len(code)])
+
+
+def includers(header: Path) -> list[Path]:
+    """The sources under src/ (`.cpp`, `.c`) that include `header`, directly or through other headers under src/
+    (an `#include "..."` resolved beside the including file, then under include/)."""
+    by: dict[Path, set[Path]] = defaultdict(set)   # a file -> the files that include it
+    inc = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', re.M)
+    for f in (ROOT / "src").rglob("*"):
+        if f.suffix not in (".cpp", ".c", ".h", ".hpp", ".inc"):
+            continue
+        for name in inc.findall(f.read_text(encoding="utf-8", errors="replace")):
+            for p in (f.parent / name, ROOT / "include" / name):
+                if p.is_file():
+                    by[p.resolve()].add(f.resolve())
+                    break
+    seen, todo = set(), [header.resolve()]
+    while todo:
+        for f in by.get(todo.pop(), ()):
+            if f not in seen:
+                seen.add(f)
+                todo.append(f)
+    return sorted(f for f in seen if f.suffix in (".cpp", ".c"))
+
+
+def _object_code(src: Path, obj: Path) -> list[tuple[str, str]] | str:
+    """Every function of `src` compiled (bytes and what each relocation names), by symbol; the first error line
+    when it does not build."""
+    import asmdiff
+    import buildcfg
+    import drafts
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
+    if r.returncode != 0:
+        errors = [line for line in r.stderr.splitlines() if "error" in line]
+        return "does not build: " + (errors or r.stderr.splitlines() or ["no output"])[0][-150:]
+    return sorted((f.symbol, drafts.code_digest(f)) for f in asmdiff.read_object(obj))
+
+
+def _difference(before, after) -> str:
+    """What changed between two _object_code results, or "" for nothing."""
+    if after == before:
+        return ""
+    if isinstance(after, str):
+        return after
+    a, b = dict(after), dict(before)
+    s = next(s for s in sorted(set(a) | set(b)) if a.get(s) != b.get(s))
+    return f"{s} " + ("appears" if s not in b else "goes" if s not in a else "changes")
+
+
+def unneeded_inlining(files: list[Path], write: bool, jobs: int = 8,
+                      out: Path = ROOT / "build" / "inline") -> list[dict]:
+    """Try every inlining attribute of these sources: take it out, compile, and compare every function of the
+    object (its bytes and what its relocations name) with what it was; for a header, every source that includes
+    it. [{file, line, which, function, result, without}], result being `not needed` (nothing changed), `inline`
+    (an always_inline on a declaration without `inline`: with `inline` in its place nothing changed; tried
+    first for a function at the file's own scope, so that it stays an inline helper to scan_text), `needed`
+    (`without` says what changed first) or `not tried`. All of a file's attributes are tried together first,
+    then one at a time from the bottom. With write, the attributes that are not needed stay out (and `inline`
+    in). Headers first, one at a time; then the other files in parallel. Needs the project compiler, no dump."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def obj(src: Path) -> Path:
+        return out / "obj" / (re.sub(r"\W+", "_", src.resolve().relative_to(ROOT).as_posix()) + ".o")
+
+    def one(path: Path, units: list[Path], pool) -> list[dict]:
+        rel = path.resolve().relative_to(ROOT).as_posix()
+        raw = path.read_bytes()
+        newline = "\r\n" if b"\r\n" in raw else "\n"
+        text = raw.decode("utf-8").replace("\r\n", "\n")
+        attrs = inlining_attributes(text)
+        named = {h.line: h.function for h in scan_text(rel, text) if h.kind == "inlining"}
+        rows = [{"file": rel, "line": text[:s].count("\n") + 1, "which": w, "result": "not tried", "without": "",
+                 "function": named.get(text[:s].count("\n") + 1) or "?"} for s, _, w in attrs]
+        if not attrs:
+            return []
+
+        def build() -> dict:
+            return dict(zip(units, (pool.map if pool else map)(lambda u: _object_code(u, obj(u)), units)))
+
+        before = build() if units else {}
+        broken = next((u for u in units if isinstance(before[u], str)), None)
+        if not units or broken:
+            for r in rows:
+                r["without"] = "no source includes it" if not units else f"{broken.name} does not build"
+            return rows
+
+        def changes(trial: str) -> str:
+            path.write_bytes(trial.replace("\n", newline).encode("utf-8"))
+            after = build()
+            for u in units:
+                if d := _difference(before[u], after[u]):
+                    return (f"{u.name}: " if u != path else "") + d
+            return ""
+
+        # A function of the file's own scope asked to be inlined is tried with `inline` first: what a helper
+        # written to be inlined says, and what keeps it a helper to the scan above (a member defined in its type
+        # and a template are helpers already).
+        code = strip_comments(text)
+        typed = [(b.start, b.end) for b in blocks(code) if b.kind == "type"]
+        first = {s: w == "always_inline" and needs_hint(text, s) and not any(a < s < b for a, b in typed)
+                 and "template" not in code[max(code.rfind(c, 0, s) for c in ";{}") + 1:s]
+                 for s, _, w in attrs}
+        final = raw
+        try:
+            every = text
+            for s, e, _ in reversed(attrs):
+                every = without_attribute(every, s, e, hint=first[s])
+            if not changes(every):
+                for (s, _, _), r in zip(attrs, rows):
+                    r["result"] = "inline" if first[s] else "not needed"
+                cur = every
+            else:
+                cur = text
+                for (s, e, w), r in reversed(list(zip(attrs, rows))):   # bottom up: the offsets above stay
+                    tries = [(False, "not needed")]
+                    if w == "always_inline" and needs_hint(cur, s):
+                        tries = [(True, "inline")] + tries if first[s] else tries + [(True, "inline")]
+                    why = ""
+                    for hint, result in tries:
+                        trial = without_attribute(cur, s, e, hint=hint)
+                        found = changes(trial)
+                        if not found:
+                            r["result"], cur = result, trial
+                            break
+                        why = why or found
+                    else:
+                        r["result"], r["without"] = "needed", why
+            if write:
+                final = cur.replace("\n", newline).encode("utf-8")
+        finally:
+            path.write_bytes(final)
+        return rows
+
+    rows: list[dict] = []
+    headers = [f for f in files if f.suffix not in (".cpp", ".c")]
+    sources = [f for f in files if f.suffix in (".cpp", ".c")]
+    with ThreadPoolExecutor(jobs) as pool:
+        for h in headers:
+            if inlining_attributes(h.read_text(encoding="utf-8", errors="replace")):
+                rows += one(h, includers(h), pool)
+        for found in pool.map(lambda f: one(f, [f], None), sources):
+            rows += found
+    return sorted(rows, key=lambda r: (r["file"], r["line"]))
+
+
+UNSET_FLAGS =["-fsyntax-only", "-Wuninitialized", "-Wsometimes-uninitialized"]
 UNSET_LINE = re.compile(r":(\d+):\d+: warning: (variable '.*' is (?:used )?uninitialized.*?) \[-W")
 UNSET_DECL = re.compile(r":(\d+):\d+: note: initialize the variable '(.*)' to silence this warning")
 # The words that mark a read the original program itself makes (CLAUDE.md, "No unset values": a variable the
@@ -935,7 +1149,10 @@ def main() -> int:
                     help="list every read of a variable that is not set (the project compiler's own warnings)")
     ap.add_argument("--unneeded-barriers", action="store_true",
                     help="compile each file without each of its barriers and list the ones that change nothing")
-    ap.add_argument("--write", action="store_true", help="with --unneeded-barriers: remove them")
+    ap.add_argument("--unneeded-inlining", action="store_true",
+                    help="compile each file (a header: each source including it) without each inlining attribute "
+                         "and list the ones that change nothing")
+    ap.add_argument("--write", action="store_true", help="with --unneeded-barriers or --unneeded-inlining: remove them")
     ap.add_argument("--version", default="2.1.0", help="with --unneeded-barriers: the dump to compare with")
     ap.add_argument("paths", nargs="*", type=Path)
     ap.add_argument("--base", help="only files added or changed since this ref")
@@ -960,6 +1177,17 @@ def main() -> int:
                   f"'{UNSET_MARK}' in a comment at its declaration (CLAUDE.md, \"No unset values\")",
                   file=sys.stderr)
             return 1
+        return 0
+    if args.unneeded_inlining:
+        rows = unneeded_inlining(files, args.write)
+        for r in rows:
+            if r["result"] != "needed" or args.list:
+                print(f"{r['file']}:{r['line']}  {r['which']:13}  {r['result']:10}  {r['function']}"
+                      + (f"  ({r['without']})" if r["without"] else ""))
+        n = Counter(r["result"] for r in rows)
+        print(f"{len(rows)} inlining attributes: {n['not needed']} not needed, {n['inline']} replaced by `inline`"
+              + (" (written)" if args.write and (n["not needed"] or n["inline"]) else "")
+              + f", {n['needed']} needed, {n['not tried']} not tried")
         return 0
     if args.unneeded_barriers:
         rows = unneeded_barriers(files, args.version, args.write)

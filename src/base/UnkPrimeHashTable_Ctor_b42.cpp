@@ -57,7 +57,7 @@ struct UnkPrimeHashTable_b42a1 {
         Resize(n);
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         u32 c = count;
         if (c < n) {
             UnkPrimeBucket_b42a1** p;
