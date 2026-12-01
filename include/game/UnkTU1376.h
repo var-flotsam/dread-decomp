@@ -6,6 +6,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkTimelineUserA5_b61;
+struct UnkStruct_7172731438;
 struct UnkStruct_71727313d4;
 struct UnkStruct_71727313a4;
 struct UnkProperty;
@@ -33,3 +35,6 @@ bool fn_71008d586c(UnkDoorLock*, bool, bool, base::global::CStrId*);
 bool fn_71008d564c(UnkDoorLock* door, u32 value, const base::global::CStrId* id);
 extern UnkStruct_71727313a4 g_unk_71727313a4;
 extern UnkStruct_71727313d4 g_unk_71727313d4;
+void fn_71008d2c28(UnkTimelineUserA5_b61* self, const u64* key);
+// The door events: opened (+0x0) and registered (+0x80).
+extern UnkStruct_7172731438 g_unk_7172731438;

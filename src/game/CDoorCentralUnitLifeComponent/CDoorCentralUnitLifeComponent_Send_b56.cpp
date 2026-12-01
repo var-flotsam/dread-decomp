@@ -37,7 +37,8 @@ struct UnkIdHolder_b56dl {
     u64 id;
 };
 
-void fn_71008d8190(UnkDoorLife_b56* self);
+struct UnkDoorLife_l8d8190;
+void fn_71008d8190(UnkDoorLife_l8d8190* self);
 struct UnkDoorLifeShield_b56;
 UnkDoorLifeShield_b56* fn_710030a820(UnkDoorLifeOwner_b56* owner);
 void fn_71007e9ea0(UnkDoorLifeShield_b56* shield, bool flag);
@@ -64,7 +65,7 @@ void fn_71008ca0b8(UnkDoorLife_b56* self, bool closed) {
 }
 
 void fn_71008ca554(UnkDoorLife_b56* self) {
-    fn_71008d8190(self);
+    fn_71008d8190(reinterpret_cast<UnkDoorLife_l8d8190*>(self));
     fn_71008ca700(reinterpret_cast<UnkCentralUnitDoor_b46a2*>(self), self->field_0xc49);
     self->field_0xc49 = false;
     if (void* target = self->owner->field_0x220)

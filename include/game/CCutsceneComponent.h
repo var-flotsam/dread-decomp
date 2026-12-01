@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+struct UnkSideFound_b49;
 struct UnkTriggerListElement;
 struct UnkElem_0x88;
 struct UnkCutsceneEntry_A5_b68;
@@ -20,3 +21,4 @@ const base::reflection::CType* fn_71007adf30();
 UnkTriggerListElement** fn_71007a804c(void* list, u32 index);
 extern void* g_unk_7101a6ff40[];
 extern char g_unk_7101a70078[];
+void fn_71007a9268(UnkSideFound_b49* found, void* object);

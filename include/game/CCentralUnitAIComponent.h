@@ -3,6 +3,7 @@
 // CCentralUnitAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 614,
 // 0x71004030f0-0x7100407b50). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CStrId.h"
 #include "types.h"
 
 struct UnkCentralUnitDoor_b46a2;
@@ -13,3 +14,8 @@ void fn_7100405d58(UnkAIComponent*, s32, u32);
 void* fn_71004067a4(void*);
 extern void* g_unk_7101a337d8[];
 UnkCentralUnitDoor_b46a2* fn_71004056fc(void* object);
+extern base::global::CStrId g_unk_71726c4110 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726c4118 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726c4120 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726c4130 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_71726c4140 __attribute__((visibility("hidden")));

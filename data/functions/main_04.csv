@@ -153,7 +153,7 @@ address,size,name,name_source,subsystem,status
 0x71004043e4,980,fn_71004043e4,unknown,game/ai?,U
 0x71004047b8,148,fn_71004047b8,unknown,game/ai?,O
 0x710040484c,984,fn_710040484c,unknown,game/ai?,U
-0x7100404c24,1940,fn_7100404c24,unknown,game/ai?,U
+0x7100404c24,1940,fn_7100404c24,unknown,game/ai?,O
 0x71004053b8,836,fn_71004053b8,unknown,game/ai?,U
 0x71004056fc,220,fn_71004056fc,unknown,game/ai?,O
 0x71004057d8,124,fn_71004057d8,unknown,game/ai?,O
@@ -1252,7 +1252,7 @@ address,size,name,name_source,subsystem,status
 0x710043b5e0,80,fn_710043b5e0,unknown,game/ai?,O
 0x710043b630,96,fn_710043b630,unknown,game/ai?,O
 0x710043b690,4,fn_710043b690,unknown,game/ai?,O
-0x710043b694,1532,fn_710043b694,unknown,game/ai?,U
+0x710043b694,1532,fn_710043b694,unknown,game/ai?,O
 0x710043bc90,4,fn_710043bc90,unknown,game/ai?,O
 0x710043bc94,4,fn_710043bc94,unknown,game/ai?,O
 0x710043bc98,316,CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider,inferred,game/ai?,O

@@ -14,7 +14,6 @@
 using base::global::CStrId;
 
 struct UnkTimelineUserA5_b61;
-void fn_71008d2c28(UnkTimelineUserA5_b61* self, const u64* key);
 f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
 void fn_710117ab48(UnkAnimationComponent* self, bool flag);
 
