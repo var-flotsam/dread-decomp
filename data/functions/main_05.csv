@@ -929,7 +929,7 @@ address,size,name,name_source,subsystem,status
 0x7100551548,64,fn_7100551548,unknown,unknown,O
 0x7100551588,1092,fn_7100551588,unknown,game/components?,U
 0x71005519cc,332,fn_71005519cc,unknown,unknown,O
-0x7100551b18,456,fn_7100551b18,unknown,unknown,U
+0x7100551b18,456,fn_7100551b18,unknown,unknown,O
 0x7100551ce0,4,fn_7100551ce0,unknown,unknown,O
 0x7100551ce4,180,fn_7100551ce4,unknown,unknown,O
 0x7100551d98,180,fn_7100551d98,unknown,unknown,O

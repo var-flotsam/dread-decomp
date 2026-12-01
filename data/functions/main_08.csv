@@ -4289,7 +4289,7 @@ address,size,name,name_source,subsystem,status
 0x71008ca284,20,fn_71008ca284,unknown,game/components?,O
 0x71008ca298,56,fn_71008ca298,unknown,game/components?,O
 0x71008ca2d0,296,CDoorCentralUnitLifeComponent_SetStayOpened,inferred,game/components?,O
-0x71008ca3f8,348,fn_71008ca3f8,unknown,game/components?,U
+0x71008ca3f8,348,fn_71008ca3f8,unknown,game/components?,O
 0x71008ca554,428,fn_71008ca554,unknown,game/components?,O
 0x71008ca700,340,fn_71008ca700,unknown,game/components?,O
 0x71008ca854,84,fn_71008ca854,unknown,game/components?,O
