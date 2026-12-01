@@ -15,8 +15,11 @@ still the owner's call:
   `tools/hubs.py --ready` or one class's unit;
 - several functions of one unit to a worker (`coord.py wave --per-worker`, 10 by default from `prepare.py`);
 - every step of `lean/COORDINATOR.md` after the workers, and every gate of its step 11, green before the pull
-  request; the pull request reports matches, tokens per match (`lean/usage.py`) and the declaration counts
-  before and after, which is what the owner reads.
+  request; the pull request reports matches, API-equivalent dollars per matched KB and the workers' median
+  start (`lean/usage.py`) and the declaration counts before and after, which is what the owner reads;
+- workers are the `lean-worker` agent (`.claude/agents/lean-worker.md`), Sonnet or Opus, not Fable (owner,
+  2026-12-01), and the run stops at its line (`coord.py wave`: 3.00 API-equivalent dollars per matched KB
+  once 20 functions have an attempt, unless the owner sets another).
 
 ## lean/: the kit
 
@@ -30,7 +33,7 @@ worker gets.
 | `coord.py` | hands out jobs (`wave`), records results, then `land` (grade the matches again, check their declarations, stage them) and `file` (every non-match becomes a graded draft under `drafts/`) |
 | `try.py` | the short-diff grader a worker uses; it counts the graded runs of a running job against the job's attempt budget, shows how many are left and stops grading when they are spent |
 | `declfile.py` | a new file's declarations against the tree (`tools/decl_check.py`'s `file_problems`) |
-| `usage.py` | token use per job and per match, from the worker transcripts |
+| `usage.py` | what the workers spent, from their transcripts, each request counted once: the start, the four meters, API-equivalent dollars per matched function and per matched KB, the share on jobs that matched nothing; `coord.py wave` applies the stop line from it |
 | `select_large.py` | a size-stratified sample of large boot-path functions |
 
 What changed from the kit the runs used, and why:
@@ -48,6 +51,26 @@ What changed from the kit the runs used, and why:
 
 What has been measured (details in `docs/JOURNAL.md`):
 
+- **How to count** (2026-12-01, the transcripts of the runs of 2026-11-10 to 11-14 that are still on disk).
+  Claude Code writes a transcript line per content block, each repeating its request's usage; `usage.py`
+  summed lines until 2026-12-01, which counted about 1.8 times the real figure (cache reads, writes and
+  output alike). Figures below and in the journal that came from it carry that error: a worker of the Sonnet
+  run of 2026-11-12 (90 workers) made a median 13 requests, not 24, and read about 1.33 million cached
+  tokens, not 2.48 million.
+  The "tokens per match" of most batch reports is something else again: the sum of the workers' final
+  contexts, as the Agent tool reports them, which measures context and not cost.
+- **Where the money goes.** A worker's start (the context of its first request, before it reads anything)
+  had a median of 55,000 to 87,000 tokens by run; its last context 99,000 to 116,000. In API-equivalent dollars the
+  start, written once and then read by every later request, was 64 to 81% of what the Sonnet runs spent;
+  cache writes were 41 to 49% of the dollars, cache reads 31 to 38%, output about 20%. `CLAUDE.md` is about
+  5,000 tokens of the start: the rest is the system prompt and the tools a general-purpose subagent inherits,
+  every connector and plugin of the account included, which is what `lean-worker` drops.
+- **The stop line in dollars.** The Sonnet lean run of 2026-11-14 (19 workers, one function each, 7 matches)
+  came to $1.05 a match and $2.84 per matched KB, at 265,000 final-context tokens a match; the 250,000 a
+  match the briefs used is therefore about $1 a match, about $3 per matched KB at the sizes this kit takes.
+  Old-kit runs: $1.47 a match and $5.01 per KB (Sonnet, 2026-11-12), $4.74 and $8.96 (Fable and Opus,
+  2026-11-10). Prices are `tools/name_batch.py`'s; workers run on the subscription, so these are a scale for
+  comparing runs and never go in the API ledger.
 - Every worker starts at about 100,000 tokens of context, so one-function workers cost two to eight times a
   batch worker per match. Since 2026-11-14 a worker takes several functions of one unit (`--per-worker`):
   about 99,000 to 149,000 tokens per match on the first three batches (2026-11-15), about 100,000 to 250,000

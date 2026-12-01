@@ -1,84 +1,213 @@
 #!/usr/bin/env python3
-"""usage.py [<session subagents dir>]: token use of a lean run's worker agents, per job and per match.
+"""usage.py [<subagents dir>] [--json]: what a lean run's workers spent, per job and per result.
 
-Without an argument it takes the most recently modified `subagents` directory under ~/.claude/projects/.
-Each worker transcript is tied to its address by the "Address: <addr>" line of its brief, and to its
-outcome through build/lean/queue.json. Prints totals by model and by outcome, and the cost per match,
-next to the overnight run's figures for comparison.
+Reads the worker transcripts (~/.claude/projects/*/*/subagents/*.jsonl) written since the run was prepared
+(build/lean/config.json, `started`), or only those in the directory given, and ties each to its functions
+by the "Address: <addr> (<n> bytes)" lines of its brief and to their outcomes through build/lean/queue.json.
+
+Each API request is counted once. Claude Code writes one transcript line per content block (thinking, text,
+each tool call), and every line repeats the request's usage; summing lines, as this tool did until
+2026-12-01, counts about 1.8 times the real figure. A request is known by its message id.
+
+Prints, by model: jobs, requests, the start (the context of a job's first request: what a worker carries
+before it reads anything) and the four meters. Then API-equivalent dollars at tools/name_batch.py's prices:
+the total and its parts, the share the starts account for (written once, read on every later request), per
+matched function, per matched KB (the stop line's unit, see coord.py wave), and the share spent on jobs where
+nothing matched. Workers are subagents and run on the subscription, so the dollars compare runs; they are no
+bill and never go in build/name_batch/ledger.csv. A job's final context, the figure the Agent tool reports,
+is a measure of context, not of cost.
 """
 import json
 import re
+import statistics
 import sys
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[3] / "build" / "lean"
-KEYS = ("cache_read_input_tokens", "cache_creation_input_tokens", "input_tokens", "output_tokens")
-OVERNIGHT_PER_MATCH = {"cache_read_input_tokens": 4_128_966, "cache_creation_input_tokens": 39_344,
-                       "output_tokens": 14_392}
+KIT = Path(__file__).resolve().parent
+ROOT = KIT.parents[2]
+OUT = ROOT / "build" / "lean"
+sys.path.insert(0, str(ROOT / "tools"))
+from name_batch import price_of  # noqa: E402
+
+KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
 
 
-def newest_dir():
-    dirs = list((Path.home() / ".claude" / "projects").glob("*/*/subagents"))
-    return max(dirs, key=lambda d: max((f.stat().st_mtime for f in d.glob("*.jsonl")), default=0))
+def brief_text(message: dict) -> str:
+    c = message.get("content")
+    if isinstance(c, str):
+        return c
+    return " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict))
 
 
-def main():
-    d = Path(sys.argv[1]) if len(sys.argv) > 1 else newest_dir()
-    q = {e["addr"]: e for e in json.loads((OUT / "queue.json").read_text(encoding="utf-8"))}
+def read_job(path: Path) -> dict | None:
+    """One worker transcript: the functions its brief names ({addr: size}), its model, and its requests'
+    usage, one entry per request in order. None when the brief names no function (not a lean worker)."""
+    addrs, model, requests, index = None, None, [], {}
+    with open(path, encoding="utf-8", errors="replace") as f:
+        lines = f.readlines()
+    for line in lines:
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        msg = ev.get("message") or {}
+        if addrs is None and ev.get("type") == "user":
+            addrs = {a: int(n) for a, n in ADDRESS.findall(brief_text(msg))}
+        usage = msg.get("usage")
+        if ev.get("type") != "assistant" or not usage:
+            continue
+        model = msg.get("model") or model
+        key = msg.get("id") or ev.get("requestId") or ev.get("uuid")
+        if key in index:  # another content block of the same request: the same usage again
+            requests[index[key]] = usage
+        else:
+            index[key] = len(requests)
+            requests.append(usage)
+    if not addrs or not requests:
+        return None
+    return {"file": str(path), "addrs": addrs, "model": model, "requests": requests}
+
+
+def context(usage: dict) -> int:
+    return sum(usage.get(k) or 0 for k in KEYS[:3])
+
+
+def dollars(job: dict) -> dict:
+    """API-equivalent dollars of one job, by part, at its model's prices (an unknown model at the dearest)."""
+    p = price_of(job["model"])
+    out = Counter()
+    for u in job["requests"]:
+        split = u.get("cache_creation") or {}
+        w1 = split.get("ephemeral_1h_input_tokens") or 0
+        w5 = (u.get("cache_creation_input_tokens") or 0) - w1
+        out["cache write"] += (w5 * p["cache_write_5m"] + w1 * p["cache_write_1h"]) / 1e6
+        out["cache read"] += (u.get("cache_read_input_tokens") or 0) * p["cache_read"] / 1e6
+        out["output"] += (u.get("output_tokens") or 0) * p["output"] / 1e6
+        out["input"] += (u.get("input_tokens") or 0) * p["input"] / 1e6
+    # the start is written once and then read by every later request of the job
+    out["of which the start"] = context(job["requests"][0]) * (
+        p["cache_write_5m"] + (len(job["requests"]) - 1) * p["cache_read"]) / 1e6
+    out["total"] = out["cache write"] + out["cache read"] + out["output"] + out["input"]
+    return out
+
+
+def started() -> float:
+    """When the run was prepared: config.json's `started`, else the file's own time, else never."""
+    cfg = OUT / "config.json"
+    if not cfg.exists():
+        return 0.0
+    try:
+        return float(json.loads(cfg.read_text(encoding="utf-8")).get("started") or cfg.stat().st_mtime)
+    except (ValueError, OSError):
+        return cfg.stat().st_mtime
+
+
+def transcripts(directory: Path | None = None, since: float | None = None) -> list[Path]:
+    if directory is not None:
+        return sorted(directory.glob("*.jsonl"))
+    since = started() if since is None else since
+    found = (Path.home() / ".claude" / "projects").glob("*/*/subagents/*.jsonl")
+    return sorted(p for p in found if p.stat().st_mtime >= since)
+
+
+def tied_jobs(queue: list[dict], paths: list[Path]) -> list[dict]:
+    """The jobs among `paths` whose functions are all in the queue."""
+    known = {e["addr"] for e in queue}
     jobs = []
-    for f in d.glob("*.jsonl"):
-        t, addr, model = Counter(), None, None
-        for line in open(f, encoding="utf-8"):
-            try:
-                ev = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            msg = ev.get("message") or {}
-            if addr is None and ev.get("type") == "user":
-                c = msg.get("content")
-                text = c if isinstance(c, str) else " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict))
-                m = re.search(r"Address: ([0-9a-f]{10})", text)
-                if m:
-                    addr = m.group(1)
-            u = msg.get("usage")
-            if u and ev.get("type") == "assistant":
-                model = msg.get("model", model)
-                for k in KEYS:
-                    t[k] += u.get(k) or 0
-                t["turns"] += 1
-        if addr and addr in q:
-            jobs.append((addr, model, t))
+    for p in paths:
+        job = read_job(p)
+        if job and set(job["addrs"]) <= known:
+            jobs.append(job)
+    return jobs
+
+
+def summary(queue: list[dict], jobs: list[dict]) -> dict:
+    by_addr = {e["addr"]: e for e in queue}
+    matched = [e for e in queue if e["status"] == "matched"]
+    kb = sum(e.get("size") or 0 for e in matched) / 1024
+    usd = Counter()
+    wasted = 0.0
+    models = defaultdict(lambda: {"jobs": 0, "requests": [], "start": [], "last": [], **{k: 0 for k in KEYS},
+                                  "usd": 0.0})
+    for job in jobs:
+        d = dollars(job)
+        usd += d
+        if not any(by_addr[a]["status"] == "matched" for a in job["addrs"]):
+            wasted += d["total"]
+        m = models[(job["model"] or "?").replace("claude-", "")]
+        m["jobs"] += 1
+        m["requests"].append(len(job["requests"]))
+        m["start"].append(context(job["requests"][0]))
+        m["last"].append(context(job["requests"][-1]))
+        for u in job["requests"]:
+            for k in KEYS:
+                m[k] += u.get(k) or 0
+        m["usd"] += d["total"]
+    total = usd["total"]
+    return {
+        "jobs": len(jobs),
+        "finished": sum(1 for e in queue if e["attempts"]),
+        "matched": len(matched),
+        "matched_kb": round(kb, 2),
+        "usd": {k: round(v, 4) for k, v in usd.items()},
+        "usd_per_match": round(total / len(matched), 4) if matched else None,
+        "usd_per_kb": round(total / kb, 4) if kb else None,
+        "usd_no_match": round(wasted, 4),
+        "models": {name: {"jobs": m["jobs"],
+                          "median_requests": statistics.median(m["requests"]),
+                          "median_start": statistics.median(m["start"]),
+                          "median_last": statistics.median(m["last"]),
+                          **{k: m[k] for k in KEYS},
+                          "usd": round(m["usd"], 4)}
+                   for name, m in models.items()},
+    }
+
+
+def report(s: dict, line: float | None = None) -> str:
+    out = [f"{s['jobs']} worker jobs tied to the queue; {s['finished']} functions finished, {s['matched']} "
+           f"matched ({s['matched_kb']:.1f} KB). Each request counted once."]
+    for name, m in s["models"].items():
+        out.append(f"  {name}: {m['jobs']} jobs, median {m['median_requests']:.0f} requests, median start "
+                   f"{m['median_start']:,.0f} tokens, median last context {m['median_last']:,.0f}; cache reads "
+                   f"{m['cache_read_input_tokens']:,}, cache writes {m['cache_creation_input_tokens']:,}, output "
+                   f"{m['output_tokens']:,}, uncached input {m['input_tokens']:,}; ${m['usd']:.2f}")
+    u = s["usd"]
+    total = u.get("total") or 0.0
+    if not total:
+        return "\n".join(out)
+    share = {k: u.get(k, 0.0) / total for k in ("cache write", "cache read", "output", "input", "of which the start")}
+    out.append(f"API-equivalent dollars (tools/name_batch.py's prices; no bill, not in the ledger): ${total:.2f}: "
+               f"cache writes {share['cache write']:.0%}, cache reads {share['cache read']:.0%}, output "
+               f"{share['output']:.0%}, uncached input {share['input']:.0%}; the starts {share['of which the start']:.0%}")
+    per_kb = f"${s['usd_per_kb']:.2f}" if s["usd_per_kb"] is not None else "no match yet"
+    per_match = f"${s['usd_per_match']:.2f}" if s["usd_per_match"] is not None else "no match yet"
+    out.append(f"  per matched function {per_match}, per matched KB {per_kb}"
+               + (f" (stop line ${line:.2f} per matched KB)" if line else ""))
+    out.append(f"  on jobs where nothing matched: ${s['usd_no_match']:.2f} ({s['usd_no_match'] / total:.0%})")
+    return "\n".join(out)
+
+
+def main(argv: list[str]) -> int:
+    args = [a for a in argv if not a.startswith("--")]
+    queue = json.loads((OUT / "queue.json").read_text(encoding="utf-8"))
+    paths = transcripts(Path(args[0]) if args else None)
+    jobs = tied_jobs(queue, paths)
     if not jobs:
-        print(f"no lean worker transcripts in {d}")
-        return
-    by_model, by_out = defaultdict(Counter), defaultdict(Counter)
-    total = Counter()
-    for addr, model, t in jobs:
-        e = q[addr]
-        out = e["status"]
-        by_model[model] += t
-        by_model[model]["jobs"] += 1
-        by_out[out] += t
-        by_out[out]["jobs"] += 1
-        total += t
-    matched = sum(1 for e in q.values() if e["status"] == "matched")
-    print(f"{d}\n{len(jobs)} worker jobs, {matched} functions matched")
-    for name, grp in (("by model", by_model), ("by final status", by_out)):
-        print(f"\n{name}:")
-        for k, t in grp.items():
-            n = t["jobs"]
-            print(f"  {k}: {n} jobs, avg turns {t['turns'] / n:.0f}, avg cache read {t['cache_read_input_tokens'] / n:,.0f}, "
-                  f"avg cache write {t['cache_creation_input_tokens'] / n:,.0f}, avg output {t['output_tokens'] / n:,.0f}")
-    if matched:
-        print("\nper matched function (this run vs overnight):")
-        for k in ("cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens"):
-            ours = total[k] / matched
-            base = OVERNIGHT_PER_MATCH[k]
-            ratio = f"{base / ours:.1f}x less" if ours <= base else f"{ours / base:.1f}x more"
-            print(f"  {k}: {ours:,.0f} vs {base:,} ({ratio})")
-        print("  (model mix matters too: Sonnet tokens weigh less against the usage limit than Opus tokens)")
+        when = time.strftime("%Y-%m-%d %H:%M", time.localtime(started()))
+        print(f"no lean worker transcripts tied to build/lean/queue.json ({len(paths)} read, since {when})")
+        return 1
+    s = summary(queue, jobs)
+    if "--json" in argv:
+        print(json.dumps(s, indent=1))
+        return 0
+    cfg = OUT / "config.json"
+    line = json.loads(cfg.read_text(encoding="utf-8")).get("stop_usd_per_kb") if cfg.exists() else None
+    print(report(s, line))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv[1:]))
