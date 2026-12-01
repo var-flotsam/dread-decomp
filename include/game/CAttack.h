@@ -31,6 +31,14 @@ extern void* g_unk_7101a24060[];
 // pointer (x1) and the mode (w2) they are given.
 bool fn_7100360b84(CAttack* self, void* arg, u32 mode);
 
+namespace base::global {
+class CStrId;
+}
+struct UnkGoliathXSlamAttack_b58a3;
+// A string id from the text of the attack's id followed by the owner's playing animation state, or
+// the empty id when the attack has no target object (CAttack_Entries_ovb0086.cpp).
+base::global::CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner);
+
 // A counted pointer whose copy starts empty and assigns only when the source holds an object (the
 // reference-counted types are game_s2/UnkWeakHandle.h's).
 template <class T>
