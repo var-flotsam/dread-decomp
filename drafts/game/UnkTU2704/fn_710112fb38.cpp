@@ -31,7 +31,7 @@ void fn_7101130010(UnkValueVec_l12fb38* self, u32 capacity);  // reallocates to 
 
 void fn_710112fb38(UnkValueVec_l12fb38* self, const u32* index, const UnkAssignedRecord_a1ba4* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i) {
+    if (self->grow_on_access && self->count <= i) {
         u32 grown = self->capacity;
         if (grown <= i && self->step != 0)
             grown = (i / self->step + 1) * self->step;

@@ -85,7 +85,7 @@ void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* object, u32 index, 
 
     // Grows the flags to cover the place, the new ones cleared.
     base::global::CRntVector<u8>& flags = Entry(self, index)->flags;
-    if (flags.field_0x14 && flags.count <= place) {
+    if (flags.grow_on_access && flags.count <= place) {
         u32 cap = flags.capacity;
         if (cap <= place && flags.step != 0) {
             u32 grown = (place / flags.step + 1) * flags.step;

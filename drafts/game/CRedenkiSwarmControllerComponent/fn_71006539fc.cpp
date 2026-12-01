@@ -99,7 +99,7 @@ static inline void ResizeRows(UnkCostTable_l6539fc& rows, u32 n) {
 
 // The row at `i`, growing the table to it.
 static inline UnkCostRow_l6539fc& RowAt(UnkCostTable_l6539fc& rows, u32 i) {
-    if (rows.field_0x14 && rows.count <= i) {
+    if (rows.grow_on_access && rows.count <= i) {
         if (rows.capacity <= i && rows.step != 0) {
             u32 grown = (i / rows.step + 1) * rows.step;
             rows.Reserve(grown);

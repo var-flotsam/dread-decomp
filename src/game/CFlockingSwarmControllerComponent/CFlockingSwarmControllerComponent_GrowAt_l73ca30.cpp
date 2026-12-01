@@ -13,7 +13,7 @@ struct UnkPair_l73ca30 {
 };
 
 UnkPair_l73ca30* fn_710073ca30(base::global::CRntVector<UnkPair_l73ca30>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

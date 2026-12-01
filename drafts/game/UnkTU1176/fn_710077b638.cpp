@@ -154,7 +154,7 @@ void fn_710077ae90(UnkPairVec_b0230* self, u32 n) {
 // The entry at `index`; an index past the end first grows the array (to the next multiple of the step) and
 // default-constructs the entries up to it.
 UnkSetPair_b0230* fn_710077ad70(UnkPairVec_b0230* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = (index / self->step + 1) * self->step;

@@ -65,7 +65,7 @@ void fn_7100192994(void* p) {
     self->v0.count = 0;
     self->v0.capacity = 0;
     self->v0.step = 0x10;
-    self->v0.field_0x14 = true;
+    self->v0.grow_on_access = true;
     self->v0.flags = 0x1a;
     self->v0.allocator = GetDefaultAllocator();
     fn_71000231f4(&self->v0, 0x10);

@@ -64,7 +64,7 @@ void fn_7100acfb14(void* record, const void* source) {
     self->children.count = 0;
     self->children.capacity = 0;
     self->children.step = other->children.step;
-    self->children.field_0x14 = other->children.field_0x14;
+    self->children.grow_on_access = other->children.grow_on_access;
     self->children.flags = other->children.flags;
     self->children.allocator = other->children.allocator;
     self->children.Reserve(other->children.capacity);

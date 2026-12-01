@@ -54,7 +54,7 @@ struct UnkIdValueSlot_lf85380 {
 static_assert(sizeof(UnkIdValueSlot_lf85380) == sizeof(UnkIdValueVecElem_b43a3<g_unk_7101cab400>), "element size");
 
 UnkIdValueVecElem_b43a3<g_unk_7101cab400>* fn_7100f85380(UnkIdValueVec_b43a3<g_unk_7101cab400>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 elements.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

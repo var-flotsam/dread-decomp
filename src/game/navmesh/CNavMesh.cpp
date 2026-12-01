@@ -806,7 +806,7 @@ static inline void InitVector(base::global::CRntVector<T>* v, T* data, u32 capac
     v->count = 0;
     v->capacity = capacity;
     v->step = 10;
-    v->field_0x14 = true;
+    v->grow_on_access = true;
     v->flags = 0x57;
     v->allocator = allocator;
 }
@@ -829,7 +829,7 @@ __attribute__((always_inline)) static inline u32 GrownCapacity(const base::globa
 // array to cover it first (`init` constructs the new elements).
 template <class T, class Reserve, class Init>
 __attribute__((always_inline)) static inline T* GrowAt(base::global::CRntVector<T>* v, u32 index, Reserve reserve, Init init) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0)
             cap = v->GrownCapacity(index);
@@ -918,7 +918,7 @@ __attribute__((always_inline)) static inline void CopyCell(UnkNavLoadCell* dst, 
     dst->vertices.count = 0;
     dst->vertices.capacity = 0;
     dst->vertices.step = src.vertices.step;
-    dst->vertices.field_0x14 = src.vertices.field_0x14;
+    dst->vertices.grow_on_access = src.vertices.grow_on_access;
     dst->vertices.flags = src.vertices.flags;
     dst->vertices.allocator = src.vertices.allocator;
     dst->vertices.Reserve(src.vertices.capacity);

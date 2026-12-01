@@ -194,7 +194,7 @@ void fn_710086023c(char* self, u32 capacity, u32 step, u32 flags) {
     records->count = 0;
     records->capacity = 0;
     records->step = step;
-    records->field_0x14 = step != 0;
+    records->grow_on_access = step != 0;
     records->flags = flags;
     records->allocator = GetDefaultAllocator();
     records->Reserve(capacity);

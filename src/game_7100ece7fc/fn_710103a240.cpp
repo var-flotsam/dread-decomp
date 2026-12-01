@@ -34,7 +34,7 @@ struct UnkPathIdList_710103a240 : base::global::CRntVector<CFilePathStrId> {
         count = 0;
         capacity = 0;
         step = other.step;
-        field_0x14 = other.field_0x14;
+        grow_on_access = other.grow_on_access;
         flags = other.flags;
         allocator = other.allocator;
         Reserve(other.capacity);

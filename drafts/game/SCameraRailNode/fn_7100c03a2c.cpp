@@ -69,7 +69,7 @@ static inline void Reallocate(UnkRailNodes_lc03a2c* v, u32 n) {
 
 void* fn_7100c03a2c(void* target, u32 index) {
     auto* nodes = static_cast<UnkRailNodes_lc03a2c*>(target);
-    if (nodes->field_0x14 && nodes->count <= index) {
+    if (nodes->grow_on_access && nodes->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 nodes.
         u32 cap = nodes->capacity;
         if (cap <= index && nodes->step != 0) {

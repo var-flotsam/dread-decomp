@@ -16,7 +16,7 @@ void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
     self->buckets.data = nullptr;
     self->buckets.count = 0;
     self->buckets.capacity = 0;
-    self->buckets.field_0x14 = true;
+    self->buckets.grow_on_access = true;
     self->buckets.flags = flags;
     if (!allocator)
         allocator = GetDefaultAllocator();

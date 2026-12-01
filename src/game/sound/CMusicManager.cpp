@@ -61,7 +61,7 @@ void fn_7100fd3804(void* block) {
     self->field_0xf10 = 0;
     for (u64 i = 0; i < self->slot_count; ++i) {
         UnkMusicSlot_0x38* slot;
-        if (self->slots.field_0x14 && self->slots.count <= i) {
+        if (self->slots.grow_on_access && self->slots.count <= i) {
             u64 cap = self->slots.capacity;
             if (cap <= i && self->slots.step != 0)
                 cap = ((u32)i / self->slots.step + 1) * self->slots.step;
@@ -84,7 +84,7 @@ void fn_7100fd3804(void* block) {
         d->field_0x8 = fn_7100fd37f0;
         slot->field_0x30 = d;
         base::global::CRntVector<u8>& active = self->slot_active;
-        if (active.field_0x14 && active.count <= i) {
+        if (active.grow_on_access && active.count <= i) {
             u64 cap = active.capacity;
             if (cap <= i && active.step != 0) {
                 u32 grown = ((u32)i / active.step + 1) * active.step;

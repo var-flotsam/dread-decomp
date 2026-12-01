@@ -114,14 +114,14 @@ static inline void Grow_b62a1(base::global::CRntVector<UnkIdPathPair_b62a1>* sel
 void fn_710001de1c(base::global::CRntVector<UnkIdPathPair_b62a1>* self, const u32* index,
                    const UnkIdPathPair_b62a1* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i)
+    if (self->grow_on_access && self->count <= i)
         Grow_b62a1(self, i);
     self->data[i] = *value;
 }
 
 void fn_710001dffc(base::global::CRntVector<UnkIdPathPair_b62a1>* self, const u32* index, UnkIdPathPair_b62a1* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i)
+    if (self->grow_on_access && self->count <= i)
         Grow_b62a1(self, i);
     self->data[i] = static_cast<UnkIdPathPair_b62a1&&>(*value);
 }

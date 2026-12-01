@@ -763,7 +763,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     modes.count = 0;
     modes.capacity = 0;
     modes.step = 0;
-    modes.field_0x14 = false;
+    modes.grow_on_access = false;
     modes.flags = 0x18;
     modes.allocator = GetDefaultAllocator();
     if (modes.capacity < 0x80) {
@@ -782,7 +782,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     v88.count = 0;
     v88.capacity = 0;
     v88.step = 10;
-    v88.field_0x14 = true;
+    v88.grow_on_access = true;
     v88.flags = 0xf;
     v88.allocator = GetDefaultAllocator();
     base::global::CRntVector<u8>& vb0 = self->field_0xb0;
@@ -790,7 +790,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     vb0.count = 0;
     vb0.capacity = 0;
     vb0.step = 10;
-    vb0.field_0x14 = true;
+    vb0.grow_on_access = true;
     vb0.flags = 0x38;
     vb0.allocator = GetDefaultAllocator();
     fn_71000231f4(&vb0, 0x18);
@@ -823,7 +823,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     lists.count = 0;
     lists.capacity = 0;
     lists.step = 0;
-    lists.field_0x14 = false;
+    lists.grow_on_access = false;
     lists.flags = 0xf;
     lists.allocator = GetDefaultAllocator();
     if (lists.capacity < 8) {
@@ -863,7 +863,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     words.count = 0;
     words.capacity = 0;
     words.step = 10;
-    words.field_0x14 = true;
+    words.grow_on_access = true;
     words.flags = 0xe;
     words.allocator = GetDefaultAllocator();
     self->field_0x317aaa8 = 0;

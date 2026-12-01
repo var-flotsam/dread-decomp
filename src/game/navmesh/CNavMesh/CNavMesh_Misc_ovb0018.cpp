@@ -416,7 +416,7 @@ struct UnkNavCellRecord9600 {
         vertices.count = 0;
         vertices.capacity = 0;
         vertices.step = other.step;
-        vertices.field_0x14 = other.field_0x14;
+        vertices.grow_on_access = other.grow_on_access;
         vertices.flags = other.flags;
         vertices.allocator = other.allocator;
         vertices.Reserve(other.capacity);
@@ -504,7 +504,7 @@ __attribute__((flatten)) void fn_710027ebe4(base::global::CRntVector<UnkNavMeshE
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);
@@ -527,7 +527,7 @@ __attribute__((flatten)) void fn_710027e258(void* self, const void* other) {
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);

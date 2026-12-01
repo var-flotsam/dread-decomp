@@ -40,7 +40,7 @@ void fn_710106f344(base::global::CRntVector<UnkTunableHolder_l06f344>* self,
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);

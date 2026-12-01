@@ -379,7 +379,7 @@ base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, Stri
         node->value.count = 0;
         node->value.capacity = 0;
         node->value.step = 10;
-        node->value.field_0x14 = true;
+        node->value.grow_on_access = true;
         node->value.flags = 0xf;
         node->value.allocator = allocator;
         node->prev = nullptr;

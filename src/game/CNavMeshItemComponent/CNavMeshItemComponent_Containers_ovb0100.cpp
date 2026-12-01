@@ -331,7 +331,7 @@ static inline void MoveVector(UnkNavElemVector_ovb0100* dst, UnkNavElemVector_ov
     dst->count = src->count;
     dst->capacity = src->capacity;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     src->data = nullptr;
@@ -344,7 +344,7 @@ static inline void CopyConstructVector(UnkNavElemVector_ovb0100* dst, const UnkN
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);

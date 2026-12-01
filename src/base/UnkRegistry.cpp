@@ -16,7 +16,7 @@ __attribute__((always_inline)) static inline void Construct(UnkRegistry_0x70* se
     self->allocator = alloc;
     *reinterpret_cast<word*>(base + 0x14) = 0;
     *reinterpret_cast<word*>(base + 0x1c) = 0;
-    self->entries.field_0x14 = true;
+    self->entries.grow_on_access = true;
     self->entries.flags = 0xe;
     self->entries.allocator = GetDefaultAllocator();
     self->field_0x48 = 0;

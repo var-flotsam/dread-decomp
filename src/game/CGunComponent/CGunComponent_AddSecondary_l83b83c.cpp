@@ -147,7 +147,7 @@ inline void ResizeSlots_l83b83c(UnkGunSlots_l83b83c& slots, u32 n) {
 
 // The list at `index`, growing the slot lists to it first (to the next multiple of the step).
 inline UnkGunList_l83b83c& SlotAt_l83b83c(UnkGunSlots_l83b83c& slots, u32 index) {
-    if (slots.field_0x14 && slots.count <= index) {
+    if (slots.grow_on_access && slots.count <= index) {
         u32 cap = slots.capacity;
         if (cap <= index && slots.step != 0) {
             u32 grown = (index / slots.step + 1) * slots.step;

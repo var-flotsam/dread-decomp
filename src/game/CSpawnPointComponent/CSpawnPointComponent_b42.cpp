@@ -14,7 +14,7 @@ void fn_7101131a84(base::global::CRntVector<UnkSpawnHolder>* self, const base::g
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     u32 n = other->capacity;

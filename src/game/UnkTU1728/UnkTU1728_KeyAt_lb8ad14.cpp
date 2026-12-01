@@ -18,7 +18,7 @@ struct UnkTimeKey_b8ad14 {
 
 UnkTimeKey* GetTimeKeyAtGrowingWithDefaults(UnkTimeKeys* self, u32 index) {
     auto* keys = reinterpret_cast<base::global::CRntVector<UnkTimeKey_b8ad14>*>(self);
-    if (keys->field_0x14 && keys->count <= index) {
+    if (keys->grow_on_access && keys->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 keys.
         u32 cap = keys->capacity;
         if (cap <= index && keys->step != 0) {

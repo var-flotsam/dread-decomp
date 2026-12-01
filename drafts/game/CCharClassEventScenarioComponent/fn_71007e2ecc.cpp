@@ -95,7 +95,7 @@ static inline f32 RandomRange(f32 lo, f32 hi) {
 // Grows the entries to index + 1 when the vector grows on demand: the capacity first to the next
 // multiple of the step, then the count.
 static inline void GrowEntries(base::global::CRntVector<UnkScenarioIds_l7e2ecc>* entries, u64 index) {
-    if (entries->field_0x14 && index >= entries->count) {
+    if (entries->grow_on_access && index >= entries->count) {
         if (index >= entries->capacity && entries->step != 0) {
             u32 grown = ((u32)index / entries->step + 1) * entries->step;
             if (entries->capacity < grown) {

@@ -51,7 +51,7 @@ struct UnkIdSlot_b0200 {
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
     auto* self = static_cast<base::global::CRntVector<UnkIdSlot_b0200>*>(array);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0)
             cap = self->GrownCapacity(index);
