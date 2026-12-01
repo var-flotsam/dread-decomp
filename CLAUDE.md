@@ -31,7 +31,7 @@ read it whole). Forks: `CONTRIBUTING.md`. The maintainer: `docs/maintaining.md`.
   `--origin` reports who wrote what and is no longer the metric. The headline figure (owner, 2026-11-23) is matching and clean in form: no steering
   form, hand-written or from a generated family that passed its read; the named share is reported beside it.
 - **Proof tiers.** 1, *matching*: a byte match, tried first for every function. 2, *verified equivalent*: the
-  difference is registers or instruction order only (`trymatch.py`'s `KIND` says registers) and
+  difference is registers or instruction order only (`trymatch.py`'s `KIND` says registers or order) and
   `tools/equiv_test.py` passes (verdicts in `data/equivalence.csv`; `check.py` fails a stale passing verdict);
   it counts as done and owes its match to a permuter (`tools/permute.py`), not to model attempts.
   3, *unverified*: anything else, including a `NON_MATCHING` function without a current passing verdict. It

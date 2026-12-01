@@ -661,9 +661,15 @@ def classify(orig: bytes, ours: bytes) -> str:
     conditions   only branch conditions and compares differ: guard polarity, compare operand order, or
                  a bool tested as an int (tbz versus cbz)
     operations   same calls and control flow, different instructions: widths, types, expressions
-    registers    the same instructions in another order or with other registers: local lifetimes,
-                 declaration and statement order (the only kind a permuter can help with)
+    order        the same instructions in another order (registers may differ too): statement and
+                 declaration order, local lifetimes
+    registers    the same instructions in the same order, only the registers differ: register
+                 allocation alone (tools/dread/renaming.py can prove such a pair equivalent)
     match        the bytes are the same (relocation targets are checked separately)
+
+    `order` and `registers` are the two kinds a permuter can help with. Until 2026-12-01 both were
+    `registers`; a reordering is not a renaming (a load moved across a call, or a store across a load
+    through another pointer, changes what the function does), so they are told apart.
     """
     if orig == ours:
         return "match"
@@ -680,7 +686,15 @@ def classify(orig: bytes, ours: bytes) -> str:
         if all(_is_test(x) for x in extra):
             return "conditions (branch or compare differ: guard polarity, operand order, or a bool tested as an int)"
         return f"operations ({len(ma)} vs {len(mb)} instructions, original first)"
-    return "registers (same instructions, other order or registers)"
+    if _register_free(orig, ordered=True) != _register_free(ours, ordered=True):
+        return "order (same instructions in another order)"
+    return "registers (same instructions in the same order, other registers)"
+
+
+def same_instructions(kind: str) -> bool:
+    """Whether a classify() result says the two versions have the same instructions (`registers` or `order`):
+    the kinds a permuter can help with and tools/equiv_test.py judges as tier 2."""
+    return kind.split(" ", 1)[0] in ("registers", "order")
 
 
 _FRAME = re.compile(r"^(?:sub sp, sp, #(0x[0-9a-f]+|\d+)|stp \S+, \S+, \[sp, #-(0x[0-9a-f]+|\d+)\]!)$")
@@ -735,9 +749,10 @@ _MEM0 = re.compile(r"\[r\]")
 _IMM = re.compile(r"#-?(?:0x[0-9a-f]+|\d+)")
 
 
-def _register_free(code: bytes) -> list[str]:
-    """The function's instructions with registers and branch targets blanked out, sorted: equal lists
-    mean the two versions differ only in register choice and instruction order. Immediates and memory
+def _register_free(code: bytes, ordered: bool = False) -> list[str]:
+    """The function's instructions with registers and branch targets blanked out, sorted (or, `ordered`, in
+    the function's order): equal sorted lists mean the two versions differ only in register choice and
+    instruction order, equal ordered lists in register choice alone. Immediates and memory
     offsets are kept (a different field offset or constant is an operations difference), except the low
     12 bits of an address an adrp started: those are a relocated field in our object, filled in only in
     the original."""
@@ -761,7 +776,7 @@ def _register_free(code: bytes) -> list[str]:
         if m in _COND_BRANCHES:
             ops = ops.rsplit(",", 1)[0]  # drop the branch target, keep the tested bit
         out.append(f"{m} {ops}")
-    return sorted(out)
+    return out if ordered else sorted(out)
 
 
 def print_side_by_side(res: FunctionResult, original: Original, code: bytes) -> None:

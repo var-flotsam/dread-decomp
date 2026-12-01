@@ -68,8 +68,8 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "drafts" / "INDEX.csv"
 OUT = ROOT / "build" / "drafts"
 FIELDS = ["address", "size", "file", "difference", "similarity", "differing_instructions", "from", "note"]
-KINDS = {"registers": "registers or order", "operations": "operations", "conditions": "conditions",
-         "control": "control flow", "calls": "calls"}
+KINDS = {"registers": "registers or order", "order": "registers or order", "operations": "operations",
+         "conditions": "conditions", "control": "control flow", "calls": "calls"}
 REGISTERS = KINDS["registers"]
 MINOR_NOTE = ("// NON_MATCHING(minor): the same instructions in another order or with other registers; passes "
               "tools/equiv_test.py.")
