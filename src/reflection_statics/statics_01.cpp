@@ -2043,7 +2043,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_71010434d0> {
     static constexpr const char* name = "eActorLinkToComponentLinkTransform";
     static const CType* type() { return fn_7100009658(); }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710106bc20;
 template <>
@@ -2585,7 +2584,7 @@ template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71010431a0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71010432b0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71010433c0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_71010434d0>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_71010434d0>();
 template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710106bc20>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010cdd90>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010d0020>();
