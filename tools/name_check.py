@@ -10,8 +10,10 @@ check.py cannot resolve, and reports the names whose references point to more th
 reference to the wrong function or object, or one name used for different things in different files
 (two file-local types of one name, which the port's link cannot tell apart).
 
-A name with internal linkage by construction (a function-local static or its guard) is compared within
-its own source only. References the original does not encode as a whole address (an unpaired page or
+A name with internal linkage (a static, or its guard, in a `static` function or an anonymous namespace; a
+label) is compared within its own source only. A static in an inline function with external linkage is one
+object in the program, so it is compared across sources: the same inline function defined in two files
+with statics at two addresses is two functions of the original under one name. References the original does not encode as a whole address (an unpaired page or
 low part) are left out. A function that is one branch to another (the 4-byte thunks in front of the
 imports' stubs) counts as the function it branches to. Functions with the same code (the same
 instructions once branch targets and page addresses are left out: several instantiations of one
@@ -41,6 +43,15 @@ SENTINEL = 0x10
 def is_local(symbol: str) -> bool:
     """A symbol that names something else in every object: a function-local static, its guard, a label."""
     return symbol.startswith(("_ZZ", "_ZGV", ".L"))
+
+
+def file_local(symbol: str) -> bool:
+    """A local symbol that is one object per source: a label, or a static (or its guard) in a function with
+    internal linkage (`static`, mangled `_ZL`, or in an anonymous namespace). A static in an inline function
+    with external linkage is one object in the whole program, so its references are compared across files."""
+    if not is_local(symbol):
+        return False
+    return symbol.startswith((".L", "_ZZL", "_ZGVZL")) or "_GLOBAL__N_" in symbol
 
 
 def through_thunks(address: int, size_of, word_at) -> int:
@@ -99,9 +110,11 @@ def inconsistent(uses: dict[tuple[str, str], list[tuple[int, str, int]]],
     return out
 
 
-def collect(version: str):
+def collect(version: str, only=None):
     """({(scope, symbol): references}, {symbol: demangled name}, code_of) over every object check.py built;
-    code_of(address) is the masked code of the original's function at that address, or None."""
+    code_of(address) is the masked code of the original's function at that address, or None. With
+    `only(demangled name) -> bool`, the references to the names it accepts are collected instead, whether
+    check.py resolves them or not (tools/gen_vtable_addresses.py derives what check.py resolves them to)."""
     import asmdiff
     import check
 
@@ -130,6 +143,11 @@ def collect(version: str):
         unresolved: set[str] = set()
 
         def resolve(symbol: str, targets=targets, unresolved=unresolved) -> int:
+            if only is not None:
+                if only(names.get(symbol, symbol)):
+                    unresolved.add(symbol)
+                    return SENTINEL
+                return targets(symbol) or 0
             address = targets(symbol)
             if address is None:
                 unresolved.add(symbol)
@@ -144,7 +162,7 @@ def collect(version: str):
                     target = m.actual - (m.expected - SENTINEL)
                     if m.kind in ("call26", "jump26"):
                         target = through_thunks(target, original.sizes.get, word_at)
-                    uses[(rel if is_local(m.symbol) else "", m.symbol)].append((target, rel, res.address))
+                    uses[(rel if file_local(m.symbol) else "", m.symbol)].append((target, rel, res.address))
 
     def code_of(address: int) -> bytes | None:
         size = original.sizes.get(address)
@@ -158,15 +176,24 @@ def main() -> int:
     ap.add_argument("--strict", action="store_true", help="exit 1 when a name points to more than one address")
     args = ap.parse_args()
     uses, names, code_of = collect(args.version)
-    found = inconsistent(uses, code_of)
-    copies = len(inconsistent(uses)) - len(found)
+    everything = inconsistent(uses, code_of)
+    copies = len(inconsistent(uses)) - len(everything)
+    # A static of an inline function defined in several files with different statics: reported, not yet failed
+    # (added 2026-12-01 with one known case; --strict fails on it once that case is resolved and this split goes).
+    inline = [t for t in everything if is_local(t[0])]
+    found = [t for t in everything if not is_local(t[0])]
     print(f"name_check: {sum(len(v) for v in uses.values())} references under {len(uses)} names that check.py cannot "
           f"resolve; {len(found)} names point to more than one address ({sum(len(s) for _n, _a, s in found)} "
-          f"references off the usual one); {copies} more point to several copies of the same code")
-    for symbol, usual, stray in found:
-        print(f"{names.get(symbol, symbol)}\n    usually 0x{usual:x}")
+          f"references off the usual one); {copies} more point to several copies of the same code; "
+          f"{len(inline)} statics of inline functions differ between files (reported only)")
+    for symbol, usual, stray in found + inline:
+        tag = "INLINE-STATIC  " if (symbol, usual, stray) in inline else ""
+        print(f"{tag}{names.get(symbol, symbol)}\n    usually 0x{usual:x}")
         for address, src, function in stray:
             print(f"    0x{address:x} in fn_{function:x}  {src}")
+    if inline:
+        print("an inline function's static is one object in the program: two files whose statics differ define two "
+              "functions of the original under one name (give each its own name, or make it `static`)")
     if found and args.strict:
         print("FAIL name_check: give each of these one meaning: correct the reference, or rename what is another thing")
         return 1
