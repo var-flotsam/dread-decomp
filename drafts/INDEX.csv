@@ -453,6 +453,8 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71002d2aa0,524,drafts/game/animtree/CAnimatedNode/fn_71002d2aa0.cpp,calls,20.6,103,lean-r2kg,guard-init inlining: original keeps s_none GOT in x27; one fewer call; player/x0 hoist before mode check
 0x71002d4920,1328,drafts/game/UnkTU399/fn_71002d4920.cpp,control flow,37.7,205,lean-r2kg,null-definition path: orig jump-threads (mov x8;xzr + b) before &def->walks; ours reloads once; one-instructio
 0x71002d9ed8,472,drafts/game/animtree/CAnimTreeDef/fn_71002d9ed8.cpp,control flow,7.6,107,lean-r2ke,original masks the index (lsl/lsr #4; 60-bit) before the destroy and loop; shifting the whole body; ccmp vs cb
+0x71002e5db0,208,drafts/game/animtree/CLookAtEntityControlDef/fn_71002e5db0.cpp,registers or order,92.3,4,v2-rejudge,member copy order differs from the original's; differs when source and destination overlap (equiv_test rules 3: fail)
+0x71002e5e80,176,drafts/game/animtree/CLookAtEntityControlDef/fn_71002e5e80.cpp,registers or order,90.9,4,v2-rejudge,member copy order differs from the original's; differs when source and destination overlap (equiv_test rules 3: fail)
 0x71002e681c,916,drafts/game/animtree/CLookAtPosControl/fn_71002e681c.cpp,operations,29.3,160,lean-fam0a,two instructions short (eased-point stores paired); 3 fewer stack slots; float register order throughout
 0x71002ec304,880,drafts/game/CPlaythrough/fn_71002ec304.cpp,control flow,87.7,20,lean-r2kc,end only: the original keeps the store of the empty id into the moved-from path-id temporary (and reloads the
 0x71002f271c,600,drafts/game/CPlaythroughDef/fn_71002f271c.cpp,control flow,30.7,104,lean-r2kg,&list+0x40 kept live in a register (extra x28 save); one branch fewer (likely the count!=0 check folded); 57%
@@ -1947,6 +1949,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100f8e688,624,drafts/game/UnkTU2604/fn_7100f8e688.cpp,registers or order,62.8,58,lean-r2kd,registers only: the list-head link copy (mov to the head slot) placed in the loop-top block instead of before
 0x7100f8e8f8,600,drafts/game/UnkTU2604/fn_7100f8e8f8.cpp,registers or order,94.7,8,lean-r2kd,register choice in the inlined bucket hash (x8/x9 swapped; msub/ldr order); CStrId has no move constructor; so
 0x7100f8eb50,660,drafts/game/UnkTU2604/fn_7100f8eb50.cpp,control flow,27.8,118,lean-r2k,temp record zero stores placed after pool ensure; hash loads scheduled differently; own movable id type
+0x7100f90c50,164,drafts/game/UnkTU2604/fn_7100f90c50.cpp,registers or order,85.4,6,v2-rejudge,member copy order differs from the original's; differs when source and destination overlap (equiv_test rules 3: fail)
 0x7100f985d8,240,drafts/game/UnkTU2607/fn_7100f985d8.cpp,operations,50.0,28,lean-b1,range pair phi kept in float regs (original in w regs); register choice and branch layout differ
 0x7100f9a190,316,drafts/game/UnkTU2607/fn_7100f9a190.cpp,operations,41.8,45,lean-b1,progress store through computed address with int constant (sibling needs empty barrier); rest same
 0x7100f9a560,376,drafts/game/UnkTU2607/fn_7100f9a560.cpp,operations,37.2,59,lean-b1,stack vector layout (original builds the two vectors in one 16-byte slot; in order) and the progress-store for

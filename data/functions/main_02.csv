@@ -5457,8 +5457,8 @@ address,size,name,name_source,subsystem,status
 0x71002e5d74,8,animtree::CLookAtEntityControlDef::refl_Hash,reflection,animation,O
 0x71002e5d7c,28,animtree::CLookAtEntityControlDef::refl_TypeOf,reflection,animation,O
 0x71002e5d98,24,animtree::CLookAtEntityControlDef::refl_Construct,reflection,animation,O
-0x71002e5db0,208,animtree::CLookAtEntityControlDef::refl_CopyConstruct,reflection,animation,m
-0x71002e5e80,176,animtree::CLookAtEntityControlDef::refl_MoveConstruct,reflection,animation,m
+0x71002e5db0,208,animtree::CLookAtEntityControlDef::refl_CopyConstruct,reflection,animation,U
+0x71002e5e80,176,animtree::CLookAtEntityControlDef::refl_MoveConstruct,reflection,animation,U
 0x71002e5f30,12,animtree::CLookAtEntityControlDef::refl_Destroy,reflection,animation,O
 0x71002e5f3c,48,animtree::CLookAtEntityControlDef::refl_CopyAssign,reflection,animation,O
 0x71002e5f6c,48,animtree::CLookAtEntityControlDef::refl_MoveAssign,reflection,animation,O
