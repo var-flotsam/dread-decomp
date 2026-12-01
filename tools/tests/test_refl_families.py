@@ -49,20 +49,20 @@ HEADERS = {
     "include/reflected/CGood.h": """\
 #include "reflected/CBase.h"
 #include "math/CVec.h"
-#include "math/CBlob.h"
 struct CPlain {
     u32 nCount;
 };
 class CGood : public CPlain {
 public:
     static bool refl_Equals(const void* a, const void* b);
+    static s32 refl_Hash();
     static void refl_AddFields(base::reflection::CClass* cls);
     static void refl_AddAttributes(base::reflection::CClass* cls);
     static const base::reflection::CClass* refl_GetClass();
+    static base::reflection::Attributes* Attrs();   // a method's signature is not a member: not followed
     struct refl_Description;
     f32 fSpeed;
     CVec vPos;
-    CBlob oBlob;
 };
 """,
     "include/reflected/CBase.h": "class CBase {\npublic:\n    static const base::reflection::CClass* refl_GetClass();\n"
@@ -89,6 +89,85 @@ public:
 };
 }
 """,
+    # a member whose type has an asm label, one type away
+    "include/reflected/CBlobby.h": """\
+#include "math/CBlob.h"
+class CBlobby {
+public:
+    static s32 refl_Hash();
+    static void refl_AddFields(base::reflection::CClass* cls);
+    f32 fTime;
+    CBlob oBlob;
+};
+""",
+    # member types, transitively: a base's member's type's member's type has bytes nothing describes; a pointer
+    # to that type is not a member of it (CPointing)
+    "include/reflected/CDeep.h": """\
+struct Entry {
+    u8 unk_0x0[0x8];
+    s32 refs;
+};
+struct Holder {
+    Entry entries[2];
+};
+class CPointing {
+public:
+    static s32 refl_Hash();
+    Entry* entry;
+    const Holder& holder;
+};
+struct CDeepBase {
+    Holder holder;
+};
+class CDeep : public CDeepBase {
+public:
+    static s32 refl_Hash();
+    f32 fTime;
+};
+""",
+    # a base class's constructor, defined out of its class in a header, names a global under an asm label
+    "include/reflected/CBuilt.h": """\
+struct Registry {
+    u32 count;
+};
+extern Registry g_registry asm("g_unk_7100000500");
+void Track(Registry* registry);
+struct CBuiltBase {
+    CBuiltBase();
+    u32 n;
+};
+inline CBuiltBase::CBuiltBase() : n(0) {
+    Track(&g_registry);
+}
+class CBuilt : public CBuiltBase {
+public:
+    static s32 refl_Hash();
+    f32 fTime;
+};
+""",
+    # a name whose inline destructor names a global under an asm label (a temporary of it runs that destructor),
+    # and a key whose inline getter, defined out of its class, returns a global named by address
+    "include/base/Name.h": """\
+struct NamePool {
+    u32 count;
+};
+extern NamePool* g_names asm("g_unk_7100000200");
+void ReleaseName(NamePool* pool, const char* text);
+class CName {
+public:
+    CName(const char* text, bool flag);
+    ~CName() { ReleaseName(g_names, text); }
+    const char* text;
+};
+void Use(const CName& name);
+struct CKey {
+    static CKey& None();
+    u32 value;
+};
+extern CKey g_unk_7100000300;
+inline CKey& CKey::None() { return g_unk_7100000300; }
+void UseKey(const CKey& key);
+""",
     # a declared class with a member nothing describes
     "include/reflected/CPadded.h": "class CPadded {\npublic:\n    static s32 refl_Hash();\n    u8 pad_0x8[0x20];\n};\n",
     "src/reflection/ReflectedTypes.h": """\
@@ -108,8 +187,14 @@ SOURCE = """\
 #include "reflected/CGood.h"
 #include "reflected/CPadded.h"
 #include "reflected/CChild.h"
+#include "reflected/CBlobby.h"
+#include "reflected/CDeep.h"
+#include "reflected/CBuilt.h"
+#include "base/Name.h"
 using base::reflection::CClass;
 void fn_7100000050();
+extern u8 g_unk_7100000400;
+s32 Helper() { return *(s32*)&g_unk_7100000400; }   // the source's own functions are not followed
 
 // CGood
 bool CGood::refl_Equals(const void* a, const void* b) { return a == b; }
@@ -122,9 +207,9 @@ void CGood::refl_AddFields(CClass* cls) {
 void CGood::refl_Copy(CClass* cls) {
     DREAD_REFLECTED_FIELD(CVec, "vPos", offsetof(CGood, vPos));
 }
-void CGood::refl_Blob(CClass* cls) {
-    DREAD_REFLECTED_FIELD(int, "oBlob", offsetof(CGood, oBlob));
-}
+s32 CGood::refl_Hash() { return Helper(); }
+void CGood::refl_Name(CClass* cls) { Use(CName("Good", true)); }
+void CGood::refl_Key(CClass* cls) { UseKey(CKey::None()); }
 void CGood::refl_Mode(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CGood::EMode", "eMode", 0);
 }
@@ -136,6 +221,25 @@ struct CGood::refl_Description : base::reflection::ClassDescription {
     static constexpr int size = sizeof(CGood);
 };
 DREAD_REFLECTED_DECLARED_CLASS(CGood, CBase);
+
+// CBlobby
+s32 CBlobby::refl_Hash() { return -1; }
+void CBlobby::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(int, "oBlob", offsetof(CBlobby, oBlob));
+}
+DREAD_REFLECTED_DECLARED_CLASS(CBlobby, CPlain);
+
+// CDeep
+s32 CDeep::refl_Hash() { return -1; }
+DREAD_REFLECTED_DECLARED_CLASS(CDeep, CPlain);
+
+// CPointing
+s32 CPointing::refl_Hash() { return -1; }
+DREAD_REFLECTED_DECLARED_CLASS(CPointing, CPlain);
+
+// CBuilt
+s32 CBuilt::refl_Hash() { return -1; }
+DREAD_REFLECTED_DECLARED_CLASS(CBuilt, CPlain);
 
 // CPadded
 s32 CPadded::refl_Hash() { return -1; }
@@ -158,8 +262,15 @@ NAMES = {
     "CGood::refl_Equals": "reflection-declared",       # one plain line; the class's own block is clean
     "CGood::refl_AddFields": "reflection-declared",    # a member of a plain type, placed by offsetof
     "CGood::refl_Copy": "reflection-declared",         # a member whose type's block is clean (CVec)
+    "CGood::refl_Hash": "reflection-declared",         # calls a function of its own source (not followed)
+    "CPointing::refl_Hash": "reflection-declared",     # members that point to (or refer to) a type with unk_
     "CGood::refl_AddAttributes": "reflection-open",    # TypeAttributes returns Attributes, whose bytes are unk_0x0
-    "CGood::refl_Blob": "reflection-open",             # the member's type has an asm label, one type away
+    "CBlobby::refl_Hash": "reflection-open",           # a member's type has an asm label, though the text never
+    "CBlobby::refl_AddFields": "reflection-open",      # touches the member; and a text that names it
+    "CDeep::refl_Hash": "reflection-open",             # member types, transitively, through its base
+    "CBuilt::refl_Hash": "reflection-open",            # its base's constructor names a global under an asm label
+    "CGood::refl_Name": "reflection-open",             # a temporary's inline destructor names one
+    "CGood::refl_Key": "reflection-open",              # an inline getter returns a global named by address
     "CGood::refl_Mode": "reflection-open",             # the type object the name stands for is by address
     "CGood::refl_Raw": "reflection-open",              # an offset cast in its own text
     "CGood::refl_GetClass": "reflection-open",         # the macro's line names CBase, which has a pad
@@ -200,7 +311,19 @@ class Classify(unittest.TestCase):
             why = lambda n, depth=rf.DEPTH: rf.classify(SOURCE, n, src, headers, depth)  # noqa: E731
             self.assertEqual(why("CGood::refl_Equals"), ("reflection-declared", []))
             self.assertEqual(why("CGood::refl_AddAttributes")[1], [(2, "unk_0x0", "Attributes")])
-            self.assertEqual(why("CGood::refl_Blob")[1], [(2, "asm(", "CBlob")])
+            self.assertEqual(why("CGood::refl_Hash"), ("reflection-declared", []))
+            self.assertEqual(why("CBlobby::refl_Hash")[1], [(2, "asm(", "CBlob")])
+            self.assertEqual(why("CBlobby::refl_AddFields")[1][0], (2, "asm(", "CBlob"))
+            # a member's type's members, through a base: CDeep, its base, the base's Holder, Holder's Entry
+            self.assertEqual(why("CDeep::refl_Hash")[1], [(3, "unk_0x0", "Entry")])
+            # a reached type brings its constructors and destructor (in its block or in a header), at its step;
+            # what they name is one step on
+            self.assertEqual(why("CBuilt::refl_Hash")[1], [(2, "asm(", "g_registry")])
+            self.assertEqual(why("CGood::refl_Name")[1], [(2, "asm(", "g_names")])
+            # an inline function the text names brings its body, at the step of its declaration
+            # (and the global it names, one step on)
+            self.assertEqual(why("CGood::refl_Key")[1], [(1, "g_unk_7100000300", "None"),
+                                                         (2, "g_unk_7100000300", "g_unk_7100000300")])
             self.assertEqual(why("CGood::refl_Mode")[1][0], (1, "g_unk_7101d4bfc0", "CGood::EMode"))
             self.assertEqual(why("CGood::refl_Raw")[1][0][0], 0)
             self.assertEqual(why("CPadded::refl_Hash")[1], [(1, "pad_0x8", "CPadded")])
@@ -211,7 +334,11 @@ class Classify(unittest.TestCase):
             self.assertEqual(rf.base_names("struct A {"), [])
             self.assertEqual(rf.base_names("struct ns::A {"), [])
             # one step fewer does not see a type that a named declaration names; none sees only the text
-            self.assertEqual(why("CGood::refl_Blob", 1)[0], "reflection-declared")
+            self.assertEqual(why("CBlobby::refl_Hash", 1)[0], "reflection-declared")
+            self.assertEqual(why("CDeep::refl_Hash", 2)[0], "reflection-declared")
+            # the first placeholder is enough to decide, and is one of the nearest
+            self.assertEqual(rf.classify(SOURCE, "CDeep::refl_Hash", src, headers, first=True)[1],
+                             [(3, "unk_0x0", "Entry")])
             self.assertEqual(why("CPadded::refl_Hash", 0)[0], "reflection-declared")
             self.assertEqual(why("CGood::refl_Raw", 0)[0], "reflection-open")
             self.assertEqual(why("CGood::refl_Invoke")[1], ["DREAD_REFLECTED_FUNCTION_OF"])
@@ -243,6 +370,41 @@ class Declarations(unittest.TestCase):
         for name in ("Fn", "g_count", "Sum", "bytes", "object", "first", "second"):
             self.assertEqual([k for k, _ in decls[name]], [False], name)
         self.assertEqual([k for k, _ in decls["EMode"]], [True])
+
+    def test_definitions_with_a_body(self):
+        defs = rf.definitions(
+            "struct A : B {\npublic:\n    A() : n(0) { f(); }\n    ~A() { g(); }\n    int Get() const { return n; }\n"
+            "    void Decl();\n    int n;\n};\ninline void A::Decl() { h(); }\ntemplate <class T>\n"
+            "B::B(T* t) : A(), v{1, 2} {}\ninline int Free(int x) { if (x) { return x; } return 0; }\n"
+            "namespace ns {\ninline int Inner() { return 1; }\n}\n"
+            "__attribute__((always_inline)) inline base::C& base::C::None() { return g_unk_7100000001; }\n"
+            "#define BODY() void Macro() { m(); }\n")
+        self.assertEqual([(n, o) for n, o, _ in defs], [("A", "A"), ("~A", "A"), ("Get", "A"), ("Decl", "A"),
+                                                        ("B", "B"), ("Free", ""), ("Inner", ""), ("None", "C")])
+        self.assertIn("n(0)", defs[0][2])   # a constructor's initializers are its text
+        self.assertIn("f()", defs[0][2])
+        self.assertIn("return 0", defs[5][2])
+
+    def test_data_members(self):
+        got = rf.members(
+            "struct S : B {\npublic:\n    S();\n    virtual ~S();\n    static S& None();\n"
+            "    bool operator==(const S& o) const;\n    template <class T>\n    void Add(const T& value);\n"
+            "    u32 count = 0;\n    IAllocator* allocator = GetDefault();\n    void (*fn)(int);\n"
+            "    union {\n        s32 refs;\n    };\n    int Get() const { return count; }\n    u8 unk_0x0[4];\n"
+            "    static_assert(sizeof(T) == 4, \"\");\n    friend class F;\n    enum E : u8 { X, Y };\n};")
+        self.assertEqual([n for n, _, _ in got], ["count", "allocator", "fn", "refs", "unk_0x0"])
+        # a value brings its statement (its type); a pointer only its initializer (the pointee is not part of it)
+        self.assertEqual([b.strip() for _, _, b in got], ["u32 count = 0", "GetDefault()", "", "s32 refs",
+                                                          "u8 unk_0x0[4]"])
+        self.assertEqual([b for _, _, b in rf.members("struct S {\n    Entry* const e;\n    Holder& h;\n"
+                                                      "    Value v{1};\n};")], ["", "", "Value v{1}"])
+
+    def test_a_definition_s_own_names(self):
+        self.assertEqual(rf.own_names(
+            "inline T* Find(const char* str, u64 length, Pool& pool) : base(str) {\n"
+            "    if (StringPool* p = g_pool) { u32 n = 0; Entry e{1}; for (u32 i = n; i < count; ++i) {} }\n"
+            "    return data; x = y; delete q; a->b; }"),
+            {"str", "length", "pool", "p", "n", "e", "i"})
 
     def test_placeholders(self):
         code = rf.strip('fn_7100123456(); UnkThing t; p->field_0x18; g_unk_7101d47108; p->vf_0x48(); u8 pad_0x40[8]; '
@@ -285,7 +447,7 @@ class Counted(unittest.TestCase):
         subs = n["subfamilies"]["reflection"]
         self.assertEqual(list(subs), list(rf.SUBFAMILIES))
         self.assertEqual({s: v["functions"] for s, v in subs.items()},
-                         {"reflection-declared": 2, "reflection-open": 8, "reflection-functions": 1,
+                         {"reflection-declared": 4, "reflection-open": 13, "reflection-functions": 1,
                           "reflection-undeclared": 2, "reflection-other": 3})
         self.assertEqual(sum(v["functions"] for v in subs.values()), n["generated"]["reflection"]["matching"]["functions"])
         self.assertEqual({v["state"] for v in subs.values()}, {"not read"})
@@ -294,11 +456,11 @@ class Counted(unittest.TestCase):
 
     def test_a_sub_family_s_passing_read_counts_its_functions_only(self):
         n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,"])
-        self.assertEqual(n["read_passed"], {"functions": 2, "bytes": 16})
+        self.assertEqual(n["read_passed"], {"functions": 4, "bytes": 32})
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "passed")
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-open"]["state"], "not read")
         q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
-        self.assertEqual(progress.headline(q, n), {"functions": 2, "bytes": 16})
+        self.assertEqual(progress.headline(q, n), {"functions": 4, "bytes": 32})
 
     def test_a_read_of_the_whole_directory_is_history(self):
         for family in ("reflection", "refl"):   # by its name or by its scope
@@ -310,17 +472,17 @@ class Counted(unittest.TestCase):
         # and it does not take a later sub-family read's place, nor the other way round
         n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,",
                          "reflection,src/reflection/*.cpp,abc,2026-11-30,20,fail,reader,"])
-        self.assertEqual(n["read_passed"]["functions"], 2)
+        self.assertEqual(n["read_passed"]["functions"], 4)
 
     def test_a_failed_or_stale_sub_family_read_does_not_count(self):
         n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-28,20,pass,reader,",
                          "reflection-declared,src/reflection/*.cpp,def,2026-11-29,20,fail,reader,3 of 20"])
         self.assertEqual(n["read_passed"]["functions"], 0)
-        self.assertEqual(n["read_failed"]["reflection-declared"]["functions"], 2)
+        self.assertEqual(n["read_failed"]["reflection-declared"]["functions"], 4)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "failed")
         n = self.report(["reflection-declared,src/reflection/*.cpp,abc,2026-11-29,20,pass,reader,"], CHANGED)
         self.assertEqual(n["read_passed"]["functions"], 0)
-        self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 2)
+        self.assertEqual(n["read_stale"]["reflection-declared"]["functions"], 4)
         self.assertEqual(n["subfamilies"]["reflection"]["reflection-declared"]["state"], "changed")
 
     def test_the_table_has_a_row_per_sub_family_with_its_read(self):
@@ -333,10 +495,10 @@ class Counted(unittest.TestCase):
             progress.print_names(n, q, {"bytes": 800, "functions": 100})
         text = out.getvalue()
         self.assertIn("sub-family `reflection-declared` (class declared to its source, no function registration, no "
-                      "placeholder in reach; matching): read and passed (2026-11-29, a sample of 20), counted | 2 | "
-                      "0.00 MB | 2.00% |", text)
+                      "placeholder in reach; matching): read and passed (2026-11-29, a sample of 20), counted | 4 | "
+                      "0.00 MB | 4.00% |", text)
         self.assertIn("sub-family `reflection-open`", text)
-        self.assertIn("read and failed (2026-11-29, a sample of 20), not counted | 8 |", text)
+        self.assertIn("read and failed (2026-11-29, a sample of 20), not counted | 13 |", text)
         self.assertIn("matching): not read, not counted | 3 |", text)
         self.assertNotIn("Generated `src/reflection/`, clean, not yet read", text)
         self.assertNotIn("Generated, read and failed: `reflection", text)   # each is in its sub-family's row
