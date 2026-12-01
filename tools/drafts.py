@@ -25,6 +25,18 @@
            by its placeholder `fn_<addr>` or its name in data/functions/, then deletes the draft and its row.
            Text only: it neither compiles nor grades (no dump needed); the byte check is tools/check.py's and
            CI's. Without --write it only says what it would do.
+  build-check
+           compile every draft, syntax and types only (-fsyntax-only, the project compiler and the flags drafts
+           are graded with, tools/buildcfg.py), and list the ones that do not build with each one's first
+           error. No dump and no grading, so it runs on a hosted runner. Nothing else builds drafts/, so a
+           header move or rename breaks them silently; with --base REF the drafts are compiled again in REF's
+           drafts/, include/, lib/ and src/ headers (from `git archive`, under build/drafts-check/; the
+           submodules and the compiler are this tree's, so the two sides differ only in the repository's
+           text), and it says which drafts built there and do not build here ("this branch breaks N drafts")
+           and which it repairs. Only the drafts that fail here or read a file the branch changes (clang's
+           dependency list) are compiled at the base: the others compile the same text on both sides
+           (--full-base compiles all). A report, never a gate: it exits 0 whatever it finds. The hosted
+           compile job runs it on every pull request against the base and writes the job summary (--summary).
 
 After `promote --write`: tools/equiv_test.py --write on the moved files that do not match (the verdict is what
 makes them count), then tools/decl_plan.py and tools/hub_migrate.py for declarations they copied, then
@@ -35,7 +47,8 @@ Usage:
   python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
   python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
   python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
-Needs the dump, but for absorb; promote needs what tools/equiv_test.py needs for a draft that does not match.
+  python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
+Needs the dump, but for absorb and build-check; promote needs what tools/equiv_test.py needs for a draft that does not match.
 """
 
 from __future__ import annotations
@@ -539,6 +552,331 @@ def cmd_absorb(args) -> int:
     return 1 if problems else 0
 
 
+# ---- carrying drafts along with a rewrite of src/ and include/ -----------------------------------------
+# tools/struct_migrate.py and tools/hub_migrate.py rewrite src/ and include/ and prove each edit by comparing
+# code before and after. Drafts are built by neither, so an edit that src/ takes and a draft does not breaks the
+# draft silently (pull request #828). These give them the same edit under the same proof: before the rewrite,
+# snapshot() what each draft that names the rewritten thing compiles to; after it, carry() edits each one the
+# rewrite's way and keeps the edit only where the draft compiles to the same code. Both need init(version).
+
+def drafts_naming(words: list[str]) -> list[str]:
+    """The draft sources and headers (paths relative to the root) whose text names any of these words."""
+    if not words:
+        return []
+    pat = re.compile(r"\b(?:" + "|".join(re.escape(w) for w in sorted(set(words))) + r")\b")
+    out = []
+    for p in sorted((ROOT / "drafts").rglob("*")):
+        if p.suffix in (".cpp", ".h") and p.is_file() and pat.search(p.read_text(encoding="utf-8", errors="replace")):
+            out.append(p.relative_to(ROOT).as_posix())
+    return out
+
+
+def snapshot(paths: list[str]) -> dict[str, object]:
+    """What each draft source compiles to now (compiled(functions())); a header of drafts/ is left out."""
+    sources = [p for p in paths if p.endswith(".cpp")]
+    with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+        return dict(zip(sources, pool.map(lambda p: compiled(functions(ROOT / p)), sources)))
+
+
+def carry(before: dict[str, object], edit) -> tuple[list[str], list[tuple[str, str]]]:
+    """Give each draft of `before` the rewrite's edit (edit(path, text) -> new text, or None for no edit) and keep
+    it where the draft compiles to the code it did before the rewrite; (kept, [(left, why)]). A draft left alone
+    or put back is listed when it no longer builds: the rewrite broke it, and a person settles it."""
+    kept, left = [], []
+    for p, was in before.items():
+        path = ROOT / p
+        raw = path.read_bytes()
+        text = raw.decode("utf-8").replace("\r\n", "\n")
+        if isinstance(was, str):  # broken already (build-check lists it): nothing to compare an edit with
+            continue
+        new = edit(p, text)
+        if new is not None and new != text:
+            path.write_bytes(new.replace("\n", "\r\n" if b"\r\n" in raw else "\n").encode("utf-8"))
+            now = compiled(functions(path))
+            if now == was:
+                kept.append(p)
+                continue
+            path.write_bytes(raw)
+            why = now if isinstance(now, str) else "compiles to other code"
+        else:
+            why = "not edited"
+        now = compiled(functions(path))
+        if now != was:
+            left.append((p, "BROKEN by the rewrite: " + (now if isinstance(now, str) else "compiles to other code")
+                         + ("" if why == "not edited" else f" (the edit: {why})")))
+        elif why != "not edited":
+            left.append((p, f"keeps its own text: with the edit, {why}"))
+    return kept, left
+
+
+def print_carried(kept: list[str], left: list[tuple[str, str]]) -> None:
+    for p in kept:
+        print(f"migrated  {p}  (a draft)")
+    for p, why in left:
+        print(f"LEFT  {p}  (a draft) {short(why, 200)}")
+    if kept or left:
+        print(f"drafts: {len(kept)} taken along, {len(left)} left")
+
+
+# ---- build-check: do the drafts still compile (no dump, no grading) -----------------------------------
+
+CHECK_DIR = ROOT / "build" / "drafts-check"
+# What of the repository a draft can reach: its own folder, include/, lib/ (Lua by relative path) and the
+# headers of src/ (by relative path). A submodule (lib/nnsdk, lib/musl) is not in an archive: this tree's is used.
+BASE_PATHS = ["drafts", "include", "lib", ":(glob)src/**/*.h"]
+BASE_KEEP_DAYS = 3
+LOCATION = re.compile(r"^((?:[A-Za-z]:[\\/])?[^:]*):(\d+):(\d+): ")
+
+
+def draft_sources(root: Path) -> list[str]:
+    """Every draft source of the tree at root, as paths relative to it."""
+    d = root / "drafts"
+    return sorted(p.relative_to(root).as_posix() for p in d.rglob("*.cpp")) if d.is_dir() else []
+
+
+def syntax_command(rel: str, root: Path = ROOT) -> list[str]:
+    """The command that compiles the source root/rel for its syntax and types only, from root: the project
+    compiler with the flags a draft is graded with (tools/buildcfg.py), include/ taken from root."""
+    import buildcfg
+    import fetch_toolchains
+    own = str(ROOT / "include")
+    includes = [str(root / "include") if a == own else a for a in buildcfg.project_includes()]
+    return [str(fetch_toolchains.clang_path(buildcfg.COMPILER)), *buildcfg.CODEGEN, *buildcfg.CXX,
+            *buildcfg.system_includes(), *includes, *buildcfg.source_flags(root / rel), "-fsyntax-only",
+            "-fno-color-diagnostics", rel]
+
+
+def plain_paths(text: str, roots: list[Path]) -> str:
+    """A compiler message with the roots taken off the file name it starts with, in forward slashes, so the same
+    error reads the same from any tree and any machine."""
+    m = LOCATION.match(text)
+    if not m:
+        return text
+    where = m.group(1).replace("\\", "/")
+    for r in roots:
+        for form in {r.as_posix(), r.resolve().as_posix()}:
+            if where.lower().startswith(form.lower() + "/"):
+                where = where[len(form) + 1:]
+                break
+    return f"{where}:{m.group(2)}:{m.group(3)}: " + text[m.end():]
+
+
+def first_error(stderr: str, roots: list[Path]) -> str:
+    """The first error line of a compiler's output, its path relative to the tree."""
+    lines = stderr.splitlines()
+    line = (next((x for x in lines if ": error: " in x or x.startswith("error: ")), None)
+            or next((x for x in lines if "error" in x), None) or (lines[0] if lines else "no output"))
+    return short(plain_paths(line, roots), 300)
+
+
+def parse_deps(text: str, root: Path) -> set[str]:
+    """The files under root that a make-style dependency list (clang -MD -MT draft) names, relative to root in
+    forward slashes; files outside it (the libc++ headers) are left out."""
+    body = text.replace("\\\r\n", " ").replace("\\\n", " ")
+    body = body.split("draft:", 1)[1] if "draft:" in body else body
+    out: set[str] = set()
+    base = os.path.normcase(os.path.normpath(str(root)))
+    for tok in re.split(r"(?<!\\)\s+", body.strip()):
+        if not tok:
+            continue
+        tok = tok.replace("\\ ", " ").replace("$$", "$")
+        p = os.path.normcase(os.path.normpath(tok if os.path.isabs(tok) else os.path.join(str(root), tok)))
+        if p.startswith(base + os.sep):
+            out.add(p[len(base) + 1:].replace(os.sep, "/"))
+    return out
+
+
+def build_errors(root: Path, files: list[str], jobs: int,
+                 deps: dict[str, set[str]] | None = None) -> dict[str, str | None]:
+    """Each draft source of the tree at root -> None when it compiles, else its first error. With deps, the
+    repository files each one that compiles reads are put there too (relative paths, in the case of the file
+    system's names on Windows)."""
+    def one(rel: str) -> tuple[str, str | None]:
+        try:
+            cmd = syntax_command(rel, root)
+        except ValueError as e:  # an unknown `// build-flags:` name
+            return rel, short(str(e), 300)
+        if deps is not None:
+            cmd += ["-MD", "-MF", "-", "-MT", "draft"]  # with -fsyntax-only the list is all stdout has
+        r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if r.returncode != 0:
+            return rel, first_error(r.stderr, [root, ROOT])
+        if deps is not None:
+            deps[rel] = parse_deps(r.stdout, root)
+        return rel, None
+    with ThreadPoolExecutor(max(1, jobs)) as pool:
+        return dict(pool.map(one, files))
+
+
+def changed_since(sha: str) -> tuple[set[str], set[str]]:
+    """(paths this tree changes against the commit, tracked or not; the file names of the paths it deletes),
+    the paths in the case parse_deps gives them."""
+    out = git("diff", "--name-status", "--no-renames", "-z", sha).split("\0")
+    changed, deleted = set(), set()
+    for status, path in zip(out[0::2], out[1::2]):
+        changed.add(path)
+        if status.startswith("D"):
+            deleted.add(path_key(path.rsplit("/", 1)[-1]))
+    changed |= {p for p in git("ls-files", "--others", "--exclude-standard", "-z").split("\0") if p}
+    return {path_key(p) for p in changed}, deleted
+
+
+def path_key(path: str) -> str:
+    """A relative path as parse_deps gives it: forward slashes, in the file system's case (lower on Windows)."""
+    return os.path.normcase(path).replace("\\", "/")
+
+
+def needs_base(rel: str, error: str | None, deps: dict[str, set[str]], changed: set[str], deleted: set[str]) -> bool:
+    """Whether a draft of this tree has to be compiled at the base too: it does not build here, or it reads a
+    file the branch changes, or one with the name of a file it deletes (which the base might have found first
+    on the include path). Otherwise both sides compile the same text and the base's result is this one."""
+    if error is not None or rel not in deps:
+        return True
+    return any(d in changed or d.rsplit("/", 1)[-1] in deleted for d in deps[rel])
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def base_tree(ref: str) -> tuple[Path, str]:
+    """(folder, commit): the parts of the commit a draft can reach (BASE_PATHS), from `git archive`, under
+    build/drafts-check/base-<commit>/; made once per commit, and folders older than BASE_KEEP_DAYS go."""
+    import io
+    import shutil
+    import tarfile
+    import time
+    sha = git("rev-parse", "--verify", f"{ref}^{{commit}}").strip()
+    dest = CHECK_DIR / f"base-{sha[:12]}"
+    CHECK_DIR.mkdir(parents=True, exist_ok=True)
+    for old in CHECK_DIR.glob("base-*"):
+        if old != dest and old.is_dir() and time.time() - old.stat().st_mtime > BASE_KEEP_DAYS * 86400:
+            shutil.rmtree(old, ignore_errors=True)
+    if not (dest / ".complete").is_file():
+        tar = subprocess.run(["git", "archive", "--format=tar", sha, "--", *BASE_PATHS], cwd=ROOT,
+                             capture_output=True, check=True).stdout
+        tmp = CHECK_DIR / f"tmp-{sha[:12]}-{os.getpid()}"
+        shutil.rmtree(tmp, ignore_errors=True)
+        with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+            if hasattr(tarfile, "data_filter"):
+                t.extractall(tmp, filter="data")
+            else:  # pragma: no cover (Python before 3.12 without the backported filters)
+                t.extractall(tmp)
+        (tmp / ".complete").write_text(sha + "\n", encoding="utf-8")
+        shutil.rmtree(dest, ignore_errors=True)
+        try:
+            os.replace(tmp, dest)
+        except OSError:  # another run made it meanwhile
+            shutil.rmtree(tmp, ignore_errors=True)
+    os.utime(dest)
+    return dest, sha
+
+
+def compare(base: dict[str, str | None], head: dict[str, str | None]) -> dict[str, list[str]]:
+    """The drafts by what a change did to them: `breaks` built at the base and do not here, `repairs` the other
+    way, `still` fail on both sides, `new` are not at the base and do not build here."""
+    return {"breaks": sorted(f for f, e in head.items() if e and f in base and not base[f]),
+            "repairs": sorted(f for f, e in head.items() if not e and base.get(f)),
+            "still": sorted(f for f, e in head.items() if e and base.get(f)),
+            "new": sorted(f for f, e in head.items() if e and f not in base)}
+
+
+def md_list(files: list[str], errors: dict[str, str | None], limit: int = 200) -> list[str]:
+    out = [f"- `{f}`" + (f": `{errors[f].replace('`', chr(39))}`" if errors.get(f) else "") for f in files[:limit]]
+    if len(files) > limit:
+        out.append(f"- ... and {len(files) - limit} more (the job log has them all)")
+    return out
+
+
+def summary_markdown(result: dict) -> str:
+    """The job summary: what the check found, the drafts a change breaks first."""
+    head = result["head"]
+    lines = ["### Drafts that build (`tools/drafts.py build-check`)", ""]
+    fails = sorted(f for f, e in head.items() if e)
+    if "base" not in result:
+        lines.append(f"{len(head) - len(fails)} of {len(head)} drafts build; **{len(fails)} do not**.")
+        if fails:
+            lines += ["", "<details><summary>The drafts that do not build</summary>", "",
+                      *md_list(fails, head), "", "</details>"]
+        return "\n".join(lines) + "\n"
+    c, base = result["changes"], result["base"]
+    sha = result["base_commit"][:9]
+    lines.append(f"**This pull request breaks {len(c['breaks'])} draft{'' if len(c['breaks']) == 1 else 's'}**: "
+                 f"they build at the base ({sha}) and do not build here. It repairs {len(c['repairs'])}; "
+                 f"{len(c['still'])} do not build on either side, {len(c['new'])} new drafts do not build. "
+                 f"{len(head) - len(fails)} of {len(head)} drafts build here. A report, not a gate: "
+                 "drafts/README.md says how to repair a draft.")
+    if c["breaks"]:
+        lines += ["", "Broken by this pull request (the first error of each):", "", *md_list(c["breaks"], head)]
+    if c["new"]:
+        lines += ["", "New drafts that do not build:", "", *md_list(c["new"], head)]
+    if c["repairs"]:
+        lines += ["", "<details><summary>Repaired</summary>", "", *md_list(c["repairs"], base), "", "</details>"]
+    if c["still"]:
+        lines += ["", "<details><summary>Not building on either side</summary>", "", *md_list(c["still"], head),
+                  "", "</details>"]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_build_check(args) -> int:
+    import time
+    import buildcfg
+    import fetch_toolchains
+    clang = fetch_toolchains.clang_path(buildcfg.COMPILER)
+    if not clang.is_file():
+        raise SystemExit(f"drafts: no project compiler at {clang}: python tools/fetch_toolchains.py "
+                         f"{buildcfg.COMPILER} and python tools/fetch_sources.py libcxx-9.0.1.src")
+    result: dict = {"compiler": buildcfg.COMPILER, "jobs": args.jobs}
+    t = time.monotonic()
+    deps: dict[str, set[str]] | None = {} if args.base and not args.full_base else None
+    result["head"] = head = build_errors(ROOT, draft_sources(ROOT), args.jobs, deps)
+    result["seconds"] = round(time.monotonic() - t, 1)
+    fails = sorted(f for f, e in head.items() if e)
+    if args.base:
+        t = time.monotonic()
+        sha = git("rev-parse", "--verify", f"{args.base}^{{commit}}").strip()
+        if deps is None:
+            todo = None
+        else:
+            changed, deleted = changed_since(sha)
+            todo = [f for f in head if needs_base(f, head[f], deps, changed, deleted)]
+        tree, sha = base_tree(sha)
+        at_base = draft_sources(tree)
+        if todo is not None:  # the rest read only files the branch leaves as they are: they build there too
+            mine = set(at_base)
+            compiled_ = build_errors(tree, [f for f in todo if f in mine], args.jobs)
+            base = {f: compiled_.get(f) for f in at_base if f in head}
+        else:
+            compiled_ = base = build_errors(tree, at_base, args.jobs)
+        result["base"] = base
+        result["base_compiled"] = len(compiled_)
+        result["base_seconds"] = round(time.monotonic() - t, 1)
+        result["base_commit"] = sha
+        result["changes"] = c = compare(base, head)
+        for kind, label, errors in (("breaks", "BREAKS ", head), ("new", "NEW    ", head),
+                                    ("repairs", "REPAIRS", base)):
+            for f in c[kind]:
+                print(f"{label}  {f}  {errors[f]}")
+        print(f"drafts: this branch breaks {len(c['breaks'])} drafts and repairs {len(c['repairs'])} against "
+              f"{args.base} ({sha[:9]}); {len(c['still'])} do not build on either side, {len(c['new'])} new "
+              f"drafts do not build; {len(head) - len(fails)} of {len(head)} build here "
+              f"({result['seconds']} s here; {len(compiled_)} compiled at the base in {result['base_seconds']} s"
+              + (", the others read no file the branch changes" if len(compiled_) < len(base) else "")
+              + f"; {args.jobs} jobs)")
+    else:
+        for f in fails:
+            print(f"FAILS  {f}  {head[f]}")
+        print(f"drafts: {len(head) - len(fails)} of {len(head)} build, {len(fails)} do not "
+              f"({result['seconds']} s, {args.jobs} jobs, clang {buildcfg.COMPILER}, syntax only)")
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        args.json.write_text(json.dumps(result, indent=1, sort_keys=True), encoding="utf-8")
+    if args.summary:
+        with open(args.summary, "a", encoding="utf-8", newline="\n") as fh:
+            fh.write(summary_markdown(result))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", help="the dump's version (every command but absorb)")
@@ -567,11 +905,19 @@ def main() -> int:
     b.add_argument("files", nargs="+", type=Path, help="the drafts (their files under drafts/)")
     b.add_argument("--into", type=Path, required=True, help="the source of src/ that defines their functions now")
     b.add_argument("--write", action="store_true", help="delete the drafts and their rows (default: say what would go)")
+    c = sub.add_parser("build-check", help="which drafts do not compile, and with --base which a branch breaks (no dump)")
+    c.add_argument("--base", metavar="REF", help="also compile REF's drafts and say which this tree breaks and repairs")
+    c.add_argument("--full-base", action="store_true",
+                   help="compile every draft at the base, not only those that fail here or read a file the branch "
+                        "changes")
+    c.add_argument("--jobs", type=int, default=os.cpu_count() or 4)
+    c.add_argument("--json", type=Path, metavar="OUT", help="write the result (every draft's first error) here")
+    c.add_argument("--summary", metavar="FILE", help="append the report as Markdown (CI: $GITHUB_STEP_SUMMARY)")
     args = ap.parse_args()
     os.chdir(ROOT)
-    if args.command == "absorb":
+    if args.command in ("absorb", "build-check"):
         sys.path.insert(0, str(ROOT / "tools"))
-        return cmd_absorb(args)
+        return cmd_absorb(args) if args.command == "absorb" else cmd_build_check(args)
     if not args.version:
         ap.error("--version is needed for " + args.command)
     init(args.version)

@@ -12,6 +12,8 @@
 #    says the original program leaves it unset (`tools/fakematch.py --unset --strict`; CLAUDE.md,
 #    "No unset values"). The project compiler's own warnings, syntax only, the whole tree.
 #    A second job runs them on Windows, without the compiler (those tests skip there).
+#  - drafts: which drafts/ a pull request stops building, in the job summary (`tools/drafts.py
+#    build-check --base`, the project compiler, syntax only). A report, never a failure.
 #
 # A pull request that changes only documentation (every changed path under docs/ or ending in .md)
 # skips the compile job; a required check counts the skipped job as passing. The `docs-only` job
@@ -96,6 +98,20 @@ jobs:
         run: python -m unittest discover -s tools/tests -t . -v
       - name: No unset reads (tools/fakematch.py --unset --strict)
         run: python tools/fakematch.py --unset --strict
+      # Drafts (drafts/) are built by nothing else, so a header move or rename breaks them silently. A report,
+      # not a gate: on a pull request, the drafts that build at the base and not in the merge, with each one's
+      # first error, in the job summary; on a push, how many drafts do not build. The tool exits 0 whatever
+      # it finds and fails only when it cannot run.
+      - name: Drafts this pull request breaks (tools/drafts.py build-check, a report)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+            python tools/drafts.py build-check --base "$BASE" --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
+          else
+            python tools/drafts.py build-check --jobs 4 --summary "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Matching build (tools/check.py --compile-only)
         if: >-
           vars.SELF_HOSTED_CHECK != 'true' ||

@@ -15,6 +15,9 @@ NAME is as tools/struct_check.py prints it (with its namespace; not a template).
 does not exist (`#pragma once`, a comment, the --needs includes, the definition) or gets the definition
 appended when it does not have one. Only .cpp sources under src/ are edited: a definition in a header of src/
 is listed, since all its includers would have to be compared. A name whose definitions differ is refused.
+Drafts (drafts/, built by nothing else) go along: one that defines the type with the same text gets the same
+edit, kept only where it then compiles to the same code (carry() of tools/drafts.py); one that defines it otherwise
+keeps its own, and is listed as BROKEN when the header now stops it building.
 Needs the dump. Afterwards: tools/check.py and tools/struct_check.py, as after any change of src/.
 """
 
@@ -77,6 +80,20 @@ def without(text: str, name: str, header: str, comment: str | None = None) -> st
     return "\n".join(out)
 
 
+def same_definition(text: str, name: str, block: str, header: str, comment: str | None = None) -> str | None:
+    """A draft's edit (`without`), where it defines the type with the text the header now has; None where it
+    defines it otherwise (its own variant stays, and carry() says whether the header now breaks it)."""
+    own = span(text, name)
+    if own is None or "\n".join(text.split("\n")[own[0]:own[1] + 1]) != block:
+        return None
+    return without(text, name, header, comment)
+
+
+def draft_block(path: str, name: str) -> tuple[int, int] | None:
+    """Where a draft defines the type at its margin (span), None when it does not."""
+    return span((ROOT / path).read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n"), name)
+
+
 def header_text(header: Path, block: str, needs: list[str], name: str) -> str:
     """The header with the definition in it: as it is when it defines the type already, with the block
     appended when it exists, new otherwise."""
@@ -121,6 +138,10 @@ def main() -> int:
     # every source as it compiles now, before the header changes: a source that includes the header already
     # (for another type moved there earlier) would not build with the type defined twice
     befores = {path: drafts.compiled(drafts.functions(ROOT / path)) for path in sources}
+    # drafts/ (built by nothing else) that define the type the same way are taken along under the same proof
+    own_drafts = [p for p in drafts.drafts_naming([bare]) if p.endswith(".cpp")
+                  and draft_block(p, bare) is not None]
+    draft_befores = drafts.snapshot(own_drafts)
     header.parent.mkdir(parents=True, exist_ok=True)
     old_header = header.read_bytes() if header.is_file() else None
     header.write_text(header_text(header, block, args.needs, args.name), encoding="utf-8", newline="\n")
@@ -164,6 +185,8 @@ def main() -> int:
         print(f"LEFT  {path}  {why[:150]}")
     for path in others:
         print(f"LEFT  {path}  not a .cpp under src/: its includers would all have to be compared")
+    drafts.print_carried(*drafts.carry(
+        draft_befores, lambda _path, text: same_definition(text, bare, block, rel_header, args.drop_comment)))
     print(f"struct_migrate: {args.name} -> {header.relative_to(ROOT).as_posix()}: {len(moved)} sources migrated, "
           f"{len(left) + len(others)} left")
     return 0

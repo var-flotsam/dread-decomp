@@ -575,6 +575,7 @@ python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT
 python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
 python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
 python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
+python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 ```
 
 ### `tools/fakematch.py`
