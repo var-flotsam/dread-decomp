@@ -201,7 +201,6 @@ void fn_71002a0680(UnkKeyListOwner_b0228* self) {
     self->field_0x8.Free();
 }
 
-using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
 using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
 using UnkIds_ovb0229 = UnkSortedList_ovb0229<s32>;
 

@@ -10,6 +10,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
+#include "game/UnkTU83.h"
 
 using namespace unk_static_init;
 
@@ -51,7 +52,6 @@ extern StrIdBase g_unk_717275ada8;
 extern void* g_unk_7101a976e0[];
 void fn_7100ae2888(void* p);
 void fn_7100ae0674(void* p);
-extern UnkEnumType g_unk_7101d60e78;
 extern StrIdBase g_unk_717275ae70;
 extern void* g_unk_7101a97738[];
 void fn_7100ae29e4(void* p);

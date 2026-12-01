@@ -19,6 +19,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2564.h"
+#include "game/UnkTU83.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
@@ -27,7 +28,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 using unk_static_init::UnkEnumType;
 
-extern UnkEnumType g_unk_7101d60e78;      // the flags' type
 
 // The hidden flags read from the profile are converted to the flags' type.
 struct UnkRewardFlagsTag_lb1ca40;
