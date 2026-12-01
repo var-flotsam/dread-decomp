@@ -7,14 +7,11 @@
 
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CCharClassHecathonAIComponent.h"
 #include "game/CHecathonPlanktonFXComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
-
-using base::reflection::UnkTunable;
-// As src/game/CHecathonAIComponent/CHecathonAIComponent_Timeline_b60.cpp declares it.
-extern UnkTunable g_unk_71726e8d00;
 
 void fn_71005ac994(void* set, void* value);  // removes a value from the set
 

@@ -186,7 +186,6 @@ struct UnkSubAreaObjectPtr {
 
 // A 0x188-byte record destroyed out of line.
 struct UnkSubAreaRecord_0x188;
-void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 struct UnkSubAreaRecord_0x188 {
     u8 data[0x188];
     ~UnkSubAreaRecord_0x188() { fn_7100faa3d8(this); }
@@ -331,7 +330,6 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
                    const CStrId& cur_b);
 void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* prev, UnkSubArea* cur, UnkIdSet* set, bool flag);
 void fn_7100ee8ea4(CSubAreaManager* self, UnkIdSet* set);
-void fn_7100ee6884(CSubAreaManager* self);
 
 // Makes `area` the current sub-area (unless it already is and `force` is unset).
 // NON_MATCHING(minor): scheduling only: the flag's `and w, #1` is placed before the store of the
@@ -454,7 +452,6 @@ using base::input::UnkRumbleManager;
 struct UnkManager_7100863a8c;
 
 // The file device singleton and the sound manager (src/game/CGameManager.cpp).
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 struct UnkSoundMgr;
 // The file-path id array's element accessor (CRntVector::GrowAt, out of line).
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* self, u32 index);

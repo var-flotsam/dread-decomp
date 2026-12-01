@@ -11,6 +11,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CCharClassHecathonAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
@@ -19,8 +20,6 @@ struct UnkHecathonKey_b60;
 extern UnkHecathonKey_b60 g_unk_710164a0a0;  // reached through the GOT
 extern UnkHecathonKey_b60 g_unk_710164a0a8;  // reached through the GOT
 extern UnkHecathonKey_b60 g_unk_710164a0b8;  // reached through the GOT
-using base::reflection::UnkTunable;
-extern UnkTunable g_unk_71726e8d00;
 
 struct UnkHecathonAI_b60 {
     u8 pad_0x0[0x18];

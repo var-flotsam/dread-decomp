@@ -10,3 +10,5 @@ struct CSamusAirMovementState;
 void fn_71009b0ce4(CSamusAirMovementState* self, void* arg);
 extern void* g_unk_7101a87850[];
 void fn_71009b06dc(UnkSamusParams_l9b06dc* self);
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_71009b0800(void*);
