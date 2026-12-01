@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAnimationComponent.h"
+#include "game/CChozoCommanderBeamBurstAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -169,7 +170,6 @@ struct UnkBurstStart_ovb0135 {
     u32 field_0x6c;
 };
 
-void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);
 
 struct UnkTunableView_7100428af4 {
     u8 pad_0x0[0x2c];

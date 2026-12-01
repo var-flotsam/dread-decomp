@@ -8,3 +8,4 @@ struct UnkMatrix44Words {
     UnkMatrix44Words() {}
     UnkMatrix44Words(const UnkMatrix44Words& other);
 };
+UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);

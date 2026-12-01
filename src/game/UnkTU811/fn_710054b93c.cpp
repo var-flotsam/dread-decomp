@@ -92,7 +92,6 @@ struct UnkEmmyAI_l54b93c {
 static_assert(__builtin_offsetof(UnkEmmyAI_l54b93c, color) == 0x2a020, "UnkEmmyAI_l54b93c layout");
 
 const CVector4D* fn_7100572130(s32 state);
-UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 extern const u64* g_unk_7101a48c70[] __attribute__((visibility("hidden")));
 
 void fn_710054b93c(UnkEmmyLabAI_A2_b70* ai, s32 from, s32 to) {

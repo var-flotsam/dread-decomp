@@ -6,6 +6,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CChozoCommanderAIComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -15,7 +16,6 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern const u64 g_unk_71016496f0;
 extern base::global::CStrId g_unk_71726c94d8;
 
 struct UnkScorpiusAI_b69a4;
