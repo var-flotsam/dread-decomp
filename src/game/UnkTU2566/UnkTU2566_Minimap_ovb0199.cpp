@@ -25,6 +25,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapRecord.h"
 #include "game/UnkMinimapRect.h"
+#include "game/UnkMmOwner_b0199.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
@@ -42,20 +43,6 @@ using base::global::CStrId;
 #define HIDDEN __attribute__((visibility("hidden")))
 
 struct UnkMinimapOwner;
-
-// The owner as the camera follow and the properties see it.
-struct UnkMmOwner_b0199 {
-    u8 unk_0x0[0x9c];
-    f32 margin;  // 0x9c
-    u8 unk_0xa0[0x70];
-    CStrId field_0x110;
-    u8 unk_0x118[0xd63d30 - 0x118];
-    UnkMinimapRect view;  // 0xd63d30
-    u8 unk_0xd63d40[0x10];
-    f32 offset[2];        // 0xd63d50
-    u8 unk_0xd63d58[0x14];
-    f32 cam[9];           // 0xd63d6c
-};
 
 // The hidden icon kinds (+0xd642c8): found by id, shown again by a callback that erases the kind
 // (fn_71000ce604) and refreshes the map (fn_7100e957a8). Find() returns the slot past the last kind

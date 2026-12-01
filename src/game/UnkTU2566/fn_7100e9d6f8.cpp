@@ -13,6 +13,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapRect.h"
+#include "game/UnkMmOwner_b0199.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2565.h"
 #include "game/UnkTU2566.h"
@@ -35,21 +36,6 @@ struct UnkBox_e9bf60;
 struct UnkPlayer;
 struct UnkFlagged;
 struct UnkShape;
-
-// The minimap owner's layout as these functions use it.
-struct UnkMmOwner_b0199 {
-    u8 unk_0x0[0x9c];
-    f32 margin;  // 0x9c
-    u8 unk_0xa0[0x70];
-    CStrId field_0x110;
-    u8 unk_0x118[0xd63d30 - 0x118];
-    UnkMinimapRect view;  // 0xd63d30
-    u8 unk_0xd63d40[0x10];
-    f32 offset[2];        // 0xd63d50
-    u8 unk_0xd63d58[0x14];
-    f32 cam[9];           // 0xd63d6c
-};
-
 
 struct UnkMmMap_b0199 {
     u8 unk_0x0[0x68];
