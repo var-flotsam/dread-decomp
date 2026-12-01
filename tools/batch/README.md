@@ -65,7 +65,10 @@ What has been measured (details in `docs/JOURNAL.md`):
   first request, before it reads anything) had a median of 55,000 to 87,000 tokens by run, about 70,000 in
   every lean run; `CLAUDE.md` is about 5,000 of it, and the rest is the system prompt and the tools a
   general-purpose subagent inherits, every connector and plugin of the account included, which is what
-  `lean-worker` drops. The start is written once and then read by every later request:
+  `lean-worker` drops. Since #832 (2026-12-01) the project's settings also turn off the account's claude.ai
+  connectors and three unused plugins for every session, workers included, so the first batch after both
+  measures the two together: telling them apart needs a general-purpose agent started beside a wave and its
+  first request read from its transcript. The start is written once and then read by every later request:
   - one function a worker, Sonnet (2026-11-12, 11-14): the start was 64 and 81% of the dollars, the last
     context about 100,000 to 116,000 tokens after 13 to 15 requests;
   - four to six functions a worker, mostly Opus (2026-11-15 to 11-19, $3,045 of the $3,289 these
