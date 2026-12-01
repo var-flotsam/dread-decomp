@@ -11,6 +11,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100014f54,320,drafts/game/UnkTU23/fn_7100014f54.cpp,operations,48.8,41,lean-b5,value copy loop strength-reduced with biased offset and ldur/stur; original uses separate offset and index reg
 0x7100015124,300,drafts/game/UnkTU23/fn_7100015124.cpp,control flow,33.3,47,lean-b5,null/end check compiled as separate branch instead of cmp+ccmp; copy tail placement
 0x7100015680,372,drafts/game/UnkTU23/fn_7100015680.cpp,control flow,31.2,59,lean-b5,null check emitted as separate cbz instead of cmp+ccmp; copy placement and last-column restore ordering
+0x7100017948,600,drafts/base/core/CAsset/fn_7100017948.cpp,conditions,99.3,1,v2c-rejudge,its runs make more than 4096 distinct accesses; so not every way to alias is known (equiv_test rules 5: inconclusive; was behaves); the file's other function stays in src/
 0x710001ab7c,380,drafts/game/UnkTU25/fn_710001ab7c.cpp,registers or order,97.9,2,lean-b4,load of count/values after key retain is split across the two paths (extra branch); address of pool and a few
 0x710001b12c,1860,drafts/game/UnkTU25/fn_710001b12c.cpp,control flow,17.6,381,lean-r2k,directory text/length read through the CRntString view keeps data+0x10 live in a register (one extra mov per d
 0x710001ead8,516,drafts/game/UnkTU25/fn_710001ead8.cpp,operations,7.0,116,lean-r2k,original tail-merges only the value move after the id store; GOT 0x7101d47200 hoisted to prologue
@@ -43,6 +44,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710002ffb4,372,drafts/game/UnkTU39/fn_710002ffb4.cpp,registers or order,84.9,14,pilot50,list unlink loop and tail layout differ (operations)
 0x710006790c,1432,drafts/base/global/timeline/CEvent/fn_710006790c.cpp,control flow,41.9,208,lean-r2kg,frame 0x10 larger (char[0x80] text buffer 16-aligned; try a struct-wrapped buffer); null check of the found fi
 0x71000687d8,376,drafts/game/UnkTU42/fn_71000687d8.cpp,operations,10.6,74,lean,
+0x710006981c,288,drafts/game/UnkTU42/fn_710006981c.cpp,conditions,98.6,1,v2c-rejudge,its runs make more than 4096 distinct accesses; so not every way to alias is known (equiv_test rules 5: inconclusive; was behaves)
 0x710006993c,100,drafts/game/UnkTU42/fn_710006993c.cpp,control flow,0.0,20,lean-b6,original keeps a second empty check and 64-bit byte-length distance; mine folds to 32-bit count
 0x71000699a0,100,drafts/game/UnkTU42/fn_71000699a0.cpp,control flow,0.0,20,lean-b6,original keeps a second empty check and 64-bit byte-length distance; mine folds to 32-bit count
 0x710006afd4,1544,drafts/base/global/timeline/CTrack/fn_710006afd4.cpp,control flow,12.9,335,lean-r2kg,reflected-field reader: prologue and setup match; the type-id switch (signed s64) keeps 3 extra hash constants
@@ -1829,6 +1831,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100e15cec,1236,drafts/game/CArenaManager/CTunableArenaManager/fn_7100e15cec.cpp,operations,62.3,116,lean-r2kg,stack slot layout of the two section ids; fn_7100e161c0's first argument is never loaded in the first loop (Un
 0x7100e19f84,760,drafts/game/UnkTU2559/fn_7100e19f84.cpp,conditions,98.9,2,lean-r2kg,graded draft had the two csinc results swapped (fixed in draft after budget; ungraded: decayed>0 ? 1 : 2; fn_7
 0x7100e2afe8,3764,drafts/game/UnkTU2562/fn_7100e2afe8.cpp,operations,70.5,277,lean-r6kb,input->data load hoisted into the loop header (one ldr missing at the exit); prev floats in other registers; o
+0x7100e2d4ec,284,drafts/game/UnkTU2562/fn_7100e2d4ec.cpp,operations,33.8,46,v2c-rejudge,reads a slot's coordinates after storing to the box; differs when the box overlaps a slot (equiv_test rules 5: fail; was behaves)
 0x7100e2eef8,312,drafts/game/UnkTU2562/fn_7100e2eef8.cpp,registers or order,97.4,2,lean-b5,same instructions; register/order differences
 0x7100e2f030,220,drafts/game/UnkTU2562/fn_7100e2f030.cpp,operations,29.1,38,lean-b5,loop induction var: original keeps the active-byte pointer and post-index fuses slot address; ours uses flags/
 0x7100e2f398,292,drafts/game/UnkTU2562/fn_7100e2f398.cpp,operations,2.7,69,pilot50,operations: second loop strength-reduced; 2 insns off; first-loop counter register
@@ -2035,6 +2038,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101053968,164,drafts/game/UnkTU2656/fn_7101053968.cpp,registers or order,36.6,26,lean-b6,passes tools/equiv_test.py; held: 1 declaration problem: src/game/UnkTU2656/fn_7101053968.cpp:33 fn_7101053968: defined as void fn_7101053968(UnkFadeUser_l053968*; f32; const UnkRgb_l053968*; f32; const UnkRgb_l053968*; f32) -> dec...
 0x7101059794,332,drafts/game/SLogicPathNode/fn_7101059794.cpp,operations,59.0,33,lean-b2,loop control flow: original checks index/count between the body and the travelled test; hit path (fraction sto
 0x7101059a58,196,drafts/game/SLogicPathNode/fn_7101059a58.cpp,operations,71.4,14,lean-callee1,loop base offset: LSR anchors the move loop at data[i+1]+0x18 (ours) vs data[i+1] (original); otherwise same i
+0x710105d3d0,256,drafts/game/SLogicPathNode/fn_710105d3d0.cpp,operations,71.9,18,v2c-rejudge,a mutant (one condition changed) passes too: the inputs cannot tell it apart (equiv_test rules 5: inconclusive; was behaves)
 0x710105d4d0,256,drafts/game/SLogicPathNode/fn_710105d4d0.cpp,operations,71.9,18,lean-b2,element move loop: original reloads the data pointer after the field copy before the virtual destroy (pointer
 0x710105de5c,200,drafts/game/SLogicPathNode/fn_710105de5c.cpp,control flow,7.8,45,lean-b2,same body as fn_7101059a58; index/loop addressing (lsl/lsr 5 of the index; pre-biased pointer) and operand ord
 0x710105e474,168,drafts/game/SLogicPathNode/fn_710105e474.cpp,operations,0.0,41,lean-b2,same body as refl_Begin; original keeps sub sp separate and stores index after loading data; ours merges str w
