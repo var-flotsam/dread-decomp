@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkHeldType_f29a0.h"
 #include "game/UnkReflFieldObject.h"
+#include "game/UnkReflValueArg.h"
 #include "game/UnkTU85.h"
 #include "game/UnkTU94.h"
 #include "game/UnkTypedRefEntry_f29a0.h"
@@ -21,12 +22,6 @@ struct UnkTypedRefWriter {
     alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
 
     UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
-
-// A typed reference to a value (a type and where the value is).
-struct UnkReflValueArg {
-    const CType* type;
-    void* ptr;
 };
 
 // The field being written (only the slot this reads is named).

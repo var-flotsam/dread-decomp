@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/UnkIdList.h"
+#include "game/UnkNamedObjectPtr_b190.h"
 #include "game/UnkNamedObject_b190.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -40,9 +41,6 @@ struct UnkSubAreaRecord_0x188 {
 struct UnkItem_b190 {
     u8 pad_0x0[0x10];
     CStrId id;  // 0x10
-};
-struct UnkNamedObjectPtr_b190 {
-    UnkNamedObject_b190* ptr;
 };
 
 struct UnkSubAreaMgr_b190_ee4704 {

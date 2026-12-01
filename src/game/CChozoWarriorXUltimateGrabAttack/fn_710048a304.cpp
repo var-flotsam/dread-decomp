@@ -32,7 +32,9 @@ struct UnkPlayer {
 };
 
 struct UnkOwner {
-    u8 pad_0x0[0x220];
+    u8 pad_0x0[0x38];
+    u8 field_0x38[1];
+    u8 pad_0x39[0x1e7];
     UnkAttack* field_0x220;
 };
 

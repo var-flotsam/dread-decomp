@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkHeldType_f29a0.h"
+#include "game/UnkReflValueArg.h"
 #include "game/UnkTypedRefEntry_f29a0.h"
 #include "types.h"
 
@@ -22,12 +23,6 @@ struct UnkTypedRefWriter_l0f21bc {
     alignas(8) u8 storage[sizeof(UnkTypedRefEntry_f29a0)];
 
     UnkTypedRefEntry_f29a0* entries() { return reinterpret_cast<UnkTypedRefEntry_f29a0*>(storage); }
-};
-
-// A typed reference to a value (a type and where the value is).
-struct UnkReflValueArg {
-    const CType* type;
-    void* ptr;
 };
 
 // One context of the writer: the value being written and, inside a collection, its key.

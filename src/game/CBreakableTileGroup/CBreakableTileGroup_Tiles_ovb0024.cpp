@@ -6,6 +6,7 @@
 #include "base/UnkMatrix44.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkQueryObj.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU315.h"
@@ -17,21 +18,6 @@
 struct UnkTileGroup;
 
 // One tile of a group.
-struct UnkQueryObj {
-    u32 field_0x0;  // index
-    u32 field_0x4;  // type
-    u32 field_0x8;  // cell x
-    u32 field_0xc;  // cell y
-    u8 pad_0x10[0x18];
-    f32 field_0x28;  // x
-    f32 field_0x2c;  // y
-    UnkTileGroup* field_0x30;
-    s32 state;  // 0x38
-    bool field_0x3c;
-    u8 pad_0x3d[0xb];
-    u64 field_0x48;
-    u8 pad_0x50[0x58];
-};
 static_assert(sizeof(UnkQueryObj) == 0xa8, "UnkQueryObj placeholder layout");
 
 struct UnkTileCollider;
