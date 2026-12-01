@@ -1,5 +1,6 @@
 // Move-assignment of a counted array of a file path id with three values, as fn_710104f9e4
 // (src/game/CFXPool/CDefinition/fn_710104ee34.cpp): fn_7100ffb9d8.
+#include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
@@ -14,34 +15,6 @@ struct UnkIdValues_ffb9d8 {
     u32 field_0x8;
     u32 field_0xc;
     u64 field_0x10;
-};
-
-template <class T>
-struct UnkMovedArray {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    template <class Index = u64>
-    __attribute__((always_inline)) void MoveFrom(UnkMovedArray* src) {
-        for (Index i = 0; i < count; ++i)
-            data[i].~T();
-        count = 0;
-        allocator = src->allocator;
-        flags = src->flags;
-        step = src->step;
-        field_0x14 = src->field_0x14;
-        count = src->count;
-        capacity = src->capacity;
-        data = src->data;
-        src->data = nullptr;
-        src->count = 0;
-        src->capacity = 0;
-    }
 };
 
 UnkMovedArray<UnkIdValues_ffb9d8>* fn_7100ffb9d8(UnkMovedArray<UnkIdValues_ffb9d8>* self, UnkMovedArray<UnkIdValues_ffb9d8>* other) {

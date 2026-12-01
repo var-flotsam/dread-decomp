@@ -2,6 +2,7 @@
 // reads its reflected object from the file (with this unit's parser callbacks), then resolves each link
 // whose path ends in ".bmslink" in the resource registry. Whether the file parsed. Names and layouts
 // are placeholders.
+#include "base/UnkAssetResRef.h"
 #include "base/UnkCountedResource.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkHashStream.h"
@@ -29,14 +30,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-struct UnkAssetResRef {
-    UnkCountedResource* ptr;
-    ~UnkAssetResRef() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
 
 // This unit's parser callbacks.
 extern UnkParseCallbacks g_unk_71726a2a30 __attribute__((visibility("hidden")));
