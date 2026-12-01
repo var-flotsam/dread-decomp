@@ -22,7 +22,7 @@ struct UnkForbiddenEdgesCallbackSet_ovb0085 {
     u32 field_0x30;
     void* owner;
 
-    __attribute__((always_inline)) void Init(void** own) {
+    void Init(void** own) {
         vtable = g_unk_7101a20998 + 2;
         new (&items) base::global::CRntVector<UnkForbiddenEdgesCallable_ovb0085*>(0xf);
         field_0x30 = 0;

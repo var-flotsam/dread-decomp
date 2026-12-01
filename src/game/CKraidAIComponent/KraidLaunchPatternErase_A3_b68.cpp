@@ -7,7 +7,7 @@
 
 struct UnkOwnedPtrVector_A3_b68 : base::global::CRntVector<UnkOwnedPtr> {};
 
-static inline __attribute__((always_inline)) void Erase_A3_b68(UnkOwnedPtrVector_A3_b68* self, const u32* index) {
+static inline void Erase_A3_b68(UnkOwnedPtrVector_A3_b68* self, const u32* index) {
     u32 at = *index;
     if (at < self->count) {
         u64 i = at;

@@ -11,7 +11,7 @@ struct UnkSwifterSpawnGroup_b49a4 {
     s32 field_0x430;
     s32 field_0x434;
 
-    __attribute__((always_inline)) void Tick() {
+    void Tick() {
         if (timer - 1 >= 0)
             timer = timer - 1;
         if (timer == 0 && !flag)

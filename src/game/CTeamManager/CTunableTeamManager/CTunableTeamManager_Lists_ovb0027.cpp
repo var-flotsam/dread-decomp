@@ -103,7 +103,7 @@ struct UnkTeamPool {
     base::IAllocator* parent;
     UnkBlockFreeList blocks;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a1a4c8 + 0x10;
         if (void* buffer = blocks.buffer) {
             fn_71000837f4(&blocks);
@@ -114,7 +114,7 @@ struct UnkTeamPool {
 };
 
 template <class List>
-__attribute__((always_inline)) inline void FreeNodes(List* list) {
+inline void FreeNodes(List* list) {
     for (auto* n = list->head; n;) {
         auto* next = n->next;
         n->Ref().~UnkTeamRef();

@@ -10,7 +10,7 @@
 struct UnkSlamWeakRef_ovb0138 {
     WeakHandle* handle;
 
-    __attribute__((always_inline)) UnkSlamWeakRef_ovb0138& operator=(const UnkSlamWeakRef_ovb0138& other) {
+    inline UnkSlamWeakRef_ovb0138& operator=(const UnkSlamWeakRef_ovb0138& other) {
         if (this != &other)
             CopyWeakRef(&handle, other.handle);
         return *this;

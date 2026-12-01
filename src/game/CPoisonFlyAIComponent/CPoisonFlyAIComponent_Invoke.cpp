@@ -13,7 +13,7 @@
 void fn_710063cab8(u8* part);
 
 template <u32 Flags>
-static inline __attribute__((always_inline)) UnkManager_71726af468* GetManager() {
+static inline UnkManager_71726af468* GetManager() {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
         manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, Flags));

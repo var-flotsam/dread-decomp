@@ -32,15 +32,15 @@ struct UnkGuiOwner_gdc {
 // The block of the four values (two copies of each, at +0xc and +0x1c), or null.
 char* fn_71011ce37c(char*);
 
-static inline __attribute__((always_inline)) f32 PickArg_gdc(UnkValueSource_gdc* src) {
+static inline f32 PickArg_gdc(UnkValueSource_gdc* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<f32*>(src->holder);
     return *reinterpret_cast<f32*>(src);
 }
 
 template <u32 Index>
-static inline __attribute__((always_inline)) UnkResult_0x18_gdc SetValue_gdc(UnkGuiOwner_gdc* owner,
-                                                                             UnkValueSource_gdc** source) {
+static inline UnkResult_0x18_gdc SetValue_gdc(UnkGuiOwner_gdc* owner,
+                                              UnkValueSource_gdc** source) {
     UnkValueSource_gdc* src = *source;
     UnkGuiDisplayObject* target = owner->target;
     f32 value = PickArg_gdc(src);

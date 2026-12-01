@@ -38,10 +38,10 @@ struct UnkGroundTrackParams_ovb0138 {
     u32 flags;
     u32 mask;
 
-    __attribute__((always_inline)) UnkGroundTrackParams_ovb0138(UnkGroundTrackTime_ovb0138 time_,
-                                                                UnkGroundTrackBlend_ovb0138 blend_, u32 mask_)
+    UnkGroundTrackParams_ovb0138(UnkGroundTrackTime_ovb0138 time_,
+                                 UnkGroundTrackBlend_ovb0138 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    __attribute__((always_inline)) UnkGroundTrackParams_ovb0138()
+    UnkGroundTrackParams_ovb0138()
         : UnkGroundTrackParams_ovb0138(reinterpret_cast<const UnkGroundTrackTime_ovb0138&>(g_unk_710164b958),
                                        reinterpret_cast<const UnkGroundTrackBlend_ovb0138&>(g_unk_7172769740),
                                        base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
@@ -49,7 +49,7 @@ struct UnkGroundTrackParams_ovb0138 {
 
 struct UnkGroundParamsVtable_ovb0138 {
     void* vtable;
-    __attribute__((always_inline)) UnkGroundParamsVtable_ovb0138() { vtable = g_unk_7101a22cb8 + 2; }
+    UnkGroundParamsVtable_ovb0138() { vtable = g_unk_7101a22cb8 + 2; }
 };
 
 struct UnkGroundRequest_ovb0138 : UnkGroundParamsVtable_ovb0138 {
@@ -59,7 +59,7 @@ struct UnkGroundRequest_ovb0138 : UnkGroundParamsVtable_ovb0138 {
     u32 field_0x40;
     u32 field_0x44;
 
-    __attribute__((always_inline)) UnkGroundRequest_ovb0138() {
+    UnkGroundRequest_ovb0138() {
         field_0x38 = 3;
         __builtin_memset(&field_0x3c, 0, 8);
         field_0x44 = 0;

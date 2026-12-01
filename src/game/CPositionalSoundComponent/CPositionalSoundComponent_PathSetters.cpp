@@ -43,15 +43,15 @@ struct UnkPositionalSoundOwner_psc {
     UnkPositionalSoundComponent_psc* target;
 };
 
-static inline __attribute__((always_inline)) const CFilePathStrId* PickArg_psc(UnkValueSource_psc* src) {
+static inline const CFilePathStrId* PickArg_psc(UnkValueSource_psc* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<const CFilePathStrId**>(src->holder);
     return *reinterpret_cast<const CFilePathStrId**>(src);
 }
 
 template <u32 Index>
-static inline __attribute__((always_inline)) UnkResult_0x18_psc SetPath_psc(UnkPositionalSoundOwner_psc* owner,
-                                                                            UnkValueSource_psc** source) {
+static inline UnkResult_0x18_psc SetPath_psc(UnkPositionalSoundOwner_psc* owner,
+                                             UnkValueSource_psc** source) {
     UnkValueSource_psc* src = *source;
     UnkPositionalSoundComponent_psc* target = owner->target;
     const CFilePathStrId* value = PickArg_psc(src);

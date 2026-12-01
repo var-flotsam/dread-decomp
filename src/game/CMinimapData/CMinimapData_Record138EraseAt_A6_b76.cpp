@@ -12,8 +12,8 @@
 // A moving magnet surface (include/game/CMinimapData.h).
 using UnkRecord138_A6_b76 = CMinimapData::SMovingMagnetSurfaceData;
 
-static inline __attribute__((always_inline)) void EraseAt_A6_b76(base::global::CRntVector<UnkRecord138_A6_b76>* self,
-                                                                 u32 index) {
+static inline void EraseAt_A6_b76(base::global::CRntVector<UnkRecord138_A6_b76>* self,
+                                  u32 index) {
     if (index >= self->count)
         return;
     self->data[index].~UnkRecord138_A6_b76();

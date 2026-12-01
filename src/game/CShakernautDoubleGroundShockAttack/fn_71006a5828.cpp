@@ -13,7 +13,7 @@ struct CShakernautDoubleGroundShockAttack : CAttack {
     u64 field_0x58;
     u32 field_0x60;
 
-    __attribute__((always_inline)) CShakernautDoubleGroundShockAttack& operator=(const CShakernautDoubleGroundShockAttack&) = default;
+    inline CShakernautDoubleGroundShockAttack& operator=(const CShakernautDoubleGroundShockAttack&) = default;
 };
 
 void fn_71006a5828(CShakernautDoubleGroundShockAttack* self, const CShakernautDoubleGroundShockAttack* other) {

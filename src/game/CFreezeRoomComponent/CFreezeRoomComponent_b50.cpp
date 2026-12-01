@@ -52,7 +52,7 @@ struct UnkFreezeRoom_b50a5 {
     u32 use_alt;                     // 0xc1c
 };
 
-static inline __attribute__((always_inline)) void PickParams_b50a5(CFreezeRoomComponent* self) {
+static inline void PickParams_b50a5(CFreezeRoomComponent* self) {
     UnkFreezeRoom_b50a5* room = reinterpret_cast<UnkFreezeRoom_b50a5*>(self);
     u8 flag = reinterpret_cast<const u8*>(g_unk_7101d47310)[0x2441];
     room->use_alt = flag;

@@ -17,7 +17,7 @@ struct UnkIdRecord80_A6_b76 {
     u8 field_0x18[0x60];
     u32 field_0x78;
 
-    __attribute__((always_inline)) void CopyFrom(const UnkIdRecord80_A6_b76* o) {
+    void CopyFrom(const UnkIdRecord80_A6_b76* o) {
         field_0x0 = o->field_0x0;
         field_0x4 = o->field_0x4;
         field_0x8 = o->field_0x8;
