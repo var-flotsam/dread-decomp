@@ -6,3 +6,6 @@
 #include "types.h"
 extern void* g_unk_7101a6b7f8[];  // The object vtable.
 extern void* g_unk_7101a6b820[];  // The registry vtable.
+
+struct UnkQueryEntry_b50;
+u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);

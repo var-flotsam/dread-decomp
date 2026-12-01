@@ -25,7 +25,6 @@ u32* fn_7100dd0b9c(UnkKeyedWords* self, const u32* key, const u32* value);
 
 // "BossRushRecord", "DreadRushRecord", the records' type (CBossRushManager::SRushRecord) and the two flags
 // set when a record is saved.
-extern UnkPropertyEx<> g_unk_71727bca40;
 extern UnkPropertyEx<> g_unk_71727bca80;
 extern UnkEnumType g_unk_71727bcb40;
 

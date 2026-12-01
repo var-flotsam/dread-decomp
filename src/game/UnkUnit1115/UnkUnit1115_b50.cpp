@@ -4,6 +4,7 @@
 // placeholders.
 #include "game/UnkQueryTag_b50.h"
 #include "game/UnkTU108.h"
+#include "game/UnkTU1115.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 
@@ -55,7 +56,6 @@ struct UnkQueryList_b50 {
 void fn_71006f8af4(UnkQueryEntry_b50* entry, void* data, u32 mode);
 void fn_71006f9980(UnkQueryList_b50* self, u32 mode);
 void RefreshRegistryObjectGraphNodeIndices(UnkQueryEntry_b50* entry);
-void AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* id, UnkQueryEntry_b50* const* entry);
 
 void fn_71006fae70(UnkQueryList_b50* self, char* query, u32 mode) {
     UnkQueryTarget_b50* target = reinterpret_cast<UnkQueryHolder_b50*>(self)->target;

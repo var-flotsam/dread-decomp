@@ -32,7 +32,6 @@ extern f32 g_unk_7101aa94a8;
 extern f32 g_unk_7101aa94ac;
 extern StrIdBase g_unk_71727bca38;
 extern UnkEnumType g_unk_71727bcb40;
-extern UnkPropertyEx<> g_unk_71727bca40;
 extern void* g_unk_7101aa94d8[];
 void fn_7100dcfb6c(void* p);
 void fn_7100db464c(void* p);

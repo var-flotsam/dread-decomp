@@ -13,7 +13,6 @@
 extern u32 g_unk_7101a6b7f0;
 
 struct UnkQueryEntry_b50;
-void AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry);
 
 struct UnkRegistry_l6f9368;
 
