@@ -10,17 +10,13 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreJumpTrack.h"
 #include "types.h"
 
 struct UnkMorphBallMovement_01d8;
 struct UnkGroundPlayer_b52;
 struct UnkContact_ovb0048;
 
-// What the ignore-jump track's record holds: whether the track says to keep ignoring the jump.
-struct UnkIgnoreJumpRecord_l9e13b4 {
-    u8 pad_0x0[0x18];
-    bool ignore;
-};
 
 struct UnkOwner_l9e13b4 {
     u8 pad_0x0[0x220];
@@ -141,7 +137,7 @@ void fn_71009e13b4(UnkSamusMovement_l9e13b4* self, f32 dt) {
         UnkAnimationComponent* animation;
         if (self->owner && (animation = self->owner->animation) &&
             (fn_710117b08c(animation, &query), query.result)) {
-            self->jump.ignore_jump = reinterpret_cast<UnkIgnoreJumpRecord_l9e13b4*>(query.result)->ignore;
+            self->jump.ignore_jump = static_cast<CCharClassIgnoreJumpTrack*>(query.result)->bBufferInput;
         } else {
             bool react = fn_71009e9bb8(self);
             self->jump.ignore_jump = false;

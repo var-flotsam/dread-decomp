@@ -31,6 +31,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkV4_b47.h"
+#include "reflected/CCharClassAllowSpeedBoosterTrack.h"
 #include "types.h"
 
 extern char g_unk_7101a23798[];  // the ability's vtable
@@ -153,10 +154,6 @@ void CAbilitySpeedBooster_Destroy(UnkSpeedBooster_ovb0088* self) {
 
 extern const u64 g_unk_7101649008;  // the timeline key of the boost's start
 
-struct UnkSpeedBoosterRecord_ovb0088 {
-    u8 pad_0x0[0x18];
-    bool allow;  // 0x18
-};
 
 struct UnkSpeedBoosterOwner_ovb0088 {
     u8 pad_0x0[0x30];
@@ -184,7 +181,7 @@ void CAbilitySpeedBooster_UpdateActivationTime(UnkSpeedBoosterAbility_ovb0088* s
         UnkTrackQuery query = {fn_7100cea268(), nullptr, -1.0f};
         bool allow;
         if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->actor->field_0x220), &query))
-            allow = reinterpret_cast<UnkSpeedBoosterRecord_ovb0088*>(query.result)->allow;
+            allow = static_cast<CCharClassAllowSpeedBoosterTrack*>(query.result)->bCanIncreaseTime;
         else
             allow = true;
         if (self->charge == 0.0f) {
