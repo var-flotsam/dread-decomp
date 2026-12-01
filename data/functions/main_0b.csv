@@ -1032,7 +1032,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1df48,256,fn_7100b1df48,unknown,gui?,O
 0x7100b1e048,136,fn_7100b1e048,unknown,gui?,O
 0x7100b1e0d0,292,fn_7100b1e0d0,unknown,gui?,O
-0x7100b1e1f4,344,fn_7100b1e1f4,unknown,gui?,U
+0x7100b1e1f4,344,fn_7100b1e1f4,unknown,gui?,O
 0x7100b1e34c,176,fn_7100b1e34c,unknown,gui?,O
 0x7100b1e3fc,448,DispatchEventToHandlersForKey,inferred,gui?,O
 0x7100b1e5bc,100,fn_7100b1e5bc,unknown,gui?,O

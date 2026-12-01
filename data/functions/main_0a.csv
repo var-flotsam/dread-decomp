@@ -297,7 +297,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0e074,276,fn_7100a0e074,unknown,game/components?,O
 0x7100a0e188,72,fn_7100a0e188,unknown,game/components?,O
 0x7100a0e1d0,320,fn_7100a0e1d0,unknown,game/components?,U
-0x7100a0e310,612,fn_7100a0e310,unknown,game/components?,U
+0x7100a0e310,612,fn_7100a0e310,unknown,game/components?,O
 0x7100a0e574,28,fn_7100a0e574,unknown,game/components?,O
 0x7100a0e590,132,fn_7100a0e590,unknown,game/components?,O
 0x7100a0e614,8,CBreakableTileGroupSonarTargetComponent::refl_Equals,reflection,game/components,O
@@ -819,7 +819,7 @@ address,size,name,name_source,subsystem,status
 0x7100a214c4,8,fn_7100a214c4,unknown,game?,O
 0x7100a214cc,8,fn_7100a214cc,unknown,game?,O
 0x7100a214d4,40,fn_7100a214d4,unknown,game?,O
-0x7100a214fc,324,fn_7100a214fc,unknown,game?,U
+0x7100a214fc,324,fn_7100a214fc,unknown,game?,O
 0x7100a21640,304,fn_7100a21640,unknown,game?,O
 0x7100a21770,104,CSynchronizedBlockCameraCtrl_UpdateCountdown,inferred,game?,O
 0x7100a217d8,28,fn_7100a217d8,unknown,game?,O
