@@ -14,7 +14,7 @@ struct UnkCountedRef_71000139c0 {
     UnkCountedResource* counted;
 };
 
-__attribute__((always_inline)) static inline void Destroy(UnkCountedRef_71000139c0* self) {
+static inline void Destroy(UnkCountedRef_71000139c0* self) {
     self->vtable = unk_7101a19380 + 0x10;
     if (UnkCountedResource* counted = self->counted) {
         if (--counted->ref_count == 0)

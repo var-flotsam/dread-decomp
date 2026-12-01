@@ -17,11 +17,11 @@ struct UnkHashBuckets {
     u32 flags;
     IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkHashBuckets(IAllocator* a, u32 flags)
+    UnkHashBuckets(IAllocator* a, u32 flags)
         : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(flags),
           allocator(a ? a : GetDefaultAllocator()) {}
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (count < n) {
             if (capacity < n) {
                 UnkHashNode** p = static_cast<UnkHashNode**>(allocator->Allocate((u64)n * 8, 8, flags));

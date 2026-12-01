@@ -55,7 +55,7 @@ struct UnkBucketTable_b41a1 {
         Resize(11);
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (buckets.count < n) {
             if (buckets.capacity < n) {
                 UnkBucket_b41a1** p = static_cast<UnkBucket_b41a1**>(

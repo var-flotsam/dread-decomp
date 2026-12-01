@@ -54,7 +54,7 @@ struct CBlendSpaceResourceValue {
     UnkBlendPathId field_0x8;
     UnkBlendRef field_0x10;
 
-    __attribute__((always_inline)) CBlendSpaceResourceValue& operator=(const CBlendSpaceResourceValue& other) {
+    CBlendSpaceResourceValue& operator=(const CBlendSpaceResourceValue& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             field_0x8 = other.field_0x8;

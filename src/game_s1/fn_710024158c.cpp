@@ -21,8 +21,8 @@ struct UnkSlotArray {
 };
 
 template <class Tag, void (*Reserve)(UnkSlotArray<Tag>*, u32)>
-__attribute__((always_inline)) static inline void SetAt(UnkSlotArray<Tag>* self, const u32& index,
-                                                        const UnkSlot<Tag>& value) {
+static inline void SetAt(UnkSlotArray<Tag>* self, const u32& index,
+                         const UnkSlot<Tag>& value) {
     u32 i = index;
     if (self->growable && self->count <= i) {
         u32 c = self->capacity;

@@ -21,7 +21,7 @@ struct UnkBlendTransformer {
     u8 field_0x100;
 };
 
-__attribute__((always_inline)) static inline void Construct(UnkBlendTransformer* self) {
+static inline void Construct(UnkBlendTransformer* self) {
     fn_7100005a88(self);
     self->vtable = g_unk_7101a19018 + 0x10;
     fn_7100014d94(self->member_0x60, 0);

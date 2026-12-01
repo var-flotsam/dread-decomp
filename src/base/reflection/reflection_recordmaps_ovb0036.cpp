@@ -59,7 +59,7 @@ struct UnkResizedVector_ovb0036 : CRntVector<T> {
     using CRntVector<T>::CRntVector;
 
     // Resizes to n entries, zeroing the new ones.
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (this->count < n) {
             T* p;
             if (this->capacity >= n) {
@@ -84,7 +84,7 @@ struct UnkResizedVector_ovb0036 : CRntVector<T> {
 // A string id made from a C string (fn_71000003d4).
 struct UnkNameId_ovb0036 {
     void* data;
-    __attribute__((always_inline)) UnkNameId_ovb0036(const char* text) { CStrId_Construct(this, text, true); }
+    UnkNameId_ovb0036(const char* text) { CStrId_Construct(this, text, true); }
 };
 
 struct UnkNamedFlagObject_ovb0036 {
@@ -96,7 +96,7 @@ struct UnkNamedFlagObject_ovb0036 {
     u64 field_0x50;
     void* field_0x58;
 
-    __attribute__((always_inline)) UnkNamedFlagObject_ovb0036(const char* text, void* value)
+    inline UnkNamedFlagObject_ovb0036(const char* text, void* value)
         : vtable(g_unk_7101a20c98 + 2), name(text), field_0x20(0xe), field_0x48(0), field_0x50(0) {
         field_0x20.Resize(11);
         field_0x58 = value;
@@ -115,7 +115,7 @@ struct UnkWordSet_ovb0036 {
     u64 field_0x38;
     u64 field_0x40;
 
-    __attribute__((always_inline)) UnkWordSet_ovb0036() : words(Flags), field_0x38(0), field_0x40(0) {
+    inline UnkWordSet_ovb0036() : words(Flags), field_0x38(0), field_0x40(0) {
         words.Resize(11);
     }
 };
@@ -248,7 +248,7 @@ void fn_710025fdf4(UnkIdVirtualRecordMap* self, u32 capacity);  // Reserve
 
 struct UnkNewRecord_ovb0036 {
     alignas(8) char data[0x60];
-    __attribute__((always_inline)) UnkNewRecord_ovb0036(const char* text, void* value) {
+    UnkNewRecord_ovb0036(const char* text, void* value) {
         fn_710025bc80(reinterpret_cast<UnkNamedFlagObject_ovb0036*>(this), text, value);
     }
     ~UnkNewRecord_ovb0036() { fn_7100262dd4(data); }
@@ -323,7 +323,7 @@ struct UnkKeyNodeMap_ovb0036 {
         return d->field_0x30 ^ d->field_0x34;
     }
 
-    __attribute__((always_inline)) void Erase(StringPoolEntry* k) {
+    void Erase(StringPoolEntry* k) {
         u32 b = Hash(k) % bucket_count;
         UnkKeyNode_ovb0036** slot = buckets + b;
         UnkKeyNode_ovb0036* n = *slot;

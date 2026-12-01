@@ -16,7 +16,7 @@ using base::global::CRntString;
 using base::reflection::UnkReflValue;
 
 template <typename T, void (*Move)(T*, T*), void (*Destroy)(T*)>
-static inline __attribute__((always_inline)) void EraseAt_A1_b73(base::global::CRntVector<T>* self, u32 index) {
+static inline void EraseAt_A1_b73(base::global::CRntVector<T>* self, u32 index) {
     if (index >= self->count)
         return;
     Destroy(&self->data[index]);
@@ -32,7 +32,7 @@ static void MoveValue_A1_b73(UnkReflValue* dst, UnkReflValue* src) { fn_71000a17
 static void DestroyValue_A1_b73(UnkReflValue* v) { fn_71000a1c60(v); }
 
 template <typename T, void (*Move)(T*, T*), void (*Destroy)(T*)>
-static inline __attribute__((always_inline)) void EraseAtIter_A1_b73(base::global::CRntVector<T>* self, const u32* it) {
+static inline void EraseAtIter_A1_b73(base::global::CRntVector<T>* self, const u32* it) {
     T* base = reinterpret_cast<T*>(self);
     u64 offset = (u64)*it * sizeof(T);
     T* p = reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
@@ -74,13 +74,13 @@ struct UnkOwnedPtr_A1_b73 {
     UnkOwnedObj_A1_b73* p;
 };
 
-static inline __attribute__((always_inline)) void MoveOwned_A1_b73(UnkOwnedPtr_A1_b73* dst, UnkOwnedPtr_A1_b73* src) {
+static inline void MoveOwned_A1_b73(UnkOwnedPtr_A1_b73* dst, UnkOwnedPtr_A1_b73* src) {
     UnkOwnedObj_A1_b73* p = src->p;
     src->p = nullptr;
     dst->p = p;
 }
 
-static inline __attribute__((always_inline)) void DestroyOwned_A1_b73(UnkOwnedPtr_A1_b73* o) {
+static inline void DestroyOwned_A1_b73(UnkOwnedPtr_A1_b73* o) {
     UnkOwnedObj_A1_b73* p = o->p;
     UnkOwnedObj_A1_b73* null = nullptr;
     o->p = null;
@@ -95,7 +95,7 @@ void fn_7100243850(base::global::CRntVector<UnkOwnedPtr_A1_b73>* self, const u32
 }
 
 // Unit 25's copy: string id and file-path id pairs (base/UnkStrIdPathPair.h), moved and destroyed inline.
-static inline __attribute__((always_inline)) void MovePair_A1_b73(UnkStrIdPathPair* dst, UnkStrIdPathPair* src) {
+static inline void MovePair_A1_b73(UnkStrIdPathPair* dst, UnkStrIdPathPair* src) {
     dst->id.data = src->id.data;
     src->id.data = &g_string_pool->empty;
     dst->path.data = src->path.data;
@@ -103,7 +103,7 @@ static inline __attribute__((always_inline)) void MovePair_A1_b73(UnkStrIdPathPa
     src->path.data = empty;
 }
 
-static inline __attribute__((always_inline)) void DestroyPair_A1_b73(UnkStrIdPathPair* p) {
+static inline void DestroyPair_A1_b73(UnkStrIdPathPair* p) {
     p->~UnkStrIdPathPair();
 }
 

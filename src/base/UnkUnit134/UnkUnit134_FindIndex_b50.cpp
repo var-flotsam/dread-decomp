@@ -32,7 +32,7 @@ struct UnkOwner134 {
 
 typedef s32 UnkAliasS32;
 
-__attribute__((always_inline)) static inline bool FindIndex(UnkOwner134* self, void* key, UnkAliasS32* out) {
+static inline bool FindIndex(UnkOwner134* self, void* key, UnkAliasS32* out) {
     *out = -1;
     u32 count = self->holder->list->count;
     if (count == 0)

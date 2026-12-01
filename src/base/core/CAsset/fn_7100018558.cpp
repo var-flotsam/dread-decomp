@@ -57,7 +57,7 @@ struct UnkVirtualRecord60 {
     virtual ~UnkVirtualRecord60();
     u64 unk_0x8[0x58 / 8];
 };
-__attribute__((always_inline)) inline void DestroyVirtual(UnkVirtualRecord60* record) {
+inline void DestroyVirtual(UnkVirtualRecord60* record) {
     record->~UnkVirtualRecord60();
 }
 using UnkIdVirtualRecordMap = UnkStrIdKeyedMap<UnkVirtualRecord60>;

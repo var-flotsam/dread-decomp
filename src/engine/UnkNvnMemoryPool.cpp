@@ -52,7 +52,7 @@ static inline u64 AlignUp(u64 size, u64 align) {
 // The NVN entry points are called through inline wrappers (as src/game_s7/fn_71001587f0.cpp's), so
 // the arguments are evaluated before the pointer is loaded.
 template <class R, class... A, class... B>
-__attribute__((always_inline)) static inline R Call(R (*&fn)(A...), B... args) {
+static inline R Call(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 

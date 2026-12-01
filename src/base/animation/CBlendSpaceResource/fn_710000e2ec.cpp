@@ -27,7 +27,7 @@ struct UnkElem18Vector {
 
 // The copy itself, for any array in this layout with an out-of-line Reserve and push-back.
 template <class Array, class Elem, void (*Reserve)(Array*, u32), void (*PushBack)(Array*, const Elem*)>
-__attribute__((always_inline)) static inline void CopyConstruct(Array* self, const Array& other) {
+static inline void CopyConstruct(Array* self, const Array& other) {
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;

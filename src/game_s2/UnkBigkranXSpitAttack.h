@@ -37,7 +37,7 @@ struct UnkBigkranXSpitAttack {
 };
 static_assert(sizeof(UnkBigkranXSpitAttack) == 0x128, "UnkBigkranXSpitAttack layout");
 
-__attribute__((always_inline)) inline void UnkBigkranXSpitAttackInit(UnkBigkranXSpitAttack* self) {
+inline void UnkBigkranXSpitAttackInit(UnkBigkranXSpitAttack* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a31348 + 2;
     self->field_0x28 = 0;

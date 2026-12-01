@@ -30,7 +30,7 @@ struct UnkPlayer {
 };
 
 template <u64 (*Id)(), UnkAbility* (*Find)(UnkAbilitySet*, u64), const CClass* (*Class)()>
-__attribute__((always_inline)) static inline UnkAbility* GetAbility(UnkPlayer* self) {
+static inline UnkAbility* GetAbility(UnkPlayer* self) {
     UnkAbilityHolder* holder = self->holder;
     if (!holder || !holder->owner)
         return nullptr;
@@ -81,7 +81,7 @@ struct UnkStatefulAbility : UnkAbility {
 };
 
 template <u64 (*Id)(), const CClass* (*Class)()>
-__attribute__((always_inline)) static inline bool IsInState6(UnkPlayer* self) {
+static inline bool IsInState6(UnkPlayer* self) {
     UnkAbility* ability = GetAbility<Id, fn_71003013ec, Class>(self);
     if (!ability)
         return false;

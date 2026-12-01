@@ -23,7 +23,7 @@ struct UnkRecordB0_b44a1 {
 
 using UnkKeyedB0Array_b44a1 = base::global::CRntSmallDictionary<u64, UnkRecordB0_b44a1>;
 
-__attribute__((always_inline)) static inline void Clear(UnkKeyedB0Array_b44a1* self) {
+static inline void Clear(UnkKeyedB0Array_b44a1* self) {
     if (self->values)
         for (u32 i = 0; i < self->count; ++i)
             self->values[i].~UnkRecordB0_b44a1();

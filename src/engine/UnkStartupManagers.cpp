@@ -42,7 +42,7 @@ using base::global::CRntString;
 // Creates the object on first use: storage from the default allocator (with the given flags), built
 // by its constructor function.
 template <class T, u64 Size, u32 Flags, void (*Ctor)(T*)>
-__attribute__((always_inline)) static inline T* Singleton(T*& instance) {
+static inline T* Singleton(T*& instance) {
     if (!instance) {
         T* p = static_cast<T*>(fn_71000839a0(Size, Flags));
         Ctor(p);

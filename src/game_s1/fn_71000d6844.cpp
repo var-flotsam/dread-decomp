@@ -61,7 +61,7 @@ struct UnkMapIter {
 
     void Advance();  // fn_71000c2f58
 
-    __attribute__((always_inline)) ~UnkMapIter() {
+    ~UnkMapIter() {
         switch (kind) {
         case 1:
             Destroy(&entry.value);
@@ -76,7 +76,7 @@ struct UnkMapIter {
 };
 
 template <class Value, void (*Destroy)(Value*)>
-__attribute__((always_inline)) inline void Start(void* node, UnkMapIter<Value, Destroy>* out) {
+inline void Start(void* node, UnkMapIter<Value, Destroy>* out) {
     UnkMapIter<Value, Destroy> it;
     it.node = node;
     it.kind = 0;

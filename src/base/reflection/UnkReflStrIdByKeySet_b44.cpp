@@ -12,16 +12,16 @@ template <StringPool*& Pool>
 using UnkIdsByKey = base::UnkKeyedArray<struct UnkIdsByKeyTag, u64, base::UnkStrIdMemberOf<Pool>>;
 
 template <StringPool*& Pool>
-__attribute__((always_inline)) static inline void CopySet(UnkIdsByKey<Pool>* self, const u64* key,
-                                                          const base::UnkStrIdMemberOf<Pool>* value) {
+static inline void CopySet(UnkIdsByKey<Pool>* self, const u64* key,
+                           const base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
     if (p != self->End())
         *p = *value;
 }
 
 template <StringPool*& Pool>
-__attribute__((always_inline)) static inline void MoveSet(UnkIdsByKey<Pool>* self, const u64* key,
-                                                          base::UnkStrIdMemberOf<Pool>* value) {
+static inline void MoveSet(UnkIdsByKey<Pool>* self, const u64* key,
+                           base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
     if (p != self->End()) {
         if (StringPool* pool = Pool) {
@@ -66,8 +66,8 @@ struct UnkPathIdsByStrId {
 using UnkPathIdsByStrIdIter = base::UnkIterValue<UnkPathIdMember, base::UnkStrIdMember>;
 
 // base::UnkIterValue::SetRef, inlined.
-__attribute__((always_inline)) static inline void SetRef(UnkPathIdsByStrIdIter* out, const base::UnkStrIdMember* index,
-                                                         UnkPathIdMember* element) {
+static inline void SetRef(UnkPathIdsByStrIdIter* out, const base::UnkStrIdMember* index,
+                          UnkPathIdMember* element) {
     if (out->state == 2) {
         out->state = 0;
     } else if (out->state == 1) {

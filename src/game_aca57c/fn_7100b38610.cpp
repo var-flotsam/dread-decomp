@@ -17,7 +17,7 @@ using base::global::CRntString;
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
-__attribute__((always_inline)) static inline void SetVtable(void* self, void** vtable) {
+static inline void SetVtable(void* self, void** vtable) {
     *reinterpret_cast<void***>(self) = vtable + 2;
 }
 
@@ -36,7 +36,7 @@ struct UnkNamedBase {
     u32 field_0xe8;
     bool field_0xec;
 
-    __attribute__((always_inline)) UnkNamedBase()
+    UnkNamedBase()
         : field_0x8((SetVtable(this, g_unk_7101a9c8e0), true)), field_0xc{}, field_0x18{}, name(""), field_0x58(0),
           field_0x60{1.0f, 1.0f, 1.0f}, field_0xd8(0), field_0xe0(0), field_0xe4(1), field_0xe8(0),
           field_0xec(true) {}
@@ -48,7 +48,7 @@ struct UnkNamedWithEmptyId : UnkNamedBase {
     UnkEmptyStrId id;
     u64 field_0x100;
 
-    __attribute__((always_inline)) UnkNamedWithEmptyId()
+    UnkNamedWithEmptyId()
         : field_0xf0((SetVtable(this, g_unk_7101a9c888), 0)), field_0x100(0) {}
 };
 static_assert(sizeof(UnkNamedWithEmptyId) == 0x108, "UnkNamedWithEmptyId layout");
@@ -63,7 +63,7 @@ struct UnkNamedWithIdFlag : UnkNamedBase {
     u32 field_0x100;
     bool field_0x104;
 
-    __attribute__((always_inline)) UnkNamedWithIdFlag()
+    UnkNamedWithIdFlag()
         : field_0xf0((SetVtable(this, g_unk_7101a9ca40), 0)), field_0x100(0), field_0x104(false) {}
 };
 

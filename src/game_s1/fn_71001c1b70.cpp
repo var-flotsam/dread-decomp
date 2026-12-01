@@ -81,7 +81,7 @@ bool GetBoneWorldMatrixByIndex(UnkBoneOwner* self, u32 index, UnkMatrix44* out) 
 }
 
 // The bone with an id, or null (the lookup is written as a null-or-pointer result).
-__attribute__((always_inline)) static inline UnkBone_0x98* FindBone(UnkBoneArray* bones, const u64& id) {
+static inline UnkBone_0x98* FindBone(UnkBoneArray* bones, const u64& id) {
     UnkBone_0x98* p = bones->by_id.Find(id);
     return p == bones->by_id.End() ? nullptr : p;
 }
@@ -106,7 +106,7 @@ struct UnkLinkedBone {
     const UnkMatrix44* matrix;
 };
 
-__attribute__((always_inline)) static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(UnkMatrix44* m) {
     // Zeroes everything, then sets the diagonal from the last element.
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
@@ -132,9 +132,9 @@ bool fn_71001c1c70(UnkBoneOwner* self, u32 index, UnkMatrix44* out) {
 // (fn_71001c1f9c).
 
 // By reference, as std::max (by value the compiler orders the loads differently).
-__attribute__((always_inline)) static inline const f32& Larger(const f32& a, const f32& b) { return a < b ? b : a; }
+static inline const f32& Larger(const f32& a, const f32& b) { return a < b ? b : a; }
 
-__attribute__((always_inline)) static inline f32 Largest(UnkVec3f v) { return Larger(Larger(v.x, v.y), v.z); }
+static inline f32 Largest(UnkVec3f v) { return Larger(Larger(v.x, v.y), v.z); }
 
 void SetScaleRescalingSphereAndHolderMatrix(UnkBoneOwner* self, const UnkVec3f* scale) {
     UnkVec3f old = self->xform.GetScale();

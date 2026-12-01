@@ -8,7 +8,7 @@
 #include "game/UnkTU280.h"
 #include "types.h"
 
-__attribute__((always_inline)) static inline UnkItem* Find(const UnkPtrArray* items, s32 id) {
+static inline UnkItem* Find(const UnkPtrArray* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;
@@ -83,7 +83,7 @@ bool fn_71001fda90(const UnkPtrArray* items, void* arg1, void* arg2, s32 id) {
 }
 
 template <bool (*Handler)(UnkItem*, void*)>
-__attribute__((always_inline)) static inline bool Forward(const UnkPtrArray* items, void* arg, s32 id) {
+static inline bool Forward(const UnkPtrArray* items, void* arg, s32 id) {
     UnkItem* found = Find(items, id);
     if (!found)
         return false;
@@ -112,7 +112,7 @@ bool fn_71001fc8c8(const UnkPtrArray* items, s32 id) {
 
 // Handlers without a result.
 template <void (*Handler)(UnkItem*, bool)>
-__attribute__((always_inline)) static inline void ForwardFlag(const UnkPtrArray* items, bool value, s32 id) {
+static inline void ForwardFlag(const UnkPtrArray* items, bool value, s32 id) {
     if (UnkItem* found = Find(items, id))
         Handler(found, value);
 }

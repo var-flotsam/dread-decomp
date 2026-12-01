@@ -22,7 +22,7 @@ struct UnkResult_0x18_rso {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T* PickArg_rso(UnkValueSource_rso* src) {
+static inline T* PickArg_rso(UnkValueSource_rso* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);

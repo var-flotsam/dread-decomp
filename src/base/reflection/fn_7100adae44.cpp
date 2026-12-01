@@ -125,7 +125,7 @@ using UnkIdIdsValuePair = UnkValuePairRef<CStrId, UnkIdsValue>;
 UnkIdIdValues4Pair* fn_7100e70ab4(UnkIdIdValues4Pair* self, UnkIdIdValues4Pair* other) { return AssignFrom(self, other); }
 UnkIdIdsValuePair* fn_7100c8fcd8(UnkIdIdsValuePair* self, UnkIdIdsValuePair* other) { return Assign(self, other); }
 
-__attribute__((always_inline)) inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {
+inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {
     CRntString_Assign(reinterpret_cast<base::global::CRntString*>(this),
                   reinterpret_cast<const base::global::CRntString*>(&other));
     return *this;
@@ -199,7 +199,7 @@ using UnkIdPartsPair = UnkValuePairRef<CStrId, UnkPartsRecord>;
 
 UnkIdPartsPair* fn_7100e5e5ec(UnkIdPartsPair* self, UnkIdPartsPair* other) { return AssignFrom(self, other); }
 
-__attribute__((always_inline)) inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
+inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
     fn_7100e4e898(this, &other);
     return *this;
 }
@@ -314,7 +314,7 @@ void fn_7100e55568(UnkIdVectorsPair* self) { self->Reset(); }
 void fn_7100e55cc8(UnkIdVectorsPair* self) { self->Reset(); }
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-__attribute__((always_inline)) static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
+static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
     self->~UnkPairReleasedStrId();
     self->data = other->data;
     base::global::StringPoolEntry* empty = &g_string_pool->empty;
@@ -324,7 +324,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkPairReleasedStrI
 using UnkIdSlotPair = UnkValuePairRef<UnkPairReleasedStrId, UnkAssignedSlot>;
 
 template <class Y>
-__attribute__((always_inline)) static inline UnkValuePairRef<UnkPairReleasedStrId, Y>* MoveAssignSet(
+static inline UnkValuePairRef<UnkPairReleasedStrId, Y>* MoveAssignSet(
     UnkValuePairRef<UnkPairReleasedStrId, Y>* self, UnkValuePairRef<UnkPairReleasedStrId, Y>* other) {
     if (other->state == 1) {
         MoveAssign(&self->GetX(), &other->values.x);
@@ -346,7 +346,7 @@ UnkIdSlotPair* fn_7100d41198(UnkIdSlotPair* self, UnkIdSlotPair* other) { return
         name& operator=(const name& other);                                       \
     };                                                                            \
     void assign(name* self, const name* other);                                   \
-    __attribute__((always_inline)) inline name& name::operator=(const name& other) { \
+    inline name& name::operator=(const name& other) { \
         assign(this, &other);                                                     \
         return *this;                                                             \
     }

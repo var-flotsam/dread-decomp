@@ -24,7 +24,7 @@ struct UnkNvnHeap_b68a1 {
 static_assert(__builtin_offsetof(UnkNvnHeap_b68a1, owns_space) == 0x129, "layout");
 
 template <class R, class... A, class... B>
-__attribute__((always_inline)) static inline R Call_b68a1(R (*&fn)(A...), B... args) {
+static inline R Call_b68a1(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 

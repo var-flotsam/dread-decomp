@@ -53,7 +53,7 @@ struct UnkPrimeHashTable_b43a3 {
         Resize(n);
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         u32 c = count;
         if (c < n) {
             UnkPrimeBucket_b43a3** p;

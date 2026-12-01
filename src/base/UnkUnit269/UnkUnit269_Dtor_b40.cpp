@@ -9,7 +9,7 @@
 struct UnkEntry269 {
     char storage[0xa0];
 
-    __attribute__((always_inline)) ~UnkEntry269() { fn_7100216934(storage); }
+    ~UnkEntry269() { fn_7100216934(storage); }
 };
 
 struct UnkObject269 {
@@ -17,7 +17,7 @@ struct UnkObject269 {
     u8 pad_0x8[0x850];
     UnkEntry269 entries[256];  // 0x858
 
-    __attribute__((always_inline)) ~UnkObject269() { vtable = g_unk_7101a1ee90 + 0x10; }
+    ~UnkObject269() { vtable = g_unk_7101a1ee90 + 0x10; }
 };
 
 void fn_71001ea4d4(UnkObject269* self) { self->~UnkObject269(); }
