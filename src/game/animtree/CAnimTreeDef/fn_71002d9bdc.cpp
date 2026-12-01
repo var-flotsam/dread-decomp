@@ -3,18 +3,13 @@
 // through the pointer there when the state after it is 2. fn_71002d9bdc, fn_71002d9e50.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkArgument.h"
 #include "types.h"
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
 extern const CType g_unk_71726a9e80 __attribute__((visibility("hidden")));
-
-template <typename T>
-struct UnkArgument {
-    u8 unk_0x0[8];
-    T* field_0x8;
-};
 
 struct UnkLinkDefIterValue {
     u64 unk_0x0;

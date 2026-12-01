@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkArgument.h"
 #include "game/UnkDefIterValue.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1633.h"
@@ -57,12 +58,6 @@ UnkReflValue fn_7100b87488() {
     u32 value = 0;
     return MakeValue(fn_7100014768(), &value);
 }
-
-template <class T>
-struct UnkArgument {
-    u8 unk_0x0[8];
-    T* field_0x8;
-};
 
 UnkReflValue fn_7100d2c880(void* unused, UnkArgument<UnkStateObject>* argument) {
     bool value = argument->field_0x8->field_0x24 == 2;
