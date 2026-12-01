@@ -378,17 +378,27 @@ def main() -> int:
 
     # Compile the subject first: its defined functions give the unit when no address was given.
     def emit_all(jobs: list[tuple[Path, str]]) -> bool:
-        """Compile sources to unoptimised IR, in parallel, and add them to `modules` in the given order."""
+        """Compile sources to unoptimised IR, in parallel, and add them to `modules` in the given order. Another
+        draft that no longer compiles (drafts are not built, so headers move on without them) is left out."""
         base = len(modules)
         lls = [out / f"{base + k:03d}_{path.stem}.ll" for k, (path, _) in enumerate(jobs)]
+
+        def one(k: int) -> bool:
+            path, role = jobs[k]
+            cmd = buildcfg.cxx_command(path, lls[k], [*QUIET, *NOPASSES, "-S", "-emit-llvm"])
+            if role == "draft":
+                return subprocess.run(cmd, capture_output=True, text=True).returncode == 0
+            return run(cmd, rel(path))
+
         with ThreadPoolExecutor(args.jobs) as pool:
-            oks = list(pool.map(lambda k: run(buildcfg.cxx_command(jobs[k][0], lls[k],
-                                                                   [*QUIET, *NOPASSES, "-S", "-emit-llvm"]),
-                                              rel(jobs[k][0])), range(len(jobs))))
-        if not all(oks):
+            oks = list(pool.map(one, range(len(jobs))))
+        if not all(ok for ok, (_, role) in zip(oks, jobs) if role != "draft"):
             return False
-        modules.extend(Module(rel(path), role, parse(ll.read_text(encoding="utf-8")))
-                       for (path, role), ll in zip(jobs, lls))
+        for ok, (path, role), ll in zip(oks, jobs, lls):
+            if ok:
+                modules.append(Module(rel(path), role, parse(ll.read_text(encoding="utf-8"))))
+            else:
+                print(f"  left out: {rel(path)} (does not compile)")
         return True
 
     modules: list[Module] = []
