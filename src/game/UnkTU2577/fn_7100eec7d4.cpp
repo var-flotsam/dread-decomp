@@ -2,7 +2,7 @@
 // table at +0x1af8, drops those that some group member's id answers with, and, when any are left,
 // copies them into the list the table keeps under the fifth sub-area id. Names and layouts are
 // placeholders.
-#include <string.h>
+
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -79,13 +79,14 @@ void fn_7100eec7d4(UnkSubAreaMgr_eec7d4* self) {
     }
 
     if (entries.count != 0) {
-        auto* dst = reinterpret_cast<CRntVector<UnkTableEntry_eec7d4*>*>(
+        UnkObserverGroupItems_ovb0055* items =
             fn_7100ca7510(reinterpret_cast<UnkObserverGroupOwner_ovb0055*>(table),
-                          reinterpret_cast<const CStrId*>(&g_unk_71729daa38[5])));
-        if (dst != &entries) {
+                          reinterpret_cast<const CStrId*>(&g_unk_71729daa38[5]));
+        if (items != reinterpret_cast<UnkObserverGroupItems_ovb0055*>(&entries)) {
+            auto* dst = reinterpret_cast<CRntVector<UnkTableEntry_eec7d4*>*>(items);
             dst->Clear();
             dst->Reserve(entries.capacity);
-            memcpy(dst->data, entries.data, (u64)entries.count * sizeof(UnkTableEntry_eec7d4*));
+            __builtin_memcpy(dst->data, entries.data, (u64)entries.count * sizeof(UnkTableEntry_eec7d4*));
             dst->count = entries.count;
         }
     }

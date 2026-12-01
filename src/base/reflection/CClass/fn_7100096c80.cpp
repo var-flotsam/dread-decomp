@@ -95,8 +95,9 @@ void fn_7100096c80(UnkKeyedArray<UnkReflFunctionData>* self) {
         self->allocator->Free(self->data);
     }
     if (CStrId* src = self->keys) {
-        for (s32 i = 0; (u32)i < self->count; ++i, ++src) {
-            new (&keys[i]) CStrId(*src);
+        CStrId* dst = keys;
+        for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
+            new (dst) CStrId(*src);
             src->Reset();  // released in two steps, like the destructor
         }
         self->allocator->Free(self->keys);

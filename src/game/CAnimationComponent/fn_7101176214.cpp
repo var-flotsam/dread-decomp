@@ -121,7 +121,7 @@ static const u64 kMainTrack = 0xf4061ff25a2163d6;
 static inline const UnkS16& DefaultTime() { return reinterpret_cast<const UnkS16&>(g_unk_710164b968); }
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_string_pool->empty == id.data;
+    return id.data == reinterpret_cast<base::global::StringPoolEntry*>(reinterpret_cast<u8*>(g_string_pool) + 0x10);
 }
 
 static inline void* TrackData(UnkAnimComponent_l176214* self, u64 key) {

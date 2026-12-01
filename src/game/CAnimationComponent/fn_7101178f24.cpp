@@ -155,6 +155,16 @@ inline const CRntString* StringOf_l178f24(const CStrId& id) {
 }
 
 // The time step of the owner's parts: the player's is slowed while slow motion is on.
+inline f32 PartStepOf_l178f24(UnkAnimOwner_l178f24* owner, f32 dt) {
+    UnkGameManager* manager = g_unk_7101d47310;
+    UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
+    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused &&
+        (void*)owner == (void*)fn_7100dec788(manager))
+        return fn_71010d6858() * dt;
+    return dt;
+}
+
+// The time step of the owner's parts: the player's is slowed while slow motion is on.
 inline f32 PartStep_l178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
     UnkGameManager* manager = g_unk_7101d47310;
     UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
@@ -191,9 +201,10 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
         }
     }
 
-    UnkAnimPart_l178f24* part = self->owner->part;
+    UnkAnimOwner_l178f24* owner = self->owner;
+    UnkAnimPart_l178f24* part = owner->part;
     if (part && part->enabled)
-        part->vf_0x1d8(PartStep_l178f24(self, dt));
+        part->vf_0x1d8(PartStepOf_l178f24(owner, dt));
     self->vf_0x168(dt);
 
     UnkAnimUpdate update;

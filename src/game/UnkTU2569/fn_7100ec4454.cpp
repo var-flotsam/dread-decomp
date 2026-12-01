@@ -51,14 +51,15 @@ UnkUserId_b65a1 fn_71001329f0();
 
 // Adds one entry to the play report: its integer value when that is not negative, else its float value when
 // that is not negative, else its string value unless that is empty.
-inline nn::Result AddEntry_lec4454(nn::prepo::PlayReport& play_report, UnkReportEntry_lec4454 entry) {
+inline void AddEntry_lec4454(nn::Result* result, nn::prepo::PlayReport& play_report, UnkReportEntry_lec4454 entry) {
     if (entry.int_value >= 0)
-        return play_report.Add(entry.key.Text(), entry.int_value);
-    if (entry.float_value >= 0.0f)
-        return PlayReportAddFloat_lec4454(&play_report, entry.key.Text(), entry.float_value);
-    if (entry.value.data == &g_string_pool->empty)
-        return nn::ResultSuccess();
-    return play_report.Add(entry.key.Text(), entry.value.Text());
+        *result = play_report.Add(entry.key.Text(), entry.int_value);
+    else if (entry.float_value >= 0.0f)
+        *result = PlayReportAddFloat_lec4454(&play_report, entry.key.Text(), entry.float_value);
+    else if (entry.value.data == &g_string_pool->empty)
+        *result = nn::ResultSuccess();
+    else
+        *result = play_report.Add(entry.key.Text(), entry.value.Text());
 }
 
 struct UnkReporter_lec4454 {
@@ -81,7 +82,9 @@ bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, const CStrId& a, const C
     char buffer[0x20b];
     play_report.SetBuffer(buffer, sizeof(buffer));
     for (const UnkReportEntry_lec4454& entry : report.entries) {
-        if (AddEntry_lec4454(play_report, entry).IsFailure())
+        nn::Result result;
+        AddEntry_lec4454(&result, play_report, entry);
+        if (result.IsFailure())
             break;
     }
     UnkUserId_b65a1 user = fn_71001329f0();

@@ -82,7 +82,9 @@ bool fn_7100ac79d8(void* self_, void* actor_, void* info_) {
     }
 
     for (UnkHitEntry_lac79d8* hit = self->hits; hit != self->hits + self->hit_count; ++hit) {
-        if (hit->Actor() != ref.Get())
+        UnkWeakTarget* a = hit->Actor();
+        UnkWeakTarget* r = ref.Get();
+        if (r != a)
             continue;
         if (part == hit->part || part == (hit->part < 0 ? -hit->part : hit->part)) {
             if (hit->state == kNoPart)
