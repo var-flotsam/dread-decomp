@@ -20,6 +20,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkThermalDevice_b0279.h"
+#include "game/UnkThermalLink_b0279.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
@@ -33,14 +34,6 @@ struct UnkThermalDevice_A5_b73;
 struct UnkThermalDevice_b0279;
 void fn_7100a92424(UnkThermalDevice_b0279* self);
 
-struct UnkRef {
-    UnkWeakHandle* ptr;
-    ~UnkRef() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
-
 struct UnkDoorState_b0279_ovb0279 {
     u8 pad_0x0[0x408];
     u8 field_0x408;
@@ -48,15 +41,6 @@ struct UnkDoorState_b0279_ovb0279 {
     s32 field_0x40c;
 };
 
-struct UnkThermalLink_b0279 {
-    u8 pad_0x0[8];
-    u8 source[0x28];  // 0x8
-    u32 state;        // 0x30
-    u8 pad_0x34[4];
-    UnkRef handle;    // 0x38
-    u32 kind;         // 0x40
-    u8 pad_0x44[4];
-};
 static_assert(sizeof(UnkThermalLink_b0279) == 0x48, "layout");
 
 struct UnkThermalValue_b0279 {

@@ -9,6 +9,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkBeamAnimation_ovb0138.h"
 #include "game/UnkBeamIdHolder_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
 #include "game/UnkTU437.h"
@@ -20,11 +21,6 @@ using base::reflection::UnkReflObject;
 
 
 struct UnkGrappleAnswer_b50;
-
-struct UnkBeamAnimation_ovb0138 : UnkReflObject {
-    u8 pad[0x530 - sizeof(UnkReflObject)];
-    u32 field_0x530;
-};
 
 struct UnkBeamOwner_ovb0138 {
     u8 pad_0x0[0x44];

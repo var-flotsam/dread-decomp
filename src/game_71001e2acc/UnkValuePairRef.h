@@ -3,6 +3,9 @@
 #pragma once
 #include <new>
 
+#include "base/UnkValueFlag.h"
+#include "base/UnkValues2.h"
+#include "base/UnkValues2Memberwise.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -76,33 +79,4 @@ static inline UnkValuePairRef<X, Y>* AssignSet(UnkValuePairRef<X, Y>* self, UnkV
     }
     return self;
 }
-
-// A value and a flag, and two values, assigned member by member.
-struct UnkValueFlag {
-    u32 value;
-    bool flag;
-
-    // Copies the five data bytes (not the padding).
-    UnkValueFlag& operator=(const UnkValueFlag& other) {
-        __builtin_memcpy(this, &other, 5);
-        return *this;
-    }
-};
-
-struct UnkValues2Memberwise {
-    u32 a;
-    u32 b;
-
-    UnkValues2Memberwise& operator=(const UnkValues2Memberwise& other) {
-        a = other.a;
-        b = other.b;
-        return *this;
-    }
-};
-
-// Two values.
-struct UnkValues2 {
-    u32 a;
-    u32 b;
-};
 

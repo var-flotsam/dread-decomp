@@ -3,6 +3,7 @@
 // target, and fn_7100c778f8 keeps the nearer of two targets that pass. Names and layouts are placeholders.
 #include "base/UnkEntry108.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkAssignedSlot.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
@@ -135,17 +136,6 @@ __attribute__((noinline)) bool fn_7100c77a9c(UnkPathUser_b0255* self, UnkPathRef
     }
     return false;
 }
-
-struct UnkAssignedSlot {
-    void* ptr;
-
-    UnkAssignedSlot& operator=(const UnkAssignedSlot& other);
-};
-__attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator=(const UnkAssignedSlot& other) {
-    fn_71002a5d1c(this, &other);
-    return *this;
-}
-
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
