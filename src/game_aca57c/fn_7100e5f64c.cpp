@@ -15,17 +15,17 @@ struct UnkRecordN {
 };
 
 template <u32 Size>
-struct UnkRecordIdArray {
+struct UnkRecordIdArray_7100e5f64c {
     UnkRecordN<Size>* records;
     CStrId* ids;
     u32 count;
     u32 capacity;
 };
 
-template <u32 Size, void (*Clear)(UnkRecordIdArray<Size>*), void (*Free)(UnkRecordIdArray<Size>*),
-          void (*Allocate)(UnkRecordIdArray<Size>*, u32), void (*CopyRecord)(UnkRecordN<Size>*, const UnkRecordN<Size>*)>
-__attribute__((always_inline)) static inline UnkRecordIdArray<Size>* Assign(UnkRecordIdArray<Size>* self,
-                                                                            const UnkRecordIdArray<Size>& other) {
+template <u32 Size, void (*Clear)(UnkRecordIdArray_7100e5f64c<Size>*), void (*Free)(UnkRecordIdArray_7100e5f64c<Size>*),
+          void (*Allocate)(UnkRecordIdArray_7100e5f64c<Size>*, u32), void (*CopyRecord)(UnkRecordN<Size>*, const UnkRecordN<Size>*)>
+__attribute__((always_inline)) static inline UnkRecordIdArray_7100e5f64c<Size>* Assign(UnkRecordIdArray_7100e5f64c<Size>* self,
+                                                                            const UnkRecordIdArray_7100e5f64c<Size>& other) {
     if (self == &other)
         return self;
     Clear(self);
@@ -48,11 +48,11 @@ __attribute__((always_inline)) static inline UnkRecordIdArray<Size>* Assign(UnkR
 }
 
 #define ASSIGN(addr, size, clear, free, allocate, copy)                                               \
-    void clear(UnkRecordIdArray<size>* self);                                                         \
-    void free(UnkRecordIdArray<size>* self);                                                          \
-    void allocate(UnkRecordIdArray<size>* self, u32 capacity);                                        \
+    void clear(UnkRecordIdArray_7100e5f64c<size>* self);                                                         \
+    void free(UnkRecordIdArray_7100e5f64c<size>* self);                                                          \
+    void allocate(UnkRecordIdArray_7100e5f64c<size>* self, u32 capacity);                                        \
     void copy(UnkRecordN<size>* dst, const UnkRecordN<size>* src);                                    \
-    UnkRecordIdArray<size>* fn_##addr(UnkRecordIdArray<size>* self, const UnkRecordIdArray<size>& other) { \
+    UnkRecordIdArray_7100e5f64c<size>* fn_##addr(UnkRecordIdArray_7100e5f64c<size>* self, const UnkRecordIdArray_7100e5f64c<size>& other) { \
         return Assign<size, clear, free, allocate, copy>(self, other);                                \
     }
 
