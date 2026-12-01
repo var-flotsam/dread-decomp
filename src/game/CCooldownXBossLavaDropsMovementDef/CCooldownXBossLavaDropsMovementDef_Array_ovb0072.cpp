@@ -3,7 +3,6 @@
 // iterator, erase, grow-to-index and copy constructor. The element is 0x18 bytes: a vtable
 // (unk_7101a3e068) and three words, of which the default constructor sets the last two (3.5, 1.0).
 // Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "game/CCooldownXBossLavaDropsMovementDef.h"
@@ -77,7 +76,8 @@ void fn_71004b2468(UnkLavaMoveDefVector_ovb0072* self, const u32* it) {
     EraseAt(self, (u32)(p - base));
 }
 
-UnkLavaMoveDef_ovb0072* fn_71004b2d4c(UnkLavaMoveDefVector_ovb0072* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkLavaMoveDef_ovb0072* fn_71004b2d4c(UnkLavaMoveDefVector_ovb0072* self, u32 index) { return &self->GrowAt(index); }
 
 __attribute__((flatten)) void fn_71004b0b80(UnkLavaMoveDefVector_ovb0072* self, const UnkLavaMoveDefVector_ovb0072* other) {
     self->data = nullptr;

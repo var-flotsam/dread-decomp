@@ -4,7 +4,6 @@
 // begin iterator, erase, grow-to-index and copy constructor. The element is the class
 // (reflected/CCooldownXBossFireBallDef.h): its default constructor sets bEnabled, fPreparationTimeOffset
 // and bBreakable to true, 0 and false.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "reflected/CCooldownXBossFireBallDef.h"
@@ -43,7 +42,8 @@ void fn_71004c0078(FireBallDefVector* self, const u32* it) {
     EraseAt(self, (u32)(p - base));
 }
 
-CCooldownXBossFireBallDef* fn_71004c095c(FireBallDefVector* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) CCooldownXBossFireBallDef* fn_71004c095c(FireBallDefVector* self, u32 index) { return &self->GrowAt(index); }
 
 __attribute__((flatten)) void fn_71004bd2f0(FireBallDefVector* self, const FireBallDefVector* other) {
     self->data = nullptr;

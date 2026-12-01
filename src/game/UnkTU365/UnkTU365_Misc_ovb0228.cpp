@@ -2,7 +2,6 @@
 // generator's data: edge cursors and polygon segments, node lists with an allocator, growable arrays
 // of records and their copies, and the hash of the edge-kind names. Names and layouts are
 // placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 #include "base/UnkVtableList.h"
 
@@ -657,7 +656,8 @@ struct UnkKeyCtor_b0228 {
     ~UnkKeyCtor_b0228() { fn_71002874dc(this); }
 };
 
-UnkKeyCtor_b0228* fn_71002a0a00(base::global::CRntVector<UnkKeyCtor_b0228>* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkKeyCtor_b0228* fn_71002a0a00(base::global::CRntVector<UnkKeyCtor_b0228>* self, u32 index) { return &self->GrowAt(index); }
 
 // ---- fn_71002aa0a4 ----
 using base::global::CStrId;

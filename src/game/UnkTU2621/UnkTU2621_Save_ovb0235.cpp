@@ -4,7 +4,6 @@
 // caller's callback); fn_7100fc38e0 runs a save command by its kind; fn_7100fc3b00 reads every file of a
 // directory walk into the loader and fn_7100fc44b4 copies them across; fn_7100fc6fc0 and fn_7100fc6e20 copy
 // and append a 0x208-byte request entry. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkNoArg.h"
 #include "base/UnkRegistry.h"
 #include "base/global/CRntVector.h"

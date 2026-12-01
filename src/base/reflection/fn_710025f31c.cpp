@@ -21,6 +21,8 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkBoundValueArray.h"
+#include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
 #include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"
@@ -28,6 +30,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkValuePairRef.h"
 #include "game/UnkValuesIdArrays.h"
+#include "game/UnkVectorPair.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -138,12 +141,6 @@ using UnkU32ValueStringPair = UnkValuePairRef<u32, UnkValueString>;
 // A value and an optional external array, with a pair referring to both: assignment copies the
 // value and the array pointer and rebinds the pair. The in-place array frees its storage.
 
-struct UnkBoundValueArray {
-    u32 value;
-    UnkFreedVector<u32>* array;
-    UnkValuePairRef<u32, UnkFreedVector<u32>> pair;
-};
-
 static inline UnkBoundValueArray* Assign(UnkBoundValueArray* self, const UnkBoundValueArray* other) {
     if (self != other) {
         self->value = other->value;
@@ -155,12 +152,6 @@ static inline UnkBoundValueArray* Assign(UnkBoundValueArray* self, const UnkBoun
     }
     return self;
 }
-
-struct UnkBoundValueString {
-    u32 value;
-    UnkFreedString* string;
-    UnkValuePairRef<u32, UnkFreedString> pair;
-};
 
 static inline UnkBoundValueString* Assign(UnkBoundValueString* self, const UnkBoundValueString* other) {
     if (self != other) {
@@ -176,12 +167,6 @@ static inline UnkBoundValueString* Assign(UnkBoundValueString* self, const UnkBo
 
 // A pair of an id and two arrays, set to refer to another pair's referents.
 using UnkPairReleasedStrId = UnkStrIdTwoStep;
-
-struct UnkVectorPair {
-    UnkFreedVector<u32> first;
-    UnkFreedVector<u32> second;
-    u64 unk_0x50[2];
-};
 
 using UnkIdVectorsPair = UnkValuePairRef<UnkPairReleasedStrId, UnkVectorPair>;
 

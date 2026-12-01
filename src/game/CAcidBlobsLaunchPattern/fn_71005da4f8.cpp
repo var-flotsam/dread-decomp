@@ -2,7 +2,6 @@
 // fn_71004a8ddc, fn_71004a8f10, fn_71004a9050, fn_71004a9570, fn_71004a972c, fn_71004a9990 and
 // fn_71004a9a90 in src/game_s2/), for other types: clear, compare, free, move-assign, erase,
 // grow-at, begin and end.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkCollectionIter.h"
 #include "game_s2/UnkOwnedList.h"
 
@@ -52,7 +51,8 @@ bool fn_71005da700(const UnkLists* self, const UnkLists* other) { return Equal(s
 void fn_71005da834(UnkLists* self) { self->Free(); }
 __attribute__((flatten)) UnkLists* fn_71005da974(UnkLists* self, UnkLists* other) { return &(*self = static_cast<UnkLists&&>(*other)); }
 void fn_71005dae94(UnkLists* self, u32 index) { EraseAt(self, index); }
-UnkOwnedList* fn_71005db050(UnkLists* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* fn_71005db050(UnkLists* self, u32 index) { return &self->GrowAt(index); }
 void fn_71005db2b4(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(0, v->data); }
 void fn_71005db3b4(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(v->count, v->data + v->count); }
 
@@ -61,7 +61,8 @@ bool fn_71005e3980(const UnkLists* self, const UnkLists* other) { return Equal(s
 void fn_71005e3ab4(UnkLists* self) { self->Free(); }
 __attribute__((flatten)) UnkLists* fn_71005e3bf4(UnkLists* self, UnkLists* other) { return &(*self = static_cast<UnkLists&&>(*other)); }
 void fn_71005e4114(UnkLists* self, u32 index) { EraseAt(self, index); }
-UnkOwnedList* fn_71005e42d0(UnkLists* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* fn_71005e42d0(UnkLists* self, u32 index) { return &self->GrowAt(index); }
 void fn_71005e4534(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(0, v->data); }
 void fn_71005e4634(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(v->count, v->data + v->count); }
 
@@ -70,6 +71,7 @@ bool fn_71005ee9ac(const UnkLists* self, const UnkLists* other) { return Equal(s
 void fn_71005eeae0(UnkLists* self) { self->Free(); }
 __attribute__((flatten)) UnkLists* fn_71005eec20(UnkLists* self, UnkLists* other) { return &(*self = static_cast<UnkLists&&>(*other)); }
 void fn_71005ef140(UnkLists* self, u32 index) { EraseAt(self, index); }
-UnkOwnedList* fn_71005ef2fc(UnkLists* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* fn_71005ef2fc(UnkLists* self, u32 index) { return &self->GrowAt(index); }
 void fn_71005ef560(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(0, v->data); }
 void fn_71005ef660(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(v->count, v->data + v->count); }

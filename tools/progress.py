@@ -218,7 +218,7 @@ def print_origin(o: dict, overall: dict) -> None:
               f"{v['m']['bytes'] / 1e6:.2f} MB | {share:.1f}% |")
 
 
-STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment")
+STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "inlining")
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {

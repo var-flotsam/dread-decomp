@@ -5,36 +5,10 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "game/UnkReleasedStrIdT.h"
 #include "types.h"
 
 using namespace base::global;
-
-// A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement).
-template <StringPool** Pool>
-struct UnkReleasedStrIdT {
-    StringPoolEntry* data;
-
-    // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
-    // reloads the pool.
-    UnkReleasedStrIdT(UnkReleasedStrIdT&& other) {
-        StringPoolEntry* d = other.data;
-        data = d;
-        other.data = &(*Pool)->empty;
-    }
-    ~UnkReleasedStrIdT() {
-        if (StringPool* pool = *Pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = *Pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;
 using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;

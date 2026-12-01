@@ -2,7 +2,6 @@
 // arrays they live in. The polygons are 0x48-byte records (a vertex array of 12-byte points, a
 // closed flag at 0x2c, a dirty flag at 0x2d, bounds at 0x30 and the winding state at 0x40); the
 // arrays are base::global::CRntVector's layout. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -258,7 +257,8 @@ struct UnkVertex12 {
 struct UnkPointSet_b61 : base::global::CRntVector<UnkVertex12> {};
 
 // The vertex at index, growing the array to it first.
-__attribute__((noinline)) void* fn_7100118950(UnkPointSet_b61* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) void* fn_7100118950(UnkPointSet_b61* self, u32 index) {
     return &self->GrowAt(index);
 }
 
