@@ -1,15 +1,11 @@
 // Static initialiser of the unit of the animtree::CAnimatedNodeDef::EAnimNodeType.
 #include "../../../game_s7/UnkStaticInitS7.h"
+#include "../../../game_s7/UnkStatics_71002d4770.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71002d4770 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_71002d4770 g_unk_71726a9100 __attribute__((visibility("hidden")));
 extern char g_unk_71726a8f98[];
 namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : u32; }
