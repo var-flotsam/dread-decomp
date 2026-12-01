@@ -16,9 +16,17 @@ using base::global::CStrId;
 extern char g_unk_7101a94758[];  // the component's vtable
 
 struct UnkWaterPuzzle_b43a3 {
-    u8 pad_0x0[0x14];
-    bool field_0x14;
-    u8 pad_0x15[0x2b];
+    const CStrId* id;
+    f32 value;          // 0x8
+    f32 scale;          // 0xc
+    f32 inv_scale;      // 0x10
+    bool flag_0x14;
+    u64 field_0x18;
+    u64 field_0x20;
+    u32 capacity;       // 0x28
+    bool enabled;       // 0x2c
+    u32 step;           // 0x30
+    base::IAllocator* allocator;  // 0x38
 };
 void fn_71002b2afc(UnkWaterPuzzle_b43a3* self, const CStrId& id, f32 a, f32 b);
 
@@ -53,5 +61,5 @@ void fn_7100aa5338(UnkWaterPlatformUsable_b43a3* self) {
     self->min[1] = 3.4028235e38f;
     self->max[0] = -3.4028235e38f;
     self->max[1] = -3.4028235e38f;
-    self->puzzle.field_0x14 = true;
+    self->puzzle.flag_0x14 = true;
 }
