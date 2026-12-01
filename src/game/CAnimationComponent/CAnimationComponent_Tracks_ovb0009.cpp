@@ -395,7 +395,7 @@ UnkReflValue fn_710117bef8(char* obj, UnkReflValue* const* args) {
     const CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;
@@ -424,7 +424,7 @@ struct UnkAnimComponent_b1c8 {
 // Stores the value in place when `v` already holds a compatible type, else rebuilds it.
 static inline void SetValue(UnkReflValue* v, const CType* t, const void* obj) {
     const CType* cur = reinterpret_cast<const CType*>(v->type);
-    if (cur && v->field_0x14 == 0 &&
+    if (cur && v->by_reference == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                   : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(v, t, obj);

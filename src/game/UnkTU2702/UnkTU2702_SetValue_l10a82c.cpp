@@ -30,8 +30,8 @@ template <class T>
 static inline T* ValueData(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    if (value->field_0x14 == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8)
-        return static_cast<T*>(value->field_0x0);
+    if (value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8)
+        return static_cast<T*>(value->data);
     return reinterpret_cast<T*>(value);
 }
 

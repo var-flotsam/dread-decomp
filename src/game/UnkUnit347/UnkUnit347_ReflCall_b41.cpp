@@ -15,8 +15,8 @@ UnkEnumType* fn_71002295ac();  // the signature src/game_s7/fn_710024cc40.cpp de
 static inline __attribute__((always_inline)) void* ArgPtr_b41a1(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -29,7 +29,7 @@ UnkReflValue fn_7100264040(void*, char* obj, UnkReflValue* const* args) {
     const auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71002295ac());
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;

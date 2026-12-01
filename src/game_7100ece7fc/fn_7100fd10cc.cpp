@@ -27,8 +27,8 @@ static void ConstructBlock(UnkEntryBlock_0x60* block) {
 
 void fn_7100fd10cc(UnkEntry_0x150* self, s32 kind) {
     self->kind = kind;
-    self->value.field_0x14 = 1;
-    self->value.field_0x0 = nullptr;
+    self->value.by_reference = 1;
+    self->value.data = nullptr;
     self->value.type = nullptr;
     self->value.kind = 2;
     self->field_0x30 = false;

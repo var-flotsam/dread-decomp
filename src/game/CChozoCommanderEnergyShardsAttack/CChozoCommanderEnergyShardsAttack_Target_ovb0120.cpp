@@ -50,7 +50,7 @@ static inline u32 PosY(const UnkShardsOwner_ovb0120* owner) {
     return reinterpret_cast<const u32*>(owner)[0x54 / 4];
 }
 
-bool fn_710042b1a0(UnkShardsAttack_ovb0120* self, UnkShardsTarget_ovb0120* out) {
+bool CChozoCommanderEnergyShardsAttack_ComputeDesiredAttackPos(UnkShardsAttack_ovb0120* self, UnkShardsTarget_ovb0120* out) {
     ReflectedObject* ai = self->owner->ai;
     bool isCommander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708());
     UnkShardsRange_ovb0120* range = &reinterpret_cast<UnkShardsAI_ovb0120*>(isCommander ? ai : nullptr)->range;

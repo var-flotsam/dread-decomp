@@ -49,8 +49,8 @@ struct UnkRemovedOwner_b60 {
 static inline __attribute__((always_inline)) void* ArgPtr_b60(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -87,7 +87,7 @@ UnkReflValue fn_7100264100(void*, char* obj, UnkReflValue* const* args) {
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &removed, false);
     return r;

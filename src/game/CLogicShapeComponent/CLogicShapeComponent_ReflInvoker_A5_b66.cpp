@@ -51,9 +51,9 @@ UnkReflValue fn_71009158dc(void*, char* obj, UnkReflValue* const*) {
         }
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

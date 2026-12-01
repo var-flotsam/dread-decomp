@@ -10,8 +10,8 @@ using base::reflection::UnkReflValue;
 static inline __attribute__((always_inline)) void* ArgPtr_A5p_b64(UnkReflValue* arg, const char* type) {
     if (!type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -31,7 +31,7 @@ static inline __attribute__((always_inline)) UnkReflValue InvokeInt2_A5p_b64(cha
     const CType* int_type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, int_type, &result, false);
     return r;

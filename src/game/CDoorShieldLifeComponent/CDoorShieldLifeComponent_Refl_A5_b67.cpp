@@ -16,8 +16,8 @@ struct UnkDoorLife_b44a2;
 struct UnkDoorLock;
 
 static inline __attribute__((always_inline)) void* ArgPtr_A5_b67(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -31,7 +31,7 @@ UnkReflValue fn_71008dc7b0(void*, char* obj, UnkReflValue* const* args) {
     const CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &result, false);
     return r;
@@ -47,7 +47,7 @@ UnkReflValue fn_71008dca58(void*, char* obj, UnkReflValue* const*) {
     const CType* type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &one, false);
     return r;

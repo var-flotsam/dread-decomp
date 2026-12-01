@@ -128,7 +128,7 @@ struct UnkBurstParams_l42880c {
         const CType* t = fn_7100701c54();
         UnkReflValue* v = &target;
         const CType* cur = reinterpret_cast<const CType*>(v->type);
-        if (cur && v->field_0x14 == 0 &&
+        if (cur && v->by_reference == 0 &&
             (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                       : fn_710009d52c(t, cur))) {
             fn_71000a1cc8(v, t, &point);

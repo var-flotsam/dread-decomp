@@ -146,7 +146,7 @@ static inline void SnapToSegment(const UnkSegment2D& segment, CVector3D& point) 
 // else by rebuilding it.
 static inline void SetValue(UnkReflValue* value, const CType* type, const void* object) {
     const CType* current = reinterpret_cast<const CType*>(value->type);
-    if (current && value->field_0x14 == 0 &&
+    if (current && value->by_reference == 0 &&
         (current == type ? type->m_copyAssign != nullptr : fn_710009d52c(type, current))) {
         fn_71000a1cc8(value, type, object);
     } else {

@@ -28,7 +28,7 @@ UnkReflValue fn_7100e7c6fc(void*, char* obj) {
         values.PushBack(v);
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, &g_unk_7101d5d978, &values, false);

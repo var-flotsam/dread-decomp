@@ -50,7 +50,7 @@ static inline bool IsKindOf(const CType* type, const base::reflection::CClass* (
 static inline void* ValueAddress(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    return value->field_0x14 == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->field_0x0
+    return value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->data
                                                                                            : value;
 }
 

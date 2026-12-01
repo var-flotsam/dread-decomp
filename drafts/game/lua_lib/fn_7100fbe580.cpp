@@ -18,10 +18,10 @@ struct UnkLuaArgValue_lfbe580 {
     UnkReflValue value;
 
     UnkLuaArgValue_lfbe580() {
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
     }
     UnkLuaArgValue_lfbe580(UnkLuaArgValue_lfbe580&& other) { fn_71000a179c(&value, &other.value); }
     ~UnkLuaArgValue_lfbe580() { fn_71000a1c60(&value); }
@@ -55,8 +55,8 @@ struct UnkLuaArgReader_lfbe580 {
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
+        return v->data;
     return v;
 }
 

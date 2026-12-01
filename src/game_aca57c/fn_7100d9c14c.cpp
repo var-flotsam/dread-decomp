@@ -39,7 +39,7 @@ template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue GetWord(UnkArgument_d9c14c* argument, const void* descriptor) {
     u32 value = *reinterpret_cast<u32*>(argument->field_0x8 + Offset);
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, static_cast<const CType*>(descriptor), &value, 0);

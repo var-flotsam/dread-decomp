@@ -45,8 +45,8 @@ UnkReflValue fn_7101115758(void*, char* obj, UnkReflValue* const* args) {
     const CStrId* id;
     if (!a[1].type)
         id = nullptr;
-    else if (a[1].field_0x14 == 1 || *reinterpret_cast<const u64*>(a[1].type + 0x18) > 8)
-        id = static_cast<const CStrId*>(a[1].field_0x0);
+    else if (a[1].by_reference == 1 || *reinterpret_cast<const u64*>(a[1].type + 0x18) > 8)
+        id = static_cast<const CStrId*>(a[1].data);
     else
         id = reinterpret_cast<const CStrId*>(&a[1]);
     void* entries = target->field_0x1610;
@@ -68,8 +68,8 @@ UnkReflValue fn_71011158f8(void*, char* obj, UnkReflValue* const* args) {
     const CStrId* id;
     if (!a->type)
         id = nullptr;
-    else if (a->field_0x14 == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
-        id = static_cast<const CStrId*>(a->field_0x0);
+    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+        id = static_cast<const CStrId*>(a->data);
     else
         id = reinterpret_cast<const CStrId*>(a);
     if (CLogicPathComponent_FindById(id))

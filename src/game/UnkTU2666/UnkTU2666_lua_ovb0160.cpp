@@ -714,7 +714,7 @@ static inline u64 TypeSize(const CType* type) {
 }
 static inline void* ValuePtr(UnkReflValue& v) {
     const CType* type = reinterpret_cast<const CType*>(v.type);
-    return type ? ((v.field_0x14 == 1 || TypeSize(type) > 8) ? v.field_0x0 : &v.field_0x0) : nullptr;
+    return type ? ((v.by_reference == 1 || TypeSize(type) > 8) ? v.data : &v.data) : nullptr;
 }
 
 namespace lua_bind {

@@ -22,7 +22,7 @@ inline void DestroyValue_l12f960(UnkReflValue* v) {
         bool released = fn_7100deabe4(g_unk_7101d47310);
         void* payload = nullptr;
         if (v->type)
-            payload = (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8) ? v->field_0x0 : v;
+            payload = (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8) ? v->data : v;
         if (released) {
             fn_7100232124(static_cast<UnkBoundObj*>(payload));
         } else if (payload) {

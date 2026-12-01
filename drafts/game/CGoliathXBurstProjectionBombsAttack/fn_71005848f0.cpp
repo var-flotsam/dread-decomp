@@ -52,10 +52,10 @@ struct UnkBombsParams_l5848f0 {
         field_0x1c = false;
         vtable = g_unk_7101a25b38 + 2;
         field_0x3c = false;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         field_0x3e = false;
         field_0x40 = false;
         field_0x68 = false;

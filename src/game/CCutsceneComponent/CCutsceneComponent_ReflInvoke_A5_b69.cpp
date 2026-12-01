@@ -11,8 +11,8 @@ using base::reflection::UnkReflValue;
 void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* self, u32 a, u32 b, bool flag);
 
 static inline __attribute__((always_inline)) void* ArgPtr_A5_b69(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -24,10 +24,10 @@ UnkReflValue CCutsceneComponent_InvokeOnExtraActorVisibilityPerTakeChanged(void*
     bool flag = *static_cast<const bool*>(ArgPtr_A5_b69(&a[2]));
     CCutsceneComponent_SetEntryFlagAtCurrentListIndex(self, x, y, flag);
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
@@ -45,8 +45,8 @@ void fn_71007a95f8(UnkCutsceneOwner_A5_b69* self, u32 index, bool a, bool b, boo
 static inline __attribute__((always_inline)) void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -71,9 +71,9 @@ UnkReflValue CCutsceneComponent_InvokeSetExtraActorStatus(void*, char* obj, UnkR
         }
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

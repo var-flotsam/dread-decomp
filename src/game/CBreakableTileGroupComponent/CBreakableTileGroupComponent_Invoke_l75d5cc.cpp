@@ -36,7 +36,7 @@ UnkReflValue fn_710075d5cc(char* obj, UnkReflValue* const* args) {
         ++data->ref_count;
     void* result = fn_7100758b14(self, first, second, &pair, reinterpret_cast<const CStrId*>(&name));
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(&g_unk_71727115d0), result, true);

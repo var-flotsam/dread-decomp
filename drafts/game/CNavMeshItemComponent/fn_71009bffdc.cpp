@@ -195,7 +195,7 @@ static inline void ReadNodeMap(CBlackboard::CSection* section, const CStrId& id,
     const char* type = v->type;
     if (!type)
         return;
-    void* p = v->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->field_0x0 : v;
+    void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
     if (!p)
         return;
     const CType* t = NodeMapType();

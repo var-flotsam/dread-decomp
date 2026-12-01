@@ -225,8 +225,8 @@ void fn_71010e64a4(UnkCamComp6_ovb5* self, const CRntString& name, bool flag) {
 static inline __attribute__((always_inline)) void* ArgPtr_ovb5(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 

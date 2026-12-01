@@ -27,8 +27,8 @@ struct UnkGrabEntryBase_505190 {
 
     UnkGrabEntryBase_505190(u32 index) : vtable(g_unk_7101a47970 + 2), field_0x8(0), index(index) {
         value.kind = 2;
-        value.field_0x14 = 1;
-        value.field_0x0 = nullptr;
+        value.by_reference = 1;
+        value.data = nullptr;
         value.type = nullptr;
     }
 };

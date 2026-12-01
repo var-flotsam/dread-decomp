@@ -148,10 +148,10 @@ struct UnkReflCallable_ovb0102 {
 
 static inline UnkReflValue Empty() {
     UnkReflValue empty;
-    empty.field_0x0 = nullptr;
+    empty.data = nullptr;
     empty.type = nullptr;
     empty.kind = 2;
-    empty.field_0x14 = 1;
+    empty.by_reference = 1;
     return empty;
 }
 
