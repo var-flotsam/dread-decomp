@@ -10,6 +10,7 @@
 #include "game/CActorComponent.h"
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/CCharClassEventPropComponent.h"
+#include "game/CCharClassKraidAttack.h"
 #include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
 #include "game/CGunComponent.h"
@@ -346,7 +347,6 @@ struct UnkSmTunable_b60 {
     u8 pad_0x0[0x2c];
     f32 field_0x2c;
 };
-extern base::reflection::UnkTunable g_unk_71726f3440;
 struct UnkSmTarget_b60 {
     u8 pad_0x0[0x30];
     void* field_0x30;

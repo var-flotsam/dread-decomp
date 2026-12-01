@@ -19,7 +19,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -113,7 +113,7 @@ struct UnkPowerBombGun_l8567ec {
     u8 pad_0x78[0x1880 - 0x78];
     UnkQualifiedId ammo;  // 0x1880
     u8 pad_0x1890[0x18a0 - 0x1890];
-    UnkWeakHandle* bomb;  // 0x18a0
+    WeakHandle* bomb;  // 0x18a0
 };
 static_assert(__builtin_offsetof(UnkPowerBombGun_l8567ec, bomb) == 0x18a0, "layout");
 
@@ -192,11 +192,11 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
         fn_7100305088(self->owner->script, self->script_name.data->text, g_empty_text);
     }
 
-    UnkWeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor));
+    WeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor));
     if (self->bomb != handle) {
         if (handle)
             ++handle->ref_count;
-        if (UnkWeakHandle* old = self->bomb) {
+        if (WeakHandle* old = self->bomb) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }

@@ -6,7 +6,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_71007aa7e4(void* target);
@@ -49,7 +49,7 @@ struct UnkAttachOwner_ldf2f78 {
     u8 detached;     // 0x4a5
     bool field_0x4a6;  // 0x4a6
     bool field_0x4a7;  // 0x4a7
-    UnkWeakHandle* handle;  // 0x4a8
+    WeakHandle* handle;  // 0x4a8
     u8 pad_0x4b0[0xb0];
     UnkScriptName_ldf2f78 callback;  // 0x560
 };
@@ -59,7 +59,7 @@ void fn_7100df2f78(UnkAttachOwner_ldf2f78* self, void* arg, s32 event) {
         return;
 
     UnkWeakTarget* component = nullptr;
-    if (UnkWeakHandle* current = self->handle) {
+    if (WeakHandle* current = self->handle) {
         auto* target = reinterpret_cast<UnkAttachTarget_ldf2f78*>(current->target);
         if (target && target->field_0x1f8)
             component = static_cast<UnkWeakTarget*>(fn_71004067a4(target->field_0x1f8));
@@ -74,7 +74,7 @@ void fn_7100df2f78(UnkAttachOwner_ldf2f78* self, void* arg, s32 event) {
         return;
     }
 
-    UnkWeakHandle* handle = GetWeakHandle(component);
+    WeakHandle* handle = GetWeakHandle(component);
     AssignRef(&self->handle, handle);
     if (handle && handle->target) {
         if (self->field_0x4a6)

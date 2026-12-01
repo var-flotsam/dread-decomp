@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAnimationComponent.h"
+#include "game/CChozoCommanderBeamBurstAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -19,7 +20,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkActorTarget;
@@ -54,7 +55,7 @@ struct UnkBurstEventSelf_ovb0135 {
     UnkActor* owner;
     u8 pad_0x10[0x78];
     u8 field_0x88[0x18];
-    UnkWeakHandle* field_0xa0;
+    WeakHandle* field_0xa0;
     bool fired;  // 0xa8
     u8 pad_0xa9[3];
     u32 field_0xac;
@@ -78,7 +79,7 @@ bool fn_710042a044(UnkBurstEventSelf_ovb0135* self, const UnkBurstEvent_ovb0135*
         fn_7101178e08(anim, 4, 0, 0, -1.0f);
         fn_710117662c(anim, 5, 1, false, false, -1.0f);
     }
-    if (UnkWeakHandle* handle = self->field_0xa0) {
+    if (WeakHandle* handle = self->field_0xa0) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->field_0x88);
         ResetRef(&self->field_0xa0);
@@ -169,7 +170,6 @@ struct UnkBurstStart_ovb0135 {
     u32 field_0x6c;
 };
 
-void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);
 
 struct UnkTunableView_7100428af4 {
     u8 pad_0x0[0x2c];

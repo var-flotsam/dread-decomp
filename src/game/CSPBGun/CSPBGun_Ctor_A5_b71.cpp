@@ -74,5 +74,5 @@ void fn_710085ece0_A5_b71(UnkSPBGunCtor_A5_b71* self) {
     self->field_0x18e0 = 0;
     self->field_0x18e8 = false;
     self->kind = 4;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

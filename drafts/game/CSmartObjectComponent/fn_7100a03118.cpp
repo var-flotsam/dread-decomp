@@ -6,7 +6,7 @@
 #include "game/CElectricReactionComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -14,7 +14,7 @@ using base::global::CStrId;
 // The object a smart object's user is: its link back at +0xe0.
 struct UnkSmartObjectUser_a03118 : UnkWeakTarget {
     u8 pad_0x8[0xd8];
-    UnkWeakHandle* field_0xe0;
+    WeakHandle* field_0xe0;
 };
 
 struct UnkSmartObjectComponent_a03118 {
@@ -23,16 +23,16 @@ struct UnkSmartObjectComponent_a03118 {
     u8 pad_0x38[0x28];
     CStrId target_id;      // 0x60
     u8 pad_0x68[0x48];
-    UnkWeakHandle* target;  // 0xb0
-    UnkWeakHandle* user;    // 0xb8
+    WeakHandle* target;  // 0xb0
+    WeakHandle* user;    // 0xb8
 };
 static_assert(__builtin_offsetof(UnkSmartObjectComponent_a03118, user) == 0xb8, "layout");
 
 // A counted reference held for a scope.
 struct UnkHeldRef_a03118 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    explicit UnkHeldRef_a03118(UnkWeakHandle* p) : ptr(p) {
+    explicit UnkHeldRef_a03118(WeakHandle* p) : ptr(p) {
         if (ptr)
             ++ptr->ref_count;
     }
@@ -53,13 +53,13 @@ bool fn_7100a03118(void* p) {
     auto* self = static_cast<UnkSmartObjectComponent_a03118*>(p);
     if (!(self->target && self->target->target) && self->target_id.data != &g_string_pool->empty) {
         if (UnkWeakTarget* found = FindObject(g_unk_7101d47310->field_0x608, self->target_id.data->Key())) {
-            UnkWeakHandle* handle = GetWeakHandle(found);
+            WeakHandle* handle = GetWeakHandle(found);
             AssignRef(&self->target, handle);
             if (handle && handle->target) {
                 auto* user = reinterpret_cast<UnkWeakTarget*>(
                     fn_71007cfd8c(reinterpret_cast<UnkSmartObjectActor*>(handle->target)));
                 if (user) {
-                    UnkWeakHandle* user_handle = GetWeakHandle(user);
+                    WeakHandle* user_handle = GetWeakHandle(user);
                     AssignRef(&self->user, user_handle);
                     auto* linked =
                         static_cast<UnkSmartObjectUser_a03118*>(user_handle ? user_handle->target : nullptr);

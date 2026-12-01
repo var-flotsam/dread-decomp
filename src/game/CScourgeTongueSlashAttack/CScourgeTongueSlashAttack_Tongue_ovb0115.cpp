@@ -27,7 +27,7 @@
 #include "game/UnkTU394.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
@@ -160,7 +160,7 @@ f32 fn_710069e868(UnkScourgeCharClass_ovb0115* self);
 bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const UnkVec3f* pos,
                    const UnkVec3f* forward, const UnkVec3f* up, f32* distance, bool flag);
 
-void CScourgeTongueSlashAttack_UpdateAim(UnkScourgeSlash_b0115* self, bool aim) {
+void fn_710069afac(UnkScourgeSlash_b0115* self, bool aim) {
     UnkScourgeAI_ovb0115* ai = static_cast<UnkScourgeAI_ovb0115*>(self->actor->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44()))
         return;

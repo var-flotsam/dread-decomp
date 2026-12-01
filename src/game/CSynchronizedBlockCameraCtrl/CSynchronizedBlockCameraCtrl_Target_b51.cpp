@@ -2,12 +2,12 @@
 // `target` (fn_7100d78378), or none when there is no target. Same shape as fn_710097a58c.
 // Names and layouts are placeholders.
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSyncBlockCameraTarget {
     u8 unk_0x0[0x2a0];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void CSynchronizedBlockCameraCtrl_SetTarget(UnkSyncBlockCameraTarget* self, UnkWeakTarget* target) {

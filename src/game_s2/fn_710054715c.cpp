@@ -1,9 +1,9 @@
 // Copy assignment of a record that starts with a weak reference: unless assigned to itself, makes the
 // reference refer to what the other one refers to, then copies the remaining fields.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkRecord_54715c {
-    UnkWeakHandle* field_0x0;
+    WeakHandle* field_0x0;
     u64 field_0x8;
     u32 field_0x10;
     u32 field_0x14;
@@ -23,7 +23,7 @@ UnkRecord_54715c* fn_710054715c(UnkRecord_54715c* self, const UnkRecord_54715c* 
 // The same for a record in another unit with three words and a halfword after the reference
 // (fn_7100ab805c).
 struct UnkRecord_7100ab805c {
-    UnkWeakHandle* field_0x0;
+    WeakHandle* field_0x0;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;

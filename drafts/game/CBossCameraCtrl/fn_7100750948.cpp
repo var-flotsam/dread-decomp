@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,7 +16,7 @@ struct UnkCameraCtrl;
 
 // A counted reference to a weak handle: an element of the target list.
 struct UnkTargetRef_l750948 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
     UnkTargetRef_l750948(const UnkTargetRef_l750948& other) : p(nullptr) { AssignRef(&p, other.p); }
     ~UnkTargetRef_l750948() {
         if (p && --p->ref_count == 0)
@@ -37,7 +37,7 @@ void fn_7100750948(UnkCameraCtrl* ctrl, void* arg) {
 
     UnkTargetRef_l750948* end = targets.data + targets.count;
     for (UnkTargetRef_l750948* it = targets.data; it != end; ++it) {
-        UnkWeakHandle* h = it->p;
+        WeakHandle* h = it->p;
         if ((h ? h->target : nullptr) == target) {
             u32 index = it - targets.data;
             if (index < targets.count) {

@@ -10,6 +10,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassDamageSourcesTrack.h"
 
 using base::global::CStrId;
 
@@ -110,7 +111,7 @@ u32 fn_7101105e44(UnkStruct_7101105e44* self, UnkDamage_7101105e44* d) {
         if (q.result) {
             u32 mask;
             {
-                UnkIdCopy_7101105e44 id(q.result->sources);
+                UnkIdCopy_7101105e44 id(static_cast<CCharClassDamageSourcesTrack*>(q.result)->sDamageSourcesMask);
                 mask = fn_7100414070(UseStr_7101105e44(id));
             }
             if (!(d->flags & mask))

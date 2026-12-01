@@ -9,3 +9,4 @@ struct UnkCentralUnitProto;
 UnkCentralUnitProto* fn_71007d74b0(void* actor);
 void fn_71007d762c(char*);
 extern void* g_unk_7101a72a18[];
+extern void* g_unk_7101a72d70[];

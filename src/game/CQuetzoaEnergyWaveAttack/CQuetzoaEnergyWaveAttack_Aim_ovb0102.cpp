@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/UnkMatrix44.h"
+#include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
@@ -98,7 +99,6 @@ bool CQuetzoaEnergyWaveAttack_ComputeAimDirection(UnkEnergyWaveAttack_ovb0102* s
 }
 
 // Whether the wave can travel from `pos` along `dir`.
-bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* self, const UnkVec3_ovb0102* pos, const UnkVec3_ovb0102* dir);
 
 // Updates the wave: re-aims from the owner's position at the target and keeps the new direction
 // when the wave can travel along it.

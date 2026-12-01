@@ -18,7 +18,7 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;

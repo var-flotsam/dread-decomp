@@ -24,7 +24,7 @@
 #include "game/UnkTU2578.h"
 #include "game/UnkTU2747.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -157,7 +157,7 @@ struct UnkPowerDescCompositionShow {
     u8 pad_0x0[0x2b0];
     bool shown;  // 0x2b0
     u8 pad_0x2b1[0x7];
-    UnkWeakHandle* focus;  // 0x2b8
+    WeakHandle* focus;  // 0x2b8
     u8 pad_0x2c0[0x38];
     base::UnkDeferredSet<void>* watch_0x2f8;
     u8 pad_0x300[0x10];
@@ -181,7 +181,7 @@ static inline UnkGuiDisplayObject* AsContainer(UnkGuiDisplayObject* obj) {
 void CPowerDescriptionComposition_Show(UnkPowerDescCompositionShow* self) {
     fn_71011cdce8(self->AsObject(), true);
     fn_71011cdc30(self->AsObject(), true);
-    if (UnkWeakHandle* focus = g_unk_717271e8f8->field_0x230) {
+    if (WeakHandle* focus = g_unk_717271e8f8->field_0x230) {
         if (UnkWeakTarget* target = focus->target)
             AssignRef(&self->focus, GetWeakHandle(target));
     }
@@ -227,7 +227,7 @@ struct UnkPowerDescCompositionClose {
     u8 on_close[0x80];  // 0x230
     bool shown;  // 0x2b0
     u8 pad_0x2b1[0x7];
-    UnkWeakHandle* focus;  // 0x2b8
+    WeakHandle* focus;  // 0x2b8
 
     UnkGuiDisplayObject* AsObject() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
     UnkGuiDisplayObject* FocusTarget() {
@@ -268,7 +268,7 @@ bool fn_7100b64290(UnkPowerDescCompositionClose* self) {
     self->shown = false;
     UnkPowerDescMenuState* menu = reinterpret_cast<UnkPowerDescMenuState*>(fn_7100deac84(g_unk_7101d47310));
     if (menu->state == 8) {
-        UnkWeakHandle* focus = self->focus;
+        WeakHandle* focus = self->focus;
         if (focus && focus->target &&
             IsA<fn_71011fe904>(reinterpret_cast<UnkGuiDisplayObject*>(focus->target))) {
             UnkGuiDisplayObject* samus =

@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101a1eeb0[];
+extern const char g_unk_7101a20090[];  // the box class's vtable

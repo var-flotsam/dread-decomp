@@ -11,7 +11,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
@@ -57,10 +57,10 @@ void fn_71005b39d8(UnkBraidStart_ovb0132* self) {
         UnkBraidLink_ovb0132* link = &self->link;
         link->context = self;
         link->callback = fn_71005b4608;
-        if (UnkWeakHandle* handle = self->handle.handle) {
+        if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
+            if (WeakHandle* p = self->handle.handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle.handle = nullptr;

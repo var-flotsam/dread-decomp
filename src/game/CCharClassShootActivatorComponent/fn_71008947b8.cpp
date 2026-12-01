@@ -10,6 +10,7 @@
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkId.h"
+#include "game/UnkMovedPairRef.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
@@ -252,11 +253,6 @@ void fn_71008abd5c(UnkEntryVector* v, UnkMovedEntry* value, u32 index) {
 struct UnkMovedPair {
     u32 value;
     UnkMovedEntry entry;
-};
-
-struct UnkMovedPairRef {
-    u32* value;
-    UnkMovedEntry* entry;
 };
 
 // Moves either form into an owned pair.

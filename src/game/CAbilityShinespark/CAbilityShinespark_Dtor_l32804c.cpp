@@ -8,7 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CGameObject.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern char g_unk_7101a232a0[];  // CAbilityShinespark's vtable
@@ -86,11 +86,11 @@ struct UnkShinesparkListener_l32804c {
     void** vtable;
     u64 field_0x8;
     u64 field_0x10;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     void Destroy() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (h->target)
                 fn_710117b3f0(h->target, this);
             Release(handle);

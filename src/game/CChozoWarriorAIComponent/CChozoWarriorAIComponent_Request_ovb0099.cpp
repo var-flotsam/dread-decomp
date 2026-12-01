@@ -9,7 +9,8 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU55.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassTweakShinesparkImpactActionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -64,7 +65,8 @@ void fn_710049aab4(UnkChozoWarriorAI* self, void*, UnkChozoWarriorRequest* reque
             UnkTrackQuery query = {fn_7100c624f8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
             if (query.result &&
-                reinterpret_cast<UnkChozoWarriorStringData*>(query.result->sources.data)->hash ==
+                reinterpret_cast<UnkChozoWarriorStringData*>(
+                    static_cast<CCharClassTweakShinesparkImpactActionTrack*>(query.result)->sAction.data)->hash ==
                     0x1f25561b70bc2b7f) {
                 request->field_0x49 = true;
                 fn_710007b444(request->field_0x4c, &g_unk_71016499f8);
@@ -83,7 +85,7 @@ struct UnkChozoWarriorTarget {
 struct UnkChozoWarriorTracked {
     bool active;
     u32 value;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 struct UnkChozoWarriorAIFull {
@@ -100,7 +102,7 @@ void CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(UnkChozoWarriorAIFull* 
     if (!animation)
         return;
     UnkChozoWarriorTracked& tracked = self->tracked;
-    if (UnkWeakHandle* handle = tracked.handle) {
+    if (WeakHandle* handle = tracked.handle) {
         if (UnkChozoWarriorTarget* target = reinterpret_cast<UnkChozoWarriorTarget*>(handle->target)) {
             if (target->field_0x208)
                 fn_71009e85f4(target->field_0x208, true);

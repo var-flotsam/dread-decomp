@@ -21,7 +21,7 @@ struct UnkAnimArray_ovb0033 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkAnimArray_ovb0033() {
+    ~UnkAnimArray_ovb0033() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~T();
@@ -35,7 +35,7 @@ struct UnkAnimArray_ovb0033 {
 struct UnkAnimRecord_ovb0033 {
     u8 data[0x38];
 
-    __attribute__((always_inline)) ~UnkAnimRecord_ovb0033() {
+    ~UnkAnimRecord_ovb0033() {
         fn_7100004a44(reinterpret_cast<UnkResFormat*>(this));
     }
 };

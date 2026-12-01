@@ -17,7 +17,9 @@
 #include "game/UnkTU357.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU376.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game/UnkTU811.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassEmmyClampPhaseDisplacementFactorTrack.h"
 #include "types.h"
 
 struct UnkMsg_b152;
@@ -65,7 +67,6 @@ base::global::CRntVector<UnkRecord_b0194>* fn_7100563f88(base::global::CRntVecto
 
 using base::global::CFilePathStrId;
 
-extern void* g_unk_7101a49310[];
 
 struct UnkSlot_b0194 {
     u64* target;
@@ -135,11 +136,6 @@ struct UnkTunable_b0194 {
     f32 field_0xa8;
 };
 
-struct UnkClampRange_b0194 {
-    u8 pad_0x0[0x18];
-    f32 low;   // 0x18
-    f32 high;  // 0x1c
-};
 
 struct UnkEmmyAI_b0194 {
     u8 pad_0x0[0x30];
@@ -179,11 +175,11 @@ f32 fn_71005414c8(UnkEmmyAI_b0194* self) {
     animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation) {
         fn_710117b08c(animation, &query);
-        UnkClampRange_b0194* range = reinterpret_cast<UnkClampRange_b0194*>(query.result);
+        auto* range = static_cast<CCharClassEmmyClampPhaseDisplacementFactorTrack*>(query.result);
         if (range) {
-            if (speed <= range->low)
-                return range->low;
-            f32 high = range->high;
+            if (speed <= range->fmin)
+                return range->fmin;
+            f32 high = range->fmax;
             return speed >= high ? high : speed;
         }
     }
@@ -198,7 +194,7 @@ struct UnkNavQuery {
     u8 pad_0x0[0x20];
     UnkNavCallback_b0194 filter;  // 0x20
     u8 pad_0x30[0x28];
-    UnkWeakHandle* target;  // 0x58
+    WeakHandle* target;  // 0x58
     u32 flags;              // 0x60
     u8 pad_0x64[0xf0];
     u32 field_0x154;

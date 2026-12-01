@@ -47,10 +47,11 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTrackLink_b152.h"
-#include "game/UnkTrackRec_b152.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "reflected/CCharClassTweakAirFrictionTrack.h"
+#include "reflected/CCharClassTweakGravityTrack.h"
 #include "types.h"
 #include "game/UnkAbility.h"
 
@@ -133,7 +134,6 @@ struct UnkHitInfo_b152 {
 // The request that fn_710098ae04 takes (as src/game/CSamusGroundMovementState/CParams/CParams_Default_ovb0138.cpp):
 // the reflected params base holding an unset track request, then a derived part.
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 extern void* g_unk_7101a86900[];
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
@@ -315,9 +315,9 @@ f32 fn_71009e5114(UnkMove_b152* self) {
     if (self->actor->field_0x220)
         fn_710117b08c(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), &query);
     if (query.result) {
-        UnkTrackRec_b152* rec = reinterpret_cast<UnkTrackRec_b152*>(query.result);
-        a = rec->field_0x18;
-        b = rec->field_0x1c;
+        auto* rec = static_cast<CCharClassTweakGravityTrack*>(query.result);
+        a = rec->fGravity;
+        b = rec->fMinTimeOnAirToApply;
     } else {
         a = 3700.0f;
     }
@@ -388,8 +388,9 @@ bool fn_71009e73cc(UnkMove_b152* self, UnkVec2_b152* out) {
     if (void* cls = self->actor->field_0x220)
         fn_710117b08c(static_cast<UnkAnimationComponent*>(cls), &query);
     if (query.result) {
-        out->y = reinterpret_cast<UnkTrackRec_b152*>(query.result)->field_0x18;
-        out->x = fn_71009e754c(self) * reinterpret_cast<UnkTrackRec_b152*>(query.result)->field_0x1c;
+        out->y = static_cast<CCharClassTweakAirFrictionTrack*>(query.result)->fFrictionFactor;
+        out->x = fn_71009e754c(self) *
+                 static_cast<CCharClassTweakAirFrictionTrack*>(query.result)->fNonAffectedSpeedFactorFromAirVelocityX;
         return true;
     }
     void* cls = self->actor->field_0x220;
@@ -564,10 +565,10 @@ void fn_71009e9890(UnkMove_b152* self) {
     UnkTrackLink_b152* link = &self->link;
     link->context = self;
     link->callback = fn_71009f115c;
-    if (UnkWeakHandle* handle = link->handle) {
+    if (WeakHandle* handle = link->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = link->handle) {
+        if (WeakHandle* p = link->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             link->handle = nullptr;

@@ -73,9 +73,9 @@ struct UnkStealthMovement_l9e4598 {
     bool scheduled;  // 0x51d4
 };
 
-// Whether a query found a track with sources.
+// Whether a query found a track with an action.
 static inline bool HasSources_l9e4598(const UnkTrackQuery& query) {
-    return query.result && query.result->sources.data != &g_string_pool->empty;
+    return query.result && static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty;
 }
 
 static inline UnkStealthTrack_l9e4598* Track_l9e4598(const UnkTrackQuery& query) {

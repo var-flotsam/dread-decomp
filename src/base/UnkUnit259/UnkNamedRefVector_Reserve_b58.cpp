@@ -67,7 +67,7 @@ struct UnkNamedRef_b58 {
 };
 
 template <StringPool** Pool>
-__attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>* vector, u32 capacity) {
+inline void Reserve(base::global::CRntVector<u8>* vector, u32 capacity) {
     using T = UnkNamedRef_b58<Pool>;
     auto* self = reinterpret_cast<base::global::CRntVector<T>*>(vector);
     if (self->capacity < capacity) {

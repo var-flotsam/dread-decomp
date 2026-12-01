@@ -5,7 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/CSonarTargetComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSonarTargetEntry_b52 {

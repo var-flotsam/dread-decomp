@@ -8,16 +8,12 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGrappleAnswer_b50.h"
+#include "reflected/CCharClassTweakGrappleVisualNodeTrack.h"
 #include "types.h"
 
 struct UnkIdHolder_b50gb {
     u8 pad_0x0[0x30];
     u64 id;
-};
-
-struct UnkGrappleRecord_b50 {
-    u8 pad_0x0[0x18];
-    UnkIdHolder_b50gb* holder;
 };
 
 struct UnkGrappleOwner_b50 {
@@ -42,7 +38,7 @@ UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self) {
     if (UnkAnimationComponent* animation = self->link->owner->animation) {
         UnkTrackQuery query = {fn_7100c5aedc(), nullptr, -1.0f};
         if (fn_710117b08c(animation, &query))
-            id = reinterpret_cast<UnkGrappleRecord_b50*>(query.result)->holder->id;
+            id = static_cast<CCharClassTweakGrappleVisualNodeTrack*>(query.result)->sNode.data->Key();
     }
     if (void* target = self->link->owner->field_0x228)
         fn_710117364c(target, &id, &answer);

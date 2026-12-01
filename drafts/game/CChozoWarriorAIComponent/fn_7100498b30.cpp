@@ -14,7 +14,7 @@
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,7 +22,7 @@ using base::global::CStrId;
 struct UnkObject_71003ad278;
 struct UnkShieldAttack_ovb0130;
 void fn_71003ad278(UnkObject_71003ad278* self);
-void CChozoWarriorDeflectorShieldAttack_ComputeTimelineMotionAbsZ(UnkShieldAttack_ovb0130* self);
+void fn_7100494578(UnkShieldAttack_ovb0130* self);
 void fn_710049d620();
 
 // A colour (its copy constructor makes it passed through memory).
@@ -76,7 +76,7 @@ struct UnkChozoWarriorTrack_l498b30 {
     u32 field_0x18;
     u8 pad_0x1c[4];
     UnkChozoWarriorTrackLink_l498b30 link;  // 0x20
-    UnkWeakHandle* handle;                  // 0x38
+    WeakHandle* handle;                  // 0x38
 };
 
 struct UnkChozoWarriorAI_l498b30 {
@@ -113,7 +113,7 @@ struct UnkChozoWarriorAI_l498b30 {
     u32 field_0x14b48;
     u8 pad_0x14b4c[4];
     UnkChozoWarriorTrackLink_l498b30 link;  // 0x14b50
-    UnkWeakHandle* handle;                  // 0x14b68
+    WeakHandle* handle;                  // 0x14b68
 };
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14999) == 0x14999, "layout");
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, def) == 0x149d0, "layout");
@@ -166,7 +166,7 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     link->context = self;
     link->callback = fn_710049d620;
     UnkWeakTarget* track = self->owner->track;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->handle);
@@ -178,5 +178,5 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
 
     self->field_0x149c8 = 1;
     fn_7100498db8(reinterpret_cast<UnkSelf*>(self));
-    CChozoWarriorDeflectorShieldAttack_ComputeTimelineMotionAbsZ(reinterpret_cast<UnkShieldAttack_ovb0130*>(self->field_0x14ae0));
+    fn_7100494578(reinterpret_cast<UnkShieldAttack_ovb0130*>(self->field_0x14ae0));
 }

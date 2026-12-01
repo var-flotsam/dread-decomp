@@ -9,7 +9,6 @@
 
 struct UnkStateObject;
 struct UnkNode;
-extern void* g_unk_7101a72d70[];
 extern void* g_unk_7101a72ff8[];
 
 struct UnkProfessorDoorComponent {
@@ -29,5 +28,5 @@ void fn_71007ddd8c(UnkProfessorDoorComponent* self) {
     self->field_0x79 = false;
     self->field_0x7a = false;
     self->vtable = g_unk_7101a72ff8 + 2;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

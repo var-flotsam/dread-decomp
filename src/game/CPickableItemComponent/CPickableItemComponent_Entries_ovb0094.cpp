@@ -14,6 +14,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CCharClassBreakableScenarioComponent.h"
 #include "game/CPickableItemComponent.h"
+#include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -216,8 +217,6 @@ struct UnkPickPicked_ovb0094 {
     u8 field_0x250[0x10];
 };
 static_assert(__builtin_offsetof(UnkPickPicked_ovb0094, field_0x250) == 0x250, "UnkPickPicked_ovb0094 layout");
-
-void fn_710082d0ac(UnkPickList_ovb0094* list, void* const& item);
 
 // Stores true under the property g_unk_717273fe08 in the current scenario's section.
 static inline void StorePicked_ovb0094(UnkPickPicked_ovb0094* self) {

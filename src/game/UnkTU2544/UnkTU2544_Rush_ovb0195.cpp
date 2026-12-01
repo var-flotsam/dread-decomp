@@ -24,7 +24,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkVec_710048a194.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -222,7 +222,7 @@ struct UnkRush_b0195 {
     s32 count_0xc74;
     u8 pad_0xc78[0xc80 - 0xc78];
     u8 link_0xc80[0x18];
-    UnkWeakHandle* handle_0xc98;
+    WeakHandle* handle_0xc98;
     u8 pad_0xca0[0xdf0 - 0xca0];
     f32 timer_0xdf0;
     bool flag_0xdf4;
@@ -542,7 +542,7 @@ void fn_7100db8154(UnkRush_b0195* self) {
     if (self->handle_0xc98) {
         if (self->handle_0xc98->target)
             fn_710117b3f0(self->handle_0xc98->target, self->link_0xc80);
-        if (UnkWeakHandle* handle = self->handle_0xc98) {
+        if (WeakHandle* handle = self->handle_0xc98) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }
@@ -580,9 +580,8 @@ static inline UnkUserDataOwner* GetOwner() {
     return g_unk_7101d47308;
 }
 
-// "SurvivalRushRecord", "SurvivalRushTime" and the section's id (as CBossRushManager.cpp has them).
-extern UnkPropertyEx<> g_unk_71727bcac0;
-extern UnkPropertyEx<> g_unk_71727bcb00;
+// "SurvivalRushTime" and the section's id (as CBossRushManager.cpp has them; "SurvivalRushRecord",
+// g_unk_71727bcac0, is in game/UnkTU2544.h).
 
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {

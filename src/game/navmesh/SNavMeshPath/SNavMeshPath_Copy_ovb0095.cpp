@@ -16,8 +16,8 @@ struct UnkNavMeshPathCopy_ovb0095 {
     u8 field_0x10[0x11980 - 0x10];  // record, assigned by fn_71002ad4f4
     u32 word_count;                  // 0x11980
     u16 words[0x86e];                // 0x11984
-    UnkWeakHandle* field_0x12a60;
-    UnkWeakHandle* field_0x12a68;
+    WeakHandle* field_0x12a60;
+    WeakHandle* field_0x12a68;
     void* field_0x12a70;
     void* field_0x12a78;
 };

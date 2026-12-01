@@ -1,8 +1,8 @@
 // CNailongThornsAttack's unit (tools/tu_map.py): a copy assignment of a record holding raw words, a weak reference
-// (+0x48, re-taken through the target's own weak handle, game_s2/UnkWeakHandle.h), more words, a string id (+0x78) and a flag.
+// (+0x48, re-taken through the target's own weak handle, game_s2/WeakHandle.h), more words, a string id (+0x78) and a flag.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -14,7 +14,7 @@ struct UnkNailongRecord_ovb0139 {
     u8 words_0x28[8];          // 0x28
     u8 pad_0x30[8];
     u8 words_0x38[0x10];       // 0x38
-    UnkWeakHandle* target;     // 0x48
+    WeakHandle* target;     // 0x48
     u64 field_0x50;
     u8 words_0x58[0x20];       // 0x58
     CStrId id;                 // 0x78

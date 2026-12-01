@@ -7,39 +7,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkPlainVector.h"
+#include "game/UnkRefObjectId.h"
+#include "game/UnkRefPtr_7100d40ba0.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {  // (the original reloads around the count, as through a union)
-        s32 ref_count;
-    };
-};
-
-struct UnkRefPtr_7100d40ba0 {
-    UnkRefObject* ptr;
-
-    UnkRefPtr_7100d40ba0(UnkRefPtr_7100d40ba0&& other) : ptr(nullptr) { *this = other; }
-    UnkRefPtr_7100d40ba0& operator=(const UnkRefPtr_7100d40ba0& other) {
-        UnkRefObject* p = other.ptr;
-        if (p)
-            ++p->ref_count;
-        if (UnkRefObject* old = ptr) {
-            if (--old->ref_count == 0)
-                old->vf_0x10();
-        }
-        ptr = p;
-        return *this;
-    }
-    ~UnkRefPtr_7100d40ba0() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 using UnkRefPtrIter = base::UnkCollectionIter<UnkRefPtr_7100d40ba0>;
 
@@ -49,7 +20,7 @@ void fn_71002422e4(const base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, UnkR
 
 // Erase (base::refl_Erase, with CRntVector::EraseAt inlined): the pointers after the iterator's
 // index move down one by one.
-__attribute__((always_inline)) static inline void Erase(base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, const UnkRefPtrIter* it) {
+inline static inline void Erase(base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, const UnkRefPtrIter* it) {
     u32 index = it->index;
     if (index < v->count) {
         u64 i = index;
@@ -73,7 +44,7 @@ using UnkPlainVectorIter = base::UnkCollectionIter<UnkPlainVector>;
 using UnkKeyedRefPtrValue = base::UnkIterValue<UnkRefPtr_7100d40ba0, UnkMovedStrId>;
 
 // (base::UnkIterValue's move constructor, inlined.)
-__attribute__((always_inline)) static inline void Move(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) {
+inline static inline void Move(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) {
     using Pair = UnkKeyedRefPtrValue::Value;
     self->state = 0;
     if (other->state == 1) {
@@ -92,17 +63,11 @@ __attribute__((always_inline)) static inline void Move(UnkKeyedRefPtrValue* self
 void fn_7100d410b4(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other);
 // NON_MATCHING(minor): as fn_7100d410b4.
 
-// Equality of two such iterator values: the keys by identity, then the objects' words at 0x10
-// (zero for no object).
-struct UnkRefObjectId : UnkRefObject {
-    u64 field_0x10;
-};
-
-__attribute__((always_inline)) static inline u64 IdOf(const UnkRefPtr_7100d40ba0& p) {
+inline static inline u64 IdOf(const UnkRefPtr_7100d40ba0& p) {
     return p.ptr ? static_cast<UnkRefObjectId*>(p.ptr)->field_0x10 : 0;
 }
 
-__attribute__((always_inline)) static inline bool Equal(const UnkKeyedRefPtrValue* a, const UnkKeyedRefPtrValue* b) {
+inline static inline bool Equal(const UnkKeyedRefPtrValue* a, const UnkKeyedRefPtrValue* b) {
     const UnkMovedStrId* ka = a->state == 2 ? a->ref.index : &a->value.index;
     const UnkMovedStrId* kb = b->state == 2 ? b->ref.index : &b->value.index;
     if (ka->data != kb->data)

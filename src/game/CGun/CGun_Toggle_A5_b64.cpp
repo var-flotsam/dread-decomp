@@ -12,6 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassAddWeaponTimelineSuffixTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -42,7 +43,7 @@ void fn_7100835f94(UnkGunToggle_A5_b64* self, UnkGunToggleArg_A5_b64* arg) {
     query.result = nullptr;
     query.value = -1.0f;
     if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query) && query.result)
-        source = query.result->sources;
+        source = static_cast<CCharClassAddWeaponTimelineSuffixTrack*>(query.result)->sSuffix;
     if (self->first.data == &g_string_pool->empty)
         return;
     if (arg->flag) {

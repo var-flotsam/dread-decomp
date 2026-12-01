@@ -5,14 +5,14 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkHomingMovement_lac20f0 {
     u8 pad_0x0[0x5d8];
-    UnkWeakHandle* target;  // 0x5d8
+    WeakHandle* target;  // 0x5d8
     CStrId point;           // 0x5e0
 };
 

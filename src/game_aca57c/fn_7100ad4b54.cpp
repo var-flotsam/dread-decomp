@@ -25,7 +25,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-__attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType* type, const void* value) {
+inline static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
@@ -66,7 +66,7 @@ UnkReflValue fn_7100d2c880(void* unused, UnkArgument<UnkStateObject>* argument) 
 
 // Flags of the argument's object (at 0xd63d6b, 0xd641c4 and 0xd641c5).
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
+static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
     bool value = argument->field_0x8[Offset];
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
@@ -80,7 +80,7 @@ UnkReflValue fn_7100d6e0d4(void* unused, UnkArgument<UnkVectorSource>* argument)
     return MakeValue(base::reflection::ValueType<base::math::CVector3D>(), &value);
 }
 
-__attribute__((always_inline)) static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
+inline static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
     bool value = argument->field_0x8->vf_0x58();
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
@@ -93,12 +93,12 @@ UnkReflValue fn_7100d691e0(void* unused, UnkArgument<UnkFlagSource>* argument) {
 // The same getters in the CBaseLightComponent unit (unit 1389 of tools/tu_map.py), calling other virtual
 // slots: the slot is read off the object's vtable.
 template <class R, u32 Slot>
-__attribute__((always_inline)) static inline R CallSlot(void* object) {
+static inline R CallSlot(void* object) {
     return (*reinterpret_cast<R (***)(void*)>(object))[Slot / 8](object);
 }
 
 template <u32 Slot>
-__attribute__((always_inline)) static inline UnkReflValue GetVirtualFlagAt(UnkArgument<UnkFlagSource>* argument) {
+static inline UnkReflValue GetVirtualFlagAt(UnkArgument<UnkFlagSource>* argument) {
     bool value = CallSlot<bool, Slot>(argument->field_0x8);
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
@@ -117,7 +117,7 @@ UnkReflValue fn_71008efa44(void* unused, UnkArgument<UnkFlagSource>* argument) {
 // getter is called first, so the class (whose reflected data is at the descriptor) is set up.
 
 template <u32 Size, const base::reflection::CClass* (*GetClass)(), const CType* Descriptor>
-__attribute__((always_inline)) static inline UnkReflValue GetDef(UnkArgument<UnkDefIterValue<Size>>* argument) {
+static inline UnkReflValue GetDef(UnkArgument<UnkDefIterValue<Size>>* argument) {
     void* def = argument->field_0x8->Get();
     GetClass();
     UnkReflValue result;
@@ -153,7 +153,7 @@ struct UnkManager;
 struct UnkMgr_0xf18;
 
 template <class T, T** Instance, u64 Size, void (*Construct)(void*), const CType* (*GetType)(), u32 Flags = 0x3f>
-__attribute__((always_inline)) static inline UnkReflValue GetSingleton() {
+static inline UnkReflValue GetSingleton() {
     void* instance = *Instance;
     if (!instance) {
         instance = fn_71000839a0(Size, Flags);
@@ -178,7 +178,7 @@ UnkReflValue fn_7100d690c4(void* unused, UnkArgument<UnkAngleSource>* argument) 
 // The same getters in the CEmmyAIComponent unit (unit 811 of tools/tu_map.py): flags, and floats
 // copied as words, of the argument's object.
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue GetFloatWord(UnkArgument<bool>* argument) {
+static inline UnkReflValue GetFloatWord(UnkArgument<bool>* argument) {
     u32 value = *reinterpret_cast<u32*>(argument->field_0x8 + Offset);
     return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
@@ -197,7 +197,7 @@ UnkReflValue fn_71005657a4(void* unused, UnkArgument<bool>* argument) { return G
 // Floats two pointers away from the argument's object (copied as words), in the units at
 // 0x71007a.. and 0x71008e.. / 0x71008f...
 template <u32 First, u32 Second, u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue GetChainedFloatWord(UnkArgument<bool>* argument) {
+static inline UnkReflValue GetChainedFloatWord(UnkArgument<bool>* argument) {
     u8* p = *reinterpret_cast<u8**>(argument->field_0x8 + First);
     p = *reinterpret_cast<u8**>(p + Second);
     u32 value = *reinterpret_cast<u32*>(p + Offset);
@@ -214,7 +214,7 @@ UnkReflValue fn_71008fa23c(void* unused, UnkArgument<bool>* argument) { return G
 // (fn_7100a05720, fn_7100a05778, fn_7100a057d0), or fn_7100f10bf4 on a part of it (fn_7100f0f32c,
 // fn_7100f0f380, fn_7100f0f3d4).
 template <u32 Slot>
-__attribute__((always_inline)) static inline UnkReflValue CallSlotGetOne(UnkArgument<UnkFlagSource>* argument) {
+static inline UnkReflValue CallSlotGetOne(UnkArgument<UnkFlagSource>* argument) {
     CallSlot<void, Slot>(argument->field_0x8);
     s32 value = 1;
     return MakeValue(base::reflection::ValueType<s32>(), &value);
@@ -223,7 +223,7 @@ __attribute__((always_inline)) static inline UnkReflValue CallSlotGetOne(UnkArgu
 void fn_7100f10bf4(void* part);
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue CallPartGetOne(UnkArgument<bool>* argument) {
+static inline UnkReflValue CallPartGetOne(UnkArgument<bool>* argument) {
     fn_7100f10bf4(argument->field_0x8 + Offset);
     s32 value = 1;
     return MakeValue(base::reflection::ValueType<s32>(), &value);

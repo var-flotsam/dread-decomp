@@ -31,6 +31,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkV4_b47.h"
+#include "reflected/CCharClassAllowSpeedBoosterTrack.h"
 #include "types.h"
 
 extern char g_unk_7101a23798[];  // the ability's vtable
@@ -153,10 +154,6 @@ void CAbilitySpeedBooster_Destroy(UnkSpeedBooster_ovb0088* self) {
 
 extern const u64 g_unk_7101649008;  // the timeline key of the boost's start
 
-struct UnkSpeedBoosterRecord_ovb0088 {
-    u8 pad_0x0[0x18];
-    bool allow;  // 0x18
-};
 
 struct UnkSpeedBoosterOwner_ovb0088 {
     u8 pad_0x0[0x30];
@@ -184,7 +181,7 @@ void CAbilitySpeedBooster_UpdateActivationTime(UnkSpeedBoosterAbility_ovb0088* s
         UnkTrackQuery query = {fn_7100cea268(), nullptr, -1.0f};
         bool allow;
         if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->actor->field_0x220), &query))
-            allow = reinterpret_cast<UnkSpeedBoosterRecord_ovb0088*>(query.result)->allow;
+            allow = static_cast<CCharClassAllowSpeedBoosterTrack*>(query.result)->bCanIncreaseTime;
         else
             allow = true;
         if (self->charge == 0.0f) {
@@ -209,7 +206,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkOwner;
 struct UnkActorTarget;
-extern const u64 g_unk_7101648ff8;
 extern const u64 g_unk_7101649000;
 struct UnkV4_b47;
 
@@ -278,7 +274,7 @@ void fn_710033b7c4(UnkSpeedBoosterEnd_ovb0088* self, UnkActor* other) {
         if (auto* movement = static_cast<UnkSpeedBoosterEndMovement_ovb0088*>(actor->field_0x1f8))
             fn_7100d7c828(actor, movement->field_0x3a8 ? &g_unk_7101648ff8 : &g_unk_7101649000, false);
         if (other && other->field_0x208 && other->field_0x220) {
-            __builtin_memset(&self->field_0x3a2, 0, sizeof(bool));  // untyped: the class pointer is reloaded
+            self->field_0x3a2 = false;
             fn_7101178e08(static_cast<UnkActorTarget*>(other->field_0x220), 3, 0, 0, -1.0f);
             fn_7101178e08(static_cast<UnkActorTarget*>(other->field_0x220), 2, 0, 0, -1.0f);
         }

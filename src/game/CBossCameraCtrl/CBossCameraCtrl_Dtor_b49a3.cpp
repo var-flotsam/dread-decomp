@@ -5,7 +5,7 @@
 #include "game/CBossCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkRefSlot_b49a3.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkBossCameraCtrl_b49a3 {

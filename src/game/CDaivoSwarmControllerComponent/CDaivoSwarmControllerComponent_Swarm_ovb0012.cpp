@@ -256,7 +256,6 @@ void fn_71004e2630(UnkDaivoLists_b0012* self) {
 // ---- fn_71004e05d8: the navigation-mesh probe ----
 
 // As src/game_hi/fn_7100ebfa7c.cpp defines it (its point and result types are local there).
-struct Vec2_ebfa7c;
 struct Result;
 
 struct UnkNavPoint_b0012 {

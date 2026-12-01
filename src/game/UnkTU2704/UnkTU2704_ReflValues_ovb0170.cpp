@@ -25,7 +25,7 @@
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU365.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -347,12 +347,12 @@ struct UnkWeakRefSlot_06a4 {
     u8 pad_0x0[0x30];
     s32 kind;  // 0x30: 0 none, 2 resolved
     u8 pad_0x34[4];
-    UnkWeakHandle* handle;  // 0x38
+    WeakHandle* handle;  // 0x38
 };
 
 void fn_71011306a4(UnkWeakRefSlot_06a4* self, UnkWeakTarget* target) {
     if (target) {
-        UnkWeakHandle* handle = GetWeakHandle(target);
+        WeakHandle* handle = GetWeakHandle(target);
         AssignRef(&self->handle, handle);
         self->kind = 2;
     } else {

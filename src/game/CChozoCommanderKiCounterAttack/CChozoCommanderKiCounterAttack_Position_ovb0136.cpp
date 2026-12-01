@@ -38,7 +38,7 @@ static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-bool CChozoCommanderKiCounterAttack_ComputeHyperDashPosition(UnkKiCounter_ovb0136* self, UnkVec3f* out) {
+bool fn_710042eea8(UnkKiCounter_ovb0136* self, UnkVec3f* out) {
     ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;

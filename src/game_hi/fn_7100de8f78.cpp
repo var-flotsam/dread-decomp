@@ -44,7 +44,7 @@ extern "C" void __cxa_guard_release(u64* guard);
 extern UnkRefRegistry g_unk_71727bf4d8 __attribute__((visibility("hidden")));
 extern u64 g_unk_71727bee30 __attribute__((visibility("hidden")));
 static UnkRefRegistry& GetRegistry_de8f78() {
-    if (!(*reinterpret_cast<volatile u8*>(&g_unk_71727bee30) & 1) && __cxa_guard_acquire(&g_unk_71727bee30)) {
+    if (!(*reinterpret_cast<u8*>(&g_unk_71727bee30) & 1) && __cxa_guard_acquire(&g_unk_71727bee30)) {
         new (&g_unk_71727bf4d8) UnkRefRegistry;
         __cxa_guard_release(&g_unk_71727bee30);
     }

@@ -11,7 +11,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -95,9 +95,9 @@ struct UnkPbHitVisitor_lab0fdc : UnkPbHitList_lab0fdc {
 
 // A counted reference to a weak handle, held while it is stored.
 struct UnkPbHandleRef_lab0fdc {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkPbHandleRef_lab0fdc(UnkWeakHandle* p) : handle(p) {
+    explicit UnkPbHandleRef_lab0fdc(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -109,13 +109,13 @@ struct UnkPbHandleRef_lab0fdc {
 
 // A slot holding a counted reference to a weak handle.
 struct UnkPbHandleSlot_lab0fdc {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkPbHandleSlot_lab0fdc() : handle(nullptr) {}
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -132,7 +132,7 @@ struct UnkPbTileNode_lab0fdc {
     UnkPbTileNode_lab0fdc* prev;     // 0x18
     UnkPbTileNode_lab0fdc* chain;    // 0x20
 
-    UnkPbTileNode_lab0fdc(u32 id_, UnkWeakHandle* h) : id(id_) {
+    UnkPbTileNode_lab0fdc(u32 id_, WeakHandle* h) : id(id_) {
         handle.Assign(h);
         next = nullptr;
         prev = nullptr;
@@ -176,7 +176,7 @@ struct UnkPowerBombMovement_lab0fdc {
         return nullptr;
     }
 
-    void AddTile(u32 id, UnkWeakHandle* handle) {
+    void AddTile(u32 id, WeakHandle* handle) {
         UnkPbTileNode_lab0fdc** bucket = Bucket(id);
         UnkPbTileNode_lab0fdc* first = *bucket;
         UnkPbTileNode_lab0fdc* node =

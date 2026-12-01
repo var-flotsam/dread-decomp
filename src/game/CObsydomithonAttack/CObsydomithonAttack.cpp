@@ -2,7 +2,7 @@
 // words, shares the listener owner's weak handle unless assigned to itself, then copies the
 // trailing words. Near copy of fn_71006a5b3c
 // (src/game/CShakernautDoubleGroundShockAttack/fn_71006a5828.cpp).
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkBlock32_710062ac28 {
     u64 field_0x0;
@@ -22,7 +22,7 @@ struct CObsydomithonAttack_View {
     u64 field_0x28;
     void** listener_vtable;
     UnkWords_710062ac28 field_0x38;
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     UnkWords_710062ac28 field_0x50;
     u16 field_0x60;
 };

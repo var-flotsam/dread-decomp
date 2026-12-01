@@ -15,7 +15,7 @@
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -76,7 +76,7 @@ struct UnkShockWaveDesc_l4697e8 {
     f32 field_0x130;
     f32 field_0x134;
     u8 pad_0x138[0x188 - 0x138];
-    UnkWeakHandle* owner;  // 0x188
+    WeakHandle* owner;  // 0x188
     bool tinted;  // 0x190
     u8 pad_0x191[0x3];
     CVector4D color;  // 0x194

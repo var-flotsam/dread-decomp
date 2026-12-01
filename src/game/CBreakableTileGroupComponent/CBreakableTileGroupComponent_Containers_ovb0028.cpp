@@ -14,6 +14,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CBreakableTileGroupComponent.h"
 #include "game/UnkTileElem_ovb0028.h"
 #include "game/UnkTileStatesMap_ovb0028.h"
 #include "game_s2/UnkOwnedList.h"
@@ -202,7 +203,6 @@ void fn_710075e804(UnkTileInfoVector_ovb0028* self, UnkTileInfoIter_ovb0028* out
 
 template <class V>
 struct UnkIdMap;
-void fn_7100760774(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 
 static inline void MoveVector(UnkTileElemVector_ovb0028* dst, UnkTileElemVector_ovb0028* src) {
     dst->data = src->data;

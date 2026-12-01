@@ -70,7 +70,7 @@ static inline UnkSceneNode* Node_ovb0081(UnkModel* model) {
 }
 
 static inline UnkItemBase_71011a91c4* Item_ovb0081(UnkModel* model) {
-    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(reinterpret_cast<char*>(model) + 8) : nullptr;
+    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(&model->field_0x8) : nullptr;
 }
 
 void CAreaFXComponent_ClearModelSlots(UnkAreaFXSet_ovb0081* self) {

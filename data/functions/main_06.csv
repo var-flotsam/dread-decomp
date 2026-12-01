@@ -1834,7 +1834,7 @@ address,size,name,name_source,subsystem,status
 0x71006457c4,576,fn_71006457c4,unknown,game/ai?,U
 0x7100645a04,4,fn_7100645a04,unknown,game/ai?,O
 0x7100645a08,580,fn_7100645a08,unknown,game/ai?,U
-0x7100645c4c,1084,fn_7100645c4c,unknown,game/ai?,U
+0x7100645c4c,1084,fn_7100645c4c,unknown,game/ai?,O
 0x7100646088,264,fn_7100646088,unknown,game/ai?,O
 0x7100646190,220,fn_7100646190,unknown,game/ai?,O
 0x710064626c,28,fn_710064626c,unknown,game/ai?,O
@@ -2648,7 +2648,7 @@ address,size,name,name_source,subsystem,status
 0x710066a564,96,fn_710066a564,unknown,game/ai?,O
 0x710066a5c4,4,fn_710066a5c4,unknown,game/ai?,O
 0x710066a5c8,92,fn_710066a5c8,unknown,game/ai?,O
-0x710066a624,316,CRodotukSuckAttack_Reset,inferred,game/ai?,O
+0x710066a624,316,fn_710066a624,unknown,game/ai?,O
 0x710066a760,640,fn_710066a760,unknown,game/ai?,U
 0x710066a9e0,392,CRodotukSuckAttack_Update,inferred,game/ai?,O
 0x710066ab68,896,CRodotukSuckAttack_SetState,inferred,game/ai?,O
@@ -3925,7 +3925,7 @@ address,size,name,name_source,subsystem,status
 0x710069a7e4,260,fn_710069a7e4,unknown,game/ai?,O
 0x710069a8e8,1364,fn_710069a8e8,unknown,game/ai?,U
 0x710069ae3c,368,CScourgeTongueSlashAttack_CheckWithFlatDistanceToTarget,inferred,game/ai?,O
-0x710069afac,460,CScourgeTongueSlashAttack_UpdateAim,inferred,game/ai?,O
+0x710069afac,460,fn_710069afac,unknown,game/ai?,O
 0x710069b178,436,fn_710069b178,unknown,game/ai?,O
 0x710069b32c,12,fn_710069b32c,unknown,game/ai?,O
 0x710069b338,216,CScourgeTongueSlashAttack_UpdateStateMachine,inferred,game/ai?,O
@@ -5621,7 +5621,7 @@ address,size,name,name_source,subsystem,status
 0x71006e6020,356,CXParasiteAIComponent::refl_InitClass,reflection,game/ai,O
 0x71006e6184,612,fn_71006e6184,unknown,game/ai?,O
 0x71006e63e8,36,fn_71006e63e8,unknown,game/ai?,O
-0x71006e640c,2308,fn_71006e640c,unknown,game/ai?,U
+0x71006e640c,2308,fn_71006e640c,unknown,game/ai?,O
 0x71006e6d10,464,fn_71006e6d10,unknown,game/ai?,O
 0x71006e6ee0,1300,fn_71006e6ee0,unknown,game/ai?,U
 0x71006e73f4,500,XParasiteAI_PickWeightedChoice,inferred,game/ai?,O
@@ -5631,7 +5631,7 @@ address,size,name,name_source,subsystem,status
 0x71006e7e8c,512,fn_71006e7e8c,unknown,game/ai?,U
 0x71006e808c,380,fn_71006e808c,unknown,game/ai?,O
 0x71006e8208,468,fn_71006e8208,unknown,game/ai?,O
-0x71006e83dc,1360,fn_71006e83dc,unknown,game/ai?,U
+0x71006e83dc,1360,fn_71006e83dc,unknown,game/ai?,O
 0x71006e892c,236,fn_71006e892c,unknown,game/ai?,O
 0x71006e8a18,444,fn_71006e8a18,unknown,game/ai?,O
 0x71006e8bd4,696,fn_71006e8bd4,unknown,game/ai?,U

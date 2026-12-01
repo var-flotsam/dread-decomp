@@ -54,7 +54,7 @@ struct UnkKeyedRecords_b60 {
 
 void* fn_71002613ac(UnkKeyedRecords_b60* records, UnkRecord60_b60* record);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b60(UnkReflValue* arg) {
+static inline void* ArgPtr_b60(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

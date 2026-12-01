@@ -8,6 +8,7 @@
 #include "game/UnkTU204.h"
 #include "game/UnkTU225.h"
 #include "game/UnkTU244.h"
+#include "game/UnkTU270.h"
 #include "game/UnkTU307.h"
 #include "game/UnkTU308.h"
 #include "types.h"
@@ -80,9 +81,6 @@ struct UnkCullObject;
 void fn_71001691ac(UnkCullObject* self);  // its constructor
 
 // ---- The view's constructor (fn_71001b76ec) ----
-
-// The vtable of the box class (GOT 0x7101cc7410).
-extern const char g_unk_7101a20090[];
 
 // A box and its corners quantised to tenths (0x38 bytes).
 struct UnkViewBox {
@@ -359,7 +357,7 @@ inline s32 Quantise(f32 v, f32 scale) {
 
 // A cross-section's four corners at the given distance along the view's forward axis, from the
 // right and up axes scaled to the half sizes (r, u): (+r, -u), (+r, +u), (-r, -u), (-r, +u).
-__attribute__((always_inline)) inline void Corners(UnkCullView* self, CVector3D* out, f32 distance, CVector3D r, CVector3D u) {
+inline inline void Corners(UnkCullView* self, CVector3D* out, f32 distance, CVector3D r, CVector3D u) {
     CVector3D eye = Vec(self, 0xa8);
     CVector3D forward = Vec(self, 0xb4);
     CVector3D c = {eye.x + forward.x * distance, eye.y + forward.y * distance, eye.z + forward.z * distance};
@@ -372,7 +370,7 @@ __attribute__((always_inline)) inline void Corners(UnkCullView* self, CVector3D*
 }
 
 // The plane through p0, a and b (its normal cross(a - p0, b - p0), normalised).
-__attribute__((always_inline)) inline void PlaneFrom(UnkPlane* plane, const CVector3D& p0, const CVector3D& a, const CVector3D& b) {
+inline inline void PlaneFrom(UnkPlane* plane, const CVector3D& p0, const CVector3D& a, const CVector3D& b) {
     CVector3D v1 = a - p0;
     CVector3D v2 = b - p0;
     f32 nx = v1.y * v2.z - v1.z * v2.y;

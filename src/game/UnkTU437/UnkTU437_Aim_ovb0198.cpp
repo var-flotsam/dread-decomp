@@ -20,6 +20,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVisitResult_b0040.h"
+#include "reflected/CCharClassUseDC_ShotOrientationTrack.h"
 #include "types.h"
 
 #include <cmath>
@@ -545,10 +546,6 @@ struct UnkAimActor_ovb0198v {
     UnkEntity* entity;  // 0x228
 };
 
-struct UnkAimRecord_ovb0198v {
-    u8 pad_0x0[0x18];
-    bool flat;  // 0x18
-};
 
 struct UnkAimShot_ovb0198v {
     u8 pad_0x0[0x30];
@@ -585,7 +582,7 @@ void fn_710034f374(UnkAimShot_ovb0198v* self) {
     u32 zw = words[8];
     f32 z;
     __builtin_memcpy(&z, &zw, 4);
-    if (z < 1.0f && reinterpret_cast<UnkAimRecord_ovb0198v*>(query.result)->flat) {
+    if (z < 1.0f && static_cast<CCharClassUseDC_ShotOrientationTrack*>(query.result)->bProjectOnXY) {
         f32 x;
         f32 y;
         __builtin_memcpy(&x, &xw, 4);
@@ -732,7 +729,7 @@ struct UnkAimSortOnExit_ovb0198s {
 };
 
 UnkVisitResult_b0040 fn_7100354d04(UnkAimTargets_ovb0198s* self, const UnkAimTarget* entry) {
-    if (!fn_7100354b34(reinterpret_cast<UnkAimFilter*>(reinterpret_cast<u8*>(self) + 0x1210), entry))
+    if (!fn_7100354b34(reinterpret_cast<UnkAimFilter*>(&self->filter), entry))
         return Skip_ovb0198s();
     UnkAimSortOnExit_ovb0198s sorter = {self, 0};
     u32 n = self->array.count;

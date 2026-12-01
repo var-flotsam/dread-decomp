@@ -24,7 +24,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSclawkAI_b44a2;
@@ -51,7 +51,7 @@ struct UnkShelmitMessage_ovb0111 {
 struct UnkShelmitBlock_ovb0111 {
     s32 mode;
     u8 pad_0x4[0x4];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 field_0x10;
     u8 pad_0x14[0x8];
     u32 field_0x1c;
@@ -81,7 +81,7 @@ u32 fn_71006bb668(UnkShelmitAI_ovb0111* self, UnkShelmitMessage_ovb0111* msg) {
             fn_71006ba61c(self);
             if (self->vtable->vf_0x490(self)) {
                 if (self->owner->field_0x220) {
-                    if (UnkWeakHandle* handle = block->handle) {
+                    if (WeakHandle* handle = block->handle) {
                         if (UnkShelmitTarget_ovb0111* target =
                                 reinterpret_cast<UnkShelmitTarget_ovb0111*>(handle->target)) {
                             if (target->field_0x208)
@@ -109,7 +109,7 @@ struct UnkShelmitGrabTarget_ovb0111 {
 struct UnkShelmitGrabState_ovb0111 {
     UnkShelmitGrabTarget_ovb0111* target;  // 0x0
     u8 pad_0x8[0xb8];
-    UnkWeakHandle* handle;  // 0xc0
+    WeakHandle* handle;  // 0xc0
     f32 value;  // 0xc8
     u8 pad_0xcc[0x4];
     f32 cooldown;  // 0xd0

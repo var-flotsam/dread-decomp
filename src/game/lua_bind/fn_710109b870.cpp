@@ -7,7 +7,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2744.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -22,7 +22,7 @@ UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index) {
         CRntString name(path);
         object = CGUIManager_FindDisplayObjectByPath(root, reinterpret_cast<const char* const*>(&name));
     } else if (type == LUA_TUSERDATA) {
-        UnkWeakHandle** ud = static_cast<UnkWeakHandle**>(luaL_checkudata(L, index, "__DisplayObjectType"));
+        WeakHandle** ud = static_cast<WeakHandle**>(luaL_checkudata(L, index, "__DisplayObjectType"));
         if (ud != nullptr && *ud != nullptr)
             return reinterpret_cast<UnkGuiDisplayObject*>((*ud)->target);
     }

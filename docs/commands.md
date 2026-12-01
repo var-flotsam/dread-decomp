@@ -297,6 +297,17 @@ python tools/nearcopy.py --version 2.1.0 LO HI [--min 36] [--top 200]
 python tools/nearcopy.py --version 2.1.0 --refs U O
 ```
 
+### `tools/idiom.py`
+
+Find matched functions whose original code has the instructions a near-miss draft gets wrong.
+
+```sh
+python tools/idiom.py --version 2.1.0 drafts/game/Foo/fn_7101178564.cpp
+python tools/idiom.py --version 2.1.0 0x7101178564           # the draft drafts/INDEX.csv lists for it
+python tools/idiom.py --version 2.1.0 FILE.cpp --top 5 --context 3 [--address ADDR] [--no-lines]
+python tools/idiom.py --version 2.1.0 --reindex              # rebuild the index from scratch
+```
+
 ### `tools/hubs.py`
 
 Hub functions: which `U` functions to match next, from the direct-call graph.
@@ -564,6 +575,7 @@ python tools/fakematch.py --strict            # exit 1 on any barrier-no-comment
 python tools/fakematch.py --unset [PATH...]   # every read of a variable that is not set, by the project
 python tools/fakematch.py --unset --strict --base origin/main
 python tools/fakematch.py --unneeded-barriers [--write] [--list] [PATH...]
+python tools/fakematch.py --unneeded-inlining [--write] [--list] [PATH...]
 python tools/fakematch.py PATH...             # only these files or directories
 ```
 
