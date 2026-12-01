@@ -195,7 +195,7 @@ void fn_7100aae6a8(UnkPbMovement3_ovb0015* self) {
         UnkOut_71008651c8 found(0xf);
         CCollisionComponent_CollectRecordsBySecondaryId(reinterpret_cast<UnkStruct_71008651c8*>(container), &g_unk_7172753e28, &found);
         for (UnkStruct_71008651c8_Entry **it = found.data, **end = found.data + found.count; it != end; ++it)
-            fn_7100d35a98(*reinterpret_cast<UnkEntry**>(reinterpret_cast<char*>(*it) + 0x28), false);
+            fn_7100d35a98(reinterpret_cast<UnkEntry*>(reinterpret_cast<UnkCollisionRecord*>(*it)->field_0x28), false);
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(fn_71008640a4(container, &g_unk_7172753e30)), true);
         found.Free();
     }

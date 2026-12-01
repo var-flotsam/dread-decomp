@@ -30,29 +30,34 @@ struct UnkGroundShockerAttack_A3_b66 {
     UnkWeakRef handle;             // +0x58
 };
 
+// Unregisters `link` from what `slot` refers to and drops the reference.
+static inline void DisconnectTrackLink_A3_b66(UnkWeakHandle** slot, UnkGroundShockerLink_A3_b66* link) {
+    if (UnkWeakHandle* handle = *slot) {
+        if (UnkWeakTarget* target = handle->target)
+            fn_710117b3f0(target, link);
+        ResetRef(slot);
+    }
+}
+
+// Makes the attack's handle refer to `track` and registers `link` with it.
+static inline void ConnectTrackLink_A3_b66(UnkGroundShockerAttack_A3_b66* self, UnkWeakTarget* track, UnkGroundShockerLink_A3_b66* link) {
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
+}
+
 void fn_71005a0af4(UnkGroundShockerAttack_A3_b66* self) {
-    fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
+    UnkAttackBase* base = reinterpret_cast<UnkAttackBase*>(self);
+    fn_71003608ac(base);
     self->field_0x30 = 0;
     self->field_0x34 = 1;
-    if (*reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220)) {
+    if (base->field_0x8->field_0x220) {
         UnkGroundShockerLink_A3_b66* link = &self->link;
         link->context = self;
         link->callback = fn_71005a178c;
-        UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
-        if (UnkWeakHandle* handle = self->handle.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
-                if (--p->ref_count == 0)
-                    p->vf_0x10();
-                self->handle.handle = nullptr;
-            }
-        }
-        if (track) {
-            asm("" : "+r"(self));
-            fn_7100316018(track, &self->handle);
-            fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
-        }
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(base->field_0x8->field_0x220);
+        DisconnectTrackLink_A3_b66(&self->handle.handle, link);
+        if (track)
+            ConnectTrackLink_A3_b66(self, track, link);
     }
     self->field_0x38 = -1.0f;
     self->field_0x3c = -1.0f;

@@ -4,7 +4,11 @@
 //
 // The fields are addressed by offset.
 #include "game/CAbilityGhostAura.h"
+#include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/CChozoWarriorDeflectorShieldAttack.h"
+#include "game/CChozoWarriorGlaiveSpinAttack.h"
+#include "game/CChozoWarriorGlaiveWalljumpAttack.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -16,12 +20,7 @@ struct UnkComponent_49d418 {
     u8 field_0x14ae0[0x50];  // constructed by fn_7100494158
 };
 
-struct UnkBossAI_l3ac064;
-void fn_71003ac064(UnkBossAI_l3ac064* self);
 void* fn_7100083990_alloc();
-void fn_7100494c00(void* member);
-void fn_7100495430(void* member);
-void fn_7100494158(void* member);
 
 template <class T>
 static inline T& At(void* base, u64 offset) {

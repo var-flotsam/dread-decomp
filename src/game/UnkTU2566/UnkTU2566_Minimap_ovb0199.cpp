@@ -84,7 +84,6 @@ struct UnkMmOwner_b0199 {
 // The hidden icon kinds (+0xd642c8): found by id, shown again by a callback that erases the kind
 // (fn_71000ce604) and refreshes the map (fn_7100e957a8). Find() returns the slot past the last kind
 // when there is none, and callers compare it with the end through the vector.
-void fn_7100e9565c(base::global::CRntVector<CStrId>* self, const CStrId* id);
 
 struct UnkMmKinds_b0199 : base::global::CRntVector<CStrId> {
     CStrId* Find(const CStrId& id) {
@@ -386,7 +385,6 @@ void fn_7100e9867c(void* world, const CStrId& area) {
 
 // ---- fn_7100e9d578 ----
 // A component callback: for a grapple point component adds its two kinds and refreshes the map.
-void fn_7100e9565c(base::global::CRntVector<CStrId>* self, const CStrId* id);
 
 struct UnkMmOwner3_b0199 {
     u8 unk_0x0[0xd642c8];

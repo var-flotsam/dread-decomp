@@ -5,4 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 f32 fn_7100253ad4(void* source);
+struct UnkRegClass_b0129;
+struct UnkKeyId_b0129;
+// The definition class registered for a class, by its type id (src/game/CActorComponentDef/fn_7100253834.cpp).
+UnkRegClass_b0129* fn_7100253834(const UnkKeyId_b0129* id);
 extern char g_unk_7101a20ba8[];
