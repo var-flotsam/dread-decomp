@@ -29,8 +29,8 @@ struct UnkEventProp_b49 {
     bool launched;
     bool finished;
 
-    __attribute__((always_inline)) void GetFlag(CBlackboard* blackboard, const CStrId& section_id,
-                                                const UnkProperty& property, bool* out) {
+    void GetFlag(CBlackboard* blackboard, const CStrId& section_id,
+                 const UnkProperty& property, bool* out) {
         u64 index = 0;
         u32 n = count;
         if (n) {

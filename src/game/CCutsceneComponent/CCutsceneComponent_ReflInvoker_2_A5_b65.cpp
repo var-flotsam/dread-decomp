@@ -17,7 +17,7 @@ struct UnkCutsceneTarget2_A5_b65 {
     void* field_0x200;
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr2_A5_b65(UnkReflValue* arg) {
+static inline void* ArgPtr2_A5_b65(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;

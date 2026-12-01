@@ -24,7 +24,7 @@ struct UnkReflValueHolder3_b42a1 {
     base::reflection::UnkReflValue value;
     UnkClearedPair_b42a1 pairs[3];
 
-    __attribute__((always_inline)) void Destroy(char* vt) {
+    void Destroy(char* vt) {
         for (int i = 2; i >= 0; --i)
             pairs[i].~UnkClearedPair_b42a1();
         vtable = vt + 0x10;

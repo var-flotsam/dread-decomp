@@ -39,7 +39,7 @@ struct UnkOwnedPtrVector {
 
     // A capacity that doesn't grow past the count (no step) hangs, as CRntVector::PushBack does.
     // Pointers are stored bitwise: the original reloads `count` after each store.
-    __attribute__((always_inline)) void PushBack(UnkChild_9b7ddc* child) {
+    inline void PushBack(UnkChild_9b7ddc* child) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;
@@ -78,7 +78,7 @@ struct UnkChildOwner {
 };
 
 template <void (*Construct)(UnkChild_9b7ddc*, u32, void*, UnkChildOwner*)>
-static inline __attribute__((always_inline)) void AddChild(UnkChildOwner* self, void* arg) {
+static inline void AddChild(UnkChildOwner* self, void* arg) {
     UnkChild_9b7ddc* child = static_cast<UnkChild_9b7ddc*>(fn_71000839a0(0x110, 5));
     Construct(child, self->children.count, arg, self);
     self->children.PushBack(child);

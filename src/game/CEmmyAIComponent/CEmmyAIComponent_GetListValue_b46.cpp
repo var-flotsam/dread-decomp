@@ -12,7 +12,7 @@ struct UnkEmmyAILists_b46a1 {
     UnkFloatList_b46a1 list_0x29610;
 };
 
-static inline __attribute__((always_inline)) bool GetValue(UnkFloatList_b46a1* list, f32* out) {
+static inline bool GetValue(UnkFloatList_b46a1* list, f32* out) {
     if (list->count == 0)
         return false;
     *out = fn_7100030dec(list);

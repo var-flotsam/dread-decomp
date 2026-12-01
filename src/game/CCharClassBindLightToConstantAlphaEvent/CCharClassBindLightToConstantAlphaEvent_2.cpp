@@ -23,7 +23,7 @@ struct UnkIdEventB31 {
 };
 
 template <char* Vtable, class Id, class Tail>
-__attribute__((always_inline)) static inline void ConstructIdEventB31(UnkIdEventB31<Id, Tail>* self,
+static inline void ConstructIdEventB31(UnkIdEventB31<Id, Tail>* self,
                                                               const char* str = "") {
     fn_7100067ea4(self);
     self->vtable = reinterpret_cast<void**>(Vtable) + 2;

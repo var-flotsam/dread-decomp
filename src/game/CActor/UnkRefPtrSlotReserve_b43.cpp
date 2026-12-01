@@ -22,7 +22,7 @@ struct RefSlot_b43a2 {
         Obj* ptr;
     };
 
-    __attribute__((always_inline)) void Assign(Obj* p) {
+    void Assign(Obj* p) {
         if (p) {
             ++p->ref_count;
             if (Obj* old = ptr) {
@@ -32,7 +32,7 @@ struct RefSlot_b43a2 {
             ptr = p;
         }
     }
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (Obj* old = ptr) {
             if (--old->ref_count == 0)
                 delete old;
@@ -50,7 +50,7 @@ struct RefSlotArray_b43a2 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    inline void Reserve(u32 n) {
         if (capacity < n) {
             RefSlot_b43a2<Obj>* p =
                 static_cast<RefSlot_b43a2<Obj>*>(allocator->Allocate((u64)n * sizeof(RefSlot_b43a2<Obj>), 8, flags));

@@ -14,7 +14,7 @@ struct UnkTileArray_A5_b71 {
     u32 flags;
     void* allocator;
 
-    __attribute__((always_inline)) void MoveFrom(UnkTileArray_A5_b71* o) {
+    void MoveFrom(UnkTileArray_A5_b71* o) {
         if (this == o)
             return;
         count = 0;
@@ -74,8 +74,8 @@ struct UnkTileVecFlatMap_A5_b71 {
     }
 };
 
-static inline __attribute__((always_inline)) void CopyFrom_A5_b71(UnkTileVector_A5_b71* self,
-                                                                  const UnkTileVector_A5_b71* o) {
+static inline void CopyFrom_A5_b71(UnkTileVector_A5_b71* self,
+                                   const UnkTileVector_A5_b71* o) {
     if (self == o)
         return;
     self->Clear();

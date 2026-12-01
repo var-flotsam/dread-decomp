@@ -51,7 +51,7 @@ struct UnkDoorEnable_b49 {
     u8 pad_0x684[0x9f8 - 0x684];
     UnkDoorEnableState_b49* state;
 
-    __attribute__((always_inline)) UnkDoorEnableValue_b49* Find(const UnkProperty& property) {
+    UnkDoorEnableValue_b49* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

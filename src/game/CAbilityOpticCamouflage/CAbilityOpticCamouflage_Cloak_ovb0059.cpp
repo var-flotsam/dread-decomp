@@ -83,7 +83,7 @@ struct UnkOpticValueHolder_ovb0059 {
     base::reflection::UnkReflValue value;
     UnkClearedPair_ovb0059 pairs[4];
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (int i = 3; i >= 0; --i)
             pairs[i].~UnkClearedPair_ovb0059();
         vtable = &g_unk_7101a225f8[2];

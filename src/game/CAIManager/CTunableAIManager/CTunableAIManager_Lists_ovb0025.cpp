@@ -79,7 +79,7 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
             n = next;
         }
     }
-    __attribute__((always_inline)) ~UnkItemListBase_b0025() {
+    ~UnkItemListBase_b0025() {
         this->vtable = BaseVtable + 0x10;
         FreeNodes();
         this->count = 0;

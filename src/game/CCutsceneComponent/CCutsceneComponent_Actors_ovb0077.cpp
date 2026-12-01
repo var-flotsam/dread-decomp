@@ -137,17 +137,17 @@ struct UnkCutsceneEntryRef_ovb0077 {
     void (**vtable)(UnkCutsceneEntryRef_ovb0077*);
     u8 pad_0x8[0x80];
 
-    __attribute__((always_inline)) UnkCutsceneEntryRef_ovb0077(const UnkCutsceneEntryRef_ovb0077& other) {
+    UnkCutsceneEntryRef_ovb0077(const UnkCutsceneEntryRef_ovb0077& other) {
         fn_71007abba4(reinterpret_cast<UnkCutsceneEntry_A5_b68*>(this),
                       reinterpret_cast<UnkCutsceneEntry_A5_b68*>(const_cast<UnkCutsceneEntryRef_ovb0077*>(&other)));
     }
-    __attribute__((always_inline)) ~UnkCutsceneEntryRef_ovb0077() { vtable[1](this); }
+    ~UnkCutsceneEntryRef_ovb0077() { vtable[1](this); }
 };
 
 using Entry = UnkCutsceneEntryRef_ovb0077;
 
 // base::global::CRntVector's MoveTo for these entries (copied by fn_71007abba4, then destroyed).
-__attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
+inline static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
     Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;
@@ -164,7 +164,7 @@ __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVec
 }
 
 // base::global::CRntVector::PushBackCopy.
-__attribute__((always_inline)) static inline void PushBack(base::global::CRntVector<Entry>* self, const Entry* value) {
+inline static inline void PushBack(base::global::CRntVector<Entry>* self, const Entry* value) {
     u32 n = self->count;
     u32 old_capacity = self->capacity;
     u32 new_capacity = old_capacity;

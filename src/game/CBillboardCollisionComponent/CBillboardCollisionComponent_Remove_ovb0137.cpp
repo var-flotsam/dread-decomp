@@ -101,8 +101,8 @@ struct UnkBillboardCollision_ovb0137 {
 
 // Takes the entry at `p` out of the map: it goes on the removed list, its bucket's counter drops, it
 // is switched off, and the last pair takes its place.
-static inline __attribute__((always_inline)) void RemoveAt(UnkBillboardCollision_ovb0137* self, UnkEntry** p,
-                                                           UnkEntry* entry) {
+static inline void RemoveAt(UnkBillboardCollision_ovb0137* self, UnkEntry** p,
+                            UnkEntry* entry) {
     UnkBillboardMap_ovb0137& map = self->map;
     self->removed.PushBack(entry);
     --*reinterpret_cast<u32*>(&self->counters.GrowAt(map.keys[(u32)(p - map.values)]->info->id));
