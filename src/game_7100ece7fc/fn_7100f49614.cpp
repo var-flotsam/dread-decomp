@@ -39,10 +39,9 @@ struct UnkValueHolder {
 
 template <u32 StateOffset>
 static inline void Reset(UnkValueHolder<StateOffset>* self) {
-    if (self->state == 2) {
-    } else if (self->state == 1) {
+    if (self->state == 1) {
         self->value.~UnkIdValueBase_0x18();
-    } else {
+    } else if (self->state != 2) {
         return;
     }
     self->state = 0;

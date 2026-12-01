@@ -118,6 +118,69 @@ class ScanTest(unittest.TestCase):
                                       (24, "union", "fn_7100000400"),   # not fn_7100000300: Other's own
                                       (28, "union", "Entry::Count"), (31, "union", "A::A")])
 
+    def test_a_union_reached_through_a_declared_pointer(self):
+        src = ("struct Counted {\n    union {\n        s32 ref_count;\n    };\n};\n"
+               "struct Holder {\n    Counted* counted;\n    Entry* id;\n"
+               "    void Ref() { ++id->ref_count; }\n    void Drop() { --counted->ref_count; }\n};\n")
+        self.assertEqual(kinds(src), [(2, "union", "Counted::(member)"), (10, "union", "Drop")])
+
+    def test_a_steering_form_in_an_inline_helper_steers_its_callers(self):
+        src = ("static inline u32 Peek(Foo* f) {\n    volatile u32 k = f->kind;\n    return k;\n}\n"
+               "u32 Plain(Foo* f) {\n    volatile u32 k = f->kind;\n    return k;\n}\n"
+               "void fn_7100000100(Foo* f) {\n    Use(Peek(f));\n}\n"
+               "void fn_7100000200(Foo* f) {\n    Use(Plain(f));\n}\n"
+               "inline u32 Twice(Foo* f) { return Peek(f) + 1; }\n"
+               "void fn_7100000300(Foo* f) {\n    Use(Twice(f));\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(2, "volatile", "Peek", None), (6, "volatile", "Plain", None),
+                                (10, "volatile", "fn_7100000100", "Peek"),   # not fn_7100000200: Plain is no helper
+                                (15, "volatile", "Twice", "Peek"), (17, "volatile", "fn_7100000300", "Twice")])
+
+    def test_an_operator_helper_is_called_by_an_assignment_to_its_type(self):
+        src = ("struct View {\n    char* copy;\n    union {\n        s32 ref_count;\n    };\n};\n"
+               "struct Element {\n    View* counted;\n"
+               "    Element& operator=(const Element& o) {\n        Assign(o);\n        return *this;\n    }\n"
+               "    void Assign(const Element& o) { --counted->ref_count; }\n};\n"
+               "typedef Pair<Element, u32> ElementValue;\n"
+               "void fn_7100000100(ElementValue* self, const ElementValue* o) {\n    self->Get() = o->value;\n}\n"
+               "void fn_7100000200(ElementValue* self, Element* e) {\n    Element* p = e;\n    self->count = 1;\n}\n"
+               "void fn_7100000300(Element* a, const Element& b) {\n    *a = b;\n}\n")
+        hits = [(h.line, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set()) if h.kind == "union"]
+        self.assertEqual(hits, [(3, "View::(member)", None), (10, "operator=", "Assign"), (13, "Assign", None),
+                                (17, "fn_7100000100", "operator="), (24, "fn_7100000300", "operator=")])
+
+    def test_a_constructor_helper_is_called_by_building_one(self):
+        src = ("struct Slot {\n    u32 v;\n    Slot(void* p) : v(*(u32*)((char*)p + 8)) {}\n};\n"
+               "void fn_7100000100(void* p) {\n    Slot s(p);\n    Use(s);\n}\n"
+               "void fn_7100000200(Slot* s) {\n    Use(s);\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(3, "offset-cast", "Slot::(member)", None),
+                                (6, "offset-cast", "fn_7100000100", "Slot")])
+
+    def test_a_helper_in_a_file_local_header(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "src" / "game").mkdir(parents=True)
+            (root / "include").mkdir()
+            (root / "src" / "game" / "Local.h").write_text(
+                "#pragma once\ninline void Touch(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n")
+            (root / "include" / "Shared.h").write_text(
+                "#pragma once\ninline void Other(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n")
+            src = ("#include \"Local.h\"\n#include \"Shared.h\"\n"
+                   "void fn_7100000100(u64 n) {\n    Touch(n);\n}\n"
+                   "void fn_7100000200(u64 n) {\n    Other(n);\n}\n")
+            old, fakematch.ROOT = fakematch.ROOT, root
+            fakematch._LOCAL_HELPERS.clear()
+            try:
+                hits = [(h.line, h.kind, h.function, h.via)
+                        for h in fakematch.scan_text("src/game/a.cpp", src, set())]
+            finally:
+                fakematch.ROOT = old
+                fakematch._LOCAL_HELPERS.clear()
+        self.assertEqual(hits, [(4, "barrier", "fn_7100000100", "Touch")])
+
     def test_a_union_steers_the_headline(self):
         import progress
         self.assertIn("union", progress.STEERING)

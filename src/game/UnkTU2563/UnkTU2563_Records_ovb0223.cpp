@@ -283,14 +283,15 @@ static inline __attribute__((always_inline)) void ForEachPlace(UnkRoom_b0223* se
             if (!shape)
                 continue;
         }
-        if (ViaTracker && !shape) {
-        } else if (shape->vf_0x18() == 0x10) {
-            fn_7100131020(shape->field_0xa8, rec, rec->field_0x28, true);
-        } else if constexpr (!ViaTracker) {
-            UnkShapeResult_b0223 r = shape->vf_0x28(&shape->field_0x8);
-            // the shape's two corners; the record's points and its index array (+0x28) are the arrays
-            fn_710012f880(reinterpret_cast<const UnkQuadCorners*>(&r), reinterpret_cast<UnkQuadArray<UnkQuadVertex>*>(rec),
-                          reinterpret_cast<UnkQuadArray<u16>*>(rec->field_0x28), true);
+        if (!ViaTracker || shape) {
+            if (shape->vf_0x18() == 0x10) {
+                fn_7100131020(shape->field_0xa8, rec, rec->field_0x28, true);
+            } else if constexpr (!ViaTracker) {
+                UnkShapeResult_b0223 r = shape->vf_0x28(&shape->field_0x8);
+                // the shape's two corners; the record's points and its index array (+0x28) are the arrays
+                fn_710012f880(reinterpret_cast<const UnkQuadCorners*>(&r), reinterpret_cast<UnkQuadArray<UnkQuadVertex>*>(rec),
+                              reinterpret_cast<UnkQuadArray<u16>*>(rec->field_0x28), true);
+            }
         }
         {
             UnkPlaceOwner_b0223* o = comp->owner;

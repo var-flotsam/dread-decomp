@@ -137,7 +137,7 @@ void fn_710087ea38(UnkFan_A4_b74* fan) {
             self->count = 1;
         } else {
             self->tail->next = node;
-            __builtin_memset(&node->next, 0, sizeof(node->next));
+            node->next = nullptr;
             self->tail = node;
             ++self->count;
         }
