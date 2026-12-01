@@ -28,7 +28,7 @@ struct UnkLaserBiteStart_A2_b72 {
     UnkWeakRef handle;         // 0x90
 };
 
-void fn_71004c274c(UnkLaserBiteStart_A2_b72* self) {
+void CCooldownXBossLaserBiteAttack_Start(UnkLaserBiteStart_A2_b72* self) {
     fn_71004c1944(reinterpret_cast<UnkSelf_71004cb554*>(self));
     self->field_0x70 = -1.0f;
     self->field_0x74 = false;
