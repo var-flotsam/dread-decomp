@@ -7,11 +7,11 @@
 #include "types.h"
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 // The component's path ends: the higher (fn_71010fc5fc) and the lower (fn_71010fc554) height.
-bool fn_71010fc5fc(base::reflection::UnkReflObject* component, f32* out);
-bool fn_71010fc554(base::reflection::UnkReflObject* component, f32* out);
+bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
+bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
 struct UnkStatics_7101116680;
@@ -98,7 +98,7 @@ void fn_7101112ab0(void* self);
 bool fn_71011136b8(const UnkCompared_0x48* a, const UnkCompared_0x48* b);
 void fn_7101114588(UnkEntryVector* v, const UnkEntry* value);
 extern u8* g_unk_7172a062e0 __attribute__((visibility("hidden")));
-void fn_710111094c(base::reflection::UnkReflObject* ai, u32 value);
+void fn_710111094c(base::reflection::ReflectedObject* ai, u32 value);
 // Stores the reflected value `b` under the property name `a` in the AI's blackboard (+0x1260); returns false.
 bool fn_710110a82c(char* self, void* a, void* b);
 enum class ELOSMode : u32;

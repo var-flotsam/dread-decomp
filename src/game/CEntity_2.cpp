@@ -357,8 +357,8 @@ UnkVec3f fn_7100d7b844(UnkEntityPos* self) {
 struct UnkActor_710023259c;
 void fn_710023259c(UnkActor_710023259c* self);
 void fn_710023231c(UnkActor_710023259c* self);
-bool fn_7100233230(UnkActor_710023259c* self, base::reflection::UnkReflObject* component);
-void fn_7100232320(UnkActor_710023259c* self, base::reflection::UnkReflObject* component);
+bool fn_7100233230(UnkActor_710023259c* self, base::reflection::ReflectedObject* component);
+void fn_7100232320(UnkActor_710023259c* self, base::reflection::ReflectedObject* component);
 void fn_71002323e0(UnkActor_710023259c* self, bool flag);
 struct UnkStrIdArray {
     base::global::CStrId* data;
@@ -370,8 +370,8 @@ void fn_7100d7822c(UnkActor_710023259c* from, UnkActor_710023259c* to, const Unk
     fn_710023231c(to);
     for (const base::global::CStrId *it = names.data, *end = it + names.count; it != end; ++it) {
         base::global::CStrId name = *it;
-        base::reflection::UnkReflObject* o = fn_710023341c(from, name);
-        if (o) o = fn_710009d50c(o->vf_0x0(), fn_71010c23d0()) ? o : nullptr;
+        base::reflection::ReflectedObject* o = fn_710023341c(from, name);
+        if (o) o = fn_710009d50c(o->refl_GetDynamicClass(), fn_71010c23d0()) ? o : nullptr;
         fn_7100233230(from, o);
         fn_7100232320(to, o);
     }

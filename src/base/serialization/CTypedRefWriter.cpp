@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
@@ -104,7 +104,7 @@ void fn_71000f0648(UnkTypedRefWriter* self) {
                                               UnkTypedRefKey(context->field_0x48, context->field_0x50), 0);
     if (!context->value.type)
         return;
-    if (!fn_710009d50c(reinterpret_cast<const UnkReflObject*>(context->value.type)->vf_0x0(), fn_710009bedc()))
+    if (!fn_710009d50c(reinterpret_cast<const ReflectedObject*>(context->value.type)->refl_GetDynamicClass(), fn_710009bedc()))
         return;
     UnkTypedRefContext* parent;
     if (self->count < 2) {

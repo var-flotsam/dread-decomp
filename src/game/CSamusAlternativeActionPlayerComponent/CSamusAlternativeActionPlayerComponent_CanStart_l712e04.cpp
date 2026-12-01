@@ -16,7 +16,7 @@
 #include "game/UnkTU2547.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkUnit2547;
 void GetHighestCentralUnitValueAndId(UnkUnit2547* self, f32* best, u32* best_id);
@@ -111,8 +111,8 @@ bool fn_7100712e04(UnkAltActionPlayer_l712e04* self) {
     if (UnkGunComponent* gun = owner->gun) {
         if (fn_710084088c(reinterpret_cast<UnkSamusGunComponent_b50*>(gun)))
             return false;
-        UnkReflObject* beam = fn_71008407d8(gun);
-        if (beam && fn_710009d50c(beam->vf_0x0(), fn_7100832034()))
+        ReflectedObject* beam = fn_71008407d8(gun);
+        if (beam && fn_710009d50c(beam->refl_GetDynamicClass(), fn_7100832034()))
             return false;
     }
     UnkAltActionTarget_l712e04* target = *reinterpret_cast<UnkAltActionTarget_l712e04**>(TeamManager() + 0x100);

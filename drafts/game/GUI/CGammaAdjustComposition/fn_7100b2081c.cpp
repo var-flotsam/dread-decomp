@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
@@ -29,7 +29,7 @@ struct UnkGammaCallback_lb2081c {
 
 struct UnkGammaMainMenu_lb2081c {
     u8 pad_0x0[0x540];
-    UnkReflObject* popup;  // 0x540
+    ReflectedObject* popup;  // 0x540
 };
 
 // The GUI flag reference of the game manager: its composition at +0x10.
@@ -52,10 +52,10 @@ void fn_7100b2081c(UnkGammaAdjustComposition_lb2081c* self, UnkGammaInputEvent_l
     CStrId back("#GUI_B_BACK", true);
     CStrId accept("#GUI_A_ACCEPT", true);
     if (fn_7100deac24(g_unk_7101d47310)) {
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-        if (menu && fn_710009d50c(menu->vf_0x0(), fn_7100b34230())) {
-            UnkReflObject* popup = reinterpret_cast<UnkGammaMainMenu_lb2081c*>(menu)->popup;
-            if (popup && fn_710009d50c(popup->vf_0x0(), fn_7100b5e368())) {
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+        if (menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230())) {
+            ReflectedObject* popup = reinterpret_cast<UnkGammaMainMenu_lb2081c*>(menu)->popup;
+            if (popup && fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368())) {
                 CStrId text("#GUI_GAMMA_LABEL_CONFIRM_OPTIONS", true);
                 UnkGammaCallback_lb2081c accept_callback = {self, fn_7100b210a0};
                 UnkGammaCallback_lb2081c back_callback = {self, fn_7100b210a4};

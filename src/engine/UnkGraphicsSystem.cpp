@@ -1030,8 +1030,8 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
 static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
     if (!res)
         return nullptr;
-    const base::reflection::UnkReflObject* obj = reinterpret_cast<const base::reflection::UnkReflObject*>(res);
-    return fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? res : nullptr;
+    const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? res : nullptr;
 }
 
 // The unit's functions the set-up calls (not decompiled yet).
