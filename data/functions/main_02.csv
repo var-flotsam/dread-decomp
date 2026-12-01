@@ -425,7 +425,7 @@ address,size,name,name_source,subsystem,status
 0x710020da14,8,fn_710020da14,unknown,unknown,O
 0x710020da1c,236,fn_710020da1c,unknown,unknown,O
 0x710020db08,60,fn_710020db08,unknown,engine/reflection?,O
-0x710020db44,148,fn_710020db44,unknown,engine/reflection?,M
+0x710020db44,148,fn_710020db44,unknown,engine/reflection?,U
 0x710020dbd8,308,SyncSourceSettingsAndApplyBSphereRadius,inferred,engine/reflection?,O
 0x710020dd0c,52,fn_710020dd0c,unknown,game/components?,O
 0x710020dd40,100,fn_710020dd40,unknown,engine/reflection?,O
@@ -2464,7 +2464,7 @@ address,size,name,name_source,subsystem,status
 0x710025373c,196,fn_710025373c,unknown,game?,O
 0x7100253800,36,fn_7100253800,unknown,game?,O
 0x7100253824,16,fn_7100253824,unknown,game?,O
-0x7100253834,340,fn_7100253834,unknown,game?,m
+0x7100253834,340,fn_7100253834,unknown,game?,M
 0x7100253988,332,CActorComponentDef_CreateByTypeId,inferred,game?,O
 0x7100253ad4,28,fn_7100253ad4,unknown,game?,O
 0x7100253af0,144,CActorComponentDef_ReadFromFile,inferred,game?,O

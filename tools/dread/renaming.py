@@ -22,20 +22,30 @@ original, b in ours), and needs no emulator, no inputs and no game data:
   memory     every store writes the same value to the same address, so memory stays the same in both, except a
              prologue's save of two different callee-saved registers to one frame slot: that slot is then known to
              differ, a restore from it gives back each version's entry value, and any other access to it fails.
+             While such a slot exists, no frame address may escape (sp, or x29 once it points into the frame,
+             copied or added into another register, or stored as a value), on any path: through it a callee or a
+             load not based on sp or x29 could read the slot (review of #830).
+  a tail call   as a call, and x30 must be the same in both (the callee returns there).
 
 What a pass assumes, beyond the two versions placed at the same address with relocations naming the same targets
 (the caller checks those: tools/asmdiff.py check_relocs):
   - capstone's decoding is right: which operands an instruction reads and writes (with corrections here for the
-    compare aliases, read-modify-write instructions, vector lanes and atomics, all of which count as a read);
+    compare aliases, read-modify-write instructions, vector orr/bic with an immediate, vector lanes and atomics,
+    all of which count as a read; tools/tests/test_renaming.py's ROLES checks about 110 forms);
   - callees follow AAPCS64: they read only the argument registers, sp and memory; they preserve x19-x29, sp and
     d8-d15; their results depend only on what they read; a callee-saved register's value is no input to them;
+    they do not walk the frame-pointer chain into this frame, and read above their sp only the stack arguments
+    the caller set;
+  - the caller (tools/equiv_test.py) gives as arguments and results the union of our IR's and the original's own
+    (tools/abi_facts.py: the registers it reads before writing, x0/s0 when its callers may read a result), and
+    the argument registers each callee reads from its facts (every one for an indirect call): those are right;
   - the original does not pass a value no one set as an argument, nor read a result register its callee leaves
     unset (both would be reading garbage);
-  - no access through a pointer reaches a frame slot that holds a callee-saved register's save.
+  - a breakpoint or undefined instruction (brk, udf, hlt) does not return.
 
-Anything the walk cannot follow (an indirect jump, a pc-relative literal load, an implicit register capstone
-reports outside the operands, a frame access whose address is not known while a save differs) is no proof, and
-the caller falls back to testing.
+Anything the walk cannot follow (an indirect jump, a pc-relative literal load, a system call, an implicit register
+capstone reports outside the operands, a frame access whose address is not known while a save differs, a frame
+address escaping while one differs) is no proof, and the caller falls back to testing.
 """
 
 from __future__ import annotations
@@ -59,9 +69,15 @@ READS_DEST = {"movk", "bfi", "bfxil", "bfm", "bfc", "ins", "mla", "mls", "fmla",
               "tbx", "sli", "sri", "bif", "bit", "bsl", "umlal", "smlal", "umlsl", "smlsl", "sqdmlal", "sqdmlsl",
               "sdot", "udot", "saba", "uaba", "sabal", "uabal", "usra", "ssra", "ursra", "srsra", "fcmla", "fmlal",
               "fmlsl", "sadalp", "uadalp", "suqadd", "usqadd"}
+# The vector forms with an immediate of these read their destination too (`orr v0.4s, #1` is v0 |= 1); capstone's
+# access table marks it written only (review of 2026-12-01). Their register forms have a source and do not.
+READS_DEST_IMM = {"orr", "bic"}
 ATOMIC = re.compile(r"^(cas|swp|ld(add|clr|eor|set|smax|smin|umax|umin)|st(add|clr|eor|set|smax|smin|umax|umin))")
 REG_TOKEN = re.compile(r"\b([xwbhsdqv])(\d+)\b")
-TRAPS = {"brk", "udf", "hlt", "hvc", "smc", "svc"}
+TRAPS = {"brk", "udf", "hlt"}
+# A supervisor or hypervisor call returns, with registers the walk knows nothing of: no proof (review of
+# 2026-12-01: `svc` was a trap, so nothing after it was checked).
+SYSTEM_CALLS = {"svc", "hvc", "smc"}
 
 
 class NoProof(Exception):
@@ -107,6 +123,10 @@ def _decode(code: bytes):
 
 
 def _size_of(mnemonic: str, reg: str) -> int:
+    if reg in ("fp", "lr", "sp", "xzr"):
+        return 8
+    if reg in ("wsp", "wzr"):
+        return 4
     if re.match(r"^(ldr|str|ldur|stur|ldar|stlr|ldxr|stxr|ldaxr|stlxr|ldtr|sttr)s?b$", mnemonic) or mnemonic in ("ldrsb", "ldursb"):
         return 1
     if re.match(r"^(ldr|str|ldur|stur|ldar|stlr|ldxr|stxr|ldaxr|stlxr|ldtr|sttr)s?h$", mnemonic) or mnemonic in ("ldrsh", "ldursh"):
@@ -142,6 +162,11 @@ class _Insn:
         self.regs_a: list[str] = []
         compare = a.mnemonic in COMPARES
         rmw_all = bool(ATOMIC.match(a.mnemonic))
+        reads_dest = a.mnemonic in READS_DEST or (
+            a.mnemonic in READS_DEST_IMM and any(o.type == c.ARM64_OP_IMM for o in a.operands)
+            and a.operands and a.operands[0].type == c.ARM64_OP_REG and cs.reg_name(a.operands[0].reg)[:1] in "vqdsbh")
+        self.frame_src: set = set()  # sp or x29 read as a register operand (not a memory base): a frame address
+        #                              (or the frame pointer) copied, added to or stored as a value
         explicit_a, explicit_b = set(), set()
         seen_mem = False
         for k, (x, y) in enumerate(zip(a.operands, b.operands)):
@@ -164,12 +189,14 @@ class _Insn:
                 if compare or (a.mnemonic.startswith(("st", "stl")) and not seen_mem and access == 1):
                     role = "use"
                 elif rmw_all or access in (0, 3) or x.vector_index != -1 \
-                        or (k == 0 and (a.mnemonic in READS_DEST or a.mnemonic.endswith("2"))):
+                        or (k == 0 and (reads_dest or a.mnemonic.endswith("2"))):
                     role = "usedef"
                 elif access == 1:
                     role = "use"
                 else:
                     role = "def"
+                if role in ("use", "usedef") and ra in (("sp",), ("x", 29)):
+                    self.frame_src.add(ra)
                 if role in ("use", "usedef"):
                     self.uses.append((ra, rb))
                 if role in ("def", "usedef"):
@@ -224,14 +251,15 @@ class _Insn:
 
 
 class _State:
-    __slots__ = ("pairs", "junk", "ent_a", "ent_b", "saved", "sp", "fp")
+    __slots__ = ("pairs", "junk", "ent_a", "ent_b", "saved", "sp", "fp", "escaped")
 
-    def __init__(self, pairs, junk, ent_a, ent_b, saved, sp, fp):
+    def __init__(self, pairs, junk, ent_a, ent_b, saved, sp, fp, escaped=False):
         self.pairs, self.junk, self.ent_a, self.ent_b = pairs, junk, ent_a, ent_b
         self.saved, self.sp, self.fp = saved, sp, fp
+        self.escaped = escaped  # a frame address went into another register or memory on some path
 
     def key(self):
-        return (self.pairs, self.junk, self.ent_a, self.ent_b, self.saved, self.sp, self.fp)
+        return (self.pairs, self.junk, self.ent_a, self.ent_b, self.saved, self.sp, self.fp, self.escaped)
 
     def meet(self, other: "_State") -> "_State":
         saved = dict(self.saved)
@@ -241,7 +269,8 @@ class _State:
             saved[slot] = v
         return _State(self.pairs & other.pairs, self.junk & other.junk, self.ent_a & other.ent_a,
                       self.ent_b & other.ent_b, frozenset(saved.items()),
-                      self.sp if self.sp == other.sp else None, self.fp if self.fp == other.fp else None)
+                      self.sp if self.sp == other.sp else None, self.fp if self.fp == other.fp else None,
+                      self.escaped or other.escaped)
 
 
 def _with_entries(pairs: set, ent_a, ent_b) -> frozenset:
@@ -274,6 +303,9 @@ def _prove(orig, ours, relocated, results, args, call_args=None) -> bool:
     cs, ia = _decode(orig)
     _, ib = _decode(ours)
     insns = [_Insn(cs, a, b, a.address in relocated) for a, b in zip(ia, ib)]
+    for ins in insns:
+        if ins.mnemonic in SYSTEM_CALLS:
+            raise NoProof(f"+{ins.off:#x}: {ins.mnemonic}, a system call: what it reads and writes is not known")
     n = len(insns)
     results = list(RESULTS_ALL if results is None else results)
     junk0 = set(ENTRY_JUNK)
@@ -361,6 +393,19 @@ def _step(insns: list[_Insn], i: int, st: _State, n: int, results, relocated=fro
         if (a, b) not in pairs and (a, b) not in special:
             raise NoProof(f"{where}: reads {_name(a)} where ours reads {_name(b)}, which does not hold its value")
 
+    # a frame address escaping: copied into another register (`mov x0, sp`, `add x8, x29, #16`) or stored as a
+    # value. Through it a callee, or a load not based on sp or x29, may reach a slot that holds a differing save
+    # (review of 2026-12-01), so no proof while both are so. x29 holding the caller's frame pointer (its entry
+    # value, in both) is no address of this frame.
+    escaped = st.escaped
+    src = set(ins.frame_src)
+    if ("x", 29) in src and ("x", 29) in st.ent_a and ("x", 29) in st.ent_b:
+        src.discard(("x", 29))
+    if src and (m.startswith("st") or any(d[0] not in (("sp",), ("x", 29)) for d in ins.defs)):
+        escaped = True
+    if escaped and saved:
+        raise NoProof(f"{where}: a frame address escapes while a frame slot holds a differing save")
+
     # control flow
     raw = ins.raw
     nxt = i + 1
@@ -373,7 +418,7 @@ def _step(insns: list[_Insn], i: int, st: _State, n: int, results, relocated=fro
         ent_b &= PRESERVED
         pairs = set(_with_entries(pairs, ent_a, ent_b))
         out = _State(frozenset(pairs), frozenset(junk), frozenset(ent_a), frozenset(ent_b), frozenset(saved.items()),
-                     st.sp, st.fp)
+                     st.sp, st.fp, escaped)
         return [] if nxt >= n else [(nxt, out)]   # (a call last in the function never returns)
 
     # registers written
@@ -397,7 +442,9 @@ def _step(insns: list[_Insn], i: int, st: _State, n: int, results, relocated=fro
     if ("x", 29) in defined:
         fp = _new_offset(ins, "x29", st, wb)
     out = _State(frozenset(pairs), frozenset(junk), frozenset(ent_a), frozenset(ent_b), frozenset(saved.items()),
-                 sp, fp)
+                 sp, fp, escaped)
+    if escaped and out.saved:
+        raise NoProof(f"{where}: a frame slot holds a differing save after a frame address escaped")
 
     if m in TRAPS:
         return []
@@ -468,6 +515,10 @@ def _return_check(st: _State, results, where: str, results_from_callee: bool = F
         if (r, r) not in st.pairs and not (r in st.ent_a and r in st.ent_b):
             raise NoProof(f"{where}: {_name(r)} is not the same at the return")
     if results_from_callee:
+        # (a tail call: the callee returns where x30 points)
+        lr = ("x", 30)
+        if (lr, lr) not in st.pairs and not (lr in st.ent_a and lr in st.ent_b):
+            raise NoProof(f"{where}: x30 is not the same at a tail call")
         return
     for r in results:
         if (r, r) not in st.pairs and r not in st.junk:

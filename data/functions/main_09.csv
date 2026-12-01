@@ -3891,7 +3891,7 @@ address,size,name,name_source,subsystem,status
 0x71009ca7e8,4,CPhotoModeCameraCtrl::refl_AddFields,reflection,game,O
 0x71009ca7ec,352,CPhotoModeCameraCtrl::refl_InitClass,reflection,game,O
 0x71009ca94c,176,CPhotoModeCameraCtrl_Construct,inferred,game?,O
-0x71009ca9fc,1448,fn_71009ca9fc,unknown,game?,M
+0x71009ca9fc,1448,fn_71009ca9fc,unknown,game?,U
 0x71009cafa4,88,fn_71009cafa4,unknown,game?,O
 0x71009caffc,96,fn_71009caffc,unknown,game?,O
 0x71009cb05c,516,fn_71009cb05c,unknown,game?,O
