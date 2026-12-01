@@ -19,7 +19,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];
@@ -56,7 +56,7 @@ struct UnkAutclastTarget {
 // The object at the actor's +0x240, holding its AI component at +0x10.
 struct UnkAutclastComponents {
     u8 pad_0x0[0x10];
-    UnkReflObject* ai;
+    ReflectedObject* ai;
 };
 
 // A ray for the navigation-mesh query: its two ends and the difference between them.
@@ -224,9 +224,9 @@ bool fn_71003b514c(UnkActor* actor, const CVector2D* from, const CVector2D* dir)
                     return clear;
                 } else {
                     // Past the corner: follow the walls round it while they face away from `dir`.
-                    UnkReflObject* ai = reinterpret_cast<UnkAutclastComponents*>(actor->field_0x240)->ai;
-                    UnkReflObject* ai_component =
-                        ai && fn_710009d50c(ai->vf_0x0(), fn_7100408b2c()) ? ai : nullptr;
+                    ReflectedObject* ai = reinterpret_cast<UnkAutclastComponents*>(actor->field_0x240)->ai;
+                    ReflectedObject* ai_component =
+                        ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) ? ai : nullptr;
                     u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai_component));
                     f32 budget = tunable.field_0x54;
                     bool turned = false;

@@ -37,12 +37,12 @@ struct UnkCaterzillaSpawn_l3f67b0 {
 
 struct UnkCaterzillaHandle_l3f67b0 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 struct UnkCaterzillaTarget_l3f67b0 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkCaterzillaCallback_l3f67b0 {
@@ -118,8 +118,8 @@ void fn_71003f67b0(UnkCaterzillaAI_l3f67b0* self) {
 
     UnkCaterzillaSpawn_l3f67b0* spawn = nullptr;
     if (UnkCaterzillaHandle_l3f67b0* handle = self->owner->field_0x398) {
-        if (base::reflection::UnkReflObject* object = handle->field_0x10) {
-            if (fn_710009d50c(object->vf_0x0(), fn_7100a15a10()))
+        if (base::reflection::ReflectedObject* object = handle->field_0x10) {
+            if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a15a10()))
                 spawn = reinterpret_cast<UnkCaterzillaSpawn_l3f67b0*>(object);
         }
     }
@@ -173,9 +173,9 @@ void fn_71003f67b0(UnkCaterzillaAI_l3f67b0* self) {
         state->field_0x8 = 0;
     if (UnkCounted* ref = state->field_0x0) {
         if (auto* target = reinterpret_cast<UnkCaterzillaTarget_l3f67b0*>(ref->field_0x10)) {
-          if (base::reflection::UnkReflObject* object = target->field_0x240) {
+          if (base::reflection::ReflectedObject* object = target->field_0x240) {
             UnkCaterzillaAI_l3f67b0* other = reinterpret_cast<UnkCaterzillaAI_l3f67b0*>(object);
-            if (fn_710009d50c(object->vf_0x0(), (fn_71003f6484(), &g_unk_71726c2cc8)) && other->state.field_0xe) {
+            if (fn_710009d50c(object->refl_GetDynamicClass(), (fn_71003f6484(), &g_unk_71726c2cc8)) && other->state.field_0xe) {
                 UnkActorTarget* animation = static_cast<UnkActorTarget*>(self->owner->animation);
                 state->field_0xe = 1;
                 if (animation) {

@@ -21,7 +21,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAutsniperShootAttack/CAutsniperShootAttack_Modes_ovb0122.cpp defines them.
 struct UnkAutsniperVec3_ovb0122 {
@@ -40,12 +40,12 @@ struct UnkAutsniperOwner_ovb0122 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
-    UnkReflObject* movement;  // 0x1f0, a CEnemyMovement
+    ReflectedObject* movement;  // 0x1f0, a CEnemyMovement
     u8 pad_0x1f8[0x20];
     UnkAutsniperMovement_ovb0122* field_0x218;
     void* anim;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240, a CAutsniperAIComponent
+    ReflectedObject* ai;  // 0x240, a CAutsniperAIComponent
 };
 static_assert(__builtin_offsetof(UnkAutsniperOwner_ovb0122, ai) == 0x240, "layout");
 
@@ -213,8 +213,8 @@ inline const CStrId& DamageId_l3d49f0() {
 }
 
 void fn_71003d49f0(UnkAutsniperShootAttack_ovb0122* self, u8* out) {
-    UnkReflObject* movement = self->owner->movement;
-    if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 1)
+    ReflectedObject* movement = self->owner->movement;
+    if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 1)
         return;
 
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);

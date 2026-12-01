@@ -18,7 +18,7 @@
 extern "C" int rand();
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTunable;
 
@@ -193,9 +193,9 @@ void fn_710042880c(UnkBeamBurstPrepare_l42880c* self) {
     params.speed = 20.0f;
     params.has_speed = true;
 
-    UnkReflObject* obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkBurstAI_l42880c* ai = reinterpret_cast<UnkBurstAI_l42880c*>(
-        obj && fn_710009d50c(obj->vf_0x0(), fn_710044e708()) ? obj : nullptr);
+        obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()) ? obj : nullptr);
     f32 y = ai->floor + tunable.height_to_start_attack;
     f32 lo;
     f32 hi;

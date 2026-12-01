@@ -72,7 +72,7 @@ inline UnkQueryObj* TileAtCell(UnkTileGroup* group, s32 ix, s32 iy) {
     return &group->field_0x48[index];
 }
 
-UnkTileQuery_A3_b64* fn_7100ca1ecc(base::reflection::UnkReflObject* object, const void* at, void* arg, bool clamp) {
+UnkTileQuery_A3_b64* fn_7100ca1ecc(base::reflection::ReflectedObject* object, const void* at, void* arg, bool clamp) {
     UnkTileGroup* group = (UnkTileGroup*)object;
     const f32* pos = (const f32*)at;
     const f32* dir = (const f32*)arg;

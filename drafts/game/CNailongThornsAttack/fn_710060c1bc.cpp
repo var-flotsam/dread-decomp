@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkShootAttack_b56a3;
 struct UnkNailongAI_b59a4;
@@ -57,14 +57,14 @@ struct UnkThornsAttack_l60c1bc {
 
 void fn_710060ce44(UnkThornsAttack_l60c1bc* self, u32 mode);
 
-static inline UnkNailongAI_l60c1bc* CastToAI(UnkReflObject* component) {
-    if (fn_710009d50c(component->vf_0x0(), fn_710061f464()))
+static inline UnkNailongAI_l60c1bc* CastToAI(ReflectedObject* component) {
+    if (fn_710009d50c(component->refl_GetDynamicClass(), fn_710061f464()))
         return reinterpret_cast<UnkNailongAI_l60c1bc*>(component);
     return nullptr;
 }
 
 static inline UnkNailongAI_l60c1bc* GetAI(UnkThornsAttack_l60c1bc* self) {
-    UnkReflObject* component = static_cast<UnkReflObject*>(self->actor->field_0x240);
+    ReflectedObject* component = static_cast<ReflectedObject*>(self->actor->field_0x240);
     return component ? CastToAI(component) : nullptr;
 }
 
@@ -117,7 +117,7 @@ void fn_710060c1bc(UnkThornsAttack_l60c1bc* self, u32 state) {
         case 1: {
             UnkActor* target = fn_7100d7c990(self->actor);
             self->field_0x90 = target->field_0x44 <= self->actor->field_0x44;
-            UnkNailongAI_l60c1bc* current = CastToAI(static_cast<UnkReflObject*>(self->actor->field_0x240));
+            UnkNailongAI_l60c1bc* current = CastToAI(static_cast<ReflectedObject*>(self->actor->field_0x240));
             u32 index = 0;
             for (u32 i = 0; i < current->count; ++i) {
                 if (current->ids[i] == self->id) {

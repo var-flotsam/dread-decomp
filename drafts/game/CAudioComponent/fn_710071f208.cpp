@@ -49,7 +49,7 @@ inline UnkSoundObject_b50* GetSoundObject_l71f208(const UnkSoundHandle* handle) 
 }
 
 // The audio preset an entry plays (sound::CAudioPreset).
-struct UnkAudioPreset_l71f208 : base::reflection::UnkReflObject {
+struct UnkAudioPreset_l71f208 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x50];
     u64 field_0x58;
     u8 pad_0x60[0x514];
@@ -139,7 +139,7 @@ void fn_710071f208(UnkAudioComponent_l71f208* self, UnkAudioEntry_l71f208* entry
     if (entry->id.data == &g_string_pool->empty || entry->path.data == &g_file_path_pool->empty)
         return;
     UnkAudioPreset_l71f208* preset = entry->preset;
-    if (!preset || !fn_710009d50c(preset->vf_0x0(), fn_710102df18()))
+    if (!preset || !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))
         return;
 
     UnkSoundHandle handle = entry->handle;

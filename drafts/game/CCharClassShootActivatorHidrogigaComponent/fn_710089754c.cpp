@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::math::CVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHydrogigaAI_b57a3;
 struct UnkSteamJetParts_b49;
@@ -49,7 +49,7 @@ struct UnkHydrogigaState_l89754c {
     u32 id;
 };
 
-struct UnkHydrogigaAI_l89754c : UnkReflObject {
+struct UnkHydrogigaAI_l89754c : ReflectedObject {
     u8 pad_0x8[0x149c4 - 0x8];
     u32 field_0x149c4;
     u8 pad_0x149c8[0x14cb8 - 0x149c8];
@@ -58,7 +58,7 @@ struct UnkHydrogigaAI_l89754c : UnkReflObject {
 
 struct UnkHydrogigaActor_l89754c {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkHydrogigaHolder_l89754c {
@@ -170,14 +170,14 @@ static inline void Restart(UnkHydrogigaShooter_l89754c* self, UnkShooterAI_l8975
 void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
     fn_7100891690(self, dt);
 
-    UnkReflObject* ai = nullptr;
+    ReflectedObject* ai = nullptr;
     UnkHydrogigaHolder_l89754c* holder = Registry()->hydrogiga;
     if (holder && holder->actor)
         ai = holder->actor->ai;
     bool found = false;
     UnkHydrogigaAI_l89754c* hydrogiga = nullptr;
     if (ai) {
-        found = fn_710009d50c(ai->vf_0x0(), fn_71005ba098());
+        found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ba098());
         hydrogiga = found ? static_cast<UnkHydrogigaAI_l89754c*>(ai) : nullptr;
         if (found && self->hit) {
             auto* hydrogiga_ai = reinterpret_cast<UnkHydrogigaAI_b57a3*>(hydrogiga);

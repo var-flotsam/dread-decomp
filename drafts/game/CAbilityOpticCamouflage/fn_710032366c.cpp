@@ -21,7 +21,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkListedItem;
 struct UnkMagmaHandle_b50;
@@ -56,7 +56,7 @@ struct UnkLavaPool_l32366c {
 // An entry of the EMMY and lava pool lists: the component at +0x10.
 struct UnkListEntry_l32366c {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkSurface_l32366c {
@@ -98,13 +98,13 @@ struct UnkAbility_l32366c {
 };
 
 template <class T>
-static inline T* Cast(UnkReflObject* obj, const base::reflection::CClass* (*getter)()) {
+static inline T* Cast(ReflectedObject* obj, const base::reflection::CClass* (*getter)()) {
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), getter()) ? reinterpret_cast<T*>(obj) : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), getter()) ? reinterpret_cast<T*>(obj) : nullptr;
 }
 
-static inline UnkReflObject* Component(UnkListEntry_l32366c* entry) {
+static inline ReflectedObject* Component(UnkListEntry_l32366c* entry) {
     return entry ? entry->component : nullptr;
 }
 
@@ -142,7 +142,7 @@ bool fn_710032366c(UnkAbility_l32366c* self) {
     bool ok = Allowed(self, owner);
     if (UnkGunComponent* gun = owner->gun) {
         if (*fn_71008407fc(gun) == GameManagerIdTable().field_0x1848) {
-            void* beam = Cast<UnkReflObject>(fn_71008407d8(gun), fn_71008424e8);
+            void* beam = Cast<ReflectedObject>(fn_71008407d8(gun), fn_71008424e8);
             ok = ok & !fn_7100845fac(beam);
         }
     }
@@ -150,7 +150,7 @@ bool fn_710032366c(UnkAbility_l32366c* self) {
         return false;
     UnkMagmaList_b50* pools = fn_71008fbdb4();
     for (u32 i = 0; i < pools->count; ++i) {
-        UnkLavaPool_l32366c* pool = reinterpret_cast<UnkLavaPool_l32366c*>(Cast<UnkReflObject>(
+        UnkLavaPool_l32366c* pool = reinterpret_cast<UnkLavaPool_l32366c*>(Cast<ReflectedObject>(
             Component(reinterpret_cast<UnkListEntry_l32366c*>(pools->data[i])), fn_71008fb79c));
         if (fn_710024fbc8(pool) && pool->vf_0x188(&g_unk_7101d470e0, nullptr))
             return false;

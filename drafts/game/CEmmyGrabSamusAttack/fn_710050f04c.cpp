@@ -66,8 +66,8 @@ void fn_710050f04c(UnkEmmyGrabAttack_l50f04c* self) {
     s_params.field_0x0 = 0;
     s_params.path = g_unk_71726de578;
     s_params.field_0x6d = true;
-    auto* ai = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
-    s_params.field_0x38 = ai && fn_710009d50c(ai->vf_0x0(), fn_71004fa488()) ? 2.5f : 3.5f;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    s_params.field_0x38 = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004fa488()) ? 2.5f : 3.5f;
     s_params.field_0x4c = 0;
     fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_params, &g_unk_7101d470e0, false, true, true);
 }

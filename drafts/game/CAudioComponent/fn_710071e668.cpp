@@ -21,7 +21,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSoundObject_b50 {
     u8 pad_0x0[0x124];
@@ -129,7 +129,7 @@ struct UnkSoundEntry_l71e668 {
 static_assert(__builtin_offsetof(UnkSoundEntry_l71e668, ids) == 0x98, "layout");
 static_assert(__builtin_offsetof(UnkSoundEntry_l71e668, volume) == 0xc8, "layout");
 
-struct UnkPreset_l71e668 : UnkReflObject {
+struct UnkPreset_l71e668 : ReflectedObject {
     u8 pad_0x8[0x58 - 0x8];
     void* key;  // 0x58
 };
@@ -138,7 +138,7 @@ struct UnkPresetRecord_l71e668 {
     UnkSoundHandle handle;
     u8 pad_0x10[0x90 - 0x10];
     UnkStrIdPathPair ids;       // 0x90
-    UnkReflObject* preset;      // 0xa0
+    ReflectedObject* preset;      // 0xa0
     u8 pad_0xa8[0xb0 - 0xa8];
 };
 static_assert(sizeof(UnkPresetRecord_l71e668) == 0xb0, "UnkPresetRecord_l71e668 layout");
@@ -300,8 +300,8 @@ void fn_710071e668(UnkAudio_l71e668* self, UnkSoundEntry_l71e668* entry, f32 dt)
     for (UnkPresetRecord_l71e668 *r = self->records, *e = r + self->record_count; r != e; ++r) {
         if (r->ids.id.data == &g_string_pool->empty || r->ids.path.data == &g_file_path_pool->empty)
             continue;
-        UnkReflObject* preset = r->preset;
-        if (!preset || !fn_710009d50c(preset->vf_0x0(), fn_710102df18()))
+        ReflectedObject* preset = r->preset;
+        if (!preset || !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))
             continue;
         if (static_cast<UnkPreset_l71e668*>(preset)->key !=
             reinterpret_cast<UnkSound_l71e668*>(entry->handle.ref->object)->preset_key)

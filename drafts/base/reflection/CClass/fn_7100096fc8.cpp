@@ -12,7 +12,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
 void CType_AppendParentType(const CType* self, base::global::CRntVector<const CType*>* out);
-UnkReflValue fn_710000cf10(void* field, const base::reflection::UnkReflAttrKey& key, bool inherited);
+UnkReflValue fn_710000cf10(void* field, const base::reflection::AttributeKey& key, bool inherited);
 
 using UnkRefsFn_l096fc8 = void (*)(const CType*, base::global::CRntVector<const CType*>*, bool);
 
