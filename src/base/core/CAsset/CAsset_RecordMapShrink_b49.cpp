@@ -34,6 +34,19 @@ struct UnkAssetKeyedMap {
         other.values = nullptr;
         other.keys = nullptr;
     }
+    __attribute__((always_inline)) ~UnkAssetKeyedMap() {
+        if (keys)
+            for (u64 i = 0; i < count; ++i)
+                keys[i].~K();
+        if (values)
+            for (u32 i = 0; i < count; ++i)
+                values[i].~V();
+        count = 0;
+        if (keys)
+            allocator->Free(keys);
+        if (values)
+            allocator->Free(values);
+    }
 };
 
 struct UnkRecord80 {

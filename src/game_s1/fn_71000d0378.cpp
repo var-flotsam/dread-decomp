@@ -10,6 +10,7 @@
 // and of values holding a word, a file path id and a counted resource (fn_710000da34).
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCountedResource.h"
+#include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkClearedArray.h"
@@ -149,32 +150,6 @@ void fn_71010c60fc(UnkIdArrayOwner_0d0378* self) {
 
 // Move-assignment of an array: the old ids are released (the storage is kept), the other's array
 // is taken and left empty.
-template <class T>
-struct UnkMovedArray {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    __attribute__((always_inline)) void MoveFrom(UnkMovedArray* src) {
-        for (u64 i = 0; i < count; ++i)
-            data[i].~T();
-        count = 0;
-        allocator = src->allocator;
-        flags = src->flags;
-        step = src->step;
-        field_0x14 = src->field_0x14;
-        count = src->count;
-        capacity = src->capacity;
-        data = src->data;
-        src->data = nullptr;
-        src->count = 0;
-        src->capacity = 0;
-    }
-};
 
 using UnkFilePathIdArray = UnkMovedArray<UnkFilePathReleasedStrId>;
 using UnkIdArray = UnkMovedArray<UnkReleasedStrId>;

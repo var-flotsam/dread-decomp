@@ -59,7 +59,10 @@ using UnkPairVec_b0230 = base::global::CRntVector<UnkSetPair_b0230>;
 // As src/game/CCentralUnitComponent/CCentralUnitComponent_b40.cpp declares them.
 // An entry of the array, destroyed out of line (as src/game/CCentralUnitComponent/CCentralUnitComponent_b40.cpp).
 struct UnkEntry_cu {
-    u8 data[0x80];
+    UnkHalf_cu first;
+    UnkHalf_cu second;
+    UnkEntry_cu(UnkEntry_cu&& other)
+        : first(static_cast<UnkHalf_cu&&>(other.first)), second(static_cast<UnkHalf_cu&&>(other.second)) {}
     ~UnkEntry_cu() { fn_7100778228(reinterpret_cast<UnkPair_7100778228*>(this)); }
 };
 void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n);
