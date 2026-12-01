@@ -97,7 +97,31 @@ u32* fn_710079ccb8(UnkColMatDict_ovb0046* self, u32* it) {
 }
 
 void ShrinkU32StrIdTableToCount(UnkColMatDict_ovb0046* self);
-void fn_710079c890(UnkColMatDict_ovb0046* self, u32 n);  // reserve
+// Reserve: grows both arrays to hold n entries; the materials are copied, the keys moved (each old key
+// is emptied before its destructor runs).
+void fn_710079c890(UnkColMatDict_ovb0046* self, u32 n) {
+    if (self->capacity >= n)
+        return;
+    u32* values = static_cast<u32*>(self->allocator->Allocate((u64)n * sizeof(u32), 8, self->flags));
+    UnkStrIdMember* keys =
+        static_cast<UnkStrIdMember*>(self->allocator->Allocate((u64)n * sizeof(UnkStrIdMember), 8, self->flags));
+    if (self->values) {
+        __builtin_memcpy(values, self->values, (u64)self->count * sizeof(u32));
+        self->allocator->Free(self->values);
+    }
+    if (UnkStrIdMember* old = self->keys) {
+        u64 j = 0;
+        for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
+            keys[j].data = old->data;
+            old->data = &g_string_pool->empty;
+            old->~UnkStrIdMember();
+        }
+        self->allocator->Free(self->keys);
+    }
+    self->values = values;
+    self->keys = keys;
+    self->capacity = n;
+}
 
 // Copy assignment: releases the keys, makes room (fn_710079cb54, then the reserve) when the capacity
 // differs from the other's count, copies the materials and retains the other's keys.
