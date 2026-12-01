@@ -6,6 +6,7 @@
 #include "../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2668.h"
+#include "game/UnkScriptCall.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 

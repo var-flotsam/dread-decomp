@@ -19,6 +19,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkScriptCall.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
@@ -30,9 +31,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using unk_prop_bag::UnkPropBag;
-
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
 
 // The text the language gives (as src/game/CScenario.cpp declares it).
 struct UnkDialogText : UnkGuiText {

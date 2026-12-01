@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScriptCall.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
@@ -27,8 +28,6 @@ using base::global::CStrId;
 using unk_prop_bag::Key;
 using unk_prop_bag::UnkPropBag;
 
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
 void fn_7100108b1c(UnkSoundMgr* manager);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 

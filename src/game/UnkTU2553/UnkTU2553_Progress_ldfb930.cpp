@@ -13,6 +13,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkScriptCall.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU56.h"
 #include "types.h"
@@ -20,9 +21,6 @@
 using base::global::CRntFile;
 using base::global::CStrId;
 using unk_prop_bag::UnkPropBag;
-
-// Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
 
 // A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
 struct UnkScriptValue_ldfb930 {
