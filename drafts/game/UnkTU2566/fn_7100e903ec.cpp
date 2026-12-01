@@ -1,6 +1,7 @@
 // Minimap manager unit (UnkTU2566): per-frame update of the minimap fade. The target is 0 while the player is
 // in a HUD-hiding track or a state that hides it (or the game manager target says so), otherwise 1;
 // the shown value moves toward it at 4 per second. Names and layouts are placeholders.
+#include "reflected/CCharClassHideHUDTrack.h"
 #include "types.h"
 
 #include "base/reflection/UnkClassGetters.h"
@@ -46,7 +47,7 @@ void fn_7100e903ec(UnkMinimapFade* self, f32 dt) {
     auto* player = reinterpret_cast<UnkMinimapPlayer*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         if (UnkAnimationComponent* anim = player->field_0x220) {
-            UnkTrackQuery query = {fn_7100c21e7c(), nullptr, -1.0f};
+            UnkTrackQuery query = {CCharClassHideHUDTrack::refl_GetClass(), nullptr, -1.0f};
             if (fn_710117b08c(anim, &query)) {
                 auto* record = reinterpret_cast<const UnkHideHUDTrackRecord*>(query.result);
                 hidden = record->field_0x19 || record->field_0x18;

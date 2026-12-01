@@ -1,7 +1,7 @@
 // CSensorDoorComponent's unit (tools/tu_map.py): registers the door's two states (+0x108, +0x178) with its
 // state machine (+0x58), binds each state's three callbacks to the component and asks for state 2.
 // Names and layouts are placeholders.
-#include "UnkDoorStateMachine_b58.h"
+#include "../../../src/game/CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "types.h"
 
 char* fn_71007b9524(char* p0);

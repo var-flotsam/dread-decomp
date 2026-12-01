@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassProjectDisplacementOnFloorTrack.h"
 #include "types.h"
 
 u32 fn_7101179808(char* p0);
@@ -44,7 +45,7 @@ UnkVec3f fn_71010d23c4(UnkDisplace_l0d23c4* self, UnkVec3f* a, UnkVec3f* b) {
         return result;
     if (!(fn_7101179808(reinterpret_cast<char*>(self->owner->anim)) & 1))
         return result;
-    UnkTrackQuery query = {fn_7100d24d58(), nullptr, -1.0f};
+    UnkTrackQuery query = {CCharClassProjectDisplacementOnFloorTrack::refl_GetClass(), nullptr, -1.0f};
     if (!self->owner->anim)
         return result;
     fn_710117b08c(self->owner->anim, &query);

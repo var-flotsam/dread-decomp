@@ -7,6 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -148,7 +149,7 @@ struct UnkGotoParams_l646760 {
     // Stores the point as the request's target: in place when the value already holds a compatible
     // type, else by rebuilding it.
     void SetTarget(const UnkPointTarget_l646760* point) {
-        const CType* type = reinterpret_cast<const CType*>(fn_7100701c54());
+        const CType* type = reinterpret_cast<const CType*>(CAIGotoPointNavigationState::SPointTarget::refl_GetClass());
         const CType* current = reinterpret_cast<const CType*>(target.type);
         if (current && target.by_reference == 0 &&
             (current == type ? type->m_copyAssign != nullptr : fn_710009d52c(type, current))) {

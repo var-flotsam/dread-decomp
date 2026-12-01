@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassAllowSlowDownDutingGrabTrack.h"
 #include "types.h"
 
 // As src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp defines them.
@@ -99,7 +100,7 @@ static inline f32 GrabDt(UnkGrabActor_b3e82c* actor, f32 dt) {
     UnkGameManager* manager = g_unk_7101d47310;
     UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
     if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused &&
-        fn_710117b348(actor->field_0x220, fn_7100bfd9c8()))
+        fn_710117b348(actor->field_0x220, CCharClassAllowSlowDownDutingGrabTrack::refl_GetClass()))
         dt *= fn_71010d6858();
     return dt;
 }

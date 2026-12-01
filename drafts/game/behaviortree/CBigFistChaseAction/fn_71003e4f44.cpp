@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -189,7 +190,7 @@ s32 fn_71003e4f44(UnkBigFistChase_l3e4f44* self) {
     UnkChaseParams_l3e4f44 params;
     point.vtable = g_unk_7101a25b60 + 2;
     point.pos = goal;
-    SetValue(&params.value, fn_7100701c54(), &point);
+    SetValue(&params.value, CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &point);
     params.field_0x3f = false;
     params.field_0x40 = true;
     params.facing = dx > 0.0f ? g_unk_7101649338 : g_unk_7101649344;

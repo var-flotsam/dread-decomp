@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"
+#include "reflected/CCharClassWeightActivablePropComponent.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -63,7 +64,7 @@ static inline void AddListener(UnkWeightActivable_lac9280* self, UnkWeightListen
 bool fn_7100ac9280(UnkWeightActivable_lac9280* self, void* arg) {
     fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
     ReflectedObject* object = self->object;
-    self->field_0x48 = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ac88e0()) ? object : nullptr;
+    self->field_0x48 = object && fn_710009d50c(object->refl_GetDynamicClass(), CCharClassWeightActivablePropComponent::refl_GetClass()) ? object : nullptr;
     self->field_0x138 = self;
     self->field_0xf0 = self;
     self->field_0xf8 = fn_7100acb148;

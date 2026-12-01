@@ -17,6 +17,7 @@
 #include "game/UnkTU399.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassTweakConvertToMorphBallVelocityTrack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -133,7 +134,7 @@ inline void ResetBoneControl(UnkMorphBallMovement_7aa4* self) {
         fn_71002d57ac(self->owner->animation->field_0x40, g_unk_71727394b0));
     if (bone && !fn_710009d50c(bone->vf_0x0(), fn_71002e2544()))
         bone = nullptr;
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkMatrix44&>(angle));
+    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(angle));
     fn_71002e28d0(bone, &rotation);
     fn_71002d60c4(reinterpret_cast<UnkLegNode*>(bone), 1.0f);
 }
@@ -147,7 +148,7 @@ void fn_7100947aa4(UnkMorphBallMovement_7aa4* self, UnkMorphBallActor_7aa4* acto
         self->timer = 0.0f;
         if (actor->movement) {
             UnkKraidCreatureVec v = fn_7100d7be08(actor);
-            UnkTrackQuery query = {fn_7100d2e0b8(), nullptr, -1.0f};
+            UnkTrackQuery query = {CCharClassTweakConvertToMorphBallVelocityTrack::refl_GetClass(), nullptr, -1.0f};
             if (UnkAnimationComponent* animation = actor->animation) {
                 fn_710117b08c(animation, &query);
                 if (query.result) {

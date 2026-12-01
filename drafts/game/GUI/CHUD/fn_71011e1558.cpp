@@ -22,7 +22,7 @@
 #include "reflected/CCharClassHideHUDTrack.h"
 #include "reflected/CCharClassShowHUDTrack.h"
 #include "reflected/CFreeCameraCtrl.h"
-#include "../../../game_s7/UnkGuiS7.h"
+#include "../../../../src/game_s7/UnkGuiS7.h"
 #include "types.h"
 
 struct UnkHudSelf_l1e1558;

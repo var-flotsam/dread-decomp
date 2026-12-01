@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassGobblerApplyCustomImpulseTrack.h"
 #include "types.h"
 
 struct UnkGobblerActor_l582cd8 {
@@ -64,7 +65,7 @@ void fn_7100582cd8(UnkGobblerAI_l582cd8* self, UnkGobblerActor_l582cd8* target, 
         request->field_0x18 = true;
     if (!self->params)
         return;
-    if (!fn_710117b348(animation, fn_7100c1fe28()))
+    if (!fn_710117b348(animation, CCharClassGobblerApplyCustomImpulseTrack::refl_GetClass()))
         return;
     request->field_0xc8 = 1;
     f32 distance = __builtin_fabsf(target->y - self->owner->y);

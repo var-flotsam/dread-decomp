@@ -1,7 +1,7 @@
 // CScorpiusMovingPoisonousGasAttack: the attack's update, a five-state machine (+0x70): start the
 // attack's animation, wait out the tunable times, move the gas cloud to where a probe from the owner
 // lands and close in on it, then mark the Scorpius AI. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

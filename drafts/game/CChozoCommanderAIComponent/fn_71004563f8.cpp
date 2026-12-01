@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassOverrideSpeedHyperDashTrack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -76,7 +77,7 @@ void fn_71004563f8(UnkCommanderAI_l4563f8* self, UnkMoveStep_l4563f8* step) {
     if (!animation || !attack_component)
         return;
     UnkTrackQuery query;
-    query.cls = fn_7100c44f68();
+    query.cls = CCharClassOverrideSpeedHyperDashTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     fn_710117b08c(animation, &query);

@@ -150,7 +150,7 @@ static inline void SendTrack(void* anim, u64 kind, u32 flag, UnkReflTypeIdArg& m
 }
 
 void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
-    fn_71004c1944(reinterpret_cast<UnkSelf*>(self));
+    fn_71004c1944(reinterpret_cast<UnkSelf_71004cb554*>(self));
     self->machine.Request(1);
     ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!object)
@@ -170,7 +170,7 @@ void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
             fn_710117b3f0(target, &self->listener);
         ResetRef(&self->handle);
     }
-    fn_7100316018(static_cast<UnkWeakTarget*>(anim), &self->handle);
+    fn_7100316018(static_cast<UnkWeakTarget*>(anim), reinterpret_cast<UnkWeakRef*>(&self->handle));
     fn_710117b3e8(self->handle ? self->handle->target : nullptr, &self->listener);
     self->field_0x2fc = 0;
     self->pattern = fn_71004ae918(self->patterns, setup.pattern);

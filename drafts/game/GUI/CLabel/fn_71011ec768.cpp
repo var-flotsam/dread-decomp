@@ -17,19 +17,19 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// From src/game/UnkGuiItemState.cpp (the same definitions).
-struct UnkGuiPos {
+// From src/game/UnkGuiItemState_l1ec768.cpp (the same definitions).
+struct UnkGuiPos_l1ec768 {
     f32 x;
     f32 y;
 
-    UnkGuiPos(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkGuiPos(const UnkGuiPos& other) : x(other.x), y(other.y) {}
+    UnkGuiPos_l1ec768(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkGuiPos_l1ec768(const UnkGuiPos_l1ec768& other) : x(other.x), y(other.y) {}
 };
 
-struct UnkGuiAnchor {
+struct UnkGuiAnchor_l1ec768 {
     u32 horizontal;
     u32 vertical;
-    UnkGuiPos offset;
+    UnkGuiPos_l1ec768 offset;
 };
 
 struct UnkGuiColor {
@@ -42,8 +42,8 @@ struct UnkGuiScale {
     UnkGuiScale operator*(const UnkGuiScale& o) const { return {x * o.x, y * o.y}; }
 };
 
-struct UnkGuiItemState {
-    UnkGuiAnchor anchor;  // the offset is the position
+struct UnkGuiItemState_l1ec768 {
+    UnkGuiAnchor_l1ec768 anchor;  // the offset is the position
     f32 angle;
     f32 width;   // the area a child is anchored in (UnkGuiArea)
     f32 height;
@@ -55,7 +55,7 @@ struct UnkGuiItemState {
     u8 field_0x3d;
     u8 field_0x3e;
 };
-static_assert(sizeof(UnkGuiItemState) == 0x40, "UnkGuiItemState placeholder layout");
+static_assert(sizeof(UnkGuiItemState_l1ec768) == 0x40, "UnkGuiItemState_l1ec768 placeholder layout");
 
 // From src/game/CMinimapManager.cpp (the same definition).
 struct UnkMinimapVec3 {
@@ -95,12 +95,12 @@ UnkVec2Result fn_71011cf1b4(UnkGuiDisplayObject* self, const UnkVec2Result& poin
 void fn_710020c128(UnkToggle* self, bool on);
 u32 fn_710021acb0(u32 color);
 void fn_71001c465c(UnkModeOwner257* self, s32 mode);
-UnkGuiPos fn_71011f61bc(const UnkGuiItemState* state, const UnkGuiPos* pos);
+UnkGuiPos_l1ec768 fn_71011f61bc(const UnkGuiItemState_l1ec768* state, const UnkGuiPos_l1ec768* pos);
 const UnkGuiScale* fn_71011b7e74(UnkGuiRoot* root);
 void fn_710020bbe4(void* position, const f32* value);
 void SetColorAndCacheRGBA8Bytes(UnkColorLayer224* self, const base::color::CColor4F* color);
 void* CGUIManager_FindInEntryListByKey(UnkGuiListOwner_b49* self, u64 key);
-void fn_7100b1c56c(const UnkGuiItemState* parent, UnkGuiItemState* out, const UnkGuiItemState* child, u32 mode,
+void fn_7100b1c56c(const UnkGuiItemState_l1ec768* parent, UnkGuiItemState_l1ec768* out, const UnkGuiItemState_l1ec768* child, u32 mode,
                    u32 changes);
 void fn_710020a6e8(UnkXformNodeNegZ* self, const UnkVec3f* v);
 void fn_710019c4fc(UnkFadeLayer* layer, const base::color::CColor4F* color);
@@ -179,7 +179,7 @@ static_assert(sizeof(UnkLabelPlacedGlyph) == 0x30, "UnkLabelPlacedGlyph placehol
 struct UnkLabelPlacedRun {
     s32 frame;
     u8 pad_0x4[0x28];
-    UnkGuiPos pos;  // +0x2c
+    UnkGuiPos_l1ec768 pos;  // +0x2c
     f32 field_0x34;
     f32 field_0x38;
     u8 pad_0x3c[0x4];
@@ -243,8 +243,8 @@ static_assert(__builtin_offsetof(UnkLabelPlaced, font_id) == 0x260, "UnkLabelPla
 static_assert(__builtin_offsetof(UnkLabelPlaced, lines) == 0x2d0, "UnkLabelPlaced placeholder layout");
 static_assert(__builtin_offsetof(UnkLabelPlaced, field_0x338) == 0x338, "UnkLabelPlaced placeholder layout");
 
-static inline UnkGuiItemState* State(UnkLabelPlaced* self) {
-    return reinterpret_cast<UnkGuiItemState*>(fn_71011cde14(self));
+static inline UnkGuiItemState_l1ec768* State(UnkLabelPlaced* self) {
+    return reinterpret_cast<UnkGuiItemState_l1ec768*>(fn_71011cde14(self));
 }
 
 static inline f32 NonNegative(f32 v) { return v <= 0.0f ? 0.0f : v; }
@@ -256,14 +256,14 @@ static inline UnkLabelVec2 FrameSize(UnkGuiRoot* root, s32 frame, f32 width, f32
 }
 
 // Whether a state is shown and not fully transparent.
-static inline bool Shown(const UnkGuiItemState& state) {
+static inline bool Shown(const UnkGuiItemState_l1ec768& state) {
     return ((state.field_0x3c != 0) & (state.field_0x3d != 0)) && state.color.a > 0.0f;
 }
 
 // Where a run starts in the label's frame: its place turned and scaled by the label's state, offset
 // by the label's position and the run's own offsets.
-static inline UnkLabelVec2 RunPosition(const UnkGuiItemState* state, const UnkLabelPlacedRun* run, f32 y_offset) {
-    UnkGuiPos at = fn_71011f61bc(state, &run->pos);
+static inline UnkLabelVec2 RunPosition(const UnkGuiItemState_l1ec768* state, const UnkLabelPlacedRun* run, f32 y_offset) {
+    UnkGuiPos_l1ec768 at = fn_71011f61bc(state, &run->pos);
     return UnkLabelVec2(state->anchor.offset.x + at.x + run->field_0x34, y_offset + (state->anchor.offset.y + at.y));
 }
 
@@ -288,7 +288,7 @@ static inline void SetAngle(UnkToggle* node, f32 angle) {
 void fn_71011ec768(UnkLabelLayout* layout) {
     UnkLabelPlaced* self = reinterpret_cast<UnkLabelPlaced*>(layout);
     s32 reveal = self->reveal;
-    UnkGuiItemState* state = State(self);
+    UnkGuiItemState_l1ec768* state = State(self);
     if (state->field_0x38 != 0x7fffffff && self->line_count != 0) {
         fn_71011eec70(self);
         s32 page_runs = CLabel_GetVisibleLineCount(reinterpret_cast<UnkLabelFontView_b52*>(self));
@@ -367,7 +367,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                         if (!glyph->object)
                             continue;
                         fn_710020ac34(&glyph->object->node, true);
-                        UnkGuiItemState item = {{0, 0, UnkGuiPos(0.0f, 0.0f)},
+                        UnkGuiItemState_l1ec768 item = {{0, 0, UnkGuiPos_l1ec768(0.0f, 0.0f)},
                                                 0.0f,
                                                 1.0f,
                                                 1.0f,
@@ -398,7 +398,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                         f32 width = item.scale.x * size.x;
                         f32 height = item.scale.y * size.y;
                         item.field_0x3c = true;
-                        item.anchor.offset = UnkGuiPos(x + glyph->field_0x1c,
+                        item.anchor.offset = UnkGuiPos_l1ec768(x + glyph->field_0x1c,
                                                        y + (space_local.y - height) * 0.5f + run->field_0x38);
                         fn_7100b1c56c(state, &item, &item, 0xffffffff, 0xffffffff);
                         UnkLabelVec2 center = fn_71011b810c(item.field_0x38,

@@ -15,6 +15,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassTweakLineBombCharClassTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -164,7 +165,7 @@ bool fn_710084b2ac(UnkLineBombGun_l84b2ac* self) {
     if (!self->owner || !self->vf_0x48())
         return false;
     UnkTrackQuery query;
-    query.cls = fn_7100c5ce98();
+    query.cls = CCharClassTweakLineBombCharClassTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     if (UnkAnimationComponent* animation = self->owner->animation)

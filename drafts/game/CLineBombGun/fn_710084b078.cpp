@@ -17,6 +17,7 @@
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2734.h"
+#include "reflected/CCharClassTweakLineBombCharClassTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -80,7 +81,7 @@ static inline bool BombSettling(ReflectedObject* movement) {
 bool fn_710084b078(UnkLineBombGun_l84b078* self) {
     bool base_ok = fn_7100835a14(reinterpret_cast<UnkPrimaryGun_A4_b76*>(self));
     UnkTrackQuery query;
-    query.cls = fn_7100c5ce98();
+    query.cls = CCharClassTweakLineBombCharClassTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     bool no_track = true;

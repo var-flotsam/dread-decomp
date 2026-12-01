@@ -114,7 +114,7 @@ void fn_71002a2dc8(void* self, const UnkEdgeRef_l2a2dc8* edge, UnkNavPoly_l2a2dc
     if (!fn_7100118b1c(reinterpret_cast<const UnkUnit108List_A1_b73*>(out),
                        reinterpret_cast<const UnkUnit108Point_A1_b73*>(&at), 1.0f)) {
         CVector3D point = {at.x, at.y, 0.0f};
-        fn_7100118b94(out, reinterpret_cast<UnkVec3*>(&point));
+        fn_7100118b94(out, reinterpret_cast<UnkVec3_71003e6530*>(&point));
         if (out->NumEdges() != 0)
             out->links.PushBack();
         added = true;
