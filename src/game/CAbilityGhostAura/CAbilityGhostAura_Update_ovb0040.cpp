@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAssignedSlot.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTimelineComponent.h"
@@ -406,16 +407,6 @@ void fn_7100314c88(base::global::CRntVector<UnkGhostAuraEntry_b0040>* self, u32 
 }
 
 // ----
-
-struct UnkAssignedSlot {
-    void* ptr;
-
-    UnkAssignedSlot& operator=(const UnkAssignedSlot& other);
-};
-__attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator=(const UnkAssignedSlot& other) {
-    fn_71002a5d1c(this, &other);
-    return *this;
-}
 
 struct UnkGhostAuraTargetOwner_b0040 {
     virtual void vf_0x0();

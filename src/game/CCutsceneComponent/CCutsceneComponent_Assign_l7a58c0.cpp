@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkActorLink_l7a58c0.h"
 #include "game/UnkActorRef_l7a58c0.h"
+#include "game/UnkCutsceneActor_l7a58c0.h"
 #include "game/UnkCutsceneEntry_l7a58c0.h"
 #include "game/UnkCutsceneList_l7a58c0.h"
 #include "game/UnkTU2661.h"
@@ -17,12 +18,6 @@ using base::global::CStrId;
 
 struct UnkCutsceneEntry_A5_b65;
 
-struct UnkCutsceneActor_l7a58c0 {
-    u8 pad_0x0[0x30];
-    CStrId name;  // 0x30
-    u8 pad_0x38[0x17b];
-    u8 field_0x1b3;
-};
 static_assert(__builtin_offsetof(UnkCutsceneActor_l7a58c0, field_0x1b3) == 0x1b3, "layout");
 
 static_assert(__builtin_offsetof(UnkCutsceneList_l7a58c0, current) == 0x178, "layout");
