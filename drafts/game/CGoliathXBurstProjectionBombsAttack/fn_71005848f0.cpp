@@ -10,7 +10,7 @@
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU341.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -124,7 +124,7 @@ struct UnkBombsAttack_l5848f0 {
     bool field_0x14;
     u8 pad_0x15[0x5b];
     u8 link[0x18];          // 0x70
-    UnkWeakHandle* handle;  // 0x88
+    WeakHandle* handle;  // 0x88
 };
 
 static inline UnkBombMovement_l5848f0* AsBomb(UnkSphereEntry* entry) {
@@ -154,7 +154,7 @@ void fn_71005848f0(UnkBombsAttack_l5848f0* self) {
         track.value = 0x40;
         fn_71011785a8(animation, &track, true, false);
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target) {
             fn_710117b3f0(handle->target, self->link);
             handle = self->handle;

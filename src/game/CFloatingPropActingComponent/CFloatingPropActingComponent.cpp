@@ -4,7 +4,7 @@
 #include "base/global/CRntString.h"
 #include "game/CFloatingPropActingComponent.h"
 #include "game/UnkComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkFloatingPropActingComponent : UnkBaseComponent {
     UnkRefObject* field_0x40;

@@ -37,7 +37,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7101198654(void* manager);
@@ -47,7 +47,7 @@ struct UnkIngameMenu_ovb0168;
 
 struct UnkIngameMenu_ovb0168 {
     u8 pad_0x0[0x100];
-    UnkWeakHandle* field_0x100;  // the highlighted object's handle
+    WeakHandle* field_0x100;  // the highlighted object's handle
     u8 pad_0x108[0xc8];
     u8 field_0x1d0[8];
 };
@@ -64,7 +64,7 @@ void fn_710118984c(UnkIngameMenu_ovb0168* self) {
         fn_7101198654(g_unk_7101d47330);
         UnkIngameMenu_ovb0168* slot = self;
         fn_710118f9b8(self->field_0x1d0, &slot);
-        UnkWeakHandle* handle = self->field_0x100;
+        WeakHandle* handle = self->field_0x100;
         fn_71011cdce8(handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr, false);
     }
 }

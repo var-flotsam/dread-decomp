@@ -8,7 +8,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkTU2702.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a3fc88[];  // the component's vtable
@@ -19,11 +19,11 @@ struct UnkCoreXAI_ovb0095;
 struct UnkCoreXListener_ovb0095 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkCoreXListener_ovb0095() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkWeakHandle* l = link) {
+        if (WeakHandle* l = link) {
             if (UnkWeakTarget* target = l->target) {
                 fn_710117b3f0(target, this);
                 l = link;

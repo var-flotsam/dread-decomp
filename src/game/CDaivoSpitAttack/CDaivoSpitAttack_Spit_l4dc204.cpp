@@ -18,7 +18,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

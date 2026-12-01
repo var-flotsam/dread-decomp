@@ -13,7 +13,7 @@
 // Names and layouts are placeholders.
 
 #include "base/reflection/UnkReflValue.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 namespace unk_any_props {
@@ -43,7 +43,7 @@ struct UnkAny {
 };
 
 struct UnkWeakRef {
-    UnkWeakHandle* h;
+    WeakHandle* h;
     UnkWeakRef(const UnkWeakRef& o) : h(nullptr) { AssignRef(&h, o.h); }
     // Out of line without the attribute.
     __attribute__((always_inline)) UnkWeakRef& operator=(const UnkWeakRef& o) {

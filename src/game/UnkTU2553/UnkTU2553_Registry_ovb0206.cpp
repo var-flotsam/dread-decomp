@@ -66,7 +66,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // ---- fn_7100df5cec ----

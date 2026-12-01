@@ -15,7 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -43,14 +43,14 @@ struct UnkAimPlayer_ldae000 {
 struct UnkAimMode_ldae000 {
     u8 pad_0x0[0x47];
     bool enabled;            // 0x47
-    UnkWeakHandle* owner;    // 0x48
+    WeakHandle* owner;    // 0x48
     u8 pad_0x50[0x8];
-    UnkWeakHandle* camera;   // 0x58
+    WeakHandle* camera;   // 0x58
 };
 
 static inline bool SameId(const CStrId& a, const CStrId& b) { return a.data == b.data; }
 
-static inline UnkCameraCtrl* TargetOf(UnkWeakHandle* handle) {
+static inline UnkCameraCtrl* TargetOf(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkCameraCtrl*>(handle->target) : nullptr;
 }
 

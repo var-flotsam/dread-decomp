@@ -13,7 +13,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU291.h"
 #include "game/UnkTU432.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -71,12 +71,12 @@ struct UnkSpittailMovement_ovb0130;
 void CVulkranMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* self);
 
 struct UnkHandlePtr_ovb0130 {
-    UnkWeakHandle* p = nullptr;
+    WeakHandle* p = nullptr;
 };
 
 struct UnkHandleRef_ovb0130 {
-    UnkWeakHandle* p;
-    UnkHandleRef_ovb0130(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkHandleRef_ovb0130(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -131,7 +131,7 @@ void CSpittailMagmaBallMovementComponent_BeginPlay(UnkSpittailMovement_ovb0130* 
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    UnkWeakHandle** slot = &v.data[v.count].p;
+    WeakHandle** slot = &v.data[v.count].p;
     __builtin_memset(slot, 0, sizeof(*slot));
     AssignRef(slot, ref.p);
     ++v.count;

@@ -10,7 +10,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkManager_71726af468.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

@@ -3,7 +3,7 @@
 // every record and empties the array.
 #include "game/CAbilityShinespark.h"
 #include "game/UnkRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct __attribute__((packed)) UnkSelf_331700 {
     void** vtable;

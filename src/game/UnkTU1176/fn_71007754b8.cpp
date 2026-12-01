@@ -7,7 +7,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU57.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkCentralUnit_b49;
 

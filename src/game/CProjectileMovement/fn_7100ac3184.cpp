@@ -10,7 +10,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -78,8 +78,8 @@ struct UnkComponent_0x5d0 {
     u8 unk_0x238[0x24c];
     u32 field_0x484;
     u8 unk_0x488[0x20];
-    UnkWeakHandle* field_0x4a8;
-    UnkWeakHandle* field_0x4b0;
+    WeakHandle* field_0x4a8;
+    WeakHandle* field_0x4b0;
     u8 unk_0x4b8[0xc];
     UnkVec3_7100ac3184 field_0x4c4;
     u8 unk_0x4d0[0x1c];
@@ -126,13 +126,13 @@ static inline void* UnkGetManager() {
     return g_unk_7101d47360;
 }
 
-__attribute__((always_inline)) static inline void ResolveTarget(UnkComponent_0x5d0* self, const CStrId& id, UnkWeakHandle** out) {
+__attribute__((always_inline)) static inline void ResolveTarget(UnkComponent_0x5d0* self, const CStrId& id, WeakHandle** out) {
     if (id.data == &g_string_pool->empty)
         return;
     UnkCollisionContainer* registry = self->owner->field_0x2a0;
     if (!registry)
         return;
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(fn_71008640a4(registry, &id)))
         handle = GetWeakHandle(target);
     AssignRef(out, handle);

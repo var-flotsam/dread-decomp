@@ -39,5 +39,5 @@ void fn_71006f7a78(UnkAINavigationComponent_ovb0043* self) {
     self->field_0x74 = false;
     self->field_0x78 = 10.0f;
     self->field_0x18 = 0x109a;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

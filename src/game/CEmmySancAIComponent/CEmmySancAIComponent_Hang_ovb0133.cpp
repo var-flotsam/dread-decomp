@@ -7,7 +7,7 @@
 #include "base/UnkRefHandle.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHangMoveState_A6_b70;

@@ -6,7 +6,7 @@
 #include "game/CBatalloonAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU54.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
@@ -14,7 +14,7 @@
 
 // A counted reference to a weak handle; assigning another one refers to the handle of its target.
 struct UnkRef_c3 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
     __attribute__((always_inline)) UnkRef_c3& operator=(const UnkRef_c3& other) {
         if (this != &other)

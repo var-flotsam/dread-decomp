@@ -33,5 +33,5 @@ void fn_71007d3700(UnkEmmyFloorSlideCameraCtrl* self) {
     self->field_0x35 = true;
     self->field_0x1f4 = 0.0f;
     self->field_0x1f8 = 0.3f;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

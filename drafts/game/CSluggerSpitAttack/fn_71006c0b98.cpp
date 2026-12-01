@@ -13,7 +13,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -46,7 +46,7 @@ struct UnkSluggerStart_l6c0b98 {
     u32 state;  // 0x30
     u8 pad_0x34[4];
     UnkSluggerLink_l6c0b98 link;  // 0x38
-    UnkWeakHandle* handle;        // 0x50
+    WeakHandle* handle;        // 0x50
     f32 field_0x58;
     u8 pad_0x5c[0xe0 - 0x5c];
     UnkRefObject* field_0xe0;
@@ -120,10 +120,10 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
         UnkSluggerLink_l6c0b98* link = &self->link;
         link->context = self;
         link->callback = fn_71006c4214;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;

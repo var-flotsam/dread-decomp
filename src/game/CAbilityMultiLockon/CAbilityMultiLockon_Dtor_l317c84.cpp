@@ -10,7 +10,7 @@
 #include "game/CAbilityMultiLockon.h"
 #include "game/CGameObject.h"
 #include "game/UnkRenderManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;

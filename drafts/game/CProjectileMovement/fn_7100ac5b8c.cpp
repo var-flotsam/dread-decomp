@@ -9,13 +9,13 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
 struct UnkProjectileMovement5_b46a3;
-bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, UnkWeakHandle** hit);
+bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, WeakHandle** hit);
 s32 fn_710113912c(void* object);
 
 struct UnkContactActor {
@@ -283,7 +283,7 @@ bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts
                             self->vf_0x330(collision->actor, args, &contact, it->SourceTarget()))
                             return true;
                     } else if (CProjectileMovement_CheckDestroyOnImpactSpeedBooster(reinterpret_cast<UnkProjectileMovement5_b46a3*>(self),
-                                             reinterpret_cast<UnkWeakHandle**>(&it->object)) ||
+                                             reinterpret_cast<WeakHandle**>(&it->object)) ||
                                self->vf_0x330(collision->actor, args, &contact, it->SourceTarget())) {
                         return true;
                     }

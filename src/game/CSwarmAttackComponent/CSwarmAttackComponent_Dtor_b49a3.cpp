@@ -1,7 +1,7 @@
 // CSwarmAttackComponent unit (tools/tu_map.py unit 1162). fn_71007462fc: the complete-object
 // destructor beside the deleting one (fn_7100746368): both vtables (+0x0 and +0x40), the counted
 // reference at +0x140 dropped, then the base destructor fn_7101135ff0. Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a6da50[];

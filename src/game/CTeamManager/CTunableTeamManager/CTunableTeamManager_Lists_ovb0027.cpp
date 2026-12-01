@@ -14,7 +14,7 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -63,12 +63,12 @@ static inline UnkTeamActor* AsActor(UnkWeakTarget* target) {
 
 // A counted reference to a weak handle.
 struct UnkTeamRef {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    explicit UnkTeamRef(UnkWeakHandle* p) : ptr(nullptr) { AssignRef(&ptr, p); }
+    explicit UnkTeamRef(WeakHandle* p) : ptr(nullptr) { AssignRef(&ptr, p); }
     UnkTeamRef(const UnkTeamRef& o) : ptr(nullptr) { AssignRef(&ptr, o.ptr); }
     ~UnkTeamRef() {
-        if (UnkWeakHandle* p = ptr) {
+        if (WeakHandle* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -76,7 +76,7 @@ struct UnkTeamRef {
     UnkWeakTarget* Target() const { return ptr ? ptr->target : nullptr; }
 };
 
-static inline UnkWeakHandle* HandleOf(UnkWeakTarget* target) {
+static inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     return target ? fn_7100d78378(target) : nullptr;
 }
 
@@ -203,7 +203,7 @@ struct UnkTeamManager {
     UnkTeamList list;
     UnkTeamSortedList sorted;  // +0x70
     u8 pad_0xf0[0x10];
-    UnkWeakHandle* field_0x100;
+    WeakHandle* field_0x100;
 };
 
 // Rebuilds the sorted list from the members whose AI component is active (fn_71011a6ec8 for each).

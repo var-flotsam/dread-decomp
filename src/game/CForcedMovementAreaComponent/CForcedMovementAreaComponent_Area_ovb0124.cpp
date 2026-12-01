@@ -36,7 +36,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "types.h"
 

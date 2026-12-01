@@ -20,7 +20,7 @@
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2755.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -69,7 +69,7 @@ struct UnkMapWidget {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkWeakHandle** vf_0x28();
+    virtual WeakHandle** vf_0x28();
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
@@ -108,7 +108,7 @@ UnkMapWidget* AsWidget(UnkGuiDisplayObject* object) {
 
 // A slot holding a weak handle to a widget.
 struct UnkWidgetSlot {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkGuiDisplayObject* Get() const {
         return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
@@ -124,7 +124,7 @@ struct UnkWidgetSlot {
 
 // The handle of a crosshair child, in a fixed array packed after its 32-bit count.
 struct __attribute__((packed)) UnkPackedHandle {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 // A text block refreshed when its style changes (+0x50 the style's numbers, +0x60 its font name,
@@ -352,11 +352,11 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
                     continue;
                 if (!CRntString_Contains(&l->child->name->text, "Crosshair-"))
                     continue;
-                UnkWeakHandle* h = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(l->child));
+                WeakHandle* h = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(l->child));
                 UnkPackedHandle& item = self->crosshairs[self->crosshair_count];
                 item.handle = nullptr;
                 if (h) {
-                    UnkWeakHandle* slot = nullptr;
+                    WeakHandle* slot = nullptr;
                     AssignRef(&slot, h);  // the pushed copy's reference
                     item.handle = slot;
                 }

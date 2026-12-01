@@ -21,7 +21,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -113,8 +113,8 @@ struct UnkCollider_l33003c {
 
 struct UnkDamageRequest_l33003c {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* attacker;  // 0x8
-    UnkWeakHandle* victim;    // 0x10
+    WeakHandle* attacker;  // 0x8
+    WeakHandle* victim;    // 0x10
     u8 pad_0x18[0x48];
     UnkHitTarget_l33003c* hit;  // 0x60
     s32 field_0x68;
@@ -223,7 +223,7 @@ static inline bool IsKindOf_l33003c(ReflectedObject* object, const base::reflect
     return fn_710009d50c(object->refl_GetDynamicClass(), cls);
 }
 
-static inline void* Target_l33003c(UnkWeakHandle* handle) {
+static inline void* Target_l33003c(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

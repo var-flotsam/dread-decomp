@@ -693,7 +693,7 @@ void SubArea_ApplyCameraSettings(UnkSubAreaTag, UnkSubArea* area, bool flag) {
 // ---- fn_7100ee2ebc: loading the scenario's collision file ----
 
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 // A collision object as the sub-area manager keeps it: weakly referenced, owned by the manager's
 // object at +0x920, and named by the id at +0x20.
@@ -722,7 +722,7 @@ void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path) {
         object->owner = reinterpret_cast<u8*>(self) + 0x920;
         const CStrId& name = object->name;
         UnkRefPtr ref;
-        UnkWeakHandle* handle = GetWeakHandle(object);
+        WeakHandle* handle = GetWeakHandle(object);
         if (handle)
             ++handle->ref_count;
         ref.field_0x0 = handle;

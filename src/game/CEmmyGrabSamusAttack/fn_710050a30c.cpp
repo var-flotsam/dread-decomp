@@ -12,7 +12,7 @@
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern base::global::CStrId g_unk_71726de5c0 __attribute__((visibility("hidden")));
@@ -78,7 +78,7 @@ struct UnkEmmyGrabAttack_l50a30c : UnkAttackBase {
     UnkGrabStateMachine_l50a30c state_machine;  // 0x28
     u8 pad_0xd8[0x8];
     u8 link[0x18];                               // 0xe0
-    UnkWeakHandle* handle;                       // 0xf8
+    WeakHandle* handle;                       // 0xf8
     u8 pad_0x100[0x7a8 - 0x100];
     UnkRefObject* field_0x7a8;
 };
@@ -130,7 +130,7 @@ static inline UnkUnit2547* Registry() {
 void CEmmyGrabSamusAttack_EndGrabAndCallOnEmmyGrabEnd(UnkEmmyGrabAttack_l50a30c* self) {
     fn_71003609b8(self);
     self->state_machine.Request(1);
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->link);
         ResetRef(&self->handle);
