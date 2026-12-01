@@ -27,7 +27,7 @@ GROUPS: list[tuple[str, list[str]]] = [
                         "sigmatch", "tu_map", "vtables", "data_map", "callgraph", "abi_facts", "compiler_matrix", "libcheck_lua"]),
     ("Generators (maintenance)", ["gen_reflection", "gen_types", "gen_statics", "gen_clones", "gen_tables",
                                   "gen_lift", "gen_class_getters", "gen_fields", "gen_classes"]),
-    ("Matching", ["trymatch", "asmdiff", "nearcopy", "hubs", "shape_census", "objdiff_gen"]),
+    ("Matching", ["trymatch", "asmdiff", "nearcopy", "idiom", "hubs", "shape_census", "objdiff_gen"]),
     ("Checks and progress", ["check", "verify", "progress", "daily", "policy_check", "decl_check", "struct_check", "lost_matches", "name_check", "name_prefix_check", "rename", "rename_global", "name_batch", "member_batch", "match_batch", "equiv_test", "ref_check", "permute", "drafts", "fakematch", "sample_review", "refl_families", "dashboard_export", "status_card", "tu_status", "journal_sync",
                              "gen_commands"]),
     ("Refactoring (header migrations, file moves)", ["decl_plan", "hub_migrate", "struct_migrate", "baseline", "objsame", "unit_move", "objcompare"]),
