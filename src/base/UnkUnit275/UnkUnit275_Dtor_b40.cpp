@@ -15,13 +15,13 @@ void fn_71001be078(char*);
 struct UnkMember275 {
     char storage[0x80];
 
-    __attribute__((always_inline)) ~UnkMember275() { fn_7100216934(storage); }
+    ~UnkMember275() { fn_7100216934(storage); }
 };
 
 struct UnkCountedRef275 {
     UnkCountedResource* counted;
 
-    __attribute__((always_inline)) ~UnkCountedRef275() {
+    ~UnkCountedRef275() {
         if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }
@@ -36,7 +36,7 @@ struct UnkBase275 {
     UnkMember275 member;  // 0x80
     u32 field_0x100;
 
-    __attribute__((always_inline)) ~UnkBase275() {
+    ~UnkBase275() {
         vtable = &g_unk_7101a1f000[2];
         field_0x100 = 0xdeaddead;
     }
@@ -45,7 +45,7 @@ struct UnkBase275 {
 struct UnkHelperPtr275 {
     char* ptr;
 
-    __attribute__((always_inline)) ~UnkHelperPtr275() {
+    ~UnkHelperPtr275() {
         char* p = ptr;
         ptr = nullptr;
         if (p) {
@@ -57,14 +57,14 @@ struct UnkHelperPtr275 {
 
 template <class T>
 struct UnkOwnedVector275 : base::global::CRntVector<T> {
-    __attribute__((always_inline)) ~UnkOwnedVector275() { this->Free(); }
+    ~UnkOwnedVector275() { this->Free(); }
 };
 
 struct UnkObject275 : UnkBase275 {
     UnkHelperPtr275 helper;  // 0x108
     UnkOwnedVector275<u64> items;  // 0x110
 
-    __attribute__((always_inline)) ~UnkObject275() { vtable = &g_unk_7101a1f218[2]; }
+    ~UnkObject275() { vtable = &g_unk_7101a1f218[2]; }
 };
 
 void fn_71001f4efc(UnkObject275* self) { self->~UnkObject275(); }

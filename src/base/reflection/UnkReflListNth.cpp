@@ -18,7 +18,7 @@ struct UnkReflList {
 };
 
 template <u32 NextOffset>
-static inline __attribute__((always_inline)) void* ListNth(UnkReflList<NextOffset>* self, u32 index) {
+static inline void* ListNth(UnkReflList<NextOffset>* self, u32 index) {
     UnkReflListNode<NextOffset>* node = self->head;
     if (index != 0 && node) {
         do

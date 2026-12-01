@@ -20,7 +20,7 @@ struct UnkUnit100Array_b59 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkUnit100Array_b59(const UnkUnit100Array_b59& o)
+    UnkUnit100Array_b59(const UnkUnit100Array_b59& o)
         : data(nullptr), count(0), capacity(0), step(o.step), field_0x14(o.field_0x14), flags(o.flags),
           allocator(o.allocator) {
         u32 cap = o.capacity;

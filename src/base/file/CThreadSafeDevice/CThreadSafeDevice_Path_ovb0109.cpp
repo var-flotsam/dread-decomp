@@ -57,7 +57,7 @@ UnkPathId_ovb0109 fn_710008dd5c(const UnkDevicePath_ovb0109* self) {
 
 // A substring, on 0x200 bytes of inline storage.
 struct UnkPathPart_ovb0109 : UnkBufferString<0x200, g_unk_7101a1a5a8> {
-    __attribute__((always_inline)) UnkPathPart_ovb0109(const char* str, u32 length) {
+    UnkPathPart_ovb0109(const char* str, u32 length) {
         CRntString_AssignPrefix(Str(), str, length);
     }
 };

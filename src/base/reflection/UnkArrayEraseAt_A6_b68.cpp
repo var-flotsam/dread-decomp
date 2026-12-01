@@ -13,7 +13,7 @@ struct UnkPodArray_A6_b68 {
 };
 
 template <typename T>
-static inline __attribute__((always_inline)) void EraseAtIndex_A6_b68(UnkPodArray_A6_b68<T>* self, u32 index) {
+static inline void EraseAtIndex_A6_b68(UnkPodArray_A6_b68<T>* self, u32 index) {
     if (index < self->count) {
         T* pos = self->data + index;
         __builtin_memcpy(pos, pos + 1, (self->count - index - 1) * sizeof(T));
@@ -22,7 +22,7 @@ static inline __attribute__((always_inline)) void EraseAtIndex_A6_b68(UnkPodArra
 }
 
 template <typename T>
-static inline __attribute__((always_inline)) void EraseAtIter_A6_b68(UnkPodArray_A6_b68<T>* self, const u32* it) {
+static inline void EraseAtIter_A6_b68(UnkPodArray_A6_b68<T>* self, const u32* it) {
     T* base = reinterpret_cast<T*>(self);
     T* p = reinterpret_cast<T*>(reinterpret_cast<char*>(base) + (u64)*it * sizeof(T));
     EraseAtIndex_A6_b68(self, (u32)(p - base));

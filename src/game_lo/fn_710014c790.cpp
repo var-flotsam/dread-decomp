@@ -25,7 +25,7 @@ struct UnkStruct_710014c790 {
     u8 field_0x7cc[0x440];
     bool field_0xc0c;
 
-    __attribute__((always_inline)) ~UnkStruct_710014c790() {
+    inline ~UnkStruct_710014c790() {
         vtable = &unk_7101a1d2c0[2];
         if (handle) {
             fn_7100169f34(unk_710b372d68, &id);

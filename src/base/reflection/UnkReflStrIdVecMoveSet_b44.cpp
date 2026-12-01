@@ -12,8 +12,8 @@
 using base::global::StringPool;
 
 template <StringPool*& Pool>
-__attribute__((always_inline)) static inline void ReleaseAndTake(base::UnkStrIdMemberOf<Pool>* self,
-                                                                 base::UnkStrIdMemberOf<Pool>* other) {
+static inline void ReleaseAndTake(base::UnkStrIdMemberOf<Pool>* self,
+                                  base::UnkStrIdMemberOf<Pool>* other) {
     if (StringPool* pool = Pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;

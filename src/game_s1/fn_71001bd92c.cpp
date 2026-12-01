@@ -12,13 +12,13 @@
 struct UnkMember_71001bd92c {
     char storage[0x60];
 
-    __attribute__((always_inline)) ~UnkMember_71001bd92c() { fn_7100216934(storage); }
+    ~UnkMember_71001bd92c() { fn_7100216934(storage); }
 };
 
 struct UnkCountedRef_71001bd92c {
     UnkCountedResource* counted;
 
-    __attribute__((always_inline)) ~UnkCountedRef_71001bd92c() {
+    ~UnkCountedRef_71001bd92c() {
         if (UnkCountedResource* held = counted; held && --held->ref_count == 0)
             fn_710001737c(held);
     }

@@ -11,7 +11,7 @@ using namespace base::global;
 struct UnkString30_133be4 {
     u64 field_0x0[6];
 
-    __attribute__((always_inline)) ~UnkString30_133be4() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
+    ~UnkString30_133be4() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
 };
 
 struct UnkIdsString_133be4 {

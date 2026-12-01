@@ -36,7 +36,7 @@ struct UnkBlend13 {
 };
 static_assert(__builtin_offsetof(UnkBlend13, flags) == 0x40, "UnkBlend13 layout");
 
-static inline __attribute__((always_inline)) void AddInput(f32& total, UnkBlendInput13& input) {
+static inline void AddInput(f32& total, UnkBlendInput13& input) {
     if (input.weight > 0.0f && input.track) {
         f32 length = input.track->length;
         f32 value = length != 0.0f ? input.track->source->vf_0x30(input.weight) / length * input.weight : 0.0f;

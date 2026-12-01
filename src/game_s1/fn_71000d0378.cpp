@@ -193,7 +193,7 @@ __attribute__((flatten)) void fn_71000da974(UnkPathByIdValue* self) { self->Rese
 // Assignment of the reference another iterator value holds (its slot 0x48): fn_71000c5778,
 // fn_71000c5c54.
 template <class T, class K>
-__attribute__((always_inline)) static inline UnkIterValue<T, K>* AssignRef(UnkIterValue<T, K>* self,
+static inline UnkIterValue<T, K>* AssignRef(UnkIterValue<T, K>* self,
                                                                          const UnkIterValue<T, K>* other) {
     if (self != other) {
         // base::UnkIterValue::SetRef, inlined.
@@ -212,11 +212,11 @@ __attribute__((always_inline)) static inline UnkIterValue<T, K>* AssignRef(UnkIt
     return self;
 }
 
-__attribute__((flatten)) UnkPathByIdValue* fn_71000c5778(UnkPathByIdValue* self, const UnkPathByIdValue* other) {
+UnkPathByIdValue* fn_71000c5778(UnkPathByIdValue* self, const UnkPathByIdValue* other) {
     return AssignRef(self, other);
 }
 
-__attribute__((flatten)) UnkPathByIdValue* fn_71000c5c54(UnkPathByIdValue* self, const UnkPathByIdValue* other) {
+UnkPathByIdValue* fn_71000c5c54(UnkPathByIdValue* self, const UnkPathByIdValue* other) {
     return AssignRef(self, other);
 }
 
@@ -273,13 +273,13 @@ static inline UnkIterValue<T, K>* MoveAssign(UnkIterValue<T, K>* self, UnkIterVa
     return self;
 }
 
-__attribute__((flatten)) UnkIterValue<UnkReleasedIdPair>* fn_710001d658(UnkIterValue<UnkReleasedIdPair>* self,
-                                                                        UnkIterValue<UnkReleasedIdPair>* other) {
+UnkIterValue<UnkReleasedIdPair>* fn_710001d658(UnkIterValue<UnkReleasedIdPair>* self,
+                                               UnkIterValue<UnkReleasedIdPair>* other) {
     return MoveAssign(self, other);
 }
 
-__attribute__((flatten)) UnkIterValue<UnkWordPathRes>* fn_710000da34(UnkIterValue<UnkWordPathRes>* self,
-                                                                     UnkIterValue<UnkWordPathRes>* other) {
+UnkIterValue<UnkWordPathRes>* fn_710000da34(UnkIterValue<UnkWordPathRes>* self,
+                                            UnkIterValue<UnkWordPathRes>* other) {
     return MoveAssign(self, other);
 }
 
@@ -386,8 +386,8 @@ struct UnkRereadPathRes {
     UnkAssignedRef54 shared;
 };
 
-__attribute__((flatten)) UnkIterValue<UnkRereadPathRes>* fn_7100267684(UnkIterValue<UnkRereadPathRes>* self,
-                                                                       UnkIterValue<UnkRereadPathRes>* other) {
+UnkIterValue<UnkRereadPathRes>* fn_7100267684(UnkIterValue<UnkRereadPathRes>* self,
+                                              UnkIterValue<UnkRereadPathRes>* other) {
     return MoveAssign(self, other);
 }
 
