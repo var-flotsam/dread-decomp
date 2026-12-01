@@ -12,7 +12,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkPlayerLifeTunable.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkInventory;
@@ -139,7 +139,7 @@ struct UnkPlayerLife_l169448 {
     u8 pad_0x38[0x18];
     f32 max_life;  // 0x50
     u8 pad_0x54[0x1ec];
-    UnkWeakHandle* handle;  // 0x240
+    WeakHandle* handle;  // 0x240
     u8 pad_0x248[0xd8];
     f32 field_0x320;
 

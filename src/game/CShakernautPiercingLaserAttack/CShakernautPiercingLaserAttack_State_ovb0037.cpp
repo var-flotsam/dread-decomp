@@ -102,7 +102,7 @@ struct UnkShakernautListener_ovb0037 {
     virtual ~UnkShakernautListener_ovb0037();
     u64 field_0x8;
     u64 field_0x10;
-    UnkWeakHandle* owner;
+    WeakHandle* owner;
 
     __attribute__((always_inline)) UnkShakernautListener_ovb0037& operator=(const UnkShakernautListener_ovb0037& other) {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);

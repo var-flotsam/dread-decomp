@@ -28,7 +28,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -252,7 +252,7 @@ struct UnkCamComp8_ovb5 {
     u8 pad_0x268[0xc40 - 0x268];
     f32 field_0xc40;
     u8 pad_0xc44[0x4];
-    UnkWeakHandle* target;  // 0xc48
+    WeakHandle* target;  // 0xc48
 };
 static_assert(__builtin_offsetof(UnkCamComp8_ovb5, target) == 0xc48, "layout");
 
@@ -260,7 +260,7 @@ void fn_71010e6278(UnkCamComp8_ovb5* self, UnkCamTarget2_ovb5* target, f32 a, f3
     UnkCamTarget2_ovb5* cur = self->target ? static_cast<UnkCamTarget2_ovb5*>(self->target->target) : nullptr;
     if (cur && cur != target)
         cur->field_0xc4 = cur->field_0xc0;
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->target, handle);
     self->field_0xc40 = time;
     target->field_0xc4 = a;

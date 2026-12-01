@@ -9,7 +9,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,7 +30,7 @@ struct UnkInPathPatrol_l38ba54 {
     bool field_0x98;
     u8 pad_0x99[0xa8 - 0x99];
     u8 link[0x18];             // 0xa8
-    UnkWeakHandle* watched;    // 0xc0
+    WeakHandle* watched;    // 0xc0
 };
 static_assert(__builtin_offsetof(UnkInPathPatrol_l38ba54, watched) == 0xc0, "layout");
 
@@ -89,7 +89,7 @@ void fn_710038ba54(UnkInPathPatrol_l38ba54* self) {
             SetFlag_l38ba54(blackboard, g_unk_71726b7cb8, name, &off);
         }
     }
-    if (UnkWeakHandle* handle = self->watched) {
+    if (WeakHandle* handle = self->watched) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->watched);

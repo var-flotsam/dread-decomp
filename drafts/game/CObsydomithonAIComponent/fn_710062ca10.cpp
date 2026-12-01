@@ -9,7 +9,7 @@
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU55.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
 
@@ -103,7 +103,7 @@ struct UnkObsydomithonAI_l62ca10 {
     u8 field_0x15d0;
     u8 pad_0x15d1[0x14738 - 0x15d1];
     UnkLink_l62ca10 link;    // 0x14738
-    UnkWeakHandle* handle;   // 0x14750
+    WeakHandle* handle;   // 0x14750
     u8 field_0x14758;
     u8 pad_0x14759[3];
     f32 field_0x1475c;
@@ -130,7 +130,7 @@ void fn_710062ca10(UnkObsydomithonAI_l62ca10* self) {
         UnkLink_l62ca10* link = &self->link;
         link->callback = UnkCallback_l62ca10{self, fn_710062fe50};
         UnkWeakTarget* track = self->owner->animation;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
             ResetRef(&self->handle);

@@ -7,7 +7,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The kind-5 block (game_s2/UnkParams.h) with its first fields seen as words.
@@ -45,7 +45,7 @@ struct UnkMaskAction {
     UnkActor* owner;
     u8 pad_0x20[0x18];
     u8 link[0x18];  // 0x38
-    UnkWeakHandle* handle;  // 0x50
+    WeakHandle* handle;  // 0x50
 };
 
 static inline u32 AsU32(const f32& value) {
@@ -81,7 +81,7 @@ void fn_710068cf4c(UnkMaskAction* self) {
             fn_71006f4b0c(target, &params, 0);
         }
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);

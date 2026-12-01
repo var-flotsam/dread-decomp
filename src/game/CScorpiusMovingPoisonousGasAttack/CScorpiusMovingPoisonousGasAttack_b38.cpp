@@ -10,7 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The kind-5 block (game_s2/UnkParams.h) with its first fields seen as words.
@@ -49,7 +49,7 @@ struct UnkGasAttack {
     u32 field_0x70;
     u8 pad_0x74[0x4];
     UnkGasLink link;  // 0x78
-    UnkWeakRef handle;  // 0x90
+    WeakHandle* handle;  // 0x90
 };
 
 void fn_7100689d84(UnkGasAttack* self);
@@ -65,13 +65,13 @@ static inline u32 AsU32(const f32& value) {
 }
 
 static inline void DropHandle(UnkGasAttack* self, UnkGasLink* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
-            self->handle.handle = nullptr;
+            self->handle = nullptr;
         }
     }
 }
@@ -108,8 +108,9 @@ void CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener(UnkGasAtta
     link->callback = reinterpret_cast<void (*)()>(&CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget);
     DropHandle(self, link);
     if (track) {
-        fn_7100316018(track, &self->handle);
-        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
+        // The slot is addressed by its offset.
+        fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<char*>(self) + 0x90));
+        fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
     }
 }
 

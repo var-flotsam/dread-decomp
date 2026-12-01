@@ -3,11 +3,11 @@
 // the hash of the empty string (fn_7100001570, the CRC64 of a string) instead. The word is kept
 // pointer-typed: as a u64 its store gets other alias info and the code changes.
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkSelf_343f7c {
     u8 pad_0x0[0x970];
-    UnkWeakHandle* field_0x970;
+    WeakHandle* field_0x970;
     void* field_0x978;
 };
 
@@ -17,7 +17,7 @@ void fn_7100343f7c(UnkSelf_343f7c* self, UnkWeakTarget* other, void* const* name
         self->field_0x978 = reinterpret_cast<void*>(StringCrc64("", 0));
         return;
     }
-    UnkWeakHandle* handle = GetWeakHandle(other);
+    WeakHandle* handle = GetWeakHandle(other);
     AssignRef(&self->field_0x970, handle);
     self->field_0x978 = *name;
 }

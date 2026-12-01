@@ -3,7 +3,7 @@
 // to the holder (fn_7100234f78) and moves to state 2.
 #include "base/UnkRefHandle.h"
 #include "game/UnkTargetHolder.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkTarget {
     u8 pad_0x0[0x54];

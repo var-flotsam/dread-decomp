@@ -6,7 +6,7 @@
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU1176.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As src/game/CTutoExitLogicAction/CTutoExitLogicAction_b47.cpp declares it.

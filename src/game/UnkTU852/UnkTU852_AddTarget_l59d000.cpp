@@ -2,10 +2,10 @@
 // already refers to it, and makes it the record's current target when that refers to nothing.
 // Names and layouts are placeholders.
 #include "base/UnkLinkedList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkWeakRefNode_59d000 {
-    UnkWeakHandle* ref;
+    WeakHandle* ref;
     UnkWeakRefNode_59d000* next;
 };
 
@@ -15,15 +15,15 @@ struct UnkTargetRecord_59d000 {
     u8 pad_0x0[0x10];
     UnkWeakRefList_59d000 targets;
     u8 pad_0x38[0xe8 - 0x38];
-    UnkWeakHandle* current;
+    WeakHandle* current;
 };
 static_assert(__builtin_offsetof(UnkTargetRecord_59d000, current) == 0xe8, "layout");
 
 // A counted reference to a weak handle, held for the length of a scope.
 struct UnkHeldWeakRef_59d000 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldWeakRef_59d000(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHeldWeakRef_59d000(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -35,7 +35,7 @@ struct UnkHeldWeakRef_59d000 {
     }
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

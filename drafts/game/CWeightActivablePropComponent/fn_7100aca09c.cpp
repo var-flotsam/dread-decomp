@@ -13,7 +13,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU372.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkWeightPropComponent_b43a3;
@@ -47,7 +47,7 @@ struct UnkWeightProp_aca09c {
     UnkWeightPropParams_aca09c* params;  // 0x48
     u8 pad_0x50[0x1e0 - 0x50];
     UnkWeightPropLink_aca09c link;  // 0x1e0
-    UnkWeakHandle* handle;          // 0x1f8
+    WeakHandle* handle;          // 0x1f8
 };
 static_assert(__builtin_offsetof(UnkWeightProp_aca09c, handle) == 0x1f8, "UnkWeightProp_aca09c layout");
 
@@ -81,7 +81,7 @@ void fn_7100aca09c(UnkWeightProp_aca09c* self) {
         UnkWeightPropLink_aca09c* link = &self->link;
         link->context = self;
         link->callback = fn_7100acb254;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
             ResetRef(&self->handle);

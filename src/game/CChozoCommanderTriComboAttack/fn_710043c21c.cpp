@@ -14,7 +14,7 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -44,7 +44,7 @@ struct UnkTriComboLink_l43c21c {
 
     // Stops listening to the animation the handle points at, and drops the handle.
     void Detach() {
-        if (UnkWeakHandle* h = ref.handle) {
+        if (WeakHandle* h = ref.handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, this);
             ResetRef(&ref.handle);

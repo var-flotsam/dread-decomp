@@ -10,7 +10,7 @@
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -97,7 +97,7 @@ struct UnkGunListSet_l838f20 {
 };
 
 struct UnkGunComponent_l838f20 : UnkBaseComponent {
-    UnkWeakHandle* life;  // 0x40
+    WeakHandle* life;  // 0x40
     UnkGunCallback_l838f20 field_0x48;
     UnkGunCallback_l838f20 field_0x60;
     UnkGunInput_l838f20 input;      // 0x78
@@ -168,7 +168,7 @@ void fn_7100838f20(UnkGunComponent_l838f20* self) {
     self->field_0x48.object = nullptr;
     self->field_0x48.callback = nullptr;
 
-    if (UnkWeakHandle* life = self->life) {
+    if (WeakHandle* life = self->life) {
         if (--life->ref_count == 0)
             life->vf_0x10();
     }

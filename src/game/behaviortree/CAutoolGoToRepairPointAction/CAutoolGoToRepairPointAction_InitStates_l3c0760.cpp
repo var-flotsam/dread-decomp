@@ -61,7 +61,7 @@ struct UnkAutoolGoToRepairPoint_l3c0760 {
 static_assert(__builtin_offsetof(UnkAutoolGoToRepairPoint_l3c0760, machine) == 0x2d0, "layout");
 
 void fn_71003c0760(UnkAutoolGoToRepairPoint_l3c0760* self) {
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
     self->machine.owner = self;
     self->states[0].field_0x30 = {self, fn_71003c2868};
     self->states[1].field_0x30 = {self, reinterpret_cast<void (*)()>(fn_71003c286c)};

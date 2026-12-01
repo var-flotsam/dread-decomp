@@ -1,15 +1,15 @@
 // Unit 604 of tools/tu_map.py (no name hint): walks a group's entries from `start` on and refreshes the data
 // of each one that holds a value (fn_71003f6cfc); the first one's slot is pointed at `target` through its weak
-// handle (src/game_s2/UnkWeakHandle.h) and flagged. The lists are those of UnkTU604_Lists_ovb0256.cpp.
+// handle (src/game_s2/WeakHandle.h) and flagged. The lists are those of UnkTU604_Lists_ovb0256.cpp.
 // Names and layouts are placeholders.
 #include "game/UnkListEntry_b256.h"
 #include "game/UnkListGroup_b256.h"
 #include "game/UnkTU604.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMemberSlot_l3f9fe0 {
-    UnkWeakHandle* handle;  // 0x0
+    WeakHandle* handle;  // 0x0
     u8 pad_0x8[5];
     bool flag;  // 0xd
 };

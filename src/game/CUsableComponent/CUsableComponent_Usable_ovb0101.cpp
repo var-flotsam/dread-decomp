@@ -22,7 +22,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTUProperty.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -153,7 +153,7 @@ bool fn_7100a9f94c(void* self, void* context, const char* name) {
 struct UnkUsableDialog_b0101 {
     void** vtable;
     u8 pad_0x8[0xe0];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
 
     template <class F>
     F Slot(u32 offset) { return reinterpret_cast<F>(vtable[offset / 8]); }

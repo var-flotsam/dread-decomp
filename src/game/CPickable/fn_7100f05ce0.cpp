@@ -2,7 +2,7 @@
 // parameters, takes a weak reference to its target (counting the pickable on the target), clears
 // its owner and name and marks the pickable's attached items. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -60,10 +60,10 @@ struct UnkPickable_lf05ce0 {
     u8 pad_0xa8;
     u8 field_0xa9;
     bool field_0xaa;
-    UnkWeakHandle* owner;  // 0xb0
+    WeakHandle* owner;  // 0xb0
     CStrId name;  // 0xb8
     u8 pad_0xc0[0xe0 - 0xc0];
-    UnkWeakHandle* target;  // 0xe0
+    WeakHandle* target;  // 0xe0
 };
 static_assert(__builtin_offsetof(UnkPickable_lf05ce0, field_0x78) == 0x78, "UnkPickable_lf05ce0 layout");
 static_assert(__builtin_offsetof(UnkPickable_lf05ce0, field_0xaa) == 0xaa, "UnkPickable_lf05ce0 layout");

@@ -1,14 +1,14 @@
 // Unit 2506 (no reliable name): tells whether the group kept for one object (looked up through its weak
 // handle) holds a record whose first reference points at a second object.
 // Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A counted reference to a weak handle; two of them are equal when they reach the same object.
 struct UnkWeakRef_ld48698 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkWeakRef_ld48698(UnkWeakHandle* h) : handle(h) {
+    explicit UnkWeakRef_ld48698(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }

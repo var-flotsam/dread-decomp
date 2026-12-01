@@ -8,7 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,7 +16,7 @@ using base::global::CStrId;
 // An entry of the item's list (0x18 bytes): a key, a weak reference to what it names and a value.
 struct UnkNavMeshItemEntry {
     CStrId key;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
 
     UnkNavMeshItemEntry(const UnkNavMeshItemEntry& other) : key(other.key) {

@@ -7,7 +7,7 @@
 // assignments (fn_71002ae5f4, fn_71002ae6e8) call it with the target of another path's reference.
 // Only the members those functions touch are spelled out; names and layout are placeholders.
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLinkList;
@@ -17,14 +17,14 @@ struct UnkNavMeshPathLinks {
     u8 pad_0x8[0x10];
     UnkLinkList* field_0x18;
     u8 pad_0x20[0xb8];
-    UnkWeakHandle* field_0xd8;
+    WeakHandle* field_0xd8;
 };
 
 struct UnkNavMeshPath {
     u8 pad_0x0[8];
     u8 field_0x8;
     u8 pad_0x9[0x11978 - 0x9];
-    UnkWeakHandle* field_0x11978;
+    WeakHandle* field_0x11978;
     u8 pad_0x11980[0x12988 - 0x11980];
     UnkNavMeshPathLinks field_0x12988;
 };

@@ -6,7 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf;
@@ -34,7 +34,7 @@ struct UnkScaredAction_b49 {
     u32 state;
     u32 field_0x34;
     UnkScaredLink_b49 link;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void CScaredAction_StartAndSubscribeMessageHandler(UnkScaredAction_b49* self) {
@@ -47,7 +47,7 @@ void CScaredAction_StartAndSubscribeMessageHandler(UnkScaredAction_b49* self) {
         link->callback = reinterpret_cast<void (*)()>(CScaredAction_SetStateFromMessageId);
         // Read again after the link's stores (addressed by offset, as the original reloads it).
         UnkWeakTarget* animation = *reinterpret_cast<UnkWeakTarget**>(reinterpret_cast<char*>(owner) + 0x220);
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (handle->target) {
                 fn_710117b3f0(handle->target, link);
                 if (!self->handle)

@@ -23,5 +23,5 @@ void fn_71008ae790(UnkChozoCommanderXLife_8ae790* self) {
     self->fTimeToWin = 10.0f;
     self->fImpactedPlayRate = 0.7f;
     self->field_0x18 = 3500;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
