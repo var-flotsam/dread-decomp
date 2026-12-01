@@ -12,6 +12,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU58.h"
+#include "game/malloc.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -27,7 +28,6 @@ struct UnkContactBuffer {
     u32 count;
     UnkContactPoint_ov110 points[N];
 };
-bool fn_710012b330(const UnkBox2D* a, const void* b, UnkContactBuffer<4>* out, bool flag);
 
 struct UnkGfxFrameSource;
 struct UnkTimer_7100080c40;

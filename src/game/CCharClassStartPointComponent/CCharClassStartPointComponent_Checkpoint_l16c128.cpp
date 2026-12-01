@@ -39,10 +39,8 @@ struct UnkStartPointNameCopy_l16c128 : UnkStartPointName_l16c128 {
     explicit UnkStartPointNameCopy_l16c128(const CRntString& text) { CRntString_Assign(Str(), &text); }
 };
 
-struct UnkEnumType;
 
 // "LastCheckpointOffset" and the reflected type of its value (the unit's static initialiser builds both).
-extern UnkEnumType g_unk_7172a0a4a8;
 
 struct UnkStartPointRecord_l16c128 {
     UnkStartPointName_l16c128 name;

@@ -87,6 +87,41 @@ class ScanTest(unittest.TestCase):
         import progress
         self.assertIn("inlining", progress.STEERING)
 
+    def test_union_kinds(self):
+        steer = ["s32 ref_count;", "CStrId id;", "void* object; u64 raw;", "A* owner; B* weak_owner;",
+                 "u32 a, b;", "void (*fn)(void*);", "CStrId id; Slot() {} ~Slot() { id.~CStrId(); }",
+                 "bool empty; u8 shown;"]
+        honest = ["u64 key; const u64* key_ref;", "f32 f; u32 u;", "u8 inline_data[8]; u8* data;",
+                  "Value value; Ref ref;", "u32 flags; u8 kinds;", "struct { u32 a; u32 b; } pair; u64 raw;", ""]
+        for body in steer:
+            self.assertTrue(fakematch.union_steers(fakematch.union_members(body)), body)
+        for body in honest:
+            self.assertFalse(fakematch.union_steers(fakematch.union_members(body)), body)
+
+    def test_a_union_in_a_function(self):
+        src = "void fn_7100000100(Foo* f) {\n    if (f) {\n        union {\n            CStrId id;\n        } t;\n    }\n}\n"
+        self.assertEqual(kinds(src), [(3, "union", "fn_7100000100")])
+
+    def test_a_union_in_a_type_steers_the_functions_that_reach_it(self):
+        src = ("struct Entry {\n    union {\n        s32 ref_count;\n    };\n    s32 plain;\n"
+               "    void Drop() { --ref_count; }\n};\n"
+               "struct Other {\n    s32 ref_count;\n};\n"
+               "union Slot {\n    Entry* p;\n};\n"
+               "void fn_7100000100(Entry* e) {\n    if (--e->ref_count == 0)\n        Free(e);\n}\n"
+               "void fn_7100000200(Entry* e) {\n    e->plain = 0;\n}\n"
+               "void fn_7100000300(Other* o) {\n    --o->ref_count;\n}\n"
+               "void fn_7100000400(Slot* s) {\n    Use(s);\n}\n"
+               "s32 Entry::Count() const {\n    return ref_count;\n}\n"
+               "A::A() : id{}, b(2) {\n    union {\n        CStrId id;\n    };\n}\n")
+        self.assertEqual(kinds(src), [(2, "union", "Entry::(member)"), (6, "union", "Drop"),
+                                      (11, "union", "Slot::(member)"), (15, "union", "fn_7100000100"),
+                                      (24, "union", "fn_7100000400"),   # not fn_7100000300: Other's own
+                                      (28, "union", "Entry::Count"), (31, "union", "A::A")])
+
+    def test_a_union_steers_the_headline(self):
+        import progress
+        self.assertIn("union", progress.STEERING)
+
     def test_attribute_before_the_name(self):
         src = ("__attribute__((visibility(\"hidden\"))) void fn_7100000100(void* p) {\n"
                "    *(u8*)((u8*)p + 3) = 0;\n}\n")

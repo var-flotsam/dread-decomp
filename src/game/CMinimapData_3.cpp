@@ -220,7 +220,7 @@ static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrI
 }
 static inline void CopyKey(u64* slot, const u64* key) {
     u64 value = *key;
-    __builtin_memcpy(slot, &value, sizeof(value));
+    *slot = value;
 }
 
 // Items with a key each, in two parallel arrays.

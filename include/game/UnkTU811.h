@@ -66,3 +66,4 @@ void fn_7100552324(UnkEmmyRelaxAI_b59* self);
 struct UnkEmmyAI_l541974;  // the E.M.M.I. AI component as its stop reads it
 void fn_7100541974(UnkEmmyAI_l541974* self);  // stops the AI; derived E.M.M.I.s call it first
 void fn_7100541e64(UnkHandleAI_b0193* self);
+extern void* g_unk_7101a49310[];

@@ -16,3 +16,7 @@ using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
 void fn_7100117ba0(const UnkPolygon2D* polygon, const base::math::CVector2D* point, s32* edge, f32* t,
                    base::math::CVector2D* closest, f32* distance, bool flag, UnkPointFilter filter,
                    UnkEdgeVisitor visit);
+// The same query with the distance itself rather than its square (src/base/spatial/UnkPolygon2D.cpp).
+void fn_7100117f98(const UnkPolygon2D* polygon, const base::math::CVector2D* point, s32* edge, f32* t,
+                   base::math::CVector2D* closest, f32* distance, bool flag, UnkPointFilter filter,
+                   UnkEdgeVisitor visit);

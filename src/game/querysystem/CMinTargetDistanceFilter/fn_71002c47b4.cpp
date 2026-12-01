@@ -3,11 +3,10 @@
 #include "base/global/CStrId.h"
 #include "game/UnkQueryParam.h"
 #include "game/querysystem/CFilter.h"
+#include "game/querysystem/CMinTargetDistanceFilter.h"
 #include "types.h"
 
 using base::global::UnkStrId;
-
-extern void* g_unk_7101a21498[];
 
 void fn_71002c47b4(UnkQueryParam* self) {
     CFilter_Construct(self);

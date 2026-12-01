@@ -75,8 +75,6 @@ struct UnkLightPathId_ovb0060 {
     }
 };
 
-extern void* g_unk_7101aa9140[];
-
 struct UnkLightValue_ovb0060 {
     void** vtable;
     u8 base_0x8[0x50];

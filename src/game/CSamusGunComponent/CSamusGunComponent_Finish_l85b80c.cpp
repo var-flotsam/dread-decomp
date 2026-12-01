@@ -16,7 +16,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;  // reached through the GOT
 
 // Timeline ids reached through the GOT.
 
