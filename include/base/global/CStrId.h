@@ -21,23 +21,16 @@ namespace base::global {
 struct StringPoolEntry {
     // The pool's own copy of the text, when it keeps one (null in the empty entry).
     char* heap_copy;
-    // A union member: Clang gives union accesses no type-based alias info, so the decrement in
-    // CStrId's move-assignment and destructors forces the reloads the original has
-    // (CStrId::data and ref_count after `--ref_count`).
-    union {
-        s32 ref_count;  // 0x8
-    };
+    // How many ids hold the entry.
+    s32 ref_count;  // 0x8
     // The string itself (0x10 to 0x40), of which only the text and the key are read through an id.
     CRntString string;
     // The flag the entry was created with (StringPool_Insert's last argument, the string-id constructors'
     // `flag`): when set and there is text, the pool copies the text into heap_copy and the string refers to
     // the copy. The pool's empty entry has it set.
     bool copy_text;  // 0x40
-    // How often the text was read (StrIdBase::Text). A union member for the same reason as
-    // ref_count: after the increment the original reloads the id and whatever else it read.
-    union {
-        s32 reads;  // 0x44
-    };
+    // How often the text was read (StrIdBase::Text).
+    s32 reads;  // 0x44
 
     // The key, the string's 64-bit hash (the timeline and parasite lookups).
     u64 Key() const { return string.key; }
@@ -178,7 +171,8 @@ public:
         return *this;
     }
     // Matched in refl_RegisterNamed (fn_7100072940): `data` is read before `other.data`, and the
-    // released id is reloaded for the release call (ref_count is a union member).
+    // released id is reloaded for the release call (the game is built without type-based alias analysis, so
+    // a store to the count may change `data`).
     CStrId& operator=(const CStrId& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;

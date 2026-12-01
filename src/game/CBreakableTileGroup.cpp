@@ -82,9 +82,6 @@ struct UnkTileStateEvent {
         : group(group_), tile(tile_), old_state(old_state_), new_state(new_state_) {}
 };
 
-// A zero vector in .rodata (the rotation of a tile's render object).
-extern const UnkVec3f g_unk_710164ba64 __attribute__((visibility("hidden")));
-
 void fn_7100c9ea2c(UnkQueryObj* self);
 void fn_7100c9eb08(UnkQueryObj* self, s32 old_state, s32 new_state, bool a, bool b);
 void fn_7100ca0118(UnkTileEventSet* set, const void* event);
@@ -152,7 +149,6 @@ struct __attribute__((packed)) UnkHitList {
     UnkHitRecord* begin() { return items(); }
     UnkHitRecord* end() { return reinterpret_cast<UnkHitRecord*>(storage + count * sizeof(UnkHitRecord)); }
 };
-
 
 // The objects fn_7100552d7c lists: a tile may not come back while one of them has a +0x1b8 whose
 // +0x70 is 2.

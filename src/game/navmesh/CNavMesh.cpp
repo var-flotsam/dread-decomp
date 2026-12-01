@@ -40,7 +40,6 @@ using base::math::CVector3D;
 // The navmesh manager unit's position and query result, as src/game_hi/fn_7100ebfa7c.cpp names
 // them in its declaration of fn_7100ebfd4c (local types there); this file builds them with the
 // layouts below.
-struct Vec2_ebfa7c;
 struct Result;
 
 // The query result fn_7100ebfd4c fills (Result's layout): the cell and side found, then points.

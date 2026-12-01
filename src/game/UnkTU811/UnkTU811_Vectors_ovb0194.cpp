@@ -17,6 +17,7 @@
 #include "game/UnkTU357.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU376.h"
+#include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -65,7 +66,6 @@ base::global::CRntVector<UnkRecord_b0194>* fn_7100563f88(base::global::CRntVecto
 
 using base::global::CFilePathStrId;
 
-extern void* g_unk_7101a49310[];
 
 struct UnkSlot_b0194 {
     u64* target;
