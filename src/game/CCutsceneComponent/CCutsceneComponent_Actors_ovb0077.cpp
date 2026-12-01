@@ -3,8 +3,6 @@
 // actor), their updates and the cutscene manager calls on them; the entries' copy (fn_71007abba4), copy
 // assignment and the vector's copy, assignment, PushBack and Insert; a reflected CStrId getter, and a CStrId
 // set from a number's text. Names and layouts are placeholders.
-// The flag array's element accessor (base::global::CRntVector::GrowAt) is inlined in this unit.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 #include <string>
 
@@ -523,7 +521,8 @@ static inline void Resize(base::global::CRntVector<u8>* v, u32 n) {
     }
 }
 
-void fn_71007a9048(UnkCutsceneComponent_ovb0077* self) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_71007a9048(UnkCutsceneComponent_ovb0077* self) {
     u32 n = self->records->field_0x130;
     Resize(&self->flags, n);
     for (u32 i = 0; i < n; ++i)

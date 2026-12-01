@@ -3,7 +3,6 @@
 // use counting (adds a counter with the shared limit for a new key) and the load from a file (the
 // shared limit, then the counters with their limits and keys by name hash). Names and layouts are
 // placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <string.h>
 
 #include "base/UnkHashStream.h"
@@ -34,7 +33,8 @@ struct UnkCounters_ovb0259 {
 struct UnkFileReader;
 extern const char* g_unk_7101a1bd30;
 
-__attribute__((noinline)) UnkCounter_ovb0259* fn_71001047e0(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) UnkCounter_ovb0259* fn_71001047e0(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
     return &v->GrowAt(index);
 }
 

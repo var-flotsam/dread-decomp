@@ -2,8 +2,6 @@
 // has the same object): the second render singleton's pool of render targets (0x18-byte slots at
 // +0x1228): the slot accessor that grows the array, taking a free target of a size, the constructor and
 // the destructor. Names are placeholders.
-// The array accessor is inlined into fn_7100224910.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <nn/os.h>
 #include <new>
 
@@ -25,7 +23,8 @@ struct UnkPoolSlot_ovb0224 {
 };
 
 // The slot at the index, growing the array to hold it.
-__attribute__((noinline)) UnkPoolSlot_ovb0224* fn_7100224910(base::global::CRntVector<UnkPoolSlot_ovb0224>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) UnkPoolSlot_ovb0224* fn_7100224910(base::global::CRntVector<UnkPoolSlot_ovb0224>* self, u32 index) {
     return &self->GrowAt(index);
 }
 

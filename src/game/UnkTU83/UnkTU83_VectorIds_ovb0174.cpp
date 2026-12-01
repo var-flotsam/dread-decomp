@@ -4,7 +4,6 @@
 // pairs, the attribute arrays' copy assignment and shrink, and the registry
 // (UnkVersionRegistry, src/engine/UnkEngineStart.cpp) constructor and set-up. Names and layouts are
 // placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 
 #include "base/UnkBlockFreeList.h"
@@ -138,7 +137,8 @@ struct UnkNegKey_b0174 {
     UnkNegKey_b0174() { __builtin_memset(&v, 0xff, 8); }
     UnkNegKey_b0174(UnkNegKey_b0174&& o) { v = o.v; }
 };
-UnkNegKey_b0174* fn_71000cf92c(base::global::CRntVector<UnkNegKey_b0174>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkNegKey_b0174* fn_71000cf92c(base::global::CRntVector<UnkNegKey_b0174>* self, u32 index) {
     return &self->GrowAt(index);
 }
 
@@ -155,7 +155,8 @@ struct UnkStringElem_b0174 {
     ~UnkStringElem_b0174() { CRntString_Destroy(Str()); }
 };
 
-UnkStringElem_b0174* fn_71000e0bb8(base::global::CRntVector<UnkStringElem_b0174>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkStringElem_b0174* fn_71000e0bb8(base::global::CRntVector<UnkStringElem_b0174>* self, u32 index) {
     return &self->GrowAt(index);
 }
 
@@ -496,7 +497,8 @@ struct UnkZeroVec3f_b0174 : UnkVec3f {
     UnkZeroVec3f_b0174(UnkZeroVec3f_b0174&& o) : UnkVec3f(o) {}
 };
 
-UnkZeroVec3f_b0174* fn_71000cc374(base::global::CRntVector<UnkZeroVec3f_b0174>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkZeroVec3f_b0174* fn_71000cc374(base::global::CRntVector<UnkZeroVec3f_b0174>* self, u32 index) {
     return &self->GrowAt(index);
 }
 

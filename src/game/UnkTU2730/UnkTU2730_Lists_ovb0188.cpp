@@ -2,7 +2,6 @@
 // (g_unk_7101d47330) with its owned-reference list, tracked-object lists and callback list; the
 // vector reallocations of the reference lists; the cutscene-seen count read from the blackboard
 // sections; and the unit's static initialiser. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -115,7 +114,8 @@ struct UnkCallbackList_b0188 {
     base::global::CRntVector<UnkCallback_kr_ovb0188> callbacks;
 };
 
-__attribute__((noinline)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
     return &v->GrowAt(index);
 }
 
