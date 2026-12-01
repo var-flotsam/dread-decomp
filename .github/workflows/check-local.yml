@@ -46,7 +46,7 @@
 #   - pull request: the `changes` job (hosted, no data) lists the files the pull request changes.
 #     The check runs when one of them is an input of the matching build or its statuses (DECOMP_PATHS
 #     below: src/, include/, lib/, data/functions/, the toolchain pins, check.py and the tools it
-#     imports, this file). Otherwise it is skipped, which a required check counts as passing, the
+#     imports with the data files they read, this file). Otherwise it is skipped, which a required check counts as passing, the
 #     same mechanism as for forks above. If `changes` itself fails, the check runs. It is also skipped
 #     when a check with the same inputs (the hash of every DECOMP_PATHS file at the commit under test)
 #     already passed, on this pull request or on main: a branch that merges main again after main changed
@@ -84,10 +84,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Changed paths (git diff --name-only) that make a pull request run the check: everything the
-  # matching build compiles or includes, the statuses it writes, and the tools that do it.
+  # Changed paths (git diff --no-renames --name-only) that make a pull request run the check: everything
+  # the matching build compiles or includes, the statuses it writes, and the tools that do it: check.py,
+  # every tools/ module it imports (transitively, function-level imports included) and the data/ files
+  # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
+  # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|class_members|class_methods|class_scope|reflection_fields|reflection_types)\.csv$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:
@@ -119,7 +122,8 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git diff --name-only "$range" > "$RUNNER_TEMP/changed.txt"
+          # --no-renames: a file moved out of a watched path (src/ to drafts/) lists its old path too.
+          git diff --no-renames --name-only "$range" > "$RUNNER_TEMP/changed.txt"
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones the check depends on:"
           if grep -E "$DECOMP_PATHS" "$RUNNER_TEMP/changed.txt"; then
             echo "paths=true" >> "$GITHUB_OUTPUT"
