@@ -38,7 +38,7 @@ struct UnkMarkArray_b256 {
     base::IAllocator* allocator;
 };
 
-void ReserveWeakRefPositionArrayCapacity(UnkMarkArray_b256* self, u32 n) {
+void fn_710063cb28(UnkMarkArray_b256* self, u32 n) {
     if (self->capacity < n) {
         UnkMark_b256* p = static_cast<UnkMark_b256*>(self->allocator->vf_0x40((u64)n * sizeof(UnkMark_b256), 8, self->flags));
         UnkMark_b256* old = self->data;
@@ -65,7 +65,7 @@ void fn_710063cc8c(UnkMarkArray_b256* self, const UnkMark_b256* value) {
     if (__builtin_expect((s32)n >= (s32)nc, 0))
         for (;;) {
         }
-    ReserveWeakRefPositionArrayCapacity(self, nc);
+    fn_710063cb28(self, nc);
     UnkMark_b256* data = self->data;
     u64 index = self->count;
     new (&data[index]) UnkMark_b256(*value);
