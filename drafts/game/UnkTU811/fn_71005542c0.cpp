@@ -23,7 +23,7 @@ u32 fn_710086bf60(UnkDoorLifePart_b56* part, void* event);
 
 struct UnkRefl_fn_7100554660;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100554660>(void*);
 
 struct UnkDamageKind_l5542c0 {

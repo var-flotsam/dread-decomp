@@ -22,7 +22,7 @@ struct UnkDiveView_71006314b4 {
     u8 pad_0x0[0x8];
     UnkActor* field_0x8;  // 0x8
     u8 pad_0x10[0x10];
-    base::reflection::UnkReflObject* field_0x20;  // 0x20
+    base::reflection::ReflectedObject* field_0x20;  // 0x20
     u8 pad_0x28[0x8];
     base::math::CVector3D field_0x30;  // 0x30
     base::math::CVector3D field_0x3c;  // 0x3c
@@ -65,8 +65,8 @@ void fn_71006314b4(UnkPoisonFlyDive_ovb0133* self) {
     dive->field_0x48.x *= inv;
     dive->field_0x48.y *= inv;
     dive->field_0x48.z *= inv;
-    base::reflection::UnkReflObject* obj = dive->field_0x20;
-    UnkDiveClass_71006314b4* cls = fn_710009d50c(obj->vf_0x0(), fn_7100630148())
+    base::reflection::ReflectedObject* obj = dive->field_0x20;
+    UnkDiveClass_71006314b4* cls = fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100630148())
                                        ? reinterpret_cast<UnkDiveClass_71006314b4*>(obj)
                                        : nullptr;
     base::math::CVector3D offset = Scale(dive->field_0x48, cls->field_0xec - dive->field_0x8->field_0x37c);

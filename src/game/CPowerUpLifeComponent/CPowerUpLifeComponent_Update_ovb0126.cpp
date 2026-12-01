@@ -22,7 +22,7 @@ bool fn_71009d377c(char* self);
 
 struct UnkRefl_fn_71002a597c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71002a597c>(void*);
 
 

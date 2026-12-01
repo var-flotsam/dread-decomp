@@ -45,7 +45,7 @@ extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71009d874
 
 struct UnkRefl_fn_710031cd8c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
 struct UnkWeakTarget;

@@ -14,7 +14,7 @@ void fn_71003695b4(void* self);
 
 struct UnkRefl_fn_71003c4a7c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71003c4a7c>(void*);
 
 // The object a resolved link points at: its transform at +0x38.

@@ -15,7 +15,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLavaDropsShape_A2_b71 {
     u8 pad_0x0[0x8];
@@ -27,7 +27,7 @@ struct UnkLavaDropsShape_A2_b71 {
 
 template <class T>
 static bool IsKindOf_l573a60(const T* object, const base::reflection::CClass* cls) {
-    return fn_710009d50c(object->vf_0x0(), cls);
+    return fn_710009d50c(object->refl_GetDynamicClass(), cls);
 }
 
 // The owner's state, whose +0x1fc says whether it is hunting.
@@ -38,7 +38,7 @@ struct UnkSweepState_l573a60 {
 
 // The owner's AI component (a CCharClassEmmyAIComponent when the check passes).
 struct UnkSweepAI_l573a60 {
-    virtual const base::reflection::CClass* vf_0x0() const;
+    virtual const base::reflection::CClass* refl_GetDynamicClass() const;  // slot 0: the class getter
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
@@ -88,7 +88,7 @@ struct UnkSweep_l573a60 {
 static_assert(__builtin_offsetof(UnkSweep_l573a60, enabled) == 0x78, "layout");
 
 // A component hit by a ray, and what the hit object belongs to.
-struct UnkHitComponent_l573a60 : UnkReflObject {
+struct UnkHitComponent_l573a60 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* field_0x30;
 };

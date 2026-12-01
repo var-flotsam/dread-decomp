@@ -20,7 +20,7 @@ using base::math::CVector3D;
 
 struct UnkRefl_fn_71009224dc;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009224dc>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009224dc>(void*);
 
 struct UnkMagnetMovablePlatform_b52;
 UnkMinimapPathPoint fn_710091ad8c(UnkMagnetMovablePlatform_b52* self, f32 t);
