@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 struct UnkEmmyValve_A5_b64;
 void fn_71007b3db8(UnkEmmyValve_A5_b64* self, bool open, bool set);
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b65(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b65(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;

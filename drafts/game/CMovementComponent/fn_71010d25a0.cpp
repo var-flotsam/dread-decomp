@@ -100,7 +100,7 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
         current_rotation.m[7] = 0.0f;
         current_rotation.m[11] = 0.0f;
         inverse = fn_7100078314(&current_rotation);
-        turn = fn_7100078fc8(reinterpret_cast<const UnkMatrix44&>(target));
+        turn = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(target));
         lhs = &inverse;
         rhs = &turn;
     }

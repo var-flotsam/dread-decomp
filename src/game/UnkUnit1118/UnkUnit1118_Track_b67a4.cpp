@@ -48,8 +48,8 @@ struct UnkFollow_b67a4 {
 };
 
 // The owner's position (its matrix translation) projected to 2D; the caller's slots are passed in.
-__attribute__((always_inline)) static inline void OwnerPos_b67a4(UnkFollow_b67a4* self, CVector3D* p,
-                                                                 UnkFollowVec2_b67a4* out) {
+static inline void OwnerPos_b67a4(UnkFollow_b67a4* self, CVector3D* p,
+                                         UnkFollowVec2_b67a4* out) {
     const f32* m = self->owner->m;
     u32 x, y, z;
     __builtin_memcpy(&x, &m[3], 4);

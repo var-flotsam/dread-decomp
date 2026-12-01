@@ -27,7 +27,7 @@ struct UnkVulkranRef_ovb0121 {
 struct UnkVulkranRefPtr_ovb0121 {
     UnkVulkranRef_ovb0121* p;
 
-    __attribute__((always_inline)) ~UnkVulkranRefPtr_ovb0121() {
+    ~UnkVulkranRefPtr_ovb0121() {
         if (auto* held = p; held && --held->ref_count == 0)
             held->vf_0x10();
     }
@@ -35,7 +35,7 @@ struct UnkVulkranRefPtr_ovb0121 {
 
 // The original reloads the count after each element (base/global/CRntVectorReloading.h).
 struct UnkVulkranRefList_ovb0121 : base::global::CRntVectorReloading<UnkVulkranRefPtr_ovb0121> {
-    __attribute__((always_inline)) void RemoveEntities() {
+    void RemoveEntities() {
         for (UnkVulkranRefPtr_ovb0121* it = data, *end = data + count; it != end; ++it) {
             UnkVulkranRef_ovb0121* ref = it->p;
             if (!ref)
@@ -48,7 +48,7 @@ struct UnkVulkranRefList_ovb0121 : base::global::CRntVectorReloading<UnkVulkranR
         }
     }
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (u64 i = 0; i < count; ++i)
             data[i].~UnkVulkranRefPtr_ovb0121();
         count = 0;

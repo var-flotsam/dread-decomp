@@ -100,7 +100,7 @@ __attribute__((flatten)) void fn_7100563c14(UnkDefB_A3_b69* self, const UnkDefB_
 
 // The copy constructor of an array of 0x100-byte objects (copied by fn_71002b58c0, destroyed by
 // fn_71002b6094): the other's step, flags and allocator, its capacity reserved, then each object appended.
-__attribute__((noinline)) void fn_7100563d8c(UnkDefObjects_A3_b69* self, const UnkDefObjects_A3_b69* other) {
+void fn_7100563d8c(UnkDefObjects_A3_b69* self, const UnkDefObjects_A3_b69* other) {
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;

@@ -26,7 +26,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-__attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType* type, const void* value) {
+static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
@@ -47,12 +47,12 @@ UnkReflValue fn_71005abf48() {
 
 // Flags of the argument's object (at 0xd63d6b, 0xd641c4 and 0xd641c5).
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
+static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
     bool value = argument->field_0x8[Offset];
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
-__attribute__((always_inline)) static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
+static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
     bool value = argument->field_0x8->vf_0x58();
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
@@ -62,7 +62,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetVirtualFlag(UnkArgu
 // getter is called first, so the class (whose reflected data is at the descriptor) is set up.
 
 template <u32 Size, void* (*GetClass)(), const CType* Descriptor>
-__attribute__((always_inline)) static inline UnkReflValue GetDef(UnkArgument<UnkDefIterValue<Size>>* argument) {
+static inline UnkReflValue GetDef(UnkArgument<UnkDefIterValue<Size>>* argument) {
     void* def = argument->field_0x8->Get();
     GetClass();
     UnkReflValue result;
@@ -79,7 +79,7 @@ struct UnkManager;
 struct UnkMgr_0xf18;
 
 template <void** Instance, u64 Size, void (*Construct)(void*), const CType* (*GetType)(), u32 Flags = 0x3f>
-__attribute__((always_inline)) static inline UnkReflValue GetSingleton() {
+static inline UnkReflValue GetSingleton() {
     void* instance = *Instance;
     if (!instance) {
         instance = fn_71000839a0(Size, Flags);

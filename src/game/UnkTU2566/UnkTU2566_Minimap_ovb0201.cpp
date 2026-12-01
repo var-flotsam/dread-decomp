@@ -61,7 +61,7 @@ struct UnkTail_b {
     u16 field_0xd4;
     u16 pad_0xd6;
 
-    __attribute__((always_inline)) void AssignMove(UnkTail_b& o) {
+    void AssignMove(UnkTail_b& o) {
         u64 av = o.a;
         u64 bv = o.b;
         u32 cv = o.c;
@@ -82,7 +82,7 @@ struct UnkTail_b {
         field_0xd0 = z;
     }
 
-    __attribute__((always_inline)) void AssignCopy(const UnkTail_b& o) {
+    void AssignCopy(const UnkTail_b& o) {
         u64 av = o.a;
         u64 bv = o.b;
         u32 cv = o.c;
@@ -144,14 +144,14 @@ template <u32 N>
 struct UnkBlock_d {
     u8 data[N];
 
-    __attribute__((always_inline)) UnkBlock_d(const UnkBlock_d& other) { __builtin_memcpy(this, &other, N); }
+    UnkBlock_d(const UnkBlock_d& other) { __builtin_memcpy(this, &other, N); }
 };
 
 // Padding a move leaves alone.
 struct UnkPad_d {
     u32 data;
 
-    __attribute__((always_inline)) UnkPad_d(const UnkPad_d&) {}
+    UnkPad_d(const UnkPad_d&) {}
 };
 
 struct UnkRecord100_d {
@@ -167,11 +167,11 @@ struct UnkRecord100_d {
     UnkPad_d pad_0xfc;
 
     // The strings are copied and the source's destroyed afterwards.
-    __attribute__((always_inline)) UnkRecord100_d(UnkRecord100_d&& o)
+    UnkRecord100_d(UnkRecord100_d&& o)
         : head(o.head), pad_0xc(o.pad_0xc), field_0x10(o.field_0x10), field_0x78(o.field_0x78),
           pad_0x7c(o.pad_0x7c), field_0x80(o.field_0x80), pad_0x8c(o.pad_0x8c), field_0x90(o.field_0x90),
           field_0xf8(o.field_0xf8), pad_0xfc(o.pad_0xfc) {}
-    __attribute__((always_inline)) ~UnkRecord100_d() = default;
+    ~UnkRecord100_d() = default;
 };
 static_assert(sizeof(UnkRecord100_d) == 0x100, "UnkRecord100_d layout");
 
@@ -333,7 +333,7 @@ static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMi
 // Erases the node of the hashed set at +0xd64210 that the key names, if there is one. The key is read
 // through its slot each time (the original reloads it after the bucket call) and the iterator lives in
 // storage of the caller (each caller keeps one per key).
-__attribute__((always_inline)) static inline void EraseNode(UnkMinimapOwner_p* self,
+static inline void EraseNode(UnkMinimapOwner_p* self,
                                                            UnkKeyObject_p* const* key_slot, void* slot) {
     char* set = reinterpret_cast<char*>(self->set);
     u32 buckets = *reinterpret_cast<u32*>(set + 8);
@@ -371,7 +371,7 @@ __attribute__((always_inline)) static inline void EraseNode(UnkMinimapOwner_p* s
 }
 
 // The record whose key is the given one, or the end.
-__attribute__((always_inline)) static inline UnkEntry_p* FindEntry(UnkEntryList_p& list, u32 key) {
+static inline UnkEntry_p* FindEntry(UnkEntryList_p& list, u32 key) {
     u32 n = list.count;
     if (n != 0) {
         u32* k = list.keys;

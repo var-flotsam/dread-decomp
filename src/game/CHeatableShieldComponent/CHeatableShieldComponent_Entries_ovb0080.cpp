@@ -111,14 +111,14 @@ struct UnkHeatableShield_b0080;
 void fn_710086c218(UnkHeatableShield_b0080* self, const void* a0, bool a1, const void* a2, const void* a3,
                    const void* a4, const void* a5, const void* a6, const void* a7, const void* a8);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b0080(UnkReflValue* arg) {
+static inline void* ArgPtr_b0080(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;
 }
 
 // A pointer argument: null without a value.
-static inline __attribute__((always_inline)) void* OptArgPtr_b0080(UnkReflValue* arg) {
+static inline void* OptArgPtr_b0080(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     return ArgPtr_b0080(arg);

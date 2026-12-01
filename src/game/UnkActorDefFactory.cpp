@@ -109,7 +109,7 @@ struct UnkActorDefEntryId {
     StringPoolEntry* data;
 
     // Empty: the pointer is cleared before the pool is made sure of.
-    __attribute__((always_inline)) UnkActorDefEntryId() : data(nullptr) {
+    UnkActorDefEntryId() : data(nullptr) {
         if (!*Pool) {
             if (Pool == &g_file_path_pool)
                 base::global::EnsureFilePathPool();
@@ -118,17 +118,17 @@ struct UnkActorDefEntryId {
         }
         data = &(*Pool)->empty;
     }
-    __attribute__((always_inline)) explicit UnkActorDefEntryId(const CStrId& other) : data(other.data) {
+    explicit UnkActorDefEntryId(const CStrId& other) : data(other.data) {
         if (&(*Pool)->empty != data)
             ++data->ref_count;
     }
-    __attribute__((always_inline)) explicit UnkActorDefEntryId(const CFilePathStrId& other)
+    explicit UnkActorDefEntryId(const CFilePathStrId& other)
         : data(other.data) {
         if (&(*Pool)->empty != data)
             ++data->ref_count;
     }
     // Released in two steps (the original reloads the id and its count after the decrement).
-    __attribute__((always_inline)) ~UnkActorDefEntryId() {
+    ~UnkActorDefEntryId() {
         if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -156,12 +156,12 @@ struct UnkActorDefEntry {
     UnkActorDefEntryCallback field_0x28;
     UnkActorDefEntryCallback field_0x38;
 
-    __attribute__((always_inline)) UnkActorDefEntry(void* desc, void* factory)
-        : desc(desc), factory(factory), id(base::global::CStrId::Empty()), path_0x18(g_unk_7101d470e8),
+    inline UnkActorDefEntry(void* desc, void* factory)
+        : desc(desc), factory(factory), id(base::global::CStrId::Empty()), path_0x18(g_empty_file_path_id),
           field_0x28{nullptr, reinterpret_cast<void (*)()>(fn_71000204c4)},
           field_0x38{nullptr, reinterpret_cast<void (*)()>(fn_71000204cc)} {}
     // Inlined into each registration, as the implicit destructor is when there is only one.
-    __attribute__((always_inline)) ~UnkActorDefEntry() {}
+    inline ~UnkActorDefEntry() {}
 };
 static_assert(sizeof(UnkActorDefEntry) == 0x48, "UnkActorDefEntry layout");
 

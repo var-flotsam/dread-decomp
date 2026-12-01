@@ -19,8 +19,8 @@ struct UnkElemA0_b42a3 {
 void fn_7100c8bba4(UnkElemA0_b42a3* self, const UnkElemA0_b42a3* other);  // the element's copy constructor
 
 // Appends a copy of each of the other's elements after reserving its capacity.
-static inline __attribute__((always_inline)) void AppendAll_b43a3(UnkElemA0Array_b42a3* self,
-                                                                  const UnkElemA0Array_b42a3* other) {
+static inline void AppendAll_b43a3(UnkElemA0Array_b42a3* self,
+                                   const UnkElemA0Array_b42a3* other) {
     fn_7100c8b9c8(self, other->capacity);
     for (const UnkElemA0_b42a3 *it = other->data, *end = it + other->count; it != end; ++it) {
         u32 n = self->count;

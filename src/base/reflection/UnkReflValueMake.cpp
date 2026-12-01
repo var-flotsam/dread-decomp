@@ -15,7 +15,7 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 // fn_71000a18d4 (src/base/reflection/fn_71000a18d4.cpp), inlined.
-inline static inline void SetValue(UnkReflValue* out, const CType* type, const void* value,
+static inline void SetValue(UnkReflValue* out, const CType* type, const void* value,
                                    u32 by_ref) {
     out->by_reference = by_ref;
     if (by_ref == 1) {
@@ -38,7 +38,7 @@ inline static inline void SetValue(UnkReflValue* out, const CType* type, const v
     }
 }
 
-inline static inline void MakeValue(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref,
+static inline void MakeValue(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref,
                                     u32 kind) {
     out->data = nullptr;
     out->type = nullptr;
@@ -48,7 +48,7 @@ inline static inline void MakeValue(UnkReflValue* out, const UnkTypedRef* v, u32
         SetValue(out, type, v->ptr, by_ref);
 }
 
-inline static inline void MakeDynamicValue(UnkReflValue* out, const UnkTypedRef* v,
+static inline void MakeDynamicValue(UnkReflValue* out, const UnkTypedRef* v,
                                            u32 by_ref, u32 kind) {
     out->data = nullptr;
     out->type = nullptr;

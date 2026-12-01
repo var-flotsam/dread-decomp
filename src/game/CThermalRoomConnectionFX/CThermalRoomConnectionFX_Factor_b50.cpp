@@ -17,7 +17,7 @@ struct UnkThermalFX {
     f32 factor;    // 0x7c
 };
 
-static inline __attribute__((always_inline)) void SetFactor(UnkThermalFX* self, f32 factor) {
+static inline void SetFactor(UnkThermalFX* self, f32 factor) {
     bool enabled = self->enabled;
     self->factor = factor;
     if (!enabled) {

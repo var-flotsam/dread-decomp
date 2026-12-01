@@ -42,7 +42,7 @@ void fn_7100b42be0(UnkWeakRefF0* self, UnkWeakTarget* other) { AssignRef(&self->
 // A weak reference to a GUI::CBossRushReport, assigned from another weak reference: it refers to
 // nothing when the other's object is not one.
 
-__attribute__((always_inline)) static inline const CClass* GetClass(UnkWeakTarget* target) {
+static inline const CClass* GetClass(UnkWeakTarget* target) {
     return reinterpret_cast<const CClass* (*)(UnkWeakTarget*)>((*reinterpret_cast<void***>(target))[0])(target);
 }
 

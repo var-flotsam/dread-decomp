@@ -5,7 +5,7 @@
 
 struct UnkGameManagerKeyed_b44a3;
 
-__attribute__((flatten)) bool fn_7100de9460(char* self, const base::UnkStrIdMember* key) {
+bool fn_7100de9460(char* self, const base::UnkStrIdMember* key) {
     auto* a = reinterpret_cast<
         base::UnkKeyedValueLookup<UnkGameManagerKeyed_b44a3, UnkCloneBlock<UnkGameManagerKeyed_b44a3, 0x28>>*>(
         self + 0x2450);

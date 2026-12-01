@@ -185,7 +185,7 @@ UnkCameraCallbackSet_ovb0171* fn_7101130850(UnkCameraCallbackSet_ovb0171* self,
     return self;
 }
 
-__attribute__((always_inline)) static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
+static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
     if (set->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(&set->callbacks);
@@ -233,7 +233,7 @@ extern "C++" void operator delete(void*);
 // A reflected value that releases the object it holds when it dies: through fn_7100232124 while
 // the game manager is up, else it destroys and frees it.
 struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (type) {
             bool live = fn_7100deabe4(g_unk_7101d47310);
             void* held = nullptr;
@@ -247,7 +247,7 @@ struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
             }
         }
     }
-    __attribute__((always_inline)) ~UnkHeldValue_ovb0171() {
+    ~UnkHeldValue_ovb0171() {
         Release();
         fn_71000a1c60(this);
     }
@@ -266,7 +266,7 @@ __attribute__((flatten)) void fn_710112d438(UnkHeldIter_ovb0171* it) {
 struct UnkHeldValueCopy_ovb0171 : UnkHeldValue_ovb0171 {};
 using UnkHeldIterCopy_ovb0171 = base::UnkCollectionIter<UnkHeldValueCopy_ovb0171, u64>;
 
-__attribute__((flatten)) void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
+void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
     if (it->element)
         it->current.SetRef(&it->index, it->element);
     else

@@ -2,23 +2,51 @@
 """The machine test for tier 2: is a hand-written function that does not match equivalent to the original?
 
 `CLAUDE.md`, "Purpose and completion": a function whose only difference from the original is register choice or
-instruction order (`trymatch.py`'s KIND line says `registers`) counts as done when a machine test runs the
-original and ours on the same inputs with the same writes and calls. This is that test. It compiles the
-source with the project compiler, lays the object out beside the original (tools/pcode_emu.py, the engine
-tools/port_lift.py's oracle uses for lifts) and runs both from the same register and memory states. A
-function passes only under all of these rules:
+instruction order (`trymatch.py`'s KIND line says `registers` or `order`) counts as done when it is shown to do
+what the original does. This is that check. It compiles the source with the project compiler and then:
 
-  registers only     asmdiff.classify says `registers`: the same instructions, constants and offsets in
-                     another order or with other registers. Anything else is not judged at all: outside
-                     this class the test accepts wrong code (a wrong array index, an off-by-one survived
-                     the calibration with full coverage).
+  registers          asmdiff.classify says `registers`: the same instructions in the same order, only the
+                     registers differ. Such a pair is PROVED, not tested, when the renaming is consistent:
+                     tools/dread/renaming.py walks the control-flow graph carrying the register pairs that hold
+                     the same value (its docstring has the rules and what they assume), with every relocation
+                     naming the original's target (asmdiff.check_relocs, nothing left unchecked). A pass so proved
+                     says `proved` in its detail and runs no emulator. One the walk cannot follow is tested.
+  order              asmdiff.classify says `order` (the same instructions in another order), or a `registers`
+                     pair the walk did not prove: TESTED, as below.
+
+The test lays the object out beside the original (tools/pcode_emu.py, the engine tools/port_lift.py's oracle uses
+for lifts) and runs both from the same register and memory states. A function passes only under all of these
+rules (2026-12-01, RULES 3: the review's finding V2 showed that a load moved across a call, and a store moved
+across a load through another pointer, passed the rules before):
+
+  the same instructions  `registers` or `order`. Anything else is not judged (or, --any-kind, is at most
+                     `behaves`): outside this class the test accepts wrong code (a wrong array index, an
+                     off-by-one survived the calibration with full coverage).
   anchored           the object's own strings, statics, vtables and functions sit at the original's
                      addresses, so an address that escapes into memory or a call is the same number.
-  every write        every byte either version writes to memory, a stack object included, is compared.
-  the result         compared as the definition's return type declares it.
+  every write        every byte either version writes to memory is compared, and every byte of a stack object
+                     whose address is passed to a call, up to the frame's saved registers (not 256 bytes only).
+  the result         compared as the compiler's IR declares our function's result (ir_signature): an integer
+                     of its width, a pointer, a float, a small aggregate in registers; a result whose shape the
+                     IR does not give is `inconclusive`, never left uncompared.
   every call         library calls such as memcpy are calls like any other: target and arguments compared.
-  full coverage      every instruction of the original ran, and every conditional branch went both ways,
-                     over the inputs tried. Without that the verdict is `inconclusive`, never `pass`.
+  callees write      every input is run twice: as it is, and with every call changing all the memory a callee
+                     could reach (pcode_emu.CLOBBER: all but the stack, code, read-only data and relocated
+                     words take new values after the call, the same in both runs). A version that reads a
+                     word before a call where the other reads it after sees two values.
+  pointers alias     rounds in which two pointer arguments are equal or 8 bytes apart, or a pointer argument
+                     equals a pointer the function reads from memory (alias_variants): a store moved across a
+                     load through another pointer, or two stores swapped, show there.
+  full coverage      every instruction of the original ran, and every conditional branch went both ways, over
+                     the inputs whose comparison reached a verdict (an input skipped counts for nothing), with
+                     at least MIN_COMPARED of them and, for a function that calls, one round where callees
+                     wrote memory. Without that the verdict is `inconclusive`, never `pass`.
+
+What a tested pass still assumes: a callee writes no stack memory but through the arguments of that call (a local
+whose address escaped into memory earlier is not changed by a later call); a callee's writes are the same in both
+runs whatever order the two versions' own reads came in; pointers alias only as the rounds above make them (two
+words read from memory are never made equal to each other); every input is one the inputs found, so a difference
+on a path the inputs reach but on values they never take is missed (the calibration bounds that, not zero).
 
 Verdicts: `pass`, `fail` (a run differed: the detail names the input and what differed), `inconclusive`
 (coverage, a name with no known address, an instruction the emulator does not know, time) and `not registers`.
@@ -44,7 +72,10 @@ IR; trivial compiler equivalence); otherwise it leaves the verdict `inconclusive
 Calibration, 2026-11-11 (docs/JOURNAL.md): of 300 byte-matching functions none failed (59 passed, 241 could
 not be judged), and of 95 registers-only one-point mutants in 59 functions none that changes behaviour was
 accepted, which bounds the miss rate near 3%, not at zero. A pass is evidence, not a proof; a permuter is
-what turns it into a match.
+what turns it into a match. Since 2026-12-01 the calibration also holds statement-order mutants, the class the
+one-point mutants never made (a load moved across a call, a store moved across a load through a pointer that may
+be the same, two stores through such pointers swapped): tools/tests/test_equiv_calibration.py runs them on the
+emulator with no game data, and the rounds above must reject every one before RULES may be raised.
 
 Inputs: the oracle's (seeds, then a random walk kept for new instructions), and since 2026-11-13 a systematic
 pass of this tool's own (more_inputs): each argument, each of the first memory words read and each of the
@@ -72,10 +103,13 @@ tools/ghidra/pcode.py, one process at a time.
 Usage:
   python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
   python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
+  python tools/equiv_test.py --version 2.1.0 --rejudge --write  # the `pass` and `behaves` rows again, under today's rules
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
+  python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
   python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
-  ... --shard K/N      # with --drafts, --all-drafts or --survivors, the K-th of N parts (run them in parallel)
+  ... --shard K/N      # with --drafts, --all-drafts, --survivors or --rejudge, the K-th of N parts (in parallel)
+  ... --work DIR       # objects and mutants under DIR instead of build/equiv/ (one per parallel run)
   ... --no-kill        # no targeted search for a passing mutant (the mutation check as before 2026-11-19)
   ... --no-tce         # no compiler equivalence for a mutant no input tells apart
   ... --any-kind       # judge every non-matching function: a pass of one that is not registers-only is `behaves`
@@ -108,32 +142,90 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 2  # raise when a rule above or the digest changes: rows of an older version are not current
-#            (2: the digest covers what the relocations name, not the code bytes alone)
+RULES = 3  # raise when a rule above or the digest changes: rows of an older version are not current
+#            (2: the digest covers what the relocations name, not the code bytes alone; 3, 2026-12-01: renamings
+#            proved, callees write memory, pointers alias, coverage from compared inputs, the result from the IR,
+#            whole stack objects)
 WORK = ROOT / "build" / "equiv"
-SCALAR = {"void": None, "bool": "x8", "u8": "x8", "s8": "x8", "char": "x8", "u16": "x16", "s16": "x16",
-          "u32": "x32", "s32": "x32", "int": "x32", "unsigned": "x32", "f32": "f32", "float": "f32",
-          "f64": "f64", "double": "f64", "u64": "x64", "s64": "x64", "long": "x64", "size_t": "x64"}
-DROPPED = re.compile(r"__attribute__\s*\(\(.*?\)\)|extern\s+\"C\"|\b(static|inline|HIDDEN|const|constexpr)\b")
-COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, for a pass
 
 
 # --- the parts that need no game data (tools/tests/test_equiv_test.py) -------------------------------
+
+DIGEST = "a1"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for.
+#                A row whose digest has no prefix was written by legacy_digest (symbol spellings); it stays
+#                current while that legacy digest still matches, until `--rehash` rewrites it as "a1".
+OWN_ADDRESS = re.compile(r"(?:fn|g_unk|unk)_([0-9a-f]{10})")
+
+
+def symbol_address(symbol: str) -> int | None:
+    """The original address a (normalised) relocation symbol stands for, or None: a plain fn_/g_unk_/unk_<addr>,
+    or a mangled function or global whose own name is one (the last source-name of its nested name _ZN...E, or
+    its only source-name, _Z<n><name>...). The enclosing class and the parameter types are left out, so a type
+    rename, which changes those spellings and no code, does not change the address."""
+    from dread.names import source_names
+    m = OWN_ADDRESS.fullmatch(symbol)
+    if m:
+        return int(m.group(1), 16)
+    if not symbol.startswith("_Z"):
+        return None
+    rest = symbol[2:]
+    if rest.startswith("N"):
+        i = 1
+        while i < len(rest) and rest[i] in "rVKRO":  # cv- and ref-qualifiers of a member function
+            i += 1
+        rest = rest[i:]
+        own, end = None, 0
+        for s, e, ident in source_names(rest):
+            if s != end:
+                break
+            own, end = ident, e
+        if own is None or not rest[end:].startswith("E"):
+            return None
+    else:
+        names = source_names(rest)
+        if not names or names[0][0] != 0:
+            return None
+        own = names[0][2]
+    m = OWN_ADDRESS.fullmatch(own)
+    return int(m.group(1), 16) if m else None
+
+
+def _hash(code: bytes, relocs, by_address: bool) -> str:
+    from dread.names import normalise_symbol
+    h = hashlib.sha256(code)
+    for off, r in sorted((relocs or {}).items()):
+        if r.section:
+            what = (r.data or b"").hex()
+        else:
+            symbol = normalise_symbol(r.symbol)
+            a = symbol_address(symbol) if by_address else None
+            what = f"{f'@{a:x}' if a is not None else symbol}+{r.addend}"
+        h.update(f"|{off}:{r.type}:{what}".encode())
+    return h.hexdigest()[:32]
+
 
 def digest(code: bytes, relocs=None) -> str:
     """The identity of a judged function: its bytes in the object and what its relocations name. The bytes
     alone are not enough: the relocated fields are still zero there, so the same bytes can call another
     function or read another global. `relocs` maps an offset to an object with type, symbol, addend,
     section and data (asmdiff.ObjReloc); a string or constant counts by its content, not its place. A symbol
-    that names a function of data/names.csv, or a global of data/global_names.csv, counts as its placeholder
-    would (dread.names.normalise_symbol): a rename changes no code, so it leaves the digest of every caller as
-    it was."""
-    from dread.names import normalise_symbol
-    h = hashlib.sha256(code)
-    for off, r in sorted((relocs or {}).items()):
-        what = (r.data or b"").hex() if r.section else f"{normalise_symbol(r.symbol)}+{r.addend}"
-        h.update(f"|{off}:{r.type}:{what}".encode())
-    return h.hexdigest()[:32]
+    is first normalised (dread.names.normalise_symbol: a function of data/names.csv, or a global of
+    data/global_names.csv, is spelled as its placeholder); one that then stands for an original address
+    (symbol_address) counts as that address, so neither a rename of the callee nor of a type in its
+    parameters or class changes the digest; another callee or global does. Any other symbol (a library's,
+    a vtable's) counts as spelled."""
+    return f"{DIGEST}:{_hash(code, relocs, True)}"
+
+
+def legacy_digest(code: bytes, relocs=None) -> str:
+    """The digest before "a1": normalised spellings, no prefix. Read only for rows written before."""
+    return _hash(code, relocs, False)
+
+
+def digests(code: bytes, relocs=None) -> tuple[str, str]:
+    """(digest, legacy_digest): what current() compares a row with, whichever format it was written in."""
+    return digest(code, relocs), legacy_digest(code, relocs)
 
 
 def with_headers(text: str) -> str:
@@ -162,49 +254,165 @@ def member_name(name: str) -> str:
         name = bare
 
 
-def return_type(text: str, address: int, name: str | None = None) -> str | None:
-    """The return type the definition of fn_<address> is written with, attributes and storage dropped; None
-    when the text has no such definition (a call or a declaration of it does not count). With `name` (the
-    function's data/functions/ name, for one defined under it, such as a class template's member in a
-    header), a definition of its unqualified name counts too."""
-    text = DROPPED.sub(" ", COMMENT.sub(" ", text))
-    found = rf"fn_{address:x}"
-    constructor = False
-    if name and not name.startswith("fn_"):
-        found = rf"(?:fn_{address:x}|{re.escape(member_name(name))})"
-        parts = re.sub(r"<[^<>]*>", "", re.sub(r"<[^<>]*>", "", name)).split("::")
-        constructor = len(parts) > 1 and parts[-1] == parts[-2]
-    for m in re.finditer(rf"^([^;{{}}()=#]*?)\b(?:\w+::)*{found}\s*\(", text, re.M):
-        depth, i = 1, m.end()
-        while depth and i < len(text):  # to the end of the parameter list
-            depth += {"(": 1, ")": -1}.get(text[i], 0)
-            i += 1
-        rest = text[i:i + 80].lstrip()
-        rtype = " ".join(m.group(1).split())
-        # an out-of-class member of a template: its template header and its class's qualifier
-        rtype = re.sub(r"^template\s*<[^{};]*?>\s*", "", rtype)
-        rtype = re.sub(r"\s*(?:\w+(?:<[^<>;]*>)?::)+$", "", rtype)
-        if rtype and rest.startswith(("{", "const {", "noexcept {", "const noexcept {")):
-            return rtype
-        # a constructor has no return type, and may start with its member initialisers
-        if constructor and rtype in ("", "explicit", "inline", "constexpr") and rest.startswith(("{", ":")):
-            return "void"
-    return None
+# --- the result's shape and the arguments, from the compiler (2026-12-01) -------------------------------
+# The result used to be compared as the definition's return type spelled it, through a table of 19 type names: an
+# enum, a typedef or a class returned in registers was not compared at all (review V2). The IR of our own function
+# says what the compiler returns and in which registers, whatever the source calls the type.
+
+UNKNOWN = "unknown"
+_IR_INT = {"i1": "x8", "i8": "x8", "i16": "x16", "i32": "x32", "i64": "x64"}
+_IR_SKIP = re.compile(r"\b(?:dso_local|dso_preemptable|internal|private|linkonce_odr|linkonce|weak_odr|weak|external|"
+                      r"available_externally|hidden|protected|default|zeroext|signext|noalias|nonnull|inreg|noundef|"
+                      r"returned|nocapture|readonly|readnone|writeonly|immarg|nest|swiftself|swifterror|"
+                      r"dereferenceable(?:_or_null)?\(\d+\)|align \d+|byval(?:\([^)]*\))?|"
+                      r"local_unnamed_addr|unnamed_addr|fastcc|ccc|coldcc)\b")
 
 
-def result_kind(rtype: str | None, shape=None) -> str | None:
-    """What the engine compares as the result: a register kind, `kind*count` for a small class returned in
-    registers (`shape` from the original's callers), or None for nothing or a class returned in memory,
-    whose bytes are compared as writes."""
-    if rtype is None:
+def _ir_split(text: str) -> list[str]:
+    """Top-level comma-separated parts of an IR list (types nest in {}, [], <> and ())."""
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        if ch in "{[<(":
+            depth += 1
+        elif ch in "}]>)":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def _ir_type(t: str, types: dict | None = None) -> tuple[str, int, int] | None:
+    """(class "x" or "v", registers, bytes of each) an IR type takes in registers under AAPCS64, or None when
+    not known here. A pointer, an integer up to 64 bits: one x register; i128: two; float, double: one v
+    register; a 64-bit vector: one v register of 8 bytes; an array or struct of one such type (the form clang
+    coerces a small class to, or a named struct of floats: a homogeneous aggregate), flattened: one register
+    each, up to 4 (x registers up to 2). `types`: the module's named types (%name -> its body)."""
+    t = " ".join(t.split())
+    if t.startswith("%") and not t.endswith("*"):
+        body = (types or {}).get(t)
+        if body is None:
+            return None
+        flat = _ir_flatten(body, types)
+        return _ir_type("{ " + ", ".join(flat) + " }") if flat else None
+    if t.endswith("*"):
+        return ("x", 1, 8)
+    if t in _IR_INT:
+        return ("x", 1, int(_IR_INT[t][1:]) // 8)
+    if t == "i128":
+        return ("x", 2, 8)
+    if t in ("float", "double"):
+        return ("v", 1, 4 if t == "float" else 8)
+    m = re.fullmatch(r"<(\d+) x (i8|i16|i32|i64|float|double)>", t)
+    if m:
+        size = int(m.group(1)) * {"i8": 1, "i16": 2, "i32": 4, "i64": 8, "float": 4, "double": 8}[m.group(2)]
+        return ("v", 1, 8) if size == 8 else None
+    m = re.fullmatch(r"\[(\d+) x (.+)\]", t)
+    parts = [m.group(2)] * int(m.group(1)) if m else None
+    if parts is None:
+        m = re.fullmatch(r"\{ ?(.*?) ?\}", t)
+        parts = _ir_split(m.group(1)) if m else None
+    if not parts or len(set(parts)) != 1:
         return None
-    if "*" in rtype or "&" in rtype:
-        return "x64"
-    if rtype in SCALAR:
-        return SCALAR[rtype]
-    if shape:
-        return {"x": "x64", "s": "f32", "d": "f64"}[shape[0]] + f"*{shape[1]}"
-    return None
+    one = _ir_type(parts[0])
+    if one is None or one[1] != 1 or (one[0] == "x" and one[2] != 8):
+        return None
+    n = len(parts)
+    return (one[0], n, one[2]) if n <= (2 if one[0] == "x" else 4) else None
+
+
+def _ir_flatten(t: str, types: dict | None, depth: int = 0) -> list[str] | None:
+    """The scalar members of a (named, nested) struct or array type, in order; None for anything else."""
+    t = " ".join(t.split())
+    if depth > 8:
+        return None
+    if t.startswith("%") and not t.endswith("*"):
+        body = (types or {}).get(t)
+        return _ir_flatten(body, types, depth + 1) if body is not None else None
+    m = re.fullmatch(r"\[(\d+) x (.+)\]", t)
+    if m:
+        one = _ir_flatten(m.group(2), types, depth + 1)
+        return one * int(m.group(1)) if one is not None else None
+    m = re.fullmatch(r"<?\{ ?(.*?) ?\}>?", t)
+    if m:
+        out: list[str] = []
+        for part in _ir_split(m.group(1)):
+            one = _ir_flatten(part, types, depth + 1)
+            if one is None:
+                return None
+            out += one
+        return out
+    return [t] if (t in _IR_INT or t in ("float", "double") or t.endswith("*")) else None
+
+
+def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | None:
+    """(result kind, argument registers) of the definition of `symbol` in an LLVM IR listing, or None when it has
+    no such definition. The result kind is what pcode_emu.compare compares: None (void, or a result returned in
+    memory through x8, whose bytes are compared as writes), "x8"/"x16"/"x32"/"x64", "f32"/"f64", or "x64*2",
+    "f32*n", "f64*n" for a small aggregate in registers; UNKNOWN for a shape not known here (the caller is then
+    inconclusive). The argument registers are ("x", n) and ("v", n), or None when a parameter's place is not known
+    here (every argument register may then hold an argument)."""
+    m = re.search(rf'^define ([^\n]*?)@"?{re.escape(symbol)}"?\(', ll, re.M)
+    if not m:
+        # (a constructor's complete-object symbol is an alias of its base-object one: -mconstructor-aliases)
+        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*\balias [^\n]*@"?([\w.$]+)"?\s*$', ll, re.M)
+        return ir_signature(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
+    depth, i = 1, m.end()
+    while depth and i < len(ll):
+        depth += {"(": 1, ")": -1}.get(ll[i], 0)
+        i += 1
+    params = _ir_split(ll[m.end():i - 1])
+    rtype = _IR_SKIP.sub(" ", m.group(1)).strip()
+    rtype = " ".join(rtype.split())
+    types = {k: v for k, v in re.findall(r'^(%[\w.$]+|%"[^"\n]+") = type (.+?)\s*$', ll, re.M)}
+    if rtype == "void":
+        kind = None
+    else:
+        shape = _ir_type(rtype, types)
+        if shape is None:
+            kind = UNKNOWN
+        elif shape[0] == "x":
+            kind = ("x64*2" if shape[1] == 2 else f"x{8 * shape[2]}")
+        else:
+            base = "f32" if shape[2] == 4 else "f64"
+            kind = base if shape[1] == 1 else f"{base}*{shape[1]}"
+    args: set | None = set()
+    nx = nv = 0
+    for p in params:
+        if p == "...":
+            args = None
+            break
+        if " sret" in f" {p}":
+            args.add(("x", 8))
+            continue
+        ptype = _IR_SKIP.sub(" ", re.sub(r"\s%[\w.$]+$", "", p)).strip()
+        shape = _ir_type(ptype, types)
+        if shape is None:
+            args = None
+            break
+        cls, n, _ = shape
+        if cls == "x":
+            if ptype == "i128" and nx % 2:
+                nx += 1  # (an i128 starts at an even register)
+            args.update(("x", k) for k in range(nx, min(nx + n, 8)))
+            nx += n
+        else:
+            args.update(("v", k) for k in range(nv, min(nv + n, 8)))
+            nv += n
+    return kind, (frozenset(args) if args is not None else None)
+
+
+def result_registers(kind: str | None) -> list:
+    """The registers a result kind of ir_signature occupies, for tools/dread/renaming.py."""
+    if kind is None:
+        return []
+    base, _, n = kind.partition("*")
+    count = int(n) if n else 1
+    return [("x" if base[0] == "x" else "v", k) for k in range(count)]
 
 
 MUTANTS = 8             # mutants judged before a `behaves` is recorded
@@ -657,10 +865,12 @@ def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
             w.writerow({k: rows[a].get(k, "") for k in FIELDS})
 
 
-def current(row: dict | None, code_digest: str, verdict: str = "pass") -> bool:
+def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str = "pass") -> bool:
     """A table row counts when it is a pass (or, with verdict="behaves", a functional pass), under today's
-    rules, of exactly this code."""
-    return bool(row) and row["verdict"] == verdict and row["digest"] == code_digest and row["rules"] == str(RULES)
+    rules, of exactly this code. `code_digest` is digest(), or digests() to accept a row written before "a1"
+    (its legacy digest has no prefix, so it can only equal the legacy one)."""
+    known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
+    return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
 
 
 def short(detail: str, limit: int = 110) -> str:
@@ -1487,17 +1697,19 @@ def more_inputs(oracle, a: int) -> int:
 
 @contextlib.contextmanager
 def strict():
-    """The emulator under this tool's rules while the block runs: arguments compared strictly, a wider window,
-    no modeled library calls."""
+    """The emulator under this tool's rules while the block runs: arguments compared strictly, a stack object
+    passed to a call compared whole (to the frame's saved registers), no modeled library calls."""
     import pcode_emu
     global _LOOSE
     _LOOSE = _LOOSE or pcode_emu.same_arg
-    window, modeled = pcode_emu.WINDOW, pcode_emu.MODELED
+    window, modeled, whole = pcode_emu.WINDOW, pcode_emu.MODELED, pcode_emu.WHOLE_OBJECTS
     pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = strict_same_arg, 256, frozenset()
+    pcode_emu.WHOLE_OBJECTS = True
     try:
         yield
     finally:
         pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = _LOOSE, window, modeled
+        pcode_emu.WHOLE_OBJECTS = whole
 
 
 def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60.0) -> tuple[str, str]:
@@ -1515,12 +1727,13 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         start, size = lo.functions[a]
         if missing and any(start <= p < start + size for p in lo.unresolved):
             return "fail", f"string not in the original: {missing[0][:40]!r}"
-        rtype = return_type(text, a, ctx.name_of(a))
-        if rtype is None and (obj, a) in SPECIAL_DEFS:
-            rtype = "void"  # a constructor or destructor (on AArch64 neither returns this)
-        if rtype is None:
-            return "inconclusive", "no definition of the function found in the source: its result type is not known"
-        ret = result_kind(rtype, ctx.af.result_shape(a))
+        sig = SIGNATURES.get(a)
+        if sig is None:
+            return "inconclusive", "no definition of the function in the compiler's IR: its result's shape is not known"
+        ret = sig[0]
+        if ret == UNKNOWN:
+            return "inconclusive", "the result's shape in the IR is not one the test compares"
+        agreed: list = []
         try:
             if MORE_INPUTS:
                 more_inputs(oracle, a)
@@ -1531,11 +1744,8 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
                         runs.append((seed, ovr, oracle.run_original(a, seed, ovr)))
                     except pcode_emu.Inconclusive:
                         continue
-            v, d, _, covered = oracle.check(a, lo, ret)
-            outcomes: set = set()
-            for _, _, mo in oracle.orig_runs.get(a, ()):
-                if not isinstance(mo, str):
-                    outcomes |= mo.outcomes
+            hardened_rounds(oracle, a)
+            v, d, _, _ = oracle.check(a, lo, ret, agreed)
             LAST[a] = (list(oracle.orig_runs.get(a, ())), ret)
         except Exception as e:  # the emulator on an instruction or a state it does not model
             return "inconclusive", f"emulator: {type(e).__name__}: {e}"
@@ -1543,14 +1753,111 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
             oracle.orig_runs.pop(a, None)
         if v != "pass":
             return v, d
-        osize = ctx.orig.sizes[a]
-        if len(covered) * 4 < osize:
-            return "inconclusive", f"only {100 * len(covered) * 4 // osize}% of the original's instructions ran"
-        branches = conditional_branches(ctx.orig.function(a), a)
-        left = one_way(branches, outcomes)
-        if left:
-            return "inconclusive", f"{len(left)} of {len(branches)} conditional branches went only one way"
-        return v, d
+        return coverage_verdict(ctx.orig.function(a), a, agreed, d)
+
+
+def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "") -> tuple[str, str]:
+    """The verdict of runs that all agreed, from the inputs whose comparison reached a verdict (`agreed`: (seed,
+    overrides, the original's run)) only: at least MIN_COMPARED of them; one round where callees wrote memory
+    (pcode_emu.CLOBBER) for a function that calls; every instruction of the original run; every conditional
+    branch both ways. An input that was skipped (one run cut off, the original crashing where ours did not) shows
+    nothing and counts for nothing."""
+    runs = [mo for _, _, mo in agreed if not isinstance(mo, str)]
+    if len(runs) < MIN_COMPARED:
+        return "inconclusive", f"only {len(runs)} inputs compared (at least {MIN_COMPARED})"
+    import pcode_emu
+    if any(getattr(mo, "calls", 0) for mo in runs) and not any(
+            pcode_emu.CLOBBER in ovr and getattr(mo, "calls", 0) for _, ovr, mo in agreed):
+        return "inconclusive", "no input on which callees wrote memory was compared"
+    covered: set = set()
+    outcomes: set = set()
+    for mo in runs:
+        covered |= mo.visited
+        outcomes |= mo.outcomes
+    covered = {x for x in covered if a <= x < a + len(code)}
+    if len(covered) * 4 < len(code):
+        return "inconclusive", f"only {100 * len(covered) * 4 // len(code)}% of the original's instructions ran " \
+                               "on inputs that were compared"
+    branches = conditional_branches(code, a)
+    left = one_way(branches, outcomes)
+    if left:
+        return "inconclusive", f"{len(left)} of {len(branches)} conditional branches went only one way"
+    return "pass", detail
+
+
+# --- the rounds that find what V2 found (2026-12-01) ---------------------------------------------------
+# Callees that write memory and pointers that alias. Every input the search kept is run once more with
+# pcode_emu.CLOBBER (every call changes the memory a callee could reach), and the first ALIAS_BASES inputs get
+# variants in which pointer arguments are equal or overlap, or a pointer argument is a pointer the function reads
+# from memory (each of those also with CLOBBER). None of them is kept for coverage alone: they are compared.
+
+ALIAS_BASES = 4          # inputs whose pointer arguments are made to alias
+ALIAS_LIMIT = 48         # alias inputs at most, in all
+ALIAS_WORDS = 8          # of the pointer words an input read, the first, set to a pointer argument
+ALIAS_OFFSETS = (0, 8, -8)
+
+
+def pointer_like(v: int) -> bool:
+    """A value that is a made-up object's address (the arena's, where pointer arguments and words point)."""
+    import pcode_emu
+    return pcode_emu.ARENA <= v < pcode_emu.STACK_LO
+
+
+def alias_variants(entry: dict[int, int], regs: list[int], words: list[tuple[int, int]], base: dict) -> list[dict]:
+    """Inputs (overrides on top of `base`) in which pointers alias: each pair of pointer arguments (`entry`: the
+    register values the input starts with, of `regs`) made equal or ALIAS_OFFSETS apart, and each pointer argument
+    stored over one of `words` ((address, value) of the pointer words the input's run read: a member pointer the
+    function loads and may store through). The registers and words an input already sets are left alone."""
+    ptrs = [k for k in regs if k < 8 and pointer_like(entry.get(k, 0)) and ("r", k) not in base]
+    out: list[dict] = []
+    for i, k1 in enumerate(ptrs):
+        for k2 in ptrs[i + 1:]:
+            for d in ALIAS_OFFSETS:
+                out.append({**base, ("r", k2): (entry[k1] + d) & 0xFFFFFFFFFFFFFFFF})
+    for k in ptrs:
+        for w, v in words:
+            if ("m", w) in base or not pointer_like(v):
+                continue
+            for d in ALIAS_OFFSETS[:2]:
+                out.append({**base, ("m", w): (entry[k] + d) & 0xFFFFFFFFFFFFFFFF})
+    return out
+
+
+def hardened_rounds(oracle, a: int) -> int:
+    """The CLOBBER twin of every input of `a` the oracle holds, and alias_variants() of the first ALIAS_BASES
+    (with their twins), added to its runs. Returns how many runs were added."""
+    import pcode_emu
+    import port_lift
+    runs = oracle.originals(a)
+    f = oracle.af.facts(a)
+    regs = sorted((f.args if f is not None else frozenset(range(8))) - {8})
+    mutable = mutable_words(oracle)
+    size = oracle.orig.sizes[a]
+    added = 0
+    alias: list = []
+    for seed, ovr, base in [r for r in runs if not isinstance(r[2], str)][:ALIAS_BASES]:
+        m = oracle.machine(seed, lambda x: a <= x < a + size, oracle.image_word, None, oracle.preset_orig,
+                           oracle.dicts.get(a, ()), ovr, False, a)
+        entry = {k: m.x(k) for k in regs if k < 8}
+        entry.update({k[1]: v for k, v in ovr.items() if k[0] == "r"})
+        words = [(w, port_lift.held(base, w)) for w in base.read_words if mutable(w)]
+        words = [(w, v) for w, v in words if pointer_like(v)][:ALIAS_WORDS]
+        alias += [(seed, o) for o in alias_variants(entry, regs, words, ovr)]
+    seen = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
+    alias = alias[:ALIAS_LIMIT]
+    todo = [(seed, {**ovr, pcode_emu.CLOBBER: 1}) for seed, ovr, mo in runs if not isinstance(mo, str)]
+    todo += alias + [(seed, {**o, pcode_emu.CLOBBER: 1}) for seed, o in alias]
+    for seed, ovr in todo:
+        key = (seed, tuple(sorted(ovr.items(), key=repr)))
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            runs.append((seed, ovr, oracle.run_original(a, seed, ovr)))
+            added += 1
+        except pcode_emu.Inconclusive:
+            continue
+    return added
 
 
 # --- the command line ---------------------------------------------------------------------------------
@@ -1558,6 +1865,11 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
 def sources(args) -> list[Path]:
     """The files to judge. For --drafts, ONLY[file] is the one function its row names (a draft file may hold
     its unit's other functions too, which have rows or files of their own)."""
+    if getattr(args, "rejudge", False):
+        # (every file that may define a function with a verdict; TARGETS says which of their functions)
+        r = subprocess.run(["git", "grep", "-l", "-e", "NON_MATCHING(minor)", "-e", "NON_MATCHING(functional)",
+                            "--", "src"], cwd=ROOT, capture_output=True, text=True)
+        return [ROOT / p for p in r.stdout.split() if p.endswith(".cpp")]
     if args.minor:
         r = subprocess.run(["git", "grep", "-l", "NON_MATCHING(minor)", "--", "src"], cwd=ROOT, capture_output=True,
                            text=True)
@@ -1601,6 +1913,44 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
         return list(ex.map(one, files))
 
 
+def rehash(version: str, path: Path = TABLE) -> int:
+    """--rehash: each row of data/equivalence.csv still in the legacy digest format (no "a1:" prefix) whose
+    legacy digest matches the code src/ compiles to now gets that same code's current digest; nothing is
+    judged again. It compiles the files of src/ marked NON_MATCHING(minor) or NON_MATCHING(functional), and
+    needs the game files to tell which function of an object is at which address. A legacy row that matches
+    no code (it was already stale) is left as it is, for check.py to report."""
+    import asmdiff
+    import check
+    table = read_table(path)
+    legacy = {a for a, r in table.items() if ":" not in r["digest"]}
+    if not legacy:
+        print("rehash: no row is in the legacy format")
+        return 0
+    r = subprocess.run(["git", "grep", "-l", "-e", "NON_MATCHING(minor)", "-e", "NON_MATCHING(functional)",
+                        "--", "src"], cwd=ROOT, capture_output=True, text=True)
+    files = [ROOT / f for f in r.stdout.split() if f.endswith(".cpp")]
+    orig = asmdiff.Original(version)
+    rows, _ = check.load_csv()
+    by_name = check.csv_by_name(rows)
+    n = 0
+    for src, obj, err in compile_all(files):
+        if err:
+            continue
+        funcs = asmdiff.read_object(obj)
+        by_symbol = {f.symbol: f for f in funcs}
+        results = check.diff_with_targets(funcs, orig, by_name, source=src.relative_to(ROOT).as_posix())[0]
+        for res in results:
+            row, f = table.get(res.address), by_symbol.get(res.symbol)
+            if res.address in legacy and f and row["digest"] == legacy_digest(f.code, f.relocs):
+                row["digest"] = digest(f.code, f.relocs)
+                legacy.discard(res.address)
+                n += 1
+    write_table(table, path)
+    print(f"rehash: {n} rows rewritten as {DIGEST}; {len(legacy)} legacy rows match no code src/ compiles to now "
+          "(left as they are)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
@@ -1610,7 +1960,8 @@ def main() -> int:
     ap.add_argument("--all-drafts", action="store_true",
                     help="every row of drafts/INDEX.csv whatever its difference (implies --any-kind)")
     ap.add_argument("--any-kind", action="store_true",
-                    help="judge functions of any difference; a pass of one that is not registers-only is `behaves`")
+                    help="judge functions of any difference; a pass of one whose difference is not registers or "
+                         "order is `behaves`")
     ap.add_argument("--survivors", type=Path, nargs="+", metavar="JSON",
                     help="the functions these --json runs left inconclusive because a mutant passed too (--any-kind)")
     ap.add_argument("--no-kill", action="store_true",
@@ -1618,16 +1969,37 @@ def main() -> int:
     ap.add_argument("--no-tce", action="store_true",
                     help="no compiler equivalence for a mutant no input tells apart (as before the second 2026-11-19 change)")
     ap.add_argument("--shard", type=lambda t: tuple(int(x) for x in t.split("/")), metavar="K/N",
-                    help="with --drafts or --all-drafts: only every N-th row from the K-th (parallel runs)")
+                    help="with --drafts, --all-drafts, --survivors or --rejudge: only every N-th row from the K-th "
+                         "(parallel runs; give each its own --work and --json, then --write-from)")
     ap.add_argument("--write", action="store_true", help="record verdicts of functions under src/ in data/equivalence.csv")
     ap.add_argument("--json", type=Path, help="write every verdict with its detail")
+    ap.add_argument("--rehash", action="store_true",
+                    help="judge nothing: rewrite the rows of data/equivalence.csv still in the legacy digest format "
+                         "with the current one (see rehash())")
     ap.add_argument("--budget", type=float, default=60.0, help="seconds per function (default 60)")
+    ap.add_argument("--rejudge", action="store_true",
+                    help="the functions with a `pass` or `behaves` row in data/equivalence.csv, whatever its rules, "
+                         "judged again (--any-kind; nothing else is judged)")
+    ap.add_argument("--work", type=Path, help="objects, IR and mutants under this directory (default build/equiv/)")
+    ap.add_argument("--write-from", type=Path, nargs="+", metavar="JSON",
+                    help="judge nothing: record the verdicts of src/ functions these --json runs hold (parallel shards)")
     args = ap.parse_args()
-    args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors)
-    global KILL
+    args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors) or args.rejudge
+    global KILL, TCE, WORK, TARGETS
     KILL = not args.no_kill
-    global TCE
     TCE = not args.no_tce
+    if args.work:
+        WORK = args.work.resolve()
+    if args.rehash:
+        return rehash(args.version)
+    if args.write_from:
+        return record([o for f in args.write_from for o in json.loads(f.read_text(encoding="utf-8"))])
+    if args.rejudge:
+        TARGETS = sorted(a for a, r in read_table().items() if r["verdict"] in ("pass", "behaves"))
+        if args.shard:
+            k, n = args.shard
+            TARGETS = TARGETS[k - 1::n]
+        TARGETS = set(TARGETS)
     files = sources(args)
     if not files:
         ap.error("no files: name some, or --minor, or --drafts")
@@ -1649,23 +2021,38 @@ def main() -> int:
         codes = {f.symbol: f.code for f in funcs}
         relocs = {f.symbol: f.relocs for f in funcs}
         SOURCES[obj] = rel
-        results, _, _, _ = check.diff_with_targets(funcs, ctx.orig, by_name, source=rel)
+        results, _, _, targets = check.diff_with_targets(funcs, ctx.orig, by_name, source=rel)
+        mine = [res for res in results if not res.bytes_match and ONLY.get(src.resolve(), res.address) == res.address
+                and (TARGETS is None or res.address in TARGETS)]
+        if not mine:
+            continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
-        for res in results:
-            if res.bytes_match or ONLY.get(src.resolve(), res.address) != res.address:
-                continue
+        ll = ir_text(src)
+        for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
             row = {"file": rel, "address": f"{res.address:#x}", "size": res.orig_size,
                    "digest": digest(codes[res.symbol], relocs[res.symbol])}
             row["kind"] = kind
             row["similarity"] = round(100 * res.score, 1)
-            if kind != "registers" and not args.any_kind:
+            sig = ir_signature(ll, res.symbol) if ll else None
+            if sig is not None:
+                SIGNATURES[res.address] = sig
+            if kind == "registers":
+                proved, why = prove_renaming(ctx, res, codes[res.symbol], targets, sig)
+                if proved:
+                    out.append({**row, "verdict": "pass", "detail": "proved: the same instructions under a "
+                                                                      "consistent register renaming (block walk)"})
+                    continue
+                row["_unproved"] = why
+            if not asmdiff.same_instructions(kind) and not args.any_kind:
                 out.append({**row, "verdict": "not registers", "detail": f"the difference is {kind}: not judged"})
             else:
                 jobs.append((res.address, obj, text, row))
                 row["_src"], row["_symbol"], row["_code"] = src, res.symbol, codes[res.symbol]
-    print(f"{len(files)} files, {len(jobs)} {'' if args.any_kind else 'registers-only '}functions to judge, "
-          f"{len(out)} left out (another kind of difference, or no build)", flush=True)
+    proved_n = sum(1 for o in out if o.get("verdict") == "pass")
+    print(f"{len(files)} files, {proved_n} renamings proved, {len(jobs)} "
+          f"{'' if args.any_kind else 'registers or order '}functions to test, "
+          f"{len(out) - proved_n} left out (another kind of difference, or no build)", flush=True)
     if jobs:
         t = time.time()
         db = port_lift.pcode_db(words_of(ctx, [(a, obj) for a, obj, _, _ in jobs]),
@@ -1674,7 +2061,10 @@ def main() -> int:
         prepare(oracle)
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             v, d = judge(ctx, oracle, obj, a, text, args.budget)
-            if v == "pass" and row["kind"] != "registers":
+            if v == "pass" and asmdiff.same_instructions(row["kind"]):
+                d = "tested" + (f" (renaming not proved: {row['_unproved']})" if row.get("_unproved") else "") \
+                    + (f"; {d}" if d else "")
+            if v == "pass" and not asmdiff.same_instructions(row["kind"]):
                 v = "behaves"  # tier 3: correct on every input tried, not proven (see the docstring)
                 before = len(EXTRA.get(a, ()))
                 weak = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
@@ -1707,16 +2097,66 @@ def main() -> int:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(out, indent=1), encoding="utf-8")
     if args.write:
-        table = read_table()
-        n = 0
-        for o in out:
-            if o["file"].startswith("src/") and o["address"] and o["verdict"] != "not registers":
-                table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
-                                                 "rules": str(RULES), "detail": short(o["detail"])}
-                n += 1
-        write_table(table)
-        print(f"{n} rows written to {TABLE.relative_to(ROOT).as_posix()} ({len(table)} in all)")
+        record(out)
     return 1 if counts["fail"] else 0
+
+
+def record(out: list[dict], path: Path = TABLE) -> int:
+    """--write (and --write-from): the verdicts of functions under src/ into data/equivalence.csv, under RULES."""
+    table = read_table(path)
+    n = 0
+    for o in out:
+        if o["file"].startswith("src/") and o["address"] and o["verdict"] != "not registers":
+            table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
+                                             "rules": str(RULES), "detail": short(o["detail"])}
+            n += 1
+    write_table(table, path)
+    print(f"{n} rows written to {path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path} "
+          f"({len(table)} in all)")
+    return 0
+
+
+TARGETS: set[int] | None = None   # --rejudge: the only addresses judged
+SIGNATURES: dict[int, tuple] = {}  # address -> ir_signature() of our function (judge(): the result's shape)
+
+
+def ir_text(src: Path) -> str | None:
+    """The optimised LLVM IR the project compiler makes of a source (under WORK), or None when it does not build."""
+    import buildcfg
+    rel = src.relative_to(ROOT) if src.is_relative_to(ROOT) else Path(src.name)
+    out = WORK / "ir" / rel.with_suffix(".ll")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [x for x in buildcfg.cxx_command(src, out, ["-S", "-emit-llvm"]) if x != "-c"]
+    if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
+        return None
+    return out.read_text(encoding="utf-8", errors="replace")
+
+
+def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, str]:
+    """tools/dread/renaming.py's proof for a `registers` pair: every relocation must name the original's target
+    with nothing left unchecked (a jump table, a symbol that does not resolve), the result's shape must be known
+    from the IR, and the argument registers of each callee are what tools/abi_facts.py reads from its code
+    (every one for an indirect call, an import or a callee without facts)."""
+    import asmdiff
+    from dread import renaming
+    rep = asmdiff.check_relocs(res, ctx.orig, targets)
+    if rep.mismatches:
+        return False, f"a relocation names another target ({asmdiff.format_mismatch(rep.mismatches[0])})"
+    if rep.unchecked:
+        return False, "relocations not checked: " + ", ".join(f"{k} {v}" for k, v in sorted(rep.unchecked.items()))
+    if sig is None or sig[0] == UNKNOWN:
+        return False, "the result's shape is not known from the IR"
+    orig = ctx.orig.function(res.address)
+
+    def call_args(off: int):
+        w = int.from_bytes(orig[off:off + 4], "little")
+        if (w & 0x7C000000) != 0x14000000:
+            return None  # (blr, br: the target is not named)
+        f = ctx.af.facts(asmdiff.branch_target(w, res.address + off))
+        if f is None:
+            return None
+        return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
+    return renaming.prove(orig, code, set(res.relocs), result_registers(sig[0]), sig[1], call_args)
 
 
 if __name__ == "__main__":

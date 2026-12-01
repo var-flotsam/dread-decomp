@@ -25,7 +25,7 @@ struct UnkBreakableScenarioComponent_b49a3 : UnkBaseComponent {
     u64 field_0x80;
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkBreakableScenarioComponent_b49a3* self) {
+static inline void Destroy_b49a3(UnkBreakableScenarioComponent_b49a3* self) {
     self->vtable = g_unk_7101a6e128 + 2;
     UnkLinkList** slot = &self->link;
     if (*slot) {

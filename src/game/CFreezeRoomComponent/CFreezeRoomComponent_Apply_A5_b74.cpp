@@ -20,7 +20,7 @@ struct UnkRoomComponent_A5_b74 {
     UnkRoomOwner_A5_b74* owner;
 };
 
-static inline __attribute__((always_inline)) void RoomApply_A5_b74(UnkRoomComponent_A5_b74* self, char* arg) {
+static inline void RoomApply_A5_b74(UnkRoomComponent_A5_b74* self, char* arg) {
     char* manager = reinterpret_cast<char*>(g_unk_7101d47310) + 0x38;
     base::reflection::ReflectedObject* obj = self->owner->object;
     if (obj && !fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()))

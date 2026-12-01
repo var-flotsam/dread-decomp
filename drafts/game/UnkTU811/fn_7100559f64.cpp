@@ -63,7 +63,7 @@ struct UnkRumbleDesc_l559f64 {
     bool field_0x41;
 
     UnkRumbleDesc_l559f64()
-        : path(g_unk_7101d470e8), field_0x8(0), field_0x10(0x7fffffff),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff),
           field_0x14(reinterpret_cast<const UnkRumbleWords_l559f64&>(g_unk_710164779c)), field_0x20(0.0f),
           field_0x24(0.0f), field_0x28(1.0f), field_0x2c(1.0f), field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
@@ -225,11 +225,11 @@ static inline void Start(UnkEmmyAI_l559f64* self, const CFilePathStrId& path, f3
 bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 value) {
     UnkRumbleState_l559f64* rumble = &self->rumble;
     if (!Tunable(self)->enabled) {
-        StopUnless(self->handle, g_unk_7101d470e8);
+        StopUnless(self->handle, g_empty_file_path_id);
         return false;
     }
     if (!self->owner->field_0x1b4 || !StateAllows(self)) {
-        StopUnless(self->handle, g_unk_7101d470e8);
+        StopUnless(self->handle, g_empty_file_path_id);
         return false;
     }
     if (!self->field_0x14779 || fn_710002fb70(self->timer) ||

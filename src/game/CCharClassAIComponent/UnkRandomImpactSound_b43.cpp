@@ -17,7 +17,7 @@ static inline const CFilePathStrId& PickOne(const CFilePathStrId& a, const CFile
     case 2:
         return c;
     }
-    return g_unk_7101d470e8;
+    return g_empty_file_path_id;
 }
 
 const CFilePathStrId& CCharClassAIComponent_GetRandomFleshImpactSound() {

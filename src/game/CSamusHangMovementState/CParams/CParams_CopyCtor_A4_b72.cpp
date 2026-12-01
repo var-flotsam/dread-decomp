@@ -41,7 +41,7 @@ struct UnkHangParams_A4_b72 {
     f32 field_0x94;
     void* field_0x98;
 
-    __attribute__((always_inline)) void CopyConstruct(const UnkHangParams_A4_b72* o) {
+    void CopyConstruct(const UnkHangParams_A4_b72* o) {
         vtable = reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10;
         field_0x8 = o->field_0x8;
         // The base's defaulted copy: its fields as one block, without the tail padding the derived class reuses.

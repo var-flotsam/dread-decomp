@@ -131,7 +131,7 @@ struct UnkIdsValue_245b60 {
 using UnkIdIdValues4Pair = UnkValuePairRef<CStrId, UnkIdValues4_245b60>;
 using UnkIdIdsValuePair = UnkValuePairRef<CStrId, UnkIdsValue_245b60>;
 
-inline inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {
+inline UnkAssignedString& UnkAssignedString::operator=(const UnkAssignedString& other) {
     CRntString_Assign(reinterpret_cast<base::global::CRntString*>(this),
                   reinterpret_cast<const base::global::CRntString*>(&other));
     return *this;
@@ -181,7 +181,7 @@ using UnkIdValuesArraysPair = UnkValuePairRef<CStrId, UnkValuesIdArrays>;
 
 using UnkIdPartsPair = UnkValuePairRef<CStrId, UnkPartsRecord>;
 
-inline inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
+inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
     fn_7100e4e898(this, &other);
     return *this;
 }
@@ -282,7 +282,7 @@ using UnkU32HandlePair = UnkValuePairRef<u32, UnkWeakHandle_245b60>;
 // NON_MATCHING(minor): as fn_7100d3f91c.
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-inline static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
+static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {
     self->~UnkPairReleasedStrId();
     self->data = other->data;
     base::global::StringPoolEntry* empty = &g_string_pool->empty;
@@ -312,7 +312,7 @@ static inline UnkValuePairRef<UnkPairReleasedStrId, Y>* MoveAssignSet(
         name& operator=(const name& other);                                       \
     };                                                                            \
     void assign(name* self, const name* other);                                   \
-    inline inline name& name::operator=(const name& other) { \
+    inline name& name::operator=(const name& other) { \
         assign(this, &other);                                                     \
         return *this;                                                             \
     }

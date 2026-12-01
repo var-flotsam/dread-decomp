@@ -67,7 +67,7 @@ void fn_71010366a4(UnkPathOwner_l0366a4* self, UnkResPathVec* other) {
         CFilePathStrId* id = PathAt(&self->paths, i);
         if (Contains(other, *id))
             continue;
-        fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode*>(id));
+        fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(id));
         Erase(&self->paths, i);
     }
     for (u32 i = 0; i < other->count; ++i) {
@@ -76,7 +76,7 @@ void fn_71010366a4(UnkPathOwner_l0366a4* self, UnkResPathVec* other) {
             continue;
         if (Contains(&self->paths, *id))
             continue;
-        fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode*>(id));
+        fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(id));
         Add(&self->paths, *id);
     }
 }

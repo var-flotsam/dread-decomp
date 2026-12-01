@@ -148,7 +148,7 @@ struct UnkTypedWord85 {
 
 // Makes the slot hold -1 as the 8-byte type's value: the old value destroyed (type +0x40), the new one
 // constructed from a temporary (type +0x38).
-static inline __attribute__((always_inline)) void InitWord85(UnkTypedWord85* slot) {
+static inline void InitWord85(UnkTypedWord85* slot) {
     s64 index = -1;
     slot->type = nullptr;
     const CType* t = fn_7100010e58();

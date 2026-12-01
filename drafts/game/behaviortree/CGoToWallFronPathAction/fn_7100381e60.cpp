@@ -18,6 +18,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -248,7 +249,7 @@ void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
         if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(self->actor->ai))) {
             UnkGoToParams_l381e60 params;
             UnkPointTarget_l381e60 target(point);
-            params.SetTarget(fn_7100701c54(), &target);
+            params.SetTarget(CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &target);
             fn_71006f4b0c(navigation, &params, 1);
         }
     }

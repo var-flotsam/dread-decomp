@@ -51,8 +51,8 @@ struct UnkWapMachine_la09cd4 {
         return FindStateById(states, count, id);
     }
 
-    // Inlined in the original; the barrier in Find makes it too large for the inliner otherwise.
-    __attribute__((always_inline)) void Request(u32 id) {
+    // Inlined in the original; the barrier in Find makes it too large for the inliner without the inline hint.
+    inline void Request(u32 id) {
         pending = id;
         if (id > kLast || busy)
             return;

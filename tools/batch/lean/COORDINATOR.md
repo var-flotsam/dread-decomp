@@ -34,13 +34,22 @@ worktree. `PY` below is `.venv/Scripts/python`.
 
 4. `PY tools/batch/lean/coord.py wave 8` prints up to 8 JSON jobs `{addr, addrs, model, prompt}`, each with up to
    `--per-worker` functions of one unit (`prepare.py`'s value unless given here). In ONE message,
-   start one Agent per job (subagent_type general-purpose, model = the job's model, prompt = the job's
+   start one Agent per job (subagent_type lean-worker, model = the job's model, prompt = the job's
    prompt verbatim, description "lean <addr>"), all in the foreground so the wave returns together. Don't
    inspect their work. Then the next wave, until it prints QUEUE EMPTY. After an interrupted wave:
    `coord.py reset-running`.
+   - `lean-worker` (`.claude/agents/lean-worker.md`) carries only the tools a worker uses, no connectors
+     and no `CLAUDE.md` (`worker.md` and the definition hold the rules a worker needs), so each worker
+     starts smaller: the start is paid on every request a worker makes, a quarter to four fifths of a run's
+     cost (`tools/batch/README.md`). Agent definitions load when a session starts: if the Agent tool does not
+     offer `lean-worker`, start the run in a new session rather than fall back to general-purpose.
+   - `wave` stops handing out jobs (exit 3, a `STOP LINE` line) once the run's API-equivalent dollars per
+     matched KB pass the line in `config.json`; report it and stop there. Going on (`--past-stop-line`) is
+     the owner's call.
 
-A worker ends each of its functions with `match` (its file is in `src/`), `registers` (the same instructions in another order or
-with other registers; no further model attempt is spent on it) or `differs`. Everything but a match is in
+A worker ends each of its functions with `match` (its file is in `src/`), `order` or `registers` (the same instructions in
+another order, or with other registers; no further model attempt is spent on it, and the queue counts both as registers-only)
+or `differs`. Everything but a match is in
 `build/lean/drafts/`.
 
 ## After the workers
@@ -78,9 +87,12 @@ with other registers; no further model attempt is spent on it) or `differs`. Eve
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with the template's headings; its "What this changes" is the run's journal
     entry (`docs/JOURNAL.md` is filled from it after the merge, so the branch leaves the journal alone). You are the coordinator of this work, so you merge it
-    once the required checks are green (`gh pr merge <n> --merge`, never `--admin`).
+    once the required checks are green and `gh pr view <n> --json mergeStateStatus` says `CLEAN`
+    (`gh pr merge <n> --merge --match-head-commit <sha>`, never `--admin`): a plain merge from the admin
+    account also merges a branch that is behind `main` (`docs/maintaining.md`, "Bypass").
 13. **Report.** `PY tools/batch/lean/usage.py` and `coord.py stats`: matches, registers-only results and
     what became of them (matched by the permuter, verified, held and why), the attempt each match came on
-    (`matched_on_attempt`) and the matches with and without a reference (`references`), tokens per match
-    against the earlier runs (`tools/batch/README.md`), and one recommendation for the next batch's settings. The
+    (`matched_on_attempt`) and the matches with and without a reference (`references`), API-equivalent
+    dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`), the
+    share spent on jobs where nothing matched, and one recommendation for the next batch's settings. The
     numbers go in the journal entry; the owner decides whether there is a next batch.

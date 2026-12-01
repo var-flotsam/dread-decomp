@@ -20,6 +20,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassTweakPowerBombCharClassTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -140,7 +141,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
 
     UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
     UnkTrackQuery query;
-    query.cls = fn_7100d32fd8();
+    query.cls = CCharClassTweakPowerBombCharClassTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     if (animation)
@@ -148,7 +149,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkPowerBombActor_l8567ec* actor;
     if (query.result)
-        actor = Spawn(factory, &query.result->sources);
+        actor = Spawn(factory, &static_cast<CCharClassTweakPowerBombCharClassTrack*>(query.result)->sCharClass);
     else
         actor = Spawn(factory, &GameManagerIdTable().field_0x1c68);
     if (!actor)

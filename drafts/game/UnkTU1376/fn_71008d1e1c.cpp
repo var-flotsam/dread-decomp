@@ -2,8 +2,8 @@
 // scenario blackboard after the base step: reads its flags and state from the section the game manager
 // names, applies the pending flags, starts or stops the animation and the state machine accordingly.
 // Names and layouts are placeholders.
-#include "../UnkSmRequest_A5_b73.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game/UnkSmRequest_A5_b73.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/TypeObject.h"
 #include "base/global/CStrId.h"

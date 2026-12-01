@@ -2,6 +2,7 @@
 // (UnkUnit2744_Find_b51.cpp). Looks an entry up by string id in the chained hash map at +0x8 and
 // returns its value (inline in the node, after the key). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/CBTObserverComponent.h"
 #include "types.h"
 
 using base::global::CStrId;

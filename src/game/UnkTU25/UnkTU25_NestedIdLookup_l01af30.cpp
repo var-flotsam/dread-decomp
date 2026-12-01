@@ -58,7 +58,7 @@ struct UnkIdKey {
 struct UnkResult {
     CStrId name;
     CFilePathStrId path;
-    UnkResult() : name(base::global::CStrId::Empty()), path(g_unk_7101d470e8) {}
+    UnkResult() : name(base::global::CStrId::Empty()), path(g_empty_file_path_id) {}
 };
 
 

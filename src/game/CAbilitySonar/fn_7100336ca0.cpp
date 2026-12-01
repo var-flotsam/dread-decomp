@@ -59,7 +59,7 @@ struct UnkHandle_7100336ca0 {
 };
 
 // std::swap's steps, always inlined (the game's copy inlines it).
-__attribute__((always_inline)) inline void swap(UnkHandle_7100336ca0& x, UnkHandle_7100336ca0& y) {
+inline void swap(UnkHandle_7100336ca0& x, UnkHandle_7100336ca0& y) {
     UnkHandle_7100336ca0 t(x);
     x = y;
     y = t;

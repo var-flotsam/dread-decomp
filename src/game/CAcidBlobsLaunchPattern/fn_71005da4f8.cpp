@@ -10,7 +10,7 @@ using UnkListIter = base::UnkCollectionIter<UnkOwnedList>;
 
 namespace {
 
-__attribute__((always_inline)) inline bool Equal(const UnkLists* self, const UnkLists* other) {
+inline bool Equal(const UnkLists* self, const UnkLists* other) {
     if (self->count != other->count)
         return false;
     for (u32 i = 0; i < self->count; ++i) {
@@ -43,8 +43,8 @@ __attribute__((always_inline)) inline void EraseAt(UnkLists* self, u32 index) {
 
 }  // namespace
 
-// The move-assignments are flattened: with three users in the file, CRntVector's operator= would
-// otherwise stay out of line.
+// The first two move-assignments are flattened: with three users in the file, CRntVector's operator=
+// would otherwise stay out of line (the third inlines it without the attribute).
 
 void fn_71005da4f8(UnkLists* self) { self->Clear(); }
 bool fn_71005da700(const UnkLists* self, const UnkLists* other) { return Equal(self, other); }
@@ -69,7 +69,7 @@ void fn_71005e4634(const UnkLists* v, UnkListIter* out) { *out = UnkListIter(v->
 void fn_71005ee7a4(UnkLists* self) { self->Clear(); }
 bool fn_71005ee9ac(const UnkLists* self, const UnkLists* other) { return Equal(self, other); }
 void fn_71005eeae0(UnkLists* self) { self->Free(); }
-__attribute__((flatten)) UnkLists* fn_71005eec20(UnkLists* self, UnkLists* other) { return &(*self = static_cast<UnkLists&&>(*other)); }
+UnkLists* fn_71005eec20(UnkLists* self, UnkLists* other) { return &(*self = static_cast<UnkLists&&>(*other)); }
 void fn_71005ef140(UnkLists* self, u32 index) { EraseAt(self, index); }
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
 __attribute__((flatten)) UnkOwnedList* fn_71005ef2fc(UnkLists* self, u32 index) { return &self->GrowAt(index); }

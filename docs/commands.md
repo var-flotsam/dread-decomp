@@ -280,6 +280,17 @@ python tools/trymatch.py --version 2.1.0 scratch.cpp -v              # side-by-s
 python tools/trymatch.py --version 2.1.0 scratch.cpp -- -fno-inline  # extra compiler flags
 ```
 
+### `tools/unit_try.py`
+
+Build a draft inside its translation unit, as the original compiled it, and diff the draft's functions.
+
+```sh
+python tools/unit_try.py --version 2.1.0 drafts/game/UnkTU2553/fn_7100df492c.cpp
+python tools/unit_try.py --version 2.1.0 0x7100df492c --with-drafts -v   # a draft (or src file) by address
+python tools/unit_try.py --version 2.1.0 0x710015ddc0 --unit 180 --add src/game/UnkTU181/foo.cpp
+python tools/unit_try.py --version 2.1.0 src/game/CGameManager.cpp --only 0x7100df19c0 --minimal
+```
+
 ### `tools/asmdiff.py`
 
 Compare functions in a compiled AArch64 object file against the original binary.
@@ -343,7 +354,7 @@ Build every source in src/ with the project toolchain and check it against the o
 
 ```sh
 python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
-python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/
+python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv
 python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
 python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
 python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -453,6 +464,7 @@ Give a function a readable name: the name map (data/names.csv), the function lis
 python tools/rename.py 0x7100219588 UnkRenderManager::ProjectToScreen --reason "projects a point through the view"
 python tools/rename.py 0x7100219588 ... --dry-run    # what would change, nothing written
 python tools/rename.py --revert 0x7100219588 --reason "the code does not support the name" [--dry-run]
+python tools/rename.py --revert 0x7100219588 --reason "..." --by-hand   # leave undecided occurrences to you
 python tools/rename.py --check                       # the map is valid, applied and complete; exit 1 if not
 python tools/rename.py --list                        # the map
 ```
@@ -466,6 +478,7 @@ python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "(1, 1, 1) in
 python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "..." --dry-run   # nothing written
 python tools/rename_global.py ADDR NAME --source string --reason "..."  # named by a string the code uses
 python tools/rename_global.py --revert 0x71016477a8 --reason "the code does not support the name" [--dry-run]
+python tools/rename_global.py --revert ADDR --reason "..." --by-hand   # leave undecided occurrences to you
 python tools/rename_global.py --check                # the map is valid and applied; exit 1 if not
 python tools/rename_global.py --list                 # the map
 ```
@@ -526,8 +539,10 @@ The machine test for tier 2: is a hand-written function that does not match equi
 ```sh
 python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
 python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
+python tools/equiv_test.py --version 2.1.0 --rejudge --write  # the `pass` and `behaves` rows again, under today's rules
 python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
 python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
+python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
 python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
 ```
 
@@ -550,6 +565,7 @@ python tools/permute.py --version 2.1.0 FILE.cpp [...]      # every registers-on
 python tools/permute.py --version 2.1.0 FILE.cpp:ADDR       # one function
 python tools/permute.py --version 2.1.0 --minor             # every NON_MATCHING(minor) file under src/
 python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/INDEX.csv
+python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts/INDEX.csv rows of these files
 ```
 
 ### `tools/drafts.py`
@@ -561,6 +577,7 @@ python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT
 python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
 python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
 python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
+python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 ```
 
 ### `tools/fakematch.py`

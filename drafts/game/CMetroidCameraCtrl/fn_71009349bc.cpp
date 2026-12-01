@@ -22,6 +22,9 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassHangShotTrack.h"
+#include "reflected/CCharClassIgnoreMetroidCameraOffsetsTrack.h"
+#include "reflected/CCharClassMetroidCameraFollowMorphBallDCCamTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -273,7 +276,7 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
         UnkMorphMovement_l9349bc* morph;
         if (movement && IsKindOf_l9349bc<fn_710093b204>(movement)) {
             self->pos = player->xform.GetTranslation();
-            if (fn_710117b348(animation, fn_7100c3f96c()) &&
+            if (fn_710117b348(animation, CCharClassMetroidCameraFollowMorphBallDCCamTrack::refl_GetClass()) &&
                 !fn_710117364c(player->models, &dcCamId, reinterpret_cast<UnkGrappleAnswer_b50*>(&self->pos)))
                 self->pos = player->xform.GetTranslation();
             inMorphBall = true;
@@ -295,7 +298,7 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
         }
         self->pos.z = 0.0f;
 
-        if (fn_710002fb70(self->timer) || fn_710117b348(animation, fn_7100d0f218())) {
+        if (fn_710002fb70(self->timer) || fn_710117b348(animation, CCharClassIgnoreMetroidCameraOffsetsTrack::refl_GetClass())) {
             self->field_0x2c4 = 0.0f;
             self->field_0x2c8 = 0.0f;
             self->field_0x2cc = 0.0f;
@@ -354,7 +357,7 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
                             hanging = true;
                     }
                     if (hanging) {
-                        aimed = state == 2 || state == 3 || fn_710117b348(animation, fn_7100d024b8());
+                        aimed = state == 2 || state == 3 || fn_710117b348(animation, CCharClassHangShotTrack::refl_GetClass());
                     } else if (!grabHanging) {
                         if (state == 4 || state == 2) {
                             aimed = true;

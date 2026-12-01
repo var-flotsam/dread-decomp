@@ -228,7 +228,7 @@ UnkSoundHandle fn_710071b550(UnkEntitySoundComponent* component, const u32* para
         if (p.rumble)
             rumble = fn_7100d7c6c8(self->owner, &p, a, b, c);
         if (!b) {
-            fn_7100106024(GetSoundObject_b550(&handle), nullptr);
+            fn_7100106024(reinterpret_cast<UnkSound*>(GetSoundObject_b550(&handle)), nullptr);
             fn_710010602c(GetSoundObject_b550(&handle), 0);
         }
     } else if (!p.field_0x6c) {

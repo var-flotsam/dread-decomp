@@ -13,13 +13,13 @@ using namespace unk_static_init;
 void fn_7100504fdc(void* self);  // the inline string's destructor, as registered
 
 // Builds a static inline string and registers its destructor.
-__attribute__((always_inline)) inline void InitInlineStr50(UnkInlineStr50* s, const char* str) {
+inline void InitInlineStr50(UnkInlineStr50* s, const char* str) {
     s->Init();
     CRntString_AssignCString(s->Str(), str);
     __cxa_atexit(fn_7100504fdc, s, g_unk_7101a19000);
 }
 
-__attribute__((always_inline)) inline void InitRntString(base::UnkNamedEntry* s, const char* str) {
+inline void InitRntString(base::UnkNamedEntry* s, const char* str) {
     CRntString_ConstructFromCString(s, str);
     __cxa_atexit(reinterpret_cast<void (*)(void*)>(CRntString_Destroy), s, g_unk_7101a19000);
 }

@@ -189,6 +189,6 @@ bool CActorDef_InitFromContext(UnkActorDefLoad_ovb0118* self, UnkActorDefContext
         fn_710007c144(context->stream);
     using Load = UnkActorDefRef_ovb0118 (*)(UnkActorDefFactory*, const CStrId*, const base::global::CFilePathStrId*);
     for (CStrId *id = self->names.data, *end = id + self->names.count; id != end; ++id)
-        reinterpret_cast<Load>(fn_71011938bc)(g_unk_71726a0220, id, &g_unk_7101d470e8);
+        reinterpret_cast<Load>(fn_71011938bc)(g_unk_71726a0220, id, &g_empty_file_path_id);
     return ok;
 }

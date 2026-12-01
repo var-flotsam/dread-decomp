@@ -9,8 +9,6 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
-class CEntity;
-
 class CComponent : public CActorComponent {
 public:
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
@@ -28,14 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CComponent() override;
-    CEntity* entity;  // 0x30: the owner as an entity, or null when the owner is not one (the name is inferred)
-    f32 last_update_time;  // 0x38: the game time of the component's last update (the name is inferred)
-    bool draw_debug;  // 0x3c: whether the component draws its debug view (the name is the key's)
+    u8 pad_0x30[0xd];
 };
 static_assert(sizeof(CComponent) == 0x40, "CComponent size");
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CComponent, entity) == 0x30, "CComponent::entity");
-static_assert(offsetof(CComponent, last_update_time) == 0x38, "CComponent::last_update_time");
-static_assert(offsetof(CComponent, draw_debug) == 0x3c, "CComponent::draw_debug");
-#pragma GCC diagnostic pop

@@ -11,16 +11,16 @@
 using base::math::CVector2D;
 
 // A 2D position returned in memory (its user-provided copy keeps it out of registers).
-struct UnkGuiPos {
+struct UnkGuiPos_l1fd39c {
     f32 x;
     f32 y;
 
-    UnkGuiPos(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkGuiPos(const UnkGuiPos& other) : x(other.x), y(other.y) {}
+    UnkGuiPos_l1fd39c(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkGuiPos_l1fd39c(const UnkGuiPos_l1fd39c& other) : x(other.x), y(other.y) {}
 };
 
 struct UnkGuiAnchor;
-UnkGuiPos fn_71011f6344(const UnkGuiAnchor* self);
+UnkGuiPos_l1fd39c fn_71011f6344(const UnkGuiAnchor* self);
 UnkLabelVec2 fn_71011b7ec0(s32 key, const UnkLabelVec2* v, s32 mode);
 
 struct UnkSpriteGridCells;
@@ -116,7 +116,7 @@ void fn_71011fd39c(UnkSpriteGrid_l1fd39c* self) {
         UnkLabelVec2 margin((state->scale_x - 1.0f) * 6.0f, (state->scale_y - 1.0f) * 6.0f);
         UnkLabelVec2 border = fn_71011b8078(state->frame, margin);
         UnkLabelVec2 inner(width - (border.x + border.x), height - (border.y + border.y));
-        UnkGuiPos origin = fn_71011f6344(reinterpret_cast<const UnkGuiAnchor*>(state));
+        UnkGuiPos_l1fd39c origin = fn_71011f6344(reinterpret_cast<const UnkGuiAnchor*>(state));
         f32 half_x = (width - inner.x) * 0.5f;
         f32 half_y = (height - inner.y) * 0.5f;
         UnkLabelVec2 center(half_x + origin.x, half_y + origin.y);

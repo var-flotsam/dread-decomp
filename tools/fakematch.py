@@ -11,15 +11,33 @@ Kinds:
                     `reinterpret_cast<char*>(p) + 8`: a struct field written as arithmetic. Not counted
                     on a global (`g_...`): `(char*)g_unk_<vtable> + 0x10` is how the tree writes an
                     unmodelled vtable's address point
-  volatile          `volatile` on a variable or pointer (not `asm volatile`): usually steers codegen
+  offset-form       the offset forms the batch screen refuses (tools/dread/forms.py, one definition for both):
+                    a byte array, `reinterpret_cast<u8*>(p)[0x10]`; arithmetic on a cast, `(u32*)p + 4`,
+                    `reinterpret_cast<u32*>(self + 0x58)`, `reinterpret_cast<char*>(p) + 0x1b00`; a byte-pointer
+                    parameter or local with a constant offset, `u8* self` and `self[0x50c]`. A constant counts in
+                    hex or from 2 (`p + 1` is the element after p, `name[0]` a string's first character); one hit
+                    a line, none inside an offset-cast
+  offset-helper     an inline function of the file (any function of a header) that adds one of its parameters to
+                    a cast of another to a byte pointer: `template <class T> T& At(void* base, u64 offset)`. Its
+                    callers get the hit `via` it (below), so `At<u32>(self, 0x60) = 10;` is reported
+  volatile         `volatile` on a variable or pointer (not `asm volatile`): usually steers codegen
                     rather than marks hardware or shared memory
   empty-block       `if (...) {}`, `else {}`, `switch (...) {}`, `do {} while`: usually a macro or a
                     helper's shape (empty loops are left out: a spin or hang loop the original has)
   barrier           an empty asm barrier; allowed by CLAUDE.md with a comment directly above
   barrier-no-comment  an empty asm barrier with no comment above it or at the end of its line (breaks
                     the CLAUDE.md rule)
+  goto              a `goto`; CLAUDE.md allows one only where the original plausibly had one, with a comment
+  goto-no-comment   a `goto` without its comment, decided as for a barrier: `//` on its line, or a comment as the
+                    nearest non-blank line above; when that line is the `if`, `else`, loop or `case` it belongs
+                    to, directly above that line (breaks the CLAUDE.md rule)
   untyped-store     `__builtin_memcpy`/`__builtin_memset`: legitimate for bit casts and block copies,
                     but used for a single field store it often hides a field's wrong type
+  fixed-store       an untyped store of a constant size (integer literals and `sizeof` only): the compiler turns
+                    it into plain loads and stores, so it stands for stores of members it does not name. One of a
+                    variable size (a count, a template parameter) is a block copy, a call of memcpy or memset in
+                    the original too, and is not one (tools/progress.py COUNT_FIXED_STORES decides whether the
+                    headline counts it)
   inlining          an attribute that decides inlining, `__attribute__((always_inline))`, `noinline` or
                     `flatten` (or `[[gnu::...]]`): it steers the compiler's choice rather than saying what the
                     code does. A hit on a line just above a definition belongs to that definition. Also a
@@ -41,6 +59,11 @@ Kinds:
                     names its type or a type of the file that holds one by value, derives from it or aliases it,
                     through a pointer the file declares to point at one (`counted->ref_count`), by the union's
                     own name when it has one, or by the bare name in a function of that type
+  tag               a call of a form a header picks by a tag rather than by what the code does: an empty struct
+                    that is a parameter type of an explicit specialization a header defines (`template <>`), the
+                    one form of a member template the class declares for any tag (base::global::UnkCopyByPointer,
+                    which picks CFilePathStrId's copy that reads the other id's pointer, in
+                    game/sound/SoundPathCopyTag.h). Building the tag is a hit as for `inlining`'s tags
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
 are also totalled in bytes, so the report gives "matched bytes in functions with a fake-match form".
@@ -48,8 +71,9 @@ are also totalled in bytes, so the report gives "matched bytes in functions with
 A steering form (tools/progress.py's STEERING) in an inline function of the file (defined in its type,
 declared `inline` or always inline, or a template), or in any function of a file-local header (a header under
 src/ the file includes, not one under include/), is also a hit in each function of the file that calls it,
-`via` that helper, and a helper that calls one is a helper in turn. A call is the helper's name followed by
-`(`; a constructor, destructor or operator, called without its name, is called by a function that names a
+`via` that helper, and a helper that calls one is a helper in turn, carrying its own forms and those of every
+helper it calls. A call is the helper's name followed by `(`, with template arguments between or not
+(`At<u32>(`); a constructor, destructor or operator, called without its name, is called by a function that names a
 type of the file carrying the helper's type (holding one, deriving from it, an alias of it) and builds one
 (a constructor), builds, deletes or destroys one (a destructor), or uses the operator; for `operator=`, on
 something the text shows is of that type: a name declared with it, a pointer to it dereferenced, or a call's
@@ -94,9 +118,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from progress import GENERATED_DIRS  # noqa: E402
+from dread import forms  # noqa: E402
 
-KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store", "inlining",
-         "union")
+KINDS = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
+         "goto", "goto-no-comment", "untyped-store", "fixed-store", "inlining", "union", "tag")
 _BYTE_T = r"(?:const\s+)?(?:char|u8|s8|unsigned\s+char|signed\s+char|uintptr_t|uptr|intptr_t|size_t|u64|s64)"
 PATTERNS = {
     "offset-cast": re.compile(
@@ -180,14 +205,16 @@ def function_starts(code: str) -> list[tuple[int, str]]:
     return starts
 
 
-def inline_tags(texts) -> set[str]:
-    """The tags of `texts` (headers): the empty structs that are a parameter type of a definition with an
-    inlining attribute (module docstring, `inlining`)."""
+_SPECIALIZATION = re.compile(r"\btemplate\s*<\s*>(?!\s*(?:struct|class|union)\b)")
+
+
+def _tags_after(texts, rx: re.Pattern) -> set[str]:
+    """The empty structs of `texts` that are a parameter type of a definition that follows a match of `rx`."""
     empty, params = set(), set()
     for text in texts:
         code = strip_comments(text)
         empty.update(_EMPTY_TYPE.findall(code))
-        for m in PATTERNS["inlining"].finditer(code):
+        for m in rx.finditer(code):
             head = code[m.end():]
             brace, semi = head.find("{"), head.find(";")
             paren = head.find("(", 0, brace)
@@ -196,15 +223,28 @@ def inline_tags(texts) -> set[str]:
     return empty & params
 
 
-_HEADER_TAGS: set[str] | None = None
+def inline_tags(texts) -> set[str]:
+    """The tags of `texts` (headers): the empty structs that are a parameter type of a definition with an
+    inlining attribute (module docstring, `inlining`)."""
+    return _tags_after(texts, PATTERNS["inlining"])
 
 
-def header_tags() -> set[str]:
-    """inline_tags of the headers under include/, read once."""
+def form_tags(texts) -> set[str]:
+    """The tags of `texts` (headers) that pick a form: the empty structs that are a parameter type of an explicit
+    specialization's definition (module docstring, `tag`)."""
+    return _tags_after(texts, _SPECIALIZATION)
+
+
+_HEADER_TAGS: dict[str, str] | None = None
+
+
+def header_tags() -> dict[str, str]:
+    """{tag: the kind building it is} of the headers under include/ (inline_tags: `inlining`, form_tags: `tag`),
+    read once."""
     global _HEADER_TAGS
     if _HEADER_TAGS is None:
-        _HEADER_TAGS = inline_tags(p.read_text(encoding="utf-8", errors="replace")
-                                   for p in sorted((ROOT / "include").rglob("*.h")))
+        texts = [p.read_text(encoding="utf-8", errors="replace") for p in sorted((ROOT / "include").rglob("*.h"))]
+        _HEADER_TAGS = dict.fromkeys(form_tags(texts), "tag") | dict.fromkeys(inline_tags(texts), "inlining")
     return _HEADER_TAGS
 
 
@@ -411,10 +451,11 @@ def steering_unions(code: str) -> list[tuple[int, list[str], list[str], list[str
     return out
 
 
-def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
-    """The hits in `text` (the file `path`). `tags`: the tags that choose a header's inlining definition
-    (header_tags() when None)."""
+def scan_text(path: str, text: str, tags: set[str] | dict[str, str] | None = None) -> list[Hit]:
+    """The hits in `text` (the file `path`). `tags`: the tags that choose a header's definition, {tag: kind}, or a
+    set of tags of inlining definitions (header_tags() when None)."""
     tags = header_tags() if tags is None else tags
+    tags = tags if isinstance(tags, dict) else dict.fromkeys(tags, "inlining")
     text = text.replace("\r\n", "\n")
     code = strip_comments(text)
     raw = text.split("\n")
@@ -443,11 +484,18 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
         return name
 
     hits = []
+    cast_spans = []   # the offset casts', which offset-form leaves to them
     for kind, rx in PATTERNS.items():
         for m in rx.finditer(code):
             ln = lineno(m.start())
             if kind == "offset-cast" and _GLOBAL_BASE.search(m.group(0)):
                 continue
+            if kind == "offset-cast":
+                cast_spans.append((m.start(), m.end()))
+            if kind == "untyped-store":
+                args = forms.call_arguments(code, m.end() - 1)
+                if len(args) == 3 and forms.constant_size(args[2]):
+                    hits.append(Hit(path, ln, "fixed-store", owner(ln)))
             if kind == "inlining":   # on its own line just above a definition: that definition's
                 after = next((n for k, n in starts if ln <= k <= ln + 2), None)
                 if after is not None:
@@ -458,16 +506,24 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 if not above.startswith("//") and "//" not in raw[ln - 1]:
                     hits.append(Hit(path, ln, "barrier-no-comment", owner(ln)))
             hits.append(Hit(path, ln, kind, owner(ln)))
-    if tags:   # a call of a header's inlining definition, by its tag
-        carriers = set()
-        for m in re.finditer(r"\b(?:" + "|".join(map(re.escape, sorted(tags))) + r")\b\s*(?:\(\s*\)|\{\s*\})", code):
-            ln = lineno(m.start())
-            hits.append(Hit(path, ln, "inlining", owner(ln)))
+    for m in GOTO.finditer(code):
+        ln = lineno(m.start())
+        hits.append(Hit(path, ln, "goto", owner(ln)))
+        if not goto_commented(raw, ln):
+            hits.append(Hit(path, ln, "goto-no-comment", owner(ln)))
+    header = not path.endswith((".cpp", ".c"))
+    hits += offset_hits(path, code, lineno, owner, cast_spans, header)
+    if tags:   # a call of a header's definition, by its tag
+        carriers: dict[str, str] = {}
+        for m in re.finditer(r"\b(" + "|".join(map(re.escape, sorted(tags))) + r")\b\s*(?:\(\s*\)|\{\s*\})", code):
+            ln, kind = lineno(m.start()), tags[m.group(1)]
+            hits.append(Hit(path, ln, kind, owner(ln)))
             if (owner(ln) or "").endswith("::(member)"):
-                carriers.add(owner(ln)[:-len("::(member)")])
+                carriers.setdefault(owner(ln)[:-len("::(member)")], kind)
         if carriers:   # built in a type of this file: the functions that build an object of it
-            types = r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
-            built = re.compile(r"\bnew\b[^;]*?" + types + "|" + types + r"(?:\s*[({]|\s+[A-Za-z_]\w*\s*[;({=\[])")
+            types = r"\b(" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
+            built = re.compile(r"\bnew\b[^;]*?" + types + "|" + types.replace("(", "(?P<b>", 1)
+                               + r"(?:\s*[({]|\s+[A-Za-z_]\w*\s*[;({=\[])")
             lines = code.split("\n")
             for k, (start, name) in enumerate(starts):
                 if name.endswith("::(member)"):
@@ -476,11 +532,71 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 body = "\n".join(lines[start - 1:end])
                 m = built.search(body)
                 if m:
-                    hits.append(Hit(path, start + body[:m.start()].count("\n"), "inlining", name))
+                    kind = carriers[m.group(1) or m.group("b")]
+                    hits.append(Hit(path, start + body[:m.start()].count("\n"), kind, name))
     hits += union_hits(path, code, lineno, owner)
-    hits += helpers_of(path, code, hits, header=not path.endswith((".cpp", ".c")),
-                       given=local_header_helpers(path, text, tags), lineno=lineno)[1]
+    hits += helpers_of(path, code, hits, header=header, given=local_header_helpers(path, text, tags), lineno=lineno)[1]
     return sorted(hits, key=lambda h: (h.line, h.kind))
+
+
+GOTO = re.compile(r"\bgoto\s+[A-Za-z_]\w*\s*;")
+_HEADING = re.compile(r"^\s*(?:\}\s*)?(?:if|else|for|while|do|case|default|switch)\b")
+
+
+def goto_commented(raw: list[str], line: int) -> bool:
+    """Whether the `goto` on 1-based `line` of the file's lines `raw` has its comment, as a barrier has (module
+    docstring): `//` on its own line, or a comment line as the nearest non-blank line above it; when that line is
+    the `if`, `else`, loop or `case` the goto belongs to, the comment may stand directly above that line instead."""
+    def above(k: int) -> int:   # the 0-based index of the nearest non-blank line above 0-based k, or -1
+        k -= 1
+        while k >= 0 and not raw[k].strip():
+            k -= 1
+        return k
+    if "//" in raw[line - 1]:
+        return True
+    k = above(line - 1)
+    if k < 0:
+        return False
+    if raw[k].strip().startswith(("//", "/*", "*")):
+        return True
+    if _HEADING.match(raw[k]):
+        if "//" in raw[k]:
+            return True
+        j = above(k)
+        return j >= 0 and raw[j].strip().startswith(("//", "/*", "*"))
+    return False
+
+
+def offset_hits(path: str, code: str, lineno, owner, cast_spans: list[tuple[int, int]], header: bool) -> list[Hit]:
+    """The `offset-form` and `offset-helper` hits of a file (module docstring; the forms are tools/dread/forms.py's,
+    the ones the batch screen refuses): one offset-form hit per line, none inside an offset cast; an offset-helper
+    hit where an inline function of the file (any function of a header) adds a parameter to a byte pointer."""
+    found = blocks(code)
+    spans = list(forms.offset_spans(code))
+    out: list[Hit] = []
+    for b in found:
+        if b.kind != "function":
+            continue
+        k, nested = b.parent, False
+        while k >= 0:
+            nested |= found[k].kind == "function"
+            k = found[k].parent
+        if nested:
+            continue
+        spans += [b.head + s for s in forms.byte_local_spans(code[b.head:b.end])]
+        if header or _is_inline(code, found, b):
+            for s in forms.offset_helper_spans(code[b.head:b.start], code[b.start:b.end]):
+                ln = lineno(b.start + s)
+                out.append(Hit(path, ln, "offset-helper", owner(ln)))
+    lines = set()
+    for s in sorted(spans):
+        if any(a <= s < e for a, e in cast_spans):
+            continue
+        ln = lineno(s)
+        if ln not in lines:
+            lines.add(ln)
+            out.append(Hit(path, ln, "offset-form", owner(ln)))
+    return out
 
 
 def aliases_of(code: str, tail: str) -> set[str]:
@@ -623,7 +739,8 @@ def _call(h: Helper, carriers: set[str], code: str):
     None): by its name, or, for a constructor, destructor or operator (called without its name), by naming a
     type that carries `h.type` and doing what calls it: building one, destroying one, the operator."""
     if not h.name.startswith("operator") and h.name.lstrip("~") != h.type:
-        by_name = re.compile(r"(?<![\w~])" + re.escape(h.name) + r"\s*\(")
+        # by its name, with template arguments or without (`At<u32>(self, 0x60)`)
+        by_name = re.compile(r"(?<![\w~])" + re.escape(h.name) + r"\s*(?:<[^;{}]*?>\s*)?\(")
         return lambda text: (lambda m: m.start() if m else None)(by_name.search(text))
     if not carriers:
         return lambda text: None
@@ -734,40 +851,47 @@ def helpers_of(path: str, code: str, hits: list[Hit], header: bool = False, give
                 if lo <= h.line <= hi:
                     direct[i].add(h.kind)
                     break
-    helpers = list(given or [])
+    given = list(given or [])
+    mine: dict[int, Helper] = {}   # the file's own helpers, by function: direct kinds and the kinds it reaches
     for i, kinds in direct.items():
         b = funcs[i][0]
         if header or _is_inline(code, found, b):
-            helpers.append(Helper(b.name.split("::")[-1], _member_of(found, b), frozenset(kinds)))
-    out: list[Hit] = []
-    done: set[int] = set()
-    calls: dict[Helper, object] = {}
+            mine[i] = Helper(b.name.split("::")[-1], _member_of(found, b), frozenset(kinds))
+    # kind -> (line, helper's name): what each function reaches by a call, first come. Run to a fixed point: a
+    # helper with a direct hit of its own passes on its callees' kinds too, so a caller of it gets them all.
+    reached: dict[int, dict[str, tuple[int, str]]] = defaultdict(dict)
+    calls: dict[tuple[str, str], object] = {}
     changed = True
     while changed:
         changed = False
+        helpers = given + list(mine.values())
         for i, (b, lo, hi) in enumerate(funcs):
-            if i in done:
-                continue
             own = b.name.split("::")[-1]
             text = code[b.head:b.end]
-            reached: set[str] = set()
-            for h in list(helpers):
+            got = reached[i]
+            new = False
+            for h in helpers:
                 if h.name == own and h.type == _member_of(found, b):
                     continue   # itself
-                if h not in calls:
-                    calls[h] = _call(h, carriers_of(code, found, h.type), code)
-                at = calls[h](text)
+                if (h.name, h.type) not in calls:
+                    calls[(h.name, h.type)] = _call(h, carriers_of(code, found, h.type), code)
+                missing = h.kinds - direct.get(i, set()) - got.keys()
+                if not missing:
+                    continue
+                at = calls[(h.name, h.type)](text)
                 if at is None:
                     continue
-                for kind in sorted(h.kinds - direct.get(i, set()) - reached):
-                    out.append(Hit(path, lineno(b.head + at), kind, b.name, via=h.name))
-                reached |= h.kinds
-            if reached:
-                done.add(i)
-                if (header or _is_inline(code, found, b)) and i not in direct:
-                    helpers.append(Helper(own, _member_of(found, b), frozenset(reached)))
+                for kind in sorted(missing):
+                    got[kind] = (lineno(b.head + at), h.name)
+                new = True
+            if new and (header or _is_inline(code, found, b)):
+                kinds = frozenset(direct.get(i, set()) | got.keys())
+                if i not in mine or mine[i].kinds != kinds:
+                    mine[i] = Helper(own, _member_of(found, b), kinds)
                     changed = True
-    return helpers, out
+    out = [Hit(path, line, kind, funcs[i][0].name, via=name)
+           for i in sorted(reached) for kind, (line, name) in sorted(reached[i].items())]
+    return given + list(mine.values()), out
 
 
 def hand_written(paths: list[Path]) -> list[Path]:
@@ -785,8 +909,11 @@ def hand_written(paths: list[Path]) -> list[Path]:
 
 
 def changed_files(base: str) -> list[Path]:
-    r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD"], cwd=ROOT,
-                       capture_output=True, text=True, check=True)
+    """The sources under src/ the branch adds or changes since `base`. Renames off: a file moved from drafts/
+    into src/ is an addition, so the forms it carries count as the branch's (with rename detection on, the
+    move is an R and --diff-filter=AM dropped it)."""
+    r = subprocess.run(["git", "diff", "--no-renames", "--name-only", "--diff-filter=AM", f"{base}...HEAD"],
+                       cwd=ROOT, capture_output=True, text=True, check=True)
     return [ROOT / p for p in r.stdout.split() if p.startswith("src/") and (ROOT / p).is_file()]
 
 
@@ -1216,7 +1343,7 @@ def main() -> int:
         by_kind[h.kind]["hits"] += 1
         funcs[h.kind].add((h.path, h.function))
         m = ADDR_RE.search(h.function or "")
-        if m and h.kind not in ("barrier", "untyped-store"):
+        if m and h.kind not in ("barrier", "goto", "untyped-store"):
             flagged.add(int(m.group(1), 16))
     print(f"{len(files)} hand-written files scanned")
     print("| Kind | Hits | Functions | Files |")
@@ -1226,7 +1353,7 @@ def main() -> int:
             print(f"| {k} | {by_kind[k]['hits']:,} | {len(funcs[k]):,} | {len({p for p, _ in funcs[k]}):,} |")
     matched = [a for a in flagged if table.get(a, (0, ""))[1] in ("O", "m")]
     print(f"matched functions (O, m) named fn_<addr> with a fake-match form (not counting comment-carrying "
-          f"barriers or untyped stores): {len(matched):,}, {sum(table[a][0] for a in matched):,} bytes")
+          f"barriers and gotos, or untyped stores of a variable size): {len(matched):,}, {sum(table[a][0] for a in matched):,} bytes")
     return 1 if args.strict and by_kind["barrier-no-comment"]["hits"] else 0
 
 

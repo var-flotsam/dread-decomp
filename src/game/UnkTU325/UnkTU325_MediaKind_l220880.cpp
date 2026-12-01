@@ -26,7 +26,7 @@ u32 fn_7100220880(const char* name) {
     s32 dot = CRntString_FindLastChar(path.Str(), '.', -1);
     // The extension: the last `count` characters, from the last dot on (empty without one).
     u32 count = path.Str()->length - dot;
-    UnkNameString_220880 ext(dot < 0 ? CRntString(g_unk_7101d58d10)
+    UnkNameString_220880 ext(dot < 0 ? CRntString(g_empty_rnt_string)
                                      : CRntString(UnkNameString_220880(path.Str()->data + (path.Str()->length - count),
                                                                        count)
                                                       .Take()));

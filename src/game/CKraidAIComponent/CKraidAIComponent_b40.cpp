@@ -55,7 +55,7 @@ struct UnkSelf_kr {
     UnkLazyHandle_kr handles[2];  // 0x14d88
 };
 
-static inline __attribute__((always_inline)) bool Names_kr(UnkLazyHandle_kr* h, void* owner, u32 skip) {
+static inline bool Names_kr(UnkLazyHandle_kr* h, void* owner, u32 skip) {
     if (h->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(h->source);
@@ -105,7 +105,7 @@ UnkList_kr* fn_7100604664();
 void fn_7100606964(void* object);
 void fn_7100604cc0(void* object);
 
-static inline __attribute__((always_inline)) void ForEach_kr(UnkList_kr* list, void (*fn)(void*)) {
+static inline void ForEach_kr(UnkList_kr* list, void (*fn)(void*)) {
     for (UnkCounted_b40 **it = list->data, **end = list->data + list->count; it != end; ++it)
         fn(*it ? (*it)->field_0x10 : nullptr);
 }
@@ -176,8 +176,8 @@ void fn_71005f7d00(void* entry, u64 source);
 void fn_71005f2c90(void* entry, u64 source);
 void fn_71005f5c2c(void* entry, u64 source);
 
-static inline __attribute__((always_inline)) void Register_kr(char* self, u32 offset, void (*init)(void*, u64),
-                                                              u32 from) {
+static inline void Register_kr(char* self, u32 offset, void (*init)(void*, u64),
+                               u32 from) {
     char* entry = self + offset;
     char* list = self + 0x161c;
     u32 index = *reinterpret_cast<u32*>(self + 0x1618);

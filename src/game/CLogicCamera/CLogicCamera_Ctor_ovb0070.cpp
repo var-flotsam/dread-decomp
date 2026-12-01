@@ -103,7 +103,7 @@ struct UnkCameraCallbackSet_ovb0070 : UnkCameraCallbackBase_ovb0070_0105263c {
 
     // The move constructor (fn_7101052fd4): an empty set takes the other's owner, state and
     // callbacks; the other is left empty.
-    __attribute__((always_inline)) UnkCameraCallbackSet_ovb0070(UnkCameraCallbackSet_ovb0070&& other);
+    UnkCameraCallbackSet_ovb0070(UnkCameraCallbackSet_ovb0070&& other);
 };
 
 inline UnkCameraCallbackSet_ovb0070::UnkCameraCallbackSet_ovb0070(UnkCameraCallbackSet_ovb0070&& other) {

@@ -20,7 +20,7 @@ struct UnkRequestListNode_b0246 {
 };
 
 struct UnkRequestList_b0246 : base::UnkVtableList<UnkRequestListNode_b0246> {
-    __attribute__((always_inline)) ~UnkRequestList_b0246() {
+    ~UnkRequestList_b0246() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();
     }
@@ -38,7 +38,7 @@ struct UnkLoadEntry_b0246 {
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;
 
-    __attribute__((always_inline)) ~UnkLoadEntry_b0246() {}
+    inline ~UnkLoadEntry_b0246() {}
 };
 static_assert(sizeof(UnkLoadEntry_b0246) == 0x208, "UnkLoadEntry_b0246 layout");
 
@@ -58,10 +58,10 @@ struct alignas(8) UnkEntryRaw_b0246 {
     UnkEntryRaw_b0246(const UnkEntryRaw_b0246& other) {
         fn_7100fc6fc0(reinterpret_cast<UnkEntry_b0235*>(this), reinterpret_cast<const UnkEntry_b0235*>(&other));
     }
-    __attribute__((always_inline)) ~UnkEntryRaw_b0246() { reinterpret_cast<UnkLoadEntry_b0246*>(this)->~UnkLoadEntry_b0246(); }
+    inline ~UnkEntryRaw_b0246() { reinterpret_cast<UnkLoadEntry_b0246*>(this)->~UnkLoadEntry_b0246(); }
 };
 
-__attribute__((noinline)) void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capacity);
+void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capacity);
 
 struct UnkScenarioLoadEntry;
 struct UnkString_7100fc4b34;

@@ -69,7 +69,7 @@ struct UnkColliderTrigger_b0058 {
 };
 static_assert(__builtin_offsetof(UnkColliderTrigger_b0058, shape_ref.handle) == 0x460, "layout");
 
-__attribute__((noinline)) void CColliderTriggerComponent_RebuildColliderFromShape(UnkColliderTrigger_b0058* self, void* shape);
+void CColliderTriggerComponent_RebuildColliderFromShape(UnkColliderTrigger_b0058* self, void* shape);
 
 // The collision manager (as src/game/CBreakableTileGroup_Reset_b49.cpp declares it).
 struct UnkManager_7100863a8c;
@@ -88,7 +88,7 @@ static inline UnkManager_7100863a8c* Manager() {
 }
 
 // Hands the old collider back to the manager and has it create a new one named after the actor.
-__attribute__((always_inline)) static inline void Recreate(UnkColliderTrigger_b0058* self) {
+static inline void Recreate(UnkColliderTrigger_b0058* self) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
         self->collider = nullptr;

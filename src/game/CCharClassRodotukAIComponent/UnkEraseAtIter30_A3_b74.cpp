@@ -13,8 +13,8 @@ struct UnkCollection_Rodotuk30_A3_b74 {
     u32 count;
 };
 
-static inline __attribute__((always_inline)) void EraseAt_Rodotuk30_A3_b74(UnkCollection_Rodotuk30_A3_b74* self,
-                                                                           u32 index) {
+static inline void EraseAt_Rodotuk30_A3_b74(UnkCollection_Rodotuk30_A3_b74* self,
+                                            u32 index) {
     if (index >= self->count)
         return;
     UnkEntry_Rodotuk30_A3_b74* entry = &self->data[index];

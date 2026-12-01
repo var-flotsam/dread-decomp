@@ -236,3 +236,7 @@ void fn_7100de9540(UnkGameManager* manager, const u64* id, UnkWeakTarget* object
 // The list of the objects registered under `*id`, or an empty one when no object is
 // (src/game/CGameManager.cpp).
 UnkGameManagerIdList* fn_7100de94cc(UnkGameManager* self, const u64* id);
+
+// Whether every archive flag of `scenario` is set, read from the manager's second blackboard
+// (src/game/CPickableItemComponent/CPickableItemComponent_ArchiveLocked_l9d2dc0.cpp).
+bool fn_71009d2dc0(const base::global::CStrId& scenario);

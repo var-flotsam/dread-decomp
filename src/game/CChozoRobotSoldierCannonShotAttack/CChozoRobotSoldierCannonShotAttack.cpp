@@ -23,7 +23,7 @@ struct UnkCannonShotAttack {
     u32 field_0x6c;
 };
 
-__attribute__((always_inline)) static inline void ConstructCannonShotAttack(UnkCannonShotAttack* self) {
+static inline void ConstructCannonShotAttack(UnkCannonShotAttack* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a383a0 + 2;
     self->field_0x30 = -3.14159274f;

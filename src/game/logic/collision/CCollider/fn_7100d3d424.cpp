@@ -120,7 +120,7 @@ void fn_7100e9b5d0(UnkIdArrayOwner* self) { self->ids.Clear(); }
 void fn_7100eaf4e0(UnkClearedArray<UnkIdValues>* self) { self->Clear(); }
 
 // Releases the old id, then takes the other's (leaving it empty).
-__attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;
@@ -273,7 +273,7 @@ UnkSecondPtrArray<UnkFreedVectorPair>* fn_7100e54838(UnkSecondPtrArray<UnkFreedV
 // PushBack.
 
 // The array's Reserve: moves the pairs into a new array.
-__attribute__((noinline)) void fn_7100e52b58(UnkPairArray* self, u32 capacity) {
+void fn_7100e52b58(UnkPairArray* self, u32 capacity) {
     self->Reserve(capacity);
 }
 
@@ -392,8 +392,8 @@ using UnkPairArrayValue = UnkSecondPtrArray<UnkFreedVectorPair>;
 using UnkIdPairArrayMap = UnkIdMap<UnkPairArrayValue>;
 void fn_7100e5493c(UnkPairArrayValue* self, const UnkPairArrayValue* other);
 
-__attribute__((noinline)) void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
-__attribute__((noinline)) void fn_7100e588d0(UnkIdPairArrayMap* self);
+void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
+void fn_7100e588d0(UnkIdPairArrayMap* self);
 
 // NON_MATCHING(minor): in the key loop the original steps the old key with its own pointer;
 // ours addresses it from the shared index.
@@ -410,32 +410,10 @@ UnkIdPairArrayMap* fn_7100e5870c(UnkIdPairArrayMap* self, const UnkIdPairArrayMa
 static_assert(sizeof(UnkRecord60) == 0x60, "UnkRecord60 layout");
 using UnkIdRecordMap = UnkIdMap<UnkRecord60>;
 void fn_7100e5a114(UnkIdRecordMap* self);              // frees the storage
-__attribute__((noinline)) void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);
+void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);
 
 void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity) { Reserve<UnkRecord60, fn_7100e4a1d0>(self, capacity); }
 
 UnkIdRecordMap* fn_7100e59f50(UnkIdRecordMap* self, const UnkIdRecordMap* other) {
     return Assign<UnkRecord60, fn_7100e4a1d0, fn_7100e5a114, fn_7100e59d18, fn_7100e4fd1c>(self, other);
-}
-
-// The same for an id, a 16-byte block (copied whole) and a word, in another unit (fn_7100f90c50).
-struct UnkIdBlockWord {
-    UnkReleasedStrId id;
-    struct {
-        u64 a, b;
-    } block;  // 0x8
-    u32 field_0x18;
-
-    UnkIdBlockWord(UnkIdBlockWord&& other)
-        : id(static_cast<UnkReleasedStrId&&>(other.id)), block(other.block), field_0x18(other.field_0x18) {}
-};
-
-// NON_MATCHING(minor): the original loads the other's block before leaving its id empty; same
-// behaviour.
-UnkIdBlockWord* fn_7100f90c50(UnkIdBlockWord* self, UnkIdBlockWord* other) {
-    if (self != other) {
-        self->~UnkIdBlockWord();
-        new (self) UnkIdBlockWord(static_cast<UnkIdBlockWord&&>(*other));
-    }
-    return self;
 }

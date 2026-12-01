@@ -54,7 +54,7 @@ struct UnkSmOwner_A6_b62 {
 
 // Pin: the states array's address is not derived from another one the caller computed.
 template <bool Pin>
-__attribute__((always_inline)) static inline bool FindState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
+static inline bool FindState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
                                                                UnkSmState_A6_b62*& out) {
     u64 n = (u64)self->count * sizeof(UnkSmStatePtr_A6_b62);
     asm("" : "+r"(n));
@@ -73,7 +73,7 @@ __attribute__((always_inline)) static inline bool FindState_A6_b62(UnkSmMachine_
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None, bool Pin = true>
-__attribute__((always_inline)) static inline void SwitchState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
+static inline void SwitchState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
                                                                  UnkSmState_A6_b62* current) {
     if (!current || current->id != id) {
         UnkSmState_A6_b62* found;
@@ -107,7 +107,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-__attribute__((always_inline)) static inline void RequestState_A6_b62(UnkSmMachine_A6_b62* self, u32 id) {
+static inline void RequestState_A6_b62(UnkSmMachine_A6_b62* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -588,7 +588,7 @@ void fn_7100a6a948(UnkAccessPointPair_A6_b62* self) {
 // src/game/UnkStateMachineSet_b61.cpp): applies the pending state, then updates the current state and
 // applies what it asked for, at most ten times, while marked busy.
 template <u32 Last, u32 None>
-__attribute__((always_inline)) static inline void Apply_A6_b62(UnkSmMachine_A6_b62* self) {
+static inline void Apply_A6_b62(UnkSmMachine_A6_b62* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
@@ -596,7 +596,7 @@ __attribute__((always_inline)) static inline void Apply_A6_b62(UnkSmMachine_A6_b
 }
 
 template <u32 Last, u32 None>
-__attribute__((always_inline)) static inline void Update_A6_b62(UnkSmMachine_A6_b62* self, f32 dt) {
+static inline void Update_A6_b62(UnkSmMachine_A6_b62* self, f32 dt) {
     self->busy = true;
     if (self->pending != None)
         Apply_A6_b62<Last, None>(self);

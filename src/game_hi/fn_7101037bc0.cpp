@@ -59,7 +59,7 @@ void fn_7101037bc0(UnkSoundDef* self, UnkInlineSoundDesc* out, f32* scales, u32 
     out->field_0x8.field_0x4 = kind.field_0x4;
     out->name = self->field_0x58;
 
-    base::global::CFilePathStrId* path = &g_unk_7101d470e8;
+    base::global::CFilePathStrId* path = &g_empty_file_path_id;
     if (index != 0xffffffff && !(self->field_0x5a8 > 0.0f && rand() % 100 < (s32)self->field_0x5a8)) {
         UnkPathList_0x50& list = self->field_0x68[index];
         if (list.count != 0) {

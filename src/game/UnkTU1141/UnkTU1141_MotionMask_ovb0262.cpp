@@ -11,7 +11,7 @@
 #include "types.h"
 
 // The default vector, copied component by component.
-__attribute__((always_inline)) static inline void SetVector(UnkStruct_71007142e8* self) {
+static inline void SetVector(UnkStruct_71007142e8* self) {
     self->vector.x = g_unk_710164779c.x;
     self->vector.y = g_unk_710164779c.y;
     self->vector.z = g_unk_710164779c.z;

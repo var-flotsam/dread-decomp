@@ -10,7 +10,7 @@ extern void* g_unk_7101a48be0[];
 extern void* g_unk_7101a21030[];
 extern void* g_unk_7101a48c00[];
 
-__attribute__((always_inline)) inline void UnkEmmyNoNodeDtor_A3_b69(UnkListNode<8>*) {}
+inline void UnkEmmyNoNodeDtor_A3_b69(UnkListNode<8>*) {}
 
 using UnkEmmyNodes_A3_b69 = UnkNodeOwner<UnkListNode<8>, UnkEmmyNoNodeDtor_A3_b69>;
 

@@ -37,7 +37,7 @@ struct UnkKraidBouncingAttack_b57a4 {
     f32 field_0x40;
 };
 
-static inline __attribute__((always_inline)) void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
+static inline void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;

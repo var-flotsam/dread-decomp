@@ -14,7 +14,7 @@ using base::reflection::UnkReflValue;
 
 void* CDisplayObjectContainer_CreateIndexedChildOfClass(char* self, u32 index, void* arg);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b40a3(UnkReflValue* arg) {
+static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -22,7 +22,7 @@ static inline __attribute__((always_inline)) void* ArgPtr_b40a3(UnkReflValue* ar
     return arg;
 }
 
-static inline __attribute__((always_inline)) UnkReflValue ReturnPtr_b40a3(void*& v) {
+static inline UnkReflValue ReturnPtr_b40a3(void*& v) {
     const CType* type = fn_7100fc036c();
     UnkReflValue r;
     r.kind = 2;

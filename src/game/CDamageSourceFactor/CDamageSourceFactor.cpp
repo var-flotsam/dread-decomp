@@ -14,7 +14,7 @@ struct UnkDamageSourceFactor {
     u64 field_0x8;
     UnkDamageFactors data;
 
-    __attribute__((always_inline)) UnkDamageSourceFactor(const UnkDamageSourceFactor& other)
+    UnkDamageSourceFactor(const UnkDamageSourceFactor& other)
         : vtable(g_unk_7101a7e198 + 2), field_0x8(other.field_0x8), data(other.data) {}
 };
 

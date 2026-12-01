@@ -1,6 +1,6 @@
 address,size,name,name_source,subsystem,status
 0x71011000e0,368,fn_71011000e0,unknown,unknown,O
-0x7101100250,188,fn_7101100250,unknown,unknown,M
+0x7101100250,188,fn_7101100250,unknown,unknown,U
 0x710110030c,396,fn_710110030c,unknown,game/components?,O
 0x7101100498,172,fn_7101100498,unknown,game/components?,U
 0x7101100544,868,fn_7101100544,unknown,unknown,U
@@ -1253,7 +1253,7 @@ address,size,name,name_source,subsystem,status
 0x7101152cc8,704,CFXComponent_OnPlayerChange,inferred,game/components?,O
 0x7101152f88,476,CFXComponent_AttachFirstOverlayModelForDuration,inferred,game/components?,O
 0x7101153164,104,fn_7101153164,unknown,game/components?,O
-0x71011531cc,848,fn_71011531cc,unknown,game/components?,U
+0x71011531cc,848,fn_71011531cc,unknown,game/components?,O
 0x710115351c,528,fn_710115351c,unknown,game/components?,O
 0x710115372c,236,fn_710115372c,unknown,game/components?,O
 0x7101153818,48,fn_7101153818,unknown,game/components?,O
@@ -1765,7 +1765,7 @@ address,size,name,name_source,subsystem,status
 0x7101175dd0,36,fn_7101175dd0,unknown,game/components?,O
 0x7101175df4,904,fn_7101175df4,unknown,game/components?,U
 0x710117617c,152,fn_710117617c,unknown,game/components?,O
-0x7101176214,1048,fn_7101176214,unknown,game/components?,U
+0x7101176214,1048,fn_7101176214,unknown,game/components?,O
 0x710117662c,100,fn_710117662c,unknown,game/components?,O
 0x7101176690,244,CAnimationComponent_SendActionToTrack,inferred,game/components?,O
 0x7101176784,772,fn_7101176784,unknown,game/components?,U
@@ -1816,7 +1816,7 @@ address,size,name,name_source,subsystem,status
 0x7101178e08,100,fn_7101178e08,unknown,game/components?,O
 0x7101178e6c,8,fn_7101178e6c,unknown,game/components?,O
 0x7101178e74,176,fn_7101178e74,unknown,game/components?,O
-0x7101178f24,1576,fn_7101178f24,unknown,game/components?,U
+0x7101178f24,1576,fn_7101178f24,unknown,game/components?,O
 0x710117954c,700,fn_710117954c,unknown,game/components?,O
 0x7101179808,104,fn_7101179808,unknown,game/components?,O
 0x7101179870,8,fn_7101179870,unknown,game/components?,O

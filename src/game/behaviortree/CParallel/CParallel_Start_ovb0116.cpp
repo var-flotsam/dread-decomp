@@ -86,7 +86,7 @@ struct UnkBehaviorNode_ovb0116;
 void fn_71003961e8(UnkBehaviorNode_ovb0116* self);
 
 template <u32 Next>
-__attribute__((always_inline)) inline void UnkKeepNode_ovb0116(UnkListNode<Next>*) {}
+inline void UnkKeepNode_ovb0116(UnkListNode<Next>*) {}
 
 using UnkParallelList_ovb0116 = UnkNodeOwner<UnkListNode<8>, UnkKeepNode_ovb0116<8>>;
 

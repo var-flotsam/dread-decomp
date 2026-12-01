@@ -98,10 +98,12 @@ GENERATED = ("src/reflection/", "src/reflection_types/", "src/reflection_statics
 
 
 def hand_written_names() -> set[str]:
-    """Every fn_<addr> a hand-written source under src/ or include/ names."""
+    """Every fn_<addr> a hand-written source under src/, include/ or drafts/ names. A draft counts as a caller:
+    drafts are not built by tools/check.py, and a getter dropped here while one still calls it breaks the draft
+    silently (pull request #828 repaired 100 drafts broken that way)."""
     out: set[str] = set()
     pat = re.compile(r"\bfn_71[0-9a-f]{8}\b")
-    for top, glob in (("src", "*.cpp"), ("include", "*.h")):
+    for top, glob in (("src", "*.cpp"), ("include", "*.h"), ("drafts", "*.cpp"), ("drafts", "*.h")):
         for p in (ROOT / top).rglob(glob):
             if not p.relative_to(ROOT).as_posix().startswith(GENERATED):
                 out.update(pat.findall(p.read_text(encoding="utf-8", errors="replace")))

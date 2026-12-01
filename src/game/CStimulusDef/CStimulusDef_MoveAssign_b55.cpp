@@ -13,7 +13,7 @@ struct UnkIdWordRecord_b55 {
     base::UnkStrIdMember id;
     u64 value;
 
-    __attribute__((always_inline)) UnkIdWordRecord_b55& operator=(UnkIdWordRecord_b55&& other) {
+    UnkIdWordRecord_b55& operator=(UnkIdWordRecord_b55&& other) {
         if (this != &other) {
             id.~UnkStrIdMemberOf();
             new (&id) base::UnkStrIdMember(static_cast<base::UnkStrIdMember&&>(other.id));

@@ -117,7 +117,7 @@ void* fn_7100defcec(UnkGameManager* self) {
     return target ? target->field_0x248 : nullptr;
 }
 
-__attribute__((always_inline)) static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
+static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
     if (count) {
         UnkGameManagerNode** bucket = buckets + (((u32)(id >> 32) ^ (u32)id) % capacity);
         if (bucket) {
@@ -573,11 +573,9 @@ static inline bool IsMode(UnkGameManager* self, const char* name) {
 
 // Hides the loading screen and places the four objects at +0x2998.. (the first one also at the
 // start point, or at the origin when there is none, with its triggers reset); then the cameras, the
-// sounds and, unless the flag at +0x578 is set, the blackboard's "[MANTAIN]" pass.
-// NON_MATCHING(minor): the copy of base::global::CStrId::Empty() passed to fn_7100df31b8: the original keeps its
-// data pointer in a register across the call (the callee, in this unit, is known not to change its
-// argument) where this reloads it after the call, and the registers of that part differ (21
-// instructions).
+// sounds and, unless the flag at +0x578 is set, the blackboard's "[MANTAIN]" pass. It keeps the data pointer of
+// the id it passes to fn_7100df31b8 in a register across the call only because fn_7100df31b8 is defined in this
+// file (below), as in the original's unit: the compiler sees that it does not change its argument.
 void fn_7100df19c0(UnkGameManager* self) {
     UnkGameManagerSteps* steps = Steps(self);
     fn_7100e100f8(Singleton<UnkLoadingScreen, 0x220, fn_7100e0f89c>(g_unk_7101d47380), false);
@@ -668,6 +666,80 @@ void fn_7100df19c0(UnkGameManager* self) {
             fn_7101047178(blackboard);
         }
     }
+}
+
+// The screen-mode setters (fn_7100df31b8 and two others).
+#include "game/CCentralUnitCannonBeamMovementComponent.h"
+
+void fn_7100dec7a0(void* self);
+
+struct UnkTgmScreenFlags_b205 {
+    bool field_0x0;
+    bool field_0x1;
+    bool field_0x2;
+    bool field_0x3;
+    u8 pad_0x4[4];
+    u8 field_0x8[0x100];
+    bool field_0x108;
+};
+struct UnkTgmScreen_b205 {
+    u8 pad_0x0[0x2328];
+    s32 mode;
+    u32 value;
+    CStrId id;
+    UnkTgmScreenFlags_b205 flags;
+};
+static_assert(__builtin_offsetof(UnkTgmScreen_b205, flags) == 0x2338, "layout");
+
+static inline void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                             bool keep, const CStrId* id, bool c) {
+    bool same = self->mode == mode;
+    bool either = same | keep;
+    bool kept;
+    if (same) {
+        if (!keep)
+            kept = self->flags.field_0x1;
+        else
+            kept = either;
+    } else {
+        kept = either;
+    }
+    self->mode = mode;
+    self->value = value;
+    self->flags.field_0x0 = a;
+    self->flags.field_0x1 = kept;
+    self->id = *id;
+    self->flags.field_0x2 = c;
+}
+
+// The same with the id passed by value, and no extra record.
+static inline void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                                 bool keep, CStrId id, bool c) {
+    SetScreen(self, mode, value, a, keep, &id, c);
+    if (!self->flags.field_0x108)
+        fn_7100dec7a0(self);
+}
+
+// Sets screen mode 1 with `value`.
+void fn_7100df31b8(UnkGameManager* manager, bool a, bool keep, u32 value, CStrId id, bool c) {
+    UnkTgmScreen_b205* self = reinterpret_cast<UnkTgmScreen_b205*>(manager);
+    SetScreenCopy(self, 1, value, a, keep, id, c);
+}
+
+void fn_7100df3300(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a, bool keep, const CStrId* id, bool c, void* x7) {
+    SetScreen(self, mode, value, a, keep, id, c);
+    if (x7) {
+        self->flags.field_0x3 = true;
+        fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->flags.field_0x8),
+                      static_cast<const UnkWeaponDamage_ovb0054*>(x7));
+    }
+    if (!self->flags.field_0x108)
+        fn_7100dec7a0(self);
+}
+
+void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3) {
+    CStrId id = base::global::CStrId::Empty();
+    fn_7100df3300(reinterpret_cast<UnkTgmScreen_b205*>(manager), 2, 0, a, b, &id, false, x3);
 }
 
 // The start of a scenario load (fn_7100df99f8) and what it calls.

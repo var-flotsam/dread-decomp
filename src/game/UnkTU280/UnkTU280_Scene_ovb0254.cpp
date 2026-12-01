@@ -56,7 +56,7 @@ bool fn_7100150e70();
 void fn_7100150c50(f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_71002003ec(UnkItem* item);
 
-__attribute__((always_inline)) static inline UnkItem* Find_ovb0254(const UnkPtrArray_ovb0254* items, s32 id) {
+static inline UnkItem* Find_ovb0254(const UnkPtrArray_ovb0254* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;
@@ -171,7 +171,7 @@ struct UnkEntry_ovb0254 {
 
     UnkEntry_ovb0254() : field_0x0(0), field_0x8(-1), field_0xc(0), field_0x10(0), field_0x14(0), field_0x18(0), field_0x1c(0), field_0x20(0x3f800000), field_0x24(false) {}
 
-    __attribute__((always_inline)) void Copy(const UnkEntry_ovb0254& o) {
+    void Copy(const UnkEntry_ovb0254& o) {
         char* d = reinterpret_cast<char*>(this);
         u64 v0 = o.field_0x0;
         *reinterpret_cast<UnkAliasU32_ovb0254*>(d + 0x8) = o.field_0x8;

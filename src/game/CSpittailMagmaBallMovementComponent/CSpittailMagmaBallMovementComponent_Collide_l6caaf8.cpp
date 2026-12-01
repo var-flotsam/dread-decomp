@@ -59,7 +59,7 @@ bool fn_71006caaf8(UnkMagmaBallMovement_l6caaf8* self, UnkActor* other, void* a2
     shot->field_0x24 = 0.0f;
     shot->field_0x28 = 40;
     UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx));
-    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a788, &g_unk_7101d470e8);
+    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a788, &g_empty_file_path_id);
     if (!self->spittail_def->no_hit)
         self->vtbl->vf_0x2a8(self, other, a4);
     return false;

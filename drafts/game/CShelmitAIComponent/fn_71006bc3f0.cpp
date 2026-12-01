@@ -14,6 +14,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassAbortAttackOnSubareaChangeTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -101,10 +102,10 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
         return 0;
 
     if (self->sub_mode == 1) {
-        bool aborted = fn_710117b348(animation, fn_7100bef064());
+        bool aborted = fn_710117b348(animation, CCharClassAbortAttackOnSubareaChangeTrack::refl_GetClass());
         if (!aborted) {
             f32 frames = fn_7101177ea0(animation, kAbortTrack);
-            aborted = fn_710117aaac(animation, fn_7100bef064(), AtLeastZero(frames - 1.0f));
+            aborted = fn_710117aaac(animation, CCharClassAbortAttackOnSubareaChangeTrack::refl_GetClass(), AtLeastZero(frames - 1.0f));
         }
         if (aborted) {
             attack->Stop();

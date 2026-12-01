@@ -5,6 +5,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassIgnoreDamageTrack.h"
+#include "reflected/CCharClassIgnoreDeathTrack.h"
 #include "types.h"
 
 using base::reflection::UnkTunable;
@@ -58,11 +60,11 @@ struct UnkLife_l16046c {
     }
     bool IgnoresDamage() {
         UnkAnimationComponent* animation = owner->animation;
-        return animation && fn_710117b348(animation, fn_7100d08f08());
+        return animation && fn_710117b348(animation, CCharClassIgnoreDamageTrack::refl_GetClass());
     }
     bool IgnoresDeath() {
         UnkAnimationComponent* animation = owner->animation;
-        if (animation && fn_710117b348(animation, fn_7100d09418()))
+        if (animation && fn_710117b348(animation, CCharClassIgnoreDeathTrack::refl_GetClass()))
             return true;
         return owner->ai && owner->ai->IgnoresDeath();
     }

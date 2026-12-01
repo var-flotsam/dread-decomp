@@ -8,6 +8,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClassIgnoreGaleTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -51,7 +52,7 @@ void fn_710087ee04(UnkFanComponent_l87ee04* self) {
     UnkFanPlayer_l87ee04* player = reinterpret_cast<UnkFanPlayer_l87ee04*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    if (player->char_class && fn_710117b348(player->char_class, fn_7100c2d5d8())) {
+    if (player->char_class && fn_710117b348(player->char_class, CCharClassIgnoreGaleTrack::refl_GetClass())) {
         fn_7100f0e478(g_unk_7101d47310->field_0x38, 0.0f);
         return;
     }

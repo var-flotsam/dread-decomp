@@ -34,7 +34,7 @@ struct UnkCommanderInstance {
     UnkCommanderPlayer* player;
 };
 
-__attribute__((always_inline)) static inline UnkCommanderComponent* CommanderComponent() {
+static inline UnkCommanderComponent* CommanderComponent() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
         instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));

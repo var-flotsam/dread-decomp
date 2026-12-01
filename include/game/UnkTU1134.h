@@ -24,3 +24,5 @@ f32 fn_710070d890(UnkTrack* track);
 f32 fn_710070d89c(UnkTrack* track);
 void fn_710070d188(UnkBoneFilter_ovb0138* self);
 bool fn_710070d820(UnkTrackObject_710117adc0* obj);
+struct UnkStruct_71007142e8_ovb0257;
+void fn_7100714808(void* part, UnkStruct_71007142e8_ovb0257* motion, s32);

@@ -20,10 +20,10 @@ struct UnkTakumakuSettings {
     u32 flags;
 };
 
-struct UnkWeakRef {
+struct UnkWeakRef_ld4a138 {
     WeakHandle* handle;
 
-    __attribute__((always_inline)) explicit UnkWeakRef(UnkWeakTarget* target) {
+    __attribute__((always_inline)) explicit UnkWeakRef_ld4a138(UnkWeakTarget* target) {
         WeakHandle* found = target ? GetWeakHandle(target) : nullptr;
         handle = nullptr;
         AssignRef(&handle, found);
@@ -31,8 +31,8 @@ struct UnkWeakRef {
 };
 
 struct UnkTakumakuRequest {
-    UnkWeakRef owner;
-    UnkWeakRef other;
+    UnkWeakRef_ld4a138 owner;
+    UnkWeakRef_ld4a138 other;
     UnkTakumakuSettings settings;
     u32 field_0x40;
 

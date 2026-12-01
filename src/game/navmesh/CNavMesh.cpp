@@ -127,7 +127,7 @@ static inline const UnkNavMeshEdgeLayout* L(const Edge* e) { return reinterpret_
 static inline u8 SideCount(const Cell* c) { return (u8)*reinterpret_cast<const u32*>(&c->field_0x10); }
 
 // The next side of `cell` going round it forwards or backwards.
-static inline __attribute__((always_inline)) u8 StepSide(UnkNavMesh* self, u16 cell, u8 side, bool forward) {
+static inline u8 StepSide(UnkNavMesh* self, u16 cell, u8 side, bool forward) {
     if (forward)
         return SideCount(&L(self)->cells[cell].cell) - 1 == side ? 0 : side + 1;
     if (side == 0)
@@ -135,12 +135,12 @@ static inline __attribute__((always_inline)) u8 StepSide(UnkNavMesh* self, u16 c
     return side - 1;
 }
 
-static inline __attribute__((always_inline)) bool IsZero(f32 v) { return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f; }
+static inline bool IsZero(f32 v) { return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f; }
 
 // Whether the edge on `side` of `cell` is crossable and wide enough for an object of half width
 // `half`.
-static inline __attribute__((always_inline)) bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
-                                                       const u8& side, f32 half, u32 flags) {
+static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
+                        const u8& side, f32 half, u32 flags) {
     if (index < L(self)->cell_count && side < SideCount(&L(self)->cells[cell].cell)) {
         Cell* c = &L(self)->cells[cell].cell;
         Edge* e = fn_71002afbe4(c, &side);
@@ -398,7 +398,7 @@ struct UnkNavMeshTreeNode {
 // The leaf visitor of the search: for an enabled cell, every side that passes the filter and is a
 // boundary (fn_71002afc84 false) is measured, and the closest accepted one is kept. Always goes on.
 // Inline (the original is an inline member, which keeps fn_710027b780's test of its result).
-inline __attribute__((noinline)) bool fn_71002807a0(UnkNavMeshSideQuery* self, const UnkNavMeshTreeNode* node) {
+inline bool fn_71002807a0(UnkNavMeshSideQuery* self, const UnkNavMeshTreeNode* node) {
     s32 link = node->link;
     if (link < 0) {
         u16 cell = link;
@@ -524,8 +524,8 @@ extern const CVector2D g_unk_7101648c8c __attribute__((visibility("hidden")));
 
 // A hit on a side moves to the given position along the axis the side faces: x for a side whose
 // normal is within about 25 degrees of the x axis, y otherwise.
-static inline __attribute__((always_inline)) void AlignHit(UnkNavMeshHit* hit, const UnkNavMeshEdge* e,
-                                                           const CVector2D* point) {
+static inline void AlignHit(UnkNavMeshHit* hit, const UnkNavMeshEdge* e,
+                            const CVector2D* point) {
     f32 d = e->field_0xc * 1.0f + e->field_0x10 * 0.0f;
     if (d > 0.9f || d < -0.9f)
         hit->point.x = point->x;
@@ -728,8 +728,8 @@ struct UnkNavLoadId {
     ~UnkNavLoadId() { id.~CStrId(); }
 };
 
-__attribute__((always_inline)) static inline void Read(UnkFileReader* r, void* dest, u64 size) { CRntFile_Read(&r->file, dest, size, 1); }
-__attribute__((always_inline)) static inline const char* ReadName(UnkFileReader* r) {
+static inline void Read(UnkFileReader* r, void* dest, u64 size) { CRntFile_Read(&r->file, dest, size, 1); }
+static inline const char* ReadName(UnkFileReader* r) {
     const char* s;
     CRntFile_ReadCString(&r->file, &s);
     return s;
@@ -803,7 +803,7 @@ static inline void InitVector(base::global::CRntVector<T>* v, T* data, u32 capac
 // The capacity an append grows the array to: the next multiple of the step once it is full. A
 // full array that cannot grow (no step) hangs, as in the original.
 template <class T>
-__attribute__((always_inline)) static inline u32 GrownCapacity(const base::global::CRntVector<T>* v) {
+static inline u32 GrownCapacity(const base::global::CRntVector<T>* v) {
     u32 n = v->count;
     u32 grown = v->capacity;
     if (grown <= n && v->step != 0)
@@ -817,7 +817,7 @@ __attribute__((always_inline)) static inline u32 GrownCapacity(const base::globa
 // The element at `index` of an array whose reserve is out of line (`reserve`), growing a growable
 // array to cover it first (`init` constructs the new elements).
 template <class T, class Reserve, class Init>
-__attribute__((always_inline)) static inline T* GrowAt(base::global::CRntVector<T>* v, u32 index, Reserve reserve, Init init) {
+static inline T* GrowAt(base::global::CRntVector<T>* v, u32 index, Reserve reserve, Init init) {
     if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0)
@@ -901,7 +901,7 @@ union UnkNavLoadCellBuf {
 };
 
 // The cell copy: the vertex ids are copied into an array of the other's capacity.
-__attribute__((always_inline)) static inline void CopyCell(UnkNavLoadCell* dst, const UnkNavLoadCell& src) {
+static inline void CopyCell(UnkNavLoadCell* dst, const UnkNavLoadCell& src) {
     dst->id = src.id;
     dst->vertices.data = nullptr;
     dst->vertices.count = 0;
@@ -1154,13 +1154,13 @@ static_assert(__builtin_offsetof(UnkNavLoadMesh, field_0x3b0) == 0x3b0, "UnkNavL
 static_assert(__builtin_offsetof(UnkNavLoadMesh, tree) == 0x400, "UnkNavLoadMesh layout");
 
 // The cell at `index`, growing a growable array to cover it.
-__attribute__((always_inline)) static inline UnkNavLoadCell* CellAt(UnkNavLoadMesh* m, u32 index) {
+static inline UnkNavLoadCell* CellAt(UnkNavLoadMesh* m, u32 index) {
     return GrowAt(
         &m->cells, index, [](base::global::CRntVector<UnkNavLoadCell>* v, u32 n) { fn_7100279600(v, n); },
         [](UnkNavLoadCell* c) { fn_71002af630(AsCell(c)); });
 }
 
-__attribute__((always_inline)) static inline UnkNavLoadItem* ItemAt(UnkNavLoadMesh* m, u32 index) {
+static inline UnkNavLoadItem* ItemAt(UnkNavLoadMesh* m, u32 index) {
     return reinterpret_cast<UnkNavLoadItem*>(
         fn_7100279dd4(reinterpret_cast<base::global::CRntVector<UnkNavMeshItem>*>(&m->items), index));
 }

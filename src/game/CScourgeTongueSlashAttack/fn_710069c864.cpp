@@ -14,7 +14,7 @@ struct CScourgeTongueSlashAttack : CAttack {
     u64 field_0x60;
     u32 field_0x68;
 
-    __attribute__((always_inline)) CScourgeTongueSlashAttack& operator=(const CScourgeTongueSlashAttack&) = default;
+    inline CScourgeTongueSlashAttack& operator=(const CScourgeTongueSlashAttack&) = default;
 };
 
 void fn_710069c864(CScourgeTongueSlashAttack* self, const CScourgeTongueSlashAttack* other) {

@@ -210,7 +210,7 @@ static inline UnkMissionLog_b2de48* GetMissionLog(UnkObjRef* ref) {
 
 // Sends a sound id to the global sound holder (created on first use).
 template <void (*Play)(UnkSoundGroup*, u32) = fn_710006d2a0>
-__attribute__((always_inline)) static inline void PlaySound(u32 id) {
+static inline void PlaySound(u32 id) {
     UnkSoundHolder* holder = g_unk_7101d47340;
     if (!holder) {
         holder = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
@@ -222,7 +222,7 @@ __attribute__((always_inline)) static inline void PlaySound(u32 id) {
 }
 
 // Resets three settings of the global object.
-__attribute__((always_inline)) static inline void ResetParams() {
+static inline void ResetParams() {
     fn_7100219d4c(g_unk_7101d47300, false, 0);
     fn_7100219cb0(g_unk_7101d47300, false, 0);
     fn_7100219da4(g_unk_7101d47300, true, true, 2);
@@ -230,7 +230,7 @@ __attribute__((always_inline)) static inline void ResetParams() {
 
 // Records a flag of the game manager and applies it when set.
 template <void* UnkGameManager::*Ref>
-__attribute__((always_inline)) static inline void RecordFlag(bool* field) {
+static inline void RecordFlag(bool* field) {
     UnkGameManager* manager = g_unk_7101d47310;
     bool flag = static_cast<UnkFlagRef*>(manager->*Ref)->holder->flag;
     StoreFlag(field, flag);
@@ -286,7 +286,7 @@ void CIngameMenu_EnterConfigMenuState(UnkStateOwner* self) {
 // flags are undone.
 // Undoes the recorded flags once the manager's object is in place again (vf_0x68), after
 // resetting it (vf_0x70); only when 0x279 is set.
-__attribute__((always_inline)) static inline void UndoFlags(UnkStateOwner* self) {
+static inline void UndoFlags(UnkStateOwner* self) {
     if (!self->field_0x279)
         return;
     UnkPlacedObj* placed = Placed();
@@ -529,7 +529,7 @@ void fn_7100b2ca48(UnkStateOwner* self);
 // menu (created when missing) becomes current and is handed on unless its 0xb4 is set, and the
 // settings are reset.
 template <UnkComposition* UnkStateOwner::*Menu, void (*Create)(UnkStateOwner*)>
-__attribute__((always_inline)) static inline void StartSubmenu(UnkStateOwner* self) {
+static inline void StartSubmenu(UnkStateOwner* self) {
     self->field_0x2e4 = 2;
     if (!(self->*Menu))
         Create(self);
@@ -672,7 +672,7 @@ struct UnkIdPair {
         CStrId id = base::global::CStrId::Empty();
     };
     union {
-        CFilePathStrId path = g_unk_7101d470e8;
+        CFilePathStrId path = g_empty_file_path_id;
     };
     u64 field_0x10 = 0;
 
@@ -892,7 +892,7 @@ extern base::global::CStrId g_unk_7172762fe0 __attribute__((visibility("hidden")
 // 0xd63f40 allows it): from state 7 to `Next`, from `Prev` back to 7, each with a sound and a
 // 0.12 delay at 0x2d8.
 template <s32 Prev, s32 Next>
-__attribute__((always_inline)) static inline void SwitchPage(UnkStateOwner* self, const UnkInputEvent* event) {
+static inline void SwitchPage(UnkStateOwner* self, const UnkInputEvent* event) {
     if (event->handled)
         return;
     UnkMapMenuRef* ref = World()->field_0xd63f40;
@@ -939,7 +939,7 @@ struct UnkIdPairValue_b2de48 {
 };
 
 // fn_71000267f8 on the id pair: the pair is the ids and the resource, the value the ids alone.
-__attribute__((always_inline)) static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
+static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
     fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
 }
 void fn_71011d931c(UnkMenuStates* self);

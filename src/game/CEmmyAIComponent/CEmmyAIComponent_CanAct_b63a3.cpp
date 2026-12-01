@@ -24,7 +24,7 @@ struct UnkEmmyAI_b63a3 {
     u8 field_0x29350[8];
 };
 
-static inline __attribute__((always_inline)) bool CanAct_b63a3(UnkEmmyAI_b63a3* self) {
+static inline bool CanAct_b63a3(UnkEmmyAI_b63a3* self) {
     if (!self->field_0x14779)
         return false;
     if (fn_710002fb70(self->field_0x29350))

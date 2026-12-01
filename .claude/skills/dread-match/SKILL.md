@@ -51,7 +51,7 @@ python tools/nearcopy.py --version 2.1.0 <LO> <HI>        # U functions that are
 python tools/ghidra/decompile.py --version 2.1.0 <addr>   # Ghidra's view; read only, never copied
 ```
 
-Fix in the order the `KIND` line gives: calls, control flow, conditions, operations, registers. A `RELOC`
+Fix in the order the `KIND` line gives: calls, control flow, conditions, operations, order, registers. A `RELOC`
 line means a callee, global or GOT slot is not the original's: fix that before anything else, whatever the
 score. Change one thing per compile. A near copy of a matched function still has its own callees and
 globals: declare the copy's, not the original's.
@@ -71,11 +71,12 @@ outranks a match: if the function matches only with one of them, the version wit
 
 What the last `KIND` line says decides where the function goes.
 
-1. **`registers`** (the same instructions in another order or with other registers):
+1. **`registers`** or **`order`** (the same instructions with other registers only, or in another order):
    - `python tools/permute.py --version 2.1.0 <file.cpp>:<addr> --write` tries source reorderings for a
      couple of minutes of CPU. About one in nine becomes a match; read what it changed.
-   - Still registers-only: put `// NON_MATCHING(minor): <what differs>` above the definition and run
-     `python tools/equiv_test.py --version 2.1.0 <file.cpp> --write`. A `pass` makes it *verified equivalent*:
+   - Still `registers` or `order`: put `// NON_MATCHING(minor): <what differs>` above the definition and run
+     `python tools/equiv_test.py --version 2.1.0 <file.cpp> --write`. A consistent register renaming is proved
+     without running anything; anything else is tested. A `pass` makes it *verified equivalent*:
      it stays in `src/` and counts as done (the row in `data/equivalence.csv` is the proof; `check.py` fails
      it when the code changes).
 2. **Anything else, or no `pass`:** it does not count, and it is a draft, not a source of `src/` (owner,

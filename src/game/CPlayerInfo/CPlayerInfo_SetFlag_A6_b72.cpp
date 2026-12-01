@@ -25,7 +25,7 @@ struct UnkFlagList_A6_b72 {
 };
 #pragma pack(pop)
 
-static inline __attribute__((always_inline)) UnkFlagEntry_A6_b72* Find_A6_b72(UnkFlagList_A6_b72* self, void* key) {
+static inline UnkFlagEntry_A6_b72* Find_A6_b72(UnkFlagList_A6_b72* self, void* key) {
     UnkFlagEntry_A6_b72* it = self->entries;
     u64 bytes = (u64)self->count * sizeof(UnkFlagEntry_A6_b72);
     asm("" : "+r"(bytes));

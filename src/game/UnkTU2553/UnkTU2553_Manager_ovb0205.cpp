@@ -1,5 +1,5 @@
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553, hint only): game-manager helpers: the
-// player's ability objects, the "[MANTAIN]" save steps, the screen mode and flag setters, the id-table
+// player's ability objects, the "[MANTAIN]" save steps, the flag setters, the id-table
 // lookups and the clean-up walks over its handles and id set. Names and layouts are placeholders.
 #include <stdio.h>
 #include <string.h>
@@ -120,8 +120,6 @@ ReflectedObject* fn_7100df5460(UnkTgm_b205* self) {
     return fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100303134()) ? ability : nullptr;
 }
 void fn_7100df2b68(void* self);
-void fn_7100dec7a0(void* self);
-struct UnkWeaponDamage_ovb0054;
 
 // ---- fn_7100df2acc
 struct UnkTgmStart_b205 {
@@ -186,77 +184,6 @@ void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
         fn_7100dec38c(self, &f, flag, 1, 1);
     }
     fn_7100d8be38(self->field_0x2848, value);
-}
-
-void fn_7100dec7a0(void* self);
-
-struct UnkTgmScreenFlags_b205 {
-    bool field_0x0;
-    bool field_0x1;
-    bool field_0x2;
-    bool field_0x3;
-    u8 pad_0x4[4];
-    u8 field_0x8[0x100];
-    bool field_0x108;
-};
-struct UnkTgmScreen_b205 {
-    u8 pad_0x0[0x2328];
-    s32 mode;
-    u32 value;
-    CStrId id;
-    UnkTgmScreenFlags_b205 flags;
-};
-static_assert(__builtin_offsetof(UnkTgmScreen_b205, flags) == 0x2338, "layout");
-
-static inline __attribute__((always_inline)) void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                            bool keep, const CStrId* id, bool c) {
-    bool same = self->mode == mode;
-    bool either = same | keep;
-    bool kept;
-    if (same) {
-        if (!keep)
-            kept = self->flags.field_0x1;
-        else
-            kept = either;
-    } else {
-        kept = either;
-    }
-    self->mode = mode;
-    self->value = value;
-    self->flags.field_0x0 = a;
-    self->flags.field_0x1 = kept;
-    self->id = *id;
-    self->flags.field_0x2 = c;
-}
-
-// The same with the id passed by value, and no extra record.
-static inline __attribute__((always_inline)) void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                                bool keep, CStrId id, bool c) {
-    SetScreen(self, mode, value, a, keep, &id, c);
-    if (!self->flags.field_0x108)
-        fn_7100dec7a0(self);
-}
-
-// Sets screen mode 1 with `value`.
-void fn_7100df31b8(UnkGameManager* manager, bool a, bool keep, u32 value, CStrId id, bool c) {
-    UnkTgmScreen_b205* self = reinterpret_cast<UnkTgmScreen_b205*>(manager);
-    SetScreenCopy(self, 1, value, a, keep, id, c);
-}
-
-void fn_7100df3300(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a, bool keep, const CStrId* id, bool c, void* x7) {
-    SetScreen(self, mode, value, a, keep, id, c);
-    if (x7) {
-        self->flags.field_0x3 = true;
-        fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->flags.field_0x8),
-                      static_cast<const UnkWeaponDamage_ovb0054*>(x7));
-    }
-    if (!self->flags.field_0x108)
-        fn_7100dec7a0(self);
-}
-
-void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3) {
-    CStrId id = base::global::CStrId::Empty();
-    fn_7100df3300(reinterpret_cast<UnkTgmScreen_b205*>(manager), 2, 0, a, b, &id, false, x3);
 }
 
 // ---- fn_7100e010a0: sets a flag on the model of every object a registry holds
@@ -710,7 +637,7 @@ struct UnkTgmHandles_b205 {
 };
 static inline UnkTgmEntity_b205* TargetOf(UnkTgmHandleTarget_b205* h) { return h ? h->target : nullptr; }
 
-static inline __attribute__((always_inline)) void ResetHandles(UnkTgmHandles_b205* self) {
+static inline void ResetHandles(UnkTgmHandles_b205* self) {
     CBlackboard* blackboard = &self->field_0x968;
     UnkTgmEntity_b205* a = TargetOf(self->field_0x29b8);
     UnkTgmEntity_b205* c =

@@ -15,7 +15,7 @@ struct UnkRefNode_A6_b72 {
 };
 
 struct UnkRefList_A6_b72 : base::UnkVtableList<UnkRefNode_A6_b72> {
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101ca9f90) + 0x10);
         for (UnkRefNode_A6_b72* node = head; node;) {
             UnkRefNode_A6_b72* next = node->next;

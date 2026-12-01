@@ -23,7 +23,7 @@ struct UnkTakumakuSettings {
 struct UnkWeakRef_l6d4d4c {
     WeakHandle* handle;
 
-    __attribute__((always_inline)) explicit UnkWeakRef_l6d4d4c(UnkWeakTarget* target) {
+    inline explicit UnkWeakRef_l6d4d4c(UnkWeakTarget* target) {
         WeakHandle* found = target ? GetWeakHandle(target) : nullptr;
         handle = nullptr;
         AssignRef(&handle, found);

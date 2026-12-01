@@ -15,6 +15,6 @@ struct UnkCloneDtorTraits<UnkArenaEntry_b44a3> {
 
 using UnkArenaEntries_b44a3 = base::global::CRntVector<UnkCloneDtorElem<UnkArenaEntry_b44a3, 0x80>>;
 
-__attribute__((flatten)) void fn_7100e1480c(char* self) {
+void fn_7100e1480c(char* self) {
     reinterpret_cast<UnkArenaEntries_b44a3*>(self + 0x8)->Free();
 }

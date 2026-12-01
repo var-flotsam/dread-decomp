@@ -12,7 +12,7 @@ struct UnkXParasiteDropComponent_b49a3 : UnkBaseComponent {
     UnkOwnedList list;  // 0x48
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkXParasiteDropComponent_b49a3* self) {
+static inline void Destroy_b49a3(UnkXParasiteDropComponent_b49a3* self) {
     self->vtable = g_unk_7101a718a8 + 2;
     self->list.~UnkOwnedList();
     fn_71010c4194(self);

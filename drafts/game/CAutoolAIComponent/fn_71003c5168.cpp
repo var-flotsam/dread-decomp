@@ -200,6 +200,6 @@ void fn_71003c5168(UnkAutoolAI_l3c5168* self, f32 dt) {
     fn_71003c54ac(self);
     if (self->stop_pending && self->stop_time < 1.0f) {
         self->stop_pending = false;
-        fn_71003c4e64(reinterpret_cast<UnkSelf*>(self), 1);
+        fn_71003c4e64(reinterpret_cast<UnkSelf_71003c716c*>(self), 1);
     }
 }

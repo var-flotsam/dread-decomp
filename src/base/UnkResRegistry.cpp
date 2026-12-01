@@ -29,7 +29,7 @@ using base::global::StringPool;
 
 // The record's list of file-path ids (base/UnkResPathVec.h): its copy reserves the source's
 // capacity (fn_7100018450) and appends the ids one by one.
-inline inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
+inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
     : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
       flags(other.flags), allocator(other.allocator) {
     fn_7100018450(this, other.capacity);
@@ -63,7 +63,7 @@ void fn_71000e9a7c(UnkResDesc*, const UnkResType*, UnkResFactory*)
 UnkResDesc::UnkResDesc(const UnkResType* type, UnkResFactory* factory)
     : UnkResDescHead(type, g_unk_7101d472f8 ? reinterpret_cast<char*>(g_unk_7101d472f8) + 8 : nullptr),
       name(base::global::CStrId::Empty()),
-      field_0x18(g_unk_7101d470e8),
+      field_0x18(g_empty_file_path_id),
       field_0x20(),
       field_0x28(nullptr, reinterpret_cast<void (*)()>(fn_71000204c4)),
       field_0x38(nullptr, reinterpret_cast<void (*)()>(fn_71000204cc)),

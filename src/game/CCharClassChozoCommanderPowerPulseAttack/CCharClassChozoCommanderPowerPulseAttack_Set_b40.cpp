@@ -24,7 +24,7 @@ struct UnkResult_0x18_ppa {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T* PickArg_ppa(UnkValueSource_ppa* src) {
+static inline T* PickArg_ppa(UnkValueSource_ppa* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);
@@ -45,7 +45,7 @@ struct UnkPowerPulseTrackOwner_ppa {
     UnkPowerPulseTrack_ppa* target;
 };
 
-static inline __attribute__((always_inline)) void SetAngle_ppa(UnkAimAngle_ppa* angle, f32 degrees) {
+static inline void SetAngle_ppa(UnkAimAngle_ppa* angle, f32 degrees) {
     angle->degrees = degrees;
     angle->radians = static_cast<f32>(static_cast<double>(degrees) * 3.141592653589793 / 180.0);
 }

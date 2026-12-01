@@ -32,7 +32,7 @@ struct UnkVariant_b49a3 {
     u32 kind;  // 0x18
 };
 
-__attribute__((always_inline)) static inline void UnkVariant_b49a3_Copy(UnkVariant_b49a3* self,
+static inline void UnkVariant_b49a3_Copy(UnkVariant_b49a3* self,
                                                                          const UnkVariant_b49a3* other) {
     self->kind = 0;
     switch (other->kind) {

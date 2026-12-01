@@ -338,9 +338,9 @@ struct UnkTrackParams_ovb0021 {
     u32 flags;
     u32 mask;
 
-    __attribute__((always_inline)) UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
+    UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    __attribute__((always_inline)) UnkTrackParams_ovb0021()
+    inline UnkTrackParams_ovb0021()
         : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_unk_710164b958),
                                  reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_unk_7172769740),
                                  base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}

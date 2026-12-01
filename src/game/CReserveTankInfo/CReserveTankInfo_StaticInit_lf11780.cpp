@@ -36,7 +36,7 @@ static inline UnkPropertyEx<>* AsProperty(UnkDef_7100fc4b34& def) { return reint
 
 // A bool flag property named `name`.
 template <bool VtableFirst>
-static inline __attribute__((always_inline)) void InitFlag(UnkDef_7100fc4b34& def, const char* name) {
+static inline void InitFlag(UnkDef_7100fc4b34& def, const char* name) {
     if (VtableFirst)
         InitPropertyExVtableFirst(AsProperty(def), g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101caa640,
                                   fn_71002ef5bc, name, refl_TypeOf<base::reflection::ValueType<bool>>(), fn_7100f11624, fn_7100f10870);

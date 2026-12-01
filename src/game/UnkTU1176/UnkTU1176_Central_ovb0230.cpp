@@ -50,7 +50,7 @@ struct UnkSetPair_b0230 {
     UnkCallbackSet_7101a20950 second;
     UnkSetPair_b0230() = default;
     __attribute__((always_inline)) UnkSetPair_b0230(const UnkSetPair_b0230& o) : first(o.first), second(o.second) {}
-    __attribute__((always_inline)) UnkSetPair_b0230(UnkSetPair_b0230&& o)
+    UnkSetPair_b0230(UnkSetPair_b0230&& o)
         : first(static_cast<UnkCallbackSet_7101a20950&&>(o.first)),
           second(static_cast<UnkCallbackSet_7101a20950&&>(o.second)) {}
 };
@@ -59,14 +59,14 @@ using UnkPairVec_b0230 = base::global::CRntVector<UnkSetPair_b0230>;
 
 void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n);
 
-__attribute__((always_inline)) static inline void DestroyEntry_b0230(UnkSetPair_b0230* pair) {
+static inline void DestroyEntry_b0230(UnkSetPair_b0230* pair) {
     reinterpret_cast<UnkEntry_cu*>(pair)->~UnkEntry_cu();
 }
 void fn_710077ae90(UnkPairVec_b0230* self, u32 n);
 
 // Copies one entry into place (fn_7100779d34 as src/clones/clones_02.cpp declares it).
 // fn_7100779d34 (src/clones/clones_02.cpp declares it with untyped pointers, which would change the code).
-__attribute__((noinline)) void CopyPair_b0230(UnkSetPair_b0230* self, const UnkSetPair_b0230* other)
+void CopyPair_b0230(UnkSetPair_b0230* self, const UnkSetPair_b0230* other)
     asm("_Z13fn_7100779d34PvS_");
 void CopyPair_b0230(UnkSetPair_b0230* self, const UnkSetPair_b0230* other) {
     new (self) UnkSetPair_b0230(*other);
@@ -182,7 +182,7 @@ static_assert(__builtin_offsetof(UnkCentralFsm_b0230, field_0xd4) == 0xd4, "layo
 static_assert(__builtin_offsetof(UnkCentralFsm_b0230, field_0x538) == 0x538, "layout");
 
 // Leaves the current state for the first listed state of kind 2.
-__attribute__((always_inline)) static inline void SwitchToKind2(UnkCentralFsm_b0230* self) {
+static inline void SwitchToKind2(UnkCentralFsm_b0230* self) {
     UnkStateNode_b0230* current = self->current;
     UnkStateMachine_b0230* machine = &self->machine;
     if (current->kind != 2) {
@@ -334,7 +334,7 @@ struct UnkCentralSources_b0230 {
 
 // Resolves each source's handle on its first pass, then runs `act` on the door lock behind it.
 template <class Act>
-__attribute__((always_inline)) static inline void ForEachSource_b0230(UnkCentralSources_b0230* self, Act act) {
+static inline void ForEachSource_b0230(UnkCentralSources_b0230* self, Act act) {
     UnkSource_b0230* it = self->sources;
     alignas(8) u8 storage[sizeof(UnkRef)];
     for (UnkSource_b0230* end = it + self->source_count; it != end; ++it) {
@@ -462,7 +462,7 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
 
 // Constructs the handle source of `target`: an empty callable array and the handle target's weak handle
 // (created on first use), in state 2.
-__attribute__((noinline)) void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarget* target) {
+void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarget* target) {
     self->vtable = g_unk_7101a20998 + 2;
     self->items.data = nullptr;
     self->items.count = 0;
@@ -608,7 +608,7 @@ struct UnkCentralTracked_b0230 {
     UnkRefObject* tracked;  // 0x6f8
 };
 
-__attribute__((always_inline)) static inline void ResolveSource2_b0230(UnkSource_b0230* source) {
+static inline void ResolveSource2_b0230(UnkSource_b0230* source) {
     if (source->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(&source->items);

@@ -33,20 +33,24 @@
 # the runner hold game-derived data, and the hard rules forbid publishing it. Only check.py's own
 # status lines (function addresses, names, percentages) reach the Actions log.
 #
-# Pull requests from forks never run here. The job executes the pull request's own tools/check.py,
+# Pull requests from forks must never run here. The job executes the pull request's own tools/check.py,
 # CMake files and Python on the PC that holds orig/ (the dump) and sits next to the keys, which is
-# the hazard GitHub documents for self-hosted runners, so the job condition also requires the head
-# repository to be this repository (github.event.pull_request.head.repo.full_name == github.repository).
-# A fork's pull request then shows this job as skipped, which branch protection counts as passing even
-# when the job is required: run tools/check.py locally on a fork's branch before merging it, and the
-# push run on main covers the merge itself. Keep "Require approval for all outside collaborators"
-# (Settings > Actions > General) on as the second guard for the hosted policy workflow.
+# the hazard GitHub documents for self-hosted runners. What keeps them off is NOT this file: for a
+# pull_request event the workflow comes from the pull request, so a fork can delete any condition
+# written here. The boundary is the repository setting Settings > Actions > General > "Approval for
+# running fork pull request workflows from contributors" = "Require approval for all external
+# contributors" (verified 2026-12-01; docs/maintaining.md): no fork workflow runs until the maintainer
+# approves that run, and approving one executes whatever the fork's .github/ holds, so its workflow
+# diff is read first. The job condition below (github.event.pull_request.head.repo.full_name ==
+# github.repository) is a convenience on top: an honest fork's pull request shows this job as skipped,
+# which branch protection counts as passing even when the job is required. Run tools/check.py locally
+# on a fork's branch before merging it; the push run on main covers the merge itself.
 #
 # Which runs check what (the byte-match guarantee is unchanged wherever the decomp can change):
 #   - pull request: the `changes` job (hosted, no data) lists the files the pull request changes.
 #     The check runs when one of them is an input of the matching build or its statuses (DECOMP_PATHS
 #     below: src/, include/, lib/, data/functions/, the toolchain pins, check.py and the tools it
-#     imports, this file). Otherwise it is skipped, which a required check counts as passing, the
+#     imports with the data files they read, this file). Otherwise it is skipped, which a required check counts as passing, the
 #     same mechanism as for forks above. If `changes` itself fails, the check runs. It is also skipped
 #     when a check with the same inputs (the hash of every DECOMP_PATHS file at the commit under test)
 #     already passed, on this pull request or on main: a branch that merges main again after main changed
@@ -84,10 +88,13 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Changed paths (git diff --name-only) that make a pull request run the check: everything the
-  # matching build compiles or includes, the statuses it writes, and the tools that do it.
+  # Changed paths (git diff --no-renames --name-only) that make a pull request run the check: everything
+  # the matching build compiles or includes, the statuses it writes, and the tools that do it: check.py,
+  # every tools/ module it imports (transitively, function-level imports included) and the data/ files
+  # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
+  # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|class_members|class_methods|class_scope|reflection_fields|reflection_types)\.csv$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:
@@ -119,7 +126,8 @@ jobs:
             echo "paths=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git diff --name-only "$range" > "$RUNNER_TEMP/changed.txt"
+          # --no-renames: a file moved out of a watched path (src/ to drafts/) lists its old path too.
+          git diff --no-renames --name-only "$range" > "$RUNNER_TEMP/changed.txt"
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones the check depends on:"
           if grep -E "$DECOMP_PATHS" "$RUNNER_TEMP/changed.txt"; then
             echo "paths=true" >> "$GITHUB_OUTPUT"
@@ -159,7 +167,8 @@ jobs:
     name: check
     needs: changes
     # Skipped (reported as passing) unless the repository variable is set and the code under test is this
-    # repository's own: a pull request from a fork never reaches the self-hosted runner (see the header).
+    # repository's own: an honest fork's pull request skips the self-hosted runner. A fork can edit this
+    # condition, so the boundary is the fork approval setting, not this line (see the header).
     # A pull request or a push also skips it when it changes nothing in DECOMP_PATHS; on any other outcome
     # of `changes` (failed, or skipped on schedule/dispatch) the check runs.
     if: >-
@@ -224,6 +233,16 @@ jobs:
             exit 1
           }
           exit $rc
+      # One name, one address (tools/name_check.py --strict, review of 2026-12-01, V1): the references check.py
+      # cannot resolve are compared with each other, so a name that points to two places in the original fails.
+      # Reads the objects the step above built; prints counts and names only.
+      - name: Unresolved names (tools/name_check.py --strict)
+        shell: powershell
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          & $py tools/name_check.py --version 2.1.0 --strict
+          exit $LASTEXITCODE
       - name: Committed statuses match (data/functions)
         shell: powershell
         run: |

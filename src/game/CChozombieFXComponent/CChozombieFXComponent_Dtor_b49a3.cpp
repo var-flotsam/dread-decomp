@@ -22,7 +22,7 @@ struct UnkChozombieFXComponent_b49a3 {
     UnkFxRenderObject_b49a3* item;  // 0x2d8
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkChozombieFXComponent_b49a3* self) {
+static inline void Destroy_b49a3(UnkChozombieFXComponent_b49a3* self) {
     self->vtable = g_unk_7101a74b88 + 2;
     if (UnkFxRenderObject_b49a3* item = self->item) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(item->item), 0);

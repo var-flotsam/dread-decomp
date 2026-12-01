@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassVulnerableToFloorSlideAvoidableAttacksTrack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -66,7 +67,7 @@ u8 fn_71004e8374(UnkDredhedAttack_l4e8374* self, UnkDredhedHit_l4e8374* hit) {
         UnkDredhedTarget_l4e8374* target = static_cast<UnkDredhedCollision_l4e8374*>(component)->owner;
         UnkAnimationComponent* animation = target->animation;
         UnkAnimationComponent* own = self->owner->animation;
-        bool sliding = fn_710117b348(animation, fn_7100cf919c()) && !fn_710117b348(animation, fn_7100c64f08());
+        bool sliding = fn_710117b348(animation, fn_7100cf919c()) && !fn_710117b348(animation, CCharClassVulnerableToFloorSlideAvoidableAttacksTrack::refl_GetClass());
         bool morphing = (target->field_0x210 || fn_710117b348(animation, fn_7100cf2ae8())) &&
                         !target->movement->field_0xf9;
         if (animation && own) {

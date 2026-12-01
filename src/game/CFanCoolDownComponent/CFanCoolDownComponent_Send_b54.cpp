@@ -28,7 +28,7 @@ struct UnkSendComponent_b54 {
     };
 };
 
-static inline __attribute__((always_inline)) void SendNamed_b54(UnkSendComponent_b54* self, const char* name) {
+static inline void SendNamed_b54(UnkSendComponent_b54* self, const char* name) {
     if (self->owner)
         if (void* target = self->owner->field_0x220)
             UnkSpitSend(target, base::global::CName(name).hash, 0xf4061ff25a2163d6);

@@ -29,7 +29,7 @@ struct UnkTriggerIdxIter_b59 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1: {
             UnkTriggerOwned_b56* p = object.owned;
@@ -47,7 +47,7 @@ struct UnkTriggerIdxIter_b59 {
         }
     }
 
-    __attribute__((always_inline)) UnkTriggerIdxIter_b59(u32 i, void** c) : index(i), current(c), state(0) {
+    UnkTriggerIdxIter_b59(u32 i, void** c) : index(i), current(c), state(0) {
         if (c) {
             Reset();
             state = 2;
@@ -57,7 +57,7 @@ struct UnkTriggerIdxIter_b59 {
             Reset();
         }
     }
-    __attribute__((always_inline)) ~UnkTriggerIdxIter_b59() { Reset(); }
+    ~UnkTriggerIdxIter_b59() { Reset(); }
 };
 
 struct UnkTriggerPtrArray_b59 {
@@ -65,7 +65,7 @@ struct UnkTriggerPtrArray_b59 {
     u32 count;
 };
 
-__attribute__((always_inline)) inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>* out) {
+inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>* out) {
     UnkTriggerIdxIter_b59 it(i, c);
     UnkTriggerIdxIter_b59* o = reinterpret_cast<UnkTriggerIdxIter_b59*>(out);
     if (o != &it) {

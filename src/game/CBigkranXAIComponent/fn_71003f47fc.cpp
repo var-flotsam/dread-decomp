@@ -33,7 +33,7 @@ u32 fn_71003e59f8(UnkSelf_3f47fc* self, void* arg);
 void fn_71003ea558(void* entry, u8* source);
 void fn_71003f14c4(void* entry, u8* source);
 
-__attribute__((always_inline)) static inline void Register(UnkSelf_3f47fc* self, u8* entry) {
+static inline void Register(UnkSelf_3f47fc* self, u8* entry) {
     // Addressed by hand: an array member would be materialised ahead of the first store.
     char* list = reinterpret_cast<char*>(self) + 0x161c;
     u32 index = self->field_0x1618;
@@ -43,7 +43,7 @@ __attribute__((always_inline)) static inline void Register(UnkSelf_3f47fc* self,
 
 // Calls a step on the object as the step's own declaration types it.
 template <class T>
-__attribute__((always_inline)) static inline u32 CallStep(u32 (*step)(T*, void*), UnkSelf_3f47fc* self, void* arg) {
+static inline u32 CallStep(u32 (*step)(T*, void*), UnkSelf_3f47fc* self, void* arg) {
     return step(reinterpret_cast<T*>(self), arg);
 }
 
@@ -51,7 +51,7 @@ __attribute__((always_inline)) static inline u32 CallStep(u32 (*step)(T*, void*)
 // component pointer, the entries and their sources in the component.
 template <auto Step, const CClass* (*Getter)(), void (*Init1)(void*, u8*), void (*Init2)(void*, u8*),
           u32 Component, u32 Entry1, u32 Entry2, u32 Source1, u32 Source2>
-__attribute__((always_inline)) static inline u32 Initialise(UnkSelf_3f47fc* self, void* arg) {
+static inline u32 Initialise(UnkSelf_3f47fc* self, void* arg) {
     char* base = reinterpret_cast<char*>(self);
     // The step gets the caller's `arg` (x1), which the original hands it untouched.
     u32 result = CallStep(Step, self, arg);

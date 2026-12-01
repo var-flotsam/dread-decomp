@@ -117,8 +117,45 @@ class Text(unittest.TestCase):
 
     def test_a_change_with_no_place_is_none(self):
         only = "void fn_7100000100() {\n    return;\n}\n".split("\n")
-        for kind in ("swap", "move", "split", "merge", "commute", "compare"):
+        for kind in set(permute.SCOPE_KINDS) - {"scope", "hoist", "unscope"}:
             self.assertIsNone(permute.mutate(only, 1, 1, random.Random(0), kind), kind)
+
+    def test_the_first_pass_offers_each_one_change_text_once_per_kind(self):
+        lo, hi = permute.body_span(SRC, "7100000100")
+        seen = list(permute.neighbours(SRC, [(lo, hi)], permute.KINDS))
+        self.assertIn("        self->c = b + a;", [x[8] for x in seen])        # commute
+        self.assertIn("    self->d = 0;", [x[7] for x in seen])                 # stmts: the if and its neighbour
+        self.assertIn("    if (b > a) {", [x[7] for x in seen])                 # compare
+        self.assertTrue(all(x != SRC for x in seen))
+
+
+class Targets(unittest.TestCase):
+    INDEX = [{"file": "drafts/game/A/fn_7100000100.cpp", "address": "0x7100000100", "difference": "conditions"},
+             {"file": "drafts/game/B/fn_7100000200.cpp", "address": "0x7100000200",
+              "difference": "registers or order"},
+             {"file": "drafts/game/C/fn_7100000300.cpp", "address": "0x7100000300",
+              "difference": "registers or order"}]
+
+    def args(self, *files, drafts=True):
+        return type("Args", (), {"files": [str(permute.ROOT / f) for f in files], "drafts": drafts,
+                                 "minor": False})()
+
+    def test_drafts_alone_is_every_registers_or_order_row(self):
+        self.assertEqual(permute.targets(self.args(), self.INDEX),
+                         [("drafts/game/B/fn_7100000200.cpp", "7100000200"),
+                          ("drafts/game/C/fn_7100000300.cpp", "7100000300")])
+
+    def test_drafts_with_a_file_is_that_file_only(self):
+        # the bug of 2026-11: `--drafts FILE` ran every draft and the file besides
+        self.assertEqual(permute.targets(self.args("drafts/game/A/fn_7100000100.cpp"), self.INDEX),
+                         [("drafts/game/A/fn_7100000100.cpp", "7100000100")])
+        self.assertEqual(permute.targets(self.args("drafts/game/C/fn_7100000300.cpp:0x7100000300"), self.INDEX),
+                         [("drafts/game/C/fn_7100000300.cpp", "7100000300")])
+        self.assertEqual(permute.targets(self.args("drafts/game/D/fn_7100000400.cpp"), self.INDEX),
+                         [("drafts/game/D/fn_7100000400.cpp", None)])
+
+    def test_files_alone_are_themselves(self):
+        self.assertEqual(permute.targets(self.args("src/a.cpp", drafts=False), self.INDEX), [("src/a.cpp", None)])
 
 
 class Search(unittest.TestCase):

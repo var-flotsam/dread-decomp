@@ -21,12 +21,12 @@ struct UnkString30 {
         CRntString str;
     };
 
-    __attribute__((always_inline)) UnkString30() { fn_710007e6c4(this); }
-    __attribute__((always_inline)) UnkString30(const UnkString30& other) {
+    UnkString30() { fn_710007e6c4(this); }
+    UnkString30(const UnkString30& other) {
         CRntString_CopyConstruct(reinterpret_cast<base::UnkNamedEntry*>(&str), reinterpret_cast<const base::UnkNamedEntry*>(&other.str));
     }
-    __attribute__((always_inline)) UnkString30(UnkString30&& other) { CRntString_MoveConstruct(&str, &other.str); }
-    __attribute__((always_inline)) ~UnkString30() { CRntString_Destroy(&str); }
+    UnkString30(UnkString30&& other) { CRntString_MoveConstruct(&str, &other.str); }
+    ~UnkString30() { CRntString_Destroy(&str); }
 };
 
 // Copied as a whole, also when moved.
@@ -34,7 +34,7 @@ struct UnkWordString {
     u32 field_0x0;
     UnkString30 name;
 
-    __attribute__((always_inline)) UnkWordString(const UnkWordString& other)
+    UnkWordString(const UnkWordString& other)
         : field_0x0(other.field_0x0), name(other.name) {}
 };
 
@@ -42,7 +42,7 @@ struct UnkWordMovedString {
     u32 field_0x0;
     UnkString30 name;
 
-    __attribute__((always_inline)) UnkWordMovedString() : field_0x0(0) {}
+    UnkWordMovedString() : field_0x0(0) {}
     UnkWordMovedString(const UnkWordMovedString&) = default;
     UnkWordMovedString(UnkWordMovedString&&) = default;
 };
@@ -63,7 +63,7 @@ struct UnkWordIterValue {
     };
     s32 state;
 
-    __attribute__((always_inline)) UnkWordIterValue(UnkWordIterValue&& other) {
+    UnkWordIterValue(UnkWordIterValue&& other) {
         state = 0;
         if (other.state == 1) {
             state = 1;
@@ -140,7 +140,7 @@ UnkWordStringVector* fn_7100b1a98c(UnkWordStringVector* self, const UnkWordStrin
 
 // base::global::CRntVector's MoveTo and Reallocate: the records are moved into new storage and the old ones
 // destroyed.
-__attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
+static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = static_cast<UnkWordMovedString*>(
         self->allocator->Allocate((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
     if (self->data) {
@@ -155,7 +155,7 @@ __attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordS
     return p;
 }
 
-__attribute__((always_inline)) static inline void Reallocate(UnkWordStringVector* self, u32 capacity) {
+static inline void Reallocate(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = MoveTo(self, capacity);
     self->data = p;
     self->capacity = capacity;

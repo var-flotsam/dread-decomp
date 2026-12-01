@@ -24,7 +24,7 @@ struct UnkWindTunnelNode {
     u32 field_0x90;
 };
 
-__attribute__((always_inline)) static inline void ConstructWindTunnelNode(UnkWindTunnelNode* self) {
+static inline void ConstructWindTunnelNode(UnkWindTunnelNode* self) {
     fn_71004c1894(reinterpret_cast<UnkNode_71004c3590*>(self));
     self->vtable = g_unk_7101a3eae0 + 2;
     self->field_0x88 = 0;

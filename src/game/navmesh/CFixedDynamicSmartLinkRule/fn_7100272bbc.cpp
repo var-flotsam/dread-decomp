@@ -22,7 +22,7 @@ struct UnkValuesArray {
     UnkAssignedArray array;
     UnkPlainBytes_0x15 tail;
 
-    __attribute__((always_inline)) UnkValuesArray& operator=(const UnkValuesArray& other) {
+    UnkValuesArray& operator=(const UnkValuesArray& other) {
         field_0x0 = other.field_0x0;
         field_0x4 = other.field_0x4;
         field_0x8 = other.field_0x8;

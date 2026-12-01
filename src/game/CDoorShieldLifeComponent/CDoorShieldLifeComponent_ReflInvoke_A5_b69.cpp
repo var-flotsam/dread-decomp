@@ -14,7 +14,7 @@ struct UnkDoorLifeKinds;
 void CDoorLifeComponent_SetFourMasksFromStrings(UnkDoorLifeKinds* self, const char* const* a, const char* const* b, const char* const* c,
                    const char* const* d);
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -49,7 +49,7 @@ struct UnkDoorShieldLife_A5_b69 {
     UnkGuiKeyList* keys() { return reinterpret_cast<UnkGuiKeyList*>(field_0xaf8); }
 };
 
-static inline __attribute__((always_inline)) void* ArgPtrNoNull_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtrNoNull_A5_b69(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;

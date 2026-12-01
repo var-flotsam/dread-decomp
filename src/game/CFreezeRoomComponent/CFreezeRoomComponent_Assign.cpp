@@ -8,8 +8,8 @@ struct UnkFreezeRoomValue {
     u32 words[7];
 };
 
-__attribute__((always_inline)) inline UnkFreezeRoomValue* Assign(UnkFreezeRoomValue* dst,
-                                                                 const UnkFreezeRoomValue* src) {
+inline UnkFreezeRoomValue* Assign(UnkFreezeRoomValue* dst,
+                                         const UnkFreezeRoomValue* src) {
     if (dst != src)
         *dst = *src;
     return dst;

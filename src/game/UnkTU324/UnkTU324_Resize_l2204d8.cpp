@@ -17,7 +17,7 @@ using base::global::StringPool;
 struct UnkPathId_l2204d8 {
     StringPoolEntry* data;
 
-    UnkPathId_l2204d8() : data(g_unk_7101d470e8.data) {
+    UnkPathId_l2204d8() : data(g_empty_file_path_id.data) {
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }

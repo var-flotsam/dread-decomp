@@ -26,7 +26,7 @@ struct UnkSPBTutoCallbackSet_b52 {
     u32 field_0x30;
     void* owner;
 
-    __attribute__((always_inline)) void Init() {
+    void Init() {
         vtable = g_unk_7101a20998 + 2;
         new (&items) base::global::CRntVector<UnkSPBTutoCallable_b52*>(0xf);
         field_0x30 = 0;

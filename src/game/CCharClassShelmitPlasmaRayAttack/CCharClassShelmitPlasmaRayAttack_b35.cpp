@@ -15,7 +15,7 @@ struct UnkShelmitPlasmaRayAttackDef {
     f32 field_0xec[6];
 };
 
-static inline __attribute__((always_inline)) void Construct(UnkShelmitPlasmaRayAttackDef* self) {
+static inline void Construct(UnkShelmitPlasmaRayAttackDef* self) {
     fn_71003641fc(reinterpret_cast<UnkStruct_71003641fc*>(self));
     self->vtable = g_unk_7101a63730 + 2;
     for (int i = 0; i < 6; i++)

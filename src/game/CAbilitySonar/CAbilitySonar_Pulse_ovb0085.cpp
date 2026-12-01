@@ -33,7 +33,7 @@ struct UnkSonarVec_ovb0085 {
     u32 pad;
 };
 
-__attribute__((always_inline)) static inline void InitEmptyId(base::UnkPooledString* id) {
+static inline void InitEmptyId(base::UnkPooledString* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();
@@ -206,8 +206,8 @@ struct UnkDeletable_ovb0085 {
 };
 
 template <class T, void (*Ctor)(T*, const CStrId*), u32 Size, bool (*Load)(UnkResHolder*, const CFilePathStrId&)>
-__attribute__((always_inline)) inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
-                                                   const CStrId* name, void (*prepare)(T*)) {
+inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
+                    const CStrId* name, void (*prepare)(T*)) {
     T* object = static_cast<T*>(fn_71000839a0(Size, 0x38));
     Ctor(object, name);
     void* node = nullptr;

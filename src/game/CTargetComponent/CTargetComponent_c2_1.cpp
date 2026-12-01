@@ -37,7 +37,7 @@ struct UnkObj_7101181d70 {
 u32 fn_7101181d70(UnkObj_7101181d70* self, UnkProp* p) {
     if (!p->set && Is(p, Key(0x22d8))) {
         void* stream = p->stream;
-        const CRntString* name = &g_unk_7101d58d10;
+        const CRntString* name = &g_empty_rnt_string;
         if (self->holder && self->holder->sub) {
             UnkSub_7101181d70* sub = self->holder->sub;
             ++sub->named->use_count;

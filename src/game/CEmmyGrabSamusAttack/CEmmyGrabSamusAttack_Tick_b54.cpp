@@ -26,11 +26,11 @@ struct UnkGrabTick_b54 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) const T* Addr_b54(const T& value) {
+static inline const T* Addr_b54(const T& value) {
     return &value;
 }
 
-static inline __attribute__((always_inline)) void Tick_b54(UnkGrabTick_b54* self, f32 dt) {
+static inline void Tick_b54(UnkGrabTick_b54* self, f32 dt) {
     self->timer += dt;
     f32 level = self->level + dt * -0.8f;
     level = level < 0.0f ? 0.0f : level;
