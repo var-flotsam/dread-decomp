@@ -123,7 +123,7 @@ extern base::reflection::CType g_unk_7172756e50;
 void fn_7100d8e32c(UnkEnvironmentManager* self, const base::global::CStrId* id, bool a, bool b);
 void fn_71000a174c(base::reflection::UnkTypedRef* out, const void* ref);
 // A value converted to `type` (returned through x8).
-base::reflection::UnkReflValue fn_71000a1774(const base::reflection::UnkReflValueRef* value, const base::reflection::CType* type);
+base::reflection::UnkReflValue fn_71000a1774(const base::reflection::TypedValueRef* value, const base::reflection::CType* type);
 const base::reflection::CType* fn_7100ad62d4();  // base::reflection::refl_GetType<CEnvironmentManager*>.
 const base::reflection::CType* fn_7100ad6644();  // base::reflection::refl_GetType<sound::CMusicManager*>.
 const base::global::CStrId* fn_7100d8efc8(UnkEnvironmentManager* self);

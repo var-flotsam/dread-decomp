@@ -18,7 +18,7 @@
 using base::global::CRntString;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 static inline void CallVf78(void* composition, s32 a, bool b) {
     void** vtable = *static_cast<void***>(composition);
@@ -35,9 +35,9 @@ __attribute__((always_inline)) static inline bool SetUpForMenu(UnkMenuScreen* se
         fn_71011cf364(composition, Value);
         CallVf78(composition, -1500, true);
         fn_71011cde44(composition, 2);
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
         if (menu)
-            menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
+            menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
         fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(menu), composition);
     }
     return true;

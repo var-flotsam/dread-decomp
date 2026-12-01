@@ -28,7 +28,7 @@ struct UnkDisplayReader_ovb0108 {
     u8 pad_0x0[0x30];
     void* reader;
 };
-s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::UnkReflObject* obj,
+s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj,
                   const base::reflection::CType* type);
 
 static inline void ReadId(void* reader, u32 flags, UnkDisplayReadArg_ovb0108* arg, u64* id) {
@@ -37,12 +37,12 @@ static inline void ReadId(void* reader, u32 flags, UnkDisplayReadArg_ovb0108* ar
     fn_71000ee9fc(reader, flags, reinterpret_cast<UnkReadArg_b0026*>(arg), &base::global::CStrId::Empty());
 }
 
-s32 fn_7100b09720(UnkDisplayReader_ovb0108* self, base::reflection::UnkReflObject* obj) {
+s32 fn_7100b09720(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObject* obj) {
     UnkDisplayReadArg_ovb0108 arg;
     u64 name = (u64)-1;
     ReadId(self->reader, 0, &arg, &name);
     const base::reflection::CType* type = fn_710009c640(obj);
-    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->vf_0x0()),
+    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->refl_GetDynamicClass()),
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         ReadId(self->reader, 1, &arg, &id);

@@ -12,7 +12,7 @@
 
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCallbackSlot_afb5f8 {
     void* set;
@@ -33,7 +33,7 @@ struct UnkCallbackSlot_afb5f8 {
 
 struct UnkMainMenu_afb5f8 {
     u8 unk_0x0[0x540];
-    UnkReflObject* popup;
+    ReflectedObject* popup;
 };
 
 struct UnkPopUpListener {
@@ -42,11 +42,11 @@ struct UnkPopUpListener {
 };
 
 __attribute__((always_inline)) static inline void WatchPopUp(UnkPopUpListener* self) {
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    if (!menu || !fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (!menu || !fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
         return;
-    UnkReflObject* popup = reinterpret_cast<UnkMainMenu_afb5f8*>(menu)->popup;
-    if (!popup || !fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()))
+    ReflectedObject* popup = reinterpret_cast<UnkMainMenu_afb5f8*>(menu)->popup;
+    if (!popup || !fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     self->callback.Watch<0x260>(popup);
 }

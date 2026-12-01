@@ -6,15 +6,15 @@
 #include "game/UnkActivationOwner_ovb0044.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_71006dcdec(UnkReflObject* ai);
+bool fn_71006dcdec(ReflectedObject* ai);
 
 // Updates the action: while the owner's AI component (+0x240), as a CVulkranAIComponent, says
 // fn_71006dcdec holds, the action runs on (5); otherwise it ends (2).
 static inline bool IsActivating(UnkActivationAction_ovb0044* self) {
-    UnkReflObject* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71006db2b8()))
+    ReflectedObject* ai = self->owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006db2b8()))
         return false;
     return fn_71006dcdec(ai);
 }

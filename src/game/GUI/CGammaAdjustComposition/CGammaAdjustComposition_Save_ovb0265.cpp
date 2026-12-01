@@ -20,7 +20,7 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkUserDataOwner;
 struct UnkStateOwner;
@@ -56,12 +56,12 @@ void fn_7100b20b04(UnkGammaAdjust* self) {
     }
     fn_7101203854(GetOwner());
     if (fn_7100deac24(g_unk_7101d47310)) {
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-        if (menu && fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+        if (menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
             fn_7100b35704(menu, 3, true);
     } else {
-        UnkReflObject* menu = reinterpret_cast<UnkReflObject*>(fn_7100deac84(g_unk_7101d47310));
-        if (menu && fn_710009d50c(menu->vf_0x0(), fn_7100b2c064()))
+        ReflectedObject* menu = reinterpret_cast<ReflectedObject*>(fn_7100deac84(g_unk_7101d47310));
+        if (menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b2c064()))
             fn_7100b2eaac(reinterpret_cast<UnkStateOwner*>(menu), 2, false, true);
     }
 }

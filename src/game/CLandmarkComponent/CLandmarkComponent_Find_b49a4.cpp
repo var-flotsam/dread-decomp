@@ -11,7 +11,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The ids and class types in the units' TU data (the type at +0x28 of the header g_unk_717272dea0 or
 // g_unk_7172735888, src/game/CCameraRailComponent/CCameraRailComponent.cpp).
@@ -21,13 +21,13 @@ extern CStrId g_unk_71727358a8 __attribute__((visibility("hidden")));  // CLogic
 extern CType g_unk_71727358b0 __attribute__((visibility("hidden")));   // its type
 
 #define FIND_COMPONENT(FN, ID, TYPE, GETCLASS)                                                \
-    UnkReflObject* FN(void* key) {                                                            \
+    ReflectedObject* FN(void* key) {                                                          \
         UnkGameManagerIdList* list =                                                          \
             fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(&ID));               \
-        UnkReflObject* obj = fn_710024e2e8(list, key);                                        \
+        ReflectedObject* obj = fn_710024e2e8(list, key);                                      \
         if (obj == nullptr)                                                                   \
             return nullptr;                                                                   \
-        const CType* type = obj->vf_0x0();                                                    \
+        const CType* type = obj->refl_GetDynamicClass();                                      \
         GETCLASS();                                                                           \
         return fn_710009d50c(type, &TYPE) ? obj : nullptr;                                    \
     }

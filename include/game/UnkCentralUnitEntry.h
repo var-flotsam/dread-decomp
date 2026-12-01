@@ -5,5 +5,5 @@
 
 struct UnkCentralUnitEntry {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
