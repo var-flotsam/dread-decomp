@@ -18,6 +18,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU376.h"
 #include "game/UnkObject_0x100.h"
+#include "reflected/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
 
 #include <new>
@@ -374,7 +375,7 @@ void fn_710096cdec(char* raw, bool backwards) {
         if (!object)
             continue;
         UnkSmartLinkRules_l96cdec* rules = reinterpret_cast<UnkSmartLinkRules_l96cdec*>(object);
-        if (!IsA<fn_710026cad8>(rules))
+        if (!IsA<navmesh::CDynamicSmartLinkRules::refl_GetClass>(rules))
             continue;
         for (UnkSmartLink_l96cdec** it = rules->links, **end = it + rules->count; it != end; ++it) {
             UnkSmartLink_l96cdec* smart = *it;

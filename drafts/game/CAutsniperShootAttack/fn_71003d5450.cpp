@@ -9,6 +9,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -104,7 +105,7 @@ struct alignas(16) UnkGotoParams_3d5450 {
 
     // Stores the target in the reflected value: in place when it already holds a compatible type.
     void SetTarget(const UnkPointTarget_3d5450& target) {
-        const CType* type = fn_7100701c54();
+        const CType* type = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
         const CType* current = reinterpret_cast<const CType*>(value.type);
         if (current && value.by_reference == 0 &&
             (current == type ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(type) + 0x48) != nullptr

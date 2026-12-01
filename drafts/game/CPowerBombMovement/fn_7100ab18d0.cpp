@@ -75,7 +75,7 @@ void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
         color.x = 1.0f;
         color.y = 1.0f;
         color.z = 1.0f;
-        fn_7101053850(effects, reinterpret_cast<UnkVec*>(&color), 0, 1.0f, 0.6f);
+        fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&color), 0, 1.0f, 0.6f);
     }
     {
         UnkPbVec_lab18d0 zero;

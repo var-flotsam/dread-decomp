@@ -5,6 +5,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassUseDCCenterTrack.h"
 #include "types.h"
 
 struct UnkAnchorLinked {
@@ -70,7 +71,7 @@ UnkVec3f fn_71011008a8(UnkAnchorComponent* self, bool preferLinked) {
     if (self->flags_0x1610->flag_0x40a == 0) {
         UnkAnimationComponent* anim = owner->anim_0x220;
         if (!anim) return result;
-        if (!fn_710117b348(anim, fn_7100c649f8())) return result;
+        if (!fn_710117b348(anim, CCharClassUseDCCenterTrack::refl_GetClass())) return result;
         __builtin_memset(&found, 0, sizeof(found));
         target = self->owner_0x30->target_0x228;
     } else {

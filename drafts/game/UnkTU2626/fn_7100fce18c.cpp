@@ -105,7 +105,7 @@ UnkPlayingHandle_ovb0074 fn_7100fce18c(UnkSoundPlayer_lfce18c* self, UnkSoundDes
                       reinterpret_cast<UnkSoundDesc_ovb0074*>(desc));
     const UnkPlayingHandle_ovb0074& empty = reinterpret_cast<const UnkPlayingHandle_ovb0074&>(g_unk_7108b6c460);
     if (SoundOf(handle) != SoundOf(empty)) {
-        fn_7100106024(reinterpret_cast<UnkSoundObject_b50*>(SoundOf(handle)), &self->field_0x8);
+        fn_7100106024(reinterpret_cast<UnkSound*>(SoundOf(handle)), &self->field_0x8);
         self->playing.Add(desc->path->hash, handle);
     }
     return handle;

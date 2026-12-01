@@ -175,7 +175,7 @@ struct UnkHandleRef_l85ab64 {
 };
 
 static inline UnkGun_l85ab64* Gun(UnkSamusGun_l85ab64* self) {
-    return static_cast<UnkGun_l85ab64*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(self)));
+    return static_cast<UnkGun_l85ab64*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(self)));
 }
 
 static inline f32 GunDamage(UnkSamusGun_l85ab64* self) {

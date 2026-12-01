@@ -11,6 +11,7 @@
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CSamusInteractMovementState/CParams.h"
 #include "types.h"
 
 struct lua_State;
@@ -142,7 +143,7 @@ s32 fn_710107c470(lua_State* L) {
     if (!movement)
         return 0;
     UnkInteractParams_l07c470 params;
-    if (!fn_710009d50c(fn_71009a3d24(), fn_71009b0304()))
+    if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(), fn_71009b0304()))
         return 0;
     if (UnkMoveState_l07c470* state = movement->states.Find(12))
         state->vf_0x30(&params);

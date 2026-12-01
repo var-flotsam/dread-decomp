@@ -12,6 +12,7 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkTU362.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -186,7 +187,7 @@ static inline void FaceTarget(UnkGotoShootingPosition_l46b37c* self, UnkSoldierN
 
 // Stores the point in the value: in place when it already holds a compatible type, else rebuilt.
 static inline void SetTarget(UnkReflValue* value, const UnkPointTarget_l46b37c* point) {
-    const CType* type = fn_7100701c54();
+    const CType* type = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
     const CType* current = reinterpret_cast<const CType*>(value->type);
     if (current && value->by_reference == 0 &&
         (current == type ? type->m_copyAssign != nullptr : fn_710009d52c(type, current))) {

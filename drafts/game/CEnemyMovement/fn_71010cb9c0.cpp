@@ -13,6 +13,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreCharacterPlayerCollisionTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -267,7 +268,7 @@ void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* x
     UnkSweepPlayer_l0cb9c0* player = reinterpret_cast<UnkSweepPlayer_l0cb9c0*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->life && !fn_7101161088(player->life)) {
         UnkAnimationComponent* animation = self->owner->animation;
-        if (!animation || !fn_710117b348(animation, fn_7100d070a8())) {
+        if (!animation || !fn_710117b348(animation, CCharClassIgnoreCharacterPlayerCollisionTrack::refl_GetClass())) {
             UnkSweepQuery_l0cb9c0 query(1);
             query.shape = reinterpret_cast<UnkShape*>(fn_7100864194(
                 self->owner->collision, reinterpret_cast<const base::global::CStrId*>(

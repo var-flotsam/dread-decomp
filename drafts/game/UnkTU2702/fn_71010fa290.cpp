@@ -317,5 +317,5 @@ void fn_71010fa290(char* object) {
         *slot = nullptr;
     }
     *slot = manager->callbacks;
-    fn_71005c41bc(manager->callbacks, reinterpret_cast<UnkCallback*>(slot));
+    fn_71005c41bc(manager->callbacks, reinterpret_cast<UnkCallback_ac3184*>(slot));
 }

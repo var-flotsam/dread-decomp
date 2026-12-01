@@ -11,6 +11,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "reflected/CCharClassIgnoreAINavigationTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -129,12 +130,12 @@ void fn_71006f4668(UnkAINavigation_l6f4668* self, f32 dt) {
     }
     if (!self->held) {
         if (self->owner->field_0x220 && self->owner->field_0x228) {
-            UnkTrackQuery query = {fn_7100d043f8(), nullptr, -1.0f};
+            UnkTrackQuery query = {CCharClassIgnoreAINavigationTrack::refl_GetClass(), nullptr, -1.0f};
             if (UnkAnimationComponent* anim = self->owner->field_0x220)
                 fn_710117b08c(anim, &query);
             if (query.result) {
                 self->held = true;
-                const CStrId& point = query.result->sources;
+                const CStrId& point = static_cast<CCharClassIgnoreAINavigationTrack*>(query.result)->sSpeedSampleNode;
                 if (point.data != &g_string_pool->empty && point.data != self->point.data) {
                     self->point = point;
                     void* model = self->owner->field_0x228;

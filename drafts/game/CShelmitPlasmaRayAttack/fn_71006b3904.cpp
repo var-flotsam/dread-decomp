@@ -2,7 +2,7 @@
 // it hooks the attack's link to the owner's character class, resets the ray's state and caches the owner's pose;
 // with the Shelmit AI present it then picks the first state (1, 2, 7 or 8) from the AI's mode and the target's
 // side, sending the matching action to the class. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -16,7 +16,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -96,7 +96,7 @@ struct UnkPlasmaRayAttack_l6b3904 {
     u32 state;  // 0x30
     u8 pad_0x34[4];
     UnkPlasmaRayLink_l6b3904 link;  // 0x38
-    UnkWeakHandle* handle;          // 0x50
+    WeakHandle* handle;          // 0x50
     u64 field_0x58;
     u64 field_0x60[2];
     u8 field_0x70;
@@ -155,17 +155,17 @@ start:
     if (track) {
         self->link.object = self;
         self->link.fn = fn_71006b6db0;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* t = handle->target)
                 fn_710117b3f0(t, &self->link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;
             }
         }
         fn_7100316018(static_cast<UnkWeakTarget*>(track), reinterpret_cast<UnkWeakRef*>(&self->handle));
-        UnkWeakHandle* h = self->handle;
+        WeakHandle* h = self->handle;
         fn_710117b3e8(h ? h->target : nullptr, &self->link);
         hooked = true;
     }

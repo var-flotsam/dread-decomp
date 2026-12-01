@@ -10,6 +10,8 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CBaseTriggerComponent.h"
+#include "reflected/CCharClassAutoexplodeProjectile3DTrack.h"
 #include "types.h"
 
 extern "C" f32 sqrtf(f32);
@@ -265,7 +267,7 @@ static inline bool Collect(UnkSweepAttack_lecd1a4* self, const Vec3& from, const
     UnkSweepShield_lecd1a4* shield = static_cast<UnkSweepShield_lecd1a4*>(fn_7100ed77a0(g_unk_71726af0b0));
     bool tracked = false;
     if (self->field_0x70 && self->field_0x70->target && self->field_0x70->target->animation)
-        tracked = fn_710117b348(self->field_0x70->target->animation, fn_7100bf4fa8());
+        tracked = fn_710117b348(self->field_0x70->target->animation, CCharClassAutoexplodeProjectile3DTrack::refl_GetClass());
 
     if (!shield && !tracked) {
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
@@ -391,7 +393,7 @@ bool fn_7100ecd1a4(UnkSweepAttack_lecd1a4* self, const Vec3* start, const Vec3* 
                     if (!handled)
                         fn_7100ece7fc(self, &hit, 1);
                 } else {
-                    bool trigger = IsA(component, fn_7100a46444);
+                    bool trigger = IsA(component, CBaseTriggerComponent::refl_GetClass);
                     bool scenario = IsA(component, fn_710119ea84);
                     if (trigger || scenario) {
                         if (!(self->field_0x70 && self->field_0x70->target && self->field_0x70->target->movement &&

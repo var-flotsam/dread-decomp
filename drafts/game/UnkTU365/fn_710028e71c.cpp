@@ -135,7 +135,7 @@ void fn_710028e71c(void* self, const UnkNavPolygonArray_l28e71c* polygons, const
         for (u32 i = 0; i < polygon.SegmentCount(); ++i) {
             UnkSegment2D segment = polygon.Segment(i);
             UnkVec3 point = {segment.end.x, segment.end.y, 0.0f};
-            fn_7100118b94(&outline, &point);
+            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
         }
         fn_7100119f98(reinterpret_cast<UnkTileOutline*>(&outline), true);
         out->polygons.PushBack(outline);

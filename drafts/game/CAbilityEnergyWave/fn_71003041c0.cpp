@@ -19,6 +19,7 @@
 #include "game/UnkTU50.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/sound/UnkSoundHandle.h"
+#include "reflected/CCharClassMaintainSPRTrack.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -165,7 +166,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
     if (running) {
         UnkAnimationComponent* animation = owner->animation;
         if ((animation && fn_710117ae38(animation, 0x2376ca3f9e17e420, false)) || !sprMode ||
-            (gunEnabled && !fn_710117b348(self->Owner()->animation, fn_7100c3ce68()))) {
+            (gunEnabled && !fn_710117b348(self->Owner()->animation, CCharClassMaintainSPRTrack::refl_GetClass()))) {
             if (self->charge != 0.0f) {
                 self->charge = 0.0f;
                 self->NotifyCharge();

@@ -15,6 +15,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU341.h"
 #include "game/logic/collision/CCollider.h"
+#include "reflected/CCharClassAutoaimProjectile3DTrack.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -158,7 +159,7 @@ void fn_7100aba8a4(UnkMissileMovement_laba8a4* self, f32 dt) {
     u8 locked;
     void* target = fn_7100ed77a0(g_unk_71726af0b0);
     UnkAnimationComponent* animation = target ? self->Animation() : nullptr;
-    if (animation && fn_710117b348(animation, fn_7100bf4a98())) {
+    if (animation && fn_710117b348(animation, CCharClassAutoaimProjectile3DTrack::refl_GetClass())) {
         UnkMatrix44 m = fn_7100d36a2c(static_cast<UnkShape*>(target));
         const UnkMatrix44& own = self->owner->transform;
         f32 dx = m.m[3] - own.m[3];

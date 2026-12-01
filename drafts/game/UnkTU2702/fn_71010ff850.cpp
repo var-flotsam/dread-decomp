@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassIgnoreAITrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -69,7 +70,7 @@ void fn_71010ff850(void* target, bool flag, void* arg) {
     bool was_ignored = self->ignored;
     self->ignored = false;
     UnkAnimationComponent* animation = self->owner->animation;
-    self->ignored = animation ? fn_710117b348(animation, fn_7100d05168()) : false;
+    self->ignored = animation ? fn_710117b348(animation, CCharClassIgnoreAITrack::refl_GetClass()) : false;
     if (self->forced) {
         self->ignored = true;
         if (!(self->forced_time > 0.0f)) {

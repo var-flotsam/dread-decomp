@@ -11,6 +11,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassKraidMouthOpenedTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -62,7 +63,7 @@ bool fn_71005feca4(UnkKraidAI_l5fea48* self, const CVector3D* position);
 
 bool fn_71005fea48(UnkKraidAI_l5fea48* self, UnkHit_l5fea48* hit) {
     bool blocked;
-    if (self->mouth_time != 0.0f || fn_710117b348(self->owner->animation, fn_7100c3a598())) {
+    if (self->mouth_time != 0.0f || fn_710117b348(self->owner->animation, CCharClassKraidMouthOpenedTrack::refl_GetClass())) {
         UnkMatrix44 front = self->NodeMatrix(g_unk_710164a230);
         UnkMatrix44 back = self->NodeMatrix(g_unk_710164a238);
         const CVector3D& p = hit->position;

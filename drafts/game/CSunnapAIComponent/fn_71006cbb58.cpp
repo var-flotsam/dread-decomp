@@ -4,7 +4,7 @@
 // hit within a quarter turn of the owner's axis, feeds the signed angle to the animation's weights
 // (fn_71006cc484); for another, whose life component is gone, it widens the shape with the angle, feeds
 // the weights again and sends a request (UnkSpitSend). Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
