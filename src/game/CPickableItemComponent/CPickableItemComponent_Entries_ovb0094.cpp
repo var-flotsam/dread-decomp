@@ -290,13 +290,13 @@ void CPickableItemComponent_MarkUnveiled(UnkPickPicked_ovb0094* self) {
 }
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 struct UnkTileQuery_A3_b64;
 
 struct UnkPickTiles_ovb0094 {
     u8 unk_0x0[0x90];
-    base::reflection::UnkReflObject** groups;  // 0x90
+    base::reflection::ReflectedObject** groups;  // 0x90
     u8 unk_0x98[0x8];
     u32 group_count;  // 0xa0
 };
@@ -351,7 +351,7 @@ void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
     CVector3D point = {x, y, z};
     UnkGameManagerSub_0x1af8* tiles = g_unk_7101d47310->field_0x1af8;
     UnkPickTiles_ovb0094* list = reinterpret_cast<UnkPickTiles_ovb0094*>(tiles);
-    for (base::reflection::UnkReflObject **it = list->groups, **end = it + list->group_count; it != end; ++it) {
+    for (base::reflection::ReflectedObject **it = list->groups, **end = it + list->group_count; it != end; ++it) {
         if (UnkTileQuery_A3_b64* hit = fn_7100ca1ecc(*it, &point, nullptr, false)) {
             self->tile = reinterpret_cast<UnkPickTile_ovb0094*>(hit);
             // Stored as a plain byte: the original reloads the tile afterwards.

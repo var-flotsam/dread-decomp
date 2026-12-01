@@ -9,7 +9,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The four values the hashes are picked by, one per kind.
 struct UnkPhaseValues_l4d0cf4 {
@@ -49,7 +49,7 @@ struct UnkOwner_l4d0cf4 {
 
 // The component's phase data at +0x15150.
 struct UnkPhaseData_l4d0cf4 {
-    UnkReflObject* attack;  // 0x0
+    ReflectedObject* attack;  // 0x0
     u8 pad_0x8[0x2e0];
     UnkPhaseValues_l4d0cf4 values;  // 0x2e8
     u8 pad_0x300[0x208];
@@ -72,8 +72,8 @@ struct UnkCooldownAI_l4d0cf4 {
 
 // The lava-drops attack, when the object at +0x15150 is one.
 static inline UnkLavaDropsAttack_l4d0cf4* LavaDrops(UnkPhaseData_l4d0cf4* data) {
-    UnkReflObject* attack = data->attack;
-    if (attack && fn_710009d50c(attack->vf_0x0(), fn_71004add20()))
+    ReflectedObject* attack = data->attack;
+    if (attack && fn_710009d50c(attack->refl_GetDynamicClass(), fn_71004add20()))
         return reinterpret_cast<UnkLavaDropsAttack_l4d0cf4*>(attack);
     return nullptr;
 }

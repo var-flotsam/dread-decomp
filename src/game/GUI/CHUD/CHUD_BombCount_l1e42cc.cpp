@@ -19,7 +19,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInventory;
 using UnkGuiObj = UnkGuiDisplayObject;
@@ -49,7 +49,7 @@ struct UnkHud_42cc {
     u8 pad_0x278[0x20];
     UnkHudRef_42cc* bomb_icon;  // 0x298
     u8 pad_0x2a0[0xa0];
-    UnkReflObject** animations;  // 0x340
+    ReflectedObject** animations;  // 0x340
     u32 animation_count;  // 0x348
 };
 static_assert(__builtin_offsetof(UnkHud_42cc, bomb_icon) == 0x298, "UnkHud_42cc layout");
@@ -76,12 +76,12 @@ static inline UnkGuiDisplayObject* Target(UnkHudRef_42cc* ref) {
 bool fn_71011e42cc(UnkHud_42cc* self, const UnkItemChange_42cc* change) {
     if (self->hidden)
         return false;
-    UnkReflObject** end = self->animations + self->animation_count;
-    for (UnkReflObject** it = self->animations; it != end; ++it) {
-        UnkReflObject* animation = *it;
+    ReflectedObject** end = self->animations + self->animation_count;
+    for (ReflectedObject** it = self->animations; it != end; ++it) {
+        ReflectedObject* animation = *it;
         if (!animation)
             continue;
-        const base::reflection::CClass* type = animation->vf_0x0();
+        const base::reflection::CClass* type = animation->refl_GetDynamicClass();
         // The class getter runs for its registration; the class itself is compared.
         fn_71011dd7e0();
         if (fn_710009d50c(type, &g_unk_7172a10410))

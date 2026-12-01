@@ -12,6 +12,7 @@
 #include "base/global/UnkBucketSet.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
@@ -22,7 +23,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 // The file device singleton (created on first use; src/game/CGameManager.cpp).
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 static inline base::file::UnkFileDevice* FileDevice() {
     if (!g_unk_7101d4d828) {
         auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));

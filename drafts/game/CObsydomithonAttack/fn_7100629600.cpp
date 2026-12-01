@@ -16,7 +16,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/base/spatial/UnkPolygon2D.cpp defines them.
 struct UnkPolygonVertex {
@@ -75,12 +75,12 @@ static inline u32 EdgeCount(const UnkPolygon2D* p) {
     return p->count - (!p->closed & (p->count != 0));
 }
 
-static inline bool IsObsydomithonAI(UnkReflObject* ai) {
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_710062c51c());
+static inline bool IsObsydomithonAI(ReflectedObject* ai) {
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c());
 }
 
 static inline UnkObsydomithonAI_l629600* AsObsydomithonAI(UnkActor* owner) {
-    auto* ai = static_cast<UnkReflObject*>(owner->field_0x240);
+    auto* ai = static_cast<ReflectedObject*>(owner->field_0x240);
     return reinterpret_cast<UnkObsydomithonAI_l629600*>(IsObsydomithonAI(ai) ? ai : nullptr);
 }
 
@@ -97,8 +97,8 @@ static inline bool InArc(f32 angle, f32 centre, f32 arc) {
 }
 
 bool fn_7100629600(UnkObsydomithonAttack_l629600* self, f32 angle) {
-    auto* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710062c51c()))
+    auto* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c()))
         return false;
     if (!fn_7100d7c990(self->owner))
         return false;

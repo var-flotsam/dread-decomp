@@ -22,7 +22,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Whether the hit was already handled (bombs that touch the player or something they ignore).
 
@@ -123,11 +123,11 @@ struct UnkPlayer;
 
 struct UnkBombHitActor_ovb0078 {
     u8 pad_0x0[0x1f0];
-    base::reflection::UnkReflObject* field_0x1f0;  // the movement
+    base::reflection::ReflectedObject* field_0x1f0;  // the movement
 };
 
 struct UnkBombHitMovement_ovb0078;
-void fn_710094b89c(base::reflection::UnkReflObject* movement, const UnkVec3f* pos);
+void fn_710094b89c(base::reflection::ReflectedObject* movement, const UnkVec3f* pos);
 
 struct UnkBombHitMovementVtbl_ovb0078 {
     void* slots[0x2a8 / 8];
@@ -152,8 +152,8 @@ void fn_7100aabc9c(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* ac
     if (fn_7100ac79d8(self, actor, info))
         return;
     self->vtbl->vf_0x2a8(self, actor, info);
-    base::reflection::UnkReflObject* movement = actor->field_0x1f0;
-    if (movement && fn_710009d50c(movement->vf_0x0(), fn_710093b204())) {
+    base::reflection::ReflectedObject* movement = actor->field_0x1f0;
+    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204())) {
         UnkActor* owner = self->owner;
         UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         fn_710094b89c(movement, &pos);
@@ -329,7 +329,7 @@ void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkW
 
 extern const u64 g_unk_710164b678 __attribute__((visibility("hidden")));
 
-struct UnkBombHitObject_ovb0078 : UnkReflObject {
+struct UnkBombHitObject_ovb0078 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* field_0x30;  // the collision component's owner
 };
@@ -356,13 +356,13 @@ void CBombMovement_DispatchHitByClass(UnkBombHitHandler_ovb0078* self, u32* kind
     UnkBombHitObject_ovb0078* object = entry->field_0x10->field_0x10;
     if (!object)
         return;
-    if (fn_710009d50c(object->vf_0x0(), fn_710085fc44())) {
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44())) {
         if (kinds)
             *kinds |= 1;
         (self->*on_actor)(object->field_0x30, arg, &g_unk_710164b678, info);
         return;
     }
-    if (fn_710009d50c(object->vf_0x0(), fn_7100ca0484())) {
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484())) {
         if (kinds)
             *kinds |= 2;
         (self->*on_tiles)(object, arg, &g_unk_710164b678, info, value);

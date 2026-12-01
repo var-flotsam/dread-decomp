@@ -15,7 +15,7 @@
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The cache of loaded models, created on first use.
 struct UnkResourceCache_ca4ec;
@@ -62,7 +62,7 @@ struct UnkModel_l170f9c {
 
 struct UnkModelOwner_l170f9c {
     u8 pad_0x0[0x28];
-    UnkReflObject* object;  // 0x28
+    ReflectedObject* object;  // 0x28
 };
 
 struct UnkModelEventNode_l170f9c {
@@ -124,8 +124,8 @@ static inline bool ReturnToCache(UnkModelUpdater_l170f9c* self) {
     if (self->loaded_path.data == &g_file_path_pool->empty)
         return false;
     UnkResourceCache_ca4ec* cache = ModelCache();
-    UnkReflObject* object = static_cast<UnkModelOwner_l170f9c*>(self->field_0x30)->object;
-    UnkReflObject* character = object && fn_710009d50c(object->vf_0x0(), fn_71011abbd4()) ? object : nullptr;
+    ReflectedObject* object = static_cast<UnkModelOwner_l170f9c*>(self->field_0x30)->object;
+    ReflectedObject* character = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71011abbd4()) ? object : nullptr;
     if (!fn_7100ecafa8(reinterpret_cast<UnkHashedSetOwner*>(cache), reinterpret_cast<UnkHashedHandle*>(character)))
         return false;
     fn_7100eca914(ModelCache(), &self->loaded_path, self->model);

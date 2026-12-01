@@ -22,7 +22,7 @@ using base::global::StrIdBase;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UntypedSmallDictionary;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
@@ -128,7 +128,7 @@ static inline UnkReader_f07fc* FindClassReader(const CType* type) {
             StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(name->string)), g_empty_text)) {
             UnkReaderId_f07fc id(*name->string);
             const CClass* cls =
-                type && fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_7100096100())
+                type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100())
                     ? static_cast<const CClass*>(type)
                     : nullptr;
             const UntypedSmallDictionary& readers = cls->m_functions;

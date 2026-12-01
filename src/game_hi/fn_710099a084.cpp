@@ -3,6 +3,7 @@
 // last record, then runs the base destructor.
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkListener.h"
 #include "game/UnkListenerOwner.h"
 #include "game/UnkRefSlot.h"
@@ -11,8 +12,6 @@
 #include "game/UnkTU1454.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
-
-void fn_71009b0800(void* self);
 
 // The common base: a vtable and a member at +0x18 (0x30 bytes).
 struct UnkEventBase {

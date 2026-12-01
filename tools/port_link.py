@@ -32,8 +32,9 @@ run) and leaves a set of undefined symbols, which this tool sorts by what each o
                    referenced through its 4-byte thunk's fn_<addr> name: an nn:: name aliases to the
                    runtime's function when port/runtime defines one (else a trap, listed under
                    "runtime stub needed"); a C library name becomes a jump to the host's function.
-  DATA             g_unk_<addr>/unk_<addr> globals: the game's .data, .rodata and .bss, which the
-                   port maps from the user's dump at their original addresses; each is defined as
+  DATA             g_unk_<addr>/unk_<addr> globals and those data/global_names.csv names: the game's
+                   .data, .rodata and .bss, which the port maps from the user's dump at their
+                   original addresses; each is defined as
                    that absolute address. The ones referenced PC-relatively (R_X86_64_PC32: the
                    declarations with visibility("hidden")) are counted, since they tie the final
                    image to within 2 GB of the game's addresses.
@@ -53,9 +54,10 @@ Symbols resolve to addresses as tools/check.py does. A definition: fn_<addr> any
 symbol (asmdiff.NAME_RE; this is how a template instantiation tagged UnkRefl_fn_<addr> counts as
 that function), else its demangled name unique in data/functions/. A reference: the demangled name
 without its parameter list (asmdiff.strip_params) when it is fn_/g_unk_/unk_<addr> in any namespace
-(asmdiff.TARGET_RE), else a name unique in data/functions/ (check.csv_by_name). A symbol whose only
-mention of the address is a function pointer (`&fn_<addr>` in a template argument) defines nothing
-at that address: it is neither an alias target nor coverage of the boot slice.
+(asmdiff.TARGET_RE) or a global's name in data/global_names.csv (asmdiff.name_address), else a name
+unique in data/functions/ (check.csv_by_name). A symbol whose only mention of the address is a
+function pointer (`&fn_<addr>` in a template argument) defines nothing at that address: it is neither
+an alias target nor coverage of the boot slice.
 
 The boot slice (tools/callgraph.py: every function reachable from nnMain by direct calls, imports
 apart) is reported by coverage: defined, defined but reached through an alias only, host (the
@@ -180,6 +182,12 @@ CALL_RELOCS = frozenset({"R_X86_64_PLT32"})
 ADDRESS_RELOCS = frozenset({"R_X86_64_REX_GOTPCRELX", "R_X86_64_GOTPCRELX", "R_X86_64_GOTPCREL", "R_X86_64_64",
                             "R_X86_64_PC32", "R_X86_64_32", "R_X86_64_32S", "R_X86_64_PC64", "R_X86_64_GOTPC32"})
 DATA_NAME = re.compile(r"(?:^|::)(?:g_unk|unk)_[0-9a-f]{10}$")
+
+
+def is_data_name(name: str) -> bool:
+    """A global's name: g_unk_/unk_<addr> in any namespace, or a name data/global_names.csv gives."""
+    return bool(DATA_NAME.search(name)) or asmdiff.global_names.address(name) is not None
+
 C_IDENT = re.compile(r"^[A-Za-z_]\w*$")
 VTABLE_PREFIXES = ("vtable for ", "VTT for ", "construction vtable for ", "typeinfo for ", "typeinfo name for ")
 STDLIB_PREFIXES = ("std::", "operator new", "operator delete", "__cxa_", "__cxxabiv1::", "__gxx_personality",
@@ -801,6 +809,9 @@ class Resolver:
         m = asmdiff.TARGET_RE.match(name)
         if m:
             return int(m.group(1), 16), "target_re"
+        a = asmdiff.global_names.address(name)
+        if a is not None:
+            return a, "global_name"
         a = self.unique(name)
         return (a, "csv_name") if a is not None else (None, "")
 
@@ -877,7 +888,7 @@ class Link:
                 if dem.startswith("vtable for "):
                     self.vtables_defined += 1
                 a, _ = resolver.reference(dem)
-                if a is not None and DATA_NAME.search(asmdiff.strip_params(dem)):
+                if a is not None and is_data_name(asmdiff.strip_params(dem)):
                     self.data_defs[a].append((kind, sym))
 
     def alias_candidates(self, addr: int) -> list[Definition]:
@@ -1061,7 +1072,7 @@ def classify(lk: Link, runtime_by_name: dict[str, list[str]], runtime_symbols: s
         e = Entry(sym, dem, "")
         name = asmdiff.strip_params(dem)
         addr: int | None = None
-        if asmdiff.TARGET_RE.match(name):
+        if asmdiff.name_address(name) is not None:
             addr, _ = res.reference(dem)
         elif dem.startswith(VTABLE_PREFIXES):
             e.cls, e.sub = "vtable", dem.split(" for ")[0]
@@ -1085,7 +1096,7 @@ def classify(lk: Link, runtime_by_name: dict[str, list[str]], runtime_symbols: s
             continue
         assert addr is not None
         e.address = addr
-        if DATA_NAME.search(name):
+        if is_data_name(name):
             e.cls = "data"
             defs = lk.data_defs.get(addr)
             e.sub = "namespaced" if "::" in name else "plain"

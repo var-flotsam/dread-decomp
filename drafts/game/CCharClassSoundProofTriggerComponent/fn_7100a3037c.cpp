@@ -13,7 +13,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The link list's entries and the link constructor (CCharClassSoundProofTriggerComponent_Links_ovb0130.cpp).
 struct UnkLink_ovb0130;
@@ -63,7 +63,7 @@ struct UnkSoundProofLink_la3037c : UnkSoundProofLinkBase_la3037c {
 };
 static_assert(sizeof(UnkSoundProofLink_la3037c) == 0x40, "UnkSoundProofLink_la3037c layout");
 
-struct UnkSoundProofEntity_la3037c : UnkReflObject {
+struct UnkSoundProofEntity_la3037c : ReflectedObject {
     u8 pad_0x8[0x1b4 - 0x8];
     bool field_0x1b4;
     u8 pad_0x1b5[0x2b8 - 0x1b5];
@@ -152,7 +152,7 @@ void fn_7100a3037c(UnkSoundProofTrigger_la3037c* self) {
             continue;
         if (linked_only ? !IsLinked(self, LinkTo(entity)) : IsLinked(self, LinkTo(entity)))
             continue;
-        if (!fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()))
+        if (!fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         if (!entity->field_0x1b4)
             continue;

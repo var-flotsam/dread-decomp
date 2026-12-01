@@ -20,7 +20,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayer;
 struct UnkGrappleAnswer_b50;
@@ -37,7 +37,7 @@ struct UnkSecondaryGunPlayer_l85c958 {
 
 struct UnkSecondaryGunLavaEntry_l85c958 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkSecondaryGunLavaList_l85c958 {
@@ -112,10 +112,10 @@ void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c9
                 auto* list = reinterpret_cast<UnkSecondaryGunLavaList_l85c958*>(fn_71008fbdb4());
                 for (UnkSecondaryGunLavaEntry_l85c958 **it = list->data, **end = list->data + list->count; it != end; ++it) {
                     UnkSecondaryGunLavaEntry_l85c958* lava = *it;
-                    UnkReflObject* component = lava ? lava->component : nullptr;
+                    ReflectedObject* component = lava ? lava->component : nullptr;
                     UnkSecondaryGunLavaPool_l85c958* pool = nullptr;
                     if (component)
-                        pool = fn_710009d50c(component->vf_0x0(), fn_71008fb79c())
+                        pool = fn_710009d50c(component->refl_GetDynamicClass(), fn_71008fb79c())
                                    ? reinterpret_cast<UnkSecondaryGunLavaPool_l85c958*>(component)
                                    : nullptr;
                     if (pool->frozen)

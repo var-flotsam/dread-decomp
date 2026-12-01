@@ -2,7 +2,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGrappleSubState {
     virtual void vf_0x0();
@@ -14,7 +14,7 @@ struct UnkGrappleSubState {
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
-    virtual void vf_0x48(UnkReflObject* event);
+    virtual void vf_0x48(ReflectedObject* event);
     u8 pad_0x8[0x8];
     u32 kind;  // 0x10
 };
@@ -29,8 +29,8 @@ struct UnkGrappleState {
 };
 
 // Passes a CCharClassGrappleFinalPullEndEvent on to the first sub-state of kind 4.
-void fn_710099a478(UnkGrappleState* self, UnkReflObject* event) {
-    if (!fn_710009d50c(event->vf_0x0(), fn_7100cc21a8()))
+void fn_710099a478(UnkGrappleState* self, ReflectedObject* event) {
+    if (!fn_710009d50c(event->refl_GetDynamicClass(), fn_7100cc21a8()))
         return;
     // The search runs over the byte size of the array.
     u64 n = (u64)self->count * sizeof(UnkGrappleSubStatePtr);

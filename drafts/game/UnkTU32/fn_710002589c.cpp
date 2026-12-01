@@ -53,7 +53,7 @@ void fn_7100025624(void* self) {
 }
 
 extern const base::math::CVector3D g_unk_7101647790;
-extern const base::math::CVector3D g_unk_71016477a8;
+extern const base::math::CVector3D g_vector3d_one;
 
 void ResetXformToIdentity(void* self) {
     UnkXform* r = static_cast<UnkXform*>(self);
@@ -64,7 +64,7 @@ void ResetXformToIdentity(void* self) {
     r->m[1][1] = 1.0f;
     r->m[0][0] = 1.0f;
     r->angle = *reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
-    r->scale = *reinterpret_cast<const UnkVec3f*>(&g_unk_71016477a8);
+    r->scale = *reinterpret_cast<const UnkVec3f*>(&g_vector3d_one);
     r->flags = UnkXformDefaultFlags();
 }
 

@@ -13,11 +13,11 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_0x68;
 
-struct UnkXParasiteCharClass_l6e2598 : UnkReflObject {
+struct UnkXParasiteCharClass_l6e2598 : ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -50,9 +50,9 @@ struct UnkXParasiteCharClass_l6e2598 : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkXParasiteCharClass_l6e2598, field_0x528) == 0x528, "layout");
 
-struct UnkXParasiteAI_l6e2598 : UnkReflObject {
+struct UnkXParasiteAI_l6e2598 : ReflectedObject {
     u8 pad_0x8[8];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
 };
 
 struct UnkXParasiteGoToPointAction_l6e2598 {
@@ -83,14 +83,14 @@ bool fn_71006e2b9c(UnkXParasiteGoToPointAction_l6e2598* self);
 
 void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->actor->field_0x240);
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_71006e5f28()))
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->actor->field_0x240);
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_71006e5f28()))
         return;
-    UnkReflObject* cc = static_cast<UnkXParasiteAI_l6e2598*>(object)->charclass;
+    ReflectedObject* cc = static_cast<UnkXParasiteAI_l6e2598*>(object)->charclass;
     if (!cc)
         return;
     UnkXParasiteCharClass_l6e2598* charclass =
-        fn_710009d50c(cc->vf_0x0(), fn_71006e48f4()) ? static_cast<UnkXParasiteCharClass_l6e2598*>(cc) : nullptr;
+        fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006e48f4()) ? static_cast<UnkXParasiteCharClass_l6e2598*>(cc) : nullptr;
     if (!charclass)
         return;
     if (!fn_71006e2b9c(self))

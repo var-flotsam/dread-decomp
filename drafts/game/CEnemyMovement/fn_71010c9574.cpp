@@ -20,8 +20,8 @@ using base::math::CVector3D;
 
 struct UnkPlayerMovementCache;
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
-UnkVec3f fn_71010fc154(base::reflection::UnkReflObject* component);
-UnkVec3f fn_71010fc1f4(base::reflection::UnkReflObject* component);
+UnkVec3f fn_71010fc154(base::reflection::ReflectedObject* component);
+UnkVec3f fn_71010fc1f4(base::reflection::ReflectedObject* component);
 struct UnkLayered_58e24;
 struct UnkBox_58e24;
 bool fn_7100d58e24(UnkLayered_58e24* obj, const UnkBox_58e24* box, void* arg, u32 flags);
@@ -172,8 +172,8 @@ static inline bool IgnoresCantFallTrack(UnkEnemyOwner_l0c9574* owner) {
     return animation && fn_710117b348(animation, fn_7100d06b98());
 }
 
-static inline base::reflection::UnkReflObject* AsComponent(UnkPath_l0c9574* path) {
-    return reinterpret_cast<base::reflection::UnkReflObject*>(path);
+static inline base::reflection::ReflectedObject* AsComponent(UnkPath_l0c9574* path) {
+    return reinterpret_cast<base::reflection::ReflectedObject*>(path);
 }
 
 // Stops `target` at the path's end when the move passes it; whether it did.

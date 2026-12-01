@@ -14,18 +14,18 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkModel;
 
-struct UnkChozombieFXDef_ovb0130 : UnkReflObject {
+struct UnkChozombieFXDef_ovb0130 : ReflectedObject {
     u8 pad_0x8[0x50];
     CFilePathStrId path;  // 0x58
 };
 
 struct UnkChozombieFX_ovb0130 {
     u8 pad_0x0[0x10];
-    UnkReflObject* def;  // 0x10
+    ReflectedObject* def;  // 0x10
     u8 pad_0x18[0x30];
     CFilePathStrId path;  // 0x48
     u8 pad_0x50[0x288];
@@ -39,8 +39,8 @@ static inline UnkSceneNode* Node_ovb0130(UnkModel* model) {
 
 bool CChozombieFXComponent_CreateModel(UnkChozombieFX_ovb0130* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* def = self->def;
-    self->def = def && fn_710009d50c(def->vf_0x0(), fn_71008054e4()) ? def : nullptr;
+    ReflectedObject* def = self->def;
+    self->def = def && fn_710009d50c(def->refl_GetDynamicClass(), fn_71008054e4()) ? def : nullptr;
     self->path = CFilePathStrId(static_cast<UnkChozombieFXDef_ovb0130*>(self->def)->path);
     if (!self->model) {
         UnkRenderManager* manager = g_unk_7101d47300;

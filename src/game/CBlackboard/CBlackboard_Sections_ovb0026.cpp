@@ -381,11 +381,11 @@ struct UnkBlackboardReader_b0026 {
     u8 pad_0x0[0x30];
     void* reader;
 };
-s32 fn_710104b640(UnkBlackboardReader_b0026* self, base::reflection::UnkReflObject* obj, const base::reflection::CType* type);
+s32 fn_710104b640(UnkBlackboardReader_b0026* self, base::reflection::ReflectedObject* obj, const base::reflection::CType* type);
 
 // Reads the object's name id, and, for a pointer, the id of the type it points to (the registered
 // type replaces the object's own when there is one), then reads the object as that type.
-s32 fn_710104b540(UnkBlackboardReader_b0026* self, base::reflection::UnkReflObject* obj) {
+s32 fn_710104b540(UnkBlackboardReader_b0026* self, base::reflection::ReflectedObject* obj) {
     UnkReadArg_b0026 arg;
     u64 name = (u64)-1;
     void* reader = self->reader;
@@ -393,7 +393,7 @@ s32 fn_710104b540(UnkBlackboardReader_b0026* self, base::reflection::UnkReflObje
     arg.value = &name;
     fn_71000ee9fc(reader, 0, &arg, &base::global::CStrId::Empty());
     const base::reflection::CType* type = fn_710009c640(obj);
-    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->vf_0x0()),
+    if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->refl_GetDynamicClass()),
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         reader = self->reader;
@@ -448,16 +448,16 @@ struct UnkWriteContext_b0026 {
 
 // Writes the blackboard to `file`; when it is written, every section and group is unflagged.
 void fn_7101047988(CBlackboard* self, base::global::CRntFile* file) {
-    auto* object = reinterpret_cast<base::reflection::UnkReflObject*>(self);
+    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(self);
     UnkWriteContext_b0026 ctx;
     UnkWriteStack_b0026 stack;
     {
-        UnkWriteRoot_b0026 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(object->vf_0x0())), self), self};
+        UnkWriteRoot_b0026 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(object->refl_GetDynamicClass())), self), self};
         InitReflValueListWithRoot(&stack, &root, 2);
     }
     UnkWriter_b0026 writer;
     InitRntFileWriterAndWriteHeader(reinterpret_cast<UnkVersionWriter_A1b71*>(&writer), file,
-                  reinterpret_cast<UnkVersionEntry*>(const_cast<base::reflection::CClass*>(object->vf_0x0())));
+                  reinterpret_cast<UnkVersionEntry*>(const_cast<base::reflection::CClass*>(object->refl_GetDynamicClass())));
     if (stack.count) {
         const UnkParseCallbacks* callbacks = &g_unk_71729fd068;
         ctx.callbacks.words[0] = callbacks->words[0];
@@ -469,7 +469,7 @@ void fn_7101047988(CBlackboard* self, base::global::CRntFile* file) {
         ctx.stack = &stack;
         ctx.writer = &writer;
         if (fn_710104b540(reinterpret_cast<UnkBlackboardReader_b0026*>(&ctx),
-                          static_cast<base::reflection::UnkReflObject*>(fn_71000edd0c(&writer)))) {
+                          static_cast<base::reflection::ReflectedObject*>(fn_71000edd0c(&writer)))) {
             for (CBlackboard::CSection **it = self->sections, **end = it + self->count; it != end; ++it)
                 if (*it)
                     (*it)->data.field_0x38 = false;
@@ -496,17 +496,17 @@ struct UnkBlackboardWriting_b0026 {
 // is written, the group is unflagged.
 void fn_7101048b94(UnkSectionGroup_b0026* self, base::global::CRntFile* file) {
     reinterpret_cast<UnkBlackboardWriting_b0026*>(self->owner)->writing = self;
-    auto* object = reinterpret_cast<base::reflection::UnkReflObject*>(self->owner);
+    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(self->owner);
     UnkWriteContext_b0026 ctx;
     UnkWriteStack_b0026 stack;
     {
-        UnkWriteRoot_b0026 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(object->vf_0x0())), object), object};
+        UnkWriteRoot_b0026 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(object->refl_GetDynamicClass())), object), object};
         InitReflValueListWithRoot(&stack, &root, 2);
     }
     UnkWriter_b0026 writer;
     InitRntFileWriterAndWriteHeader(reinterpret_cast<UnkVersionWriter_A1b71*>(&writer), file,
                   reinterpret_cast<UnkVersionEntry*>(const_cast<base::reflection::CClass*>(
-                      reinterpret_cast<base::reflection::UnkReflObject*>(self->owner)->vf_0x0())));
+                      reinterpret_cast<base::reflection::ReflectedObject*>(self->owner)->refl_GetDynamicClass())));
     if (stack.count) {
         const UnkParseCallbacks* callbacks = &g_unk_71729fd068;
         ctx.callbacks.words[0] = callbacks->words[0];
@@ -518,7 +518,7 @@ void fn_7101048b94(UnkSectionGroup_b0026* self, base::global::CRntFile* file) {
         ctx.stack = &stack;
         ctx.writer = &writer;
         if (fn_710104b540(reinterpret_cast<UnkBlackboardReader_b0026*>(&ctx),
-                          static_cast<base::reflection::UnkReflObject*>(fn_71000edd0c(&writer))))
+                          static_cast<base::reflection::ReflectedObject*>(fn_71000edd0c(&writer))))
             self->field_0x60 = false;
     }
     reinterpret_cast<UnkBlackboardWriting_b0026*>(self->owner)->writing = nullptr;

@@ -28,7 +28,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGuiComponent_b0143 {
     u8 pad_0x0[0x14578];
@@ -344,24 +344,18 @@ CAttack* fn_7101109df4(UnkAttackListSelf_b0143* self, UnkKeyedAttack_b0143* key)
 }
 
 CAttack* fn_7101105148(UnkAttackListSelf_b0143* self, const char* name) {
-    u64 size = (u64)self->count << 3;
-    // Keeps the byte size as the emptiness test.
-    asm("" : "+r"(size));
-    if (size != 0) {
-        UnkAttackPtr_b0143* list = AttackList(self);
-        UnkAttackPtr_b0143* it = list;
-        do {
-            const u64* attackName = fn_7100360890(*it);
-            u64 id, keyId;
-            {
-                base::global::CRntString key(name);
-                id = NameKey(attackName);
-                keyId = key.key;
-            }
-            if (id == keyId)
-                return *it;
-            ++it;
-        } while (it != list + self->count);
+    UnkAttackPtr_b0143* list = AttackList(self);
+    // The end is taken again on every pass: the count is reloaded after the name's use count is bumped.
+    for (UnkAttackPtr_b0143* it = list; it != list + self->count; ++it) {
+        const u64* attackName = fn_7100360890(*it);
+        u64 id, keyId;
+        {
+            base::global::CRntString key(name);
+            id = NameKey(attackName);
+            keyId = key.key;
+        }
+        if (id == keyId)
+            return *it;
     }
     return nullptr;
 }
@@ -439,9 +433,9 @@ void fn_710110cc04(UnkEffectSelf_b0143* self, bool both) {
 }
 
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-void XParasiteAI_SetPrey(UnkReflObject* component, UnkActor* owner);
+void XParasiteAI_SetPrey(ReflectedObject* component, UnkActor* owner);
 void fn_71007c3a38(char* actor, void* a, void* b, void* c, u32 d, bool e);
 
 struct UnkTargetRef_b0143 {
@@ -460,10 +454,10 @@ struct UnkSwarmSelf_b0143 {
 
 void fn_710110e278(UnkSwarmSelf_b0143* self, void* a, void* b, void* c, bool flag) {
     if (self->field_0x15b0 && self->field_0x15b0->field_0x10) {
-        UnkReflObject* component = static_cast<UnkReflObject*>(self->field_0x15b0->field_0x10->field_0x240);
+        ReflectedObject* component = static_cast<ReflectedObject*>(self->field_0x15b0->field_0x10->field_0x240);
         if (!component)
             return;
-        if (fn_710009d50c(component->vf_0x0(), fn_71006e5f28()))
+        if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71006e5f28()))
             XParasiteAI_SetPrey(component, self->owner);
         return;
     }

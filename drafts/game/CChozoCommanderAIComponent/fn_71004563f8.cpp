@@ -9,7 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec3_l4563f8 {
     UnkVec3_l4563f8(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
@@ -30,7 +30,7 @@ struct UnkCommanderOwner_l4563f8 {
     void* attack;  // 0x258
 };
 
-struct UnkCommanderAttack_l4563f8 : UnkReflObject {
+struct UnkCommanderAttack_l4563f8 : ReflectedObject {
     void UpdateDirection(UnkVec3_l4563f8* direction) {
         reinterpret_cast<void (*)(UnkCommanderAttack_l4563f8*, UnkVec3_l4563f8*)>(
             (*reinterpret_cast<void***>(this))[0xf8 / 8])(this, direction);
@@ -41,7 +41,7 @@ struct UnkCommanderAI_l4563f8 {
     u8 pad_0x0[0x30];
     UnkCommanderOwner_l4563f8* owner;  // 0x30
     u8 pad_0x38[0x1110];
-    UnkReflObject* attack;  // 0x1148
+    ReflectedObject* attack;  // 0x1148
     u8 pad_0x1150[0x14d84];
     UnkVec3_l4563f8 direction;  // 0x15ed4
     f32 max_speed;              // 0x15ee0
@@ -91,8 +91,8 @@ void fn_71004563f8(UnkCommanderAI_l4563f8* self, UnkMoveStep_l4563f8* step) {
     }
     f32 speed = reinterpret_cast<UnkSpeedTrack_l4563f8*>(query.result)->speed;
     if (fn_7101136308(attack_component)) {
-        UnkReflObject* attack = self->attack;
-        if (attack && fn_710009d50c(attack->vf_0x0(), fn_7100426484()))
+        ReflectedObject* attack = self->attack;
+        if (attack && fn_710009d50c(attack->refl_GetDynamicClass(), fn_7100426484()))
             static_cast<UnkCommanderAttack_l4563f8*>(attack)->UpdateDirection(&self->direction);
     }
     step->velocity = speed * self->direction * step->dt;

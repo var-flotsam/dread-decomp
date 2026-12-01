@@ -43,7 +43,7 @@ struct UnkOwner_b257c {
     u8 pad_0x0[0x218];
     UnkEffectSink* sink;  // 0x218
     u8 pad_0x220[0x20];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkTU1123_b257c {
@@ -73,9 +73,9 @@ void fn_71007033c8(UnkTU1123_b257c* self) {
     params.kind = 0;
     __builtin_memset(&params.field_0x18, 0, 13);
     __builtin_memset(&params.field_0x28, 0, 13);
-    base::reflection::UnkReflObject* ai = self->owner->ai;
+    base::reflection::ReflectedObject* ai = self->owner->ai;
     bool set = false;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003b8554())) {
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003b8554())) {
         if (self->field_0xed && !self->field_0xec)
             set = true;
     } else if (!self->field_0xed || !self->field_0xec) {

@@ -22,7 +22,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const u64 g_unk_71016496f0;
 
@@ -31,7 +31,7 @@ void fn_710113b8cc(void* grab);
 struct UnkCommanderPlayer_l4519b8 {
     void** vtable;
     u8 pad_0x8[0x198];
-    UnkReflObject* current;  // 0x1a0
+    ReflectedObject* current;  // 0x1a0
 
     void vf_0x178() { reinterpret_cast<void (*)(UnkCommanderPlayer_l4519b8*)>(vtable[0x178 / 8])(this); }
 };
@@ -147,8 +147,8 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
     if (self->grabbing) {
         UnkCommanderPlayer_l4519b8* player = self->owner->player;
         // The player's entry is read before the player is checked, as in the original.
-        UnkReflObject* current = player->current;
-        bool ultimate = current && fn_710009d50c(current->vf_0x0(), fn_710043d5e8());
+        ReflectedObject* current = player->current;
+        bool ultimate = current && fn_710009d50c(current->refl_GetDynamicClass(), fn_710043d5e8());
         if (player && !ultimate) {
             void* grab = self->owner->grab;
             if (grab && fn_710113d83c(grab))

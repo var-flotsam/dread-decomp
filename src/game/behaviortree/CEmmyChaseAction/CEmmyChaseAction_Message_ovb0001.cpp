@@ -18,7 +18,7 @@ struct UnkIdData_ovb0001 {
     u64 hash;  // 0x30
 };
 
-struct UnkEmmyAI3_ovb0001 : base::reflection::UnkReflObject {
+struct UnkEmmyAI3_ovb0001 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146c0];
     u64 field_0x146c8;
 };
@@ -54,7 +54,7 @@ bool fn_7100513cf0(UnkEmmyChaseAction3_ovb0001* self, UnkChaseMessage_ovb0001* m
     if (message->id->hash != 0xf4061ff25a2163d6 || message->kind != 1)
         return true;
     UnkEmmyAI3_ovb0001* ai = self->owner->ai;
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
     if (message->sender && message->sender->info->id->hash == ai->field_0x146c8)
         fn_7100546654(ai);

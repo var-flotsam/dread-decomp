@@ -12,7 +12,7 @@
 
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkSource;
@@ -23,7 +23,7 @@ struct UnkStageDesc_A4_b75 {
     u64 id;
 };
 
-UnkReflObject* fn_71009c0e24(void* owner, u64 id);
+ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 
 template <const base::reflection::CClass* (*GetClass)()>
 static inline __attribute__((always_inline)) UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {
@@ -32,8 +32,8 @@ static inline __attribute__((always_inline)) UnkReflValue InvokeStage(char* obj,
     UnkStageDesc_A4_b75* const* desc =
         args[0].type ? refl_ArgValue<UnkStageDesc_A4_b75*>(&args[0]) : nullptr;
     UnkSourceArg* arg = args[1].type ? const_cast<UnkSourceArg*>(refl_ArgValue<UnkSourceArg>(&args[1])) : nullptr;
-    if (UnkReflObject* src = fn_71009c0e24(owner, (*desc)->id)) {
-        if (fn_710009d50c(src->vf_0x0(), GetClass()))
+    if (ReflectedObject* src = fn_71009c0e24(owner, (*desc)->id)) {
+        if (fn_710009d50c(src->refl_GetDynamicClass(), GetClass()))
             CNavMeshItemStage_AppendIdEntry(reinterpret_cast<UnkSource*>(src), arg);
     }
     return refl_EmptyValue();

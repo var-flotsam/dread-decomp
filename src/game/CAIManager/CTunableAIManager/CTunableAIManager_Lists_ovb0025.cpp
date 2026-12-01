@@ -29,7 +29,7 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Pool lists of render items
 
@@ -375,7 +375,7 @@ bool fn_710112baa0(void* actor);
 
 struct UnkListedEntry_b0025 {
     u8 unk_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkEmmyCheckActor_b0025 {
@@ -395,8 +395,8 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor) {
         auto* entry = reinterpret_cast<UnkListedEntry_b0025*>(*it);
         if (!entry)
             continue;
-        UnkReflObject* component = entry->component;
-        if (!component || !fn_710009d50c(component->vf_0x0(), fn_710053b934()))
+        ReflectedObject* component = entry->component;
+        if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
             continue;
         bool flag = reinterpret_cast<u8*>(component)[0x27720];
         if (flag && !fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(component)))

@@ -161,7 +161,6 @@ void fn_710118a4c0(UnkIngameMenu_ovb0168b* self) {
 
 using base::global::CFilePathStrId;
 
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 struct UnkSoundMgr;
 
 void fn_7101187e2c() {

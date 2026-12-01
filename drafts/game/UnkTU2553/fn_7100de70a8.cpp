@@ -32,7 +32,7 @@ struct UnkRefCounted_lde70a8 {
     u32 ref_count;  // 0x8
 };
 
-struct UnkActorDef_lde70a8 : base::reflection::UnkReflObject {
+struct UnkActorDef_lde70a8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x58];
     u8 field_0x60;
     u8 pad_0x61[0x67];
@@ -42,7 +42,7 @@ static_assert(__builtin_offsetof(UnkActorDef_lde70a8, field_0xc8) == 0xc8, "UnkA
 
 struct UnkActor_lde70a8 {
     u8 pad_0x0[0x28];
-    base::reflection::UnkReflObject* def;  // 0x28
+    base::reflection::ReflectedObject* def;  // 0x28
     CStrId name;                           // 0x30
     u8 pad_0x38[0x17a];
     bool field_0x1b2;
@@ -130,13 +130,13 @@ static UnkDroppedNames_lde70a8 NewDroppedNames() {
     return names;
 }
 
-static inline UnkActorDef_lde70a8* AsActorDef(base::reflection::UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_7100254b14()) ? static_cast<UnkActorDef_lde70a8*>(obj) : nullptr;
+static inline UnkActorDef_lde70a8* AsActorDef(base::reflection::ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100254b14()) ? static_cast<UnkActorDef_lde70a8*>(obj) : nullptr;
 }
 
 // Whether the actor's definition is an enabled CActorDef that is not hidden.
 static inline bool IsShownDef(UnkActor_lde70a8* actor) {
-    return actor->def && fn_710009d50c(actor->def->vf_0x0(), fn_7100254b14()) &&
+    return actor->def && fn_710009d50c(actor->def->refl_GetDynamicClass(), fn_7100254b14()) &&
            AsActorDef(actor->def)->field_0xc8 && !AsActorDef(actor->def)->field_0x60;
 }
 

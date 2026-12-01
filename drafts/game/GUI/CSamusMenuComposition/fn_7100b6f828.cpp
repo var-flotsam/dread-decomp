@@ -17,7 +17,7 @@
 
 using base::global::CStrId;
 using base::math::CVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const CVector4D g_unk_71016477b4;  // (0, 0, 0, 0)
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172765d08;
@@ -88,7 +88,7 @@ struct UnkSamusMenuListener_lb6f828 {
 
 struct UnkSamusMenuRef_lb6f828 {
     u8 pad_0x0[0x10];
-    UnkReflObject* target;  // 0x10
+    ReflectedObject* target;  // 0x10
 };
 
 struct UnkSamusMenuIngame_lb6f828 {
@@ -154,8 +154,8 @@ void fn_7100b6f828(UnkSamusMenuComposition_lb6f828* self, f32 dt) {
             self->description_timer = -1.0f;
             fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172765d08);
             auto* ingame = reinterpret_cast<UnkSamusMenuIngame_lb6f828*>(fn_7100deac84(g_unk_7101d47310));
-            UnkReflObject* description = ingame->description ? ingame->description->target : nullptr;
-            if (description && !fn_710009d50c(description->vf_0x0(),
+            ReflectedObject* description = ingame->description ? ingame->description->target : nullptr;
+            if (description && !fn_710009d50c(description->refl_GetDynamicClass(),
                                               reinterpret_cast<const base::reflection::CType*>(fn_7100b6343c())))
                 description = nullptr;
             self->description_link.Set(reinterpret_cast<UnkSamusMenuDescription_lb6f828*>(description));

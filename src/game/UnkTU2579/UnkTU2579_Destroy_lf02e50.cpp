@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_7101caa278[];
 extern char g_unk_7101caa2d8[];
@@ -41,7 +41,7 @@ struct UnkSharedPtr_lf02e50 {
 
 struct UnkSensorOwner_lf02e50 {
     char* vtable;
-    base::global::CRntVector<UnkReflObject*> sensors;  // 0x8
+    base::global::CRntVector<ReflectedObject*> sensors;  // 0x8
     base::global::CRntVector<UnkSharedPtr_lf02e50> shared;  // 0x30
     base::global::CRntDictionary<CStrId, UnkSensorEntry_lf02e50> entries;  // 0x58
 };

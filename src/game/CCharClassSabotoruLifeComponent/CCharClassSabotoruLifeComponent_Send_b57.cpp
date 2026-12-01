@@ -11,7 +11,7 @@
 
 using base::global::CStrId;
 
-struct UnkSabotoruAI_b57a4 : base::reflection::UnkReflObject {
+struct UnkSabotoruAI_b57a4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14778 - 0x8];
     u32 field_0x14778;
 };
@@ -30,7 +30,7 @@ struct UnkSabotoruLife_b57a4 {
 
 const CStrId& CCharClassSabotoruLifeComponent_GetDeadAnimOrSendDoorDeath(UnkSabotoruLife_b57a4* self, UnkSabotoruActor_b57a4* actor) {
     UnkSabotoruAI_b57a4* ai = actor->field_0x240;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_7100677dd4()) && ai->field_0x14778 == 1) {
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100677dd4()) && ai->field_0x14778 == 1) {
         if (void* target = actor->field_0x220) {
             UnkSpitSend(target, StringCrc64("door_death", 10), 0xf4061ff25a2163d6);
             return base::global::CStrId::Empty();

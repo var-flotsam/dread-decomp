@@ -67,7 +67,7 @@ static_assert(__builtin_offsetof(UnkMoveCopyFrom_l0d9a1c, field_0x7bb) == 0x7bb,
 static UnkHoldMovement_l0d9a1c* MovementOf(UnkHoldActor_l0d9a1c* actor) {
     UnkHoldMovement_l0d9a1c* movement = actor->movement;
     if (movement) {
-        const base::reflection::CClass* cls = reinterpret_cast<base::reflection::UnkReflObject*>(movement)->vf_0x0();
+        const base::reflection::CClass* cls = reinterpret_cast<base::reflection::ReflectedObject*>(movement)->refl_GetDynamicClass();
         fn_71010d68bc();
         if (!fn_710009d50c(cls, &g_unk_7172a03fd0))
             movement = nullptr;

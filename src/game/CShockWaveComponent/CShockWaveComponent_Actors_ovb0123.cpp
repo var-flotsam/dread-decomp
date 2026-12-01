@@ -16,6 +16,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CShockWaveComponent.h"
+#include "game/UnkEntityBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -204,10 +205,6 @@ void fn_71009f3f1c(UnkShockWave_ovb0123* self, UnkShockWaveDef_ovb0123* def) {
     self->field_0x29c = false;
 }
 
-struct UnkEntityBox {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 struct UnkEntityBounds;
 bool fn_7100126af0(const UnkVec3f* center, const UnkEntityBox* box, f32 radius);
 

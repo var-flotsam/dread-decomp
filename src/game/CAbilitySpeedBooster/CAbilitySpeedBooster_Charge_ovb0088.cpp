@@ -205,7 +205,7 @@ void CAbilitySpeedBooster_UpdateActivationTime(UnkSpeedBoosterAbility_ovb0088* s
 
 // ---- The end of a boost ----
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkOwner;
 struct UnkActorTarget;
@@ -215,7 +215,7 @@ struct UnkV4_b47;
 
 struct UnkSpeedBoosterEndActor_ovb0088 {
     u8 pad_0x0[0x228];
-    UnkReflObject* model_updater;  // 0x228
+    ReflectedObject* model_updater;  // 0x228
 };
 
 struct UnkSpeedBoosterEndHolder_ovb0088 {
@@ -259,8 +259,8 @@ static_assert(__builtin_offsetof(UnkSpeedBoosterEnd_ovb0088, boost) == 0x3b8, "l
 
 void fn_71002f9de8(UnkSpeedBoosterEnd_ovb0088* self, UnkActor* other);
 
-static inline void ResetModel(UnkReflObject* comp) {
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_7100939af4()))
+static inline void ResetModel(ReflectedObject* comp) {
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         fn_710093adc0(comp, &g_unk_7101649044, g_unk_7101649054, 0.0f);
 }
 
@@ -312,7 +312,7 @@ struct UnkSpeedBoosterGlowActor_ovb0088 {
     u8 pad_0x0[0x200];
     UnkSpeedBoosterGlowMovement_ovb0088* movement;  // 0x200
     u8 pad_0x208[0x20];
-    UnkReflObject* model_updater;  // 0x228
+    ReflectedObject* model_updater;  // 0x228
 };
 
 struct UnkSpeedBoosterGlowOwner_ovb0088 {
@@ -364,8 +364,8 @@ void CAbilitySpeedBooster_UpdateModelTint(UnkSpeedBoosterGlow_ovb0088* self, f32
     f32 t = sinf(self->phase) * 0.5f + 0.5f;
     UnkV4_b47 colour = to * t + from * (1.0f - t);
     UnkV4_b47 extra = zero_a * t + zero_b * (1.0f - t);
-    UnkReflObject* comp = actor->model_updater;
-    if (comp && !fn_710009d50c(comp->vf_0x0(), fn_7100939af4()))
+    ReflectedObject* comp = actor->model_updater;
+    if (comp && !fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         comp = nullptr;
     fn_710093adc0(comp, &colour, &extra, -1.0f);
 }

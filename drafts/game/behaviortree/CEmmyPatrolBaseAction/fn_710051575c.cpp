@@ -45,7 +45,7 @@ struct UnkEmmyNode_l51575c {
     UnkEmmyNode_l51575c* next;
 };
 
-struct UnkEmmyAI_l51575c : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l51575c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14720];
     UnkNodeList_l51575c<UnkEmmyNode_l51575c> nodes;  // 0x14728
     u8 pad_0x14748[0x18];
@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkPatrolBase_l51575c, field_0x11c) == 0x11c, "
 
 // The AI component when it is a CEmmyAIComponent, else null.
 static inline UnkEmmyAI_l51575c* AsEmmy(UnkEmmyAI_l51575c* ai) {
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? ai : nullptr;
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
 }
 
 void fn_710051575c(UnkPatrolBase_l51575c* self) {

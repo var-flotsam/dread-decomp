@@ -9,15 +9,15 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_71005824cc(UnkReflObject* ai, void* arg);
+bool fn_71005824cc(ReflectedObject* ai, void* arg);
 
 struct UnkGobblerActor_A3_b66 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* track;  // +0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // +0x240
+    ReflectedObject* ai;  // +0x240
 };
 
 struct UnkGobblerOther_A3_b66 {
@@ -34,8 +34,8 @@ u32 fn_71005816d4(void* self, UnkGobblerActor_A3_b66* actor, UnkGobblerOther_A3_
                   UnkGobblerArg_A3_b66* arg) {
     UnkAnimationComponent* track = actor->track;
     void* target = other ? other->field_0x2f8 : nullptr;
-    UnkReflObject* ai = actor->ai;
-    UnkReflObject* gobbler = ai && fn_710009d50c(ai->vf_0x0(), fn_7100581a4c()) ? ai : nullptr;
+    ReflectedObject* ai = actor->ai;
+    ReflectedObject* gobbler = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100581a4c()) ? ai : nullptr;
     if (track && fn_710117b348(track, fn_7100ce9338()))
         return 2;
     if (!arg || !gobbler)

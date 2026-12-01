@@ -18,6 +18,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -139,7 +140,6 @@ void fn_7100eecd08(UnkMgrReset_b189* self) {
 
 // ---- fn_7100ee48ec ----
 using UnkPathIdMember_b189 = base::UnkStrIdMemberOf<g_file_path_pool>;
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 struct UnkMgrPaths_b189 {
     u8 pad_0x0[0x3b8];
@@ -287,7 +287,6 @@ UnkReflValue fn_7100ef11f4(void*, char* obj, UnkReflValue* const* args) {
 // ---- fn_7100ef1d24: sets the number of sub-area records ----
 struct UnkGeneratorRecord_ovb0120;
 struct UnkSubAreaRecord_0x188;
-void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 struct UnkSubAreaRecord_0x188 {
     u8 data[0x188];
     UnkSubAreaRecord_0x188() { fn_7100fa99bc(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this)); }
@@ -572,7 +571,6 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
 struct UnkIdSet;
 struct UnkPoppedRequest;
 
-void fn_7100ee6884(CSubAreaManager* self);
 
 // What the request id's lookup hands back (+0x38 holds the previous state's data).
 struct UnkSubareaNamedEntry;

@@ -3,6 +3,7 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkFilePathList_b0248.h"
 #include "game/UnkListedPath_b0248.h"
 #include "game/UnkRegistryHandler_b0248.h"
 #include "game/UnkRegistryNode_b0248.h"
@@ -13,26 +14,6 @@
 #include "base/UnkVtableList.h"
 
 using base::UnkStrIdMemberOf;
-
-struct UnkFilePathList_b0248 : base::UnkVtableList<UnkListedPath_b0248> {
-    UnkFilePathList_b0248() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_b0248() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath_b0248* n = head; n;) {
-            UnkListedPath_b0248* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 bool ListRegistryHandlerPathsAtDepth(UnkRegistry_b0248* self, UnkRegistryHandler_b0248* handler, UnkListedPath_b0248* path, u32 depth,
                    UnkFilePathList_b0248* out) {

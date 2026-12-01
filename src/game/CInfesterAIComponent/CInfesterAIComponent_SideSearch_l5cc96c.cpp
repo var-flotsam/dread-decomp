@@ -17,7 +17,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAIPathFollower;
 
@@ -45,9 +45,9 @@ struct UnkInfesterOwner_l5cc96c {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 static inline CVector3D UnkTranslation(const UnkActor* actor) {
@@ -73,18 +73,18 @@ struct UnkInfesterSelf_l5cc96c {
 };
 
 UnkVec2f_A5 fn_71005cc96c(UnkInfesterSelf_l5cc96c* self, u32* forward) {
-    UnkReflObject* mv = self->owner->movement;
-    UnkReflObject* movement_obj = mv && fn_710009d50c(mv->vf_0x0(), fn_71010c74e0()) ? mv : nullptr;
+    ReflectedObject* mv = self->owner->movement;
+    ReflectedObject* movement_obj = mv && fn_710009d50c(mv->refl_GetDynamicClass(), fn_71010c74e0()) ? mv : nullptr;
     UnkInfesterMovement_l5cc96c* movement = reinterpret_cast<UnkInfesterMovement_l5cc96c*>(movement_obj);
     u32 kind = fn_71010cc3a4(movement);
     UnkInfesterPathState_l5cc96c* state = kind == 1 ? &movement->state : nullptr;
     if (!movement || kind != 1)
         return UnkVec2f_A5(0.0f, 0.0f);
 
-    UnkReflObject* o = self->owner->ai;
-    UnkReflObject* ai = nullptr;
+    ReflectedObject* o = self->owner->ai;
+    ReflectedObject* ai = nullptr;
     if (o) {
-        const CType* type = o->vf_0x0();
+        const CType* type = o->refl_GetDynamicClass();
         fn_71005ca678();
         ai = fn_710009d50c(type, &g_unk_71726ec448) ? o : nullptr;
     }

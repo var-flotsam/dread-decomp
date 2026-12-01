@@ -5,3 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a87000[];  // The class's vtables (primary at +0x10, secondary at +0x180).
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_71009a1f40(void* p);

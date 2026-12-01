@@ -8,10 +8,12 @@
 // plus a pointer.
 //
 // AttributeKey, Attributes and TypedValueRef are our names for what they hold; the engine's names
-// for them are not known.
+// for them are not known. An attribute's value is a base::reflection::CTypedValue (the engine's name,
+// base/reflection/CTypedValue.h).
 
 #include <initializer_list>
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CName.h"
@@ -21,27 +23,48 @@
 #include "base/math/CVector4D.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/CPointerType.h"
+#include "base/reflection/CTypedValue.h"
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/UnkReflTypeOf.h"  // the value types' getters by address, for the sources that still name them so
 #include "types.h"
 
 namespace base::reflection {
 
+// What an element's attributes belong to (the engine's enum, registered by src/game_s1/fn_7100094300.cpp with
+// these four names and values).
+enum class EAttributeTarget : u32 {
+    Type = 0,
+    Variable = 1,
+    Function = 2,
+    FunctionParameter = 3,
+};
+
 // An attribute key: a guarded static built by its getter (refl_GetAttrKey<G>, UnkReflStatics.h)
-// from its name and its value type's descriptor. The destructor is out of line.
+// from its name and its value type's descriptor. The destructor is out of line. The attribute registry
+// keeps a copy of every key (fn_710008f3b0 hands each key's getter result to fn_71000a5174, which appends
+// the key's five members to the registry's keys by name); the attribute insertion and the attribute digest
+// read the copies.
 struct AttributeKey {
     base::global::CStrId name;
     const CType* type;  // the value type
-    // What the attribute may be attached to, a bit per base::reflection::EAttributeTarget. An inference: no
-    // code that reads the key's own word is matched yet. The insertion (src/base/reflection/Attributes.cpp)
-    // tests the registry's record of a known attribute, which has this layout (the type at +0x8, the targets
-    // at +0x10, a flag at +0x14, 0x18 bytes), and the keys' values are small masks: 0x2 in most, then 0x1,
-    // 0x8, 0x6, 0x3, 0xa, 0xf and 0x4.
+    // What the attribute may be attached to, a bit per EAttributeTarget. The insertion
+    // (src/base/reflection/UnkReflAttrs.cpp) takes a new value only when the registry's copy has the bit of
+    // the element's target; the keys' values are small masks: 0x2 (Variable) in most, then 0x1, 0x8, 0x6,
+    // 0x3, 0xa, 0xf and 0x4.
     u32 targets;
-    u16 field_0x14;
+    // Set by the registration (fn_71000a5174) when the key is registered while g_unk_7101d5bdd8, the
+    // "_EditorOnly" default, is on (the same global marks the types registered then "_EditorOnly",
+    // fn_710009ec00); the insertion takes no new value under such a key. The name is inferred.
+    bool editor_only;
+    // Whether the attribute's value goes into its element's digest: HashFlaggedAttributeKeysAndValues
+    // (src/game/UnkTU70/UnkTU70_Digest_l093bb8.cpp) hashes the key and the value of exactly the attributes whose
+    // registry copy has it set. Set by 13 keys (Version, Name, IsLink, Persistence, sSerializationType,
+    // sBinaryDeserialize, bBinaryDumpable, eLinkTarget, ...; HashedAttributeKey in UnkReflStatics.h). The name
+    // is inferred.
+    bool hashed;
 
     AttributeKey(const base::global::CStrId& name, const CType* type, u32 targets)
-        : name(name), type(type), targets(targets), field_0x14(0) {}
+        : name(name), type(type), targets(targets), editor_only(false), hashed(false) {}
     ~AttributeKey();
 };
 static_assert(sizeof(AttributeKey) == 0x18, "AttributeKey layout");
@@ -359,10 +382,19 @@ struct TypedAttrKey {
     const CType* type;
 };
 
-// An element's attributes: values under their keys' names. Only its size is written here (its layout
-// is in src/base/reflection/Attributes.cpp, which defines the insertion).
+// An element's attributes (0x38 bytes): values under their keys' names, created empty by the element (a type's
+// on first use, TypeAttributes, fn_710009dd6c; a field's two by its constructor, fn_71000e6e4c). The insertion
+// is SetAttribute (src/base/reflection/UnkReflAttrs.cpp).
 struct Attributes {
-    u8 unk_0x0[0x38];
+    // The values under their keys' names (base::global::CRntSmallDictionary<base::global::CStrId,
+    // base::reflection::CTypedValue>, one of the dictionaries the reflection registers).
+    global::CRntSmallDictionary<global::CStrId, CTypedValue> values;
+    // The type a new value is converted to when the registry names none for its key: the field's own type in
+    // a field's first container, null in a type's and in a field's second (fn_710009dd6c, fn_71000e6e4c).
+    const CType* default_type;
+    // The element the attributes belong to; a key whose targets lack it takes no value. A type's are Type, a
+    // field's two are Variable.
+    EAttributeTarget target;
 
     template <class T>
     void Add(const AttributeKey& key, const T& value) {
@@ -383,6 +415,7 @@ struct Attributes {
         SetAttribute(this, key, TypedValueRef{Get(), &value});
     }
 };
+static_assert(sizeof(Attributes) == 0x38, "Attributes layout");
 
 struct CVariable {
     u8 unk_0x0[0x38];

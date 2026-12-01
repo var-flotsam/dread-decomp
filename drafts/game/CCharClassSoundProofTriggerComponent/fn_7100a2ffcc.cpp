@@ -63,7 +63,7 @@ struct UnkSoundProofLink_l2ffcc : UnkSoundProofLinkBase_l2ffcc {
 };
 static_assert(sizeof(UnkSoundProofLink_l2ffcc) == 0x40, "UnkSoundProofLink_l2ffcc layout");
 
-struct UnkSoundProofEntity_l2ffcc : base::reflection::UnkReflObject {
+struct UnkSoundProofEntity_l2ffcc : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1ac];
     bool field_0x1b4;
     u8 pad_0x1b5[0x103];
@@ -139,7 +139,7 @@ void fn_7100a2ffcc(UnkSoundProofTrigger_l2ffcc* self) {
             if (fn_7100a30948(&self->links, reinterpret_cast<UnkLink_ovb0130*>(&link)))
                 continue;
         }
-        if (!fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()))
+        if (!fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         if (!entity->field_0x1b4)
             continue;

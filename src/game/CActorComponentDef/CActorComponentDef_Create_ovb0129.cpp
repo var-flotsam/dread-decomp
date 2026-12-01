@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CActorComponentDef.h"
 #include "game/UnkComponentDef_b0129.h"
 #include "game/UnkHashData_b0129.h"
 #include "game/UnkKeyId_b0129.h"
@@ -19,7 +20,7 @@
 #include "types.h"
 #include "base/UnkFileReader.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // This unit's parser callbacks.
 extern UnkParseCallbacks g_unk_71726a0058 __attribute__((visibility("hidden")));
@@ -34,7 +35,7 @@ static inline s32 Parse(UnkFileReader* reader, UnkReadTarget* target) {
 // Reads the object from a length-prefixed block of `file` (a 32-bit length, then the block, which a
 // reader copy parses from the current position); the file is moved past the block. True when the
 // block is empty.
-bool fn_710025435c(UnkReflObject* self, base::global::CRntFile* file) {
+bool fn_710025435c(ReflectedObject* self, base::global::CRntFile* file) {
     s32 length = 0;
     UnkFileReader reader;
     CRntFile_Read(file, &length, 4, 1);
@@ -47,7 +48,7 @@ bool fn_710025435c(UnkReflObject* self, base::global::CRntFile* file) {
     fn_710000ccd8(&reader);
     UnkReadTarget target;
     {
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;
@@ -71,9 +72,6 @@ bool fn_710025435c(UnkReflObject* self, base::global::CRntFile* file) {
     return ok;
 }
 
-// The definition class registered for a class (by its type id), not decompiled here.
-struct UnkRegClass_b0129;
-UnkRegClass_b0129* fn_7100253834(const UnkKeyId_b0129* id);
 
 // The registered definition class's type (fn_7100254534 inlined: the class getter, then its type).
 extern char g_unk_71726a00e8[] __attribute__((visibility("hidden")));

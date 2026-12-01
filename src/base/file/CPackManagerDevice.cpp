@@ -10,6 +10,7 @@
 #include "base/CDeviceQueue.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkFilePathList_71000839a0.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkVtableList.h"
 #include "base/file/UnkFileDevice.h"
@@ -18,6 +19,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkIdTextData.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
 #include "game/UnkTU67.h"
 #include "types.h"
@@ -116,8 +118,6 @@ static inline const char* PathText(const CFilePathStrId& id) {
 // The pack sets object (base/file/UnkFileDevice.h).
 
 // The pack sets singleton (created on first use).
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
-
 static inline UnkFileDevice* PackSets() {
     if (!g_unk_7101d4d828) {
         auto* p = static_cast<UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
@@ -190,27 +190,6 @@ void fn_7100089af8(void* arg) {
         fn_71000898c8(self);
     }
 }
-
-// A list of path ids (its destructor is fn_7100087cf8; src/game/UnkResourceGroup.cpp has the same).
-struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
 
 // Queues every file of the pack set `path` (value 9, no words). False when the set can't be listed.
 bool fn_7100089cf8(UnkFileDevice* self, const CFilePathStrId& path) {

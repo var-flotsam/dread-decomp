@@ -38,7 +38,7 @@ inline void SetHandle_l83b83c(UnkStrIdHandle& dst, const CStrId& id) {
 }
 
 // A reflected type as the factory reads it: the object's size and its in-place constructor.
-struct UnkGunType_l83b83c : base::reflection::UnkReflObject {
+struct UnkGunType_l83b83c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     u64 size;  // 0x18
     u8 pad_0x20[0x8];
@@ -222,7 +222,7 @@ UnkSecondaryGun_l83b83c* CGunComponent_CreateGunByTypeNameAndAddToSlot(char* sel
     const UnkGunType_l83b83c* type = FindType_l83b83c(b);
     if (!type)
         return nullptr;
-    if (!fn_710009d50c(type->vf_0x0(), fn_7100096100()))
+    if (!fn_710009d50c(type->refl_GetDynamicClass(), fn_7100096100()))
         return nullptr;
     if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(type), fn_710085c56c()))
         return nullptr;

@@ -328,7 +328,7 @@ void CModelUpdaterComponent_QueueProceduralNodeMove(UnkModelUpdaterEvents_ovb003
 
 struct UnkStruct_7100233684;
 namespace base::reflection {
-class UnkReflObject;
+class ReflectedObject;
 }
 
 struct UnkTriple_ovb0032 {

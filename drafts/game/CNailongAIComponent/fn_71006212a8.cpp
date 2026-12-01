@@ -19,7 +19,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A list of nodes (link at +8) freed through the allocator.
 struct UnkAttackNodeList_l6212a8 : base::UnkVtableList<void> {
@@ -108,7 +108,7 @@ struct UnkNailongOwner_l6212a8 {
 };
 static_assert(__builtin_offsetof(UnkNailongOwner_l6212a8, attack_component) == 0x278, "layout");
 
-struct UnkNailongAI_l6212a8 : UnkReflObject {
+struct UnkNailongAI_l6212a8 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkNailongOwner_l6212a8* owner;  // 0x30
     u8 pad_0x38[0x1140 - 0x38];
@@ -140,7 +140,7 @@ void fn_710110592c(UnkNailongAI_l6212a8* ai, UnkNailongAttack_l6212a8* attack);
 static inline UnkNailongAI_l6212a8* AsNailongAI(UnkNailongAI_l6212a8* object) {
     if (!object)
         return nullptr;
-    const CType* type = object->vf_0x0();
+    const CType* type = object->refl_GetDynamicClass();
     fn_710061f464();
     return fn_710009d50c(type, &g_unk_71726f7e68) ? object : nullptr;
 }

@@ -98,8 +98,8 @@ static inline bool HyperBeamFiring_l9ec09c(UnkShotGun_l9ec09c* gun) {
     const CStrId* current = fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun));
     if (!SameId_l9ec09c(*current, GameManagerIdTable().field_0x1848))
         return false;
-    base::reflection::UnkReflObject* beam = static_cast<base::reflection::UnkReflObject*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
-    if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
+    base::reflection::ReflectedObject* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
+    if (beam && !fn_710009d50c(beam->refl_GetDynamicClass(), fn_71008424e8()))
         beam = nullptr;
     return fn_7100845fac(beam);
 }

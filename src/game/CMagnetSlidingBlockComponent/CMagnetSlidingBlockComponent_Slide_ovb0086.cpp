@@ -256,13 +256,19 @@ void fn_7100921248(UnkMagnetSlidingBlock_b0086* self, f32 target) {
     }
 }
 
+// The part of a collected collision record the block reads: its broadphase object.
+struct UnkMagnetColliderRecord_b0086 {
+    u8 pad_0x0[0x28];
+    UnkEntry* field_0x28;  // 0x28
+};
+
 // Turns the block's colliders on or off and applies the matching speed (zero while the timer at
 // +0x358 runs, as fn_710092103c).
 void CMagnetSlidingBlockComponent_SetCollidersAndSpeed(UnkMagnetSlidingBlock_b0086* self, bool on) {
     UnkOut_71008651c8 found(0xf);
     CCollisionComponent_CollectRecordsBySecondaryId(self->owner->colliders, &g_unk_71727375d0, &found);
     for (UnkStruct_71008651c8_Entry** it = found.data; it != found.data + found.count; ++it)
-        fn_7100d35a98(*reinterpret_cast<UnkEntry**>(reinterpret_cast<char*>(*it) + 0x28), on);
+        fn_7100d35a98(reinterpret_cast<UnkMagnetColliderRecord_b0086*>(*it)->field_0x28, on);
     self->speed = on ? 1.0f : 0.0f;
     if (fn_710002fb70(self->timer))
         self->speed = 0.0f;

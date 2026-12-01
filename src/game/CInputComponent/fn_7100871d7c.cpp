@@ -38,12 +38,10 @@ void fn_7100871d7c(UnkInputComponentState* self) {
     self->field_0x9e0 = 0;
     for (; node; node = node->next)
         node->listener->field_0x3c = 0;
-    bool* flags = self->flags;
-    if (flags[0] || flags[4] || flags[3] || flags[1] || flags[2]) {
-        // The flags' address is kept: the five are cleared through it (the last one first).
-        asm("" : "+r"(flags));
-        flags[4] = false;
-        *reinterpret_cast<u32*>(flags) = 0;
+    if (self->flags[0] || self->flags[4] || self->flags[3] || self->flags[1] || self->flags[2]) {
+        // The five flags are cleared together.
+        for (bool& flag : self->flags)
+            flag = false;
     }
 }
 
@@ -54,12 +52,10 @@ void fn_71008721e4(UnkInputComponentState* self) {
     self->field_0x9e0 = 0;
     for (; node; node = node->next)
         node->listener->field_0x3c = 0;
-    bool* flags = self->flags;
-    if (flags[0] || flags[4] || flags[3] || flags[1] || flags[2]) {
-        // The flags' address is kept: the five are cleared through it (the last one first).
-        asm("" : "+r"(flags));
-        flags[4] = false;
-        *reinterpret_cast<u32*>(flags) = 0;
+    if (self->flags[0] || self->flags[4] || self->flags[3] || self->flags[1] || self->flags[2]) {
+        // All five flags are cleared together.
+        for (u32 i = 0; i < 5; ++i)
+            self->flags[i] = false;
     }
 }
 

@@ -5,20 +5,20 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSensorOwner_b0238 {
     void* vtable;
-    base::global::CRntVector<UnkReflObject*> sensors;  // 0x8
+    base::global::CRntVector<ReflectedObject*> sensors;  // 0x8
 };
 
-static inline UnkReflObject* AsSensor(UnkReflObject* obj) {
+static inline ReflectedObject* AsSensor(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), fn_7100f03390()) ? obj : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100f03390()) ? obj : nullptr;
 }
 
-void fn_7100f0305c(UnkSensorOwner_b0238* self, UnkReflObject* obj) {
-    UnkReflObject* sensor = AsSensor(obj);
+void fn_7100f0305c(UnkSensorOwner_b0238* self, ReflectedObject* obj) {
+    ReflectedObject* sensor = AsSensor(obj);
     self->sensors.PushBack(sensor);
 }

@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayer;
 
@@ -33,7 +33,7 @@ struct UnkLockOnMovement_ovb0121 {
 struct UnkAbility;
 struct UnkAbilitySet;
 // The ability named by the id `id` points at (src/game/CProjectileMovement/CProjectileMovement_HitAbility_b46.cpp).
-void CAbilityMultiLockon_AddFadingObject(UnkReflObject* ability, void* lock);
+void CAbilityMultiLockon_AddFadingObject(ReflectedObject* ability, void* lock);
 
 void fn_7100ab6bb8(UnkLockOnMovement_ovb0121* self) {
     if (!self->lock)
@@ -45,11 +45,11 @@ void fn_7100ab6bb8(UnkLockOnMovement_ovb0121* self) {
     if (!abilities)
         return;
     static CStrId s_name("MultiLockon", true);
-    auto* ability = reinterpret_cast<UnkReflObject*>(
+    auto* ability = reinterpret_cast<ReflectedObject*>(
         fn_71003012f8(static_cast<UnkAbilitySet*>(abilities), reinterpret_cast<u64>(&s_name)));
     if (!ability)
         return;
-    if (!fn_710009d50c(ability->vf_0x0(), fn_7100316638()))
+    if (!fn_710009d50c(ability->refl_GetDynamicClass(), fn_7100316638()))
         return;
     CAbilityMultiLockon_AddFadingObject(ability, self->lock);
     self->lock = nullptr;
@@ -71,7 +71,7 @@ struct UnkLockOnCharClass_ovb0121 {
 
 struct UnkLockOnInit_ovb0121 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x571 - 0x18];
     bool field_0x571;
     u8 pad_0x572[0x620 - 0x572];
@@ -89,10 +89,10 @@ static_assert(__builtin_offsetof(UnkLockOnInit_ovb0121, effect) == 0x860, "layou
 
 bool fn_7100aba508(UnkLockOnInit_ovb0121* self);
 
-static inline UnkLockOnCharClass_ovb0121* AsLockOn(UnkReflObject* obj) {
+static inline UnkLockOnCharClass_ovb0121* AsLockOn(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
-    const CType* type = obj->vf_0x0();
+    const CType* type = obj->refl_GetDynamicClass();
     fn_7100ab4bc0();
     return fn_710009d50c(type, &g_unk_7172754a80) ? reinterpret_cast<UnkLockOnCharClass_ovb0121*>(obj) : nullptr;
 }

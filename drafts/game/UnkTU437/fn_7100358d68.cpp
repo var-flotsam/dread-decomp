@@ -7,14 +7,14 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFilterOwner {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkFilterComponent : UnkReflObject {
+struct UnkFilterComponent : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkFilterOwner* owner;  // 0x30
 };
@@ -75,7 +75,7 @@ bool fn_7100358d68(UnkHitFilter* self, UnkFilterMessage* msg) {
         const CClass* cls = *cit;
         bool playing = false;
         UnkFilterComponent* component = HitComponent(msg);
-        if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44()) && component->owner &&
+        if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) && component->owner &&
             component->owner->animation)
             playing = fn_710117b348(component->owner->animation, cls);
         result = result ? !playing : false;

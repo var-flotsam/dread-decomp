@@ -9,7 +9,7 @@
 #include "types.h"
 #include "game/UnkComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLightingDesc3 {
     u8 pad_0x0[0x30];
@@ -32,34 +32,28 @@ struct UnkLightingLight3 {
 
 struct UnkLightingComponent3 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x30];
     UnkStrIdPathResource field_0x48;
     UnkLightingLight3** lights;  // 0x60
     u32 count;                   // 0x68
     u8 pad_0x6c[0x1c];
-    UnkReflObject* lighting;  // 0x88, the object as a CCharClassLightingComponent
+    ReflectedObject* lighting;  // 0x88, the object as a CCharClassLightingComponent
 };
 
 void fn_71008e61f4(UnkLightingLight3* light, f32 a, f32 b);
 
 // Applies `a` and `b` (fn_71008e61f4) to each light whose definition is `id`.
 void fn_71008e7f98(UnkLightingComponent3* self, const u64* id, f32 a, f32 b) {
-    u32 count = self->count;
-    if (count == 0)
-        return;
     UnkLightingLight3** it = self->lights;
-    u64 size = (u64)count * sizeof(*it);
-    asm("" : "+r"(size));
-    do {
+    UnkLightingLight3** end = it + self->count;
+    for (; it != end; ++it) {
         UnkLightingLight3* light = *it;
         UnkLightingDesc3* desc = light->holder->desc;
         u64 key = *id;
         if (desc->id == key)
             fn_71008e61f4(light, a, b);
-        ++it;
-        size -= sizeof(*it);
-    } while (size != 0);
+    }
 }
 
 // The destructor body: drops the resource at +0x48, releases and deletes every light, empties the
@@ -69,16 +63,14 @@ void fn_71008e7bc0(UnkLightingComponent3* self) {
     u32 count = self->count;
     if (count != 0) {
         UnkLightingLight3** it = self->lights;
-        u64 size = (u64)count * sizeof(*it);
-        asm("" : "+r"(size));
+        UnkLightingLight3** end = it + count;
         do {
             UnkLightingLight3* light = *it;
             light->vf_0x20();
             if (light)
                 light->Delete();
             ++it;
-            size -= sizeof(*it);
-        } while (size != 0);
+        } while (it != end);
     }
     self->count = 0;
     fn_710024f910(self);
@@ -90,9 +82,9 @@ extern __attribute__((visibility("hidden"))) base::reflection::CClass g_unk_7172
 // +0x88 and passes its +0x58 to fn_71008e756c, else clears the cache.
 bool fn_71008e74f0(UnkLightingComponent3* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->object;
+    ReflectedObject* object = self->object;
     if (object) {
-        const base::reflection::CClass* type = object->vf_0x0();
+        const base::reflection::CClass* type = object->refl_GetDynamicClass();
         fn_71008e6bd0();
         if (fn_710009d50c(type, &g_unk_7172732948)) {
             self->lighting = object;

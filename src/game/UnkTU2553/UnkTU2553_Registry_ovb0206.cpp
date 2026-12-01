@@ -154,7 +154,6 @@ void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
 void fn_71011a2dac(UnkGameManagerSub_0x608* env);
 void fn_7100dea304(UnkGameManager* self, void* object);
 void fn_7100dec088(UnkGameManager* self);
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 struct UnkNode_decc8c {
     struct UnkEntry {
@@ -328,9 +327,6 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         }
     }
 };
-
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
-bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);
 
 static inline base::file::UnkFileDevice* PackSets_e00b48() {
     base::file::UnkFileDevice* object = g_unk_7101d4d828;
@@ -781,7 +777,7 @@ void fn_7100dea304(UnkGameManager* self, void* entity) {
 // two hash maps, they go to the per-kind objects and the GUI, are told to stop, and are released) and
 // empties the list. Names and layouts are placeholders.
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKeyMap_b60;
 struct UnkKeyNode_b60;
@@ -830,7 +826,7 @@ void fn_7100de6ee8(UnkGameManager* self) {
             UnkCharClass_de6ee8* char_class = object->field_0x28;
             if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_71011abbd4()) && char_class->kind != 1)
                 fn_7100d8ba60(self->field_0x2848 + ((u64)char_class->kind << 8), object);
-            fn_7101198450(g_unk_7101d47330, reinterpret_cast<UnkReflObject*>(object));
+            fn_7101198450(g_unk_7101d47330, reinterpret_cast<ReflectedObject*>(object));
         }
         if (object->field_0x1b2)
             fn_71002329e8(reinterpret_cast<UnkActor_71002329e8*>(object));

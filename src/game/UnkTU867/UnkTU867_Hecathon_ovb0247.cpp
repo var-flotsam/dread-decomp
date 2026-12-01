@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHecathonComponent_b0247 {
     virtual const base::reflection::CType* vf_0x0();

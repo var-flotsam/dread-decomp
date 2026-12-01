@@ -19,7 +19,7 @@
 
 using base::global::CFilePathStrId;
 using base::math::CVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkModel;
 
@@ -93,7 +93,7 @@ struct UnkPlanktonModelView_l80ca2c {
 struct UnkPlanktonFX_l80ca2c {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x30];
     CFilePathStrId path_0x48;
     UnkFixedVector_l808234<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
@@ -112,8 +112,8 @@ static inline UnkModelData* Data_l80ca2c(UnkModel* model) {
 
 bool fn_710080ca2c(UnkPlanktonFX_l80ca2c* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->char_class;
-    UnkReflObject* cast = object && fn_710009d50c(object->vf_0x0(), fn_7100805e14()) ? object : nullptr;
+    ReflectedObject* object = self->char_class;
+    ReflectedObject* cast = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100805e14()) ? object : nullptr;
     self->char_class = cast;
     self->path_0x48 = CFilePathStrId(reinterpret_cast<UnkCharClassPlanktonFX_l80ca2c*>(cast)->path);
     if (!self->model) {

@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::UnkReflValue;
 
 struct UnkTypedRefWriter_ovb0243;
@@ -61,7 +61,7 @@ struct UnkBaseContext_f2af4 {
     }* source;  // 0x20
 };
 
-UnkReflValue fn_71000e8044(void* cls, const UnkReflAttrKey& key);
+UnkReflValue fn_71000e8044(void* cls, const AttributeKey& key);
 
 // Whether the class of the innermost context's source has the attribute "bBinaryDumpable" set.
 bool fn_71000f2af4(UnkTypedRefWriter_ovb0243* self) {

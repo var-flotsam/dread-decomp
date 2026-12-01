@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkEntityBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -57,10 +58,6 @@ struct UnkPoolList_ovb0069 : base::UnkVtableList<UnkPoolNode_ovb0069> {
     }
 };
 
-struct UnkEntityBox {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 struct UnkEntityBounds;
 
 struct UnkContactPoint_ovb0069 {

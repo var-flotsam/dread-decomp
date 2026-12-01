@@ -17,7 +17,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // An optional value: the value, then whether it is set.
 template <class T>
@@ -169,7 +169,7 @@ static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a1c40, node) == 0x98, "l
 static_assert(__builtin_offsetof(UnkFollowPathRequest_l5a1c40, list) == 0xd0, "layout");
 static_assert(sizeof(UnkFollowPathRequest_l5a1c40) == 0x108, "layout");
 
-struct UnkShockerAI_l5a1c40 : UnkReflObject {
+struct UnkShockerAI_l5a1c40 : ReflectedObject {
     u8 pad_0x8[0x1350 - 0x8];
     u8 target_part[0x13b8 - 0x1350];  // 0x1350
     u32 path_index;                    // 0x13b8
@@ -179,19 +179,19 @@ struct UnkShockerAI_l5a1c40 : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkShockerAI_l5a1c40, direction) == 0x1467c, "layout");
 
-struct UnkShockerNavClass_l5a1c40 : UnkReflObject {
+struct UnkShockerNavClass_l5a1c40 : ReflectedObject {
     u8 pad_0x8[0x74 - 0x8];
     bool field_0x74;
 };
 
 struct UnkShockerNavigation_l5a1c40 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
 };
 
 struct UnkShockerOwner_l5a1c40 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     UnkShockerNavigation_l5a1c40* navigation;  // 0x298
 };
@@ -222,15 +222,15 @@ static inline bool NotZero_l5a1c40(f32 v) {
 void fn_71005a1c40(UnkShockerFollowPath_l5a1c40* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     auto* ai = static_cast<UnkShockerAI_l5a1c40*>(self->owner->ai);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71005a2224()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a2224()))
         ai = nullptr;
     UnkShockerNavigation_l5a1c40* navigation = self->owner->navigation;
     if (!navigation)
         return;
-    UnkReflObject* char_class = navigation->char_class;
+    ReflectedObject* char_class = navigation->char_class;
     if (!char_class)
         return;
-    bool is_nav = fn_710009d50c(char_class->vf_0x0(), fn_71006f5fbc());
+    bool is_nav = fn_710009d50c(char_class->refl_GetDynamicClass(), fn_71006f5fbc());
     auto* nav_class = is_nav ? static_cast<UnkShockerNavClass_l5a1c40*>(char_class) : nullptr;
     if (!ai || !is_nav)
         return;

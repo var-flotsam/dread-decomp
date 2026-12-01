@@ -8,7 +8,7 @@
 #include "game/UnkTU53.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKiStrikeXY_l436c80 {
     f32 x, y;
@@ -42,8 +42,8 @@ struct UnkKiStrike_l436c80 {
 void fn_7100436c80(UnkKiStrike_l436c80* self, UnkKiStrikeBox_l436c80* box) {
     if (self->state == 5)
         return;
-    UnkReflObject* obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_710044e708()))
+    ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return;
     UnkKiStrikeAI_l436c80* ai = reinterpret_cast<UnkKiStrikeAI_l436c80*>(obj);
     UnkKiStrikeXY_l436c80 spot = ai->spot;

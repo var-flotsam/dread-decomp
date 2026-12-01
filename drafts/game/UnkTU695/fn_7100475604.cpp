@@ -77,7 +77,7 @@ struct UnkActor_l475604 : UnkWeakTarget {
     u8 pad_0x68[0x190];
     UnkNavigator_l475604* navigator;      // 0x1f8
     u8 pad_0x200[0x40];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkActor_l475604, ai) == 0x240, "layout");
 
@@ -98,8 +98,8 @@ struct UnkActorSet_l475604 {
 };
 static_assert(__builtin_offsetof(UnkActorSet_l475604, handle) == 0x88, "layout");
 
-static inline bool IsRobotSoldier(base::reflection::UnkReflObject* ai) {
-    return fn_710009d50c(ai->vf_0x0(), fn_710046ea2c());
+static inline bool IsRobotSoldier(base::reflection::ReflectedObject* ai) {
+    return fn_710009d50c(ai->refl_GetDynamicClass(), fn_710046ea2c());
 }
 
 void fn_7100475604(UnkActorSet_l475604* self, f32 dt) {
@@ -152,7 +152,7 @@ void fn_7100475604(UnkActorSet_l475604* self, f32 dt) {
         if (current == idle)
             return;
         // Follow the idle one, unless its path reaches where the busy one stands.
-        base::reflection::UnkReflObject* ai = idle->ai;
+        base::reflection::ReflectedObject* ai = idle->ai;
         if (ai && IsRobotSoldier(ai)) {
             bool reaches = false;
             UnkNavSpot_l475604 spot = busy->navigator->Spot();
@@ -182,7 +182,7 @@ void fn_7100475604(UnkActorSet_l475604* self, f32 dt) {
     if (current) {
         if (self->time <= 3.0f)
             return;
-        base::reflection::UnkReflObject* ai = current->ai;
+        base::reflection::ReflectedObject* ai = current->ai;
         if (!ai || !IsRobotSoldier(ai))
             return;
         auto* soldier = reinterpret_cast<UnkRobotSoldierAI_l475604*>(ai);

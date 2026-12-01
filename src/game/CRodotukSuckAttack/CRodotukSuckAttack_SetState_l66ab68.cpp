@@ -10,9 +10,9 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkRodotukAI_l66ab68 : UnkReflObject {
+struct UnkRodotukAI_l66ab68 : ReflectedObject {
     u8 pad_0x8[0x14860 - 0x8];
     s32 mode;  // 0x14860
 };
@@ -42,7 +42,7 @@ template <class T>
 inline T* Cast(T* object, const base::reflection::CClass* (*get_class)()) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), get_class()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), get_class()) ? object : nullptr;
 }
 
 static inline void Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,

@@ -12,7 +12,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 u32 fn_7100866c4c(char* p0, char* p1);
 
@@ -40,13 +40,13 @@ struct UnkCollisionNotified_A4_b75 {
 
 struct UnkCollisionStart_A4_b75 {
     u8 pad_0x0[0x10];
-    UnkReflObject* actor;
+    ReflectedObject* actor;
     u8 pad_0x18[0x18];
     char* owner;
     u8 pad_0x38[0x10];
     base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
     u8 pad_0x70[0x50];
-    UnkReflObject* cast;  // 0xc0
+    ReflectedObject* cast;  // 0xc0
     u8 pad_0xc8[0x1];
     u8 field_0xc9;
     u16 field_0xca;
@@ -61,8 +61,8 @@ struct UnkCollisionStart_A4_b75 {
 void fn_7100860ee0(UnkCollisionStart_A4_b75* self) {
     self->field_0xca = 0;
     self->field_0xd0 = 0;
-    UnkReflObject* actor = self->actor;
-    UnkReflObject* cast = actor && fn_710009d50c(actor->vf_0x0(), fn_710079a218()) ? actor : nullptr;
+    ReflectedObject* actor = self->actor;
+    ReflectedObject* cast = actor && fn_710009d50c(actor->refl_GetDynamicClass(), fn_710079a218()) ? actor : nullptr;
     self->cast = cast;
     self->field_0xc9 = *reinterpret_cast<u8*>(reinterpret_cast<char*>(cast) + 0x88);
     for (u32 i = 0; i < self->records.count; ++i)

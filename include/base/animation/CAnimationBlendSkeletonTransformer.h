@@ -3,5 +3,9 @@
 // CAnimationBlendSkeletonTransformer: functions and globals of this translation unit that other files use (tools/tu_map.py unit 10,
 // 0x7100002e74-0x71000042b4). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include <memory>
+
 #include "types.h"
 extern char g_unk_7101a19018[];
+// Sets the shared animation, starting a blend of `time` (src/base/animation/CAnimationBlendSkeletonTransformer/fn_71000038f8.cpp).
+void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 index, f32 time);

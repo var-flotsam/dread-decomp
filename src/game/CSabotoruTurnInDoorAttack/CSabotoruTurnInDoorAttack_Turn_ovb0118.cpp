@@ -47,7 +47,7 @@ struct UnkSabotoruDoorTurn_ovb0118 {
     s32 state;  // 0xa0
 };
 
-struct UnkSabotoruAI_ovb0118 : base::reflection::UnkReflObject {
+struct UnkSabotoruAI_ovb0118 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146d0];
     UnkSabotoruDoorTurn_ovb0118 turn;  // 0x146d8
 };
@@ -94,7 +94,7 @@ void fn_7100673a18(UnkSabotoruAttack2_ovb0118* self) {
         return SetTurnState(self, 1);
     case 3: {
         UnkSabotoruAI_ovb0118* ai = self->owner->ai;
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_7100677dd4()) && ai->turn.state != 1) {
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100677dd4()) && ai->turn.state != 1) {
             if (!self->owner->anim)
                 return;
             // Stored untyped: the original reloads the owner's animation after it.

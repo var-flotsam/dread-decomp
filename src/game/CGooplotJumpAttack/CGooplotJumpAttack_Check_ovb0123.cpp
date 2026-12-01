@@ -30,12 +30,12 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGooplotJump_ovb0123;
 void fn_710059531c(UnkGooplotJump_ovb0123* self, u32 arg);
 bool fn_710059d7e4(void* member, UnkActor* owner);
-bool fn_710059edf8(UnkReflObject* ai);
+bool fn_710059edf8(ReflectedObject* ai);
 
 struct UnkGooplotClass_ovb0123 {
     u8 pad_0x0[0x6f0];
@@ -46,7 +46,7 @@ struct UnkGooplotJumpAI_ovb0123 {
     u8 pad_0x0[0x121e];
     bool field_0x121e;
     u8 pad_0x121f[0x1610 - 0x121f];
-    UnkReflObject* char_class;  // 0x1610
+    ReflectedObject* char_class;  // 0x1610
     u8 pad_0x1618[0x147f8 - 0x1618];
     s32 jumps;  // 0x147f8
 };
@@ -126,12 +126,12 @@ bool CGooplotJumpAttack_CanStart(UnkGooplotJump_ovb0123* self, void* arg, u32 mo
             ok = true;
         } else {
             ok = ai->jumps > 0;
-            UnkReflObject* cls = ai->char_class;
+            ReflectedObject* cls = ai->char_class;
             auto* gooplot = reinterpret_cast<UnkGooplotClass_ovb0123*>(
-                fn_710009d50c(cls->vf_0x0(), fn_7100598ca0()) ? cls : nullptr);
+                fn_710009d50c(cls->refl_GetDynamicClass(), fn_7100598ca0()) ? cls : nullptr);
             if (gooplot->mode == 1) {
-                UnkReflObject* other = static_cast<UnkReflObject*>(self->owner->field_0x240);
-                if (other && fn_710009d50c(other->vf_0x0(), fn_710059e014()))
+                ReflectedObject* other = static_cast<ReflectedObject*>(self->owner->field_0x240);
+                if (other && fn_710009d50c(other->refl_GetDynamicClass(), fn_710059e014()))
                     ok = !fn_710059edf8(other);
             }
         }
@@ -199,8 +199,8 @@ void CGooplotJumpAttack_StartJump(UnkGooplotStart_ovb0123* self) {
         ai->position = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         f32 angle_x = self->owner->transform.GetAngle().x;
         ai->angle_x = angle_x;
-        UnkReflObject* other = static_cast<UnkReflObject*>(reinterpret_cast<UnkActor*>(self->owner)->field_0x240);
-        if (other && fn_710009d50c(other->vf_0x0(), fn_710059e014()))
+        ReflectedObject* other = static_cast<ReflectedObject*>(reinterpret_cast<UnkActor*>(self->owner)->field_0x240);
+        if (other && fn_710009d50c(other->refl_GetDynamicClass(), fn_710059e014()))
             fn_710059f058(other);
     }
     fn_7100594d5c(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), 0);

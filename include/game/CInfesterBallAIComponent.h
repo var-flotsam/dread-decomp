@@ -1,0 +1,9 @@
+#pragma once
+
+// CInfesterBallAIComponent: functions of this translation unit that other files call (tools/tu_map.py unit 898,
+// 0x71005ceda0-0x71005d2790). One declaration per symbol: include this instead of declaring one.
+// Names are placeholders.
+#include "types.h"
+
+struct UnkInfesterBallAI_ovb0128;
+void fn_71005d1be4(UnkInfesterBallAI_ovb0128* self, u64 hash);  // Sends the event with the given hash.

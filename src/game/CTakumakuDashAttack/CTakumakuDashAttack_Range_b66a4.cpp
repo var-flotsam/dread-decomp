@@ -18,8 +18,8 @@ f32 fn_71006cdecc(UnkTakumakuDashAttack_b66a4* self, UnkActor* actor) {
     if (range > 0.001f) {
         f32 dist = -1.0f;
         if (actor) {
-            auto* ai = static_cast<base::reflection::UnkReflObject*>(actor->field_0x240);
-            if (ai && fn_710009d50c(ai->vf_0x0(), fn_71006d3ba8())) {
+            auto* ai = static_cast<base::reflection::ReflectedObject*>(actor->field_0x240);
+            if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006d3ba8())) {
                 if (reinterpret_cast<u8*>(ai)[0x14758])
                     range = -1.0f;
                 else if (fn_71010fc778(ai, &dist))

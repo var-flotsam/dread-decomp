@@ -8,7 +8,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-struct UnkReflObject;
+struct ReflectedObject;
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l1991c4 {
@@ -128,7 +128,7 @@ inline bool UsesSecond_l1991c4(const UnkTrackState_l1991c4* owner) {
     }
 }
 
-void fn_71011991c4(void* gui, UnkReflObject* entity) {
+void fn_71011991c4(void* gui, ReflectedObject* entity) {
     UnkTracker_l1991c4* self = static_cast<UnkTracker_l1991c4*>(gui);
     UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(entity);
     self->second.Remove(target);

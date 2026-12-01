@@ -79,7 +79,7 @@ struct UnkAILabelNode_lda9bd4 {
 // The object's AI component holder (+0x240): the component at +0x10.
 struct UnkAIComponentRef_lda9bd4 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* component;
+    base::reflection::ReflectedObject* component;
 };
 
 // A CCharClassAIComponent: the label scale at +0x4e0.
@@ -154,8 +154,8 @@ void fn_7100da9bd4(UnkAIManager_da92b0* self, UnkAITarget_da92b0* object) {
     fn_710020c248(node->label->field_0x20, -1000);
 
     if (UnkAIComponentRef_lda9bd4* ai = Target(node->handle)->ai) {
-        if (base::reflection::UnkReflObject* component = ai->component) {
-            if (fn_710009d50c(component->vf_0x0(), fn_7100408b2c()))
+        if (base::reflection::ReflectedObject* component = ai->component) {
+            if (fn_710009d50c(component->refl_GetDynamicClass(), fn_7100408b2c()))
                 scale = reinterpret_cast<UnkCharClassAIComponent_lda9bd4*>(component)->label_scale;
         }
     }

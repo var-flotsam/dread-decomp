@@ -14,14 +14,13 @@
 #include "game/UnkComponent.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2669.h"
+#include "game/UnkTU56.h"
 #include "types.h"
 
 using namespace unk_prop;
 using base::global::CRntFile;
 using base::global::CRntString;
 
-// As src/game/CTargetComponent/CTargetComponent_c2_2.cpp declares it.
-void fn_710007ca94(CRntFile* file, char* buf);
 // As src/game/CFactionComponent/CFactionComponent_Read_b48a3.cpp declares it: the base read.
 // As src/game/UnkUnit2669/UnkUnit2669_LoadByName.cpp declares it.
 struct UnkUnit2669Str;

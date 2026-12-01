@@ -14,7 +14,7 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSteamJetComponent;
 struct UnkSteamJetArg;
@@ -57,7 +57,7 @@ struct UnkCharClassDamageTrigger_dtc {
 
 struct UnkDamageTriggerComponent_dtc {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[9];
     bool enabled;  // 0x21
     u8 pad_0x22[0xadc - 0x22];
@@ -90,8 +90,8 @@ static inline void CopyExtra_dtc(UnkDamageExtra_dtc* dst, const UnkDamageExtra_d
 
 bool fn_7100a4add0(UnkDamageTriggerComponent_dtc* self, UnkSteamJetArg* arg) {
     bool result = fn_7100a46e00(reinterpret_cast<UnkSteamJetComponent*>(self), arg);
-    UnkReflObject* obj = self->char_class;
-    self->def = obj && fn_710009d50c(obj->vf_0x0(), DamageTriggerClass())
+    ReflectedObject* obj = self->char_class;
+    self->def = obj && fn_710009d50c(obj->refl_GetDynamicClass(), DamageTriggerClass())
                     ? reinterpret_cast<UnkCharClassDamageTrigger_dtc*>(obj)
                     : nullptr;
     if (self->enabled) {

@@ -22,7 +22,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
 
@@ -120,7 +120,7 @@ struct UnkThornNode_l60b344 {
     CVector2D dir;     // 0x10
 };
 
-struct UnkThornAI_l60b344 : UnkReflObject {
+struct UnkThornAI_l60b344 : ReflectedObject {
     u8 pad_0x8[0x14691];
     bool aiming;  // 0x14699
     u8 pad_0x1469a[0x2];
@@ -176,7 +176,7 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
     void* body = fn_71010d7a6c(self->Target()->movement);
     UnkThornAI_l60b344* ai_object = self->owner->ai;
     UnkThornAI_l60b344* ai =
-        ai_object && fn_710009d50c(ai_object->vf_0x0(), fn_710061f464()) ? ai_object : nullptr;
+        ai_object && fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464()) ? ai_object : nullptr;
     UnkThornsTarget_l60b344* target = self->Target();
     UnkThornsOwner_l60b344* owner = self->owner;
     f32 dx = (aiming ? ai->aim.x : target->xform.m[0][3]) - owner->xform.m[0][3];

@@ -14,6 +14,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2615.h"
+#include "game/UnkTU2626.h"
 #include "game/UnkTU2733.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkUnit2728.h"
@@ -72,8 +73,6 @@ __attribute__((noinline)) void fn_7101192664(UnkUnit2728* self, const CStrId* ke
 }
 
 inline UnkSound* UnkSoundHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->object; return nullptr; }
-
-UnkSoundHandle fn_7100fcdf00(void* player, f32 volume, const CStrId& name, bool arg3);
 
 struct UnkVoice_b0255 {
     UnkSoundHandle handle;  // 0x0

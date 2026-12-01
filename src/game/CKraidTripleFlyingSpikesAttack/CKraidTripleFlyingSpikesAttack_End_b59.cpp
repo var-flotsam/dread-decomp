@@ -17,7 +17,7 @@ extern const UnkKraidSpikesKey_b59a4 g_unk_710164a1e8 __attribute__((visibility(
 
 struct UnkKraidSpikesOwner_b59a4 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;
+    base::reflection::ReflectedObject* ai;
     u8 pad_0x248[0x2e8 - 0x248];
     UnkTimelineComponent* field_0x2e8;
 };
@@ -29,14 +29,14 @@ struct UnkKraidSpikesAttack_b59a4 {
     u32 field_0x30;
 };
 
-void fn_71005ff8f0(base::reflection::UnkReflObject* ai);
+void fn_71005ff8f0(base::reflection::ReflectedObject* ai);
 
 void fn_71005f7d60(UnkKraidSpikesAttack_b59a4* self) {
     base::reflection::UnkReflTypeIdArg second;
     base::reflection::UnkReflTypeIdArg first;
     fn_71005f2018(reinterpret_cast<char*>(self));
-    base::reflection::UnkReflObject* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()))
+    base::reflection::ReflectedObject* ai = self->owner->ai;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
         fn_71005ff8f0(ai);
     self->field_0x30 = 0;
     if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {

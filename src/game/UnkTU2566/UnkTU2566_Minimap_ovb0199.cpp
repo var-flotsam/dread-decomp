@@ -84,7 +84,6 @@ struct UnkMmOwner_b0199 {
 // The hidden icon kinds (+0xd642c8): found by id, shown again by a callback that erases the kind
 // (fn_71000ce604) and refreshes the map (fn_7100e957a8). Find() returns the slot past the last kind
 // when there is none, and callers compare it with the end through the vector.
-void fn_7100e9565c(base::global::CRntVector<CStrId>* self, const CStrId* id);
 
 struct UnkMmKinds_b0199 : base::global::CRntVector<CStrId> {
     CStrId* Find(const CStrId& id) {
@@ -386,21 +385,20 @@ void fn_7100e9867c(void* world, const CStrId& area) {
 
 // ---- fn_7100e9d578 ----
 // A component callback: for a grapple point component adds its two kinds and refreshes the map.
-void fn_7100e9565c(base::global::CRntVector<CStrId>* self, const CStrId* id);
 
 struct UnkMmOwner3_b0199 {
     u8 unk_0x0[0xd642c8];
     base::global::CRntVector<CStrId> hidden_kinds;
 };
 
-bool fn_7100e9d578(UnkMmOwner3_b0199* self, base::reflection::UnkReflObject* obj) {
+bool fn_7100e9d578(UnkMmOwner3_b0199* self, base::reflection::ReflectedObject* obj) {
     if (!obj)
         return false;
-    if (fn_710009d50c(obj->vf_0x0(), fn_71008259c4())) {
+    if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_71008259c4())) {
         base::global::CRntVector<CStrId>* kinds = &self->hidden_kinds;
         fn_7100e9565c(kinds, &g_unk_71727c8358);
         fn_7100e9565c(kinds, &g_unk_71727c8360);
-    } else if (fn_710009d50c(obj->vf_0x0(), fn_710082d5b8())) {
+    } else if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_710082d5b8())) {
         base::global::CRntVector<CStrId>* kinds = &self->hidden_kinds;
         fn_7100e9565c(kinds, &g_unk_71727c8368);
         fn_7100e9565c(kinds, &g_unk_71727c8370);

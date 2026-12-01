@@ -32,8 +32,8 @@ extern __attribute__((visibility("hidden"))) base::reflection::CClass g_unk_7172
 
 // Whether an object is a CChozoRobotSoldierAIComponent. The class getter runs for its registration;
 // the class itself is compared.
-inline bool IsSoldierAI_l4745a8(base::reflection::UnkReflObject* object) {
-    const base::reflection::CClass* type = object->vf_0x0();
+inline bool IsSoldierAI_l4745a8(base::reflection::ReflectedObject* object) {
+    const base::reflection::CClass* type = object->refl_GetDynamicClass();
     fn_710046ea2c();
     return fn_710009d50c(type, &g_unk_71726cca50);
 }
@@ -45,13 +45,13 @@ struct UnkSoldierMove_l4745a8 {
     f32 speed;  // 0x6c
 };
 
-bool fn_71004745a8(base::reflection::UnkReflObject* component, void* arg) {
+bool fn_71004745a8(base::reflection::ReflectedObject* component, void* arg) {
     UnkSoldierMove_l4745a8* move = static_cast<UnkSoldierMove_l4745a8*>(arg);
     UnkEntity* self = reinterpret_cast<UnkEntity*>(component);
     bool cut = false;
     if (move->speed == 0.0f)
         return cut;
-    base::reflection::UnkReflObject* ai = static_cast<base::reflection::UnkReflObject*>(self->field_0x30->field_0x240);
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->field_0x30->field_0x240);
     if (!ai || !IsSoldierAI_l4745a8(ai))
         return cut;
     {

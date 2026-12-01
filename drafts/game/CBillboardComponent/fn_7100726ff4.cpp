@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBillboardObject_ovb0113;
 struct UnkWidgetArg;
@@ -21,7 +21,7 @@ using UnkBillboardSet_ovb0113 = base::global::CRntDictionary<u64, u64>;
 UnkBillboardObject_ovb0113* fn_7100729eac(UnkBillboardSet_ovb0113* set, const UnkResKey* key,
                                           UnkBillboardObject_ovb0113** out, UnkWidgetArg* arg);
 
-struct UnkBillboardCharClass_l726ff4 : UnkReflObject {
+struct UnkBillboardCharClass_l726ff4 : ReflectedObject {
     u8 pad_0x8[0x60];
     CFilePathStrId path_a;  // 0x68
     CFilePathStrId path_b;  // 0x70
@@ -29,7 +29,7 @@ struct UnkBillboardCharClass_l726ff4 : UnkReflObject {
 
 struct UnkBillboardComponent_l726ff4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x28];
     UnkBillboardCharClass_l726ff4* char_class;  // 0x40
     u8 pad_0x48[0xd8];
@@ -50,8 +50,8 @@ bool fn_7100726ff4(UnkBillboardComponent_l726ff4* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
 
     UnkBillboardCharClass_l726ff4* char_class = nullptr;
-    if (UnkReflObject* owner = self->owner) {
-        if (fn_710009d50c(owner->vf_0x0(), fn_710072be34()))
+    if (ReflectedObject* owner = self->owner) {
+        if (fn_710009d50c(owner->refl_GetDynamicClass(), fn_710072be34()))
             char_class = static_cast<UnkBillboardCharClass_l726ff4*>(owner);
     }
     self->char_class = char_class;

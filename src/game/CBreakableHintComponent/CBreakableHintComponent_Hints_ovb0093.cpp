@@ -141,7 +141,7 @@ struct UnkHintPosition_ovb0093 {
 };
 
 // A pickable item as the hint refresh sees it.
-struct UnkHintItem_ovb0093 : base::reflection::UnkReflObject {
+struct UnkHintItem_ovb0093 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     UnkHintPosition_ovb0093* actor;  // 0x18
     u8 pad_0x20[0x10b];
@@ -254,7 +254,7 @@ void fn_7100752208(UnkBreakableHint_ovb0093* self) {
         if (!slot)
             continue;
         UnkHintItem_ovb0093* item = slot->item;
-        if (!item || !fn_710009d50c(item->vf_0x0(), fn_71009ce53c()))
+        if (!item || !fn_710009d50c(item->refl_GetDynamicClass(), fn_71009ce53c()))
             continue;
         if (!InArea(self->area, item->actor) || item->field_0x12b)
             continue;

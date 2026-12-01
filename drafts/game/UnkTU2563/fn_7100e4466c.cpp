@@ -17,7 +17,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A door's record: the two frames' bounds and the rooms the door leads into.
 struct UnkDoorData_le4466c {
@@ -65,7 +65,7 @@ struct UnkRoomTracker_le4466c {
     UnkRoomShape_le4466c* shape;  // 0x30
 };
 
-struct UnkRoomComponent_le4466c : UnkReflObject {
+struct UnkRoomComponent_le4466c : ReflectedObject {
     u8 unk_0x8[0x10];
     void* owner;  // 0x18
 };
@@ -95,7 +95,7 @@ inline void CollectRoomTrackers_le4466c(UnkRoomTrackers_le4466c* trackers, UnkRo
         if (!handle)
             continue;
         UnkRoomComponent_le4466c* component = handle->component;
-        if (!component || !fn_710009d50c(component->vf_0x0(), GetClass()))
+        if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), GetClass()))
             continue;
         UnkRoomTracker_le4466c* tracker =
             reinterpret_cast<UnkRoomTracker_le4466c*>(fn_710028aca8(component->owner));
