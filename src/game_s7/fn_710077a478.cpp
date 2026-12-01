@@ -6,6 +6,7 @@
 #include "game/UnkElem138.h"
 #include "game/UnkElem40.h"
 #include "game/UnkElemA0.h"
+#include "game/UnkNamedElem38.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -14,12 +15,6 @@ using base::global::CRntString;
 struct UnkElem80_7100778228 {
     u8 unk_0x0[0x80];
     ~UnkElem80_7100778228();  // fn_7100778228
-};
-
-struct UnkNamedElem38 {
-    u64 field_0x0;
-    CRntString name;
-    u8 unk_end[0x38 - 0x8 - sizeof(CRntString)];
 };
 
 CRntVector<UnkElem80_7100778228>& fn_710077a478(CRntVector<UnkElem80_7100778228>* self,

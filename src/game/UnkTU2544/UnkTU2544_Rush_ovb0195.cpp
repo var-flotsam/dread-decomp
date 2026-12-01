@@ -23,6 +23,7 @@
 #include "game/UnkTU2768.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkVec_710048a194.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -330,11 +331,6 @@ struct UnkTunable_71727bd078;
 struct UnkRushTunables_b0195 {
     u8 pad_0x0[0x24];
     f32 field_0x24;
-};
-
-struct UnkVec_710048a194 {
-    u64 xy;
-    u32 z;
 };
 
 // The tunables (g_unk_71727bd078) as fn_7100dcdc2c reads them: the count it multiplies by the twelve levels.

@@ -3,13 +3,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
-
-struct CChozoCommanderGroundAttack : CChozoCommanderAttack {
-    ~CChozoCommanderGroundAttack() override;
-    // Two words: a single 64-bit member would let the store of this class's vtable be removed.
-    u32 field_0x48;
-    u32 field_0x4c;
-};
+#include "game/CChozoCommanderGroundAttackLayout.h"
 
 struct CChozoCommanderZeroLaserGroundedAttack : CChozoCommanderGroundAttack {
     CChozoCommanderZeroLaserGroundedAttack(const CChozoCommanderZeroLaserGroundedAttack& other);

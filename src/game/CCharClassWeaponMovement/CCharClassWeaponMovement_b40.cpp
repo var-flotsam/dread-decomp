@@ -4,23 +4,13 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkStrIdText_b40a3.h"
 #include "game/UnkTU2507.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
-
-// A string id's data as the name read sees it: the text at +0x10 and a use count at +0x44 (a union
-// member: the original reloads the id after the increment).
-struct UnkStrIdText_b40a3 {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x10[0x34 - sizeof(CRntString)];
-    union {
-        s32 field_0x44;
-    };
-};
 
 struct UnkWeaponMovement_b40a3 {
     u8 pad_0x0[0xd8];

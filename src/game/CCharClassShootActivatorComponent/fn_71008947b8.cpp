@@ -9,46 +9,11 @@
 #include "game/CBeamBoxComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/UnkCallbackSetVector.h"
+#include "game/UnkId.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// A string id whose move-assignment releases the old string first (decrementing and testing the
-// count in two steps), then takes the other's and leaves it the empty string of the pool it
-// last loaded.
-struct UnkId : CStrId {
-    UnkId(const UnkId& other) = default;
-    __attribute__((always_inline)) ~UnkId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-    UnkId& operator=(UnkId&& other) {
-        StringPool* pool = g_string_pool;
-        if (pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-        data = other.data;
-        other.data = &pool->empty;
-        return *this;
-    }
-};
-
 
 struct UnkCallbackSet : UnkCallbackBase {
     virtual void vf8();

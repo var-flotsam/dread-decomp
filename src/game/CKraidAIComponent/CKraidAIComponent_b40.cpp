@@ -14,6 +14,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkCallback_kr.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
@@ -128,11 +129,6 @@ bool fn_7100600194(UnkSelf2_kr* self) {
 
 
 // fn_71005ff9c0
-
-struct UnkCallback_kr {
-    void* object;
-    void (*fn)();
-};
 
 UnkList_kr* fn_71006051d4();
 UnkList_kr* fn_7100607130();

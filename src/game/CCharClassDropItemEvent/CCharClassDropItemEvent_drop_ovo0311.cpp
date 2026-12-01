@@ -81,7 +81,7 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
                     m.m[0] = 1.0f;
                     bool found;
                     {
-                        u64 key = *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(node->field_0xe8) + 0x30);
+                        u64 key = node->field_0xe8->Key();
                         found = fn_71011735e8(shape, &key, &m, 0);
                     }
                     UnkVec3f moved;

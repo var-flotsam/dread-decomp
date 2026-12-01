@@ -86,7 +86,8 @@ bool fn_71001bffc8(UnkSetupOwner252* self, u32 index, u32 a, u32 b, u32 c) {
     self->slots[index].flag = 1;
     if (index <= 4 && self->refs.count > index) {
         UnkSlot252* element = fn_71001c04bc(reinterpret_cast<UnkSlotArray252*>(&self->refs), index);
-        *reinterpret_cast<u8*>(reinterpret_cast<u8*>(element) + 8) = 1;
+        // The element of the holder list is the list's own entry type.
+        reinterpret_cast<UnkSlotRef252*>(element)->flag = 1;
     }
     void* source = pass->field_0x28;
     void* word = pass->field_0x30;

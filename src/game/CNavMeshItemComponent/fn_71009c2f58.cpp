@@ -6,45 +6,17 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkArray_untyped.h"
+#include "game/UnkPairCursor.h"
+#include "game/UnkPairRef.h"
+#include "game/UnkPairRefRev.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-using UnkMovedId = base::UnkStrIdMember;
-
-struct UnkArray {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkArray(UnkArray&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    ~UnkArray() {
-        if (data) {
-            count = 0;
-            allocator->vf_0x48(data);
-            capacity = 0;
-        }
-    }
-};
-
 struct UnkPair_9c2f58 {
     UnkMovedId id;
     UnkArray array;
-};
-
-struct UnkPairRef {
-    UnkMovedId* id;
-    UnkArray* array;
 };
 
 // Untyped storage for either form.
@@ -133,12 +105,6 @@ UnkHolder* fn_71009c262c(UnkHolder* self, const UnkHolder* other) {
     return self;
 }
 
-// The same reference in the other order (array first).
-struct UnkPairRefRev {
-    UnkArray* array;
-    UnkMovedId* id;
-};
-
 // Makes `holder` refer to this id and array (kind 2), destroying what it held.
 void fn_71009c4920(const UnkPairRefRev* self, UnkHolder* holder) {
     UnkArray* array = self->array;
@@ -148,13 +114,6 @@ void fn_71009c4920(const UnkPairRefRev* self, UnkHolder* holder) {
     holder->Ref().id = id;
     holder->Ref().array = array;
 }
-
-// An element of parallel arrays of arrays and ids.
-struct UnkPairCursor {
-    UnkArray* arrays;
-    UnkMovedId* ids;
-    u32 index;
-};
 
 // Makes `holder` refer to the cursor's id and array (kind 2), destroying what it held.
 void fn_71009c49d8(const UnkPairCursor* self, UnkHolder* holder) {
