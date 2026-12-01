@@ -29,7 +29,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::global::CStrId;
 
@@ -275,7 +275,7 @@ __attribute__((flatten)) void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
 
 void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, bool b, u32 value, bool c,
                    UnkWeakTarget* second) {
-    UnkWeakHandle* handle = first ? GetWeakHandle(first) : nullptr;
+    WeakHandle* handle = first ? GetWeakHandle(first) : nullptr;
     AssignRef(&self->field_0x348, handle);
     self->field_0x330 = true;
     self->field_0x331 = a;
@@ -284,7 +284,7 @@ void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, boo
     self->field_0x332 = b;
     self->field_0x334 = value;
     self->field_0x338 = c;
-    UnkWeakHandle* other = second ? GetWeakHandle(second) : nullptr;
+    WeakHandle* other = second ? GetWeakHandle(second) : nullptr;
     AssignRef(&self->field_0x340, other);
 }
 

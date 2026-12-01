@@ -4,7 +4,7 @@
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLinkHandle_ovb0130 {
@@ -61,7 +61,7 @@ struct UnkLinkBase_ovb0130 {
 struct UnkTargetLink_ovb0130 : UnkLinkBase_ovb0130 {
     u32 state;  // 0x30
     u32 pad_0x34;
-    UnkWeakHandle* handle;  // 0x38
+    WeakHandle* handle;  // 0x38
 };
 static_assert(sizeof(UnkTargetLink_ovb0130) == 0x40, "UnkTargetLink_ovb0130 layout");
 
@@ -79,7 +79,7 @@ void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target) {
     self->vtable = &g_unk_7101a20950[2];
     self->handle = nullptr;
     UnkRefPtr ref;
-    UnkWeakHandle* h = GetWeakHandle(target);
+    WeakHandle* h = GetWeakHandle(target);
     ref.field_0x0 = nullptr;
     if (h) {
         ++h->ref_count;

@@ -1,11 +1,11 @@
 // CTriggerComponent unit (tools/tu_map.py): the copy-assignment of a record holding a weak reference
-// (game_s2/UnkWeakHandle.h) and three words. Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+// (game_s2/WeakHandle.h) and three words. Names and layouts are placeholders.
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A weak reference and three words after it.
 struct UnkTriggerWeakRecord_ovb0067 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;

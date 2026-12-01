@@ -1,7 +1,7 @@
 // CActorComponent's unit: the object of the first ref-counted handle in the list whose object's
 // id matches the key, or null. Names and layouts are placeholders.
 #include <algorithm>
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCompInfo {

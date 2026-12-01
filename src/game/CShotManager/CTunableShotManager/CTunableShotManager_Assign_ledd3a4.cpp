@@ -8,7 +8,7 @@
 #include "game/UnkObj290_b43a3.h"
 #include "game/UnkShotWeakRefData_b0011.h"
 #include "game/UnkShotWeakRef_b0011.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -55,7 +55,7 @@ struct UnkShotManager_ledd3a4 {
     CRntVector<UnkListedObj*> field_0x1238;  // the shot lights
     u32 field_0x1260;
     u8 pad_0x1264[0x4];
-    UnkWeakHandle* field_0x1268;  // a counted reference to an object's weak handle
+    WeakHandle* field_0x1268;  // a counted reference to an object's weak handle
     bool field_0x1270;
 };
 static_assert(__builtin_offsetof(UnkShotManager_ledd3a4, field_0x6c8) == 0x6c8, "placeholder layout");
@@ -73,7 +73,7 @@ static inline void AssignEffects(CRntVector<UnkShotEffect_b0011>* self, const CR
 }
 
 // A counted reference to an object's weak handle: the copy refers to the handle of the same object.
-static inline void AssignWeakRef(UnkWeakHandle** slot, UnkWeakHandle* const* other) {
+static inline void AssignWeakRef(WeakHandle** slot, WeakHandle* const* other) {
     if (slot != other)
         CopyWeakRef(slot, *other);
 }

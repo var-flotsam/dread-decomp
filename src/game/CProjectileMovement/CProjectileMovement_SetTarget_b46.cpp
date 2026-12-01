@@ -4,7 +4,7 @@
 // placeholders.
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 // The target as the position read sees it: its transform at +0x38.
 struct UnkProjectileTargetXform_b46a3 {
@@ -14,13 +14,13 @@ struct UnkProjectileTargetXform_b46a3 {
 
 struct UnkProjectileMovement3_b46a3 {
     u8 pad_0x0[0x230];
-    UnkWeakHandle* target;  // 0x230
+    WeakHandle* target;  // 0x230
     u8 pad_0x238[0x28c];
     UnkVec3f target_position;  // 0x4c4
 };
 
 void fn_7100ac397c(UnkProjectileMovement3_b46a3* self, UnkWeakTarget* target) {
-    UnkWeakHandle* h = target ? fn_7100d78378(target) : nullptr;
+    WeakHandle* h = target ? fn_7100d78378(target) : nullptr;
     AssignRef(&self->target, h);
     UnkWeakTarget* t = h ? h->target : nullptr;
     self->target_position = t ? reinterpret_cast<UnkProjectileTargetXform_b46a3*>(t)->xform.GetTranslation()

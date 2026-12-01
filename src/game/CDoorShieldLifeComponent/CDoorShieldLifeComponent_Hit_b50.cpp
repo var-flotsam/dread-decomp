@@ -6,7 +6,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU372.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_71008de628(char* self);

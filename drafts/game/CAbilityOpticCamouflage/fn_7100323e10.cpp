@@ -5,14 +5,14 @@
 #include "game/CAbility.h"
 #include "game/CGunComponent.h"
 #include "game/UnkTU1501.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkListener_b40;
 struct UnkPlayerMovement;
 
 void fn_71010d7c8c(UnkPlayerMovement* self, bool value);
-void fn_7100325184(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
 void fn_710083b0b4(void*, void*);
 
 struct UnkOpticFlags_l323e10 {
@@ -58,7 +58,7 @@ struct UnkOpticAbility_l323e10 {
     f32 phase;  // 0x394
     u8 pad_0x398[0x8];
     UnkOpticListener_l323e10 listener;  // 0x3a0
-    UnkWeakHandle* link;                // 0x3b8
+    WeakHandle* link;                // 0x3b8
 };
 static_assert(__builtin_offsetof(UnkOpticAbility_l323e10, phase) == 0x394, "layout");
 static_assert(__builtin_offsetof(UnkOpticAbility_l323e10, listener) == 0x3a0, "layout");
@@ -71,7 +71,7 @@ void fn_7100323e10(UnkOpticAbility_l323e10* self, s32 kind) {
     self->phase = 0.0f;
     UnkWeakTarget* gun = self->owner->actor->gun;
     UnkOpticListener_l323e10* listener = &self->listener;
-    if (UnkWeakHandle* handle = self->link) {
+    if (WeakHandle* handle = self->link) {
         if (handle->target) {
             fn_710083b0bc(handle->target, reinterpret_cast<UnkListener_b40*>(listener));
             if (!self->link)

@@ -116,7 +116,7 @@ void CSamusMenuComposition_SetPortraitFormFromFocusedName(UnkSamusMenuCompositio
     fn_71011d9ab4(reinterpret_cast<UnkGuiButtonFocus_ovb0000*>(self));
     self->focused_name = base::global::CStrId::Empty();
     self->form_sprite = nullptr;
-    UnkWeakHandle* focus = g_unk_717271e8f8->field_0x230;
+    WeakHandle* focus = g_unk_717271e8f8->field_0x230;
     if (!focus || !focus->target)
         return;
     auto* focused = reinterpret_cast<UnkFocusedObject_lb6f4d0*>(focus->target);

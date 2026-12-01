@@ -72,7 +72,7 @@ void fn_71002adc8c(UnkObject_71002adc8c* self) {
     fn_71002ad688(reinterpret_cast<UnkNavMeshPath*>(self), nullptr);
     // The handle at +0x12a68 is a weak handle: the registrations are only removed while its
     // target is still alive.
-    if (UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(self->field_0x12a68.ptr)) {
+    if (WeakHandle* handle = reinterpret_cast<WeakHandle*>(self->field_0x12a68.ptr)) {
         if (handle->target) {
             self->field_0x129e8.Unregister();
             self->field_0x12a00.Unregister();

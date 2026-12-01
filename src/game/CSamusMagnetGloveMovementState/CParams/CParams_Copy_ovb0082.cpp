@@ -5,7 +5,7 @@
 // are placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMagnetVec3_ovb0082_ovb0082 {

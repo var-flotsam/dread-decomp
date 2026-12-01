@@ -11,7 +11,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXParasiteAI.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkXParasitePreyKey_b60a4;

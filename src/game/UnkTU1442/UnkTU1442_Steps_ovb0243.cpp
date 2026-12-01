@@ -13,7 +13,7 @@
 #include "game/UnkTU376.h"
 #include "game/UnkTU55.h"
 #include "game/malloc.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/math/CVector.h"
 #include "game/UnkAIComponent.h"

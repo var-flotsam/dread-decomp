@@ -55,5 +55,5 @@ void fn_71005d2598(UnkInfesterBallAI_b44a2* self) {
     self->field_0x1476c = 0;
     self->field_0x14778 = 0;
     self->field_0x14754 = -1.0f;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

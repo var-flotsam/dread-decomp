@@ -2,7 +2,7 @@
 
 // The layouts the two copy assignments of CScorpiusMovingPoisonousGasAttack_Assign_A3_b76.cpp and
 // CScorpiusMovingPoisonousGasAttack_BaseAssign_A3_b76.cpp share. Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkScorpiusGas12_A3_b76 {
@@ -18,7 +18,7 @@ struct UnkScorpiusGas32_A3_b76 {
 };
 
 struct UnkScorpiusGasWeakRef_A3_b76 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 struct UnkScorpiusGasBase_A3_b76 {

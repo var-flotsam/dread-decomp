@@ -4,7 +4,7 @@
 // (src/game/CChozoWarriorGlaiveWalljumpAttack/fn_71004963fc.cpp).
 #include "game/UnkStruct_0x28.h"
 #include "game/UnkTU83.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkBlock32_71005b4494 {
     u64 field_0x0;
@@ -34,7 +34,7 @@ struct CHydrogigaBraidAttack_View {
     u8 pad_0x69[3];
     u8 pad_0x6c[0xc];
     UnkWords_71005b4494 field_0x78;
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
 };
 
 CHydrogigaBraidAttack_View* fn_71005b4494(CHydrogigaBraidAttack_View* self, const CHydrogigaBraidAttack_View* other) {

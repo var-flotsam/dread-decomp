@@ -3,13 +3,13 @@
 // placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
 // The object a counted weak-handle reference points at, or null.
 static inline UnkWeakTarget* RefTarget(const UnkRefPtr& ref) {
-    auto* handle = static_cast<UnkWeakHandle*>(ref.field_0x0);
+    auto* handle = static_cast<WeakHandle*>(ref.field_0x0);
     return handle ? handle->target : nullptr;
 }
 

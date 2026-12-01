@@ -9,7 +9,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkUsable_b0101;
@@ -85,7 +85,7 @@ struct UnkAccessPoint_la70e48 {
     u8 pad_0x8[0x28];
     UnkAccessOwner_la70e48* owner;  // 0x30
     u8 pad_0x38[0xb0];
-    UnkWeakHandle* player_handle;  // 0xe8
+    WeakHandle* player_handle;  // 0xe8
 };
 
 void fn_7100a70e48(UnkAccessPoint_la70e48* self) {

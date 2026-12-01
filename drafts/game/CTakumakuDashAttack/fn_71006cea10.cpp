@@ -13,7 +13,7 @@
 #include "game/UnkAttack.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -110,7 +110,7 @@ struct UnkTakumakuInit_l6cea10 {
     s32 state;          // 0x38
     s32 next;           // 0x3c
     UnkTakumakuLink_l6cea10 link;  // 0x40
-    UnkWeakHandle* handle;         // 0x58
+    WeakHandle* handle;         // 0x58
     f32 countdown;                 // 0x60
     bool in_front;                 // 0x64
     u8 pad_0x65[3];
@@ -156,7 +156,7 @@ void fn_71006cea10(UnkTakumakuInit_l6cea10* self) {
     if (animation) {
         self->link.owner = self;
         self->link.callback = fn_71006d0e18;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (handle->target)
                 fn_710117b3f0(handle->target, &self->link);
             ResetRef(&self->handle);

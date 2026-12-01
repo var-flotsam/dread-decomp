@@ -8,7 +8,7 @@
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CGameLink.h"
 #include "game/UnkTU367.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 UnkWeakTarget* fn_710031cd8c(UnkWeakTarget* target);
@@ -41,10 +41,10 @@ struct UnkThermalRoomConnectionFX_l87aa74 {
     u8 pad_0x38[0x48];
     CGameLink<UnkWeakTarget> link_a;  // 0x80
     CGameLink<UnkWeakTarget> link_b;  // 0xc0
-    UnkWeakHandle* field_0x100;
-    UnkWeakHandle* field_0x108;
-    UnkWeakHandle* field_0x110;
-    UnkWeakHandle* field_0x118;
+    WeakHandle* field_0x100;
+    WeakHandle* field_0x108;
+    WeakHandle* field_0x110;
+    WeakHandle* field_0x118;
     u8 pad_0x120;
     bool field_0x121;
     u8 pad_0x122;
@@ -63,7 +63,7 @@ static inline void Resolve(CGameLink<UnkWeakTarget>& link) {
     }
 }
 
-static inline bool IsAlive(UnkWeakHandle* handle) {
+static inline bool IsAlive(WeakHandle* handle) {
     return handle && handle->target;
 }
 
@@ -91,7 +91,7 @@ void fn_710087aa74(UnkThermalRoomConnectionFX_l87aa74* self) {
     if (UnkWeakTarget* target = self->link_b.Target()) {
         if (UnkWeakTarget* object = fn_710031cd8c(target))
             AssignRef(&self->field_0x110, GetWeakHandle(object));
-        if (UnkWeakHandle* handle = self->field_0x110) {
+        if (WeakHandle* handle = self->field_0x110) {
             if (auto* room = static_cast<UnkThermalRoomTarget_l87aa74*>(handle->target)) {
                 UnkThermalRoomState_l87aa74* state = room->field_0x30;
                 if (room->field_0x70 == 2 || !state->field_0x1b4 || (state->field_0x1b0 && !state->field_0x1a8))

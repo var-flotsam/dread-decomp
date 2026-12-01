@@ -5,7 +5,7 @@
 
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,8 +28,8 @@ struct UnkPopUpFader_b5ea20 : UnkWeakTarget {
 
 struct UnkPopUpComposition_b5ea20 {
     u8 pad_0x0[0x318];
-    UnkWeakHandle* field_0x318;  // the child the static id names
-    UnkWeakHandle* field_0x320;  // "FadeScreen"
+    WeakHandle* field_0x318;  // the child the static id names
+    WeakHandle* field_0x320;  // "FadeScreen"
 
     void OnInput(UnkPopUpEvent_b5ea20* event);
 };
@@ -47,7 +47,7 @@ static inline void Listen(UnkPopUpComposition_b5ea20* self, u32* event) {
     }
 }
 
-static inline UnkWeakHandle* HandleOf(UnkGuiDisplayObject* object) {
+static inline WeakHandle* HandleOf(UnkGuiDisplayObject* object) {
     return GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
 }
 

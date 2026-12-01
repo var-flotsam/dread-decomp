@@ -8,5 +8,5 @@ struct UnkTrackLink_b152 {
     u8 pad_0x0[0x8];
     void* context;
     void (*callback)();
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };

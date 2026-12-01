@@ -11,7 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -62,7 +62,7 @@ struct UnkAcidBallsAttack_l624af0 {
     UnkAcidBallsOwner_l624af0* owner;  // 0x8
     u8 pad_0x10[0x20];
     UnkAcidBallsLink_l624af0 link;  // 0x30
-    UnkWeakHandle* handle;          // 0x48
+    WeakHandle* handle;          // 0x48
     u32 state;                      // 0x50
     u8 pad_0x54[4];
     UnkAnimationComponent* animation;  // 0x58
@@ -126,10 +126,10 @@ void fn_7100624af0(UnkAcidBallsAttack_l624af0* self) {
     link->context = self;
     link->callback = fn_7100625b98;
     UnkWeakTarget* track = reinterpret_cast<UnkWeakTarget*>(self->owner->animation);
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        UnkWeakHandle* old = self->handle;
+        WeakHandle* old = self->handle;
         if (old) {
             if (--old->ref_count == 0)
                 old->vf_0x10();

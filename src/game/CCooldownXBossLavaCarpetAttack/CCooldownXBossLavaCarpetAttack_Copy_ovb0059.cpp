@@ -16,7 +16,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkTU108.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "types.h"
 
@@ -82,7 +82,7 @@ struct UnkLavaListener_ovb0059 {
     void** vtable;
     u64 field_0x8;
     u64 field_0x10;
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 };
 
 struct UnkLavaAttack_ovb0059 {

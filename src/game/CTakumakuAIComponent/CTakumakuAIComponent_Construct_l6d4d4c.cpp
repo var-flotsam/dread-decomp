@@ -2,7 +2,7 @@
 // settings; the flags get bit 10 when the second object is given.
 // Names and layouts are placeholders.
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTakumakuSettings {
@@ -21,10 +21,10 @@ struct UnkTakumakuSettings {
 };
 
 struct UnkWeakRef_l6d4d4c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     __attribute__((always_inline)) explicit UnkWeakRef_l6d4d4c(UnkWeakTarget* target) {
-        UnkWeakHandle* found = target ? GetWeakHandle(target) : nullptr;
+        WeakHandle* found = target ? GetWeakHandle(target) : nullptr;
         handle = nullptr;
         AssignRef(&handle, found);
     }
