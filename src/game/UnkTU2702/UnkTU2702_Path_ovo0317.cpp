@@ -34,7 +34,7 @@ static inline const base::math::CVector2D& Pt(const CVector3D* p) {
 }
 
 // The distance along x from the owner to the path's first point (false when the path has no segment).
-bool fn_71010fc5fc(base::reflection::UnkReflObject* component, f32* out) {
+bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out) {
     UnkPathSelf_b0143* self = reinterpret_cast<UnkPathSelf_b0143*>(component);
     u32 count = self->count;
     bool open = self->closed == 0;

@@ -121,7 +121,7 @@ void fn_710009aae8(void* self_) {
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-using base::reflection::UnkReflValueRef;
+using base::reflection::TypedValueRef;
 
 // The value argument fn_71000e7a80 takes, built from a reflected value by fn_71000a1710.
 struct UnkReflValueArg;
@@ -168,7 +168,7 @@ UnkReflValue fn_710009ad50(UnkReflCallable_ovb0102* self, void* object, UnkReflC
             continue;
         {
             UnkReflValue converted;
-            UnkReflValueRef ref;
+            TypedValueRef ref;
             fn_71000a1710(reinterpret_cast<UnkReflValueArg*>(&ref), arg);
             new (&converted) UnkReflValue(fn_71000a1774(&ref, type));
             fn_71000a1ba4(reinterpret_cast<UnkAssignedRecord_a1ba4*>(arg),

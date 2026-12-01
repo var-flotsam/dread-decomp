@@ -98,8 +98,8 @@ static inline bool MenuIdle() {
         return false;
     mode = static_cast<UnkDlgModeHolder_lb018fc*>(g_unk_7101d47310->field_0x498);
     if (CRntString_EqualsCString(&mode->name, "MAINMENU")) {
-        base::reflection::UnkReflObject* obj = fn_7100e033a8(g_unk_7101d47310);
-        auto* menu = fn_710009d50c(obj->vf_0x0(), fn_7100b34230()) ? reinterpret_cast<UnkDlgMainMenu_lb018fc*>(obj)
+        base::reflection::ReflectedObject* obj = fn_7100e033a8(g_unk_7101d47310);
+        auto* menu = fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100b34230()) ? reinterpret_cast<UnkDlgMainMenu_lb018fc*>(obj)
                                                                   : nullptr;
         if (menu->state != 9)
             return false;

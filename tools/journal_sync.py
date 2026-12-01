@@ -15,9 +15,14 @@ each reusable finding the new entries record.
 GitHub token: $GH_TOKEN or $GITHUB_TOKEN, else `gh auth token`, else none (the repository is public;
 GitHub allows 60 unauthenticated requests an hour).
 
+A description longer than --limit bytes (UTF-8; default 20 KB) is cut at the last line break before the
+limit and ends with one line naming the pull request that holds the rest: the journal is split into files of
+at most 1 MB, and one naming round's name tables alone run to about 0.5 MB.
+
 Usage: python tools/journal_sync.py                    # add the entries, move the marker
        python tools/journal_sync.py --dry-run          # print the entries, change nothing
        python tools/journal_sync.py --ref origin/main  # read merges up to REF (default origin/main)
+       python tools/journal_sync.py --limit 20000      # bytes of a description kept in the journal
 """
 
 from __future__ import annotations
@@ -37,6 +42,7 @@ REPO = "var-flotsam/dread-decomp"
 MARKER = re.compile(r"<!-- journal_sync: through ([0-9a-f]{40}) -->")
 MERGE_SUBJECT = re.compile(r"^Merge pull request #(\d+) ")
 SECTION = "what this changes"
+DEFAULT_LIMIT = 20_000   # bytes of one description kept in the journal
 
 
 def git(*args: str) -> str:
@@ -99,8 +105,21 @@ def description(body: str | None) -> str:
     return "\n".join(lines).strip()
 
 
-def entry(number: int, title: str, date: str, body: str | None) -> str:
-    text = description(body)
+def shorten(text: str, number: int, limit: int = DEFAULT_LIMIT) -> str:
+    """`text` when it fits in `limit` bytes (UTF-8); else its first part, cut at the last line break within
+    the limit (at the limit itself when the part has none), and one line saying the rest is in pull request
+    `number`. The kept part never splits a character."""
+    data = text.encode("utf-8")
+    if len(data) <= limit:
+        return text
+    head = data[:limit].decode("utf-8", errors="ignore")
+    if "\n" in head:
+        head = head[:head.rindex("\n")]
+    return f"{head.rstrip()}\n\n(The rest of this description is in pull request #{number}.)"
+
+
+def entry(number: int, title: str, date: str, body: str | None, limit: int = DEFAULT_LIMIT) -> str:
+    text = shorten(description(body), number, limit)
     head = f"**{title.strip().rstrip('.')} (#{number}, {date}).**"
     if not text:
         return head
@@ -123,6 +142,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main", help="read merges up to this commit (default origin/main)")
     ap.add_argument("--dry-run", action="store_true", help="print the entries; change nothing")
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
+                    help=f"bytes of one description kept in the journal; the rest is named by its pull request "
+                         f"(default {DEFAULT_LIMIT})")
     args = ap.parse_args()
 
     journal = JOURNAL.read_text(encoding="utf-8")
@@ -140,7 +162,7 @@ def main() -> int:
             print(f"#{number}: skipped (it edited docs/JOURNAL.md itself)")
             continue
         pr = fetch_pull(number, auth)
-        entries.append(entry(number, pr.get("title", ""), date, pr.get("body")))
+        entries.append(entry(number, pr.get("title", ""), date, pr.get("body"), args.limit))
         print(f"#{number}: {pr.get('title', '')}")
     entries.reverse()  # newest first
     if args.dry_run:

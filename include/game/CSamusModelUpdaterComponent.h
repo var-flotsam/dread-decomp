@@ -6,4 +6,4 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 void fn_710093aad0(void*);
-void fn_710093adc0(base::reflection::UnkReflObject* comp, const void* a, const void* b, f32 time);
+void fn_710093adc0(base::reflection::ReflectedObject* comp, const void* a, const void* b, f32 time);

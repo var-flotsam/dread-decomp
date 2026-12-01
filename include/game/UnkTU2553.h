@@ -66,7 +66,7 @@ void fn_7100df5cec(UnkGameManager* manager, void* target);
 bool fn_7100dfbe78(UnkGameManager* manager, void* record);
 void fn_7100dffc3c(UnkGameManager* self, f32 v);
 void fn_7100dffd48(UnkGameManager* manager);
-base::reflection::UnkReflObject* fn_7100e033a8(UnkGameManager* manager);
+base::reflection::ReflectedObject* fn_7100e033a8(UnkGameManager* manager);
 void* fn_7100deab70(UnkGameManager*, const base::global::CRntString&);
 bool fn_7100dfaf88(UnkGameManager* self, void* name, const base::global::CRntString& tag, bool flag);
 const base::global::CStrId* fn_7100de9bf8(UnkGameManager* self);

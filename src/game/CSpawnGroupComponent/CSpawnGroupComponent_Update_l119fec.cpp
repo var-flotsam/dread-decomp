@@ -93,7 +93,7 @@ static inline UnkSpawnLink_l119fec LinkTo(UnkWeakTarget* target) {
     return link;
 }
 bool fn_710119447c(const CStrId& id);
-base::reflection::UnkReflObject* fn_71009143d8(void* key);
+base::reflection::ReflectedObject* fn_71009143d8(void* key);
 struct UnkSpawnGroupKey;
 
 struct UnkManager_7100863a8c;

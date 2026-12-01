@@ -30,6 +30,6 @@ bool fn_710084088c(UnkSamusGunComponent_b50*);
 void fn_7100840f50(void*, void**);
 const base::global::CStrId* fn_71008407fc(UnkGunComponent* self);
 UnkGunBeam_ovb0070* fn_7100840828(UnkSamusGun_ovb0070* self);
-base::reflection::UnkReflObject* fn_71008407d8(UnkGunComponent* self);
+base::reflection::ReflectedObject* fn_71008407d8(UnkGunComponent* self);
 extern void* g_unk_7101a77bc0[];
 extern void* g_unk_7101a77dc8[];

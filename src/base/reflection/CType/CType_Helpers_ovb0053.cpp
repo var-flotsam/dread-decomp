@@ -20,14 +20,14 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
-using base::reflection::UnkReflAttrs;
+using base::reflection::AttributeKey;
+using base::reflection::Attributes;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 extern void* g_unk_7101a1b540[];  // CType's vtable
-const UnkReflAttrKey& fn_71000905e0();  // "AssetHash"
+const AttributeKey& fn_71000905e0();  // "AssetHash"
 
 namespace {
 // The type's virtual interface as far as it is used here: slot 0x30 lists the types it refers to,
@@ -65,7 +65,7 @@ struct UnkAttrTable_ovb0053 {
     const void* const* keys;
     u32 count;
 
-    UnkReflValue* Find(const UnkReflAttrKey& key) {
+    UnkReflValue* Find(const AttributeKey& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key.name.data)
                 return &values[i];
@@ -182,7 +182,7 @@ UnkReflTypedPtr fn_710009ee40(UnkReflHolder_ovb0053& holder) {
 }
 
 // The value an attribute holds under `key`, or an empty value when the type has none.
-UnkReflValue CType_GetAttributeValue(const CType* type, const UnkReflAttrKey& key) {
+UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key) {
     UnkReflValue r;
     if (auto* attrs = static_cast<UnkAttrTable_ovb0053*>(type->m_attributes)) {
         UnkReflValue* it = attrs->Find(key);
@@ -331,7 +331,7 @@ void fn_710009d1ec(CType* type, base::global::CRntVector<CType*>* out, bool flag
 }
 
 // The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
-static inline UnkReflAttrs* AttrsOf_ovb0053(CType* type) {
+static inline Attributes* AttrsOf_ovb0053(CType* type) {
     auto* attrs = static_cast<UnkReflAttrsInit_ovb0053*>(type->m_attributes);
     if (!attrs) {
         attrs = static_cast<UnkReflAttrsInit_ovb0053*>(fn_71000839a0(0x38, 0x3e));
@@ -346,7 +346,7 @@ static inline UnkReflAttrs* AttrsOf_ovb0053(CType* type) {
         attrs->field_0x30 = 0;
         type->m_attributes = attrs;
     }
-    return reinterpret_cast<UnkReflAttrs*>(attrs);
+    return reinterpret_cast<Attributes*>(attrs);
 }
 
 // The type's own hash (vtable slot 0x38), computed once and kept at +0x24.
@@ -365,7 +365,7 @@ void CType_AddAssetHashAttribute(CType* type) {
     CType** end = begin + refs.count;
     for (CType** it = begin; it != end; ++it)
         hash ^= OwnHash_ovb0053(*it);
-    UnkReflAttrs* attrs = AttrsOf_ovb0053(type);
+    Attributes* attrs = AttrsOf_ovb0053(type);
     attrs->Add(fn_71000905e0(), hash);
     refs.Free();
 }

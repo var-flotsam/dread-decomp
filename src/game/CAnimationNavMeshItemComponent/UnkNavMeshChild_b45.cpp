@@ -5,7 +5,7 @@
 #include "game/CCharClassSteamJetComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkNavChildOwner_b45a2 {
     u8 pad_0x0[0x30];
@@ -26,7 +26,7 @@ struct UnkNavChildResult_b45a2 {
 UnkNavChildResult_b45a2 fn_71009c5c84(UnkNavChildArg_b45a2* arg);
 
 UnkNavChildResult_b45a2 fn_71009c768c(UnkNavChildArg_b45a2* arg) {
-    if (UnkReflObject* c = fn_7100899610(arg->actor->owner))
-        reinterpret_cast<void (*)(UnkReflObject*)>((*reinterpret_cast<void***>(c))[0x210 / 8])(c);
+    if (ReflectedObject* c = fn_7100899610(arg->actor->owner))
+        reinterpret_cast<void (*)(ReflectedObject*)>((*reinterpret_cast<void***>(c))[0x210 / 8])(c);
     return fn_71009c5c84(arg);
 }

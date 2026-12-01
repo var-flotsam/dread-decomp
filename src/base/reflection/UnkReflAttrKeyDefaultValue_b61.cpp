@@ -13,6 +13,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_DefaultValue_b61> {
     static constexpr u32 targets = 0x2;
 };
 
-__attribute__((flatten)) const base::reflection::UnkReflAttrKey& base::reflection::attr::DefaultValue() {
+__attribute__((flatten)) const base::reflection::AttributeKey& base::reflection::attr::DefaultValue() {
     return base::reflection::refl_GetAttrKey<UnkRefl_DefaultValue_b61>();
 }
