@@ -105,7 +105,7 @@ void fn_7100f05ce0(UnkPickable_lf05ce0* self, const UnkPickableKey* key, const U
         AssignRef(&self->target, GetWeakHandle(target));
     }
     ResetRef(&self->owner);
-    self->name = g_unk_7101d470e0;
+    self->name = g_empty_str_id;
     self->field_0x76 = true;
     for (u64 i = 0; i < self->item_count; ++i)
         self->items[i]->field_0x25 = 1;

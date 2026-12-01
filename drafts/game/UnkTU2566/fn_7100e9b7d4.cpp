@@ -18,7 +18,7 @@ extern UnkNamedDef_le9b7d4 g_unk_71727c9c78;
 
 static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_le9b7d4& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
-        fn_7100ae9d7c(&def.name, &def, g_unk_7101d470e0);
+        fn_7100ae9d7c(&def.name, &def, g_empty_str_id);
     return fn_71003327a4(&def.name, &name);
 }
 

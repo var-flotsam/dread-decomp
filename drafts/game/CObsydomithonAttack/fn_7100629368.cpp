@@ -74,7 +74,7 @@ static const f32 kEpsilon = 0.001f;
 
 static inline const CStrId& CurrentTrackName(UnkAnimationComponent* animation) {
     auto* entry = static_cast<UnkTrackEntry_l629368*>(fn_7101177d2c(animation, kTrackKind));
-    return entry ? entry->name : g_unk_7101d470e0;
+    return entry ? entry->name : g_empty_str_id;
 }
 
 static inline UnkActionEntry_l629368* FindAction(UnkAnimationComponent* animation, const CStrId& id) {
@@ -84,7 +84,7 @@ static inline UnkActionEntry_l629368* FindAction(UnkAnimationComponent* animatio
 
 f32 fn_7100629368(UnkObsydomithonAttack_l629368* self) {
     UnkAnimationComponent* animation = nullptr;
-    const CStrId* current = &g_unk_7101d470e0;
+    const CStrId* current = &g_empty_str_id;
     bool found = false;
     if (self->owner) {
         animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);

@@ -152,7 +152,7 @@ bool fn_710032366c(UnkAbility_l32366c* self) {
     for (u32 i = 0; i < pools->count; ++i) {
         UnkLavaPool_l32366c* pool = reinterpret_cast<UnkLavaPool_l32366c*>(Cast<ReflectedObject>(
             Component(reinterpret_cast<UnkListEntry_l32366c*>(pools->data[i])), fn_71008fb79c));
-        if (fn_710024fbc8(pool) && pool->vf_0x188(&g_unk_7101d470e0, nullptr))
+        if (fn_710024fbc8(pool) && pool->vf_0x188(&g_empty_str_id, nullptr))
             return false;
     }
     void* cameras = fn_7100defcec(g_unk_7101d47310);

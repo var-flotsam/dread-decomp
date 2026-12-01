@@ -52,7 +52,7 @@ struct UnkAudioPresetBank_b0192 : UnkAssetBase_b0192 {
     u8 field_0x5c9;
 
     UnkAudioPresetBank_b0192()
-        : id_a(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x29c]), id_b(g_unk_7101d470e0) {
+        : id_a(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x29c]), id_b(g_empty_str_id) {
         fn_7101036a9c(items);
         field_0x578 = 0xffffffff;
         field_0x588 = 1.0f;

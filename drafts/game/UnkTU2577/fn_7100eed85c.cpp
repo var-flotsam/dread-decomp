@@ -37,7 +37,7 @@ struct UnkSubAreaMgr_leed85c {
 static_assert(__builtin_offsetof(UnkSubAreaMgr_leed85c, entries) == 0x860, "layout");
 
 void fn_7100eed85c(UnkSubAreaMgr_leed85c* self, const CStrId* id, bool force, bool flag) {
-    const CStrId& current = self->current ? self->current->id : g_unk_7101d470e0;
+    const CStrId& current = self->current ? self->current->id : g_empty_str_id;
     if (current.data == id->data && !force)
         return;
     UnkIter<UnkSubAreaEntry_leed85c> first{self->entries};

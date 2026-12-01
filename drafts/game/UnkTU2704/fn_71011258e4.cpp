@@ -102,7 +102,7 @@ void fn_71011258e4(void* p) {
     fn_71010c4148(static_cast<UnkStateObject*>(p));
     self->vtable = g_unk_7101cb28c8 + 2;
     self->field_0x40 = 0;
-    new (&self->field_0x48) CStrId(g_unk_7101d470e0);
+    new (&self->field_0x48) CStrId(g_empty_str_id);
     self->field_0x50 = 0;
     MakeEmpty(&self->field_0x58);
     new (&self->field_0x60) UnkCallbackSet_l1258e4();

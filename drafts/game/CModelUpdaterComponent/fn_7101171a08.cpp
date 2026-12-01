@@ -184,7 +184,7 @@ static inline UnkLoadedModel_l171a08* SetPath(UnkModelUpdater_l171a08* self, con
 // Creates the model at the updater's path on the render manager's layer.
 static inline void CreateModel(UnkModelUpdater_l171a08* self, UnkLoadedModel_l171a08*& model, UnkRenderManager* rm,
                                UnkModel*& created, u32 layer) {
-    fn_71006cae2c(rm->field_0x218, self->loaded_path, &created, &g_unk_7101d470e0);
+    fn_71006cae2c(rm->field_0x218, self->loaded_path, &created, &g_empty_str_id);
     auto* loaded = reinterpret_cast<UnkLoadedModel_l171a08*>(created);
     fn_7100219ae0(rm, loaded ? reinterpret_cast<UnkSceneNode*>(loaded->item) : nullptr, layer);
     model = reinterpret_cast<UnkLoadedModel_l171a08*>(created);

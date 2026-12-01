@@ -33,7 +33,7 @@ struct UnkMaterialKey_lbd802c {
     CStrId field_0x8;
     u32 field_0x10;
     u32 field_0x14;
-    UnkMaterialKey_lbd802c(u32 index) : field_0x0(0), field_0x8(g_unk_7101d470e0), field_0x10(index), field_0x14(1) {}
+    UnkMaterialKey_lbd802c(u32 index) : field_0x0(0), field_0x8(g_empty_str_id), field_0x10(index), field_0x14(1) {}
     UnkMaterialKey_lbd802c(CStrId name, u32 index) : field_0x0(0), field_0x8(name), field_0x10(index), field_0x14(0) {}
 };
 

@@ -82,7 +82,7 @@ void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {
     UnkSpriteStrId_l1f8bdc image(UnkSpriteText_l1f8bdc(rest.data + start, image_length));
 
     if (sprite->sheet.data != sheet.data || sprite->image.data != image.data)
-        fn_71011f8f80(sprite, nullptr, g_unk_7101d470e0);
+        fn_71011f8f80(sprite, nullptr, g_empty_str_id);
 
     if (sprite->field_0x1d8)
         return;

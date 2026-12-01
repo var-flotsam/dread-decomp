@@ -106,7 +106,7 @@ void fn_71006bb2c4(UnkShelmitAI_l6bb2c4* self, UnkShelmitActor_l6bb2c4* other, U
     if (owner && owner->animation && fn_710117ae38(owner->animation, 0x84b4b8ccfe2bc01dull, false))
         request->field_0x2a = false;
     if (self->mode == 1) {
-        CStrId mirrored = g_unk_7101d470e0;
+        CStrId mirrored = g_empty_str_id;
         if (request->animation == g_unk_71727071c0)
             mirrored = g_unk_71727071d0;
         else if (request->animation == g_unk_71727071b8)

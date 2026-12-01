@@ -45,7 +45,7 @@ u32 fn_71005917a8(UnkGoliathAI_l5917a8* self, UnkGoliathHit_l5917a8* hit) {
     if (result)
         return result;
     UnkCollisionContainer* collision = self->owner->field_0x2a0;
-    CStrId id(collision ? *fn_7100864018(collision, hit->field_0x60) : g_unk_7101d470e0);
+    CStrId id(collision ? *fn_7100864018(collision, hit->field_0x60) : g_empty_str_id);
     id.Text();  // the read is counted even for the empty id
     if (id.data != &g_string_pool->empty && CRntString_Contains(&id.data->String(), PartText()))
         return 2;

@@ -38,5 +38,5 @@ UnkSoundHandle fn_710098cb6c(UnkAirParams_l98cb6c* self) {
         s_desc.path = s_oil_out_1;
         break;
     }
-    return fn_7100d7c374(self->owner, &s_desc, &g_unk_7101d470e0, false, true, true);
+    return fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
 }

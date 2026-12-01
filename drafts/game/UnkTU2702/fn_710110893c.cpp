@@ -124,6 +124,6 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
     local = moved;
     UnkVec3f offset = moved;
     UnkVec3f turn(0.0f, -1.5707964f, angle);
-    fn_710115217c(self->owner->fx_object, fx, 0, 4, &g_unk_7101d470e0, reinterpret_cast<const CVector3D&>(offset),
+    fn_710115217c(self->owner->fx_object, fx, 0, 4, &g_empty_str_id, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(turn), nullptr);
 }

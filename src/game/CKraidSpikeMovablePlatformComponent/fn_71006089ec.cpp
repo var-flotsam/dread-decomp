@@ -103,7 +103,7 @@ void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, UnkVec3f* delta) {
                 UnkKraidSpikeConfig_l6089ec* c = self->config;
                 UnkVec3f axis(1.0f, 0.0f, 0.0f);
                 fn_7101172cec(wobble, c->wobble_speed, c->wobble_base_x, c->wobble_spread_x, c->wobble_base_y,
-                              c->wobble_spread_y, 0.0f, 0.0f, g_unk_7101d470e0,
+                              c->wobble_spread_y, 0.0f, 0.0f, g_empty_str_id,
                               reinterpret_cast<const UnkVec3fCopy_ovb0032&>(axis), g_unk_710164a2b0);
             }
         }

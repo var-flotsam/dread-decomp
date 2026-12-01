@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkHashedString;
+using base::global::StringPoolEntry;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
@@ -56,7 +56,7 @@ inline bool IsKindOf(const CType* type) {
 
 // The 64-bit hash of an id's string.
 inline u64 HashOf(const CStrId& id) {
-    return *reinterpret_cast<const u64*>(static_cast<const UnkHashedString*>(id.data)->hash);
+    return *reinterpret_cast<const u64*>(static_cast<const StringPoolEntry*>(id.data)->hash);
 }
 
 }  // namespace

@@ -96,7 +96,7 @@ void fn_71009b0f24(UnkMorphState_l9b0f24* self) {
                 s_desc.field_0x3c = 500.0f;
                 s_desc.field_0x40 = 3000.0f;
                 s_desc.field_0x44 = 1.3f;
-                fn_7100d7c374(self->owner, &s_desc, &g_unk_7101d470e0, false, true, true);
+                fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
             }
         }
     }

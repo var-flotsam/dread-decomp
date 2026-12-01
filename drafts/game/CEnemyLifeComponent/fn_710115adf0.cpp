@@ -73,7 +73,7 @@ static inline UnkVec3f operator+(const UnkPoint_l15adf0& a, const UnkPoint_l15ad
 static inline UnkSceneObject* CreateOnLayer(u32 layer) {
     UnkRenderManager* manager = g_unk_7101d47300;
     UnkSceneObject* created = nullptr;
-    fn_7100149930(manager->field_0x218, nullptr, &created, &g_unk_7101d470e0);
+    fn_7100149930(manager->field_0x218, nullptr, &created, &g_empty_str_id);
     fn_7100219ae0(manager, created ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(created) + 8) : nullptr, layer);
     return created;
 }

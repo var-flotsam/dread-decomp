@@ -87,7 +87,7 @@ bool fn_71011009f0(UnkBumpAI_l1009f0* self, UnkHit_l1009f0* hit, CFilePathStrId*
     UnkAnimationComponent* animation = self->owner->animation;
     UnkCollisionContainer* collision = self->owner->collision;
     UnkHitSource_l1009f0* source = hit->source;
-    const CStrId& name = source ? source->name : g_unk_7101d470e0;
+    const CStrId& name = source ? source->name : g_empty_str_id;
     bool bump = self->data->bump != 0;
     if (animation && collision && fn_710117b348(animation, fn_7100ceda9c())) {
         UnkTrackQuery query = {fn_7100d217d8(), nullptr, -1.0f};

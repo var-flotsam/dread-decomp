@@ -7,7 +7,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkHashedString;
 using base::global::StringPoolEntry;
 
 struct UnkIdMap_l03f804;
@@ -33,7 +32,7 @@ struct UnkIdMap_l03ffdc {
 inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry* const& key) {
     if (!map->count)
         return nullptr;
-    const UnkHashedString* hashed = static_cast<const UnkHashedString*>(key);
+    const StringPoolEntry* hashed = static_cast<const StringPoolEntry*>(key);
     u32 h = hashed->hash[0] ^ hashed->hash[1];
     u32 i = h % map->capacity;
     return map->buckets + i;

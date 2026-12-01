@@ -89,7 +89,7 @@ void fn_71007fe794(UnkAreaFX_e794* self) {
     UnkComponent_e794* other = self->owner ? self->owner->field_0x298 : nullptr;
 
     self->field_0x400 = false;
-    self->action = g_unk_7101d470e0;
+    self->action = g_empty_str_id;
     self->time = -1.0f;
     self->has_angle = false;
     self->angle = self->owner->xform.GetAngle();

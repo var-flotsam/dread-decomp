@@ -27,7 +27,7 @@ struct UnkShieldSoundParams_l86bd4c {
     u32 field_0x4 = 0;
     u64 field_0x8 = 0;
     u32 field_0x10 = 0;
-    CStrId id = g_unk_7101d470e0;               // 0x18
+    CStrId id = g_empty_str_id;               // 0x18
     CFilePathStrId path = g_unk_7101d470e8;     // 0x20
     u64 field_0x28 = 0;
     f32 field_0x30 = 0.0f;
@@ -76,5 +76,5 @@ void fn_710086bd4c(UnkHeatableShield_l86bd4c* self, UnkHeatableShieldEntry_l86bd
     s_params.field_0x44 = 1.4f;
     s_params.field_0x6c = false;
     s_params.field_0x6d = true;
-    entry->sound = fn_7100d7c374(self->owner, &s_params, &g_unk_7101d470e0, false, true, true);
+    entry->sound = fn_7100d7c374(self->owner, &s_params, &g_empty_str_id, false, true, true);
 }

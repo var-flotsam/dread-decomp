@@ -125,7 +125,7 @@ void fn_71006f4668(UnkAINavigation_l6f4668* self, f32 dt) {
     UnkNavState_l6f4668* state = self->owner->field_0x1b8;
     if (state && state->state == 2) {
         self->held = true;
-        self->point = g_unk_7101d470e0;
+        self->point = g_empty_str_id;
     }
     if (!self->held) {
         if (self->owner->field_0x220 && self->owner->field_0x228) {
@@ -169,7 +169,7 @@ held:
             speed.x = moved.x / elapsed;
             speed.y = moved.y / elapsed;
             speed.z = moved.z / elapsed;
-            self->point = g_unk_7101d470e0;
+            self->point = g_empty_str_id;
         }
         if (self->navigator && *self->navigator && (*self->navigator)->target)
             (*self->navigator)->target->vf_0x60(&speed);

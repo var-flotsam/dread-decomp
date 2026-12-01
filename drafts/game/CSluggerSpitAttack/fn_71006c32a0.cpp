@@ -98,7 +98,7 @@ static inline const CStrId* ProjectileId(UnkSpitAttack_l6c32a0* self) {
                 return reinterpret_cast<UnkSluggerAIClass_l6c32a0*>(charclass)->ProjectileId();
         }
     }
-    return &g_unk_7101d470e0;
+    return &g_empty_str_id;
 }
 
 bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const UnkSpitDirection_l6c32a0* direction,

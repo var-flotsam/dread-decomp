@@ -54,11 +54,11 @@ UnkIdHolder_b152* fn_71009e7870(UnkMove_b152* move) {
     bool frontBlocked;
     bool backBlocked;
     if (!self->actor->field_0x220)
-        return reinterpret_cast<UnkIdHolder_b152*>(&g_unk_7101d470e0);
+        return reinterpret_cast<UnkIdHolder_b152*>(&g_empty_str_id);
     UnkTrackQuery query = {fn_7100bf1f28(), nullptr, -1.0f};
     fn_710117b08c(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), &query);
     if (!query.result)
-        return reinterpret_cast<UnkIdHolder_b152*>(&g_unk_7101d470e0);
+        return reinterpret_cast<UnkIdHolder_b152*>(&g_empty_str_id);
 
     UnkMsg_b152 front;
     fn_71002878dc(&front);
@@ -81,7 +81,7 @@ UnkIdHolder_b152* fn_71009e7870(UnkMove_b152* move) {
     }
 
     UnkFallenTrack_l9e7870* track = reinterpret_cast<UnkFallenTrack_l9e7870*>(query.result);
-    const CStrId* result = &g_unk_7101d470e0;
+    const CStrId* result = &g_empty_str_id;
     if (side > 0.0f && !IsEmpty(track->first))
         result = &track->first;
     else if (side < 0.0f && !IsEmpty(track->second))

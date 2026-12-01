@@ -105,7 +105,7 @@ static inline void* Attached(UnkPullOffGrapplePoint_l82e2b8* self) {
 // The timeline id to play: the one that is set, or, with both set, the one for the side the owner faces.
 static inline const CStrId& PullOffId(UnkPullOffGrapplePoint_l82e2b8* self) {
     UnkPullOffIds_l82e2b8* ids = self->ids;
-    u64 empty = g_unk_7101d470e0.data->Key();
+    u64 empty = g_empty_str_id.data->Key();
     if (empty == ids->right.data->Key())
         return ids->left;
     if (empty == ids->left.data->Key())

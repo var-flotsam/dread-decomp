@@ -283,7 +283,7 @@ bool fn_7100aa122c(UnkUsable_laa122c* self, UnkUsableUser_laa122c* user) {
         self->vf_0x260("ShowDialogCanNotUse", text.data ? text.data : g_empty_text);
     } else {
         bool grabbed = user->grab && user->grab->state && user->grab->state->kind == 2;
-        CStrId prefix = g_unk_7101d470e0;
+        CStrId prefix = g_empty_str_id;
         // The prefix the use animations start with: vf_0x1c0's or vf_0x1c8's.
         const CStrId* id;
         if (self->machine->state == 2) {
@@ -326,8 +326,8 @@ bool fn_7100aa122c(UnkUsable_laa122c* self, UnkUsableUser_laa122c* user) {
                 UnkUseParams_laa122c params(reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10);
                 fn_710031433c(movement, &params);
             }
-            CStrId animation = g_unk_7101d470e0;
-            CStrId side = g_unk_7101d470e0;
+            CStrId animation = g_empty_str_id;
+            CStrId side = g_empty_str_id;
             fn_7100aa0810(reinterpret_cast<UnkUsable_laa0810*>(self), &prefix, &side, &animation);
             const CStrId* fallback = self->vf_0x1f0();
             const CStrId* a = IsEmpty(animation) ? &prefix : &animation;

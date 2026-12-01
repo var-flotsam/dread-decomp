@@ -110,7 +110,7 @@ bool fn_710008de50(const CFilePathStrId* path, CFilePathStrId* dir, CStrId* name
             u32 length = text.length - start;
             Share<g_string_pool>(ext, UnkTextStrId_l08de50(*UnkPart200_l08de50(text.data + start, length).Str()));
         } else {
-            Share<g_string_pool>(ext, CStrId(g_unk_7101d470e0));
+            Share<g_string_pool>(ext, CStrId(g_empty_str_id));
         }
     }
     if (name) {

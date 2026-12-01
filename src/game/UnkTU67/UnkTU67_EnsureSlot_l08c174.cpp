@@ -10,8 +10,8 @@ using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-pat
 
 // The same holder as EnsureFilePathPool, as the original's own copy of that static.
 inline void UnkEnsureFilePathPool_l08c174() {
-    static base::global::UnkStringPoolHolder s_holder asm("g_unk_7101d47208")(
-        fn_7100080570(), &g_file_path_pool);
+    static base::global::StringPoolStorage s_holder asm("g_unk_7101d47208")(
+        FilePathPool_Capacity(), &g_file_path_pool);
     StringPool_InitHeap();
 }
 

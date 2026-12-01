@@ -65,7 +65,7 @@ struct UnkSource_l104f08 {
         : field_0x0(0), field_0x4(0), field_0x8(0), field_0xc(0), field_0x10(0), field_0x14(0), field_0x18(0),
           field_0x1c(0), pad_0x20(), field_0x30(0), field_0x38(0), field_0x3c(0), field_0x40(0), field_0x44(0),
           pad_0x48(), field_0x64(0), field_0x68(0), field_0x6c(0), pad_0x70(), field_0x78(0), field_0x80(0),
-          name(g_unk_7101d470e0), path(g_unk_7101d470e8), vec_a(g_unk_710164779c), vec_b(g_unk_710164779c) {
+          name(g_empty_str_id), path(g_unk_7101d470e8), vec_a(g_unk_710164779c), vec_b(g_unk_710164779c) {
         field_0xb0[0] = field_0xb0[1] = field_0xb0[2] = field_0xb0[3] = 0x7fffffff;
         field_0xc0 = 1;
         field_0xc4 = field_0xc8 = field_0xcc = field_0xd0 = field_0xd4 = -1;

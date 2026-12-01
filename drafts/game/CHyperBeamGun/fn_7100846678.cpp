@@ -122,7 +122,7 @@ void* fn_7100846678(void* owner, const void* p, u32 layer, u32 mode) {
     UnkRenderManager* render = g_unk_7101d47300;
     UnkOverlayModel* model = nullptr;
     fn_7100339900(render->field_0x218, path, reinterpret_cast<UnkSonarModel_ovb0085**>(&model),
-                  &g_unk_7101d470e0);
+                  &g_empty_str_id);
     fn_7100219ae0(render, model ? &model->node : nullptr, layer);
     return model;
 }

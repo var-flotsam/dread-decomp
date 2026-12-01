@@ -92,7 +92,7 @@ static inline const CRntString& StringOf_l18c7a0(const CStrId& id) {
 static inline const UnkQualifiedId& ItemId_l18c7a0(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 
@@ -124,7 +124,7 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
     UnkPlacedActor_l18c7a0* first = Target_l18c7a0(manager->field_0x29a8);
     UnkPlacedActor_l18c7a0* second = Target_l18c7a0(manager->field_0x29b0);
     bool raised = reinterpret_cast<UnkPlayerView_l18c7a0*>(fn_7100dec788(g_unk_7101d47310))->field_0x210 != nullptr;
-    fn_7100df31b8(g_unk_7101d47310, true, true, 1, g_unk_7101d470e0, false);
+    fn_7100df31b8(g_unk_7101d47310, true, true, 1, g_empty_str_id, false);
     UnkPlayerView_l18c7a0* player = reinterpret_cast<UnkPlayerView_l18c7a0*>(fn_7100dec788(g_unk_7101d47310));
 
     UnkVec3f at = player->xform.GetTranslation();

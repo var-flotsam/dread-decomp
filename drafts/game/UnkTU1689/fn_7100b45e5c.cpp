@@ -138,7 +138,7 @@ void fn_7100b45e5c(UnkMapPage_lb45e5c* self) {
         fn_7100e910fc(reinterpret_cast<UnkMmOwner_b0199*>(map), &center.x);
     }
     UnkMapMenu_lb45e5c* menu = view->entry ? view->entry->menu : nullptr;
-    Refresh(menu, &g_unk_7101d470e0);
+    Refresh(menu, &g_empty_str_id);
     map->view.entry->menu->field_0x4b5 = true;
     fn_7100b45cf8(self, 1.0f, MapData()->zoom, 1.0f);
     self->state = 1;

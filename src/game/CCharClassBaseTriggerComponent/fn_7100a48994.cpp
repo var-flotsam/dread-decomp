@@ -94,7 +94,7 @@ bool fn_7100a48994(UnkTriggerComponent_la48994* self, const base::global::CStrId
     if (!player)
         return false;
     UnkTriggerShape_la48994* other;
-    if (*name == g_unk_7101d470e0)
+    if (*name == g_empty_str_id)
         other = reinterpret_cast<UnkTriggerShape_la48994*>(fn_7100976588(player->movement));
     else
         other = reinterpret_cast<UnkTriggerShape_la48994*>(fn_71008640a4(player->collision, name));

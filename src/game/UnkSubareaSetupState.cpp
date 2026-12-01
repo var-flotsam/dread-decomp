@@ -114,7 +114,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
     if (!(((self->field_0x17c & bit) != 0) ^ enable))
         return;
     CStrId& mine = self->ids[index];
-    const CStrId& theirs = other ? other->current[index] : g_unk_7101d470e0;
+    const CStrId& theirs = other ? other->current[index] : g_empty_str_id;
     u64 mine_hash = IdHash(mine);
     u64 their_hash = IdHash(theirs);
     switch (index) {
@@ -138,7 +138,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             else
                 fn_71011a3574(p, 2, mine);
         }
-        SetCurrent(self, index, enable ? &mine : &g_unk_7101d470e0);
+        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
     }
         // fall through
     case 3:
@@ -146,7 +146,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             fn_7100219c8c(g_unk_7101d47300, enable, their_hash, mine_hash, false);
         else
             fn_7100219c6c(g_unk_7101d47300, enable, mine_hash, 0, false);
-        SetCurrent(self, index, enable ? &mine : &g_unk_7101d470e0);
+        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
         break;
     case 2: {
         UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608;
@@ -161,7 +161,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             else
                 fn_71011a3574(p, 1, mine);
         }
-        SetCurrent(self, index, enable ? &mine : &g_unk_7101d470e0);
+        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
         break;
     }
     case 4: {
@@ -186,7 +186,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             else
                 fn_71011a3574(p, 0, mine);
         }
-        SetCurrent(self, index, enable ? &mine : &g_unk_7101d470e0);
+        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
         fn_71011a4944(g_unk_7101d47310->field_0x608);
         break;
     }
@@ -195,7 +195,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             fn_7100ca7740(g_unk_7101d47310->field_0x1af8, theirs, mine, enable);
         else
             fn_7100ca76a0(g_unk_7101d47310->field_0x1af8, mine, enable);
-        SetCurrent(self, index, enable ? &mine : &g_unk_7101d470e0);
+        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
         if (UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608)
             fn_71011a4954(p);
         break;
@@ -286,7 +286,7 @@ struct UnkSetupNamedDef : UnkIdSource {
 };
 static inline UnkSubId_7100fc4b34 SubId(UnkSetupNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
-        fn_7100ae9d7c(&def.name, &def, g_unk_7101d470e0);
+        fn_7100ae9d7c(&def.name, &def, g_empty_str_id);
     return fn_71003327a4(&def.name, &name);
 }
 

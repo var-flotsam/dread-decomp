@@ -53,7 +53,7 @@ struct UnkUsableAnims_laa2948 {
 
     // The animation the user plays for the current use kind.
     const CStrId& UserAnim() {
-        const CStrId* anim = &g_unk_7101d470e0;
+        const CStrId* anim = &g_empty_str_id;
         if (use) {
             switch (use->kind) {
             case 1:
@@ -78,7 +78,7 @@ struct UnkUsableAnims_laa2948 {
 
     // The animation the usable's owner plays for the current use kind.
     const CStrId& OwnAnim() {
-        const CStrId* anim = &g_unk_7101d470e0;
+        const CStrId* anim = &g_empty_str_id;
         if (use) {
             switch (use->kind) {
             case 1:

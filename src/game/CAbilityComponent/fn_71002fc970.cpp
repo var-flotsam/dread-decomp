@@ -41,7 +41,7 @@ void fn_71002fce70();  // destroys the table
 static inline const UnkQualifiedId& ItemId_l2fc970(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 

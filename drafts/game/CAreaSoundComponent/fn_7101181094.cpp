@@ -88,7 +88,7 @@ struct UnkAreaStreamDesc_l181094 {
     f32 field_0x38;
 
     UnkAreaStreamDesc_l181094()
-        : group(0), path(g_unk_7101d470e0), name(g_unk_7101d470e0), direction(1), field_0x1c(0),
+        : group(0), path(g_empty_str_id), name(g_empty_str_id), direction(1), field_0x1c(0),
           field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f), field_0x34(0.0f),
           field_0x38(-1.0f) {}
     ~UnkAreaStreamDesc_l181094();  // fn_7100d8ef0c

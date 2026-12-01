@@ -80,7 +80,7 @@ struct UnkSecondaryGunArg_l85c958 {
 };
 
 void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c958* arg) {
-    CStrId source(g_unk_7101d470e0);
+    CStrId source(g_empty_str_id);
     UnkTrackQuery query;
     query.cls = fn_7100beff48();
     query.result = nullptr;

@@ -127,7 +127,7 @@ struct UnkGrabAttack_505190 : UnkGrabAttackBase_505190 {
     void CreateEffect(UnkSceneObject*& effect) {
         UnkRenderManager* manager = g_unk_7101d47300;
         UnkSceneObject* object = nullptr;
-        fn_7100149930(manager->field_0x218, nullptr, &object, &g_unk_7101d470e0);
+        fn_7100149930(manager->field_0x218, nullptr, &object, &g_empty_str_id);
         fn_7100219ae0(manager, object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<char*>(object) + 8) : nullptr,
                       0);
         effect = object;

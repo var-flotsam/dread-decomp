@@ -67,7 +67,7 @@ struct UnkEventAI_l111744 {
 static_assert(__builtin_offsetof(UnkEventAI_l111744, handle) == 0x144b0, "layout");
 
 bool fn_7101111744(UnkEventAI_l111744* self, UnkEvent_l111744* event) {
-    const UnkEventName_l111744* name = reinterpret_cast<const UnkEventName_l111744*>(&g_unk_7101d470e0);
+    const UnkEventName_l111744* name = reinterpret_cast<const UnkEventName_l111744*>(&g_empty_str_id);
     if (UnkEventPayload_l111744* payload = event->payload) {
         UnkEventObject_l111744* object = payload->object;
         name = object ? &object->name : name;

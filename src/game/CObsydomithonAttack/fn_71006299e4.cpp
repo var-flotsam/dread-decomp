@@ -37,12 +37,12 @@ static inline UnkActor* Actor(UnkObsydomithonOwner_l6299e4* owner) {
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 const StrIdBase* fn_71006299e4(UnkObsydomithonAttack_l6299e4* self) {
     if (!self->owner->anim || !fn_7100d7c990(Actor(self->owner)) || !self->owner->field_0x1f0)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     // The target is looked up once more; the original does not use it.
     fn_7100d7c990(Actor(self->owner));
     bool first = fn_710117ae38(self->owner->anim, 0x6596032ae6e891b5, false) ||
                  fn_710117ae38(self->owner->anim, 0xdeb7707676ca4f15, false);
-    const StrIdBase* id = &g_unk_7101d470e0;
+    const StrIdBase* id = &g_empty_str_id;
     if (fn_710117ae38(self->owner->anim, g_unk_71726f8de8.data->Key(), false) ||
         fn_710117ae38(self->owner->anim, g_unk_71726f8e18.data->Key(), false))
         id = &g_unk_71726f8df8;
