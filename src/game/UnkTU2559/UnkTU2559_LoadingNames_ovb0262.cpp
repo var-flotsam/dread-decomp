@@ -51,7 +51,7 @@ static inline const base::global::CRntString* NameText(UnkLoadName_ovb0262m* nam
     __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
     ++uses;
     __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
-    return reinterpret_cast<const base::global::CRntString*>(reinterpret_cast<u8*>(name->id) + 0x10);
+    return &name->id->string;
 }
 
 struct UnkLoadCheckPointSingleton_ovb0118;
