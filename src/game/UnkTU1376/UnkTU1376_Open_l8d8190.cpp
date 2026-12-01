@@ -1,7 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's open handler. A door that is still closing only asks
 // its state machine for state 3; otherwise it plays the open animation and shield flags, notifies that it
 // opened, refreshes its two linked lights and registers itself. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
@@ -184,6 +184,12 @@ static inline bool UsesAltTrack(const UnkDoorOwner_l8d8190* owner) {
     return !owner->field_0x1b4 || (owner->field_0x1b0 && !owner->field_0x1a8);
 }
 
+// Sets one of the shield flags on the owner's model, passing a copy of the flag's name.
+inline void SetShieldFlag(UnkFlagTarget* target, const UnkDoorShieldFlags_ovb0001* flag) {
+    u64 name = flag->name;
+    fn_7101172764(target, reinterpret_cast<const char*>(&name));
+}
+
 void fn_71008d8190(UnkDoorLife_l8d8190* self) {
     if (self->field_0x41f) {
         RequestState(&self->machine, 3);
@@ -219,18 +225,14 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
             if (self->field_0xae8) {
                 if (!self->field_0xaed && self->field_0xaea) {
                     fn_71008d2c28(reinterpret_cast<UnkTimelineUserA5_b61*>(self), &g_unk_710164b0c8);
-                    if (UnkFlagTarget* target = self->owner->flags) {
-                        u64 name = g_unk_7172731790->name;
-                        fn_7101172764(target, reinterpret_cast<const char*>(&name));
-                    }
+                    if (UnkFlagTarget* target = self->owner->flags)
+                        SetShieldFlag(target, g_unk_7172731790);
                     self->field_0xaed = true;
                 }
                 if (!self->field_0xaec && self->field_0xaeb) {
                     fn_71008d2c28(reinterpret_cast<UnkTimelineUserA5_b61*>(self), &g_unk_710164b0d0);
-                    if (UnkFlagTarget* target = self->owner->flags) {
-                        u64 name = g_unk_7172731798->name;
-                        fn_7101172764(target, reinterpret_cast<const char*>(&name));
-                    }
+                    if (UnkFlagTarget* target = self->owner->flags)
+                        SetShieldFlag(target, g_unk_7172731798);
                     self->field_0xaec = true;
                 }
             }

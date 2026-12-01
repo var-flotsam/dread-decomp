@@ -1,7 +1,7 @@
 // CChozoCommanderTriComboAttack: moves the combo on from the animation action that is playing to the
 // next one, setting the attack's two timers (+0x58, +0x5c) and turning the owner toward its target
 // where needed, then flags the CChozoCommanderAIComponent. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -46,11 +46,11 @@ struct UnkTurnQuery_43b694 {
 
     // Fills the query to turn the actor the way `dir` points.
     void Set(const CVector3D& dir) {
+        vtable = g_unk_7101a24b58 + 2;
         field_0x1c = 0;
         field_0x34 = 0;
         field_0x20 = 0;
         field_0x28 = 0;
-        vtable = g_unk_7101a24b58 + 2;
         field_0x30 = 0;
         field_0x8 = dir;
         field_0x14 = 1;
@@ -83,8 +83,8 @@ inline CVector3D Position(UnkActor* actor) {
 inline CVector3D Delta(const CVector3D& a, const CVector3D& b) {
     CVector3D v;
     v.x = a.x - b.x;
-    v.y = a.y - b.y;
     v.z = a.z - b.z;
+    v.y = a.y - b.y;
     return v;
 }
 
@@ -110,7 +110,7 @@ struct UnkTriComboAttack_43b694 {
         f32 x = self->field_0x44;
         f32 targetX = target->field_0x44;
         CVector3D side = targetX > x ? g_unk_7101649558 : g_unk_7101649564;
-        if (Dot(side, Facing(transform)) <= 0.0f)
+        if (!(Dot(side, Facing(transform)) > 0.0f))
             return false;
         if (!ai->field_0x3f)
             return false;
@@ -145,7 +145,9 @@ void fn_710043b694(UnkTriComboAttack_43b694* self) {
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
         ai = nullptr;
-    if (!life || !anim || !target || !ai)
+    if (!life || !anim)
+        return;
+    if (!target || !ai)
         return;
 
     u64 next;

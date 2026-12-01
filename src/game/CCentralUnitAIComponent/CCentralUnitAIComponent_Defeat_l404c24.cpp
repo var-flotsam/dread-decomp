@@ -9,7 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -168,21 +168,6 @@ static inline CRntString Cat(const CRntString& a, const CRntString& b) { return 
 
 static inline void Mark(UnkCounters_b0166* counters, const CStrId& name) { fn_7100ec78e8(counters, &name); }
 
-// The report kind for a scenario id (fn_71004057d8, inlined).
-static inline s64 KindOf(const CStrId& id) {
-    if (id.data == g_unk_71726c4110.data)
-        return 0x11;
-    if (id.data == g_unk_71726c4118.data)
-        return 0x12;
-    if (id.data == g_unk_71726c4120.data)
-        return 0x13;
-    if (id.data == g_unk_71726c4130.data)
-        return 0x14;
-    if (id.data == g_unk_71726c4140.data)
-        return 0x15;
-    return -1;
-}
-
 void fn_7100404c24(UnkCentralUnitAI_l404c24* self, UnkCentralDefeat_l404c24* defeat) {
     fn_710110cca4(self, defeat);
     UnkCounters_b0166* counters = Counters();
@@ -225,8 +210,23 @@ send:
             UnkInventory_7101147868* inventory = reinterpret_cast<UnkCentralPlayer_l404c24*>(player)->inventory;
             s64 kind;
             {
-                CStrId scenario = *fn_7100de9bf8(g_unk_7101d47310);
-                kind = KindOf(scenario);
+                // The scenario's id is held (counted) while its kind is looked up.
+                const CStrId& current = *fn_7100de9bf8(g_unk_7101d47310);
+                const base::global::StringPoolEntry* id = current.data;
+                CStrId held = current;
+                // The report kind for a scenario id (fn_71004057d8, inlined).
+                if (id == g_unk_71726c4110.data)
+                    kind = 0x11;
+                else if (id == g_unk_71726c4118.data)
+                    kind = 0x12;
+                else if (id == g_unk_71726c4120.data)
+                    kind = 0x13;
+                else if (id == g_unk_71726c4130.data)
+                    kind = 0x14;
+                else if (id == g_unk_71726c4140.data)
+                    kind = 0x15;
+                else
+                    kind = -1;
             }
             if (kind >= 0) {
                 CRntVector<UnkRecord_7101147868> records(0xf);

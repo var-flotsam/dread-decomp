@@ -73,7 +73,7 @@ struct UnkKraidAI_l5ffb40 {
     u8 pad_0x38[0x14d80 - 0x38];
     UnkKraidLazyLink_l5ffb40 stage_target;  // 0x14d80
     UnkKraidLazyLink_l5ffb40 grab_target;   // 0x14dc0
-    bool field_0x14e00;
+    u8 field_0x14e00;
     u8 pad_0x14e01[0x4f];
     UnkLinkList* death_listener;  // 0x14e50
 };
@@ -109,6 +109,15 @@ static inline void Listen(UnkLinkList** slot, UnkKraidListenerList_l5ffb40 UnkKr
     fn_71002af070(list, slot);
 }
 
+// Hands the AI manager the death target; drops the listener again when the manager does not take it.
+static inline void WatchDeath(UnkKraidAI_l5ffb40* self, UnkWeakTarget* target, f32 time) {
+    if (!target)
+        return;
+    Listen(&self->death_listener, &UnkKraidManager_l5ffb40::listeners_0x24a8);
+    if (!fn_7100da9018(reinterpret_cast<UnkTimedRef*>(Manager()), target, time))
+        Unlink(&self->death_listener);
+}
+
 void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
     UnkMlogMessage_b42a1 message = MlogMessage(CStrId("#MLOG_DEFEAT_BOSS_KRAID", true));
     fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128, &message);
@@ -121,8 +130,11 @@ void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
     bool zipline = owner_animation &&
                    fn_710117ae38(owner_animation, StringCrc64("sgrabsamuskraid_zipline_death", 0x1d), false);
 
+    bool grab = launcher;
+    if (!zipline)
+        grab |= self->field_0x14e00 != 0;
     UnkWeakTarget* target = nullptr;
-    if (launcher || (!zipline && self->field_0x14e00) || g_unk_71726bc570->field_0xb8) {
+    if (grab || g_unk_71726bc570->field_0xb8) {
         target = self->grab_target.Target();
         if (self->stage_target.Target()) {
             if (void* grabber = fn_71004067a4(self->grab_target.Target()))
@@ -139,10 +151,5 @@ void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
         target = self->stage_target.Target();
     }
 
-    f32 time = (launcher || zipline) ? 0.0f : 0.26f;
-    if (target) {
-        Listen(&self->death_listener, &UnkKraidManager_l5ffb40::listeners_0x24a8);
-        if (!fn_7100da9018(reinterpret_cast<UnkTimedRef*>(Manager()), target, time))
-            Unlink(&self->death_listener);
-    }
+    WatchDeath(self, target, (launcher || zipline) ? 0.0f : 0.26f);
 }

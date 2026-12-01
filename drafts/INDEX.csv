@@ -609,7 +609,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100403c5c,1068,drafts/game/CCentralUnitAIComponent/fn_7100403c5c.cpp,operations,94.4,15,lean,
 0x71004040bc,808,drafts/game/CCentralUnitAIComponent/fn_71004040bc.cpp,control flow,15.4,170,lean-r2ki,speed test (100 vs 800) laid out with an extra jump; constants and compare operands in other order throughout
 0x710040484c,984,drafts/game/CCentralUnitAIComponent/fn_710040484c.cpp,registers or order,95.9,10,lean-fam0a,registers only: scheduling of the final push-point loads (hit dir.z before the owner load) and float registers
-0x7100404c24,1940,drafts/game/CCentralUnitAIComponent/fn_7100404c24.cpp,registers or order,99.0,5,sib-cloud-c,only cmp operand order in the inlined id-to-kind compares (5 insns); likely fixed by writing g_unk_71726c41xx.
 0x7100405854,844,drafts/game/CCentralUnitAIComponent/fn_7100405854.cpp,registers or order,91.0,19,lean-r2kc,block order of the cleanup tail: the false-return block is placed before the shared release block
 0x7100405d58,808,drafts/game/CCentralUnitAIComponent/fn_7100405d58.cpp,control flow,4.3,193,lean-r2kc,same instructions mostly; link copy address kept in extra callee-saved reg (x25) and one release block placed
 0x7100406080,640,drafts/game/CCentralUnitAIComponent/fn_7100406080.cpp,operations,68.1,51,lean-r2kc,link copy keeps its base in an extra callee-saved register (frame 0x90 vs 0x80); stack slots shift
@@ -632,7 +631,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100436c80,376,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436c80.cpp,operations,35.1,61,lean-sib2,y must be held as an integer (x21) across both calls and the spot base kept as one pointer (+0x15d1c); a UnkVe
 0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
 0x710043a4ac,1836,drafts/game/CChozoCommanderSentenceSphereAttack/fn_710043a4ac.cpp,operations,62.3,170,sib-cloud-c,first 260 insns match; target x/y of the sphere and owner positions load as ints (w26/w25 + fmov; an integer-c
-0x710043b694,1532,drafts/game/CChozoCommanderTriComboAttack/fn_710043b694.cpp,conditions,88.5,44,sib-cloud-c,entry null-check order: ours tests target before life and anim (life = target ? target->+0x1b8 : null); also f
 0x710043bdd4,688,drafts/game/CChozoCommanderTriComboAttack/fn_710043bdd4.cpp,registers or order,97.1,5,lean-r2ki,float register choice in the reach offset (s3 vs s0); five instructions
 0x710043de14,976,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043de14.cpp,operations,7.8,206,lean-r2ke,property list at +0x88: original stores count and INT_MAX capacity separately (capacity via list pointer); sto
 0x710043f9cc,824,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043f9cc.cpp,operations,39.8,119,lean-r2ki,original moves the grabbed actor's position as 32-bit integer words (ldr/stp w; fmov for the arithmetic); ours
@@ -877,7 +875,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71005fd298,820,drafts/game/CKraidAIComponent/fn_71005fd298.cpp,operations,14.6,172,lean-r2ki,control flow matches; frame 0x60 vs 0x70 (head-point temp shares mode's slot) and the in-reach flag address ke
 0x71005fdb80,2456,drafts/game/CKraidAIComponent/fn_71005fdb80.cpp,build fails,,,lean-r6k,frame layout: original keeps separate stack slots for each refl send (mode/mask) and pairs spills; frame 0x1c0
 0x71005fea48,604,drafts/game/CKraidAIComponent/fn_71005fea48.cpp,build fails,,,lean-sib2,two-dot test compiles to a branch instead of cset/cset/and joined with the name-compare path; CStrId copy/rele
-0x71005ffb40,1620,drafts/game/CKraidAIComponent/fn_71005ffb40.cpp,control flow,13.6,346,sib-cloud-c,control flow: one fewer jump and one extra cond branch (likely tail-dup of grab target phi / launcher-zipline
 0x71006002e0,500,drafts/game/CKraidAIComponent/fn_71006002e0.cpp,build fails,,,lean-sib2,self/message swap x19/x20; link slot address folded as pre-index ldr [x20;#0xc8]! instead of computed once bef
 0x71006015bc,1144,drafts/game/CKraidAIComponent/fn_71006015bc.cpp,control flow,3.8,270,lean-r2ke,first track-list search loop shape (found flag + index; cset/cinc/orr) not reproduced; rest shifted
 0x7100605398,872,drafts/game/CKraidBouncingCreaturesMovementComponent/fn_7100605398.cpp,control flow,20.7,170,sib-cloud-1,float/compare shape (b.ls skip; constant 1500.0 materialised twice; out-of-line sqrtf path) and stack slots fo
@@ -1288,7 +1285,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71008d65d0,1124,drafts/game/UnkTU1376/fn_71008d65d0.cpp,control flow,0.7,266,lean-sib3,original keeps &hit->damage in x23 (5th callee-saved reg; shifts all); side-test block layout; opcodes 71.8% s
 0x71008d6d38,528,drafts/game/UnkTU1376/fn_71008d6d38.cpp,calls,0.0,50,lean-r2ke,merged-globals layout: g_unk_7172731728 and the local static share a GlobalMerge base with other unit statics
 0x71008d6f48,1672,drafts/game/UnkTU1376/fn_71008d6f48.cpp,operations,17.0,336,lean-sib3,the 3 sends mode/mask temps share stack slots in ours (lifetime markers); original keeps 7 distinct slots so i
-0x71008d8190,1792,drafts/game/UnkTU1376/fn_71008d8190.cpp,operations,98.2,8,sib-cloud-c,only stack slots differ: name temp for fn_7101172764 should share sp+0x18 with the deferred-invoke arg; mode/m
 0x71008d9648,1228,drafts/game/UnkTU1376/fn_71008d9648.cpp,control flow,6.8,281,lean-r2ki,path-end selects compile with fewer branches (12 vs 18); frame 0x20 larger; door/mesh loads paired; diff misal
 0x71008e12dc,2508,drafts/game/CItemLifeComponent/fn_71008e12dc.cpp,control flow,37.6,384,lean-r6k,GrowAt checks field_0x14 before count and in 32 bits (original: count first; 64-bit index compares); fn_710007
 0x71008e1cbc,488,drafts/game/CItemLifeComponent/fn_71008e1cbc.cpp,build fails,,,lean-sib2,one extra add: &handle (+0x330) kept in a register across the unhook (the b54 track-link barrier case); fn_710
