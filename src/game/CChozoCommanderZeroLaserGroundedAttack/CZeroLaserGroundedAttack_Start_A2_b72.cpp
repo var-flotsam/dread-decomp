@@ -39,6 +39,19 @@ struct UnkZeroLaserAttack_A2_b72 {
     UnkWeakRef handle;              // 0xb8
 };
 
+// Unhooks `link` from what the attack's handle refers to and drops the handle.
+static inline void RemoveTrackLink_A2_b72(UnkZeroLaserAttack_A2_b72* self, UnkZeroLaserTrackLink_A2_b72* link) {
+    if (UnkWeakHandle* handle = self->handle.handle) {
+        if (UnkWeakTarget* target = handle->target)
+            fn_710117b3f0(target, link);
+        if (UnkWeakHandle* p = self->handle.handle) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+            self->handle.handle = nullptr;
+        }
+    }
+}
+
 void fn_71004467a4(UnkZeroLaserAttack_A2_b72* self) {
     fn_710042bb3c(reinterpret_cast<UnkSelf_7100438b48*>(self));
     self->field_0x58 = 0;
@@ -54,16 +67,7 @@ void fn_71004467a4(UnkZeroLaserAttack_A2_b72* self) {
     link->callback = fn_7100448f28;
     UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
     if (track) {
-        if (UnkWeakHandle* handle = self->handle.handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
-                if (--p->ref_count == 0)
-                    p->vf_0x10();
-                self->handle.handle = nullptr;
-            }
-        }
-        asm("" : "+r"(self));
+        RemoveTrackLink_A2_b72(self, link);
         fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }

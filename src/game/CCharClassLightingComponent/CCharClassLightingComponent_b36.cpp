@@ -45,21 +45,15 @@ void FadeCharClassLightScalarValue(UnkLightingLight3* light, f32 a, f32 b);
 
 // Applies `a` and `b` (fn_71008e61f4) to each light whose definition is `id`.
 void fn_71008e7f98(UnkLightingComponent3* self, const u64* id, f32 a, f32 b) {
-    u32 count = self->count;
-    if (count == 0)
-        return;
     UnkLightingLight3** it = self->lights;
-    u64 size = (u64)count * sizeof(*it);
-    asm("" : "+r"(size));
-    do {
+    UnkLightingLight3** end = it + self->count;
+    for (; it != end; ++it) {
         UnkLightingLight3* light = *it;
         UnkLightingDesc3* desc = light->holder->desc;
         u64 key = *id;
         if (desc->id == key)
             FadeCharClassLightScalarValue(light, a, b);
-        ++it;
-        size -= sizeof(*it);
-    } while (size != 0);
+    }
 }
 
 // The destructor body: drops the resource at +0x48, releases and deletes every light, empties the
@@ -69,16 +63,14 @@ void fn_71008e7bc0(UnkLightingComponent3* self) {
     u32 count = self->count;
     if (count != 0) {
         UnkLightingLight3** it = self->lights;
-        u64 size = (u64)count * sizeof(*it);
-        asm("" : "+r"(size));
+        UnkLightingLight3** end = it + count;
         do {
             UnkLightingLight3* light = *it;
             light->vf_0x20();
             if (light)
                 light->Delete();
             ++it;
-            size -= sizeof(*it);
-        } while (size != 0);
+        } while (it != end);
     }
     self->count = 0;
     fn_710024f910(self);

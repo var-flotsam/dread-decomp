@@ -41,8 +41,7 @@ void fn_71009b0adc(UnkSamusParamsHolder_b0105* self, UnkReflObject* obj) {
     const CType* t = obj->vf_0x0();
     const CType* cur = reinterpret_cast<const CType*>(v->type);
     if (cur && v->field_0x14 == 0 &&
-        (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
-                  : fn_710009d52c(t, cur))) {
+        (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(v, t, obj);
     } else {
         fn_71000a1c60(v);

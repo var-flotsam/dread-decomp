@@ -303,6 +303,11 @@ void ApplySamusForwardBackwardScaleOrReset(UnkMove_b152* self, f32* values) {
     }
 }
 
+struct UnkTunable_71009e5114 {
+    u8 pad_0x0[0xa8];
+    f32 field_0xa8;  // 0xa8
+};
+
 f32 fn_71009e5114(UnkMove_b152* self) {
     UnkTrackQuery query = {fn_7100d30c28(), nullptr, -1.0f};
     f32 a;
@@ -319,7 +324,7 @@ f32 fn_71009e5114(UnkMove_b152* self) {
     f32 result = self->field_0x200 < b ? 3700.0f : a;
     void* cls = self->actor->field_0x220;
     if (cls && fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d001f8()))
-        result = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_717273ba88) + 0xa8) * 3700.0f;
+        result = reinterpret_cast<UnkTunable_71009e5114&>(g_unk_717273ba88).field_0xa8 * 3700.0f;
     return result;
 }
 
