@@ -42,7 +42,7 @@ extern template void UnkSListA_b0220::InsertBefore(const u64&, UnkSListA_b0220::
 extern template void UnkSListB_b0220::InsertBefore(const u64&, UnkSListB_b0220::Node*);
 
 template <class List>
-static inline __attribute__((always_inline)) typename List::Node* At_b0220(List* self, u32 i) {
+static inline typename List::Node* At_b0220(List* self, u32 i) {
     typename List::Node* n = self->head;
     for (u32 k = 0; k < self->count; ++k, n = n->next)
         if (k == i)
@@ -260,7 +260,7 @@ struct UnkSetElem_b0220 {
     UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
 
     // The assignment moves from `other`: its list is emptied and its owner released.
-    __attribute__((always_inline)) void MoveAssign(UnkSetElem_b0220& other) {
+    void MoveAssign(UnkSetElem_b0220& other) {
         base::UnkRefHandle* src = &other.owner;
         fn_710031d208(&owner, src);
         UnkErasedVector* list = other.List();
@@ -320,7 +320,7 @@ struct UnkHandleSource_b0220 {
     base::UnkRefHandle handle;  // 0x38
 
     // The handle, resolved from the source once (state 1 becomes 2).
-    __attribute__((always_inline)) void Resolve() {
+    void Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(&items);
@@ -329,7 +329,7 @@ struct UnkHandleSource_b0220 {
             state = 2;
         }
     }
-    __attribute__((always_inline)) void* Object() {
+    void* Object() {
         Resolve();
         auto* c = static_cast<UnkCountedA5_b76*>(handle.ptr);
         return c ? c->field_0x10 : nullptr;
@@ -358,8 +358,8 @@ struct UnkSourceIterValue_b0220 {
 };
 static_assert(sizeof(UnkSourceIterValue_b0220) == 0x50, "layout");
 
-static inline __attribute__((always_inline)) bool Equal_b0220(UnkSourceIterValue_b0220* a,
-                                                              UnkSourceIterValue_b0220* b) {
+static inline bool Equal_b0220(UnkSourceIterValue_b0220* a,
+                               UnkSourceIterValue_b0220* b) {
     if (*a->Index() != *b->Index())
         return false;
     UnkHandleSource_b0220* sa = a->Source();

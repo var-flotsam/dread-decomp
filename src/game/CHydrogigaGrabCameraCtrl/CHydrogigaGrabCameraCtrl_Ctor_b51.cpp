@@ -32,7 +32,7 @@ struct UnkGrabCameraCtrlCtor {
 };
 static_assert(__builtin_offsetof(UnkGrabCameraCtrlCtor, camera) == 0x1d8, "layout");
 
-static inline __attribute__((always_inline)) void InitEmpty_hg(base::global::StringPoolEntry** id) {
+static inline void InitEmpty_hg(base::global::StringPoolEntry** id) {
     *id = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

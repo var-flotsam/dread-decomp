@@ -66,7 +66,7 @@ struct UnkMagnetParams_A4_b72 : UnkMagnetRecordBase_A4_b72 {
     u32 field_0x98;
     CVector3D field_0x9c;
 
-    __attribute__((always_inline)) UnkMagnetParams_A4_b72& operator=(const UnkMagnetParams_A4_b72& other) {
+    inline UnkMagnetParams_A4_b72& operator=(const UnkMagnetParams_A4_b72& other) {
         if (this != &other) {
             UnkMagnetRecordBase_A4_b72::operator=(other);
             field_0x2c = other.field_0x2c;

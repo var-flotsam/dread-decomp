@@ -37,7 +37,7 @@ struct UnkTunableSlot_ovb0113 {
 struct UnkTunableId_ovb0113 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -59,7 +59,7 @@ struct UnkTunableTable_ovb0113 {
     base::IAllocator* allocator;  // 0x20
     u64 field_0x28;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         if (keys && count) {
             for (u64 i = 0; i < count; ++i)
                 keys[i].Reset();
@@ -74,7 +74,7 @@ struct UnkTunableTable_ovb0113 {
         }
         count = 0;
     }
-    __attribute__((always_inline)) void Free() {
+    void Free() {
         if (keys)
             allocator->Free(keys);
         if (values)

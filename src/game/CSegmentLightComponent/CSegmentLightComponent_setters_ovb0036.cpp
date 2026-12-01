@@ -14,13 +14,13 @@ using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
-static inline __attribute__((always_inline)) f32 NonNegative_ovb0036(f32 v) {
+static inline f32 NonNegative_ovb0036(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
 
 // Each component of `color` clamped to be non-negative, assigned to the colour at `offset` of the light.
-static inline __attribute__((always_inline)) void SetLightColor_ovb0036(char* self, const CColor4F* color,
-                                                                        u32 offset) {
+static inline void SetLightColor_ovb0036(char* self, const CColor4F* color,
+                                         u32 offset) {
     char* a = *reinterpret_cast<char**>(self + 0x58);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);

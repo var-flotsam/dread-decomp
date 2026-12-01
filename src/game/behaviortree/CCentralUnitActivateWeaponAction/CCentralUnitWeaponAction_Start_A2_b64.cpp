@@ -27,7 +27,7 @@ bool fn_7100406080(UnkCentralUnitAI_b64a2* component, s32 id);
 bool fn_7100406300(UnkCentralUnitAI_b64a2* component, s32 id);
 
 template <bool (*Switch)(UnkCentralUnitAI_b64a2*, s32)>
-static inline __attribute__((always_inline)) u32 Start(UnkCentralUnitWeaponAction_b64a2* self) {
+static inline u32 Start(UnkCentralUnitWeaponAction_b64a2* self) {
     if (self->field_0x2c < 0)
         return 6;
     UnkCentralUnitAI_b64a2* component = self->owner->component;

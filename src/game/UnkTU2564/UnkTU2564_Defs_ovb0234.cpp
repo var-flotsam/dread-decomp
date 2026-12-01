@@ -181,7 +181,7 @@ void fn_7100e6e4a0(void* self) { new (self) UnkIdTail_b0234(); }
 // ---- The records ----
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
-__attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
+inline static inline void CopyId(CStrId* dst, const CStrId* src) {
     StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_string_pool->empty != data)
@@ -197,7 +197,7 @@ using UnkString40_b0234 = UnkBufferString<0x40, g_unk_7101a1b678>;
 struct UnkWord_b0234 {
     u32 value;
 
-    __attribute__((always_inline)) UnkWord_b0234(const UnkWord_b0234& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_b0234(const UnkWord_b0234& other) { __builtin_memcpy(this, &other, 4); }
 };
 
 // Copied as a 0x14-byte block.
@@ -206,7 +206,7 @@ struct UnkWords5_b0234 {
     u64 field_0x8;
     u32 field_0x10;
 
-    __attribute__((always_inline)) UnkWords5_b0234(const UnkWords5_b0234& other) {
+    UnkWords5_b0234(const UnkWords5_b0234& other) {
         __builtin_memcpy(this, &other, 0x14);
     }
     UnkWords5_b0234& operator=(const UnkWords5_b0234& other) {
@@ -222,7 +222,7 @@ struct UnkWords5Typed_b0234 {
     u64 field_0x8;
     u32 field_0x10;
 
-    __attribute__((always_inline)) UnkWords5Typed_b0234(const UnkWords5Typed_b0234& other) {
+    UnkWords5Typed_b0234(const UnkWords5Typed_b0234& other) {
         u64 a = other.field_0x0;
         u64 b = other.field_0x8;
         u32 c = other.field_0x10;
@@ -439,7 +439,7 @@ using UnkMovedPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_
 
 // Both ways end in the pair held in place. The in-place record's words are copied through loads, so
 // the two paths keep their own loads (the stores merge).
-__attribute__((always_inline)) static inline void MoveConstruct(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) {
+inline static inline void MoveConstruct(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) {
     self->state = 0;
     switch (other->state) {
     case 1:
@@ -464,7 +464,7 @@ void fn_7100e6eb28(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) { MoveCo
 using UnkCopyPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40Copy_b0234>;
 
 // The key is taken over, the record copied.
-__attribute__((always_inline)) static inline void CopyConstruct(UnkCopyPair_b0234* self, UnkCopyPair_b0234* other) {
+inline static inline void CopyConstruct(UnkCopyPair_b0234* self, UnkCopyPair_b0234* other) {
     self->state = 0;
     switch (other->state) {
     case 1:
@@ -539,7 +539,7 @@ __attribute__((flatten)) void fn_7100e6ba6c(UnkMinimapDef_b0234* self) {
 struct UnkIdPair;
 void fn_7100e71cc4(UnkKeyedArrayRaw_b0234* array);  // destroys the 0x18-byte records and their keys
 
-__attribute__((flatten)) void fn_7100e6bb90(UnkMinimapDef_b0234* self) {
+void fn_7100e6bb90(UnkMinimapDef_b0234* self) {
     self->vtable = g_unk_7101aa9d58 + 2;
     UnkKeyedArrayRaw_b0234* b = &self->field_0xd0;
     fn_7100e71cc4(b);

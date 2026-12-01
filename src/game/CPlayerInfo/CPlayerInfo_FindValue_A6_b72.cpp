@@ -14,7 +14,7 @@ struct UnkInfoMap_A6_b72 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) UnkInfoValue_A6_b72* Find(const u64& key) {
+    UnkInfoValue_A6_b72* Find(const u64& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];

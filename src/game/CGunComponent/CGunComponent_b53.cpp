@@ -4,7 +4,7 @@
 #include "types.h"
 
 // Removes the first `value` from the array (data, count), shifting the rest down.
-static inline __attribute__((always_inline)) void RemoveFirst_b53(base::global::CRntVector<void*>& v, void* value) {
+static inline void RemoveFirst_b53(base::global::CRntVector<void*>& v, void* value) {
     u32 count = v.count;
     if (count == 0)
         return;

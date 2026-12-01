@@ -12,7 +12,7 @@ struct UnkTriggerOwnedObject_b56 {
     u64 field_0x0;
     UnkTriggerOwned_b56* owned;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         UnkTriggerOwned_b56* p = owned;
         owned = nullptr;
         if (p) {
@@ -32,7 +32,7 @@ struct UnkTriggerOwnedVariant_b56 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.Destroy();
@@ -44,7 +44,7 @@ struct UnkTriggerOwnedVariant_b56 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -67,7 +67,7 @@ struct UnkTriggerOwnedIter_b56 {
     void* current;
     UnkTriggerOwnedVariant_b56 variant;
 
-    __attribute__((always_inline)) void Sync() {
+    inline void Sync() {
         void* c = current;
         if (c)
             variant.SetPair(this, c);

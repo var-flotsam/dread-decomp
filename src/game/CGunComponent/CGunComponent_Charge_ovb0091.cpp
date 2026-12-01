@@ -314,8 +314,8 @@ void CGunComponent_ResetChargeAndMode(UnkSamusGun_ovb0070* gun) {
     self->id = base::global::CStrId::Empty();
 }
 
-// Always inlined: fn_7100839d70 has it inlined, and it is defined on its own too.
-__attribute__((always_inline)) void CGunComponent_CancelPendingIdOrPopQueuedId(UnkGun_ovb0091* self, const CStrId& id) {
+// Inlined: fn_7100839d70 has it inlined, and it is defined on its own too.
+void CGunComponent_CancelPendingIdOrPopQueuedId(UnkGun_ovb0091* self, const CStrId& id) {
     UnkGunWeapon_ovb0091* weapon = self->alt;
     if (!weapon)
         return;

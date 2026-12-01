@@ -43,7 +43,7 @@ struct UnkBellyMineAI_b60 {
 
 // Each path inlines its own mask (so the guarded statics are not merged); an inlined local is placed
 // above the parameter block in the frame, as in the original.
-static inline __attribute__((always_inline)) void SetAll_b60(UnkTimelineComponent* timeline, UnkBellyMineKey_b60* key) {
+static inline void SetAll_b60(UnkTimelineComponent* timeline, UnkBellyMineKey_b60* key) {
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
     fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(key), &mask.id, false, -1.0f);

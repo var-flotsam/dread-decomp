@@ -26,7 +26,7 @@ struct UnkNavMeshStage_A6_b68 {
     u8 ids[1][0x10];
 };
 
-static inline __attribute__((always_inline)) UnkCollisionObject* StageCollider_A6_b68(UnkNavMeshStage_A6_b68* self,
+static inline UnkCollisionObject* StageCollider_A6_b68(UnkNavMeshStage_A6_b68* self,
                                                                                        u32 index) {
     if (index < self->count && self->owner && self->owner->actor && self->owner->actor->collision) {
         u8(*ids)[0x10] = self->ids;

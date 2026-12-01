@@ -27,7 +27,7 @@ struct base::UnkDtorTraits<UnkHearingSensorObj_b44a3> {
     static char* vtable() { return g_unk_7101caa308; }
 };
 
-__attribute__((flatten)) void fn_7100f03850(char* self) {
+void fn_7100f03850(char* self) {
     base::refl_DeletingDtorNoBase<UnkHearingSensorObj_b44a3,
                                   base::UnkMemberAt<UnkHearingRefPtr_b44a3, 0x10>>(self);
 }

@@ -33,7 +33,7 @@ void fn_7100b53fa0(UnkTitleScreenA* self);
 void fn_7100b541d0(UnkTitleScreenB* self);
 
 template <class T>
-__attribute__((always_inline)) static inline bool CountDown(T* self, f32 dt) {
+static inline bool CountDown(T* self, f32 dt) {
     if (self->delay > 0.0f) {
         self->delay -= dt;
         if (self->delay <= 0.0f)

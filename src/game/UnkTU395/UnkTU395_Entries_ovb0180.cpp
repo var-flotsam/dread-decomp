@@ -160,7 +160,7 @@ void fn_71002cd4c0(UnkElements* v) { v->Free(); }
 UnkElements* fn_71002cd5ec(UnkElements* v, UnkElements* other) { return &(*v = static_cast<UnkElements&&>(*other)); }
 
 // PushBack's growth with the array grown out of line (fn_71002cd854), copying the element in.
-static inline __attribute__((always_inline)) void PushBackCopyOol(UnkElements* v, const UnkElement& value) {
+static inline void PushBackCopyOol(UnkElements* v, const UnkElement& value) {
     u32 n = v->count;
     u32 old_capacity = v->capacity;
     u32 new_capacity = old_capacity;

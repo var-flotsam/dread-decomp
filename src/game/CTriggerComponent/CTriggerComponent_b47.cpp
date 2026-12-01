@@ -31,7 +31,7 @@ struct UnkTriggerRecord {
     base::IAllocator* field_0x50;
     bool field_0x58;
 
-    __attribute__((always_inline)) UnkTriggerRecord()
+    UnkTriggerRecord()
         : field_0x0(base::global::CStrId::Empty()), field_0x8(0x7fffffff), field_0x10("", true) {
         field_0x18 = true;
         field_0x19 = false;

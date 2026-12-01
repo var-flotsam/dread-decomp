@@ -97,7 +97,7 @@ static inline u64 Hash_b0185(StringPoolEntry* data) {
 
 // Looks `key` up in an id map (the bucket is the key's low 32 bits modulo the bucket count).
 template <class K>
-static inline __attribute__((always_inline)) UnkSndNode_b0185<K>* FindNode_b0185(UnkSndMap_b0185<K>& map, K key) {
+static inline UnkSndNode_b0185<K>* FindNode_b0185(UnkSndMap_b0185<K>& map, K key) {
     if (!map.buckets.count)
         return nullptr;
     UnkSndNode_b0185<K>** bucket = static_cast<u32>(key) % map.buckets.capacity + map.buckets.data;
@@ -114,7 +114,7 @@ static inline __attribute__((always_inline)) UnkSndNode_b0185<K>* FindNode_b0185
 // Takes the node for `key` out of its bucket and the list of all nodes and frees it (the layout of
 // src/base/UnkUnit122/UnkChainedMapErase_b54.cpp, on 32-bit keys).
 template <class K>
-static inline __attribute__((always_inline)) void EraseNode_b0185(UnkSndMap_b0185<K>& m, const K& key) {
+static inline void EraseNode_b0185(UnkSndMap_b0185<K>& m, const K& key) {
     typedef UnkSndNode_b0185<K> Node;
     Node** bucket = static_cast<u32>(key) % m.buckets.capacity + m.buckets.data;
     Node* n = *bucket;

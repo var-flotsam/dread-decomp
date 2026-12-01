@@ -73,12 +73,12 @@ struct UnkPopUpListener_ovb0085 {
     void* target;
     void (*callback)();
 
-    __attribute__((always_inline)) void Init(void* owner, void (*f)()) {
+    void Init(void* owner, void (*f)()) {
         set = nullptr;
         target = owner;
         callback = f;
     }
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         if (set) {
             fn_71004f3ea4(set, this);
             set = nullptr;
@@ -99,7 +99,7 @@ struct UnkPopUpLists_ovb0085 {
     base::global::CRntVector<UnkPopUpEntry_ovb0085*> list_0x50 = base::global::CRntVector<UnkPopUpEntry_ovb0085*>(0xf);
 
     // The first list's entries forget their owner; then all three are emptied and freed.
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         UnkPopUpEntry_ovb0085** end = list_0x0.data + list_0x0.count;
         for (UnkPopUpEntry_ovb0085** p = list_0x0.data; p != end; ++p)
             (*p)->owner = nullptr;

@@ -19,7 +19,7 @@ struct UnkCallbackSlot_afb5f8 {
 
     // Moves the callback to the set at `Offset` in `owner`.
     template <u32 Offset>
-    __attribute__((always_inline)) void Watch(void* owner) {
+    void Watch(void* owner) {
         void** slot = &set;
         void* next = static_cast<char*>(owner) + Offset;
         if (*slot) {

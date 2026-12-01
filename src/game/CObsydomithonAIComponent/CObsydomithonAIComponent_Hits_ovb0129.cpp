@@ -118,8 +118,8 @@ struct UnkObsydomithonAI_b0129b {
 };
 static_assert(__builtin_offsetof(UnkObsydomithonAI_b0129b, facing) == 0x1475c, "layout");
 
-static inline __attribute__((always_inline)) void AngleToTarget_b0129b(UnkObsydomithonAI_b0129b* self,
-                                                                       const UnkVec2_b0129b* offset, f32* angle) {
+static inline void AngleToTarget_b0129b(UnkObsydomithonAI_b0129b* self,
+                                        const UnkVec2_b0129b* offset, f32* angle) {
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     f32 tx = target->field_0x44;
     f32 ty = target->field_0x54;

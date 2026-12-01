@@ -18,7 +18,7 @@ struct UnkGoTransformParams {
     base::UnkRefHandle field_0x58;
     u8 field_0x60[0x8];
 
-    __attribute__((always_inline)) UnkGoTransformParams& operator=(const UnkGoTransformParams& other) {
+    UnkGoTransformParams& operator=(const UnkGoTransformParams& other) {
         if (this != &other) {
             const base::UnkRefHandle* handle = &other.field_0x58;
             field_0x8 = other.field_0x8;

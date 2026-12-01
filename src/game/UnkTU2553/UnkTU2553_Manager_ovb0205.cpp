@@ -208,8 +208,8 @@ struct UnkTgmScreen_b205 {
 };
 static_assert(__builtin_offsetof(UnkTgmScreen_b205, flags) == 0x2338, "layout");
 
-static inline __attribute__((always_inline)) void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                            bool keep, const CStrId* id, bool c) {
+static inline void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                             bool keep, const CStrId* id, bool c) {
     bool same = self->mode == mode;
     bool either = same | keep;
     bool kept;
@@ -230,8 +230,8 @@ static inline __attribute__((always_inline)) void SetScreen(UnkTgmScreen_b205* s
 }
 
 // The same with the id passed by value, and no extra record.
-static inline __attribute__((always_inline)) void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                                bool keep, CStrId id, bool c) {
+static inline void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                                 bool keep, CStrId id, bool c) {
     SetScreen(self, mode, value, a, keep, &id, c);
     if (!self->flags.field_0x108)
         fn_7100dec7a0(self);
@@ -710,7 +710,7 @@ struct UnkTgmHandles_b205 {
 };
 static inline UnkTgmEntity_b205* TargetOf(UnkTgmHandleTarget_b205* h) { return h ? h->target : nullptr; }
 
-static inline __attribute__((always_inline)) void ResetHandles(UnkTgmHandles_b205* self) {
+static inline void ResetHandles(UnkTgmHandles_b205* self) {
     CBlackboard* blackboard = &self->field_0x968;
     UnkTgmEntity_b205* a = TargetOf(self->field_0x29b8);
     UnkTgmEntity_b205* c =

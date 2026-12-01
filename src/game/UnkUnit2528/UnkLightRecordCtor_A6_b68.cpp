@@ -17,7 +17,7 @@ struct UnkLightRecord_A6_b68 {
     u32 field_0x5c;
 };
 
-static inline __attribute__((always_inline)) void LightRecordCtor_A6_b68(UnkLightRecord_A6_b68* self) {
+static inline void LightRecordCtor_A6_b68(UnkLightRecord_A6_b68* self) {
     self->field_0x0 = 1;
     CStrId_Construct(&self->id_0x8, "Light", true);
     CStrId_Construct(&self->id_0x10, "", true);

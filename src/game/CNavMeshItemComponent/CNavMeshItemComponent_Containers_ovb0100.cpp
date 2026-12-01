@@ -382,7 +382,7 @@ UnkNavElemVector_ovb0100* fn_71009c09a8(UnkNavElemMap_ovb0100* self, UnkNavElemV
 }
 
 // Shrinks both arrays to the count.
-__attribute__((noinline)) void fn_71009c45d4(UnkNavElemMap_ovb0100* self) {
+void fn_71009c45d4(UnkNavElemMap_ovb0100* self) {
     if (self->count == self->capacity)
         return;
     auto* values = static_cast<UnkNavElemVector_ovb0100*>(

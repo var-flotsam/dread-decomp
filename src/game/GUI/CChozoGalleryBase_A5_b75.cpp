@@ -143,7 +143,7 @@ bool fn_7100af999c(UnkGallery_A5_b75* self) {
 
 void fn_7100af2d7c(ReflectedObject* inspector, bool flag);
 
-static inline __attribute__((always_inline)) ReflectedObject* AsInspector_A5_b75(ReflectedObject* o) {
+static inline ReflectedObject* AsInspector_A5_b75(ReflectedObject* o) {
     return fn_710009d50c(o->refl_GetDynamicClass(), fn_7100af1f50()) ? o : nullptr;
 }
 
@@ -217,7 +217,7 @@ struct UnkIdText_A5_b75 {
 void fn_7100af2b94(ReflectedObject* inspector, const UnkText_A5_b75& text, const CStrId& path);
 
 template <const base::reflection::CClass* (*Type)()>
-static inline __attribute__((always_inline)) UnkGuiDisplayObject* AsKind_A5_b75(UnkGuiDisplayObject* o) {
+static inline UnkGuiDisplayObject* AsKind_A5_b75(UnkGuiDisplayObject* o) {
     return o && fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(o->GetClass()),
                               reinterpret_cast<const base::reflection::CType*>(Type()))
                ? o
@@ -227,8 +227,8 @@ static inline __attribute__((always_inline)) UnkGuiDisplayObject* AsKind_A5_b75(
 // Shows the entry in the inspector through `Send` (its "Label" text and "<image>/<image>"), then hands the
 // secret entry to vf_0x268.
 template <void (*Send)(ReflectedObject*, const UnkText_A5_b75&, const CStrId&)>
-static inline __attribute__((always_inline)) void Show_A5_b75(UnkGallery_A5_b75* self,
-                                                              UnkGalleryEntry_A5_b75& entry) {
+static inline void Show_A5_b75(UnkGallery_A5_b75* self,
+                               UnkGalleryEntry_A5_b75& entry) {
     auto* label = reinterpret_cast<UnkGuiLabel_A5_b75*>(AsKind_A5_b75<fn_71011e8dfc>(
         fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObject*>(entry.item), CStrId("Label", true))));
     auto* image = reinterpret_cast<UnkGuiImage_A5_b75*>(AsKind_A5_b75<fn_71011f6890>(
@@ -301,12 +301,12 @@ void fn_7100af9108(UnkGallery_A5_b75* self) {
 using UnkName_A5_b75 = UnkBufferString<0x100, g_unk_7101a194b8>;
 
 struct UnkNameFromId_A5_b75 : UnkName_A5_b75 {
-    __attribute__((always_inline)) explicit UnkNameFromId_A5_b75(const CStrId& id) {
+    explicit UnkNameFromId_A5_b75(const CStrId& id) {
         CRntString_AssignStrId(Str(), &id);
     }
 };
 struct UnkNamePart_A5_b75 : UnkName_A5_b75 {
-    __attribute__((always_inline)) UnkNamePart_A5_b75(const char* str, u32 length) {
+    UnkNamePart_A5_b75(const char* str, u32 length) {
         CRntString_AssignPrefix(Str(), str, length);
     }
 };
