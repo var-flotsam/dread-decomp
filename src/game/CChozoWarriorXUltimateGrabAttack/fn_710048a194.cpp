@@ -17,9 +17,13 @@
 
 struct UnkPlayerObject {
     void** vtable;
-    u8 pad_0x8[0x4c];
+    u8 pad_0x8[0x48];
+    f32 field_0x50;
     f32 field_0x54;
     void vf_0x180(u32 a, u32 b) { reinterpret_cast<void (*)(UnkPlayerObject*, u32, u32)>(vtable[0x30])(this, a, b); }
+    void vf_0x168(u32 mode, f32 rate) {
+        reinterpret_cast<void (*)(UnkPlayerObject*, u32, f32)>(vtable[0x2d])(this, mode, rate);
+    }
 };
 
 using UnkAttack = UnkAnimationComponent;
