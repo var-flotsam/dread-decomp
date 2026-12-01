@@ -25,7 +25,7 @@ struct UnkPoisonFlyPart_A3_b75 {
     u32 count;
 };
 
-static inline __attribute__((always_inline)) UnkPoisonFlyEntry_A3_b75* UnkPoisonFlyFind_A3_b75(
+static inline UnkPoisonFlyEntry_A3_b75* UnkPoisonFlyFind_A3_b75(
     UnkPoisonFlyPart_A3_b75* self, UnkActor* actor) {
     for (UnkPoisonFlyEntry_A3_b75 *e = self->data, *end = e + self->count; e != end; ++e) {
         UnkPoisonFlyHandle_A3_b75* h = e->handle;

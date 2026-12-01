@@ -12,7 +12,7 @@ struct UnkListedObj;
 
 // Erasing moves the later entries down with memcpy.
 struct UnkPtrList_e0babc : base::global::CRntVector<UnkListedObj*> {
-    __attribute__((always_inline)) void EraseAt(u64 index) {
+    void EraseAt(u64 index) {
         if (index < count) {
             __builtin_memcpy(&data[index], &data[index + 1], (u64)(u32)(count - 1 - (u32)index) * 8);
             --count;
@@ -27,7 +27,7 @@ struct UnkListPair {
 };
 
 template <u32 Offset, u32 Flag, UnkListedObj** (*Get)(UnkPtrList_e0babc*, u32)>
-__attribute__((always_inline)) static inline void Activate(char* self, UnkListedObj* obj) {
+static inline void Activate(char* self, UnkListedObj* obj) {
     if (!obj)
         return;
     UnkListPair* lists = reinterpret_cast<UnkListPair*>(self + Offset);
@@ -48,7 +48,7 @@ void fn_7100e0bc40(char* self, UnkListedObj* obj) { Activate<0x50, 0x28, fn_7100
 void fn_7100e0bdc4(char* self, UnkListedObj* obj) { Activate<0xa0, 0x20, fn_7100e0a73c>(self, obj); }
 
 template <u32 Offset, u32 Flag>
-__attribute__((always_inline)) static inline UnkListedObj* Deactivate(char* self) {
+static inline UnkListedObj* Deactivate(char* self) {
     UnkListPair* lists = reinterpret_cast<UnkListPair*>(self + Offset);
     if (lists->active.count == 0)
         return nullptr;

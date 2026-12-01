@@ -13,7 +13,7 @@ struct UnkPlasmaRayListener_ovb0126 {
     u64 field_0x10;
     WeakHandle* owner;
 
-    __attribute__((always_inline)) UnkPlasmaRayListener_ovb0126& operator=(const UnkPlasmaRayListener_ovb0126& other) {
+    inline UnkPlasmaRayListener_ovb0126& operator=(const UnkPlasmaRayListener_ovb0126& other) {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);
         if (this != &other)
             CopyWeakRef(&owner, other.owner);

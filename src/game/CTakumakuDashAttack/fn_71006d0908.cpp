@@ -18,7 +18,7 @@ struct CTakumakuDashAttack : CAttack {
     bool field_0x75;
     bool field_0x76;
 
-    __attribute__((always_inline)) CTakumakuDashAttack& operator=(const CTakumakuDashAttack&) = default;
+    inline CTakumakuDashAttack& operator=(const CTakumakuDashAttack&) = default;
 };
 
 void fn_71006d0908(CTakumakuDashAttack* self, const CTakumakuDashAttack* other) {

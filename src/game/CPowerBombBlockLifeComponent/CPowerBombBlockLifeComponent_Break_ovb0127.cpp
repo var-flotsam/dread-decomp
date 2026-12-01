@@ -28,7 +28,7 @@ struct UnkPowerBombListener_ovb0127 {
     WeakHandle* link;  // 0x18
 
     template <class F>
-    __attribute__((always_inline)) void Destroy(void** vt, F detach) {
+    void Destroy(void** vt, F detach) {
         vtable = vt;
         if (WeakHandle* l = link) {
             bool held = true;

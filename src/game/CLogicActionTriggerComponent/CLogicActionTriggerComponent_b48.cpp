@@ -50,7 +50,7 @@ struct UnkLogicActionTrigger_b48 {
     u32 count;
 
     // The index of the "Enabled" value (one past the last when there is none).
-    __attribute__((always_inline)) u64 EnabledIndex() {
+    u64 EnabledIndex() {
         u64 index = 0;
         u32 n = count;
         if (n) {

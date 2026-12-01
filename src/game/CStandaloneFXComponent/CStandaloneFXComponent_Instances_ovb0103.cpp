@@ -193,7 +193,7 @@ struct UnkFxVector_ovb0103 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkFxInstance_ovb0103& At(u32 index) {
+    UnkFxInstance_ovb0103& At(u32 index) {
         if (growable && count <= index) {
             u32 n = capacity;
             if (n <= index && step != 0)

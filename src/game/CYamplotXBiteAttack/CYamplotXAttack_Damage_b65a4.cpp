@@ -51,7 +51,7 @@ struct UnkYamplotRequest_b65a4 {
     u32 field_0xc8;
 };
 
-__attribute__((always_inline)) static inline void SetUpDamage_b65a4(UnkYamplotAttack_b65a4* self,
+inline static inline void SetUpDamage_b65a4(UnkYamplotAttack_b65a4* self,
                                                                      UnkYamplotRequest_b65a4* request,
                                                                      CStrId* ids) {
     request->id = ids[0];

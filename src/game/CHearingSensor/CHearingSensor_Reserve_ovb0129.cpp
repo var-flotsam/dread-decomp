@@ -25,7 +25,7 @@ struct UnkHearingHolder_b0129 {
     u32 value;
     UnkHearingShared_b0129* shared;
 
-    __attribute__((always_inline)) UnkHearingHolder_b0129(const UnkHearingHolder_b0129& other) {
+    UnkHearingHolder_b0129(const UnkHearingHolder_b0129& other) {
         vtable = g_unk_7101caa330 + 0x10;
         value = other.value;
         vtable = g_unk_7101caa308 + 0x10;

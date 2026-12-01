@@ -33,7 +33,7 @@ struct UnkStateMachine_acb14c {
     s32 pending;
 };
 
-__attribute__((always_inline)) static inline UnkState_acb14c* FindState(UnkStateMachine_acb14c* self, s32 id) {
+inline static inline UnkState_acb14c* FindState(UnkStateMachine_acb14c* self, s32 id) {
     for (UnkStatePtr *p = self->states, *e = p + self->count; p != e; ++p) {
         if ((*p)->id == id)
             return *p;
@@ -44,7 +44,7 @@ __attribute__((always_inline)) static inline UnkState_acb14c* FindState(UnkState
 // The original keeps whether a state is entered in its own register (and the new state in
 // two), so it saves one more register; the logic is the same.
 template <u32 Count, s32 None>
-__attribute__((always_inline)) static inline void UpdateState(UnkStateMachine_acb14c* self) {
+static inline void UpdateState(UnkStateMachine_acb14c* self) {
     s32 pending = self->pending;
     if ((u32)pending >= Count)
         return;

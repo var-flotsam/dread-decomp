@@ -27,7 +27,7 @@ struct UnkRecord60Iter_b56 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             value.values.Free();
@@ -40,7 +40,7 @@ struct UnkRecord60Iter_b56 {
         }
     }
 
-    __attribute__((always_inline)) UnkRecord60Iter_b56(u32 i, u8* e) : index(i), element(e), state(0) {
+    UnkRecord60Iter_b56(u32 i, u8* e) : index(i), element(e), state(0) {
         if (e) {
             Reset();
             state = 2;
@@ -50,7 +50,7 @@ struct UnkRecord60Iter_b56 {
             Reset();
         }
     }
-    __attribute__((always_inline)) ~UnkRecord60Iter_b56() { Reset(); }
+    ~UnkRecord60Iter_b56() { Reset(); }
 };
 
 struct UnkRecord60Bytes_b56 {
@@ -64,7 +64,7 @@ struct UnkRecord60Vec_b56 {
 
 using UnkRecord60CollIter_b56 = base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>;
 
-__attribute__((always_inline)) inline void UnkRecord60IterAt_b56(u32 i, u8* e, UnkRecord60CollIter_b56* out) {
+inline inline void UnkRecord60IterAt_b56(u32 i, u8* e, UnkRecord60CollIter_b56* out) {
     UnkRecord60Iter_b56 it(i, e);
     UnkRecord60Iter_b56* o = reinterpret_cast<UnkRecord60Iter_b56*>(out);
     if (o != &it) {

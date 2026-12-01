@@ -47,7 +47,7 @@ struct UnkEnergyGun_A4_b76 {
 };
 
 template <const u64& None, const u64& Some, const u64& Set, const u64& Clear>
-__attribute__((always_inline)) inline u64 EnergyKey(UnkEnergyGun_A4_b76* self) {
+inline u64 EnergyKey(UnkEnergyGun_A4_b76* self) {
     const u64* key = &None;
     UnkInventory* inventory = self->owner->inventory;
     if (!inventory)

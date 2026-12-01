@@ -12,7 +12,7 @@ extern char unk_7101a222c8[];
 using UnkNodeList_71002f608c = base::UnkVtableList<char>;
 
 template <char* Vtable, u32 Next>
-__attribute__((always_inline)) inline void DestroyStrList(UnkNodeList_71002f608c* self) {
+inline void DestroyStrList(UnkNodeList_71002f608c* self) {
     self->vtable = Vtable + 0x10;
     for (char* n = self->head; n;) {
         char* next = *reinterpret_cast<char**>(n + Next);

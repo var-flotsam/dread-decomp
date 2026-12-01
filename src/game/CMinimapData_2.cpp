@@ -11,7 +11,7 @@ struct UnkMinimapIdArrays {
     base::global::CRntVector<u32> values_0x18;
     base::global::CRntVector<u32> values_0x40;
 
-    __attribute__((always_inline)) ~UnkMinimapIdArrays() {
+    ~UnkMinimapIdArrays() {
         values_0x40.Free();
         values_0x18.Free();
     }
