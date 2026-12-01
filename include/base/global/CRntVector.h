@@ -33,10 +33,12 @@ struct IAllocator {
     // While set, the sub-allocator's Allocate returns null (the default allocator ignores it and reads false).
     virtual void SetAllocationDisabled(bool disabled);
     virtual bool IsAllocationDisabled();
-    // Store and return an s64 the sub-allocator keeps at +0x28 (-1 at first; the default allocator ignores
-    // it and reads -1). No reader of the value is known, so these keep their placeholder names.
-    virtual void vf_0x30(s64 value);
-    virtual s64 vf_0x38();
+    // The thread the allocator serves, (void*)-1 (the sub-allocator's initial value) for any: the default
+    // allocator's Allocate takes memory from a sub-allocator whose owner is the current thread or any
+    // (fn_71000813a4 compares it with nn::os::GetCurrentThread()). The default allocator ignores the set and
+    // reads (void*)-1.
+    virtual void SetOwnerThread(void* thread);
+    virtual void* GetOwnerThread();
     // `size` bytes aligned to `align`, with the allocation flags.
     virtual void* Allocate(u64 size, u64 align, u32 flags);
     virtual void Free(void* ptr);
