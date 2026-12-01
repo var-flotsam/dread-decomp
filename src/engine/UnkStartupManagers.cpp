@@ -12,6 +12,7 @@
 #include "base/reflection.h"
 #include "engine/UnkStartupFlags.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CAccessPointCommanderComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CInputComponent.h"
@@ -27,6 +28,7 @@
 #include "game/UnkTU2560.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2578.h"
+#include "game/UnkTU2615.h"
 #include "game/UnkTU2728.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU2768.h"
@@ -110,8 +112,6 @@ void fn_71011b2f58(UnkGuiRoot* self);
 
 void fn_710119265c(void* self);
 
-extern void* g_unk_717274ea80;
-void fn_7100fb790c(void* self);
 void fn_7100fb7a14(void* self);
 
 struct UnkLoadingScreen;  // src/game/UnkLoadingScreen.cpp

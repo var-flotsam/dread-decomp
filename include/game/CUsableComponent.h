@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkUsable_A5_b73;
+struct UnkWeakTarget;
 struct UnkElectricGeneratorUpd_ovb0120;
 struct UnkTeleporterSelf_b0233;
 struct UnkSaveStationTunables_ovb0118;
@@ -47,3 +49,4 @@ void fn_7100aa3264(UnkElectricGeneratorUpd_ovb0120* self);
 struct UnkLifeRecharge_b45a2;
 bool fn_7100aa3330(UnkLifeRecharge_b45a2* self);  // The recharge test of a linked station.
 extern const u64 g_unk_710164b648[];
+bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);
