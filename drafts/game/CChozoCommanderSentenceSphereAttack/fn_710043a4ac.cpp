@@ -20,7 +20,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -118,10 +118,11 @@ struct UnkHitSegment_l43a4ac {
 };
 
 struct UnkHitExtra_l43a4ac {
-    u64 field_0x0;
+    u32 field_0x0;
+    u32 field_0x4;
     u32 field_0x8;
 
-    UnkHitExtra_l43a4ac() : field_0x0(0), field_0x8(0) {}
+    UnkHitExtra_l43a4ac() : field_0x0(0), field_0x4(0), field_0x8(0) {}
 };
 
 // The sphere's collider.
@@ -152,11 +153,16 @@ struct UnkSphereLogic_l43a4ac {
                                   UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x328 / 8])(
             this, point, extra, hit, collider);
     }
-    void vf_0x330(UnkActor* target, const CVector3D* pos, UnkHitExtra_l43a4ac* extra, UnkCollisionHit_l43a4ac* hit,
+    void vf_0x330(UnkActor* target, const CVector3D& at, UnkCollisionHit_l43a4ac* hit,
                   UnkSphereCollider_l43a4ac* collider) {
-        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*, const CVector3D*, UnkHitExtra_l43a4ac*,
+        CVector3D pos;
+        pos.x = at.x;
+        pos.y = at.y;
+        pos.z = at.z;
+        UnkHitExtra_l43a4ac extra;
+        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*, const CVector3D*, const UnkHitExtra_l43a4ac*,
                                   UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x330 / 8])(
-            this, target, pos, extra, hit, collider);
+            this, target, &pos, &extra, hit, collider);
     }
 };
 
@@ -170,12 +176,12 @@ struct UnkSentenceSphereAttack_l43a4ac {
     void** vtable;
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x48];
-    UnkWeakHandle* sphere;  // 0x58
+    WeakHandle* sphere;  // 0x58
     bool spawned;           // 0x60
 };
 
 static inline UnkActor* Sphere(UnkSentenceSphereAttack_l43a4ac* self) {
-    UnkWeakHandle* handle = self->sphere;
+    WeakHandle* handle = self->sphere;
     return handle ? reinterpret_cast<UnkActor*>(handle->target) : nullptr;
 }
 
@@ -205,7 +211,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     type.id = g_unk_7172a0ba48;
     auto* entry = reinterpret_cast<UnkWeakTarget*>(fn_710119438c(
         factory, path, &g_unk_71726c83b0, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
-    UnkWeakHandle* handle = entry ? GetWeakHandle(entry) : nullptr;
+    WeakHandle* handle = entry ? GetWeakHandle(entry) : nullptr;
     AssignRef(&self->sphere, handle);
     if (!handle || !handle->target)
         return;
@@ -255,27 +261,26 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
 
     UnkActor* sphere = reinterpret_cast<UnkActor*>(self->sphere->target);
     f32 sz = sphere->field_0x64;
-    f32 sx = sphere->field_0x44;
-    f32 sy = sphere->field_0x54;
+    CVector2D sphere_xy = {sphere->field_0x44, sphere->field_0x54};
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkSegmentHitQuery_l43a4ac query(CVector3D{target->field_0x44, target->field_0x54, target->field_0x64});
     fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
     if (query.field_0x50) {
         UnkActor* to = fn_7100d7c990(self->owner);
         UnkActor* at = fn_7100d7c990(self->owner);
-        CVector3D at_pos = {at->field_0x44, at->field_0x54, at->field_0x64};
-        UnkHitExtra_l43a4ac extra;
-        logic->vf_0x330(to, &at_pos, &extra, &query.hit, collider);
+        logic->vf_0x330(to, CVector3D{at->field_0x44, at->field_0x54, at->field_0x64},
+                        &query.hit, collider);
     } else {
         void* tracker = g_unk_7101d47310->field_0x608->field_0x820;
         UnkActor* from = self->owner;
-        UnkHitSegment_l43a4ac segment(CVector2D{from->field_0x44, from->field_0x54}, CVector2D{sx, sy});
+        UnkHitSegment_l43a4ac segment(CVector2D{from->field_0x44, from->field_0x54}, sphere_xy);
         UnkSegmentHitQuery_l43a4ac wall(CVector3D{from->field_0x44, from->field_0x54, from->field_0x64});
         fn_7100d5c518(static_cast<UnkTree*>(tracker), reinterpret_cast<UnkCommander_l43a4ac*>(from)->collision_mask,
                       reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
         if (wall.field_0x50) {
             const UnkHitVec_l43a4ac& p = wall.hit.point;
-            if (p.x - 0.001f > sx || p.x + 0.001f < sx || p.y - 0.001f > sy || p.y + 0.001f < sy ||
+            if (p.x - 0.001f > sphere_xy.x || p.x + 0.001f < sphere_xy.x || p.y - 0.001f > sphere_xy.y ||
+                p.y + 0.001f < sphere_xy.y ||
                 p.z - 0.001f > sz || p.z + 0.001f < sz) {
                 UnkHitExtra_l43a4ac extra;
                 logic->vf_0x328(&wall.hit.point, &extra, &wall.hit, collider);

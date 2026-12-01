@@ -630,7 +630,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100436b7c,260,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436b7c.cpp,registers or order,95.4,3,match-fd-pilot1,first draft: First write: a range check; true when the target (fn_7100d7c990 of the owner at +0x8) is within the AI component's vf_0x
 0x7100436c80,376,drafts/game/CChozoCommanderKiStrikeAttack/fn_7100436c80.cpp,operations,35.1,61,lean-sib2,y must be held as an integer (x21) across both calls and the spot base kept as one pointer (+0x15d1c); a UnkVe
 0x7100438a44,208,drafts/game/CChozoCommanderPowerPulseAttack/fn_7100438a44.cpp,conditions,23.1,40,lean,
-0x710043a4ac,1836,drafts/game/CChozoCommanderSentenceSphereAttack/fn_710043a4ac.cpp,operations,62.3,170,sib-cloud-c,first 260 insns match; target x/y of the sphere and owner positions load as ints (w26/w25 + fmov; an integer-c
+0x710043a4ac,1836,drafts/game/CChozoCommanderSentenceSphereAttack/fn_710043a4ac.cpp,registers or order,98.7,6,sib-cloud-c,first 260 insns match; target x/y of the sphere and owner positions load as ints (w26/w25 + fmov; an integer-c
 0x710043bdd4,688,drafts/game/CChozoCommanderTriComboAttack/fn_710043bdd4.cpp,registers or order,97.1,5,lean-r2ki,float register choice in the reach offset (s3 vs s0); five instructions
 0x710043de14,976,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043de14.cpp,operations,7.8,206,lean-r2ke,property list at +0x88: original stores count and INT_MAX capacity separately (capacity via list pointer); sto
 0x710043f9cc,824,drafts/game/CChozoCommanderUltimateGrabAttack/fn_710043f9cc.cpp,operations,39.8,119,lean-r2ki,original moves the grabbed actor's position as 32-bit integer words (ldr/stp w; fmov for the arithmetic); ours
@@ -742,7 +742,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100505b60,1652,drafts/game/CEmmyGrabSamusAttack/fn_7100505b60.cpp,operations,89.8,41,lean-r2k,only the Find(id) loop in ChangeState differs: ours folds the pointer increment into a post-index load (origin
 0x7100506370,1368,drafts/game/CEmmyGrabSamusAttack/fn_7100506370.cpp,build fails,,,lean-r2kh,state choice after the blackboard read: original loads the grab kind once after the join and merges one Reques
 0x71005093d4,736,drafts/game/CEmmyGrabSamusAttack/fn_71005093d4.cpp,operations,47.8,95,lean-r2kh,2 extra instructions somewhere after the first-overflow branch (likely loop shape / first walk call); early pa
-0x7100509960,1612,drafts/game/CEmmyGrabSamusAttack/fn_7100509960.cpp,operations,48.4,207,sib-cloud-c,1 instruction short (403 vs 402); opcodes 89.9% in order; the interpolation/effect tail differs in ops; state
+0x7100509960,1612,drafts/game/CEmmyGrabSamusAttack/fn_7100509960.cpp,registers or order,66.5,135,sib-cloud-c,1 instruction short (403 vs 402); opcodes 89.9% in order; the interpolation/effect tail differs in ops; state
 0x710050c698,636,drafts/game/CEmmyGrabSamusAttack/fn_710050c698.cpp,operations,91.2,14,lean-r2kh,state lookup loop: original walks a byte count (lsl/cbz; subs by 8); without the asm barrier of src/game/UnkSm
 0x710050cd98,200,drafts/game/CEmmyGrabSamusAttack/fn_710050cd98.cpp,calls,90.2,4,lean-r2kh,final call to fn_710050ed80 is a tail call in the original; ours is not because &id escapes into fn_71005077f8
 0x710050d150,960,drafts/game/CEmmyGrabSamusAttack/fn_710050d150.cpp,operations,43.3,130,lean-r2k,original addresses the static sound desc relative to the unit-internal path ids 0x71726de580/588 (merged globa
@@ -1442,7 +1442,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71009cdc98,92,drafts/game/CPickableComponent/fn_71009cdc98.cpp,control flow,34.6,14,lean-sib2,ours folds the not-player and no-state returns to constants (3 returns); original re-evaluates player==actor i
 0x71009d0e28,1724,drafts/game/CPickableItemComponent/fn_71009d0e28.cpp,control flow,11.6,379,lean-fam0a,block layout of the inlined CStrId destructors (original puts the release paths out of line; shifting everythi
 0x71009d16c4,1220,drafts/game/CPickableItemComponent/fn_71009d16c4.cpp,registers or order,98.7,4,lean-fam0a,zero-vector copy into the rumble params: original loads/stores the 8-byte half and the z word in the other ord
-0x71009d2558,1672,drafts/game/CPickableItemComponent/fn_71009d2558.cpp,control flow,49.6,210,sib-cloud-c,stack slot layout (section id not at top; locals of inlined helpers placed above it) and control flow 63/12 vs
+0x71009d2558,1672,drafts/game/CPickableItemComponent/fn_71009d2558.cpp,operations,80.6,80,sib-cloud-c,stack slot layout (section id not at top; locals of inlined helpers placed above it) and control flow 63/12 vs
 0x71009d3128,1620,drafts/game/CPickableItemComponent/fn_71009d3128.cpp,registers or order,99.8,1,lean-r2ki,move loop compares the u32 counter as 64-bit (cmp x28;x8 vs cmp w28;w8); x8/x10 in the final copy
 0x71009d6638,1780,drafts/game/CRailCameraCtrl/fn_71009d6638.cpp,control flow,5.6,410,lean-fam0a,opcodes 91% in order but callee-saved set (x27/x28) and stack slots differ; branch count 53 vs 50 around the i
 0x71009d6d2c,2720,drafts/game/CRailCameraCtrl/fn_71009d6d2c.cpp,control flow,4.0,601,lean-r6kb,logic reconstructed (84% opcode overlap) but block layout of the direction choice; stack slots/spills and the

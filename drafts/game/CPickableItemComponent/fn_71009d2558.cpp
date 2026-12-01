@@ -62,7 +62,7 @@ struct UnkPickEntry_ovb0094 {
 
 using UnkPickPool_ovb0094 = base::global::CRntSmallDictionary<u64, UnkPickEntry_ovb0094>;
 
-UnkPickEntry_ovb0094* fn_71009d4940(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094& value);
+UnkPickEntry_ovb0094* fn_71009d4940(UnkPickPool_ovb0094* self, const u64& key, UnkPickEntry_ovb0094&& value);
 
 // Hooks the entry to `signal`, dropping the one it was hooked to.
 static inline void Connect(UnkPickEntry_ovb0094* entry, void* signal) {
@@ -208,12 +208,12 @@ static inline bool IsVignette(base::reflection::ReflectedObject* object) {
 }
 
 // Whether the shape covers the point a little above the owner's position.
-static inline bool Covers(UnkVignetteShape_l9d2558* shape, const UnkPickOwner_l9d2558* owner) {
+static inline bool Covers(UnkVignette_l9d2558* vignette, const UnkPickOwner_l9d2558* owner) {
     CVector3D position = {owner->x, owner->y, owner->z};
     CVector2D v;
     fn_710007b430(&v, &position);
     CVector2D point = {v.x + 0.0f, v.y + 50.0f};
-    return shape->Contains(&point);
+    return vignette->shape->Contains(&point);
 }
 
 void fn_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard) {
@@ -259,20 +259,17 @@ void fn_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard) {
         bool covered = false;
         UnkVignetteList_l9d2558* list = reinterpret_cast<UnkVignetteList_l9d2558*>(fn_7100762b74());
         for (UnkVignetteNode_l9d2558 **it = list->data, **end = it + list->count; it != end; ++it) {
-            if (!*it)
-                continue;
-            UnkVignette_l9d2558* vignette = (*it)->component;
-            if (!vignette || !IsVignette(vignette))
-                continue;
-            if (!Covers(vignette->shape, self->owner))
-                continue;
-            covered = !vignette->field_0x39;
-            u64 key = vignette->key;
-            UnkPickEntry_ovb0094 entry;
-            UnkPickEntry_ovb0094* added = fn_71009d4940(&self->pool, key, entry);
-            added->field_0x8 = self;
-            added->field_0x10 = reinterpret_cast<void*>(&fn_71009d4b80);
-            Connect(added, vignette->signal);
+            if (*it) {
+                UnkVignette_l9d2558* vignette = (*it)->component;
+                if (vignette && IsVignette(vignette) && Covers(vignette, self->owner)) {
+                    covered = !vignette->field_0x39;
+                    u64 key = vignette->key;
+                    UnkPickEntry_ovb0094* added = fn_71009d4940(&self->pool, key, UnkPickEntry_ovb0094());
+                    added->field_0x8 = self;
+                    added->field_0x10 = reinterpret_cast<void*>(&fn_71009d4b80);
+                    Connect(added, vignette->signal);
+                }
+            }
         }
         if (covered)
             StoreNotPicked(self, blackboard, section_id);

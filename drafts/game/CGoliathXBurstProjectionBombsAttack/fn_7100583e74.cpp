@@ -14,7 +14,7 @@
 #include "game/UnkShakernautId.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -147,7 +147,7 @@ struct UnkGoliathXBombsAttack_l583e74 {
     u8 pad_0x15[0x1b];
     f32 offset_same;  // 0x30
     f32 offset_other;  // 0x34
-    UnkWeakHandle** handles;  // 0x38
+    WeakHandle** handles;  // 0x38
     u32 handle_count;  // 0x40
     u8 pad_0x44[0x1c];
     u32 field_0x60;
@@ -175,7 +175,7 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
 start:
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     for (u64 i = 0; i < self->handle_count; ++i) {
-        if (UnkWeakHandle* h = self->handles[i]) {
+        if (WeakHandle* h = self->handles[i]) {
             if (--h->ref_count == 0)
                 h->vf_0x10();
         }
@@ -278,7 +278,7 @@ start:
     UnkGoliathXLink_l583e74* link = &self->link;
     link->context = self;
     link->callback = fn_71005865c4;
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->handle.handle);

@@ -8,7 +8,7 @@
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassAutoexplodeProjectile3DTrack.h"
 #include "types.h"
 
@@ -35,16 +35,16 @@ struct UnkVec3_labb448 {
 
 // A counted reference to a weak handle, handed over by value.
 struct UnkWeakRef_lab73c0 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkWeakRef_lab73c0(UnkWeakHandle* p) : handle(nullptr) {
+    explicit UnkWeakRef_lab73c0(WeakHandle* p) : handle(nullptr) {
         if (p) {
             ++p->ref_count;
             handle = p;
         }
     }
     ~UnkWeakRef_lab73c0() {
-        UnkWeakHandle* p = handle;
+        WeakHandle* p = handle;
         if (p && --p->ref_count == 0)
             p->vf_0x10();
     }
@@ -92,10 +92,10 @@ struct UnkMissileMovement_labb448 {
 
 // A counted reference kept in a hit record.
 struct UnkHitRef_labb448 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     ~UnkHitRef_labb448() {
-        UnkWeakHandle* p = handle;
+        WeakHandle* p = handle;
         if (p && --p->ref_count == 0)
             p->vf_0x10();
     }
@@ -155,11 +155,11 @@ static inline f32 DistSq(const UnkVec3_labb448& a, const UnkVec3_labb448& b) {
     return x * x + y * y + z * z;
 }
 
-static inline bool IsLive(UnkWeakHandle* handle) {
+static inline bool IsLive(WeakHandle* handle) {
     return handle && handle->target;
 }
 
-static inline UnkWeakHandle* HandleOf(UnkWeakTarget* target) {
+static inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     return target ? GetWeakHandle(target) : nullptr;
 }
 
@@ -230,7 +230,7 @@ bool fn_7100abb448(UnkMissileMovement_labb448* self, const UnkVec3_labb448* from
         UnkWeakTarget* target = nullptr;
         if (check) {
             bool use_own = self->named->name != &g_string_pool->empty && IsLive(self->own_collider.handle);
-            UnkWeakHandle** ref = &collider.handle;
+            WeakHandle** ref = &collider.handle;
             if (!IsLive(*ref)) {
                 if (use_own)
                     ref = &self->own_collider.handle;

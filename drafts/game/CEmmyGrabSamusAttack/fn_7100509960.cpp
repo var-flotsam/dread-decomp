@@ -221,6 +221,68 @@ struct UnkGrabEffectName_l509960 {
     u32 use_count;  // 0x44
 };
 
+// Moves an actor by (x, y, z) and commits its transform.
+static inline void Move(UnkGrabActor_l509960* actor, f32 x, f32 y, f32 z) {
+    f32 nx = x + actor->transform.m[3];
+    f32 ny = y + actor->transform.m[7];
+    f32 nz = z + actor->transform.m[11];
+    actor->transform.m[3] = nx;
+    actor->transform.m[7] = ny;
+    actor->transform.m[11] = nz;
+    actor->Commit();
+}
+
+// Moves an actor by what is left of the attack's interpolation and commits its transform.
+static inline void Shift(UnkGrabActor_l509960* actor, const UnkGrabAttack_l509960* attack) {
+    f32 nx = actor->transform.m[3];
+    nx += attack->remaining_x;
+    f32 ny = actor->transform.m[7];
+    ny += attack->remaining_y;
+    f32 nz = actor->transform.m[11];
+    nz += attack->remaining_z;
+    actor->transform.m[3] = nx;
+    actor->transform.m[7] = ny;
+    actor->transform.m[11] = nz;
+    actor->Commit();
+}
+
+// Keeps the grab effect on the model's point while the player's flag holds.
+static inline void UpdateEffect(UnkGrabAttack_l509960* self) {
+    UnkGrabActor_l509960* holder = reinterpret_cast<UnkGrabActor_l509960*>(fn_7100defcd4(g_unk_7101d47310));
+    UnkGrabEffect_l509960* effect = self->effect;
+    bool shown = holder->field_0x228->field_0x50->field_0x114;
+    UnkGrabEffectType_l509960 type;
+    if (effect) {
+        if (!shown) {
+            effect->Release();
+            self->effect = nullptr;
+            return;
+        }
+    } else {
+        if (!shown)
+            return;
+        UnkActorDefFactory* factory = g_unk_71726a0220;
+        UnkGrabEffectName_l509960* name = reinterpret_cast<UnkGrabEffectName_l509960*>(g_unk_71726de5b8.data);
+        ++name->use_count;
+        const char* path = name->text;
+        type.id = g_unk_7172a0ba48;
+        self->effect = reinterpret_cast<UnkGrabEffect_l509960*>(fn_710119438c(
+            factory, path, &g_unk_71726de5b8, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
+        if (!self->effect)
+            return;
+    }
+
+    UnkMatrix44 m = {};
+    m.m[15] = 1.0f;
+    m.m[10] = 1.0f;
+    m.m[5] = 1.0f;
+    m.m[0] = 1.0f;
+    if (!fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_7101649d68, &m, 0))
+        return;
+    self->effect->SetPosition(UnkVec3f(m.m[3], m.m[7], m.m[11]), true);
+    self->effect->SetRotation(fn_7100076acc(reinterpret_cast<const UnkXform*>(&m)), true);
+}
+
 void fn_7100509960(UnkGrabAttack_l509960* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     UnkGrabMachine_l509960* machine = &self->machine;
@@ -243,74 +305,34 @@ void fn_7100509960(UnkGrabAttack_l509960* self, f32 dt) {
             f32 duration = fn_7100b8af0c(query.result->field_0x14 - query.result->field_0x10, timing);
             f32 inverse = 1.0f / (duration * fn_7100d7ce40(reinterpret_cast<UnkFactorEntity*>(self->owner)));
             UnkGrabActor_l509960* owner = self->owner;
-            self->remaining_y = self->target_y - owner->transform.m[7];
-            self->remaining_x = self->target_x - owner->transform.m[3];
-            self->remaining_z = self->target_z - owner->transform.m[11];
-            self->velocity_y = inverse * self->remaining_y;
-            self->velocity_x = inverse * self->remaining_x;
-            self->velocity_z = inverse * self->remaining_z;
+            f32 rx = self->target_x - owner->transform.m[3];
+            f32 ry = self->target_y - owner->transform.m[7];
+            f32 rz = self->target_z - owner->transform.m[11];
+            self->remaining_y = ry;
+            self->remaining_x = rx;
+            self->remaining_z = rz;
+            f32 vx = inverse * rx;
+            f32 vy = inverse * ry;
+            f32 vz = inverse * rz;
+            self->velocity_y = vy;
+            self->velocity_x = vx;
+            self->velocity_z = vz;
             self->interpolating = true;
         }
-        UnkGrabActor_l509960* owner = self->owner;
         f32 dx = self->velocity_x * dt;
         f32 dy = self->velocity_y * dt;
         f32 dz = self->velocity_z * dt;
         self->remaining_y -= dy;
         self->remaining_x -= dx;
         self->remaining_z -= dz;
-        owner->transform.m[3] = dx + owner->transform.m[3];
-        owner->transform.m[7] = dy + owner->transform.m[7];
-        owner->transform.m[11] = dz + owner->transform.m[11];
-        owner->Commit();
-        player->transform.m[3] = dx + player->transform.m[3];
-        player->transform.m[7] = dy + player->transform.m[7];
-        player->transform.m[11] = dz + player->transform.m[11];
-        player->Commit();
+        Move(self->owner, dx, dy, dz);
+        Move(player, dx, dy, dz);
     } else if (self->interpolating) {
-        UnkGrabActor_l509960* owner = self->owner;
-        owner->transform.m[3] += self->remaining_x;
-        owner->transform.m[7] += self->remaining_y;
-        owner->transform.m[11] += self->remaining_z;
-        owner->Commit();
-        player->transform.m[3] += self->remaining_x;
-        player->transform.m[7] += self->remaining_y;
-        player->transform.m[11] += self->remaining_z;
-        player->Commit();
+        Shift(self->owner, self);
+        Shift(player, self);
         self->interpolating = false;
     }
 
-    if (!self->field_0x703)
-        return;
-    UnkGrabActor_l509960* holder = reinterpret_cast<UnkGrabActor_l509960*>(fn_7100defcd4(g_unk_7101d47310));
-    bool shown = holder->field_0x228->field_0x50->field_0x114;
-    if (UnkGrabEffect_l509960* effect = self->effect) {
-        if (!shown) {
-            effect->Release();
-            self->effect = nullptr;
-            return;
-        }
-    } else {
-        if (!shown)
-            return;
-        UnkActorDefFactory* factory = g_unk_71726a0220;
-        UnkGrabEffectName_l509960* name = reinterpret_cast<UnkGrabEffectName_l509960*>(g_unk_71726de5b8.data);
-        ++name->use_count;
-        const char* path = name->text;
-        UnkGrabEffectType_l509960 type;
-        type.id = g_unk_7172a0ba48;
-        self->effect = reinterpret_cast<UnkGrabEffect_l509960*>(fn_710119438c(
-            factory, path, &g_unk_71726de5b8, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
-        if (!self->effect)
-            return;
-    }
-
-    UnkMatrix44 m = {};
-    m.m[15] = 1.0f;
-    m.m[10] = 1.0f;
-    m.m[5] = 1.0f;
-    m.m[0] = 1.0f;
-    if (!fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_7101649d68, &m, 0))
-        return;
-    self->effect->SetPosition(UnkVec3f(m.m[3], m.m[7], m.m[11]), true);
-    self->effect->SetRotation(fn_7100076acc(reinterpret_cast<const UnkXform*>(&m)), true);
+    if (self->field_0x703)
+        UpdateEffect(self);
 }
