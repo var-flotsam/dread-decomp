@@ -1,9 +1,9 @@
 // CScorpiusSpikeBallPrickAttack unit (tools/tu_map.py): two identical copy constructors of a layered
 // attack class (three vtables stored in turn, each layer's fields copied), shaped like fn_71003e14c0
 // (src/game/CBigFistAttack/fn_71003e14c0.cpp). Names and layouts are placeholders.
+#include "game/CAttack.h"
 #include "types.h"
 
-extern void* g_unk_7101a24060[];
 extern void* g_unk_7101a60490[];
 extern void* g_unk_7101a60a90[];
 

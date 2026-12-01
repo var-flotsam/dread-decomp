@@ -7,8 +7,7 @@
 
 struct UnkStruct_7100861148_Collider;
 struct UnkTracker_71008618cc;
-struct UnkReflObject;
-void fn_7100d59994(UnkTracker_71008618cc* self, UnkReflObject* collider);
+using base::reflection::UnkReflObject;
 
 struct UnkColliderFlags {
     u8 unk_0x0[0x28];

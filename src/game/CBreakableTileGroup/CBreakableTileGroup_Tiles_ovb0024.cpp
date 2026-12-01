@@ -46,8 +46,7 @@ void fn_7100c9f9bc(UnkQueryObj* tile);
 void fn_7100c9fc88(UnkQueryObj* tile);
 struct UnkStruct_7100861148_Collider;
 struct UnkTracker_71008618cc;
-struct UnkReflObject;
-void fn_7100d59994(UnkTracker_71008618cc* self, UnkReflObject* collider);
+using base::reflection::UnkReflObject;
 
 // Moves the tile's render object (when it has one) to the tile's place and scale.
 void fn_7100c9e968(UnkQueryObj* self) {
