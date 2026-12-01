@@ -10,13 +10,13 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTag_7100233684;
 
 struct UnkStruct_7100233684 {
     u8 unk_0x0[0xa0];
-    base::UnkKeyedArray<UnkTag_7100233684, StringPoolEntry*, UnkReflObject*> components;
+    base::UnkKeyedArray<UnkTag_7100233684, StringPoolEntry*, ReflectedObject*> components;
 };
 
 // The id lives in an inline function: its guard and object are reached through the GOT.
@@ -25,12 +25,12 @@ inline const CStrId& ModelUpdaterId_7100233684() {
     return s_id;
 }
 
-UnkReflObject* fn_7100233684(UnkStruct_7100233684* self) {
-    UnkReflObject** p = self->components.Find(ModelUpdaterId_7100233684().data);
+ReflectedObject* fn_7100233684(UnkStruct_7100233684* self) {
+    ReflectedObject** p = self->components.Find(ModelUpdaterId_7100233684().data);
     if (p == self->components.End())
         return nullptr;
-    UnkReflObject* c = *p;
+    ReflectedObject* c = *p;
     if (!c)
         return nullptr;
-    return fn_710009d50c(c->vf_0x0(), fn_710116f89c()) ? c : nullptr;
+    return fn_710009d50c(c->refl_GetDynamicClass(), fn_710116f89c()) ? c : nullptr;
 }

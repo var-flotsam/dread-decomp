@@ -55,9 +55,9 @@ extern UnkStatics_710024cc40 g_unk_717269f420 __attribute__((visibility("hidden"
 extern char g_unk_717269f450[] __attribute__((visibility("hidden")));
 UnkCaterzillaLink_ovb0054* fn_7100247340(UnkCaterzillaLinks_ovb0054* links, u32 index);
 void fn_7100232864(UnkEntityState* entity, bool value);
-base::reflection::UnkReflObject* fn_7100233684(UnkStruct_7100233684* self);
+base::reflection::ReflectedObject* fn_7100233684(UnkStruct_7100233684* self);
 // Moves the components named in `names` from `from` to `to`, then lets both rebuild.
-base::reflection::UnkReflObject* fn_710023341c(void* owner, const base::global::CStrId& name);
+base::reflection::ReflectedObject* fn_710023341c(void* owner, const base::global::CStrId& name);
 void fn_7100246ba8(base::global::CRntVector<UnkEntry_b41a1>* self, const UnkEntry_b41a1* value);
 
 // A 0x40-byte entry of the callback sets (src/game_71001e2acc/fn_71002475b0.cpp): its in-place

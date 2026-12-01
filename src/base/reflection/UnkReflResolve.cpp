@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -42,7 +42,7 @@ static inline UnkPointerDeref DerefOf(const UnkPointerType* type) {
 
 // Whether `type` is a descriptor of the class `cls` returns (or of a derived one).
 static inline bool IsKindOf(const CType* type, const base::reflection::CClass* (*cls)()) {
-    return fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), cls());
+    return fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), cls());
 }
 
 // The address of a reflected value's object: inline when it fits in 8 bytes, else through

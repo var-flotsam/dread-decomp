@@ -10,7 +10,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSlotSelected_ovb0113 {
     void** vtable;
@@ -21,9 +21,9 @@ struct UnkSlotSelected_ovb0113 {
 
 struct UnkMainMenu_ovb0113 {
     u8 pad_0x0[0x520];
-    UnkReflObject* archives;  // 0x520
+    ReflectedObject* archives;  // 0x520
     u8 pad_0x528[0x530 - 0x528];
-    UnkReflObject* rewards;  // 0x530
+    ReflectedObject* rewards;  // 0x530
 };
 
 struct UnkContentList_ovb0113 {
@@ -32,16 +32,16 @@ struct UnkContentList_ovb0113 {
 };
 
 __attribute__((always_inline)) bool fn_7100b7cd98(UnkSlotSelected_ovb0113* self) {
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    if (menu && fn_710009d50c(menu->vf_0x0(), fn_7100b34230())) {
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230())) {
         UnkMainMenu_ovb0113* m = reinterpret_cast<UnkMainMenu_ovb0113*>(menu);
-        UnkReflObject* rewards = m->rewards;
+        ReflectedObject* rewards = m->rewards;
         auto* r = reinterpret_cast<UnkContentList_ovb0113*>(
-            fn_710009d50c(rewards->vf_0x0(), fn_7100b1c740()) ? rewards : nullptr);
+            fn_710009d50c(rewards->refl_GetDynamicClass(), fn_7100b1c740()) ? rewards : nullptr);
         u32 a = r->count;
-        UnkReflObject* archives = m->archives;
+        ReflectedObject* archives = m->archives;
         auto* c = reinterpret_cast<UnkContentList_ovb0113*>(
-            fn_710009d50c(archives->vf_0x0(), fn_7100af6844()) ? archives : nullptr);
+            fn_710009d50c(archives->refl_GetDynamicClass(), fn_7100af6844()) ? archives : nullptr);
         if ((c->count | a) != 0)
             self->SetState("NewContent", false);
         else

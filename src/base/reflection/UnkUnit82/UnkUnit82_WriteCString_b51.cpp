@@ -10,7 +10,7 @@
 
 using base::reflection::CPointerType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 const base::reflection::CType* fn_7100008500();
 
@@ -27,7 +27,7 @@ struct UnkWriter_71000a33b4 {
 
 u32 fn_71000a33b4(UnkWriter_71000a33b4* self, const UnkTypedValue_71000a33b4* value) {
     const CType* type = value->type;
-    const CPointerType* pt = fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_710009bedc())
+    const CPointerType* pt = fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_710009bedc())
                                  ? static_cast<const CPointerType*>(type)
                                  : nullptr;
     if (pt->m_pointee != fn_7100008500())

@@ -463,7 +463,7 @@ s32 ShowEndGameCredits(lua_State* L) {
 }  // namespace lua_bind
 
 // ---- central units ----
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 namespace lua_bind {
 s32 StopForceDarkness(lua_State* L) {
@@ -472,10 +472,10 @@ s32 StopForceDarkness(lua_State* L) {
     if (fn_71010c0270(L, "sf", &name, &value)) {
         UnkCentralUnitList* list = fn_7100772c98();
         for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {
-            UnkReflObject* component = nullptr;
+            ReflectedObject* component = nullptr;
             if (*it) {
-                if (UnkReflObject* o = (*it)->object)
-                    component = fn_710009d50c(o->vf_0x0(), fn_710076cf58()) ? o : nullptr;
+                if (ReflectedObject* o = (*it)->object)
+                    component = fn_710009d50c(o->refl_GetDynamicClass(), fn_710076cf58()) ? o : nullptr;
             }
             CStrId id(name, true);
             fn_7100772698(component, &id, value);
@@ -491,10 +491,10 @@ s32 StartForceDarkness(lua_State* L) {
     if (fn_71010c0270(L, "sff", &name, &a, &b)) {
         UnkCentralUnitList* list = fn_7100772c98();
         for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {
-            UnkReflObject* component = nullptr;
+            ReflectedObject* component = nullptr;
             if (*it) {
-                if (UnkReflObject* o = (*it)->object)
-                    component = fn_710009d50c(o->vf_0x0(), fn_710076cf58()) ? o : nullptr;
+                if (ReflectedObject* o = (*it)->object)
+                    component = fn_710009d50c(o->refl_GetDynamicClass(), fn_710076cf58()) ? o : nullptr;
             }
             CStrId id(name, true);
             fn_7100772610(component, &id, a, b);
@@ -569,11 +569,11 @@ s32 EnableEntityComponent(lua_State* L) {
     void* object = FindByName_b0162(g_unk_7101d47310, actor);
     if (!object)
         return 1;
-    UnkReflObject* component;
+    ReflectedObject* component;
     {
         CStrId id(component_name, true);
         component = fn_710023341c(object, id);
-        if (component && !fn_710009d50c(component->vf_0x0(), fn_710024e3c8()))
+        if (component && !fn_710009d50c(component->refl_GetDynamicClass(), fn_710024e3c8()))
             component = nullptr;
     }
     if (!component)
@@ -590,11 +590,11 @@ s32 DisableEntityComponent(lua_State* L) {
     void* object = FindByName_b0162(g_unk_7101d47310, actor);
     if (!object)
         return 1;
-    UnkReflObject* component;
+    ReflectedObject* component;
     {
         CStrId id(component_name, true);
         component = fn_710023341c(object, id);
-        if (component && !fn_710009d50c(component->vf_0x0(), fn_710024e3c8()))
+        if (component && !fn_710009d50c(component->refl_GetDynamicClass(), fn_710024e3c8()))
             component = nullptr;
     }
     if (!component)

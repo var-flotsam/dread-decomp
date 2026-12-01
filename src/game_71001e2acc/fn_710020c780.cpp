@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSettings_710020c780 {
     u32 field_0x0;
@@ -64,7 +64,7 @@ struct UnkUpdater_710020c780 {
     void** vtable;
     u8 unk_0x8[0x10];
     u8 field_0x18[0x60];
-    UnkReflObject* field_0x78;
+    ReflectedObject* field_0x78;
     u8 field_0x80[0x8];  // the start of an embedded UnkSphere (its radius is field_0x88); the calls cast
     f32 field_0x88;
     u8 unk_0x8c[0xc];
@@ -88,16 +88,16 @@ struct UnkUpdater_710020c780 {
     }
 };
 
-void fn_71001bdc9c(UnkSource_710020c780* source, UnkReflObject* obj);
-void fn_71001bcb50(UnkSource_710020c780* source, UnkReflObject* obj);
+void fn_71001bdc9c(UnkSource_710020c780* source, ReflectedObject* obj);
+void fn_71001bcb50(UnkSource_710020c780* source, ReflectedObject* obj);
 
-template <void (*Apply)(UnkSource_710020c780*, UnkReflObject*)>
+template <void (*Apply)(UnkSource_710020c780*, ReflectedObject*)>
 __attribute__((always_inline)) static inline void Update(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* source = self->field_0x108;
-    UnkReflObject* obj = self->field_0x78;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* obj = self->field_0x78;
+    ReflectedObject* cast = nullptr;
     if (obj)
-        cast = fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? obj : nullptr;
+        cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     Apply(source, cast);
     UnkSource_710020c780* s = self->field_0x108;
     self->field_0x88 = s->field_0x28;
@@ -112,16 +112,16 @@ void fn_71001f8750(UnkUpdater_710020c780* self) { Update<fn_71001bcb50>(self); }
 // The same cast handed to fn_71001bbd6c, then a reset of the value at 0x80 and a lookup of a
 // float (fn_71001bc0b4, key unk_7101648bf0): when found, 0xfc records whether it is outside
 // +/-0.001 (fn_7100206d8c).
-void fn_71001bbd6c(UnkSource_710020c780* source, UnkReflObject* obj);
+void fn_71001bbd6c(UnkSource_710020c780* source, ReflectedObject* obj);
 bool fn_71001bc0b4(UnkSource_710020c780* source, const void* key, u32 flag, f32* out);
 extern u8 g_unk_7101648bf0[] __attribute__((visibility("hidden")));
 
 void fn_7100206d8c(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* source = self->field_0x108;
-    UnkReflObject* obj = self->field_0x78;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* obj = self->field_0x78;
+    ReflectedObject* cast = nullptr;
     if (obj)
-        cast = fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? obj : nullptr;
+        cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     fn_71001bbd6c(source, cast);
     fn_710021693c(reinterpret_cast<UnkSphere*>(self->field_0x80), 0.0f);
     f32 value = 0.0f;
@@ -144,15 +144,15 @@ struct UnkTransform_71002098a4 {
     u8 data[0x40];
 };
 
-void fn_71001c3474(UnkSource_710020c780* source, UnkReflObject* obj);
+void fn_71001c3474(UnkSource_710020c780* source, ReflectedObject* obj);
 UnkTransform_71002098a4 fn_710007916c(const UnkVector3_71002098a4& v);
 
 void fn_71002098a4(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* source = self->field_0x108;
-    UnkReflObject* obj = self->field_0x78;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* obj = self->field_0x78;
+    ReflectedObject* cast = nullptr;
     if (obj)
-        cast = fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? obj : nullptr;
+        cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     fn_71001c3474(source, cast);
     UnkTransform_71002098a4 t = fn_710007916c(UnkVector3_71002098a4(1.5f, 1.5f, 1.0f));
     fn_710019c474(self->field_0x108->field_0x78, reinterpret_cast<const UnkMatrix44*>(&t));
@@ -204,10 +204,10 @@ bool fn_710020da1c(UnkUpdater_710020c780* self, f32 dt) {
 
 void SyncSourceSettingsAndApplyBSphereRadius(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* source = self->field_0x108;
-    UnkReflObject* obj = self->field_0x78;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* obj = self->field_0x78;
+    ReflectedObject* cast = nullptr;
     if (obj)
-        cast = fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? obj : nullptr;
+        cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     fn_71001c09c4(source, cast);
     UnkSource_710020c780* s = self->field_0x108;
     self->field_0x88 = s->field_0x28;

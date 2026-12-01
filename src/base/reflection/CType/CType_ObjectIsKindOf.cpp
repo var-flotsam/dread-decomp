@@ -5,10 +5,10 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_710009d760(const UnkReflObject* obj, const CType* type) {
-    const CType* t = obj->vf_0x0();
+bool fn_710009d760(const ReflectedObject* obj, const CType* type) {
+    const CType* t = obj->refl_GetDynamicClass();
     do {
         if (t == type)
             return true;
