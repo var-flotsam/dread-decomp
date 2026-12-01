@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkWaterPuzzle_b43a3.h"
 #include "types.h"
 
 #include <new>
@@ -15,19 +16,6 @@ using base::global::CStrId;
 
 extern char g_unk_7101a94758[];  // the component's vtable
 
-struct UnkWaterPuzzle_b43a3 {
-    const CStrId* id;
-    f32 value;          // 0x8
-    f32 scale;          // 0xc
-    f32 inv_scale;      // 0x10
-    bool flag_0x14;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 capacity;       // 0x28
-    bool enabled;       // 0x2c
-    u32 step;           // 0x30
-    base::IAllocator* allocator;  // 0x38
-};
 void fn_71002b2afc(UnkWaterPuzzle_b43a3* self, const CStrId& id, f32 a, f32 b);
 
 struct UnkWaterPlatformUsable_b43a3 {
