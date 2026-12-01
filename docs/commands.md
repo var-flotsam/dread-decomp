@@ -268,6 +268,15 @@ python tools/gen_classes.py --rule     # how many classes the rule selects with 
 python tools/gen_classes.py --views    # declared classes whose hand-written unit still defines Unk... types
 ```
 
+### `tools/gen_vtable_addresses.py`
+
+Derive virtual table addresses by agreement and write data/vtable_addresses.csv (tools/dread/vtable_addresses.py).
+
+```sh
+python tools/gen_vtable_addresses.py --version 2.1.0           # derive and report; writes nothing
+python tools/gen_vtable_addresses.py --version 2.1.0 --write   # also write data/vtable_addresses.csv
+```
+
 ## Matching
 
 ### `tools/trymatch.py`

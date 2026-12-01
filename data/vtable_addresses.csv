@@ -1,0 +1,8 @@
+class,address,functions,files,references,slots,checked
+CCooldownXBossFireBallDef,0x7101a3e2b0,6,4,14,3,shape+class_methods vtable
+CHydrogigaAttack,0x7101a504d0,5,3,5,29,shape
+base::reflection::CClass,0x7101a1b2e0,2930,2110,5860,10,shape
+base::reflection::CCollectionType,0x7101a1b340,205,13,410,10,shape
+base::reflection::CPointerType,0x7101a1b4e0,1160,64,2307,10,shape
+base::reflection::CType,0x7101a1b540,4580,2121,9108,10,shape
+unk_flag_list::UnkFlagList,0x7101a46040,3,3,3,2,shape

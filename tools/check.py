@@ -25,8 +25,9 @@ mapping above), when its demangled name is `fn_<addr>` or `g_unk_<addr>` (the ol
 data/global_names.csv (tools/rename_global.py), when it is a constructor or
 destructor whose declaration names its address (Clang 9 ignores an asm label on one;
 tools/dread/asm_labels.py reads the declaration), when that name is unique in data/functions/, when it is a
-C runtime symbol the compiler names (__cxa_atexit, __dso_handle: tools/dread/runtime_symbols.py), or when the
-last component of a qualified name is by itself a name unique in data/functions/;
+C runtime symbol the compiler names (__cxa_atexit, __dso_handle: tools/dread/runtime_symbols.py), when it is a
+class's vtable that data/vtable_addresses.csv records (derived by agreement: tools/gen_vtable_addresses.py), or
+when the last component of a qualified name is by itself a name unique in data/functions/;
 the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
 compared by name through the original's PLT stub or GOT slot. The content of a string
@@ -105,7 +106,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import asm_labels, functions, reloc_ceiling, runlock, runtime_symbols  # noqa: E402
+from dread import asm_labels, functions, reloc_ceiling, runlock, runtime_symbols, vtable_addresses  # noqa: E402
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -301,7 +302,8 @@ def target_resolver(by_name: dict[str, list[int]], full_names: dict[str, str], d
     a demangled `fn_<addr>`/`g_unk_<addr>` name, asmdiff.TARGET_RE, or a global's name in
     data/global_names.csv, asmdiff.name_address) with these as the last resort: a name unique in
     data/functions/; a C runtime symbol the compiler names (__cxa_atexit, __dso_handle:
-    tools/dread/runtime_symbols.py); and a qualified name whose last component is, by itself, a name
+    tools/dread/runtime_symbols.py); a class's vtable that data/vtable_addresses.csv records
+    (tools/gen_vtable_addresses.py); and a qualified name whose last component is, by itself, a name
     unique in data/functions/ (a function data/names.csv names at global scope that a source declares
     as a member, `UnkMenuStateMachine::CIngameMenu_EnterIconsHudState`). Each is then compared with
     the original's target, so a wrong resolution fails as a RELOC mismatch, never passes.
@@ -311,8 +313,12 @@ def target_resolver(by_name: dict[str, list[int]], full_names: dict[str, str], d
         if hits:
             return hits[0] if len(hits) == 1 else None
         hit = runtime_symbols.address(name)
+        if hit is None:
+            hit = vtable_addresses.address(name)
         if hit is not None:
             return hit
+        if name.startswith((vtable_addresses.PREFIX, "guard variable for ")):
+            return None
         tail = last_component(name)
         if tail is not None:
             hits = by_name.get(tail, [])
@@ -476,7 +482,10 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
     parts = [CACHE_VERSION, digest(Path(__file__).resolve()), digest(tools / "asmdiff.py"),
              digest(ROOT / "orig" / version / "exefs" / "main"),
              digest(ROOT / "build" / "recon" / version / "main_eh_functions.json"),
-             names, asmdiff.cxxfilt(), no_reloc, digest(Path(asm_labels.__file__)), labels().digest()]
+             names, asmdiff.cxxfilt(), no_reloc, digest(Path(asm_labels.__file__)), labels().digest(),
+             # the resolver's other tables (target_resolver): a change to one of them changes what is compared
+             digest(Path(runtime_symbols.__file__)), digest(Path(vtable_addresses.__file__)),
+             digest(vtable_addresses.PATH), digest(ROOT / "data" / "global_names.csv")]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
