@@ -36,13 +36,19 @@ when the list is empty.
 3. **S3.** Add `tools/equiv_test.py`, `tools/ref_check.py`, `data/equivalence.csv` and `data/global_names.csv`
    to `DECOMP_PATHS`, and `--no-renames` in both workflows, with a test that derives `check.py`'s import
    closure. The same rename blind spot is in `fakematch.py --base`: a file moved out of `drafts/` is skipped
-   (seen on #807); fix it in the same pull request.
+   (seen on #807); fix it in the same pull request. **Done in #825** (2026-12-01): the closure test added 12
+   more tools and 6 more data files to the list; of the `--base` tools only `fakematch.py` had the blind spot.
 4. **V1.** Ratchet the unchecked relocation count (71,246 on 2026-12-01: 71,075 unresolved, 162 section,
    9 string); run `name_check.py --strict` on the runner; then shrink the set.
 5. **The merge queue** (replaces F1), and the second runner when that machine is on (F3). Found on
    2026-12-01: GitHub offers merge queues only on repositories owned by an organization, and this one belongs
    to a user account. Until the owner decides whether to move it, merges go one at a time under the ruleset's
-   strict "branch up to date" rule (update the branch, wait for all three checks, merge).
+   strict "branch up to date" rule (update the branch, wait for all three checks, merge). That rule does not
+   enforce itself: the ruleset's admin bypass applies silently to a plain `gh pr merge --merge`, which is how
+   #782 and #800 merged while behind `main` (40 of the 88 most recent rule evaluations on `main` were
+   bypasses). Merge only when `mergeStateStatus` is `CLEAN`, with `--match-head-commit`
+   (`docs/maintaining.md`, "Bypass"). Removing the bypass actor from the ruleset would make GitHub enforce it;
+   that is the owner's setting.
 6. **Q2's missing kinds.** `fakematch.py` has gained `inlining` (#777), `union` (#784), inline-helper
    propagation (#810) and `tag` (#817); still missing are untyped stores (decide them explicitly), uncommented
    `goto`, and offset access through a helper such as `At<T>(self, 0x..)`.
