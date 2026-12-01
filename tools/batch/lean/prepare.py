@@ -17,6 +17,10 @@
   --refs N                          reference matches per function (default 3; 0: none): the hand-written functions
                                     that already match and look most like it, with their source, at the end of its
                                     context (similar.py)
+  --stop-usd-per-kb X --stop-after N
+                                    coord.py wave's stop line (default 5.00 API-equivalent dollars per matched KB,
+                                    applied once 20 functions have an attempt); config.json also records when the
+                                    run started, which is where usage.py starts reading worker transcripts
 
 Writes build/lean/queue.json (one entry per function: addr, size, tier, target file, prior attempt) and
 build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare its symbols + reference matches). The kit runs
@@ -29,6 +33,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -54,7 +59,13 @@ def main():
     g.add_argument("--drafts", type=Path, nargs="+")
     ap.add_argument("--effort", help="Agent effort for every job, e.g. high")
     ap.add_argument("--ghidra", action="store_true")
-    ap.add_argument("--model", help="one model for every job (no retries); default: coord.py's tiers")
+    ap.add_argument("--model", choices=("sonnet", "opus"),
+                    help="one model for every job (no retries); default: coord.py's tiers. Workers are Sonnet or "
+                         "Opus, not Fable (owner, 2026-12-01)")
+    ap.add_argument("--stop-usd-per-kb", type=float, default=5.00,
+                    help="coord.py wave's stop line: API-equivalent dollars per matched KB (usage.py)")
+    ap.add_argument("--stop-after", type=int, default=20,
+                    help="functions with a recorded attempt before the stop line applies")
     ap.add_argument("--budget", type=int, default=3)
     ap.add_argument("--max", type=int, default=2000)
     ap.add_argument("--prior", default="")
@@ -93,6 +104,8 @@ def main():
     cfg = ({"model": a.model, "budget": a.budget, "effort": a.effort, "ghidra": a.ghidra, "refs": a.refs} if a.model
            else {"effort": a.effort, "ghidra": a.ghidra, "refs": a.refs})
     cfg["per_worker"] = a.per_worker
+    cfg["stop_usd_per_kb"], cfg["stop_after"] = a.stop_usd_per_kb, a.stop_after
+    cfg["started"] = time.time()   # usage.py reads the worker transcripts written after this
     (OUT / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
     units = tu_map.load_map()
