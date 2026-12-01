@@ -103,7 +103,7 @@ struct UnkReporter_lec4454 {
     bool enabled;  // 0x28
 };
 
-bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, const CStrId& a, const CStrId& b,
+bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
                    base::global::CRntVector<UnkReportEntry_lec4454>* extra) {
     if (!self->enabled)
         return false;
