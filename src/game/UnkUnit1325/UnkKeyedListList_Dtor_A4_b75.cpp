@@ -15,7 +15,7 @@ struct UnkInnerNode_A4_b75 {
 };
 
 struct UnkInnerList_A4_b75 : base::UnkVtableList<UnkInnerNode_A4_b75> {
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = reinterpret_cast<char*>(g_unk_7101a46040) + 0x10;
         Clear();
     }
@@ -30,7 +30,7 @@ struct UnkOuterNode_A4_b75 {
 };
 
 struct UnkOuterList_A4_b75 : base::UnkVtableList<UnkOuterNode_A4_b75> {
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = reinterpret_cast<char*>(g_unk_7101a7a548) + 0x10;
         for (UnkOuterNode_A4_b75* n = head; n;) {
             UnkOuterNode_A4_b75* next = n->next;

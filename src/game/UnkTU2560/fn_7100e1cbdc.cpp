@@ -83,7 +83,7 @@ static inline u32 HashU64(u64 h) { return (u32)(h >> 32) ^ (u32)h; }
 
 // The node in the map whose key's hash is h, or null.
 template <class Node>
-static inline __attribute__((always_inline)) Node* FindByHash(UnkMap_b218<Node>* map, u64 h) {
+static inline Node* FindByHash(UnkMap_b218<Node>* map, u64 h) {
     if (map->bucket_count == 0)
         return nullptr;
     u32 index = HashU64(h) % map->bucket_capacity;

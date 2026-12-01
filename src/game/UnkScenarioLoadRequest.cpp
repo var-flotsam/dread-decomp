@@ -20,7 +20,7 @@ struct UnkRequestListNode {
 };
 
 struct UnkRequestList : base::UnkVtableList<UnkRequestListNode> {
-    __attribute__((always_inline)) ~UnkRequestList() {
+    ~UnkRequestList() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         Clear();
     }
@@ -38,7 +38,7 @@ struct UnkScenarioLoadEntry {
     u8 unk_0x150[0x88];
     CRntString field_0x1d8;
 
-    __attribute__((always_inline)) ~UnkScenarioLoadEntry() {}
+    inline ~UnkScenarioLoadEntry() {}
 };
 static_assert(sizeof(UnkScenarioLoadEntry) == 0x208, "UnkScenarioLoadEntry placeholder layout");
 

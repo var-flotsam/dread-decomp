@@ -47,7 +47,7 @@ void fn_7100fd9c00(char* manager, const CStrId* key);
 void fn_7100fd9e94(char* manager, const CStrId* key);
 void fn_7100fd9e9c(char* manager, const CStrId* key);
 
-static inline __attribute__((always_inline)) char* MusicManager_b41a3() {
+static inline char* MusicManager_b41a3() {
     if (!g_unk_71726bc560) {
         void* m = fn_71000839a0(0xf18, 0x3f);
         fn_7100fd3804(m);
@@ -58,7 +58,7 @@ static inline __attribute__((always_inline)) char* MusicManager_b41a3() {
 
 template <u32 MapOffset, u32 NextOffset, void* (*Erase)(UnkMusicMap_b41a3<NextOffset>*, const CStrId*),
           void (*Notify)(char*, const CStrId*), u32 NotifyOffset>
-static inline __attribute__((always_inline)) UnkReflValue RemoveMusicEntry_b41a3(char* obj,
+static inline UnkReflValue RemoveMusicEntry_b41a3(char* obj,
                                                                                   UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
@@ -117,7 +117,7 @@ UnkReflValue fn_7100fdda0c(void*, char* obj, UnkReflValue* const* args) {
 // music manager's fn_7100fd9aa0. Return an empty value.
 void fn_7100fd9aa0(char* manager, char* part);
 
-static inline __attribute__((always_inline)) UnkReflValue AddMusicPart_b41a3(UnkReflValue* const* args) {
+static inline UnkReflValue AddMusicPart_b41a3(UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* object;
     if (!a[0].type)
@@ -147,7 +147,7 @@ UnkReflValue fn_7100fdd870(void*, char*, UnkReflValue* const* args) {
 // Return an empty value.
 void fn_7100fd9d80(char* manager, char* object);
 
-static inline __attribute__((always_inline)) UnkReflValue SendMusicObject_b41a3(UnkReflValue* const* args) {
+static inline UnkReflValue SendMusicObject_b41a3(UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* object;
     if (!a[0].type)

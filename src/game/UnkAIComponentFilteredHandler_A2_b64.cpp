@@ -17,7 +17,7 @@ struct UnkFilteredMessage_b64a2 {
 
 void fn_71006619f8(void* self, void* arg, UnkFilteredMessage_b64a2* msg);
 
-static inline __attribute__((always_inline)) void Handle(void* self, void* arg, UnkFilteredMessage_b64a2* msg) {
+static inline void Handle(void* self, void* arg, UnkFilteredMessage_b64a2* msg) {
     UnkFilteredMessageInfo_b64a2* info = msg->info;
     UnkGameManagerIdTable& table = GameManagerIdTable();
     if (__builtin_expect(info->id != reinterpret_cast<u64&>(table.field_0xec8), 1))

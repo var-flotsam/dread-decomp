@@ -35,7 +35,7 @@ static inline void CallVf78(void* composition, s32 a, bool b) {
 }
 
 template <u32 Offset, s32 Value, bool Vf78 = false>
-__attribute__((always_inline)) static inline void SetUp(UnkMenu<Offset>* self, const char* name) {
+static inline void SetUp(UnkMenu<Offset>* self, const char* name) {
     self->composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
     UnkGuiDisplayObject* const& composition = self->composition;
     if (composition) {
@@ -73,7 +73,7 @@ void fn_7100b2cb44(UnkMenu<0x2b0>* self) { SetUp<0x2b0, -1, true>(self, "Control
 void fn_7100b2c458(UnkGuiHandle* dst, const UnkGuiHandle& src);
 
 template <u32 Offset, bool Vf78>
-__attribute__((always_inline)) static inline void SetUpHandle(UnkHandleMenu<Offset>* self, const char* name) {
+static inline void SetUpHandle(UnkHandleMenu<Offset>* self, const char* name) {
     if (self->menu.Get())
         return;
     UnkGuiHandle& menu = self->menu;

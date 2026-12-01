@@ -321,10 +321,10 @@ extern const char g_unk_7101603b01[] HIDDEN;
 struct UnkMmName_b0199 {
     u8 unk_0x0[0x30];
 
-    __attribute__((always_inline)) UnkMmName_b0199() {
+    UnkMmName_b0199() {
         CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), g_unk_7101603b01);
     }
-    __attribute__((always_inline)) ~UnkMmName_b0199() {
+    ~UnkMmName_b0199() {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this));
     }
 };
@@ -437,7 +437,7 @@ struct UnkMmBounds_b0199 {
     f32 max[2];
     u64 field_0x18;
 
-    __attribute__((always_inline)) UnkMmBounds_b0199() {
+    UnkMmBounds_b0199() {
         __builtin_memset(this, 0, sizeof(*this));
         if (!g_string_pool)
             base::global::EnsureStringPool();
@@ -458,7 +458,7 @@ struct UnkMmBoundsList_b0199 {
     u32 step;
 };
 
-__attribute__((flatten)) UnkMmBounds_b0199* fn_7100e98228(UnkMmBoundsList_b0199* self, const u32* key) {
+UnkMmBounds_b0199* fn_7100e98228(UnkMmBoundsList_b0199* self, const u32* key) {
     if (self->count == self->capacity)
         fn_7100eb3c08(self, self->step + self->count);
     u32* slot = &self->keys[self->count];
@@ -487,7 +487,7 @@ struct UnkMmCell_b0199 {
     u8 field_0x88;
     u8 unk_0x89[7];
 
-    __attribute__((always_inline)) UnkMmCell_b0199() {
+    UnkMmCell_b0199() {
         __builtin_memset(this, 0, sizeof(*this));
         step = 10;
         flags = 14;

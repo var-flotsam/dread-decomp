@@ -94,9 +94,9 @@ void CollectRecordChildrenAcceptedByFilter(UnkRecord_b257g* self, bool a, u32 b,
 // The record as the vectors of records see it: moved, copied and destroyed out of line.
 struct UnkRecordElem_b257h {
     u8 bytes[0x80];
-    __attribute__((always_inline)) UnkRecordElem_b257h(UnkRecordElem_b257h&& other) { fn_7100acf988(this, &other); }
-    __attribute__((always_inline)) UnkRecordElem_b257h(const UnkRecordElem_b257h& other) { fn_7100acfb14(this, &other); }
-    __attribute__((always_inline)) ~UnkRecordElem_b257h() { fn_7100ad04c4(this); }
+    UnkRecordElem_b257h(UnkRecordElem_b257h&& other) { fn_7100acf988(this, &other); }
+    UnkRecordElem_b257h(const UnkRecordElem_b257h& other) { fn_7100acfb14(this, &other); }
+    ~UnkRecordElem_b257h() { fn_7100ad04c4(this); }
 };
 
 using UnkRecordVec_b257h = base::global::CRntVector<UnkRecordElem_b257h>;

@@ -33,7 +33,7 @@ extern template void UnkSListB_ovb0182::InsertBefore(const u64&, UnkSListB_ovb01
 // --- set at ---
 
 template <class List>
-static inline __attribute__((always_inline)) void SetAt_ovb0182(List* self, const u32* it, const u64* v) {
+static inline void SetAt_ovb0182(List* self, const u32* it, const u64* v) {
     u32 i = *it;
     if (i >= self->count) {
     push:
@@ -86,7 +86,7 @@ void fn_71011d2e80(UnkSListB_ovb0182* self, const u32* it, const u64* v) {
 struct UnkSListTag_71011d2fe0;
 using UnkValueSList_ovb0182 = base::UnkSList<UnkSListTag_71011d2fe0>;
 
-static inline __attribute__((always_inline)) void AssignSList_ovb0182(UnkValueSList_ovb0182* self,
+static inline void AssignSList_ovb0182(UnkValueSList_ovb0182* self,
                                                                      const UnkValueSList_ovb0182* other) {
     if (self == other)
         return;
@@ -116,7 +116,7 @@ UnkValueSList_ovb0182* fn_71011d30b0(UnkValueSList_ovb0182* self, const UnkValue
 // --- insert at ---
 
 template <class List>
-static inline __attribute__((always_inline)) typename List::Node* At_ovb0182(List* self, u32 i) {
+static inline typename List::Node* At_ovb0182(List* self, u32 i) {
     typename List::Node* n = self->head;
     for (u32 k = 0; k < self->count; ++k, n = n->next)
         if (k == i)
@@ -213,7 +213,7 @@ struct UnkListIter_ovb0182 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             state = 0;
@@ -223,7 +223,7 @@ struct UnkListIter_ovb0182 {
             break;
         }
     }
-    __attribute__((always_inline)) void SetRef(const u32* i, UnkListNode_ovb0182* n) {
+    void SetRef(const u32* i, UnkListNode_ovb0182* n) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -286,7 +286,7 @@ struct UnkNamedChildren_ovb0182 {
 };
 
 template <u64 Off>
-static inline __attribute__((always_inline)) UnkNamedChild_ovb0182* FindChild(UnkNamedChildren_ovb0182* self) {
+static inline UnkNamedChild_ovb0182* FindChild(UnkNamedChildren_ovb0182* self) {
     UnkIdEntry_ovb0182*& slot = *reinterpret_cast<UnkIdEntry_ovb0182**>(reinterpret_cast<char*>(&GameManagerIdTable()) + Off);
     ++slot->refs;
     const UnkCompared_0x30* key = reinterpret_cast<const UnkCompared_0x30*>(slot->key);
@@ -301,7 +301,7 @@ static inline __attribute__((always_inline)) UnkNamedChild_ovb0182* FindChild(Un
 }
 
 template <u64 Off, void (*Ctor)(void*, void*)>
-static inline __attribute__((always_inline)) void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
+static inline void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
     UnkNamedChild_ovb0182* child = FindChild<Off>(self);
     if (!child) {
         child = static_cast<UnkNamedChild_ovb0182*>(fn_71000839a0(0x40, 0xc));

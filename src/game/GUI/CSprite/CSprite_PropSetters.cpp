@@ -73,14 +73,14 @@ struct UnkSpriteOwner_spr {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T PickArg_spr(UnkValueSource_spr* src) {
+static inline T PickArg_spr(UnkValueSource_spr* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<T*>(src->holder);
     return *reinterpret_cast<T*>(src);
 }
 
 // Hands the sprite its size, the cell size times the cell count, and tells it.
-static inline __attribute__((always_inline)) void UpdateSize_spr(UnkSprite_spr* self) {
+static inline void UpdateSize_spr(UnkSprite_spr* self) {
     f32 count_x = static_cast<f32>(self->cols);
     f32 count_y = static_cast<f32>(self->rows);
     f32 w = self->cell_w * count_x;
@@ -91,7 +91,7 @@ static inline __attribute__((always_inline)) void UpdateSize_spr(UnkSprite_spr* 
 }
 
 // Sets the cell size and hands the sprite its new size.
-static inline __attribute__((always_inline)) void SetCell_spr(UnkSprite_spr* self, f32 w, f32 h) {
+static inline void SetCell_spr(UnkSprite_spr* self, f32 w, f32 h) {
     self->cell_w = w;
     self->cell_h = h;
     f32 cell_w = self->cell_w;
@@ -105,7 +105,7 @@ static inline __attribute__((always_inline)) void SetCell_spr(UnkSprite_spr* sel
     self->vf_0x88();
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_spr Done_spr() {
+static inline UnkResult_0x18_spr Done_spr() {
     UnkResult_0x18_spr result = {};
     result.kind_and_flag = 0x100000002;
     return result;

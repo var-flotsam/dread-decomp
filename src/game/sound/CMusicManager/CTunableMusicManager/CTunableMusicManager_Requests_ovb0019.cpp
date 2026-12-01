@@ -251,12 +251,12 @@ static inline UnkNode_0x68*& Next(UnkNode_0x68* n) { return n->next; }
 static inline UnkNode_0x68*& Prev(UnkNode_0x68* n) { return n->prev; }
 
 // The node destructor (kept out of line, as the list's erase calls it).
-__attribute__((noinline)) void fn_7100fde6c4(UnkNode_0x68* node) {
+void fn_7100fde6c4(UnkNode_0x68* node) {
     node->~UnkNode_0x68();
 }
 
 // Unlinks and frees the node, returning the node after it.
-__attribute__((noinline)) UnkNode_0x68* fn_7100fd8f98(UnkNodeList_b0019* list, UnkNode_0x68* node) {
+UnkNode_0x68* fn_7100fd8f98(UnkNodeList_b0019* list, UnkNode_0x68* node) {
     if (list->head == node) {
         if (!node)
             return nullptr;
@@ -302,7 +302,7 @@ struct UnkSlotArray_b0019 {
     u32 step;
     bool autoGrow;
 
-    __attribute__((always_inline)) UnkMusicSlot_0x38& operator[](u32 index) {
+    inline UnkMusicSlot_0x38& operator[](u32 index) {
         if (autoGrow && count <= index) {
             u32 n = capacity;
             if (capacity <= index && step != 0)
@@ -341,7 +341,7 @@ struct UnkNodeKind_b0019 {
 };
 
 // Stops and erases every node of the slot whose kind is in the mask.
-__attribute__((noinline)) void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, UnkMask mask) {
+void fn_7100fd5a90(UnkMusicSlots_b0019* self, u32 index, UnkMask mask) {
     UnkNodeList_b0019* list = reinterpret_cast<UnkNodeList_b0019*>(&self->slots[index]);
     UnkNode_0x68* next;
     for (UnkNode_0x68* n = list->head; n; n = next) {

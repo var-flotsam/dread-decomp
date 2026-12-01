@@ -264,7 +264,7 @@ void fn_7100b72d44(UnkScene3D_ovb0076* self) {
 }
 
 // A chained map that starts with 11 empty buckets.
-static inline __attribute__((always_inline)) void Construct11_ovb0076(UnkChainedMap* map) {
+static inline void Construct11_ovb0076(UnkChainedMap* map) {
     new (map) UnkChainedMap();
     map->ResizeBuckets(11);
 }
@@ -281,7 +281,7 @@ struct UnkScene3DMapNode_ovb0076 {
 };
 
 // Releases every node's key and frees the node, then empties the buckets.
-static inline __attribute__((always_inline)) void Clear_ovb0076(UnkChainedMap* map) {
+static inline void Clear_ovb0076(UnkChainedMap* map) {
     if (map->count) {
         for (auto* node = reinterpret_cast<UnkScene3DMapNode_ovb0076*>(map->tail); node;) {
             UnkScene3DMapNode_ovb0076* next = node->next;

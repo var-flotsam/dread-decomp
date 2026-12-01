@@ -157,7 +157,7 @@ struct UnkTreeIdPairs_ovb0120 {
     base::IAllocator* allocator;
 
     void Truncate(u32 n) { fn_71002db388(reinterpret_cast<UnkIdPair10Array*>(this), n); }
-    __attribute__((always_inline)) ~UnkTreeIdPairs_ovb0120() {
+    ~UnkTreeIdPairs_ovb0120() {
         if (data) {
             Truncate(0);
             allocator->Free(data);
@@ -170,7 +170,7 @@ struct UnkTreeDefBase_ovb0120 {
     void* vtable;
     base::UnkStrIdMember name;  // 0x8
 
-    __attribute__((always_inline)) ~UnkTreeDefBase_ovb0120() { vtable = &g_unk_7101a21718[2]; }
+    ~UnkTreeDefBase_ovb0120() { vtable = &g_unk_7101a21718[2]; }
 };
 
 struct UnkTreeDef_ovb0120 : UnkTreeDefBase_ovb0120 {

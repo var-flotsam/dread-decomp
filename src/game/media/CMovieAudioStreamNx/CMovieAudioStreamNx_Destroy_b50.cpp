@@ -30,7 +30,7 @@ struct BufferArray_b50 {
     u8 pad_0x10[0x10];
     UnkMovieAllocator_b50* allocator;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~Buffer();

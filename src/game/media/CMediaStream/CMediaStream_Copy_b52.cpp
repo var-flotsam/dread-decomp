@@ -23,7 +23,7 @@ struct UnkStreamDesc_b52 {
     u64 field_0x48;
 };
 
-__attribute__((always_inline)) static inline void CopyStreamDesc_b52(void* dst, const void* src) {
+inline static inline void CopyStreamDesc_b52(void* dst, const void* src) {
     auto* self = static_cast<UnkStreamDesc_b52*>(dst);
     auto* other = static_cast<const UnkStreamDesc_b52*>(src);
     self->vtable = g_unk_7101a203f8 + 0x10;

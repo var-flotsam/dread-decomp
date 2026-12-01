@@ -8,6 +8,6 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-__attribute__((flatten)) void fn_7100d6e344(void* dst, const void* src) {
+void fn_7100d6e344(void* dst, const void* src) {
     base::refl_IterValueMove<u64, UnkMovedStrId>(dst, src);
 }

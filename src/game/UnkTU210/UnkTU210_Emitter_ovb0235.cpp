@@ -40,7 +40,7 @@ struct UnkEmitter_b0235 {
 static_assert(__builtin_offsetof(UnkEmitter_b0235, field_0x3a8) == 0x3a8, "UnkEmitter_b0235 layout");
 
 // Ages the particles; the ones whose age has reached their lifetime are swapped out of the live range.
-static inline __attribute__((always_inline)) void Age(UnkEmitter_b0235* self, f32 dt) {
+static inline void Age(UnkEmitter_b0235* self, f32 dt) {
     self->time += dt;
     u32 remaining = self->count;
     u32 i = 0;
@@ -62,7 +62,7 @@ static inline __attribute__((always_inline)) void Age(UnkEmitter_b0235* self, f3
     }
 }
 
-static inline __attribute__((always_inline)) void Release(void*& slot) {
+static inline void Release(void*& slot) {
     if (slot) {
         u32 n = g_unk_716e352430;
         g_unk_716e34e430[n] = static_cast<UnkSlot_b0235*>(slot);

@@ -16,7 +16,7 @@ void fn_710010d604(UnkBox_b0236* box);
 void fn_710010d640(UnkBox_b0236* box, u32 word, const UnkRect_b0236& rect);
 
 // Sets the number of boxes: grows the array if needed and constructs the new ones.
-__attribute__((noinline)) void ResizeBoxVector(UnkBoxVector_b0236* self, u32 n) {
+void ResizeBoxVector(UnkBoxVector_b0236* self, u32 n) {
     self->Reserve(n);
     for (u32 i = self->count; i < n; ++i)
         fn_710010d604(&self->data[i]);

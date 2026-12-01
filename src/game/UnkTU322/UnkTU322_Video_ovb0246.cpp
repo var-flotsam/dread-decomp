@@ -168,7 +168,7 @@ struct UnkCd80Zero_b0246 {
 };
 
 
-static inline __attribute__((always_inline)) UnkCd80Widget_b0246* CreateWidget_b0246(UnkRenderManager* manager) {
+static inline UnkCd80Widget_b0246* CreateWidget_b0246(UnkRenderManager* manager) {
     UnkWidget* created = nullptr;
     fn_710021d3d4(manager->field_0x218, nullptr, reinterpret_cast<UnkModelInstance**>(&created),
                   &base::global::CStrId::Empty());
@@ -176,14 +176,14 @@ static inline __attribute__((always_inline)) UnkCd80Widget_b0246* CreateWidget_b
     return reinterpret_cast<UnkCd80Widget_b0246*>(created);
 }
 
-static inline __attribute__((always_inline)) void SetScale_b0246(void* node, f32 y) {
+static inline void SetScale_b0246(void* node, f32 y) {
     base::math::CVector2D scale;
     scale.x = 1.0f;
     scale.y = y;
     fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(node), &scale);
 }
 
-static inline __attribute__((always_inline)) void SetOrigin_b0246(void* node) {
+static inline void SetOrigin_b0246(void* node) {
     UnkCd80Zero_b0246 zero;
     fn_710020a4c4(node, *reinterpret_cast<const UnkMinimapVec3*>(&zero));
 }

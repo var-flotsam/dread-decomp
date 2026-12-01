@@ -11,7 +11,7 @@ using base::global::UnkStrId;
 extern void* g_unk_7101a39568[];
 
 template <class Base, void (*BaseCtor)(Base*), void** Vtable, class Self>
-__attribute__((always_inline)) static inline void Construct(Self* self, const char* name) {
+static inline void Construct(Self* self, const char* name) {
     BaseCtor(reinterpret_cast<Base*>(self));
     self->vtable = &Vtable[2];
     self->field_0x8 = UnkStrId(name, true);

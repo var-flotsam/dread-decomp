@@ -158,7 +158,7 @@ struct UnkFlushState_b0246 {
 struct UnkGfxProgram;
 extern void (*g_unk_716e29ba58)(void* context, void* handle, u64 size, u64 offset, u64 length, void* data);
 
-static inline __attribute__((always_inline)) void FlushStage_b0246(UnkFlushStage_b0246* stage) {
+static inline void FlushStage_b0246(UnkFlushStage_b0246* stage) {
     for (u64 i = 0; i < stage->block_count; ++i) {
         u8* blocks = stage->blocks;
         u8* block = blocks + i * 0xd8;

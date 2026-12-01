@@ -131,7 +131,7 @@ struct UnkEntryList_b0235 {
         u32 flags;
     };
 
-    __attribute__((always_inline)) ~UnkEntryList_b0235() {
+    ~UnkEntryList_b0235() {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         for (UnkEntryListNode_b0235* n = head; n;) {
             UnkEntryListNode_b0235* next = n->next;
@@ -169,7 +169,7 @@ struct alignas(8) UnkEntry_b0235 {
     u8 raw[0x208];
 
     UnkEntry_b0235(const UnkEntry_b0235& other);
-    __attribute__((always_inline)) ~UnkEntry_b0235() {
+    inline ~UnkEntry_b0235() {
         auto* f = reinterpret_cast<UnkEntryFields_b0235*>(this);
         f->data.name.~CRntString();
         f->c.~CRntString();
@@ -187,7 +187,7 @@ inline UnkEntry_b0235::UnkEntry_b0235(const UnkEntry_b0235& other) {
     fn_7100fc6fc0(this, &other);
 }
 
-__attribute__((noinline)) void fn_7100fc6fc0(UnkEntry_b0235* self_, const UnkEntry_b0235* o_) {
+void fn_7100fc6fc0(UnkEntry_b0235* self_, const UnkEntry_b0235* o_) {
     auto* self = reinterpret_cast<UnkEntryFields_b0235*>(self_);
     auto* o = reinterpret_cast<const UnkEntryFields_b0235*>(o_);
     new (&self->scenario) CRntString(o->scenario);
@@ -339,7 +339,7 @@ struct UnkInlineString_b0235 {
         CRntString str;
     };
     u8 storage[0x118];
-    __attribute__((always_inline)) ~UnkInlineString_b0235() {
+    ~UnkInlineString_b0235() {
         CRntString_Clear(&str);
         CRntString_Destroy(&str);
     }
@@ -360,8 +360,8 @@ s32 fn_710002ecdc(void* table, CRntString* path, void* dest, bool commit);
 u32 fn_710002f2b8();
 
 // A path: a copy of `root`, with the iterator's current name appended after a separator.
-static inline __attribute__((always_inline)) CRntString JoinPath(const CRntString& root,
-                                                                 UnkInlineString_b0235&& name) {
+static inline CRntString JoinPath(const CRntString& root,
+                                  UnkInlineString_b0235&& name) {
     char sep = g_unk_710164784b;
     CRntString path(root);
     if (name.str.data && name.str.data[0]) {
@@ -402,7 +402,7 @@ struct UnkSaveBuffer_b0235 {
     virtual void vf_0x8();
 };
 
-static inline __attribute__((always_inline)) s32 ReadFile(CRntString&& path, UnkSaveBuffer_b0235** buffer) {
+static inline s32 ReadFile(CRntString&& path, UnkSaveBuffer_b0235** buffer) {
     return fn_710002ed98(g_unk_71729f0020, &path, buffer, 1, nullptr, 8, 0x16);
 }
 

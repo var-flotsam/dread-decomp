@@ -11,11 +11,11 @@ void fn_7100acfb14(void*, const void*);
 struct UnkObject0x80_A5_b72 {
     u64 unk_0x0[0x10];
 
-    __attribute__((always_inline)) UnkObject0x80_A5_b72(UnkObject0x80_A5_b72&& other) { fn_7100acf988(this, &other); }
-    __attribute__((always_inline)) UnkObject0x80_A5_b72(const UnkObject0x80_A5_b72& other) {
+    UnkObject0x80_A5_b72(UnkObject0x80_A5_b72&& other) { fn_7100acf988(this, &other); }
+    UnkObject0x80_A5_b72(const UnkObject0x80_A5_b72& other) {
         fn_7100acfb14(this, &other);
     }
-    __attribute__((always_inline)) ~UnkObject0x80_A5_b72() { fn_7100ad04c4(reinterpret_cast<char*>(this)); }
+    ~UnkObject0x80_A5_b72() { fn_7100ad04c4(reinterpret_cast<char*>(this)); }
 };
 static_assert(sizeof(UnkObject0x80_A5_b72) == 0x80, "UnkObject0x80_A5_b72 layout");
 
