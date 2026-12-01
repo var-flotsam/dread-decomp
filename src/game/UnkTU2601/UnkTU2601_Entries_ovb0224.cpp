@@ -69,7 +69,7 @@ struct UnkPartF84868_b56 {
 };
 
 template <class V>
-static inline __attribute__((always_inline)) void TakeVec_ovb0224(V* dst, V* src) {
+static inline void TakeVec_ovb0224(V* dst, V* src) {
     dst->data = src->data;
     dst->count = src->count;
     dst->capacity = src->capacity;
@@ -140,7 +140,7 @@ UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key
     return node;
 }
 
-static inline __attribute__((always_inline)) UnkEntryNode_ovb0224** FindSlot_ovb0224(UnkEntryMap_ovb0224* self, const CStrId* key) {
+static inline UnkEntryNode_ovb0224** FindSlot_ovb0224(UnkEntryMap_ovb0224* self, const CStrId* key) {
     UnkEntryNode_ovb0224** slot = nullptr;
     if (self->bucket_used) {
         const UnkStrDataHash_ovb0224* d = reinterpret_cast<const UnkStrDataHash_ovb0224*>(key->data);
@@ -152,7 +152,7 @@ static inline __attribute__((always_inline)) UnkEntryNode_ovb0224** FindSlot_ovb
     return slot;
 }
 
-static inline __attribute__((always_inline)) void Link_ovb0224(UnkEntryMap_ovb0224* self, UnkEntryNode_ovb0224* node) {
+static inline void Link_ovb0224(UnkEntryMap_ovb0224* self, UnkEntryNode_ovb0224* node) {
     UnkEntryNode_ovb0224** link = &self->head;
     if (self->head) {
         if (!self->tail) goto done;
@@ -176,7 +176,7 @@ UnkEntryNode_ovb0224* fn_7100f87140(UnkEntryMap_ovb0224* self, const CStrId* key
     return node;
 }
 
-static inline __attribute__((always_inline)) void MoveRecords_ovb0224(UnkRecord50Vec_b56& dst, UnkRecord50Vec_b56& src) {
+static inline void MoveRecords_ovb0224(UnkRecord50Vec_b56& dst, UnkRecord50Vec_b56& src) {
     if (&dst != &src) {
         fn_7100d90460(&dst, 0);
         dst.allocator = src.allocator;

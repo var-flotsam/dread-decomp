@@ -121,7 +121,7 @@ struct UnkSubNode_b0228 {
 };
 
 struct UnkSubList_b0228 : base::UnkVtableList<UnkSubNode_b0228> {
-    __attribute__((always_inline)) void Destroy(char* list_vtable) {
+    void Destroy(char* list_vtable) {
         vtable = reinterpret_cast<void**>(list_vtable + 0x10);
         Clear();
     }
@@ -439,7 +439,7 @@ struct UnkFunction_b0228 {
     UnkCallable_b0228* Local() { return reinterpret_cast<UnkCallable_b0228*>(this); }
 };
 
-__attribute__((always_inline)) static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
+inline static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
     UnkFunction_b0228* self = &self_ref;
     UnkFunction_b0228* other = &f;
     if (other == self)
@@ -683,7 +683,7 @@ struct UnkInner_b0228 {
     u32 field_0x1c;
     u64 field_0x20;
 
-    __attribute__((always_inline)) UnkInner_b0228(const UnkInner_b0228& o) {
+    UnkInner_b0228(const UnkInner_b0228& o) {
         leaves = nullptr;
         ids = nullptr;
         count = 0;

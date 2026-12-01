@@ -25,7 +25,7 @@ using UnkPendingList = base::UnkSList<UnkPendingTag>;
 // The list at +0x228 (vtable unk_7101a202c0; destroyed by fn_7100218a2c): the scene nodes waiting
 // to be released.
 struct UnkPendingNodeList : UnkPendingList {
-    __attribute__((always_inline)) UnkPendingNodeList() {
+    UnkPendingNodeList() {
         field_0x0 = reinterpret_cast<u64>(unk_7101a202c0 + 0x10);
         count = 0;
         head = nullptr;
@@ -54,7 +54,7 @@ struct UnkRenderManagerData {
     bool field_0x269;
     bool field_0x26a;
 
-    __attribute__((always_inline)) UnkRenderManagerData()
+    UnkRenderManagerData()
         : vtable(unk_7101a20260 + 0x10), field_0x8(), field_0x208(0), field_0x20c(-1), field_0x210(1.0f), field_0x218(nullptr),
           field_0x220(nullptr), field_0x258(nullptr), field_0x260(-1), field_0x264(1), field_0x268(false),
           field_0x269(false), field_0x26a(false) {

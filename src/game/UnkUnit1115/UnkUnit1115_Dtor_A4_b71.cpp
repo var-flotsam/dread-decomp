@@ -26,7 +26,7 @@ struct UnkUnit1115Vec_A4_b71 {
     }
 };
 
-__attribute__((flatten)) void fn_71006fb290(char* self) {
+void fn_71006fb290(char* self) {
     base::refl_DtorNoBase<UnkUnit1115Dtor_A4_b71, UnkUnit1115Vec_A4_b71<base::UnkStrIdMember, 0x40>,
                           UnkUnit1115Vec_A4_b71<u32, 0x18>, base::UnkStrIdAt<0x10>>(self);
 }

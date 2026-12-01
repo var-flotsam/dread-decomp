@@ -3,7 +3,7 @@
 #include "types.h"
 
 template <u32 First, u32 Second>
-__attribute__((always_inline)) static inline void ReleaseIds(char* self) {
+static inline void ReleaseIds(char* self) {
     reinterpret_cast<base::UnkStrIdMember*>(self + First)->~UnkStrIdMemberOf();
     reinterpret_cast<base::UnkStrIdMember*>(self + Second)->~UnkStrIdMemberOf();
 }

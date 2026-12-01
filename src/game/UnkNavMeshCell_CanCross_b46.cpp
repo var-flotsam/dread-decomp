@@ -7,7 +7,7 @@
 using Cell = UnkNavMeshCell;
 using Edge = UnkNavMeshEdge;
 
-static inline __attribute__((always_inline)) UnkNavMeshEdge* FindEdge(UnkNavMeshCell* cell, const u8* index) {
+static inline UnkNavMeshEdge* FindEdge(UnkNavMeshCell* cell, const u8* index) {
     UnkNavMeshEdge* it = cell->edges;
     UnkNavMeshEdge* end = it + cell->edge_count;
     for (; it != end; ++it) {

@@ -70,7 +70,7 @@ static_assert(__builtin_offsetof(UnkRegistry_b0255, graph) == 0xc8, "layout");
 struct UnkQueryEntry_b50;
 
 // Appends an object under its id and returns the object slot.
-__attribute__((noinline)) u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry) {
+u64* AppendU32KeyU64ValueToSmallDictionary(void* map, const u32* key, UnkQueryEntry_b50* const* entry) {
     auto* self = static_cast<UnkPairVec_b0255*>(map);
     const u64* value = reinterpret_cast<const u64*>(entry);
     u32 n = self->count;
@@ -117,7 +117,7 @@ struct UnkIdMap_b0255 {
 };
 static_assert(__builtin_offsetof(UnkIdMap_b0255, owner) == 0x68, "layout");
 
-__attribute__((noinline)) void RefreshRegistryObjectGraphNodeIndices(UnkQueryEntry_b50* entry) {
+void RefreshRegistryObjectGraphNodeIndices(UnkQueryEntry_b50* entry) {
     auto* self = reinterpret_cast<UnkIdMap_b0255*>(entry);
     self->index = CWorldGraph_FindNodeIndexById(self->owner->graph, &self->key);
     self->indices.count = 0;

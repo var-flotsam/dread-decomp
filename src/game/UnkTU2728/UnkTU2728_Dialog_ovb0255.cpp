@@ -51,7 +51,7 @@ using UnkGuiObj = UnkGuiDisplayObject;
 bool fn_7100b8524c(UnkGuiObj* self, const UnkGuiText& text);
 struct UnkUnit2728Target;
 
-__attribute__((noinline)) void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
+void fn_7101192664(UnkUnit2728* self, const CStrId* key) {
     s32 mode = 2;
     CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x820);
     const CStrId& section = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x2050);

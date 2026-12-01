@@ -10,7 +10,7 @@ struct UnkQueryLists_ovb0120 {
     UnkOwnedList first;  // 0x8
     UnkOwnedList second;  // 0x30
 
-    __attribute__((always_inline)) ~UnkQueryLists_ovb0120() { vtable = &g_unk_7101a21518[2]; }
+    inline ~UnkQueryLists_ovb0120() { vtable = &g_unk_7101a21518[2]; }
 };
 static_assert(sizeof(UnkQueryLists_ovb0120) == 0x58, "UnkQueryLists_ovb0120 layout");
 

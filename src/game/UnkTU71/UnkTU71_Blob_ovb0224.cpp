@@ -86,7 +86,7 @@ __attribute__((disable_tail_calls)) const CType* fn_7100094cf0(u32 id) {
 u8 fn_71000943c0(u8 c);
 
 // Replaces the block with a new owned one of `size` bytes.
-static inline __attribute__((always_inline)) void Alloc_u71(UnkBlob_u71* self, u32 size) {
+static inline void Alloc_u71(UnkBlob_u71* self, u32 size) {
     self->data = nullptr;
     self->size = 0;
     self->owns = true;

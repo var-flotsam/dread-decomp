@@ -17,7 +17,7 @@ inline void MoveInto_b43a3(UnkOwnedPtr* dst, UnkOwnedPtr* src) {
 
 struct UnkOwnedPtrVector_b43a3 : base::global::CRntVector<UnkOwnedPtr> {};
 
-static inline __attribute__((always_inline)) void Erase_b43a3(UnkOwnedPtrVector_b43a3* self, const u32* index) {
+static inline void Erase_b43a3(UnkOwnedPtrVector_b43a3* self, const u32* index) {
     u32 at = *index;
     if (at < self->count) {
         u64 i = at;
@@ -64,7 +64,7 @@ inline void MoveInto8_b43a3(UnkOwned8Ptr_b43a3* dst, UnkOwned8Ptr_b43a3* src) {
     dst->ptr = t;
 }
 
-static inline __attribute__((always_inline)) void Erase8_b43a3(UnkOwned8PtrVector_b43a3* self, const u32* index) {
+static inline void Erase8_b43a3(UnkOwned8PtrVector_b43a3* self, const u32* index) {
     u32 at = *index;
     if (at < self->count) {
         u64 i = at;

@@ -49,8 +49,8 @@ struct UnkShakernautAIComponent {
     UnkTimers_sh timers;  // 0x14808
 };
 
-static inline __attribute__((always_inline)) void Step_sh(UnkShakernautAIComponent* self, UnkTimers_sh* t,
-                                                          UnkTuning_sh* tuning, u32 i, f32 dt) {
+static inline void Step_sh(UnkShakernautAIComponent* self, UnkTimers_sh* t,
+                           UnkTuning_sh* tuning, u32 i, f32 dt) {
     if (!t->active[i])
         return;
     t->elapsed[i] += dt;

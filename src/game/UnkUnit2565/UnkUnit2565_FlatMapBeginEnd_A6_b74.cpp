@@ -9,7 +9,7 @@
 struct alignas(8) UnkLongStringValue_A6_b74 {
     u8 data[0x248];
 
-    __attribute__((always_inline)) void Destroy() {
+    inline void Destroy() {
         CRntString_Clear(reinterpret_cast<base::global::CRntString*>(this));
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this));
     }
@@ -28,14 +28,14 @@ struct UnkLongStringIterValue_A6_b74 {
     };
     s32 state;
 
-    __attribute__((always_inline)) UnkLongStringIterValue_A6_b74(u32* k, UnkLongStringValue_A6_b74* e) {
+    UnkLongStringIterValue_A6_b74(u32* k, UnkLongStringValue_A6_b74* e) {
         state = 2;
         ref.key = k;
         ref.element = e;
     }
-    __attribute__((always_inline)) ~UnkLongStringIterValue_A6_b74() { Reset(); }
+    ~UnkLongStringIterValue_A6_b74() { Reset(); }
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         if (state == 1) {
             value.element.Destroy();
         } else if (state != 2) {
@@ -43,7 +43,7 @@ struct UnkLongStringIterValue_A6_b74 {
         }
         state = 0;
     }
-    __attribute__((always_inline)) UnkLongStringIterValue_A6_b74& operator=(UnkLongStringIterValue_A6_b74&& o) {
+    UnkLongStringIterValue_A6_b74& operator=(UnkLongStringIterValue_A6_b74&& o) {
         Reset();
         state = 2;
         ref = o.ref;

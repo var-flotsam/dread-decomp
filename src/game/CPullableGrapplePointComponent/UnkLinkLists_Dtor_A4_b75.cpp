@@ -15,7 +15,7 @@ struct UnkLinkLists_A4_b75 {
     base::global::CRntVector<u64> field_0x28;
     base::global::CRntVector<u64> field_0x50;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (UnkLinked_A4_b75** it = linked.data, **end = linked.data + linked.count; it != end; ++it)
             (*it)->back = nullptr;
         linked.count = 0;

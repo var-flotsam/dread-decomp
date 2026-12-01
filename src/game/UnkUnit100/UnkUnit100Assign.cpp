@@ -21,7 +21,7 @@ struct UnkUnit100Value {
     u32 flags;                     // 0x20
     base::IAllocator* allocator;  // 0x28
 
-    __attribute__((always_inline)) UnkUnit100Value& operator=(const UnkUnit100Value& other) {
+    UnkUnit100Value& operator=(const UnkUnit100Value& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             count = 0;

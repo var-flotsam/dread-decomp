@@ -43,7 +43,7 @@ struct UnkSamusParamsValue_A4_b76 {
 };
 
 // As src/game/CSamusHangMovementState/CSamusHangMovementState_Dtor_b49a4.cpp declares it.
-__attribute__((flatten)) void fn_71009b0800(void* object) {
+void fn_71009b0800(void* object) {
     char* self = static_cast<char*>(object);
     base::refl_DtorInlineBase<
         UnkSamusParamsDtor_A4_b76,

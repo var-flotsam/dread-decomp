@@ -67,7 +67,7 @@ inline UnkTunableMenuItem_b0105::UnkTunableMenuItem_b0105(UnkTunableMenuItem_b01
 }
 
 // Grows the child array to at least n items.
-__attribute__((noinline)) void fn_7100aded3c(base::global::CRntVector<UnkTunableMenuItem_b0105>* self, u32 n) {
+void fn_7100aded3c(base::global::CRntVector<UnkTunableMenuItem_b0105>* self, u32 n) {
     if (self->capacity < n) {
         auto* p = static_cast<UnkTunableMenuItem_b0105*>(
             self->allocator->Allocate((u64)n * sizeof(UnkTunableMenuItem_b0105), 8, self->flags));

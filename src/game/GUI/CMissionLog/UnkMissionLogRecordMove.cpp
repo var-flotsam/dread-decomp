@@ -25,7 +25,7 @@ struct UnkMissionLogStrId {
     }
 
     // Releases the old id, then takes the other's (leaving it empty).
-    __attribute__((always_inline)) void MoveAssign(UnkMissionLogStrId* other) {
+    void MoveAssign(UnkMissionLogStrId* other) {
         this->~UnkMissionLogStrId();
         data = other->data;
         other->data = &g_string_pool->empty;

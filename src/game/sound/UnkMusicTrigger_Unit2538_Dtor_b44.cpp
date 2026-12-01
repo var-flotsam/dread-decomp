@@ -24,13 +24,13 @@ struct base::UnkDtorTraits<UnkMusicTrigger2538_b44a3> {
     static void base(char* self) { fn_71011867d4(self); }
 };
 
-__attribute__((flatten)) void fn_7100da619c(char* self) {
+void fn_7100da619c(char* self) {
     base::refl_Dtor<UnkMusicTrigger2538_b44a3, base::UnkMemberAt<base::global::CRntString, 0x68>,
                     base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x58>>(self);
 }
 
 // The deleting form.
-__attribute__((flatten)) void fn_7100da621c(char* self) {
+void fn_7100da621c(char* self) {
     base::refl_DeletingDtor<UnkMusicTrigger2538_b44a3, base::UnkMemberAt<base::global::CRntString, 0x68>,
                             base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, 0x58>>(self);
 }

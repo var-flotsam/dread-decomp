@@ -85,7 +85,7 @@ struct UnkBoundObject_ovb0224 {
 
 // For every dirty slot of a group: re-derives its state value and, with an object bound, reports
 // the resource made from it to the bind callback.
-static inline __attribute__((always_inline)) void RefreshGroup_ovb0224(u32 group) {
+static inline void RefreshGroup_ovb0224(u32 group) {
     UnkSlotBound_ovb0224* slots = reinterpret_cast<UnkSlotBound_ovb0224*>(g_unk_716e2a9730[group]);
     for (u64 i = 0; i < 16; ++i) {
         UnkSlotBound_ovb0224& slot = slots[i];

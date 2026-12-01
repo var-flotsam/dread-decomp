@@ -105,26 +105,26 @@ static_assert(__builtin_offsetof(UnkFadeLayout, f27) == 0x310, "UnkFadeLayout pl
 static_assert(__builtin_offsetof(UnkFadeLayout, progress) == 0x348, "UnkFadeLayout placeholder layout");
 static_assert(__builtin_offsetof(UnkFadeLayout, done) == 0x430, "UnkFadeLayout placeholder layout");
 
-__attribute__((always_inline)) inline UnkFadeLayout* L(UnkEnvironmentFade* self) {
+inline inline UnkFadeLayout* L(UnkEnvironmentFade* self) {
     return reinterpret_cast<UnkFadeLayout*>(self);
 }
 
 template <class F>
-__attribute__((always_inline)) inline void Fade(UnkFadeLayout* self, u32 channel, F* f, f32 to, f32 time) {
+inline void Fade(UnkFadeLayout* self, u32 channel, F* f, f32 to, f32 time) {
     self->Start(channel, time);
     f->from = f->now;
     f->to = to;
 }
 
 template <class F>
-__attribute__((always_inline)) inline void FadeFlagged(UnkFadeLayout* self, bool* flag, u32 channel, F* f, f32 to,
-                                                       f32 time) {
+inline void FadeFlagged(UnkFadeLayout* self, bool* flag, u32 channel, F* f, f32 to,
+                        f32 time) {
     *flag = true;
     Fade(self, channel, f, to, time);
 }
 
-__attribute__((always_inline)) inline void FadeColor(UnkFadeLayout* self, u32 channel, UnkFadeColor_b45* c,
-                                                     const CVector4D* to, f32 time) {
+inline inline void FadeColor(UnkFadeLayout* self, u32 channel, UnkFadeColor_b45* c,
+                             const CVector4D* to, f32 time) {
     self->StartTime(channel, time);
     const CVector4D* now = &c->now;
     self->StartProgress(channel, time);

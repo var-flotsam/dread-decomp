@@ -34,7 +34,7 @@ struct UnkNavMeshItem_b49 {
     UnkNavMeshItemOwner_b49* owner;
 };
 
-static __attribute__((always_inline)) inline void SetValue(CBlackboard* blackboard, const CStrId& section,
+static inline inline void SetValue(CBlackboard* blackboard, const CStrId& section,
                                                     const UnkSubId_7100fc4b34& key, void* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {

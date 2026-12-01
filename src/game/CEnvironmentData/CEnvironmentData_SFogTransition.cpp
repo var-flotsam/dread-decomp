@@ -17,8 +17,8 @@ struct UnkFogTransition {
     u8 field_0x2c;
 };
 
-__attribute__((always_inline)) static inline UnkFogTransition* Assign(UnkFogTransition* self,
-                                                                      const UnkFogTransition* other) {
+inline static inline UnkFogTransition* Assign(UnkFogTransition* self,
+                                              const UnkFogTransition* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
         Assign(self->field_0x18, other->field_0x18);

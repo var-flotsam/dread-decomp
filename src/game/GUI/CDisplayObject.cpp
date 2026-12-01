@@ -256,7 +256,7 @@ void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* posit
 // Sets one coordinate and the mode it is measured by (the other coordinate is kept as it is; the
 // unchanged test compares it with itself, so a NaN there always counts as a change).
 template <u32 Mode>
-__attribute__((always_inline)) inline void SetX(f32 x, UnkGuiDisplayObject* self) {
+inline void SetX(f32 x, UnkGuiDisplayObject* self) {
     UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
     if (p->h_mode == Mode && p->position.y - p->position.y == 0.0f && x - p->position.x == 0.0f)
         return;
@@ -266,7 +266,7 @@ __attribute__((always_inline)) inline void SetX(f32 x, UnkGuiDisplayObject* self
 }
 
 template <u32 Mode>
-__attribute__((always_inline)) inline void SetY(f32 y, UnkGuiDisplayObject* self) {
+inline void SetY(f32 y, UnkGuiDisplayObject* self) {
     UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
     if (p->v_mode == Mode && p->position.x - p->position.x == 0.0f && y - p->position.y == 0.0f)
         return;

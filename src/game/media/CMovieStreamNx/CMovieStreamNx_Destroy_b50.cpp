@@ -22,7 +22,7 @@ struct Ring_b50 {
     u64 count;
     T entries[64];
 
-    __attribute__((always_inline)) void Destroy(void** vt) {
+    void Destroy(void** vt) {
         vtable = vt;
         for (T* p = read; p != write;) {
             p->~T();
@@ -53,7 +53,7 @@ static_assert(__builtin_offsetof(UnkMovieStreamNx_b50, field_0x408) == 0x408, "l
 
 void fn_710021b7ac(UnkMovieStreamNx_b50* self);  // the base destructor
 
-static inline __attribute__((always_inline)) void Destroy_b50(UnkMovieStreamNx_b50* self) {
+static inline void Destroy_b50(UnkMovieStreamNx_b50* self) {
     self->vtable = g_unk_7101a20650 + 2;
     self->field_0x408.Destroy(g_unk_7101a20700 + 2);
     self->field_0x2c0.Destroy(g_unk_7101a206d0 + 2);

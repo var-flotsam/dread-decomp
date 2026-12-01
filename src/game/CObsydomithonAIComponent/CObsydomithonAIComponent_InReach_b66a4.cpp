@@ -17,7 +17,7 @@ struct UnkObsydomithonAI_b66a4 {
     UnkActor* owner;  // 0x30
 };
 
-static inline __attribute__((always_inline)) base::math::CVector3D Position_b66a4(const UnkActor* a) {
+static inline base::math::CVector3D Position_b66a4(const UnkActor* a) {
     base::math::CVector3D v;
     v.x = a->field_0x44;
     v.y = a->field_0x54;

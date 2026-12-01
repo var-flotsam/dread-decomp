@@ -36,7 +36,7 @@ struct UnkSPBTutoRef_b53 {
     u8 pad_0x34[4];
     base::UnkRefHandle handle;  // 0x38
 
-    __attribute__((always_inline)) base::UnkRefCounted* Resolve() {
+    base::UnkRefCounted* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(&source);
@@ -46,7 +46,7 @@ struct UnkSPBTutoRef_b53 {
         }
         return handle.ptr;
     }
-    __attribute__((always_inline)) void CopyFrom(UnkSPBTutoRef_b53& other) {
+    void CopyFrom(UnkSPBTutoRef_b53& other) {
         const base::UnkRefHandle* from = &other.handle;
         fn_7100234f78(&handle, from);
         state = other.state;
@@ -70,7 +70,7 @@ struct UnkSPBTutoInner_b53 {
     UnkSPBTutoRef_b53 second;  // 0x50
 
     // Takes copies of both references, then runs its step.
-    __attribute__((always_inline)) void Run(UnkSPBTutoRef_b53& a, UnkSPBTutoRef_b53& b, void* arg) {
+    void Run(UnkSPBTutoRef_b53& a, UnkSPBTutoRef_b53& b, void* arg) {
         first.CopyFrom(a);
         second.CopyFrom(b);
         fn_7100a53778(this, arg);
@@ -78,7 +78,7 @@ struct UnkSPBTutoInner_b53 {
 };
 
 // Keeps the unit's test after the link's.
-static inline __attribute__((always_inline)) char* Pin(char* p) {
+static inline char* Pin(char* p) {
     asm("" : "+r"(p));
     return p;
 }
@@ -95,7 +95,7 @@ struct UnkSPBTutoAction_b53 {
     void* field_0x1b0;
 
     // Moves the handle slot to the component's +0x68 list.
-    __attribute__((always_inline)) void Attach(char* comp) {
+    void Attach(char* comp) {
         if (slot) {
             fn_7100565ef0(slot, &slot);
             slot = nullptr;

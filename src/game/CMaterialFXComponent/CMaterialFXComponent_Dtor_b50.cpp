@@ -17,7 +17,7 @@ struct UnkMaterialFXComponent {
     UnkMaterialFXSlot slots[50];  // 0x218
 };
 
-static inline __attribute__((always_inline)) void Destroy(UnkMaterialFXComponent* self) {
+static inline void Destroy(UnkMaterialFXComponent* self) {
     self->vtable = g_unk_7101a833b0 + 0x10;
     for (u64 i = 50; i != 0; --i) {
         using Id = base::UnkStrIdMember;

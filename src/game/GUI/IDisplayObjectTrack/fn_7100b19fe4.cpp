@@ -24,7 +24,7 @@ struct UnkNamedRecordArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkNamedRecordArray() {
+    ~UnkNamedRecordArray() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkNamedRecord38();
@@ -41,7 +41,7 @@ struct UnkNamedRecordOwner {
     u64 field_0x38;
     UnkNamedRecordArray records;
 
-    __attribute__((always_inline)) ~UnkNamedRecordOwner() {
+    ~UnkNamedRecordOwner() {
         *reinterpret_cast<void***>(this) = g_unk_7101a9a628 + 2;
     }
 };

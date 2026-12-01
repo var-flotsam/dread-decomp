@@ -16,7 +16,7 @@ struct UnkIdRecord28_A6_b76 {
     base::global::CStrId id;
     u16 field_0x20;
 
-    __attribute__((always_inline)) void MoveFrom(UnkIdRecord28_A6_b76* o) {
+    void MoveFrom(UnkIdRecord28_A6_b76* o) {
         field_0x0 = o->field_0x0;
         field_0x4 = o->field_0x4;
         field_0x8 = o->field_0x8;
@@ -26,7 +26,7 @@ struct UnkIdRecord28_A6_b76 {
         id.ReleaseAndTake(o->id);
         field_0x20 = o->field_0x20;
     }
-    __attribute__((always_inline)) void CopyFrom(const UnkIdRecord28_A6_b76* o) {
+    void CopyFrom(const UnkIdRecord28_A6_b76* o) {
         field_0x0 = o->field_0x0;
         field_0x4 = o->field_0x4;
         field_0x8 = o->field_0x8;

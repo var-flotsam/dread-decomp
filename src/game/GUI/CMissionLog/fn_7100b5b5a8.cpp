@@ -14,7 +14,7 @@ struct UnkIdVecValue {
     CStrId id;
     base::UnkStrIdVec ids;
 
-    __attribute__((always_inline)) UnkIdVecValue(const UnkIdVecValue& other)
+    UnkIdVecValue(const UnkIdVecValue& other)
         : field_0x0(other.field_0x0), id(other.id), ids(other.ids) {}
 };
 

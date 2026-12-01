@@ -34,7 +34,7 @@ struct UnkLifeComponentOwner_lcr {
     UnkLifeComponent_lcr* target;
 };
 
-static inline __attribute__((always_inline)) void* PickArg_lcr(UnkValueSource_lcr* src) {
+static inline void* PickArg_lcr(UnkValueSource_lcr* src) {
     if (!src->set)
         return nullptr;
     if (src->kind == 1 || src->set->count >= 9)
@@ -42,7 +42,7 @@ static inline __attribute__((always_inline)) void* PickArg_lcr(UnkValueSource_lc
     return src;
 }
 
-static inline __attribute__((always_inline)) UnkReflValue ReturnOne_lcr(s32& one) {
+static inline UnkReflValue ReturnOne_lcr(s32& one) {
     one = 1;
     const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
@@ -106,7 +106,7 @@ struct UnkLifeComponentVOwner_lcr {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T ArgValue_lcr(UnkValueSource_lcr* src) {
+static inline T ArgValue_lcr(UnkValueSource_lcr* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<T*>(src->holder);
     return *reinterpret_cast<T*>(src);

@@ -25,7 +25,7 @@ struct UnkSnapshotStrEntry_b53 {
     };
 };
 
-static inline __attribute__((always_inline)) const char* const& Text(UnkSnapshotStrEntry_b53* const& id) {
+static inline const char* const& Text(UnkSnapshotStrEntry_b53* const& id) {
     ++id->uses;
     return id->text;
 }

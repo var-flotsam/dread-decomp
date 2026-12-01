@@ -16,7 +16,7 @@ struct UnkNamedIdList_b65a4 {
     base::global::CStrId name;                    // 0x8
     base::global::CRntVector<base::global::CStrId> ids;    // 0x10
 
-    __attribute__((always_inline)) ~UnkNamedIdList_b65a4() {
+    inline ~UnkNamedIdList_b65a4() {
         vtable = (Which == 0 ? g_unk_7101a56150 : g_unk_7101a6c020) + 2;
         ids.Free();
     }

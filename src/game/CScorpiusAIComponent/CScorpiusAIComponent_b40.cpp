@@ -20,8 +20,8 @@ void fn_7100689ac8(void* entry, u64 source);
 void fn_71006883c0(void* entry, u64 source);
 void fn_7100687d60(void* entry, u64 source);
 
-static inline __attribute__((always_inline)) void Register_sc(char* self, u32 offset, void (*init)(void*, u64),
-                                                              u32 from) {
+static inline void Register_sc(char* self, u32 offset, void (*init)(void*, u64),
+                               u32 from) {
     char* entry = self + offset;
     char* list = self + 0x161c;
     u32 index = *reinterpret_cast<u32*>(self + 0x1618);
