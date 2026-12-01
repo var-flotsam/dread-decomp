@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkPlainVector.h"
+#include "game/UnkRefObjectId.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
@@ -83,12 +84,6 @@ __attribute__((always_inline)) static inline void Move(UnkKeyedRefPtrValue* self
 // each path its own return.
 void fn_7100d410b4(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other);
 // NON_MATCHING(minor): as fn_7100d410b4.
-
-// Equality of two such iterator values: the keys by identity, then the objects' words at 0x10
-// (zero for no object).
-struct UnkRefObjectId : UnkRefObject {
-    u64 field_0x10;
-};
 
 __attribute__((always_inline)) static inline u64 IdOf(const UnkRefPtr_7100d40ba0& p) {
     return p.ptr ? static_cast<UnkRefObjectId*>(p.ptr)->field_0x10 : 0;
