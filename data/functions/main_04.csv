@@ -1413,7 +1413,7 @@ address,size,name,name_source,subsystem,status
 0x7100443c18,124,fn_7100443c18,unknown,game/ai?,O
 0x7100443c94,200,fn_7100443c94,unknown,game/ai?,O
 0x7100443d5c,336,fn_7100443d5c,unknown,game/ai?,O
-0x7100443eac,1228,fn_7100443eac,unknown,game/ai?,U
+0x7100443eac,1228,fn_7100443eac,unknown,game/ai?,O
 0x7100444378,404,fn_7100444378,unknown,game/ai?,U
 0x710044450c,456,fn_710044450c,unknown,game/ai?,U
 0x71004446d4,100,fn_71004446d4,unknown,game/ai?,O
