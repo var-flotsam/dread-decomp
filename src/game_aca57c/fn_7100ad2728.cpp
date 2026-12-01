@@ -10,7 +10,7 @@
 #include "types.h"
 
 template <class Y>
-__attribute__((always_inline)) static inline void AssignBound(Y* const* src, UnkBoundRef<Y>* out) {
+static inline void AssignBound(Y* const* src, UnkBoundRef<Y>* out) {
     *out = UnkBoundRef<Y>(*src);
 }
 
@@ -18,7 +18,7 @@ template <u32 Size, void (*Destroy)(void*)>
 struct UnkDestroyed {
     u64 unk_0x0[Size / 8];
 
-    __attribute__((always_inline)) ~UnkDestroyed() { Destroy(this); }
+    inline ~UnkDestroyed() { Destroy(this); }
 };
 
 using UnkBound80 = UnkDestroyed<0x80, fn_7100ad04c4>;

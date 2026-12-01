@@ -27,13 +27,13 @@ struct UnkNamedId_710002ddc0 {
     base::UnkStrIdMember id;
     base::global::CRntString name;
 
-    __attribute__((always_inline)) ~UnkNamedId_710002ddc0() { vtable = unk_7101a19fc0 + 0x10; }
+    ~UnkNamedId_710002ddc0() { vtable = unk_7101a19fc0 + 0x10; }
 };
 
 void fn_710002ddc0(UnkNamedId_710002ddc0* self) { self->~UnkNamedId_710002ddc0(); }
 
 // The id's release, without the reset.
-__attribute__((always_inline)) static inline void Release(base::UnkStrIdMember* id) {
+inline static inline void Release(base::UnkStrIdMember* id) {
     if (StringPool* pool = g_string_pool) {
         StringPoolEntry*& data = id->data;
         if (data && data != &pool->empty) {
@@ -56,7 +56,7 @@ struct UnkIdValues_71001f9c3c {
     base::UnkStrIdMember id;
     base::global::CRntVector<u32> values;
 
-    __attribute__((always_inline)) ~UnkIdValues_71001f9c3c() {
+    ~UnkIdValues_71001f9c3c() {
         vtable = unk_7101a1f380 + 0x10;
         values.Free();
     }
@@ -79,7 +79,7 @@ struct UnkIdValues_710026cd30 {
 };
 
 template <char* Vtable = unk_7101a20d68, class Base = void, void (*BaseDtor)(Base*) = fn_7100016f88, class Self>
-__attribute__((always_inline)) static inline void Destroy(Self* self) {
+static inline void Destroy(Self* self) {
     *reinterpret_cast<char**>(self) = Vtable + 0x10;
     self->values.Free();
     using Id = base::UnkStrIdMember;
@@ -121,7 +121,7 @@ struct UnkIdOwned_71001a98dc {
     void* owned;
 };
 
-__attribute__((always_inline)) static inline void Destroy(UnkIdOwned_71001a98dc* self) {
+inline static inline void Destroy(UnkIdOwned_71001a98dc* self) {
     self->vtable = unk_7101a1e4d8 + 0x10;
     if (self->owned) {
         GetDefaultAllocator()->Free(self->owned);

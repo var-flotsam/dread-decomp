@@ -21,13 +21,13 @@ using base::global::StringPool;
 struct UnkReleasedStrId_ovb0222 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkReleasedStrId_ovb0222() {
+    UnkReleasedStrId_ovb0222() {
         data = nullptr;
         if (!g_string_pool)
             base::global::EnsureStringPool();
         data = &g_string_pool->empty;
     }
-    __attribute__((always_inline)) ~UnkReleasedStrId_ovb0222() {
+    ~UnkReleasedStrId_ovb0222() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -117,7 +117,7 @@ struct UnkIdRecord_ovb0222 {
     }
 };
 
-__attribute__((flatten)) void* fn_7100e4feb8(void* self, const void* other) {
+void* fn_7100e4feb8(void* self, const void* other) {
     return &(*static_cast<UnkIdRecord_ovb0222*>(self) = *static_cast<const UnkIdRecord_ovb0222*>(other));
 }
 

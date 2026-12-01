@@ -85,7 +85,7 @@ struct SDeathImpactDisplacement {
 struct UnkEmptyStrIdValue {
     base::global::StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkEmptyStrIdValue() {
+    UnkEmptyStrIdValue() {
         data = nullptr;
         if (!g_string_pool)
             base::global::EnsureStringPool();

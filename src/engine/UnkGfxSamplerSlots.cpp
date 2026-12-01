@@ -67,7 +67,7 @@ extern void (*g_unk_716e29b380)(void* a, void* device);
 
 // Through a wrapper: the arguments are evaluated before the entry point is loaded.
 template <class R, class... A, class... B>
-__attribute__((always_inline)) static inline R CallNvn(R (*&fn)(A...), B... args) {
+static inline R CallNvn(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 

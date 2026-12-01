@@ -61,7 +61,7 @@ struct UnkHolder {
     }
 };
 
-static inline __attribute__((always_inline)) void MoveHolder(UnkHolder* self, UnkHolder* other) {
+static inline void MoveHolder(UnkHolder* self, UnkHolder* other) {
     self->kind = 0;
     if (other->kind == 1) {
         self->kind = 1;
@@ -127,7 +127,7 @@ void fn_71009c49d8(const UnkPairCursor* self, UnkHolder* holder) {
 
 // Equality: the same id and the same array elements (compared as pointers). fn_71009c3590,
 // fn_7100a74690 and fn_7100a74d7c are identical copies.
-static inline __attribute__((always_inline)) bool Equal(UnkHolder* self, UnkHolder* other) {
+static inline bool Equal(UnkHolder* self, UnkHolder* other) {
     UnkMovedId& x = self->Id();
     UnkMovedId& y = other->Id();
     if (x.data != y.data)

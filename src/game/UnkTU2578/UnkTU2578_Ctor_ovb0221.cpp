@@ -28,7 +28,7 @@ struct UnkSoundIdListOwner : base::UnkVtableList<Node> {
 };
 
 struct UnkMap11 : UnkChainedMap {
-    __attribute__((always_inline)) UnkMap11() { ResizeBuckets(11); }
+    inline UnkMap11() { ResizeBuckets(11); }
 };
 
 struct UnkStruct_0x128_ovb0221 {

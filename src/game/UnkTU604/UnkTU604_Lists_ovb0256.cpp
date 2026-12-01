@@ -23,7 +23,7 @@ struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
 };
 
 // The destructor of one pooled list (the deleting form's body without the free).
-__attribute__((always_inline)) static inline void DestroyNodeList(char* self) {
+inline static inline void DestroyNodeList(char* self) {
     using Traits = base::UnkListOwnerTraits<UnkPoolNodeList_b256>;
     *reinterpret_cast<char**>(self) = Traits::vtable() + 0x10;
     *reinterpret_cast<bool*>(self + 0x6c) = true;

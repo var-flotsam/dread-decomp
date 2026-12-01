@@ -117,7 +117,7 @@ void* fn_7100defcec(UnkGameManager* self) {
     return target ? target->field_0x248 : nullptr;
 }
 
-__attribute__((always_inline)) static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
+inline static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
     if (count) {
         UnkGameManagerNode** bucket = buckets + (((u32)(id >> 32) ^ (u32)id) % capacity);
         if (bucket) {
@@ -691,8 +691,8 @@ struct UnkTgmScreen_b205 {
 };
 static_assert(__builtin_offsetof(UnkTgmScreen_b205, flags) == 0x2338, "layout");
 
-static inline __attribute__((always_inline)) void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                            bool keep, const CStrId* id, bool c) {
+static inline void SetScreen(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                             bool keep, const CStrId* id, bool c) {
     bool same = self->mode == mode;
     bool either = same | keep;
     bool kept;
@@ -713,8 +713,8 @@ static inline __attribute__((always_inline)) void SetScreen(UnkTgmScreen_b205* s
 }
 
 // The same with the id passed by value, and no extra record.
-static inline __attribute__((always_inline)) void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
-                                                                bool keep, CStrId id, bool c) {
+static inline void SetScreenCopy(UnkTgmScreen_b205* self, s32 mode, u32 value, bool a,
+                                 bool keep, CStrId id, bool c) {
     SetScreen(self, mode, value, a, keep, &id, c);
     if (!self->flags.field_0x108)
         fn_7100dec7a0(self);

@@ -73,7 +73,7 @@ void fn_7100acc92c(UnkWorldGraph_b0101* self, u32 index) {
 
 // The node at `index`, growing the array to hold it.
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) __attribute__((noinline)) void* fn_7100acc418(UnkWorldGraphArray* array, u32 index) {
+__attribute__((flatten)) void* fn_7100acc418(UnkWorldGraphArray* array, u32 index) {
     return &reinterpret_cast<base::global::CRntVector<UnkWorldGraphNode_b0101>*>(array)->GrowAt(index);
 }
 

@@ -13,7 +13,7 @@ struct UnkUnit296Updatable {
 };
 
 template <typename Table>
-__attribute__((always_inline)) static inline void UpdateSnapshot(Table* self, float dt) {
+static inline void UpdateSnapshot(Table* self, float dt) {
     memcpy(self->snapshot, self->active, self->active_count * sizeof(UnkUnit296Updatable*));
     self->snapshot_count = self->active_count;
     for (u64 i = 0; i < self->snapshot_count; ++i)

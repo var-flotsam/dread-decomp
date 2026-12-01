@@ -64,7 +64,7 @@ struct UnkDropDefaults_dp {
     UnkDropTail_dp tail;
 };
 
-static inline __attribute__((always_inline)) void Init_dp(UnkDropDefaults_dp* self) {
+static inline void Init_dp(UnkDropDefaults_dp* self) {
     self->iMinNumOfDroppedItems = 1;
     self->iMaxNumOfDroppedItems = 1;
     self->iMaxItemTypeMin = -1;

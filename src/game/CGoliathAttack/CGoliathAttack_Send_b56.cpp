@@ -44,7 +44,7 @@ void fn_710058e94c(UnkGoliathAttack_b56a3* self) {
     self->field_0x28 = 0;
 }
 
-static inline __attribute__((always_inline)) bool SendMode0_b56a3(UnkGoliathAttack_b56a3* self, u64 hash) {
+static inline bool SendMode0_b56a3(UnkGoliathAttack_b56a3* self, u64 hash) {
     UnkGoliathTarget_b56a3* target = self->owner->field_0x220;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;

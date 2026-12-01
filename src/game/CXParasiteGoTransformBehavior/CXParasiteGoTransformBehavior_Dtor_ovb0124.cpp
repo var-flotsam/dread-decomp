@@ -24,7 +24,7 @@ struct UnkGoCallbackSet_ovb0124 {
     u32 field_0x30;
     UnkGoRefCounted_ovb0124* owner;  // 0x38
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a20950 + 2;
         if (UnkGoRefCounted_ovb0124* p = owner) {
             if (--p->ref_count == 0)

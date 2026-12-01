@@ -36,7 +36,7 @@ static inline f32 Rad_b0258i(f32 deg) {
     return (f32)((f64)deg * 3.141592653589793 / 180.0);
 }
 
-static inline __attribute__((always_inline)) void SetFov_b0258i(UnkCam_b0258i* self, f32 fov) {
+static inline void SetFov_b0258i(UnkCam_b0258i* self, f32 fov) {
     self->fov = fov;
     f32 half = Rad_b0258i(fov) * 0.5f + 0.017453292f;
     self->sin_0x268 = sinf(half);

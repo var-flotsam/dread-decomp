@@ -33,7 +33,7 @@ using base::global::CRntString;
 struct UnkRef_ovb0102 {
     WeakHandle* ptr;
 
-    __attribute__((always_inline)) UnkRef_ovb0102& operator=(const UnkRef_ovb0102& other) {
+    inline UnkRef_ovb0102& operator=(const UnkRef_ovb0102& other) {
         if (this != &other)
             CopyWeakRef(&ptr, other.ptr);
         return *this;

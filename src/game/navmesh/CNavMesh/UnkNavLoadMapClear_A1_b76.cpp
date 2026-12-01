@@ -24,7 +24,7 @@ struct UnkCellRecordMap {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkCellRecordMap() {
+    ~UnkCellRecordMap() {
         reinterpret_cast<base::UnkKeyedVecArray<UnkClone_fn_710027ead8>*>(this)->Clear();
         if (keys)
             allocator->Free(keys);

@@ -34,7 +34,7 @@ struct UnkEntityPickManager {
 
     // The first listed entity of the entity class with something at +0x248 becomes the reference.
     template <class Node>
-    __attribute__((always_inline)) void PickFrom(Node* head) {
+    inline void PickFrom(Node* head) {
         for (Node* n = head; n; n = n->next) {
             UnkManagedEntity* entity = n->entity;
             if (entity && fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()) && entity->field_0x248) {

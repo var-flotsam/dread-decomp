@@ -27,7 +27,7 @@ DREAD_FLAG_ITER_EQ_B53(7100915fb8)
 
 
 #define DREAD_FLAG_ITER_MOVE_B53(addr)                                    \
-    __attribute__((flatten)) void fn_##addr(void* dst, const void* src) { \
+    void fn_##addr(void* dst, const void* src) { \
         base::refl_IterValueMove<bool, UnkMovedStrId>(dst, src); \
     }
 

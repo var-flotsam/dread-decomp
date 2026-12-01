@@ -20,7 +20,7 @@ struct alignas(8) UnkRecordA8Copy_A6_b76 {
     u32 unk_0x44;
     u8 field_0x48[0x60];
 
-    __attribute__((always_inline)) UnkRecordA8Copy_A6_b76& operator=(const UnkRecordA8Copy_A6_b76& o) {
+    inline UnkRecordA8Copy_A6_b76& operator=(const UnkRecordA8Copy_A6_b76& o) {
         field_0x28 = o.field_0x28;
         field_0x2c = o.field_0x2c;
         field_0x2d = true;

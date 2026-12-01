@@ -24,7 +24,7 @@ struct UnkSlotPoolOwner_b64a2 {
 };
 
 template <class Tag>
-static inline __attribute__((always_inline)) void Destroy(UnkSlotPoolOwner_b64a2<Tag>* self) {
+static inline void Destroy(UnkSlotPoolOwner_b64a2<Tag>* self) {
     base::refl_SlotPoolPairDtor<Tag>(self->pools);
     self->lists.Free();
 }

@@ -23,7 +23,7 @@ struct UnkNamedBase_0x38 {
     void** vtable;
     CRntString name;
 
-    __attribute__((always_inline)) ~UnkNamedBase_0x38() {
+    ~UnkNamedBase_0x38() {
         vtable = &g_unk_7101cabad0[2];
         CRntString_Clear(&name);
     }
@@ -33,7 +33,7 @@ struct UnkIdArrayOwner_7100fcafec : UnkNamedBase_0x38 {
     u8 unk_0x38[0x98];
     base::global::CRntVector<UnkIdEntry_0x10> entries;
 
-    __attribute__((always_inline)) ~UnkIdArrayOwner_7100fcafec() {
+    inline ~UnkIdArrayOwner_7100fcafec() {
         vtable = &g_unk_7101caba40[2];
         entries.Free();
     }

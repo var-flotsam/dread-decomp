@@ -25,7 +25,7 @@ struct UnkResolveVec3_b64a2 {
     u32 kind;
 };
 
-static inline __attribute__((always_inline)) UnkResolveVec3_b64a2* ResolveVec3(UnkResolveVec3_b64a2* out,
+static inline UnkResolveVec3_b64a2* ResolveVec3(UnkResolveVec3_b64a2* out,
                                                                                 UnkResolveVec3_b64a2* in) {
     out->kind = 0;
     switch (in->kind) {

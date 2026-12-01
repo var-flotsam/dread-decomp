@@ -18,7 +18,7 @@ struct UnkHandleSlotsB_b0169 {
     u32 used;  // 0x58
 
     // Gives a handle back, swapping it behind the handed-out ones.
-    __attribute__((always_inline)) void Release(UnkHandle* h) {
+    void Release(UnkHandle* h) {
         u32 n = used;
         if (n) {
             u64 left = n;
@@ -51,7 +51,7 @@ struct UnkHandlePool_b0169 {
     bool flag;  // 0x17c
 
     // Gives the handle of use `i` back to the slots, swapping it behind the handed-out ones.
-    __attribute__((always_inline)) void Release(UnkHandle* h) {
+    void Release(UnkHandle* h) {
         u32 n = used;
         if (n) {
             u64 left = n;
@@ -69,7 +69,7 @@ struct UnkHandlePool_b0169 {
         }
     }
 
-    __attribute__((always_inline)) void ReleaseAll() {
+    void ReleaseAll() {
         for (u64 i = 0; i < use_count; ++i) {
             Release(uses[i].handle);
             __builtin_memset(&uses[i], 0, sizeof(uses[i]));

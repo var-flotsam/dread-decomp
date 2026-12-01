@@ -32,7 +32,7 @@ u64* fn_71002332e0(UnkValuesByKey* a, u64* value);
 u64* fn_71002ec674(UnkValuesByKey* a, u64* value);
 
 template <u64* (*Remove)(UnkValuesByKey*, u64*)>
-__attribute__((always_inline)) static inline void RemoveKey(UnkValuesByKey* a, const u64* key) {
+static inline void RemoveKey(UnkValuesByKey* a, const u64* key) {
     u64* p = a->Find(*key);
     if (p != a->End())
         Remove(a, p);

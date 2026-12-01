@@ -18,7 +18,7 @@ struct UnkVoiceFloatPayload {
 };
 
 template <s32 kFlagged, s32 kPlain>
-static __attribute__((always_inline)) void QueueVoiceFloat(UnkSoundSystemATK* self, UnkSoundVoiceRef* voice, f32 value) {
+static void QueueVoiceFloat(UnkSoundSystemATK* self, UnkSoundVoiceRef* voice, f32 value) {
     fn_7100132cd0();
     if (!voice)
         return;

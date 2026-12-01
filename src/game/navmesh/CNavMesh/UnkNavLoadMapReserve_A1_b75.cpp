@@ -76,7 +76,7 @@ struct UnkKeyId {
 using UnkOuterMap = base::global::CRntSmallDictionary<UnkKeyId, UnkInnerMap>;
 
 template <void (*Clear)(UnkInnerMap*)>
-__attribute__((always_inline)) static inline void Reserve(UnkOuterMap* self, u32 capacity) {
+static inline void Reserve(UnkOuterMap* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values =
@@ -134,7 +134,7 @@ void fn_710027fc88(UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLo
 // the count zeroed; the arrays are kept.
 namespace navmesh_load_a1_b75 {
 struct UnkRecordMap : UnkInnerMap {
-    __attribute__((always_inline)) ~UnkRecordMap() {
+    ~UnkRecordMap() {
         ClearRecordMap(this);
         if (keys)
             allocator->Free(keys);

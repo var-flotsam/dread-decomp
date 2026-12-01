@@ -43,7 +43,7 @@ struct UnkKeyedVals_ovb0173 {
 // Equal when the counts match and every key of the first is in the second with an equal value (the
 // second is read through a copy: the original loads its fields before the first's keys).
 template <class V>
-static inline __attribute__((always_inline)) bool KeyedEqual(const UnkKeyedVals_ovb0173<V>* a,
+static inline bool KeyedEqual(const UnkKeyedVals_ovb0173<V>* a,
                                                               const UnkKeyedVals_ovb0173<V>* b) {
     if (a->count != b->count)
         return false;
@@ -120,7 +120,7 @@ struct UnkRntStringVec_ovb0173 {
     }
 };
 
-__attribute__((flatten)) void* fn_71000e22ec(void* dst, void* src) {
+void* fn_71000e22ec(void* dst, void* src) {
     return &(*static_cast<UnkRntStringVec_ovb0173*>(dst) =
                  static_cast<UnkRntStringVec_ovb0173&&>(*static_cast<UnkRntStringVec_ovb0173*>(src)));
 }
@@ -135,7 +135,7 @@ struct UnkStringHolder_ovb0173 {
 };
 
 // Assigns the array a single copy of the string a refcounted holder keeps (the count is retained).
-__attribute__((flatten)) base::global::CRntVector<CRntString>* AssignRntStringVectorFromHeldString(base::global::CRntVector<CRntString>* self,
+base::global::CRntVector<CRntString>* AssignRntStringVectorFromHeldString(base::global::CRntVector<CRntString>* self,
                                                                     UnkStringHolder_ovb0173** holder) {
     if (reinterpret_cast<void*>(holder) != reinterpret_cast<void*>(self)) {
         UnkTmpStrVec_ovb0173 guard;
@@ -148,7 +148,7 @@ __attribute__((flatten)) base::global::CRntVector<CRntString>* AssignRntStringVe
 }
 
 // Assigns the array a single string built from a literal.
-__attribute__((flatten)) base::global::CRntVector<CRntString>* AssignRntStringVectorFromCString(base::global::CRntVector<CRntString>* self,
+base::global::CRntVector<CRntString>* AssignRntStringVectorFromCString(base::global::CRntVector<CRntString>* self,
                                                                     const char** src) {
     if (reinterpret_cast<void*>(src) != reinterpret_cast<void*>(self)) {
         const char* s = *src;
@@ -228,7 +228,7 @@ UnkResPathVec* fn_71000d0958(UnkResPathVec* self, const UnkResPathVec* other) {
 
 // A string id taken over bitwise by a move (the moved-from id left empty), released in two steps.
 struct UnkMovedId_ovb0173 : base::global::StrIdBase {
-    __attribute__((always_inline)) UnkMovedId_ovb0173(UnkMovedId_ovb0173&& other) : StrIdBase(other) {
+    UnkMovedId_ovb0173(UnkMovedId_ovb0173&& other) : StrIdBase(other) {
         base::global::StringPoolEntry* empty = &g_string_pool->empty;
         other.data = empty;
     }

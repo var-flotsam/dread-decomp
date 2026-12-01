@@ -141,7 +141,7 @@ struct UnkNavNodePool_af414 {
     u32 flags;
     base::UnkBlockPool pool;  // 0x30
 
-    __attribute__((always_inline)) void FreeNodes() {
+    void FreeNodes() {
         for (UnkNavNode_af414* n = head; n;) {
             UnkNavNode_af414* next = n->next;
             if (UnkCountedResource* r = n->resource) {

@@ -41,15 +41,15 @@ struct UnkDroppedItemManager_ddb {
     UnkBillboard_ddb* billboards[8];
 };
 
-static inline __attribute__((always_inline)) const u32* PickArg_ddb(UnkValueSource_ddb* src) {
+static inline const u32* PickArg_ddb(UnkValueSource_ddb* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<const u32*>(src->holder);
     return reinterpret_cast<const u32*>(src);
 }
 
 template <u32 Offset>
-static inline __attribute__((always_inline)) UnkResult_0x18_ddb SetDistance_ddb(UnkDroppableOwner_ddb* owner,
-                                                                                UnkValueSource_ddb** source) {
+static inline UnkResult_0x18_ddb SetDistance_ddb(UnkDroppableOwner_ddb* owner,
+                                                 UnkValueSource_ddb** source) {
     UnkDroppableTunable* target = owner->target;
     UnkValueSource_ddb* src = *source;
     f32 v = *reinterpret_cast<const f32*>(PickArg_ddb(src));

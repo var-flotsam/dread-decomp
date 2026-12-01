@@ -14,7 +14,7 @@ struct UnkShinesparkBegin_A2_b72 {
     bool field_0x441;
 };
 
-static inline __attribute__((always_inline)) void Add_A2_b72(UnkKeyedWords_b52* list, u32 k, u32 v) {
+static inline void Add_A2_b72(UnkKeyedWords_b52* list, u32 k, u32 v) {
     u32 key = k;
     u32 value = v;
     fn_710033140c(list, &key, &value);

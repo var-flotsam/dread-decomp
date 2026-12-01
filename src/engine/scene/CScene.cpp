@@ -26,10 +26,6 @@ void fn_71001eef74(UnkToggleListener* owner, UnkToggle* item, bool on) {
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
 
-struct UnkScene;
-
-void fn_71001f9e34(const UnkSceneGroupItem* self, UnkScene* scene, bool flag);
-
 struct UnkSceneGroup {
     u8 pad_0x0[0x10];
     UnkSceneGroupItem* items;

@@ -63,7 +63,7 @@ struct UnkEventHolder_A4_b74 : UnkEventBase_A4_b74 {
 };
 static_assert(sizeof(UnkEventHolder_A4_b74) == 0x238, "layout");
 
-static inline __attribute__((always_inline)) void Destroy_A4_b74(UnkEventHolder_A4_b74* self) {
+static inline void Destroy_A4_b74(UnkEventHolder_A4_b74* self) {
     self->vtable = g_unk_7101a85e98 + 2;
     self->field_0x1c8.Destroy(g_unk_7101a85f98);
     self->field_0x158.Destroy(g_unk_7101a85f98);

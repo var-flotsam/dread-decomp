@@ -47,7 +47,7 @@ void fn_71001f9d74(UnkConditionList_b0235* self, const UnkCondition_b0235* key) 
 struct UnkConditionVector_b0235;
 
 // Copy-constructs the array of conditions.
-__attribute__((flatten)) void fn_71001fa4e4(UnkConditionVector_b0235* self_, const UnkConditionVector_b0235* other_) {
+void fn_71001fa4e4(UnkConditionVector_b0235* self_, const UnkConditionVector_b0235* other_) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkCondition_b0235>*>(self_);
     auto* other = reinterpret_cast<const base::global::CRntVector<UnkCondition_b0235>*>(other_);
     self->data = nullptr;

@@ -23,7 +23,7 @@ struct UnkPackDtor_b0231 {
     UnkPackFile_b0231* file;                       // 0x20
     char reader[0xa0];                             // 0x28
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = reinterpret_cast<char*>(g_unk_7101a1b058) + 0x10;
         fn_710008c91c(reader);
         if (file)

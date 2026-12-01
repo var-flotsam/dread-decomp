@@ -30,7 +30,7 @@ struct UnkListVariant_b43a3 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    inline void Reset() {
         switch (state) {
         case 1:
             Destroy(object);
@@ -42,7 +42,7 @@ struct UnkListVariant_b43a3 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    inline void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -64,7 +64,7 @@ struct UnkListIter_b43a3 {
     UnkListNode_b43a3<N>* node;
     UnkListVariant_b43a3<Destroy, N> variant;
 
-    __attribute__((always_inline)) void Next() {
+    inline void Next() {
         UnkListNode_b43a3<N>* n = node->next;
         node = n;
         if (n)

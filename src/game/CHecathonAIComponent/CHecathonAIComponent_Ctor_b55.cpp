@@ -23,7 +23,7 @@ struct UnkHecathonList_b55 {
     u64 field_0x38;
     u64 field_0x40;
 
-    __attribute__((always_inline)) void Construct() {
+    void Construct() {
         vtable = g_unk_7101a20998 + 2;
         field_0x8 = 0;
         field_0x10 = 0;

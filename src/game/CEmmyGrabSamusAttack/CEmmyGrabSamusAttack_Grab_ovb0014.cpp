@@ -133,16 +133,16 @@ struct UnkGrabAttack3_ovb0014 {
     bool field_0x6b0;
 };
 
-static inline __attribute__((always_inline)) const UnkGrabVec_b58a3* Addr(const UnkGrabVec_b58a3& v) {
+static inline const UnkGrabVec_b58a3* Addr(const UnkGrabVec_b58a3& v) {
     return &v;
 }
 
 // The owner's position and the third column of its matrix.
-static inline __attribute__((always_inline)) UnkGrabVec_b58a3 Pos(const UnkActor* a) {
+static inline UnkGrabVec_b58a3 Pos(const UnkActor* a) {
     return {a->field_0x44, a->field_0x54, a->field_0x64};
 }
 
-static inline __attribute__((always_inline)) UnkGrabVec_b58a3 Dir(const UnkMatrix44& m) {
+static inline UnkGrabVec_b58a3 Dir(const UnkMatrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -394,12 +394,12 @@ struct UnkGrabAim_ovb0014 {
     CVector2D dir;
 };
 
-static inline __attribute__((always_inline)) const CVector3D* Addr(const CVector3D& v) {
+static inline const CVector3D* Addr(const CVector3D& v) {
     return &v;
 }
 
 // The third column of a transform's matrix.
-static inline __attribute__((always_inline)) CVector3D Forward(const UnkMatrix44& m) {
+static inline CVector3D Forward(const UnkMatrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -474,7 +474,7 @@ struct UnkGrabAttack8_ovb0014 {
     UnkSceneObject* field_0x6f8;
 };
 
-static inline __attribute__((always_inline)) const UnkVec3f* Addr(const UnkVec3f& v) {
+static inline const UnkVec3f* Addr(const UnkVec3f& v) {
     return &v;
 }
 

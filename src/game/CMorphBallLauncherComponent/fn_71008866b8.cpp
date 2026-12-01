@@ -59,7 +59,7 @@ struct __attribute__((packed)) UnkMbl_Slot {
     UnkMbl_Entry* entry;
 };
 
-static inline __attribute__((always_inline)) void Add(char* self, UnkMbl_Entry* e) {
+static inline void Add(char* self, UnkMbl_Entry* e) {
     UnkMbl_Slot* slots = reinterpret_cast<UnkMbl_Slot*>(self + 0x22c);
     u32 n = *reinterpret_cast<u32*>(self + 0x228);
     UnkMbl_Slot* end = slots + n;

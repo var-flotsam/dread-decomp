@@ -75,28 +75,30 @@ void fn_7100942e14(UnkBallMovement_l942e14* self, const UnkVec3f* from, const Un
     if (self->IsRolling() && self->field_0x2544 > 0.0f && self->HasSurface()) {
         f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
         if (self->field_0x2480 == 14) {
+            f32 side = -(dy * self->normal_x) + dx * self->normal_y;
             turns = self->Turns(len, circumference);
-            f32 side = dx * self->normal_y - dy * self->normal_x;
             back = side < 0.0f;
             forward = side > 0.0f;
         }
     } else if (self->IsRolling() && self->HasSurface() && !self->field_0xfa) {
         f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
+        f32 side = -(dy * self->normal_x) + dx * self->normal_y;
         turns = self->Turns(len, circumference);
-        f32 side = dx * self->normal_y - dy * self->normal_x;
         back = side < 0.0f;
         forward = side > 0.0f;
     } else if (self->mode == 3) {
         f32 len = sqrtf(dx * dx + dy * dy + dz * dz);
+        f32 direction = self->field_0x2554;
         turns = self->Turns(fabsf(len), circumference);
-        back = self->field_0x2554 <= 0.0f;
-        forward = self->field_0x2554 > 0.0f;
+        back = direction <= 0.0f;
+        forward = direction > 0.0f;
     } else if (self->field_0x6f4) {
         f32 base = self->field_0x2310 != 0.0f ? fabsf(dx) : 0.0f;
         f32 dist = base + self->field_0x6fc * 2.0f * sinf(step * 0.5f);
+        f32 direction = self->field_0x2310;
         turns = self->Turns(fabsf(dist), circumference);
-        back = self->field_0x2310 > 0.0f;
-        forward = self->field_0x2310 < 0.0f;
+        back = direction > 0.0f;
+        forward = direction < 0.0f;
     } else {
         turns = self->Turns(fabsf(dx), circumference);
         back = to->x > from->x;

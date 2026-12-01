@@ -12,9 +12,9 @@ struct UnkInlineArena_b42a1 {
     u8* cursor;
     u32 depth;
 
-    __attribute__((always_inline)) bool Owns(const u8* p) const { return storage <= p && p < storage + N; }
+    bool Owns(const u8* p) const { return storage <= p && p < storage + N; }
 
-    __attribute__((always_inline)) void Release(u8* p) {
+    void Release(u8* p) {
         u32 d = depth;
         if (d == 1 && storage <= p && p < cursor)
             cursor = storage;

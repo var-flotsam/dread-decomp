@@ -499,7 +499,7 @@ struct UnkIdRequest_b0007 {
     base::global::CRntVector<UnkListedId_b0007> ids{0xc};
 
     UnkIdRequest_b0007(UnkIdArg_b0007 id) : field_0x0(0), id(id.Id()) {}
-    __attribute__((always_inline)) ~UnkIdRequest_b0007() { ids.Free(); }
+    inline ~UnkIdRequest_b0007() { ids.Free(); }
 };
 
 struct UnkGameManagerRequests_b0007 {

@@ -41,7 +41,7 @@ static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
 }
 
 template <const base::reflection::CType* (*Type)()>
-__attribute__((always_inline)) static inline void Store(CBlackboard* data, UnkPropertyEx<>& item, void* value) {
+static inline void Store(CBlackboard* data, UnkPropertyEx<>& item, void* value) {
     UnkQualifiedId& name = Qid(item);
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {

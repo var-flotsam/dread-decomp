@@ -637,7 +637,7 @@ struct UnkTgmHandles_b205 {
 };
 static inline UnkTgmEntity_b205* TargetOf(UnkTgmHandleTarget_b205* h) { return h ? h->target : nullptr; }
 
-static inline __attribute__((always_inline)) void ResetHandles(UnkTgmHandles_b205* self) {
+static inline void ResetHandles(UnkTgmHandles_b205* self) {
     CBlackboard* blackboard = &self->field_0x968;
     UnkTgmEntity_b205* a = TargetOf(self->field_0x29b8);
     UnkTgmEntity_b205* c =

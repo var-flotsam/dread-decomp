@@ -27,7 +27,7 @@ struct UnkNamedList {
 };
 
 template <void** Base, void** Vtable>
-__attribute__((always_inline)) static inline void Construct(UnkNamedList* self) {
+static inline void Construct(UnkNamedList* self) {
     auto* fields = new (self) UnkNamedListFields<Base>();
     fields->vtable = Vtable + 2;
 }

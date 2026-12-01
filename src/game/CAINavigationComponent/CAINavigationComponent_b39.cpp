@@ -23,7 +23,7 @@ struct UnkListener_ain {
     UnkLink_ain* link;  // 0x18
 };
 
-static inline __attribute__((always_inline)) void Destroy_ain(UnkListener_ain* self) {
+static inline void Destroy_ain(UnkListener_ain* self) {
     self->vtable = &g_unk_7101a6b780[2];
     UnkLink_ain* link = self->link;
     if (!link)

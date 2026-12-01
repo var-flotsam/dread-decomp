@@ -16,7 +16,7 @@ struct UnkOutOfLineFunctor {
         UnkBoundObj* obj;
     };
 
-    __attribute__((always_inline)) ~UnkOutOfLineFunctor() {
+    ~UnkOutOfLineFunctor() {
         vtable = &g_unk_7101cac988[2];
         if (obj->field_0xc8 == this)
             obj->field_0xc8 = nullptr;

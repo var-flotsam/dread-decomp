@@ -38,7 +38,7 @@ struct UnkLightArray_ovb0060 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void MoveFrom(UnkLightArray_ovb0060& other) {
+    void MoveFrom(UnkLightArray_ovb0060& other) {
         if (this != &other) {
             fn_7100da0870(reinterpret_cast<UnkClearedArray*>(this), 0);
             allocator = other.allocator;
@@ -58,7 +58,7 @@ struct UnkLightArray_ovb0060 {
 struct UnkLightPathId_ovb0060 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) void Take(UnkLightPathId_ovb0060& other) {
+    void Take(UnkLightPathId_ovb0060& other) {
         StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
@@ -83,7 +83,7 @@ struct UnkLightValue_ovb0060 {
     bool field_0x88;
     u32 field_0x8c;
 
-    __attribute__((always_inline)) void ConstructFrom(UnkLightValue_ovb0060& other) {
+    void ConstructFrom(UnkLightValue_ovb0060& other) {
         fn_7100016ad8(this);
         vtable = &g_unk_7101aa9140[2];
         path.data = other.path.data;
@@ -102,7 +102,7 @@ struct UnkLightValue_ovb0060 {
         field_0x8c = other.field_0x8c;
     }
 
-    __attribute__((always_inline)) void MoveFrom(UnkLightValue_ovb0060& other) {
+    void MoveFrom(UnkLightValue_ovb0060& other) {
         array.MoveFrom(other.array);
         path.Take(other.path);
         field_0x88 = other.field_0x88;
@@ -183,7 +183,7 @@ struct UnkListedObj;
 
 // Erasing moves the later entries down with memcpy.
 struct UnkPtrList_ovb0060 : base::global::CRntVector<UnkListedObj*> {
-    __attribute__((always_inline)) void EraseAt(u64 index) {
+    void EraseAt(u64 index) {
         if (index < count) {
             __builtin_memcpy(&data[index], &data[index + 1], (u64)(u32)(count - 1 - (u32)index) * 8);
             --count;

@@ -55,7 +55,7 @@ struct UnkObject_7101025a9c : UnkBase_0x58 {
         UnkTable_0x28_01025a9c table;
     };
 
-    __attribute__((always_inline)) ~UnkObject_7101025a9c() {
+    inline ~UnkObject_7101025a9c() {
         vtable = &g_unk_7101cac688[2];
         table.~UnkTable_0x28_01025a9c();
         objects.Free();

@@ -46,7 +46,7 @@ struct UnkMgr_0xf18;
 
 // Creates the object on first use: storage from the default allocator, built by its constructor function.
 template <class T, u64 Size, void (*Ctor)(T*)>
-__attribute__((always_inline)) static inline T* Singleton(T*& instance) {
+static inline T* Singleton(T*& instance) {
     if (!instance) {
         T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
         Ctor(p);

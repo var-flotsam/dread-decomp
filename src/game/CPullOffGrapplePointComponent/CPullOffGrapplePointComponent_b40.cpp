@@ -22,7 +22,7 @@ struct UnkListener_pog {
     UnkLink_pog* link;  // 0x18
 };
 
-static inline __attribute__((always_inline)) void Destroy_pog(UnkListener_pog* self) {
+static inline void Destroy_pog(UnkListener_pog* self) {
     self->vtable = &g_unk_7101a77000[2];
     UnkLink_pog* link = self->link;
     if (!link)

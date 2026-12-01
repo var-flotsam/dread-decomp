@@ -59,7 +59,7 @@ struct UnkMushroomLinked_b56 {
     UnkWeakRef handle;
 };
 
-static inline __attribute__((always_inline)) void Unhook_b56(UnkMushroomLinked_b56* self) {
+static inline void Unhook_b56(UnkMushroomLinked_b56* self) {
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);

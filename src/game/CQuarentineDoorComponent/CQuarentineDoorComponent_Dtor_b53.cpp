@@ -21,7 +21,7 @@ struct UnkQuarentineHolderTag_b53;
 using UnkQuarentineHolder_b53 = base::UnkValueHolder<UnkQuarentineHolderTag_b53>;
 
 // As base::refl_ValueHolderDtor.
-static inline __attribute__((always_inline)) void DestroyHolder_b53(UnkQuarentineHolder_b53* self) {
+static inline void DestroyHolder_b53(UnkQuarentineHolder_b53* self) {
     for (int i = 3; i >= 0; --i)
         self->pairs[i].~UnkClearedPair();
     self->vtable = g_unk_7101a73370 + 0x10;
@@ -50,7 +50,7 @@ struct UnkQuarentineDoorComponent_b53 {
     UnkQuarentineHolder_b53 holders[3];  // 0x150
 };
 
-static inline __attribute__((always_inline)) void DestroyQuarentineDoor_b53(UnkQuarentineDoorComponent_b53* self) {
+static inline void DestroyQuarentineDoor_b53(UnkQuarentineDoorComponent_b53* self) {
     self->vtable = g_unk_7101a73188 + 0x10;
     DestroyHolder_b53(&self->holders[2]);
     DestroyHolder_b53(&self->holders[1]);

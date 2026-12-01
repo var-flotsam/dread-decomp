@@ -9,7 +9,7 @@
 
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 template <class T>
-__attribute__((always_inline)) static inline T* MoveTo(base::global::CRntVector<T>* self, u32 new_capacity) {
+static inline T* MoveTo(base::global::CRntVector<T>* self, u32 new_capacity) {
     T* p = static_cast<T*>(self->allocator->Allocate((u64)new_capacity * sizeof(T), 8, self->flags));
     if (self->data) {
         T* src = self->data;

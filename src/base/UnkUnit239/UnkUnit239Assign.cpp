@@ -15,7 +15,7 @@ struct UnkUnit239Value {
     base::global::CStrId field_0x30;
     u64 field_0x38;
 
-    __attribute__((always_inline)) UnkUnit239Value& operator=(const UnkUnit239Value& other) {
+    UnkUnit239Value& operator=(const UnkUnit239Value& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             field_0x10 = other.field_0x10;

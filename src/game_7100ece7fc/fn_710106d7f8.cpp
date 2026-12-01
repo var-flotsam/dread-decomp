@@ -18,7 +18,7 @@ struct UnkInlineFunctor {
     };
     u8 unk_0x20[0x10];
 
-    __attribute__((always_inline)) ~UnkInlineFunctor() {
+    ~UnkInlineFunctor() {
         vtable = &g_unk_7101cac988[2];
         if (obj->field_0xc8 == this)
             obj->field_0xc8 = nullptr;

@@ -14,7 +14,7 @@ struct CPolypFallPatternLists {
     CPolypFallPatternList list_0x150;
 };
 
-static inline __attribute__((always_inline)) void* PickRandom(const CPolypFallPatternList& list) {
+static inline void* PickRandom(const CPolypFallPatternList& list) {
     u32 count = list.count;
     u32 index = count != 0 ? (u32)(fn_71012395a0() & 0x7fff) % count : 0;
     return list.data[index];

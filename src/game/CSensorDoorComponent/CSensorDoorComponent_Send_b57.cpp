@@ -30,9 +30,9 @@ struct UnkSensorDoor_b57 {
 };
 
 template <u32 NA, u32 NB, u32 NC>
-static inline __attribute__((always_inline)) void Send_b57(UnkSensorDoor_b57* self, const char (&a)[NA],
-                                                           const char (&b)[NB], const char (&c)[NC],
-                                                           u64 weak_hash) {
+static inline void Send_b57(UnkSensorDoor_b57* self, const char (&a)[NA],
+                            const char (&b)[NB], const char (&c)[NC],
+                            u64 weak_hash) {
     UnkAnimationComponent* target = self->owner->field_0x220;
     if (!target)
         return;

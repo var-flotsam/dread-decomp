@@ -23,12 +23,12 @@ struct UnkSetHolderInner {
     void* data;
 };
 
-__attribute__((always_inline)) inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
+inline inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
     return reinterpret_cast<UnkSetHolderOuter*>(reinterpret_cast<char*>(self) - 8);
 }
 
 template <bool ResetCapacity>
-__attribute__((always_inline)) inline void DestroyHolder(UnkSetHolderInner* self, UnkSetHolderOuter* o) {
+inline void DestroyHolder(UnkSetHolderInner* self, UnkSetHolderOuter* o) {
     self->vtable = unk_7101aa93e8 + 0x10;
     fn_7100db3200(&self->data);
     if (void* data = self->data) {

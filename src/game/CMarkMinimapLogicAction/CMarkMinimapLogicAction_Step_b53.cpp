@@ -27,7 +27,7 @@ struct UnkMarkMinimapRef_b53 {
     base::UnkRefHandle handle;
 
     // The referenced actor's tracked component's +0x30 object, or null.
-    __attribute__((always_inline)) void* Resolve() {
+    void* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);

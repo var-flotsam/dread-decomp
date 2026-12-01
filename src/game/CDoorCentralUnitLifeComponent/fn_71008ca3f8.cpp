@@ -66,7 +66,8 @@ u32 fn_71008ca3f8(UnkDoorLife_l8ca3f8* self, UnkDoorHit_l8ca3f8* hit) {
         if (u32 result = fn_710086bf60(part, hit))
             return result;
     }
-    if (impact && hit->source->id == g_unk_7172730f68->id) {
+    UnkDoorHitSource_l8ca3f8* source = hit->source;
+    if (impact && g_unk_7172730f68->id == source->id) {
         u32 result = self->vf_0x1e0(hit);
         CStrId name("CENTRAL_UNIT_DOOR_IMPACT", true);
         UnkGameManager* manager = g_unk_7101d47310;

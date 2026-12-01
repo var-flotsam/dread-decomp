@@ -45,7 +45,7 @@ struct UnkMapMenuControllerQ {
     UnkMapMenuSource* source;  // 0xf0
 };
 
-__attribute__((always_inline)) static inline void Query(UnkMapMenuControllerQ* self) {
+inline static inline void Query(UnkMapMenuControllerQ* self) {
     void* object = self->source ? self->source->object : nullptr;
     UnkIdPair_b49 pair;
     fn_7100a8f34c(object, 0, &pair);

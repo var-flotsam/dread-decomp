@@ -33,7 +33,7 @@ struct UnkEraseMap_A5b74 {
     char* head;
 };
 
-static inline __attribute__((always_inline)) char*& Link(char* n, u32 off) {
+static inline char*& Link(char* n, u32 off) {
     return *reinterpret_cast<char**>(n + off);
 }
 
