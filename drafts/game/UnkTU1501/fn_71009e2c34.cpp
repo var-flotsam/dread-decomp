@@ -13,7 +13,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMovement3_ovb0048;
 struct UnkAimComponent;
@@ -71,7 +71,7 @@ struct UnkCharClass_l9e2c34 {
 
 struct UnkOwner_l9e2c34 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
     u8 pad_0x30[0x220 - 0x30];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
@@ -172,8 +172,8 @@ void fn_7100978c24(UnkBody_l9e2c34* body, UnkVec3f* velocity, void* field_0x208,
 
 // The owner's character class component (null when the component at +0x28 is of another class).
 static inline UnkCharClass_l9e2c34* CharClass(UnkOwner_l9e2c34* owner) {
-    UnkReflObject* component = owner->char_class;
-    if (fn_710009d50c(component->vf_0x0(), fn_71011abbd4()))
+    ReflectedObject* component = owner->char_class;
+    if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71011abbd4()))
         return reinterpret_cast<UnkCharClass_l9e2c34*>(component);
     return nullptr;
 }

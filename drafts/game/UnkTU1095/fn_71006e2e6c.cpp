@@ -16,7 +16,7 @@
 UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 bool fn_71006e2b9c(void* self);
 
-struct UnkXParasiteAI_l6e2e6c : base::reflection::UnkReflObject {
+struct UnkXParasiteAI_l6e2e6c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146f0 - 0x8];
     UnkVec3f velocity;  // 0x146f0
 };
@@ -51,10 +51,10 @@ static inline f32 Len(f32 x, f32 y, f32 z) {
 
 u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     UnkXParasiteAI_l6e2e6c* ai = static_cast<UnkXParasiteAI_l6e2e6c*>(
-        static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240));
+        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240));
     if (!ai)
         return 6;
-    if (!fn_710009d50c(ai->vf_0x0(), fn_71006e5f28()))
+    if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006e5f28()))
         return 6;
     if (self->pathCount == 0 && !fn_71006e2b9c(self))
         return 6;

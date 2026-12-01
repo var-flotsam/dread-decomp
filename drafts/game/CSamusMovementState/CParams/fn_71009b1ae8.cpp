@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_71007142e8 {
     f32 m[12];
@@ -112,7 +112,7 @@ void fn_71009b1ae8(UnkSamusState_l9b1ae8* self, const u64* event) {
     UnkWeakHandle** end = areas->data + areas->count;
     for (UnkWeakHandle** it = areas->data; it != end; ++it) {
         UnkWeakTarget* area = Target(*it);
-        if (!area || !fn_710009d50c(reinterpret_cast<UnkReflObject*>(area)->vf_0x0(), fn_71007e8fb0()))
+        if (!area || !fn_710009d50c(reinterpret_cast<ReflectedObject*>(area)->refl_GetDynamicClass(), fn_71007e8fb0()))
             continue;
         if (!fn_710024fbc8(Target(*it)) ||
             !fn_71007ecc08(reinterpret_cast<UnkForcedAreaBounds_ovb0124*>(area), &box))

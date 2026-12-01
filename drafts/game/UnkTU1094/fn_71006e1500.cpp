@@ -21,7 +21,7 @@ extern "C" int rand();
 using base::math::CVector3D;
 using base::math::operator+;
 using base::math::operator*;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBehaviorName_ovb0265;
 
@@ -41,14 +41,14 @@ struct UnkWanderNames_l6e1500 {
 extern UnkWanderNames_l6e1500 g_unk_717270aee0 __attribute__((visibility("hidden")));
 extern u8 g_unk_717270aeb0[];
 
-struct UnkWanderCharClass_l6e1500 : UnkReflObject {
+struct UnkWanderCharClass_l6e1500 : ReflectedObject {
     u8 pad_0x8[0x524];
     f32 margin;  // 0x52c
 };
 
-struct UnkWanderAI_l6e1500 : UnkReflObject {
+struct UnkWanderAI_l6e1500 : ReflectedObject {
     u8 pad_0x8[8];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
     u8 pad_0x18[0x146f8];
     u32 counter;  // 0x14710
 };
@@ -93,14 +93,14 @@ struct UnkWander_l6e1500 {
 
 void fn_71006e1500(UnkWander_l6e1500* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->actor->field_0x240);
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_71006e5f28()))
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->actor->field_0x240);
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_71006e5f28()))
         return;
     UnkWanderAI_l6e1500* ai = static_cast<UnkWanderAI_l6e1500*>(object);
-    UnkReflObject* cc = ai->charclass;
+    ReflectedObject* cc = ai->charclass;
     if (!cc)
         return;
-    bool is_cc = fn_710009d50c(cc->vf_0x0(), fn_71006e48f4());
+    bool is_cc = fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006e48f4());
     UnkWanderCharClass_l6e1500* charclass = is_cc ? static_cast<UnkWanderCharClass_l6e1500*>(cc) : nullptr;
     if (!is_cc)
         return;

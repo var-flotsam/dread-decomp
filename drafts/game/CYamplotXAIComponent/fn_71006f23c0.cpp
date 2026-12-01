@@ -17,7 +17,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkChozoRobotSoldierAI_b66a2;
 bool fn_71011074b8(UnkChozoRobotSoldierAI_b66a2* self);
@@ -127,7 +127,7 @@ struct UnkProbeAI_l6f23c0 {
 
 struct UnkProbeActor_l6f23c0 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
     UnkProbeAI_l6f23c0* ai;  // 0x240
 };
@@ -157,9 +157,9 @@ static inline bool CanReachBelow(UnkYamplotXAI_l6f23c0* self, bool ok) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         UnkProbeActor_l6f23c0* actor = reinterpret_cast<UnkProbeActor_l6f23c0*>(self->actor);
-        UnkReflObject* object = actor->movement;
+        ReflectedObject* object = actor->movement;
         if (object)
-            object = fn_710009d50c(object->vf_0x0(), fn_71010c74e0()) ? object : nullptr;
+            object = fn_710009d50c(object->refl_GetDynamicClass(), fn_71010c74e0()) ? object : nullptr;
         if (fn_71010cc3a4(object) != 1)
             return false;
         UnkProbeMovement_l6f23c0* movement = reinterpret_cast<UnkProbeMovement_l6f23c0*>(object);

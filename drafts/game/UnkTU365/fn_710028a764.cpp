@@ -118,7 +118,7 @@ struct UnkActorList_l28a764 {
 UnkActorList_l28a764* fn_71011267fc();
 
 // The AI component settings of an actor definition.
-struct UnkAIComponentDef_l28a764 : base::reflection::UnkReflObject {
+struct UnkAIComponentDef_l28a764 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x399];
     bool field_0x3a1;
 };
@@ -203,7 +203,7 @@ static void Collect() {
             if (def.ptr) {
                 auto* ai = reinterpret_cast<UnkAIComponentDef_l28a764*>(
                     fn_7100255368(reinterpret_cast<const UnkActorDef345*>(def.ptr), AIComponentId()));
-                if (ai && fn_710009d50c(ai->vf_0x0(), fn_7100408b2c()) && ai->field_0x3a1) {
+                if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) && ai->field_0x3a1) {
                     UnkTargetHolder_l28a764* holder = actor->Target();
                     if (holder && holder->target) {
                         UnkWeakRef_l28a764 handle(GetWeakHandle(holder->target));

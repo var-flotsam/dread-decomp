@@ -27,7 +27,7 @@ using base::reflection::CClass;
 using base::reflection::CCollectionType;
 using base::reflection::CPointerType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -67,7 +67,7 @@ using UnkAddFn = void (*)(void* obj, void* key, void* element);
 using UnkGetFn = UnkReflTypedPtr (*)(void* ptr);
 
 static inline bool IsKindOf(const char* type, const CClass* cls) {
-    const CType* t = reinterpret_cast<const UnkReflObject*>(type)->vf_0x0();
+    const CType* t = reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass();
     return fn_710009d50c(t, cls);
 }
 

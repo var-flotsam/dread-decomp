@@ -8,11 +8,11 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkOwner_l36f800 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x28];
     UnkAnimationComponent* animation;  // 0x220
 };
@@ -38,8 +38,8 @@ void fn_710036f800(UnkSelf_l36f800* self) {
     self->field_0x88 = 0;
     UnkOwner_l36f800* owner = self->owner;
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
-    UnkReflObject* movement = owner->movement;
-    bool isMovement = movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0());
+    ReflectedObject* movement = owner->movement;
+    bool isMovement = movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0());
     if (!isMovement)
         movement = nullptr;
     auto movementBusy = [&] { return isMovement && self->checkMovement && fn_71010cc3a4(movement) == 4; };

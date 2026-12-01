@@ -182,7 +182,7 @@ struct UnkConeViewState_l573f30 {
     u8 pad_0x0[0x1fc];
     bool field_0x1fc;
 };
-struct UnkConeAI_l573f30 : base::reflection::UnkReflObject {
+struct UnkConeAI_l573f30 : base::reflection::ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -308,7 +308,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             f32 dy = cosf(a) * self->radius;
             UnkHitSegment_ovb0198u segment(self->center, CVector2D{self->center.x + dx, self->center.y + dy});
             UnkConeAI_l573f30* ai = self->owner->ai;
-            if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710051e010()) || !ai->vf_0xd8()->field_0x1fc) {
+            if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710051e010()) || !ai->vf_0xd8()->field_0x1fc) {
                 UnkSegmentHitQuery_ovb0198u query(CVector3D{self->center.x, self->center.y, 0.0f});
                 if (fn_7100d5c518(tree, 3, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
                     CVector2D hit;

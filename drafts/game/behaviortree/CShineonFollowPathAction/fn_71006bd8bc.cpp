@@ -13,7 +13,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264a8[];
 
@@ -233,7 +233,7 @@ static_assert(__builtin_offsetof(UnkFollowPathParams_l6bd8bc, field_0x140) == 0x
 static_assert(__builtin_offsetof(UnkFollowPathParams_l6bd8bc, has_0x164) == 0x168, "layout");
 static_assert(sizeof(UnkFollowPathParams_l6bd8bc) == 0x178, "layout");
 
-struct UnkShineonCharClass_l6bd8bc : UnkReflObject {
+struct UnkShineonCharClass_l6bd8bc : ReflectedObject {
     u8 pad_0x8[0x504];
     u32 field_0x50c;
     u32 field_0x510;
@@ -243,9 +243,9 @@ struct UnkShineonCharClass_l6bd8bc : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkShineonCharClass_l6bd8bc, field_0x50c) == 0x50c, "layout");
 
-struct UnkShineonAI_l6bd8bc : UnkReflObject {
+struct UnkShineonAI_l6bd8bc : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
     u8 pad_0x18[0x1338];
     u8 part[0x68];  // 0x1350
     u32 field_0x13b8;
@@ -260,10 +260,10 @@ struct UnkShineonFollowPathAction_l6bd8bc {
 
 void fn_71006bd8bc(UnkShineonFollowPathAction_l6bd8bc* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->actor->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->actor->field_0x240);
     if (!object)
         return;
-    bool is_ai = fn_710009d50c(object->vf_0x0(), fn_71006bec7c());
+    bool is_ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_71006bec7c());
     UnkShineonAI_l6bd8bc* ai = is_ai ? static_cast<UnkShineonAI_l6bd8bc*>(object) : nullptr;
     if (!is_ai)
         return;
@@ -275,8 +275,8 @@ void fn_71006bd8bc(UnkShineonFollowPathAction_l6bd8bc* self) {
     if (!target || !target->field_0x10)
         return;
     UnkMagnetPathHolder_b52* holder = fn_7100382150(static_cast<UnkActor*>(target->field_0x10));
-    UnkReflObject* cc = ai->charclass;
-    if (!cc || !fn_710009d50c(cc->vf_0x0(), fn_71006bddd4()))
+    ReflectedObject* cc = ai->charclass;
+    if (!cc || !fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006bddd4()))
         return;
     UnkShineonCharClass_l6bd8bc* charclass = static_cast<UnkShineonCharClass_l6bd8bc*>(cc);
     params.path = &holder->unk_0x0[0x30];

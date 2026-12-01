@@ -18,7 +18,7 @@
 #include "game/UnkTU1501.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec3 {
     f32 x, y, z;
@@ -39,7 +39,7 @@ struct UnkScorpiusCollider_l69554c {
     }
 };
 
-struct UnkScorpiusAttack_l69554c : UnkReflObject {
+struct UnkScorpiusAttack_l69554c : ReflectedObject {
     bool vf_0xe8() {
         void** vtable = *reinterpret_cast<void***>(this);
         return reinterpret_cast<bool (*)(UnkScorpiusAttack_l69554c*)>(vtable[0xe8 / 8])(this);
@@ -51,7 +51,7 @@ struct UnkScorpiusPlayer_l69554c {
     UnkScorpiusAttack_l69554c* attack;  // 0x1a0
 };
 
-struct UnkScorpiusMovement_l69554c : UnkReflObject {
+struct UnkScorpiusMovement_l69554c : ReflectedObject {
     u8 pad_0x8[0xf1];
     bool field_0xf9;
 };
@@ -134,7 +134,7 @@ static inline bool FacesTarget(UnkScorpiusAI_l69554c* self) {
     if (!movement)
         return false;
     UnkScorpiusMovement_l69554c* samus =
-        fn_710009d50c(movement->vf_0x0(), fn_71009dda1c()) ? movement : nullptr;
+        fn_710009d50c(movement->refl_GetDynamicClass(), fn_71009dda1c()) ? movement : nullptr;
     if (movement->field_0xf9 && !(samus && fn_71009e6434(reinterpret_cast<UnkHelper*>(samus))))
         return false;
     UnkScorpiusActor_l69554c* owner = self->owner;
@@ -155,7 +155,7 @@ static inline void TryRaiseMask(UnkScorpiusAI_l69554c* self) {
             return;
         if (fn_7101136308(attack) || fn_710117b348(anim, fn_7100c0d1d8())) {
             UnkScorpiusAttack_l69554c* current = self->owner->player->attack;
-            if (current && fn_710009d50c(current->vf_0x0(), fn_710068629c()))
+            if (current && fn_710009d50c(current->refl_GetDynamicClass(), fn_710068629c()))
                 attacking = !current->vf_0xe8();
         }
     }

@@ -24,7 +24,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMatrix44Words {
     u32 m[16];
@@ -138,8 +138,8 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
                CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), &self->point_key, &self->target)) {
         return true;
     }
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71006e5f28()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006e5f28()))
         XParasiteAI_FleeFromTarget(reinterpret_cast<UnkXParasiteAI*>(ai));
     return false;
 }
