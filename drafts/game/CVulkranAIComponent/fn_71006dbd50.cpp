@@ -54,10 +54,8 @@ struct UnkVulkranRefPtr_l6dbd50 {
 struct UnkVulkranRefList_l6dbd50 : base::global::CRntVectorReloading<UnkVulkranRefPtr_l6dbd50> {
     template <class Pred>
     UnkVulkranRefPtr_l6dbd50* FindIf(UnkVulkranRefPtr_l6dbd50* it, Pred pred) {
-        for (; it != data + count; ++it) {
-            if (pred(*it))
-                break;
-        }
+        while (it != data + count && !pred(*it))
+            ++it;
         return it;
     }
 
@@ -159,13 +157,13 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
         if (animation && self->use_ranges && fn_7101178e6c(animation, 0xb)) {
             u32 last = self->range_count - 1;
             u32 index = self->range_index < last ? self->range_index : last;
-            f32 value = self->ranges[index].value;
             f32 min = self->random_min;
             f32 max = self->random_max;
+            f32 value = self->ranges[index].value;
             // A negative entry means: pick between the limits instead.
             bool use_limits = !(value >= 0.0f);
-            lo = use_limits ? min : value;
             hi = use_limits ? max : value;
+            lo = use_limits ? min : value;
         }
         self->random_value = Lerp(lo, hi, Random01());
     }
@@ -189,8 +187,8 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
         self->timer = std::fmax(floor, self->timer);
     } else {
         bool held = movement ? fn_71010cc3a4(movement) == 4 : false;
-        if (frozen)
-            held = held || fn_71007f9f20(frozen);
+        if (frozen && !held)
+            held = fn_71007f9f20(frozen);
         if (!held && self->timer > 0.001f) {
             self->timer -= dt;
             if (self->timer < 0.001f) {

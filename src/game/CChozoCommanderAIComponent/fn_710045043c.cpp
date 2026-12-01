@@ -111,16 +111,6 @@ struct UnkCommanderAI_l45043c {
 static_assert(__builtin_offsetof(UnkCommanderAI_l45043c, timer_x) == 0x15d08, "layout");
 static_assert(__builtin_offsetof(UnkCommanderAI_l45043c, aim_x) == 0x15ec8, "layout");
 
-// `cur` moved towards `target` by at most `step`.
-static inline f32 MoveTowards(f32 cur, f32 target, f32 step) {
-    if (target > cur) {
-        f32 hi = step + cur;
-        return target < hi ? target : hi;
-    }
-    f32 lo = cur - step;
-    return target > lo ? target : lo;
-}
-
 static inline f32 FacingZ(UnkActor* owner) {
     return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
 }
@@ -172,8 +162,21 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
     s32 sign = (z > 0.0f) - (z < 0.0f);
     dir.x *= (f32)sign;
     f32 step = dt * 5.0f;
-    self->aim_x = MoveTowards(self->aim_x, dir.x, step);
-    self->aim_y = MoveTowards(self->aim_y, dir.y, step);
+    // Move the aim values towards the direction by at most `step`.
+    if (dir.x > self->aim_x) {
+        f32 hi = step + self->aim_x;
+        self->aim_x = dir.x < hi ? dir.x : hi;
+    } else {
+        f32 lo = self->aim_x - step;
+        self->aim_x = dir.x > lo ? dir.x : lo;
+    }
+    if (dir.y > self->aim_y) {
+        f32 hi = step + self->aim_y;
+        self->aim_y = dir.y < hi ? dir.y : hi;
+    } else {
+        f32 lo = self->aim_y - step;
+        self->aim_y = dir.y > lo ? dir.y : lo;
+    }
     unk_prop_bag::UnkPropBag* bag = &static_cast<UnkAnimBag_l45043c*>(anim)->bag;
     unk_prop_bag::fn_710033187c(bag, g_unk_71726c9510[1], self->aim_x);
     unk_prop_bag::fn_710033187c(bag, g_unk_71726c9510[0], self->aim_y);

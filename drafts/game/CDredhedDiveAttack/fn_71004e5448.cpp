@@ -78,7 +78,11 @@ struct UnkDredhedDive_l4e5448 {
         f32 facing = Sign_l4e5448(heading);
         f32 lo = side - 0.1f;
         f32 hi = side + 0.1f;
-        return hi >= facing && lo <= facing;
+        return !(lo > facing || hi < facing);
+    }
+
+    bool IsTargetNear() {
+        return field_0x35 && fabsf(fn_7100d7c990(owner)->field_0x44 - owner->field_0x44) < 400.0f;
     }
 
     void SetBlendMode(u32 mode) {
@@ -140,14 +144,10 @@ void fn_71004e5448(UnkDredhedDive_l4e5448* self, f32 dt) {
             static_cast<UnkDredhedAI_l4e5448*>(self->owner->field_0x240)->field_0x1610;
         if (dredhed && !fn_710009d50c(dredhed->refl_GetDynamicClass(), fn_71004e6770()))
             dredhed = nullptr;
-        if (dredhed && dredhed->field_0x600 == 1 && !self->IsFacingTarget()) {
-            bool near = self->field_0x35 &&
-                        fabsf(fn_7100d7c990(self->owner)->field_0x44 - self->owner->field_0x44) < 400.0f;
-            if (!near) {
-                self->field_0x58 = true;
-                fn_71004e4a38(self, 7);
-                return;
-            }
+        if (dredhed && dredhed->field_0x600 == 1 && !self->IsFacingTarget() && !self->IsTargetNear()) {
+            self->field_0x58 = true;
+            fn_71004e4a38(self, 7);
+            return;
         }
         f32 distance;
         fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(ai), &distance);
@@ -170,21 +170,27 @@ void fn_71004e5448(UnkDredhedDive_l4e5448* self, f32 dt) {
     }
 
     if (self->field_0x40) {
-        self->field_0x48 += dt;
-        if (self->field_0x48 >= self->def->field_0xec) {
-            self->field_0x48 = self->def->field_0xec;
+        f32 elapsed = self->field_0x48 + dt;
+        self->field_0x48 = elapsed;
+        f32 duration = self->def->field_0xec;
+        if (elapsed >= duration) {
+            elapsed = duration;
+            self->field_0x48 = duration;
             self->field_0x40 = false;
         }
         if (void* bag = self->owner->field_0x220) {
-            f32 ratio = self->field_0x48 / self->def->field_0xec;
+            f32 ratio = elapsed / self->def->field_0xec;
             f32 to = self->field_0x3c == 1 ? 0.0f : 1.0f;
             f32 blend;
-            if (ratio >= 1.0f)
+            if (ratio >= 1.0f) {
                 blend = to;
-            else if (ratio < 0.0f)
-                blend = self->field_0x44;
-            else
-                blend = to * ratio + self->field_0x44 * (1.0f - ratio);
+            } else {
+                f32 from = self->field_0x44;
+                if (ratio < 0.0f)
+                    blend = from;
+                else
+                    blend = from * (1.0f - ratio) + to * ratio;
+            }
             self->field_0x44 = blend;
             unk_prop_bag::fn_710033187c(&static_cast<UnkDredhedBagHolder_l4e5448*>(bag)->field_0x80,
                                         g_unk_71726da330, self->field_0x44);

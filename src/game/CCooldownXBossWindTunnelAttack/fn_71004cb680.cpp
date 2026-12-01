@@ -126,7 +126,8 @@ static inline void StartWind(UnkWindTunnelAttack_l4cb680* self) {
     bool main_busy = main && main->State() == 6;
     bool booster_busy = booster && booster->State() == 6;
     bool booster_on = booster && fn_710033f074(reinterpret_cast<const UnkAbilitySpeedBooster*>(booster));
-    if (main_linked || main_busy || booster_busy || booster_on) {
+    bool busy = main_linked || main_busy || booster_busy || booster_on;
+    if (busy) {
         self->owner->field_0x278->vf_0x178();
         self->active = true;
     } else {
@@ -161,10 +162,11 @@ void fn_71004cb680(UnkWindTunnelAttack_l4cb680* self, f32 dt) {
             self->fire_timer -= dt;
             if (self->fire_timer <= 0.0f) {
                 self->fire_timer = 0.0f;
-                s32 shots = self->def->shots;
-                if (shots < 0)
-                    shots = fn_71004ba0e4(reinterpret_cast<char*>(self->def), self->field_0x7c);
-                if (self->shots < shots) {
+                UnkWindTunnelDef_l4cb680* def = self->def;
+                s32 max_shots = def->shots;
+                s32 shots = self->shots;
+                if (max_shots >= 0 ? shots < max_shots
+                                   : shots < s32(fn_71004ba0e4(reinterpret_cast<char*>(def), self->field_0x7c))) {
                     self->shots++;
                     fn_71004cbd24(self);
                 } else {

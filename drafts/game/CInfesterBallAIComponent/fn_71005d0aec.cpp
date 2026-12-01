@@ -115,7 +115,7 @@ static inline UnkInfesterShape_l5d0aec* ShapeOfKind(const UnkInfesterHit_l5d0aec
 }
 
 inline bool IsNear(f32 a, f32 b, f32 tolerance) {
-    return a - tolerance <= b && a + tolerance >= b;
+    return a + tolerance >= b && a - tolerance <= b;
 }
 
 inline bool IsNear2D(const base::math::CVector2D& a, const base::math::CVector2D& b, f32 tolerance) {

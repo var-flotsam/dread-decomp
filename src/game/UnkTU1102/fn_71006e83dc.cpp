@@ -22,7 +22,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -114,7 +114,7 @@ struct UnkXParasiteSelf_l6e83dc {
     u8 pad_0x14700[0xc];
     f32 timer_limit;  // 0x1470c
     u8 pad_0x14710[0x14798 - 0x14710];
-    UnkWeakHandle* prey;  // 0x14798
+    WeakHandle* prey;  // 0x14798
     UnkXParasiteSpotHandle_l6e83dc* spot;  // 0x147a0
 };
 static_assert(__builtin_offsetof(UnkXParasiteSelf_l6e83dc, blackboard) == 0x1260, "layout");
@@ -228,7 +228,9 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
                                 reinterpret_cast<const UnkMat4f*>(AddressOf(
                                     CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&m)))),
                                 reinterpret_cast<const UnkVec3f*>(fn_710110f230(ai)));
-                            pos = UnkVec3f(tx + offset.x, ty + offset.y, tz + offset.z);
+                            pos.x = tx + offset.x;
+                            pos.y = ty + offset.y;
+                            pos.z = tz + offset.z;
                         }
                     }
                 }

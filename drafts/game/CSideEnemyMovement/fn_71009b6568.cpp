@@ -43,15 +43,14 @@ static inline f32 AngleBetween(const UnkVec3f& a, const UnkVec3f& b) {
     return acosf(c);
 }
 
-UnkVec3f fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, const UnkVec3f& current, f32 dt) {
+UnkVec3f fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, const UnkVec3f& current) {
     if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)))
         return fn_71010cd7ec(reinterpret_cast<UnkEnemyMovement_cd7ec*>(self), current, dt);
 
     UnkMatrix44 rot = fn_7100078fc8(self->angle);
     const UnkMatrix44* ownerMatrix = reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38);
     UnkVec3f fwd = self->dir * Sign(Dot(Column(fn_710002614c(ownerMatrix), 2), self->dir));
-    UnkVec3f up;
-    up = Column(rot, 1);
+    UnkVec3f up = Column(rot, 1);
     UnkVec3f side = Cross(up, fwd);
 
     UnkVec3f facing = Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)), 2);
@@ -68,7 +67,10 @@ UnkVec3f fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, const UnkVec3f& curre
         if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) && up.y < -0.01f)
             up = -up;
         up.z = 0.0f;
-        up = Normalized(up);
+        f32 inv = InvLengthEps(up);
+        up.x *= inv;
+        up.y *= inv;
+        up.z *= inv;
         side = Cross(up, fwd);
     }
 

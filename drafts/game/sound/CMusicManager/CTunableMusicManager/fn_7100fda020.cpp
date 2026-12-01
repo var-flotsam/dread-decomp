@@ -133,13 +133,13 @@ struct UnkTunableMusicManager_fda020 {
         SwitchTo(next);
     }
 
-    void ApplyPending() {
-        u32 id = pending;
+    void ApplyPending(u32 id) {
         if (id > 7)
             return;
         ChangeState(id);
         pending = kNoState;
     }
+    void ApplyPending() { ApplyPending(pending); }
 
     bool IsOwned(const UnkMusicSound_fda020* sound) {
         bool owned = false;
@@ -157,8 +157,10 @@ void fn_7100fda020(UnkTunableMusicManager_fda020* self, f32 dt) {
     if (!self->enabled)
         return;
 
+    // The first pending id is read before the update flag is raised.
+    u32 id = self->pending;
     self->updating = true;
-    self->ApplyPending();
+    self->ApplyPending(id);
     for (s32 i = 0; i < 10; ++i) {
         if (!self->current)
             break;

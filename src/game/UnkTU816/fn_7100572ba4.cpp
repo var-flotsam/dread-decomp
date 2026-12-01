@@ -171,6 +171,15 @@ static inline CColor4F NonNegativeColor(const V& v) {
 
 static inline const CColor4F& AsColor(const UnkV4_b47& v) { return reinterpret_cast<const CColor4F&>(v); }
 
+// Turns the glow off, fading it out over the stop time.
+static inline void StopGlow(UnkEmmyGlow_l572ba4* self, UnkEmmyAIComp_l572ba4* ai, UnkObject* fx) {
+    self->glowing = false;
+    if (!fx)
+        return;
+    fn_7101156058(reinterpret_cast<UnkFXComponent_ovb51*>(fx), 0xddd2c5ec4e0b8138ull, ai->vf_0xd8()->stopTime,
+                  1.0f, false, true, 0.0f);
+}
+
 void fn_7100572ba4(UnkEmmyGlow_l572ba4* self) {
     UnkEmmyAIComp_l572ba4* ai = self->owner->ai;
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710051e010()))
@@ -180,49 +189,51 @@ void fn_7100572ba4(UnkEmmyGlow_l572ba4* self) {
     UnkEmmyActor_l572ba4* actor = self->owner->actor;
     UnkObject* fx = actor->fx;
     bool glowing = self->glowing;
-    if (show && !glowing) {
-        UnkMagnetFx_b0086* materialFx = actor->materialFx;
-        self->glowing = true;
-        if (!fx || !materialFx)
-            return;
-        f32 time = ai->vf_0xd8()->changeTime;
-        UnkFxPart_l572ba4* part = reinterpret_cast<UnkFxPart_l572ba4*>(
-            fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), 0xddd2c5ec4e0b8138ull));
-        if (!part || !fn_710114e680(fx, part->index))
-            return;
-        UnkMaterial_l572ba4* material = part->materials->list->items[0];
+    if (show) {
+        if (!glowing) {
+            UnkMagnetFx_b0086* materialFx = actor->materialFx;
+            self->glowing = true;
+            if (!fx || !materialFx)
+                return;
+            f32 time = ai->vf_0xd8()->changeTime;
+            UnkFxPart_l572ba4* part = reinterpret_cast<UnkFxPart_l572ba4*>(
+                fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), 0xddd2c5ec4e0b8138ull));
+            if (!part || !fn_710114e680(fx, part->index))
+                return;
+            UnkMaterial_l572ba4* material = part->materials->list->items[0];
 
-        CColor4F color = NonNegativeColor(fn_710054b4b0(reinterpret_cast<UnkEmmyAI_l54b93c*>(self->owner)));
-        color = AsColor(Squared(color));
+            CColor4F color = NonNegativeColor(fn_710054b4b0(reinterpret_cast<UnkEmmyAI_l54b93c*>(self->owner)));
+            color = AsColor(Squared(color));
 
-        if (self->owner->mode == 2) {
-            material->SetColor(fn_7100030878(&color));
-        } else {
-            f32 duration = time - 1.0f / 30.0f;
-            CColor4F target = NonNegativeColor(fn_7100551e4c(reinterpret_cast<UnkEmmyScaledAI*>(self->owner)));
-            target = AsColor(Squared(target));
+            if (self->owner->mode == 2) {
+                material->SetColor(fn_7100030878(&color));
+            } else {
+                f32 duration = time - 1.0f / 30.0f;
+                CColor4F target = NonNegativeColor(fn_7100551e4c(reinterpret_cast<UnkEmmyScaledAI*>(self->owner)));
+                target = AsColor(Squared(target));
 
-            UnkColorChange_l572ba4 change;
-            {
-                CStrId name = g_unk_71726e33f8;
-                UnkVector4D from = fn_7100030878(&color);
-                UnkVector4D to = fn_7100030878(&color);
-                fn_71009271d4(reinterpret_cast<UnkMaterialFXEntry_b52*>(&change), name, 0, 0,
-                              reinterpret_cast<const UnkMaterialFXVec4_b52&>(from),
-                              reinterpret_cast<const UnkMaterialFXVec4_b52&>(to), duration);
+                UnkColorChange_l572ba4 change;
+                {
+                    CStrId name = g_unk_71726e33f8;
+                    UnkVector4D from = fn_7100030878(&color);
+                    UnkVector4D to = fn_7100030878(&color);
+                    fn_71009271d4(reinterpret_cast<UnkMaterialFXEntry_b52*>(&change), name, 0, 0,
+                                  reinterpret_cast<const UnkMaterialFXVec4_b52&>(from),
+                                  reinterpret_cast<const UnkMaterialFXVec4_b52&>(to), duration);
+                }
+                change.duration = ai->vf_0xd8()->fadeTime + ai->vf_0xd8()->holdTime;
+                material->SetColor(fn_7100030878(&target));
+                CMaterialFXComponent_AddOrReplaceColorChange(
+                    materialFx, reinterpret_cast<UnkMagnetColorChange_b0086*>(&change));
             }
-            change.duration = ai->vf_0xd8()->fadeTime + ai->vf_0xd8()->holdTime;
-            material->SetColor(fn_7100030878(&target));
-            CMaterialFXComponent_AddOrReplaceColorChange(
-                materialFx, reinterpret_cast<UnkMagnetColorChange_b0086*>(&change));
-        }
-        fn_7101152c0c(fx, part, self->on, 0);
-        fn_7101156bd0(fx, reinterpret_cast<UnkPart*>(part), ai->vf_0xd8()->fadeTime, 0.0f, 1.0f, true, false);
-    } else if (show != glowing || ai->vf_0xd8()->canStop) {
-        self->glowing = false;
-        if (!fx)
+            fn_7101152c0c(fx, part, self->on, 0);
+            fn_7101156bd0(fx, reinterpret_cast<UnkPart*>(part), ai->vf_0xd8()->fadeTime, 0.0f, 1.0f, true, false);
             return;
-        fn_7101156058(reinterpret_cast<UnkFXComponent_ovb51*>(fx), 0xddd2c5ec4e0b8138ull,
-                      ai->vf_0xd8()->stopTime, 1.0f, false, true, 0.0f);
+        }
+    } else if (glowing) {
+        StopGlow(self, ai, fx);
+        return;
     }
+    if (ai->vf_0xd8()->canStop)
+        StopGlow(self, ai, fx);
 }

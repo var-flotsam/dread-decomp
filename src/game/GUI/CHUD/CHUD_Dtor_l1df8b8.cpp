@@ -10,7 +10,7 @@
 #include "game/CGunComponent.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game_s2/UnkOwnedList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101cb6040[];

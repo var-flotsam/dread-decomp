@@ -1,6 +1,8 @@
 // CRobotAIComponent's unit (tools/tu_map.py unit 982): plays one of the two autrack "bumped" sounds at
 // random, then spawns the bump effect (its path in the AI data) at the owner's position.
 // Names and layouts are placeholders.
+// Remaining diff (97.0%): only the static desc's guard sits 0x18 below it in the original (0x10 here),
+// so something else of 0x10 bytes is merged in between (likely a static from another function of the unit).
 #include <stdlib.h>
 
 #include "base/global/CFilePathStrId.h"
@@ -54,12 +56,12 @@ void fn_71006619f8(UnkRobotAIComponent_l6619f8* self) {
     static CFilePathStrId s_bumped_1("actors/autrack/autrack_bumped_01.wav", true);
     static CFilePathStrId s_bumped_2("actors/autrack/autrack_bumped_02.wav", true);
     static UnkSoundDesc s_desc;
+    s_desc.kind.field_0x0 = 0;
     s_desc.field_0x6d = true;
     s_desc.field_0x38 = 1.0f;
-    s_desc.kind.field_0x0 = 0;
     s_desc.field_0x44 = 1.0f;
-    s_desc.field_0x40 = 16000.0f;
     s_desc.field_0x3c = 500.0f;
+    s_desc.field_0x40 = 16000.0f;
     if (rand() & 1)
         s_desc.path = s_bumped_2;
     else
@@ -70,11 +72,12 @@ void fn_71006619f8(UnkRobotAIComponent_l6619f8* self) {
     if (self->data->bump_fx.data == &g_file_path_pool->empty)
         return;
     UnkModelManager* manager = ModelManager();
+    CFilePathStrId* fx_path = &self->data->bump_fx;
     UnkRobotOwner_l6619f8* owner = self->owner;
     UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkVec3f rotation(0.0f, 0.0f, 0.0f);
     UnkVec3f scale(1.0f, 1.0f, 1.0f);
-    if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &self->data->bump_fx, false, true)) {
+    if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, fx_path, false, true)) {
         fx->vtable->set_position(fx, &position);
         fx->vtable->set_rotation(fx, &rotation);
         fx->vtable->set_scale(fx, &scale);

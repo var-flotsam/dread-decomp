@@ -12,6 +12,9 @@
 #include "reflected/CCharClassAllowCrouchRepositionTrack.h"
 #include "types.h"
 
+// The ground base enter takes the previous state kind too (the header declares one argument).
+void fn_710099d6f0(UnkStandState_A6_b70* self, s32 kind);
+
 extern const base::global::CStrId g_unk_717273b4f8 __attribute__((visibility("hidden")));
 
 // What the movement reports about the floor's edge on one side (built by fn_71002878dc, destroyed by
@@ -84,8 +87,7 @@ static_assert(__builtin_offsetof(UnkCrouchState_l990088, offset) == 0x1a8, "layo
 
 static inline UnkCrouchMoveState_l990088* FindState(UnkCrouchMovement_l990088* movement, s32 kind) {
     UnkCrouchMoveState_l990088** it = movement->states;
-    UnkCrouchMoveState_l990088** end = it + movement->state_count;
-    for (; it != end; ++it) {
+    for (u64 size = (u64)movement->state_count * sizeof(*it); size != 0; ++it, size -= sizeof(*it)) {
         if ((*it)->kind == kind)
             return *it;
     }
@@ -102,19 +104,20 @@ static inline bool HasAction(const base::global::CStrId& action) {
 }
 
 // Sends the action to the owner's animation (mode 0, all flags, as UnkSpitSend).
-static inline void SendAction(UnkCrouchState_l990088* self, const base::global::CStrId& action,
-                              base::reflection::UnkReflTypeIdArg* mode, base::reflection::UnkReflTypeIdArg* mask) {
+static inline void SendAction(UnkCrouchState_l990088* self, const base::global::CStrId& action) {
     UnkAnimationComponent* animation = self->owner->animation;
     u64 hash = action.data->Key();
-    mode->id = 0;
-    mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958,
-                                          &g_unk_7172769740, mask);
+    base::reflection::UnkReflTypeIdArg mode;
+    mode.id = 0;
+    base::reflection::UnkReflTypeIdArg mask;
+    mask.id = UnkAll_SpitSend().value;
+    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &mode, &g_unk_710164b958,
+                                          &g_unk_7172769740, &mask);
 }
 
 void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
     fn_71009eaa88(self->movement);
-    fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self));
+    fn_710099d6f0(reinterpret_cast<UnkStandState_A6_b70*>(self), kind);
     if (kind == 8) {
         if (UnkCrouchMoveState_l990088* state = FindState(self->movement, 8))
             self->field_0x148 = state->field_0x148;
@@ -136,7 +139,6 @@ void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
     if (!owner->animation)
         return;
 
-    base::reflection::UnkReflTypeIdArg forward_mode;
     UnkTrackQuery query = {CCharClassAllowCrouchRepositionTrack::refl_GetClass(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     if (!query.result)
@@ -144,9 +146,6 @@ void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
 
     UnkCrouchEdge_l990088 behind;
     UnkCrouchEdge_l990088 ahead;
-    base::reflection::UnkReflTypeIdArg forward_mask;
-    base::reflection::UnkReflTypeIdArg backward_mode;
-    base::reflection::UnkReflTypeIdArg backward_mask;
     self->movement->vf_0x2e8(&behind, nullptr, &ahead, nullptr);
     if (ahead.IsValid() && behind.IsValid() && ahead.distance < 78.5f && behind.distance < 78.5f) {
         // Room on both sides: stay.
@@ -158,8 +157,8 @@ void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
 
     f32 offset = self->offset;
     if (offset > 0.0f && HasAction(Track(query)->sActionForward))
-        SendAction(self, Track(query)->sActionForward, &forward_mode, &forward_mask);
+        SendAction(self, Track(query)->sActionForward);
     else if (offset < 0.0f && HasAction(Track(query)->sActionBackward))
-        SendAction(self, Track(query)->sActionBackward, &backward_mode, &backward_mask);
+        SendAction(self, Track(query)->sActionBackward);
     self->offset = 0.0f;
 }

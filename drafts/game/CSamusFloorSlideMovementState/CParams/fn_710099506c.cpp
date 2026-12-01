@@ -109,6 +109,13 @@ struct UnkSlideState_l99506c {
     u32 field_0x1b0;
 };
 
+// Sends an action to one of the animation's tracks, with its mode and mask passed by value.
+static inline void SendTrackAction_l99506c(UnkAnimationComponent* animation, u64 hash, u64 kind,
+                                           base::reflection::UnkReflTypeIdArg mode,
+                                           base::reflection::UnkReflTypeIdArg mask) {
+    CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+}
+
 bool fn_710099d420(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* event);
 void fn_7100994db8(UnkSlideState_l99506c* self, bool flag);
 
@@ -128,12 +135,19 @@ void fn_710099506c(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* eve
             hash = 0x55bee0fad10b1233;
         else
             hash = 0x14815282ffd52dbb;
-        UnkSpitSend(self->owner->animation, hash, 0xf4061ff25a2163d6);
+        base::reflection::UnkReflTypeIdArg mode;
+        mode.id = 0;
+        base::reflection::UnkReflTypeIdArg mask;
+        mask.id = UnkAll_SpitSend().value;
+        SendTrackAction_l99506c(self->owner->animation, hash, 0xf4061ff25a2163d6, mode, mask);
         self->state = 2;
         UnkSlideOwner_l99506c* owner = self->owner;
-        self->field_0x1a8 = owner->field_0x44;
-        self->field_0x1ac = owner->field_0x54;
-        self->field_0x1b0 = owner->field_0x64;
+        u32 x = owner->field_0x44;
+        u32 y = owner->field_0x54;
+        u32 z = owner->field_0x64;
+        self->field_0x1a8 = x;
+        self->field_0x1ac = y;
+        self->field_0x1b0 = z;
     } else if (fn_710117b348(self->owner->animation, fn_7100c1ae78())) {
         UnkSlideParams_l99506c params;
         params.transition = fn_7100976944(self->movement, false);

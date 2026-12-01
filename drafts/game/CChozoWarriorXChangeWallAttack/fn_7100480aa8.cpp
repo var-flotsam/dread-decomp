@@ -11,7 +11,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CEnemyMovement.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -85,7 +85,7 @@ struct UnkChangeWallAttack_l480aa8 {
     UnkOwner_l480aa8* owner;
     u8 pad_0x10[0x38];
     u8 link[0x18];             // 0x48
-    UnkWeakHandle* field_0x60;
+    WeakHandle* field_0x60;
 };
 
 static inline bool IsChozoWarrior_l480aa8(ReflectedObject* ai) {
@@ -102,16 +102,19 @@ start:
         UnkEventInner_l480aa8* inner = event->field_0x8->field_0x10;
         if (inner->name.data->Key() == 0x318c3cc91bcee66f) {
             ReflectedObject* ai = self->owner->field_0x240;
-            if (ai && IsChozoWarrior_l480aa8(ai)) {
+            if (ai == nullptr)
+                return true;
+            ReflectedObject* warrior = IsChozoWarrior_l480aa8(ai) ? ai : nullptr;
+            if (warrior) {
                 if (void* target = self->owner->field_0x220) {
-                    UnkStrIdOut_b0266 id = fn_710049c59c(ai);
+                    UnkStrIdOut_b0266 id = fn_710049c59c(warrior);
                     u64 hash = id.raw.data->Key();
                     id.Release();
                     mode.id = 2;
                     mask.id = UnkAll_SpitSend().value;
                     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
                                                           &g_unk_7172769740, &mask);
-                    if (UnkWeakHandle* handle = self->field_0x60) {
+                    if (WeakHandle* handle = self->field_0x60) {
                         if (handle->target)
                             fn_710117b3f0(handle->target, self->link);
                         ResetRef(&self->field_0x60);
@@ -126,7 +129,9 @@ start:
                 UnkEffectSink* sink = self->owner->field_0x218;
                 ReflectedObject* ai = self->owner->field_0x240;
                 ReflectedObject* warrior = ai && IsChozoWarrior_l480aa8(ai) ? ai : nullptr;
-                if (sink && warrior) {
+                if (sink == nullptr || warrior == nullptr)
+                    return true;
+                {
                     if (void* target = self->owner->field_0x220) {
                         UnkWallParams_l480aa8 params;
                         params.field_0xc = 0;

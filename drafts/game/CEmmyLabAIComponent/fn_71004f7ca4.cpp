@@ -121,9 +121,6 @@ bool fn_7100545bc0(UnkEmmyLabAI_l4f7ca4* self, CStrId* state);
 bool fn_710054c504(UnkEmmyAI_b57a3* self, bool flag);
 UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self);
 
-static inline bool IsId(const CStrId& id, const char* raw) {
-    return id.data == reinterpret_cast<const CStrId*>(raw)->data;
-}
 
 // The owner's navigation path, when it is a navmesh path.
 static inline UnkEmmyLabPath_l4f7ca4* FindPath(UnkEmmyLabAI_l4f7ca4* self) {
@@ -167,21 +164,21 @@ f32 fn_71004f7ca4(UnkEmmyLabAI_l4f7ca4* self) {
                 speed = tunable.forced_near;
             else
                 speed = tunable.forced_far;
-        } else if (IsId(state, g_unk_71726ded60)) {
+        } else if (state == *reinterpret_cast<const CStrId*>(g_unk_71726ded60)) {
             speed = tunable.patrol_speed;
-        } else if (IsId(state, g_unk_71726df038)) {
+        } else if (state == *reinterpret_cast<const CStrId*>(g_unk_71726df038)) {
             s32 mode = self->search_mode;
             if (mode == 0)
                 speed = tunable.search_a_speed;
             else
                 speed = mode == 1 ? tunable.search_a_speed_1 : speed;
-        } else if (IsId(state, g_unk_71726df1a0)) {
+        } else if (state == *reinterpret_cast<const CStrId*>(g_unk_71726df1a0)) {
             s32 mode = self->search_mode;
             if (mode == 0)
                 speed = tunable.search_b_speed;
             else
                 speed = mode == 1 ? tunable.search_b_speed_1 : speed;
-        } else if (IsId(state, g_unk_71726debd0)) {
+        } else if (state == *reinterpret_cast<const CStrId*>(g_unk_71726debd0)) {
             if (flag) {
                 bool scale = tunable.scale_by_path;
                 UnkEmmyLabPath_l4f7ca4* path = nullptr;

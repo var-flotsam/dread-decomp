@@ -1,6 +1,8 @@
 // CChozoWarriorGlaiveWalljumpAttack unit: the attack's event handler. On a kind-1 event it picks the animation
 // to play from the event source's hash: the AI's own track (mode 2), or a turn or a jump towards the other actor
 // chosen by which side it is on, facing and height. Names and layouts are placeholders.
+// Status: builds, 24.5%. Left: the original keeps the chosen direction in general-purpose registers (one
+// more saved GPR, two fewer saved FP registers) and does not merge the two band compares into one ccmp.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
@@ -153,7 +155,11 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
         f32 fx = m.m[2];
         f32 fy = m.m[6];
         f32 fz = m.m[10];
-        CVector3D dir = other->field_0x44 > self->owner->field_0x44 ? g_unk_71016499a0 : g_unk_71016499ac;
+        CVector3D dir;
+        if (other->field_0x44 > self->owner->field_0x44)
+            dir = g_unk_71016499a0;
+        else
+            dir = g_unk_71016499ac;
         bool above = false;
         if (void* movement = other->field_0x208) {
             if (fn_71009e8524(movement)) {

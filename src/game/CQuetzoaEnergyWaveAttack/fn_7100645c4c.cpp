@@ -124,6 +124,19 @@ static inline void Offset(UnkVec3_ovb0102* pos, const f32* facing) {
     pos->z += offset.z;
 }
 
+static inline UnkVec3_ovb0102 Add(const UnkVec3_ovb0102& a, const UnkVec3_ovb0102& b) {
+    UnkVec3_ovb0102 r;
+    r.x = a.x + b.x;
+    r.y = a.y + b.y;
+    r.z = a.z + b.z;
+    return r;
+}
+
+static inline UnkVec3_ovb0102 Position(UnkActor* actor) {
+    UnkVec3_ovb0102 r = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+    return r;
+}
+
 static inline f32 DistanceSq(const UnkVec3_ovb0102& a, const UnkVec3_ovb0102& b) {
     return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
 }
@@ -154,14 +167,14 @@ void fn_7100645c4c(UnkEnergyWaveAttack_ovb0102* self) {
     UnkVec3_ovb0102 offset = {sign * 115.0f, 20.0f, 0.0f};
     UnkActor* owner = self->owner;
     UnkVec3_ovb0102 origin = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
-    UnkVec3_ovb0102 spawn = {origin.x + offset.x, origin.y + offset.y, origin.z + offset.z};
+    UnkVec3_ovb0102 spawn = Add(origin, offset);
     auto* movement = reinterpret_cast<UnkWaveMovement_l645c4c*>(
         base::reflection::refl_FindTyped<UnkRefl_fn_7100646190>(wave));
     if (!movement)
         return;
 
     owner = self->owner;
-    UnkVec3_ovb0102 pos = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
+    UnkVec3_ovb0102 pos = Position(owner);
     f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
     UnkVec3_ovb0102 dir;
     dir.x = 0.0f;

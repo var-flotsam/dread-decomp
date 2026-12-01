@@ -231,9 +231,10 @@ void fn_71003cbed0(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* contact) {
                 CVector2D start = {owner->xform.m[0][3], owner->xform.m[1][3]};
                 CVector3D up = UpAxis(owner);
                 f32 reach = self->owner->radius + 10.0f;
+                CVector2D offset = {up.x * reach, up.y * reach};
                 CVector2D end = start;
-                end.x -= up.x * reach;
-                end.y -= up.y * reach;
+                end.x -= offset.x;
+                end.y -= offset.y;
                 UnkHitSegment_l3cbed0 segment(start, end);
                 owner = self->owner;
                 UnkSegmentHitQuery_l3cbed0 query(

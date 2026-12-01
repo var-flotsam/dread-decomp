@@ -157,14 +157,12 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &timing, &g_unk_7172769740, &mask);
         }
         break;
-    case 4: {
-        ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
-        UnkScorpiusAI_l688810* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_7100690c74())
-                                        ? reinterpret_cast<UnkScorpiusAI_l688810*>(object)
-                                        : nullptr;
-        ai->field_0x14cfa = true;
+    case 1:
+        if (self->field_0x34 >= g_unk_7172701d58.field_0x24) {
+            fn_7100686960(AsGasAttack(self), g_unk_71727032f0, 0, -1.0f, -1.0f);
+            self->state = 2;
+        }
         break;
-    }
     case 2: {
         UnkGasHit hit;
         UnkActor* owner = self->owner;
@@ -188,9 +186,7 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
         f32 distance = sqrtf(dx * dx + dy * dy + dz * dz);
         f32 speed = self->field_0x34 * g_unk_7172702030.field_0x30 / g_unk_7172702030.field_0x34;
         fn_710080f3c4(self->mover, distance, speed);
-        f32 distance_sq = fn_7100688c18(self);
-        f32 radius = g_unk_7172701d58.field_0x28;
-        if (distance_sq <= radius * radius) {
+        if (fn_7100688c18(self) <= g_unk_7172701d58.field_0x28 * g_unk_7172701d58.field_0x28) {
             fn_7100686960(AsGasAttack(self), g_unk_71727032f8, 0, -1.0f, -1.0f);
             self->field_0x34 = 0.0f;
             self->state = 3;
@@ -205,11 +201,13 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
             self->state = 4;
         }
         break;
-    case 1:
-        if (self->field_0x34 >= g_unk_7172701d58.field_0x24) {
-            fn_7100686960(AsGasAttack(self), g_unk_71727032f0, 0, -1.0f, -1.0f);
-            self->state = 2;
-        }
+    case 4: {
+        ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
+        UnkScorpiusAI_l688810* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_7100690c74())
+                                        ? reinterpret_cast<UnkScorpiusAI_l688810*>(object)
+                                        : nullptr;
+        ai->field_0x14cfa = true;
         break;
+    }
     }
 }
