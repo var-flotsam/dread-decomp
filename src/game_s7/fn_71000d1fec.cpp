@@ -10,16 +10,25 @@
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
 #include "base/UnkRefHandle.h"
+#include "base/UnkValueFlag.h"
 #include "base/UnkValueString.h"
+#include "base/UnkValues2.h"
+#include "base/UnkValues2Memberwise.h"
 #include "base/UnkValuesCallbacks.h"
 #include "base/UnkValuesIdHalf.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkAssignedSlot.h"
+#include "game/UnkIdPolyRecord.h"
+#include "game/UnkIdValues2.h"
+#include "game/UnkIdsValue.h"
+#include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
+#include "game/UnkValuesIdArrays.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -92,35 +101,6 @@ static inline UnkValuePairRef<X, Y>* AssignSet(UnkValuePairRef<X, Y>* self, UnkV
     return self;
 }
 
-// A value and a flag, and two values, assigned member by member.
-struct UnkValueFlag {
-    u32 value;
-    bool flag;
-
-    // Copies the five data bytes (not the padding).
-    UnkValueFlag& operator=(const UnkValueFlag& other) {
-        __builtin_memcpy(this, &other, 5);
-        return *this;
-    }
-};
-
-struct UnkValues2Memberwise {
-    u32 a;
-    u32 b;
-
-    UnkValues2Memberwise& operator=(const UnkValues2Memberwise& other) {
-        a = other.a;
-        b = other.b;
-        return *this;
-    }
-};
-
-// Two values.
-struct UnkValues2 {
-    u32 a;
-    u32 b;
-};
-
 using UnkU32Pair = UnkValuePairRef<u32, u32>;
 using UnkU32FlagPair = UnkValuePairRef<u32, UnkValueFlag>;
 using UnkU32ValuesPair = UnkValuePairRef<u32, UnkValues2>;
@@ -154,20 +134,6 @@ UnkU32Values2Pair* fn_7100121728(UnkU32Values2Pair* self, UnkU32Values2Pair* oth
 
 UnkU32Values2Pair* fn_710105ff64(UnkU32Values2Pair* self, UnkU32Values2Pair* other) { return AssignSet(self, other); }
 
-// An id and two values.
-struct UnkIdValues2 {
-    CStrId id;
-    u32 a;
-    u32 b;
-
-    UnkIdValues2& operator=(const UnkIdValues2& other) {
-        id = other.id;
-        a = other.a;
-        b = other.b;
-        return *this;
-    }
-};
-
 using UnkU32IdValuesPair = UnkValuePairRef<u32, UnkIdValues2>;
 
 using UnkIdValuesIdPair = UnkValuePairRef<CStrId, UnkValuesIdHalf>;
@@ -196,19 +162,6 @@ struct UnkIdValues4_0d1fec {
         field_0xc = other.field_0xc;
         field_0x10 = other.field_0x10;
         field_0x14 = other.field_0x14;
-        return *this;
-    }
-};
-
-struct UnkIdsValue {
-    CStrId first;
-    CStrId second;
-    u32 field_0x10;
-
-    __attribute__((always_inline)) UnkIdsValue& operator=(const UnkIdsValue& other) {
-        first = other.first;
-        second = other.second;
-        field_0x10 = other.field_0x10;
         return *this;
     }
 };
@@ -284,101 +237,15 @@ static inline UnkIdVectorsPair* SetRefs(UnkIdVectorsPair* self, const UnkIdVecto
     return self;
 }
 
-// Four values, an id, a record assigned by fn_7100e4f444 and a value.
-struct UnkArraysRecord {
-    u64 unk_0x0[0xc];
-};
-
-struct UnkValuesIdArrays {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    CStrId id;
-    UnkArraysRecord arrays;
-    u32 field_0x78;
-
-    UnkValuesIdArrays& operator=(const UnkValuesIdArrays& other) {
-        field_0x0 = other.field_0x0;
-        field_0x4 = other.field_0x4;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-        id = other.id;
-        fn_7100e4f444(&arrays, &other.arrays);
-        field_0x78 = other.field_0x78;
-        return *this;
-    }
-};
-
 using UnkIdValuesArraysPair = UnkValuePairRef<CStrId, UnkValuesIdArrays>;
-
-// A record whose leading part is assigned by fn_710011dac0 (after two values and a flag set
-// on assignment), then a value and the arrays record.
-struct UnkPartsRecord {
-    u64 unk_0x0[5];
-    u32 field_0x28;
-    bool field_0x2c;
-    bool field_0x2d;
-    u64 unk_0x30[2];
-    u32 field_0x40;
-    UnkArraysRecord arrays;
-
-    UnkPartsRecord& operator=(const UnkPartsRecord& other);
-};
-inline UnkPartsRecord& UnkPartsRecord::operator=(const UnkPartsRecord& other) {
-    field_0x28 = other.field_0x28;
-    field_0x2c = other.field_0x2c;
-    field_0x2d = true;
-    fn_710011dac0(this, &other);
-    field_0x40 = other.field_0x40;
-    fn_7100e4f444(&arrays, &other.arrays);
-    return *this;
-}
 
 using UnkIdPartsPair = UnkValuePairRef<CStrId, UnkPartsRecord>;
 
-// An id, a value, an array of polymorphic records (assigned by fn_7100e4e898), flags, values
-// and two arrays records.
-struct UnkPolyVector {
-    u64 unk_0x0[5];
-
-    UnkPolyVector& operator=(const UnkPolyVector& other);
-};
 __attribute__((always_inline)) inline UnkPolyVector& UnkPolyVector::operator=(const UnkPolyVector& other) {
     fn_7100e4e898(this, &other);
     return *this;
 }
 
-struct UnkIdPolyRecord {
-    CStrId id;
-    u32 field_0x8;
-    u64 unk_0x10;
-    UnkPolyVector records;
-    bool field_0x40;
-    u8 unk_0x41[0x1f];
-    bool field_0x60;
-    u32 field_0x64;
-    u32 field_0x68;
-    u32 field_0x6c;
-    u32 field_0x70;
-    UnkArraysRecord first;
-    UnkArraysRecord second;
-
-    __attribute__((always_inline)) UnkIdPolyRecord& operator=(const UnkIdPolyRecord& other) {
-        id = other.id;
-        field_0x8 = other.field_0x8;
-        records = other.records;
-        field_0x40 = other.field_0x40;
-        field_0x60 = other.field_0x60;
-        field_0x64 = other.field_0x64;
-        field_0x68 = other.field_0x68;
-        field_0x6c = other.field_0x6c;
-        field_0x70 = other.field_0x70;
-        fn_7100e4f444(&first, &other.first);
-        fn_7100e4f444(&second, &other.second);
-        return *this;
-    }
-};
 static_assert(sizeof(UnkIdPolyRecord) == 0x138, "");
 
 using UnkU32PolyRecordPair = UnkValuePairRef<u32, UnkIdPolyRecord>;
@@ -478,18 +345,6 @@ void fn_7100d3f91c(UnkU32HandlePair* self, const UnkU32HandlePair* other);
 // NON_MATCHING(minor): as fn_7100d3f91c.
 // NON_MATCHING(minor): as fn_7100d3f91c.
 // NON_MATCHING(minor): as fn_7100d3f91c.
-
-// Assignment from an in-place (state 1) or by-reference (state 2) pair of an id and a slot: the
-// id is moved (released, taken, the other's left empty) and the slot assigned by fn_71002a5d1c.
-struct UnkAssignedSlot {
-    void* ptr;
-
-    UnkAssignedSlot& operator=(const UnkAssignedSlot& other);
-};
-__attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator=(const UnkAssignedSlot& other) {
-    fn_71002a5d1c(this, &other);
-    return *this;
-}
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
 __attribute__((always_inline)) static inline void MoveAssign(UnkPairReleasedStrId* self, UnkPairReleasedStrId* other) {

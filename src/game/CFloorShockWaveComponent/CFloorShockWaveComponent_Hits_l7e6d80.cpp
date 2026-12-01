@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActorPosition.h"
+#include "game/UnkEntityBox.h"
 #include "game/UnkTU2523.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -16,11 +17,6 @@ struct UnkOwner;
 struct UnkVec3f;
 struct UnkShockWaveHitTest_ovb0123;
 bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner* actor, const UnkVec3f* direction, bool force);
-
-struct UnkEntityBox {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 
 struct UnkFloorShockWaveBody_l7e6d80 {
     u8 pad_0x0[0xf9];

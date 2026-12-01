@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkMessage.h"
+#include "game/UnkPayload.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -12,13 +13,6 @@ using base::global::CStrId;
 struct UnkHashedString {
     u8 pad_0x0[0x30];
     u64 field_0x30;
-};
-
-struct UnkPayload {
-    u8 pad_0x0[0x10];
-    UnkPayload* field_0x10;
-    u8 pad_0x18[0x20];
-    CStrId field_0x38;
 };
 
 struct UnkHandler_390860 {

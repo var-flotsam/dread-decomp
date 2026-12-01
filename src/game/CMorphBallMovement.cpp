@@ -4,20 +4,11 @@
 // Holds fn_7100943118.
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMorphVec3.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// A 3D vector returned in memory (its user-provided copy keeps it out of registers).
-struct UnkMorphVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkMorphVec3() {}
-    UnkMorphVec3(const UnkMorphVec3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 // A box (minimum and maximum corner).
 struct UnkMorphBounds {

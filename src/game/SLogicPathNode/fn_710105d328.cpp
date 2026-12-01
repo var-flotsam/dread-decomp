@@ -9,37 +9,16 @@
 #include "base/math/CVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkCopyEntry.h"
+#include "game/UnkCopyOwner.h"
+#include "game/UnkInsertOwner.h"
 #include "game/UnkSetStatus.h"
+#include "game/UnkValueArg.h"
 #include "game/UnkValueHolder.h"
 #include "game/UnkValueType.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
-
-// The value is stored in place when its type fits in 8 bytes, unless kind is 1 (by reference).
-// The values a handler gets are consecutive.
-struct UnkValueArg {
-    void* storage;
-    UnkValueType* type;
-    u8 unk_0x10[0x4];
-    s32 kind;
-
-    template <class T>
-    const T& Get() const {
-        if (kind == 1 || type->size >= 9)
-            return *static_cast<const T*>(storage);
-        return *reinterpret_cast<const T*>(this);
-    }
-    // No value without a type.
-    template <class T>
-    const T* GetPtr() const {
-        if (!type)
-            return nullptr;
-        if (kind == 1 || type->size >= 9)
-            return static_cast<const T*>(storage);
-        return reinterpret_cast<const T*>(this);
-    }
-};
 
 static inline UnkSetStatus Done() {
     UnkSetStatus status;
@@ -51,18 +30,6 @@ static inline UnkSetStatus Done() {
 }
 
 struct UnkArgObj;
-
-struct UnkCopyEntry {
-    UnkStrIdMember id;
-    u8 unk_0x8[0x10];
-};
-
-struct UnkCopyOwner {
-    u8 unk_0x0[0xd0];
-    UnkCopyEntry* dst;
-    UnkStrIdMember* src;
-    u32 count;
-};
 
 // NON_MATCHING(minor): the source iterator and the pool pointer swap registers.
 
@@ -149,13 +116,6 @@ __attribute__((always_inline)) static inline UnkSetStatus EraseAt(UnkValueHolder
 // NON_MATCHING(minor): as fn_7100c07f58.
 
 struct UnkInsertTarget;
-
-struct UnkInsertOwner {
-    u8 unk_0x0[0x8];
-    UnkInsertTarget* target;  // the object itself is at 8
-    u8 unk_0x10[0x20];
-    bool dirty;
-};
 
 UnkSetStatus fn_710105d328(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
     UnkInsertOwner* owner = reinterpret_cast<UnkInsertOwner*>(holder->owner);

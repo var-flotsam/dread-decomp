@@ -24,18 +24,18 @@ const AttributeKey& refl_GetAttrKey() {
     return s_key;
 }
 
-// The same for keys with a non-zero u16 at +0x14 (0x100 seen).
-struct UnkReflAttrKeyFlags : AttributeKey {
-    UnkReflAttrKeyFlags(const base::global::CStrId& name, const CType* type, u32 targets, u16 flags)
+// The same for a key whose value goes into its element's digest (AttributeKey::hashed).
+struct HashedAttributeKey : AttributeKey {
+    HashedAttributeKey(const base::global::CStrId& name, const CType* type, u32 targets)
         : AttributeKey(name, type, targets) {
-        field_0x14 = flags;
+        hashed = true;
     }
 };
 
 template <class G>
-const AttributeKey& refl_GetAttrKeyFlags() {
-    static UnkReflAttrKeyFlags s_key(base::global::CStrId(UnkReflStatic<G>::name, true), UnkReflStatic<G>::type(),
-                                     UnkReflStatic<G>::targets, UnkReflStatic<G>::field_0x14);
+const AttributeKey& refl_GetHashedAttrKey() {
+    static HashedAttributeKey s_key(base::global::CStrId(UnkReflStatic<G>::name, true), UnkReflStatic<G>::type(),
+                                    UnkReflStatic<G>::targets);
     return s_key;
 }
 

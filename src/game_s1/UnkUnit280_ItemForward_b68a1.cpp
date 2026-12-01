@@ -2,17 +2,8 @@
 // a given id in an array of pointers and, when fn_7100202574 gives something for it, passes the other
 // two arguments on to fn_71002028c4; always false. Names and argument types are placeholders.
 #include "base/reflection.h"
+#include "game/UnkPtrArray.h"
 #include "types.h"
-
-// As src/game_s1/fn_71001fcd4c.cpp lays them out.
-struct UnkItem {
-    s32 id;
-};
-
-struct UnkPtrArray {
-    UnkItem** data;
-    u32 count;
-};
 
 __attribute__((always_inline)) static inline UnkItem* Find_b68a1(const UnkPtrArray* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {

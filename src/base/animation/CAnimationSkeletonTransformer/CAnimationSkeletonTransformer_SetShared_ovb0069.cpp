@@ -1,9 +1,10 @@
 // base::animation::CAnimationSkeletonTransformer's unit: sets the transformer's shared animation
 // (+0x8, the layout of CAnimationSkeletonTransformer_Ctor_b49.cpp): a new one is reset to time 0
-// (its vf_0x48) and marks +0x22; +0x21 is cleared. The flag and index the callers pass are unused.
+// (its vf_0x48) and marks +0x22; +0x21 is cleared. The flag, index and time the callers pass are unused.
 // Names and layouts are placeholders.
 #include <memory>
 
+#include "base/animation/CAnimationSkeletonTransformer.h"
 #include "types.h"
 
 struct UnkSkeletonAnim_ovb0069 {
@@ -28,7 +29,7 @@ struct UnkSkeletonTransformerSet_ovb0069 {
     bool field_0x22;
 };
 
-void CAnimationSkeletonTransformer_SetSharedPtr(void* obj, std::shared_ptr<void> value, bool flag, s64 index) {
+void CAnimationSkeletonTransformer_SetSharedPtr(void* obj, std::shared_ptr<void> value, bool flag, s64 index, f32 time) {
     auto* self = static_cast<UnkSkeletonTransformerSet_ovb0069*>(obj);
     self->shared = value;
     if (self->shared) {

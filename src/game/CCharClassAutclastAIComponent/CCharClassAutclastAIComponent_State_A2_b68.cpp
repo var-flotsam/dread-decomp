@@ -11,15 +11,17 @@
 // Declared as src/game/CCharClassRobotAIComponent/CCharClassRobotAIComponent_State.cpp defines it.
 struct UnkActor621;
 
+// True when the actor has a character class (+0x220) and it is in a track of the class the getter names.
+static inline bool IsInTrackOfClass(UnkActor* actor, const base::reflection::CClass* (*getter)()) {
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(actor->field_0x220);
+    return cls && fn_710117b348(cls, getter());
+}
+
 u32 fn_71003ba368(void* self, UnkActor* arg, UnkActor621* actor) {
     u32 state = fn_710041b180(self, arg, actor);
-    if (UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(arg->field_0x220)) {
-        if (fn_710117b348(cls, fn_7100ce9338()))
-            state = 2;
-        else if (UnkAnimationComponent* cls2 = static_cast<UnkAnimationComponent*>(arg->field_0x220))
-            return fn_710117b348(cls2, fn_7100bfca98()) ? 1 : state;
-    }
-    // Kept apart from the other return, as in the original.
-    asm("" : "+r"(state));
+    if (IsInTrackOfClass(arg, fn_7100ce9338))
+        return 2;
+    if (IsInTrackOfClass(arg, fn_7100bfca98))
+        return 1;
     return state;
 }

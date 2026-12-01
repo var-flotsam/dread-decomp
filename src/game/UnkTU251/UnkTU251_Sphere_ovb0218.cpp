@@ -34,7 +34,7 @@ void fn_71001bdd50(UnkSphereOwner_b218* self, const UnkVec3f* position) {
     source->position.x = position->x;
     source->position.y = position->y;
     source->position.z = position->z;
-    *(reinterpret_cast<u8*>(source) + 0x1b8) = 1;  // an untyped store: the source pointer is read again after it
+    source->field_0x1b8 = 1;  // a byte store: the source pointer is read again after it
     UnkVec3f center(0.0f, 0.0f, 0.0f);
     f32 radius = -1.0f;
     fn_710019fc40(reinterpret_cast<UnkSphereSource*>(self->source), &center, &radius);

@@ -14,6 +14,8 @@
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSmMachine_b61.h"
+#include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2553.h"
@@ -24,31 +26,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-typedef UnkSmState_b61* __attribute__((aligned(4))) UnkSmStatePtr_b61;
-
-struct UnkSmMachine_b61 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b61* previous, UnkSmState_b61* next);
-    virtual void vf_0x28(UnkSmState_b61* current, UnkSmState_b61* next);
-
-    u64 field_0x8;
-    UnkSmState_b61* current;
-    UnkSmState_b61* previous;
-    u32 count;
-    UnkSmStatePtr_b61 states[16];
-    u32 pending;
-    bool busy;
-};
-
-template <u32 Offset>
-struct UnkSmOwner_b61 {
-    u8 pad_0x0[Offset];
-    UnkSmMachine_b61 machine;
-};
 
 static inline bool FindState_b61(UnkSmMachine_b61* self, u32 id, UnkSmState_b61*& out) {
     out = FindStateById(self->states, self->count, id);

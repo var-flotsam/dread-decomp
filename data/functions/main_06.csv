@@ -850,7 +850,7 @@ address,size,name,name_source,subsystem,status
 0x710061bd3c,144,base::reflection::KeyElementValue<TPatterns>::refl_Destroy,reflection,engine/reflection,O
 0x710061bdcc,296,base::reflection::KeyElementValue<TPatterns>::refl_CopyAssign,reflection,engine/reflection,O
 0x710061bef4,48,base::reflection::KeyElementValue<TPatterns>::refl_MoveAssign,reflection,engine/reflection,O
-0x710061bf24,388,fn_710061bf24,unknown,engine/reflection?,U
+0x710061bf24,388,fn_710061bf24,unknown,engine/reflection?,O
 0x710061c0a8,80,fn_710061c0a8,unknown,engine/reflection?,O
 0x710061c0f8,96,fn_710061c0f8,unknown,engine/reflection?,O
 0x710061c158,12,base::reflection::ConstKeyElementValue<TPatterns>::refl_Equals,reflection,engine/reflection,O
