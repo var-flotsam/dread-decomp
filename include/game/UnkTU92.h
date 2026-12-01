@@ -14,4 +14,4 @@ struct UnkWriteStack_b0026;
 void InitReflValueListWithRoot(UnkWriteStack_b0026* self, UnkWriteRoot_b0026* root, u32 count);
 namespace base::serialization { enum class EDeserializeCollectionElementMode : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object asm("g_unk_7101d67c10");
-bool ReadReflListingTopEntryByKind(void* reader, u32 flags, UnkReadArg_b0026* arg, const base::global::CStrId* name);
+bool fn_71000ee9fc(void* reader, u32 flags, UnkReadArg_b0026* arg, const base::global::CStrId* name);

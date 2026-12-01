@@ -51,7 +51,7 @@ struct UnkMainMenuMember2f8_ovb0126 {
     UnkSoundHandle sound;  // 0x30
 };
 
-void DestroyMainMenuSoundMember(UnkMainMenuMember2f8_ovb0126* self) {
+void fn_7100b52460(UnkMainMenuMember2f8_ovb0126* self) {
     self->vtable = g_unk_7101a9d190 + 0x10;
     FadeOut(&self->sound);
     self->vtable = g_unk_7101a9c360 + 0x10;

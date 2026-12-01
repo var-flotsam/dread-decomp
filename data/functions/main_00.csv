@@ -627,7 +627,7 @@ address,size,name,name_source,subsystem,status
 0x7100015500,8,fn_7100015500,unknown,engine/base?,O
 0x7100015508,104,fn_7100015508,unknown,engine/base?,O
 0x7100015570,92,GetNextKeyedTableKeyAndEntry,inferred,engine/base?,O
-0x71000155cc,180,TryAppendMatrix44ToFixedArray,inferred,engine/base?,O
+0x71000155cc,180,fn_71000155cc,unknown,engine/base?,O
 0x7100015680,372,fn_7100015680,unknown,engine/base?,U
 0x71000157f4,496,fn_71000157f4,unknown,engine/base?,U
 0x71000159e4,392,fn_71000159e4,unknown,engine/base?,O
@@ -684,7 +684,7 @@ address,size,name,name_source,subsystem,status
 0x710001a39c,1180,fn_710001a39c,unknown,msapi?,O
 0x710001a838,124,fn_710001a838,unknown,unknown,O
 0x710001a8b4,624,fn_710001a8b4,unknown,unknown,O
-0x710001ab24,88,MakePathPairFromRegistryCallback,inferred,unknown,O
+0x710001ab24,88,fn_710001ab24,unknown,unknown,O
 0x710001ab7c,380,fn_710001ab7c,unknown,unknown,U
 0x710001acf8,332,fn_710001acf8,unknown,unknown,O
 0x710001ae44,236,fn_710001ae44,unknown,unknown,O
@@ -807,8 +807,8 @@ address,size,name,name_source,subsystem,status
 0x710001e310,48,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::core::AssetName>>::CopyAssign,reflection,engine/reflection,O
 0x710001e340,116,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::core::AssetName>>::MoveAssign,reflection,engine/reflection,O
 0x710001e3b4,308,fn_710001e3b4,unknown,unknown,O
-0x710001e4e8,324,ReserveStrIdPairVectorCapacity,inferred,engine/base?,O
-0x710001e62c,280,TruncateStrIdPathPairVector,inferred,engine/reflection?,O
+0x710001e4e8,324,fn_710001e4e8,unknown,engine/base?,O
+0x710001e62c,280,fn_710001e62c,unknown,engine/reflection?,O
 0x710001e744,300,fn_710001e744,unknown,engine/reflection?,O
 0x710001e870,616,base::global::CRntVector<base::core::AssetName>::InsertCopy,reflection,engine/base,O
 0x710001ead8,516,base::global::CRntVector<base::core::AssetName>::InsertMove,reflection,engine/base,U
@@ -909,7 +909,7 @@ address,size,name,name_source,subsystem,status
 0x7100022cd8,340,fn_7100022cd8,unknown,unknown,O
 0x7100022e2c,508,fn_7100022e2c,unknown,unknown,O
 0x7100023028,460,fn_7100023028,unknown,unknown,O
-0x71000231f4,312,ReserveCountedRefVector,inferred,unknown,O
+0x71000231f4,312,fn_71000231f4,unknown,unknown,O
 0x7100023330,172,fn_7100023330,unknown,unknown,O
 0x71000233e0,128,fn_71000233e0,unknown,unknown,O
 0x7100023460,4,base::core::CBaseObject::refl_AddAttributes,reflection,engine/base,O
@@ -1298,7 +1298,7 @@ address,size,name,name_source,subsystem,status
 0x710002f450,104,fn_710002f450,unknown,engine/base?,O
 0x710002f4c0,36,fn_710002f4c0,unknown,engine/base?,O
 0x710002f4e4,164,fn_710002f4e4,unknown,engine/base?,O
-0x710002f588,244,ConstructIdListCopyingNodesAndMovingCallbacks,inferred,engine/base?,O
+0x710002f588,244,fn_710002f588,unknown,engine/base?,O
 0x710002f67c,448,fn_710002f67c,unknown,engine/base?,O
 0x710002f83c,208,fn_710002f83c,unknown,engine/base?,O
 0x710002f90c,388,fn_710002f90c,unknown,engine/base?,O
@@ -1653,7 +1653,7 @@ address,size,name,name_source,subsystem,status
 0x71000719b4,228,base::input::TRumbleFileData::refl_CopyAssign,reflection,engine/base,O
 0x7100071a98,224,base::input::TRumbleFileData::refl_MoveAssign,reflection,engine/base,O
 0x7100071b80,556,InitRumbleReflectionStatics,inferred,engine/base?,O
-0x7100071dac,240,ConstructTunableRumbleEntry,inferred,engine/base?,O
+0x7100071dac,240,fn_7100071dac,unknown,engine/base?,O
 0x7100071e9c,84,fn_7100071e9c,unknown,engine/base?,O
 0x7100071ef0,320,fn_7100071ef0,unknown,engine/base?,O
 0x7100072030,8,fn_7100072030,unknown,engine/base?,O
@@ -1984,7 +1984,7 @@ address,size,name,name_source,subsystem,status
 0x7100080570,8,fn_7100080570,unknown,unknown,O
 0x7100080578,460,fn_7100080578,unknown,unknown,m
 0x7100080744,224,fn_7100080744,unknown,unknown,O
-0x7100080824,476,StringPool_Bucket,inferred,unknown,O
+0x7100080824,476,fn_7100080824,unknown,unknown,O
 0x7100080a00,316,fn_7100080a00,unknown,unknown,O
 0x7100080b3c,56,fn_7100080b3c,unknown,engine/base?,O
 0x7100080b74,4,fn_7100080b74,unknown,unknown,O
@@ -2225,7 +2225,7 @@ address,size,name,name_source,subsystem,status
 0x7100087498,20,fn_7100087498,unknown,engine/base?,O
 0x71000874ac,240,fn_71000874ac,unknown,engine/base?,O
 0x710008759c,52,fn_710008759c,unknown,engine/base?,O
-0x71000875d0,264,InsertObjectIntoStrIdMapByItsId,inferred,engine/base?,O
+0x71000875d0,264,fn_71000875d0,unknown,engine/base?,O
 0x71000876d8,104,fn_71000876d8,unknown,engine/base?,O
 0x7100087740,88,fn_7100087740,unknown,engine/base?,O
 0x7100087798,104,fn_7100087798,unknown,engine/base?,O
@@ -4508,9 +4508,9 @@ address,size,name,name_source,subsystem,status
 0x71000ccc5c,76,fn_71000ccc5c,unknown,engine/reflection?,O
 0x71000ccca8,144,fn_71000ccca8,unknown,engine/reflection?,O
 0x71000ccd38,76,fn_71000ccd38,unknown,engine/reflection?,O
-0x71000ccd84,144,AssignDefaultPoolStrIdFromRntString,inferred,engine/reflection?,O
+0x71000ccd84,144,fn_71000ccd84,unknown,engine/reflection?,O
 0x71000cce14,76,fn_71000cce14,unknown,engine/reflection?,O
-0x71000cce60,168,AssignFilePathStrIdFromRefCountedStringHandle,inferred,engine/reflection?,O
+0x71000cce60,168,fn_71000cce60,unknown,engine/reflection?,O
 0x71000ccf08,168,AssignCStrIdFromStringHolderHandle,inferred,engine/reflection?,O
 0x71000ccfb0,80,fn_71000ccfb0,unknown,engine/reflection?,O
 0x71000cd000,132,fn_71000cd000,unknown,engine/reflection?,O
@@ -5054,7 +5054,7 @@ address,size,name,name_source,subsystem,status
 0x71000d99d0,304,fn_71000d99d0,unknown,engine/reflection?,O
 0x71000d9b00,272,fn_71000d9b00,unknown,engine/reflection?,O
 0x71000d9c10,472,fn_71000d9c10,unknown,engine/reflection?,O
-0x71000d9de8,472,SwapEraseStrIdValueKeyedByStrIdAt,inferred,engine/reflection?,O
+0x71000d9de8,472,fn_71000d9de8,unknown,engine/reflection?,O
 0x71000d9fc0,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>>::Begin",reflection,engine/reflection,O
 0x71000d9fcc,20,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>>::End",reflection,engine/reflection,O
 0x71000d9fe0,224,fn_71000d9fe0,unknown,engine/reflection?,O
@@ -5105,7 +5105,7 @@ address,size,name,name_source,subsystem,status
 0x71000db40c,304,fn_71000db40c,unknown,engine/reflection?,O
 0x71000db53c,280,fn_71000db53c,unknown,engine/reflection?,O
 0x71000db654,472,fn_71000db654,unknown,engine/reflection?,O
-0x71000db82c,480,EraseKeyedFilePathIdSwappingLast,inferred,engine/reflection?,O
+0x71000db82c,480,fn_71000db82c,unknown,engine/reflection?,O
 0x71000dba0c,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CFilePathStrId>>::Begin",reflection,engine/reflection,O
 0x71000dba18,20,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CFilePathStrId>>::End",reflection,engine/reflection,O
 0x71000dba2c,228,fn_71000dba2c,unknown,engine/reflection?,O
@@ -5411,7 +5411,7 @@ address,size,name,name_source,subsystem,status
 0x71000e24b0,264,fn_71000e24b0,unknown,engine/reflection?,O
 0x71000e25b8,320,fn_71000e25b8,unknown,engine/reflection?,O
 0x71000e26f8,252,AssignRntStringVectorFromHeldString,inferred,engine/reflection?,O
-0x71000e2800,14236,InitBaseCollectionReflectionTypeStatics,inferred,engine/reflection?,O
+0x71000e2800,14236,fn_71000e2800,unknown,engine/reflection?,O
 0x71000e5f9c,4,fn_71000e5f9c,unknown,engine/reflection?,O
 0x71000e5fa0,4,fn_71000e5fa0,unknown,engine/reflection?,O
 0x71000e5fa4,4,fn_71000e5fa4,unknown,engine/reflection?,O
@@ -5537,7 +5537,7 @@ address,size,name,name_source,subsystem,status
 0x71000e9f00,280,fn_71000e9f00,unknown,unknown,O
 0x71000ea018,76,fn_71000ea018,unknown,engine/base?,O
 0x71000ea064,264,fn_71000ea064,unknown,unknown,O
-0x71000ea16c,304,ClearNamedListNodeBucketSet,inferred,unknown,O
+0x71000ea16c,304,fn_71000ea16c,unknown,unknown,O
 0x71000ea29c,216,fn_71000ea29c,unknown,unknown,O
 0x71000ea374,116,fn_71000ea374,unknown,game/components?,O
 0x71000ea3e8,96,fn_71000ea3e8,unknown,game/components?,O
@@ -5551,7 +5551,7 @@ address,size,name,name_source,subsystem,status
 0x71000eb420,512,fn_71000eb420,unknown,unknown,U
 0x71000eb620,8,fn_71000eb620,unknown,unknown,O
 0x71000eb628,412,fn_71000eb628,unknown,engine/reflection?,O
-0x71000eb7c4,424,EraseNamedSetNodeAtIterator,inferred,unknown,O
+0x71000eb7c4,424,fn_71000eb7c4,unknown,unknown,O
 0x71000eb96c,8,fn_71000eb96c,unknown,unknown,O
 0x71000eb974,8,fn_71000eb974,unknown,unknown,O
 0x71000eb97c,8,fn_71000eb97c,unknown,unknown,O
@@ -5610,7 +5610,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee4d0,24,fn_71000ee4d0,unknown,engine/reflection?,O
 0x71000ee4e8,1032,fn_71000ee4e8,unknown,engine/reflection?,U
 0x71000ee8f0,268,fn_71000ee8f0,unknown,engine/reflection?,U
-0x71000ee9fc,232,ReadReflListingTopEntryByKind,inferred,engine/reflection?,O
+0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
 0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,U
 0x71000eed30,332,fn_71000eed30,unknown,engine/reflection?,O
 0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,U
@@ -5750,7 +5750,7 @@ address,size,name,name_source,subsystem,status
 0x71000f639c,8,fn_71000f639c,unknown,unknown,O
 0x71000f63a4,4,fn_71000f63a4,unknown,unknown,O
 0x71000f63b0,952,fn_71000f63b0,unknown,unknown,m
-0x71000f6770,264,AddElapsedTimeToSoundSystemClock,inferred,unknown,O
+0x71000f6770,264,fn_71000f6770,unknown,unknown,O
 0x71000f6880,4,fn_71000f6880,unknown,unknown,O
 0x71000f6890,4,fn_71000f6890,unknown,unknown,O
 0x71000f6894,40,fn_71000f6894,unknown,unknown,O

@@ -793,7 +793,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     vb0.field_0x14 = true;
     vb0.flags = 0x38;
     vb0.allocator = GetDefaultAllocator();
-    ReserveCountedRefVector(&vb0, 0x18);
+    fn_71000231f4(&vb0, 0x18);
 
     self->field_0xf8 = 0;
     self->field_0x120 = 0;
@@ -1065,7 +1065,7 @@ struct UnkGfxDeviceConfig {
     bool field_0x19;
 };
 
-void* CreateModelInstanceInSceneRegistry(UnkGfxSceneRegistry* manager, UnkCountedResource* model, u32 a);
+void* fn_71001cb410(UnkGfxSceneRegistry* manager, UnkCountedResource* model, u32 a);
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
 
@@ -1283,18 +1283,18 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
     UnkResKey omni_key(g_unk_716e453ff8.name, CFilePathStrId("system/engine/models/lightsproxy/omni.bcmdl", true));
     UnkResRef omni = fn_71000ead80(g_unk_7101d472f8, &omni_key, 8, nullptr);
     UnkGfxSceneRegistry* manager = static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0);
-    self->light_proxies[0] = CreateModelInstanceInSceneRegistry(manager, AsRenderRes(omni.ptr), 0x1e);
+    self->light_proxies[0] = fn_71001cb410(manager, AsRenderRes(omni.ptr), 0x1e);
     self->light_proxies[1] = nullptr;
     UnkResKey spot_key(g_unk_716e453ff8.name, CFilePathStrId("system/engine/models/lightsproxy/spot.bcmdl", true));
     UnkResRef spot = fn_71000ead80(g_unk_7101d472f8, &spot_key, 8, nullptr);
     manager = static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0);
-    self->light_proxies[1] = CreateModelInstanceInSceneRegistry(manager, AsRenderRes(spot.ptr), 0x1e);
+    self->light_proxies[1] = fn_71001cb410(manager, AsRenderRes(spot.ptr), 0x1e);
     self->light_proxies[2] = nullptr;
     UnkResKey segment_key(g_unk_716e453ff8.name,
                           CFilePathStrId("system/engine/models/lightsproxy/segment.bcmdl", true));
     UnkResRef segment = fn_71000ead80(g_unk_7101d472f8, &segment_key, 8, nullptr);
     manager = static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0);
-    self->light_proxies[2] = CreateModelInstanceInSceneRegistry(manager, AsRenderRes(segment.ptr), 0x1e);
+    self->light_proxies[2] = fn_71001cb410(manager, AsRenderRes(segment.ptr), 0x1e);
 
     // The resolution scale: 1 docked, else the display's size relative to 1280.
     if (fn_7100132a10()) {
@@ -1477,7 +1477,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         if (self->field_0x317ae00[3]) {
             UnkMatrix44 projection;
             UnkCopyMatrix(&projection, camera->projection);
-            ScaleMatrixYByAspectRatioAndNegateElement7(&projection, fn_7100132fa0());
+            fn_710015bf40(&projection, fn_7100132fa0());
             fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae00[3], 4, 1, &projection, 1);
         }
         break;

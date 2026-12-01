@@ -2610,7 +2610,7 @@ address,size,name,name_source,subsystem,status
 0x710098ae04,424,fn_710098ae04,unknown,game/player?,m
 0x710098afac,4,fn_710098afac,unknown,game/player?,O
 0x710098afb0,1504,fn_710098afb0,unknown,game/player?,U
-0x710098b590,420,CSamusAirMovementState_ForwardRequestIfHasMagnetGlove,inferred,game/player?,O
+0x710098b590,420,fn_710098b590,unknown,game/player?,O
 0x710098b734,180,fn_710098b734,unknown,game/player?,O
 0x710098b7e8,4804,fn_710098b7e8,unknown,game/player?,U
 0x710098caac,192,fn_710098caac,unknown,game/player?,O
@@ -2620,7 +2620,7 @@ address,size,name,name_source,subsystem,status
 0x710098d034,1388,fn_710098d034,unknown,game/player?,U
 0x710098d5a0,392,fn_710098d5a0,unknown,game/player?,U
 0x710098d728,104,fn_710098d728,unknown,game/player?,O
-0x710098d790,240,CSamusAirMovementState_GetMorphBallTransition,inferred,game/player?,O
+0x710098d790,240,fn_710098d790,unknown,game/player?,O
 0x710098d880,20,fn_710098d880,unknown,game/player?,O
 0x710098d894,36,fn_710098d894,unknown,game/player?,O
 0x710098d8b8,400,fn_710098d8b8,unknown,game/player?,O
@@ -2849,7 +2849,7 @@ address,size,name,name_source,subsystem,status
 0x710099a084,948,fn_710099a084,unknown,game/player?,O
 0x710099a438,28,fn_710099a438,unknown,game/player?,O
 0x710099a454,36,fn_710099a454,unknown,game/player?,O
-0x710099a478,160,CSamusGrappleMovementState_ForwardFinalPullEndEventToKind4State,inferred,game/player?,O
+0x710099a478,160,fn_710099a478,unknown,game/player?,O
 0x710099a518,4,fn_710099a518,unknown,game/player?,O
 0x710099a51c,408,fn_710099a51c,unknown,game/player?,U
 0x710099a6b4,612,fn_710099a6b4,unknown,game/player?,O
@@ -4284,7 +4284,7 @@ address,size,name,name_source,subsystem,status
 0x71009e6b00,1180,fn_71009e6b00,unknown,game/player?,U
 0x71009e6f9c,64,fn_71009e6f9c,unknown,game/player?,O
 0x71009e6fdc,1008,fn_71009e6fdc,unknown,game/player?,U
-0x71009e73cc,384,GetMovementSpeedLimitAndDecayRate,inferred,game/player?,O
+0x71009e73cc,384,fn_71009e73cc,unknown,game/player?,O
 0x71009e754c,156,fn_71009e754c,unknown,game/player?,O
 0x71009e75e8,64,fn_71009e75e8,unknown,game/player?,O
 0x71009e7628,204,fn_71009e7628,unknown,game/player?,O
@@ -4374,7 +4374,7 @@ address,size,name,name_source,subsystem,status
 0x71009ee2f0,148,fn_71009ee2f0,unknown,game/player?,O
 0x71009ee384,828,fn_71009ee384,unknown,game/player?,O
 0x71009ee6c0,1908,fn_71009ee6c0,unknown,game/player?,U
-0x71009eee34,240,SetSamusLegOverrideKeyActive,inferred,game/player?,O
+0x71009eee34,240,fn_71009eee34,unknown,game/player?,O
 0x71009eef24,448,fn_71009eef24,unknown,game/player?,m
 0x71009ef0e4,44,fn_71009ef0e4,unknown,game/player?,O
 0x71009ef110,3724,fn_71009ef110,unknown,game/player?,U

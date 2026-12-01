@@ -2045,7 +2045,7 @@ address,size,name,name_source,subsystem,status
 0x7100772c98,24,fn_7100772c98,unknown,unknown,O
 0x7100772cb0,72,fn_7100772cb0,unknown,game/ai?,O
 0x7100772cf8,440,fn_7100772cf8,unknown,unknown,O
-0x7100772eb0,360,ConstructResolvedLinkToTarget,inferred,game?,O
+0x7100772eb0,360,fn_7100772eb0,unknown,game?,O
 0x7100773018,620,fn_7100773018,unknown,unknown,U
 0x7100773284,284,fn_7100773284,unknown,unknown,U
 0x71007733a0,748,fn_71007733a0,unknown,unknown,U
@@ -2320,12 +2320,12 @@ address,size,name,name_source,subsystem,status
 0x710077a478,164,fn_710077a478,unknown,unknown,O
 0x710077a51c,276,fn_710077a51c,unknown,unknown,O
 0x710077a630,208,fn_710077a630,unknown,unknown,O
-0x710077a700,300,AppendCallbackSetPairVectorEntry,inferred,engine/reflection?,O
+0x710077a700,300,fn_710077a700,unknown,engine/reflection?,O
 0x710077a82c,320,fn_710077a82c,unknown,unknown,O
 0x710077a96c,404,fn_710077a96c,unknown,engine/reflection?,O
 0x710077ab00,624,fn_710077ab00,unknown,unknown,O
 0x710077ad70,288,fn_710077ad70,unknown,unknown,O
-0x710077ae90,244,ResizeCallbackSetPairVector,inferred,unknown,O
+0x710077ae90,244,fn_710077ae90,unknown,unknown,O
 0x710077af84,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CCentralUnitComponent::SStartPointInfo>>::Begin,reflection,engine/reflection,O
 0x710077af90,20,fn_710077af90,unknown,unknown,O
 0x710077afa4,580,fn_710077afa4,unknown,unknown,O
@@ -3407,9 +3407,9 @@ address,size,name,name_source,subsystem,status
 0x71007adb3c,20,fn_71007adb3c,unknown,game/components?,O
 0x71007adb50,80,fn_71007adb50,unknown,game/components?,O
 0x71007adba0,72,fn_71007adba0,unknown,game/components?,O
-0x71007adbe8,80,InvokeCutsceneComponentTryLaunchCutscene,inferred,game/components?,O
+0x71007adbe8,80,fn_71007adbe8,unknown,game/components?,O
 0x71007adc38,68,fn_71007adc38,unknown,game/components?,O
-0x71007adc7c,408,PushSetTakePlayModeParamTypes,inferred,game/components?,O
+0x71007adc7c,408,fn_71007adc7c,unknown,game/components?,O
 0x71007ade14,148,fn_71007ade14,unknown,game/components?,O
 0x71007adea8,136,fn_71007adea8,unknown,game/components?,O
 0x71007adf30,220,base::reflection::refl_GetType<CCutscene*>,reflection,engine/reflection,O

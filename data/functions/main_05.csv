@@ -3563,7 +3563,7 @@ address,size,name,name_source,subsystem,status
 0x71005c0d10,356,fn_71005c0d10,unknown,game/ai?,O
 0x71005c0e74,136,fn_71005c0e74,unknown,game/ai?,O
 0x71005c0efc,48,fn_71005c0efc,unknown,game/ai?,O
-0x71005c0f2c,68,CountHydrogigaPartsWithValueAtOrAboveThreshold,inferred,game/ai?,O
+0x71005c0f2c,68,fn_71005c0f2c,unknown,game/ai?,O
 0x71005c0f70,152,fn_71005c0f70,unknown,game/ai?,O
 0x71005c1008,220,fn_71005c1008,unknown,game/ai?,O
 0x71005c10e4,232,fn_71005c10e4,unknown,game/ai?,U
@@ -3634,7 +3634,7 @@ address,size,name,name_source,subsystem,status
 0x71005c448c,4,fn_71005c448c,unknown,game/ai?,O
 0x71005c4490,4,fn_71005c4490,unknown,game/ai?,O
 0x71005c4494,412,fn_71005c4494,unknown,game/ai?,m
-0x71005c4630,500,ReserveHydrogigaKeyedTable,inferred,game/ai?,O
+0x71005c4630,500,fn_71005c4630,unknown,game/ai?,O
 0x71005c4824,4,fn_71005c4824,unknown,game/ai?,O
 0x71005c4828,400,fn_71005c4828,unknown,game/ai?,O
 0x71005c49b8,24,fn_71005c49b8,unknown,game/ai?,O
