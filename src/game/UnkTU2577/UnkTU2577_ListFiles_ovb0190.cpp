@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
@@ -31,8 +32,6 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         }
     }
 };
-
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 // Appends a counted copy of `id` (PushBack's growth, including its hang), stored bitwise.
 static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_path_pool>& id) {

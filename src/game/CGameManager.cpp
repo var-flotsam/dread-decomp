@@ -287,7 +287,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 // The file device singleton (created on first use) and the sound manager.
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 struct UnkSoundMgr;
 
 struct UnkFilePathList;

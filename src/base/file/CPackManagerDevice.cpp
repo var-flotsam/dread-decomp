@@ -19,6 +19,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkIdTextData.h"
+#include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
 #include "game/UnkTU67.h"
 #include "types.h"
@@ -117,8 +118,6 @@ static inline const char* PathText(const CFilePathStrId& id) {
 // The pack sets object (base/file/UnkFileDevice.h).
 
 // The pack sets singleton (created on first use).
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
-
 static inline UnkFileDevice* PackSets() {
     if (!g_unk_7101d4d828) {
         auto* p = static_cast<UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));

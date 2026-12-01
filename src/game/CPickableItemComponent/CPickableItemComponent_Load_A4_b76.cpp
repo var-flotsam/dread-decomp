@@ -3,12 +3,10 @@
 // are placeholders.
 #include "base/global/CRntFile.h"
 #include "game/CActorComponent.h"
+#include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CRntFile;
-
-// As src/game/CTargetComponent/CTargetComponent_c2_2.cpp declares it.
-void fn_710007ca94(CRntFile* file, char* buf);
 
 struct UnkPickableItem_A4_b76;
 

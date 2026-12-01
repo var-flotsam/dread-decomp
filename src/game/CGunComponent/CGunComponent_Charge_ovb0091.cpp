@@ -39,7 +39,6 @@ struct UnkFlagged;
 struct UnkParent;
 struct UnkGlobal2;
 void fn_7100841838(base::UnkCountedDeferredSet<void>* self, void* value);
-void fn_710007ca94(CRntFile*, char*);
 
 // A weapon of one of the slots. Its virtual methods are called by slot offset (VCall).
 struct UnkGunWeapon_ovb0091 {

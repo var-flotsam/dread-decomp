@@ -3,13 +3,11 @@
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CRntFile.h"
 #include "game/UnkComponent.h"
+#include "game/UnkTU56.h"
 
 using namespace unk_prop;
 using base::global::CRntFile;
 using base::global::CRntString;
-
-// Reads a string from the stream into `buf`.
-void fn_710007ca94(CRntFile* file, char* buf);
 
 struct UnkObj_71011823a4 {
     u8 unk_0x0[0x40];

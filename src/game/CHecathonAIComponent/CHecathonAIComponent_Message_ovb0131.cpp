@@ -10,15 +10,12 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/CCharClassHecathonAIComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CHecathonPlanktonFXComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"
-
-using base::reflection::UnkTunable;
-// As src/game/CHecathonAIComponent/CHecathonAIComponent_Timeline_b60.cpp declares it.
-extern UnkTunable g_unk_71726e8d00;
 
 struct UnkSclawkAI_b44a2;
 struct UnkSclawkMessage_b44a2;
