@@ -152,7 +152,8 @@ Readable source (the project's rules):
 - A barrier (asm("" : "+r"(x)), asm volatile("" ::: "memory")), an offset cast (*(u32*)((char*)p + 0x10)),
   `volatile`, an empty `if (...) {}`, an inlining attribute, a union around a member or a goto usually stands
   for a missing helper, a wrong member or local type, or two variables merged into one. Never add one of these.
-- No inline asm, no __attribute__, no #pragma, no new goto, no memcpy or memset standing in for a member store.
+- No inline asm, no __attribute__, no #pragma, no new goto, no memcpy or memset standing in for a member store,
+  no `__atomic_*` builtin or `__builtin_assume` standing in for a barrier.
 - Never define a union, named or anonymous, whatever it would hold (two views of a member, a variant's
   storage). A union type that a header shown defines may be used, by its name.
 - A local never set is never read, passed or returned.
@@ -206,7 +207,10 @@ declare the function `virtual` in your type (vf_0x<offset>, the slots before it 
 - an offset cast, a byte pointer plus a constant, a byte-array member that is not padding, memcpy or memset \
 for a member store: give the object a struct with typed members;
 - a callee called through a cast of its address to another signature: call it as it is declared;
-- a second struct for an object a header shown already describes, or a copy of such a struct under a new name."""
+- a second struct for an object a header shown already describes, or a copy of such a struct under a new name: \
+also through a cast of a member, a call's result or a global, or a struct derived from it that pads past it;
+- a void* or padding member declared only to take its address; `__atomic_*` or `__builtin_assume` in place of \
+a barrier."""
 
 DECLARED = """\
 The function is declared already, as below. Its return type and its parameter types are fixed by that: write \
@@ -257,6 +261,10 @@ FORBIDDEN = {
     "volatile": re.compile(r"\bvolatile\b"),
     "a pragma": re.compile(r"#\s*pragma\b"),
     "an untyped store": re.compile(r"\b(?:__builtin_)?mem(?:cpy|set|move)\s*\("),
+    # what round-4 candidates put in place of a barrier or `volatile`: the same steering under another name (the
+    # acquire load of a static local's guard byte is how the tree spells that guard, and stays allowed)
+    "an atomic builtin": re.compile(r"\b__(?:atomic|sync)_\w+\s*\((?![^;]*__ATOMIC_ACQUIRE)|\bstd::atomic\b"),
+    "an assumption": re.compile(r"\b__builtin_assume(?:_aligned)?\s*\("),
 }
 _state: dict = {}
 
@@ -418,12 +426,21 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     views = sorted(set(fd.second_views(new_m, known_m)) - set(fd.second_views(old_m, known_m)))
     if views:
         return f"a second view of a struct the file or headers define: {views[0]}"
+    views = sorted(set(fd.views_of_values(new_m, known_m)) - set(fd.views_of_values(old_m, known_m)))
+    if views:
+        return f"a second view of a struct the file or headers define: {views[0]}"
     copies = sorted(set(fd.duplicate_structs(new_m, usable)) - set(fd.duplicate_structs(old_m, usable)))
     if copies:
         return f"a struct that repeats one a header shown defines: {copies[0]}"
     empty = sorted(set(fd.empty_member_types(new_m)) - set(fd.empty_member_types(old_m)))
     if empty:
         return f"an empty struct as a member type: {empty[0]}"
+    padded = sorted(set(fd.padded_derivations(new_m, known_m)) - set(fd.padded_derivations(old_m, known_m)))
+    if padded:
+        return f"a view that derives from a struct the file or headers define and pads past it: {padded[0]}"
+    taken_only = sorted(set(fd.address_only_members(new_m)) - set(fd.address_only_members(old_m)))
+    if taken_only:
+        return f"a member made up only to take its address: {taken_only[0]}"
     invented = sorted(set(fd.invented_names(new_m, known_m + "\n" + old_m)))
     if invented:
         return f"an invented name in a new type (not Unk.../field_0x...): {invented[0]}"
