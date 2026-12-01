@@ -7,8 +7,6 @@
 
 struct UnkStateSink;
 struct UnkStateKey;
-struct UnkEnumType;
-extern UnkEnumType g_unk_71729f0248;
 
 struct UnkMapSoundHandle_b47a3 {
     void* ref;

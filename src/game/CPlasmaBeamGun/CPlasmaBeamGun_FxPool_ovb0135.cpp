@@ -122,7 +122,6 @@ void fn_7100851d6c(UnkFxCache* cache, const CFilePathStrId* path, u32 kind, bool
 }
 
 void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135* self);
-void CPowerBeamGun_ReleaseEffects(UnkPlasmaBeamGun_ovb0135* self);
 
 static inline UnkFxCache* FxCache() {
     if (!g_unk_71726b0cd8) {

@@ -12,7 +12,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 
 struct UnkTrackTime_ovb0082 {
     u64 key;
