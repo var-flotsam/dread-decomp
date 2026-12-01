@@ -3,6 +3,7 @@
 // at or below the goal), else the base's (fn_710110f318). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2702.h"
@@ -10,15 +11,6 @@
 #include "types.h"
 
 using base::math::CVector2D;
-
-template <class R, class... A>
-struct UnkNavMeshCallback {
-    void* ctx;
-    R (*fn)(void* ctx, A... args);
-
-    explicit operator bool() const { return fn != nullptr; }
-    R operator()(A... args) const { return fn(ctx, args...); }
-};
 
 struct UnkDirectionFilter;
 struct UnkNavMeshSideSegment;

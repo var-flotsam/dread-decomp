@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CLightsDef.h"
+#include "game/UnkClearedArray_untyped.h"
 #include "game/UnkLightsArray_b42a3.h"
 #include "game/UnkLightsElem_b42a3.h"
 #include "game/UnkTU2528.h"
@@ -56,25 +57,6 @@ struct UnkLightsRecord_ovb0078 {
 void fn_7100da1508(UnkLightsArray_b42a3* self, u32 capacity) {
     reinterpret_cast<base::global::CRntVector<UnkLightsRecord_ovb0078>*>(self)->Reserve(capacity);
 }
-
-// As src/game/CLightManager/fn_7100e0ccf8.cpp declares it.
-struct UnkClearedArray {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    __attribute__((always_inline)) ~UnkClearedArray() {
-        if (data) {
-            fn_7100da0870(this, 0);
-            allocator->vf_0x48(data);
-            capacity = 0;
-        }
-    }
-};
 
 // Shrinks the array to `count` records (it never grows it).
 void fn_7100da0870(UnkClearedArray* self, u32 count) {
