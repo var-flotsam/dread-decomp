@@ -35,7 +35,7 @@ void fn_71006eb484(UnkSelf_71006eb484* self, UnkWeakTarget* other);
 
 struct UnkRefl_fn_71004daf78;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(void*);
 
 struct UnkCoreXName_l4dadec {
     u8 unk_0x0[0x10];

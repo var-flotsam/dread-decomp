@@ -20,11 +20,11 @@ struct UnkLinkList;
 
 struct UnkRefl_fn_7100a683a4;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(void*);
 struct UnkRefl_fn_7100a58d88;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(void*);
 
 void fn_7100c95134();  // the list callback

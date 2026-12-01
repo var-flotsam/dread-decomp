@@ -16,7 +16,7 @@
 
 struct UnkRefl_fn_7100a48b60;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(void*);
 
 // The actor's logic shape (the "LOGICSHAPE" component fn_7100a48b60 finds) as seen here.

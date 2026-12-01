@@ -7,18 +7,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkArgument.h"
 #include "game/UnkDefIterValue.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "types.h"
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-template <class T>
-struct UnkArgument {
-    u8 unk_0x0[8];
-    T* field_0x8;
-};
 
 __attribute__((always_inline)) static inline UnkReflValue GetRulesSet(UnkArgument<UnkDefIterValue<0x10>>* argument) {
     void* def = argument->field_0x8->Get();

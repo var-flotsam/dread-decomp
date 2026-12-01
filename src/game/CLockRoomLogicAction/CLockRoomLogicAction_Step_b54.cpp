@@ -28,7 +28,7 @@ struct UnkEntry_710013c3c8;
 
 struct UnkRefl_fn_7100da3630;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100da3630>(void*);
 
 // The handle's target (base::UnkRefCounted's layout); its actor is at +0x10.

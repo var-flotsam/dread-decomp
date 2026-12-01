@@ -43,7 +43,7 @@ struct UnkActorPosition {
 
 struct UnkRefl_fn_710068b1ec;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710068b1ec>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710068b1ec>(void*);
 
 struct UnkSpitName_l68af10 {
     u8 unk_0x0[0x10];

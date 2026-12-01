@@ -16,7 +16,7 @@ void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self,
 
 struct UnkRefl_fn_710031cd8c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
 extern void* const g_unk_71727438f8 __attribute__((visibility("hidden")));  // the colliders' key

@@ -12,7 +12,7 @@
 struct CActor;
 
 struct UnkRefl_fn_7100a16450;
-extern template base::reflection::UnkReflObject*
+extern template base::reflection::ReflectedObject*
 base::reflection::refl_FindTypedHidden<UnkRefl_fn_7100a16450>(void*);
 
 struct UnkCaterzillaSpawnPoint_la16300 : CSpawnPointComponent {

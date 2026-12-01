@@ -21,7 +21,7 @@ extern __attribute__((visibility("hidden"))) u64 g_unk_71726af4b8;
 
 struct UnkRefl_fn_710030d850;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710030d850>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710030d850>(void*);
 
 // A counted reference held by a hit.
 struct UnkHitRef_l30d464 {
