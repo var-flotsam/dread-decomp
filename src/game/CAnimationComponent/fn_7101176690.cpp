@@ -1,6 +1,8 @@
 // Looks up an entry by key in a parallel key/value array, then forwards the request with the entry's field_0x70.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkS12.h"
+#include "game/UnkS16.h"
 #include "types.h"
 
 struct UnkEntry_7101176690 {
@@ -33,8 +35,6 @@ struct alignas(8) UnkFlags_7101176ea8 {
     UnkFlags_7101176ea8(u32 v) : value(v) {}
     UnkFlags_7101176ea8(const UnkFlags_7101176ea8& o) : value(o.value) {}
 };
-struct UnkS16 { u64 a, b; };
-struct UnkS12 { u64 a; u32 b; };
 
 struct UnkStruct_7101176ea8;
 

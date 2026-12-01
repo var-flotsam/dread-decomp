@@ -10,6 +10,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
+#include "game/UnkRef_c3.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2704.h"
@@ -124,14 +125,6 @@ void fn_7101128e88(CSpawnPointComponent* self, void* shape) {
 
 struct UnkCountedCamera_ovb0171 : base::UnkRefCounted {
     void* field_0x10;
-};
-
-struct UnkRef_c3 {
-    UnkCountedCamera_ovb0171* ptr;
-    ~UnkRef_c3() {
-        if (ptr && --ptr->ref_count == 0)
-            delete ptr;
-    }
 };
 
 struct UnkCameraHolder_ovb0171 {
