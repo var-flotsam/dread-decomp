@@ -27,7 +27,7 @@ struct UnkRefListVariant_b56 {
     UnkRefListVariant_b56() {}
     ~UnkRefListVariant_b56() {}
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.~UnkIdRefObject_b56();
@@ -39,7 +39,7 @@ struct UnkRefListVariant_b56 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:

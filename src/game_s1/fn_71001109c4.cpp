@@ -51,7 +51,7 @@ UnkReflValue fn_7100110a98(void*, char* obj) {
 
 // Invokers of the same shape in other units: a value built after the work, with its type's getter.
 template <const base::reflection::CType* (*Getter)(), class T>
-__attribute__((always_inline)) static inline UnkReflValue MakeValue(T value) {
+static inline UnkReflValue MakeValue(T value) {
     const base::reflection::CType* type = Getter();
     UnkReflValue r;
     r.kind = 2;
@@ -65,7 +65,7 @@ static inline char* Target(char* obj) { return *reinterpret_cast<char**>(obj + 8
 
 // Clear a word of the object and return 1 as an int.
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue ClearWord(char* obj) {
+static inline UnkReflValue ClearWord(char* obj) {
     *reinterpret_cast<u32*>(Target(obj) + Offset) = 0;
     return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
@@ -76,7 +76,7 @@ UnkReflValue fn_7100f0f2dc(void*, char* obj) { return ClearWord<0xf0>(obj); }
 
 // Step the same words up or down by one (and return 1 as an int).
 template <u32 Offset, s32 Delta>
-__attribute__((always_inline)) static inline UnkReflValue StepWord(char* obj) {
+static inline UnkReflValue StepWord(char* obj) {
     *reinterpret_cast<s32*>(Target(obj) + Offset) += Delta;
     return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
@@ -101,7 +101,7 @@ UnkReflValue fn_71007a0bdc(void*, char* obj) {
 bool fn_710020c4a8(void* self);
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue SubFlag(char* obj) {
+static inline UnkReflValue SubFlag(char* obj) {
     char* p = *reinterpret_cast<char**>(Target(obj) + 0x58);
     return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710020c4a8(p + Offset));
 }
@@ -158,7 +158,7 @@ s32 fn_7101173ddc(void* self, const void* value);
 s32 fn_710117a018(void* self, const void* value);
 
 template <class R, R (*Method)(void*, const void*)>
-__attribute__((always_inline)) static inline s32 ReturningZero(void* self, const void* value) {
+static inline s32 ReturningZero(void* self, const void* value) {
     Method(self, value);
     return 0;
 }

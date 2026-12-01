@@ -25,7 +25,7 @@ struct UnkArrayBase_710014a86c {
 };
 
 template <bool Deleting>
-__attribute__((always_inline)) static inline void DestroyBase(UnkArrayBase_710014a86c* self) {
+static inline void DestroyBase(UnkArrayBase_710014a86c* self) {
     self->vtable = unk_7101a1cd10 + 0x10;
     if (self->data) {
         self->count = 0;
@@ -40,7 +40,7 @@ struct UnkArrayHolder_710014a86c : UnkArrayBase_710014a86c {
 };
 
 template <bool Deleting>
-__attribute__((always_inline)) static inline void Destroy(UnkArrayHolder_710014a86c* self) {
+static inline void Destroy(UnkArrayHolder_710014a86c* self) {
     self->vtable = unk_7101a1cda0 + 0x10;
     fn_7100014e88(self->member);
     DestroyBase<Deleting>(self);
@@ -83,7 +83,7 @@ struct UnkTwoMembers_7100149cc0 : UnkArrayBase_710014a86c {
 };
 
 template <bool Deleting>
-__attribute__((always_inline)) static inline void Destroy(UnkTwoMembers_7100149cc0* self) {
+static inline void Destroy(UnkTwoMembers_7100149cc0* self) {
     self->vtable = unk_7101a1cca8 + 0x10;
     fn_7100014e88(self->member_0x78);
     fn_7100014e88(self->member_0x40);
@@ -114,7 +114,7 @@ struct UnkOwningArray_710014c3d4 : UnkArrayBase_710014a86c {
 };
 
 template <bool Deleting>
-__attribute__((always_inline)) static inline void Destroy(UnkOwningArray_710014c3d4* self) {
+static inline void Destroy(UnkOwningArray_710014c3d4* self) {
     self->vtable = unk_7101a1d258 + 0x10;
     UnkOwnedObject** p = self->objects;
     for (UnkOwnedObject** end = p + self->object_count; p != end; ++p) {
@@ -151,7 +151,7 @@ struct UnkArray_710014c1e8 {
     u8 pad_0x10[0x10];
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkArray_710014c1e8() {
+    ~UnkArray_710014c1e8() {
         if (data) {
             count = 0;
             allocator->Free(data);
@@ -173,7 +173,7 @@ struct UnkHashedList_710014c1e8 {
     UnkListNode_710014c1e8* tail;
     UnkListNode_710014c1e8* head;
 
-    __attribute__((always_inline)) ~UnkHashedList_710014c1e8() {
+    ~UnkHashedList_710014c1e8() {
         if (size) {
             for (UnkListNode_710014c1e8* n = head; n;) {
                 UnkListNode_710014c1e8* next = n->next;
@@ -233,7 +233,7 @@ struct UnkTwoBasesInit_710014b810 {
 static_assert(offsetof(UnkTwoBasesInit_710014b810, array_0xf0) == 0xf0, "layout");
 
 template <class T>
-__attribute__((always_inline)) static inline void ResizeZeroed(base::global::CRntVector<T>* v, u32 n) {
+static inline void ResizeZeroed(base::global::CRntVector<T>* v, u32 n) {
     if (v->count < n) {
         v->Reserve(n);
         __builtin_memset(v->data + v->count, 0, (u64)(n - v->count) * sizeof(T));

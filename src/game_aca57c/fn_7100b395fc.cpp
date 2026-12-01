@@ -25,7 +25,7 @@ struct UnkRefObject_b395fc {
 struct UnkRefPtr_b395fc {
     UnkRefObject_b395fc* ptr;
 
-    __attribute__((always_inline)) ~UnkRefPtr_b395fc() {
+    ~UnkRefPtr_b395fc() {
         if (UnkRefObject_b395fc* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
@@ -36,10 +36,10 @@ struct UnkRefPtr_b395fc {
 struct UnkNameHolder {
     CRntString name;
 
-    __attribute__((always_inline)) ~UnkNameHolder() { CRntString_Clear(&name); }
+    ~UnkNameHolder() { CRntString_Clear(&name); }
 };
 
-__attribute__((always_inline)) static inline void SetVtable(void* self, void** vtable) {
+inline static inline void SetVtable(void* self, void** vtable) {
     *reinterpret_cast<void***>(self) = vtable + 2;
 }
 
@@ -55,20 +55,20 @@ struct UnkNamedBase_b395fc : UnkNamedRoot {
     UnkNameHolder holder;
     u64 field_0xa0[10];
 
-    __attribute__((always_inline)) ~UnkNamedBase_b395fc() { SetVtable(this, g_unk_7101a9c8e0); }
+    ~UnkNamedBase_b395fc() { SetVtable(this, g_unk_7101a9c8e0); }
 };
 
 struct UnkNamedWithId : UnkNamedBase_b395fc {
     u64 field_0xf0;
     UnkStrIdTwoStep id;
 
-    __attribute__((always_inline)) ~UnkNamedWithId() { SetVtable(this, g_unk_7101a9ca40); }
+    ~UnkNamedWithId() { SetVtable(this, g_unk_7101a9ca40); }
 };
 
 struct UnkNamedWithRef : UnkNamedBase_b395fc {
     UnkRefPtr_b395fc ref;
 
-    __attribute__((always_inline)) ~UnkNamedWithRef() { SetVtable(this, g_unk_7101a9cb48); }
+    ~UnkNamedWithRef() { SetVtable(this, g_unk_7101a9cb48); }
 };
 
 // The two classes with the pointer and a string id: the same members, each its own vtable.
@@ -76,7 +76,7 @@ template <void** Vtable>
 struct UnkNamedWithRefIdT : UnkNamedWithRef {
     UnkStrIdTwoStep id;
 
-    __attribute__((always_inline)) ~UnkNamedWithRefIdT() { SetVtable(this, Vtable); }
+    inline ~UnkNamedWithRefIdT() { SetVtable(this, Vtable); }
 };
 using UnkNamedWithRefId = UnkNamedWithRefIdT<g_unk_7101a9c938>;
 using UnkNamedWithRefId2 = UnkNamedWithRefIdT<g_unk_7101a9c888>;

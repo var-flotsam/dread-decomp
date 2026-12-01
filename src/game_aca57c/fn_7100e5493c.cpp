@@ -29,11 +29,11 @@ struct UnkU16Array {
     base::IAllocator* allocator;
 
     // base::global::CRntVector's defaults.
-    __attribute__((always_inline)) UnkU16Array()
+    UnkU16Array()
         : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(0xf),
           allocator(GetDefaultAllocator()) {}
     // Takes the settings, reserves the source's capacity and copies the elements.
-    __attribute__((always_inline)) UnkU16Array(const UnkU16Array& other)
+    UnkU16Array(const UnkU16Array& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
@@ -49,14 +49,14 @@ struct UnkU16Array {
         __builtin_memcpy(data, other.data, (u64)other.count * sizeof(u16));
         count = other.count;
     }
-    __attribute__((always_inline)) UnkU16Array(UnkU16Array&& other)
+    UnkU16Array(UnkU16Array&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
           field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
         other.data = nullptr;
         other.count = 0;
         other.capacity = 0;
     }
-    __attribute__((always_inline)) ~UnkU16Array() {
+    ~UnkU16Array() {
         if (data) {
             count = 0;
             allocator->Free(data);
@@ -76,10 +76,10 @@ struct UnkRecord60_7100e5493c {
 
     UnkRecord60_7100e5493c() = default;
 
-    __attribute__((always_inline)) UnkRecord60_7100e5493c(const UnkRecord60_7100e5493c& other)
+    UnkRecord60_7100e5493c(const UnkRecord60_7100e5493c& other)
         : field_0x0(other.field_0x0), field_0x28(other.field_0x28), field_0x50(other.field_0x50),
           field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-    __attribute__((always_inline)) UnkRecord60_7100e5493c(UnkRecord60_7100e5493c&& other)
+    UnkRecord60_7100e5493c(UnkRecord60_7100e5493c&& other)
         : field_0x0(static_cast<UnkPart48&&>(other.field_0x0)),
           field_0x28(static_cast<UnkU16Array&&>(other.field_0x28)), field_0x50(other.field_0x50),
           field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
@@ -164,7 +164,7 @@ struct UnkRecord60Pair {
     Key key;
     UnkRecord60_7100e5493c value;
 
-    __attribute__((always_inline)) UnkRecord60Pair(const Key& key, const UnkRecord60_7100e5493c& value)
+    inline UnkRecord60Pair(const Key& key, const UnkRecord60_7100e5493c& value)
         : key(key), value(value) {}
 };
 
@@ -185,7 +185,7 @@ void fn_7100e54000(UnkRecord60Pair<u64>* self, const UnkRecord60Pair<u64>* other
 // An iterator over keyed records re-pointing its current value at its key and record, or
 // resetting it when there is none (base::refl_IterSync with the value's reset inlined).
 template <class Key>
-__attribute__((always_inline)) static inline void Sync(base::UnkCollectionIter<UnkRecord60_7100e5493c, Key>* it) {
+static inline void Sync(base::UnkCollectionIter<UnkRecord60_7100e5493c, Key>* it) {
     using Pair = typename base::UnkIterValue<UnkRecord60_7100e5493c, Key>::Value;
     base::UnkIterValue<UnkRecord60_7100e5493c, Key>& cur = it->current;
     if (UnkRecord60_7100e5493c* element = it->element) {

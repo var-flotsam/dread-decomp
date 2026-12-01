@@ -12,7 +12,7 @@ using namespace base::global;
 struct UnkString30_e6c960 {
     u64 field_0x0[6];
 
-    __attribute__((always_inline)) ~UnkString30_e6c960() { CRntString_Destroy(reinterpret_cast<CRntString*>(this)); }
+    ~UnkString30_e6c960() { CRntString_Destroy(reinterpret_cast<CRntString*>(this)); }
 };
 
 struct UnkIdsString {

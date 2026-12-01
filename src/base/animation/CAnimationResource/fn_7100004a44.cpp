@@ -21,7 +21,7 @@ struct UnkReleasedStrIdArray_004a44 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkReleasedStrIdArray_004a44() {
+    ~UnkReleasedStrIdArray_004a44() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkStrIdTwoStep();

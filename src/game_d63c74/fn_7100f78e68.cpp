@@ -8,7 +8,7 @@
 #include "types.h"
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-__attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
+inline static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
     base::global::StringPoolEntry* empty = &g_string_pool->empty;
@@ -16,7 +16,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* se
 }
 
 template <class Y>
-__attribute__((always_inline)) static inline UnkValuePairRef<UnkStrIdTwoStep, Y>* MoveAssignSet(
+static inline UnkValuePairRef<UnkStrIdTwoStep, Y>* MoveAssignSet(
     UnkValuePairRef<UnkStrIdTwoStep, Y>* self, UnkValuePairRef<UnkStrIdTwoStep, Y>* other) {
     if (other->state == 1) {
         MoveAssign(&self->GetX(), &other->values.x);
@@ -35,7 +35,7 @@ __attribute__((always_inline)) static inline UnkValuePairRef<UnkStrIdTwoStep, Y>
         name& operator=(const name& other);                                          \
     };                                                                               \
     void assign(name* self, const name* other);                                      \
-    __attribute__((always_inline)) inline name& name::operator=(const name& other) { \
+    inline inline name& name::operator=(const name& other) { \
         assign(this, &other);                                                        \
         return *this;                                                                \
     }

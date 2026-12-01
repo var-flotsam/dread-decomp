@@ -29,7 +29,7 @@ struct UnkMapIter {
 
     void Advance();
 
-    __attribute__((always_inline)) ~UnkMapIter() {
+    inline ~UnkMapIter() {
         switch (kind) {
         case 1:
             Destroy(entry.value);
@@ -44,7 +44,7 @@ struct UnkMapIter {
 };
 
 template <u32 ValueSize, void (*Destroy)(void*)>
-__attribute__((always_inline)) inline void End(UnkMapIter<ValueSize, Destroy>* out) {
+inline void End(UnkMapIter<ValueSize, Destroy>* out) {
     UnkMapIter<ValueSize, Destroy> it;
     it.node = nullptr;
     it.kind = 0;

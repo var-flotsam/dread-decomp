@@ -22,7 +22,7 @@ using base::global::CFilePathStrId;
 
 // As src/base/UnkResRegistry.cpp defines it: the copy reserves the source's capacity (fn_7100018450)
 // and appends the ids one by one.
-__attribute__((always_inline)) inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
+inline inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
     : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
       flags(other.flags), allocator(other.allocator) {
     fn_7100018450(this, other.capacity);
@@ -147,7 +147,7 @@ struct UnkAssetBody_b0129 {
 static_assert(__builtin_offsetof(UnkAssetBody_b0129, source) == 0x40, "layout");
 
 // The asset's destructor: the members in reverse order, then the base destructor.
-__attribute__((flatten)) void fn_7100016f88(void* obj) {
+void fn_7100016f88(void* obj) {
     UnkAssetBody_b0129* self = static_cast<UnkAssetBody_b0129*>(obj);
     self->vtable = g_unk_7101a19478 + 0x10;
     self->source.~UnkAssetPathId();

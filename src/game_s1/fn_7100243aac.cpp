@@ -34,7 +34,7 @@ struct UnkOwnedPtr_7100243aac {
         UnkOwned_7100243aac* ptr;
     };
 
-    __attribute__((always_inline)) ~UnkOwnedPtr_7100243aac() {
+    ~UnkOwnedPtr_7100243aac() {
         UnkOwned_7100243aac* old = ptr;
         ptr = nullptr;
         if (old) {

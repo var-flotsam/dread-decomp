@@ -50,7 +50,7 @@ struct UnkContainer_7100778228 {
     u64 field_0x30;
     UnkRefCounted_7100778228* ref;
 
-    __attribute__((always_inline)) ~UnkContainer_7100778228() {
+    ~UnkContainer_7100778228() {
         vtable = &unk_7101a20950[2];
         if (UnkRefCounted_7100778228* held = ref; held && --held->ref_count == 0)
             held->vf_0x10();

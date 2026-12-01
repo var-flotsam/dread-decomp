@@ -26,7 +26,7 @@ struct UnkRegMap_ovb0108 {
     u32 bucket_capacity;           // 0x1c
     u8 pad_0x20[0x28];
 
-    __attribute__((always_inline)) bool Contains(u64 key) {
+    bool Contains(u64 key) {
         if (bucket_count == 0)
             return false;
         u32 i = ((u32)(key >> 32) ^ (u32)key) % bucket_capacity;

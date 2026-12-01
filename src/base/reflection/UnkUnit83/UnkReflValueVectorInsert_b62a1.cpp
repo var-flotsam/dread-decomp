@@ -36,8 +36,8 @@ struct UnkStringElem_b62a1 {
 
 // base::global::CRntVector::Insert with the new element copied in (the header's moves it).
 template <class T>
-__attribute__((always_inline)) static inline void InsertCopy_b62a1(base::global::CRntVector<T>* self, const T& value,
-                                                                   u32 index) {
+static inline void InsertCopy_b62a1(base::global::CRntVector<T>* self, const T& value,
+                                    u32 index) {
     u32 cap = self->capacity;
     u32 n = self->count;
     T* p;
