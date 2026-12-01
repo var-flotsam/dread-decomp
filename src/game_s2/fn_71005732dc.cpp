@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -33,7 +34,6 @@ struct UnkComponent_5732dc {
     u8 field_0xf8;
 };
 
-extern void* g_unk_7101a49310[];
 
 void fn_7100573104(UnkComponent_5732dc* self, void* arg);  // keeps `arg` at +0x20
 

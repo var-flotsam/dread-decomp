@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -17,11 +17,11 @@ extern u64 g_unk_71726fa880 __attribute__((visibility("hidden")));  // the defau
 
 struct UnkQuetzoaXAI_ovb0127 {
     u8 pad_0x0[0x14a20];
-    UnkWeakHandle* target;  // 0x14a20
+    WeakHandle* target;  // 0x14a20
 };
 
 // What a weak reference points at, read through a counted copy of the reference.
-static inline UnkWeakTarget* Lock(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* Lock(WeakHandle* handle) {
     if (!handle)
         return nullptr;
     ++handle->ref_count;

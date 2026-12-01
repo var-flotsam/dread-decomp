@@ -6,7 +6,7 @@
 #include "game/CLiquidSimulationComponent.h"
 #include "game/UnkWaterPoolPlatform_b0086.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkWaterPoolComponent_b0086;
@@ -16,7 +16,7 @@ struct UnkLavaPoolComponent_l8fbe7c {
     u8 pad_0x8[0x28];
     void* field_0x30;
     u8 pad_0x38[0xc88 - 0x38];
-    UnkWeakHandle* platform;  // 0xc88
+    WeakHandle* platform;  // 0xc88
 
     UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLavaPoolComponent_l8fbe7c*)>(vtable[0x178 / 8])(this); }
 };

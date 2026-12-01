@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 
 #include "base/global/CRntVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTU2510Owner;
@@ -35,10 +35,10 @@ static_assert(__builtin_offsetof(UnkTU2510Item, field_0x60) == 0x60, "UnkTU2510I
 
 // A counted reference to a weak handle.
 struct UnkTU2510Ref {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkTU2510Ref() : handle(nullptr) {}
-    UnkTU2510Ref(UnkWeakHandle* h) : handle(nullptr) { AssignRef(&handle, h); }
+    UnkTU2510Ref(WeakHandle* h) : handle(nullptr) { AssignRef(&handle, h); }
     UnkTU2510Ref(const UnkTU2510Ref& other) : handle(nullptr) { AssignRef(&handle, other.handle); }
     ~UnkTU2510Ref() {
         if (handle) {
@@ -104,7 +104,7 @@ void fn_7100d59dd8(UnkTU2510Owner* self) {
 
     UnkTU2510Ref* it = self->field_0x8.data;
     while (it != &self->field_0x8.data[self->field_0x8.count]) {
-        UnkWeakHandle* handle = it->handle;
+        WeakHandle* handle = it->handle;
         UnkTU2510Item* item = handle ? static_cast<UnkTU2510Item*>(handle->target) : nullptr;
         if (!item) {
             u32 index = (u32)(it - self->field_0x8.data);

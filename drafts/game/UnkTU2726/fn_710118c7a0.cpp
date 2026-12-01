@@ -20,7 +20,7 @@
 #include "game/UnkTU57.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -57,8 +57,8 @@ struct UnkPlacedActor_l18c7a0 {
 
 struct UnkGameManagerView_l18c7a0 {
     u8 pad_0x0[0x29a8];
-    UnkWeakHandle* field_0x29a8;
-    UnkWeakHandle* field_0x29b0;
+    WeakHandle* field_0x29a8;
+    WeakHandle* field_0x29b0;
 };
 
 struct UnkPlayerView_l18c7a0 {
@@ -78,7 +78,7 @@ struct UnkEnvironmentManager_l18c7a0 {
     u8 fade[0x4a0];  // an UnkEnvironmentFade (src/game/UnkEnvironmentFade.cpp)
 };
 
-static inline UnkPlacedActor_l18c7a0* Target_l18c7a0(UnkWeakHandle* handle) {
+static inline UnkPlacedActor_l18c7a0* Target_l18c7a0(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkPlacedActor_l18c7a0*>(handle->target) : nullptr;
 }
 

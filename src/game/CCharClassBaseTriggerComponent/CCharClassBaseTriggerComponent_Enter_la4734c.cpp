@@ -6,7 +6,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include <new>
@@ -34,9 +34,9 @@ struct UnkTriggerArg_la4734c {
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_la4734c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_la4734c(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_la4734c(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }

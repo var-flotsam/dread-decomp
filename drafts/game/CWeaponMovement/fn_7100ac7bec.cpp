@@ -9,7 +9,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkGunShot_ovb0070;
@@ -47,18 +47,18 @@ s32 fn_7100ac6ed0(UnkWeaponTarget_lac7bec* target, UnkWeaponHit_lac7bec* hit);
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_lac7bec {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_lac7bec(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_lac7bec(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
     UnkHandleRef_lac7bec(const UnkHandleRef_lac7bec& other) : handle(nullptr) { *this = other; }
     UnkHandleRef_lac7bec& operator=(const UnkHandleRef_lac7bec& other) {
-        UnkWeakHandle* p = other.handle;
+        WeakHandle* p = other.handle;
         if (p)
             ++p->ref_count;
-        if (UnkWeakHandle* old = handle) {
+        if (WeakHandle* old = handle) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }

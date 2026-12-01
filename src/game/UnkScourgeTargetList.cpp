@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The candidate's CScourgeAIComponent: its rank at 0x1124.
@@ -25,13 +25,13 @@ struct UnkScourgeTarget {
 };
 
 struct UnkWeakHandleNode {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkWeakHandleNode* next;
 };
 
 struct UnkScourgeTargetList {
     u8 unk_0x0[0x2d0];
-    UnkWeakHandle* current;
+    WeakHandle* current;
     u8 unk_0x2d8[0x8];
     u32 count;
     UnkWeakHandleNode* head;
@@ -39,19 +39,19 @@ struct UnkScourgeTargetList {
     base::IAllocator* allocator;
 };
 
-static inline UnkScourgeTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkScourgeTarget* TargetOf(WeakHandle* handle) {
     return reinterpret_cast<UnkScourgeTarget*>(handle->target);
 }
 
 // The caller passes the frame time (s0), as to the updates beside this one; nothing here uses it, and
 // the original leaves it untouched up to its virtual calls (tools/forwarded_args.py).
 void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
-    UnkWeakHandle* current = self->current;
+    WeakHandle* current = self->current;
     if (!(current && current->target && TargetOf(current)->field_0x278 &&
           fn_7101136308(TargetOf(current)->field_0x278))) {
         f32 best = -3.4028235e+38f;
         for (UnkWeakHandleNode* node = self->head; node; node = node->next) {
-            UnkWeakHandle* handle = node->handle;
+            WeakHandle* handle = node->handle;
             if (!handle)
                 continue;
             ++handle->ref_count;
@@ -69,7 +69,7 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
     }
     for (UnkWeakHandleNode* node = self->head; node;) {
         UnkWeakHandleNode* next = node->next;
-        if (UnkWeakHandle* handle = node->handle) {
+        if (WeakHandle* handle = node->handle) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }

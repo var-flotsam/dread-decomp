@@ -6,3 +6,4 @@
 #include "types.h"
 
 void fn_7100494c00(void* member);  // The constructor, as CChozoWarriorAIComponent's constructors call it.
+extern void* g_unk_7101a3c8b8[];

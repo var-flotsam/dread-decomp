@@ -11,7 +11,6 @@
 #include "types.h"
 
 struct UnkStateObject;
-extern void* g_unk_7101a72d70[];
 
 struct UnkEventPropComponent {
     void** vtable;

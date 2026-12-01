@@ -10,7 +10,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -137,7 +137,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
                 }
                 self->logic_path_state = 2;
             }
-            UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(self->logic_path.ptr);
+            WeakHandle* handle = reinterpret_cast<WeakHandle*>(self->logic_path.ptr);
             if (!handle)
                 return false;
             if (!handle->target)

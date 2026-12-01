@@ -27,5 +27,5 @@ void fn_7100a1b6b4(UnkRockDiverSpawnPoint* self) {
     self->field_0x3c4[0] = 0;
     self->field_0x3c4[1] = 0;
     self->field_0x3cc = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

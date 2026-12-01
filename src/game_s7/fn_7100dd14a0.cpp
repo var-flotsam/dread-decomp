@@ -37,7 +37,6 @@ extern void* g_unk_7101aa94d8[];
 void fn_7100dcfb6c(void* p);
 void fn_7100db464c(void* p);
 extern UnkPropertyEx<> g_unk_71727bca80;
-extern UnkPropertyEx<> g_unk_71727bcac0;
 extern UnkPropertyEx<> g_unk_71727bcb00;
 void fn_7100db49e4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100db4718();

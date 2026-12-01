@@ -10,7 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -67,9 +67,9 @@ struct UnkTriggerContact_la603e4 {
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_la603e4 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_la603e4(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHandleRef_la603e4(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -81,11 +81,11 @@ struct UnkHandleRef_la603e4 {
 
 #pragma pack(push, 4)
 struct UnkTriggerRecord_la603e4 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkTriggerInfo_la603e4 info;  // 0x8
     u8 pad_0x14[4];
 
-    UnkTriggerRecord_la603e4(UnkWeakHandle* h, UnkTriggerInfo_la603e4 i) : handle(nullptr) {
+    UnkTriggerRecord_la603e4(WeakHandle* h, UnkTriggerInfo_la603e4 i) : handle(nullptr) {
         AssignRef(&handle, h);
         info = i;
     }

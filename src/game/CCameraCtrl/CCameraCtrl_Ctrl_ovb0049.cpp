@@ -12,7 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -89,8 +89,8 @@ struct UnkCameraCtrl_ovb0049 {
     f32 field_0xa8;
     bool field_0xac;
     u8 pad_0xad[0x3];
-    UnkWeakHandle* handle;  // 0xb0
-    UnkWeakHandle* follow;  // 0xb8
+    WeakHandle* handle;  // 0xb0
+    WeakHandle* follow;  // 0xb8
     f32 field_0xc0;
     f32 field_0xc4;
     CStrId sLuaCallbackOnPossess;
@@ -161,7 +161,7 @@ void fn_71010ee0f8(UnkCameraCtrl_ovb0049* self) {
 }
 
 void fn_71010ed7e8(UnkCameraCtrl_ovb0049* self, UnkWeakTarget* target) {
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->follow, handle);
     if (handle && handle->target)
         self->current.rotation.w = reinterpret_cast<UnkCameraTarget_ovb0049*>(handle->target)->field_0x3c;
@@ -207,7 +207,7 @@ static inline void ReleaseId(CStrId* id) {
     }
 }
 
-static inline void ReleaseRef(UnkWeakHandle* ref) {
+static inline void ReleaseRef(WeakHandle* ref) {
     if (ref) {
         if (--ref->ref_count == 0)
             ref->vf_0x10();

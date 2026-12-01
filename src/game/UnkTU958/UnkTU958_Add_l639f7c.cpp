@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/UnkLinkedList.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRefl_fn_710063a360;
@@ -13,7 +13,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 struct UnkMemberA_b0025;
 
 struct UnkWeakRefNode_639f7c {
-    UnkWeakHandle* ref;
+    WeakHandle* ref;
     UnkWeakRefNode_639f7c* next;
 };
 
@@ -23,15 +23,15 @@ struct UnkAIList_639f7c {
     u8 pad_0x0[0x38];
     UnkWeakRefList_639f7c actors;  // 0x38
     u8 pad_0x60[0xa0 - 0x60];
-    UnkWeakHandle* current;  // 0xa0
+    WeakHandle* current;  // 0xa0
 };
 static_assert(__builtin_offsetof(UnkAIList_639f7c, current) == 0xa0, "layout");
 
 // A counted reference to a weak handle, held for the length of a scope.
 struct UnkHeldWeakRef_639f7c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldWeakRef_639f7c(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHeldWeakRef_639f7c(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -43,7 +43,7 @@ struct UnkHeldWeakRef_639f7c {
     }
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

@@ -12,7 +12,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2566.h"
 #include "../../../../src/game_s7/UnkGuiS7.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -48,10 +48,10 @@ static inline const UnkMinimapTunable_lafc774& MinimapTunable() {
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_lafc774 {
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
 
     UnkHandleRef_lafc774() = default;
-    explicit UnkHandleRef_lafc774(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHandleRef_lafc774(WeakHandle* h) : handle(h) {
         if (h)
             ++h->ref_count;
     }
@@ -61,7 +61,7 @@ struct UnkHandleRef_lafc774 {
         return *this;
     }
     ~UnkHandleRef_lafc774() {
-        if (UnkWeakHandle* p = handle) {
+        if (WeakHandle* p = handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -117,12 +117,12 @@ static_assert(__builtin_offsetof(UnkWidget_lafc774, on_press_object) == 0x290, "
 
 struct UnkCustomMarkersDialog_lafc774 : UnkGuiDisplayObject {
     u8 pad_0x198[0x230 - 0x198];
-    UnkWeakHandle* marker_count;  // 0x230 "MarkerCount"
-    UnkWeakHandle* accept;        // 0x238 "Accept"
-    UnkWeakHandle* remove;        // 0x240 "Remove"
-    UnkWeakHandle* back;          // 0x248
-    UnkWeakHandle* list;          // 0x250
-    UnkWeakHandle* fade_screen;   // 0x258 "FadeScreen"
+    WeakHandle* marker_count;  // 0x230 "MarkerCount"
+    WeakHandle* accept;        // 0x238 "Accept"
+    WeakHandle* remove;        // 0x240 "Remove"
+    WeakHandle* back;          // 0x248
+    WeakHandle* list;          // 0x250
+    WeakHandle* fade_screen;   // 0x258 "FadeScreen"
     UnkHandleRefs_lafc774 color_buttons;  // 0x260
 };
 static_assert(__builtin_offsetof(UnkCustomMarkersDialog_lafc774, marker_count) == 0x230, "dialog placeholder layout");
@@ -130,7 +130,7 @@ static_assert(__builtin_offsetof(UnkCustomMarkersDialog_lafc774, color_buttons) 
 
 // The weak handle of `object` (null when it has no handle slot).
 template <class T>
-inline UnkWeakHandle* WeakHandleOf(T* object) {
+inline WeakHandle* WeakHandleOf(T* object) {
     return GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
 }
 
@@ -190,7 +190,7 @@ void fn_7100afc774(UnkCustomMarkersDialog_lafc774* self) {
 
     if (UnkGuiDisplayObject* fade = fn_71011d98ec(self, CStrId("FadeScreen", true).data->Key())) {
         AssignRef(&self->fade_screen, WeakHandleOf(fade));
-        UnkWeakHandle* handle = self->fade_screen;
+        WeakHandle* handle = self->fade_screen;
         fn_71011cdc30(handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr, false);
     }
     if (UnkGuiDisplayObject* count = fn_71011d98ec(self, CStrId("MarkerCount", true).data->Key()))

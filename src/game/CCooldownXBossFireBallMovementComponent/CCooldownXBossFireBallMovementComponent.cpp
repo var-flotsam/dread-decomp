@@ -25,5 +25,5 @@ void fn_71004d7d2c(UnkFireBallMovement* self) {
     __builtin_memset(self->field_0x5d8, 0, sizeof(self->field_0x5d8));
     self->field_0x5e8 = nullptr;
     self->field_0x5f0 = nullptr;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

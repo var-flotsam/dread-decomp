@@ -4,7 +4,7 @@
 // refer to another object's handle.
 #include "game/UnkTU341.h"
 #include "game/UnkWeakRef398.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
-UnkWeakHandle* fn_7100232f18(UnkWeakTarget* self) { return GetWeakHandle(self); }
+WeakHandle* fn_7100232f18(UnkWeakTarget* self) { return GetWeakHandle(self); }
 

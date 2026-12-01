@@ -3,7 +3,7 @@
 // group is in state 2. Names and layouts are placeholders.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTU367.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTileGroup;
@@ -50,7 +50,7 @@ struct UnkTileGroup {
 // A link of the model to another object (a door), held through a weak handle.
 struct UnkModelLink_ad00ac {
     void* key;
-    UnkWeakHandle* handle;  // 0x8
+    WeakHandle* handle;  // 0x8
     u32 kind;               // 0x10
 };
 

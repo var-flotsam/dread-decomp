@@ -21,7 +21,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 

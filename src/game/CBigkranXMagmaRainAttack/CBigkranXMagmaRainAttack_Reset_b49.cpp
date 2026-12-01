@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBigkranXAIComponent.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -28,13 +28,13 @@ struct UnkMagmaRainAttack_b49 {
     u8 pad_0x10[0x20];
     void* target;
     u8 link[0x18];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void CBigkranXMagmaRainAttack_Reset(UnkMagmaRainAttack_b49* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
     self->target = nullptr;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target) {
             fn_710117b3f0(handle->target, self->link);
             if (!self->handle)

@@ -117,6 +117,16 @@ class ExtraTables(unittest.TestCase):
         self.assertIn("    const base::reflection::CClass* cls;  // 0x8", lines)
         self.assertFalse([line for line in lines if "pad_0x" in line])
 
+    def test_a_pointer_to_a_forward_declared_type(self):
+        root = "base::core::CRoot"
+        extra = gc.Extra(members={root: [member(root, "0x8", "WeakHandle*", "weak_handle")]})
+        lines, _ = gc.class_lines(root, TYPES, FIELDS, extra)
+        self.assertIn("    WeakHandle* weak_handle;  // 0x8", lines)
+        text = gc.header(root, TYPES, FIELDS, extra)
+        self.assertIn("\nstruct WeakHandle;\n", text)
+        self.assertNotIn('#include "struct', text)
+        self.assertLess(text.index("struct WeakHandle;"), text.index("namespace base::core"))
+
     def test_init_row_and_overlaps(self):
         extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x1c", "bool", "bOn", init="true")]})
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, extra)[0])

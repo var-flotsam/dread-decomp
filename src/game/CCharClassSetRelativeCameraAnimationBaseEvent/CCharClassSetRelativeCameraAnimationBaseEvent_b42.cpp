@@ -9,12 +9,11 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CCharClassSetRelativeCameraAnimationBaseEvent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-extern char g_unk_7101aa1be8[];
 
 struct UnkSetRelativeCameraAnimationBaseEvent_b42a3 {
     void* vtable;

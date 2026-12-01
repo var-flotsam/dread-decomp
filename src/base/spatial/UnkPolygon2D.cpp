@@ -10,6 +10,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU108.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -35,8 +36,6 @@ struct UnkPolygon2D {
 static_assert(sizeof(UnkPolygon2D) == 0x48, "UnkPolygon2D layout");
 
 // A filter on a candidate closest point, and a callback for each edge (its index and segment).
-using UnkPointFilter = std::function<bool(const CVector2D&)>;
-using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
 
 struct UnkSegment2D_71001262e0;  // a segment's two points (src/game/malloc/fn_71001262e0.cpp)
 

@@ -4,7 +4,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Signature as src/game/CActor/UnkRefPtrSlotReserve_b42.cpp defines it.
@@ -15,9 +15,9 @@ void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_de9540 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_de9540(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_de9540(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -29,12 +29,12 @@ struct UnkHandleRef_de9540 {
 
 // A slot of the list: a counted reference to a weak handle.
 struct UnkHandleSlot_de9540 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }

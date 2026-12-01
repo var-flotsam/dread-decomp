@@ -12,7 +12,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -128,7 +128,7 @@ struct UnkTrackLink_l0fe740 {
     u8 pad_0x0[0x8];
     void* context;          // 0x8
     void (*callback)();     // 0x10
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 };
 
 struct UnkResetAIDef_l0fe740 {
@@ -371,14 +371,14 @@ void fn_71010fe740(UnkResetAI_l0fe740* self) {
     }
     if (tracks || def->hooks_track) {
         UnkTrackLink_l0fe740* link = &self->track;
-        UnkWeakHandle* handle = link->handle;
+        WeakHandle* handle = link->handle;
         link->context = self;
         link->callback = fn_71004db7f8;
         auto* target = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
         if (handle) {
             if (UnkWeakTarget* t = handle->target)
                 fn_710117b3f0(t, link);
-            if (UnkWeakHandle* p = link->handle) {
+            if (WeakHandle* p = link->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 link->handle = nullptr;
