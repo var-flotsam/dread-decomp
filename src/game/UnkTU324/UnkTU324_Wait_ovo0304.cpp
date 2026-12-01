@@ -30,14 +30,13 @@ struct UnkMediaLayout2_b0217 {
 void fn_7100220228(UnkMedia324* media, s64 limit) {
     UnkMediaLayout2_b0217* self = reinterpret_cast<UnkMediaLayout2_b0217*>(media);
     s64 rounds;
-    if (self->mode && self->mode->kind == 4)
+    if (self->mode && self->mode->kind == 4) {
         rounds = 125;
-    else if (limit >= 10) {
-        // keeps the signed divide: the range check above must not narrow it to unsigned
-        asm("" : "+r"(limit));
+    } else {
         rounds = limit / 10;
-    } else
-        return;
+        if (rounds < 1)
+            return;
+    }
     s64 done = 0;
     while (self->track_count) {
         done++;

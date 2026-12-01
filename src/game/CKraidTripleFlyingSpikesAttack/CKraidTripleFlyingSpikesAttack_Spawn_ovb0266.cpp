@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -34,12 +34,12 @@ struct alignas(8) UnkKraidDefType_b0266 {
 
 struct UnkSpikeComponent_b0266 {
     u8 pad_0x0[0x10];
-    UnkReflObject* platform;  // 0x10
+    ReflectedObject* platform;  // 0x10
     u8 pad_0x18[0x244];
     f32 field_0x25c;
 };
 
-struct UnkSpikeActor_b0266 : UnkReflObject {
+struct UnkSpikeActor_b0266 : ReflectedObject {
     u8 pad_0x8[0x30];
     UnkXform xform;  // 0x38
     u8 pad_0x94[0x31c];
@@ -54,7 +54,7 @@ struct UnkSpikeActor_b0266 : UnkReflObject {
 
 struct UnkKraidOwner_b0266 {
     u8 unk_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkKraidTripleAttack_b0266 {
@@ -80,18 +80,18 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const UnkVe
     }
     if (!actor)
         return nullptr;
-    if (!fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()))
+    if (!fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()))
         return nullptr;
     if (UnkGameManagerSub_0x608* points = g_unk_7101d47310->field_0x608)
         fn_71011a2770(points, actor);
-    UnkReflObject* ai = self->owner->ai;
-    UnkReflObject* kraid = ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ? ai : nullptr;
+    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
     UnkSpikeComponent_b0266* component = fn_71005f55a4(actor);
     if (kraid && component)
         component->field_0x25c = *reinterpret_cast<f32*>(reinterpret_cast<char*>(kraid) + 0x14d30) + -30.0f;
-    UnkReflObject* platform_object = component->platform;
-    UnkReflObject* platform =
-        fn_710009d50c(platform_object->vf_0x0(), fn_71006039e4()) ? platform_object : nullptr;
+    ReflectedObject* platform_object = component->platform;
+    ReflectedObject* platform =
+        fn_710009d50c(platform_object->refl_GetDynamicClass(), fn_71006039e4()) ? platform_object : nullptr;
     f32 offset = *reinterpret_cast<f32*>(reinterpret_cast<char*>(platform) + 0x7c);
     f32 x = offset + position->x;
     f32 y = position->y + 0.0f;

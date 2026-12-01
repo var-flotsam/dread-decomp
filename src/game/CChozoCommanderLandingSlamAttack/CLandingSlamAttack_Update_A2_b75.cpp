@@ -23,7 +23,7 @@
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFlagged;
 
@@ -105,8 +105,8 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
         break;
     }
     case 1: {
-        UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-        UnkReflObject* commander = ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()) ? ai : nullptr;
+        ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+        ReflectedObject* commander = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
         UnkActor* owner = self->owner;
         asm("" : "+r"(commander));
         if (!commander)

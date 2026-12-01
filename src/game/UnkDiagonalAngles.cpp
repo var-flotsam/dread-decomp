@@ -16,9 +16,11 @@ extern UnkAngles4 g_unk_717270ae88;
 void fn_71006e0f30() {
     if (!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_717270ae98), __ATOMIC_ACQUIRE) & 1)) {
         if (__cxa_guard_acquire(&g_unk_717270ae98)) {
-            g_unk_717270ae88 = {{45.0f, 135.0f, 315.0f, 225.0f}};
+            const float angles[4] = {45.0f, 135.0f, 315.0f, 225.0f};
+            float* out = g_unk_717270ae88.v;
+            for (float angle : angles)
+                *out++ = angle;
             __cxa_guard_release(&g_unk_717270ae98);
-            asm volatile("");  // the release is a call, not a tail call
         }
     }
 }

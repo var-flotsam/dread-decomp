@@ -24,7 +24,7 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- The glow: a pulse between two colours on the model updater ----
 
@@ -44,7 +44,7 @@ struct UnkShinesparkTunable_b0045 {
 
 struct UnkShinesparkActor_b0045 {
     u8 pad_0x0[0x228];
-    UnkReflObject* model_updater;  // 0x228
+    ReflectedObject* model_updater;  // 0x228
 };
 
 struct UnkShinesparkLink_b0045 {
@@ -64,8 +64,8 @@ struct UnkSmAbility3_A2_b63;
 void CAbilityShinespark_UpdateModelUpdaterPulse(UnkSmAbility3_A2_b63* ability, f32 dt) {
     UnkShinesparkGlow_b0045* self = reinterpret_cast<UnkShinesparkGlow_b0045*>(ability);
     self->glow_time += dt;
-    UnkReflObject* comp = self->link->actor->model_updater;
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_7100939af4())) {
+    ReflectedObject* comp = self->link->actor->model_updater;
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4())) {
         const UnkShinesparkTunable_b0045* tunable =
             reinterpret_cast<const UnkShinesparkTunable_b0045*>(&g_unk_71726b0378);
         f32 t = sinf(self->glow_time * tunable->pulse_rate) * 0.5f + 0.5f;

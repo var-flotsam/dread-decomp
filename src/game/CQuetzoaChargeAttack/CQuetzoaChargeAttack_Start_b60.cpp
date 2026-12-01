@@ -14,7 +14,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-void fn_71006407e0(base::reflection::UnkReflObject* self, bool value);
+void fn_71006407e0(base::reflection::ReflectedObject* self, bool value);
 
 struct UnkQuetzoaChargeKey_b60a4;
 extern UnkQuetzoaChargeKey_b60a4 g_unk_710164a3a8;  // reached through the GOT
@@ -29,7 +29,7 @@ struct UnkQuetzoaChargeOwner_b60a4 {
     u8 xform[0x220 - 0x38];  // 0x38
     UnkAnimationComponent* field_0x220;
     u8 pad_0x228[0x240 - 0x228];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
     u8 pad_0x248[0x298 - 0x248];
     void* field_0x298;
     u8 pad_0x2a0[0x2e8 - 0x2a0];
@@ -73,8 +73,8 @@ start:
     facing->z = 0.0f;
     facing->flag = true;
     fn_71006f4b0c(nav, &params, 0);
-    base::reflection::UnkReflObject* ai = self->owner->field_0x240;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710063efe4())) {
+    base::reflection::ReflectedObject* ai = self->owner->field_0x240;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4())) {
         fn_71006407e0(ai, true);
         if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
             timeline_mask.id = UnkAll_SpitSend().value;

@@ -11,7 +11,7 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const CStrId g_unk_7172706458 __attribute__((visibility("hidden")));
 extern const CStrId g_unk_7172706460 __attribute__((visibility("hidden")));
@@ -32,7 +32,7 @@ struct UnkOwner_sha {
     u8 pad_0x0[0x220];
     void* anim;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x30];
     void* attack;  // 0x278
 };
@@ -50,8 +50,8 @@ static inline f32 Dot(const UnkVec2_sh& a, f32 x, f32 y) { return a.x * x + a.y 
 CStrId CShakernautAIComponent_SelectIdByFacingAndRecordFlags(UnkShakernautAIComponent_sha* self) {
     if (!fn_7101136308(self->owner->attack))
         return base::global::CStrId::Empty();
-    UnkReflObject* ai = self->owner->ai;
-    const CClass* cls = ai->vf_0x0();
+    ReflectedObject* ai = self->owner->ai;
+    const CClass* cls = ai->refl_GetDynamicClass();
     fn_71006ad0a4();
     UnkAIComponent_sha* comp =
         fn_710009d50c(cls, &g_unk_7172706520) ? reinterpret_cast<UnkAIComponent_sha*>(ai) : nullptr;

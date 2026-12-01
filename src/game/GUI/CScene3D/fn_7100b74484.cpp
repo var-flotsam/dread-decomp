@@ -4,22 +4,13 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkBuiltId.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-// An id built from a string out of line, released like CStrId.
-struct UnkBuiltId {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltId(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltId() { id.~CStrId(); }
-};
 
 struct UnkHolder_b74484 {
     u8 unk_0x0[0x8];

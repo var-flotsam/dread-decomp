@@ -10,12 +10,12 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkGunOwner_A6_b63 {
     u8 pad_0x0[0x2a8];
-    UnkReflObject* gun;
+    ReflectedObject* gun;
 };
 
 struct UnkSamusMovement_A6_b63 {
@@ -38,8 +38,8 @@ UnkReflValue fn_71009f0fc4(char* obj, UnkReflValue* const* args) {
     s32 one;
     CRntFile_ReadFormat(stream, "b", &value);
     u8 flag = value;
-    if (UnkReflObject* gun = self->owner->gun) {
-        if (fn_710009d50c(gun->vf_0x0(), reinterpret_cast<const CType*>(fn_7100857564())))
+    if (ReflectedObject* gun = self->owner->gun) {
+        if (fn_710009d50c(gun->refl_GetDynamicClass(), reinterpret_cast<const CType*>(fn_7100857564())))
             fn_710085b76c(gun, flag != 0);
     }
     one = 1;

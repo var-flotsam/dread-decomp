@@ -13,7 +13,7 @@
 #include "game/UnkTU811.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTunable;
 extern UnkTunable g_unk_71726affc0;
@@ -83,10 +83,10 @@ static inline UnkHangMoveState_A6_b70* FindState(UnkHangMove_A6_b70* move, s32 k
 bool fn_710056a6a8(UnkEmmyAttack_l56a6a8* self, UnkActor* other, UnkHitSource_l56a6a8** source,
                    UnkHitKind_l56a6a8* attack, u32 flag) {
     // The owner's AI component, kept only when it is a CEmmyAIComponent.
-    auto* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    auto* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     bool is_emmy = false;
     if (ai) {
-        if (fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())) {
             auto* emmy = reinterpret_cast<UnkEmmyAI_l56a6a8*>(ai);
             if (fn_710002fb70(emmy->stun_timer))
                 return false;

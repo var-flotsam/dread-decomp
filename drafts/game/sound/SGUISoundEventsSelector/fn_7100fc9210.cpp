@@ -8,7 +8,7 @@
 #include "game/UnkTU83.h"
 #include "types.h"
 
-struct UnkDisplayParent_lfc9210 : base::reflection::UnkReflObject {
+struct UnkDisplayParent_lfc9210 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x118];
     UnkDisplayParent_lfc9210* parent;  // 0x120
     u8 pad_0x128[8];
@@ -37,7 +37,7 @@ static inline bool MatchesType(UnkDisplayParent_lfc9210* object, const UnkSelect
         return false;
     const base::reflection::CType* type =
         reinterpret_cast<const base::reflection::CType*>(fn_71000a5118(g_unk_7101d4c8d0, &event->id));
-    return type && fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(object->vf_0x0()), type);
+    return type && fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(object->refl_GetDynamicClass()), type);
 }
 
 f32 fn_7100fc9210(UnkSelectorScore_lfc9210* self, UnkDisplayTarget_lfc9210* target) {

@@ -15,10 +15,10 @@ inline bool UnkChozoWarriorXAttack_CanStart(char* self, void* arg, u32 mode) {
     char* a = *reinterpret_cast<char**>(owner + 0x1d0);
     if (a && !(*reinterpret_cast<float*>(a + 0x54) > 0.0f))
         return false;
-    base::reflection::UnkReflObject* o = *reinterpret_cast<base::reflection::UnkReflObject**>(owner + 0x240);
+    base::reflection::ReflectedObject* o = *reinterpret_cast<base::reflection::ReflectedObject**>(owner + 0x240);
     if (!o)
         return false;
-    if (!fn_710009d50c(o->vf_0x0(), fn_710048db44()))
+    if (!fn_710009d50c(o->refl_GetDynamicClass(), fn_710048db44()))
         return false;
     char* p = reinterpret_cast<char*>(o);
     char* b = *reinterpret_cast<char**>(p + 0x30);

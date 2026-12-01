@@ -172,11 +172,11 @@ struct UnkPlaybackPtr_l013734 {
 };
 
 struct UnkResourceHolder_l013734 {
-    base::reflection::UnkReflObject* resource;
+    base::reflection::ReflectedObject* resource;
 };
 
-static inline UnkCountedResource* AsAnimationResource(base::reflection::UnkReflObject* object) {
-    if (object && fn_710009d50c(object->vf_0x0(), fn_710000430c()))
+static inline UnkCountedResource* AsAnimationResource(base::reflection::ReflectedObject* object) {
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710000430c()))
         return reinterpret_cast<UnkCountedResource*>(object);
     return nullptr;
 }

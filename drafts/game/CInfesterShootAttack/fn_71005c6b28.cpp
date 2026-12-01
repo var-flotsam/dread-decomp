@@ -10,7 +10,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec2f_A5 {
     f32 x, y;
@@ -60,9 +60,9 @@ struct UnkInfesterOwner_l5c6b28 {
     u8 pad_0x44[0x10];
     f32 y;  // 0x54
     u8 pad_0x58[0x1f0 - 0x58];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x37c - 0x248];
     f32 radius;  // 0x37c
 };
@@ -91,12 +91,12 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     UnkActor* target = fn_7100d7c990(self->field_0x8);
     if (!ok || !target)
         return false;
-    UnkReflObject* aiObject = Owner(self)->ai;
-    if (!aiObject || !fn_710009d50c(aiObject->vf_0x0(), fn_71005ca678()))
+    ReflectedObject* aiObject = Owner(self)->ai;
+    if (!aiObject || !fn_710009d50c(aiObject->refl_GetDynamicClass(), fn_71005ca678()))
         return false;
     UnkInfesterAI_l5c6b28* ai = reinterpret_cast<UnkInfesterAI_l5c6b28*>(aiObject);
-    UnkReflObject* movementObject = Owner(self)->movement;
-    if (movementObject && !fn_710009d50c(movementObject->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movementObject = Owner(self)->movement;
+    if (movementObject && !fn_710009d50c(movementObject->refl_GetDynamicClass(), fn_71010c74e0()))
         movementObject = nullptr;
     if (fn_71010cc3a4(movementObject) != 1)
         return false;

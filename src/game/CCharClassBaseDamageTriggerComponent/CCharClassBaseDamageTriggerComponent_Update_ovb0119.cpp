@@ -15,7 +15,7 @@
 #include "types.h"
 #include "game_s2/UnkWeakHandle.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGfxFrameSource;
 
@@ -27,7 +27,7 @@ void CBaseDamageTriggerComponent_RestartDamageAndAdvanceTime(UnkBaseDamageTrigge
 
 struct UnkDamageTriggerOwner_b0119 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
 };
 
 struct UnkDamageTrigger_b0119 {
@@ -45,10 +45,10 @@ struct UnkDamageTrigger_b0119 {
     }
 };
 
-static inline UnkReflObject* CharClass(UnkReflObject* obj) {
+static inline ReflectedObject* CharClass(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), fn_71011abbd4()) ? obj : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()) ? obj : nullptr;
 }
 
 void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg) {
@@ -60,7 +60,7 @@ void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg) {
     if (!self->field_0xae9)
         return;
     char* table = reinterpret_cast<char*>(g_unk_7101d47310) + 0x38;
-    UnkReflObject* cls = CharClass(self->owner->char_class);
+    ReflectedObject* cls = CharClass(self->owner->char_class);
     f32 t = CPlayerInfo_LookupTimedEntryFloat(table, reinterpret_cast<char*>(cls) + 0x98);
     t -= *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(g_unk_7101d47328) + 0x30);
     CBaseDamageTriggerComponent_RestartDamageAndAdvanceTime(reinterpret_cast<UnkBaseDamageTrigger2*>(self), !(t < 0.0f) ? t : 0.0f);

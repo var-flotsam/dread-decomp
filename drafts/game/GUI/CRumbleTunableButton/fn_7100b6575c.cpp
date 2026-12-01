@@ -30,7 +30,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::input::UnkRumbleManager;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 using UnkGuiObj = UnkGuiDisplayObject;
 // As src/game/GUI/CMissionLog/CMissionLog_Lifecycle_ovb0079.cpp declares it: the button's label.
@@ -38,14 +38,14 @@ struct UnkMissionLogButton_ovb0079;
 
 struct UnkRumbleTunableButton_lb6575c {
     u8 pad_0x0[0x120];
-    UnkReflObject* list;  // 0x120
+    ReflectedObject* list;  // 0x120
     u8 pad_0x128[0x179];
     bool enabled;  // 0x2a1
 };
 static_assert(__builtin_offsetof(UnkRumbleTunableButton_lb6575c, enabled) == 0x2a1, "layout");
 
 // Updates a GUI::CList.
-void fn_710120186c(UnkReflObject* list);
+void fn_710120186c(ReflectedObject* list);
 
 // The press sound's event.
 extern UnkStateKey g_unk_71729f02a0;
@@ -104,8 +104,8 @@ static inline UnkUserDataOwner* UserDataOwner() {
 }
 
 void fn_7100b6575c(UnkRumbleTunableButton_lb6575c* self) {
-    UnkReflObject* list = self->list;
-    fn_710120186c(list && fn_710009d50c(list->vf_0x0(), fn_71011fe904()) ? list : nullptr);
+    ReflectedObject* list = self->list;
+    fn_710120186c(list && fn_710009d50c(list->refl_GetDynamicClass(), fn_71011fe904()) ? list : nullptr);
 
     bool enabled = !self->enabled;
     self->enabled = enabled;

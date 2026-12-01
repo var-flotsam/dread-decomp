@@ -34,8 +34,8 @@ void fn_710050c5b4(UnkEmmyGrabAttack_A3_b67* self) {
     self->field_0x6bc = -1.0f;
     self->field_0x6c0 = -1.0f;
     fn_71005068c8(self, 50.0f, 350.0f, 250.0f, true, true);
-    auto* ai = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
-    auto* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<UnkEmmyAI_b61*>(ai) : nullptr;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    auto* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? reinterpret_cast<UnkEmmyAI_b61*>(ai) : nullptr;
     f32 v = fn_7100552ee4(emmy);
     if (v > 0.0f) {
         f32 r = fn_7100552d94(reinterpret_cast<UnkSelf_7100552d94*>(emmy));

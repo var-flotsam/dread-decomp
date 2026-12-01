@@ -3,6 +3,7 @@
 // stamps the time and the tunable's +0x3c, keeps the target's slot and id, fades out the loop rumble and runs the
 // base state's step (fn_71009b0ce4). Names and layouts are placeholders.
 #include "game/CHydrogigaPolypsAttack.h"
+#include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandleTarget_ovb0082.h"
@@ -23,7 +24,6 @@ struct UnkHandle {
     }
 };
 
-extern UnkTunable g_unk_717273c650;
 struct UnkSlidingBlockMovement;
 struct UnkSmTarget_b60;
 void* fn_7100692bb0(void* owner);

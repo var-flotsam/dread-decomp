@@ -12,7 +12,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLiquidVec2 {
     f32 x, y;
@@ -22,7 +22,7 @@ struct UnkLiquidVec2 {
 typedef f32 UnkLiquidHeight;
 
 // The component's placement as the liquid uses it: its size and its position.
-struct UnkLiquidVolume : UnkReflObject {
+struct UnkLiquidVolume : ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();

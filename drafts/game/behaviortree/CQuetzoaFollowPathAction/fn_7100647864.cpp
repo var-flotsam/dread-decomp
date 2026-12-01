@@ -23,7 +23,7 @@ extern const CVector3D g_unk_710164a3bc __attribute__((visibility("hidden")));
 struct UnkQuetzoaFollow_l647864;
 void fn_710064755c(UnkQuetzoaFollow_l647864* self);
 
-struct UnkQuetzoaAI_l647864 : base::reflection::UnkReflObject {};
+struct UnkQuetzoaAI_l647864 : base::reflection::ReflectedObject {};
 
 struct UnkPathState_l647864 {
     u8 pad_0x0[0xc0];
@@ -183,7 +183,7 @@ u32 fn_7100647864(UnkQuetzoaFollow_l647864* self) {
     UnkQuetzoaAI_l647864* ai = self->owner->ai;
     if (!ai)
         return 6;
-    if (!fn_710009d50c(ai->vf_0x0(), fn_7100649630()))
+    if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100649630()))
         return 6;
     UnkNavigation_l647864* navigation = self->owner->navigation;
     if (!navigation)

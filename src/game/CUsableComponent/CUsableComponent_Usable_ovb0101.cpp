@@ -28,7 +28,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- The blackboard flags ----
 
@@ -247,7 +247,7 @@ bool fn_7100aa3418(UnkUsableUser_b0101* self) {
 
 // ---- The smart object ----
 
-struct UnkSmartObject_b0101 : UnkReflObject {
+struct UnkSmartObject_b0101 : ReflectedObject {
     u8 pad_0x8[0x58];
     void* field_0x60;
 };
@@ -288,7 +288,7 @@ bool fn_7100aa3658(UnkUsableComponent_b0101* self, void* arg) {
         UnkSmartObject_b0101* object = entry->object;
         if (!object)
             continue;
-        if (!fn_710009d50c(object->vf_0x0(), fn_7100a00014()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a00014()))
             continue;
         UnkUsableOwner_b0101* owner = self->owner;
         if (object->field_0x60 == owner->field_0x30)

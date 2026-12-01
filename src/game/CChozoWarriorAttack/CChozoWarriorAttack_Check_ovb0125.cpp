@@ -15,7 +15,7 @@ struct UnkStruct_710083e9d4;
 struct UnkItem_710083e9d4;
 
 // The gun the item list answers, as this file uses it.
-struct UnkChozoWarriorGun_ovb0125 : base::reflection::UnkReflObject {
+struct UnkChozoWarriorGun_ovb0125 : base::reflection::ReflectedObject {
     bool vf_0x60() {
         return reinterpret_cast<bool (*)(UnkChozoWarriorGun_ovb0125*)>((*reinterpret_cast<void***>(this))[0x60 / 8])(this);
     }
@@ -42,7 +42,7 @@ bool fn_7100493b00(CAttack* self, void* arg, u32 mode) {
     if (!link || !link->player || !link->player->guns)
         return true;
     auto* gun = reinterpret_cast<UnkChozoWarriorGun_ovb0125*>(fn_710083e9d4(link->player->guns, PowerBombId(), false));
-    if (!gun || !fn_710009d50c(gun->vf_0x0(), fn_71008556fc()))
+    if (!gun || !fn_710009d50c(gun->refl_GetDynamicClass(), fn_71008556fc()))
         return true;
     return !gun->vf_0x60();
 }

@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCollisionContainer;
 struct UnkCollisionObject;
@@ -23,7 +23,7 @@ extern CStrId g_unk_71727bc7c8 __attribute__((visibility("hidden")));
 
 struct UnkDoorEntry_dae8a4 {
     u8 unk_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkDoorEntries_dae8a4 {
@@ -56,10 +56,10 @@ static inline void SetDoorFlag(UnkDoorEntries_dae8a4* doors, const base::reflect
         UnkDoorEntry_dae8a4* entry = doors->data[i];
         if (!entry)
             continue;
-        UnkReflObject* component = entry->component;
+        ReflectedObject* component = entry->component;
         if (!component)
             continue;
-        if (!fn_710009d50c(component->vf_0x0(), get_class()))
+        if (!fn_710009d50c(component->refl_GetDynamicClass(), get_class()))
             continue;
         UnkCollisionContainer* collision =
             reinterpret_cast<UnkDoorComponent_dae8a4*>(component)->owner->collision;

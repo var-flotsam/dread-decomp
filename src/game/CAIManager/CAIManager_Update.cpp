@@ -26,7 +26,7 @@ struct UnkItemBase_71011a91c4;
 // The objects fn_7100552d7c lists (as src/game/CBreakableTileGroup.cpp sees them): a component at +0x10.
 struct UnkListedItem {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 
@@ -238,8 +238,8 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
         base::global::CRntVector<UnkListedItem*>* items = fn_7100552d7c();
         for (u32 i = 0; i < items->count; ++i) {
             UnkListedItem* item = items->data[i];
-            base::reflection::UnkReflObject* component = item ? item->field_0x10 : nullptr;
-            if (!component || !fn_710009d50c(component->vf_0x0(), fn_710053b934()))
+            base::reflection::ReflectedObject* component = item ? item->field_0x10 : nullptr;
+            if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
                 continue;
             if (fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(component))) {
                 fn_7100da9990(self, true, true, true);
@@ -283,9 +283,9 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
                 continue;
             }
             f32 position[3];
-            base::reflection::UnkReflObject* pin = target->field_0x240 ? reinterpret_cast<base::reflection::UnkReflObject*>(target->field_0x240->target)
+            base::reflection::ReflectedObject* pin = target->field_0x240 ? reinterpret_cast<base::reflection::ReflectedObject*>(target->field_0x240->target)
                                                      : nullptr;
-            if (pin && fn_710009d50c(pin->vf_0x0(), fn_7100408b2c()) && reinterpret_cast<u8*>(pin)[0x4dc]) {
+            if (pin && fn_710009d50c(pin->refl_GetDynamicClass(), fn_7100408b2c()) && reinterpret_cast<u8*>(pin)[0x4dc]) {
                 position[0] = -0.1f;
                 position[1] = -0.5f;
                 position[2] = 0.0f;

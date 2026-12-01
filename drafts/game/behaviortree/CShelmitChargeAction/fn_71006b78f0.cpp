@@ -14,7 +14,7 @@
 struct UnkShelmitAI_b35;
 void CShelmitAIComponent_BlendCrystalEmissiveToMax(UnkShelmitAI_b35* self, f32 dt);
 
-struct UnkShelmitChargeCharClass_l6b78f0 : base::reflection::UnkReflObject {
+struct UnkShelmitChargeCharClass_l6b78f0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x618 - 0x8];
     f32 field_0x618;
     u8 pad_0x61c[0x640 - 0x61c];
@@ -29,9 +29,9 @@ struct UnkShelmitChargeState_l6b78f0 {
     f32 scale;  // 0x14
 };
 
-struct UnkShelmitChargeAI_l6b78f0 : base::reflection::UnkReflObject {
+struct UnkShelmitChargeAI_l6b78f0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1610 - 0x8];
-    base::reflection::UnkReflObject* charClass;
+    base::reflection::ReflectedObject* charClass;
     u8 pad_0x1618[0x14794 - 0x1618];
     UnkShelmitChargeState_l6b78f0 charge;
 };
@@ -41,7 +41,7 @@ struct UnkShelmitChargeOwner_l6b78f0 {
     u8 pad_0x0[0x220];
     void* field_0x220;
     u8 pad_0x228[0x240 - 0x228];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkShelmitChargeIdHolder_l6b78f0 {
@@ -81,11 +81,11 @@ bool fn_71006b78f0(UnkShelmitChargeAction_l6b78f0* self, UnkShelmitChargeEvent_l
     UnkShelmitChargeCharClass_l6b78f0* charClass = nullptr;
     bool isShelmit = false;
     if (self->owner) {
-        base::reflection::UnkReflObject* component = self->owner->field_0x240;
-        if (component && fn_710009d50c(component->vf_0x0(), fn_71006b98c0())) {
+        base::reflection::ReflectedObject* component = self->owner->field_0x240;
+        if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_71006b98c0())) {
             ai = static_cast<UnkShelmitChargeAI_l6b78f0*>(component);
-            base::reflection::UnkReflObject* cc = ai->charClass;
-            if (cc && fn_710009d50c(cc->vf_0x0(), fn_71006b8744()))
+            base::reflection::ReflectedObject* cc = ai->charClass;
+            if (cc && fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006b8744()))
                 charClass = static_cast<UnkShelmitChargeCharClass_l6b78f0*>(cc);
             isShelmit = true;
         }

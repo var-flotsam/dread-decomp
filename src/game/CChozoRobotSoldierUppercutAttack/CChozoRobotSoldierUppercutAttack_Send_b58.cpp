@@ -14,7 +14,7 @@ struct UnkCrsUpOwner_b58 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* field_0x220;
     u8 pad_0x228[0x18];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkCrsUpHashed_b58 {
@@ -39,8 +39,8 @@ struct UnkCrsUp_b58 {
 };
 
 void fn_710046ab68(UnkCrsUp_b58* self, void* arg) {
-    base::reflection::UnkReflObject* component = self->owner->field_0x240;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710046ea2c()) || !fn_71004745a8(component, arg))
+    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710046ea2c()) || !fn_71004745a8(component, arg))
         return;
     if (self->field_0x40)
         return;

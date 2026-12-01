@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSource_7100286798;
 u32 fn_7100413fd0(UnkSource_7100286798* self);
@@ -61,7 +61,7 @@ typedef UnkNavPlace_l3b5a14 (*GetPlace_l3b5a14)(UnkEnemyMovement_l3b5a14*);
 
 struct UnkAutclastComponents_l3b5a14 {
     u8 pad_0x0[0x10];
-    UnkReflObject* ai;  // 0x10
+    ReflectedObject* ai;  // 0x10
 };
 
 struct UnkAutclast_l3b5a14 {
@@ -127,8 +127,8 @@ bool fn_71003b5a14(UnkAutclastChargeAttack_l3b5a14* self, s32 direction) {
             return false;
 
         f32 budget = tunable.corner_length;
-        UnkReflObject* ai = self->owner->components->ai;
-        UnkReflObject* ai_component = ai && fn_710009d50c(ai->vf_0x0(), fn_7100408b2c()) ? ai : nullptr;
+        ReflectedObject* ai = self->owner->components->ai;
+        ReflectedObject* ai_component = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()) ? ai : nullptr;
         u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai_component));
         u8 next_side;
         u16 next_cell;

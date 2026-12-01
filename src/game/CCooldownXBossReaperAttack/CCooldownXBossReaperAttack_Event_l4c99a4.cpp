@@ -9,7 +9,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
-struct UnkReaperAI_l4c99a4 : base::reflection::UnkReflObject {
+struct UnkReaperAI_l4c99a4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1138];
     u32 field_0x1140;
 };
@@ -65,7 +65,7 @@ bool fn_71004c99a4(UnkReaperAttack_l4c99a4* self, UnkReaperEvent_l4c99a4* event)
 start:
     if (event->kind == 1 && event->field_0x8->field_0x10->field_0x38->hash == 0xdd8311a873527a55) {
         UnkReaperAI_l4c99a4* ai = self->owner->field_0x240;
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318())) {
             void* cls = self->owner->field_0x220;
             if (ai->field_0x1140 == 0) {
                 idle_mode.id = 0;

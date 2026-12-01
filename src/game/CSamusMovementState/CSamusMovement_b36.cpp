@@ -5,7 +5,7 @@
 #include "game/UnkTU1501.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSamusMovementState2 {
     virtual void vf_0x0();
@@ -56,11 +56,11 @@ void fn_71009ec00c(UnkSamusMovement2_b36* self, void* arg) {
 
 struct UnkSamusMovementOwner {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x2278 - 0x18];
     UnkStrIdPathResource resource;  // 0x2278
     u8 pad_0x2290[0x5458 - 0x2290];
-    UnkReflObject* movement;  // 0x5458, the object as a CCharClassSamusMovement
+    ReflectedObject* movement;  // 0x5458, the object as a CCharClassSamusMovement
 };
 
 bool fn_71010d79b8(UnkSamusMovementOwner* self, void* arg);  // the base method
@@ -70,8 +70,8 @@ extern __attribute__((visibility("hidden"))) UnkStrIdPathPair g_unk_7172741068;
 // assigns the ids at +0x2278 from a global pair.
 bool fn_71009dff24(UnkSamusMovementOwner* self, void* arg) {
     bool result = fn_71010d79b8(self, arg);
-    UnkReflObject* object = self->object;
-    self->movement = object && fn_710009d50c(object->vf_0x0(), fn_7100795584()) ? object : nullptr;
+    ReflectedObject* object = self->object;
+    self->movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100795584()) ? object : nullptr;
     fn_71000267f8(&self->resource, g_unk_7172741068);
     return result;
 }

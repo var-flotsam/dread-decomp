@@ -11,7 +11,7 @@
 
 extern const u64 g_unk_7101649b10;  // reached through the GOT
 
-struct UnkLavaDropsAI_b59 : base::reflection::UnkReflObject {
+struct UnkLavaDropsAI_b59 : base::reflection::ReflectedObject {
     void vf_0x838(void* block) {
         reinterpret_cast<void (*)(UnkLavaDropsAI_b59*, void*)>((*reinterpret_cast<void***>(this))[0x838 / 8])(this,
                                                                                                            block);
@@ -56,6 +56,6 @@ timeline:
     all.id = UnkAll_SpitSend().value;
     fn_7100a2cb7c(timeline, &g_unk_7101649b10, &all.id, false, -1.0f);
     UnkLavaDropsAI_b59* ai = self->owner->field_0x240;
-    ai = fn_710009d50c(ai->vf_0x0(), fn_71004cf318()) ? ai : nullptr;
+    ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318()) ? ai : nullptr;
     ai->vf_0x838(self->field_0x2f0);
 }

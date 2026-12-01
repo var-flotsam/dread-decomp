@@ -2,6 +2,7 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CCharClassHecathonAIComponent.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
@@ -26,7 +27,6 @@ void fn_71005a7694() __attribute__((visibility("hidden")));
 void fn_71005a76a0() __attribute__((visibility("hidden")));
 extern char g_unk_71726e8cf8[];
 extern char g_unk_71726e8cf9[];
-extern UnkTunable g_unk_71726e8d00;
 extern void* g_unk_7101a4f768[];
 
 void CCharClassHecathonAIComponent_InitStatics() {

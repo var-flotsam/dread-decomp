@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkManager;
 struct UnkCutsceneComponent_ovb0077;
@@ -50,14 +50,14 @@ static inline void* SubareaManager() {
 
 struct UnkCutsceneListener_l7aa1d0 {
     void** vtable;
-    void vf_0x18(UnkReflObject* entity) {
-        reinterpret_cast<void (*)(UnkCutsceneListener_l7aa1d0*, UnkReflObject*)>(vtable[0x18 / 8])(this, entity);
+    void vf_0x18(ReflectedObject* entity) {
+        reinterpret_cast<void (*)(UnkCutsceneListener_l7aa1d0*, ReflectedObject*)>(vtable[0x18 / 8])(this, entity);
     }
 };
 
 struct UnkCutsceneComponent_l7aa1d0 {
     u8 pad_0x0[0x18];
-    UnkReflObject* owner;  // 0x18
+    ReflectedObject* owner;  // 0x18
     u8 pad_0x20[0x60];
     base::global::CRntVector<base::UnkStrIdMember> subareas;  // 0x80
     base::global::CRntVector<UnkSubareaEntry_l7aa1d0*> active_subareas;  // 0xa8
@@ -81,11 +81,11 @@ static_assert(__builtin_offsetof(UnkCutsceneComponent_l7aa1d0, player) == 0x1e0,
 static_assert(__builtin_offsetof(UnkCutsceneComponent_l7aa1d0, started) == 0x211, "layout");
 
 // The owner as an entity, or null when it is not one.
-static inline UnkReflObject* OwnerEntity(UnkCutsceneComponent_l7aa1d0* self) {
-    UnkReflObject* owner = self->owner;
+static inline ReflectedObject* OwnerEntity(UnkCutsceneComponent_l7aa1d0* self) {
+    ReflectedObject* owner = self->owner;
     if (!owner)
         return nullptr;
-    return fn_710009d50c(owner->vf_0x0(), fn_7100d70c20()) ? owner : nullptr;
+    return fn_710009d50c(owner->refl_GetDynamicClass(), fn_7100d70c20()) ? owner : nullptr;
 }
 
 static inline void NotifyListeners(UnkCutsceneComponent_l7aa1d0* self,

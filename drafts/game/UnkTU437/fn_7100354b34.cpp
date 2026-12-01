@@ -6,21 +6,21 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkColliderOwner {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkColliderComponent : UnkReflObject {
+struct UnkColliderComponent : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkColliderOwner* owner;  // 0x30
 };
 
 struct UnkColliderRef {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkColliderHit {
@@ -48,11 +48,11 @@ bool fn_7100354b34(UnkColliderFilter* self, UnkColliderMessage* msg) {
     UnkColliderRef* collider = msg->hit->collider;
     if (!collider || !collider->component)
         return true;
-    if (!fn_710009d50c(collider->component->vf_0x0(), fn_710085fc44()))
+    if (!fn_710009d50c(collider->component->refl_GetDynamicClass(), fn_710085fc44()))
         return true;
-    UnkReflObject* object = msg->hit->collider->component;
+    ReflectedObject* object = msg->hit->collider->component;
     UnkColliderComponent* component =
-        fn_710009d50c(object->vf_0x0(), fn_710085fc44()) ? static_cast<UnkColliderComponent*>(object) : nullptr;
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()) ? static_cast<UnkColliderComponent*>(object) : nullptr;
     UnkColliderOwner* owner = component->owner;
     if (!owner)
         return true;

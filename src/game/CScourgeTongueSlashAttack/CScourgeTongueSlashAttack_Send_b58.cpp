@@ -17,7 +17,7 @@
 
 extern const u64 g_unk_710164a618[] __attribute__((visibility("hidden")));
 
-struct UnkScourgeAI_b58a4 : base::reflection::UnkReflObject {
+struct UnkScourgeAI_b58a4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14740 - 0x8];
     f32 field_0x14740;
 };
@@ -36,7 +36,7 @@ void fn_710069ba34(UnkScourgeTongueSlashAttack_b58a4* self, const CVector3D* poi
     if (!owner)
         return;
     UnkScourgeAI_b58a4* ai = static_cast<UnkScourgeAI_b58a4*>(owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710069ef44())) {
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44())) {
         UnkActor* actor = self->owner;
         CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
         f32 dx = point->x - pos.x;

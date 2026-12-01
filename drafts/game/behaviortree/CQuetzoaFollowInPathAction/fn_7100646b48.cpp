@@ -12,7 +12,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
@@ -135,16 +135,16 @@ struct UnkGotoParams_l646b48 {
 };
 
 // The owner's CQuetzoaAIComponent.
-struct UnkQuetzoaAI_l646b48 : UnkReflObject {
+struct UnkQuetzoaAI_l646b48 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* charClass;  // 0x10
+    ReflectedObject* charClass;  // 0x10
     u8 pad_0x18[0x14af4 - 0x18];
     UnkPoint_l646b48 pathPoint;  // 0x14af4
 
     f32 TurnDelay() {
-        UnkReflObject* cc = charClass;
+        ReflectedObject* cc = charClass;
         if (cc)
-            fn_710009d50c(cc->vf_0x0(), fn_7100648ce0());
+            fn_710009d50c(cc->refl_GetDynamicClass(), fn_7100648ce0());
         return static_cast<UnkQuetzoaTunable_l646b48&>(g_unk_71726fbbf0).turnDelay;
     }
 };
@@ -162,7 +162,7 @@ struct UnkQuetzoaOwner_l646b48 {
     u8 pad_0x78[0x1f0 - 0x78];
     UnkPathFollower_l646b48* pathFollower;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
 };
@@ -210,10 +210,10 @@ s32 fn_7100646b48(UnkQuetzoaFollowInPathAction_l646b48* self, f32 dt) {
         self->timer += dt;
     }
 
-    UnkReflObject* object = self->owner->ai;
+    ReflectedObject* object = self->owner->ai;
     if (!object)
         return 2;
-    UnkQuetzoaAI_l646b48* ai = fn_710009d50c(object->vf_0x0(), fn_7100649630())
+    UnkQuetzoaAI_l646b48* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_7100649630())
                                    ? static_cast<UnkQuetzoaAI_l646b48*>(object)
                                    : nullptr;
     if (!ai)

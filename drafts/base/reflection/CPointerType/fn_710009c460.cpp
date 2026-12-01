@@ -9,7 +9,7 @@
 
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 
 __attribute__((visibility("hidden"))) extern const CClass g_unk_7101d5ae10;
@@ -22,8 +22,8 @@ static inline UnkPointerDeref DerefOf(const UnkPointerType* type) {
 }
 
 static inline bool IsPointerType(const void* type) {
-    const UnkReflObject* obj = reinterpret_cast<const UnkReflObject*>(type);
-    const CType* cls = obj->vf_0x0();
+    const ReflectedObject* obj = reinterpret_cast<const ReflectedObject*>(type);
+    const CType* cls = obj->refl_GetDynamicClass();
     fn_710009bedc();
     return fn_710009d50c(cls, &g_unk_7101d5ae10);
 }

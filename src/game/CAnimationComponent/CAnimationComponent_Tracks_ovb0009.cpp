@@ -45,7 +45,7 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::refl_ArgValue;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 // ---- Shared declarations --------------------------------------------------------------------
@@ -300,7 +300,7 @@ UnkTimelineId fn_7101177be0(UnkAnimationComponent* self, u64 key) {
 
 struct UnkTimelineEvents_ovb0009 {
     u8 pad_0x0[0x120];
-    UnkReflObject** events;
+    ReflectedObject** events;
     u32 count;
 };
 
@@ -310,8 +310,8 @@ bool fn_7101178e74(UnkAnimationComponent* self) {
     UnkTimelineEvents_ovb0009* timeline = reinterpret_cast<UnkTimelineEvents_ovb0009*>(fn_710070d4e8(track));
     if (!timeline)
         return false;
-    for (UnkReflObject** it = timeline->events; it < timeline->events + timeline->count; ++it) {
-        if (fn_710009d50c((*it)->vf_0x0(), fn_7100cc4f78()))
+    for (ReflectedObject** it = timeline->events; it < timeline->events + timeline->count; ++it) {
+        if (fn_710009d50c((*it)->refl_GetDynamicClass(), fn_7100cc4f78()))
             return true;
     }
     return false;
@@ -439,14 +439,14 @@ static inline void SetValue(UnkReflValue* v, const CType* t, const void* obj) {
 bool CAnimationComponent_ScriptTestPlayingTracksForClassName(UnkAnimComponent_b1c8* self, void* stream, UnkReflValue* out) {
     char name[0x80];
     CRntFile_ReadFormat(stream, "s", name);
-    UnkReflObject* entry;
+    ReflectedObject* entry;
     {
         UnkVersionRegistry* registry = g_unk_7101d4c8d0;
         u64 id;
         fn_710006663c(&id, name);
-        entry = reinterpret_cast<UnkReflObject*>(fn_71000a5118(registry, &id));
+        entry = reinterpret_cast<ReflectedObject*>(fn_71000a5118(registry, &id));
     }
-    if (!entry || !fn_710009d50c(entry->vf_0x0(), fn_7100096100()))
+    if (!entry || !fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100096100()))
         return true;
     bool playing = self->IsPlayingClass(reinterpret_cast<const CClass*>(entry));
     SetValue(out, fn_710000d228(), &playing);

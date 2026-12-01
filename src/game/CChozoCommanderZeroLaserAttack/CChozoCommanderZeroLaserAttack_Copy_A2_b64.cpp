@@ -3,11 +3,11 @@
 // an array of 8-byte elements copied with its settings and reserved to the other's capacity, and four
 // words). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/CAttack.h"
+#include "game/CChozoCommanderAirAttack.h"
+#include "game/CChozoCommanderAttack.h"
 #include "types.h"
 
-extern void* g_unk_7101a24060[];
-extern void* g_unk_7101a35018[];
-extern void* g_unk_7101a35248[];
 extern void* g_unk_7101a364e8[];
 
 static inline __attribute__((always_inline)) void CopyZeroLaser(char* self, const char* other) {

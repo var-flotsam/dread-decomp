@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkRefl_fn_710113569c;
 template <>
@@ -43,7 +43,7 @@ struct UnkAttackAI_l135434 {
         reinterpret_cast<void (*)(UnkAttackAI_l135434*)>((*reinterpret_cast<void***>(this))[0x4f0 / 8])(this);
     }
     u8 pad_0x8[0x8];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 
 struct UnkAttackOwner_l135434 {
@@ -118,16 +118,16 @@ static s32 ForceDamageMode(UnkAIAttackComponent_l135434* self, UnkAttackTarget_l
     UnkAttackAI_l135434* ai = owner->ai;
     if (!ai)
         return 0;
-    UnkReflObject* ai_object = ai->field_0x10;
+    ReflectedObject* ai_object = ai->field_0x10;
     if (ai_object) {
-        bool is_ai = fn_710009d50c(ai_object->vf_0x0(), fn_7100408b2c());
+        bool is_ai = fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_7100408b2c());
         owner = self->owner;
         if (!is_ai)
             ai_object = nullptr;
     }
     const CStrId* id = owner->collision ? fn_7100864018(owner->collision, info) : &g_unk_7101d470e0;
     if (!ai_object || self->owner->ai->vf_0x1e0(info->field_0x20, id)) {
-        UnkReflObject* frozen = base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(self->owner);
+        ReflectedObject* frozen = base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(self->owner);
         if (!frozen || !fn_71007f9f20(frozen) || fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(frozen)))
             return 0;
     }

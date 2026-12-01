@@ -10,18 +10,18 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKraidBouncingCreaturesMovement2;
 struct UnkKraidCreatureArg;
 
 struct UnkVulkranMagmaBallMovement {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x2e8];
     CStrId field_0x300;
     u8 pad_0x308[0x2c8];
-    UnkReflObject* field_0x5d0;
+    ReflectedObject* field_0x5d0;
 };
 
 // An id built from a string out of line, released like CStrId.
@@ -36,8 +36,8 @@ struct UnkVulkranBuiltId {
 
 bool fn_71006df684(UnkVulkranMagmaBallMovement* self, UnkKraidCreatureArg* arg) {
     bool result = fn_7100ac3108(reinterpret_cast<UnkKraidBouncingCreaturesMovement2*>(self), arg);
-    UnkReflObject* obj = self->field_0x10;
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_71006defd8())) {
+    ReflectedObject* obj = self->field_0x10;
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006defd8())) {
         self->field_0x5d0 = nullptr;
         return result;
     }

@@ -7,6 +7,7 @@
 #include "base/CDeviceQueue.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkFilePathList_71000839a0.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkVtableList.h"
@@ -139,27 +140,6 @@ bool fn_71000898c8(UnkFileDevice* self) {
     fn_7100066920(&self->mutex_0x10f0);
     return ok;
 }
-
-// A list of path ids (as src/base/file/CPackManagerDevice.cpp has it).
-struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
-            n = next;
-        }
-    }
-};
 
 // Unmounts every pack of the pack set `path` (without forcing). False when the set can't be listed.
 bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path) {

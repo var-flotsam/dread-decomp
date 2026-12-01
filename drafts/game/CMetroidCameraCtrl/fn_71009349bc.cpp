@@ -25,7 +25,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCameraCtrl_ovb0049;
 f32 fn_71010ee560(UnkCameraCtrl_ovb0049* self);
@@ -193,7 +193,7 @@ inline const CStrId& GrabTrackId_l9349bc() {
 
 template <const base::reflection::CClass* (*GetClass)()>
 inline bool IsKindOf_l9349bc(void* object) {
-    const base::reflection::CClass* type = reinterpret_cast<UnkReflObject*>(object)->vf_0x0();
+    const base::reflection::CClass* type = reinterpret_cast<ReflectedObject*>(object)->refl_GetDynamicClass();
     return fn_710009d50c(type, GetClass());
 }
 

@@ -17,7 +17,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 bool fn_7101109e8c(UnkAIComponent* self, UnkNavMeshHit* side);
@@ -60,7 +60,7 @@ struct UnkNavClass_l46b37c {
 // The navigation object as this action reads it.
 struct UnkSoldierNav_l46b37c {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x98];
     UnkNavRecords_l46b37c* records;  // 0xb0
 };
@@ -164,8 +164,8 @@ static inline CVector3D Translation(const UnkActor* actor) {
 
 // The object when it is of the class `Class` gives, else null.
 template <const base::reflection::CClass* (*Class)()>
-static inline bool IsKindOf(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), Class());
+static inline bool IsKindOf(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), Class());
 }
 
 // Turns the owner towards the side of it the target is on.
@@ -206,7 +206,7 @@ static inline UnkPlacement_l46b37c Placement(UnkAIComponent* ai, UnkRobotSoldier
     UnkNavMeshHit side;
     fn_7101109e8c(ai, &side);
     f32 reach = 10.0f;
-    if (UnkReflObject* object = nav->char_class) {
+    if (ReflectedObject* object = nav->char_class) {
         if (IsKindOf<fn_71006f5fbc>(object))
             reach = reinterpret_cast<UnkNavClass_l46b37c*>(object)->reach;
     }
@@ -224,7 +224,7 @@ u32 fn_710046b37c(UnkGotoShootingPosition_l46b37c* self) {
     UnkRobotSoldierAI_l46b37c* soldier = nullptr;
     UnkSoldierNav_l46b37c* nav = nullptr;
     if (self->owner) {
-        UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
+        ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
         if (object && IsKindOf<fn_710046ea2c>(object)) {
             ai = reinterpret_cast<UnkAIComponent*>(object);
             nav = reinterpret_cast<UnkSoldierNav_l46b37c*>(fn_71010fccf8(ai));

@@ -21,9 +21,11 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkIdPolyRecord.h"
+#include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
+#include "game/UnkValuesIdArrays.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -231,51 +233,7 @@ static inline UnkIdVectorsPair* SetRefs(UnkIdVectorsPair* self, const UnkIdVecto
     return self;
 }
 
-struct UnkValuesIdArrays {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    CStrId id;
-    UnkArraysRecord arrays;
-    u32 field_0x78;
-
-    UnkValuesIdArrays& operator=(const UnkValuesIdArrays& other) {
-        field_0x0 = other.field_0x0;
-        field_0x4 = other.field_0x4;
-        field_0x8 = other.field_0x8;
-        field_0xc = other.field_0xc;
-        id = other.id;
-        fn_7100e4f444(&arrays, &other.arrays);
-        field_0x78 = other.field_0x78;
-        return *this;
-    }
-};
-
 using UnkIdValuesArraysPair = UnkValuePairRef<CStrId, UnkValuesIdArrays>;
-
-// A record whose leading part is assigned by fn_710011dac0 (after two values and a flag set
-// on assignment), then a value and the arrays record.
-struct UnkPartsRecord {
-    u64 unk_0x0[5];
-    u32 field_0x28;
-    bool field_0x2c;
-    bool field_0x2d;
-    u64 unk_0x30[2];
-    u32 field_0x40;
-    UnkArraysRecord arrays;
-
-    UnkPartsRecord& operator=(const UnkPartsRecord& other);
-};
-inline UnkPartsRecord& UnkPartsRecord::operator=(const UnkPartsRecord& other) {
-    field_0x28 = other.field_0x28;
-    field_0x2c = other.field_0x2c;
-    field_0x2d = true;
-    fn_710011dac0(this, &other);
-    field_0x40 = other.field_0x40;
-    fn_7100e4f444(&arrays, &other.arrays);
-    return *this;
-}
 
 using UnkIdPartsPair = UnkValuePairRef<CStrId, UnkPartsRecord>;
 

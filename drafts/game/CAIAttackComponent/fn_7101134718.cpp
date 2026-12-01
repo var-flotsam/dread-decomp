@@ -21,7 +21,7 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
 UnkVec3f RotateVec3ByAngles(const UnkVec3f& v, const UnkMatrix44& m);
@@ -183,7 +183,7 @@ struct UnkTurnOwner_l134718 {
     u8 pad_0x0[0x38];
     UnkXform xform;
     u8 pad_0x94[0x1f0 - 0x94];
-    UnkReflObject* movement;
+    ReflectedObject* movement;
     u8 pad_0x1f8[0x220 - 0x1f8];
     UnkAnimationComponent* anim;
     u8 pad_0x228[0x3b0 - 0x228];
@@ -270,8 +270,8 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
         UnkGameManager* gm = g_unk_7101d47310;
         if (gm->field_0x608) {
             if (void* tracker = gm->field_0x608->field_0x820) {
-                UnkReflObject* movement = self->owner->movement;
-                UnkFlagged* flagged = movement && fn_710009d50c(movement->vf_0x0(), fn_7100975b3c())
+                ReflectedObject* movement = self->owner->movement;
+                UnkFlagged* flagged = movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100975b3c())
                                           ? reinterpret_cast<UnkFlagged*>(movement)
                                           : nullptr;
                 UnkCollider_l134718* collider = reinterpret_cast<UnkCollider_l134718*>(fn_7100976588(flagged));

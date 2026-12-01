@@ -3,6 +3,7 @@
 // arguments) through fn_7100017390, a missing one is created through the map's vf_0x48. Either
 // way a new reference is returned. One map type per bucket accessor (fn_7100d94654 and others).
 #include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "game/UnkBuckets.h"
 #include "game/UnkKeyObject.h"
 #include "game/UnkResourceEvent.h"
@@ -18,7 +19,6 @@ struct UnkRefCounted_2f7324;
 namespace base {
 struct UnkLoadRequest;
 }
-void fn_7100017390(UnkRefCounted_2f7324* object, base::UnkLoadRequest* visitor);
 
 template <class Tag, UnkResourceNode** (*Bucket)(UnkBuckets*, u32)>
 __attribute__((always_inline)) static inline UnkShared54Ref GetOrCreate(UnkResourceMap<Tag>* self,

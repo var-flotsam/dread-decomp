@@ -125,13 +125,13 @@ void fn_7100929404(UnkMelee3_ovb0041* self) {
     self->event_count = 0;
 }
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHelper;
 struct UnkMovement_71010d0e38;
 
 // An AI component as seen through the reflected object (vtable slot 0 gives its class).
-struct UnkMeleeAI_ovb0041 : UnkReflObject {
+struct UnkMeleeAI_ovb0041 : ReflectedObject {
     u8 pad_0x8[0x191];
     bool field_0x199;  // always meleeable
     bool field_0x19a;  // meleeable while the owner's helper allows it
@@ -175,7 +175,7 @@ static inline UnkMeleeAI_ovb0041* GetAI(UnkMeleeVictim_ovb0041* victim) {
     if (!victim->comps)
         return nullptr;
     UnkMeleeAI_ovb0041* ai = victim->comps->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_7100408b2c()))
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100408b2c()))
         return ai;
     return nullptr;
 }
@@ -198,7 +198,7 @@ bool fn_710092e4e8(UnkMelee2_ovb0041* self, UnkMeleeVictim_ovb0041* victim) {
 }
 
 // The weapon movement a victim without animation component may have (its movement's +0x10).
-struct UnkMeleeWeaponMovement_ovb0041 : UnkReflObject {
+struct UnkMeleeWeaponMovement_ovb0041 : ReflectedObject {
     u8 pad_0x8[0x5c];
     bool field_0x64;
 };
@@ -266,7 +266,7 @@ static inline bool HitLands(UnkMelee2_ovb0041* self, UnkMeleeHitMsg_ovb0041* msg
     if (!movement)
         return false;
     UnkMeleeWeaponMovement_ovb0041* weapon = movement->weapon;
-    if (!weapon || !fn_710009d50c(weapon->vf_0x0(), fn_7100ab25ec()))
+    if (!weapon || !fn_710009d50c(weapon->refl_GetDynamicClass(), fn_7100ab25ec()))
         return false;
     return weapon->field_0x64;
 }

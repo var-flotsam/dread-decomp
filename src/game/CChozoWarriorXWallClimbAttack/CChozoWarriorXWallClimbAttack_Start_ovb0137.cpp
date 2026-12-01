@@ -14,7 +14,7 @@
 #include "game/UnkTU252.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 struct UnkEffectSink;
@@ -54,10 +54,10 @@ struct UnkWallClimbAttack_ovb0137 {
 // the AI's pick for the negated facing x (as fn_71004954d4), then a new trail effect at +0x48.
 void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* ai = *reinterpret_cast<UnkReflObject**>(self->owner + 0x240);
+    ReflectedObject* ai = *reinterpret_cast<ReflectedObject**>(self->owner + 0x240);
     if (ai) {
         UnkEffectSink* sink = *reinterpret_cast<UnkEffectSink**>(self->owner + 0x218);
-        if (fn_710009d50c(ai->vf_0x0(), fn_710048db44()) && sink) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44()) && sink) {
             UnkWallClimbParams_ovb0137 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;

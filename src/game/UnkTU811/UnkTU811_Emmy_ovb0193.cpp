@@ -293,7 +293,7 @@ struct UnkDoorFx_b0193 {
 };
 struct UnkDoorListed_b0193 {
     u8 unk_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 struct UnkDoorSeeker_b0193 {
     u8 unk_0x0[0x30];
@@ -311,10 +311,10 @@ bool fn_710054782c(UnkEmmyRelaxAI_b59* self_) {
         if (shape) {
             UnkDoorList_b0193* list = fn_71007b5d90();
             for (u32 i = 0; i < list->count; ++i) {
-                base::reflection::UnkReflObject* object =
+                base::reflection::ReflectedObject* object =
                     reinterpret_cast<UnkDoorListed_b0193*>(list->items[i])->field_0x10;
                 UnkDoorFx_b0193* door = reinterpret_cast<UnkDoorFx_b0193*>(
-                    fn_710009d50c(object->vf_0x0(), fn_71007b55e4()) ? object : nullptr);
+                    fn_710009d50c(object->refl_GetDynamicClass(), fn_71007b55e4()) ? object : nullptr);
                 if (door->field_0x30 && door->field_0x30->field_0x1b4 && door->field_0x30->field_0x2a0) {
                     static CStrId s_door("door", true);
                     if (UnkCollisionObject* collision = fn_71008640a4(door->field_0x30->field_0x2a0, &s_door)) {

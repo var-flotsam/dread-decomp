@@ -626,7 +626,7 @@ struct UnkListedEntity_b0161 {
     u8 pad_0x0[0x1b8];
     UnkSlotObject_b0161* field_0x1b8;
     u8 pad_0x1c0[0x80];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
     u8 pad_0x248[0x20];
     void* field_0x268;
 };
@@ -636,10 +636,10 @@ s32 KillAllEnemies(lua_State*) {
     UnkRegisteredNode_b0161* node = *reinterpret_cast<UnkRegisteredNode_b0161**>(
         reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
     for (; node; node = node->next) {
-        base::reflection::UnkReflObject* object = reinterpret_cast<base::reflection::UnkReflObject*>(node->object);
+        base::reflection::ReflectedObject* object = reinterpret_cast<base::reflection::ReflectedObject*>(node->object);
         if (!object)
             continue;
-        if (!fn_710009d50c(object->vf_0x0(), fn_7100d70c20()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         UnkListedEntity_b0161* entity = reinterpret_cast<UnkListedEntity_b0161*>(object);
         void* kind_source = entity->field_0x268;
@@ -648,10 +648,10 @@ s32 KillAllEnemies(lua_State*) {
         if (fn_710113912c(kind_source) != 4 && fn_710113912c(kind_source) != 2)
             continue;
         UnkSlotObject_b0161* slot = entity->field_0x1b8;
-        base::reflection::UnkReflObject* component = entity->field_0x240;
-        base::reflection::UnkReflObject* emmy = nullptr;
+        base::reflection::ReflectedObject* component = entity->field_0x240;
+        base::reflection::ReflectedObject* emmy = nullptr;
         if (component)
-            emmy = fn_710009d50c(component->vf_0x0(), fn_710053b934()) ? component : nullptr;
+            emmy = fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()) ? component : nullptr;
         if (slot && !emmy)
             slot->vf_0x180(true, 0);
     }

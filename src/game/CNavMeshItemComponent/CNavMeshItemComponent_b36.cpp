@@ -5,14 +5,14 @@
 #include "types.h"
 #include "game/UnkComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSourceDesc;
 struct UnkNavMeshItemOwner {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x1b0 - 0x18];
-    UnkReflObject* item;  // 0x1b0, the object as a CCharClassNavMeshItemComponent
+    ReflectedObject* item;  // 0x1b0, the object as a CCharClassNavMeshItemComponent
 };
 
 void fn_71009bf9a8(UnkNavMeshItemOwner* self, UnkSourceDesc** desc);
@@ -21,8 +21,8 @@ void fn_71009bf9a8(UnkNavMeshItemOwner* self, UnkSourceDesc** desc);
 // then passes the global descriptor to fn_71009bf9a8.
 bool fn_71009bf928(UnkNavMeshItemOwner* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->object;
-    self->item = object && fn_710009d50c(object->vf_0x0(), fn_71009bb690()) ? object : nullptr;
+    ReflectedObject* object = self->object;
+    self->item = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71009bb690()) ? object : nullptr;
     fn_71009bf9a8(self, &g_unk_717273ee10);
     return result;
 }

@@ -51,7 +51,7 @@ static_assert(sizeof(UnkFlockMember_l74124c) == 0x148, "UnkFlockMember_l74124c p
 
 struct UnkFlockMembers_l74124c {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* data;  // +0x10: the class data
+    base::reflection::ReflectedObject* data;  // +0x10: the class data
     u8 pad_0x18[0x38];
     UnkFlockMember_l74124c* members;  // +0x50
     u8 pad_0x58[0xb8];
@@ -138,8 +138,8 @@ static inline f32 SafeAcos(f32 c) {
 
 void fn_710074124c(UnkFlockSwarm_l74124c* self, const UnkFlockPoints_l74124c* positions,
                    UnkFlockPoints_l74124c* steering) {
-    base::reflection::UnkReflObject* data = self->field_0xe8->members->data;
-    if (!data || !fn_710009d50c(data->vf_0x0(), fn_710072be34()))
+    base::reflection::ReflectedObject* data = self->field_0xe8->members->data;
+    if (!data || !fn_710009d50c(data->refl_GetDynamicClass(), fn_710072be34()))
         return;
     for (u64 i = 0; i < steering->count; ++i) {
         UnkFlockMember_l74124c* member = self->Members()->At(i);

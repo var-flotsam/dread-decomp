@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCannonStateMachine_l3fbaac;
 
@@ -58,9 +58,9 @@ struct UnkCannonStateMachine_l3fbaac {
 
 struct UnkCannonAI_l3fbaac {
     u8 unk_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 unk_0x18[0x146b0 - 0x18];
-    UnkReflObject* cannon_char_class;  // 0x146b0
+    ReflectedObject* cannon_char_class;  // 0x146b0
     u8 unk_0x146b8[0x20];
     UnkCannonState_l3fbaac states[6];  // 0x146d8
     UnkCannonStateMachine_l3fbaac machine;  // 0x14978
@@ -81,9 +81,9 @@ void fn_71003fe7c0();
 
 bool fn_71003fbaac(UnkCannonAI_l3fbaac* self) {
     bool result = fn_71010f977c(reinterpret_cast<char*>(self));
-    UnkReflObject* char_class = self->char_class;
+    ReflectedObject* char_class = self->char_class;
     self->cannon_char_class =
-        char_class && fn_710009d50c(char_class->vf_0x0(), fn_71003feb44()) ? char_class : nullptr;
+        char_class && fn_710009d50c(char_class->refl_GetDynamicClass(), fn_71003feb44()) ? char_class : nullptr;
 
     self->machine.owner = self;
     UnkCannonState_l3fbaac* states = self->states;

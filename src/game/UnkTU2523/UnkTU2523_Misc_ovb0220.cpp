@@ -29,7 +29,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Insertion at an index of two singly linked lists (the shape of fn_710023fedc,
 // src/game/CActor/CActor_SListInsertAt_A1_b74.cpp) ----

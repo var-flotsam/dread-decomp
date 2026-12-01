@@ -15,8 +15,6 @@ struct UnkGroundPlayer_b52;
 bool fn_71010d15b4(UnkGroundPlayer_b52*);
 struct UnkMovementTransitions;
 
-extern const base::global::CStrId g_unk_717273b7c0 __attribute__((visibility("hidden")));
-
 struct UnkFloorSlideFx_b57 {
     virtual void vf_0x0();
     virtual void vf_0x8();

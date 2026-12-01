@@ -11,7 +11,7 @@
 struct UnkSluggerAI;
 struct UnkSluggerEvent;
 
-void fn_71006c7d1c(base::reflection::UnkReflObject* movement, UnkSluggerEvent* event);
+void fn_71006c7d1c(base::reflection::ReflectedObject* movement, UnkSluggerEvent* event);
 
 // The handle's target (base::UnkRefCounted's layout); its owner is at +0x10.
 struct UnkSluggerTarget : base::UnkRefCounted {
@@ -43,9 +43,9 @@ u32 fn_71006c6a78(UnkSluggerAI* self, UnkSluggerEvent* event) {
     UnkHeldRef ref(reinterpret_cast<UnkSluggerAI_71006c6a78*>(self)->field_0x147a8);
     if (ref.ptr) {
         if (char* owner = static_cast<UnkSluggerTarget*>(ref.ptr)->field_0x10) {
-            if (base::reflection::UnkReflObject* movement =
-                    *reinterpret_cast<base::reflection::UnkReflObject**>(owner + 0x1f0)) {
-                if (fn_710009d50c(movement->vf_0x0(), fn_71006c7734()))
+            if (base::reflection::ReflectedObject* movement =
+                    *reinterpret_cast<base::reflection::ReflectedObject**>(owner + 0x1f0)) {
+                if (fn_710009d50c(movement->refl_GetDynamicClass(), fn_71006c7734()))
                     fn_71006c7d1c(movement, event);
             }
         }

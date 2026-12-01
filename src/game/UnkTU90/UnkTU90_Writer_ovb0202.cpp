@@ -23,7 +23,7 @@ static inline UnkWriterEntry_b0202* Entries(UnkWriter_b0202* self) {
 
 struct UnkWriteValue_b0202 {
     u8 pad_0x0[0xe8];
-    base::reflection::UnkReflObject* object;  // 0xe8
+    base::reflection::ReflectedObject* object;  // 0xe8
 };
 
 // Sets the entry count, clearing the entries that come into use.

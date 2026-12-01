@@ -43,8 +43,8 @@ __attribute__((always_inline)) static inline bool FacesTarget_b65a4(UnkShakernau
         dx /= len;
         dy /= len;
     }
-    base::reflection::UnkReflObject* ai = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
-    char* cast = fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    char* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
     const CVector2D* facing = reinterpret_cast<const CVector2D*>(cast + 0x14810);
     return dx * facing->x + dy * facing->y > 0.0f;
 }

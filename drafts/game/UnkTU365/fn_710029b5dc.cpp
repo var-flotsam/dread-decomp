@@ -173,13 +173,13 @@ struct UnkNavActorDef_l29b5dc : UnkCountedResource {
 };
 
 // An AI component's definition: its smart links.
-struct UnkNavAIComponentDef_l29b5dc : base::reflection::UnkReflObject {
+struct UnkNavAIComponentDef_l29b5dc : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1d0 - 0x8];
     UnkSmartLinkSource_l29b5dc* links;  // 0x1d0
 };
 
 const base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* fn_710026626c(UnkSmartLinkSource_l29b5dc* source);
-const CStrId* fn_710026ce70(base::reflection::UnkReflObject* rules);
+const CStrId* fn_710026ce70(base::reflection::ReflectedObject* rules);
 
 // A counted reference to an actor definition.
 struct UnkNavActorDefRef_l29b5dc {
@@ -293,8 +293,8 @@ struct UnkNavLinkCopy_l29b5dc {
 };
 
 template <const base::reflection::CClass* (*GetClass)()>
-static inline bool IsA(const base::reflection::UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), GetClass());
+static inline bool IsA(const base::reflection::ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
 static inline bool Contains(const UnkNavActorDefList_l29b5dc& defs, const UnkCountedResource* def) {
@@ -373,8 +373,8 @@ void fn_710029b5dc(void* self, UnkNavLinkRules_l29b5dc* out) {
         fn_71002681a8(&links, fn_710026626c(component->links));
         for (UnkSmartLinkEntry_ovb0128 *l = links.data, *lend = l + links.count; l != lend; ++l) {
             UnkSmartLinkEntry_ovb0128 link = *l;
-            auto* object = reinterpret_cast<base::reflection::UnkReflObject*>(link.object.ptr);
-            base::reflection::UnkReflObject* rules =
+            auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(link.object.ptr);
+            base::reflection::ReflectedObject* rules =
                 object && IsA<fn_710026cad8>(object) ? object : nullptr;
             CStrId scenario = actor->scenario->id;
             UnkNavScenarioRules_l29b5dc& map = out->rules;

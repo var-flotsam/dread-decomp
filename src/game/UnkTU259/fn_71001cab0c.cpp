@@ -57,8 +57,8 @@ static inline void Append(CRntVector<UnkResRef>& vector, const UnkResRef& value)
 static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
     if (!res)
         return nullptr;
-    const base::reflection::UnkReflObject* obj = reinterpret_cast<const base::reflection::UnkReflObject*>(res);
-    return fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? res : nullptr;
+    const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? res : nullptr;
 }
 
 void fn_71001cab0c(UnkGraphicsSystem* system) {
