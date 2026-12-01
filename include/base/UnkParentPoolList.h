@@ -50,7 +50,7 @@ __attribute__((always_inline)) inline void refl_ParentPoolListCtor(UnkParentPool
             parent = GetDefaultAllocator();
         self->pool.parent = parent;
         u64 size = (u64)n * Elem;
-        fn_710008378c(&self->pool.blocks, parent->vf_0x40(size, 8, f), size, Elem);
+        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, f), size, Elem);
     }
     // The pool's address, formed as an integer (as in UnkPoolList::Init).
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x38);

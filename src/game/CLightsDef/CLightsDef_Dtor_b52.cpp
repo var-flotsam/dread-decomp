@@ -34,7 +34,7 @@ struct UnkLightsDefArray_b52 {
     __attribute__((always_inline)) ~UnkLightsDefArray_b52() {
         if (data) {
             fn_7100da0870(reinterpret_cast<UnkClearedArray*>(this), 0);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

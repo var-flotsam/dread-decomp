@@ -34,7 +34,7 @@ struct UnkSList : UnkSListWord, UnkLinkedList<UnkSListNode<Tag>> {
     using UnkLinkedList<Node>::flags;
 
     __attribute__((always_inline)) Node* NewNode(const u64& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (n) {
             n->value = v;
             n->next = nullptr;

@@ -210,7 +210,7 @@ template <class T>
 static inline __attribute__((always_inline)) void Free_ov110(base::global::CRntVector<T>* v) {
     if (v->data) {
         v->count = 0;
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
         v->capacity = 0;
     }
 }

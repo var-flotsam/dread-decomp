@@ -792,7 +792,7 @@ static inline void Release(UnkResPathVec* v) {
         for (u64 i = 0; i < v->count; ++i)
             reinterpret_cast<CFilePathStrId*>(&v->data[i])->~CFilePathStrId();
         v->count = 0;
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
         v->capacity = 0;
     }
 }

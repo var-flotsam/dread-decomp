@@ -36,7 +36,7 @@ static inline void MoveNode(UnkRailNode_b43a3* dst, UnkRailNode_b43a3* src) {
 // Allocates new_capacity nodes and moves the nodes over, freeing the old array.
 static inline UnkRailNode_b43a3* MoveTo(UnkRailNodes_lc09460* v, u32 new_capacity) {
     UnkRailNode_b43a3* p = static_cast<UnkRailNode_b43a3*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkRailNode_b43a3), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkRailNode_b43a3), 8, v->flags));
     if (UnkRailNode_b43a3* src = v->data) {
         UnkRailNode_b43a3* dst = p;
         for (u32 i = 0; i < v->count; ++i) {
@@ -45,7 +45,7 @@ static inline UnkRailNode_b43a3* MoveTo(UnkRailNodes_lc09460* v, u32 new_capacit
             ++src;
             ++dst;
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

@@ -66,15 +66,15 @@ struct CRntSmallDictionary {
     void Grow(u32 new_capacity) {
         if (count >= new_capacity)
             return;
-        V* new_values = static_cast<V*>(allocator->vf_0x40((u64)new_capacity * sizeof(V), 8, flags));
-        K* new_keys = static_cast<K*>(allocator->vf_0x40((u64)new_capacity * sizeof(K), 8, flags));
+        V* new_values = static_cast<V*>(allocator->Allocate((u64)new_capacity * sizeof(V), 8, flags));
+        K* new_keys = static_cast<K*>(allocator->Allocate((u64)new_capacity * sizeof(K), 8, flags));
         if (values) {
             __builtin_memcpy(new_values, values, (u64)count * sizeof(V));
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         if (keys) {
             __builtin_memcpy(new_keys, keys, (u64)count * sizeof(K));
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         values = new_values;
         keys = new_keys;

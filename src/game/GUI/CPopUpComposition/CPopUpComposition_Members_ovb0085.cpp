@@ -239,7 +239,7 @@ void fn_7100b5e7c8(UnkPopUpComposition_ovb0085* self) {
     self->panel.~UnkRefPtrMember();
     if (self->records.data) {
         fn_7100b607f0(reinterpret_cast<UnkIdPair20Array*>(&self->records), 0);
-        self->records.allocator->vf_0x48(self->records.data);
+        self->records.allocator->Free(self->records.data);
         self->records.capacity = 0;
     }
     self->lists.Destroy();

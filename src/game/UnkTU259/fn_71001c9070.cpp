@@ -82,9 +82,9 @@ struct UnkGfxNamedVectors_l1c9070 {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -101,9 +101,9 @@ struct UnkGfxIdTable_l1c9070 {
     ~UnkGfxIdTable_l1c9070() {
         fn_71001d7444(reinterpret_cast<UnkIdTable<UnkResWord>*>(this));
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

@@ -22,8 +22,8 @@ void fn_710006dcfc(UnkInputMapB0232* self) {
             self->values[i].Free();
     self->count = 0;
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     __builtin_operator_delete(self);
 }

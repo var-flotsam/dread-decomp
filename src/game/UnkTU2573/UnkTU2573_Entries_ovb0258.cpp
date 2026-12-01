@@ -17,7 +17,7 @@ struct UnkRefEntry_b0258b {
 
 void fn_7100ecf4c8(base::global::CRntVector<UnkRefEntry_b0258b>* self, u32 n) {
     if (self->capacity < n) {
-        UnkRefEntry_b0258b* p = static_cast<UnkRefEntry_b0258b*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRefEntry_b0258b), 8, self->flags));
+        UnkRefEntry_b0258b* p = static_cast<UnkRefEntry_b0258b*>(self->allocator->Allocate((u64)n * sizeof(UnkRefEntry_b0258b), 8, self->flags));
         UnkRefEntry_b0258b* src = self->data;
         if (src) {
             UnkRefEntry_b0258b* dst = p;
@@ -31,7 +31,7 @@ void fn_7100ecf4c8(base::global::CRntVector<UnkRefEntry_b0258b>* self, u32 n) {
                         delete r;
                 }
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

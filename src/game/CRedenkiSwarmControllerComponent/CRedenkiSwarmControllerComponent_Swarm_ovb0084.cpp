@@ -54,7 +54,7 @@ struct UnkRedenkiSubList_ovb0084 {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -96,10 +96,10 @@ struct UnkRedenkiFlagArray_Reset_ovb0084 {
     base::IAllocator* allocator;
 
     __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
-        bool* p = static_cast<bool*>(allocator->vf_0x40(new_capacity, 8, flags));
+        bool* p = static_cast<bool*>(allocator->Allocate(new_capacity, 8, flags));
         if (data) {
             __builtin_memcpy(p, data, count);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;
@@ -576,10 +576,10 @@ struct UnkRedenkiFlagArray_Attack_ovb0084 {
     base::IAllocator* allocator;
 
     __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
-        bool* p = static_cast<bool*>(allocator->vf_0x40(new_capacity, 8, flags));
+        bool* p = static_cast<bool*>(allocator->Allocate(new_capacity, 8, flags));
         if (data) {
             __builtin_memcpy(p, data, count);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;
@@ -898,13 +898,13 @@ struct UnkRedenkiCellArray_ovb0084 {
 
     __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
         UnkRedenkiCell_ovb0084* p = static_cast<UnkRedenkiCell_ovb0084*>(
-            allocator->vf_0x40((u64)new_capacity * sizeof(UnkRedenkiCell_ovb0084), 8, flags));
+            allocator->Allocate((u64)new_capacity * sizeof(UnkRedenkiCell_ovb0084), 8, flags));
         if (data) {
             UnkRedenkiCell_ovb0084* src = data;
             UnkRedenkiCell_ovb0084* dst = p;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 new (dst) UnkRedenkiCell_ovb0084(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;
@@ -1103,7 +1103,7 @@ struct UnkOwnedVector_ovb0084 {
     ~UnkOwnedVector_ovb0084() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -1131,7 +1131,7 @@ void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, 
     if (self->capacity >= n)
         return;
     UnkRedenkiNamedList_ovb0084* p = static_cast<UnkRedenkiNamedList_ovb0084*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkRedenkiNamedList_ovb0084), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkRedenkiNamedList_ovb0084), 8, self->flags));
     if (self->data) {
         UnkRedenkiNamedList_ovb0084* src = self->data;
         UnkRedenkiNamedList_ovb0084* dst = p;
@@ -1139,7 +1139,7 @@ void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, 
             new (dst) UnkRedenkiNamedList_ovb0084(static_cast<UnkRedenkiNamedList_ovb0084&&>(*src));
             src->~UnkRedenkiNamedList_ovb0084();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;
@@ -1181,13 +1181,13 @@ struct UnkRedenkiSlotArray_ovb0084 {
 void fn_710065b578(UnkRedenkiSlotArray_ovb0084* self, u32 n) {
     if (self->capacity < n) {
         UnkRedenkiSlot_ovb0084* p = static_cast<UnkRedenkiSlot_ovb0084*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkRedenkiSlot_ovb0084), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkRedenkiSlot_ovb0084), 8, self->flags));
         if (self->data) {
             UnkRedenkiSlot_ovb0084* src = self->data;
             UnkRedenkiSlot_ovb0084* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
                 new (dst) UnkRedenkiSlot_ovb0084(*src);
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

@@ -53,7 +53,7 @@ static inline void Erase(UnkChozoXList_l48f748* list, UnkChozoXList_l48f748::Nod
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

@@ -34,5 +34,5 @@ void fn_7100d83058(UnkValueSList_A6_b63* self, const u32* it) {
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(cur);
+    self->allocator->Free(cur);
 }

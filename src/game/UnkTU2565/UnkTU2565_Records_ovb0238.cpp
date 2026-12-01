@@ -51,9 +51,9 @@ void fn_7100e7a338(UnkRecordMap_b0238* self) {
     u32* keys = self->keys;
     self->count = 0;
     if (keys)
-        self->allocator->vf_0x48(keys);
+        self->allocator->Free(keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
 }
 
 UnkRecordMap_b0238* fn_7100e7c018(UnkRecordMap_b0238* self, UnkRecordMap_b0238* other) {

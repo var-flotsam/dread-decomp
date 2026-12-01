@@ -107,11 +107,11 @@ struct UnkCloneKeyedArray {
     void Reserve(u32 n) {
         if (capacity >= n)
             return;
-        auto* v = static_cast<UnkCloneWord<Tag>*>(allocator->vf_0x40((u64)n * 8, 8, flags));
-        auto* k = static_cast<UnkStrIdMember*>(allocator->vf_0x40((u64)n * 8, 8, flags));
+        auto* v = static_cast<UnkCloneWord<Tag>*>(allocator->Allocate((u64)n * 8, 8, flags));
+        auto* k = static_cast<UnkStrIdMember*>(allocator->Allocate((u64)n * 8, 8, flags));
         if (values) {
             __builtin_memcpy(v, values, (u64)count * 8);
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         if (keys) {
             UnkStrIdMember* src = keys;
@@ -122,7 +122,7 @@ struct UnkCloneKeyedArray {
                 reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
                 src->~UnkStrIdMember();
             }
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         values = v;
         keys = k;
@@ -285,7 +285,7 @@ UnkStrIdHashNode<Tag>* refl_StrIdHashErase(UnkStrIdHashMap<Tag>* m, const UnkStr
         n->next->prev = n->prev;
     Node* next = n->next;
     n->key.~UnkStrIdMember();
-    m->allocator->vf_0x48(n);
+    m->allocator->Free(n);
     --m->count;
     return next;
 }
@@ -424,7 +424,7 @@ struct UnkCallbackListBase {
             for (u64 i = 0; i < callables.count; ++i)
                 callables.data[i].~UnkCallable();
             callables.count = 0;
-            callables.allocator->vf_0x48(callables.data);
+            callables.allocator->Free(callables.data);
             callables.capacity = 0;
         }
     }
@@ -527,7 +527,7 @@ void refl_StrIdHashInsert(UnkStrIdHashMap<Tag>* m, const global::CStrId* key, co
         slot = m->buckets + i;
     }
     Node* chain = *slot;
-    Node* n = static_cast<Node*>(m->allocator->vf_0x40(0x28, 8, m->field_0x8));
+    Node* n = static_cast<Node*>(m->allocator->Allocate(0x28, 8, m->field_0x8));
     if (n) {
         new (&n->key) global::CStrId(*key);
         *reinterpret_cast<u64*>(n->unk_0x8) = *value;
@@ -573,7 +573,7 @@ template <class Tag>
 void refl_ResizeSubVecs(global::CRntVector<UnkCloneSubVec<Tag>>* v, u32 n) {
     using E = UnkCloneSubVec<Tag>;
     if (v->capacity < n) {
-        E* d = static_cast<E*>(v->allocator->vf_0x40((u64)n * sizeof(E), 8, v->flags));
+        E* d = static_cast<E*>(v->allocator->Allocate((u64)n * sizeof(E), 8, v->flags));
         if (E* s = v->data) {
             E* o = d;
             for (u32 i = 0; i < v->count; ++i, ++s, ++o) {
@@ -586,7 +586,7 @@ void refl_ResizeSubVecs(global::CRntVector<UnkCloneSubVec<Tag>>* v, u32 n) {
                 o->allocator = s->allocator;
                 __builtin_memset(s, 0, 16);
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = d;
         v->capacity = n;
@@ -1051,7 +1051,7 @@ void refl_ChainMapErase(UnkChainMap<Tag, Id>* m, UnkChainMapIter<Tag, Id>* it) {
         prev->next = n->next;
     --m->count;
     n->key.~Id();
-    m->allocator->vf_0x48(n);
+    m->allocator->Free(n);
     ++m->version;
 }
 }  // namespace base
@@ -1113,7 +1113,7 @@ struct UnkBlockPool {
     void Release() {
         if (void* b = blocks.buffer) {
             fn_71000837f4(&blocks);
-            parent->vf_0x48(b);
+            parent->Free(b);
             parent = nullptr;
         }
     }
@@ -1148,7 +1148,7 @@ struct UnkPoolListBase {
     void FreeNodes() {
         for (char* n = head; n;) {
             char* next = *reinterpret_cast<char**>(n + Next);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -1173,7 +1173,7 @@ struct UnkPoolList : UnkPoolListBase<Tag, Next> {
                 parent = GetDefaultAllocator();
             pool.parent = parent;
             u64 size = (u64)n * Elem;
-            fn_710008378c(&pool.blocks, parent->vf_0x40(size, 8, f), size, Elem);
+            fn_710008378c(&pool.blocks, parent->Allocate(size, 8, f), size, Elem);
         }
         // The pool's address, formed as an integer: the original recomputes it here rather than
         // keeping &pool live across the calls.
@@ -1281,7 +1281,7 @@ struct UnkIdValueElem {
 template <class Tag, class V>
 inline void refl_IdValueMoveTo(global::CRntVector<UnkIdValueElem<Tag, V>>* v, u32 new_capacity) {
     using T = UnkIdValueElem<Tag, V>;
-    T* p = static_cast<T*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, v->flags));
+    T* p = static_cast<T*>(v->allocator->Allocate((u64)new_capacity * sizeof(T), 8, v->flags));
     if (v->data) {
         T* src = v->data;
         T* dst = p;
@@ -1289,7 +1289,7 @@ inline void refl_IdValueMoveTo(global::CRntVector<UnkIdValueElem<Tag, V>>* v, u3
             new (dst) T(*src);
             src->Destroy();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = new_capacity;
@@ -1467,7 +1467,7 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
     IAllocator*& pool_alloc = *reinterpret_cast<IAllocator**>(self + 0x50);
     if (void* block = *reinterpret_cast<void**>(self + 0x78)) {
         fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self + 0x58));
-        pool_alloc->vf_0x48(block);
+        pool_alloc->Free(block);
         pool_alloc = nullptr;
     }
     if (nodes) {
@@ -1475,7 +1475,7 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
             a = GetDefaultAllocator();
         pool_alloc = a;
         u64 size = (u64)nodes * NodeSize;
-        void* block = a->vf_0x40(size, 8, flags);
+        void* block = a->Allocate(size, 8, flags);
         fn_710008378c(reinterpret_cast<UnkBlockFreeList*>(self + 0x58), block, size, NodeSize);
     }
     *reinterpret_cast<char**>(self) = self + 0x48;
@@ -1483,10 +1483,10 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
     u32 count = v->count;
     if (count < buckets) {
         if (v->capacity < buckets) {
-            void** p = static_cast<void**>(v->allocator->vf_0x40((u64)buckets * 8, 8, v->flags));
+            void** p = static_cast<void**>(v->allocator->Allocate((u64)buckets * 8, 8, v->flags));
             if (v->data) {
                 __builtin_memcpy(p, v->data, (u64)v->count * 8);
-                v->allocator->vf_0x48(v->data);
+                v->allocator->Free(v->data);
             }
             count = v->count;
             v->data = p;
@@ -1648,14 +1648,14 @@ void refl_OwnerVecInsert(global::CRntVector<UnkCloneOwnerVecHandle<Tag>>* v, Unk
     if (cap <= n && v->step != 0) {
         u32 grown = (n / v->step + 1) * v->step;
         if (cap < grown) {
-            E* p = static_cast<E*>(v->allocator->vf_0x40((u64)grown * sizeof(E), 8, v->flags));
+            E* p = static_cast<E*>(v->allocator->Allocate((u64)grown * sizeof(E), 8, v->flags));
             if (E* s = v->data) {
                 E* o = p;
                 for (u32 i = 0; i < v->count; ++i, ++s, ++o) {
                     new (o) E(static_cast<E&&>(*s));
                     s->~E();
                 }
-                v->allocator->vf_0x48(v->data);
+                v->allocator->Free(v->data);
             }
             v->data = p;
             v->capacity = grown;
@@ -1759,9 +1759,9 @@ struct UnkKeyedValueArray {
                 values[i].~V();
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -2023,7 +2023,7 @@ struct UnkValueMap {
             b = buckets + i;
         }
         Node* old = *b;
-        auto* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        auto* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (n)
             new (n) Node(key, value);
         n->chain = old;

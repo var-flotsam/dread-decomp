@@ -85,7 +85,7 @@ struct UnkModelEventList_l170f9c {
         for (UnkModelEventNode_l170f9c* n = head; n;) {
             UnkModelEventNode_l170f9c* next = n->next;
             ReleaseId(n->name, g_string_pool);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

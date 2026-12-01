@@ -79,7 +79,7 @@ struct UnkRecordArray_l2ebc18 {
     void Free() {
         if (data) {
             Truncate(0);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -98,9 +98,9 @@ struct UnkIdTable_l2ebc18 {
     void Destroy() {
         fn_71002ecaec(this);
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (data)
-            allocator->vf_0x48(data);
+            allocator->Free(data);
     }
 };
 

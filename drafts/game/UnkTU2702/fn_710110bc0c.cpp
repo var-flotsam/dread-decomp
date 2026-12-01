@@ -109,7 +109,7 @@ struct UnkAttackNodeList_l10bc0c {
             head = nullptr;
             tail = nullptr;
         }
-        allocator->vf_0x48(node);
+        allocator->Free(node);
         return next;
     }
     void Remove(UnkAttack_l10bc0c* value) {
@@ -122,7 +122,7 @@ struct UnkAttackNodeList_l10bc0c {
     }
     UnkAttackNode_l10bc0c* NewNode(UnkAttack_l10bc0c* value) {
         UnkAttackNode_l10bc0c* node =
-            static_cast<UnkAttackNode_l10bc0c*>(allocator->vf_0x40(sizeof(UnkAttackNode_l10bc0c), 8, flags));
+            static_cast<UnkAttackNode_l10bc0c*>(allocator->Allocate(sizeof(UnkAttackNode_l10bc0c), 8, flags));
         if (node) {
             node->value = value;
             node->next = nullptr;

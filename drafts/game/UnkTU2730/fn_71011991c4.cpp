@@ -55,7 +55,7 @@ struct UnkHandleList_l1991c4 {
     }
 
     void PushBack(const UnkHandleRef_l1991c4& handle) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (!n)
             return;
         new (&n->handle) UnkHandleRef_l1991c4();
@@ -88,7 +88,7 @@ struct UnkHandleList_l1991c4 {
                 if (--count == 0)
                     head = tail = nullptr;
                 node->handle.~UnkHandleRef_l1991c4();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return;
             }
             prev = it;

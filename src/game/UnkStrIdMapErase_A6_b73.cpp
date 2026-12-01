@@ -85,7 +85,7 @@ static inline __attribute__((always_inline)) void* Erase(void* map, const CStrId
     } else {
         destroy(n);
     }
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

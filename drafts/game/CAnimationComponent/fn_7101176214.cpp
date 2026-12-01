@@ -65,7 +65,7 @@ struct UnkAnimList_l176214 {
     void Clear() {
         for (UnkAnimListNode_l176214* node = head; node;) {
             UnkAnimListNode_l176214* next = node->next;
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         count = 0;

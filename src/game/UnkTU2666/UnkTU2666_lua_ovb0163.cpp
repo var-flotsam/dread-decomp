@@ -760,7 +760,7 @@ struct UnkPairList_b0163 : base::UnkVtableList<UnkPairNode_b0163> {
         for (UnkPairNode_b0163* node = head; node;) {
             UnkPairNode_b0163* next = node->next;
             fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(node));
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
     }

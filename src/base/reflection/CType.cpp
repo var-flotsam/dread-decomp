@@ -22,7 +22,7 @@ char* fn_710009dcd8(char* type, void* obj) {
 // object: the original leaves the allocation's result in x0 for it, which x86-64 does not forward.
 base::reflection::UnkReflTypedPtr fn_710009d6d0(const base::reflection::CType* type, u32 flags) {
     base::reflection::UnkReflTypedPtr r;
-    void* obj = GetDefaultAllocator()->vf_0x40(type->m_size, 8, flags);
+    void* obj = GetDefaultAllocator()->Allocate(type->m_size, 8, flags);
     base::reflection::SlotFn ctor = type->m_construct;
     if (obj && ctor) {
         reinterpret_cast<void (*)(void*)>(ctor)(obj);

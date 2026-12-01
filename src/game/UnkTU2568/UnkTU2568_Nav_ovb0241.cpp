@@ -148,7 +148,7 @@ struct UnkNavNodePool_af414 {
                 if (--r->ref_count == 0)
                     fn_710001737c(r);
             }
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -185,14 +185,14 @@ void fn_7100ec3068(UnkNavPairArray_a3068* self, u32 n) {
     if (self->capacity >= n)
         return;
     UnkNavPairArray_a3068* a = self;
-    auto* v = static_cast<UnkNavPair_a3068*>(a->allocator->vf_0x40((u64)n * 16, 8, a->flags));
-    auto* k = static_cast<base::UnkStrIdMember*>(a->allocator->vf_0x40((u64)n * 8, 8, a->flags));
+    auto* v = static_cast<UnkNavPair_a3068*>(a->allocator->Allocate((u64)n * 16, 8, a->flags));
+    auto* k = static_cast<base::UnkStrIdMember*>(a->allocator->Allocate((u64)n * 8, 8, a->flags));
     if (a->values) {
         UnkNavPair_a3068* src = a->values;
         UnkNavPair_a3068* dst = v;
         for (u32 i = 0; i < a->count; ++i, ++src, ++dst)
             *dst = *src;
-        a->allocator->vf_0x48(a->values);
+        a->allocator->Free(a->values);
     }
     if (a->keys) {
         base::UnkStrIdMember* src = a->keys;
@@ -205,7 +205,7 @@ void fn_7100ec3068(UnkNavPairArray_a3068* self, u32 n) {
             reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkIdMember_a3068();
         }
-        a->allocator->vf_0x48(a->keys);
+        a->allocator->Free(a->keys);
     }
     a->values = v;
     a->keys = k;

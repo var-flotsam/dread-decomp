@@ -44,7 +44,7 @@ static inline void* AllocateBlock(CRntFile* file, s64 size) {
         if (!allocator)
             return nullptr;
     }
-    return allocator->vf_0x40(size, file->alloc_align, file->alloc_flags);
+    return allocator->Allocate(size, file->alloc_align, file->alloc_flags);
 }
 
 bool CRntFile_Allocate(CRntFile* file, s64 size) {
@@ -82,7 +82,7 @@ void CRntFile_Reserve(CRntFile* file, s64 size, s64 count) {
     u8* bigger = static_cast<u8*>(AllocateBlock(file, grown));
     memcpy(bigger, file->data, file->size);
     if (file->allocator)
-        file->allocator->vf_0x48(file->data);
+        file->allocator->Free(file->data);
     file->data = bigger;
     file->size = grown;
 }

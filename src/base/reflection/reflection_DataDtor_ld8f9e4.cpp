@@ -26,7 +26,7 @@ struct UnkOwnedVector_d8f9e4 : base::global::CRntVector<T> {
             for (u64 i = 0; i < this->count; ++i)
                 this->data[i].~T();
             this->count = 0;
-            this->allocator->vf_0x48(this->data);
+            this->allocator->Free(this->data);
             this->capacity = 0;
         }
     }

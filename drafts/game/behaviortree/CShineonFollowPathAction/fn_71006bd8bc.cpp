@@ -150,7 +150,7 @@ struct UnkFollowPathParamsBase_l6bd8bc {
         vtable = g_unk_7101a264d0 + 0x10;
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

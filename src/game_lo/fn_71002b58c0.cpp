@@ -21,10 +21,10 @@ struct UnkStruct_71002b58c0_U16Vec {
         : data(nullptr), count(0), capacity(0), step(o.step), field_0x14(o.field_0x14), flags(o.flags),
           allocator(o.allocator) {
         if (u32 n = o.capacity) {
-            u16* p = static_cast<u16*>(allocator->vf_0x40((u64)n * sizeof(u16), 8, flags));
+            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

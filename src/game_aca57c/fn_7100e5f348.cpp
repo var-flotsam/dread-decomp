@@ -75,14 +75,14 @@ struct UnkRecordIdArray {
 void fn_7100e5f348(UnkRecordIdArray* self, u32 n) {
     if (self->capacity >= n)
         return;
-    auto* records = static_cast<UnkRecordA8*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRecordA8), 8, self->flags));
-    auto* ids = static_cast<UnkReleasedStrId_e5f348*>(self->allocator->vf_0x40((u64)n * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
+    auto* records = static_cast<UnkRecordA8*>(self->allocator->Allocate((u64)n * sizeof(UnkRecordA8), 8, self->flags));
+    auto* ids = static_cast<UnkReleasedStrId_e5f348*>(self->allocator->Allocate((u64)n * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
     if (UnkRecordA8* old = self->records) {
         for (u32 i = 0; i < self->count; ++i) {
             new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
             old[i].~UnkRecordA8();
         }
-        self->allocator->vf_0x48(self->records);
+        self->allocator->Free(self->records);
     }
     if (UnkReleasedStrId_e5f348* old = self->ids) {
         UnkReleasedStrId_e5f348* dst = ids;
@@ -90,7 +90,7 @@ void fn_7100e5f348(UnkRecordIdArray* self, u32 n) {
             new (dst) UnkReleasedStrId_e5f348(static_cast<UnkReleasedStrId_e5f348&&>(*old));
             old->~UnkReleasedStrId_e5f348();
         }
-        self->allocator->vf_0x48(self->ids);
+        self->allocator->Free(self->ids);
     }
     self->records = records;
     self->ids = ids;
@@ -103,15 +103,15 @@ void fn_7100e5f748(UnkRecordIdArray* self) {
     if (self->count == self->capacity)
         return;
     auto* records = static_cast<UnkRecordA8*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkRecordA8), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkRecordA8), 8, self->flags));
     auto* ids = static_cast<UnkReleasedStrId_e5f348*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkReleasedStrId_e5f348), 8, self->flags));
     if (UnkRecordA8* old = self->records) {
         for (u32 i = 0; i < self->count; ++i) {
             new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
             old[i].~UnkRecordA8();
         }
-        self->allocator->vf_0x48(self->records);
+        self->allocator->Free(self->records);
     }
     if (UnkReleasedStrId_e5f348* old = self->ids) {
         UnkReleasedStrId_e5f348* dst = ids;
@@ -119,7 +119,7 @@ void fn_7100e5f748(UnkRecordIdArray* self) {
             new (dst) UnkReleasedStrId_e5f348(*old);
             old->~UnkReleasedStrId_e5f348();
         }
-        self->allocator->vf_0x48(self->ids);
+        self->allocator->Free(self->ids);
     }
     self->records = records;
     self->ids = ids;

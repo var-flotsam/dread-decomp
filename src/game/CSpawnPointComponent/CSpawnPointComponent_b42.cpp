@@ -19,7 +19,7 @@ void fn_7101131a84(base::global::CRntVector<UnkSpawnHolder>* self, const base::g
     self->allocator = other->allocator;
     u32 n = other->capacity;
     if (self->capacity < n) {
-        UnkSpawnHolder* p = static_cast<UnkSpawnHolder*>(self->allocator->vf_0x40((u64)n * sizeof(UnkSpawnHolder), 8, self->flags));
+        UnkSpawnHolder* p = static_cast<UnkSpawnHolder*>(self->allocator->Allocate((u64)n * sizeof(UnkSpawnHolder), 8, self->flags));
         if (UnkSpawnHolder* src = self->data) {
             UnkSpawnHolder* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -27,7 +27,7 @@ void fn_7101131a84(base::global::CRntVector<UnkSpawnHolder>* self, const base::g
                 (src++)->~UnkSpawnHolder();
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;
@@ -47,7 +47,7 @@ base::global::CRntVector<UnkSpawnHolder>* fn_7101131d60(base::global::CRntVector
     self->count = 0;
     u32 n = other->capacity;
     if (self->capacity < n) {
-        UnkSpawnHolder* p = static_cast<UnkSpawnHolder*>(self->allocator->vf_0x40((u64)n * sizeof(UnkSpawnHolder), 8, self->flags));
+        UnkSpawnHolder* p = static_cast<UnkSpawnHolder*>(self->allocator->Allocate((u64)n * sizeof(UnkSpawnHolder), 8, self->flags));
         if (UnkSpawnHolder* src = self->data) {
             UnkSpawnHolder* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -55,7 +55,7 @@ base::global::CRntVector<UnkSpawnHolder>* fn_7101131d60(base::global::CRntVector
                 (src++)->~UnkSpawnHolder();
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

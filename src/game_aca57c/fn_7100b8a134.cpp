@@ -59,21 +59,21 @@ void fn_7100b8a134(UnkRecord120Table* self, u32 n) {
     if (self->capacity >= n)
         return;
     UnkRecord120* records =
-        static_cast<UnkRecord120*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRecord120), 8, self->flags));
-    void** ids = static_cast<void**>(self->allocator->vf_0x40((u64)n * sizeof(void*), 8, self->flags));
+        static_cast<UnkRecord120*>(self->allocator->Allocate((u64)n * sizeof(UnkRecord120), 8, self->flags));
+    void** ids = static_cast<void**>(self->allocator->Allocate((u64)n * sizeof(void*), 8, self->flags));
     if (UnkRecord120* old = self->values) {
         UnkRecord120* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
             new (dst) UnkRecord120(static_cast<UnkRecord120&&>(*old));
             fn_7100b8b7e8(old);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (void** old = self->keys) {
         void** dst = ids;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst)
             __builtin_memcpy(dst, old, sizeof(void*));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;

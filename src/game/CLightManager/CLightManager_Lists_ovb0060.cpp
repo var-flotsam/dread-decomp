@@ -161,7 +161,7 @@ void fn_7100e0e788(UnkLightMap_ovb0060* self, const UnkLightPathId_ovb0060* key,
         slot = &self->buckets[i];
     }
     UnkLightNode_ovb0060* chain = *slot;
-    auto* n = static_cast<UnkLightNode_ovb0060*>(self->allocator->vf_0x40(0xb0, 8, self->flags));
+    auto* n = static_cast<UnkLightNode_ovb0060*>(self->allocator->Allocate(0xb0, 8, self->flags));
     StringPoolEntry* k = key->data;
     n->key = k;
     if (&g_file_path_pool->empty != k)

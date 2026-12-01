@@ -112,7 +112,7 @@ struct UnkLanguage {
         // Written out rather than through Bucket(): the original keeps the null bucket's path.
         UnkLanguageNode** b = buckets.count ? Slot(buckets, Hash(key)) : nullptr;
         UnkLanguageNode* head = *b;
-        auto* node = static_cast<UnkLanguageNode*>(allocator->vf_0x40(sizeof(UnkLanguageNode), 8, flags));
+        auto* node = static_cast<UnkLanguageNode*>(allocator->Allocate(sizeof(UnkLanguageNode), 8, flags));
         if (node)
             new (node) UnkLanguageNode(key, text);
         node->chain = head;
@@ -147,7 +147,7 @@ void fn_710119c208(UnkLanguage* self, bool keep_texts) {
             UnkLanguageNode* next = node->next;
             node->text.~UnkLanguageText();
             node->key.~UnkLanguageKey();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             node = next;
         }
         memset(self->buckets.data, 0, self->buckets.capacity * u64(8));

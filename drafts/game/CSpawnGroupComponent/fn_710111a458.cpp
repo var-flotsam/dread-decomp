@@ -39,7 +39,7 @@ struct UnkCollectList_ovb0065 {
         base::IAllocator* a = allocator;
         while (n) {
             Node* next = n->next;
-            a->vf_0x48(n);
+            a->Free(n);
             n = next;
         }
     }

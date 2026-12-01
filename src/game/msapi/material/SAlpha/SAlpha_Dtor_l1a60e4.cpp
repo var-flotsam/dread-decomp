@@ -69,7 +69,7 @@ void fn_71001a60e4(UnkMaterial_l1a60e4* self) {
         for (u64 i = 0; i < self->ids.count; ++i)
             self->ids.data[i].Reset();
         self->ids.count = 0;
-        self->ids.allocator->vf_0x48(self->ids.data);
+        self->ids.allocator->Free(self->ids.data);
         self->ids.capacity = 0;
     }
     self->key.Reset();

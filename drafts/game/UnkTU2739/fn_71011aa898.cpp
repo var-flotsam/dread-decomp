@@ -63,7 +63,7 @@ static inline UnkNode_l1aa898* Remove(UnkQueue_l1aa898* self, UnkNode_l1aa898* n
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     return next;
 }
 

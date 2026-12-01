@@ -41,7 +41,7 @@ struct UnkStruct_71003aad48 {
                     head = nullptr;
                     tail = nullptr;
                 }
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return;
             }
             prev = cur;
@@ -75,7 +75,7 @@ bool fn_71003aad48(UnkStruct_71003aad48* self, void* key) {
     self->Remove(n);
     if (state == 1)
         return true;
-    void* mem = self->allocator->vf_0x40(sizeof(UnkNode_71003aad48), 8, self->flags);
+    void* mem = self->allocator->Allocate(sizeof(UnkNode_71003aad48), 8, self->flags);
     if (!mem)
         return false;
     self->PushFront(new (mem) UnkNode_71003aad48(key, 3));

@@ -104,7 +104,7 @@ struct UnkShots_led4454 : CRntVector<UnkObj290_b43a3> {
     void Reserve(u32 n) {
         if (capacity < n) {
             UnkObj290_b43a3* p =
-                static_cast<UnkObj290_b43a3*>(allocator->vf_0x40((u64)n * sizeof(UnkObj290_b43a3), 8, flags));
+                static_cast<UnkObj290_b43a3*>(allocator->Allocate((u64)n * sizeof(UnkObj290_b43a3), 8, flags));
             if (UnkObj290_b43a3* old = data) {
                 UnkObj290_b43a3* dst = p;
                 for (u32 i = 0; i < count; ++i) {
@@ -113,7 +113,7 @@ struct UnkShots_led4454 : CRntVector<UnkObj290_b43a3> {
                     ++dst;
                     ++old;
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -137,13 +137,13 @@ static void ReserveEffects(CRntVector<UnkShotEffect_led4454>& effects, u32 n) {
     if (effects.capacity >= n)
         return;
     UnkShotEffect_led4454* p = static_cast<UnkShotEffect_led4454*>(
-        effects.allocator->vf_0x40((u64)n * sizeof(UnkShotEffect_led4454), 8, effects.flags));
+        effects.allocator->Allocate((u64)n * sizeof(UnkShotEffect_led4454), 8, effects.flags));
     if (effects.data) {
         UnkShotEffect_led4454* src = effects.data;
         UnkShotEffect_led4454* dst = p;
         for (u32 i = 0; i < effects.count; ++i, ++dst, ++src)
             new (dst) UnkShotEffect_led4454(*src);
-        effects.allocator->vf_0x48(effects.data);
+        effects.allocator->Free(effects.data);
     }
     effects.capacity = n;
     effects.data = p;

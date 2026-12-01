@@ -55,7 +55,7 @@ static inline void Erase(UnkQuetzoaList_ovb0134* list, UnkQuetzoaList_ovb0134::N
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

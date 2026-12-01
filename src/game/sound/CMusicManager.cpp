@@ -98,10 +98,10 @@ void fn_7100fd3804(void* block) {
             if (i < cap) {
                 p = active.data;
             } else {
-                p = static_cast<u8*>(active.allocator->vf_0x40(i + 1, 8, active.flags));
+                p = static_cast<u8*>(active.allocator->Allocate(i + 1, 8, active.flags));
                 if (active.data) {
                     __builtin_memcpy(p, active.data, active.count);
-                    active.allocator->vf_0x48(active.data);
+                    active.allocator->Free(active.data);
                 }
                 active.data = p;
                 active.capacity = end;

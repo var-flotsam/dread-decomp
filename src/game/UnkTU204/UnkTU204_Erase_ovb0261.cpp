@@ -66,7 +66,7 @@ UnkIdMapNode_b0261* fn_710016a024(UnkIdMap_b0261* self, const CStrId* key) {
         r = n->Next();
     }
     n->key.Reset();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

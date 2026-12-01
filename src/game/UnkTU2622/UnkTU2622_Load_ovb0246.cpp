@@ -127,7 +127,7 @@ UnkScenarioLoadEntry* fn_7100fc77b0(base::global::CRntVector<UnkScenarioLoadEntr
 
 void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capacity) {
     if (self->capacity < capacity) {
-        auto* p = static_cast<UnkEntryRaw_b0246*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkEntryRaw_b0246), 8, self->flags));
+        auto* p = static_cast<UnkEntryRaw_b0246*>(self->allocator->Allocate((u64)capacity * sizeof(UnkEntryRaw_b0246), 8, self->flags));
         if (self->data) {
             UnkEntryRaw_b0246* src = self->data;
             UnkEntryRaw_b0246* dst = p;
@@ -135,7 +135,7 @@ void fn_7100fc7d94(base::global::CRntVector<UnkEntryRaw_b0246>* self, u32 capaci
                 new (dst) UnkEntryRaw_b0246(static_cast<UnkEntryRaw_b0246&&>(*src));
                 src->~UnkEntryRaw_b0246();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

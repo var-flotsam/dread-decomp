@@ -493,7 +493,7 @@ struct UnkOwnedWords {
         if (p) {
             if (p->data) {
                 p->count = 0;
-                p->allocator->vf_0x48(p->data);
+                p->allocator->Free(p->data);
             }
             operator delete(p);
         }

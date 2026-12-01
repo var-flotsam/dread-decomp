@@ -330,7 +330,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         for (UnkListedPath* n = head; n;) {
             UnkListedPath* next = n->next;
             n->id.~UnkPathIdTwoStep();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -703,14 +703,14 @@ struct UnkStrVector {
           allocator(GetDefaultAllocator()) {}
     void Reserve(u32 n) {
         if (capacity < n) {
-            CRntString* p = static_cast<CRntString*>(allocator->vf_0x40((u64)n * sizeof(CRntString), 8, flags));
+            CRntString* p = static_cast<CRntString*>(allocator->Allocate((u64)n * sizeof(CRntString), 8, flags));
             if (CRntString* old = data) {
                 CRntString* to = p;
                 for (u32 i = 0; i < count; ++i, ++to, ++old) {
                     CRntString_MoveConstruct(to, old);
                     CRntString_Destroy(old);
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -721,7 +721,7 @@ struct UnkStrVector {
             for (u32 i = 0; i < count; ++i)
                 CRntString_Destroy(&data[i]);
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

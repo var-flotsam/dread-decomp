@@ -56,9 +56,9 @@ struct UnkIdPathPair_l018244 {
 void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkIdPathPair_l018244* values = static_cast<UnkIdPathPair_l018244*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkIdPathPair_l018244), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkIdPathPair_l018244), 8, self->flags));
         UnkPathId_l018244* keys = static_cast<UnkPathId_l018244*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkPathId_l018244), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkPathId_l018244), 8, self->flags));
         if (self->values) {
             UnkIdPathPair_l018244* old = reinterpret_cast<UnkIdPathPair_l018244*>(self->values);
             UnkIdPathPair_l018244* dst = values;
@@ -66,7 +66,7 @@ void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity) {
                 new (dst) UnkIdPathPair_l018244(static_cast<UnkIdPathPair_l018244&&>(*old));
                 old->~UnkIdPathPair_l018244();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             UnkPathId_l018244* old = reinterpret_cast<UnkPathId_l018244*>(self->keys);
@@ -74,7 +74,7 @@ void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity) {
                 new (&keys[i]) UnkPathId_l018244(static_cast<UnkPathId_l018244&&>(*old));
                 old->~UnkPathId_l018244();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = reinterpret_cast<UnkIdPathValue_b45a1*>(values);
         self->keys = reinterpret_cast<StringPoolEntry**>(keys);

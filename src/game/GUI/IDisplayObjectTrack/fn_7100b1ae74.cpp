@@ -142,7 +142,7 @@ UnkWordStringVector* fn_7100b1a98c(UnkWordStringVector* self, const UnkWordStrin
 // destroyed.
 __attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = static_cast<UnkWordMovedString*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
     if (self->data) {
         UnkWordMovedString* src = self->data;
         UnkWordMovedString* dst = p;
@@ -150,7 +150,7 @@ __attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordS
             new (dst) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*src));
             src->~UnkWordMovedString();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }

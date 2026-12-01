@@ -21,7 +21,7 @@ using UnkSetVector_b0220c = base::global::CRntVector<UnkSetElem_b0220c>;
 static inline __attribute__((always_inline)) UnkSetElem_b0220c* MoveTo_b0220(UnkSetVector_b0220c* v,
                                                                            u32 new_capacity) {
     UnkSetElem_b0220c* p =
-        static_cast<UnkSetElem_b0220c*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkSetElem_b0220c), 8, v->flags));
+        static_cast<UnkSetElem_b0220c*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkSetElem_b0220c), 8, v->flags));
     if (v->data) {
         UnkSetElem_b0220c* src = v->data;
         UnkSetElem_b0220c* dst = p;
@@ -30,7 +30,7 @@ static inline __attribute__((always_inline)) UnkSetElem_b0220c* MoveTo_b0220(Unk
             UnkSetElem_b0220c* old = src++;
             old->~UnkSetElem_b0220c();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

@@ -34,7 +34,7 @@ static_assert(sizeof(UnkSpawnHolderEmpty_l11a968) == sizeof(UnkSpawnHolder), "Un
 // Moves the holders to a new array of `capacity` and frees the old one.
 static inline void Reallocate(base::global::CRntVector<UnkSpawnHolder>* self, u32 capacity) {
     UnkSpawnHolder* fresh = static_cast<UnkSpawnHolder*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkSpawnHolder), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkSpawnHolder), 8, self->flags));
     if (UnkSpawnHolder* src = self->data) {
         UnkSpawnHolder* dst = fresh;
         for (u32 i = 0; i < self->count; ++i) {
@@ -42,7 +42,7 @@ static inline void Reallocate(base::global::CRntVector<UnkSpawnHolder>* self, u3
             (src++)->~UnkSpawnHolder();
             ++dst;
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = fresh;
     self->capacity = capacity;

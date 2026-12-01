@@ -59,9 +59,9 @@ void fn_71000e70c4(UnkRecordB0_b44a1* record) {
     }
     self->values_0x70.count = 0;
     if (self->values_0x70.keys)
-        self->values_0x70.allocator->vf_0x48(self->values_0x70.keys);
+        self->values_0x70.allocator->Free(self->values_0x70.keys);
     if (self->values_0x70.values)
-        self->values_0x70.allocator->vf_0x48(self->values_0x70.values);
+        self->values_0x70.allocator->Free(self->values_0x70.values);
     if (self->values_0x38.keys && self->values_0x38.count) {
         for (u64 i = 0; i < self->values_0x38.count; ++i)
             self->values_0x38.keys[i].Reset();
@@ -72,9 +72,9 @@ void fn_71000e70c4(UnkRecordB0_b44a1* record) {
     }
     self->values_0x38.count = 0;
     if (self->values_0x38.keys)
-        self->values_0x38.allocator->vf_0x48(self->values_0x38.keys);
+        self->values_0x38.allocator->Free(self->values_0x38.keys);
     if (self->values_0x38.values)
-        self->values_0x38.allocator->vf_0x48(self->values_0x38.values);
+        self->values_0x38.allocator->Free(self->values_0x38.values);
     self->callback_0x28.~UnkCallback_l0e70c4();
     self->callback_0x18.~UnkCallback_l0e70c4();
     self->name.Reset();

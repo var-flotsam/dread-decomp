@@ -29,14 +29,14 @@ void fn_7100d4446c(CRntVector<UnkWordVec_ld4446c>* self, UnkWordVec_ld4446c* val
     if (cap <= n && self->step != 0) {
         u32 grown = (n / self->step + 1) * self->step;
         if (cap < grown) {
-            E* p = static_cast<E*>(self->allocator->vf_0x40((u64)grown * sizeof(E), 8, self->flags));
+            E* p = static_cast<E*>(self->allocator->Allocate((u64)grown * sizeof(E), 8, self->flags));
             if (E* s = self->data) {
                 E* o = p;
                 for (u32 i = 0; i < self->count; ++i, ++s, ++o) {
                     new (o) E(static_cast<E&&>(*s));
                     s->~E();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             self->data = p;
             self->capacity = grown;

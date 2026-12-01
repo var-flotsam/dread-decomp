@@ -92,6 +92,6 @@ void fn_7101110330(UnkTimedQueue_l110330* self, f32 limit) {
             self->tail = nullptr;
         }
         fn_71002874dc(node);
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
     }
 }

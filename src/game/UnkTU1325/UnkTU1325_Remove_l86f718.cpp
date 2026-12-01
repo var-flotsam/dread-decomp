@@ -30,7 +30,7 @@ static inline void ReleaseValues(UnkTimedValues_l86f718& list) {
     list.field_0x0 = reinterpret_cast<u64>(g_unk_7101a46040 + 2);
     for (UnkTimedValues_l86f718::Node* n = list.head; n;) {
         UnkTimedValues_l86f718::Node* next = n->next;
-        list.allocator->vf_0x48(n);
+        list.allocator->Free(n);
         n = next;
     }
     list.count = 0;
@@ -43,7 +43,7 @@ static inline void DestroyEntry(base::UnkVtableList<UnkTimedEntry_l86f718>* list
     if (entry) {
         ReleaseValues(entry->values);
         entry->id.Reset();
-        list->allocator->vf_0x48(entry);
+        list->allocator->Free(entry);
     }
 }
 

@@ -29,7 +29,7 @@ struct UnkVertexArray_l11f4ac {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

@@ -110,7 +110,7 @@ bool fn_71005608ec(UnkEmmyComp_b0275* self) {
                 list.vtable = vtable;
                 for (UnkEmmyNode_b0275* node = list.head; node;) {
                     UnkEmmyNode_b0275* next = node->next;
-                    list.allocator->vf_0x48(node);
+                    list.allocator->Free(node);
                     node = next;
                 }
             }

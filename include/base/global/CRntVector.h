@@ -18,22 +18,30 @@
 
 namespace base {
 
-// Only the slots the array and the C library functions use are named. vf_0x40 allocates (size,
-// alignment, flags); vf_0x48 frees; vf_0x50 is an allocation's usable size. An interface: its users
-// reach it only through these slots, and two implementations share them (base::UnkDefaultAllocator,
-// which GetDefaultAllocator hands out, and its sub-allocators; base/UnkDefaultAllocator.h).
+// The allocator interface, its slots named from the two implementations behind it: the default allocator
+// (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out) and its
+// sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h). Its users
+// reach it only through Allocate, Free and GetAllocationSize. The slot names are inferred.
 struct IAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void* vf_0x40(u64 size, u64 align, u32 flags);
-    virtual void vf_0x48(void* ptr);
-    virtual u64 vf_0x50(void* ptr);
+    // 0x0 and 0x8: the complete and the deleting destructor.
+    virtual ~IAllocator();
+    // Sets the allocator up over [begin, end) (the sub-allocator creates its heap there and is ready from
+    // then on; the default allocator carves its four sub-allocators from it).
+    virtual void Initialize(void* begin, void* end, const char* name, u64 arg);
+    // Takes it down again (the sub-allocator is no longer ready; the default allocator forwards to its four).
+    virtual void Finalize();
+    // While set, the sub-allocator's Allocate returns null (the default allocator ignores it and reads false).
+    virtual void SetAllocationDisabled(bool disabled);
+    virtual bool IsAllocationDisabled();
+    // Store and return an s64 the sub-allocator keeps at +0x28 (-1 at first; the default allocator ignores
+    // it and reads -1). No reader of the value is known, so these keep their placeholder names.
+    virtual void vf_0x30(s64 value);
+    virtual s64 vf_0x38();
+    // `size` bytes aligned to `align`, with the allocation flags.
+    virtual void* Allocate(u64 size, u64 align, u32 flags);
+    virtual void Free(void* ptr);
+    // The usable size of an allocation.
+    virtual u64 GetAllocationSize(void* ptr);
 };
 
 }  // namespace base
@@ -43,7 +51,7 @@ struct IAllocator {
 void fn_7100083870(void* mem, u64 size);
 // Returns the allocator new arrays are created with.
 base::IAllocator* GetDefaultAllocator();
-// Allocates `size` bytes from that allocator (its vf_0x40, 8-byte aligned) with the given flags.
+// Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags.
 void* fn_71000839a0(u64 size, u32 flags);
 // Allocates `size` bytes from that allocator, 8-byte aligned, with the given flags (the system
 // start-up fn_71001325d0 takes the RomFS cache with flags 0x16; src/base/UnkDefaultAllocatorGlobal.cpp).
@@ -159,10 +167,10 @@ struct CRntVector {
             }
         T* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+            p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(T));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;
@@ -178,7 +186,7 @@ struct CRntVector {
     void Free() {
         if (data) {
             Clear();
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -384,7 +392,7 @@ struct CRntVector {
     // (fn_710001e4e8 for base::core::AssetName; fn_7100c77cd0 inlines it).
     void Reserve(u32 n) {
         if (capacity < n) {
-            T* p = static_cast<T*>(allocator->vf_0x40((u64)n * sizeof(T), 8, flags));
+            T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
             if (data) {
                 if constexpr (kTrivial) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(T));
@@ -396,7 +404,7 @@ struct CRntVector {
                         src->~T();
                     }
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -437,7 +445,7 @@ private:
     // old ones destroyed.
     // Allocates new_capacity elements and moves the elements over, freeing the old array.
     T* MoveTo(u32 new_capacity) {
-        T* p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+        T* p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
         if (data) {
             if constexpr (kTrivial) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(T));
@@ -449,7 +457,7 @@ private:
                     src->~T();
                 }
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         return p;
     }

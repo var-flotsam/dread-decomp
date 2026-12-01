@@ -111,7 +111,7 @@ struct UnkGuiCache_l19dff8 {
         UnkGuiNode_l19dff8** bucket = BucketFor(key);
         UnkGuiNode_l19dff8* next = *bucket;
         UnkGuiNode_l19dff8* node =
-            static_cast<UnkGuiNode_l19dff8*>(allocator->vf_0x40(sizeof(UnkGuiNode_l19dff8), 8, flags));
+            static_cast<UnkGuiNode_l19dff8*>(allocator->Allocate(sizeof(UnkGuiNode_l19dff8), 8, flags));
         if (node)
             new (node) UnkGuiNode_l19dff8(key, static_cast<UnkGuiEntry_l19dff8&&>(entry));
         node->chain_next = next;

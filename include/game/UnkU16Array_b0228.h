@@ -26,10 +26,10 @@ struct UnkU16Array_b0228 {
         u32 cap = o.capacity;
         u16* p = nullptr;
         if (cap) {
-            p = static_cast<u16*>(allocator->vf_0x40((u64)cap * 2, 8, flags));
+            p = static_cast<u16*>(allocator->Allocate((u64)cap * 2, 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * 2);
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = cap;

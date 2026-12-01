@@ -46,7 +46,7 @@ void fn_71011b77e8(UnkWeakRefList* self, const UnkWeakRef* key) {
         if (head->next)
             head->next->prev = nullptr;
         head->value.Release();
-        self->allocator->vf_0x48(head);
+        self->allocator->Free(head);
         if (--self->count == 0)
             self->tail = self->head;
     } else if (UnkWeakRefNode* tail = self->tail; tail && tail->value == *key) {
@@ -54,7 +54,7 @@ void fn_71011b77e8(UnkWeakRefList* self, const UnkWeakRef* key) {
         if (tail->prev)
             tail->prev->next = nullptr;
         tail->value.Release();
-        self->allocator->vf_0x48(tail);
+        self->allocator->Free(tail);
         if (--self->count == 0)
             self->tail = self->head;
     } else {
@@ -68,6 +68,6 @@ void fn_71011b77e8(UnkWeakRefList* self, const UnkWeakRef* key) {
             node->next->prev = node->prev;
         --self->count;
         node->value.Release();
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
     }
 }

@@ -42,7 +42,7 @@ using UnkOwnedSlot_l243c24 = std::unique_ptr<UnkOwnedObject_l243c24, UnkOwnedObj
 // Allocates new_capacity slots and moves the slots over, freeing the old array.
 static inline UnkOwnedSlot_l243c24* MoveTo(base::global::CRntVector<UnkOwnedSlot_l243c24>* v, u32 new_capacity) {
     UnkOwnedSlot_l243c24* p = static_cast<UnkOwnedSlot_l243c24*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkOwnedSlot_l243c24), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkOwnedSlot_l243c24), 8, v->flags));
     if (v->data) {
         UnkOwnedSlot_l243c24* src = v->data;
         UnkOwnedSlot_l243c24* dst = p;
@@ -50,7 +50,7 @@ static inline UnkOwnedSlot_l243c24* MoveTo(base::global::CRntVector<UnkOwnedSlot
             new (dst) UnkOwnedSlot_l243c24(static_cast<UnkOwnedSlot_l243c24&&>(*src));
             src->~unique_ptr();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

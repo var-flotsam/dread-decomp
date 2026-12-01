@@ -115,7 +115,7 @@ static inline bool IsShownDef(UnkScenarioActor_l1a1e34* actor) {
 static inline void FreeNodes(UnkScenarioList_l1a1e34& list) {
     for (UnkScenarioList_l1a1e34::Node* n = list.head; n;) {
         UnkScenarioList_l1a1e34::Node* next = n->next;
-        list.allocator->vf_0x48(n);
+        list.allocator->Free(n);
         n = next;
     }
     list.count = 0;

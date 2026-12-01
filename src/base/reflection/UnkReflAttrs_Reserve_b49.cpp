@@ -17,8 +17,8 @@ using base::reflection::UnkReflValue;
 void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkReflValue* values = static_cast<UnkReflValue*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReflValue), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReflValue), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkReflValue* src = static_cast<UnkReflValue*>(self->values);
             UnkReflValue* dst = values;
@@ -26,7 +26,7 @@ void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
                 fn_71000a179c(dst, src);
                 fn_71000a1c60(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->ids) {
             // A 64-bit index for the new array beside the 32-bit counter (as fn_710000542c).
@@ -46,7 +46,7 @@ void fn_7100093dd0(UnkPropertyArrays* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         self->values = values;
         self->ids = ids;

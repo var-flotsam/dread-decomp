@@ -51,7 +51,7 @@ struct UnkCreditsNodeList_b44a3 {
         vtable = &g_unk_7101cb5010[2];
         for (UnkCreditsNode_b44a3* n = head; n;) {
             UnkCreditsNode_b44a3* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

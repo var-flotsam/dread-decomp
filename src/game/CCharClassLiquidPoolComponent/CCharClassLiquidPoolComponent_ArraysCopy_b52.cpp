@@ -51,9 +51,9 @@ void fn_7100904b48(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
 void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkLiquidPoolValue_b52* values = static_cast<UnkLiquidPoolValue_b52*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkLiquidPoolValue_b52), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkLiquidPoolValue_b52), 8, self->flags));
         base::global::CStrId* ids = static_cast<base::global::CStrId*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(base::global::CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(base::global::CStrId), 8, self->flags));
         if (self->values) {
             UnkLiquidPoolValue_b52* from = static_cast<UnkLiquidPoolValue_b52*>(self->values);
             UnkLiquidPoolValue_b52* to = values;
@@ -65,7 +65,7 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
                 dst[2] = src[2];
                 dst[3] = src[3];
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (base::global::CStrId* old = self->ids) {
             u64 j = 0;
@@ -84,7 +84,7 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         self->values = values;
         self->ids = ids;

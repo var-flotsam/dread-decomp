@@ -194,7 +194,7 @@ void fn_71010ef204(UnkFreeCameraCtrl_b0058* self) {
     for (UnkFreeCameraEntry_b0058* e = entries.head; e;) {
         UnkFreeCameraEntry_b0058* next = e->next;
         fn_710008d8e8(&e->ids);
-        entries.allocator->vf_0x48(e);
+        entries.allocator->Free(e);
         e = next;
     }
     entries.count = 0;
@@ -203,7 +203,7 @@ void fn_71010ef204(UnkFreeCameraCtrl_b0058* self) {
     self->name.Reset();
     if (UnkFreeCameraCallback_b0058** data = self->list.data) {
         self->list.count = 0;
-        self->list.allocator->vf_0x48(data);
+        self->list.allocator->Free(data);
         self->list.capacity = 0;
     }
     fn_71010ed260(self);

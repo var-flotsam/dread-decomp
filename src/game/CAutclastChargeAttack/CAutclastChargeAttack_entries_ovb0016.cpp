@@ -22,14 +22,14 @@ void fn_71003b78f8(UnkChargeEntries_ovb0016* entries, u32 n) {
     if (entries->capacity >= n)
         return;
     auto* p = static_cast<UnkChargeEntry_ovb0016*>(
-        entries->allocator->vf_0x40((u64)n * sizeof(UnkChargeEntry_ovb0016), 8, entries->flags));
+        entries->allocator->Allocate((u64)n * sizeof(UnkChargeEntry_ovb0016), 8, entries->flags));
     if (UnkChargeEntry_ovb0016* src = entries->data) {
         UnkChargeEntry_ovb0016* dst = p;
         for (u32 i = 0; i < entries->count; ++i, ++dst, ++src) {
             new (dst) UnkChargeEntry_ovb0016(*src);
             src->~UnkChargeEntry_ovb0016();
         }
-        entries->allocator->vf_0x48(entries->data);
+        entries->allocator->Free(entries->data);
     }
     entries->data = p;
     entries->capacity = n;

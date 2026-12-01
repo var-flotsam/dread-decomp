@@ -30,7 +30,7 @@ void fn_71003aaad0(UnkPendingList_A2_b69* self) {
                 CBehavior_AdvanceStatus(e->key, 0.0f, 7);
         for (UnkPendingEntry_A2_b69* e = self->head; e;) {
             UnkPendingEntry_A2_b69* next = e->next;
-            self->allocator->vf_0x48(e);
+            self->allocator->Free(e);
             e = next;
         }
     }

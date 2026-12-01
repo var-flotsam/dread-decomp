@@ -20,14 +20,14 @@ using UnkLavaDropsVector_l4b0dd8 = base::global::CRntVector<UnkLavaDropsElem_l4b
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 static inline UnkLavaDropsElem_l4b0dd8* MoveTo(UnkLavaDropsVector_l4b0dd8* v, u32 new_capacity) {
     UnkLavaDropsElem_l4b0dd8* p = static_cast<UnkLavaDropsElem_l4b0dd8*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkLavaDropsElem_l4b0dd8), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkLavaDropsElem_l4b0dd8), 8, v->flags));
     if (UnkLavaDropsElem_l4b0dd8* src = v->data) {
         UnkLavaDropsElem_l4b0dd8* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
             new (dst) UnkLavaDropsElem_l4b0dd8(static_cast<UnkLavaDropsElem_l4b0dd8&&>(*src));
             src->~UnkLavaDropsElem_l4b0dd8();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

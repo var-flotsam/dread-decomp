@@ -38,7 +38,7 @@ void fn_71009b8d70(UnkNavMeshItemStage_ovb0122* self) {
     self->name.Reset();
     if (void* data = self->data) {
         self->count = 0;
-        self->allocator->vf_0x48(data);
+        self->allocator->Free(data);
         self->capacity = 0;
     }
 }

@@ -240,7 +240,7 @@ void fn_7100de92e8(UnkRefListMap_de92e8* self) {
                 }
                 UnkRefObject** data = list->data;
                 list->count = 0;
-                list->allocator->vf_0x48(data);
+                list->allocator->Free(data);
                 list->capacity = 0;
             }
         }
@@ -323,7 +323,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         for (UnkListedPath* n = head; n;) {
             UnkListedPath* next = n->next;
             n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -647,7 +647,7 @@ static inline __attribute__((always_inline)) void Remove_e02498(UnkObjectList_e0
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
 }
 
 static inline __attribute__((always_inline)) s32 IndexOf_e02498(const UnkObjectList_e02498& list, u64 value) {
@@ -732,7 +732,7 @@ static inline __attribute__((always_inline)) void Remove_dea304(UnkObjectList_de
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
 }
 
 struct UnkListsView_dea304 {

@@ -117,7 +117,7 @@ void fn_71002f4a5c(UnkPlaythroughNode_ovb0123* self) {
         for (u64 i = 0; i < self->ids.count; ++i)
             self->ids.data[i].Reset();
         self->ids.count = 0;
-        self->ids.allocator->vf_0x48(self->ids.data);
+        self->ids.allocator->Free(self->ids.data);
         self->ids.capacity = 0;
     }
     self->field_0xa0.Reset();

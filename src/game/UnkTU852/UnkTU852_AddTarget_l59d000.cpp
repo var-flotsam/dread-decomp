@@ -52,7 +52,7 @@ static inline s32 IndexOf(UnkWeakRefList_59d000* list, UnkWeakTarget* actor) {
 static inline void Append(UnkWeakRefList_59d000* list, UnkWeakTarget* actor) {
     UnkHeldWeakRef_59d000 ref(GetWeakHandle(actor));
     auto* node = static_cast<UnkWeakRefNode_59d000*>(
-        list->allocator->vf_0x40(sizeof(UnkWeakRefNode_59d000), 8, list->flags));
+        list->allocator->Allocate(sizeof(UnkWeakRefNode_59d000), 8, list->flags));
     if (node) {
         node->ref = nullptr;
         AssignRef(&node->ref, ref.handle);

@@ -211,7 +211,7 @@ UnkVariantList_l1a7fcc* fn_71011a7fcc(const UnkPath_l1a7fcc* key) {
             UnkChainedMap& map = g_unk_7172a0c400;
             UnkVariantNode_l1a7fcc** bucket = Bucket(*key);
             UnkVariantNode_l1a7fcc* chain = *bucket;
-            node = static_cast<UnkVariantNode_l1a7fcc*>(map.allocator->vf_0x40(sizeof(UnkVariantNode_l1a7fcc), 8, map.flags));
+            node = static_cast<UnkVariantNode_l1a7fcc*>(map.allocator->Allocate(sizeof(UnkVariantNode_l1a7fcc), 8, map.flags));
             if (node)
                 new (node) UnkVariantNode_l1a7fcc(*key, variants);
             node->chain = chain;

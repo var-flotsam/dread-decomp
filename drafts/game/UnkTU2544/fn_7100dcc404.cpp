@@ -119,13 +119,13 @@ static inline void AddItem(CRntVector<UnkRushItem_dcc404>& items, const UnkRushI
     UnkRushItem_dcc404* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkRushItem_dcc404*>(
-            items.allocator->vf_0x40((u64)new_capacity * sizeof(UnkRushItem_dcc404), 8, items.flags));
+            items.allocator->Allocate((u64)new_capacity * sizeof(UnkRushItem_dcc404), 8, items.flags));
         if (items.data) {
             UnkRushItem_dcc404* dst = p;
             UnkRushItem_dcc404* src = items.data;
             for (u32 i = 0; i < items.count; ++i)
                 *dst++ = *src++;
-            items.allocator->vf_0x48(items.data);
+            items.allocator->Free(items.data);
         }
         n = items.count;
         items.data = p;

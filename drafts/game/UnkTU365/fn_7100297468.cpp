@@ -62,7 +62,7 @@ struct UnkNavVertexList_l297468 {
     base::IAllocator* allocator;
 
     Node* NewNode(const UnkNavVertexRecord_l297468& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (n) {
             new (&n->value) UnkNavVertexRecord_l297468(v);
             n->next = nullptr;

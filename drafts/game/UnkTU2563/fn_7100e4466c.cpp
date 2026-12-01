@@ -154,5 +154,5 @@ void fn_7100e4466c(UnkMinimapDoors_le4466c* self) {
     }
 
     if (trackers.data)
-        trackers.allocator->vf_0x48(trackers.data);
+        trackers.allocator->Free(trackers.data);
 }

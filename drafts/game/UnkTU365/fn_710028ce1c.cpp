@@ -64,7 +64,7 @@ struct UnkEdgeList_l28ce1c {
 
     void PushBack(const UnkEdge_l28ce1c& edge) {
         UnkEdgeNode_l28ce1c* node =
-            static_cast<UnkEdgeNode_l28ce1c*>(allocator->vf_0x40(sizeof(UnkEdgeNode_l28ce1c), 8, flags));
+            static_cast<UnkEdgeNode_l28ce1c*>(allocator->Allocate(sizeof(UnkEdgeNode_l28ce1c), 8, flags));
         if (!node)
             return;
         new (&node->edge) UnkEdge_l28ce1c(edge);
@@ -96,7 +96,7 @@ static void Remove(UnkEdgeList_l28ce1c* list, UnkEdgeNode_l28ce1c* node) {
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

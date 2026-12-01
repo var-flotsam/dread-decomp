@@ -349,9 +349,9 @@ struct UnkNavBucketE93c {
     ~UnkNavBucketE93c() {
         fn_710027f8ac(reinterpret_cast<UnkNavLoadRecordMaps*>(this));
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (field_0x0)
-            allocator->vf_0x48(field_0x0);
+            allocator->Free(field_0x0);
     }
 };
 
@@ -435,7 +435,7 @@ void fn_7100279600(base::global::CRntVector<UnkNavLoadCell>* self, u32 capacity)
     auto* v = reinterpret_cast<base::global::CRntVector<UnkNavCellRecord9600>*>(self);
     if (v->capacity < capacity) {
         auto* p = static_cast<UnkNavCellRecord9600*>(
-            v->allocator->vf_0x40((u64)capacity * sizeof(UnkNavCellRecord9600), 8, v->flags));
+            v->allocator->Allocate((u64)capacity * sizeof(UnkNavCellRecord9600), 8, v->flags));
         if (v->data) {
             UnkNavCellRecord9600* src = v->data;
             UnkNavCellRecord9600* dst = p;
@@ -443,7 +443,7 @@ void fn_7100279600(base::global::CRntVector<UnkNavLoadCell>* self, u32 capacity)
                 new (dst) UnkNavCellRecord9600(static_cast<UnkNavCellRecord9600&&>(*src));
                 src->~UnkNavCellRecord9600();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = capacity;

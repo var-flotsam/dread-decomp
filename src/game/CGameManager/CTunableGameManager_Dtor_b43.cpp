@@ -24,9 +24,9 @@ struct UnkRecordTable_b43a3 {
     // Frees the arrays, the values first.
     __attribute__((always_inline)) void Free() {
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
     }
 };
 

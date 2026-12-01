@@ -53,7 +53,7 @@ static inline UnkList_l1a5310::Node* Erase(UnkList_l1a5310& list, UnkList_l1a531
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
     return next;
 }
 

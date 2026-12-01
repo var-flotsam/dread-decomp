@@ -112,7 +112,7 @@ struct UnkCharacterMovement_ovb0021 {
 void fn_710097a850(UnkTimedRefList_ovb0021* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkTimedRef_ovb0021*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkTimedRef_ovb0021), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkTimedRef_ovb0021), 8, self->flags));
         if (self->data) {
             UnkTimedRef_ovb0021* src = self->data;
             UnkTimedRef_ovb0021* dst = p;
@@ -120,7 +120,7 @@ void fn_710097a850(UnkTimedRefList_ovb0021* self, u32 capacity) {
                 new (dst) UnkTimedRef_ovb0021(*src);
                 src->~UnkTimedRef_ovb0021();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

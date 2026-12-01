@@ -49,7 +49,7 @@ inline void ReserveTokens(UnkPlaythroughTokens_ovb0123* out, u32 n) {
     u32 flags = *reinterpret_cast<u32*>(out->pad_0x28);
     if (void* block = out->field_0x40.buffer) {
         fn_71000837f4(&out->field_0x40);
-        out->field_0x38->vf_0x48(block);
+        out->field_0x38->Free(block);
         out->field_0x38 = nullptr;
     }
     if (n) {
@@ -57,7 +57,7 @@ inline void ReserveTokens(UnkPlaythroughTokens_ovb0123* out, u32 n) {
             alloc = GetDefaultAllocator();
         out->field_0x38 = alloc;
         u64 size = n * sizeof(UnkSplitToken_l2f271c);
-        fn_710008378c(&out->field_0x40, alloc->vf_0x40(size, 8, flags), size, sizeof(UnkSplitToken_l2f271c));
+        fn_710008378c(&out->field_0x40, alloc->Allocate(size, 8, flags), size, sizeof(UnkSplitToken_l2f271c));
     }
     out->field_0x20 = reinterpret_cast<base::IAllocator*>(&out->field_0x30);
 }
@@ -94,7 +94,7 @@ void fn_71002f271c(const char* text, const char* separator, UnkPlaythroughTokens
                     return;
                 end = p + rest;
             }
-            void* mem = out->field_0x20->vf_0x40(sizeof(UnkSplitToken_l2f271c), 8,
+            void* mem = out->field_0x20->Allocate(sizeof(UnkSplitToken_l2f271c), 8,
                                                  *reinterpret_cast<u32*>(out->pad_0x28));
             UnkSplitToken_l2f271c* token = new (mem) UnkSplitToken_l2f271c();
             UnkListNode<0x68>* node = reinterpret_cast<UnkListNode<0x68>*>(token);

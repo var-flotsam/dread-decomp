@@ -49,7 +49,7 @@ static inline void Erase(UnkBallListeners_l948124* list, UnkBallListenerNode_l94
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

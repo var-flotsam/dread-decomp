@@ -36,7 +36,7 @@ struct UnkOuterList_A4_b75 : base::UnkVtableList<UnkOuterNode_A4_b75> {
             UnkOuterNode_A4_b75* next = n->next;
             n->inner.Destroy();
             n->id.Reset();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

@@ -51,7 +51,7 @@ static inline void Erase(UnkHangListeners_ovb0041* list, UnkHangListenerNode_ovb
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

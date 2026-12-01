@@ -36,9 +36,9 @@ struct UnkTable_0x28 {
     ~UnkTable_0x28() {
         fn_710102bcf8(this);
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (field_0x0)
-            allocator->vf_0x48(field_0x0);
+            allocator->Free(field_0x0);
     }
 };
 

@@ -100,13 +100,13 @@ static inline void GrowEntries(base::global::CRntVector<UnkScenarioIds_l7e2ecc>*
             u32 grown = ((u32)index / entries->step + 1) * entries->step;
             if (entries->capacity < grown) {
                 auto* p = static_cast<UnkScenarioIds_l7e2ecc*>(
-                    entries->allocator->vf_0x40((u64)grown * sizeof(UnkScenarioIds_l7e2ecc), 8, entries->flags));
+                    entries->allocator->Allocate((u64)grown * sizeof(UnkScenarioIds_l7e2ecc), 8, entries->flags));
                 if (entries->data) {
                     UnkScenarioIds_l7e2ecc* src = entries->data;
                     UnkScenarioIds_l7e2ecc* dst = p;
                     for (u32 i = 0; i < entries->count; ++i, ++dst, ++src)
                         new (dst) UnkScenarioIds_l7e2ecc(static_cast<UnkScenarioIds_l7e2ecc&&>(*src));
-                    entries->allocator->vf_0x48(entries->data);
+                    entries->allocator->Free(entries->data);
                 }
                 entries->data = p;
                 entries->capacity = grown;

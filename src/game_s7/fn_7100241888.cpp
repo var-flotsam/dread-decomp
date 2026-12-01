@@ -49,14 +49,14 @@ using UnkRefPtrArray = base::global::CRntVector<UnkRefPtr_241888>;
 static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
-    UnkRefPtr_241888* data = (UnkRefPtr_241888*)self->allocator->vf_0x40((u64)capacity * sizeof(UnkRefPtr_241888),
+    UnkRefPtr_241888* data = (UnkRefPtr_241888*)self->allocator->Allocate((u64)capacity * sizeof(UnkRefPtr_241888),
                                                           alignof(UnkRefPtr_241888), self->flags);
     if (UnkRefPtr_241888* old = self->data) {
         for (u64 i = 0; (u32)i < self->count; ++i) {
             new (&data[i]) UnkRefPtr_241888(old[i]);
             old[i].~UnkRefPtr_241888();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = data;
     self->capacity = capacity;
@@ -80,7 +80,7 @@ static inline void Free(UnkRefPtrArray* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkRefPtr_241888();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

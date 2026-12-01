@@ -18,15 +18,15 @@ void ReserveStrIdCountedRefDictionaryCapacity(void* arrays, u32 capacity) {
     UnkNamedRefArrays_l2f7c08* self = static_cast<UnkNamedRefArrays_l2f7c08*>(arrays);
     if (self->capacity < capacity) {
         auto* refs = static_cast<UnkCountedRef_b53*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkCountedRef_b53), 8, self->flags));
-        auto* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkCountedRef_b53), 8, self->flags));
+        auto* names = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (UnkCountedRef_b53* old = self->values) {
             UnkCountedRef_b53* dst = refs;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
                 new (dst) UnkCountedRef_b53(static_cast<UnkCountedRef_b53&&>(*old));
                 old->~UnkCountedRef_b53();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
@@ -34,7 +34,7 @@ void ReserveStrIdCountedRefDictionaryCapacity(void* arrays, u32 capacity) {
                 CStrId::MoveConstructReloading(dst, *old);
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = refs;
         self->keys = names;

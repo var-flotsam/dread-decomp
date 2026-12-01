@@ -161,7 +161,7 @@ bool fn_71000f07fc(UnkTypedRefWriter* self) {
             ref.kind = context->value.kind;
             fn_71000a18d4(&ref, reinterpret_cast<const CType*>(context->value.type), ValueAddress(context->value),
                           1);
-            copy = static_cast<UnkReflValue*>(allocator->vf_0x40(0xf0, 8, 0x59));
+            copy = static_cast<UnkReflValue*>(allocator->Allocate(0xf0, 8, 0x59));
             fn_71000a179c(copy, &ref);
             fn_71000a1c60(&ref);
         }
@@ -169,7 +169,7 @@ bool fn_71000f07fc(UnkTypedRefWriter* self) {
         reader->vf_0x10(TypedAddress(context->value), key, 1);
         if (copy) {
             fn_71000a1c60(copy);
-            allocator->vf_0x48(copy);
+            allocator->Free(copy);
         }
     }
     return true;

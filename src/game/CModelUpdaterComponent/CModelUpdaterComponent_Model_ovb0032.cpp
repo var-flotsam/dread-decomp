@@ -293,7 +293,7 @@ struct UnkModelEventNode_ovb0032 {
 struct UnkModelEventList_ovb0032 : base::UnkVtableList<UnkModelEventNode_ovb0032> {
     void PushBack(const UnkModelEvent_ovb0032& event) {
         auto* n = static_cast<UnkModelEventNode_ovb0032*>(
-            allocator->vf_0x40(sizeof(UnkModelEventNode_ovb0032), 8, flags));
+            allocator->Allocate(sizeof(UnkModelEventNode_ovb0032), 8, flags));
         if (!n)
             return;
         new (&n->event) UnkModelEvent_ovb0032(event);

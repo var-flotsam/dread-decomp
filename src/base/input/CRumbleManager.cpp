@@ -208,7 +208,7 @@ UnkRumbleFile* fn_710007454c(UnkRumbleManager* self, const void* name) {
         if (res.ptr) {
             UnkRumbleRes* r = reinterpret_cast<UnkRumbleRes*>(res.ptr);
             r = fn_710009d50c(r->refl_GetDynamicClass(), fn_71000e8a5c()) ? r : nullptr;
-            file = new (GetDefaultAllocator()->vf_0x40(sizeof(UnkRumbleFile), 8, 1)) UnkRumbleFile();
+            file = new (GetDefaultAllocator()->Allocate(sizeof(UnkRumbleFile), 8, 1)) UnkRumbleFile();
             file->res = res;
             file->field_0x10 = (u32)r->field_0x68;
             file->field_0x8 = r->source ? r->source->vf_0x28() : 0;

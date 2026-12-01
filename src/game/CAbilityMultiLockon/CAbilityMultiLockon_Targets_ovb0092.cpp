@@ -74,13 +74,13 @@ struct UnkGrowArray_ovb0092 {
     base::IAllocator* allocator;
 
     __attribute__((always_inline)) void Reallocate(u32 n) {
-        T* p = static_cast<T*>(allocator->vf_0x40((u64)n * sizeof(T), 8, flags));
+        T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
         if (T* old = data) {
             T* dst = p;
             T* src = old;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 __builtin_memcpy(dst, src, sizeof(T));
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

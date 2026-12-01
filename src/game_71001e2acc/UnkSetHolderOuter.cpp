@@ -33,7 +33,7 @@ __attribute__((always_inline)) inline void DestroyHolder(UnkSetHolderInner* self
     fn_7100db3200(&self->data);
     if (void* data = self->data) {
         o->count = 0;
-        o->allocator->vf_0x48(data);
+        o->allocator->Free(data);
         if (ResetCapacity)
             o->capacity = 0;
     }

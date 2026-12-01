@@ -21,8 +21,8 @@ using UnkIdRecord18BArrays = base::global::CRntSmallDictionary<CStrId, UnkIdReco
 void fn_71000a6ca8(UnkIdRecord18BArrays* self, u32 new_capacity) {
     if (self->capacity < new_capacity) {
         UnkIdRecord18B* records = static_cast<UnkIdRecord18B*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkIdRecord18B), 8, self->flags));
-        CStrId* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkIdRecord18B), 8, self->flags));
+        CStrId* names = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
         if (UnkIdRecord18B* old = self->values) {
             UnkIdRecord18B* dst = records;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
@@ -32,7 +32,7 @@ void fn_71000a6ca8(UnkIdRecord18BArrays* self, u32 new_capacity) {
                 dst->field_0x14 = old->field_0x14;
                 old->id.Reset();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
@@ -44,7 +44,7 @@ void fn_71000a6ca8(UnkIdRecord18BArrays* self, u32 new_capacity) {
                 reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = records;
         self->keys = names;

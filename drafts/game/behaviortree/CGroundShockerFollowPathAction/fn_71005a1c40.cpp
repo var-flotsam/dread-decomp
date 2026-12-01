@@ -160,7 +160,7 @@ struct UnkFollowPathRequest_l5a1c40 {
         vtable = g_unk_7101a264d0 + 0x10;
         if (list.data) {
             list.size = 0;
-            allocator->vf_0x48(list.data);
+            allocator->Free(list.data);
             list.capacity = 0;
         }
     }

@@ -50,7 +50,7 @@ struct UnkNodeList_0x38 {
         for (UnkNode_0x68* n = head; n;) {
             UnkNode_0x68* next = n->next;
             fn_7100fde6c4(n);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

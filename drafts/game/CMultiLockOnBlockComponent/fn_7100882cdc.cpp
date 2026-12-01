@@ -110,7 +110,7 @@ struct UnkLockOnPointMap_l882cdc {
         UnkLockOnPointNode_l882cdc** bucket =
             buckets.count ? &buckets.data[(u32)(u64)key % buckets.capacity] : nullptr;
         UnkLockOnPointNode_l882cdc* chained = *bucket;
-        void* p = allocator->vf_0x40(sizeof(UnkLockOnPointNode_l882cdc), 8, flags);
+        void* p = allocator->Allocate(sizeof(UnkLockOnPointNode_l882cdc), 8, flags);
         UnkLockOnPointNode_l882cdc* node = static_cast<UnkLockOnPointNode_l882cdc*>(p);
         if (node)
             new (node) UnkLockOnPointNode_l882cdc(key, value);

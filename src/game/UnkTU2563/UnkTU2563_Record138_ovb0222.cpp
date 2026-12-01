@@ -27,7 +27,7 @@ void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u
             u32 grown = self->GrownCapacity(index);
             if (cap < grown) {
                 UnkRecord138_ovb0222* p = static_cast<UnkRecord138_ovb0222*>(
-                    self->allocator->vf_0x40((u64)grown * sizeof(UnkRecord138_ovb0222), 8, self->flags));
+                    self->allocator->Allocate((u64)grown * sizeof(UnkRecord138_ovb0222), 8, self->flags));
                 UnkRecord138_ovb0222* src = self->data;
                 if (src) {
                     UnkRecord138_ovb0222* dst = p;
@@ -35,7 +35,7 @@ void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u
                         new (dst) UnkRecord138_ovb0222(static_cast<UnkRecord138_ovb0222&&>(*src));
                         src->~UnkRecord138_ovb0222();
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = p;
                 self->capacity = grown;

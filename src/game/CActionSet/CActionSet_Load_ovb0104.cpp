@@ -122,7 +122,7 @@ struct UnkActionSetDtor_b0104 {
             while (node) {
                 UnkActionNode_b0104* next = node->next;
                 fn_7100b8a7d0(node->value);
-                actions.allocator->vf_0x48(node);
+                actions.allocator->Free(node);
                 node = next;
             }
             memset(actions.buckets, 0, actions.bucket_capacity * u64(8));

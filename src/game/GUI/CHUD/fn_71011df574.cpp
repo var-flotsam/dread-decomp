@@ -36,7 +36,7 @@ static inline void Clear(base::global::CRntVector<T>* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~T();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

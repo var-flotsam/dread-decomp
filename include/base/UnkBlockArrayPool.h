@@ -33,14 +33,14 @@ __attribute__((always_inline)) inline void UnkBlockArrayPoolCreate(UnkBlockArray
     if (void* buffer = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x30)) {
         fn_71000837f4(&self->list);
         self->entries.Clear();
-        self->allocator->vf_0x48(buffer);
+        self->allocator->Free(buffer);
         self->allocator = nullptr;
     }
     self->flags = flags;
     if (!allocator)
         allocator = GetDefaultAllocator();
     self->allocator = allocator;
-    u8* mem = static_cast<u8*>(allocator->vf_0x40(n * Size, 8, flags));
+    u8* mem = static_cast<u8*>(allocator->Allocate(n * Size, 8, flags));
     fn_710008378c(&self->list, mem, n * Size, Size);
     self->entries.Reserve(n);
     for (u64 i = 0; i < n; ++i) {

@@ -30,8 +30,8 @@ struct UnkRegistryArray_lfbbbdc {
 void fn_7100fbbbdc(UnkRegistryArray_lfbbbdc* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkRegistryValue_lfbbbdc* values = static_cast<UnkRegistryValue_lfbbbdc*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkRegistryValue_lfbbbdc), 8, self->flags));
-        CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkRegistryValue_lfbbbdc), 8, self->flags));
+        CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkRegistryValue_lfbbbdc* src = self->values;
             UnkRegistryValue_lfbbbdc* dst = values;
@@ -39,7 +39,7 @@ void fn_7100fbbbdc(UnkRegistryArray_lfbbbdc* self, u32 capacity) {
                 MoveConstructObjectRegistry(reinterpret_cast<UnkRegistry_b0255*>(dst), reinterpret_cast<UnkRegistry_b0255*>(src));
                 src->~UnkRegistryValue_lfbbbdc();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = keys;
@@ -47,7 +47,7 @@ void fn_7100fbbbdc(UnkRegistryArray_lfbbbdc* self, u32 capacity) {
                 CStrId::MoveConstructReloading(dst, *old);
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

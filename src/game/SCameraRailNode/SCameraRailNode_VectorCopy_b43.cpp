@@ -36,7 +36,7 @@ void fn_7100c08f8c(base::global::CRntVector<UnkRailNode_b43a3>* self, const base
     u32 n = other->capacity;
     if (self->capacity < n) {
         UnkRailNode_b43a3* p =
-            static_cast<UnkRailNode_b43a3*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRailNode_b43a3), 8, self->flags));
+            static_cast<UnkRailNode_b43a3*>(self->allocator->Allocate((u64)n * sizeof(UnkRailNode_b43a3), 8, self->flags));
         if (UnkRailNode_b43a3* src = self->data) {
             UnkRailNode_b43a3* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -50,7 +50,7 @@ void fn_7100c08f8c(base::global::CRntVector<UnkRailNode_b43a3>* self, const base
                 ++src;
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

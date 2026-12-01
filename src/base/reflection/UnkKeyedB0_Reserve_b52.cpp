@@ -26,8 +26,8 @@ using UnkKeyedB0Arrays_b52 = base::global::CRntSmallDictionary<CStrId, void>;
 static void Reserve(UnkKeyedB0Arrays_b52* self, u32 capacity) {
     if (self->capacity < capacity) {
         RecordB0* values =
-            static_cast<RecordB0*>(self->allocator->vf_0x40((u64)capacity * sizeof(RecordB0), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            static_cast<RecordB0*>(self->allocator->Allocate((u64)capacity * sizeof(RecordB0), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             RecordB0* src = static_cast<RecordB0*>(self->values);
             RecordB0* dst = values;
@@ -35,7 +35,7 @@ static void Reserve(UnkKeyedB0Arrays_b52* self, u32 capacity) {
                 fn_7100097d18(dst, src);
                 fn_71000e70c4(reinterpret_cast<UnkRecordB0_b44a1*>(src));
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             u64 j = 0;
@@ -54,7 +54,7 @@ static void Reserve(UnkKeyedB0Arrays_b52* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = ids;

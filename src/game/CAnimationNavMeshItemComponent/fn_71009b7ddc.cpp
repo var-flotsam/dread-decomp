@@ -50,7 +50,7 @@ struct UnkOwnedPtrVector {
             }
         UnkOwnedPtr_9b7ddc* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<UnkOwnedPtr_9b7ddc*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkOwnedPtr_9b7ddc), 8, flags));
+            p = static_cast<UnkOwnedPtr_9b7ddc*>(allocator->Allocate((u64)new_capacity * sizeof(UnkOwnedPtr_9b7ddc), 8, flags));
             if (data) {
                 UnkOwnedPtr_9b7ddc* src = data;
                 UnkOwnedPtr_9b7ddc* dst = p;
@@ -59,7 +59,7 @@ struct UnkOwnedPtrVector {
                     __builtin_memcpy(dst, &moved, sizeof(UnkOwnedPtr_9b7ddc));
                     src->~UnkOwnedPtr_9b7ddc();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;

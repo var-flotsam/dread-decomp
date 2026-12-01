@@ -50,9 +50,9 @@ struct UnkDemolitionBlockTable_l7afecc : UnkStrIdTable {
     ~UnkDemolitionBlockTable_l7afecc() {
         fn_71004f11f8(this);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

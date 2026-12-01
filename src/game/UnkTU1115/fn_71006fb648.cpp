@@ -42,19 +42,19 @@ void fn_71006fb648(UnkEntryPairArray_l6fb648* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkEntry_l6fb648* entries = static_cast<UnkEntry_l6fb648*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkEntry_l6fb648), 8, self->flags));
-    u32* keys = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkEntry_l6fb648), 8, self->flags));
+    u32* keys = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
     if (UnkEntry_l6fb648* old = self->values) {
         UnkEntry_l6fb648* dst = entries;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             new (dst) UnkEntry_l6fb648(static_cast<UnkEntry_l6fb648&&>(*old));
             old->~UnkEntry_l6fb648();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         memcpy(keys, self->keys, (u64)self->count * 4);
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = entries;
     self->keys = keys;

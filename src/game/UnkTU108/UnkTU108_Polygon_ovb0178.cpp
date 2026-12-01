@@ -22,7 +22,7 @@ using base::math::CVector2D;
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 template <class T>
 __attribute__((always_inline)) static inline T* MoveTo(base::global::CRntVector<T>* self, u32 new_capacity) {
-    T* p = static_cast<T*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, self->flags));
+    T* p = static_cast<T*>(self->allocator->Allocate((u64)new_capacity * sizeof(T), 8, self->flags));
     if (self->data) {
         T* src = self->data;
         T* dst = p;
@@ -30,7 +30,7 @@ __attribute__((always_inline)) static inline T* MoveTo(base::global::CRntVector<
             new (dst) T(static_cast<T&&>(*src));
             src->~T();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }

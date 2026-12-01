@@ -95,8 +95,8 @@ void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkBTObserverEntry_ovb0055*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkBTObserverEntry_ovb0055), 8, self->flags));
-    auto* ids = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkBTObserverEntry_ovb0055), 8, self->flags));
+    auto* ids = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
     if (self->values) {
         UnkBTObserverEntry_ovb0055* src = self->values;
         UnkBTObserverEntry_ovb0055* dst = values;
@@ -104,11 +104,11 @@ void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity) {
             fn_7100ca9380(dst, src);
             src->~UnkBTObserverEntry_ovb0055();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         __builtin_memcpy(ids, self->keys, (u64)self->count * sizeof(u32));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = ids;
@@ -138,10 +138,10 @@ struct UnkObserverIdList_ovb0055 {
           allocator(other.allocator) {
         void** p = nullptr;
         if (u32 n = other.capacity) {
-            p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+            p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -156,10 +156,10 @@ struct UnkObserverIdList_ovb0055 {
             u32 n = other.capacity;
             void** p;
             if (capacity < n) {
-                p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+                p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = n;
@@ -175,7 +175,7 @@ struct UnkObserverIdList_ovb0055 {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -207,7 +207,7 @@ __attribute__((noinline)) void fn_7100ca7900(UnkObserverIdMap_ovb0055* self) {
             UnkObserverIdNode_ovb0055* next = node->next;
             node->items.Free();
             node->id.~UnkStrIdMemberOf();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             node = next;
         }
         __builtin_memset(self->buckets, 0, (u64)self->bucket_count * sizeof(void*));
@@ -226,7 +226,7 @@ UnkObserverIdNode_ovb0055* fn_7100caa690(UnkObserverIdMap_ovb0055* map, const CS
         slot = map->buckets + index;
     }
     UnkObserverIdNode_ovb0055* first = *slot;
-    auto* node = static_cast<UnkObserverIdNode_ovb0055*>(map->allocator->vf_0x40(0x48, 8, map->flags));
+    auto* node = static_cast<UnkObserverIdNode_ovb0055*>(map->allocator->Allocate(0x48, 8, map->flags));
     if (node) {
         new (&node->id) CStrId(*key);
         new (&node->items) UnkObserverIdList_ovb0055(*value);
@@ -281,7 +281,7 @@ UnkObserverIdNode_ovb0055* fn_7100caa83c(UnkObserverIdMap_ovb0055* map, const CS
     }
     node->items.Free();
     node->id.~UnkStrIdMemberOf();
-    map->allocator->vf_0x48(node);
+    map->allocator->Free(node);
     --map->count;
     return next;
 }
@@ -343,7 +343,7 @@ UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055* self
         slot = map.buckets + index;
     }
     UnkObserverGroupNode_ovb0055* first = *slot;
-    auto* node = static_cast<UnkObserverGroupNode_ovb0055*>(map.allocator->vf_0x40(0x48, 8, map.flags));
+    auto* node = static_cast<UnkObserverGroupNode_ovb0055*>(map.allocator->Allocate(0x48, 8, map.flags));
     if (node)
         new (node) UnkObserverGroupNode_ovb0055(*key, allocator);
     node->bucket_next = first;
@@ -502,15 +502,15 @@ u32 fn_7100ca6f00(UnkObserverById_ovb0055* self, u32 id) {
         u32 capacity = self->step + n;
         if (n < capacity) {
             auto* values = static_cast<UnkBTObserver_ovb0055**>(
-                self->allocator->vf_0x40((u64)capacity * sizeof(void*), 8, self->flags));
-            auto* ids = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+                self->allocator->Allocate((u64)capacity * sizeof(void*), 8, self->flags));
+            auto* ids = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
             if (self->values) {
                 __builtin_memcpy(values, self->values, (u64)self->count * sizeof(void*));
-                self->allocator->vf_0x48(self->values);
+                self->allocator->Free(self->values);
             }
             if (self->ids) {
                 __builtin_memcpy(ids, self->ids, (u64)self->count * sizeof(u32));
-                self->allocator->vf_0x48(self->ids);
+                self->allocator->Free(self->ids);
             }
             n = self->count;
             self->values = values;
@@ -662,9 +662,9 @@ struct UnkObserverPairs_ovb0055 : base::UnkPairArrays {
     __attribute__((always_inline)) ~UnkObserverPairs_ovb0055() {
         count = 0;
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
     }
 };
 
@@ -672,9 +672,9 @@ struct UnkObserverEntryPairs_ovb0055 : base::UnkPairArrays {
     __attribute__((always_inline)) ~UnkObserverEntryPairs_ovb0055() {
         fn_7100ca720c(reinterpret_cast<UnkBTObserverEntries_ovb0055*>(this));
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
     }
 };
 

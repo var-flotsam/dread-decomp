@@ -18,7 +18,7 @@ void fn_710023b424(UnkErasedVector* self, const UnkErasedValue_0x10* value) {
     UnkErasedValue_0x10* p;
     if (capacity < new_capacity) {
         p = static_cast<UnkErasedValue_0x10*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkErasedValue_0x10), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkErasedValue_0x10), 8, self->flags));
         if (UnkErasedValue_0x10* src = self->data) {
             UnkErasedValue_0x10* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -26,7 +26,7 @@ void fn_710023b424(UnkErasedVector* self, const UnkErasedValue_0x10* value) {
                 ++dst;
                 ++src;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;

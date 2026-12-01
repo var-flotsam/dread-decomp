@@ -71,7 +71,7 @@ UnkIdNode_l03f804* fn_710103f804(UnkIdMap_l03f804* self, const CStrId* key) {
     }
     fn_7101036e34(n->value);
     n->key.~CStrId();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return result;
 }

@@ -48,7 +48,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
         UnkStringNode_l7fcdf4* next = old->next;
         CRntString_Clear(&old->string);
         CRntString_Destroy(&old->string);
-        list->allocator->vf_0x48(old);
+        list->allocator->Free(old);
         old = next;
     }
     list->count = 0;
@@ -73,7 +73,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
         base::IAllocator* source = parent ? parent : current;
         if (buffer) {
             fn_71000837f4(BlocksOf(list));
-            list->pool.parent->vf_0x48(buffer);
+            list->pool.parent->Free(buffer);
             list->pool.parent = nullptr;
         }
         if (pieces) {
@@ -81,7 +81,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
                 source = GetDefaultAllocator();
             list->pool.parent = source;
             u64 size = (u64)pieces * sizeof(UnkStringNode_l7fcdf4);
-            void* mem = source->vf_0x40(size, 8, flags);
+            void* mem = source->Allocate(size, 8, flags);
             fn_710008378c(BlocksOf(list), mem, size, sizeof(UnkStringNode_l7fcdf4));
         }
         list->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(list) +
@@ -99,7 +99,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
                 return;
             end = text + rest;
         }
-        void* mem = list->allocator->vf_0x40(sizeof(UnkStringNode_l7fcdf4), 8, list->flags);
+        void* mem = list->allocator->Allocate(sizeof(UnkStringNode_l7fcdf4), 8, list->flags);
         UnkStringNode_l7fcdf4* node = static_cast<UnkStringNode_l7fcdf4*>(mem);
         if (node) {
             CRntString_InitWithAllocator(&node->string, reinterpret_cast<base::IAllocator*>(&node->pool_vtable));

@@ -145,7 +145,7 @@ struct UnkSortedList_ovb0229 {
     u32 flags;
 
     __attribute__((always_inline)) void PushBack(const T& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (!n)
             return;
         new (&n->value) T(v);
@@ -291,7 +291,7 @@ struct UnkList28_ovb0229 {
     base::IAllocator* allocator;  // 0x28
 
     void PushBackCopy(const UnkNode28_ovb0229& value) {
-        auto* node = static_cast<UnkNode28_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode28_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode28_ovb0229*>(allocator->Allocate(sizeof(UnkNode28_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode28_ovb0229(value);
@@ -328,7 +328,7 @@ struct UnkNode38_ovb0229 {
 
 struct UnkList38_ovb0229 : base::UnkVtableList<UnkNode38_ovb0229> {
     void PushBackCopy(const UnkNode38_ovb0229& value) {
-        auto* node = static_cast<UnkNode38_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode38_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode38_ovb0229*>(allocator->Allocate(sizeof(UnkNode38_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode38_ovb0229(value);
@@ -354,7 +354,7 @@ struct UnkNode10_ovb0229 {
 
 struct UnkList10_ovb0229 : base::UnkVtableList<UnkNode10_ovb0229> {
     void PushBackCopy(const UnkNode10_ovb0229& value) {
-        auto* node = static_cast<UnkNode10_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode10_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode10_ovb0229*>(allocator->Allocate(sizeof(UnkNode10_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode10_ovb0229(value);

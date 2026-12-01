@@ -17,7 +17,7 @@ struct UnkU1038List_A4_b71 : base::UnkVtableList<UnkU1038Node_A4_b71> {
             UnkU1038Node_A4_b71* cur = n;
             n = n->next;
             cur->ref.~UnkRefPtrMember();
-            allocator->vf_0x48(cur);
+            allocator->Free(cur);
         }
         count = 0;
         head = nullptr;

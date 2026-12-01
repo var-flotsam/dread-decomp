@@ -66,7 +66,7 @@ static inline void AddUnique(UnkSegList_2a9170** list, const UnkSegment2D& seg) 
         }
     }
     UnkSegList_2a9170* l = *list;
-    void* memory = l->allocator->vf_0x40(sizeof(UnkSegNode_2a9170), 8, l->flags);
+    void* memory = l->allocator->Allocate(sizeof(UnkSegNode_2a9170), 8, l->flags);
     if (memory == nullptr) {
         return;
     }

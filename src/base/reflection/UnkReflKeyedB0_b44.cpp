@@ -35,9 +35,9 @@ void fn_71000dbe9c(UnkKeyedB0Array_b44a1* self) { Clear(self); }
 void fn_71000dc294(UnkKeyedB0Array_b44a1* self) {
     Clear(self);
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
 }
 
 using UnkKeyedB0Iter_b44a1 = UnkTempIterValue<UnkRecordB0_b44a1, u64>;

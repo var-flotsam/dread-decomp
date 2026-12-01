@@ -32,7 +32,7 @@ struct UnkReleasedArray {
             for (u64 i = 0; i < count; ++i)
                 data[i].~T();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

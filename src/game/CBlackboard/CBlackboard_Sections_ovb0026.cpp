@@ -106,9 +106,9 @@ void fn_7101048420(CBlackboard::CSection* self) {
     }
     p.count = 0;
     if (p.ids)
-        p.allocator->vf_0x48(p.ids);
+        p.allocator->Free(p.ids);
     if (p.values)
-        p.allocator->vf_0x48(p.values);
+        p.allocator->Free(p.values);
     self->key.Reset();
 }
 

@@ -56,7 +56,7 @@ UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameR
     if (obj) {
         obj->vf_0x18();
         UnkNode_l289ec0* node =
-            static_cast<UnkNode_l289ec0*>(self->allocator->vf_0x40(sizeof(UnkNode_l289ec0), 8, self->flags));
+            static_cast<UnkNode_l289ec0*>(self->allocator->Allocate(sizeof(UnkNode_l289ec0), 8, self->flags));
         if (node) {
             node->obj = obj;
             node->next = nullptr;

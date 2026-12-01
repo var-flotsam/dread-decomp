@@ -678,7 +678,7 @@ void fn_71002486a8(UnkNodeMap_710025ad0c* map, UnkNode_710025ad0c* node) {
     UnkNodeBody_71002486a8* body = reinterpret_cast<UnkNodeBody_71002486a8*>(node);
     body->sets.Free();
     body->key.Reset();
-    reinterpret_cast<UnkMapBody_71002486a8*>(map)->allocator->vf_0x48(node);
+    reinterpret_cast<UnkMapBody_71002486a8*>(map)->allocator->Free(node);
 }
 
 
@@ -1198,7 +1198,7 @@ void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* o
     u64 size = other_size & 0xffffffff0;
     if (size) {
         self->pool.parent = parent;
-        fn_710008378c(&self->pool.blocks, parent->vf_0x40(size, 8, flags), size, 0x10);
+        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, flags), size, 0x10);
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x30);
     if (self == other)

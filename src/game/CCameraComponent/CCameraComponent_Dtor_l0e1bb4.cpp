@@ -47,7 +47,7 @@ struct UnkCameraNodeList_l0e1bb4 {
         vtable = Vtable + 0x10;
         for (UnkCameraNode_l0e1bb4* n = head; n;) {
             UnkCameraNode_l0e1bb4* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

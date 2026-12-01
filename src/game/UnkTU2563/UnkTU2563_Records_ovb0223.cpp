@@ -58,7 +58,7 @@ struct UnkRec138Vec_b0223 {
 
     __attribute__((always_inline)) void Reserve(u32 n) {
         if (capacity < n) {
-            UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->vf_0x40((u64)n * sizeof(UnkRec138_b0223), 8, flags));
+            UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->Allocate((u64)n * sizeof(UnkRec138_b0223), 8, flags));
             if (data) {
                 UnkRec138_b0223* src = data;
                 UnkRec138_b0223* dst = p;
@@ -66,7 +66,7 @@ struct UnkRec138Vec_b0223 {
                     new (dst) UnkRec138_b0223(static_cast<UnkRec138_b0223&&>(*src));
                     src->~UnkRec138_b0223();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -117,7 +117,7 @@ UnkRec138Vec_b0223* fn_7100e62780(UnkRec138Vec_b0223* self, const UnkRec138Vec_b
 
 struct UnkRec138Insert_b0223 : UnkRec138Vec_b0223 {
     __attribute__((always_inline)) UnkRec138_b0223* MoveTo(u32 new_capacity) {
-        UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkRec138_b0223), 8, flags));
+        UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->Allocate((u64)new_capacity * sizeof(UnkRec138_b0223), 8, flags));
         if (data) {
             UnkRec138_b0223* src = data;
             UnkRec138_b0223* dst = p;
@@ -125,7 +125,7 @@ struct UnkRec138Insert_b0223 : UnkRec138Vec_b0223 {
                 new (dst) UnkRec138_b0223(static_cast<UnkRec138_b0223&&>(*src));
                 src->~UnkRec138_b0223();
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         return p;
     }
@@ -368,19 +368,19 @@ void fn_7100e54ef0(UnkSecondPtrArray<UnkFreedVectorPair>* self) {
     if (self->count == self->capacity)
         return;
     UnkFreedVectorPair* data = static_cast<UnkFreedVectorPair*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkFreedVectorPair), 8, self->field_0x1c));
-    void** ptrs = static_cast<void**>(self->allocator->vf_0x40((u64)self->count * sizeof(void*), 8, self->field_0x1c));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkFreedVectorPair), 8, self->field_0x1c));
+    void** ptrs = static_cast<void**>(self->allocator->Allocate((u64)self->count * sizeof(void*), 8, self->field_0x1c));
     if (UnkFreedVectorPair* old = self->data) {
         UnkFreedVectorPair* dst = data;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
             new (dst) UnkFreedVectorPair(static_cast<UnkFreedVectorPair&&>(*old));
             old->~UnkFreedVectorPair();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     if (self->field_0x8) {
         __builtin_memcpy(ptrs, self->field_0x8, (u64)self->count * sizeof(void*));
-        self->allocator->vf_0x48(self->field_0x8);
+        self->allocator->Free(self->field_0x8);
     }
     self->data = data;
     self->field_0x8 = ptrs;
@@ -439,10 +439,10 @@ struct UnkU16Array_b0223 {
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
         if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->vf_0x40((u64)n * sizeof(u16), 8, flags));
+            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -460,7 +460,7 @@ struct UnkU16Array_b0223 {
     __attribute__((always_inline)) ~UnkU16Array_b0223() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -757,16 +757,16 @@ using UnkKeyedItems_b0223 = base::global::CRntSmallDictionary<UnkMinimapId_b0223
 void fn_7100e5ba88(UnkKeyedItems_b0223<UnkBoundsItem_b0223>* self, u32 capacity) {
     using V = UnkBoundsItem_b0223;
     if (self->capacity < capacity) {
-        V* items = static_cast<V*>(self->allocator->vf_0x40((u64)capacity * sizeof(V), 8, self->flags));
+        V* items = static_cast<V*>(self->allocator->Allocate((u64)capacity * sizeof(V), 8, self->flags));
         auto* keys = static_cast<UnkMinimapId_b0223*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkMinimapId_b0223), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkMinimapId_b0223), 8, self->flags));
         if (V* src = self->values) {
             V* dst = items;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) V(static_cast<V&&>(*src));
                 src->~V();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkMinimapId_b0223* src = self->keys) {
             UnkMinimapId_b0223* dst = keys;
@@ -774,7 +774,7 @@ void fn_7100e5ba88(UnkKeyedItems_b0223<UnkBoundsItem_b0223>* self, u32 capacity)
                 new (dst) UnkMinimapId_b0223(static_cast<UnkMinimapId_b0223&&>(*src));
                 src->~UnkMinimapId_b0223();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = items;
         self->keys = keys;

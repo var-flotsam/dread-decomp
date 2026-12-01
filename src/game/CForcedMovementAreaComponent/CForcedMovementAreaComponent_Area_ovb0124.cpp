@@ -59,7 +59,7 @@ struct UnkAreaRefs_ovb0124 {
                 }
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -92,9 +92,9 @@ struct UnkAreaMapOwned_ovb0124 {
     ~UnkAreaMapOwned_ovb0124() {
         fn_71007e9580(&map);
         if (map.keys)
-            map.allocator->vf_0x48(map.keys);
+            map.allocator->Free(map.keys);
         if (map.values)
-            map.allocator->vf_0x48(map.values);
+            map.allocator->Free(map.values);
     }
 };
 static_assert(sizeof(UnkAreaMapOwned_ovb0124) == 0x28, "layout");

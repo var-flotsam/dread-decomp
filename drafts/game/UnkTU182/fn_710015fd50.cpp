@@ -70,7 +70,7 @@ void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c,
     u64 given = *static_cast<u32*>(c);
     if (total < given)
         total = given;
-    u8* p = static_cast<u8*>(GetDefaultAllocator()->vf_0x40(total, 0x1000, 0x46));
+    u8* p = static_cast<u8*>(GetDefaultAllocator()->Allocate(total, 0x1000, 0x46));
     t->storage = p;
     u32 pad = -static_cast<u32>(reinterpret_cast<u64>(p)) & 0xfff;
     u8* dst = p + pad + align;
@@ -83,7 +83,7 @@ void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c,
     u64 offset = reinterpret_cast<u64>(t->new_storage) - BufferHeap_710015fd50()->base + align;
     CallNvn_710015fd50(g_unk_716e29b148, fn_7100153df0(), BufferHeap_710015fd50(), offset);
     u8 ok = CallNvn_710015fd50(g_unk_716e29b288, t->texture, fn_7100153df0());
-    GetDefaultAllocator()->vf_0x48(t->storage);
+    GetDefaultAllocator()->Free(t->storage);
     t->storage = nullptr;
     if (!ok)
         return;

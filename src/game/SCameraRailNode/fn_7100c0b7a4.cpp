@@ -80,7 +80,7 @@ UnkPolyVector* fn_7100e4e898(UnkPolyVector* self, const UnkPolyVector* other) {
         u32 reserve = other->capacity;
         if (self->capacity < reserve) {
             UnkPolyValues* p = static_cast<UnkPolyValues*>(
-                self->allocator->vf_0x40((u64)reserve * sizeof(UnkPolyValues), 8, self->flags));
+                self->allocator->Allocate((u64)reserve * sizeof(UnkPolyValues), 8, self->flags));
             if (UnkPolyValues* src = self->data) {
                 UnkPolyValues* dst = p;
                 for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
@@ -92,7 +92,7 @@ UnkPolyVector* fn_7100e4e898(UnkPolyVector* self, const UnkPolyVector* other) {
                     dst->field_0x18 = src->field_0x18;
                     src->Destroy();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             self->data = p;
             self->capacity = reserve;

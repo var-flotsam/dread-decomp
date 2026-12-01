@@ -53,9 +53,9 @@ struct UnkNavTable_l274b48 {
     ~UnkNavTable_l274b48() {
         Clear(reinterpret_cast<Tables*>(this));
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

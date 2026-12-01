@@ -23,7 +23,7 @@ struct UnkRefList_A6_b72 : base::UnkVtableList<UnkRefNode_A6_b72> {
                 if (--r->ref_count == 0)
                     fn_710001737c(r);
             }
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         count = 0;

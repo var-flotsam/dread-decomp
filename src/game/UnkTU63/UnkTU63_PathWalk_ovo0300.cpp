@@ -28,7 +28,7 @@ struct UnkFilePathList_b0248 : base::UnkVtableList<UnkListedPath_b0248> {
         for (UnkListedPath_b0248* n = head; n;) {
             UnkListedPath_b0248* next = n->next;
             n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }

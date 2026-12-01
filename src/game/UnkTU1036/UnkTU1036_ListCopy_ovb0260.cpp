@@ -73,13 +73,13 @@ void fn_71006a15c8(UnkCountedList_b260* self, const UnkCountedList_b260* other) 
     u64 other_size = other->pool.blocks.size;
     if (void* buffer = self->pool.blocks.buffer) {
         fn_71000837f4(&self->pool.blocks);
-        self->pool.parent->vf_0x48(buffer);
+        self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
     u64 size = other_size & 0xffffffff0ull;
     if (size) {
         self->pool.parent = source;
-        void* buffer = source->vf_0x40(size, 8, flags);
+        void* buffer = source->Allocate(size, 8, flags);
         fn_710008378c(&self->pool.blocks, buffer, size, 0x10);
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
@@ -91,14 +91,14 @@ void fn_71006a15c8(UnkCountedList_b260* self, const UnkCountedList_b260* other) 
         UnkCounted_b260* value = n->value;
         if (value && --value->ref_count == 0)
             value->Destroy();
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
     for (UnkCountedNode_b260* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->vf_0x40(sizeof(UnkCountedNode_b260), 8, self->flags);
+        void* mem = self->allocator->Allocate(sizeof(UnkCountedNode_b260), 8, self->flags);
         if (!mem)
             continue;
         UnkCountedNode_b260* node = static_cast<UnkCountedNode_b260*>(mem);

@@ -23,7 +23,7 @@ struct UnkArray224 {
     ~UnkArray224() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -71,7 +71,7 @@ inline UnkLayer224::~UnkLayer224() {
         fn_71001541a0(field_0x130);
         field_0x130 = nullptr;
     }
-    GetDefaultAllocator()->vf_0x48(block.data);
+    GetDefaultAllocator()->Free(block.data);
     field_0x90 = UnkBlock224();
     block = UnkBlock224();
 }

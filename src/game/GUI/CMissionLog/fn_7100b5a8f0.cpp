@@ -22,7 +22,7 @@ struct UnkNamedStrIdVec {
                 data[i].~UnkStrIdMember();
             UnkStrIdMember* p = data;
             count = 0;
-            allocator->vf_0x48(p);
+            allocator->Free(p);
             capacity = 0;
         }
     }

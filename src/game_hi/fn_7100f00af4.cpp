@@ -64,7 +64,7 @@ struct UnkList_f00af4 : base::UnkLinkedList<UnkListNode_f00af4> {
         return nullptr;
     }
     void PushBack(u32 key, const UnkRef& value) {
-        UnkListNode_f00af4* n = static_cast<UnkListNode_f00af4*>(allocator->vf_0x40(sizeof(UnkListNode_f00af4), 8, flags));
+        UnkListNode_f00af4* n = static_cast<UnkListNode_f00af4*>(allocator->Allocate(sizeof(UnkListNode_f00af4), 8, flags));
         if (n) {
             n->key = key;
             n->ref.ptr = nullptr;

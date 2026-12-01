@@ -120,7 +120,7 @@ struct UnkStrDataHash_a {
 };
 
 UnkEntryNode_a* fn_7100f87368(UnkEntryMap_a* self, const CStrId* key, UnkEntry_a* value) {
-    UnkEntryNode_a* node = (UnkEntryNode_a*)self->allocator->vf_0x40(sizeof(UnkEntryNode_a), 8, self->flags);
+    UnkEntryNode_a* node = (UnkEntryNode_a*)self->allocator->Allocate(sizeof(UnkEntryNode_a), 8, self->flags);
     if (node) {
         StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
@@ -183,7 +183,7 @@ void fn_7100f86fec(UnkEntryMap_a* self, const CStrId* key, const UnkEntry_a* val
     UnkEntryNode_a** slot = FindSlot_a(self, key);
     base::IAllocator* allocator = self->allocator;
     u32 flags = self->flags;
-    void* (base::IAllocator::*alloc)(u64, u64, u32) = &base::IAllocator::vf_0x40;
+    void* (base::IAllocator::*alloc)(u64, u64, u32) = &base::IAllocator::Allocate;
     UnkEntryNode_a* old = *slot;
     UnkEntryNode_a* node = (UnkEntryNode_a*)(allocator->*alloc)(sizeof(UnkEntryNode_a), 8, flags);
     new (&node->key) CStrId(*key);
@@ -328,7 +328,7 @@ struct UnkRec50_a {
             for (u64 j = 0; j < count; ++j)
                 data[j].path.~UnkStrIdMemberOf();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -338,7 +338,7 @@ static_assert(sizeof(UnkRec50_a) == 0x50, "layout");
 void fn_7100f85d24(UnkRecord50Vec_b56* vec, u32 n) {
     base::global::CRntVector<UnkRec50_a>* self = reinterpret_cast<base::global::CRntVector<UnkRec50_a>*>(vec);
     if (self->capacity < n) {
-        UnkRec50_a* mem = static_cast<UnkRec50_a*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRec50_a), 8, self->flags));
+        UnkRec50_a* mem = static_cast<UnkRec50_a*>(self->allocator->Allocate((u64)n * sizeof(UnkRec50_a), 8, self->flags));
         if (self->data) {
             UnkRec50_a* src = self->data;
             UnkRec50_a* dst = mem;
@@ -346,7 +346,7 @@ void fn_7100f85d24(UnkRecord50Vec_b56* vec, u32 n) {
                 new (dst) UnkRec50_a(static_cast<UnkRec50_a&&>(*src));
                 src->~UnkRec50_a();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = mem;
         self->capacity = n;

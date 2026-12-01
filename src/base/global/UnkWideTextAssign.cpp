@@ -34,13 +34,13 @@ void fn_7100066f68(UnkWideTextBuf* self, const wchar_t* str, u32 count) {
         if (self->chars == str)
             return;
         if (self->chars != g_unk_7101647684)
-            self->GetAllocator()->vf_0x48(self->chars);
+            self->GetAllocator()->Free(self->chars);
         self->chars = nullptr;
         self->count = 0;
     }
     if (!str && !count)
         return;
-    self->chars = static_cast<wchar_t*>(self->GetAllocator()->vf_0x40((u64)(count + 1) * 4, 8, 0x11));
+    self->chars = static_cast<wchar_t*>(self->GetAllocator()->Allocate((u64)(count + 1) * 4, 8, 0x11));
     wcscpy(self->chars, (count != 0 && str != nullptr) ? str : g_unk_7101647684);
     self->count = wcslen(self->chars);
 }

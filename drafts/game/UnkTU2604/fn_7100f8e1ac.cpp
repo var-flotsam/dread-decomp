@@ -50,7 +50,7 @@ struct UnkTU2604SoundMap {
         if (buckets.count != 0)
             bucket = &buckets.data[key.Hash() % buckets.capacity];
         UnkTU2604SoundNode* old = *bucket;
-        auto* node = static_cast<UnkTU2604SoundNode*>(allocator->vf_0x40(sizeof(UnkTU2604SoundNode), 8, flags));
+        auto* node = static_cast<UnkTU2604SoundNode*>(allocator->Allocate(sizeof(UnkTU2604SoundNode), 8, flags));
         if (node)
             new (node) UnkTU2604SoundNode(key, static_cast<UnkTU2604Sound&&>(sound));
         node->chain = old;

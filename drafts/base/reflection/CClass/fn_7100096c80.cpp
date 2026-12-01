@@ -84,22 +84,22 @@ void fn_7100096c80(UnkKeyedArray<UnkReflFunctionData>* self) {
     if (self->count == self->capacity)
         return;
     UnkReflFunctionData* values = static_cast<UnkReflFunctionData*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkReflFunctionData), 8, self->flags));
-    CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkReflFunctionData), 8, self->flags));
+    CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkReflFunctionData* src = self->data) {
         UnkReflFunctionData* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(*src));
             src->Destroy();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     if (CStrId* src = self->keys) {
         for (s32 i = 0; (u32)i < self->count; ++i, ++src) {
             new (&keys[i]) CStrId(*src);
             src->Reset();  // released in two steps, like the destructor
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->data = values;
     self->keys = keys;

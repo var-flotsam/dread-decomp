@@ -52,7 +52,7 @@ void fn_7100d8865c(base::global::CRntVector<UnkEntry_b43a3>* vector, const UnkEn
     UnkOwnedSet_ld8865c* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkOwnedSet_ld8865c*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkOwnedSet_ld8865c), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkOwnedSet_ld8865c), 8, self->flags));
         if (UnkOwnedSet_ld8865c* src = self->data) {
             UnkOwnedSet_ld8865c* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -60,7 +60,7 @@ void fn_7100d8865c(base::global::CRntVector<UnkEntry_b43a3>* vector, const UnkEn
                 (src++)->~UnkOwnedSet_ld8865c();
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;

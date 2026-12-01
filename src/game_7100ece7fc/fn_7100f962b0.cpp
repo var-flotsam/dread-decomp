@@ -18,10 +18,10 @@ template <class T>
 inline void Resize(base::global::CRntVector<T>& v, u32 n) {
     if (v.count < n) {
         if (v.capacity < n) {
-            T* p = static_cast<T*>(v.allocator->vf_0x40((u64)n * sizeof(T), 8, v.flags));
+            T* p = static_cast<T*>(v.allocator->Allocate((u64)n * sizeof(T), 8, v.flags));
             if (v.data) {
                 __builtin_memcpy(p, v.data, (u64)v.count * sizeof(T));
-                v.allocator->vf_0x48(v.data);
+                v.allocator->Free(v.data);
             }
             v.data = p;
             v.capacity = n;

@@ -33,22 +33,22 @@ void fn_7100096b54(UnkKeyedB0Array_b51* self) {
     if (self->count == self->capacity)
         return;
     UnkRecordB0_b51* values = static_cast<UnkRecordB0_b51*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkRecordB0_b51), 8, self->flags));
-    u64* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)self->count * sizeof(u64), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkRecordB0_b51), 8, self->flags));
+    u64* keys = static_cast<u64*>(self->allocator->Allocate((u64)self->count * sizeof(u64), 8, self->flags));
     if (UnkRecordB0_b51* src = self->values) {
         UnkRecordB0_b51* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkRecordB0_b51(static_cast<UnkRecordB0_b51&&>(*src));
             src->~UnkRecordB0_b51();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (u64* src = self->keys) {
         // Copied bytewise: the original reloads the count after each key.
         u64* dst = keys;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
             __builtin_memcpy(dst, src, sizeof(u64));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

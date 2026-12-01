@@ -20,7 +20,7 @@ struct UnkInnerList_b0169 : base::UnkVtableList<UnkInnerNode_b0169> {
         Clear();
     }
     __attribute__((always_inline)) void PushBack(const UnkInnerNode_b0169* src) {
-        UnkInnerNode_b0169* n = static_cast<UnkInnerNode_b0169*>(allocator->vf_0x40(0x10, 8, flags));
+        UnkInnerNode_b0169* n = static_cast<UnkInnerNode_b0169*>(allocator->Allocate(0x10, 8, flags));
         if (n) {
             n->value = src->value;
             n->next = nullptr;
@@ -76,7 +76,7 @@ struct UnkTimedList_b0169 : base::UnkVtableList<UnkTimedNode_b0169> {
 __attribute__((always_inline)) void UnkTimedNode_b0169::Destroy(UnkTimedList_b0169* list) {
     inner.Destroy();
     id.Reset();
-    list->allocator->vf_0x48(this);
+    list->allocator->Free(this);
 }
 
 // Whether the id's node has no values and neither flag.
@@ -104,7 +104,7 @@ void fn_71008702a8(UnkTimedList_b0169* self) {
 
 // Appends the entry's contents to the list as a new node, taking over its id.
 void fn_710086f9e0(UnkTimedList_b0169* self, UnkTimedEntry_b0169* other) {
-    UnkTimedNode_b0169* node = static_cast<UnkTimedNode_b0169*>(self->allocator->vf_0x40(0x50, 8, self->flags));
+    UnkTimedNode_b0169* node = static_cast<UnkTimedNode_b0169*>(self->allocator->Allocate(0x50, 8, self->flags));
     if (!node)
         return;
     node->id.data = other->id.data;

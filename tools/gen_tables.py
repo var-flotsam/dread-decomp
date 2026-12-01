@@ -494,7 +494,7 @@ struct UnkVideoMap {{
             bucket = buckets + index;
         }}
         UnkVideoNode* first = *bucket;
-        UnkVideoNode* n = static_cast<UnkVideoNode*>(alloc->vf_0x40(sizeof(UnkVideoNode), 8, alloc_flags));
+        UnkVideoNode* n = static_cast<UnkVideoNode*>(alloc->Allocate(sizeof(UnkVideoNode), 8, alloc_flags));
         if (n)
             new (n) UnkVideoNode(key, value);
         n->chain = first;
@@ -614,7 +614,7 @@ def rush_ops(original: asmdiff.Original) -> list[tuple]:
     ("store", offset, value), ("push", array offset, item address, amount bits).
 
     Ids are the string-id constructor's literal and the owner field the result is stored to;
-    pushes are recognised by the allocator call (vf_0x40 of the allocator at array + 0x20) and
+    pushes are recognised by the allocator call (Allocate, slot 0x40, of the allocator at array + 0x20) and
     the element's two stores after it; the item is a GOT entry, so its target comes from the
     relocation."""
     insns = list(CS.disasm(original.function(RUSH_FN), RUSH_FN))

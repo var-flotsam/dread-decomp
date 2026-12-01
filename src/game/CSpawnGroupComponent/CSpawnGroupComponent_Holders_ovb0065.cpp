@@ -239,7 +239,7 @@ struct UnkCollectList_ovb0065 : base::UnkVtableList<UnkCollectList_ovb0065Node> 
         base::IAllocator* a = allocator;
         while (n) {
             Node* next = n->next;
-            a->vf_0x48(n);
+            a->Free(n);
             n = next;
         }
     }
@@ -793,7 +793,7 @@ void fn_710111b31c(UnkSpawnGroupTrigger_ovb0065* self, UnkCollectList_ovb0065* l
         void* entry = EntryOf(object);
         if (!entry)
             continue;
-        auto* node = static_cast<UnkCollectList_ovb0065::Node*>(list->allocator->vf_0x40(0x10, 8, list->flags));
+        auto* node = static_cast<UnkCollectList_ovb0065::Node*>(list->allocator->Allocate(0x10, 8, list->flags));
         if (!node)
             continue;
         node->value = reinterpret_cast<u64>(entry);

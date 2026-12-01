@@ -681,7 +681,7 @@ struct UnkLuaNameList_b0160 : base::UnkVtableList<u8> {
         for (u8* node = head; node;) {
             u8* next = *reinterpret_cast<u8**>(node + 0x30);
             CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(node));
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
     }
