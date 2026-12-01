@@ -5,8 +5,17 @@
 
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"
-#include "game/UnkNode.h"
 #include "types.h"
+
+struct UnkNode {
+    void** vtable;
+    u8 pad_0x8[0x20];
+    u64 field_0x28;
+    u64 field_0x30;
+    base::global::CRntVector<void*> field_0x38;
+    u64 field_0x60;
+    u32 field_0x68;
+};
 
 void fn_71002dba08(UnkNode*);
 extern void* g_unk_7101a21948[];

@@ -2,10 +2,15 @@
 // few flags and sentinel values (-1 for an index and a float pair) and finishes in fn_7100023854.
 #include "base/core/CBaseObject.h"
 #include "game/UnkBehaviorTree.h"
-#include "game/UnkNode.h"
 #include "types.h"
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
+
+// Only the vtable is named; the rest is addressed by offset. It stays a separate view of the node
+// (deriving from UnkBehaviorTreeNodeBase reorders the zero stores), hence the cast at the call.
+struct UnkNode {
+    void** vtable;
+};
 
 extern void* g_unk_7101a25a60[];
 
