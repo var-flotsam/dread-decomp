@@ -140,7 +140,7 @@ static inline u64 SetValue(f32 v) {
 static inline void Store(UnkReflValue* value, UnkStateParams_l97f71c* params) {
     const CType* t = params->GetClass();
     const CType* cur = reinterpret_cast<const CType*>(value->type);
-    if (cur && value->field_0x14 == 0 &&
+    if (cur && value->by_reference == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                   : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(value, t, params);

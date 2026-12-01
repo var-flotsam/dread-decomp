@@ -43,8 +43,8 @@ UnkReflTypedPtr GetReflectedFieldTypedPtr(const UnkReflFieldInfo* field, UnkFiel
         void* ptr;
         if (!value.type)
             ptr = nullptr;
-        else if (value.field_0x14 == 1 || reinterpret_cast<const CType*>(value.type)->m_size >= 9)
-            ptr = value.field_0x0;
+        else if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size >= 9)
+            ptr = value.data;
         else
             ptr = &value;
         r.ptr = ptr;

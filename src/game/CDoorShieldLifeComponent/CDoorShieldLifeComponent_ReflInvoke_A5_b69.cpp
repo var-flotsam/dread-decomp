@@ -17,8 +17,8 @@ void CDoorLifeComponent_SetFourMasksFromStrings(UnkDoorLifeKinds* self, const ch
 static inline __attribute__((always_inline)) void* ArgPtr_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -30,10 +30,10 @@ UnkReflValue fn_71008dc34c(void*, char* obj, UnkReflValue* const* args) {
                   static_cast<const char* const*>(ArgPtr_A5_b69(&a[2])),
                   static_cast<const char* const*>(ArgPtr_A5_b69(&a[3])));
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
@@ -50,8 +50,8 @@ struct UnkDoorShieldLife_A5_b69 {
 };
 
 static inline __attribute__((always_inline)) void* ArgPtrNoNull_A5_b69(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -77,9 +77,9 @@ UnkReflValue fn_71008dc938(char* obj, UnkReflValue* const* args) {
             fn_71008d498c(reinterpret_cast<UnkDoorLife_b44a2*>(self), 0, 0, 0);
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

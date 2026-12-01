@@ -54,8 +54,8 @@ UnkReflValue fn_7100a647d4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     UnkTriggerRangeTarget_ovb0067* target = *reinterpret_cast<UnkTriggerRangeTarget_ovb0067**>(obj + 8);
     const void* in = arg;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        in = arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        in = arg->data;
     target->field_0x420 = *static_cast<const CStrId*>(in);
     base::global::StringPoolEntry* id = target->field_0x420.data;
     if (id != &g_string_pool->empty) {
@@ -66,9 +66,9 @@ UnkReflValue fn_7100a647d4(void*, char* obj, UnkReflValue* const* args) {
             SetRange(target, Tunable()->field_0x2c);
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

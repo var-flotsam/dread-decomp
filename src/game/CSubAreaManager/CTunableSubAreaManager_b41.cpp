@@ -15,8 +15,8 @@ void* fn_7100eef488(char* self, u32 index, void* arg);
 static inline __attribute__((always_inline)) void* ArgPtr_b41a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -29,7 +29,7 @@ UnkReflValue fn_7100ef1140(void*, char* obj, UnkReflValue* const* args) {
     const CType* type = fn_7100ef0e00();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;

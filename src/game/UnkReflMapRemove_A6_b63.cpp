@@ -25,8 +25,8 @@ static inline __attribute__((always_inline)) UnkReflValue RemoveById_A6_b63(char
     const CStrId* id;
     if (!arg->type)
         id = nullptr;
-    else if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        id = static_cast<const CStrId*>(arg->field_0x0);
+    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        id = static_cast<const CStrId*>(arg->data);
     else
         id = reinterpret_cast<const CStrId*>(arg);
     UnkStrIdToIdMap* map = reinterpret_cast<UnkStrIdToIdMap*>(target + MapOffset);
@@ -49,7 +49,7 @@ static inline __attribute__((always_inline)) UnkReflValue RemoveById_A6_b63(char
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &found, false);
     return r;

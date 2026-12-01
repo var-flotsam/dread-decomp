@@ -66,7 +66,7 @@ UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkRefl
         const CType* t = reinterpret_cast<const CType*>(converted.type);
         const void* q = nullptr;
         if (t)
-            q = converted.field_0x14 == 1 || t->m_size >= 9 ? converted.field_0x0 : &converted;
+            q = converted.by_reference == 1 || t->m_size >= 9 ? converted.data : &converted;
         result = fn(p, q);
         fn_71000a1c60(&converted);
     }
@@ -180,7 +180,7 @@ UnkResolvedValue fn_7100ad7cc0(UnkReflPath_ovb0106* path) {
         return UnkResolvedValue();
     if (path->count == 1) {
         UnkReflValue v;
-        v.field_0x0 = nullptr;
+        v.data = nullptr;
         v.type = nullptr;
         v.kind = 2;
         fn_71000a18d4(&v, &g_unk_7172756e50, g_unk_7172757530, 1);

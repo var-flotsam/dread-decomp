@@ -60,7 +60,7 @@ static inline bool ReadIds_lae8eb0(CBlackboard* blackboard, const CStrId& sectio
     const char* type = v->type;
     if (!type)
         return false;
-    void* p = v->field_0x14 == 1 || reinterpret_cast<const CType*>(type)->m_size > 8 ? v->field_0x0 : v;
+    void* p = v->by_reference == 1 || reinterpret_cast<const CType*>(type)->m_size > 8 ? v->data : v;
     if (!p)
         return false;
     UnkTypedRef dst{&g_unk_7101d5c998, out};

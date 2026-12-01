@@ -88,8 +88,8 @@ inline UnkWriterContext_f1520* ContextAt_f1520(UnkTypedRefWriter* self, u32 inde
 static inline void* ValueAddress(UnkReflValue& value) {
     if (!value.type)
         return nullptr;
-    if (value.field_0x14 == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
-        return value.field_0x0;
+    if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
+        return value.data;
     return &value;
 }
 

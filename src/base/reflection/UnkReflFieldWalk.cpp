@@ -83,8 +83,8 @@ struct UnkReflValueArg {
 static inline void* UnkReflValueData(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+        return v->data;
     return v;
 }
 
@@ -103,12 +103,12 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     UnkReflValue* it = self->FindAttr(key);
     UnkReflValue attr;
     if (it == self->AttrEnd()) {
-        attr.field_0x0 = nullptr;
+        attr.data = nullptr;
         attr.type = nullptr;
         attr.kind = 2;
-        attr.field_0x14 = 1;
+        attr.by_reference = 1;
     } else {
-        attr.field_0x0 = nullptr;
+        attr.data = nullptr;
         attr.type = nullptr;
         attr.kind = it->kind;
         fn_71000a18d4(&attr, reinterpret_cast<const CType*>(it->type), UnkReflValueData(it), 0);

@@ -12,8 +12,8 @@ using base::reflection::UnkReflValue;
 void fn_710063c7a4(u8* registry, f32 a, f32 b);
 
 static inline __attribute__((always_inline)) void* ArgPtr_b67a4(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -29,9 +29,9 @@ UnkReflValue fn_7100639afc(void*, char*, UnkReflValue* const* args) {
     }
     fn_710063c7a4(manager->pad_0x0 + 0x80, x, y);
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

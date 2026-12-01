@@ -309,7 +309,7 @@ UnkGuiDisplayObject* fn_71011b63c4(UnkGuiRoot* root, UnkButtonTemplate_ovb0108* 
     {
         const base::reflection::CType* type = fn_71011bcf1c();
         UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, &object.ptr, true);

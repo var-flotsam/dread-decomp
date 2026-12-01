@@ -76,7 +76,7 @@ void fn_7100f947b0(void* self, const UnkEntry_0x30* path) {
     UnkReadTarget target;
     {
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);

@@ -276,7 +276,7 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
 
     const CType* t = req.GetClass();
     const CType* cur = reinterpret_cast<const CType*>(value->type);
-    if (cur && value->field_0x14 == 0 &&
+    if (cur && value->by_reference == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                   : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(value, t, &req);

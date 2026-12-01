@@ -12,14 +12,18 @@
 
 namespace base::reflection {
 
-// The value is stored inline when it fits in 8 bytes, else through field_0x0. A class, as the generated
-// sources declare it.
+// A class, as the generated sources declare it. The names of `data` and `by_reference` are inferred from the
+// constructor (fn_71000a18d4), the default construction (fn_71000a2014) and the destructor (fn_71000a1c60).
 class CTypedValue {
 public:
-    void* field_0x0;
+    // The value: a pointer to it when it is held by reference or is larger than 8 bytes (then in a block from
+    // the default allocator), else the value itself, copied into these 8 bytes by its type's copy function.
+    void* data;
     const char* type;  // the value's CType (its size is at +0x18)
     u32 kind;
-    u32 field_0x14;  // 1: stored through field_0x0
+    // 1: `data` points to a value the caller owns (fn_71000a18d4's last argument), which is never copied or
+    // destroyed; 0: the value is this object's own.
+    u32 by_reference;
 };
 static_assert(sizeof(CTypedValue) == 0x18, "CTypedValue layout");
 

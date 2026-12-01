@@ -80,10 +80,10 @@ static inline bool CanAdd(const UnkReflAttrsMap* attrs, const AttributeKey& key,
 // Adds an empty value under `key`; the new value (the first one when the count wraps).
 static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const AttributeKey& key) {
     UnkReflValue empty;
-    empty.field_0x0 = nullptr;
+    empty.data = nullptr;
     empty.type = nullptr;
     empty.kind = 2;
-    empty.field_0x14 = 1;
+    empty.by_reference = 1;
     if (attrs->count == attrs->capacity)
         fn_7100093dd0(reinterpret_cast<UnkPropertyArrays*>(attrs), attrs->step + attrs->count);
     new (&attrs->keys[attrs->count]) CStrId(key.name);
@@ -102,7 +102,7 @@ static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedVa
         const CType* t = reinterpret_cast<const CType*>(converted.type);
         const void* p = nullptr;
         if (t)
-            p = converted.field_0x14 == 1 || t->m_size >= 9 ? converted.field_0x0 : &converted;
+            p = converted.by_reference == 1 || t->m_size >= 9 ? converted.data : &converted;
         fn_71000a1c60(slot);
         fn_71000a18d4(slot, t, p, 0);
         fn_71000a1c60(&converted);

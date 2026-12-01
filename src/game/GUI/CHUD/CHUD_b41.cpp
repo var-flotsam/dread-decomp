@@ -16,8 +16,8 @@ UnkReflValue fn_71011e68e8(void*, char*, UnkReflValue* const* args) {
     char* const* object;
     if (!a->type)
         object = nullptr;
-    else if (a->field_0x14 == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
-        object = static_cast<char* const*>(a->field_0x0);
+    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+        object = static_cast<char* const*>(a->data);
     else
         object = reinterpret_cast<char* const*>(a);
     UnkGameManager* manager = g_unk_7101d47310;

@@ -29,10 +29,10 @@ struct UnkResolvedValue {
     UnkResolvedPair field_0x20;
 
     UnkResolvedValue() {
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         field_0x18 = 0;
         field_0x20.a = 0;
         field_0x20.b = 0;
@@ -79,7 +79,7 @@ static inline void* DataOf(UnkReflValue& value) {
     const CType* type = reinterpret_cast<const CType*>(value.type);
     if (!type)
         return nullptr;
-    return value.field_0x14 == 1 || type->m_size > 8 ? value.field_0x0 : &value.field_0x0;
+    return value.by_reference == 1 || type->m_size > 8 ? value.data : &value.data;
 }
 
 static inline const CType* DynamicTypeOf(const CType* type) {

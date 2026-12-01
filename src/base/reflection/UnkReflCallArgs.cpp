@@ -41,7 +41,7 @@ struct UnkReflSelf {
 
 static inline void Bind(void* call, const base::reflection::CType* type, const void* value, u32 kind) {
     UnkReflValue v;
-    v.field_0x0 = nullptr;
+    v.data = nullptr;
     v.type = nullptr;
     v.kind = kind;
     fn_71000a18d4(&v, type, value, 1);
@@ -66,8 +66,8 @@ u64 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType*
         if (params.data[0].name.data == first.data && type == reinterpret_cast<const base::reflection::CType*>(key->type)) {
             const void* value = nullptr;
             if (type)
-                value = (key->field_0x14 == 1 || *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(type) + 0x18) > 8)
-                            ? key->field_0x0
+                value = (key->by_reference == 1 || *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(type) + 0x18) > 8)
+                            ? key->data
                             : static_cast<const void*>(key);
             bound = 1;
             Bind(call, type, value, key->kind);

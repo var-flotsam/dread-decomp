@@ -75,10 +75,10 @@ __attribute__((always_inline)) static inline void SkipValue(const UnkParseContex
     if (type == &base::reflection::TypeObject<void>::object)
         return;
     UnkReflValue value;
-    value.field_0x0 = nullptr;
+    value.data = nullptr;
     value.type = nullptr;
     value.kind = 2;
-    value.field_0x14 = 1;
+    value.by_reference = 1;
     fn_71000a2014(&value, type);
     UnkReadTarget target;
     fn_71000f0568(&target, &value, 5);
@@ -222,7 +222,7 @@ bool fn_710000af7c(UnkBlendSpace* self) {
     {
         const CType* type = self->vf_0x0();
         UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, self, true);

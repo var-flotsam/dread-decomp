@@ -19,7 +19,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetRulesSet(UnkArgumen
     void* def = argument->field_0x8->Get();
     fn_7100265b1c();
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &g_unk_71726a2bf8, def, 1);
@@ -32,7 +32,7 @@ UnkReflValue fn_7100267b5c(void* unused, UnkArgument<UnkDefIterValue<0x10>>* arg
 
 __attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, type, value, 0);

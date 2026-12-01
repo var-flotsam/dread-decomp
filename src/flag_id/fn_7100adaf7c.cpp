@@ -23,7 +23,7 @@ UnkReflValue fn_7100adaf7c(void* self, const UnkHolder_adaf7c* holder) {
         data = holder->payload->data;
     const CType* type = fn_7100005178();
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, type, data, true);

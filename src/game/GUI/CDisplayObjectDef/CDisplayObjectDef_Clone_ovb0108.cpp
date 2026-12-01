@@ -71,7 +71,7 @@ UnkDisplayObjectDef_ovb0108* fn_7100b06708(ReflectedObject* source) {
     {
         auto* type = reinterpret_cast<const base::reflection::CType*>(reinterpret_cast<ReflectedObject*>(def)->refl_GetDynamicClass());
         UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, def, true);

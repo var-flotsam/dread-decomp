@@ -37,8 +37,8 @@ static_assert(__builtin_offsetof(UnkSamusParams_l9b06dc, field_0x148) == 0x148, 
 static_assert(__builtin_offsetof(UnkSamusParams_l9b06dc, field_0x180) == 0x180, "UnkSamusParams_l9b06dc layout");
 
 void fn_71009b06dc(UnkSamusParams_l9b06dc* self) {
-    self->value.field_0x0 = nullptr;
-    self->value.field_0x14 = 1;
+    self->value.data = nullptr;
+    self->value.by_reference = 1;
     self->field_0x10 = 0xf;
     self->value.type = nullptr;
     self->value.kind = 2;

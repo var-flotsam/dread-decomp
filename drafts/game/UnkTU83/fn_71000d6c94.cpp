@@ -26,14 +26,14 @@ struct UnkEntry83 {
     UnkEntry83* chain;   // 0x30
 
     UnkEntry83(const CStrId& id, const UnkReflValue& arg) : key(id) {
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = arg.kind;
         const void* data;
         if (!arg.type)
             data = nullptr;
-        else if (arg.field_0x14 == 1 || *reinterpret_cast<const u64*>(arg.type + 0x18) >= 9)
-            data = arg.field_0x0;
+        else if (arg.by_reference == 1 || *reinterpret_cast<const u64*>(arg.type + 0x18) >= 9)
+            data = arg.data;
         else
             data = &arg;
         fn_71000a18d4(&value, reinterpret_cast<const CType*>(arg.type), data, false);

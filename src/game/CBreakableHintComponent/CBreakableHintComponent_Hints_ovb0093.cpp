@@ -391,7 +391,7 @@ void fn_7100751ffc(UnkBreakableHint_ovb0093* self, CBlackboard* blackboard) {
         UnkHintSectionValues_ovb0093* values = reinterpret_cast<UnkHintSectionValues_ovb0093*>(&section->data.properties);
         base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
         if (v != &values->values[values->count] && v->type) {
-            void* p = v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8 ? v->field_0x0 : v;
+            void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8 ? v->data : v;
             bool ok = fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(v->type),
                                     reinterpret_cast<const base::reflection::CType*>(&g_unk_7172735f58));
             if (UnkHintFlags_ovb0093* flags = ok ? static_cast<UnkHintFlags_ovb0093*>(p) : nullptr) {

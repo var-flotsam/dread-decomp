@@ -125,7 +125,7 @@ struct UnkBurstParams_ovb0135 {
         vtable = g_unk_7101a25b38 + 2;
         *reinterpret_cast<u64*>(field_0x8) = 0;
         field_0x3c = false;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         field_0x3e = false;
         field_0x40 = false;
@@ -136,7 +136,7 @@ struct UnkBurstParams_ovb0135 {
         field_0x34 = 1;
         field_0x30 = true;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         __builtin_memset(field_0x8 + 5, 0, 8);
         __builtin_memset(field_0x48, 0, 16);
         __builtin_memset(field_0x20, 0, 16);

@@ -68,10 +68,10 @@ struct UnkAimState_l343054 {
         vtable = g_unk_7101a23d08 + 2;
         machine = nullptr;
         id = state_id;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         on_enter.Set(nullptr, nullptr);
         on_leave.Set(nullptr, nullptr);
         on_update.Set(nullptr, nullptr);

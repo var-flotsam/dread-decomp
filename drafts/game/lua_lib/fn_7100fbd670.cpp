@@ -123,8 +123,8 @@ static inline u64 FindField(const CClass* cls, u64 key) {
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
+        return v->data;
     return v;
 }
 

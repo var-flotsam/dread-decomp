@@ -45,14 +45,14 @@ struct UnkFieldValueArg_l0e82a8 {
 inline const void* ValueData(const UnkReflValue& value) {
     if (!value.type)
         return nullptr;
-    if (value.field_0x14 == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
-        return value.field_0x0;
+    if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
+        return value.data;
     return &value;
 }
 
 inline UnkReflValue CopyValue(const UnkReflValue& from) {
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = from.kind;
     fn_71000a18d4(&r, reinterpret_cast<const CType*>(from.type), ValueData(from), false);
