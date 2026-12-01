@@ -2396,7 +2396,7 @@ address,size,name,name_source,subsystem,status
 0x710058f5d0,48,CGoliathAttack::refl_CopyAssign,reflection,game/ai,O
 0x710058f600,48,CGoliathAttack::refl_MoveAssign,reflection,game/ai,O
 0x710058f630,88,fn_710058f630,unknown,game/ai?,O
-0x710058f690,568,fn_710058f690,unknown,engine/reflection?,O
+0x710058f690,568,CGoliathAttack_InitStatics,inferred,engine/reflection?,O
 0x710058f8c8,4,CCharClassGoliathAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x710058f8cc,244,CCharClassGoliathAIComponent::refl_GetClass,reflection,game/characters,O
 0x710058f9c0,320,CCharClassGoliathAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4078,7 +4078,7 @@ address,size,name,name_source,subsystem,status
 0x71005d69b8,236,fn_71005d69b8,unknown,game/characters?,O
 0x71005d6aa4,368,fn_71005d6aa4,unknown,game/characters?,O
 0x71005d6c14,36,fn_71005d6c14,unknown,unknown,O
-0x71005d6c38,88,fn_71005d6c38,unknown,game/ai?,O
+0x71005d6c38,88,CCharClassKraidAcidBlobsAttack_GetLaunchPattern,inferred,game/ai?,O
 0x71005d6c90,564,fn_71005d6c90,unknown,engine/reflection?,O
 0x71005d6ec4,28,fn_71005d6ec4,unknown,game?,O
 0x71005d6ee0,28,fn_71005d6ee0,unknown,game/characters?,O
@@ -4329,7 +4329,7 @@ address,size,name,name_source,subsystem,status
 0x71005db564,28,CCharClassKraidAcidBlobsAttack::refl_TypeOf,reflection,game/characters,O
 0x71005db580,4,CCharClassKraidAcidBlobsAttack::refl_Construct,reflection,game/characters,O
 0x71005db584,12,CCharClassKraidAcidBlobsAttack::refl_Destroy,reflection,game/characters,O
-0x71005db590,1512,fn_71005db590,unknown,game/characters?,O
+0x71005db590,1512,CAcidBlobsLaunchPattern_InitStatics,inferred,game/characters?,O
 0x71005dbb78,4,CCharClassKraidAttack::refl_AddAttributes,reflection,game/characters,O
 0x71005dbb7c,244,CCharClassKraidAttack::refl_GetClass,reflection,game/characters,O
 0x71005dbc70,4,CCharClassKraidAttack::refl_AddFields,reflection,game/characters,O

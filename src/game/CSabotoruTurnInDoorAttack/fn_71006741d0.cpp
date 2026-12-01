@@ -23,7 +23,7 @@ extern UnkConversion g_unk_71726fffc0;
 void fn_7100673d40() __attribute__((visibility("hidden")));
 void fn_7100673d4c() __attribute__((visibility("hidden")));
 
-void fn_71006741d0() {
+void CSabotoruTurnInDoorAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726fffe0.ids);
     fn_7100672b94();
     fn_710009ec00(g_unk_71726ffe78, g_unk_71726fffe0.field_0x28);

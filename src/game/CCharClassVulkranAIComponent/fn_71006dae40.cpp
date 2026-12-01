@@ -42,7 +42,7 @@ extern UnkConversion g_unk_717270a438;
 void fn_71006dace4() __attribute__((visibility("hidden")));
 void fn_71006dacf0() __attribute__((visibility("hidden")));
 
-void fn_71006dae40() {
+void CCharClassVulkranAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_717270a458.ids);
     fn_71006d85b4();
     fn_710009ec00(g_unk_717270a190, g_unk_717270a458.field_0x78);

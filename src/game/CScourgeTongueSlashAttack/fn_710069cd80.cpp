@@ -28,7 +28,7 @@ extern UnkConversion g_unk_7172704908;
 void fn_710069c7cc() __attribute__((visibility("hidden")));
 void fn_710069c7d8() __attribute__((visibility("hidden")));
 
-void fn_710069cd80() {
+void CScourgeTongueSlashAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172704928.ids);
     fn_7100699fd4();
     fn_710009ec00(g_unk_71727047c0, g_unk_7172704928.field_0x50);

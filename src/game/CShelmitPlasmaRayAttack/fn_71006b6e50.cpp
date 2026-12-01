@@ -27,7 +27,7 @@ extern UnkConversion g_unk_7172706900;
 void fn_71006b67c8() __attribute__((visibility("hidden")));
 void fn_71006b67d4() __attribute__((visibility("hidden")));
 
-void fn_71006b6e50() {
+void CShelmitPlasmaRayAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172706920.ids);
     InitId(&g_unk_7172706920.field_0x18, "plasma_ray");
     InitId(&g_unk_7172706920.field_0x20, "Angle");

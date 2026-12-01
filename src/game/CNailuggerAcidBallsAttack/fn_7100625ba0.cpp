@@ -23,7 +23,7 @@ extern UnkConversion g_unk_71726f8530;
 void fn_7100625710() __attribute__((visibility("hidden")));
 void fn_710062571c() __attribute__((visibility("hidden")));
 
-void fn_7100625ba0() {
+void CNailuggerAcidBallsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726f8550.ids);
     fn_7100624324();
     fn_710009ec00(g_unk_71726f83e8, g_unk_71726f8550.field_0x28);

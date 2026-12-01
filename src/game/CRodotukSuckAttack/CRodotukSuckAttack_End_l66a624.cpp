@@ -28,7 +28,7 @@ struct UnkRodotukSuckAttack_l66a624 {
     u8 outlines[8];  // 0x70
 };
 
-void fn_710066a624(UnkRodotukSuckAttack_l66a624* self) {
+void CRodotukSuckAttack_Reset(UnkRodotukSuckAttack_l66a624* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
     if (self->effect_pending) {
         fn_7100f0dd3c(reinterpret_cast<UnkPlayerInfo_ovb0071*>(g_unk_7101d47310->field_0x38));

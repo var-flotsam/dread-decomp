@@ -29,7 +29,7 @@ extern UnkConversion g_unk_71726f4ce8;
 void fn_710060d870() __attribute__((visibility("hidden")));
 void fn_710060d87c() __attribute__((visibility("hidden")));
 
-void fn_710060ddb0() {
+void CNailongThornsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726f4d08.ids);
     fn_710060a968();
     fn_710009ec00(g_unk_71726f4ba0, g_unk_71726f4d08.field_0x58);

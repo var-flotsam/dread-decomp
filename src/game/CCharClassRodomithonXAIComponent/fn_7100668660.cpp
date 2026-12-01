@@ -49,7 +49,7 @@ extern UnkEnumType g_unk_71726fe140;
 void fn_7100666888(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726fe2b0[];
 
-void fn_7100668660() {
+void CCharClassRodomithonXAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fe6f8.ids);
     fn_7100664e84();
     fn_710009ec00(g_unk_71726fdc18, g_unk_71726fe6f8.field_0x28);
