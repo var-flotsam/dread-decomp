@@ -5,9 +5,8 @@
 #include <memory>
 
 #include "base/global/CRntVector.h"
+#include "game/CActionInstance.h"
 #include "types.h"
-
-extern char g_unk_7101aa50e0[];
 
 template <int Copy>
 struct UnkSharedPtrHolder_b58 {

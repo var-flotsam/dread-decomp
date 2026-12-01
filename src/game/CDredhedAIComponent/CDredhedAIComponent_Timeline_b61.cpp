@@ -2,13 +2,13 @@
 // +0x146c8 is still clear (it is raised), on the owner's (+0x30) timeline (+0x2e8) removes g_unk_7101649c88 when it
 // is known and sets g_unk_7101649c90 (on) or g_unk_7101649c98 (off) to the all-flags mask. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/CDredhedAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
 // As CDredhedAIComponent_Timeline_b60.cpp declares them.
-extern const u64 g_unk_7101649c98 __attribute__((visibility("hidden")));
 extern const u64 g_unk_7101649c88 __attribute__((visibility("hidden")));
 extern const u64 g_unk_7101649c90 __attribute__((visibility("hidden")));
 

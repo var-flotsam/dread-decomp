@@ -667,8 +667,6 @@ UnkColliderResult fn_7100d556d0(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     return result;
 }
 
-bool fn_7100127720(const UnkCircle2D* a, const UnkCircle2D& b, UnkContactBuffer<2>* out, bool flag);
-
 // The circle `a` against the circle `b`, as fn_7100d556d0 (b as a circle at the origin).
 // NON_MATCHING(minor): the placed circle's radius is stored after its centre instead of before.
 UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool flag) {
@@ -696,8 +694,6 @@ UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
         result = Merge(result, fn_7100d54020(UnkNoContext(), point, a, ta, b, tb, sink, &offset, x5, 0));
     return result;
 }
-
-bool fn_7100126bf0(const void* b, const UnkCircle2D* a, UnkContactBuffer<8>* out, bool flag);
 
 // The circle `a` against the box `b`: with `flag`, b's point set against the circle first, reported
 // the other way round (b first); then the single contact point along `x5`, tested the other way

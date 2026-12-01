@@ -3,12 +3,12 @@
 // g_unk_7101649c98 when it is known and sets g_unk_7101649c88 to the all-flags mask.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/CDredhedAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern const u64 g_unk_7101649c98 __attribute__((visibility("hidden")));
 extern const u64 g_unk_7101649c88 __attribute__((visibility("hidden")));
 
 struct UnkDredhedState_b60a2 {
