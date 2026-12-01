@@ -5,6 +5,7 @@
 
 #include "base/UnkErasedVector.h"
 #include "base/UnkFreedString.h"
+#include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
 #include "base/UnkRefHandle.h"
@@ -173,10 +174,6 @@ UnkU32ValueStringPair* fn_7100b1acf8(UnkU32ValueStringPair* self, UnkU32ValueStr
 
 // A value and an optional external array, with a pair referring to both: assignment copies the
 // value and the array pointer and rebinds the pair. The in-place array frees its storage.
-template <class T>
-struct UnkFreedVector : base::global::CRntVector<T> {
-    ~UnkFreedVector() { this->Free(); }
-};
 
 struct UnkBoundValueArray {
     u32 value;

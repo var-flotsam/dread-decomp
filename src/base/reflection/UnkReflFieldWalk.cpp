@@ -76,7 +76,8 @@ static_assert(sizeof(UnkReflField) == 0xb0, "UnkReflField layout");
 
 // The value argument fn_71000e7a80 takes, built from a reflected value by fn_71000a1710.
 struct UnkReflValueArg {
-    u8 storage[0x18];
+    const CType* type;
+    void* ptr;
 };
 
 // Where a reflected value's data is: inline when it fits in 8 bytes, else through field_0x0.

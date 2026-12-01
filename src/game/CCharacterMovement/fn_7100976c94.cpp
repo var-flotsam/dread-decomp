@@ -2,6 +2,7 @@
 // the collision tracker at `pos`. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -47,12 +48,6 @@ struct UnkBox2D_l976c94 {
     base::math::CVector2D max;
 };
 // A collision shape (0xc0 bytes) built from a 2D box.
-struct UnkBox2D {
-    f32 min_x, min_y, max_x, max_y;
-
-    UnkBox2D(f32 min_x_, f32 min_y_, f32 max_x_, f32 max_y_)
-        : min_x(min_x_), min_y(min_y_), max_x(max_x_), max_y(max_y_) {}
-};
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 bool fn_7100976c94(UnkGrappleTarget* target, const UnkVec3f* pos, u32 value, void* arg, u32 flag, f32 offset) {
