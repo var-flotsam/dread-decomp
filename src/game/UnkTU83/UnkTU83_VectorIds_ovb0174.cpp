@@ -171,7 +171,7 @@ __attribute__((flatten)) void fn_71000cf1fc(base::global::CRntVector<UnkWord_b01
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -188,7 +188,7 @@ __attribute__((flatten)) void fn_71000e0320(base::global::CRntVector<UnkStringEl
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -600,7 +600,7 @@ __attribute__((always_inline)) static inline void InitSet(UnkFileCacheSet* s) {
     s->buckets.capacity = 0;
     s->buckets.data = nullptr;
     s->buckets.step = 10;
-    s->buckets.field_0x14 = true;
+    s->buckets.grow_on_access = true;
     s->buckets.flags = 0xe;
     s->buckets.allocator = GetDefaultAllocator();
     s->first_bucket = -1;
@@ -623,7 +623,7 @@ void fn_71000a4598(UnkVersionRegistry* self_) {
     self->list_a.count = 0;
     self->list_a.capacity = 0;
     self->list_a.step = 10;
-    self->list_a.field_0x14 = true;
+    self->list_a.grow_on_access = true;
     self->list_a.flags = 0x3e;
     self->list_a.allocator = GetDefaultAllocator();
     self->list_a.Reserve(5000);
@@ -641,7 +641,7 @@ void fn_71000a4598(UnkVersionRegistry* self_) {
     self->list_b.count = 0;
     self->list_b.capacity = 0;
     self->list_b.step = 10;
-    self->list_b.field_0x14 = true;
+    self->list_b.grow_on_access = true;
     self->list_b.flags = 0xf;
     self->list_b.allocator = GetDefaultAllocator();
     self->list_b.Reserve(2);

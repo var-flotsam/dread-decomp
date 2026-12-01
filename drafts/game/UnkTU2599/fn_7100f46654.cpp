@@ -146,7 +146,7 @@ static void Reallocate(CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32 n) {
 // The element at `index`, growing the array to hold it when it is growable.
 template <class Tag, class T>
 static UnkStrIdValueElem<Tag, T>& GrowAt(CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32 index) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = (index / v->step + 1) * v->step;

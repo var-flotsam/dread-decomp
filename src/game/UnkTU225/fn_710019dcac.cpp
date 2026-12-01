@@ -23,7 +23,7 @@ void fn_710019dcac(UnkGfxSceneRegistry* self) {
     m->buckets.count = 0;
     m->buckets.capacity = 0;
     m->buckets.step = 10;
-    m->buckets.field_0x14 = true;
+    m->buckets.grow_on_access = true;
     m->buckets.flags = 0xe;
     base::IAllocator* a = GetDefaultAllocator();
     m->buckets.allocator = a;

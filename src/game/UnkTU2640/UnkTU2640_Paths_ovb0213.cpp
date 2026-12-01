@@ -144,7 +144,7 @@ struct UnkPathGroup_b0213 {
         entries.count = o.entries.count;
         entries.capacity = o.entries.capacity;
         entries.step = o.entries.step;
-        entries.field_0x14 = o.entries.field_0x14;
+        entries.grow_on_access = o.entries.grow_on_access;
         entries.flags = o.entries.flags;
         entries.allocator = o.entries.allocator;
         // An untyped clear: the destructor of the moved-from group reads the array pointer again.
@@ -154,7 +154,7 @@ struct UnkPathGroup_b0213 {
         ids.count = o.ids.count;
         ids.capacity = o.ids.capacity;
         ids.step = o.ids.step;
-        ids.field_0x14 = o.ids.field_0x14;
+        ids.grow_on_access = o.ids.grow_on_access;
         ids.flags = o.ids.flags;
         ids.allocator = o.ids.allocator;
         __builtin_memset(&o.ids, 0, 16);
@@ -167,7 +167,7 @@ struct UnkPathGroup_b0213 {
         ids.data = nullptr;
         __builtin_memset(&ids.count, 0, 8);  // count and capacity
         ids.step = o.ids.step;
-        ids.field_0x14 = o.ids.field_0x14;
+        ids.grow_on_access = o.ids.grow_on_access;
         ids.flags = o.ids.flags;
         ids.allocator = o.ids.allocator;
         u32 capacity = o.ids.capacity;
@@ -534,7 +534,7 @@ __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b021
     self->buckets.count = 0;
     self->buckets.capacity = 0;
     self->buckets.step = 10;
-    self->buckets.field_0x14 = true;
+    self->buckets.grow_on_access = true;
     self->buckets.flags = 0xe;
     self->buckets.allocator = GetDefaultAllocator();
     self->tail = nullptr;

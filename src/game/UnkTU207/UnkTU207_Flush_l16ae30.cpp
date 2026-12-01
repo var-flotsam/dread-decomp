@@ -31,7 +31,7 @@ struct UnkMaterialTarget_l16ae30 {
 // The entry at `index`, growing the list to hold it (new entries get no target and the empty id) when
 // it may grow.
 static inline UnkEntry_u207& GrowAt(base::global::CRntVector<UnkEntry_u207>& v, u32 index) {
-    if (v.field_0x14 && v.count <= index) {
+    if (v.grow_on_access && v.count <= index) {
         u32 cap = v.capacity;
         if (cap <= index && v.step != 0)
             cap = v.GrownCapacity(index);

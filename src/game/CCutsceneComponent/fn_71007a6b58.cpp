@@ -37,7 +37,7 @@ inline void Reallocate(base::global::CRntVector<UnkElem_0x88>* v, u32 new_capaci
 // source pointer after the count compare instead of before it, and the value-initialising
 // loop swaps the registers of its counter and offset (the header's GrowAt gives the same code).
 UnkElem_0x88& fn_71007a6b58(base::global::CRntVector<UnkElem_0x88>* v, u32 index) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = v->GrownCapacity(index);

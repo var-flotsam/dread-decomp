@@ -23,7 +23,7 @@ struct UnkAuraRecord_l311fe4 {
 static_assert(sizeof(UnkAuraRecord_l311fe4) == 0xc, "layout");
 
 UnkAuraRecord_l311fe4* fn_7100311fe4(base::global::CRntVector<UnkAuraRecord_l311fe4>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

@@ -82,7 +82,7 @@ static inline void Reserve(UnkGlyphVector_l1eeef4* glyphs, u32 capacity) {
 
 // The glyph at `index`; a growing array is first grown to hold it, with empty glyphs.
 static inline UnkLabelGlyph_l1eeef4& GlyphAt(UnkGlyphVector_l1eeef4* glyphs, u64 index) {
-    if (glyphs->field_0x14 && glyphs->count <= index) {
+    if (glyphs->grow_on_access && glyphs->count <= index) {
         u32 capacity = glyphs->capacity;
         if (capacity <= index && glyphs->step != 0)
             capacity = ((u32)index / glyphs->step + 1) * glyphs->step;

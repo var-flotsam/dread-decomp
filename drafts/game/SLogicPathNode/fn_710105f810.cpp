@@ -45,7 +45,7 @@ struct UnkIndexedTable20;
 
 UnkIndexedEntry20* fn_710105f810(UnkIndexedTable20* self, u32 index) {
     auto* entries = reinterpret_cast<base::global::CRntVector<UnkPathEntry_l05f810>*>(self);
-    if (entries->field_0x14 && entries->count <= index) {
+    if (entries->grow_on_access && entries->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 entries.
         u32 cap = entries->capacity;
         if (cap <= index && entries->step != 0) {

@@ -14,7 +14,7 @@ struct UnkKeyValue_l3ee6b4 {
 };
 
 UnkKeyValue_l3ee6b4* fn_71003ee6b4(base::global::CRntVector<UnkKeyValue_l3ee6b4>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

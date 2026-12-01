@@ -143,7 +143,7 @@ void fn_7100858294(UnkSamusGun_ovb0070* self) {
     self->shots.count = 0;
     self->shots.capacity = 0;
     self->shots.step = 10;
-    self->shots.field_0x14 = true;
+    self->shots.grow_on_access = true;
     self->shots.flags = 0xf;
     self->shots.allocator = GetDefaultAllocator();
     self->field_0x370 = 0;

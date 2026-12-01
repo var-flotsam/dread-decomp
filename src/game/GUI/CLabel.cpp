@@ -506,7 +506,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         run->field_0x34 = 0;
         run->field_0x38 = 0;
         run->glyphs.step = 10;
-        run->glyphs.field_0x14 = true;
+        run->glyphs.grow_on_access = true;
         run->glyphs.flags = 0xc;
         run->glyphs.allocator = GetDefaultAllocator();
         fn_71011f05d4(&run->glyphs, 10);

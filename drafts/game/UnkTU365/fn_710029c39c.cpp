@@ -17,7 +17,7 @@ static_assert(sizeof(UnkElem_l29c39c) == 0x60, "layout");
 void fn_71002a9960(base::global::CRntVector<UnkElem_l29c39c>* self, u32 capacity);
 
 UnkElem_l29c39c* fn_710029c39c(base::global::CRntVector<UnkElem_l29c39c>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 capacity = self->capacity;
         if (capacity <= index && self->step != 0)
             capacity = (index / self->step + 1) * self->step;

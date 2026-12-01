@@ -201,7 +201,7 @@ void fn_710000ebe0(UnkElem18Vector* self, UnkBlendEntry_ovb0000* value, u32 inde
 
 UnkBlendEntry_ovb0000* fn_710000efe0(UnkElem18Vector* self, u32 index) {
     UnkBlendEntries_ovb0000* v = reinterpret_cast<UnkBlendEntries_ovb0000*>(self);
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 capacity = v->capacity;
         if (capacity <= index && v->step != 0)
             capacity = v->GrownCapacity(index);

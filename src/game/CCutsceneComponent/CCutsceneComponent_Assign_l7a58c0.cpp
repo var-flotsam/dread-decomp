@@ -65,7 +65,7 @@ void fn_71007a58c0(UnkCutsceneEntry_l7a58c0* self, const UnkActorLink_l7a58c0* l
         }
         // Grows the flags to cover place i, the new ones cleared.
         base::global::CRntVector<u8>& flags = self->flags;
-        if (flags.field_0x14 && flags.count <= i) {
+        if (flags.grow_on_access && flags.count <= i) {
             u32 cap = flags.capacity;
             if (cap <= i && flags.step != 0) {
                 u32 grown = (i / flags.step + 1) * flags.step;

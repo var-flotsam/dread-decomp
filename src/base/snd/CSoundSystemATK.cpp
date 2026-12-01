@@ -479,7 +479,7 @@ static inline void UnkInitWords(base::global::CRntVector<u64>* v, u32 step, u32 
     v->count = 0;
     v->capacity = 0;
     v->step = step;
-    v->field_0x14 = true;
+    v->grow_on_access = true;
     v->flags = 0xb;
     v->allocator = GetDefaultAllocator();
     v->Reserve(n);

@@ -64,7 +64,7 @@ static inline void Reallocate(UnkHolders_ldddc28* v, u32 new_capacity) {
 
 UnkCutsceneHolder* fn_7100dddc28(void* alloc, u32 index) {
     UnkHolders_ldddc28* v = static_cast<UnkHolders_ldddc28*>(alloc);
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = (index / v->step + 1) * v->step;

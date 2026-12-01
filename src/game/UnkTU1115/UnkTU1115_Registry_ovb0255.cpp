@@ -156,7 +156,7 @@ void MoveConstructObjectRegistry(UnkRegistry_b0255* self, UnkRegistry_b0255* oth
     self->objects.count = other->objects.count;
     self->objects.capacity = other->objects.capacity;
     self->objects.step = other->objects.step;
-    self->objects.field_0x14 = other->objects.field_0x14;
+    self->objects.grow_on_access = other->objects.grow_on_access;
     self->objects.flags = other->objects.flags;
     self->objects.allocator = other->objects.allocator;
     other->objects.data = nullptr;
@@ -167,7 +167,7 @@ void MoveConstructObjectRegistry(UnkRegistry_b0255* self, UnkRegistry_b0255* oth
     self->field_0x98.count = other->field_0x98.count;
     self->field_0x98.capacity = other->field_0x98.capacity;
     self->field_0x98.step = other->field_0x98.step;
-    self->field_0x98.field_0x14 = other->field_0x98.field_0x14;
+    self->field_0x98.grow_on_access = other->field_0x98.grow_on_access;
     self->field_0x98.flags = other->field_0x98.flags;
     self->field_0x98.allocator = other->field_0x98.allocator;
     other->field_0x98.data = nullptr;
@@ -198,7 +198,7 @@ void fn_71006f84a8(UnkRegObj_b0255* self, UnkRegistry_b0255* registry, const bas
     self->ids.count = 0;
     self->ids.capacity = 0;
     self->ids.step = ids->step;
-    self->ids.field_0x14 = ids->field_0x14;
+    self->ids.grow_on_access = ids->grow_on_access;
     self->ids.flags = ids->flags;
     self->ids.allocator = ids->allocator;
     self->ids.Reserve(ids->capacity);

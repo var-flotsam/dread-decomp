@@ -126,7 +126,7 @@ static inline void Reallocate_ovb0254(EntryVec_ovb0254* self, u32 new_capacity) 
 // then to exactly index + 1) and fills the new entries with defaults.
 UnkSceneEntry* fn_71001fca5c(base::global::CRntVector<UnkSceneEntry>* self_, u32 index) {
     EntryVec_ovb0254* self = reinterpret_cast<EntryVec_ovb0254*>(self_);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = (index / self->step + 1) * self->step;

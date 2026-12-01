@@ -47,7 +47,7 @@ struct UnkOwnedSlot_l243ec4 {
 };
 
 UnkOwnedSlot_l243ec4* fn_7100243ec4(base::global::CRntVector<UnkOwnedSlot_l243ec4>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 slots.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
