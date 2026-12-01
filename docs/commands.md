@@ -478,6 +478,7 @@ python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "(1, 1, 1) in
 python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "..." --dry-run   # nothing written
 python tools/rename_global.py ADDR NAME --source string --reason "..."  # named by a string the code uses
 python tools/rename_global.py --revert 0x71016477a8 --reason "the code does not support the name" [--dry-run]
+python tools/rename_global.py --revert ADDR --reason "..." --by-hand   # leave undecided occurrences to you
 python tools/rename_global.py --check                # the map is valid and applied; exit 1 if not
 python tools/rename_global.py --list                 # the map
 ```
