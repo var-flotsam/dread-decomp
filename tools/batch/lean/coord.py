@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Lean run coordinator helper (all state in build/lean/queue.json; runs in place from tools/batch/lean/).
 
-  coord.py wave <n> [--per-worker K]
+  coord.py wave <n> [--per-worker K] [--past-stop-line]
                           record finished results, then print the next n jobs as JSON lines
-                          {"addr", "addrs", "model", "prompt"}: one Agent call each (model = the Agent tool's
-                          model). A job holds up to K functions of one unit that get the same model (K from
-                          --per-worker, else prepare.py --per-worker, else 1); each keeps its own budget
+                          {"addr", "addrs", "model", "prompt"}: one Agent call each (subagent_type lean-worker,
+                          model = the Agent tool's model). A job holds up to K functions of one unit that get the
+                          same model (K from --per-worker, else prepare.py --per-worker, else 1); each keeps its
+                          own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
   coord.py record         fold build/lean/results/*.json into the queue (wave does this first)
   coord.py land           grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. Commits nothing
@@ -30,6 +31,15 @@ Model and budget per job (prepare.py --model/--budget replaces the first three w
 The budget is a cap, not advice: wave writes it into the job's queue entry, and try.py counts the graded runs
 against it, shows the worker how many are left after each one and stops grading when they are spent. record
 takes try.py's count (not the worker's own) into the attempt: `graded` (each run's score) and `matched_on`.
+
+The stop line is checked before every wave, not after the batch: once `stop_after` functions (config.json,
+prepare.py; 20 by default) have a recorded attempt, the run's API-equivalent dollars per matched KB
+(usage.py, from the worker transcripts) must stay at or under `stop_usd_per_kb` (5.00 by default: of the
+nine runs with matches whose transcripts were read on 2026-12-01, it makes the same call as the 250,000
+tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
+tools/batch/README.md). Over it, wave
+says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
+it warns and goes on.
 """
 import json
 import subprocess
@@ -38,12 +48,17 @@ from collections import Counter
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
+sys.path.insert(0, str(KIT))
+import usage  # noqa: E402  (this folder)
+
 ROOT = KIT.parents[2]
 OUT = ROOT / "build" / "lean"
 Q = OUT / "queue.json"
 PY = sys.executable
 RETRY_AT = 75
 VERSION = "2.1.0"
+STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
+STOP_AFTER = 20          # functions with a recorded attempt before the line applies
 CFG = json.loads((OUT / "config.json").read_text()) if (OUT / "config.json").exists() else {}
 STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
 
@@ -185,6 +200,31 @@ def wave(q, k, per_worker=None, cfg=None):
     return jobs
 
 
+def stop_line(q, cfg=None, jobs=None):
+    """Why the run stops here, or None to go on. `jobs`: the run's worker jobs (usage.tied_jobs), read from the
+    transcripts when not given."""
+    cfg = CFG if cfg is None else cfg
+    line = float(cfg.get("stop_usd_per_kb", STOP_USD_PER_KB))
+    after = int(cfg.get("stop_after", STOP_AFTER))
+    finished = sum(1 for e in q if e["attempts"])
+    if finished < after:
+        return None
+    if jobs is None:
+        jobs = usage.tied_jobs(q, usage.transcripts())
+    if not jobs:
+        print(f"coord: no worker transcripts tied to the queue, so the stop line (${line:.2f} per matched KB) "
+              "is not applied to this wave", file=sys.stderr)
+        return None
+    s = usage.summary(q, jobs)
+    spent = s["usd"].get("total", 0.0)
+    if s["usd_per_kb"] is not None and s["usd_per_kb"] <= line:
+        return None
+    rate = "nothing matched" if s["usd_per_kb"] is None else f"${s['usd_per_kb']:.2f} per matched KB"
+    return (f"STOP LINE: {finished} functions finished, {s['matched']} matched ({s['matched_kb']:.1f} KB), "
+            f"${spent:.2f} API-equivalent: {rate}, over the line of ${line:.2f} (build/lean/config.json). "
+            "No jobs handed out; going on is the owner's call (wave --past-stop-line).")
+
+
 def land(q):
     """Grade again every file a worker reported as a match; stage the ones that still are and whose
     declarations fit the tree."""
@@ -291,6 +331,10 @@ def main():
             print(f"recorded {n}")
             return 0
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
+        stop = None if "--past-stop-line" in sys.argv else stop_line(q)
+        if stop:
+            print(stop)
+            return 3
         jobs = wave(q, int(sys.argv[2]), per)
         save(q)
         for j in jobs:
