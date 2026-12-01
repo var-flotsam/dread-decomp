@@ -18,26 +18,12 @@ using base::reflection::refl_ArgValue;
 
 namespace {
 
-// The type's attribute container (CType+0x80) and its lookup by name.
-struct UnkAttrTable_l09deb0 {
-    UnkReflValue* values;
-    const void* const* keys;
-    u32 count;
-
-    UnkReflValue* Find(const CStrId& name) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == name.data)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 // A copy of the attribute stored under `name`, or an empty value when the type has none.
 inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
     UnkReflValue r;
-    if (auto* attrs = static_cast<UnkAttrTable_l09deb0*>(type->m_attributes)) {
-        UnkReflValue* it = attrs->Find(name);
-        if (it != &attrs->values[attrs->count]) {
+    if (base::reflection::Attributes* attrs = type->m_attributes) {
+        UnkReflValue* it = attrs->values.Find(name);
+        if (it != attrs->values.End()) {
             r.field_0x0 = nullptr;
             r.type = nullptr;
             r.kind = it->kind;
