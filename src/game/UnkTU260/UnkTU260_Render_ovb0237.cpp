@@ -156,7 +156,7 @@ struct UnkTargetData_b0237 {
     u32 field_0x3183658;
 };
 
-__attribute__((noinline)) void fn_71001dba58(UnkRenderOwner_b0237* self, void* id, void* p) {
+void fn_71001dba58(UnkRenderOwner_b0237* self, void* id, void* p) {
     fn_71001cdd6c(self->target, g_unk_716e596210);
     UnkSetupSub_b0237* sub = &self->sub_0x28e0;
     fn_710014d150(sub, &self->rect_0x100, 1);

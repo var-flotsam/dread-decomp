@@ -14,6 +14,6 @@ struct UnkCloneDtorTraits<UnkTrackStringEntry_b46a3> {
 
 using UnkTrackStringEntries_b46a3 = base::global::CRntVector<UnkCloneDtorElem<UnkTrackStringEntry_b46a3, 0x38>>;
 
-__attribute__((flatten)) void fn_7100b1b23c(UnkTrackStringEntries_b46a3* self) {
+void fn_7100b1b23c(UnkTrackStringEntries_b46a3* self) {
     self->Free();
 }

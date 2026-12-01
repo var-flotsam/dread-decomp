@@ -12,7 +12,7 @@
 void fn_7100222cc8(void* list, void* item, bool flag);
 
 template <bool kFlag>
-static __attribute__((always_inline)) void CollectMovieStreams(UnkMediaCollector* self, UnkMediaStreamList* src) {
+static void CollectMovieStreams(UnkMediaCollector* self, UnkMediaStreamList* src) {
     for (UnkMediaStream** it = src->items, **end = it + src->count; it != end; ++it) {
         UnkMediaStream* stream = *it;
         if (!stream)

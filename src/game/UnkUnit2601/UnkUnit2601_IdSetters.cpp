@@ -35,14 +35,14 @@ struct UnkIdOwner_ids {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) const T* PickArg_ids(UnkValueSource_ids* src) {
+static inline const T* PickArg_ids(UnkValueSource_ids* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<const T*>(src->holder);
     return reinterpret_cast<const T*>(src);
 }
 
 // CFilePathStrId's counted assignment, as CStrId's.
-static inline __attribute__((always_inline)) void AssignPath_ids(CFilePathStrId* self, const CFilePathStrId& other) {
+static inline void AssignPath_ids(CFilePathStrId* self, const CFilePathStrId& other) {
     if (self->data != other.data) {
         StringPoolEntry* d = other.data;
         StringPool* pool = g_file_path_pool;
@@ -57,22 +57,22 @@ static inline __attribute__((always_inline)) void AssignPath_ids(CFilePathStrId*
     }
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_ids Done_ids() {
+static inline UnkResult_0x18_ids Done_ids() {
     UnkResult_0x18_ids result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
-static inline __attribute__((always_inline)) void SetId_ids(char* target, CStrId id) {
+static inline void SetId_ids(char* target, CStrId id) {
     *reinterpret_cast<CStrId*>(target) = id;
 }
 
-static inline __attribute__((always_inline)) void SetPath_ids(char* target, CFilePathStrId path) {
+static inline void SetPath_ids(char* target, CFilePathStrId path) {
     AssignPath_ids(reinterpret_cast<CFilePathStrId*>(target + 8), path);
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_ids SetIdArg_ids(UnkIdOwner_ids* owner,
-                                                                             UnkValueSource_ids** source) {
+static inline UnkResult_0x18_ids SetIdArg_ids(UnkIdOwner_ids* owner,
+                                              UnkValueSource_ids** source) {
     UnkValueSource_ids* src = *source;
     char* target = owner->target;
     SetId_ids(target, *PickArg_ids<CStrId>(src));

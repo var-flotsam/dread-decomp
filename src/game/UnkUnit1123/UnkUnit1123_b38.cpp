@@ -72,8 +72,8 @@ struct UnkWordVec {
 };
 
 template <class Tail>
-__attribute__((always_inline)) static inline void TakeCommon(UnkHandler<Tail>* self, UnkHandlerParams<Tail>* params,
-                                                             bool reset) {
+static inline void TakeCommon(UnkHandler<Tail>* self, UnkHandlerParams<Tail>* params,
+                              bool reset) {
     if (reset) {
         self->params.field_0x8.has = false;
         self->params.field_0x18.has = false;
@@ -94,7 +94,7 @@ __attribute__((always_inline)) static inline void TakeCommon(UnkHandler<Tail>* s
 }
 
 template <class T>
-__attribute__((always_inline)) static inline void Take(T* dst, const T* src) {
+static inline void Take(T* dst, const T* src) {
     if (src->has) {
         dst->value = src->value;
         dst->has = true;

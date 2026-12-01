@@ -19,7 +19,7 @@ struct UnkXParasiteGoToPointAction : UnkBehaviorTreeNodeBase {
     base::global::CRntVector<void*> field_0x78;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_xp(base::global::StringPoolEntry** id) {
+static inline void InitEmpty_xp(base::global::StringPoolEntry** id) {
     *id = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

@@ -26,7 +26,7 @@ struct UnkSwarmController_sw {
     void* field_0x260;
 };
 
-static inline __attribute__((always_inline)) UnkSound* Get_sw(UnkShotWeakRef* ref) {
+static inline UnkSound* Get_sw(UnkShotWeakRef* ref) {
     UnkWeakTarget_sw* t = ref->target;
     if (t && t->generation == ref->generation && ref->generation != -1)
         return t->sound;

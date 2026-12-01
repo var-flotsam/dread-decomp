@@ -146,7 +146,7 @@ static inline void CopyConstruct(UnkIterValue<T, K>* self, const UnkIterValue<T,
 }
 
 #define UNK_ITER_MOVE(addr, T, K)                                                                 \
-    __attribute__((flatten)) void fn_##addr(void* dst, const void* src) {                         \
+    void fn_##addr(void* dst, const void* src) {                         \
         base::refl_IterValueMove<T, K>(dst, src);                                                 \
     }
 

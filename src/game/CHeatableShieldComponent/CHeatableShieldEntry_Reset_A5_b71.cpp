@@ -30,8 +30,8 @@ struct UnkHeatableShieldEntry_A5_b71 {
 };
 static_assert(__builtin_offsetof(UnkHeatableShieldEntry_A5_b71, entity) == 0xc8, "layout");
 
-static inline __attribute__((always_inline)) void Stop_A5_b71(UnkHeatableShieldEntry_A5_b71* self,
-                                                              UnkSoundHandle* h) {
+static inline void Stop_A5_b71(UnkHeatableShieldEntry_A5_b71* self,
+                               UnkSoundHandle* h) {
     if (h->Get() == nullptr)
         return;
     fn_7100d7c510(self->entity, h, 0.0f, 0.0f);

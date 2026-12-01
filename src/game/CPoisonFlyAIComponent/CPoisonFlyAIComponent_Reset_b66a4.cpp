@@ -39,7 +39,7 @@ struct UnkPoisonFlyReset_b66a4 {
     u32 field_0xb4;
 };
 
-static inline __attribute__((always_inline)) void Release_b66a4p(UnkRefCounted_b66a4p* p) {
+static inline void Release_b66a4p(UnkRefCounted_b66a4p* p) {
     if (--p->ref_count == 0)
         p->vf_0x10();
 }

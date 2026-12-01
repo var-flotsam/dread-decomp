@@ -12,7 +12,7 @@ template <base::global::StringPool** Pool>
 struct UnkMovedId_A6_b74 {
     base::global::StringPoolEntry* data;
 
-    __attribute__((always_inline)) void MoveFrom(UnkMovedId_A6_b74& other) {
+    void MoveFrom(UnkMovedId_A6_b74& other) {
         base::global::StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {

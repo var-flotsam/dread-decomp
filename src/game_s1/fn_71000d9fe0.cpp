@@ -27,8 +27,8 @@ struct UnkIdRecordTable {
 };
 
 template <class Value>
-__attribute__((always_inline)) static inline void SetRef(base::UnkIterValue<Value, UnkReleasedStrId>* out,
-                                                         const UnkReleasedStrId* index, Value* element) {
+static inline void SetRef(base::UnkIterValue<Value, UnkReleasedStrId>* out,
+                          const UnkReleasedStrId* index, Value* element) {
     // base::UnkIterValue::SetRef, inlined.
     using Pair = typename base::UnkIterValue<Value, UnkReleasedStrId>::Value;
     if (out->state == 2) {
@@ -43,14 +43,14 @@ __attribute__((always_inline)) static inline void SetRef(base::UnkIterValue<Valu
 }
 
 template <class Value>
-__attribute__((always_inline)) static inline void Begin(const UnkIdRecordTable<Value>* self,
-                                                        base::UnkIterValue<Value, UnkReleasedStrId>* out) {
+static inline void Begin(const UnkIdRecordTable<Value>* self,
+                         base::UnkIterValue<Value, UnkReleasedStrId>* out) {
     SetRef(out, self->keys, self->values);
 }
 
 template <class Value>
-__attribute__((always_inline)) static inline void End(const UnkIdRecordTable<Value>* self,
-                                                      base::UnkIterValue<Value, UnkReleasedStrId>* out) {
+static inline void End(const UnkIdRecordTable<Value>* self,
+                       base::UnkIterValue<Value, UnkReleasedStrId>* out) {
     // (the element is addressed first here: with 8-byte values the two sums would otherwise swap registers)
     Value* element = self->values + self->count;
     SetRef(out, self->keys + self->count, element);

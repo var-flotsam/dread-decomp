@@ -22,7 +22,7 @@ struct UnkMap_A1b71 {
     u32 count;
     u32 capacity;
 
-    __attribute__((always_inline)) UnkMapNode_A1b71* Find(u64 key) {
+    UnkMapNode_A1b71* Find(u64 key) {
         if (count == 0)
             return nullptr;
         u32 i = ((u32)(key >> 32) ^ (u32)key) % capacity;

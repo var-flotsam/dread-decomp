@@ -70,8 +70,8 @@ struct UnkIdArrayAt8 {
 void fn_7100e503ac(UnkIdArrayAt8* self) { self->ids.Free(); }
 
 template <class Elem, void (*Sync)(void*)>
-__attribute__((always_inline)) static inline void Begin(const base::global::CRntVector<Elem>* v,
-                                                        base::UnkCollectionIter<Elem>* out) {
+static inline void Begin(const base::global::CRntVector<Elem>* v,
+                         base::UnkCollectionIter<Elem>* out) {
     base::UnkCollectionIter<Elem> it(0, v->data);
     if (out != &it) {
         out->index = it.index;

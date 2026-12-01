@@ -21,7 +21,7 @@ struct UnkDropShared_ovb0046 {
 
 struct UnkDropSharedPtr_ovb0046 {
     UnkDropShared_ovb0046* ptr;
-    __attribute__((always_inline)) ~UnkDropSharedPtr_ovb0046() {
+    ~UnkDropSharedPtr_ovb0046() {
         if (auto* held = ptr; held && --held->ref_count == 0)
             held->vf_0x10();
     }
@@ -29,7 +29,7 @@ struct UnkDropSharedPtr_ovb0046 {
 
 struct UnkDropPath_ovb0046 {
     UnkStrIdPathResource value;
-    __attribute__((always_inline)) ~UnkDropPath_ovb0046() {
+    ~UnkDropPath_ovb0046() {
         fn_7100027044(&value);
         if (UnkCountedResource* r = value.resource) {
             if (--r->ref_count == 0)

@@ -16,8 +16,8 @@ using UnkBeginFilePathIdElem_0x18 = UnkCloneStrIdElem<UnkBeginIdArrayOwner, 0, 0
 using UnkBeginIdElem_0x10 = UnkCloneStrIdElem<UnkBeginIdArrayOwner, 0, 0x10, UnkCloneStrId<UnkBeginIdArrayOwner>>;
 
 template <class Elem, void (*Sync)(void*)>
-__attribute__((always_inline)) static inline void Begin(const base::global::CRntVector<Elem>* v,
-                                                        base::UnkCollectionIter<Elem>* out) {
+static inline void Begin(const base::global::CRntVector<Elem>* v,
+                         base::UnkCollectionIter<Elem>* out) {
     base::UnkCollectionIter<Elem> it(0, v->data);
     if (out != &it) {
         out->index = it.index;

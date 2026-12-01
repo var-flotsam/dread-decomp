@@ -58,7 +58,7 @@ struct UnkIdPairValue_71011dfeb0 {
 };
 
 // fn_71000267f8 on the resource pair stored in `pair`: the value is the ids alone.
-__attribute__((always_inline)) static inline void AssignIds(u8* pair, const UnkIdPairValue_71011dfeb0& value) {
+inline static inline void AssignIds(u8* pair, const UnkIdPairValue_71011dfeb0& value) {
     fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
 }
 
@@ -101,14 +101,14 @@ struct UnkPanel_71011dfeb0 {
     u8 field_0x4a8[0x18];
 
     // Keeps a handle to the child with this name hash, if there is one.
-    __attribute__((always_inline)) void Bind(UnkRefPtr& ref, u64 id) {
+    inline void Bind(UnkRefPtr& ref, u64 id) {
         if (UnkGuiObj_71011dfeb0* child = FindChildById(this, id))
             SetRef(ref, Handle(child));
     }
 
     // The child with this name when it is of the class `get_class` returns, else null.
     template <class T>
-    __attribute__((always_inline)) T* FindAs(const char* name, const CClass* (*get_class)()) {
+    T* FindAs(const char* name, const CClass* (*get_class)()) {
         UnkGuiObj_71011dfeb0* child = FindChildById(this, StringCrc64(name, __builtin_strlen(name)));
         return child && fn_710009d50c(child->GetClass(), get_class()) ? static_cast<T*>(child)
                                                                       : nullptr;

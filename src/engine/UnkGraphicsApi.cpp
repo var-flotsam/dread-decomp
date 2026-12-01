@@ -48,7 +48,7 @@ void fn_71001bc2dc(void* self);
 void fn_71001bdeac(void* self);
 
 template <class T, u64 Size, void (*Construct)(T*)>
-static inline __attribute__((always_inline)) UnkWidgetMember Create() {
+static inline UnkWidgetMember Create() {
     T* object = static_cast<T*>(fn_71000839a0(Size, 8));
     Construct(object);
     UnkWidgetMember result;

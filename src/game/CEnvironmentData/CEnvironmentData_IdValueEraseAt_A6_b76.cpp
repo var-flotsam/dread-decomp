@@ -27,8 +27,8 @@ template <char* Vtable, u64 Size>
 using UnkIdValueEraseVec_A6_b76 = base::global::CRntVector<UnkIdValueEraseElem_A6_b76<Vtable, Size>>;
 
 template <char* Vtable, u64 Size>
-static inline __attribute__((always_inline)) void IdValueEraseAt_A6_b76(UnkIdValueEraseVec_A6_b76<Vtable, Size>* self,
-                                                                        const u32* it) {
+static inline void IdValueEraseAt_A6_b76(UnkIdValueEraseVec_A6_b76<Vtable, Size>* self,
+                                         const u32* it) {
     using T = UnkIdValueEraseElem_A6_b76<Vtable, Size>;
     T* base = reinterpret_cast<T*>(self);
     u64 offset = (u64)*it * sizeof(T);

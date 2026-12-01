@@ -16,7 +16,7 @@ struct UnkStayOnPlaceParams {
     u32 field_0x50;
     base::UnkRefHandle field_0x58;
 
-    __attribute__((always_inline)) UnkStayOnPlaceParams& operator=(const UnkStayOnPlaceParams& other) {
+    UnkStayOnPlaceParams& operator=(const UnkStayOnPlaceParams& other) {
         if (this != &other) {
             const base::UnkRefHandle* handle = &other.field_0x58;
             field_0x8 = other.field_0x8;

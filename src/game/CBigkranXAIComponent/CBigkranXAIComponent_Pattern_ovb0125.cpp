@@ -28,7 +28,7 @@ struct UnkMagmaRainAttack_ovb0125 {
     u8 pad_0x8[0x30];
     UnkAttackListenerRaw listener;  // 0x38
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a31160 + 2;
         listener.Destroy();
         fn_71003606c0(this);

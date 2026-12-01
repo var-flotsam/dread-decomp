@@ -5,6 +5,7 @@
 // placeholders.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/UnkRefHandle.h"
+#include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkCountedA5_b76.h"
@@ -20,8 +21,6 @@ void fn_7100e047f4(UnkGameManager* self, f32 a, f32 b);
 void fn_7100e04814(UnkGameManager* self, f32 a, f32 b);
 void fn_7100e04834(UnkGameManager* self, f32 a, f32 b);
 struct UnkManager;
-void fn_7100eed85c(void* self, void* key, bool a, bool b);
-extern __attribute__((visibility("hidden"))) char g_unk_717274eab0[];
 
 using UnkRef = base::UnkRefPtrMember;
 

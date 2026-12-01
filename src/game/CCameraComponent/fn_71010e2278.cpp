@@ -110,8 +110,8 @@ struct UnkOwner_71010e2278 {
     u8 field_0x1a8[0x8];
 
     template <class T>
-    __attribute__((always_inline)) T* Create(u32 key, UnkArg1_71010e2278* a1,
-                                             UnkArg2_71010e2278* a2) {
+    inline T* Create(u32 key, UnkArg1_71010e2278* a1,
+                     UnkArg2_71010e2278* a2) {
         T* s = new (fn_71000839a0(sizeof(T), 5)) T;
         if (s)
             s->vf_0x18();
@@ -119,7 +119,7 @@ struct UnkOwner_71010e2278 {
         return s;
     }
 
-    __attribute__((always_inline)) void Add(UnkState_71010e2278* s) {
+    void Add(UnkState_71010e2278* s) {
         if (states.count == states.capacity)
             fn_71010e7a04(&states, states.count + states.grow);
         // The name is copied as raw bytes, then retained: the original reloads the count after

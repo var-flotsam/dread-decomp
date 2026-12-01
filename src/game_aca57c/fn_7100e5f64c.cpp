@@ -24,7 +24,7 @@ struct UnkRecordIdArray_7100e5f64c {
 
 template <u32 Size, void (*Clear)(UnkRecordIdArray_7100e5f64c<Size>*), void (*Free)(UnkRecordIdArray_7100e5f64c<Size>*),
           void (*Allocate)(UnkRecordIdArray_7100e5f64c<Size>*, u32), void (*CopyRecord)(UnkRecordN<Size>*, const UnkRecordN<Size>*)>
-__attribute__((always_inline)) static inline UnkRecordIdArray_7100e5f64c<Size>* Assign(UnkRecordIdArray_7100e5f64c<Size>* self,
+static inline UnkRecordIdArray_7100e5f64c<Size>* Assign(UnkRecordIdArray_7100e5f64c<Size>* self,
                                                                             const UnkRecordIdArray_7100e5f64c<Size>& other) {
     if (self == &other)
         return self;

@@ -342,8 +342,8 @@ struct UnkMlogMessage_b0164 {
     base::global::CStrId text;
     base::global::CRntVector<base::UnkStrIdMember> args;
 
-    __attribute__((always_inline)) UnkMlogMessage_b0164(const CStrId& t) : kind(0), text(t), args(0xc) {}
-    __attribute__((always_inline)) ~UnkMlogMessage_b0164() { args.Free(); }
+    UnkMlogMessage_b0164(const CStrId& t) : kind(0), text(t), args(0xc) {}
+    inline ~UnkMlogMessage_b0164() { args.Free(); }
 };
 
 struct UnkMlogMessage_b42a1;

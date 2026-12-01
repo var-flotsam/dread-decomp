@@ -19,7 +19,7 @@ using base::reflection::UnkReflValue;
 struct UnkClone_fn_71001c3314;
 extern template void base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(char*, bool);
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b67(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -72,7 +72,7 @@ struct UnkMultiModel_A5_b67 {
     }
 };
 
-static inline __attribute__((always_inline)) void* ArgPtrNull_A5_b67(UnkReflValue* arg) {
+static inline void* ArgPtrNull_A5_b67(UnkReflValue* arg) {
     if (!arg->type) {
         void* null = nullptr;
         return null;
@@ -82,7 +82,7 @@ static inline __attribute__((always_inline)) void* ArgPtrNull_A5_b67(UnkReflValu
     return arg;
 }
 
-static inline __attribute__((always_inline)) bool Select_A5_b67(UnkMultiModel_A5_b67* self, const CStrId& name) {
+static inline bool Select_A5_b67(UnkMultiModel_A5_b67* self, const CStrId& name) {
     if (self->name.data == name.data)
         return false;
     UnkModelEntry_A5_b67* it = self->Find(name.data);

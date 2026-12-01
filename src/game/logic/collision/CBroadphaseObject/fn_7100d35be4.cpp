@@ -53,6 +53,8 @@ struct Unk0_7100d35be4 {
     }
 
     void Remove(Unk1_7100d35be4* target) {
+        if (!target)
+            return;
         Unk1_7100d35be4* prev = nullptr;
         Unk1_7100d35be4* node = head;
         while (node) {

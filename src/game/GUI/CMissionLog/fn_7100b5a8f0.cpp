@@ -16,7 +16,7 @@ struct UnkNamedStrIdVec {
     u8 unk_0x18[0x10];
     IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkNamedStrIdVec() {
+    inline ~UnkNamedStrIdVec() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkStrIdMember();
@@ -29,7 +29,7 @@ struct UnkNamedStrIdVec {
 };
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline void Destroy(char* self) {
+static inline void Destroy(char* self) {
     reinterpret_cast<UnkNamedStrIdVec*>(self + Offset)->~UnkNamedStrIdVec();
 }
 

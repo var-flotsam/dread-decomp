@@ -15,7 +15,7 @@ struct UnkStruct_710081348c;
 
 struct UnkFxRecord {
     u8 data[0x40];
-    __attribute__((always_inline)) ~UnkFxRecord() { fn_710081348c(reinterpret_cast<UnkStruct_710081348c*>(this)); }
+    ~UnkFxRecord() { fn_710081348c(reinterpret_cast<UnkStruct_710081348c*>(this)); }
 };
 
 struct UnkFxRecordArray {
@@ -27,7 +27,7 @@ struct UnkFxRecordArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkFxRecordArray() {
+    ~UnkFxRecordArray() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkFxRecord();
@@ -39,14 +39,14 @@ struct UnkFxRecordArray {
 };
 
 struct UnkFxComponentBase : UnkBaseComponent {
-    __attribute__((always_inline)) ~UnkFxComponentBase() { fn_71010c4194(this); }
+    ~UnkFxComponentBase() { fn_71010c4194(this); }
 };
 
 struct UnkFxComponent : UnkFxComponentBase {
     u8 unk_0x40[0x10];
     UnkFxRecordArray records;
 
-    __attribute__((always_inline)) ~UnkFxComponent() { vtable = g_unk_7101a75008 + 2; }
+    ~UnkFxComponent() { vtable = g_unk_7101a75008 + 2; }
 };
 
 void CStandaloneFXComponent_Destroy(UnkFxComponent* self) { self->~UnkFxComponent(); }

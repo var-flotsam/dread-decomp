@@ -72,7 +72,7 @@ struct UnkVibrationPlayer_ovb0186 : UnkVibrationPlayerBase_ovb0186 {
     }
 };
 
-__attribute__((flatten)) void fn_7100070740(UnkVibrationPlayer_ovb0186* self) {
+void fn_7100070740(UnkVibrationPlayer_ovb0186* self) {
     new (self) UnkVibrationPlayer_ovb0186;
 }
 

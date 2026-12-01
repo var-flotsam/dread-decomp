@@ -35,7 +35,7 @@ namespace {
 
 // The instance in `*global`, created on first use.
 template <class T, u64 Size>
-__attribute__((always_inline)) inline T* GetOrCreate(T*& global, void (*ctor)(T*)) {
+inline T* GetOrCreate(T*& global, void (*ctor)(T*)) {
     T* p = global;
     if (!p) {
         p = static_cast<T*>(fn_71000839a0(Size, 0x3f));

@@ -19,7 +19,7 @@ static_assert(sizeof(UnkRenderTargetSlot) == 0x18, "UnkRenderTargetSlot placehol
 // The slots' array (base::global::CRntVector's layout). Its elements are copied as raw words (the original's
 // stores may alias the array's own fields: its count is read again after each one).
 struct UnkRenderTargetSlots : base::global::CRntVector<UnkRenderTargetSlot> {
-    __attribute__((always_inline)) void Grow(u32 n) {
+    void Grow(u32 n) {
         auto* p = static_cast<UnkRenderTargetSlot*>(allocator->Allocate((u64)n * sizeof(UnkRenderTargetSlot), 8, flags));
         if (data) {
             UnkRenderTargetSlot* dst = p;
@@ -31,7 +31,7 @@ struct UnkRenderTargetSlots : base::global::CRntVector<UnkRenderTargetSlot> {
         data = p;
         capacity = n;
     }
-    __attribute__((always_inline)) void Append(const UnkRenderTargetSlot& slot) {
+    void Append(const UnkRenderTargetSlot& slot) {
         u32 c = count;
         u32 cap = capacity;
         if (cap <= c && step != 0)
@@ -53,7 +53,7 @@ struct UnkRenderTargetOwner {
 };
 static_assert(__builtin_offsetof(UnkRenderTargetOwner, mutex) == 0x1250, "UnkRenderTargetOwner placeholder layout");
 
-__attribute__((always_inline)) static inline void AddSlot(UnkRenderTargetOwner* self, u32 width, u32 height) {
+inline static inline void AddSlot(UnkRenderTargetOwner* self, u32 width, u32 height) {
     UnkRenderTargetSlot slot;
     slot.field_0x10 = false;
     slot.field_0x0 = 0;

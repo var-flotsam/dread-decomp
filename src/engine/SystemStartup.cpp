@@ -803,7 +803,7 @@ struct UnkContactArray2D {
     u32 count;
     UnkContact2D items[N];
 
-    __attribute__((always_inline)) UnkContact2D& At(u64 index) {
+    UnkContact2D& At(u64 index) {
         if (count <= index) {
             u32 n = index + 1;
             memset(&items[count], 0, (u64)(n - count) * sizeof(UnkContact2D));
@@ -836,7 +836,7 @@ static inline void UnkCopyContact(UnkContact2D* dst, const UnkContact2D& src) {
     dst->flags = src.flags;
 }
 
-__attribute__((always_inline)) static inline void UnkMergeContact(UnkContactList2D* out, const UnkContact2D& c) {
+inline static inline void UnkMergeContact(UnkContactList2D* out, const UnkContact2D& c) {
     if (!UnkHasContactAt(out, c.point.y))
         UnkCopyContact(&out->items[out->Add()], c);
 }
@@ -844,8 +844,8 @@ __attribute__((always_inline)) static inline void UnkMergeContact(UnkContactList
 // Copies the contacts `keep` accepts into `out` while it has room, skipping a contact at the height
 // of one it already has.
 template <u32 N, class F>
-__attribute__((always_inline)) static inline void UnkMergeContacts(UnkContactList2D* out,
-                                                                   UnkContactArray2D<N>& list, F keep) {
+static inline void UnkMergeContacts(UnkContactList2D* out,
+                                    UnkContactArray2D<N>& list, F keep) {
     for (u32 i = 0; i < list.count; ++i) {
         if (out->count > 3)
             break;

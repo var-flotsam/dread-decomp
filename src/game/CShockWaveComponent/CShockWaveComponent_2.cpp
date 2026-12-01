@@ -32,7 +32,7 @@ struct UnkShockWaveComponentCtor {
     void* field_0x2a0;
 };
 
-static inline __attribute__((always_inline)) void InitShockWave(UnkShockWaveComponentCtor* self) {
+static inline void InitShockWave(UnkShockWaveComponentCtor* self) {
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101a8a820 + 2;
     fn_71009f35b0(reinterpret_cast<char*>(self->field_0x40));

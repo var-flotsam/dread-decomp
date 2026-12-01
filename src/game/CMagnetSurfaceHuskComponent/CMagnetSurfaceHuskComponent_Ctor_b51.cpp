@@ -16,7 +16,7 @@ struct UnkMagnetSurfaceHusk {
     base::global::StringPoolEntry* field_0x60;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_msh(base::global::StringPoolEntry** id) {
+static inline void InitEmpty_msh(base::global::StringPoolEntry** id) {
     *id = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

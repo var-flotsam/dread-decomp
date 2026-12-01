@@ -39,7 +39,7 @@ struct UnkQidPairBase_ov110 {
     void** vtable;
     u8 pad_0x8[0x8];
 
-    __attribute__((always_inline)) UnkQidPairBase_ov110() {
+    UnkQidPairBase_ov110() {
         fn_7101043904(this);
         vtable = reinterpret_cast<void**>(g_unk_7101caa4d0) + 2;
     }
@@ -50,7 +50,7 @@ struct UnkQidPairFlag_ov110 : UnkQidPairBase_ov110 {
     UnkQualifiedId second;
     bool flag;
 
-    __attribute__((always_inline)) UnkQidPairFlag_ov110(const UnkQualifiedId& a, const UnkQualifiedId& b)
+    UnkQidPairFlag_ov110(const UnkQualifiedId& a, const UnkQualifiedId& b)
         : first(a), second(b), flag(false) {
         vtable = reinterpret_cast<void**>(g_unk_7101caa570) + 2;
     }

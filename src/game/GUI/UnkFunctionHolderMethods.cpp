@@ -32,18 +32,18 @@ struct UnkFnCallableB31 {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void DestroyHolder(UnkFnHolderB31<Vtable>* self) {
+static inline void DestroyHolder(UnkFnHolderB31<Vtable>* self) {
     self->~UnkFnHolderB31();
 }
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void DeleteHolder(UnkFnHolderB31<Vtable>* self) {
+static inline void DeleteHolder(UnkFnHolderB31<Vtable>* self) {
     self->~UnkFnHolderB31();
     operator delete(self);
 }
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline UnkFnCallableB31<Vtable>* CloneCallable(
+static inline UnkFnCallableB31<Vtable>* CloneCallable(
     const UnkFnCallableB31<Vtable>* self) {
     return new UnkFnCallableB31<Vtable>(self->captures);
 }

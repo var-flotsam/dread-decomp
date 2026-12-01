@@ -75,8 +75,8 @@ struct UnkAnimTree_b0119 {
 };
 
 template <u32 Shift>
-__attribute__((always_inline)) static inline void Evaluate(UnkAnimTree_b0119<Shift>* self,
-                                                           UnkMatrixBuffer_b0119* out) {
+static inline void Evaluate(UnkAnimTree_b0119<Shift>* self,
+                            UnkMatrixBuffer_b0119* out) {
     UnkSkeleton_b0119* skeleton = self->holder->skeleton;
     out->end = out->begin;
     u32 count = skeleton->count;

@@ -8,7 +8,7 @@
 
 void fn_7100fd16ec(UnkMusicRequest_b55* self, u32 value, u32 force);
 
-static inline __attribute__((always_inline)) void StopMusic_A6_b67(UnkMusicRequest_b55* self, u32 force) {
+static inline void StopMusic_A6_b67(UnkMusicRequest_b55* self, u32 force) {
     if (__builtin_expect(force == 0, 1)) {
         if (self->field_0x30 && fn_7100fd1ad8(self, 1))
             return;

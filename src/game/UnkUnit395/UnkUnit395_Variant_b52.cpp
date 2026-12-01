@@ -32,7 +32,7 @@ struct UnkVariant_b52 {
 
 }  // namespace
 
-__attribute__((always_inline)) static inline void UnkVariant_b52_Copy(void* dst, const void* src) {
+inline static inline void UnkVariant_b52_Copy(void* dst, const void* src) {
     UnkVariant_b52* self = static_cast<UnkVariant_b52*>(dst);
     const UnkVariant_b52* other = static_cast<const UnkVariant_b52*>(src);
     self->kind = 0;

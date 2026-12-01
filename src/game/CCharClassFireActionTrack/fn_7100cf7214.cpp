@@ -42,11 +42,11 @@ struct UnkRoot {
     void** vtable;
     UnkWords2 words;
 
-    __attribute__((always_inline)) explicit UnkRoot(UnkClass* cls) { fn_710006afb8(this, cls); }
+    explicit UnkRoot(UnkClass* cls) { fn_710006afb8(this, cls); }
 
-    __attribute__((always_inline)) UnkRoot(const UnkRoot& other) : words((SetVtable(g_unk_7101a1a138), other.words)) {}
+    UnkRoot(const UnkRoot& other) : words((SetVtable(g_unk_7101a1a138), other.words)) {}
     // A plain pointer store, as the compiler emits for a real class's vtable.
-    __attribute__((always_inline)) void SetVtable(void** v) { *reinterpret_cast<void***>(this) = v + 2; }
+    void SetVtable(void** v) { *reinterpret_cast<void***>(this) = v + 2; }
 };
 
 // The vtables are set before the members are copied, as the compiler does for a real class.
@@ -56,7 +56,7 @@ struct UnkIdMiddleT : UnkRoot {
     UnkWords2 words_0x20;
     u32 field_0x30;
 
-    __attribute__((always_inline)) UnkIdMiddleT(const UnkIdMiddleT& other)
+    UnkIdMiddleT(const UnkIdMiddleT& other)
         : UnkRoot(other), id((SetVtable(Vtable), other.id)), words_0x20(other.words_0x20),
           field_0x30(other.field_0x30) {}
 };
@@ -66,12 +66,12 @@ struct UnkFourIds : UnkIdMiddle {
     CStrId ids[4];
     bool bWantsRecoil;
 
-    __attribute__((always_inline)) UnkFourIds(const UnkFourIds& other)
+    UnkFourIds(const UnkFourIds& other)
         : UnkIdMiddle(other), ids{(SetVtable(g_unk_7101aa6cd8), other.ids[0]), other.ids[1], other.ids[2], other.ids[3]},
           bWantsRecoil(other.bWantsRecoil) {}
 };
 
-__attribute__((always_inline)) static inline void Copy(UnkFourIds* self, const UnkFourIds* other) {
+inline static inline void Copy(UnkFourIds* self, const UnkFourIds* other) {
     new (self) UnkFourIds(*other);
     self->SetVtable(g_unk_7101aa6d08);
 }
@@ -92,7 +92,7 @@ struct UnkWordsIds {
 
     UnkWordsIds(const UnkWordsIds& other) = default;
     // The words hold four floats, all 1.0f; the ids are empty and "Constant0Color".
-    __attribute__((always_inline)) UnkWordsIds()
+    UnkWordsIds()
         : words{0x3f8000003f800000, 0x3f8000003f800000}, id_a("", true), id_b("Constant0Color", true) {}
 };
 
@@ -100,10 +100,10 @@ struct UnkThreeGroups : UnkRoot {
     UnkWordsIds groups[3];
     u64 field_0x78;
 
-    __attribute__((always_inline)) UnkThreeGroups(const UnkThreeGroups& other)
+    UnkThreeGroups(const UnkThreeGroups& other)
         : UnkRoot(other), groups{(SetVtable(g_unk_7101aa7b70), other.groups[0]), other.groups[1], other.groups[2]},
           field_0x78(other.field_0x78) {}
-    __attribute__((always_inline)) explicit UnkThreeGroups(UnkClass* cls)
+    explicit UnkThreeGroups(UnkClass* cls)
         : UnkRoot(cls), groups{(SetVtable(g_unk_7101aa7b70), UnkWordsIds()), UnkWordsIds(), UnkWordsIds()},
           field_0x78(0) {}
 };
@@ -115,9 +115,9 @@ void fn_7100d18aa4(UnkThreeGroups* self, const UnkThreeGroups* other) { new (sel
 struct UnkRootFourIds : UnkRoot {
     CStrId ids[4];
 
-    __attribute__((always_inline)) UnkRootFourIds(const UnkRootFourIds& other)
+    UnkRootFourIds(const UnkRootFourIds& other)
         : UnkRoot(other), ids{(SetVtable(g_unk_7101aa7c88), other.ids[0]), other.ids[1], other.ids[2], other.ids[3]} {}
-    __attribute__((always_inline)) explicit UnkRootFourIds(UnkClass* cls)
+    explicit UnkRootFourIds(UnkClass* cls)
         : UnkRoot(cls), ids{(SetVtable(g_unk_7101aa7c88), CStrId("", true)), CStrId("", true), CStrId("", true),
                             CStrId("", true)} {}
 };
@@ -131,10 +131,10 @@ template <void** Vtable>
 struct UnkRootTwoIds : UnkRoot {
     CStrId ids[2];
 
-    __attribute__((always_inline)) UnkRootTwoIds(const UnkRootTwoIds& other)
+    UnkRootTwoIds(const UnkRootTwoIds& other)
         : UnkRoot(other), ids{(SetVtable(Vtable), other.ids[0]), other.ids[1]} {}
     // Both ids start as copies of the global id base::global::CStrId::Empty().
-    __attribute__((always_inline)) explicit UnkRootTwoIds(UnkClass* cls)
+    explicit UnkRootTwoIds(UnkClass* cls)
         : UnkRoot(cls), ids{(SetVtable(Vtable), base::global::CStrId::Empty()), base::global::CStrId::Empty()} {}
 };
 
@@ -149,7 +149,7 @@ struct UnkRootTwoEmptyIdsWord : UnkRoot {
     CStrId ids[2];
     u64 field_0x28;
 
-    __attribute__((always_inline)) explicit UnkRootTwoEmptyIdsWord(UnkClass* cls)
+    explicit UnkRootTwoEmptyIdsWord(UnkClass* cls)
         : UnkRoot(cls), ids{(SetVtable(Vtable), CStrId("", true)), CStrId("", true)}, field_0x28(0) {}
 };
 
@@ -158,11 +158,11 @@ struct UnkRootThreeIdsWord : UnkRoot {
     CStrId ids[3];
     u32 field_0x30;
 
-    __attribute__((always_inline)) UnkRootThreeIdsWord(const UnkRootThreeIdsWord& other)
+    UnkRootThreeIdsWord(const UnkRootThreeIdsWord& other)
         : UnkRoot(other), ids{(SetVtable(Vtable), other.ids[0]), other.ids[1], other.ids[2]},
           field_0x30(other.field_0x30) {}
     // Empty ids; the word is left unset.
-    __attribute__((always_inline)) explicit UnkRootThreeIdsWord(UnkClass* cls)
+    explicit UnkRootThreeIdsWord(UnkClass* cls)
         : UnkRoot(cls), ids{(SetVtable(Vtable), CStrId("", true)), CStrId("", true), CStrId("", true)} {}
 };
 
@@ -176,16 +176,16 @@ struct UnkRootWordIds : UnkRoot {
     u32 field_0x18;
     UnkIdArray<N> ids;
 
-    __attribute__((always_inline)) UnkRootWordIds(const UnkRootWordIds& other)
+    UnkRootWordIds(const UnkRootWordIds& other)
         : UnkRoot(other), field_0x18((SetVtable(Vtable), other.field_0x18)), ids(other.ids) {}
     // The word starts as -1.0f (bits 0xbf800000) and the (three) ids empty.
-    __attribute__((always_inline)) explicit UnkRootWordIds(UnkClass* cls)
+    explicit UnkRootWordIds(UnkClass* cls)
         : UnkRoot(cls), field_0x18((SetVtable(Vtable), 0xbf800000)),
           ids{{CStrId("", true), CStrId("", true), CStrId("", true)}} {}
 };
 
 template <class T>
-__attribute__((always_inline)) static inline void CopyConstruct(T* self, const T* other) {
+static inline void CopyConstruct(T* self, const T* other) {
     new (self) T(*other);
 }
 
@@ -227,7 +227,7 @@ struct UnkIdBlockMiddle : UnkRoot {
     CStrId id;
     UnkWords2Word block;
 
-    __attribute__((always_inline)) UnkIdBlockMiddle(const UnkIdBlockMiddle& other)
+    UnkIdBlockMiddle(const UnkIdBlockMiddle& other)
         : UnkRoot(other), id((SetVtable(g_unk_7101aa8090), other.id)) {
         __builtin_memcpy(&block, &other.block, 0x14);
     }
@@ -237,7 +237,7 @@ struct UnkThreeIdsOnMiddle : UnkIdBlockMiddle {
     CStrId ids[3];
     u64 field_0x50;
 
-    __attribute__((always_inline)) UnkThreeIdsOnMiddle(const UnkThreeIdsOnMiddle& other)
+    UnkThreeIdsOnMiddle(const UnkThreeIdsOnMiddle& other)
         : UnkIdBlockMiddle(other), ids{(SetVtable(g_unk_7101aa4890), other.ids[0]), other.ids[1], other.ids[2]},
           field_0x50(other.field_0x50) {}
 };
@@ -284,7 +284,7 @@ struct UnkRootIdArray : UnkRoot {
     CStrId id;
     base::global::CRntVector<u64> values;
 
-    __attribute__((always_inline)) explicit UnkRootIdArray(UnkClass* cls)
+    explicit UnkRootIdArray(UnkClass* cls)
         : UnkRoot(cls), id((SetVtable(Vtable), CStrId("", true))), values(0xf) {}
 };
 
@@ -294,7 +294,7 @@ struct UnkRootIdFlag : UnkRoot {
     bool field_0x20;
     u32 field_0x24;
 
-    __attribute__((always_inline)) explicit UnkRootIdFlag(UnkClass* cls)
+    explicit UnkRootIdFlag(UnkClass* cls)
         : UnkRoot(cls), id((SetVtable(Vtable), CStrId("", true))), field_0x20(false), field_0x24(0) {}
 };
 
@@ -344,7 +344,7 @@ struct UnkRootIdTwoFlags : UnkRoot {
     bool field_0x20;
     bool field_0x21;
 
-    __attribute__((always_inline)) explicit UnkRootIdTwoFlags(UnkClass* cls)
+    explicit UnkRootIdTwoFlags(UnkClass* cls)
         : UnkRoot(cls), id((SetVtable(Vtable), CStrId("", true))), field_0x20(false), field_0x21(false) {}
 };
 
@@ -355,7 +355,7 @@ struct UnkRootIdsFlagsId : UnkRoot {
     bool field_0x29;
     CStrId id_0x30;
 
-    __attribute__((always_inline)) explicit UnkRootIdsFlagsId(UnkClass* cls)
+    explicit UnkRootIdsFlagsId(UnkClass* cls)
         : UnkRoot(cls), ids{(SetVtable(Vtable), CStrId("", true)), CStrId("", true)}, field_0x28(true),
           field_0x29(true), id_0x30("", true) {}
 };
@@ -364,7 +364,7 @@ struct UnkIdArrayPair {
     CStrId id;
     base::global::CRntVector<u64> values;
 
-    __attribute__((always_inline)) UnkIdArrayPair() : id("", true), values(5) {}
+    UnkIdArrayPair() : id("", true), values(5) {}
 };
 
 template <void** Vtable>
@@ -372,7 +372,7 @@ struct UnkRootTwoIdArrays : UnkRoot {
     UnkIdArrayPair first;
     UnkIdArrayPair second;
 
-    __attribute__((always_inline)) explicit UnkRootTwoIdArrays(UnkClass* cls)
+    explicit UnkRootTwoIdArrays(UnkClass* cls)
         : UnkRoot(cls), first((SetVtable(Vtable), UnkIdArrayPair())) {}
 };
 
@@ -415,7 +415,7 @@ struct UnkRootIdArrayIdWord : UnkRootIdArray<Vtable> {
     CStrId id_0x48;
     u32 field_0x50;
 
-    __attribute__((always_inline)) explicit UnkRootIdArrayIdWord(UnkClass* cls)
+    explicit UnkRootIdArrayIdWord(UnkClass* cls)
         : UnkRootIdArray<Vtable>(cls), id_0x48("", true), field_0x50(0) {}
 };
 
@@ -455,7 +455,7 @@ struct UnkIdArrayIdWordGroup {
     CStrId id_0x30;
     u32 field_0x38;
 
-    __attribute__((always_inline)) UnkIdArrayIdWordGroup()
+    UnkIdArrayIdWordGroup()
         : id("", true), values(Flags), id_0x30("", true), field_0x38(0) {}
 };
 

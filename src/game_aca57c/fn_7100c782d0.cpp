@@ -6,7 +6,7 @@ void fn_7100c77fec(void* self, WeakHandle** ref);
 void fn_7100c783f8(void* self, WeakHandle** ref);
 
 template <void (*Handle)(void*, WeakHandle**)>
-__attribute__((always_inline)) static inline void PassWeakHandle(void* self, UnkWeakTarget* target) {
+static inline void PassWeakHandle(void* self, UnkWeakTarget* target) {
     WeakHandle* handle = GetWeakHandle(target);
     WeakHandle* ref = nullptr;
     if (handle) {
@@ -37,17 +37,17 @@ struct UnkHandleList_c782d0 {
 struct UnkHeldHandle {
     WeakHandle* ptr;
 
-    __attribute__((always_inline)) explicit UnkHeldHandle(WeakHandle* p) : ptr(p) {
+    explicit UnkHeldHandle(WeakHandle* p) : ptr(p) {
         if (p)
             ++p->ref_count;
     }
-    __attribute__((always_inline)) ~UnkHeldHandle() {
+    ~UnkHeldHandle() {
         if (WeakHandle* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
     }
-    __attribute__((always_inline)) UnkWeakTarget* Get() const { return ptr ? ptr->target : nullptr; }
+    UnkWeakTarget* Get() const { return ptr ? ptr->target : nullptr; }
 };
 
 // NON_MATCHING(minor): the null-handle flag is tested with cbz instead of tbz.

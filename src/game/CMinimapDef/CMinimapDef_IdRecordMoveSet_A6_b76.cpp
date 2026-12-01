@@ -12,14 +12,14 @@ struct UnkIdRecord18_A6_b76 {
     u32 field_0x10;
     u32 field_0x14;
 
-    __attribute__((always_inline)) void MoveFrom(UnkIdRecord18_A6_b76* o) {
+    void MoveFrom(UnkIdRecord18_A6_b76* o) {
         id.ReleaseAndTake(o->id);
         field_0x8 = o->field_0x8;
         field_0xc = o->field_0xc;
         field_0x10 = o->field_0x10;
         field_0x14 = o->field_0x14;
     }
-    __attribute__((always_inline)) void CopyFrom(const UnkIdRecord18_A6_b76* o) {
+    void CopyFrom(const UnkIdRecord18_A6_b76* o) {
         id = o->id;
         field_0x8 = o->field_0x8;
         field_0xc = o->field_0xc;

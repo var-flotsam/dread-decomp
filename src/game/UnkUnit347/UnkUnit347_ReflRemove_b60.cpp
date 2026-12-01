@@ -46,7 +46,7 @@ struct UnkRemovedOwner_b60 {
     UnkKeyMap_b60 map;  // 0x10
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_b60(UnkReflValue* arg) {
+static inline void* ArgPtr_b60(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -54,7 +54,7 @@ static inline __attribute__((always_inline)) void* ArgPtr_b60(UnkReflValue* arg)
     return arg;
 }
 
-static inline __attribute__((always_inline)) bool Remove_b60(UnkRemovedOwner_b60* self,
+static inline bool Remove_b60(UnkRemovedOwner_b60* self,
                                                             UnkHashedKey_b60* const* key) {
     UnkKeyMap_b60* map = &self->map;
     if (map->count == 0)

@@ -12,7 +12,7 @@ using base::reflection::UnkReflValue;
 
 void* fn_7100eef488(char* self, u32 index, void* arg);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b41a3(UnkReflValue* arg) {
+static inline void* ArgPtr_b41a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

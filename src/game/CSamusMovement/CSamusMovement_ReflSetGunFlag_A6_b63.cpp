@@ -23,7 +23,7 @@ struct UnkSamusMovement_A6_b63 {
     UnkGunOwner_A6_b63* owner;
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_A6s_b63(UnkReflValue* arg) {
+static inline void* ArgPtr_A6s_b63(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

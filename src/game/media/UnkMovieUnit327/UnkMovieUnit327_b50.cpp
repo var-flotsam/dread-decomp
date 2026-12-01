@@ -43,7 +43,7 @@ struct WaitedEvent_b50 {
     bool linked;
     EventInfo_b50 info;
 
-    __attribute__((always_inline)) void Finalize() {
+    void Finalize() {
         nn::os::FinalizeMultiWaitHolder(reinterpret_cast<nn::os::MultiWaitHolderType*>(holder));
         nn::os::FinalizeEvent(&event);
     }

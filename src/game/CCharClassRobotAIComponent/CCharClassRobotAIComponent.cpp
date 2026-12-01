@@ -25,7 +25,7 @@ struct UnkRobotAIDef {
     CStrId sDeathTimeline;
 };
 
-static inline __attribute__((always_inline)) void Construct(UnkRobotAIDef* self) {
+static inline void Construct(UnkRobotAIDef* self) {
     fn_7100416db8(reinterpret_cast<UnkObject_7100416db8*>(self));
     self->vtable = g_unk_7101a34550 + 2;
     new (&self->sBumpedFX) CFilePathStrId("", true);

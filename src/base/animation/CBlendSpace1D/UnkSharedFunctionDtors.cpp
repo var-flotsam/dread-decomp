@@ -27,20 +27,20 @@ struct UnkSharedFnBlock {
 void UnkSharedWeakCountDtor(void* self) asm("_ZNSt3__119__shared_weak_countD2Ev");
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void DestroyBlock(UnkSharedFnBlock<Vtable>* self) {
+static inline void DestroyBlock(UnkSharedFnBlock<Vtable>* self) {
     self->vtable = Vtable + 0x10;
     self->data.first().second().~function();
     UnkSharedWeakCountDtor(self);
 }
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void DeleteBlock(UnkSharedFnBlock<Vtable>* self) {
+static inline void DeleteBlock(UnkSharedFnBlock<Vtable>* self) {
     DestroyBlock(self);
     fn_7100083c00(self);
 }
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void OnZeroShared(UnkSharedFnBlock<Vtable>* self) {
+static inline void OnZeroShared(UnkSharedFnBlock<Vtable>* self) {
     self->data.first().second()(std::move(self->data.first().first()));
     self->data.first().second().~function();
 }

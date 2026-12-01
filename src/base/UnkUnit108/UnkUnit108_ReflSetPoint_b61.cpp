@@ -25,13 +25,13 @@ struct UnkProjected_b61 : CVector2D {
     explicit UnkProjected_b61(const CVector3D* v) { fn_710007b430(this, v); }
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_b61(UnkReflValue* arg) {
+static inline void* ArgPtr_b61(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;
 }
 
-static inline __attribute__((always_inline)) void* OptArgPtr_b61(UnkReflValue* arg) {
+static inline void* OptArgPtr_b61(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     return ArgPtr_b61(arg);

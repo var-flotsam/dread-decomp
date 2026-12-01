@@ -225,7 +225,7 @@ struct UnkBlendSpaceRes_ovb0000 {
     base::UnkStrIdMember name;  // 0x58
     UnkBlendEntries_ovb0000 entries;  // 0x60
 
-    __attribute__((always_inline)) ~UnkBlendSpaceRes_ovb0000() {
+    ~UnkBlendSpaceRes_ovb0000() {
         vtable = &g_unk_7101a192a0[2];
         entries.Free();
     }

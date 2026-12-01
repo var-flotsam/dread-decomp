@@ -29,7 +29,7 @@ struct UnkNodeList_ovb0118 {
     UnkNodeAllocator_ovb0118* allocator;
 
     // `ends` is &head, passed in so a caller can pin its address.
-    __attribute__((always_inline)) void Clear(Node** ends) {
+    void Clear(Node** ends) {
         for (Node* node = ends[0]; node;) {
             Node* next = node->next;
             allocator->Free(node);
@@ -39,7 +39,7 @@ struct UnkNodeList_ovb0118 {
         ends[0] = nullptr;
         ends[1] = nullptr;
     }
-    __attribute__((always_inline)) void Clear() { Clear(&head); }
+    void Clear() { Clear(&head); }
 };
 
 struct UnkPatrolNode_ovb0118 {
@@ -160,7 +160,7 @@ bool fn_710051564c(UnkPatrolBase_b55* base, bool flag) {
 }
 
 // Empties the action's node list and the AI component's patrol list.
-static inline __attribute__((always_inline)) void ClearPatrol(UnkPatrolBase_ovb0118* self) {
+static inline void ClearPatrol(UnkPatrolBase_ovb0118* self) {
     self->list.Clear();
     self->field_0x2c = -1;
     self->field_0xa8 = 0;

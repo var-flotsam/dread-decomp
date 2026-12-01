@@ -14,7 +14,7 @@ using base::global::StringPoolEntry;
 struct UnkWords17 {
     u32 values[17];
 
-    __attribute__((always_inline)) UnkWords17(const UnkWords17& other) {
+    UnkWords17(const UnkWords17& other) {
         for (int i = 0; i < 17; ++i)
             values[i] = other.values[i];
     }
@@ -31,7 +31,7 @@ struct UnkIdRecord60 {
     bool field_0x5e;
     bool field_0x5f;
 
-    __attribute__((always_inline)) UnkIdRecord60(UnkIdRecord60&& other)
+    UnkIdRecord60(UnkIdRecord60&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), id(other.id),
           moved_id(static_cast<UnkMovedStrId&&>(other.moved_id)), words(other.words), field_0x5c(other.field_0x5c),
           field_0x5d(other.field_0x5d), field_0x5e(other.field_0x5e), field_0x5f(false){}

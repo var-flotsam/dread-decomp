@@ -115,7 +115,7 @@ struct UnkPathEntry_b239 {
 
 struct UnkFXPathEntry_b0068;
 
-static inline __attribute__((always_inline)) void AppendAll_b239(UnkPathArray_b239* self, const UnkPathArray_b239* other) {
+static inline void AppendAll_b239(UnkPathArray_b239* self, const UnkPathArray_b239* other) {
     for (const UnkPathEntry_b239 *it = other->data, *end = it + other->count; it != end; ++it) {
         u32 n = self->count;
         u32 capacity = self->capacity;

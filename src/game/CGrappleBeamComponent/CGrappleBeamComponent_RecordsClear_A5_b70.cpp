@@ -37,7 +37,7 @@ struct UnkGrappleRecordList_A5_b70 {
 static_assert(sizeof(UnkGrappleRecord_A5_b70) == 0x48, "record");
 static_assert(__builtin_offsetof(UnkGrappleRecordList_A5_b70, field_0x498) == 0x498, "list");
 
-static inline __attribute__((always_inline)) void Destroy_A5_b70(UnkGrappleRecordList_A5_b70* self) {
+static inline void Destroy_A5_b70(UnkGrappleRecordList_A5_b70* self) {
     self->field_0x498 = 0;
     self->vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a75548) + 0x10);
     for (u64 i = 0; i < self->count; ++i)

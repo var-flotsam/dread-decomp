@@ -32,7 +32,7 @@ struct UnkNearestRegistry_A4_b71 {
     UnkNearestNode_A4_b71* list;  // 0x40
 };
 
-static inline __attribute__((always_inline)) void Pos2D(CVector2D* r, const UnkNearestActor_A4_b71* a) {
+static inline void Pos2D(CVector2D* r, const UnkNearestActor_A4_b71* a) {
     f32 x = a->x, y = a->y, z = a->z;
     CVector3D v = {x, y, z};
     fn_710007b430(r, &v);

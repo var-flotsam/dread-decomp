@@ -8,7 +8,7 @@
 struct UnkSListTag_71002403f4;
 using UnkValueSList_b60 = base::UnkSList<UnkSListTag_71002403f4>;
 
-static inline __attribute__((always_inline)) void AssignSList(UnkValueSList_b60* self,
+static inline void AssignSList(UnkValueSList_b60* self,
                                                              const UnkValueSList_b60* other) {
     if (self == other)
         return;
