@@ -17,7 +17,7 @@ struct UnkSluggerSpitAttackReset : UnkAttackBase {
 
 void fn_71006c0930(UnkSluggerSpitAttackReset* self);
 
-void fn_71006c39cc(UnkSluggerSpitAttackReset* self) {
+void CSluggerSpitAttack_Reset(UnkSluggerSpitAttackReset* self) {
     fn_71003609b8(self);
     UnkAttackListenerRaw& listener = self->field_0x38;
     if (UnkAttackOwner* o = listener.owner) {
