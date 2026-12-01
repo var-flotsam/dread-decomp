@@ -17,8 +17,7 @@ namespace {
 struct UnkIdentity44_218_b70a1 {
     f32 m[16];
 
-    UnkIdentity44_218_b70a1() {
-        __builtin_memset(m, 0, sizeof(m));
+    UnkIdentity44_218_b70a1() : m{} {
         m[15] = 1.0f;
         m[10] = 1.0f;
         m[5] = 1.0f;
