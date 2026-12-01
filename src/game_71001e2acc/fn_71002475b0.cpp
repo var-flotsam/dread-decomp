@@ -67,7 +67,7 @@ struct UnkIter {
     UnkIterValue current;
 
     UnkIter(u32 index, UnkCallbackSetElem* element);
-    __attribute__((always_inline)) UnkIter& operator=(const UnkIter& other) {
+    inline UnkIter& operator=(const UnkIter& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;
@@ -96,7 +96,7 @@ struct UnkCallbackSetVector_71002475b0 {
 
     template <void (*Reserve)(UnkCallbackSetVector_71002475b0*, u32),
               void (*PushBack)(UnkCallbackSetVector_71002475b0*, const UnkCallbackSetElem*)>
-    __attribute__((always_inline)) void CopyConstruct(const UnkCallbackSetVector_71002475b0& other) {
+    void CopyConstruct(const UnkCallbackSetVector_71002475b0& other) {
         data = nullptr;
         count = 0;
         capacity = 0;
@@ -109,7 +109,7 @@ struct UnkCallbackSetVector_71002475b0 {
             PushBack(this, p);
     }
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    void Reserve(u32 n) {
         if (capacity >= n)
             return;
         UnkCallbackSetElem* p =
@@ -127,7 +127,7 @@ struct UnkCallbackSetVector_71002475b0 {
         capacity = n;
     }
 
-    __attribute__((always_inline)) void Erase(u32 index) {
+    void Erase(u32 index) {
         if (index >= count)
             return;
         data[index].~UnkCallbackSetElem();
@@ -139,7 +139,7 @@ struct UnkCallbackSetVector_71002475b0 {
         --count;
     }
 
-    __attribute__((always_inline)) u32 GrownCapacity() const {
+    u32 GrownCapacity() const {
         u32 n = capacity;
         if (n <= count && step != 0)
             n = (count / step + 1) * step;
@@ -148,7 +148,7 @@ struct UnkCallbackSetVector_71002475b0 {
 
     // Reserve is this array type's out-of-line copy of Reserve.
     template <void (*Reserve)(UnkCallbackSetVector_71002475b0*, u32)>
-    __attribute__((always_inline)) void Insert(UnkCallbackSetElem&& value, u32 index) {
+    void Insert(UnkCallbackSetElem&& value, u32 index) {
         if (index == count) {
             u32 n = count;
             u32 new_capacity = capacity;
@@ -173,7 +173,7 @@ struct UnkCallbackSetVector_71002475b0 {
         ++count;
     }
 
-    __attribute__((always_inline)) void Truncate(u32 size) {
+    void Truncate(u32 size) {
         for (u64 i = size; i < count; ++i)
             data[i].~UnkCallbackSetElem();
         count = size;
@@ -181,7 +181,7 @@ struct UnkCallbackSetVector_71002475b0 {
 };
 
 template <void (*Sync)(void*)>
-static inline __attribute__((always_inline)) void Begin(const UnkCallbackSetVector_71002475b0* v, UnkIter<Sync>* out) {
+static inline void Begin(const UnkCallbackSetVector_71002475b0* v, UnkIter<Sync>* out) {
     *out = UnkIter<Sync>(0, v->data);
 }
 

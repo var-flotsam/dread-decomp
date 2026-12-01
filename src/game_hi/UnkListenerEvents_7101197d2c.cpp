@@ -15,7 +15,7 @@ struct UnkEventSource {
 };
 
 template <u32 Event>
-__attribute__((always_inline)) static inline void Notify(UnkEventSource* self, void* arg) {
+static inline void Notify(UnkEventSource* self, void* arg) {
     for (UnkEventListener_7101197d2c *it = self->listeners, *end = self->listeners + self->count; it != end; ++it)
         it->callback(it->context, arg, Event);
 }

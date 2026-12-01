@@ -18,7 +18,7 @@ static inline UnkHashIter MakeIter(UnkHashNode* node, UnkHashNode* prev, UnkHash
 }
 
 template <UnkHashNode** (*Bucket)(UnkHashMap*, u32)>
-__attribute__((always_inline)) static inline UnkHashIter Find(UnkHashMap* map, UnkHashKeyObj* const* key) {
+static inline UnkHashIter Find(UnkHashMap* map, UnkHashKeyObj* const* key) {
     u32 b;
     if (map->buckets.count == 0 ||
         (b = ((*key)->field_0x30 ^ (*key)->field_0x34) % map->buckets.capacity) >= map->buckets.count)
@@ -32,7 +32,7 @@ __attribute__((always_inline)) static inline UnkHashIter Find(UnkHashMap* map, U
 }
 
 template <UnkHashNode** (*Bucket)(UnkHashMap*, u32), void (*Erase)(UnkHashMap*, UnkHashIter*)>
-__attribute__((always_inline)) static inline void EraseKey(UnkHashMap* map, UnkHashKeyObj* const* key) {
+static inline void EraseKey(UnkHashMap* map, UnkHashKeyObj* const* key) {
     UnkHashIter it = Find<Bucket>(map, key);
     Erase(map, &it);
 }

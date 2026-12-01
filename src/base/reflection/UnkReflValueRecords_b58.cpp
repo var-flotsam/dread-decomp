@@ -106,12 +106,12 @@ struct UnkReflRecordB_b58 : UnkReflRecord_b58 {
 static_assert(sizeof(UnkReflRecordB_b58) == 0xc8, "UnkReflRecordB_b58 layout");
 
 template <class T>
-__attribute__((always_inline)) inline void MoveConstruct(void* dst, const void* src) {
+inline void MoveConstruct(void* dst, const void* src) {
     new (dst) T(static_cast<T&&>(*static_cast<T*>(const_cast<void*>(src))));
 }
 
 template <class T>
-__attribute__((always_inline)) inline void Destroy(void* obj) {
+inline void Destroy(void* obj) {
     static_cast<T*>(obj)->~T();
 }
 

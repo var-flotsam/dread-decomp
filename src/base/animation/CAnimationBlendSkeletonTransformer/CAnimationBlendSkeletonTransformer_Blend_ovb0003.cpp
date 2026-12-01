@@ -225,7 +225,7 @@ struct UnkBlendSkeletonData_ovb0003 : UnkBlendSkeletonBase_ovb0003 {
     u8 field_0x22;
     UnkBlendMember_ovb0003 member_0x28;
 
-    __attribute__((always_inline)) UnkBlendSkeletonData_ovb0003& operator=(const UnkBlendSkeletonData_ovb0003&) = default;
+    UnkBlendSkeletonData_ovb0003& operator=(const UnkBlendSkeletonData_ovb0003&) = default;
 };
 
 struct UnkBlendWords_ovb0003 {

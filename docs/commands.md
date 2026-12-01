@@ -575,6 +575,7 @@ python tools/fakematch.py --strict            # exit 1 on any barrier-no-comment
 python tools/fakematch.py --unset [PATH...]   # every read of a variable that is not set, by the project
 python tools/fakematch.py --unset --strict --base origin/main
 python tools/fakematch.py --unneeded-barriers [--write] [--list] [PATH...]
+python tools/fakematch.py --unneeded-inlining [--write] [--list] [PATH...]
 python tools/fakematch.py PATH...             # only these files or directories
 ```
 
