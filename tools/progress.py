@@ -218,7 +218,13 @@ def print_origin(o: dict, overall: dict) -> None:
               f"{v['m']['bytes'] / 1e6:.2f} MB | {share:.1f}% |")
 
 
-STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "inlining", "union", "tag")
+# Whether an untyped store of a constant size (tools/fakematch.py `fixed-store`: a __builtin_memcpy or
+# __builtin_memset whose size is literals and sizeof only, compiled into plain loads and stores) is a steering form.
+# True: it stands for member stores the text does not name, as an offset form does. Those of a variable size (a
+# block copy, the original's own memcpy call) never are; `untyped-store`, which has both, is reported, not counted.
+COUNT_FIXED_STORES = True
+STEERING = ("offset-cast", "offset-form", "offset-helper", "volatile", "empty-block", "barrier", "barrier-no-comment",
+            "goto-no-comment", "inlining", "union", "tag") + (("fixed-store",) if COUNT_FIXED_STORES else ())
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
@@ -339,7 +345,9 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
 
     Clean in form is measured, for hand-written code, by what a tool can see: the function's source is not in a
     generated directory and has none of the forms that are there to steer the compiler (tools/fakematch.py's
-    offset casts, `volatile`, empty blocks, barriers, inlining attributes and unions that wrap a member, attributed
+    offset casts and the other offset forms the batch screen refuses, offset helpers such as `At<T>(self, 0x..)`,
+    `volatile`, empty blocks, barriers, a `goto` without its comment, untyped stores of a constant size while
+    COUNT_FIXED_STORES says so, inlining attributes and unions that wrap a member, attributed
     to the function they sit in, or for a union in a type of the file, the functions that reach it, and for a form
     in an inline function of the file or of a header beside it under src/, the functions of the file that call
     it); generated code is clean in form once its family's sampled read passed (names_report). It cannot

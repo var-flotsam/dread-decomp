@@ -60,7 +60,7 @@ VERSION = "2.1.0"
 STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
 STOP_AFTER = 20          # functions with a recorded attempt before the line applies
 CFG = json.loads((OUT / "config.json").read_text()) if (OUT / "config.json").exists() else {}
-STATUS = {"match": "matched", "registers": "registers", "minor": "registers"}
+STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
 
 
 def load():

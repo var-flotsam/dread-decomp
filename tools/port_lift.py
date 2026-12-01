@@ -756,8 +756,12 @@ class Oracle:
         m.shrink()
         return m, None
 
-    def check(self, addr: int, lo: pcode_emu.LiftObject, ret: str | None) -> tuple[str, str, int, set]:
+    def check(self, addr: int, lo: pcode_emu.LiftObject, ret: str | None,
+              agreed_runs: list | None = None) -> tuple[str, str, int, set]:
         """('pass' | 'fail' | 'inconclusive', detail, conclusive runs, original addresses covered).
+        `agreed_runs`, when given, gets (seed, overrides, the original's run) of every input the two runs agreed
+        on: the inputs whose comparison reached a verdict (tools/equiv_test.py counts coverage from those only;
+        the `covered` returned includes inputs that were skipped).
         When no input agreed and the original was cut off on some (a long loop: out of steps, or of
         events or snapshot room, a loop that calls), the first RETRY_INPUTS of those are run again,
         both sides, with RETRY_SCALE times the limits: two runs cut off still decide nothing
@@ -824,6 +828,8 @@ class Oracle:
                 continue
             agreed += 1
             ended += not crashed(mo) or d == "exact"
+            if agreed_runs is not None:
+                agreed_runs.append((seed, ovr, mo))
         if not ended and retry:
             scale = pcode_emu.RETRY_SCALE
             for seed, ovr in retry:
@@ -852,6 +858,8 @@ class Oracle:
                 if v == "agree":
                     agreed += 1
                     ended += not crashed(mo) or d == "exact"
+                    if agreed_runs is not None:
+                        agreed_runs.append((seed, ovr, mo))
                 else:
                     why = f"{d} (also with {scale}x the limits)"
         if not agreed:
