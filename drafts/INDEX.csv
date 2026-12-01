@@ -1312,7 +1312,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71009380dc,656,drafts/game/CMultiModelUpdaterComponent/fn_71009380dc.cpp,registers or order,95.1,8,lean-sib2,budget already spent on arrival; x20/x21 swap and add/subs order in the first loop
 0x7100938fcc,772,drafts/game/CMultiModelUpdaterComponent/fn_7100938fcc.cpp,build fails,,,lean-r2ke,create path: original reloads the model (+0x50) before the scale call (fn_71001435f0); ours reuses the created
 0x710093ed64,632,drafts/game/UnkTU1428/fn_710093ed64.cpp,registers or order,97.5,4,lean-oc2,x20/x21 swapped between the character movement and the collision mask
-0x710093fab8,720,drafts/game/UnkTU1428/fn_710093fab8.cpp,control flow,94.4,10,lean-callee1,pitch clamp is fcsel not branch; position stores order; final volume test gt vs hi
+0x710093fab8,720,drafts/game/UnkTU1428/fn_710093fab8.cpp,control flow,94.4,10,lean-callee1,pitch clamp is fcsel where the original branches (p <= 0.3 jumps past the fmin); position (const CVector3D& callee) and the volume test fixed
 0x71009403c4,204,drafts/game/UnkTU1428/fn_71009403c4.cpp,control flow,9.6,46,lean-b4,switch jump table layout unknown; compiler merges case loads into an address select
 0x710094293c,1240,drafts/game/UnkTU1428/fn_710094293c.cpp,build fails,,,lean-fam0a,order of the link temporary zero stores (scheduling) only
 0x71009433ac,608,drafts/game/UnkTU1428/fn_71009433ac.cpp,operations,44.7,84,lean-r2kh,original keeps the 0.0 result in s8 across all calls (FP register assignment shifted throughout); hit store or
