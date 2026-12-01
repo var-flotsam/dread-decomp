@@ -30,6 +30,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkValuePairRef.h"
 #include "game/UnkValuesIdArrays.h"
+#include "game/UnkVectorPair.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -166,12 +167,6 @@ static inline UnkBoundValueString* Assign(UnkBoundValueString* self, const UnkBo
 
 // A pair of an id and two arrays, set to refer to another pair's referents.
 using UnkPairReleasedStrId = UnkStrIdTwoStep;
-
-struct UnkVectorPair {
-    UnkFreedVector<u32> first;
-    UnkFreedVector<u32> second;
-    u64 unk_0x50[2];
-};
 
 using UnkIdVectorsPair = UnkValuePairRef<UnkPairReleasedStrId, UnkVectorPair>;
 
