@@ -37,6 +37,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import fakematch  # noqa: E402
 import nearcopy  # noqa: E402
 import vtables  # noqa: E402
+from dread.global_names import label as global_label  # noqa: E402
 from progress import GENERATED_DIRS  # noqa: E402
 
 MIN_LINED = 0.45      # an `alike` reference lines up with at least this share
@@ -284,7 +285,7 @@ def main():
         a = int(x.replace("fn_", ""), 16)
         refs = index.nearest(a, funcs[a][0], args.refs)
         print(f"== fn_{a:x} ({funcs[a][0]} bytes)")
-        print("\n".join(render(refs, lambda t: funcs[t][1] if t in funcs else f"g_unk_{t:x}", unit_of, unit_of(a),
+        print("\n".join(render(refs, lambda t: funcs[t][1] if t in funcs else global_label(t), unit_of, unit_of(a),
                                lambda ra, rs: binary.disasm(ra, rs, funcs)[0])))
     return 0
 

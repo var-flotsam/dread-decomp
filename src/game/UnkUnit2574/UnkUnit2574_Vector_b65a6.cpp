@@ -15,6 +15,6 @@ static inline const UnkVector3Words_b65a6& Words_b65a6(const base::math::CVector
     return reinterpret_cast<const UnkVector3Words_b65a6&>(v);
 }
 
-UnkVector3Words_b65a6 fn_7100ecf7a0() { return Words_b65a6(g_unk_71016477a8); }
-UnkVector3Words_b65a6 fn_7100ecf858() { return Words_b65a6(g_unk_71016477a8); }
-UnkVector3Words_b65a6 fn_7100ecfaa0() { return Words_b65a6(g_unk_71016477a8); }
+UnkVector3Words_b65a6 fn_7100ecf7a0() { return Words_b65a6(g_vector3d_one); }
+UnkVector3Words_b65a6 fn_7100ecf858() { return Words_b65a6(g_vector3d_one); }
+UnkVector3Words_b65a6 fn_7100ecfaa0() { return Words_b65a6(g_vector3d_one); }

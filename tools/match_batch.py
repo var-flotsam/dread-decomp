@@ -1033,9 +1033,11 @@ def vtable_info(version: str) -> tuple[dict[int, set[int]], dict[int, set[str]]]
 
 
 def ref_name(address: int) -> str:
-    """The function list's name of a callee (an import stub by its import's name), or a global's g_unk_ name."""
+    """The function list's name of a callee (an import stub by its import's name), or a global's name:
+    data/global_names.csv's, else g_unk_<addr>."""
+    from dread import global_names
     row = _state["rows"].get(address)
-    return row["name"].removeprefix("<EXTERNAL>::") if row else f"g_unk_{address:x}"
+    return row["name"].removeprefix("<EXTERNAL>::") if row else global_names.label(address)
 
 
 # A function declared at the start of a line of a header (a call inside an inline body is indented).
