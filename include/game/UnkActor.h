@@ -32,7 +32,9 @@ struct UnkActor {
     u8 pad_0x1c8[0x8];
     void* field_0x1d0;   // the Shelmit's grab tests two flag bits at +0x248 of it
     void* field_0x1d8;
-    u8 pad_0x1e0[0x18];
+    u8 pad_0x1e0[0x10];
+    void* field_0x1f0;   // the follow-path actions copy a position from its +0x40 (game/UnkSource.h); the Shelmit
+                         // grab reads it as a blend movement, Kraid as a record
     void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
     UnkPlayerMovementCache* field_0x200;  // the movement: the player's goes to fn_71010d7a6c and fn_71010d7aac
                                           // (the unit tools/tu_map.py names after CPlayerMovement)

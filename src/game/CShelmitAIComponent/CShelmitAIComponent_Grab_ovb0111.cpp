@@ -201,7 +201,7 @@ void CShelmitAIComponent_ApplyPlatformRotationSpeedFromEntitySpeed(UnkShelmitBle
     UnkShelmitBlendTuning_ovb0111* tuning = self->tuning;
     if (!tuning)
         return;
-    auto* movement = *reinterpret_cast<UnkShelmitBlendMovement_ovb0111**>(owner->pad_0x1e0 + 0x10);  // 0x1f0
+    auto* movement = static_cast<UnkShelmitBlendMovement_ovb0111*>(owner->field_0x1f0);
     f32 min_value = tuning->min_value;
     f32 value = tuning->max_value;
     f32 min_speed = tuning->min_speed;

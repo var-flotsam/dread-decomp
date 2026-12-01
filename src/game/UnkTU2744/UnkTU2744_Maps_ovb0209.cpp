@@ -152,19 +152,18 @@ UnkGuiTextNode_b0209* fn_71011b8344(UnkGuiTextMap_b0209* self, const CStrId* key
     u32 hash = d->hash_a ^ d->hash_b;
     u32 index = hash % self->buckets.capacity;
     UnkGuiTextNode_b0209** bucket = self->buckets.data + index;
-    UnkGuiTextNode_b0209* n = *bucket;
+    UnkGuiTextNode_b0209* before = nullptr;
+    UnkGuiTextNode_b0209* n;
+    for (n = *bucket; n; before = n, n = n->bucket_next)
+        if (n->key.data == key->data)
+            break;
     if (!n)
         return nullptr;
-    UnkGuiTextNode_b0209* before = nullptr;
-    while (n->key.data != key->data) {
-        before = n;
-        n = n->bucket_next;
-        if (!n)
-            return nullptr;
-    }
-    // keeps &before->bucket_next out of the search loop
-    asm("" : "+r"(before));
-    *(before ? &before->bucket_next : bucket) = n->bucket_next;
+    // out of the bucket's chain
+    if (!before)
+        *bucket = n->bucket_next;
+    else
+        before->bucket_next = n->bucket_next;
     if (self->first == n)
         self->first = n->next;
     if (self->last == n)

@@ -27,11 +27,16 @@ struct UnkCommanderAI_b67a2 {
     u8 entry_0x157f0[1];
 };
 
+// The entry the player runs now, none without a player.
+static inline void* GetCurrentEntry(const UnkCommanderPlayer_b67a2* player) {
+    return player != nullptr ? player->current : nullptr;
+}
+
 void CChozoCommanderAIComponent_StartKiGrabUnlessInUltimateGrab(UnkCommanderAI_b67a2* self) {
     UnkCommanderPlayer_b67a2* player = self->owner->player;
-    if (player != nullptr && player->current == self->entry_0x150d0)
+    if (GetCurrentEntry(player) == self->entry_0x150d0)
         return;
-    asm("" : "+r"(player));  // the original calls through it even when null
+    // the original calls through it even when null
     player->vf_0x178();
     fn_7101134420(self->owner->player, self->entry_0x157f0, 0, 0, nullptr, -1.0f);
 }
