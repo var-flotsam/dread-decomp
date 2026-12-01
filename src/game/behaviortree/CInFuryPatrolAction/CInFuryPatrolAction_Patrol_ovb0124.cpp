@@ -122,7 +122,7 @@ void CInFuryPatrolAction_ClearFlagsAndReleaseListener(UnkPatrolAction_ovb0124* s
                 if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                     if (!blackboard->field_0xe8) {
                         UnkTypedValue v;
-                        v.type = fn_710000d228();
+                        v.type = base::reflection::ValueType<bool>();
                         v.value = &cleared;
                         fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(name2), &v);
                     }
@@ -161,7 +161,7 @@ static inline void TakeFlag_ovb0124(UnkPatrolAction_ovb0124* self, UnkPatrolOwne
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &cleared;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(name2), &v);
         }

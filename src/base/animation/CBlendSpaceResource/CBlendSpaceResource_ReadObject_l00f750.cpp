@@ -23,7 +23,7 @@ bool fn_710000fbb0(CRntFile* file, u32 kind, UnkTypedRef* value, const base::glo
 
 // Reads the id named `name` (kind 0 the object's own, 1 its pointee's type) into `id`.
 static inline void ReadId(UnkFileReader* reader, u32 kind, UnkTypedRef* arg, u64* id) {
-    arg->type = fn_710000fd7c();
+    arg->type = base::reflection::ValueType<base::global::CName>();
     arg->ptr = id;
     fn_710000fbb0(reinterpret_cast<CRntFile*>(reader), kind, arg, &base::global::CStrId::Empty());
 }

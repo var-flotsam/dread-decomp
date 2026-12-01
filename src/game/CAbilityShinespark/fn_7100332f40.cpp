@@ -70,9 +70,9 @@ void CAbilityShinespark_InitStatics() {
     fn_710009ec00(g_unk_71726b0371, g_unk_71726b0970.field_0x198);
     InitTunable(&g_unk_71726b0378, fn_7100136ecc, g_unk_7101a23448, fn_7100075104);
     InitEnum(&base::reflection::TypeObject<EShinesparkTravellingDirection, UnkEnumType>::object, "EShinesparkTravellingDirection", fn_7100327688, fn_71003272fc, g_unk_71726b0528, &g_unk_71726b0530, fn_710033181c, &g_unk_71726b0550, fn_7100331828);
-    InitFlagSet(&base::reflection::TypeObject<TShinesparkTravellingDirectionFlagSet, UnkEnumType>::object, "TShinesparkTravellingDirectionFlagSet", fn_7100327808, fn_710009a368, g_unk_71726b0660, TypeOf<fn_7100005178>, &g_unk_71726b0668, fn_7100331834, &g_unk_71726b0688, fn_7100331840);
+    InitFlagSet(&base::reflection::TypeObject<TShinesparkTravellingDirectionFlagSet, UnkEnumType>::object, "TShinesparkTravellingDirectionFlagSet", fn_7100327808, fn_710009a368, g_unk_71726b0660, TypeOf<base::reflection::ValueType<u32>>, &g_unk_71726b0668, fn_7100331834, &g_unk_71726b0688, fn_7100331840);
     InitEnum(&base::reflection::TypeObject<ECoolShinesparkSituation, UnkEnumType>::object, "ECoolShinesparkSituation", fn_7100327a44, fn_7100327958, g_unk_71726b07c0, &g_unk_71726b07c8, fn_710033184c, &g_unk_71726b07e8, fn_7100331858);
-    InitFlagSet(&base::reflection::TypeObject<TCoolShinesparkSituation, UnkEnumType>::object, "TCoolShinesparkSituation", fn_7100327bc4, fn_710009a368, g_unk_71726b08f8, TypeOf<fn_7100005178>, &g_unk_71726b0900, fn_7100331864, &g_unk_71726b0920, fn_7100331870);
+    InitFlagSet(&base::reflection::TypeObject<TCoolShinesparkSituation, UnkEnumType>::object, "TCoolShinesparkSituation", fn_7100327bc4, fn_710009a368, g_unk_71726b08f8, TypeOf<base::reflection::ValueType<u32>>, &g_unk_71726b0900, fn_7100331864, &g_unk_71726b0920, fn_7100331870);
     InitId(&g_unk_71726b0970.field_0x28, "Shinespark");
     InitId(&g_unk_71726b0970.field_0x30, "CharacterShinespark");
     InitId(&g_unk_71726b0970.field_0x38, "CharacterNotSupported");

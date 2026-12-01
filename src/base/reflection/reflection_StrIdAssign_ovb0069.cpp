@@ -22,6 +22,6 @@ static inline T* As(const UnkReflTypedValue_ovb0069* v) {
 }
 
 CStrId* fn_7100adc4c0(CStrId* self, const UnkReflTypedValue_ovb0069* v) {
-    *self = *As<CStrId, fn_7100009658>(v);
+    *self = *As<CStrId, base::reflection::ValueType<CStrId>>(v);
     return self;
 }

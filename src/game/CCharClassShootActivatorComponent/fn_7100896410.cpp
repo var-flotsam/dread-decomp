@@ -88,7 +88,7 @@ void CCharClassShootActivatorComponent_InitStatics() {
     tu.field_0x34 = -1.0f;
     tu.field_0x38 = true;
     InitId(&g_unk_717272c418, "SHOOT_ACTIVATOR");
-    InitPropertyVtableFirst(&g_unk_717272c420, g_unk_7101a7c770, g_unk_71726db788, "Used", TypeOf<fn_710000d228>(),
+    InitPropertyVtableFirst(&g_unk_717272c420, g_unk_7101a7c770, g_unk_71726db788, "Used", TypeOf<base::reflection::ValueType<bool>>(),
                             fn_7100893ae8, fn_710088d2c4);
     fn_710088d340();
     fn_710009ec00(g_unk_717272c448, tu.field_0x50);

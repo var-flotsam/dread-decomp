@@ -59,7 +59,7 @@ void CBeamBoxComponent_InitStatics() {
     InitHeader(tu.header);
     new (&g_unk_717272e160) CStrId("BEAMBOX", true);
     fn_7100000250(CStrId_Destroy, &g_unk_717272e160, &g_unk_7101a19000);
-    InitProperty(&g_unk_717272e168, g_unk_7101a7d6e0, g_unk_71726db788, "Pos", refl_TypeOf<fn_7100024504>(),
+    InitProperty(&g_unk_717272e168, g_unk_7101a7d6e0, g_unk_71726db788, "Pos", refl_TypeOf<base::reflection::ValueType<base::math::CVector2D>>(),
                  fn_71008a9ab0, fn_71008a47e0);
     InitClass(AsUnk(&g_unk_717272e190), "SBeamBoxActivatable", fn_71008a49a0, fn_71008a4858);
     fn_710009ec00(&g_unk_717272e2c8, &g_unk_717272e190);

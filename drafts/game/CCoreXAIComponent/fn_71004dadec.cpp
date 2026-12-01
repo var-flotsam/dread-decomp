@@ -125,7 +125,7 @@ void fn_71004dadec(UnkCoreXAI_l4dadec* self, void* arg) {
             CBlackboard::CSection* section = fn_71010472e0(&ai->blackboard, g_unk_71726b7cb8);
             if (section && !ai->blackboard.field_0xe8) {
                 UnkTypedValue value;
-                value.type = fn_71000246e4();
+                value.type = base::reflection::ValueType<base::math::CVector3D>();
                 value.value = &target;
                 fn_7100332c80(section, &g_unk_71726d90c8, &value);
             }

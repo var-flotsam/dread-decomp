@@ -167,9 +167,9 @@ static inline int PushElement(lua_State* L, UnkTypedPair_ovb0016* value, CStrId*
     char* actual = fn_710009dcd8(static_type, obj);
 
     // The name as a key.
-    const CType* from = fn_71000081e8();
+    const CType* from = base::reflection::ValueType<const char*>();
     const char* text = name->Text();
-    UnkTypedRef src = {fn_71000081e8(), &text};
+    UnkTypedRef src = {base::reflection::ValueType<const char*>(), &text};
     UnkReflValue key = fn_710009da40(from, &src, coll->m_key);
     const CType* element_type = nullptr;
     void* element = nullptr;

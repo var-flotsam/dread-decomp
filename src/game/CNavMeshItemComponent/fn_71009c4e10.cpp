@@ -72,9 +72,9 @@ void CNavMeshItemComponent_InitStatics() {
     new (&g_unk_717273e250) CStrId("NAVMESHITEM", true);
     fn_7100000250(CStrId_Destroy, &g_unk_717273e250, &g_unk_7101a19000);
     InitPropertyExVtableFirst(reinterpret_cast<UnkPropertyEx<0x160>*>(&g_unk_717273e258), g_unk_7101a889c8, g_unk_71726db788, g_unk_7101a88970, fn_7100ae9cc8,
-                              "ColliderOffset", refl_TypeOf<fn_7100024504>(), fn_71009c26f4, fn_71009bd8c0);
+                              "ColliderOffset", refl_TypeOf<base::reflection::ValueType<base::math::CVector2D>>(), fn_71009c26f4, fn_71009bd8c0);
     InitPropertyExVtableFirst(reinterpret_cast<UnkPropertyEx<0x160>*>(&g_unk_717273e3e0), g_unk_7101a889c8, g_unk_71726db788, g_unk_7101a88970, fn_7100ae9cc8,
-                              "InitialStage", refl_TypeOf<fn_7100009658>(), fn_71009c26f4, fn_71009bd8c0);
+                              "InitialStage", refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>(), fn_71009c26f4, fn_71009bd8c0);
     fn_71009bd964();
     fn_710009ec00(&g_unk_717273e568, &tu.type);
     fn_710009ec00(&g_unk_717273e569, refl_TypeOf<fn_71009be878>());

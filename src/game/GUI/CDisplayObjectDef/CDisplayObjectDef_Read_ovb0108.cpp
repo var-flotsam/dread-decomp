@@ -32,7 +32,7 @@ s32 fn_7100b09820(UnkDisplayReader_ovb0108* self, base::reflection::ReflectedObj
                   const base::reflection::CType* type);
 
 static inline void ReadId(void* reader, u32 flags, UnkDisplayReadArg_ovb0108* arg, u64* id) {
-    arg->type = fn_710000fd7c();
+    arg->type = base::reflection::ValueType<base::global::CName>();
     arg->value = id;
     fn_71000ee9fc(reader, flags, reinterpret_cast<UnkReadArg_b0026*>(arg), &base::global::CStrId::Empty());
 }

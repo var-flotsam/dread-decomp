@@ -35,10 +35,10 @@ void InitCAssetLinkStatics() {
     InitClass(&reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), "base::core::CAssetLink", fn_7100026500,
               fn_71000262b8);
     fn_710009ec00(&g_unk_7101d4ed88, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50));
-    InitConverterFrom(g_unk_7101d4ed90, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<fn_7100007f84>,
+    InitConverterFrom(g_unk_7101d4ed90, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
                       reinterpret_cast<void (*)()>(&AssignAssetLinkFromPathText));
-    InitConverterFrom(g_unk_7101d4edb0, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<fn_7100009658>,
+    InitConverterFrom(g_unk_7101d4edb0, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>,
                       reinterpret_cast<void (*)()>(&CopyAssignAssetLink));
-    InitConverterTo(g_unk_7101d4edd0, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<fn_7100007f84>,
+    InitConverterTo(g_unk_7101d4edd0, &reinterpret_cast<UnkReflType&>(g_unk_7101d4ec50), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
                     fn_7100026cf8);
 }

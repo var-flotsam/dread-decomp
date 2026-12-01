@@ -250,7 +250,7 @@ void fn_710115ab50(UnkEnemyLifeComponent3_ovb0043* self) {
         f32 zero = 0.0f;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000abbc();
+                v.type = base::reflection::ValueType<f32>();
                 v.value = &zero;
                 fn_7100332c80(s, name, &v);
             }

@@ -148,7 +148,7 @@ static inline const T* ArgPtr(UnkReflValue* arg) {
 }
 
 static inline UnkReflValue BoolValue(bool value) {
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

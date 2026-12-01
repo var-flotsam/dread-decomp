@@ -124,8 +124,8 @@ void InitBossRushManagerStatics() {
     InitId(&g_unk_71727bca38, "BOSSRUSH");
     InitPropertyEx(&g_unk_71727bca40, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "BossRushRecord", &g_unk_71727bcb40, fn_7100dcfb6c, fn_7100db464c);
     InitPropertyEx(&g_unk_71727bca80, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "DreadRushRecord", &g_unk_71727bcb40, fn_7100dcfb6c, fn_7100db464c);
-    InitPropertyEx(&g_unk_71727bcac0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "SurvivalRushRecord", TypeOf<fn_7100014768>(), fn_7100dcfb6c, fn_7100db464c);
-    InitPropertyEx(&g_unk_71727bcb00, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "SurvivalRushTime", TypeOf<fn_710000abbc>(), fn_7100dcfb6c, fn_7100db464c);
+    InitPropertyEx(&g_unk_71727bcac0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "SurvivalRushRecord", TypeOf<base::reflection::ValueType<s32>>(), fn_7100dcfb6c, fn_7100db464c);
+    InitPropertyEx(&g_unk_71727bcb00, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101aa94d8, fn_71002ef5bc, "SurvivalRushTime", TypeOf<base::reflection::ValueType<f32>>(), fn_7100dcfb6c, fn_7100db464c);
     {
         CStrId n("CBossRushManager::SRushRecord", true);
         fn_7100db49e4(&g_unk_71727bcb40, n, nullptr, nullptr, fn_7100db4718, nullptr);

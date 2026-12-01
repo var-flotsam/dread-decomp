@@ -685,8 +685,13 @@ class Context:
                              for off, r in img.relocs.items() if r.sym and r.type in (257, 1025)}
         self.by_name = collections.defaultdict(list)
         self._names: dict[int, str] | None = None
+        # The other names an object defines a function under (a type getter refl_GetType<T> is
+        # PrimitiveType<T>::Get or PointerType<T>::Get): asmdiff.name_aliases, as check.py reads them.
+        self.by_alias: dict[str, list[int]] = collections.defaultdict(list)
         for a, r in self.rows.items():
             self.by_name[r["name"]].append(a)
+            for alias in asmdiff.name_aliases(r["name"]):
+                self.by_alias[alias].append(a)
         self.port: dict[str, int] = {}
         addresses = ROOT / "build" / "port" / "addresses.json"
         if addresses.is_file():
@@ -702,6 +707,8 @@ class Context:
             return hit
         if len(self.by_name.get(bare, ())) == 1:
             return self.by_name[bare][0]
+        if bare not in self.by_name and len(self.by_alias.get(bare, ())) == 1:
+            return self.by_alias[bare][0]
         return self.port.get(mangled)
 
     def name_of(self, address: int) -> str | None:

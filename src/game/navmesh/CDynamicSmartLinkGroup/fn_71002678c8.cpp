@@ -46,5 +46,5 @@ struct UnkCountObject_2678c8 {
 
 UnkReflValue fn_710011e3b8(void* unused, UnkArgument<UnkCountObject_2678c8>* argument) {
     bool value = argument->field_0x8->field_0x40 > 1;
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }

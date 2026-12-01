@@ -68,7 +68,7 @@ s32 fn_7101095cf0(lua_State* L) {
     id.data = &g_string_pool->empty;
     bool ok = false;
     {
-        UnkTypedRef idRef = {fn_7100009658(), &id};
+        UnkTypedRef idRef = {base::reflection::ValueType<CStrId>(), &id};
         UnkLuaReadScratch_b49a6 scratch = {};
         fn_7100fc22a0(L, 1, &idRef, 2, &scratch);
     }

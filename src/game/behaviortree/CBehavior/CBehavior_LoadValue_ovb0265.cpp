@@ -118,11 +118,11 @@ bool fn_7100394e2c(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, f32* out) {
         }
         UnkBehaviorObject_ovb0265* data = ai->classData;
         if (data && fn_710009d50c(reinterpret_cast<const CType*>(data->GetClass()), fn_7100408b2c())) {
-            if (Get<fn_710000abbc>(data, name->data->key, out))
+            if (Get<base::reflection::ValueType<f32>>(data, name->data->key, out))
                 return true;
         }
     }
-    return Get<fn_710000abbc>(ai, name->data->key, out);
+    return Get<base::reflection::ValueType<f32>>(ai, name->data->key, out);
 }
 
 // The same for a bool, from the section `section` names (the default section while it is empty) of the game
@@ -149,13 +149,13 @@ bool fn_7100394bdc(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, bool* out, 
         if (ai) {
             UnkBehaviorObject_ovb0265* data = ai->classData;
             if (data && fn_710009d50c(reinterpret_cast<const CType*>(data->GetClass()), fn_7100408b2c())) {
-                if (Get<fn_710000d228>(data, name->data->key, out))
+                if (Get<base::reflection::ValueType<bool>>(data, name->data->key, out))
                     return true;
             }
         }
     }
 fallback:
-    return Get<fn_710000d228>(ai, name->data->key, out);
+    return Get<base::reflection::ValueType<bool>>(ai, name->data->key, out);
 }
 
 // The same for a string of up to 256 characters.
@@ -194,9 +194,9 @@ bool CBehavior_LoadVector3DValue(UnkSelf* behavior, UnkBehaviorName_ovb0265* nam
         }
         UnkBehaviorObject_ovb0265* data = ai->classData;
         if (data && fn_710009d50c(reinterpret_cast<const CType*>(data->GetClass()), fn_7100408b2c())) {
-            if (Get<fn_71000246e4>(data, name->data->key, out))
+            if (Get<base::reflection::ValueType<base::math::CVector3D>>(data, name->data->key, out))
                 return true;
         }
     }
-    return Get<fn_71000246e4>(ai, name->data->key, out);
+    return Get<base::reflection::ValueType<base::math::CVector3D>>(ai, name->data->key, out);
 }

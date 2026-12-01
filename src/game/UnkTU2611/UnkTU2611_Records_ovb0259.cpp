@@ -179,7 +179,7 @@ void fn_7100fac824(UnkNameSet_ovb0259* self, CBlackboard* blackboard) {
         UnkSubId_7100fc4b34 key = fn_71003327a4(qualified, reinterpret_cast<const CStrId*>(self));
         if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
-                v = {fn_7100007f84(), text};
+                v = {base::reflection::ValueType<base::global::CRntString>(), text};
                 fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&key.id), &v);
             }
         }

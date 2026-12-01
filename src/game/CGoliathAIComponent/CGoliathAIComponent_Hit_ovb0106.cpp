@@ -144,7 +144,7 @@ static inline bool Get(UnkGoliathObject_ovb0106* obj, u64 key, f32* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkGoliathValue_ovb0106 value = {fn_710000abbc(), out};
+    UnkGoliathValue_ovb0106 value = {base::reflection::ValueType<f32>(), out};
     if (UnkGoliathField_ovb0106* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));
@@ -158,7 +158,7 @@ static inline void Set(UnkGoliathObject_ovb0106* obj, u64 key, f32* in) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkGoliathValue_ovb0106 value = {fn_710000abbc(), in};
+    UnkGoliathValue_ovb0106 value = {base::reflection::ValueType<f32>(), in};
     if (UnkGoliathField_ovb0106* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

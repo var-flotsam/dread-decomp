@@ -38,9 +38,9 @@ void CCharClassTunnelTrapMorphballComponent_InitStatics() {
     new (&g_unk_717274a618) CStrId("TUNNEL_TRAP", true);
     fn_7100000250(CStrId_Destroy, &g_unk_717274a618, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_717274a620, reinterpret_cast<void**>(g_unk_7101a8e8c0), g_unk_71726db788,
-                            "Activated", refl_TypeOf<fn_710000d228>(), fn_7100a44ff4, fn_7100a43538);
+                            "Activated", refl_TypeOf<base::reflection::ValueType<bool>>(), fn_7100a44ff4, fn_7100a43538);
     InitProperty(&g_unk_717274a648, reinterpret_cast<void**>(g_unk_7101a8e8c0), g_unk_71726db788, "ForcedOpened",
-                 refl_TypeOf<fn_710000d228>(), fn_7100a44ff4, fn_7100a43538);
+                 refl_TypeOf<base::reflection::ValueType<bool>>(), fn_7100a44ff4, fn_7100a43538);
     new (&tu.activation_trap) CStrId("activationtrap", true);
     fn_7100000250(CStrId_Destroy, &tu.activation_trap, &g_unk_7101a19000);
     new (&tu.trap_block_initial) CStrId("trapblockinitial", true);

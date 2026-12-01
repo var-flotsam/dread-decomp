@@ -117,8 +117,8 @@ void InitCentralUnitComponentStatics() {
     fn_710009ec00(g_unk_71727141c8, &g_unk_7172714058);
     InitConversion(&g_unk_71727141d0, fn_710076a8ac, fn_710076a7d0, fn_710077768c);
     InitId(&g_unk_71727141f0, "CENTRAL_UNIT");
-    InitProperty(&g_unk_71727141f8, g_unk_7101a6edd0, g_unk_71726db788, "State", TypeOf<fn_7100014768>(), fn_71007798d0, fn_710076b8e8);
-    InitProperty(&g_unk_7172714220, g_unk_7101a6edd0, g_unk_71726db788, "EmmyDisabled", TypeOf<fn_710000d228>(), fn_71007798d0, fn_710076b8e8);
+    InitProperty(&g_unk_71727141f8, g_unk_7101a6edd0, g_unk_71726db788, "State", TypeOf<base::reflection::ValueType<s32>>(), fn_71007798d0, fn_710076b8e8);
+    InitProperty(&g_unk_7172714220, g_unk_7101a6edd0, g_unk_71726db788, "EmmyDisabled", TypeOf<base::reflection::ValueType<bool>>(), fn_71007798d0, fn_710076b8e8);
     InitEnum(&base::reflection::TypeObject<CCentralUnitComponent::ECentralUnitMode, UnkEnumType>::object, "CCentralUnitComponent::ECentralUnitMode", fn_710076bb6c, fn_710076b960, g_unk_7172714360, &g_unk_7172714368, fn_7100777950, &g_unk_7172714388, fn_710077795c);
     fn_710009ec00(g_unk_71727143a8, fn_710076bcec());
     fn_710009ec00(g_unk_71727143a9, fn_710076bdc8());

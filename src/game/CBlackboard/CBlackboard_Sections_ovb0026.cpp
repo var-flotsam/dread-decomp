@@ -389,7 +389,7 @@ s32 fn_710104b540(UnkBlackboardReader_b0026* self, base::reflection::ReflectedOb
     UnkReadArg_b0026 arg;
     u64 name = (u64)-1;
     void* reader = self->reader;
-    arg.type = fn_710000fd7c();
+    arg.type = base::reflection::ValueType<base::global::CName>();
     arg.value = &name;
     fn_71000ee9fc(reader, 0, &arg, &base::global::CStrId::Empty());
     const base::reflection::CType* type = fn_710009c640(obj);
@@ -397,7 +397,7 @@ s32 fn_710104b540(UnkBlackboardReader_b0026* self, base::reflection::ReflectedOb
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         reader = self->reader;
-        arg.type = fn_710000fd7c();
+        arg.type = base::reflection::ValueType<base::global::CName>();
         arg.value = &id;
         fn_71000ee9fc(reader, 1, &arg, &base::global::CStrId::Empty());
         if (id != (u64)-1)

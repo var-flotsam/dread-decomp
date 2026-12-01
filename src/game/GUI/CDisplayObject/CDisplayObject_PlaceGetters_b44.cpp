@@ -19,7 +19,7 @@ template <u32 Axis, u32 Mode>
 static inline __attribute__((always_inline)) UnkReflValue GetPlace_b44a3(char* obj) {
     auto* p = *reinterpret_cast<UnkGuiPlacement_b44a3_b44**>(obj + 8);
     f32 value = p->mode[Axis] == Mode ? p->pos[Axis] : __builtin_nanf("");
-    const base::reflection::CType* type = fn_710000abbc();
+    const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -99,7 +99,7 @@ void CLogicShapeComponent_InitStatics() {
     InitVector(reinterpret_cast<UnkReflType*>(&g_unk_7172735f58),
                "base::global::CRntSmallDictionary<base::global::CStrId, bool>", fn_710091403c);
     fn_710009ec00(g_unk_71727360c8, &g_unk_7172735f58);
-    new (&g_unk_71727360d0) UnkValue(CStrId("pLogicShape", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_71727360d0) UnkValue(CStrId("pLogicShape", true), refl_TypeOf<base::reflection::ValueType<CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_71727360d0, &g_unk_7101a19000);
     new (&tu.component_id) CStrId(fn_7100de8f78(LogicShapeId()));
     fn_7100000250(CStrId_Destroy, &tu.component_id, &g_unk_7101a19000);

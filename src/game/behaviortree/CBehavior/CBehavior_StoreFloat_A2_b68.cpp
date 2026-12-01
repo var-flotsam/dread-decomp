@@ -38,7 +38,7 @@ void fn_71003954fc(UnkSelf* behavior, void* record, f32 value) {
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_710000abbc();
+                    v.type = base::reflection::ValueType<f32>();
                     v.value = &value;
                     fn_7100332c80(s, name, &v);
                 }
@@ -57,7 +57,7 @@ void fn_7100395474(UnkSelf* behavior, void* record, bool value) {
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_710000d228();
+                    v.type = base::reflection::ValueType<bool>();
                     v.value = &value;
                     fn_7100332c80(s, name, &v);
                 }
