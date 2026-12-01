@@ -72,11 +72,11 @@ void fn_7100a20b10(UnkSyncBlockCameraCtrlCtor_b0129* self) {
     self->field_0x2d0 = 0;
     new (&self->field_0x2e0) UnkEmptyStrId;
     self->field_0x2e8 = false;
-    __builtin_memset(&self->field_0x2ec, 0, sizeof(UnkSyncSpan_b0129));
+    self->field_0x2ec = {};
     self->field_0x308 = -1.0f;
     self->field_0x30c = 0.0f;
     self->field_0x310 = 0.96f;
-    __builtin_memset(&self->field_0x314, 0, sizeof(UnkSyncSpan_b0129));
+    self->field_0x314 = {};
     self->field_0x28 = 3;
     self->field_0x35 = true;
     self->field_0xa4 = 0;

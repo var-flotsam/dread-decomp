@@ -18,7 +18,7 @@ void fn_7100a2e4a0(base::UnkCountedDeferredWalk<void>* walk) {
         return;
     for (u32 i = 0; i < lists->pending_remove.count; ++i)
         lists->items.Remove(*fn_7100a2e664(&lists->pending_remove, i));
-    __builtin_memset(&lists->pending_remove.count, 0, sizeof(u32));
+    lists->pending_remove.count = 0;
     lists = walk->set;
     for (u32 i = 0; i < lists->pending_add.count; ++i)
         lists->items.PushBack(*fn_7100a2e664(&lists->pending_add, i));

@@ -169,7 +169,7 @@ void fn_71000312c4(void* list, const void* key_ptr) {
                 if (self->tail == node)
                     self->tail = prev;
             } else {
-                __builtin_memcpy(head_slot, &walk, sizeof(walk));
+                *head_slot = walk;
             }
             if (--self->count == 0) {
                 head_slot[0] = nullptr;
