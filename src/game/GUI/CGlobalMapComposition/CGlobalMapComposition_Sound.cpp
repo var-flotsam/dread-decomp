@@ -9,8 +9,6 @@
 
 struct UnkStateSink;
 struct UnkStateKey;
-struct UnkEnumType;
-extern UnkEnumType g_unk_71729f0240;
 
 // The reference block as this file reads it.
 // The handle's sound while its serial is still the block's.

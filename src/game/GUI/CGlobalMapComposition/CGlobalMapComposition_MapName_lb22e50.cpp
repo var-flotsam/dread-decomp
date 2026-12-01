@@ -27,7 +27,6 @@ using base::global::StringPoolEntry;
 struct UnkStateKey;
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0248;
-extern UnkEnumType g_unk_71729f0240;
 
 // The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
 // and is released like a CStrId.
