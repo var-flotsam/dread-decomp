@@ -1,25 +1,8 @@
 // A copy of fn_7100c0837c (src/base/reflection/fn_7100adae44.cpp) for another value type: the
 // assignment of a pair held in place (state 1) or by reference (state 2) of a word and a record
 // of four values, an array (assigned by fn_7100272348) and 0x15 plain bytes: fn_7100272bbc.
+#include "game/UnkValuePairRef.h"
 #include "types.h"
-
-template <class X, class Y>
-struct UnkValuePairRef {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-};
 
 // base::global::CRntVector's layout.
 struct UnkAssignedArray {
