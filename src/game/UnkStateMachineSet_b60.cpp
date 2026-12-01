@@ -386,8 +386,7 @@ struct UnkSmTimerUp_b60 {
 
 void fn_7100918dbc(UnkSmTimerUp_b60* self, f32 dt) {
     self->timer += dt;
-    if (self->timer >= reinterpret_cast<const UnkSmTunable_b60*>(&g_unk_71726f3440)->field_0x2c) {
-    } else {
+    if (!(self->timer >= reinterpret_cast<const UnkSmTunable_b60*>(&g_unk_71726f3440)->field_0x2c)) {
         UnkSmTarget_b60* target = fn_71005b6320(self->owner);
         if (!target || !target->field_0x30)
             return;

@@ -45,9 +45,11 @@ void fn_71005c05b0(UnkHydrogigaAI2_A3_b64* self, void* arg, UnkHydrogigaRequest_
     UnkCollisionContainer* collision = self->owner->collision;
     CStrId name(collision ? *fn_7100864018(collision, request->source) : base::global::CStrId::Empty());
     CStrId id(request->source ? request->source->id : base::global::CStrId::Empty());
-    CStrId* ids = g_unk_71726eb430;
-    asm("" : "+r"(ids));
-    if (name.data == ids[1].data || id.data == ids[4].data || id.data == ids[2].data || id.data == ids[3].data ||
-        name.data == ids[0].data)
+    const bool name_is_1 = name == g_unk_71726eb430[1];
+    const bool id_is_4 = id == g_unk_71726eb430[4];
+    const bool id_is_2 = id == g_unk_71726eb430[2];
+    const bool id_is_3 = id == g_unk_71726eb430[3];
+    const bool name_is_0 = name == g_unk_71726eb430[0];
+    if (name_is_1 || id_is_4 || id_is_2 || id_is_3 || name_is_0)
         request->field_0xc8 = 1;
 }

@@ -44,6 +44,12 @@ static inline UnkComponent_b61* Find_b61a2(UnkBeamBurstAttack_b61a2* self, UnkOb
     return self->field_0x60;
 }
 
+// Switches the part on when the object exists and the part is not on yet.
+static inline void SwitchOn_b61a2(UnkObject* object, UnkSwitchObject* sw) {
+    if (object && !sw->field_0x121)
+        fn_7100145e94(sw, true);
+}
+
 void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a2* self) {
     auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     if (timeline) {
@@ -53,12 +59,7 @@ void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a
         fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
     }
     UnkObject* object = self->owner->field_0x280;
-    if (UnkComponent_b61* component = Find_b61a2(self, object)) {
-        asm("" : "+r"(object));
-        if (object) {
-            auto* sw = reinterpret_cast<UnkSwitchObject*>(component);
-            if (!sw->field_0x121)
-                fn_7100145e94(sw, true);
-        }
-    }
+    UnkComponent_b61* component = Find_b61a2(self, object);
+    if (component)
+        SwitchOn_b61a2(object, reinterpret_cast<UnkSwitchObject*>(component));
 }

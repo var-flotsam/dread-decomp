@@ -624,24 +624,28 @@ void fn_7100b38894(UnkMapMenuCallbacks_ovb0203* self) {
     self->entry[3].on_second = {self, fn_7100b4864c};
 }
 
+// Whether the menu's current id is one of its known ids.
+static inline bool HasKnownId_ovb0203(UnkMapMenuController_ovb0203* menu) {
+    u64 count = menu->known_count;
+    base::global::StringPoolEntry** id = menu->known_ids;
+    for (; count != 0; --count, ++id) {
+        if (*id == menu->id.data)
+            return true;
+    }
+    return false;
+}
+
 // ---- fn_7100b475d4
 bool fn_7100b475d4(UnkMapMenuStage_ovb0203* self) {
     UnkMapData* map = fn_7100e8d8b0();
     UnkMapEntry_ovb0203* entry = map->field_0xd63f40;
     UnkMapMenuController_ovb0203* menu = entry ? entry->controller : nullptr;
-    // keeps the compiler from assuming the menu exists
-    asm("" : "+r"(menu));
-    u64 count = menu->known_count;
-    base::global::StringPoolEntry** id = menu->known_ids;
-    for (; count != 0; --count, ++id) {
-        if (*id == menu->id.data) {
-            UnkIdPair_b49 ids;
-            ids.first = map->field_0x110;
-            ids.second = menu->id;
-            fn_7100a8f34c(self->handle ? self->handle->target : nullptr, 1, &ids);
-            self->vf_0x20();
-            break;
-        }
+    if (HasKnownId_ovb0203(menu)) {
+        UnkIdPair_b49 ids;
+        ids.first = map->field_0x110;
+        ids.second = menu->id;
+        fn_7100a8f34c(self->handle ? self->handle->target : nullptr, 1, &ids);
+        self->vf_0x20();
     }
     return true;
 }

@@ -60,17 +60,12 @@ void fn_71001e8e7c(UnkProps_ovb0259* self, void* type, const f32* value) {
     }
     if (__builtin_expect(g_unk_716e5969e0->field_0x30 == type, 1)) {
         f32 v = value[0];
-        bool in_range = (v > 0.5f) & (v < 1.5f);
-        u8 prev = self->field_0x16f;
-        f32 again = v;
-        // the original compares the value again for the reset rather than reusing the flag
-#if defined(__aarch64__)
-        asm("" : "+w"(again));
-#endif
-        if (!prev) {
-            if (again > 0.5f && again < 1.5f)
-                self->field_0x164 = 0;
-        }
+        bool above = v > 0.5f;
+        bool below = v < 1.5f;
+        bool in_range = above & below;
+        // the reset tests the two comparisons one by one rather than the combined flag
+        if (!self->field_0x16f && above && below)
+            self->field_0x164 = 0;
         self->field_0x16f = in_range;
         Copy12(self->third, value + 1);
     }

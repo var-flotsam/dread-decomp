@@ -48,13 +48,18 @@ struct UnkKraidAcidBlobsArg {
 
 extern CStrId g_unk_71726f4068 __attribute__((visibility("hidden")));
 
+struct UnkKraidAcidBlobsTunables_710060467c {
+    u8 pad_0x0[0x274];
+    f32 field_0x274;  // 0x274
+};
+
 bool CKraidAcidBlobsMovementComponent_InitCharClassAndDamageId(UnkKraidAcidBlobsMovement* self, UnkKraidAcidBlobsArg* arg) {
     bool result = fn_7100ac3108(reinterpret_cast<UnkKraidBouncingCreaturesMovement2*>(self),
                                 reinterpret_cast<UnkKraidCreatureArg*>(arg));
     ReflectedObject* obj = self->field_0x10;
     self->field_0x5d0 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006023c0()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x274));
+                  reinterpret_cast<const UnkKraidAcidBlobsTunables_710060467c*>(&g_unk_7172716160)->field_0x274);
     self->field_0x300 = g_unk_71726f4068;
     ReflectedObject* other = arg->object;
     if (other && fn_710009d50c(other->refl_GetDynamicClass(), fn_71011abbd4()) &&

@@ -105,26 +105,41 @@ struct UnkSPBTutoAction_b53 {
     }
 };
 
+struct UnkSPBTutoEntity_b53 {
+    u8 pad_0x0[0x278];
+    void* field_0x278;  // 0x278
+};
+
+struct UnkSPBTutoLink_b53 {
+    u8 pad_0x0[0x10];
+    UnkSPBTutoEntity_b53* field_0x10;  // 0x10
+};
+
+struct UnkSPBTutoUnit_b53 {
+    u8 pad_0x0[0x6d8];
+    UnkSPBTutoLink_b53* field_0x6d8;  // 0x6d8
+};
+
+// Resolves the reference and gives the actor it names, or null.
+static inline void* ResolveActor(UnkSPBTutoRef_b53& ref) {
+    base::UnkRefCounted* target = ref.Resolve();
+    return target ? Actor(target) : nullptr;
+}
+
 void CSPBTutoLogicAction_ResolveCentralUnitLinksAndRunSPRTuto(UnkSPBTutoAction_b53* self, void* arg) {
     fn_7100a55ac0(self, arg);
-    base::UnkRefCounted* target = self->first.Resolve();
-    if (target && Actor(target)) {
-        asm("" : "+r"(target));
-        if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(Actor(target))))
+    if (ResolveActor(self->first) != nullptr) {
+        if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(ResolveActor(self->first))))
             self->Attach(comp);
-    } else {
-        base::UnkRefCounted* target2 = self->second.Resolve();
-        if (target2 && Actor(target2)) {
-            asm("" : "+r"(target2));
-            char* unit = reinterpret_cast<char*>(fn_71007d74b0(Actor(target2)));
-            char* link = *reinterpret_cast<char**>(unit + 0x6d8);
-            if (link && Pin(unit)) {  // the link is read before the unit is tested
-                char* entity = *reinterpret_cast<char**>(link + 0x10);
-                if (entity) {
-                    self->field_0x1b0 = *reinterpret_cast<void**>(entity + 0x278);
-                    if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(entity)))
-                        self->Attach(comp);
-                }
+    } else if (ResolveActor(self->second) != nullptr) {
+        UnkSPBTutoUnit_b53* unit = reinterpret_cast<UnkSPBTutoUnit_b53*>(fn_71007d74b0(ResolveActor(self->second)));
+        UnkSPBTutoLink_b53* link = unit->field_0x6d8;
+        if (link && Pin(reinterpret_cast<char*>(unit))) {  // the link is read before the unit is tested
+            UnkSPBTutoEntity_b53* entity = link->field_0x10;
+            if (entity) {
+                self->field_0x1b0 = entity->field_0x278;
+                if (char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(entity)))
+                    self->Attach(comp);
             }
         }
     }

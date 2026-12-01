@@ -63,6 +63,19 @@ struct UnkSwitchModesAction_A2_b75 {
     UnkWeakRef handle;           // 0xb0
 };
 
+// Takes `link` off the animation the action listens to and drops the handle to it.
+static inline void StopListeningToTrack(UnkSwitchModesAction_A2_b75* self, UnkSwitchModesLink_A2_b75* link) {
+    if (UnkWeakHandle* handle = self->handle.handle) {
+        if (UnkWeakTarget* target = handle->target)
+            fn_710117b3f0(target, link);
+        if (UnkWeakHandle* p = self->handle.handle) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+            self->handle.handle = nullptr;
+        }
+    }
+}
+
 void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     UnkActor* owner = self->owner;
@@ -95,17 +108,8 @@ void CSwitchBetweenAIModesAction_Start(UnkSwitchModesAction_A2_b75* self) {
     link->context = self;
     link->callback = fn_710036c338;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (UnkWeakHandle* handle = self->handle.handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-            self->handle.handle = nullptr;
-        }
-    }
+    StopListeningToTrack(self, link);
     if (track) {
-        asm("" : "+r"(self));
         fn_7100316018(track, &self->handle);
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
