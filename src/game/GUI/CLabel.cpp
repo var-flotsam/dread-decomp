@@ -152,7 +152,7 @@ void fn_71011ee5a8(UnkLabel_CLabel* self) {
                             // The scale is passed by value: a copy made after the viewport is read.
                             UnkLabelViewport* viewport = e->viewport;
                             UnkLabelVec2 arg = scale;
-                            SetNode2DScale(reinterpret_cast<UnkStruct_710020a5a0*>(&viewport->node),
+                            fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(&viewport->node),
                                           reinterpret_cast<const CVector2D*>(&arg));
                             fn_71001c3770(e->viewport->view, true);
                         }
@@ -387,7 +387,7 @@ struct UnkGlyphMetrics {
     f32 advance;
     u8 unk_0xc[0x14];
 };
-bool CGUIManager_TryGetGlyphMetrics(UnkGuiRoot* root, u8 font, const CStrId* font_id, u32 code, UnkGlyphMetrics* out);
+bool fn_71011b89dc(UnkGuiRoot* root, u8 font, const CStrId* font_id, u32 code, UnkGlyphMetrics* out);
 
 // The language singleton (src/game/UnkLanguage.cpp) and its current language.
 struct UnkLanguage;
@@ -713,7 +713,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
                         }
                         UnkGlyphMetrics metrics = {};
                         g.code = (u16)code;
-                        if (CGUIManager_TryGetGlyphMetrics(*root, g.font, &self->font_id, code, &metrics))
+                        if (fn_71011b89dc(*root, g.font, &self->font_id, code, &metrics))
                             width = (u32)(s32)(metrics.advance + 0.5f);
                     } else {
                         // A sprite: by its name with the label's font name appended, else by its name.

@@ -9,13 +9,15 @@
 #include "game/UnkTU2510.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_7100861148_Collider;
 
 struct UnkTracker_71008618cc;
+void fn_7100d59994(UnkTracker_71008618cc*, ReflectedObject*);
+void fn_7100d5a304(UnkTracker_71008618cc*, ReflectedObject*);
 
-struct UnkAreaFXCollider_ovb0081 : UnkReflObject {
+struct UnkAreaFXCollider_ovb0081 : ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -67,14 +69,14 @@ void CAreaFXComponent_CollectOwnerColliders(UnkAreaFXColl_ovb0081* self) {
         if (!c)
             continue;
         void* target = c->field_0x30;
-        bool is_collider = fn_710009d50c(c->vf_0x0(), fn_7100d361c0());
+        bool is_collider = fn_710009d50c(c->refl_GetDynamicClass(), fn_7100d361c0());
         UnkAreaFXCollider_ovb0081* collider = is_collider ? c : nullptr;
         if (target && is_collider) {
             fn_7100d5abfc(target, reinterpret_cast<UnkStruct_7100861148_Collider*>(collider));
             collider->vf_0x40(4);
             continue;
         }
-        bool is_group = fn_710009d50c(c->vf_0x0(), fn_7100d454fc());
+        bool is_group = fn_710009d50c(c->refl_GetDynamicClass(), fn_7100d454fc());
         if (target && is_group)
             fn_7100d5ac50(target, reinterpret_cast<UnkStruct_7100861148_Collider*>(c));
     }
@@ -90,9 +92,9 @@ void CAreaFXComponent_ReleaseColliderList(UnkAreaFXColl_ovb0081* self) {
                 UnkAreaFXCollider_ovb0081* c = entry->collider;
                 if (!c)
                     continue;
-                if (fn_710009d50c(c->vf_0x0(), fn_7100d361c0()))
+                if (fn_710009d50c(c->refl_GetDynamicClass(), fn_7100d361c0()))
                     fn_7100d59994(tracker, c);
-                else if (fn_710009d50c(c->vf_0x0(), fn_7100d454fc()))
+                else if (fn_710009d50c(c->refl_GetDynamicClass(), fn_7100d454fc()))
                     fn_7100d5a304(tracker, c);
             }
         }

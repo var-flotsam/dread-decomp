@@ -5,4 +5,4 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "types.h"
-void fn_7100679410(base::reflection::UnkReflObject* ai, u32 value);
+void fn_7100679410(base::reflection::ReflectedObject* ai, u32 value);

@@ -3,6 +3,7 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkListedPath_b0248.h"
 #include "game/UnkRegistryHandler_b0248.h"
 #include "game/UnkRegistryNode_b0248.h"
 #include "game/UnkRegistryString_b0248.h"
@@ -12,12 +13,6 @@
 #include "base/UnkVtableList.h"
 
 using base::UnkStrIdMemberOf;
-
-// A path id and the link to the next one.
-struct UnkListedPath_b0248 {
-    UnkStrIdMemberOf<g_file_path_pool> id;
-    UnkListedPath_b0248* next;
-};
 
 struct UnkFilePathList_b0248 : base::UnkVtableList<UnkListedPath_b0248> {
     UnkFilePathList_b0248() {

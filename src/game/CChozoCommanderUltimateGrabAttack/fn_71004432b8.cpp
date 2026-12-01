@@ -4,15 +4,11 @@
 // +0x98 (0x7fffffff when there is none) and the float.
 #include "game/CChozoCommanderUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkIdObject.h"
 #include "game/UnkVec4.h"
 #include "types.h"
 
 using UnkAttack = UnkAnimationComponent;
-
-struct UnkIdObject {
-    u8 pad_0x0[0x10];
-    u32 field_0x10;
-};
 
 struct UnkOwner {
     u8 pad_0x0[0x220];

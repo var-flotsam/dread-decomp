@@ -303,6 +303,11 @@ void ApplySamusForwardBackwardScaleOrReset(UnkMove_b152* self, f32* values) {
     }
 }
 
+struct UnkTunable_71009e5114 {
+    u8 pad_0x0[0xa8];
+    f32 field_0xa8;  // 0xa8
+};
+
 f32 fn_71009e5114(UnkMove_b152* self) {
     UnkTrackQuery query = {fn_7100d30c28(), nullptr, -1.0f};
     f32 a;
@@ -319,7 +324,7 @@ f32 fn_71009e5114(UnkMove_b152* self) {
     f32 result = self->field_0x200 < b ? 3700.0f : a;
     void* cls = self->actor->field_0x220;
     if (cls && fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d001f8()))
-        result = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_717273ba88) + 0xa8) * 3700.0f;
+        result = reinterpret_cast<UnkTunable_71009e5114&>(g_unk_717273ba88).field_0xa8 * 3700.0f;
     return result;
 }
 
@@ -376,7 +381,7 @@ bool fn_71009e69c4(UnkMove_b152* self) {
     return !fn_7100df5a4c(*manager);
 }
 
-bool GetMovementSpeedLimitAndDecayRate(UnkMove_b152* self, UnkVec2_b152* out) {
+bool fn_71009e73cc(UnkMove_b152* self, UnkVec2_b152* out) {
     out->x = 0.0f;
     out->y = 10.0f;
     UnkTrackQuery query = {fn_7100d2caa8(), nullptr, -1.0f};
@@ -415,18 +420,28 @@ bool GetMovementSpeedLimitAndDecayRate(UnkMove_b152* self, UnkVec2_b152* out) {
     return true;
 }
 
+struct UnkRunInfoView_71009e754c {
+    u8 pad_0x0[0xe4];
+    f32 field_0xe4;  // 0xe4
+};
+
+struct UnkTunableView_71009e754c {
+    u8 pad_0x0[0x30];
+    f32 field_0x30;  // 0x30
+};
+
 f32 fn_71009e754c(UnkMove_b152* self) {
     f32 value;
     void* cls = self->actor->field_0x220;
     if (cls && fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d272e8()))
         value = fn_71007965a8(self->info);
     else if (self->field_0x7e4)
-        value = *reinterpret_cast<f32*>(reinterpret_cast<u8*>(self->info) + 0xe4);
+        value = reinterpret_cast<UnkRunInfoView_71009e754c*>(self->info)->field_0xe4;
     else
         value = fn_71007965c0(self->info);
     if (UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {
         if (fn_710033cf20(ability))
-            value *= *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726b0fc0) + 0x30);
+            value *= reinterpret_cast<UnkTunableView_71009e754c&>(g_unk_71726b0fc0).field_0x30;
     }
     return value;
 }
@@ -640,7 +655,7 @@ UnkHitFlags_b152 fn_71009ecd98(UnkMove_b152* self, UnkHitInfo_b152* hit) {
     return result;
 }
 
-void SetSamusLegOverrideKeyActive(UnkSamusMovement* movement, const u64* key, bool active, bool flag) {
+void fn_71009eee34(UnkSamusMovement* movement, const u64* key, bool active, bool flag) {
     UnkMove_b152* self = reinterpret_cast<UnkMove_b152*>(movement);
     UnkGuiKeyList* list = reinterpret_cast<UnkGuiKeyList*>(self->timer);
     base::global::CStrId* id = reinterpret_cast<base::global::CStrId*>(const_cast<u64*>(key));

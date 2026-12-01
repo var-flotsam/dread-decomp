@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkReloadCallback.h"
 #include "game/UnkTU0.h"
@@ -27,59 +28,6 @@ void fn_7100e06214(void* context);
 s32 fn_71012033b0(UnkUserDataOwner* self, const CRntString* scenario, const CRntString* name,
                   const CRntString* scenario2, const CRntString* name2, UnkPtrList* blackboards, void (*fn)(),
                   bool b, const CRntString* project, const CRntString* s2, const CRntString* s3);
-
-struct UnkPtrList {
-    void** vtable;
-    // Union members: the original reloads the count, the tail and the allocator after storing a new
-    // node's links.
-    union {
-        u32 count;
-    };
-    UnkPtrListNode* head;
-    union {
-        UnkPtrListNode* tail;
-    };
-    union {
-        base::IAllocator* allocator;
-    };
-    union {
-        u32 flags;
-    };
-
-    UnkPtrList() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkPtrList() {
-        vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
-        for (UnkPtrListNode* n = head; n;) {
-            UnkPtrListNode* next = n->next;
-            allocator->vf_0x48(n);
-            n = next;
-        }
-    }
-    void PushBack(void* value) {
-        auto* node = static_cast<UnkPtrListNode*>(allocator->vf_0x40(sizeof(UnkPtrListNode), 8, flags));
-        if (!node)
-            return;
-        node->value = value;
-        node->next = nullptr;
-        if (count == 0) {
-            head = node;
-            tail = node;
-            count = 1;
-        } else {
-            tail->next = node;
-            node->next = nullptr;
-            tail = node;
-            ++count;
-        }
-    }
-};
 
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton_ldf7528(T*& instance) {

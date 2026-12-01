@@ -34,25 +34,22 @@ struct UnkCounters_ovb0259 {
 struct UnkFileReader;
 extern const char* g_unk_7101a1bd30;
 
-__attribute__((noinline)) UnkCounter_ovb0259* GrowCounterVectorAt(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
+__attribute__((noinline)) UnkCounter_ovb0259* fn_71001047e0(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
     return &v->GrowAt(index);
+}
+
+static inline UnkCounter_ovb0259* FindCounterByKey(base::global::CRntVector<UnkCounter_ovb0259>& v, const u32& key) {
+    for (u32 i = 0; i < v.count; ++i) {
+        if (v.data[i].key == key)
+            return &v.data[i];
+    }
+    return nullptr;
 }
 
 // Counts one use of a key against its limit.
 bool fn_7100104940(UnkCounters_ovb0259* self, const u32* key) {
     base::global::CRntVector<UnkCounter_ovb0259>& v = self->items;
-    UnkCounter_ovb0259* entry = nullptr;
-    if (v.count) {
-        UnkCounter_ovb0259* p = v.data;
-        for (u64 n = v.count; n; ++p, --n) {
-            if (p->key == *key) {
-                // the original tests the found pointer even though it was just read through
-                asm("" : "+r"(p));
-                entry = p;
-                break;
-            }
-        }
-    }
+    UnkCounter_ovb0259* entry = FindCounterByKey(v, *key);
     if (!entry) {
         u32 n = v.count + 1;
         v.Reserve(n);
@@ -70,7 +67,7 @@ bool fn_7100104940(UnkCounters_ovb0259* self, const u32* key) {
     return true;
 }
 
-void LoadUseCounterLimitsFromFile(void* self_) {
+void fn_7100104600(void* self_) {
     UnkCounters_ovb0259* self = static_cast<UnkCounters_ovb0259*>(self_);
     CRntFile file;
     fn_710007be8c(&file, 0xb, nullptr);
@@ -100,7 +97,7 @@ void LoadUseCounterLimitsFromFile(void* self_) {
         }
         for (u32 i = 0; i < count; ++i) {
             const char* name;
-            UnkCounter_ovb0259* e = GrowCounterVectorAt(&v, i);
+            UnkCounter_ovb0259* e = fn_71001047e0(&v, i);
             CRntFile_ReadCString(&file, &name);
             CRntFile_Read(&file, &e->limit, 4, 1);
             e->count = 0;

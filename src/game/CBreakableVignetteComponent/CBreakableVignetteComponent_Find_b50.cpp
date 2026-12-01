@@ -12,17 +12,17 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_7172713428 __attribute__((visibility("hidden")));  // CBreakableVignetteComponent's id
 extern CType g_unk_7172713430 __attribute__((visibility("hidden")));   // its type
 
-UnkReflObject* CBreakableVignetteComponent_FindByKey(void* key) {
+ReflectedObject* CBreakableVignetteComponent_FindByKey(void* key) {
     UnkGameManagerIdList* list = fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172713428));
-    UnkReflObject* obj = fn_710024e2e8(list, key);
+    ReflectedObject* obj = fn_710024e2e8(list, key);
     if (obj == nullptr)
         return nullptr;
-    const CType* type = obj->vf_0x0();
+    const CType* type = obj->refl_GetDynamicClass();
     fn_710076238c();
     return fn_710009d50c(type, &g_unk_7172713430) ? obj : nullptr;
 }

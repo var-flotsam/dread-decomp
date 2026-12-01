@@ -8,6 +8,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkIdValueVecSize_b43a3.h"
+#include "game/UnkIdValueVecSize_b43a3_cab338.h"
 #include "game/UnkTU2599.h"
 #include "types.h"
 
@@ -15,10 +16,6 @@
 template <char* Vtable>
 struct UnkIdValueVecTag_b43a3;
 
-template <>
-struct UnkIdValueVecSize_b43a3<g_unk_7101cab338> {
-    static constexpr u64 value = 24;
-};
 template <char* Vtable>
 using UnkIdValueVecElem_b43a3 = base::UnkIdValueElem<UnkIdValueVecTag_b43a3<Vtable>,
                                                      UnkCloneElem<UnkIdValueVecTag_b43a3<Vtable>, UnkIdValueVecSize_b43a3<Vtable>::value>>;

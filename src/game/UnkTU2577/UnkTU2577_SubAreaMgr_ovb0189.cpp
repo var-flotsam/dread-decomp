@@ -19,7 +19,6 @@
 #include "game/UnkSubArea.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
-#include "game/UnkTU2510.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -341,7 +340,7 @@ void fn_7100eecf7c(void* manager, bool on, const UnkCameraEvent_b0058* event) {
 
 // ---- the object table and its lookups ----
 struct UnkTracker_71008618cc;
-using base::reflection::UnkReflObject;
+struct ReflectedObject;
 
 struct UnkAreaKey_b189 {
     u8 pad_0x0[0x30];
@@ -368,6 +367,7 @@ struct UnkAreaNode_b189 {
     u8 pad_0x10[0x10];
     UnkAreaNode_b189* next;
 };
+
 
 struct UnkAreaTracker_b189 {
     u8 pad_0x0[8];
@@ -412,6 +412,7 @@ struct UnkAreaEntry_b189 {
     UnkAreaKey_b189* value;
 };
 UnkAreaObject_b189** fn_7100d5a990(UnkAreaTracker_b189* tracker, UnkAreaObject_b189* object);
+void fn_7100d59994(UnkTracker_71008618cc*, ReflectedObject*);
 
 void fn_7100ee2864(UnkAreaMgr_b189* self, UnkAreaEntry_b189* entry) {
     UnkAreaObject_b189* object = LookupObject(self, entry->value);
@@ -420,7 +421,7 @@ void fn_7100ee2864(UnkAreaMgr_b189* self, UnkAreaEntry_b189* entry) {
     UnkAreaObject_b189** it = fn_7100d5a990(self->field_0x930, object);
     if (self->field_0x930->data + self->field_0x930->count == it)
         fn_7100d59994(reinterpret_cast<UnkTracker_71008618cc*>(self->field_0x930),
-                      reinterpret_cast<UnkReflObject*>(object));
+                      reinterpret_cast<ReflectedObject*>(object));
 }
 
 // ---- fn_7100eeb730 ----
@@ -569,6 +570,7 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
 // ---- fn_7100ee4550 ----
 struct UnkIdSet;
 struct UnkPoppedRequest;
+
 
 // What the request id's lookup hands back (+0x38 holds the previous state's data).
 struct UnkSubareaNamedEntry;

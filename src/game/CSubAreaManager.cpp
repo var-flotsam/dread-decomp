@@ -142,7 +142,7 @@ struct UnkIdSet {
                field_0x78.count == 0 && field_0xc8.count == 0 && field_0xa0.count == 0;
     }
 };
-void ClearSubAreaChangeIdLists(UnkIdSet* self);
+void fn_7100ee7134(UnkIdSet* self);
 
 // Members the reset (fn_7100ee34f0) empties.
 using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
@@ -367,7 +367,7 @@ void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, 
                 fn_71010e4168(holder, &camera->field_0x20, false);
             }
             if (fn_7100023d00(camera, fn_71010e7f90()) && !force) {
-                ClearSubAreaChangeIdLists(&self->field_0x158);
+                fn_7100ee7134(&self->field_0x158);
                 cleared = true;
             }
         }
@@ -423,7 +423,7 @@ update:
 }
 
 // What the reset (fn_7100ee34f0) calls. Names are placeholders.
-base::reflection::UnkReflObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
+base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
 
 // A request taken off the queue: the id moved out of the queued one (released as CStrId is), and
 // the flags.
@@ -450,7 +450,7 @@ bool fn_710119e684(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, boo
 bool fn_710119d9b8(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, bool flag);
 void fn_710119d910(UnkSubAreaGuiCache* self);
 
-void fn_710111b138(base::reflection::UnkReflObject* component, const base::UnkStrIdMember* id);
+void fn_710111b138(base::reflection::ReflectedObject* component, const base::UnkStrIdMember* id);
 
 // The manager at g_unk_7101d47318 as far as it is called here.
 struct UnkDropTarget;
@@ -491,7 +491,7 @@ static inline void ResetMainCameraCtrl() {
     void* camera = fn_7100deba8c(gm, &name, &kind);
     bool skip = fn_7100deac04(g_unk_7101d47310);
     if (camera && !skip) {
-        if (base::reflection::UnkReflObject* component = fn_7100d786c0(camera)) {
+        if (base::reflection::ReflectedObject* component = fn_7100d786c0(camera)) {
             UnkCameraCtrl* ctrl = fn_71010e389c(component, GameManagerIdTable().pad_0x0 + 0x7c8);
             if (ctrl && ctrl->vf_0x0() == fn_71010e7f90()) {
                 fn_71010ea4fc(ctrl);
@@ -571,8 +571,8 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
     UnkSubAreaEntityList* entities = fn_7101119514();
     for (u32 i = 0; i < entities->count; ++i) {
         UnkSubAreaEntity* e = entities->data[i];
-        base::reflection::UnkReflObject* component = e ? e->field_0x10 : nullptr;
-        if (component && !fn_710009d50c(component->vf_0x0(), fn_7101117478()))
+        base::reflection::ReflectedObject* component = e ? e->field_0x10 : nullptr;
+        if (component && !fn_710009d50c(component->refl_GetDynamicClass(), fn_7101117478()))
             component = nullptr;
         for (base::UnkStrIdMember *it = self->field_0x338.data, *end = it + self->field_0x338.count; it != end;
              ++it)
@@ -690,7 +690,7 @@ void SubArea_ApplyCameraSettings(UnkSubAreaTag, UnkSubArea* area, bool flag) {
     void* camera = fn_7100deba8c(gm, &name, &kind);
     if (!camera)
         return;
-    base::reflection::UnkReflObject* component = fn_7100d786c0(camera);
+    base::reflection::ReflectedObject* component = fn_7100d786c0(camera);
     if (!component)
         return;
     UnkCameraCtrl* ctrl = fn_71010e389c(component, &GameManagerIdTable().field_0x17e0);
@@ -816,7 +816,7 @@ __attribute__((always_inline)) static inline void DiffFiles(UnkIdSet* set, UnkRe
 // What changes from sub-area `prev` to `cur` (either may be null): the id lists and the files.
 // NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
 void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* prev, UnkSubArea* cur, UnkIdSet* set, bool flag) {
-    ClearSubAreaChangeIdLists(set);
+    fn_7100ee7134(set);
     bool all = fn_7100ee7438(self, prev, cur, &set->field_0x28, set, false);
     fn_7100ee7808(self, prev, cur, &set->field_0x50, &set->field_0x78, all);
     UnkResPathVec cur_files(0xf);
@@ -831,7 +831,7 @@ void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* p
 // The same for two other file lists (`prev` and `cur` are the lists' owners themselves).
 // NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
 void fn_7100ee8044(CSubAreaManager* self, void* prev, void* cur, UnkIdSet* set) {
-    ClearSubAreaChangeIdLists(set);
+    fn_7100ee7134(set);
     bool all = fn_7100ee8470(self, prev, cur, &set->field_0x28, set, false);
     fn_7100ee8838(self, prev, cur, &set->field_0x50, &set->field_0x78, all);
     UnkResPathVec cur_files(0xf);

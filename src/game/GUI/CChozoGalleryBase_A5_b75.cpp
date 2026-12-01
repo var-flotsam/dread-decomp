@@ -30,7 +30,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_7100af9cd0();
 extern void* g_unk_7101a98af8[];
@@ -64,7 +64,7 @@ struct UnkGallery_A5_b75 {
     base::global::CRntVector<UnkGalleryEntry_A5_b75> entries;
     base::global::CRntVector<u32> revealed;
     f32 field_0x2a0;
-    UnkReflObject* inspector;  // GUI::CArchivesInspectorComposition, found through the main menu
+    ReflectedObject* inspector;  // GUI::CArchivesInspectorComposition, found through the main menu
 };
 
 void fn_7100af820c(UnkGallery_A5_b75* self) {
@@ -95,9 +95,9 @@ struct UnkMenuPart_A5_b75 {
 struct UnkMainMenu_A5_b75 {
     u8 pad_0x0[0x528];
     u8 part[8];  // UnkMenuPart_A5_b75
-    UnkReflObject* rewards;
+    ReflectedObject* rewards;
     u8 pad_0x538[0x550 - 0x538];
-    UnkReflObject* inspector;
+    ReflectedObject* inspector;
 };
 struct UnkRewards_A5_b75 {
     u8 pad_0x0[0x288];
@@ -119,16 +119,16 @@ bool fn_7100af999c(UnkGallery_A5_b75* self) {
         }
     }
     reinterpret_cast<void (*)(UnkGallery_A5_b75*)>(self->vtable[0x270 / 8])(self);
-    UnkReflObject* obj = reinterpret_cast<UnkReflObject*>(self);
-    if (fn_710009d50c(obj->vf_0x0(), fn_7100af6844())) {
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    ReflectedObject* obj = reinterpret_cast<ReflectedObject*>(self);
+    if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100af6844())) {
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
         if (menu)
-            menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
+            menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
         UnkMainMenu_A5_b75* m = reinterpret_cast<UnkMainMenu_A5_b75*>(menu);
         reinterpret_cast<UnkMenuPart_A5_b75*>(m->part)->vf_0x10();
-        UnkReflObject* rewards = m->rewards;
+        ReflectedObject* rewards = m->rewards;
         auto* r = reinterpret_cast<UnkRewards_A5_b75*>(
-            fn_710009d50c(rewards->vf_0x0(), fn_7100b1c740()) ? rewards : nullptr);
+            fn_710009d50c(rewards->refl_GetDynamicClass(), fn_7100b1c740()) ? rewards : nullptr);
         if (r->count != 0) {
             fn_7100b35704(menu, 0xb, true);
             f32 one = 1.0f;
@@ -141,21 +141,21 @@ bool fn_7100af999c(UnkGallery_A5_b75* self) {
     return true;
 }
 
-void fn_7100af2d7c(UnkReflObject* inspector, bool flag);
+void fn_7100af2d7c(ReflectedObject* inspector, bool flag);
 
-static inline __attribute__((always_inline)) UnkReflObject* AsInspector_A5_b75(UnkReflObject* o) {
-    return fn_710009d50c(o->vf_0x0(), fn_7100af1f50()) ? o : nullptr;
+static inline __attribute__((always_inline)) ReflectedObject* AsInspector_A5_b75(ReflectedObject* o) {
+    return fn_710009d50c(o->refl_GetDynamicClass(), fn_7100af1f50()) ? o : nullptr;
 }
 
 void fn_7100af8450(UnkGallery_A5_b75* self, UnkGuiEvent_b49* event) {
     fn_71011d99e4(reinterpret_cast<UnkGuiDisplayObject*>(self), event);
     if (event->kind != 2)
         return;
-    UnkReflObject* inspector = self->inspector;
+    ReflectedObject* inspector = self->inspector;
     if (!inspector) {
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-        menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
-        UnkReflObject* o = reinterpret_cast<UnkMainMenu_A5_b75*>(menu)->inspector;
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+        menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
+        ReflectedObject* o = reinterpret_cast<UnkMainMenu_A5_b75*>(menu)->inspector;
         inspector = o && AsInspector_A5_b75(o) ? o : nullptr;
         self->inspector = inspector;
     }
@@ -214,7 +214,7 @@ struct UnkIdText_A5_b75 {
     explicit UnkIdText_A5_b75(const CStrId* id) { CRntString_ConstructFromStrId(&str, reinterpret_cast<const UnkPooledStrId*>(id)); }
     ~UnkIdText_A5_b75() { CRntString_Destroy(&str); }
 };
-void fn_7100af2b94(UnkReflObject* inspector, const UnkText_A5_b75& text, const CStrId& path);
+void fn_7100af2b94(ReflectedObject* inspector, const UnkText_A5_b75& text, const CStrId& path);
 
 template <const base::reflection::CClass* (*Type)()>
 static inline __attribute__((always_inline)) UnkGuiDisplayObject* AsKind_A5_b75(UnkGuiDisplayObject* o) {
@@ -226,7 +226,7 @@ static inline __attribute__((always_inline)) UnkGuiDisplayObject* AsKind_A5_b75(
 
 // Shows the entry in the inspector through `Send` (its "Label" text and "<image>/<image>"), then hands the
 // secret entry to vf_0x268.
-template <void (*Send)(UnkReflObject*, const UnkText_A5_b75&, const CStrId&)>
+template <void (*Send)(ReflectedObject*, const UnkText_A5_b75&, const CStrId&)>
 static inline __attribute__((always_inline)) void Show_A5_b75(UnkGallery_A5_b75* self,
                                                               UnkGalleryEntry_A5_b75& entry) {
     auto* label = reinterpret_cast<UnkGuiLabel_A5_b75*>(AsKind_A5_b75<fn_71011e8dfc>(
@@ -260,7 +260,7 @@ void fn_7100af8cf4(UnkGallery_A5_b75* self) {
 // fn_7100af9108: moves the selection to the next entry that isn't hidden (wrapping past `count`), deselecting
 // the current one, shows it in the inspector (fn_7100af2db4) when there is one, and plays the move sound and
 // "OnMemorySelected".
-void CArchivesInspectorComposition_SetImageAndLabel(UnkReflObject* inspector, const UnkText_A5_b75& text, const CStrId& path);
+void CArchivesInspectorComposition_SetImageAndLabel(ReflectedObject* inspector, const UnkText_A5_b75& text, const CStrId& path);
 
 void fn_7100af9108(UnkGallery_A5_b75* self) {
     u32 current = self->selected;

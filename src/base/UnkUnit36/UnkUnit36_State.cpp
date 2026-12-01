@@ -3,18 +3,9 @@
 // g_unk_7101a19c50 with the argument, and when the handler moved to another state, notes the step
 // it happened on; then it records the state it ran and clears the word at +0x21c. Names and
 // layouts are placeholders.
+#include "base/UnkStateMachine_710002c1b0.h"
 #include "game/UnkTU36.h"
 #include "types.h"
-
-struct UnkStateMachine_710002c1b0 {
-    s32 state;
-    s32 last_state;
-    u8 unk_0x8[4];
-    u32 steps;
-    u32 entered_step;
-    u8 unk_0x14[0x208];
-    u32 field_0x21c;
-};
 
 struct UnkStateHandler_710002c1b0 {
     const char* name;

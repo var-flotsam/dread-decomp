@@ -34,6 +34,12 @@ struct UnkPrickAttack_b67a4 {
     UnkWeakRef handle;  // 0x50
 };
 
+// Makes the attack's handle refer to `track` and registers `link` with it.
+static inline void AttachPrickLink_b67a4(UnkPrickAttack_b67a4* self, UnkWeakTarget* track, UnkPrickLink_b67a4* link) {
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
+}
+
 void fn_7100687008(UnkPrickAttack_b67a4* self) {
     fn_71006865b0(self);
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
@@ -49,11 +55,8 @@ void fn_7100687008(UnkPrickAttack_b67a4* self) {
             self->handle.handle = nullptr;
         }
     }
-    if (track) {
-        asm("" : "+r"(self));
-        fn_7100316018(track, &self->handle);
-        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
-    }
+    if (track)
+        AttachPrickLink_b67a4(self, track, link);
     if (UnkPrickTarget_b67a4* target = static_cast<UnkPrickTarget_b67a4*>(fn_7100d7c990(self->owner)->field_0x208)) {
         target->value = 0.5f;
         target->set = true;

@@ -3,15 +3,12 @@
 // created through the table's vtable slot at +0x48.
 #include "base/UnkCache.h"
 #include "base/core/CAsset.h"
+#include "game/UnkRefCounted_2f7324.h"
 #include "game/UnkTU426.h"
+#include "game/UnkTable.h"
 #include "game_s2/UnkKey.h"
 #include "game_s2/UnkKeyBody.h"
 #include "types.h"
-
-struct UnkRefCounted_2f7324 {
-    u8 pad_0x0[0x54];
-    s32 field_0x54;
-};
 
 struct UnkRef_71002f7324 {
     UnkRefCounted_2f7324* field_0x0;
@@ -24,21 +21,6 @@ struct UnkNode_71002f7324 {
     UnkNode_71002f7324* field_0x10;
 };
 
-struct UnkTable {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual UnkRefCounted_2f7324* vf_0x48(UnkKey* key, u32 a, void* b);
-    u8 field_0x8[8];
-    u32 field_0x10;
-    u32 field_0x14;
-};
 
 UnkRef_71002f7324 fn_71002f7324(UnkTable* self, UnkKey* key, u32 a, void* b) {
     UnkRefCounted_2f7324* found;

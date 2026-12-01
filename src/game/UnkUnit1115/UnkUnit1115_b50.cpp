@@ -25,7 +25,7 @@ struct UnkQueryHolder_b50 {
 
 void CreateAndRegisterObjectByNameAndId(UnkQueryHolder_b50* self, UnkQueryTag_b50 tag, void* data, u32 mode);
 
-void HandleWorldGraphNodeAdded(UnkQueryHolder_b50* self, char* query, u32 mode) {
+void fn_71006fadf0(UnkQueryHolder_b50* self, char* query, u32 mode) {
     UnkQueryTarget_b50* target = self->target;
     UnkQueryTarget_b50* match = target->vf_0x18(query, mode) == 16 ? target : nullptr;
     if (fn_7100116de0(match->shape, query, 0, 1, 1.0f))

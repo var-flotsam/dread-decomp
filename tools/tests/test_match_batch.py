@@ -216,6 +216,19 @@ class Requests(unittest.TestCase):
         self.assertIn("Task: NEAR.", task)
         self.assertIn("cmp x10, x1", task)
 
+    def test_clean_request_carries_the_forms_not_to_copy_and_the_declarations(self):
+        c = ctx()
+        reqs, _ = mb.build_requests([(item(), c)])
+        task = reqs[0]["params"]["messages"][0]["content"][1]["text"]
+        self.assertIn(mb.NO_COPY, task)
+        self.assertNotIn("declared already", task)
+        c["declared_as"] = [("include/game/CFoo.h", "int fn_7100000100(int x);")]
+        reqs, _ = mb.build_requests([(item(), c)], max_tokens=20_000)
+        task = reqs[0]["params"]["messages"][0]["content"][1]["text"]
+        self.assertIn("declared already", task)
+        self.assertIn("int fn_7100000100(int x);", task)
+        self.assertEqual(reqs[0]["params"]["max_tokens"], 20_000)
+
     def test_output_cap_follows_the_function(self):
         self.assertEqual(mb.max_tokens_for(300, 4), 32_000)
         self.assertGreater(mb.max_tokens_for(9_000, 4), mb.max_tokens_for(3_000, 4))

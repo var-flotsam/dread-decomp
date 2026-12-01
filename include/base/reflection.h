@@ -123,7 +123,7 @@ extern base::reflection::CType g_unk_7172756e50;
 void fn_7100d8e32c(UnkEnvironmentManager* self, const base::global::CStrId* id, bool a, bool b);
 void fn_71000a174c(base::reflection::UnkTypedRef* out, const void* ref);
 // A value converted to `type` (returned through x8).
-base::reflection::UnkReflValue fn_71000a1774(const base::reflection::UnkReflValueRef* value, const base::reflection::CType* type);
+base::reflection::UnkReflValue fn_71000a1774(const base::reflection::TypedValueRef* value, const base::reflection::CType* type);
 const base::reflection::CType* fn_7100ad62d4();  // base::reflection::refl_GetType<CEnvironmentManager*>.
 const base::reflection::CType* fn_7100ad6644();  // base::reflection::refl_GetType<sound::CMusicManager*>.
 const base::global::CStrId* fn_7100d8efc8(UnkEnvironmentManager* self);
@@ -149,7 +149,7 @@ void fn_71000a1710(UnkReflValueArg* out, const base::reflection::UnkReflValue* v
 void fn_71000a1978(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* src, u32, u32 kind);
 void fn_7100d9012c(void* member);
 void fn_7100d90218(UnkOwnedC_ld8d45c* self);
-void DestroyOpsEntryVector(void* self);
+void fn_7100d8ce3c(void* self);
 namespace gameeditor { enum class EPersistenceTarget : u32; }
 template <> UnkReflType base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object asm("g_unk_7172756f90");
 extern void* g_unk_7101a20c98[];

@@ -134,10 +134,15 @@ struct UnkTileGroupC {
     UnkQueryObj* field_0x48;
 };
 
+struct UnkTunable_7100ca35ec {
+    u8 pad_0x0[0x44];
+    f32 field_0x44;  // 0x44
+};
+
 // Sets off (fn_7100c9feac) each tile of `kind` that is not broken, after a delay of the tunable's
 // +0x44 (halved when b is 1) per cell of distance from the tile `from`.
 void fn_7100ca35ec(UnkTileGroupC* self, u32 from, u32 kind, s32 a, s32 b) {
-    f32 speed = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7172796920) + 0x44);
+    f32 speed = reinterpret_cast<UnkTunable_7100ca35ec*>(&g_unk_7172796920)->field_0x44;
     if (b == 1)
         speed = speed * 0.5f;
     if (self->field_0x40 == 0)

@@ -15,11 +15,11 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAreaFXComponent/CAreaFXComponent_Colliders_ovb0081.cpp declares it.
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc*, UnkReflObject*);
+void fn_7100d59994(UnkTracker_71008618cc*, ReflectedObject*);
 
 struct UnkStruct_7100861148_Collider;
 
@@ -144,7 +144,7 @@ void fn_7100902624(UnkLiquidPoolSolid_l902624* self, bool solid) {
         self->MoveColliderBy(lift);
         if (UnkLiquidPoolCollider_l902624* companion = self->companion)
             companion->vf_0x60(1);
-        fn_7100d59994(tracker, reinterpret_cast<UnkReflObject*>(self->collider));
+        fn_7100d59994(tracker, reinterpret_cast<ReflectedObject*>(self->collider));
         // The scene switches the solid pair: one effect off, the other on.
         if (UnkLiquidPoolOwner_l902624* owner = self->owner) {
             if (owner->model) {

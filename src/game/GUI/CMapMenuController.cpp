@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkMapMenuController.h"
 #include "game/UnkTU782.h"
 #include "game/CBlackboard.h"
 #include "game/CUsableComponent.h"
@@ -104,19 +105,6 @@ struct UnkCountedRef {
 static_assert(__builtin_offsetof(UnkMapData, bounds) == 0xd63d30, "UnkMapData layout");
 
 bool fn_7100e94214();
-
-struct UnkMapMenuSub {
-    u8 pad_0x0[0xb4];
-    bool field_0xb4;
-};
-struct UnkMapMenuHolder {
-    u8 pad_0x0[0x10];
-    UnkMapMenuSub* field_0x10;
-};
-struct UnkMapMenuController {
-    u8 pad_0x0[0x238];
-    UnkMapMenuHolder* field_0x238;
-};
 
 // The widget of the marker under `key`.
 UnkGuiObj* fn_7100b4190c(UnkMapMenuController* self, const CStrId* key, CStrId name);

@@ -175,7 +175,7 @@ void fn_71010f9cf8(UnkAIReset_b0143* self) {
         fn_71002874dc(&self->field_0xd8[i]);
     self->count = 0;
     self->field_0x100 = 0;
-    SetPolylineClosed(outline, 0);
+    fn_7100119f98(outline, 0);
     self->field_0x1108 = 0;
     UnkWeakTarget** item = &self->owner;
     fn_7100874460(self->field_0x18a8, item);
@@ -344,24 +344,18 @@ CAttack* fn_7101109df4(UnkAttackListSelf_b0143* self, UnkKeyedAttack_b0143* key)
 }
 
 CAttack* fn_7101105148(UnkAttackListSelf_b0143* self, const char* name) {
-    u64 size = (u64)self->count << 3;
-    // Keeps the byte size as the emptiness test.
-    asm("" : "+r"(size));
-    if (size != 0) {
-        UnkAttackPtr_b0143* list = AttackList(self);
-        UnkAttackPtr_b0143* it = list;
-        do {
-            const u64* attackName = fn_7100360890(*it);
-            u64 id, keyId;
-            {
-                base::global::CRntString key(name);
-                id = NameKey(attackName);
-                keyId = key.key;
-            }
-            if (id == keyId)
-                return *it;
-            ++it;
-        } while (it != list + self->count);
+    UnkAttackPtr_b0143* list = AttackList(self);
+    // The end is taken again on every pass: the count is reloaded after the name's use count is bumped.
+    for (UnkAttackPtr_b0143* it = list; it != list + self->count; ++it) {
+        const u64* attackName = fn_7100360890(*it);
+        u64 id, keyId;
+        {
+            base::global::CRntString key(name);
+            id = NameKey(attackName);
+            keyId = key.key;
+        }
+        if (id == keyId)
+            return *it;
     }
     return nullptr;
 }

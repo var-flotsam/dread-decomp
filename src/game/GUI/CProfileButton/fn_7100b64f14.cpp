@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/UnkTU1696/UnkTU1696_Refresh_lb4f408.cpp declares it: the profile's name for a slot.
 // As src/game/UnkTU2666/UnkTU2666_lua_ovb0157.cpp declares it.
@@ -59,8 +59,8 @@ void fn_7100b64f14(UnkProfileButton_lb64f14* self) {
     } else {
         fn_7100df97b4(g_unk_7101d47310, name, true, false);
         fn_7100df96c0(g_unk_7101d47310, name);
-        UnkReflObject* main = fn_7100e033a8(g_unk_7101d47310);
-        if (main && !fn_710009d50c(main->vf_0x0(), fn_7100b34230()))
+        ReflectedObject* main = fn_7100e033a8(g_unk_7101d47310);
+        if (main && !fn_710009d50c(main->refl_GetDynamicClass(), fn_7100b34230()))
             main = nullptr;
         fn_7100b35704(main, 8, true);
     }

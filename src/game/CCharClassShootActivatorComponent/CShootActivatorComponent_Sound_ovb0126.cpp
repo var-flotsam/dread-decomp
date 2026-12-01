@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
+#include "game/UnkShootTunable_ovb0126.h"
+#include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -19,20 +21,6 @@ struct UnkStrIdPathPair;
 struct UnkSoundHandle;
 struct UnkEntityWithSound;
 
-// CShootActivatorComponent::CTunableShootActivatorComponent's fields (reflection).
-struct UnkShootTunable_ovb0126 {
-    u8 pad_0x0[0x24];
-    f32 volume_min;               // fVolumeMin
-    f32 decrease_volume_factor;   // fDecreaseVolumeFactor
-    f32 pitch_min;                // fPitchMin
-};
-
-// A sound handle as src/game/CEntity_2.cpp returns it: the sound's record (its own serial at +8) and the
-// serial it had.
-struct UnkSoundRef_ovb0126 {
-    UnkInterp_7100105d34* sound;
-    s64 serial;
-};
 struct UnkSoundHandle_ovb0126 {
     UnkSoundRef_ovb0126* ref;
     s64 serial;
@@ -90,7 +78,7 @@ void fn_71008923cc(UnkShootActivator_ovb0126* self, f32 amount) {
         auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
         f32 pitch = Ramp(tunable->pitch_min, self->pitch_max, amount);
         f32 volume = Ramp(tunable->volume_min, self->volume_max, amount);
-        SetSoundVoicePitchOverDuration(self->sound.Get(), pitch, 0.2f);
+        fn_7100105da8(self->sound.Get(), pitch, 0.2f);
         fn_7100105d34(self->sound.Get(), volume, false, 0.2f);
     } else if (amount > 0.0f) {
         using Play = UnkSoundHandle_ovb0126 (*)(UnkEntityWithSound*, void*, void*, bool);

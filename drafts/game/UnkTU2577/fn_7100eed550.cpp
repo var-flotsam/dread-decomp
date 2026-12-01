@@ -26,7 +26,7 @@ struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
 base::reflection::UnkReflObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
-UnkSubAreaEntry_lee2aa0* CSubAreaManager_FindSubArea(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
+UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
 UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 
@@ -146,7 +146,7 @@ void fn_7100eed550(UnkSubAreaMgr_ed550* self, UnkSubArea* area, const UnkMask& m
         if (!fn_7100d65fb0(polygon->field_0xa8, &pos))
             continue;
         UnkSubAreaEntry_lee2aa0* entry =
-            CSubAreaManager_FindSubArea(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &actor->field_0x20);
+            fn_7100ee2aa0(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &actor->field_0x20);
         if (entry && !reinterpret_cast<UnkSubAreaEntry_ed550*>(entry)->field_0x105)
             found = actor;
     }

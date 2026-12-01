@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
@@ -28,7 +28,7 @@ struct UnkNewGameCallback_ovb0137 {
 
 struct UnkMainMenu_ovb0137 {
     u8 pad_0x0[0x540];
-    UnkReflObject* popup;  // 0x540
+    ReflectedObject* popup;  // 0x540
 };
 
 struct UnkPopUp_ovb0137 {
@@ -47,11 +47,11 @@ struct UnkNewGameButton_ovb0137 {
 // callbacks (fn_7100b5e204, fn_7100b5e200), as fn_7100afa114
 // (src/game/GUI/CContinueGameButton/CContinueGameButton_Press_ovb0134.cpp).
 void fn_7100b5db6c(UnkNewGameButton_ovb0137* self) {
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    if (!menu || !fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (!menu || !fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
         return;
-    UnkReflObject* popup = reinterpret_cast<UnkMainMenu_ovb0137*>(menu)->popup;
-    if (!popup || !fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()))
+    ReflectedObject* popup = reinterpret_cast<UnkMainMenu_ovb0137*>(menu)->popup;
+    if (!popup || !fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     reinterpret_cast<UnkPopUp_ovb0137*>(popup)->busy = true;
     CStrId text("#GUI_FILEMENU_PROMPT_NEWGAME_CONFIRM_2", true);
@@ -68,13 +68,13 @@ void fn_7100b5db6c(UnkNewGameButton_ovb0137* self) {
 // +0x2a1 cleared, and "#GUI_FILEMENU_PROMPT_NEWGAME_CONFIRM_1" put up with the callbacks fn_7100b5e1fc
 // and fn_7100b5e200.
 void CNewGameButton_ShowFirstNewGameConfirmPrompt(UnkNewGameButton_ovb0137* self) {
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    if (!menu || !fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (!menu || !fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
         return;
     fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(menu), false);
     self->field_0x2a1 = false;
-    UnkReflObject* popup = reinterpret_cast<UnkMainMenu_ovb0137*>(menu)->popup;
-    if (!popup || !fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()))
+    ReflectedObject* popup = reinterpret_cast<UnkMainMenu_ovb0137*>(menu)->popup;
+    if (!popup || !fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     reinterpret_cast<UnkPopUp_ovb0137*>(popup)->asking = true;
     CStrId text("#GUI_FILEMENU_PROMPT_NEWGAME_CONFIRM_1", true);

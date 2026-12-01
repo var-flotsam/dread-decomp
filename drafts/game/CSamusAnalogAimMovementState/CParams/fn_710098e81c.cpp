@@ -164,7 +164,7 @@ static inline UnkAimMoveState_l98e81c* FindState(UnkAimMovement_l98e81c* movemen
 void fn_710098e81c(UnkAimState_l98e81c* self, void* arg) {
     fn_71009b0d24(self, arg);
     if (fn_71009e84e4(reinterpret_cast<char*>(self->movement)) && self->owner && self->owner->field_0x220) {
-        base::reflection::UnkReflObject* ctrl = fn_71010e37f4(fn_7100defcec(g_unk_7101d47310));
+        base::reflection::ReflectedObject* ctrl = fn_71010e37f4(fn_7100defcec(g_unk_7101d47310));
         if (ctrl && fn_7100023d00(reinterpret_cast<const UnkCameraCtrl*>(ctrl), fn_7100720464())) {
             UnkAimParams_l98e81c params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
             UnkTrackParams_ovb0021 track =

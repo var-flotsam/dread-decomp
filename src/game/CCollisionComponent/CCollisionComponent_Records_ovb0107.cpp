@@ -39,7 +39,7 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::CClass;
 using base::global::CStrId;
 using base::global::CRntString;
@@ -69,9 +69,9 @@ static inline void RefreshRecords(UnkCollisionContainer* self, s32 mode) {
 }
 
 static inline void ResetObjects(UnkCollisionContainer* self) {
-    auto* objects = reinterpret_cast<base::global::CRntVector<UnkReflObject*>*>(&self->objects);
+    auto* objects = reinterpret_cast<base::global::CRntVector<ReflectedObject*>*>(&self->objects);
     for (u32 i = 0; i < self->objects.count; ++i) {
-        UnkReflObject* object = fn_7100862088(objects, i);
+        ReflectedObject* object = fn_7100862088(objects, i);
         if (object)
             fn_7100d35af4(reinterpret_cast<UnkColliderNode_A6_b70*>(object));
     }
@@ -786,7 +786,7 @@ done:
 // Loading the collision file the CCharClassCollisionComponent names.
 
 // The component's CCharClassCollisionComponent: the collision file's path and two flags.
-struct UnkCharClassCollision_ovb0107 : UnkReflObject {
+struct UnkCharClassCollision_ovb0107 : ReflectedObject {
     u8 unk_0x8[0x50];
     CRntString path;  // 0x58
     u8 unk_0x58_end[0x30 - sizeof(CRntString)];
@@ -825,7 +825,7 @@ struct UnkLoadedShape_ovb0107 {
 
 struct UnkCollisionComponent_Load_ovb0107 {
     u8 unk_0x0[0x10];
-    UnkReflObject* charClass;  // 0x10
+    ReflectedObject* charClass;  // 0x10
     u8 unk_0x18[0x30];
     base::global::CRntVector<UnkCollisionRecord> records;  // 0x48
     u8 groups[0x28];  // 0x70
@@ -845,9 +845,9 @@ static inline void CountUse(const CStrId& id) {
 }
 
 bool fn_710086068c(UnkCollisionComponent_Load_ovb0107* self) {
-    UnkReflObject* object = self->charClass;
+    ReflectedObject* object = self->charClass;
     auto* charClass = static_cast<UnkCharClassCollision_ovb0107*>(
-        object ? (fn_710009d50c(object->vf_0x0(), fn_710079a218()) ? object : nullptr) : nullptr);
+        object ? (fn_710009d50c(object->refl_GetDynamicClass(), fn_710079a218()) ? object : nullptr) : nullptr);
     self->active = charClass->active;
     UnkTunableLine path = ReplaceAllSubstrings(&charClass->path, "\\", "/");
     UnkGameManagerIdTable& table = GameManagerIdTable();

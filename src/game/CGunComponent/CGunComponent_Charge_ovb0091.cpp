@@ -164,7 +164,7 @@ const UnkChargeTimes_ovb0091* GetGunModeParamsFromTunable(s32 mode);
 bool fn_710113db74(void* object);
 void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
 void* fn_71007bad34(void* object);
-void CacheShotOrientationAxis(void* object);
+void fn_710034f374(void* object);
 void fn_710083dd48(UnkGun_ovb0091* self, void* value);
 void fn_710083c17c(UnkGun_ovb0091* self);
 // base::global::CRntVector<void*>::GrowAt, out of line.
@@ -549,7 +549,7 @@ struct UnkSamusAnimation_ovb0091 {
 void fn_710083ed38(UnkGun_ovb0091* self) {
     UnkGunActor_ovb0091* actor = self->actor;
     if (actor->field_0x2b0)
-        CacheShotOrientationAxis(actor->field_0x2b0);
+        fn_710034f374(actor->field_0x2b0);
     actor = self->actor;
     if (actor) {
         UnkReflObject* animation = actor->animation;

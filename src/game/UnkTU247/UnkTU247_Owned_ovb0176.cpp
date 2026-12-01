@@ -56,6 +56,11 @@ void fn_71001bbc88(UnkOwnedHolder_ovb0176* self) {
     }
 }
 
+struct UnkPooledObject_71001bbd6c {
+    u8 pad_0x0[0x48];
+    void** field_0x48;  // 0x48
+};
+
 void fn_71001bbd6c(UnkOwnedHolder_ovb0176* self, void* owner) {
     if (self->object) {
         fn_710016a8dc(self->field_0x80, nullptr);
@@ -66,6 +71,6 @@ void fn_71001bbd6c(UnkOwnedHolder_ovb0176* self, void* owner) {
         auto* pool = static_cast<UnkPool_ovb0176*>(g_unk_716e34c2e0);
         void* obj = pool->Create<0x29d0, fn_7100198aac>(owner, 0x1a);
         self->object = obj;
-        fn_710016a8dc(self->field_0x80, **reinterpret_cast<void***>(reinterpret_cast<u8*>(obj) + 0x48));
+        fn_710016a8dc(self->field_0x80, *static_cast<UnkPooledObject_71001bbd6c*>(obj)->field_0x48);
     }
 }
