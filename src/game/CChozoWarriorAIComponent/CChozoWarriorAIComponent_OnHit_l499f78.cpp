@@ -39,7 +39,7 @@ static_assert(__builtin_offsetof(UnkChozoWarriorAI_l499f78, current) == 0x14b30,
 
 void fn_71011088e4(UnkChozoWarriorAI_l499f78* self, void* arg, UnkChozoWarriorHitTarget_b67a2** hit);
 
-void fn_7100499f78(UnkChozoWarriorAI_l499f78* self, void* arg, UnkChozoWarriorHitTarget_b67a2** hit) {
+void CChozoWarriorAIComponent_SignalShieldImpactAndPickAttack(UnkChozoWarriorAI_l499f78* self, void* arg, UnkChozoWarriorHitTarget_b67a2** hit) {
     if (hit) {
         void* target = self->owner->field_0x220;
         void* object = self->owner->field_0x278;
