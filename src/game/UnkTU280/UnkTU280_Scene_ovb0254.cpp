@@ -56,7 +56,7 @@ bool fn_7100150e70();
 void fn_7100150c50(f32 a, f32 b, f32 c, f32 d, f32 e);
 void fn_71002003ec(UnkItem* item);
 
-inline static inline UnkItem* Find_ovb0254(const UnkPtrArray_ovb0254* items, s32 id) {
+static inline UnkItem* Find_ovb0254(const UnkPtrArray_ovb0254* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;

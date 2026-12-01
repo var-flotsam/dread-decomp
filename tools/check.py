@@ -523,13 +523,13 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     """[(address, why)] for the `pass` and `behaves` rows of data/equivalence.csv that no longer describe the
     tree, and for the functions marked NON_MATCHING(functional) (`functional`, addresses) without a current
     `behaves` row. `statuses` maps an address to its status in src/, `where` to the (object, symbol) pairs
-    defining it; `digest_of(object, symbol)` returns equiv_test.digest of that function (the objects are read
-    by default)."""
-    objects: dict[Path, dict[str, str]] = {}
+    defining it; `digest_of(object, symbol)` returns equiv_test.digests of that function, its digest in each
+    format a row may have been written in (the objects are read by default)."""
+    objects: dict[Path, dict[str, tuple[str, str]]] = {}
 
-    def read(obj: Path, symbol: str) -> str | None:
+    def read(obj: Path, symbol: str) -> tuple[str, str] | None:
         if obj not in objects:
-            objects[obj] = {f.symbol: equiv_test.digest(f.code, f.relocs) for f in asmdiff.read_object(obj)}
+            objects[obj] = {f.symbol: equiv_test.digests(f.code, f.relocs) for f in asmdiff.read_object(obj)}
         return objects[obj].get(symbol)
 
     digest_of = digest_of or read

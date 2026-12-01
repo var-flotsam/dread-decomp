@@ -11,7 +11,7 @@ extern void* g_unk_7101a4d898[];
 char* fn_710059688c(char* self);
 void fn_7100594370(char* self);
 
-inline inline void UnkDestroyNothing_A3_b69(UnkListNode<0x10>*) {}
+inline void UnkDestroyNothing_A3_b69(UnkListNode<0x10>*) {}
 
 using UnkGooplotNodes_A3_b69 = UnkNodeOwner<UnkListNode<0x10>, UnkDestroyNothing_A3_b69>;
 

@@ -8,7 +8,7 @@
 #include "types.h"
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-inline static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
+static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
     base::global::StringPoolEntry* empty = &g_string_pool->empty;
@@ -35,7 +35,7 @@ static inline UnkValuePairRef<UnkStrIdTwoStep, Y>* MoveAssignSet(
         name& operator=(const name& other);                                          \
     };                                                                               \
     void assign(name* self, const name* other);                                      \
-    inline inline name& name::operator=(const name& other) { \
+    inline name& name::operator=(const name& other) { \
         assign(this, &other);                                                        \
         return *this;                                                                \
     }

@@ -31,7 +31,7 @@ struct UnkEntry_ovb0219 {
 
 using Entry = UnkEntry_ovb0219;
 
-inline static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
+static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
     Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;

@@ -10,7 +10,7 @@ using UnkListIter = base::UnkCollectionIter<UnkOwnedList>;
 
 namespace {
 
-inline inline bool Equal(const UnkLists* self, const UnkLists* other) {
+inline bool Equal(const UnkLists* self, const UnkLists* other) {
     if (self->count != other->count)
         return false;
     for (u32 i = 0; i < self->count; ++i) {

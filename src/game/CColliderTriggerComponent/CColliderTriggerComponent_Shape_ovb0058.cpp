@@ -88,7 +88,7 @@ static inline UnkManager_7100863a8c* Manager() {
 }
 
 // Hands the old collider back to the manager and has it create a new one named after the actor.
-inline static inline void Recreate(UnkColliderTrigger_b0058* self) {
+static inline void Recreate(UnkColliderTrigger_b0058* self) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
         self->collider = nullptr;

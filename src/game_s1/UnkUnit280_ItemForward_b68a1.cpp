@@ -5,7 +5,7 @@
 #include "game/UnkPtrArray.h"
 #include "types.h"
 
-inline static inline UnkItem* Find_b68a1(const UnkPtrArray* items, s32 id) {
+static inline UnkItem* Find_b68a1(const UnkPtrArray* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;

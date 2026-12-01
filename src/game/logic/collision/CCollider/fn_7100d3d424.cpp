@@ -120,7 +120,7 @@ void fn_7100e9b5d0(UnkIdArrayOwner* self) { self->ids.Clear(); }
 void fn_7100eaf4e0(UnkClearedArray<UnkIdValues>* self) { self->Clear(); }
 
 // Releases the old id, then takes the other's (leaving it empty).
-inline static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;

@@ -111,7 +111,7 @@ struct UnkIdValues18 {
 void fn_7100ffb5c8(UnkClearedArray<UnkIdValues18>* self) { self->Clear(); }
 
 // Releases the old id, then takes the other's (leaving it empty).
-inline static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;

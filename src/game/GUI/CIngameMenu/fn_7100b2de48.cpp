@@ -222,7 +222,7 @@ static inline void PlaySound(u32 id) {
 }
 
 // Resets three settings of the global object.
-inline static inline void ResetParams() {
+static inline void ResetParams() {
     fn_7100219d4c(g_unk_7101d47300, false, 0);
     fn_7100219cb0(g_unk_7101d47300, false, 0);
     fn_7100219da4(g_unk_7101d47300, true, true, 2);
@@ -286,7 +286,7 @@ void CIngameMenu_EnterConfigMenuState(UnkStateOwner* self) {
 // flags are undone.
 // Undoes the recorded flags once the manager's object is in place again (vf_0x68), after
 // resetting it (vf_0x70); only when 0x279 is set.
-inline static inline void UndoFlags(UnkStateOwner* self) {
+static inline void UndoFlags(UnkStateOwner* self) {
     if (!self->field_0x279)
         return;
     UnkPlacedObj* placed = Placed();
@@ -939,7 +939,7 @@ struct UnkIdPairValue_b2de48 {
 };
 
 // fn_71000267f8 on the id pair: the pair is the ids and the resource, the value the ids alone.
-inline static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
+static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
     fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
 }
 void fn_71011d931c(UnkMenuStates* self);

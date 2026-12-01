@@ -36,7 +36,7 @@ struct __attribute__((packed)) UnkStateActorRef {
     char* actor;
 };
 
-inline static inline void RegisterState(UnkStateComponent* self, u32 member_off,
+static inline void RegisterState(UnkStateComponent* self, u32 member_off,
                                         void (*init)(void*, char*), u32 data_off) {
     char* member = reinterpret_cast<char*>(self) + member_off;
     // Addressed by hand: an array member would be materialised ahead of the first store.

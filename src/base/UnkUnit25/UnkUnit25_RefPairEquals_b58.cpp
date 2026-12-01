@@ -30,7 +30,7 @@ struct UnkRefPair_b58 {
     const UnkKeyPair_b58& Key() const { return mode == 2 ? *by_ref.key : in_place.key; }
 };
 
-inline inline bool Equals(const void* pa, const void* pb) {
+inline bool Equals(const void* pa, const void* pb) {
     auto* a = static_cast<const UnkRefPair_b58*>(pa);
     auto* b = static_cast<const UnkRefPair_b58*>(pb);
     if (a->Value() != b->Value())

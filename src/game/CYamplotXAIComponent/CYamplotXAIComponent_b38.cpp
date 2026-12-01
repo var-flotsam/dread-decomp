@@ -23,7 +23,7 @@ void fn_71006eca24(void* entry, u64 source);
 void fn_71006ed63c(void* entry, u64 source);
 void fn_71006f3258();
 
-inline static inline void Register(char* self, char* entry) {
+static inline void Register(char* self, char* entry) {
     char* list = self + 0x161c;
     u32 index = *reinterpret_cast<u32*>(self + 0x1618);
     *reinterpret_cast<u64_a4*>(list + ((u64)index << 3)) = reinterpret_cast<u64>(entry);

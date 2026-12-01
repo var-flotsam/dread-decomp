@@ -247,7 +247,7 @@ __attribute__((always_inline)) static inline UnkGuiDisplayObject* NewLabel(UnkGu
 }
 
 // Sets a tip label up: hidden, in `font`, aligned by `align`, at (0.05, -0.007), white.
-inline static inline void SetUp(UnkGuiDisplayObject* label, const char* font, u32 align, u32 v_mode) {
+static inline void SetUp(UnkGuiDisplayObject* label, const char* font, u32 align, u32 v_mode) {
     fn_71011cdce8(label, true);
     fn_71011cdc30(label, true);
     fn_71011d0088(label, false);

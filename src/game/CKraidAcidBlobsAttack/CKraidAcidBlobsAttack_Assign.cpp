@@ -5,7 +5,7 @@
 #include "types.h"
 
 namespace {
-inline inline void* Assign(char* self, const char* other) {
+inline void* Assign(char* self, const char* other) {
     if (self != other) {
         __builtin_memcpy(self + 0x8, other + 0x8, 0x20);
         *reinterpret_cast<u64*>(self + 0x28) = *reinterpret_cast<const u64*>(other + 0x28);

@@ -23,7 +23,7 @@ struct UnkAreaFXComponent_b49a3 {
     UnkFxRenderObject_b49a3* item;  // 0xe70
 };
 
-inline static inline void Destroy_b49a3(UnkAreaFXComponent_b49a3* self) {
+static inline void Destroy_b49a3(UnkAreaFXComponent_b49a3* self) {
     self->vtable = g_unk_7101a746f8 + 2;
     if (UnkFxRenderObject_b49a3* item = self->item) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(item->item), 0);

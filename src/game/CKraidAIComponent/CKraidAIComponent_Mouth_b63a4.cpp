@@ -53,7 +53,7 @@ struct UnkKraidMouthAI_b63a4 {
     f32 timer;
 };
 
-inline static inline bool Contains_b63a4(UnkKraidMouthValue_b63a4* value,
+static inline bool Contains_b63a4(UnkKraidMouthValue_b63a4* value,
                                                              const UnkKraidMouthId_b63a4& other) {
     ++value->id.data->count;
     UnkKraidMouthIdData_b63a4* d = value->id.data;

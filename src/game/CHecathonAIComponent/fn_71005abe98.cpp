@@ -26,7 +26,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-inline static inline UnkReflValue MakeValue(const CType* type, const void* value) {
+static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
@@ -52,7 +52,7 @@ static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
-inline static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
+static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
     bool value = argument->field_0x8->vf_0x58();
     return MakeValue(base::reflection::ValueType<bool>(), &value);
 }

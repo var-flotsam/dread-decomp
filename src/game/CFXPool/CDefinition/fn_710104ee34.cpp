@@ -101,7 +101,7 @@ struct UnkIdBlockRecord_0104ee34 {
 };
 
 // Releases the old id, then takes the other's (leaving it empty).
-inline static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;

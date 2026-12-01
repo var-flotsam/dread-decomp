@@ -14,7 +14,7 @@ struct UnkBossCameraCtrl_b49a3 {
     base::global::CRntVector<UnkRefSlot_b49a3> refs;  // 0x2a0
 };
 
-inline static inline void Destroy_b49a3(UnkBossCameraCtrl_b49a3* self) {
+static inline void Destroy_b49a3(UnkBossCameraCtrl_b49a3* self) {
     self->vtable = g_unk_7101a6df08 + 2;
     self->refs.Free();
     fn_7100763f74(self);

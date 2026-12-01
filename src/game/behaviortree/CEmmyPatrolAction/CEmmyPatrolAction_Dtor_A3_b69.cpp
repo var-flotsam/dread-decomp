@@ -69,7 +69,7 @@ struct UnkPatrolValues_A3_b69 {
     static void Release(char* self) { reinterpret_cast<base::global::CRntVector<u64>*>(self + Offset)->Free(); }
 };
 
-inline inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
+inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
 
 struct UnkPatrolNodes_A3_b69 {
     static void Release(char* self) {

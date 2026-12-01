@@ -49,7 +49,7 @@ struct UnkLife_A5_b63 {
 };
 
 // Sets `key` to the all-flags mask (inlined: its slot comes first in the frame).
-inline static inline void SetAll_A5_b63(UnkTimelineComponent* timeline, const u64* key) {
+static inline void SetAll_A5_b63(UnkTimelineComponent* timeline, const u64* key) {
     goto start;  // the mask gets no lifetime markers and keeps its own slot
     base::reflection::UnkReflTypeIdArg mask;
 start:

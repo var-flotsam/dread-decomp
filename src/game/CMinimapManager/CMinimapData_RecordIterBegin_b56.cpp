@@ -64,7 +64,7 @@ struct UnkRecord60Vec_b56 {
 
 using UnkRecord60CollIter_b56 = base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>;
 
-inline inline void UnkRecord60IterAt_b56(u32 i, u8* e, UnkRecord60CollIter_b56* out) {
+inline void UnkRecord60IterAt_b56(u32 i, u8* e, UnkRecord60CollIter_b56* out) {
     UnkRecord60Iter_b56 it(i, e);
     UnkRecord60Iter_b56* o = reinterpret_cast<UnkRecord60Iter_b56*>(out);
     if (o != &it) {

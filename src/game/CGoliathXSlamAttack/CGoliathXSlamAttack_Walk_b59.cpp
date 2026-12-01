@@ -41,7 +41,7 @@ struct UnkGoliathXSlamWalk_b59a3 {
 
 using base::math::CVector3D;
 
-inline static inline CVector3D Pos_b59a3(const UnkActor* actor) {
+static inline CVector3D Pos_b59a3(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 

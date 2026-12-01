@@ -26,7 +26,7 @@ struct UnkEntry_7100744000 {
     }
 };
 
-inline inline void swap(UnkEntry_7100744000& a, UnkEntry_7100744000& b) {
+inline void swap(UnkEntry_7100744000& a, UnkEntry_7100744000& b) {
     f32 key = a.key;
     a.key = b.key;
     b.key = key;

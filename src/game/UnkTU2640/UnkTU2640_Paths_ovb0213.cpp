@@ -67,7 +67,7 @@ struct UnkPathRecordVec_b0213 {
 struct UnkPathRecordVec_b56;
 void fn_7100f86020(UnkPathRecordVec_b56* self, u32 n);
 
-inline static inline void Reserve(UnkPathRecordVec_b0213* self, u32 n) {
+static inline void Reserve(UnkPathRecordVec_b0213* self, u32 n) {
     fn_7100f86020(reinterpret_cast<UnkPathRecordVec_b56*>(self), n);
 }
 

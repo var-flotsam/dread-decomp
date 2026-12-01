@@ -160,7 +160,7 @@ struct UnkKeyedThreeArrays {
 // destroyed, then the state and the reference are copied.
 using UnkArrayRecord60IterValue = base::UnkIterValue<UnkArrayRecord60, UnkReleasedStrId>;
 
-inline static inline void TakeRef(UnkArrayRecord60IterValue* self,
+static inline void TakeRef(UnkArrayRecord60IterValue* self,
                                   const UnkArrayRecord60IterValue* other) {
     using Pair = UnkArrayRecord60IterValue::Value;
     if (self->state == 2) {

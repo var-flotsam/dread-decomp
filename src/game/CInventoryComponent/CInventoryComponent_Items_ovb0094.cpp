@@ -124,7 +124,7 @@ static inline UnkQualifiedId& Qid_ovb0094(UnkPropertyEx<>& item) {
     return qid;
 }
 
-inline inline void SetF32_ovb0094(CBlackboard* blackboard, const CStrId& section,
+inline void SetF32_ovb0094(CBlackboard* blackboard, const CStrId& section,
                                   UnkQualifiedId& name, f32 amount) {
     UnkTypedValue v;
     f32 value = amount;

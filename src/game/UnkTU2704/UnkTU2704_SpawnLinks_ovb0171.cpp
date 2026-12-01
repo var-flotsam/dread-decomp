@@ -185,7 +185,7 @@ UnkCameraCallbackSet_ovb0171* fn_7101130850(UnkCameraCallbackSet_ovb0171* self,
     return self;
 }
 
-inline static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
+static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
     if (set->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(&set->callbacks);

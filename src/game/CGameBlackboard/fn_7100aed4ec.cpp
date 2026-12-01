@@ -29,7 +29,7 @@ struct UnkPairedArray {
 using UnkPairedArrayValue = base::UnkIterValue<UnkPairedArray, UnkMovedStrId>;
 
 // (base::UnkIterValue's move constructor, inlined.)
-inline static inline void Move(UnkPairedArrayValue* self, UnkPairedArrayValue* other) {
+static inline void Move(UnkPairedArrayValue* self, UnkPairedArrayValue* other) {
     using Pair = UnkPairedArrayValue::Value;
     self->state = 0;
     if (other->state == 1) {

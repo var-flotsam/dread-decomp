@@ -28,7 +28,7 @@ struct UnkAreaCollider_A5_b65 {
 struct UnkForcedMovementArea_A5_b65;
 void fn_71007eb998(UnkForcedMovementArea_A5_b65* self, UnkAreaCollider_A5_b65* collider);
 
-inline static inline bool Accepts_A5_b65(UnkAreaCollider_A5_b65* collider, u32 flags) {
+static inline bool Accepts_A5_b65(UnkAreaCollider_A5_b65* collider, u32 flags) {
     if (!(flags & 4)) {
         if (!(flags & 2))
             return false;

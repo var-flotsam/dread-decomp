@@ -20,7 +20,7 @@ struct UnkUnit1134Object_b49a3 {
     u8 field_0xb0[0x8];
 };
 
-inline static inline void Destroy_b49a3(UnkUnit1134Object_b49a3* self) {
+static inline void Destroy_b49a3(UnkUnit1134Object_b49a3* self) {
     self->vtable = g_unk_7101a6c048 + 2;
     fn_710002f67c(self->field_0xb0);
     if (StringPool* pool = g_string_pool) {

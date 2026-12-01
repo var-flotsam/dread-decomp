@@ -147,7 +147,7 @@ struct UnkCutsceneEntryRef_ovb0077 {
 using Entry = UnkCutsceneEntryRef_ovb0077;
 
 // base::global::CRntVector's MoveTo for these entries (copied by fn_71007abba4, then destroyed).
-inline static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
+static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
     Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;
@@ -164,7 +164,7 @@ inline static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 ca
 }
 
 // base::global::CRntVector::PushBackCopy.
-inline static inline void PushBack(base::global::CRntVector<Entry>* self, const Entry* value) {
+static inline void PushBack(base::global::CRntVector<Entry>* self, const Entry* value) {
     u32 n = self->count;
     u32 old_capacity = self->capacity;
     u32 new_capacity = old_capacity;
