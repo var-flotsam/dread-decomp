@@ -4,12 +4,12 @@
 // 0x7100ebf278-0x7100ec32c0). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkNavMeshManager.h"
 #include "types.h"
 
 struct UnkNavMeshNodePool_0x70;
 struct Result;
 struct UnkNavMeshManager;
-struct Vec2_ebfa7c;
 
 extern void* g_unk_7101ca9f90[];
 bool fn_7100ebfd4c(UnkNavMeshManager*, Vec2_ebfa7c*, u16, Result*, u32, f32, f32);
