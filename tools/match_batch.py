@@ -821,6 +821,9 @@ def context(item: dict, run: str) -> dict | None:
                 continue
             ctx["barriers"].append({"line": ln, "text": raw, "without": "the function still matches without it"
                                     if g["difference"] == "match" else excerpt(g)})
+        # the declarations other files have of it (a header's, its callers'): a rewrite keeps their types
+        ctx["declared_as"] = [] if "::" in f["name"] else \
+            [(rel, d) for rel, d in own_declarations(f["name"]) if rel != path]
     return ctx
 
 
@@ -858,6 +861,12 @@ def task_text(item: dict, ctx: dict, k: int) -> str:
         for b in ctx["barriers"]:
             parts.append(f"Without the barrier on line {b['line']} (`{b['text']}`) the compiler gives (original "
                          f"left, without the barrier right):\n{b['without']}\n")
+        declared = ctx.get("declared_as") or []
+        if declared:
+            parts.append(DECLARED + ("\n" + DECLARED_APART if len(declared) > 1 else "") + "\n"
+                         + "\n".join(nb.fence(rel, with_local_context(rel, text) if rel.startswith("src/") else text)
+                                     for rel, text in declared) + "\n")
+        parts.append(NO_COPY + "\n")
         if ctx["listing"]:
             parts.append("The original's code, which the function compiles to now:\n" + ctx["listing"] + "\n")
     else:
@@ -870,7 +879,7 @@ def task_text(item: dict, ctx: dict, k: int) -> str:
 
 
 def build_requests(entries: list[tuple[dict, dict]], k: int = K, model: str = MODEL, effort: str = EFFORT,
-                   cache: bool = True) -> tuple[list[dict], list[dict]]:
+                   cache: bool = True, max_tokens: int | None = None) -> tuple[list[dict], list[dict]]:
     """Requests for (item, context) pairs, ordered so the functions of one file are adjacent. The rules (system)
     are one cached prefix for the whole batch; a file's headers and text are a second cached block when more
     than one request shares them; what differs per function comes last."""
@@ -890,7 +899,7 @@ def build_requests(entries: list[tuple[dict, dict]], k: int = K, model: str = MO
         cid = custom_id(item["pool"], item["address"])
         params = {
             "model": model,
-            "max_tokens": max_tokens_for(span[1] - span[0], k),
+            "max_tokens": max_tokens or max_tokens_for(span[1] - span[0], k),
             "thinking": nb.THINKING,
             "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
             "system": system,
@@ -1741,7 +1750,8 @@ def cmd_build(args, client=None, listing_source=None) -> int:
     if not entries:
         print(f"match_batch: nothing to ask about in pool {args.pool} ({len(pool)} candidates, {len(skip)} asked before)")
         return 1
-    requests, meta = build_requests(entries, args.k, args.model, args.effort)
+    requests, meta = build_requests(entries, args.k, args.model, args.effort,
+                                    max_tokens=getattr(args, "max_tokens", None))
     info = nb.write_run(args.run, KIND[args.pool], requests, meta,
                         {"ttl": "5m", "effort": args.effort, "model": args.model, "k": args.k,
                          "version": args.version, "pool_size": len(pool)}, client, args.dry_run)
@@ -2073,8 +2083,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--ttl", choices=["5m", "1h"], help="first-draft: the cache lifetime of the shared prefixes "
                    f"(default {FIRST_TTL}: a batch's requests start minutes apart; a 1-hour write costs 2x input, "
                    "a 5-minute one 1.25x)")
-    b.add_argument("--max-tokens", type=int, help="first-draft: one output cap for every request instead of one "
-                   "sized from the function")
+    b.add_argument("--max-tokens", type=int, help="one output cap for every request instead of one sized from the "
+                   "function")
     s = sub.add_parser("submit", help="create the batch")
     s.add_argument("--run", required=True)
     s.add_argument("--budget", type=float, default=nb.DEFAULT_BUDGET, help="the shared ledger's budget")
