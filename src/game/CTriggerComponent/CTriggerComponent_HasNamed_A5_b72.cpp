@@ -46,7 +46,7 @@ static inline __attribute__((always_inline)) UnkTriggerRecord_A5_b72* Find_A5_b7
         if (UnkTriggerObj_A5_b72* obj = it->obj) {
             if (UnkTriggerInner_A5_b72* inner = obj->inner) {
                 ++*reinterpret_cast<UnkAliasS32_A5_b72*>(&inner->target->visits);
-                if (inner->target->key == *(volatile s64*)&key.key)
+                if (inner->target->key == key.key)
                     break;
             }
         }
