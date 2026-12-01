@@ -22,7 +22,7 @@ struct UnkPodVector {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) T* Grow(u32 cap) {
+    T* Grow(u32 cap) {
         T* p = static_cast<T*>(allocator->Allocate((u64)cap * sizeof(T), 8, flags));
         if (data) {
             __builtin_memcpy(p, data, (u64)count * sizeof(T));
@@ -33,7 +33,7 @@ struct UnkPodVector {
         return p;
     }
 
-    __attribute__((always_inline)) void CopyConstruct(const UnkPodVector& other) {
+    void CopyConstruct(const UnkPodVector& other) {
         data = nullptr;
         count = 0;
         capacity = 0;
@@ -47,7 +47,7 @@ struct UnkPodVector {
         count = other.count;
     }
 
-    __attribute__((always_inline)) UnkPodVector& Assign(const UnkPodVector& other) {
+    UnkPodVector& Assign(const UnkPodVector& other) {
         if (this != &other) {
             count = 0;
             u32 cap = other.capacity;

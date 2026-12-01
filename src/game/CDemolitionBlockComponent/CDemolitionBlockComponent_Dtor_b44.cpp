@@ -30,7 +30,7 @@ struct UnkActivatable_b44a2 : UnkBaseComponent {
 };
 
 template <void** Vtable, void (*Base)(UnkBaseComponent*), u32 IdOffset>
-__attribute__((always_inline)) inline void UnkActivatableDtor_b44a2(UnkActivatable_b44a2<IdOffset>* self) {
+inline void UnkActivatableDtor_b44a2(UnkActivatable_b44a2<IdOffset>* self) {
     self->vtable = Vtable + 2;
     self->field_0x50.~UnkOwnedStrIdTable();
     if (StringPool* pool = g_string_pool) {

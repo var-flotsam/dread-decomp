@@ -35,8 +35,8 @@ struct UnkResult_0x18_b54 {
 };
 
 template <u32 SelfOffset, u32 TunableOffset>
-static inline __attribute__((always_inline)) UnkResult_0x18_b54 SetWord_b54(UnkOwner_b54* owner,
-                                                                            UnkValueSource_b54** source) {
+static inline UnkResult_0x18_b54 SetWord_b54(UnkOwner_b54* owner,
+                                             UnkValueSource_b54** source) {
     char* self = owner->self;
     UnkProvider_b54** provider = reinterpret_cast<UnkProvider_b54**>(self + 0x29ee0);
     u32* own = reinterpret_cast<u32*>(self + SelfOffset);

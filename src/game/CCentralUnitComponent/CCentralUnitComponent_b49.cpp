@@ -54,7 +54,7 @@ struct UnkCentralUnit_b49 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) UnkCentralUnitValue_b49* Find(const UnkProperty& property) {
+    UnkCentralUnitValue_b49* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

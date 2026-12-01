@@ -43,7 +43,7 @@ struct UnkDoorCentral_A4_b76 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) UnkDoorCentralValue_A4_b76* Find(const UnkProperty& property) {
+    UnkDoorCentralValue_A4_b76* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

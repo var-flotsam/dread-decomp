@@ -18,14 +18,14 @@ void fn_710079b944(UnkKeyedStrIds* self);
 struct UnkCollisionBase {
     void** vtable;
     u8 unk_0x8[0x50];
-    __attribute__((always_inline)) ~UnkCollisionBase() {
+    ~UnkCollisionBase() {
         fn_71011acd74(reinterpret_cast<UnkIdObject_8da5c0*>(this));
     }
 };
 
 struct UnkCollisionKeyedIds {
     UnkKeyedStrIds ids;
-    __attribute__((always_inline)) ~UnkCollisionKeyedIds() { fn_710079b944(&ids); }
+    ~UnkCollisionKeyedIds() { fn_710079b944(&ids); }
 };
 
 struct UnkCollisionDef : UnkCollisionBase {
@@ -33,7 +33,7 @@ struct UnkCollisionDef : UnkCollisionBase {
     u8 unk_0x88[0x18];
     UnkCollisionKeyedIds keyed;
 
-    __attribute__((always_inline)) ~UnkCollisionDef() { vtable = g_unk_7101a6fd78 + 2; }
+    ~UnkCollisionDef() { vtable = g_unk_7101a6fd78 + 2; }
 };
 
 void CCharClassCollisionComponent_Destroy(UnkCollisionDef* self) { self->~UnkCollisionDef(); }

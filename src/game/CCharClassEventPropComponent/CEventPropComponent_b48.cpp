@@ -60,8 +60,8 @@ struct UnkEventProp_b48 {
     void vf_0x170() { reinterpret_cast<void (*)(UnkEventProp_b48*)>(vtable[0x170 / 8])(this); }
 
     // Stores true under `property` in the current scenario's section.
-    __attribute__((always_inline)) void StoreTrue(CBlackboard* blackboard, const CStrId& section_id,
-                                                  UnkProperty& property, bool* value) {
+    void StoreTrue(CBlackboard* blackboard, const CStrId& section_id,
+                   UnkProperty& property, bool* value) {
         u64 index = 0;
         u32 n = count;
         if (n) {

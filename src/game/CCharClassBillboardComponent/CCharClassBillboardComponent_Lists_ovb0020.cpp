@@ -31,7 +31,7 @@ struct UnkResult_0x18_ovb0020 {
 
 using base::math::CVector3D;
 
-static inline __attribute__((always_inline)) CVector3D* PickVec3_ovb0020(UnkValueSource_ovb0020* src) {
+static inline CVector3D* PickVec3_ovb0020(UnkValueSource_ovb0020* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<CVector3D*>(src->holder);
     return reinterpret_cast<CVector3D*>(src);
@@ -49,8 +49,8 @@ struct UnkBillboardOwner_ovb0020 {
     UnkCharClassBillboard_ovb0020* target;
 };
 
-static inline __attribute__((always_inline)) UnkResult_0x18_ovb0020 SetVec3_ovb0020(CVector3D* dst,
-                                                                                    UnkValueSource_ovb0020** source) {
+static inline UnkResult_0x18_ovb0020 SetVec3_ovb0020(CVector3D* dst,
+                                                     UnkValueSource_ovb0020** source) {
     CVector3D* v = PickVec3_ovb0020(*source);
     dst->x = v->x;
     dst->y = v->y;

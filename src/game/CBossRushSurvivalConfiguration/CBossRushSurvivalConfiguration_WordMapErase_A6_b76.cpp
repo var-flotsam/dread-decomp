@@ -16,7 +16,7 @@ struct UnkWordFlatMap_A6_b76 {
         return values + count;
     }
 
-    __attribute__((always_inline)) void EraseAt(u32 index) {
+    void EraseAt(u32 index) {
         if (index != count - 1) {
             values[index] = values[count - 1];
             keys[index] = keys[count - 1];

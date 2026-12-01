@@ -125,7 +125,7 @@ UnkTileInfoVector_ovb0028* fn_710075e508(UnkTileInfoVector_ovb0028* self, UnkTil
 // element (state 1) or the pair (iterator, element) by reference (state 2). fn_710075ad7c refreshes
 // the pair after the position changes.
 struct UnkTileInfoIter_ovb0028;
-__attribute__((noinline)) void fn_710075ad7c(UnkTileInfoIter_ovb0028* self);
+void fn_710075ad7c(UnkTileInfoIter_ovb0028* self);
 
 struct UnkTileInfoIter_ovb0028 {
     u32 index;                  // 0x0

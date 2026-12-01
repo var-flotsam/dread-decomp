@@ -10,7 +10,7 @@ struct UnkDamageSourceFactor_b35 {
     u8 field_0x50[0x1c];
 };
 
-static inline __attribute__((always_inline)) UnkDamageSourceFactor_b35* AssignFactor(
+static inline UnkDamageSourceFactor_b35* AssignFactor(
     UnkDamageSourceFactor_b35* self, const UnkDamageSourceFactor_b35* other) {
     if (self != other) {
         self->field_0x8 = other->field_0x8;

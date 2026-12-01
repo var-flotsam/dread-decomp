@@ -25,7 +25,7 @@ struct UnkListener_b40 {
     UnkLink_b40* link;  // 0x18
 };
 
-static inline __attribute__((always_inline)) void Detach_b40(UnkListener_b40* self, void** vtable, int which) {
+static inline void Detach_b40(UnkListener_b40* self, void** vtable, int which) {
     self->vtable = vtable;
     UnkLink_b40* link = self->link;
     if (!link)

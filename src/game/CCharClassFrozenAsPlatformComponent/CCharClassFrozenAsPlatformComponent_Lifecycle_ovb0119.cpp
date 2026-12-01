@@ -104,7 +104,7 @@ struct UnkFrozenAsPlatformInit_b0119 {
     u64 field_0x110;  // two floats
 
     // Grows the vector at +0xd8: the ids are moved bitwise and the old ones released.
-    __attribute__((always_inline)) void ReserveIds(u32 capacity) {
+    inline void ReserveIds(u32 capacity) {
         base::global::CRntVector<base::UnkPooledString>* v = &field_0xd8;
         if (v->capacity >= capacity)
             return;

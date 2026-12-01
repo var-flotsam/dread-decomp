@@ -15,7 +15,7 @@ using base::reflection::CClass;
 // A weak reference to a GUI::CBossRushReport, assigned from another weak reference: it refers to
 // nothing when the other's object is not one.
 
-__attribute__((always_inline)) static inline const CClass* GetClass(UnkWeakTarget* target) {
+inline static inline const CClass* GetClass(UnkWeakTarget* target) {
     return reinterpret_cast<const CClass* (*)(UnkWeakTarget*)>((*reinterpret_cast<void***>(target))[0])(target);
 }
 

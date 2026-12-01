@@ -115,7 +115,7 @@ struct UnkActionSetDtor_b0104 {
     u8 pad_0x60[0x8];
     UnkActionMap_b0104 actions;  // 0x68
 
-    __attribute__((always_inline)) ~UnkActionSetDtor_b0104() {
+    inline ~UnkActionSetDtor_b0104() {
         vtable = &g_unk_7101a9ff78[2];
         if (actions.count) {
             UnkActionNode_b0104* node = actions.first;

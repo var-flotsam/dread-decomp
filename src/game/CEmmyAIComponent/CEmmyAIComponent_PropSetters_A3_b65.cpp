@@ -29,7 +29,7 @@ struct UnkResult_0x18_A3_b65 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T* PickArg_A3_b65(UnkValueSource_A3_b65* src) {
+static inline T* PickArg_A3_b65(UnkValueSource_A3_b65* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);
@@ -127,7 +127,7 @@ UnkResult_0x18_A3_b65 fn_7100565430(void* unused, UnkEmmyPropOwner_A3_b65* owner
 // CEmmyAIComponent::ETargetPerceptionType, base::reflection::TypeObject<CEmmyAIComponent::ETargetPerceptionType, UnkEnumType>::object, and a pointer), each argument null when it
 // holds no value, passed to fn_7100546a30 with the owner actor (+0x30).
 template <class T>
-static inline __attribute__((always_inline)) T* PickArgOrNull_A3_b65(UnkValueSource_A3_b65* src) {
+static inline T* PickArgOrNull_A3_b65(UnkValueSource_A3_b65* src) {
     if (!src->set)
         return nullptr;
     return PickArg_A3_b65<T>(src);
