@@ -4,11 +4,11 @@
 #include "base/reflection/UnkReflStatics.h"
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflRegistryItem;
 using base::reflection::UnkReflRegistryMap;
-base::reflection::UnkReflObject* fn_710023341c(void* owner, const base::global::CStrId& name);
-base::reflection::UnkReflObject* fn_710023348c(void* owner, const base::global::CStrId& name);
+base::reflection::ReflectedObject* fn_710023341c(void* owner, const base::global::CStrId& name);
+base::reflection::ReflectedObject* fn_710023348c(void* owner, const base::global::CStrId& name);
 bool fn_710009d50c(const base::reflection::CClass* cls, const base::reflection::CClass* base);
 const base::reflection::CClass* fn_71004cf318();
 const base::reflection::CClass* fn_71006f3ea0();
@@ -142,7 +142,7 @@ struct UnkRefl_fn_71008a1ed0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008a1ed0> {
     static constexpr const char* name = "ACTIVATABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100906bcc(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -173,7 +173,7 @@ struct UnkRefl_fn_71008a86a8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008a86a8> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100951424(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -229,7 +229,7 @@ struct UnkRefl_fn_71008c3f34;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008c3f34> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710082d5b8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -278,7 +278,7 @@ struct UnkRefl_fn_71008d5d2c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008d5d2c> {
     static constexpr const char* name = "LIGHTING";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008e7274(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -286,7 +286,7 @@ struct UnkRefl_fn_71008d89b0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008d89b0> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008292c4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -327,7 +327,7 @@ struct UnkRefl_fn_71008e0e54;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008e0e54> {
     static constexpr const char* name = "POSITIONALSOUND";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7101149ee0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -403,7 +403,7 @@ struct UnkRefl_fn_71008fbfc0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008fbfc0> {
     static constexpr const char* name = "SIMULATION";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71009058b4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -429,7 +429,7 @@ struct UnkRefl_fn_71009019bc;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009019bc> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100ac2434(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -508,7 +508,7 @@ struct UnkRefl_fn_7100917acc;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100917acc> {
     static constexpr const char* name = "MAGMA_KRAID_PISTON_PLATFORM";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100917f54(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -564,7 +564,7 @@ struct UnkRefl_fn_710091f6bc;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710091f6bc> {
     static constexpr const char* name = "MAGNET_SLIDING_BLOCK_RAIL";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100922b8c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -587,7 +587,7 @@ struct UnkRefl_fn_71009224dc;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009224dc> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710091a864(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -605,7 +605,7 @@ struct UnkRefl_fn_710092482c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710092482c> {
     static constexpr const char* name = "MATERIALFX";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100925fc0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -671,7 +671,7 @@ struct UnkRefl_fn_710094c9ac;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710094c9ac> {
     static constexpr const char* name = "COLLISION MATERIAL CACHE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100798c04(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -722,7 +722,7 @@ struct UnkRefl_fn_710097e23c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710097e23c> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100824cd4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -730,7 +730,7 @@ struct UnkRefl_fn_710097e318;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710097e318> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100821fbc(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -738,7 +738,7 @@ struct UnkRefl_fn_71009ad458;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009ad458> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_710091a864(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -746,7 +746,7 @@ struct UnkRefl_fn_71009ad534;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009ad534> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100951424(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -759,7 +759,7 @@ struct UnkRefl_fn_71009b7f1c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009b7f1c> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_71008259c4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -772,7 +772,7 @@ struct UnkRefl_fn_71009b8c78;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009b8c78> {
     static constexpr const char* name = "NAVMESHITEM";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71009b75a4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -810,7 +810,7 @@ struct UnkRefl_fn_71009c7480;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009c7480> {
     static constexpr const char* name = "ACTIVATABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a46444(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -914,7 +914,7 @@ struct UnkRefl_fn_71009f8450;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71009f8450> {
     static constexpr const char* name = "SHOCKWAVEPOOL";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static void init() { fn_71009f58fc(); }
     static constexpr const CClass& type = g_unk_71727418b8;
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
@@ -1011,7 +1011,7 @@ struct UnkRefl_fn_7100a16450;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a16450> {
     static constexpr const char* name = "SPAWNPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static void init() { fn_7100a15a10(); }
     static constexpr const CClass& type = g_unk_7172744b20;
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
@@ -1093,7 +1093,7 @@ struct UnkRefl_fn_7100a290a8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a290a8> {
     static constexpr const char* name = "ACTIVATABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a259f4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1101,7 +1101,7 @@ struct UnkRefl_fn_7100a29260;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a29260> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a8fbdc(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1109,7 +1109,7 @@ struct UnkRefl_fn_7100a2933c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a2933c> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a8d6d4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1160,7 +1160,7 @@ struct UnkRefl_fn_7100a48b60;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a48b60> {
     static constexpr const char* name = "LOGICSHAPE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100912a38(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1173,7 +1173,7 @@ struct UnkRefl_fn_7100a4df20;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a4df20> {
     static constexpr const char* name = "CAMERARAIL";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100769854(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1181,7 +1181,7 @@ struct UnkRefl_fn_7100a506a8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a506a8> {
     static constexpr const char* name = "SCRIPT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7101139a60(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1189,7 +1189,7 @@ struct UnkRefl_fn_7100a52ca4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a52ca4> {
     static constexpr const char* name = "LA_TRIGGER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710090f02c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1197,7 +1197,7 @@ struct UnkRefl_fn_7100a58cac;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a58cac> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7101161bb4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1205,7 +1205,7 @@ struct UnkRefl_fn_7100a58d88;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a58d88> {
     static constexpr const char* name = "BTOBSERVER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100caaf58(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1249,7 +1249,7 @@ struct UnkRefl_fn_7100a683a4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a683a4> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008dff9c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1310,7 +1310,7 @@ struct UnkRefl_fn_7100a7cee8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a7cee8> {
     static constexpr const char* name = "ELECTRICREACTION";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71007cf884(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1318,7 +1318,7 @@ struct UnkRefl_fn_7100a7cfc4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a7cfc4> {
     static constexpr const char* name = "CUBEMAP";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710079d3b0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1339,7 +1339,7 @@ struct UnkRefl_fn_7100a7eba0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a7eba0> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a7bfc4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1362,7 +1362,7 @@ struct UnkRefl_fn_7100a81ed0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a81ed0> {
     static constexpr const char* name = "SMARTOBJECT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a00014(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1423,7 +1423,7 @@ struct UnkRefl_fn_7100a9312c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100a9312c> {
     static constexpr const char* name = "THERMALREACTION";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a28ca4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1510,7 +1510,7 @@ struct UnkRefl_fn_7100ab1fa8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100ab1fa8> {
     static constexpr const char* name = "CONTROLLER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_71007469b4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1661,7 +1661,7 @@ struct UnkRefl_fn_7100b96bb8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100b96bb8> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710088f184(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1669,7 +1669,7 @@ struct UnkRefl_fn_7100b986bc;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100b986bc> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a9b464(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1677,7 +1677,7 @@ struct UnkRefl_fn_7100b99630;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100b99630> {
     static constexpr const char* name = "ALTERNATIVE_ACTION_PLAYER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100711604(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1685,7 +1685,7 @@ struct UnkRefl_fn_7100b9b6a0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100b9b6a0> {
     static constexpr const char* name = "SPAWNPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a13bd0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1693,7 +1693,7 @@ struct UnkRefl_fn_7100b9d2a0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100b9d2a0> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008acaac(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1701,7 +1701,7 @@ struct UnkRefl_fn_7100ba4680;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100ba4680> {
     static constexpr const char* name = "AI";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71004cf318(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1709,7 +1709,7 @@ struct UnkRefl_fn_7100bc16a4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100bc16a4> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a849c8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1717,7 +1717,7 @@ struct UnkRefl_fn_7100bc7938;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100bc7938> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100ac2434(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1725,7 +1725,7 @@ struct UnkRefl_fn_7100bd46ac;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100bd46ac> {
     static constexpr const char* name = "EMMYVALVE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71007b1ea8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1733,7 +1733,7 @@ struct UnkRefl_fn_7100be8c74;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100be8c74> {
     static constexpr const char* name = "SPAWNGROUP";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a1204c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1741,7 +1741,7 @@ struct UnkRefl_fn_7100be9e7c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100be9e7c> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100aa4b78(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1749,7 +1749,7 @@ struct UnkRefl_fn_7100c9ff5c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100c9ff5c> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100aa9174(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1772,7 +1772,7 @@ struct UnkRefl_fn_7100d7842c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d7842c> {
     static constexpr const char* name = "TRIGGER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a5bab0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1780,7 +1780,7 @@ struct UnkRefl_fn_7100d78508;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d78508> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71010d68bc(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1788,7 +1788,7 @@ struct UnkRefl_fn_7100d785e4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d785e4> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71009dda1c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1796,7 +1796,7 @@ struct UnkRefl_fn_7100d786c0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d786c0> {
     static constexpr const char* name = "CAMERA";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71010df7a0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1804,7 +1804,7 @@ struct UnkRefl_fn_7100d7879c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d7879c> {
     static constexpr const char* name = "GRAB";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710113a334(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1812,7 +1812,7 @@ struct UnkRefl_fn_7100d78878;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d78878> {
     static constexpr const char* name = "AINAVIGATION";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71006f3ea0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1820,7 +1820,7 @@ struct UnkRefl_fn_7100d78954;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d78954> {
     static constexpr const char* name = "AUDIO";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100718718(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1828,7 +1828,7 @@ struct UnkRefl_fn_7100d7c214;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100d7c214> {
     static constexpr const char* name = "BILLBOARD";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_7100726a04(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1836,7 +1836,7 @@ struct UnkRefl_fn_7100da3630;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100da3630> {
     static constexpr const char* name = "USABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100a6b630(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1859,7 +1859,7 @@ struct UnkRefl_fn_7100e0189c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e0189c> {
     static constexpr const char* name = "STARTPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_710116ade8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1877,7 +1877,7 @@ struct UnkRefl_fn_7100e45194;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e45194> {
     static constexpr const char* name = "ACTIVATABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100875a2c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1885,7 +1885,7 @@ struct UnkRefl_fn_7100e455c8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e455c8> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008e45d0(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1893,7 +1893,7 @@ struct UnkRefl_fn_7100e456a4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e456a4> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008259c4(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1901,7 +1901,7 @@ struct UnkRefl_fn_7100e45780;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e45780> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008a5a9c(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1909,7 +1909,7 @@ struct UnkRefl_fn_7100e4585c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e4585c> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71008df5b8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -1917,7 +1917,7 @@ struct UnkRefl_fn_7100e45938;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100e45938> {
     static constexpr const char* name = "GRAPPLEPOINT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710082f310(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2049,7 +2049,7 @@ struct UnkRefl_fn_710106bc20;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710106bc20> {
     static constexpr const char* name = "MODELUPDATER";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100937770(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2072,7 +2072,7 @@ struct UnkRefl_fn_71010dcb7c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71010dcb7c> {
     static constexpr const char* name = "LIFE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023348c(o, n); }
     static const CClass* type() { return fn_710115ddb8(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2095,7 +2095,7 @@ struct UnkRefl_fn_710110d9ec;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710110d9ec> {
     static constexpr const char* name = "FROZEN";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71007fd654(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2103,7 +2103,7 @@ struct UnkRefl_fn_710110dac8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710110dac8> {
     static constexpr const char* name = "MOVEMENT";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_7100ab4404(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2162,7 +2162,7 @@ struct UnkRefl_fn_710113569c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710113569c> {
     static constexpr const char* name = "FROZEN";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_71007f3534(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
@@ -2265,18 +2265,18 @@ struct UnkRefl_fn_7101199e2c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7101199e2c> {
     static constexpr const char* name = "ACTIVATABLE";
-    static UnkReflObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
+    static ReflectedObject* find(void* o, const base::global::CStrId& n) { return fn_710023341c(o, n); }
     static const CClass* type() { return fn_710117f304(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710089af3c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710089f8cc>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008a1ed0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008a1ed0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008a25dc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008a33e8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008a4584>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008a6568>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008a86a8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008a86a8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008a87a8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008a88bc>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008a9ab0>(void*);
@@ -2286,7 +2286,7 @@ template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008bd878>(base
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008bf968>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008bfa7c>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008bfd70>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008c3f34>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008c3f34>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008c402c>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008c5414>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008c8950>();
@@ -2294,15 +2294,15 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<U
 template void base::reflection::refl_Register<UnkRefl_fn_71008c8de8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008caa30>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008d1294>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008d5d2c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008d89b0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008d5d2c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008d89b0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008db848>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008db95c>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008dbddc>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008df2fc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008dfc2c>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008e0914>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008e0e54>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008e0e54>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008e2330>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008e2444>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008e2738>(void*);
@@ -2316,11 +2316,11 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008f1ddc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008f486c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008f9ac4>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008fbfc0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008fbfc0>(void*);
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008fc134>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008fcfb8>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008fd2ac>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009019bc>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009019bc>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100906334>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710090869c>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_710090a728>();
@@ -2334,7 +2334,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100911ed0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100912770>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009145b4>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100917acc>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100917acc>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100917d1c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100919514>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100919ec8>();
@@ -2343,14 +2343,14 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710091cc4c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710091d5f8>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710091ef38>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710091f6bc>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710091f6bc>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710092139c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71009214b0>();
 template void base::reflection::refl_Register<UnkRefl_fn_71009217a4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009224dc>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009224dc>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100922740>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100923018>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710092482c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710092482c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100924924>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100925060>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009257fc>();
@@ -2362,7 +2362,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009373a8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009392f0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710093aff4>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710094c9ac>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710094c9ac>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710094fcf0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009526d8>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100953218>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
@@ -2371,21 +2371,21 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<U
 template void base::reflection::refl_Register<UnkRefl_fn_7100953d64>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710097a688>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710097b87c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710097e23c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710097e318>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009ad458>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009ad534>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710097e23c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710097e318>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009ad458>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009ad534>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009b6c6c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009b7f1c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009b7f1c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009b816c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009b8c78>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009b8c78>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009ba428>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009bcfc0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009c1388>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71009c14c4>();
 template void base::reflection::refl_Register<UnkRefl_fn_71009c26f4>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009c7124>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009c7480>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71009c7480>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009c8590>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009ca53c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009ce2e4>();
@@ -2404,7 +2404,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009f0b04>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009f3310>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009f5530>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTypedHidden<UnkRefl_fn_71009f8450>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTypedHidden<UnkRefl_fn_71009f8450>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009f854c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71009f96e8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a04c04>();
@@ -2422,7 +2422,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a13300>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a146ec>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a150e4>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTypedHidden<UnkRefl_fn_7100a16450>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTypedHidden<UnkRefl_fn_7100a16450>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a178a4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a19008>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a19880>();
@@ -2436,9 +2436,9 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a27d88>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a27ec4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a28b0c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a290a8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a29260>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a2933c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a290a8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a29260>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a2933c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a29434>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a29cc8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a2d5dc>();
@@ -2447,20 +2447,20 @@ template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a4386c>(base
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a449fc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a44b10>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100a44ff4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a4ca04>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a506a8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a52ca4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a58cac>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a506a8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a52ca4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a58cac>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(void*);
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a5e2f4>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a618e4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a619f8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a61cb0>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100a63000>(void*);
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a6618c>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a688fc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a68a10>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100a68d04>(void*);
@@ -2471,15 +2471,15 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<U
 template void base::reflection::refl_Register<UnkRefl_fn_7100a7399c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a77aac>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a78be4>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7cee8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7cfc4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7cee8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7cfc4>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a7db60>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a7e6d8>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7eba0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a7eba0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100a7f20c>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100a7f500>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a80d0c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a81ed0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a81ed0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a82728>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a836f8>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a85774>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
@@ -2490,7 +2490,7 @@ template void base::reflection::refl_Register<UnkRefl_fn_7100a88028>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a8ab30>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a8c550>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a8f760>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a9312c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100a9312c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a932c8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a975ec>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100a9a3f4>();
@@ -2506,7 +2506,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100aac16c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100aaf798>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100ab1c4c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100ab1fa8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100ab1fa8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100ab49b0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100ab8d38>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100abbb98>();
@@ -2535,42 +2535,42 @@ template void base::reflection::refl_Register<UnkRefl_fn_7100ae3300>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100ae360c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100b47c78>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100b481b8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b96bb8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b986bc>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b99630>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b9b6a0>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b9d2a0>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100ba4680>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bc16a4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bc7938>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bd46ac>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100be8c74>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100be9e7c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100c9ff5c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b96bb8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b986bc>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b99630>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b9b6a0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100b9d2a0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100ba4680>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bc16a4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bc7938>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100bd46ac>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100be8c74>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100be9e7c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100c9ff5c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100ca7cb8>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100ca9504>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100cab2d0>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7842c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78508>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d785e4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d786c0>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7879c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78878>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78954>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7c214>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100da3630>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7842c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78508>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d785e4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d786c0>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7879c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78878>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d78954>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100d7c214>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100da3630>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100dce228>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100dcfb6c>(void*);
 template void* base::reflection::refl_GetSingletonPart<UnkRefl_fn_7100df6d84>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e0189c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e0189c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100e16380>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100e165e8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45194>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e455c8>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e456a4>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45780>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e4585c>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45938>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45194>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e455c8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e456a4>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45780>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e4585c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100e45938>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100ea6598>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100ed8b60>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100f112cc>();
@@ -2586,16 +2586,16 @@ template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71010432b0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71010433c0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_71010434d0>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710106bc20>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710106bc20>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010cdd90>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010d0020>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010d477c>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71010dcb7c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71010dcb7c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010dcc94>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010df4f8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71010e68b0>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710110d9ec>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710110dac8>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710110d9ec>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710110dac8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710111216c>();
 template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710111f418>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710111f678>();
@@ -2605,7 +2605,7 @@ template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7101127f2c>(base
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710112c664>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_710112c778>();
 template void base::reflection::refl_Register<UnkRefl_fn_710112f064>(void*);
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7101135884>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7101137f40>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7101139628>();
@@ -2625,4 +2625,4 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71011817ec>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7101181ee0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71011827a8>();
-template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7101199e2c>(void*);
+template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7101199e2c>(void*);

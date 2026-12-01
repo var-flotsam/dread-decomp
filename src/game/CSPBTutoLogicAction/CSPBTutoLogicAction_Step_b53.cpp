@@ -20,7 +20,7 @@ void fn_7100565d38(UnkTutoHandle* handle, UnkTutoHandle** slot);
 
 struct UnkRefl_fn_71005012bc;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71005012bc>(void*);
 
 struct UnkCentralUnitProto;

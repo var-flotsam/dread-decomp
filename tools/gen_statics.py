@@ -210,15 +210,15 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
         head.append(f"    static constexpr const char* name = {refl_attrs.c_string(f['name'])};")
         find, init, isa = calls[:3]
         cls = f["x1_adds"][0]
-        decls |= {f"base::reflection::UnkReflObject* fn_{find:x}(void* owner, const base::global::CStrId& name);",
+        decls |= {f"base::reflection::ReflectedObject* fn_{find:x}(void* owner, const base::global::CStrId& name);",
                   f"const base::reflection::CClass* fn_{init:x}();",
                   f"bool fn_{isa:x}(const base::reflection::CClass* cls, const base::reflection::CClass* base);",
                   f'extern base::reflection::CClass g_unk_{cls:x} __attribute__((visibility("hidden")));'}
-        return head + [f"    static UnkReflObject* find(void* o, const base::global::CStrId& n) {{ return fn_{find:x}(o, n); }}",
+        return head + [f"    static ReflectedObject* find(void* o, const base::global::CStrId& n) {{ return fn_{find:x}(o, n); }}",
                        f"    static void init() {{ fn_{init:x}(); }}",
                        f"    static constexpr const CClass& type = g_unk_{cls:x};",
                        f"    static bool is_a(const CClass* c, const CClass* b) {{ return fn_{isa:x}(c, b); }}", "};",
-                       f"template base::reflection::UnkReflObject* base::reflection::refl_FindTypedHidden<{tag}>(void*);"]
+                       f"template base::reflection::ReflectedObject* base::reflection::refl_FindTypedHidden<{tag}>(void*);"]
     if kind == "singleton_part":
         if "first_imm" not in f or f["calls"][1:2] != [SINGLETON_CTOR]:
             return None
@@ -264,13 +264,13 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
         if len(calls) < 3:
             return None
         find, typ, isa = calls[:3]
-        decls |= {f"base::reflection::UnkReflObject* fn_{find:x}(void* owner, const base::global::CStrId& name);",
+        decls |= {f"base::reflection::ReflectedObject* fn_{find:x}(void* owner, const base::global::CStrId& name);",
                   f"const base::reflection::CClass* fn_{typ:x}();",
                   f"bool fn_{isa:x}(const base::reflection::CClass* cls, const base::reflection::CClass* base);"}
-        return head + [f"    static UnkReflObject* find(void* o, const base::global::CStrId& n) {{ return fn_{find:x}(o, n); }}",
+        return head + [f"    static ReflectedObject* find(void* o, const base::global::CStrId& n) {{ return fn_{find:x}(o, n); }}",
                        f"    static const CClass* type() {{ return fn_{typ:x}(); }}",
                        f"    static bool is_a(const CClass* c, const CClass* b) {{ return fn_{isa:x}(c, b); }}", "};",
-                       f"template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<{tag}>(void*);"]
+                       f"template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<{tag}>(void*);"]
     if kind.startswith("key_flags"):
         if "u32" not in f or "u16" not in f or not (ty := key_type(f, decls)):
             return None
@@ -290,7 +290,7 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
 
 
 PRELUDE = ['#include "base/reflection/UnkReflStatics.h"', "using base::reflection::CClass;",
-           "using base::reflection::CType;", "using base::reflection::UnkReflObject;",
+           "using base::reflection::CType;", "using base::reflection::ReflectedObject;",
            "using base::reflection::UnkReflRegistryItem;", "using base::reflection::UnkReflRegistryMap;"]
 
 # Game code that sends a u32 under a hash (fn_7101176690, with the type id's statics inlined):

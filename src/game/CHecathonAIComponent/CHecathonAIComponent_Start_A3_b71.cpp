@@ -20,7 +20,7 @@ void fn_71005ac994(void* set, void* value);  // removes a value from the set
 
 struct UnkRefl_fn_71005aad7c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
 struct UnkRefl_fn_71005aa108;
 template <>
 void base::reflection::refl_SendTypeId<UnkRefl_fn_71005aa108>(void*);

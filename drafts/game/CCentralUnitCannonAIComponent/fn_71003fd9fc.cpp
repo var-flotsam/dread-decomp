@@ -58,7 +58,7 @@ struct UnkBeamMovement_l3fd9fc {
 
 struct UnkRefl_fn_71003fe0f8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003fe0f8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003fe0f8>(void*);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726c3108;
 extern char g_unk_71016493c8[];

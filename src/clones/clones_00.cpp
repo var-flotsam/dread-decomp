@@ -4542,7 +4542,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_71002fa6cc> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_71002fa6cc>*);
 struct UnkClone_fn_71002fa764;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71002fa764>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_71002fa764>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71002fb83c;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_71002fb83c>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_71002fd6bc;
@@ -4625,7 +4625,7 @@ template <> struct base::UnkRefSlotTraits<UnkClone_fn_710031d208> {
 };
 template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_710031d208>(base::UnkRefHandle*, const base::UnkRefHandle*);
 struct UnkClone_fn_710031dd88;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710031dd88>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710031dd88>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003204ec;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_71003204ec(void* e) {
@@ -4676,7 +4676,7 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_7100331b48> {
 };
 template void base::refl_RefPairArrayDeletingDtor<UnkClone_fn_7100331b48, 0xc, 0x48, 0, 8>(char*);
 struct UnkClone_fn_7100332100;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_7100332100>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_7100332100>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003325cc;
 extern char g_unk_7101a20ed8[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71003325cc> {
@@ -4710,7 +4710,7 @@ template <> struct base::UnkDtorTraits<UnkClone_fn_710033f43c> {
 };
 template void base::refl_ZeroedCtor<UnkClone_fn_710033f43c>(char*);
 struct UnkClone_fn_710033f4d8;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710033f4d8>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710033f4d8>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100342780;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_7100342780>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_7100342a38;
@@ -4797,7 +4797,7 @@ template <> struct base::UnkValueHolderTraits<UnkClone_fn_7100354484> {
 };
 template void base::refl_ValueHolderDeletingDtor(base::UnkValueHolder<UnkClone_fn_7100354484>*);
 struct UnkClone_fn_710035451c;
-template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710035451c>(char*, base::reflection::UnkReflObject*);
+template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710035451c>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_7100354914;
 extern char g_unk_7101a20ed8[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_7100354914> {

@@ -53,7 +53,7 @@ struct UnkHecathonAI_b60 {
 
 struct UnkRefl_fn_71005aad7c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(void*);
 struct UnkPlanktonFX_b44a2;
 void CHecathonPlanktonFXComponent_ClearModelParam(UnkPlanktonFX_b44a2* self);
 

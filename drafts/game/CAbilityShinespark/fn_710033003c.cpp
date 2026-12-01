@@ -33,7 +33,7 @@ struct UnkMatrix44_7100078c9c {
 
 struct UnkRefl_fn_710032df00;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710032df00>(void*);
 
 extern const u64 g_unk_7101648e98;  // reached through the GOT
