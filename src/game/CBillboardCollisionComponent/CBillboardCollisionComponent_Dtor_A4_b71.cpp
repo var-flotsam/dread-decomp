@@ -54,7 +54,7 @@ struct UnkBbTableRel_A4_b71 {
 
 }  // namespace
 
-__attribute__((flatten)) void fn_7100723b6c(char* self) {
+void fn_7100723b6c(char* self) {
     char* vt = reinterpret_cast<char*>(g_unk_7101a6d048);
     *reinterpret_cast<char**>(self) = vt + 0x10;
     *reinterpret_cast<char**>(self + 0x40) = vt + 0x1b8;

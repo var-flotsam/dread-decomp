@@ -24,7 +24,7 @@ struct UnkCaterzillaSegment_b52 {
 };
 static_assert(__builtin_offsetof(UnkCaterzillaSegment_b52, field_0x430) == 0x430, "segment layout");
 
-static inline __attribute__((always_inline)) void CountDown_b52(UnkCaterzillaSegment_b52* self) {
+static inline void CountDown_b52(UnkCaterzillaSegment_b52* self) {
     if (self->field_0x3c0 == 0)
         return;
     --self->field_0x3c0;

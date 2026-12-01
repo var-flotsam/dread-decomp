@@ -55,7 +55,7 @@ struct UnkLiquidPool_A5_b67 {
     UnkPathId_A5_b67 path;  // 0xc18
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b67(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
     if (!arg->type) {
         void* null = nullptr;
         asm("" : "+r"(null));

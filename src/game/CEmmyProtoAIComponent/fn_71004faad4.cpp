@@ -23,7 +23,7 @@ struct UnkCallback {
     void (*field_0x28)();
     u32 field_0x30;
 
-    __attribute__((always_inline)) explicit UnkCallback(UnkComponent_71004faad4* owner) : field_0x0(0), field_0x8(nullptr) {
+    explicit UnkCallback(UnkComponent_71004faad4* owner) : field_0x0(0), field_0x8(nullptr) {
         if (!g_string_pool)
             base::global::EnsureStringPool();
         field_0x8 = &g_string_pool->empty;

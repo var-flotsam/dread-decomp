@@ -36,7 +36,8 @@ UnkUnit1674List* fn_7100b1e1f4(void* a, void* b, bool create) {
     u32* key = static_cast<u32*>(b);
     Unk2_7100b1e1f4* found = nullptr;
     if (self->field_0x10.count) {
-        Unk2_7100b1e1f4** slot = &self->field_0x10.data[*key % self->field_0x10.capacity];
+        u32 index = *key % self->field_0x10.capacity;
+        Unk2_7100b1e1f4** slot = &self->field_0x10.data[index];
         if (slot) {
             found = *slot;
             while (found && found->field_0x0 != *key)
@@ -55,8 +56,10 @@ UnkUnit1674List* fn_7100b1e1f4(void* a, void* b, bool create) {
         list->field_0x20 = GetDefaultAllocator();
         list->field_0x28 = 0x13;
         Unk2_7100b1e1f4** slot = nullptr;
-        if (self->field_0x10.count)
-            slot = &self->field_0x10.data[*key % self->field_0x10.capacity];
+        if (self->field_0x10.count) {
+            u32 index = *key % self->field_0x10.capacity;
+            slot = &self->field_0x10.data[index];
+        }
         Unk2_7100b1e1f4* old = *slot;
         Unk2_7100b1e1f4* node = static_cast<Unk2_7100b1e1f4*>(self->field_0x0->Allocate(0x28, 8, self->field_0x8));
         if (node) {

@@ -20,7 +20,7 @@ struct UnkBoundKeyU32_A5_b64 {
 };
 }  // namespace
 
-static __attribute__((always_inline)) bool Equal_A5_b64(const void* pa, const void* pb) {
+static inline bool Equal_A5_b64(const void* pa, const void* pb) {
     const UnkBoundKeyU32_A5_b64* a = static_cast<const UnkBoundKeyU32_A5_b64*>(pa);
     const UnkBoundKeyU32_A5_b64* b = static_cast<const UnkBoundKeyU32_A5_b64*>(pb);
     const u64& ka = a->Key();

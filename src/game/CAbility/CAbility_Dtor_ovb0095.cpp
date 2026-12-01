@@ -65,7 +65,7 @@ struct UnkAbilityValueHolder_ovb0095 {
     base::reflection::UnkReflValue value;
     UnkClearedPair_ovb0095 pairs[4];
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (int i = 3; i >= 0; --i)
             pairs[i].~UnkClearedPair_ovb0095();
         vtable = &g_unk_7101a225f8[2];
@@ -89,7 +89,7 @@ struct UnkAbility_ovb0095 {
     u8 pad_0x38[0xb0];
     UnkAbilityValueHolder_ovb0095 holders[6];  // 0xe8
 
-    __attribute__((always_inline)) void DestroyMembers() {
+    void DestroyMembers() {
         vtable = &g_unk_7101a223f8[2];
         for (int i = 5; i >= 0; --i)
             holders[i].Destroy();

@@ -19,7 +19,7 @@ struct UnkEmmyNearAI_A3_b64 {
     UnkEmmyNearPart_A3_b64 field_0x14780;
 };
 
-static inline __attribute__((always_inline)) CVector3D Position_A3_b64(const UnkActor* a) {
+static inline CVector3D Position_A3_b64(const UnkActor* a) {
     CVector3D v;
     v.x = a->field_0x44;
     v.y = a->field_0x54;
@@ -28,7 +28,7 @@ static inline __attribute__((always_inline)) CVector3D Position_A3_b64(const Unk
 }
 
 template <class T>
-static inline __attribute__((always_inline)) const T* Addr_A3_b64(const T& value) {
+static inline const T* Addr_A3_b64(const T& value) {
     return &value;
 }
 

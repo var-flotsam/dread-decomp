@@ -47,7 +47,7 @@ struct UnkCollisionComponent {
     bool field_0x128;
 };
 
-static inline __attribute__((always_inline)) void InitCollision(UnkCollisionComponent* self) {
+static inline void InitCollision(UnkCollisionComponent* self) {
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101a79c50 + 2;
     self->field_0x40 = g_unk_7101a79c50 + 55;

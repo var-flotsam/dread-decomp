@@ -64,7 +64,7 @@ struct UnkDoorShieldStore_A4_b76 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) UnkDoorShieldValue_A4_b76* Find(const UnkProperty& property) {
+    UnkDoorShieldValue_A4_b76* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

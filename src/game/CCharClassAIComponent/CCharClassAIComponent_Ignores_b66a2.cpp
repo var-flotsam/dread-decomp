@@ -8,7 +8,7 @@ struct UnkIdList_b66a2 {
     u32 count;
 };
 
-static inline __attribute__((always_inline)) bool UnkIdListContains_b66a2(const UnkIdList_b66a2& list, const u64& id) {
+static inline bool UnkIdListContains_b66a2(const UnkIdList_b66a2& list, const u64& id) {
     for (u32 i = 0; i < list.count; i++) {
         if (list.data[i] == id) {
             return true;
