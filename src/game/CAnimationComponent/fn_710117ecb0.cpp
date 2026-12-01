@@ -16,7 +16,6 @@ void fn_710117ecb0(base::UnkCountedDeferredWalk<void>* walk) {
         return;
     for (u32 i = 0; i < listeners->pending_remove.count; ++i)
         listeners->items.Remove(*fn_710117ee74(&listeners->pending_remove, i));
-    // Cleared through an untyped store: the original reloads the walk's pointer after it.
     listeners->pending_remove.count = 0;
     listeners = walk->set;
     for (u32 i = 0; i < listeners->pending_add.count; ++i)

@@ -47,9 +47,7 @@ u32 fn_710067d4a4(UnkSclawkAIComponent* self, u32* out, void* arg2, UnkSclawkHit
         {
             UnkSclawkId_ovb0125 id(fn_7101177ae8(anim, 0xf4061ff25a2163d6)->data);
             if (id.Hash() != 0x1cdf12aa84de383c && !(info->flags & 0x8011020)) {
-                // An untyped store: the original reloads the string pool after it.
-                u32 one = 1;
-                *out = one;
+                *out = 1;
                 handled = true;
             }
         }

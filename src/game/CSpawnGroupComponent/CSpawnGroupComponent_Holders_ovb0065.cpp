@@ -705,7 +705,6 @@ void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    // The slot is written bitwise: the original reloads the count after the writes.
     UnkWeakHandle** slot = &v.data[v.count].p;
     *slot = {};
     UnkWeakHandle* p = ref.p;

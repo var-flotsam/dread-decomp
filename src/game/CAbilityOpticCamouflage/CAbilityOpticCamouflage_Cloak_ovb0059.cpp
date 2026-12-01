@@ -213,7 +213,6 @@ void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
             for (;;) {
             }
         fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(self), capacity);
-        // The slot is written bitwise: the original reloads the count after the writes.
         UnkWeakHandle** slot = &self->data[self->count].p;
         *slot = {};
         UnkWeakHandle* p = it->p;
