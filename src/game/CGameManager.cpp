@@ -441,7 +441,7 @@ static inline void SetProgressFlag(CBlackboard* blackboard) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, s_progress)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
         }
@@ -787,7 +787,7 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkLoadCallback* callbac
                 if (CBlackboard::CSection* section = fn_71010472e0(blackboard, *reinterpret_cast<CStrId*>(table.pad_0x0 + 0x1148))) {
                     if (!blackboard->field_0xe8) {
                         UnkTypedValue v;
-                        v.type = fn_7100014768();
+                        v.type = base::reflection::ValueType<s32>();
                         v.value = &value;
                         fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
                     }
@@ -1185,7 +1185,7 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     if (!blackboard)
         return;
     auto* values = reinterpret_cast<UnkGameManagerProfileValues*>(self);
-    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758bb0), fn_7100014768, *reinterpret_cast<s32*>(&g_unk_7101a20300));
+    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758bb0), base::reflection::ValueType<s32>, *reinterpret_cast<s32*>(&g_unk_7101a20300));
     UnkBufferString<0x80, g_unk_7101a1b750> start_name;
     CRntString_Assign(start_name.Str(), start);
     if (!start_name.Str()->data || !start_name.Str()->data[0]) {
@@ -1203,7 +1203,7 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395c38(s, &id, current.Str());
         if (CRntString_KeysDiffer(current.Str(), name))
-            SetValue(blackboard, section, DefId(g_unk_7172759a90), fn_7100007f84, *name);
+            SetValue(blackboard, section, DefId(g_unk_7172759a90), base::reflection::ValueType<CRntString>, *name);
     }
     if (StringBuffer_Differs(reinterpret_cast<char*>(start_name.Str()), "[MANTAIN]"))
         SetValue(blackboard, section, DefId(g_unk_7172759a50), TRntString128Type, start_name);
@@ -1215,19 +1215,19 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
         f32 stored = 0.0f;
         GetFloat(blackboard, TableId(0x1148), DefId(g_unk_7172758cf0), &stored);
         if (__builtin_fabsf(values->field_0x730 - stored) >= 1.0f)
-            SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758cf0), fn_710000abbc, Value730(self));
+            SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758cf0), base::reflection::ValueType<f32>, Value730(self));
     }
     f32 stored_0x734 = 0.0f;
     GetFloat(blackboard, TableId(0x1148), DefId(g_unk_7172758d30), &stored_0x734);
     if (__builtin_fabsf(values->field_0x734 - stored_0x734) >= 1.0f)
-        SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758d30), fn_710000abbc, Value734(self));
+        SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758d30), base::reflection::ValueType<f32>, Value734(self));
     f32 stored_0x738 = 0.0f;
     GetFloat(blackboard, TableId(0x1148), DefId(g_unk_7172758d70), &stored_0x738);
     f32 value_0x738 = values->field_0x738;
     if (__builtin_fabsf(value_0x738 - stored_0x738) >= 1.0f)
-        SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758d70), fn_710000abbc, value_0x738);
-    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758db0), fn_7100014768, fn_7100dfb930());
-    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758cb0), fn_7100007f84, fn_7100dfb330(self));
+        SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758d70), base::reflection::ValueType<f32>, value_0x738);
+    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758db0), base::reflection::ValueType<s32>, fn_7100dfb930());
+    SetValue(blackboard, TableId(0x1148), DefId(g_unk_7172758cb0), base::reflection::ValueType<CRntString>, fn_7100dfb330(self));
     fn_7100ca7a60(self->field_0x1af8, blackboard, &static_cast<const CStrId&>(ScenarioSection(self)));
 }
 

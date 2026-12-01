@@ -92,9 +92,9 @@ extern char g_unk_7172712430[];
 void CBreakableTileGroupComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172713268.ids);
     InitId(&g_unk_7172711530, "TILEGROUP");
-    InitProperty(&g_unk_7172711538, g_unk_7101a6e558, g_unk_71726db788, "TileStates", TypeOf<fn_7100007f84>(),
+    InitProperty(&g_unk_7172711538, g_unk_7101a6e558, g_unk_71726db788, "TileStates", TypeOf<base::reflection::ValueType<base::global::CRntString>>(),
                  fn_710075d124, fn_71007534a8);
-    InitProperty(&g_unk_7172711560, g_unk_7101a6e558, g_unk_71726db788, "FakeHusks", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_7172711560, g_unk_7101a6e558, g_unk_71726db788, "FakeHusks", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_710075d124, fn_71007534a8);
     InitPropertyEx(&g_unk_7172711588, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "MINIMAP_TILES", &g_unk_71727122c0,
                   fn_71004fd2cc, fn_71004fa3b8);

@@ -92,7 +92,7 @@ __attribute__((always_inline)) static inline void InitEnum(UnkReflType* type, co
 __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType* type, UnkConverter& to_int,
                                                                      void (*to_int_fn)(), UnkConverter& from_int,
                                                                      void (*from_int_fn)(),
-                                                                     UnkReflType* (*int_type)() = refl_TypeOf<fn_7100014768>) {
+                                                                     UnkReflType* (*int_type)() = refl_TypeOf<base::reflection::ValueType<s32>>) {
     to_int = {type->info->field_0x30, int_type()->info->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(&to_int);
     from_int = {int_type()->info->field_0x30, type->info->field_0x30, from_int_fn, nullptr};

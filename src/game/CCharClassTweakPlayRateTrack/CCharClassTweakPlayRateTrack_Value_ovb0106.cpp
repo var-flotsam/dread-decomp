@@ -60,7 +60,7 @@ static inline bool Get(UnkPlayRateObject_ovb0106* obj, u64 key, f32* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkPlayRateValue_ovb0106 value = {fn_710000abbc(), out};
+    UnkPlayRateValue_ovb0106 value = {base::reflection::ValueType<f32>(), out};
     if (UnkPlayRateField_ovb0106* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

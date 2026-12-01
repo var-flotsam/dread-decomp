@@ -29,7 +29,7 @@ static inline __attribute__((always_inline)) UnkReflValue InvokeInt2_A6u_b63(cha
     void* first = ArgPtr_A6u_b63(&a[0], first_type);
     void* second = ArgPtr_A6u_b63(&a[1], a[1].type);
     s32 result = fn(self, first, second);
-    const CType* int_type = fn_7100014768();
+    const CType* int_type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

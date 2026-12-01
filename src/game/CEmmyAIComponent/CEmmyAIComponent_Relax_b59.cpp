@@ -65,7 +65,7 @@ static inline void SetSectionId(CBlackboard* blackboard, const CStrId& section, 
                                 UnkTypedValue& v) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_7100009658();
+            v.type = base::reflection::ValueType<CStrId>();
             v.value = value;
             fn_7100332c80(s, name, &v);
         }

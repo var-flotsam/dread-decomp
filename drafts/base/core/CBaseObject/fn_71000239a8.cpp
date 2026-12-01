@@ -102,7 +102,7 @@ bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* fie
 
     switch (fn_7100024140(from->type)) {
     case 'b':
-        return CopyAs<bool, fn_710000d228>(from, &source, to, &target);
+        return CopyAs<bool, base::reflection::ValueType<bool>>(from, &source, to, &target);
     case 'e': {
         UnkReflValue value;
         value.data = nullptr;
@@ -121,25 +121,25 @@ bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* fie
         break;
     }
     case 'f':
-        return CopyAs<f32, fn_710000abbc>(from, &source, to, &target);
+        return CopyAs<f32, base::reflection::ValueType<f32>>(from, &source, to, &target);
     case 'i':
-        return CopyAs<s32, fn_7100014768>(from, &source, to, &target);
+        return CopyAs<s32, base::reflection::ValueType<s32>>(from, &source, to, &target);
     case 's': {
         CRntString value(g_empty_text);
-        UnkCopyRef arg = {fn_7100007f84(), &value};
+        UnkCopyRef arg = {base::reflection::ValueType<CRntString>(), &value};
         if (GetField(from, &source, &arg)) {
-            arg.type = fn_7100007f84();
+            arg.type = base::reflection::ValueType<CRntString>();
             arg.ptr = &value;
             return SetField(to, &target, &arg);
         }
         break;
     }
     case 'v':
-        return CopyAs<base::math::CVector3D, fn_71000246e4>(from, &source, to, &target);
+        return CopyAs<base::math::CVector3D, base::reflection::ValueType<base::math::CVector3D>>(from, &source, to, &target);
     case 'w':
-        return CopyAs<base::math::CVector4D, fn_71000248c4>(from, &source, to, &target);
+        return CopyAs<base::math::CVector4D, base::reflection::ValueType<base::math::CVector4D>>(from, &source, to, &target);
     case 'y':
-        return CopyAs<base::math::CVector2D, fn_7100024504>(from, &source, to, &target);
+        return CopyAs<base::math::CVector2D, base::reflection::ValueType<base::math::CVector2D>>(from, &source, to, &target);
     }
     return false;
 }

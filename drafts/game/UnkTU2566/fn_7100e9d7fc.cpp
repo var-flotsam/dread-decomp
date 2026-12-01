@@ -161,7 +161,7 @@ void fn_7100e9d7fc(UnkMapData* map) {
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_710000d228();
+                    v.type = base::reflection::ValueType<bool>();
                     v.value = &value;
                     fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
                 }
@@ -177,7 +177,7 @@ void fn_7100e9d7fc(UnkMapData* map) {
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_710000d228();
+                    v.type = base::reflection::ValueType<bool>();
                     v.value = &value;
                     fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
                 }

@@ -44,10 +44,10 @@ static inline bool Assign(const CType* type, UnkTypedRef* dst, UnkTypedRef src) 
 
 // The kind and the name the callers pass (as to fn_71000ee9fc) are not read here.
 bool fn_710000fbb0(CRntFile* file, u32, UnkTypedRef* value, const base::global::CStrId*) {
-    if (value->type == fn_710000fd7c()) {
+    if (value->type == base::reflection::ValueType<CName>()) {
         CName name(UnkNameHash(), -1);
         CRntFile_Read(file, &name, sizeof(name), 1);
-        Assign(value->type, value, {fn_710000fd7c(), &name});
+        Assign(value->type, value, {base::reflection::ValueType<CName>(), &name});
         return true;
     }
     if (fn_710009d50c(value->type, static_cast<const CType*>(fn_710000ffd0()))) {
@@ -60,10 +60,10 @@ bool fn_710000fbb0(CRntFile* file, u32, UnkTypedRef* value, const base::global::
             return fn_710007c70c(file, buffer->data, size) == buffer->size;
         }
     }
-    if (fn_710009d52c(value->type, fn_71000081e8())) {
+    if (fn_710009d52c(value->type, base::reflection::ValueType<const char*>())) {
         const char* text = nullptr;
         CRntFile_ReadCString(file, &text);
-        Assign(value->type, value, {fn_71000081e8(), &text});
+        Assign(value->type, value, {base::reflection::ValueType<const char*>(), &text});
         return true;
     }
     if (file->position >= file->size)

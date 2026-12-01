@@ -105,7 +105,7 @@ static inline void StoreFlag(CBlackboard* data, UnkPropertyName* name) {
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(section, name, &v);
         }

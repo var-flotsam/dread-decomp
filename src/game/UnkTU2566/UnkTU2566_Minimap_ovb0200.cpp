@@ -289,7 +289,7 @@ void fn_7100e9cbac(void* world, const CStrId* current, CStrId* id, bool flag) {
     UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, *id);
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
         }
@@ -349,7 +349,7 @@ u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::ReflectedObject* object
         position.z = z;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_71000246e4();
+                v.type = base::reflection::ValueType<base::math::CVector3D>();
                 v.value = &position;
                 fn_7100332c80(s, (UnkPropertyName*)&g_unk_71727ca210.qid.id, &v);
             }
@@ -460,7 +460,7 @@ void fn_7100e9128c(UnkMinimapTunable_b0200* self) {
     UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkNamedDef_b0200c&>(g_unk_71727c9f88), self->name);
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71727cc990)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &self->flag;
             fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
         }

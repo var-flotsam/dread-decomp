@@ -40,13 +40,13 @@ void RegisterESoundGroupIdsEnumType() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7108b6c5a0, &base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object);
     void* a = base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object.desc_0x8->field_0x30;
-    void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7108b6c5a8.from = a;
     g_unk_7108b6c5a8.to = b;
     g_unk_7108b6c5a8.convert = fn_71001069b4;
     g_unk_7108b6c5a8.next = nullptr;
     fn_71000a16c4(&g_unk_7108b6c5a8);
-    void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     void* d = base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object.desc_0x8->field_0x30;
     g_unk_7108b6c5c8.from = c;
     g_unk_7108b6c5c8.to = d;

@@ -93,7 +93,7 @@ void fn_71007717c0(UnkCentralUnit_b49* self) {
             UnkCentralUnitValue_b49* name = self->Find(g_unk_71727141f8);
             u32 value = state;
             if (!blackboard->field_0xe8) {
-                v.type = fn_7100014768();
+                v.type = base::reflection::ValueType<s32>();
                 v.value = &value;
                 fn_7100332c80(section, &name->name, &v);
             }
@@ -104,7 +104,7 @@ void fn_71007717c0(UnkCentralUnit_b49* self) {
         if (known || done) {
             UnkCentralUnitValue_b49* name = self->Find(g_unk_7172714220);
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &done;
                 fn_7100332c80(section, &name->name, &v);
             }

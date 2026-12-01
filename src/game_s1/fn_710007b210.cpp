@@ -48,13 +48,13 @@ void ETransformSpaceAndEMaxAxis_InitStatics() {
     fn_710009ec00(g_unk_7101d58a18, &base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d58a20.from = a;
         g_unk_7101d58a20.to = b;
         g_unk_7101d58a20.convert = fn_710007b0f4;
         g_unk_7101d58a20.next = nullptr;
         fn_71000a16c4(&g_unk_7101d58a20);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58a40.from = c;
         g_unk_7101d58a40.to = d;
@@ -70,13 +70,13 @@ void ETransformSpaceAndEMaxAxis_InitStatics() {
     fn_710009ec00(g_unk_7101d58b78, &base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d58b80.from = a;
         g_unk_7101d58b80.to = b;
         g_unk_7101d58b80.convert = fn_710007b10c;
         g_unk_7101d58b80.next = nullptr;
         fn_71000a16c4(&g_unk_7101d58b80);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58ba0.from = c;
         g_unk_7101d58ba0.to = d;

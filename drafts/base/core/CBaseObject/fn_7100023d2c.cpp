@@ -91,31 +91,31 @@ bool fn_7100023d2c(ReflectedObject* self, UnkReadField* field, CRntFile* file) {
     }
     case 'b': {
         bool value;  // read from the file
-        return ReadInto<bool, fn_710000d228>(self, field, file, value);
+        return ReadInto<bool, base::reflection::ValueType<bool>>(self, field, file, value);
     }
     case 'f': {
         f32 value;  // read from the file
-        return ReadInto<f32, fn_710000abbc>(self, field, file, value);
+        return ReadInto<f32, base::reflection::ValueType<f32>>(self, field, file, value);
     }
     case 'i': {
         s32 value;  // read from the file
-        return ReadInto<s32, fn_7100014768>(self, field, file, value);
+        return ReadInto<s32, base::reflection::ValueType<s32>>(self, field, file, value);
     }
     case 's': {
         const char* text;
         CRntFile_ReadCString(file, &text);
         UnkReadRef obj = {self->refl_GetDynamicClass(), self};
         CRntString value(text);
-        UnkReadRef arg = {fn_7100007f84(), &value};
+        UnkReadRef arg = {base::reflection::ValueType<CRntString>(), &value};
         return SetField(field, &obj, &arg);
     }
     case 'w': {
         base::math::CVector4D value = {0.0f, 0.0f, 0.0f, 0.0f};
-        return ReadInto<base::math::CVector4D, fn_71000248c4>(self, field, file, value);
+        return ReadInto<base::math::CVector4D, base::reflection::ValueType<base::math::CVector4D>>(self, field, file, value);
     }
     case 'y': {
         base::math::CVector2D value = {0.0f, 0.0f};
-        return ReadInto<base::math::CVector2D, fn_7100024504>(self, field, file, value);
+        return ReadInto<base::math::CVector2D, base::reflection::ValueType<base::math::CVector2D>>(self, field, file, value);
     }
     case 'e': {
         const char* name;
@@ -136,11 +136,11 @@ bool fn_7100023d2c(ReflectedObject* self, UnkReadField* field, CRntFile* file) {
     }
     case 'u': {
         u32 value;  // read from the file
-        return ReadInto<u32, fn_7100005178>(self, field, file, value);
+        return ReadInto<u32, base::reflection::ValueType<u32>>(self, field, file, value);
     }
     case 'v': {
         base::math::CVector3D value = {0.0f, 0.0f, 0.0f};
-        return ReadInto<base::math::CVector3D, fn_71000246e4>(self, field, file, value);
+        return ReadInto<base::math::CVector3D, base::reflection::ValueType<base::math::CVector3D>>(self, field, file, value);
     }
     }
     return false;

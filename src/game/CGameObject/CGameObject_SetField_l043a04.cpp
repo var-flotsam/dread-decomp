@@ -99,7 +99,7 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
     switch (name[0]) {
     case 'b': {
         bool value = fn_71010a4900(L, mode) != 0;
-        return Set_l043a04<fn_710000d228>(controller, Hash_l043a04(name), &value);
+        return Set_l043a04<base::reflection::ValueType<bool>>(controller, Hash_l043a04(name), &value);
     }
     case 'e': {
         const char* text = luaL_checklstring(L, mode, nullptr);
@@ -127,21 +127,21 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
     }
     case 'f': {
         f32 value = luaL_checknumber(L, mode);
-        return Set_l043a04<fn_710000abbc>(controller, Hash_l043a04(name), &value);
+        return Set_l043a04<base::reflection::ValueType<f32>>(controller, Hash_l043a04(name), &value);
     }
     case 'i': {
         s32 value = luaL_checkinteger(L, mode);
-        return Set_l043a04<fn_7100014768>(controller, Hash_l043a04(name), &value);
+        return Set_l043a04<base::reflection::ValueType<s32>>(controller, Hash_l043a04(name), &value);
     }
     case 's': {
         const char* text = luaL_checklstring(L, mode, nullptr);
         u64 key = Hash_l043a04(name);
         CRntString value(text);
-        return Set_l043a04<fn_7100007f84>(controller, key, &value);
+        return Set_l043a04<base::reflection::ValueType<CRntString>>(controller, key, &value);
     }
     case 'v': {
         char* value = fn_71010c1050(reinterpret_cast<char*>(L), mode);
-        return Set_l043a04<fn_71000246e4>(controller, Hash_l043a04(name), value);
+        return Set_l043a04<base::reflection::ValueType<base::math::CVector3D>>(controller, Hash_l043a04(name), value);
     }
     }
     return false;

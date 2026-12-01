@@ -392,7 +392,7 @@ UnkReflValue fn_710117bef8(char* obj, UnkReflValue* const* args) {
     u64 id = *refl_ArgValue<u64>(&a[0]);
     const bool* skipBusy = refl_ArgValue<bool>(&a[1]);
     bool v = target->IsPlaying(id, *skipBusy);
-    const CType* type = fn_710000d228();
+    const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -449,7 +449,7 @@ bool CAnimationComponent_ScriptTestPlayingTracksForClassName(UnkAnimComponent_b1
     if (!entry || !fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100096100()))
         return true;
     bool playing = self->IsPlayingClass(reinterpret_cast<const CClass*>(entry));
-    SetValue(out, fn_710000d228(), &playing);
+    SetValue(out, base::reflection::ValueType<bool>(), &playing);
     return true;
 }
 

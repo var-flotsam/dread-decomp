@@ -83,7 +83,7 @@ void fn_7101110e18(UnkTimerSelf2_r* self, f32 dt) {
         f32 out = next;
         if (CBlackboard::CSection* s = fn_71010472e0(bb, g_unk_71726b7cb8)) {
             if (!bb->field_0xe8) {
-                tv.type = fn_710000abbc();
+                tv.type = base::reflection::ValueType<f32>();
                 tv.value = &out;
                 fn_7100332c80(s, &g_unk_7172a06338, &tv);
             }

@@ -104,7 +104,7 @@ void fn_7100518684(UnkEmmySearchingAction_l518684* self) {
         self->animation = id.data->Key();
         if (CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
             if (!blackboard->field_0xe8) {
-                value.type = fn_7100009658();
+                value.type = base::reflection::ValueType<CStrId>();
                 value.value = &g_empty_str_id;
                 fn_7100332c80(section, &g_unk_71726df1b0, &value);
             }

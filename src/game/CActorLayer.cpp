@@ -116,7 +116,7 @@ static inline void AddHook(CClass* cls, const char* name, void (*setup)(CFunctio
 void fn_71002584a0(CClass* cls) {
     // A class attribute: a list holding one string id, "sName".
     TypeAttributes(cls)->AddTyped<UnkReflAnyList, AnyListType>(
-        fn_710025d550(), UnkReflAnyList(UnkReflAnyValue(CStrId("sName", true), fn_7100009658())));
+        fn_710025d550(), UnkReflAnyList(UnkReflAnyValue(CStrId("sName", true), base::reflection::ValueType<CStrId>())));
 
     // Each dictionary member's getter function returns the dictionary by reference.
     DREAD_REFLECTED_FUNCTION_OF("_m_dctSublayers_GetterFunction", TypeOf(g_unk_71726a0628), ByReference, fn_7100260928);

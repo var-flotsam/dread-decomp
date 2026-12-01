@@ -75,7 +75,7 @@ bool fn_71000f2af4(UnkTypedRefWriter_ovb0243* self) {
             if (context->source) {
                 UnkReflValue value = fn_71000e8044(context->source->field_0x80, base::reflection::attr::bBinaryDumpable());
                 if (value.type) {
-                    if (fn_710009d50c(reinterpret_cast<const CType*>(value.type), fn_710000d228())) {
+                    if (fn_710009d50c(reinterpret_cast<const CType*>(value.type), base::reflection::ValueType<bool>())) {
                         void* address = value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8
                                             ? value.data
                                             : &value;

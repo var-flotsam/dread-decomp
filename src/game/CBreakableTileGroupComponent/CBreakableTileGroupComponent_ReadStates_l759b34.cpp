@@ -62,7 +62,7 @@ inline char CharAt(const CRntString* text, s32 index) {
 inline void SetSectionBool(CBlackboard* blackboard, CBlackboard::CSection* section, UnkPropertyName* name, bool* value) {
     if (!blackboard->field_0xe8) {
         UnkTypedValue typed;
-        typed.type = fn_710000d228();
+        typed.type = base::reflection::ValueType<bool>();
         typed.value = value;
         fn_7100332c80(section, name, &typed);
     }

@@ -273,7 +273,7 @@ static inline void SetFlag_b0162(UnkPropertyEx<>& property) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!manager->field_0x968.field_0xe8) {
             UnkTypedValue typed;
-            typed.type = fn_710000d228();
+            typed.type = base::reflection::ValueType<bool>();
             typed.value = &value;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&qid), &typed);
         }

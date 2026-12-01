@@ -59,7 +59,7 @@ static inline bool Get(UnkBoostObject_l305c24* obj, const u64& key, f32* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkBoostValue_l305c24 value = {fn_710000abbc(), out};
+    UnkBoostValue_l305c24 value = {base::reflection::ValueType<f32>(), out};
     if (UnkBoostField_l305c24* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

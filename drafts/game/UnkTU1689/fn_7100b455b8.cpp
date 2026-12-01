@@ -1,7 +1,7 @@
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflTypeOf.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CSpawnerActorBlueprint.h"
@@ -86,7 +86,7 @@ void fn_7100b455b8(Unk4_7100b455b8* self) {
     CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71727cc990);
     if (section && !manager->field_0xa50) {
         bool* flag = &self->field_0x8e8;
-        UnkTypedValue value = {fn_710000d228(), flag};
+        UnkTypedValue value = {base::reflection::ValueType<bool>(), flag};
         fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(id), &value);
     }
 

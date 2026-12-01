@@ -14,14 +14,14 @@ template <> base::reflection::CType base::reflection::TypeObject<cutscene::ETake
 struct UnkIdTypePair;
 template <>
 struct base::UnkPushPairTraits<UnkIdTypePair> {
-    static void* first() { return const_cast<reflection::CType*>(fn_7100009658()); }
+    static void* first() { return const_cast<reflection::CType*>(base::reflection::ValueType<base::global::CStrId>()); }
     static void* second() { return &g_unk_7101d4ec50; }
 };
 
 struct UnkU32TypePair;
 template <>
 struct base::UnkPushPairTraits<UnkU32TypePair> {
-    static void* first() { return const_cast<reflection::CType*>(fn_7100005178()); }
+    static void* first() { return const_cast<reflection::CType*>(base::reflection::ValueType<u32>()); }
     static void* second() { return &g_unk_7108b6da30; }
 };
 
@@ -36,7 +36,7 @@ __attribute__((flatten)) void fn_710011e050(char* self) { base::refl_PushPair<Un
 struct UnkU32TypePairB;
 template <>
 struct base::UnkPushPairTraits<UnkU32TypePairB> {
-    static void* first() { return const_cast<reflection::CType*>(fn_7100005178()); }
+    static void* first() { return const_cast<reflection::CType*>(base::reflection::ValueType<u32>()); }
     static void* second() { return &base::reflection::TypeObject<cutscene::ETakePlayMode>::object; }
 };
 

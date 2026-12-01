@@ -26,7 +26,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const base::global::C
     bool copy = value;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &copy;
             fn_7100332c80(s, name, &v);
         }

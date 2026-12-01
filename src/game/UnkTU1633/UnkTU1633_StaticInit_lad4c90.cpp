@@ -50,14 +50,14 @@ void fn_7100ad4c90() {
     callbacks.field_0x38 = nullptr;
     fn_7100000250(fn_710023ae38, &callbacks, &g_unk_7101a19000);
 
-    new (&g_unk_7172756b40) UnkValue(CStrId("ActorLnk", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172756b40) UnkValue(CStrId("ActorLnk", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172756b40, &g_unk_7101a19000);
-    new (&g_unk_7172756b50) UnkValue(CStrId("Int32", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172756b50) UnkValue(CStrId("Int32", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172756b50, &g_unk_7101a19000);
-    new (&g_unk_7172756b60) UnkValue(CStrId("UInt32", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172756b60) UnkValue(CStrId("UInt32", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172756b60, &g_unk_7101a19000);
-    new (&g_unk_7172756b70) UnkValue(CStrId("SizeT", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172756b70) UnkValue(CStrId("SizeT", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172756b70, &g_unk_7101a19000);
-    new (&g_unk_7172756b80) UnkValue(CStrId("Float32", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172756b80) UnkValue(CStrId("Float32", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172756b80, &g_unk_7101a19000);
 }
