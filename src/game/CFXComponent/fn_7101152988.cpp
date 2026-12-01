@@ -33,8 +33,6 @@ struct UnkFXEffectEntry_l152988 {
     u8 pad_0x18[8];
 };
 
-struct UnkFXList_l1579c8;
-void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity);
 
 struct UnkFXEffectList_l152988 {
     UnkFXEffectEntry_l152988* values;

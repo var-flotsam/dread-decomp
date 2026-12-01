@@ -32,6 +32,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CSpawnGroupComponent.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkCameraCtrl.h"
 #include "base/input/UnkRumbleManager.h"
 #include "game/UnkCollisionFileReader.h"
@@ -274,16 +275,6 @@ void fn_7100ee400c(CSubAreaManager* self);
 CFilePathStrId fn_7100e01d98(UnkGameManager* self, const CStrId& scenario, const CStrId& name, const CStrId& ext);
 // The extension of the file read last.
 extern CStrId g_unk_71729daef0 __attribute__((visibility("hidden")));
-
-// An id built from a string out of line, released like CStrId.
-struct UnkBuiltId {
-    union {
-        CStrId id;
-    };
-
-    explicit UnkBuiltId(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkBuiltId() { id.~CStrId(); }
-};
 
 // The pooled data behind a file-path id as its text accessor sees it: the text at +0x10 and a
 // count of the reads at +0x44.

@@ -7,6 +7,6 @@
 
 struct UnkTunableReflValue : base::reflection::UnkReflValue {
     UnkTunableReflValue() {}
-    UnkTunableReflValue(const base::reflection::UnkReflValue& value) : UnkReflValue(value) {}
+    UnkTunableReflValue(const base::reflection::UnkReflValue& value) : base::reflection::UnkReflValue(value) {}
     ~UnkTunableReflValue() { fn_71000a1c60(this); }
 };

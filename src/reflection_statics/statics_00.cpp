@@ -188,7 +188,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100005070> {
     static constexpr const char* name = "Version";
     static const CType* type() { return fn_7100005178(); }
     static constexpr u32 targets = 0x1;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100007e80;
 template <>
@@ -203,7 +202,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710000bf80> {
     static constexpr const char* name = "Persistence";
     static const CType* type() { return &g_unk_7101d679f0; }
     static constexpr u32 targets = 0x3;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710000d120;
 template <>
@@ -211,7 +209,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710000d120> {
     static constexpr const char* name = "_EditorOnly";
     static const CType* type() { return fn_710000d228(); }
     static constexpr u32 targets = 0xf;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100011040;
 template <>
@@ -219,7 +216,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100011040> {
     static constexpr const char* name = "sBinaryDeserialize";
     static const CType* type() { return fn_7100009658(); }
     static constexpr u32 targets = 0x1;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710001b9f0;
 template <>
@@ -234,7 +230,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100026bf0> {
     static constexpr const char* name = "sSerializationType";
     static const CType* type() { return fn_7100009658(); }
     static constexpr u32 targets = 0x1;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710008f920;
 template <>
@@ -242,7 +237,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710008f920> {
     static constexpr const char* name = "Name";
     static const CType* type() { return fn_7100009658(); }
     static constexpr u32 targets = 0x8;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710008fa30;
 template <>
@@ -341,7 +335,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100090800> {
     static constexpr const char* name = "bBinaryDumpable";
     static const CType* type() { return fn_710000d228(); }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100090910;
 template <>
@@ -349,7 +342,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100090910> {
     static constexpr const char* name = "IsLink";
     static const CType* type() { return fn_710000d228(); }
     static constexpr u32 targets = 0x1;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100090a20;
 template <>
@@ -371,7 +363,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100090c40> {
     static constexpr const char* name = "CharEditorVisible";
     static const CType* type() { return fn_710000d228(); }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100090d50;
 template <>
@@ -666,7 +657,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710025daa0> {
     static constexpr const char* name = "eLinkTarget";
     static const CType* type() { return &g_unk_71727bc110; }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_710025dbb0;
 template <>
@@ -681,7 +671,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710025dcc0> {
     static constexpr const char* name = "ePersistenceTargetExcludeChildren";
     static const CType* type() { return &g_unk_7172756f90; }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100263720;
 template <>
@@ -689,7 +678,6 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_7100263720> {
     static constexpr const char* name = "ePersistenceTargetExclude";
     static const CType* type() { return &g_unk_7172756f90; }
     static constexpr u32 targets = 0x2;
-    static constexpr u16 field_0x14 = 0x100;
 };
 struct UnkRefl_fn_7100286ad4;
 template <>
@@ -3308,14 +3296,14 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710089a1b0> {
     static const CClass* type() { return fn_71007e6074(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100005070>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100005070>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100007e80>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_710000bf80>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_710000d120>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100011040>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710000bf80>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710000d120>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100011040>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710001b9f0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100026bf0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_710008f920>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100026bf0>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710008f920>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710008fa30>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710008fb40>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710008fc50>();
@@ -3329,11 +3317,11 @@ template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71000904d0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71000905e0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_71000906f0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100090800>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100090910>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100090800>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100090910>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100090a20>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100090b30>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100090c40>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100090c40>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100090d50>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100090e60>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100090f70>();
@@ -3375,10 +3363,10 @@ template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100234780>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710025d550>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710025d990>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_710025daa0>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710025daa0>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_710025dbb0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_710025dcc0>();
-template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKeyFlags<UnkRefl_fn_7100263720>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710025dcc0>();
+template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100263720>();
 template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100286ad4>(void*);
 template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100286bb0>(void*);
 template base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);

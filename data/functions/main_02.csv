@@ -5601,7 +5601,7 @@ address,size,name,name_source,subsystem,status
 0x71002ec88c,8,fn_71002ec88c,unknown,unknown,O
 0x71002ec894,464,CPlaythrough_ReadReflectedFieldsFromFile,inferred,engine/reflection?,O
 0x71002eca64,136,fn_71002eca64,unknown,unknown,O
-0x71002ecaec,344,fn_71002ecaec,unknown,unknown,U
+0x71002ecaec,344,fn_71002ecaec,unknown,unknown,O
 0x71002ecc44,28,fn_71002ecc44,unknown,game/core?,O
 0x71002ecc60,96,fn_71002ecc60,unknown,engine/reflection?,O
 0x71002eccc0,160,fn_71002eccc0,unknown,unknown,O

@@ -10,6 +10,7 @@
 #include "base/CDeviceQueue.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/UnkDestructors.h"
+#include "base/UnkFilePathList_71000839a0.h"
 #include "base/UnkListedPath.h"
 #include "base/UnkVtableList.h"
 #include "base/file/UnkFileDevice.h"
@@ -189,27 +190,6 @@ void fn_7100089af8(void* arg) {
         fn_71000898c8(self);
     }
 }
-
-// A list of path ids (its destructor is fn_7100087cf8; src/game/UnkResourceGroup.cpp has the same).
-struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
-            n = next;
-        }
-    }
-};
 
 // Queues every file of the pack set `path` (value 9, no words). False when the set can't be listed.
 bool fn_7100089cf8(UnkFileDevice* self, const CFilePathStrId& path) {

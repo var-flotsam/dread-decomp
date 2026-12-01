@@ -1400,7 +1400,7 @@ address,size,name,name_source,subsystem,status
 0x7101041bb4,136,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>::refl_Destroy",reflection,engine/reflection,O
 0x7101041c3c,200,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7101041d04,48,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, sound::CAudioPreset>>::refl_MoveAssign",reflection,engine/reflection,O
-0x7101041d34,352,fn_7101041d34,unknown,engine/reflection?,U
+0x7101041d34,352,fn_7101041d34,unknown,engine/reflection?,O
 0x7101041e94,404,fn_7101041e94,unknown,engine/reflection?,O
 0x7101042028,80,fn_7101042028,unknown,engine/reflection?,O
 0x7101042078,96,fn_7101042078,unknown,engine/reflection?,O

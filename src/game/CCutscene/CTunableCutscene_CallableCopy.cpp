@@ -1,5 +1,6 @@
 // Copy constructors of two small polymorphic holders in the CCutscene::CTunableCutscene unit: the
 // vtable, one word, then a 27-byte payload copied as raw bytes. Names and layouts are placeholders.
+#include "game/UnkTU2548.h"
 #include "game/UnkTU2661.h"
 #include "types.h"
 
@@ -25,7 +26,6 @@ UnkCutsceneHolder* fn_7101071118(UnkCutsceneHolder* self, const UnkCutsceneHolde
 }
 
 // Builds a holder in storage from fn_7100dddc28, then copies the word and the payload.
-UnkCutsceneHolder* fn_7100dddc28(void* alloc, u32 size);
 
 static inline UnkCutsceneHolder* CreateHolder(void* alloc, const u32* size, const UnkCutsceneHolder* other) {
     UnkCutsceneHolder* self = fn_7100dddc28(alloc, *size);
