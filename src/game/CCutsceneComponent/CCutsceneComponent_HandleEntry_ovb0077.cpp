@@ -2,7 +2,7 @@
 // the entry's own assignment (fn_71007abd58, in CCutsceneComponent_Actors_ovb0077.cpp; kept in another file so
 // that its returned pointer is not reused here), then the handle (CopyWeakRef). Names and layouts are
 // placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void* fn_71007abd58(void* self, const void* other);
@@ -10,7 +10,7 @@ void* fn_71007abd58(void* self, const void* other);
 // The entry copied by fn_71007abd58 with a weak handle after it.
 struct UnkCutsceneHandleEntry_ovb0077 {
     u8 entry[0x88];
-    UnkWeakHandle* handle;  // 0x88
+    WeakHandle* handle;  // 0x88
 };
 
 UnkCutsceneHandleEntry_ovb0077* fn_71007ad330(UnkCutsceneHandleEntry_ovb0077* self,

@@ -4,7 +4,7 @@
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkSwitchObject.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkChozoXOwner_l48e254 {
@@ -25,8 +25,8 @@ struct UnkChozoWarriorXAI_l48e254 {
     u8 pad_0x38[0x14999 - 0x38];
     bool field_0x14999;
     u8 pad_0x1499a[0x154e8 - 0x1499a];
-    UnkWeakHandle* field_0x154e8;
-    UnkWeakHandle* field_0x154f0;
+    WeakHandle* field_0x154e8;
+    WeakHandle* field_0x154f0;
     u8 pad_0x154f8[0x8];
     bool field_0x15500;
     bool field_0x15501;

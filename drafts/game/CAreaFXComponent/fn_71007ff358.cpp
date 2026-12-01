@@ -9,7 +9,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -81,7 +81,7 @@ struct UnkAreaFXDef_l7ff358 {
 
 struct UnkAreaFXSelf_l7ff358 {
     u8 pad_0x0[0x3b0];
-    UnkWeakHandle* effect;  // 0x3b0
+    WeakHandle* effect;  // 0x3b0
     CVector3D center;       // 0x3b8
     u8 pad_0x3c4[0x34];
     UnkAreaFXDef_l7ff358* def;  // 0x3f8
@@ -96,7 +96,7 @@ static inline CVector3D MakeVec_l7ff358(f32 x, f32 y, f32 z) {
     return v;
 }
 
-static inline UnkAreaFXActor_l7ff358* ActorOf(UnkWeakHandle* handle) {
+static inline UnkAreaFXActor_l7ff358* ActorOf(WeakHandle* handle) {
     return reinterpret_cast<UnkAreaFXActor_l7ff358*>(handle->target);
 }
 
@@ -108,7 +108,7 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rec
     UnkPowerUpLifeEntry_b52* entry =
         fn_710119438c(factory, reinterpret_cast<UnkAreaFXName_l7ff358*>(def->actor.data)->text, &def->actor,
                       UnkPowerUpLifeType_b52{type}, nullptr);
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (entry) {
         base::reflection::ReflectedObject* object = reinterpret_cast<base::reflection::ReflectedObject*>(entry);
         if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
@@ -135,6 +135,6 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rec
     actor->vt->SetTransform(actor, actor->transform, &flags);
     actor->transform_set = true;
 
-    UnkWeakHandle* effect = self->effect;
+    WeakHandle* effect = self->effect;
     fn_7100d7c828(reinterpret_cast<UnkActor*>(effect ? effect->target : nullptr), &g_unk_710164abd8, false);
 }

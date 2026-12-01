@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Signature as src/game/CActor/UnkRefPtrSlotReserve_b42.cpp defines it.
@@ -17,9 +17,9 @@ void fn_7100336b54(UnkSlotArray<UnkTag_7100336b54>* self, u32 capacity);
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_de9540 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_de9540(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_de9540(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -31,12 +31,12 @@ struct UnkHandleRef_de9540 {
 
 // A slot of the list: a counted reference to a weak handle.
 struct UnkHandleSlot_de9540 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -72,20 +72,20 @@ struct UnkHandleList_de9540 {
 };
 
 // What a weak handle leads to (nothing for no handle).
-static inline UnkWeakTarget* TargetOf_de9730(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf_de9730(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
 // Drops a slot's reference without clearing it.
 static inline void Release_de9730(UnkHandleSlot_de9540& slot) {
-    if (UnkWeakHandle* handle = slot.handle) {
+    if (WeakHandle* handle = slot.handle) {
         if (--handle->ref_count == 0)
             handle->vf_0x10();
     }
 }
 
 // The index of the first slot that leads to what `handle` leads to, or the count when there is none.
-static inline u32 IndexOf_de9730(UnkHandleList_de9540* list, UnkWeakHandle* handle) {
+static inline u32 IndexOf_de9730(UnkHandleList_de9540* list, WeakHandle* handle) {
     u32 n = list->count;
     for (u32 i = 0; i < n; ++i) {
         if (TargetOf_de9730(list->data[i].handle) == TargetOf_de9730(handle))
@@ -100,7 +100,7 @@ static inline void EraseAt_de9730(UnkHandleList_de9540* list, u32 index) {
         Release_de9730(list->data[index]);
         for (u32 i = index; i < list->count - 1; ++i) {
             UnkHandleSlot_de9540* data = list->data;
-            UnkWeakHandle* next = data[i + 1].handle;
+            WeakHandle* next = data[i + 1].handle;
             new (&data[i]) UnkHandleSlot_de9540();
             data[i].Assign(next);
             Release_de9730(list->data[i + 1]);

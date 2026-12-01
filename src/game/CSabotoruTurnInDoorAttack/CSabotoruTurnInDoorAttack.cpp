@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruAIComponent.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -14,12 +14,12 @@ using base::reflection::ReflectedObject;
 struct UnkSabotoruTurnInDoor : UnkAttackBase {
     u8 pad_0x20[0x18];
     u8 field_0x38[0x18];
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
 };
 
 void CSabotoruTurnInDoorAttack_UnhookLinkAndNotifyAI(UnkSabotoruTurnInDoor* self) {
     fn_71003609b8(self);
-    if (UnkWeakHandle* handle = self->field_0x50) {
+    if (WeakHandle* handle = self->field_0x50) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x38);
         ResetRef(&self->field_0x50);

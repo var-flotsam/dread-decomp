@@ -9,7 +9,7 @@
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As src/game/CCentralUnitComponent/CCentralUnitComponent_b41.cpp declares it.

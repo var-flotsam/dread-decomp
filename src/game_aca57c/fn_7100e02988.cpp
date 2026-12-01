@@ -1,19 +1,19 @@
 // Eight setters of an object's weak-handle slots (0x2240 to 0x2278): each stores the weak
 // handle of the given target (created on first use; none for a null target) and releases the
 // handle it replaces.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHandleOwner_0x2280 {
     u8 unk_0x0[0x2240];
-    UnkWeakHandle* field_0x2240;
-    UnkWeakHandle* field_0x2248;
-    UnkWeakHandle* field_0x2250;
-    UnkWeakHandle* field_0x2258;
-    UnkWeakHandle* field_0x2260;
-    UnkWeakHandle* field_0x2268;
-    UnkWeakHandle* field_0x2270;
-    UnkWeakHandle* field_0x2278;
+    WeakHandle* field_0x2240;
+    WeakHandle* field_0x2248;
+    WeakHandle* field_0x2250;
+    WeakHandle* field_0x2258;
+    WeakHandle* field_0x2260;
+    WeakHandle* field_0x2268;
+    WeakHandle* field_0x2270;
+    WeakHandle* field_0x2278;
 };
 
 #define SETTER(addr, field)                                                                    \

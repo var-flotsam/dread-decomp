@@ -6,7 +6,7 @@
 
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // What a segment cast through the collision tracker reports.

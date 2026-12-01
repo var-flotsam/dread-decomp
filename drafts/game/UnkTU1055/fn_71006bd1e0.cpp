@@ -7,14 +7,14 @@
 #include "base/UnkLinkedList.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHandleNode_l6bd1e0 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkHandleNode_l6bd1e0* next;
 
-    explicit UnkHandleNode_l6bd1e0(UnkWeakHandle* h) : handle(nullptr) {
+    explicit UnkHandleNode_l6bd1e0(WeakHandle* h) : handle(nullptr) {
         AssignRef(&handle, h);
         next = nullptr;
     }
@@ -22,9 +22,9 @@ struct UnkHandleNode_l6bd1e0 {
 
 // A counted reference held while it is in use.
 struct UnkHandleRef_l6bd1e0 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 
-    explicit UnkHandleRef_l6bd1e0(UnkWeakHandle* handle) : p(handle) {
+    explicit UnkHandleRef_l6bd1e0(WeakHandle* handle) : p(handle) {
         if (p)
             ++p->ref_count;
     }
@@ -36,7 +36,7 @@ struct UnkHandleRef_l6bd1e0 {
     }
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
@@ -62,7 +62,7 @@ struct UnkHandleList_l6bd1e0 {
 
 struct UnkActorTracker_l6bd1e0 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* current;          // 0x8
+    WeakHandle* current;          // 0x8
     UnkHandleList_l6bd1e0 tracked;  // 0x10
 };
 
@@ -89,7 +89,7 @@ static inline bool AnyCloser(UnkActorTracker_l6bd1e0* self, UnkActor* actor, Unk
     UnkPos_l6bd1e0 center = PosOf(to);
     f32 own = DistanceSq(PosOf(actor), center);
     for (; node; node = node->next) {
-        UnkWeakHandle* handle = node->handle;
+        WeakHandle* handle = node->handle;
         if (!handle)
             continue;
         UnkActor* other = reinterpret_cast<UnkActor*>(handle->target);
@@ -111,6 +111,6 @@ bool fn_71006bd1e0(UnkActorTracker_l6bd1e0* self, UnkActor* actor) {
         if (!AnyCloser(self, actor, fn_7100d7c990(actor)))
             AssignRef(&self->current, fn_7100d78378(target));
     }
-    UnkWeakHandle* current = self->current;
+    WeakHandle* current = self->current;
     return current && current->target && current->target == target;
 }

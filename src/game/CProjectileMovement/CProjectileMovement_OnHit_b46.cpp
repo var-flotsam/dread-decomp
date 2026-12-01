@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CClass;
 
@@ -22,8 +22,8 @@ struct UnkOnHitTarget_b46a3 {
 };
 
 struct UnkOnHitInfo_b46a3 {
-    UnkWeakHandle* handle;
-    UnkWeakHandle* other;
+    WeakHandle* handle;
+    WeakHandle* other;
 };
 
 struct UnkOnHitRecord_b46a3 {
@@ -45,7 +45,7 @@ struct UnkProjectileMovement8_b46a3 {
 };
 
 u32 fn_7100ac62c8(UnkProjectileMovement8_b46a3* self, UnkActor* at, UnkOnHitInfo_b46a3* hit) {
-    UnkWeakHandle* handle = hit->handle;
+    WeakHandle* handle = hit->handle;
     if (!handle || !handle->target)
         return false;
     UnkOnHitComponent_b46a3* component = reinterpret_cast<UnkOnHitTarget_b46a3*>(handle->target)->component;

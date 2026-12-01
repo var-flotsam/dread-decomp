@@ -4,7 +4,7 @@
 // is negative. Names and layouts are placeholders.
 #include "game/UnkFadeColor_b0242.h"
 #include "game/UnkTU2746.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s7/UnkGuiS7.h"
 #include "types.h"
 
@@ -26,7 +26,7 @@ struct UnkFlashUpdate_ovo0318 {
     f32 delay;     // 0x20
     f32 base[4];   // 0x24
     f32 phase;     // 0x34
-    UnkWeakHandle* handle;  // 0x38
+    WeakHandle* handle;  // 0x38
 } __attribute__((packed));
 static_assert(__builtin_offsetof(UnkFlashUpdate_ovo0318, handle) == 0x38, "layout");
 

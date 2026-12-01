@@ -3,7 +3,7 @@
 // to act. Always reports handled. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkAnimationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "types.h"
 
@@ -59,7 +59,7 @@ struct UnkEventAI_l111744 {
     UnkEventConfig_l111744* config;  // 0x1610
     u8 pad_0x1618[0x12e80];
     u8 field_0x14498[0x18];
-    UnkWeakHandle* handle;  // 0x144b0
+    WeakHandle* handle;  // 0x144b0
     u8 pad_0x144b8[0x48];
     u32 field_0x14500;
     u32 field_0x14504;
@@ -86,7 +86,7 @@ bool fn_7101111744(UnkEventAI_l111744* self, UnkEvent_l111744* event) {
         if (name->data->key == 0x3951592af38cb532ull) {
             self->vtable->vf_0x418(self);
             if (clear) {
-                if (UnkWeakHandle* handle = self->handle) {
+                if (WeakHandle* handle = self->handle) {
                     if (UnkWeakTarget* target = handle->target)
                         fn_710117b3f0(target, self->field_0x14498);
                     ResetRef(&self->handle);

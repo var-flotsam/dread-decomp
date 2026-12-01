@@ -9,7 +9,7 @@
 #include "game/CChozoCommanderXLifeComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCommanderXCallbacks_l8bd4c0;

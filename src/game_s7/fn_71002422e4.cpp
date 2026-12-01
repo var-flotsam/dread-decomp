@@ -7,39 +7,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkPlainVector.h"
+#include "game/UnkRefObjectId.h"
+#include "game/UnkRefPtr_7100d40ba0.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {  // (the original reloads around the count, as through a union)
-        s32 ref_count;
-    };
-};
-
-struct UnkRefPtr_7100d40ba0 {
-    UnkRefObject* ptr;
-
-    UnkRefPtr_7100d40ba0(UnkRefPtr_7100d40ba0&& other) : ptr(nullptr) { *this = other; }
-    UnkRefPtr_7100d40ba0& operator=(const UnkRefPtr_7100d40ba0& other) {
-        UnkRefObject* p = other.ptr;
-        if (p)
-            ++p->ref_count;
-        if (UnkRefObject* old = ptr) {
-            if (--old->ref_count == 0)
-                old->vf_0x10();
-        }
-        ptr = p;
-        return *this;
-    }
-    ~UnkRefPtr_7100d40ba0() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 using UnkRefPtrIter = base::UnkCollectionIter<UnkRefPtr_7100d40ba0>;
 
@@ -91,12 +62,6 @@ __attribute__((always_inline)) static inline void Move(UnkKeyedRefPtrValue* self
 // each path its own return.
 void fn_7100d410b4(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other);
 // NON_MATCHING(minor): as fn_7100d410b4.
-
-// Equality of two such iterator values: the keys by identity, then the objects' words at 0x10
-// (zero for no object).
-struct UnkRefObjectId : UnkRefObject {
-    u64 field_0x10;
-};
 
 __attribute__((always_inline)) static inline u64 IdOf(const UnkRefPtr_7100d40ba0& p) {
     return p.ptr ? static_cast<UnkRefObjectId*>(p.ptr)->field_0x10 : 0;

@@ -14,7 +14,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -92,7 +92,7 @@ struct UnkBigFistChangeToFlee_l3e3ab4 {
     void* ai;                              // 0x30
     UnkAnimationComponent* animation;      // 0x38
     UnkBigFistLink_l3e3ab4 link;           // 0x40
-    UnkWeakHandle* handle;                 // 0x58
+    WeakHandle* handle;                 // 0x58
     bool fled;                             // 0x60
 };
 
@@ -126,7 +126,7 @@ u32 fn_71003e3ab4(UnkBigFistChangeToFlee_l3e3ab4* self) {
     link->object = self;
     link->function = reinterpret_cast<void*>(fn_71003e3f5c);
     UnkWeakTarget* tracked = self->owner->tracked;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target)
             fn_710117b3f0(handle->target, link);
         ResetRef(&self->handle);

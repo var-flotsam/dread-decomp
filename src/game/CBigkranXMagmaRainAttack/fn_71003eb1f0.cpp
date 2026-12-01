@@ -1,6 +1,6 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x50 refer to what the other one refers to.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkRecord_3eb1f0 {
     u8 pad_0x0[0x8];
@@ -8,7 +8,7 @@ struct UnkRecord_3eb1f0 {
     u8 field_0x28[16];
     u8 pad_0x38[0x8];
     u8 field_0x40[16];
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
     u64 field_0x58;
 };
 
@@ -30,7 +30,7 @@ struct UnkRecord_71005c5b94 {
     u8 field_0x28[8];
     u8 pad_0x30[0x8];
     u8 field_0x38[16];
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     u64 field_0x50;
 };
 

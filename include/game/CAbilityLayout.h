@@ -17,7 +17,7 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CStrId.h"
 #include "game/UnkComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 namespace base::reflection {
@@ -154,7 +154,7 @@ struct CAbilityComponent : UnkBaseComponent {
     u8 pad_0xdc[0x4];
     f32 timer;  // 0xe0
     u8 pad_0xe4[0x4];
-    UnkWeakHandle* life;  // 0xe8; its target is the actor's life component
+    WeakHandle* life;  // 0xe8; its target is the actor's life component
     u32 field_0xf0;
     base::global::CStrId field_0xf8;
     void* field_0x100;

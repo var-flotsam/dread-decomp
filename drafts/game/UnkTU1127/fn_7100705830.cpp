@@ -8,16 +8,16 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU432.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_l705830 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l705830(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_l705830(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -29,12 +29,12 @@ struct UnkHandleRef_l705830 {
 
 // A slot of the list: a counted reference to a weak handle.
 struct UnkHandleSlot_l705830 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -43,7 +43,7 @@ struct UnkHandleSlot_l705830 {
     }
 };
 
-static inline void Append(CRntVector<UnkWeakHandle*>& list, const UnkHandleRef_l705830& value) {
+static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l705830& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -67,13 +67,13 @@ static_assert(__builtin_offsetof(UnkDoorActor_l705830, component) == 0x1b8, "lay
 
 struct UnkDoorList_l705830 {
     void* owner;
-    CRntVector<UnkWeakHandle*> handles;  // 0x8
+    CRntVector<WeakHandle*> handles;  // 0x8
 };
 
-static inline bool Contains(const CRntVector<UnkWeakHandle*>& list, UnkWeakTarget* target) {
+static inline bool Contains(const CRntVector<WeakHandle*>& list, UnkWeakTarget* target) {
     bool found = false;
-    for (UnkWeakHandle* const* it = list.begin(); it != list.end() && !found; ++it) {
-        UnkWeakHandle* handle = *it;
+    for (WeakHandle* const* it = list.begin(); it != list.end() && !found; ++it) {
+        WeakHandle* handle = *it;
         if ((handle ? handle->target : nullptr) == target)
             found = true;
     }

@@ -8,16 +8,16 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkReportRef.h"
 #include "game/UnkWeakRefF0.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CClass;
 
 void fn_7100b021fc(UnkGuiFocusUser318* self) {
     if (self->field_0x181)
         return;
-    UnkWeakHandle* focus = g_unk_717271e8f8->field_0x230;
+    WeakHandle* focus = g_unk_717271e8f8->field_0x230;
     UnkWeakTarget* target = focus ? focus->target : nullptr;
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->field_0x318, handle);
     if (handle && handle->target)
         fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(handle->target), false);
@@ -26,10 +26,10 @@ void fn_7100b021fc(UnkGuiFocusUser318* self) {
 }
 
 void fn_7100b619b4(UnkGuiFocusUser238* self) {
-    if (UnkWeakHandle* focus = g_unk_717271e8f8->field_0x230) {
+    if (WeakHandle* focus = g_unk_717271e8f8->field_0x230) {
         if (UnkWeakTarget* target = focus->target) {
             AssignRef(&self->field_0x238, GetWeakHandle(target));
-            UnkWeakHandle* handle = self->field_0x238;
+            WeakHandle* handle = self->field_0x238;
             fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(handle ? handle->target : nullptr), false);
         }
     }
@@ -48,7 +48,7 @@ __attribute__((always_inline)) static inline const CClass* GetClass(UnkWeakTarge
 
 UnkReportRef* fn_7100b4c2e8(UnkReportRef* self, const UnkReportRef* other) {
     UnkWeakTarget* target = other->handle ? other->handle->target : nullptr;
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (target && fn_710009d50c(GetClass(target), fn_7100af4354()))
         handle = GetWeakHandle(target);
     AssignRef(&self->handle, handle);

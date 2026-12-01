@@ -6,7 +6,7 @@
 #include "base/UnkKeyedStrIds.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1246.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 template <u32 IdOffset>

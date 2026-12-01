@@ -5,10 +5,10 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-void fn_7100316018(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100316018(UnkWeakTarget* self, WeakHandle** out);
 void fn_710117b3e8(UnkWeakTarget* target, void* link);
 u32 fn_71007b1a24(char* p0);
 __attribute__((visibility("hidden"))) extern const char g_unk_71015c6b1a[];  // "move"
@@ -60,7 +60,7 @@ struct UnkDemolitionBlock {
     f32 field_0x7c;
     u8 pad_0x80[0x40];
     UnkDemolitionLink link;  // 0xc0
-    UnkWeakHandle* handle;   // 0xd8
+    WeakHandle* handle;   // 0xd8
 };
 
 void fn_71007b1094(UnkDemolitionBlock* self, f32 value) {
@@ -77,10 +77,10 @@ void fn_71007b1094(UnkDemolitionBlock* self, f32 value) {
         UnkDemolitionLink* link = &self->link;
         link->context = self;
         link->callback = fn_71007b1a24;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* t = handle->target)
                 fn_710117b3f0(t, link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;
