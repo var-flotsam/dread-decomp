@@ -178,7 +178,7 @@ void fn_7100268654(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self, co
 // The array as CDynamicSmartLinkGroup_MapSet_b49.cpp names it (its declaration of fn_7100268c64).
 struct UnkSmartLinkMap_b49a1;
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkSmartLinkEntry_ovb0128* fn_7100268c64(UnkSmartLinkMap_b49a1* map, u32 index) {
     base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self = reinterpret_cast<base::global::CRntVector<UnkSmartLinkEntry_ovb0128>*>(map);

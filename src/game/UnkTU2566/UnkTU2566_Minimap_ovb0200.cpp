@@ -47,7 +47,7 @@ struct UnkIdSlot_b0200 {
     u64 value = 0;
 };
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
     auto* self = static_cast<base::global::CRntVector<UnkIdSlot_b0200>*>(array);
