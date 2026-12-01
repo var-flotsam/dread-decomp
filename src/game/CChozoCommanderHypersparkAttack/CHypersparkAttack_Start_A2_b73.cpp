@@ -15,7 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf_7100438b48;
@@ -92,10 +92,10 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
     link->context = self;
     link->callback = fn_710042e2dc;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

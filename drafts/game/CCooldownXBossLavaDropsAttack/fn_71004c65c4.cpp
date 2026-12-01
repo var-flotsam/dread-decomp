@@ -12,7 +12,7 @@
 #include "game/CCooldownXBossAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -137,7 +137,7 @@ struct UnkLavaDropsAttack_l4c65c4 {
     u32 flags[4];  // 0x310
     u8 pad_0x320[0x8];
     UnkLavaDropsListener_l4c65c4 listener;  // 0x328
-    UnkWeakHandle* handle;  // 0x340
+    WeakHandle* handle;  // 0x340
 };
 static_assert(__builtin_offsetof(UnkLavaDropsAttack_l4c65c4, handle) == 0x340, "layout");
 
@@ -165,7 +165,7 @@ void fn_71004c65c4(UnkLavaDropsAttack_l4c65c4* self) {
     self->position = setup.position;
     self->listener.object = self;
     self->listener.function = fn_71004c94a4;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, &self->listener);
         ResetRef(&self->handle);

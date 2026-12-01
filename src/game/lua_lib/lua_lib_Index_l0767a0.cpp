@@ -11,7 +11,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkLuaDisplayObject_ovb0109.h"
 #include "game/UnkTU2676.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

@@ -4,10 +4,10 @@
 #include "game/UnkHandleList.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-static inline UnkRefPtr MakeRef(UnkWeakHandle* handle) {
+static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     UnkRefPtr ref;
     ref.field_0x0 = nullptr;
     if (handle) {
@@ -19,14 +19,14 @@ static inline UnkRefPtr MakeRef(UnkWeakHandle* handle) {
 
 struct UnkTargetHolder_6bd128 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* field_0x8;
+    WeakHandle* field_0x8;
     UnkHandleList field_0x10;
 };
 
 void fn_71006bd128(UnkTargetHolder_6bd128* self, UnkWeakTarget* target) {
     if (!target)
         return;
-    if (UnkWeakHandle* held = self->field_0x8) {
+    if (WeakHandle* held = self->field_0x8) {
         if (held->target && held->target == target)
             ResetRef(&self->field_0x8);
     }

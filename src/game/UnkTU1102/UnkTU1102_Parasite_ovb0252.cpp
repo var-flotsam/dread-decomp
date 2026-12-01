@@ -24,7 +24,7 @@
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkXParasiteAI.h"
 
@@ -32,10 +32,10 @@
 // ---- fn_71006e808c ----
 struct UnkActor;
 
-static inline UnkWeakTarget* Inner(UnkWeakHandle* p) { return p ? p->target : nullptr; }
+static inline UnkWeakTarget* Inner(WeakHandle* p) { return p ? p->target : nullptr; }
 
 // The grab link's target is a spawn point component; this unit's view of it is only the weak target.
-static inline CSpawnPointComponent* SpawnPoint(UnkWeakHandle* p) {
+static inline CSpawnPointComponent* SpawnPoint(WeakHandle* p) {
     return reinterpret_cast<CSpawnPointComponent*>(Inner(p));
 }
 // The owner as a weak target (UnkActor has no layout that says so yet).
@@ -123,7 +123,7 @@ void fn_71006e8a18(UnkXParasiteAI* self) {
             }
             if (object->listener)
                 object->listener->Notify(self);
-            if (UnkWeakHandle* l = self->link) {
+            if (WeakHandle* l = self->link) {
                 if (--l->ref_count == 0)
                     l->vf_0x10();
                 self->link = nullptr;

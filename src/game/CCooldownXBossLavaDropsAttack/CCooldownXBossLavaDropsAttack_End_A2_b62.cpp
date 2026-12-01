@@ -10,7 +10,7 @@
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTimelineCalls.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLavaDropsKey_b62a2;
@@ -106,7 +106,7 @@ struct UnkLavaDrops_b62a2 {
     u8 pad_0x118[0x320 - 0x118];
     UnkSwitchObject* field_0x320;
     u8 link[0x18];  // 0x328
-    UnkWeakHandle* field_0x340;
+    WeakHandle* field_0x340;
     UnkLavaDropsItem_b62a2* field_0x348;
 };
 static_assert(__builtin_offsetof(UnkLavaDrops_b62a2, machine.pending) == 0x10c, "layout");
@@ -116,7 +116,7 @@ struct UnkCooldownXBossAttack_b62a2;
 
 void CCooldownXBossLavaDropsAttack_Reset(UnkLavaDrops_b62a2* self) {
     fn_71004c196c(reinterpret_cast<UnkCooldownXBossAttack_b62a2*>(self));
-    if (UnkWeakHandle* handle = self->field_0x340) {
+    if (WeakHandle* handle = self->field_0x340) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->field_0x340);

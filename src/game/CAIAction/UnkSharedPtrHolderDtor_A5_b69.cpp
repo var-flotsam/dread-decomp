@@ -4,10 +4,9 @@
 // placeholders.
 #include <memory>
 
+#include "game/CActionInstance.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-extern char g_unk_7101aa50e0[];
 
 struct UnkSharedPtrHolder_A5_b69 {
     char* vtable;

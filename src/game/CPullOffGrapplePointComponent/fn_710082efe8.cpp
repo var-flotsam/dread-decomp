@@ -3,17 +3,17 @@
 // Makes the slot `out` refer to the weak handle of `self` (created on first use), releasing what it
 // referred to before.
 #include "game/CAINavigationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
-void fn_710082efe8(UnkWeakTarget* self, UnkWeakHandle** out) {
+void fn_710082efe8(UnkWeakTarget* self, WeakHandle** out) {
     AssignRef(out, GetWeakHandle(self));
 }
 
-void fn_71006f552c(UnkWeakTarget* self, UnkWeakHandle** out) {
+void fn_71006f552c(UnkWeakTarget* self, WeakHandle** out) {
     AssignRef(out, GetWeakHandle(self));
 }
 
-void fn_71006f5630(UnkWeakTarget* self, UnkWeakHandle** out) {
+void fn_71006f5630(UnkWeakTarget* self, WeakHandle** out) {
     AssignRef(out, GetWeakHandle(self));
 }
 

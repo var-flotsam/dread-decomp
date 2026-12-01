@@ -7,7 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::UnkReflStatic;
@@ -23,7 +23,7 @@ __attribute__((visibility("hidden"))) extern UnkAimTrackDesc_l344190 g_unk_71726
 // Asks an animation for a track under `key` (of kind `kind`), described by `desc`.
 void fn_710117b598(void* animation, u64 key, u64 kind, const UnkAimTrackDesc_l344190* desc, bool flag);
 void fn_710083b0b4(void*, void*);
-void fn_7100325184(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
 
 // The string ids in the reflection singleton that name the tracks and their kind.
 struct UnkAimTrackKind_l344190;
@@ -65,14 +65,14 @@ static inline u64 SingletonKey_l344190() {
 // A listener node and the weak handle of the object it is hooked up to.
 struct UnkAimLink_l344190 {
     u8 node[0x18];
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 
     UnkWeakTarget* Target() const { return handle ? handle->target : nullptr; }
 
     // Drops the handle; `unhook` first takes the node off the old target.
     template <void (*Unhook)(UnkWeakTarget*, void*)>
     void Release() {
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)
                 Unhook(target, node);
             ResetRef(&handle);

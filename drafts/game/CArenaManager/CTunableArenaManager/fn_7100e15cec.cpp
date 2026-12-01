@@ -18,7 +18,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include "../../../../src/game_aca57c/UnkBufferString.h"
@@ -198,12 +198,12 @@ static inline void StoreName(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x6
 
 void fn_7100e15cec(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard,
                    UnkArenaItemDef_ovb0108* item) {
-    UnkWeakHandle** current = reinterpret_cast<UnkWeakHandle**>(&entry->field_0x38.ptr);
+    WeakHandle** current = reinterpret_cast<WeakHandle**>(&entry->field_0x38.ptr);
     if (*current && (*current)->target)
         fn_7101119a50((*current)->target);
 
     UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(item);
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(current, handle);
 
     if (UnkArenaGroup_le15cec* group = handle ? static_cast<UnkArenaGroup_le15cec*>(handle->target) : nullptr) {

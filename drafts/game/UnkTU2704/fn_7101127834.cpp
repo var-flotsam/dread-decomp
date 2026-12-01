@@ -4,7 +4,7 @@
 #include "base/UnkRefHandle.h"
 #include "game/CGameLink.h"
 #include "game/CSpawnPointComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkLinkOwner_l127834 {
     u8 pad_0x0[0x1b2];

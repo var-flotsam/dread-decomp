@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+struct WeakHandle;
+
 class CGameObject : public base::core::CBaseObject {
 public:
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
@@ -26,6 +28,10 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CGameObject() override;
-    u8 pad_0x8[0x8];
+    WeakHandle* weak_handle;  // 0x8: the object's weak handle, created on first use (game_s2/WeakHandle.h)
 };
 static_assert(sizeof(CGameObject) == 0x10, "CGameObject size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CGameObject, weak_handle) == 0x8, "CGameObject::weak_handle");
+#pragma GCC diagnostic pop

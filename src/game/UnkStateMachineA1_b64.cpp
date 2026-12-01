@@ -23,7 +23,7 @@
 #include <math.h>
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -356,7 +356,6 @@ void fn_710032f810(UnkSmShinespark_A1_b64* self, f32 dt) {
 // base state 6, a timeline key by the owner's flag; then by its own state, state 3 is requested once the
 // owner's mover stops, or the next step runs while it still moves.
 struct UnkUnit435Self;
-extern const u64 g_unk_7101648ff8;
 extern const u64 g_unk_7101649000;
 
 struct UnkSmFlagged_A1_b64 {
@@ -863,18 +862,18 @@ struct UnkSmLockonOwner_A1_b64 {
 };
 
 // A lock-on target: two weak handles (the owner's actor and the target) and the target's id.
-static inline UnkWeakTarget* Get_A1_b64(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* Get_A1_b64(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
-static inline void Drop_A1_b64(UnkWeakHandle* handle) {
+static inline void Drop_A1_b64(WeakHandle* handle) {
     if (handle && --handle->ref_count == 0)
         handle->vf_0x10();
 }
 
 struct UnkSmLockonEntry_A1_b64 {
-    UnkWeakHandle* owner;
-    UnkWeakHandle* target;
+    WeakHandle* owner;
+    WeakHandle* target;
     u8 pad_0x10[0x18 - 0x10];
     u64 id;
     u8 pad_0x20[0x30 - 0x20];

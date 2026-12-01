@@ -35,5 +35,5 @@ void fn_71003df25c_b67a2(UnkBatalloonAI_b67a2* self) {
     self->block.field_0x4 = -1.0f;
     __builtin_memset(self->range, 0, sizeof(self->range));
     self->field_0x14704 = -1.0f;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

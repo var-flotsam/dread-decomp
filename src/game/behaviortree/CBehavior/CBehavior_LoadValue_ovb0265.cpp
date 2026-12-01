@@ -181,8 +181,6 @@ bool CBehavior_ReadStringProperty(UnkSelf* behavior, UnkBehaviorName_ovb0265* na
 }
 
 // The same for a vector.
-bool fn_7100395d3c(CBlackboard::CSection* section, const CStrId* name, base::math::CVector3D* out);
-
 bool CBehavior_LoadVector3DValue(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, base::math::CVector3D* out) {
     UnkBehavior_ovb0265* self = reinterpret_cast<UnkBehavior_ovb0265*>(behavior);
     UnkBehaviorActor_ovb0265* actor = self->actor;

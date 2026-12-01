@@ -36,5 +36,5 @@ void fn_710087a23c(UnkLavaPumpComponent* self) {
     self->field_0x90 = false;
     self->field_0x91 = false;
     self->field_0x94 = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

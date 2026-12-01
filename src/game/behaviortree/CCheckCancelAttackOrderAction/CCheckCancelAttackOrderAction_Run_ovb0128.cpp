@@ -11,7 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU394.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 

@@ -2,9 +2,9 @@
 // 0x10 (count at +0x30, deleted through its vtable). Shaped like fn_710063cac4 in src/clones/, with its
 // own vtable and member layout. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "game/CHearingSensor.h"
 #include "types.h"
 
-extern char g_unk_7101caa308[];  // the object's vtable (also declared in CHearingSensor_Dtor.cpp)
 
 struct UnkHearingRefCounted_b44a3 {
     virtual ~UnkHearingRefCounted_b44a3();

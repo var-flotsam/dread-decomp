@@ -46,7 +46,7 @@ void fn_71008b2cb4(UnkDoorLifeComponent* self) {
     InitDefaults(self);
     self->vtable = g_unk_7101a7dd50 + 2;
     InitFloats(self);
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
 void fn_71008b2bbc(UnkDoorLifeComponent* self) {

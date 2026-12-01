@@ -17,7 +17,8 @@
 #include "game/UnkTU357.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU376.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game/UnkTU811.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMsg_b152;
@@ -65,7 +66,6 @@ base::global::CRntVector<UnkRecord_b0194>* fn_7100563f88(base::global::CRntVecto
 
 using base::global::CFilePathStrId;
 
-extern void* g_unk_7101a49310[];
 
 struct UnkSlot_b0194 {
     u64* target;
@@ -198,7 +198,7 @@ struct UnkNavQuery {
     u8 pad_0x0[0x20];
     UnkNavCallback_b0194 filter;  // 0x20
     u8 pad_0x30[0x28];
-    UnkWeakHandle* target;  // 0x58
+    WeakHandle* target;  // 0x58
     u32 flags;              // 0x60
     u8 pad_0x64[0xf0];
     u32 field_0x154;

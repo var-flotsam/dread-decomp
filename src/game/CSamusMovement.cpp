@@ -13,7 +13,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The two leg nodes (+0x5468, +0x5470): vf_0x80 resets one, the key at +0x20 of its +0x10 names
@@ -43,7 +43,7 @@ struct UnkSamusMovement {
     u8 pad_0x0[0x30];
     UnkActor* actor;
     u8 pad_0x38[0xf0];
-    UnkWeakHandle* field_0x128;  // a target
+    WeakHandle* field_0x128;  // a target
     u8 pad_0x130[0x24];
     f32 field_0x154[3];  // a direction
     u8 pad_0x160[0x248];

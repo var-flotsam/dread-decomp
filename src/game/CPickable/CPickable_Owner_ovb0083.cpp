@@ -2,14 +2,14 @@
 // the owner's weak handle (+0xb0) and the given name (+0xb8) are taken; without one, both are
 // cleared. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkPickable_ovb0083 {
     u8 pad_0x0[0xb0];
-    UnkWeakHandle* owner;  // 0xb0
+    WeakHandle* owner;  // 0xb0
     CStrId name;           // 0xb8
 };
 

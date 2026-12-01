@@ -210,7 +210,7 @@ struct UnkEnergyWaveLifeValue_ovb22 {
 };
 
 // The life component behind the component's handle (+0xe8).
-static inline UnkLifeComponent* Life(UnkWeakHandle* handle) {
+static inline UnkLifeComponent* Life(WeakHandle* handle) {
     return reinterpret_cast<UnkLifeComponent*>(handle->target);
 }
 

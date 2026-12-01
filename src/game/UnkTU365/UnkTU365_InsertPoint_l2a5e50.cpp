@@ -6,11 +6,10 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
+#include "game/UnkTU365.h"
 #include "game/UnkVec2_ovb0229.h"
 #include "types.h"
 
-using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
-using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
 
 struct UnkProjection_l2a5e50 {
     UnkPoints_ovb0229* points;  // 0x0
@@ -19,8 +18,6 @@ struct UnkProjection_l2a5e50 {
     UnkVec2_ovb0229* origin;  // 0x18
 };
 
-void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* value, UnkPoints_ovb0229::Node* pos);
-void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Node* pos);
 
 void fn_71002a5e50(UnkProjection_l2a5e50* self, const UnkPoint_ovb0229* point) {
     const UnkVec2_ovb0229* p = reinterpret_cast<const UnkVec2_ovb0229*>(point);

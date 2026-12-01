@@ -6,7 +6,7 @@
 
 extern void* g_unk_7101a4b150[];  // the attack's vtable
 
-// UnkAttackRefArray's layout with elements counted in a union (game_s2/UnkWeakHandle.h's UnkRefObject): the
+// UnkAttackRefArray's layout with elements counted in a union (game_s2/WeakHandle.h's UnkRefObject): the
 // original reloads the count after each release.
 struct UnkBombRefs_ovb0113 {
     UnkRefObject** data;

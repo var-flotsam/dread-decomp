@@ -13,7 +13,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +28,7 @@ struct UnkShelmitTurnAI_l6bba7c {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x14788 - 0x38];
-    UnkWeakHandle* target;  // 0x14788
+    WeakHandle* target;  // 0x14788
     u32 field_0x14790;
 };
 

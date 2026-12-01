@@ -4,7 +4,7 @@
 #include "base/core/CBaseObject.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CMissileBaseGun.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkNode;
@@ -56,7 +56,7 @@ void fn_710084d9d0(UnkLockOnMissileGun* self) {
     self->field_0x19b4 = 0.001f;
     self->field_0x19b8 = 0;
     self->field_0x1874 = 10;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
 // The destructor: drops the target references, then the base destructor (fn_710084e8fc); the

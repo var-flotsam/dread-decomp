@@ -8,7 +8,7 @@
 
 struct UnkCameraCtrl;
 struct UnkNode;
-void fn_7100023854(UnkNode* node);
+void CBaseObject_ApplyDefaultValues(UnkNode* node);
 void fn_7100023838(void* self);
 void fn_710002384c(void* self);  // The base destructor of the unit's polymorphic elements.
 bool fn_7100023d00(const UnkCameraCtrl* object, const base::reflection::CClass* cls);

@@ -11,7 +11,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "../../../src/game_s7/UnkIter.h"
 
@@ -52,12 +52,12 @@ struct UnkTriggerInfo_la5f960 {
 #pragma pack(push, 4)
 // A weak reference to an actor in the trigger and three words.
 struct UnkTriggerRecord_la5f960 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkTriggerInfo_la5f960 info;  // 0x8
     u8 pad_0x14[4];
 
     ~UnkTriggerRecord_la5f960() {
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (--h->ref_count == 0)
                 h->vf_0x10();
         }

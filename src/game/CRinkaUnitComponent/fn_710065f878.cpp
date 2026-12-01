@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include "game/CComponent.h"
 #include "game/UnkStateMachineFind.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100661220();

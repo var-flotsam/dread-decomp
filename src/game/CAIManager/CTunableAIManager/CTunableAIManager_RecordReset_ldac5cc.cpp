@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -14,8 +14,8 @@ using base::reflection::CClass;
 struct UnkAIRecord_dac5cc {
     void* vtable;
     u8 unk_0x8[0x48 - 0x8];
-    UnkWeakHandle* autofocus_ctrl;  // 0x48
-    UnkWeakHandle* metroid_ctrl;    // 0x50
+    WeakHandle* autofocus_ctrl;  // 0x48
+    WeakHandle* metroid_ctrl;    // 0x50
     u8 unk_0x58[0x118 - 0x58];
     UnkRefObject* field_0x118;
     u32 field_0x120;
