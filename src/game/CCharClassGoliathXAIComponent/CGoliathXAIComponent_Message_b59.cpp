@@ -12,6 +12,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
@@ -53,11 +54,6 @@ struct UnkGoliathXOwner_b59a3 {
     virtual void vf_0xd8(const CVector3D* rotation, bool now);
 };
 
-struct UnkGoliathXObject_b59a3 {
-    void** vtable;
-    void vf_0x178() { reinterpret_cast<void (*)(UnkGoliathXObject_b59a3*)>(vtable[0x178 / 8])(this); }
-};
-
 struct UnkGoliathXMessage_b59a3 {
     u8 pad_0x0[0xb4];
     u32 flags;
@@ -88,7 +84,7 @@ u32 fn_7100588858(UnkGoliathXAI_b59a3* self, UnkGoliathXMessage_b59a3* message) 
         return result;
     }
     UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-    auto* object = *reinterpret_cast<UnkGoliathXObject_b59a3**>(reinterpret_cast<char*>(self->owner) + 0x278);
+    UnkAttackComponent* object = self->owner->field_0x278;
     UnkActor* other = fn_7100d7c990(self->owner);
     UnkGoliathXOwner_b59a3* owner;
     // The gotos skip the declarations below, so they get no lifetime markers and keep slots of their own.

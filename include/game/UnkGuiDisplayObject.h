@@ -7,6 +7,8 @@
 // +0x190. Only the members the callers share are spelled out; the names and the layout are
 // placeholders.
 
+#include "game/UnkGuiAnchor.h"
+#include "game/UnkGuiFrames.h"
 #include "game/UnkGuiItemState.h"
 #include "types.h"
 
@@ -50,7 +52,9 @@ struct UnkGuiDisplayObject {
     f32 field_0xa0[4];  // four floats with reflected setters; a button's sprite's last is its alpha
     u8 pad_0xb0[0x4];
     bool field_0xb4;  // the flag fn_71011cdce8 sets
-    u8 pad_0xb5[0x8f];
+    u8 pad_0xb5[0x6b];
+    UnkGuiDisplayObject* field_0x120;  // the parent (the full name joins each ancestor's id, src/game/GUI/CDisplayObject)
+    u8 pad_0x128[0x1c];
     u32 field_0x144;  // change bits (fn_71011cdce8 sets 0x40)
     u8 pad_0x148[0x39];
     bool field_0x181;  // the flag fn_71011cf2a4 sets
@@ -63,6 +67,7 @@ struct UnkGuiDisplayObject {
 };
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x74) == 0x74, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0xb4) == 0xb4, "UnkGuiDisplayObject placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x120) == 0x120, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x144) == 0x144, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x181) == 0x181, "UnkGuiDisplayObject placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x190) == 0x190, "UnkGuiDisplayObject placeholder layout");
@@ -70,17 +75,18 @@ static_assert(__builtin_offsetof(UnkGuiDisplayObject, field_0x190) == 0x190, "Un
 // The object's derived state, 0x38 bytes into it, as fn_71011cde14 returns it; the offsets are from
 // there, so +0x3c and +0x3e are the object's +0x74 (active) and +0x76 (shown) above.
 struct UnkGuiObjectState {
-    u8 unk_0x0[0x18];
-    f32 field_0x18;  // with +0x20, the two factors of a list's scroll step (fn_71011ff97c)
-    u8 unk_0x1c[0x4];
-    f32 field_0x20;
+    UnkGuiAnchor field_0x0;     // where the object sits (fn_71011f6344 turns it into a position)
+    u8 unk_0x10[0x4];
+    UnkLabelVec2 field_0x14;    // the size; a label's lines fit its height (src/game/GUI/CLabel)
+    UnkLabelVec2 field_0x1c;    // the scale; a list's scroll step is the height times its y (fn_71011ff97c)
     u8 unk_0x24[0x14];
     s32 frame;        // the frame the label's refresh works in (0x7fffffff when none)
     bool field_0x3c;  // tested by the root's update and the screens
     u8 unk_0x3d;
     bool field_0x3e;  // the object can take the focus
 };
-static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x18) == 0x18, "UnkGuiObjectState placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x14) == 0x14, "UnkGuiObjectState placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x1c) == 0x1c, "UnkGuiObjectState placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiObjectState, frame) == 0x38, "UnkGuiObjectState placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiObjectState, field_0x3e) == 0x3e, "UnkGuiObjectState placeholder layout");
 

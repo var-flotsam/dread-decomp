@@ -54,7 +54,7 @@ s32 CLabel_GetVisibleLineCount(UnkLabelFontView_b52* self) {
     if (height == 0)
         return 1;
     UnkLabelVec2 size = fn_71011b800c(g_unk_717271e8f8, state->frame,
-                                      reinterpret_cast<const UnkLabelVec2*>(&state->unk_0x0[0x14]));
+                                      &state->field_0x14);
     u32 n = (u32)floorf(size.y / (f32)(u32)height);
     return n ? n : 1;
 }
