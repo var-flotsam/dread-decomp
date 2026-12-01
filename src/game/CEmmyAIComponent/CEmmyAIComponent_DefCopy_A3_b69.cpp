@@ -14,7 +14,6 @@
 
 #include <new>
 
-extern void* g_unk_7101a48298[];
 
 void fn_7100246a94(void*, const void*);  // copy of a 0x28-byte array
 using UnkDefObjects_A3_b69 = base::global::CRntVector<UnkObject_0x100>;

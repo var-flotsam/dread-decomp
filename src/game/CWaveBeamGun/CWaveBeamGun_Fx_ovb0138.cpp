@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CPlasmaBeamGun.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkPlasmaBeamGun_ovb0135.h"
 #include "game/UnkTU2739.h"
 
 using base::global::CFilePathStrId;
@@ -18,7 +19,6 @@ struct UnkWaveBeamGun_ovb0138 {
 };
 
 struct UnkPlasmaBeamGun_ovb0135;
-void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135*);
 void CPowerBeamGun_ReleaseEffects(UnkPlasmaBeamGun_ovb0135*);
 
 static inline UnkFxCache* GetCache() {

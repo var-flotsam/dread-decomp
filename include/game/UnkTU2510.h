@@ -25,6 +25,9 @@ struct UnkMtx44;
 struct UnkShape;
 struct UnkStruct_7100861148_Collider;
 struct UnkTree;
+struct UnkTracker_71008618cc;
+// Called with an object's collider by the components that enable or tear down its colliders.
+void fn_7100d59994(UnkTracker_71008618cc* self, base::reflection::ReflectedObject* collider);
 bool QueryCollisionTreeForTransformedShapeOverlaps(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* arg, u32 arg2);
 void fn_7100d5ac50(void* owner, UnkStruct_7100861148_Collider* group);
 bool fn_7100d5c518(UnkTree* self, u32 mask, const UnkBox* box, void* arg, u32 arg2);

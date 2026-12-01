@@ -13,6 +13,7 @@
 #include "game/UnkRef_c3.h"
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2506.h"
+#include "game/UnkTU2510.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU365.h"
@@ -88,7 +89,6 @@ struct UnkObj_71007e44b8;
 struct UnkTriggerCollider_b0058;
 using base::reflection::ReflectedObject;
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc*, ReflectedObject*);
 
 static inline UnkStruct_71007e44b8* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;

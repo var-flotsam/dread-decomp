@@ -9,7 +9,6 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-extern void* g_unk_7101a48298[];
 
 struct UnkDeathPositionLists_A3_b69;
 

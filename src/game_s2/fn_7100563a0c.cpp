@@ -3,10 +3,10 @@
 // flags 0xf. The two classes differ in their vtables and in how many arrays each sub-object has.
 #include <new>
 #include "base/global/CRntVector.h"
+#include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
-extern void* g_unk_7101a48298[];
 
 struct UnkLayerA {
     void** vtable;

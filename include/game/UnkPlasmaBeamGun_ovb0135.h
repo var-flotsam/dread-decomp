@@ -8,3 +8,6 @@ struct UnkPlasmaBeamGun_ovb0135 {
     u8 pad_0x0[0x1870];
     bool fx_registered;  // 0x1870
 };
+
+// Registers the beam's effects with the model manager's effect cache (src/game/CPowerBeamGun/CPowerBeamGun_RegisterFx_l8548bc.cpp).
+void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135* self);
