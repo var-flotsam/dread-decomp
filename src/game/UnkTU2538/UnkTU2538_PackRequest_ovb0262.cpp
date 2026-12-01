@@ -4,6 +4,7 @@
 // then sets the path to the global one. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "game/UnkCallback_kr.h"
 #include "game/UnkPackRefTarget_b0163.h"
 #include "game/UnkPackRef_b0163.h"
 #include "game/UnkTU0.h"
@@ -28,11 +29,6 @@ struct UnkMaskedId {
 inline UnkMaskedId::UnkMaskedId() { fn_7100c939dc(this); }
 
 struct UnkPackManager_b0163;
-
-struct UnkCallback_kr {
-    void* object;
-    void (*fn)();
-};
 
 UnkPackRef_b0163 fn_7101199f08(UnkPackManager_b0163* self, const CFilePathStrId& path);
 UnkPackRef_b0163 fn_7101197008(UnkPackManager_b0163* self, const CFilePathStrId& path, const UnkMaskedId& id,

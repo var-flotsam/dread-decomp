@@ -2,14 +2,10 @@
 // 64-bit value reached through a pointer chain, and returns the digest of the buffer.
 #include "base/UnkHashStream.h"
 #include "base/UnkHashed.h"
+#include "base/UnkHashedTypeNode.h"
 #include "base/UnkInner.h"
 #include "base/reflection/CType.h"
 #include "types.h"
-
-struct UnkHashedTypeNode {
-    u8 pad_0x0[8];
-    UnkInner* inner_0x8;
-};
 
 s32 fn_710009a394(UnkHashed* self) {
     UnkScopedHashStream s(0x16, nullptr);

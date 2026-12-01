@@ -14,6 +14,8 @@
 #include "game/UnkColorIn_710050f26c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRGB_710050f26c.h"
+#include "game/UnkSmMachine_b61.h"
+#include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU0.h"
@@ -26,25 +28,6 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
-
-typedef UnkSmState_b61* __attribute__((aligned(4))) UnkSmStatePtr_b61;
-
-struct UnkSmMachine_b61 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(UnkSmState_b61* previous, UnkSmState_b61* next);
-    virtual void vf_0x28(UnkSmState_b61* current, UnkSmState_b61* next);
-
-    u64 field_0x8;
-    UnkSmState_b61* current;
-    UnkSmState_b61* previous;
-    u32 count;
-    UnkSmStatePtr_b61 states[16];
-    u32 pending;
-    bool busy;
-};
 
 template <bool Launder>
 static inline bool FindState_b61(UnkSmMachine_b61* self, UnkSmStatePtr_b61* states, u32 id, UnkSmState_b61*& out) {
@@ -269,13 +252,6 @@ void fn_710050ce60(UnkGrabFx_b61* self, f32 dt) {
         return;
     RequestState_b61<13, 14>(&self->machine, 10);
 }
-
-// ---- CHydrogigaAIComponent (tools/tu_map.py): machine at +0x14ca8, states 0..6, "none" 7 ----
-template <u32 Offset>
-struct UnkSmOwner_b61 {
-    u8 pad_0x0[Offset];
-    UnkSmMachine_b61 machine;
-};
 
 void fn_71005c0314(UnkSmOwner_b61<0x14ca8>* self) {
     RequestStateAt_b61<6, 7>(&self->machine, self->machine.states, 5);

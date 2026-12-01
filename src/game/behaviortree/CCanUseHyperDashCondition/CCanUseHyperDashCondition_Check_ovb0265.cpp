@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSphereEntry.h"
 #include "game/UnkSphereList.h"
 #include "types.h"
 
@@ -76,11 +77,6 @@ struct UnkCommanderAttack {
     virtual void vf_0xd8();
     virtual void vf_0xe0();
     virtual bool vf_0xe8(void* out);
-};
-
-struct UnkSphereEntry {
-    u8 pad_0x0[0x10];
-    ReflectedObject* object;  // 0x10
 };
 
 template <const base::reflection::CClass* (*Getter)()>

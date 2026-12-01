@@ -11,6 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
@@ -76,16 +77,6 @@ void CAbilityShinespark_UpdateModelUpdaterPulse(UnkSmAbility3_A2_b63* ability, f
 }
 
 // ---- The nearest target ----
-
-struct UnkAssignedSlot {
-    void* ptr;
-
-    UnkAssignedSlot& operator=(const UnkAssignedSlot& other);
-};
-__attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator=(const UnkAssignedSlot& other) {
-    fn_71002a5d1c(this, &other);
-    return *this;
-}
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);

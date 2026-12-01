@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkSphereEntry.h"
 #include "game/UnkSphereList.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
@@ -12,11 +13,6 @@
 
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
-
-struct UnkSphereEntry {
-    u8 pad_0x0[0x10];
-    ReflectedObject* object;  // 0x10
-};
 
 struct UnkChozoSphereMovement_l450290 : ReflectedObject {
     u8 pad_0x8[0x28];

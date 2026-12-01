@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkBeamAnimation_ovb0138.h"
 #include "game/UnkBeamIdHolder_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
 #include "game/UnkSpreadEntry_ovb0262g.h"
@@ -19,11 +20,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkGrappleAnswer_b50;
 
-
-struct UnkBeamAnimation_ovb0138 : ReflectedObject {
-    u8 pad[0x530 - sizeof(ReflectedObject)];
-    u32 field_0x530;
-};
 
 // As src/game/CPowerBeamGun/CPowerBeamGun_Fire_ovb0138.cpp declares it.
 
