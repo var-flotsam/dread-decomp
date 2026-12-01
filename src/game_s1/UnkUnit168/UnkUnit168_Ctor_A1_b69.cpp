@@ -11,8 +11,7 @@ extern void* g_unk_7101a1d740[];
 struct UnkIdentity44_168_b69a1 {
     f32 m[16];
 
-    UnkIdentity44_168_b69a1() {
-        __builtin_memset(m, 0, sizeof(m));
+    UnkIdentity44_168_b69a1() : m{} {
         m[15] = 1.0f;
         m[10] = 1.0f;
         m[5] = 1.0f;

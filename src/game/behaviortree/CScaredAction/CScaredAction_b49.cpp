@@ -45,8 +45,8 @@ void CScaredAction_StartAndSubscribeMessageHandler(UnkScaredAction_b49* self) {
         UnkScaredLink_b49* link = &self->link;
         link->context = self;
         link->callback = reinterpret_cast<void (*)()>(CScaredAction_SetStateFromMessageId);
-        // Read again after the link's stores (addressed by offset, as the original reloads it).
-        UnkWeakTarget* animation = *reinterpret_cast<UnkWeakTarget**>(reinterpret_cast<char*>(owner) + 0x220);
+        // Read again after the link's stores: the original reloads it.
+        UnkWeakTarget* animation = owner->animation;
         if (WeakHandle* handle = self->handle) {
             if (handle->target) {
                 fn_710117b3f0(handle->target, link);

@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/CBlackboard.h"
 #include "types.h"
 
 struct UnkBehaviorNode_A2_b69;
@@ -20,3 +21,4 @@ extern base::global::CStrId g_unk_71726b7cb8;
 bool CBehavior_ReadStringProperty(UnkStringEqualsCondition_A2_b72* self, base::global::CStrId* id, UnkInlineString_A2_b72* out);
 bool CBehavior_LoadVector3DValue(UnkSelf* self, void* arg, base::math::CVector3D* out);
 void fn_7100395474(UnkSelf* behavior, void* record, bool value);
+bool fn_7100395d3c(CBlackboard::CSection* section, const base::global::CStrId* name, base::math::CVector3D* out);

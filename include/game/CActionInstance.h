@@ -10,3 +10,4 @@ struct UnkTrackAction_1444;
 struct UnkPlayer_b42;
 bool fn_7100c95ed8(UnkPlayer_b42*);
 bool fn_7100c97930(UnkTrackAction_1444* action, const base::reflection::CClass* cls, f32 value);
+extern char g_unk_7101aa50e0[];  // The action instance's vtable (it owns a std::shared_ptr at +0xc0).

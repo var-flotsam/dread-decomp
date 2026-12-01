@@ -22,7 +22,7 @@ using base::global::CStrId;
 struct UnkObject_71003ad278;
 struct UnkShieldAttack_ovb0130;
 void fn_71003ad278(UnkObject_71003ad278* self);
-void CChozoWarriorDeflectorShieldAttack_ComputeTimelineMotionAbsZ(UnkShieldAttack_ovb0130* self);
+void fn_7100494578(UnkShieldAttack_ovb0130* self);
 void fn_710049d620();
 
 // A colour (its copy constructor makes it passed through memory).
@@ -178,5 +178,5 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
 
     self->field_0x149c8 = 1;
     fn_7100498db8(reinterpret_cast<UnkSelf*>(self));
-    CChozoWarriorDeflectorShieldAttack_ComputeTimelineMotionAbsZ(reinterpret_cast<UnkShieldAttack_ovb0130*>(self->field_0x14ae0));
+    fn_7100494578(reinterpret_cast<UnkShieldAttack_ovb0130*>(self->field_0x14ae0));
 }

@@ -9,7 +9,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct Vec2_ebfa7c;
 struct Result;
 
 struct UnkProbeActor_l0d313c {

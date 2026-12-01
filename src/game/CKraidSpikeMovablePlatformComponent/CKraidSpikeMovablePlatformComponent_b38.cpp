@@ -4,10 +4,10 @@
 // fn_7100608674 when the timer at +0x264 reaches its own limit (same default rule), then runs the
 // base update. Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/CCharClassKraidAttack.h"
 #include "types.h"
 
 // CCharClassKraidAIComponent's tunable: the default delays at +0x24 and +0x28.
-extern base::reflection::UnkTunable g_unk_71726f3440;
 
 struct UnkKraidTunableDelays {
     u8 pad_0x0[0x24];

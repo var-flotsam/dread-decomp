@@ -4,9 +4,9 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU1160.h"
+#include "game/UnkTU1161.h"
 #include "types.h"
 
-extern void* g_unk_7101a6da30[];
 
 // Declared as src/game/UnkUnit1161/UnkUnit1161_b42.cpp does.
 struct UnkMember_e8_b42;

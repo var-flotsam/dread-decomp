@@ -4329,7 +4329,7 @@ address,size,name,name_source,subsystem,status
 0x71005db564,28,CCharClassKraidAcidBlobsAttack::refl_TypeOf,reflection,game/characters,O
 0x71005db580,4,CCharClassKraidAcidBlobsAttack::refl_Construct,reflection,game/characters,O
 0x71005db584,12,CCharClassKraidAcidBlobsAttack::refl_Destroy,reflection,game/characters,O
-0x71005db590,1512,CAcidBlobsLaunchPattern_InitStatics,inferred,game/characters?,O
+0x71005db590,1512,fn_71005db590,unknown,game/characters?,O
 0x71005dbb78,4,CCharClassKraidAttack::refl_AddAttributes,reflection,game/characters,O
 0x71005dbb7c,244,CCharClassKraidAttack::refl_GetClass,reflection,game/characters,O
 0x71005dbc70,4,CCharClassKraidAttack::refl_AddFields,reflection,game/characters,O
@@ -5206,7 +5206,7 @@ address,size,name,name_source,subsystem,status
 0x71005f4208,4,fn_71005f4208,unknown,game/ai?,O
 0x71005f420c,188,fn_71005f420c,unknown,game/ai?,O
 0x71005f42c8,380,fn_71005f42c8,unknown,game/ai?,O
-0x71005f4444,172,CKraidFierceSwipeAttack_Reset,inferred,game/ai?,O
+0x71005f4444,172,fn_71005f4444,unknown,game/ai?,O
 0x71005f44f0,268,fn_71005f44f0,unknown,game/ai?,U
 0x71005f45fc,132,fn_71005f45fc,unknown,game/ai?,O
 0x71005f4680,408,fn_71005f4680,unknown,game/ai?,U

@@ -5,8 +5,7 @@
 #include "types.h"
 
 UnkMatrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far) {
-    UnkMatrix44 r;
-    __builtin_memset(&r, 0, sizeof(r));
+    UnkMatrix44 r = {};
     r.m[0] = r.m[5] = r.m[10] = r.m[15] = 1.0f;  // starts as the identity
     r.m[0] = 2.0f / (right - left);
     r.m[5] = 2.0f / (top - bottom);

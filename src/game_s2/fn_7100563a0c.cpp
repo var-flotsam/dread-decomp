@@ -7,7 +7,6 @@
 #include "types.h"
 
 extern void* g_unk_7101a48298[];
-extern void* g_unk_7101a48270[];
 
 struct UnkLayerA {
     void** vtable;

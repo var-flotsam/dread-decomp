@@ -1,10 +1,10 @@
 // Copy constructor of a layered class with a refcounted pointer at +0x50.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
+#include "game/CBigkranXMagmaRainAttack.h"
 #include "game/UnkRefObj.h"
 #include "types.h"
 
-extern void* g_unk_7101a31160[];
 
 void fn_71003eaffc(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];

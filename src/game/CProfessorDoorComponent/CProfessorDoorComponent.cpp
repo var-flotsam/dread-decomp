@@ -9,7 +9,6 @@
 
 struct UnkStateObject;
 struct UnkNode;
-extern void* g_unk_7101a72d70[];
 extern void* g_unk_7101a72ff8[];
 
 struct UnkProfessorDoorComponent {
