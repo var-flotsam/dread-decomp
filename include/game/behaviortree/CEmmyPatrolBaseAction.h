@@ -7,3 +7,4 @@
 
 struct UnkPatrolBase_b55;
 bool fn_710051564c(UnkPatrolBase_b55* self, bool flag);
+extern void* g_unk_7101a47c98[];

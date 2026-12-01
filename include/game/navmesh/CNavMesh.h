@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkNavMeshManager.h"
 #include "types.h"
 
 struct UnkNavMesh;
@@ -33,5 +34,4 @@ bool fn_710027b780(UnkNavMesh* mesh, const base::math::CVector2D* point, u32 fla
                    const UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>& verdict);
 
 // The mesh's vertex `index`, an 8-byte 2D point (src/game/navmesh/CNavMesh/fn_710027a410.cpp).
-struct Vec2_ebfa7c;
 Vec2_ebfa7c* CNavMesh_GetVertex(UnkNavMesh* mesh, u16 index);

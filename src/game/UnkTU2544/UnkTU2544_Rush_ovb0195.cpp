@@ -580,9 +580,8 @@ static inline UnkUserDataOwner* GetOwner() {
     return g_unk_7101d47308;
 }
 
-// "SurvivalRushRecord", "SurvivalRushTime" and the section's id (as CBossRushManager.cpp has them).
-extern UnkPropertyEx<> g_unk_71727bcac0;
-extern UnkPropertyEx<> g_unk_71727bcb00;
+// "SurvivalRushTime" and the section's id (as CBossRushManager.cpp has them; "SurvivalRushRecord",
+// g_unk_71727bcac0, is in game/UnkTU2544.h).
 
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {

@@ -25,6 +25,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/malloc.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "base/UnkDestructors.h"
 #include "types.h"
@@ -448,7 +449,6 @@ struct UnkContactBuffer {
     u32 count;
     UnkContactPointA5_b61 points[N];
 };
-bool fn_710012b330(const UnkBox2D* a, const void* b, UnkContactBuffer<4>* out, bool flag);
 
 struct UnkSensorShape_b61 {
     virtual void vf_0x0();

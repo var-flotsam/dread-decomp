@@ -29,13 +29,17 @@ struct UnkSelf_71004cb554;
 void fn_71004c5db0();
 struct UnkEntityState;
 // Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49;
+struct UnkZiplineLink_b49 {
+    u8 pad_0x0[0x40];
+};
 struct UnkZiplineLinkTarget_b49;
 struct UnkGlobal2;
 
 struct UnkCarpetStartAI_b62a2 {
     virtual const CClass* vf_0x0();
-    u8 pad_0x8[0x1581c - 0x8];
+    u8 pad_0x8[0x156d0 - 0x8];
+    UnkZiplineLink_b49 field_0x156d0;
+    u8 pad_0x15710[0x1581c - 0x15710];
     f32 field_0x1581c;
 };
 
@@ -126,9 +130,9 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
         self->field_0x1c8 = 1;
         self->field_0x786 = false;
         self->field_0x1d8 = 0;
-        *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7172790a08) + 0x80) = 1.0f;
+        g_unk_7172790a08.field_0x80 = 1.0f;
         UnkCarpetStartRef_b62a2* ref = *reinterpret_cast<UnkCarpetStartRef_b62a2**>(
-            fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(reinterpret_cast<u8*>(ai) + 0x156d0)));
+            fn_71003b0c4c(&ai->field_0x156d0));
         if (ref) {
             if (UnkCarpetStartEntity_b62a2* entity = ref->entity) {
                 fn_7100232864(reinterpret_cast<UnkEntityState*>(entity), true);

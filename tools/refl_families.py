@@ -54,7 +54,8 @@ Placeholder here (OPEN): `fn_<addr>`, an `Unk...` name other than UnkNoArg, `fie
 all-capitals macro); any other name that carries an offset (`pad_0x40`, `attrs_0x70`); an `asm(...)` label; the
 headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's detectors: an offset cast,
 `volatile`, an empty block, an asm barrier, an attribute that decides inlining: `always_inline`, `noinline`,
-`flatten`). Comments and the contents of strings do not count.
+`flatten`, a union that wraps a member or aliases one storage: `union { s32 ref_count; };`). Comments and the
+contents of strings do not count.
 
 Usage: python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
        python tools/refl_families.py --census                               # placeholders in reach, by how far
@@ -135,8 +136,12 @@ def strip(text: str) -> str:
 
 
 def open_tokens(code: str) -> list[str]:
-    """The placeholders (OPEN) in `code` (already stripped)."""
-    return [re.sub(r"\s+", "", m.group(0)) for m in OPEN.finditer(code)]
+    """The placeholders (OPEN) in `code` (already stripped), and a `union` for each union that steers
+    (fakematch.steering_unions; a union is no pattern alone), in the order they come."""
+    found = [(m.start(), re.sub(r"\s+", "", m.group(0))) for m in OPEN.finditer(code)]
+    if "union" in progress.STEERING and "union" in code:
+        found += [(u[0], "union") for u in fakematch.steering_unions(code)]
+    return [t for _, t in sorted(found, key=lambda f: f[0])]
 
 
 def _close(code: str, i: int) -> int:

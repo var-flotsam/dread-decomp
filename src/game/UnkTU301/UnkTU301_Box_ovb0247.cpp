@@ -5,10 +5,9 @@
 #include "base/UnkMatrix44.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkSphere.h"
+#include "game/UnkTU270.h"
 #include "game/UnkTU307.h"
 #include "types.h"
-
-extern const char g_unk_7101a20090[];
 
 // A box and its corners quantised to tenths (0x40 bytes).
 struct UnkViewBox_b0247 {

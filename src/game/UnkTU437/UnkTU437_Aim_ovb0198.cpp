@@ -732,7 +732,7 @@ struct UnkAimSortOnExit_ovb0198s {
 };
 
 UnkVisitResult_b0040 fn_7100354d04(UnkAimTargets_ovb0198s* self, const UnkAimTarget* entry) {
-    if (!fn_7100354b34(reinterpret_cast<UnkAimFilter*>(reinterpret_cast<u8*>(self) + 0x1210), entry))
+    if (!fn_7100354b34(reinterpret_cast<UnkAimFilter*>(&self->filter), entry))
         return Skip_ovb0198s();
     UnkAimSortOnExit_ovb0198s sorter = {self, 0};
     u32 n = self->array.count;

@@ -5,9 +5,8 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderZeroLaserGroundedAttack.h"
 #include "types.h"
-
-extern void* g_unk_7101a36718[];  // the attack's vtable
 
 struct UnkZeroLaserListener_b67a2 {
     void** vtable;
