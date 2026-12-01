@@ -21,9 +21,6 @@ extern "C" size_t strlen(const char* s);
 extern "C" size_t wcslen(const wchar_t* s);
 extern "C" wchar_t* wcscpy(wchar_t* dst, const wchar_t* src);
 
-// The shared empty text (L"").
-extern const wchar_t g_unk_7101647684[] __attribute__((visibility("hidden")));
-
 struct UnkWideTextStr {
     void* vtable;
     wchar_t* chars;

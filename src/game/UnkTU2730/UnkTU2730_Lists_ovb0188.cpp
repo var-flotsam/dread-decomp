@@ -15,6 +15,7 @@
 #include "game/CInputComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CPlayerInfo.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerNamedDef.h"
@@ -228,7 +229,6 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 
 const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* path);
-bool fn_7100a68fb0(CBlackboard::CSection* section, const void* name, u32* out);
 
 // A path's string data: a use counter at +0x44 and the text from +0x10.
 struct UnkPathData_b0188 {

@@ -14,6 +14,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"
+#include "base/math/UnkZeroVector4.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAutsharpAIComponent.h"
@@ -29,7 +30,6 @@
 #include "types.h"
 
 struct UnkGrabCameraCtrl;
-extern const base::math::CVector4D g_unk_71016477b4;
 extern const u64 g_unk_710164a910 __attribute__((visibility("hidden")));
 extern const base::math::CVector4D g_unk_7101a6cfe8 __attribute__((visibility("hidden")));
 struct UnkPlayer;

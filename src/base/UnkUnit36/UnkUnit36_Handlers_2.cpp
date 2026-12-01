@@ -14,7 +14,6 @@ namespace nn::os {
 void ClearSystemEvent(SystemEventType* event);
 }
 
-void fn_710002d3e0(UnkUnit36Object* self, nn::os::EventType* done);
 
 static inline nn::os::SystemEventType* SlotEvent(char* base, s32 slot) {
     return reinterpret_cast<nn::os::SystemEventType*>(base + (s64)slot * 0x30);

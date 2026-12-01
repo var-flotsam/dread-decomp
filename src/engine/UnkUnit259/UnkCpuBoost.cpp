@@ -6,6 +6,7 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/global/timeline/CEvent.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU259.h"
 #include "types.h"
@@ -19,8 +20,6 @@ enum CpuBoostMode {
 };
 void SetCpuBoostMode(CpuBoostMode mode);
 }  // namespace nn::oe
-
-void fn_7100066698(nn::os::LightEventType* event);
 
 // The flag; the mutex is 0x14c bytes after it (8-byte aligned there, so not a member of one struct).
 extern u8 g_unk_716e595ca8[] HIDDEN;

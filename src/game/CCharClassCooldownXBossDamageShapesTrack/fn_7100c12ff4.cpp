@@ -3,6 +3,7 @@
 // classes (one vtable each) has two identical copies.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/CTrack.h"
 #include "game/CCharClassCooldownXBossDamageShapesTrack.h"
 #include "game/CCharClassForceBumpFXTrack.h"
 #include "game/CCharClassIgnoreBumpFXTrack.h"
@@ -11,8 +12,6 @@
 
 using base::UnkStrIdVec;
 using base::global::CStrId;
-
-extern void* g_unk_7101a1a138[];
 
 struct UnkStrIdRecordBase {
     char* vtable;

@@ -1,9 +1,9 @@
 // Copy constructor of a layered class.
 #include "game/CAttack.h"
+#include "game/CChozoWarriorAttack.h"
 #include "game/UnkRefObj.h"
 #include "types.h"
 
-extern void* g_unk_7101a3c6c8[];
 extern void* g_unk_7101a3c8b8[];
 
 void fn_7100494fa0(char* self, const char* other) {

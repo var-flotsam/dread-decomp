@@ -1,12 +1,11 @@
 // Unit 2670: a script call helper that formats its arguments and calls into the state (fn_710109e620). Names and layouts are placeholders.
 #include <stdarg.h>
 
+#include "game/UnkTU2677.h"
 #include "types.h"
 
 struct lua_State;
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
 struct UnkPropBag;
-s32 fn_71010c0cd0(lua_State* L, s32 nargs, char* err, u32 errSize, UnkPropBag* out);
 
 struct UnkScriptSinkVtable_b0233 {
     u8 pad_0x0[0x10];

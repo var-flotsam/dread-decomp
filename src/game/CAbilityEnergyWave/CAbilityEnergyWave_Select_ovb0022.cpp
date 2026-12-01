@@ -54,9 +54,6 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-extern char g_unk_7101648d28[];
-extern const u64 g_unk_7101648d18;
-
 // ---- The ability set ----
 
 static inline CAbility** FindSlot(CAbilityComponent* self, const CStrId* id) {

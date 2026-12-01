@@ -38,3 +38,7 @@ struct UnkTunableValue_ovb0262g;
 extern UnkTunableValue_ovb0262g g_unk_71726af060;
 void fn_71002fe5f8(CAbilityComponent* self, f32 dt);
 void* fn_7100300bd0(void*, u32);
+// A name the ability passes to fn_71011738f8 when it starts and stops.
+extern char g_unk_7101648d28[];
+// The timeline key that selecting the ability plays on its owner.
+extern const u64 g_unk_7101648d18;

@@ -17,6 +17,7 @@
 #include "game/CAIAttackComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/CCollisionComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CGrabComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -397,10 +398,6 @@ u32 CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource(UnkCooldownXDamageAI
 }
 
 struct UnkEntity;
-struct UnkStruct_71008651c8_Entry;
-struct UnkStruct_71008651c8;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8*, void* const*, UnkOut_71008651c8*);
 
 extern char g_unk_7101649bb8[];  // the locator's name
 extern CStrId g_unk_71726d86f0 __attribute__((visibility("hidden")));

@@ -14,6 +14,7 @@
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/CScenario.h"
 #include "game/CTriggerComponent.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkFileRequestArgs.h"
 #include "game/UnkGameManager.h"
@@ -171,7 +172,6 @@ fallback:
 #include <stdarg.h>
 
 struct lua_State;
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
 
 // Calls the script function `name` with the arguments `fmt` describes; whether it returned 1.
 bool fn_7100e01f08(const char* name, const char* fmt, ...) {
@@ -403,7 +403,6 @@ static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrI
     return fn_71003327a4(&def.name, &name);
 }
 
-bool fn_7100a68fb0(CBlackboard::CSection* section, const void* name, u32* out);
 // Reads the u32 under `def`'s sub-id `name`.
 static inline bool ReadU32(CBlackboard::CSection* section, UnkGameManagerNamedDef& def, const CStrId& name, u32* out) {
     UnkSubId_7100fc4b34 id = SubId(def, name);

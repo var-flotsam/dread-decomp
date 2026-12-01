@@ -3,6 +3,7 @@
 // pass colour g_unk_710164aa90 to (0, 0, 0, 0), releases its two members at +0x7f8 and +0x8a8, and
 // sets two render parameters (named by their hashes) to zero. Names and layouts are placeholders.
 #include "base/math/CVector4D.h"
+#include "base/math/UnkZeroVector4.h"
 #include "game/CActorComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -14,7 +15,6 @@
 
 struct UnkSpawnGroupKey;
 extern UnkSpawnGroupKey g_unk_7172715400 __attribute__((visibility("hidden")));
-extern const base::math::CVector4D g_unk_71016477b4;
 
 struct UnkSelf_cu41 {
     u8 pad_0x0[0x7f8];
