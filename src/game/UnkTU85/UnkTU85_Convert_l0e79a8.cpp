@@ -10,14 +10,10 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkReflFieldObject.h"
+#include "game/UnkReflValueArg.h"
 #include "game/UnkTU85.h"
 
 using namespace base::reflection;
-
-struct UnkReflValueArg {
-    const CType* type;
-    void* ptr;
-};
 
 struct UnkFieldAccessor_l0e79a8 {
     virtual void vf_0x0() {}

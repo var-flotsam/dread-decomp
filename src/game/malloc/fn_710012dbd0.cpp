@@ -14,17 +14,11 @@ using base::math::CVector3D;
 // One contact point (0x2c bytes): the position, two vectors that belong to the first and the
 // second shape of the pair (swapped when the pair is reported the other way round), and flags.
 struct UnkContactPoint {
-    CVector3D pos;
-    CVector3D field_0xc;
-    CVector3D field_0x18;
+    CVector3D point;
+    CVector3D normal_a;
+    CVector3D normal_b;
     u32 field_0x24;
     u32 flags;
-
-    UnkContactPoint() = default;
-    // Copied word by word (fn_7100d574c4 too).
-    UnkContactPoint(const UnkContactPoint& o)
-        : pos{o.pos.x, o.pos.y, o.pos.z}, field_0xc{o.field_0xc.x, o.field_0xc.y, o.field_0xc.z},
-          field_0x18{o.field_0x18.x, o.field_0x18.y, o.field_0x18.z}, field_0x24(o.field_0x24), flags(o.flags) {}
 };
 static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
