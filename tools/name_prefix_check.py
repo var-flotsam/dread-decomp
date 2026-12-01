@@ -431,8 +431,10 @@ class Context:
     generated: dict[int, str]                  # function with a generated name -> its class
 
 
-def classify(address: int, name: str, ctx: Context) -> Row | None:
-    """The row for one inferred name; None when the name does not start with a known class."""
+def classify(address: int, name: str, ctx: Context, defined_as: str | None = None) -> Row | None:
+    """The row for one inferred name; None when the name does not start with a known class. `defined_as`: the
+    name the definition carries in the sources now, when that is not `name` (a proposal not yet applied: its
+    placeholder)."""
     parts = split_name(name, ctx.classes)
     if parts is None:
         return None
@@ -443,7 +445,7 @@ def classify(address: int, name: str, ctx: Context) -> Row | None:
         flags.append(f"ambiguous-class({c.count})")
     a, why = table_evidence(address, cls, ctx.tables, ctx.classes, ctx.subclasses)
     flags += why
-    b, why = param_evidence(ctx.sources.definitions.get(name), cls, ctx.classes, ctx.views)
+    b, why = param_evidence(ctx.sources.definitions.get(defined_as or name), cls, ctx.classes, ctx.views)
     flags += why
     unit = ctx.unit_of(address)
     callers = [x for x in ctx.callers.get(address, ()) if x != address]
@@ -458,6 +460,28 @@ def classify(address: int, name: str, ctx: Context) -> Row | None:
         flags.append(f"no-caller-in-unit({len(callers)})")
     evidence = "".join(k for k, ok in (("a", a), ("b", b), ("c", reg)) if ok) or "d"
     return Row(address, name, cls, evidence, flags)
+
+
+def flag_kind(flag: str) -> str:
+    """A flag without its detail: `typed-as:CFoo` -> `typed-as`, `ambiguous-class(2)` -> `ambiguous-class`."""
+    return re.sub(r"[(:].*", "", flag)
+
+
+def facts(address: int, cls: str, ctx: Context, defined_as: str) -> dict:
+    """What a reader needs to say what `this` is: the class's reflected size, the first parameter's type and the
+    extent its view shows (a lower bound), and the units of the direct callers (index and first class hint)."""
+    c = ctx.classes.get(cls)
+    d = ctx.sources.definitions.get(defined_as)
+    units = []
+    for x in sorted(set(ctx.callers.get(address, ())) - {address}):
+        u = ctx.unit_of(x)
+        label = f"unit {u[0]} ({u[2][0] if u[2] else 'no class name'})" if u else "no unit"
+        if label not in units:
+            units.append(label)
+    return {"class_size": c.size if c else None, "param_type": d.param_type if d else None,
+            "pointer": d.pointer if d else False, "extent": d.extent if d else None,
+            "defined": d is not None, "callers": len(set(ctx.callers.get(address, ())) - {address}),
+            "caller_units": units}
 
 
 def origins(history: list[tuple[str, dict[str, str]]], current: dict[str, str]) -> dict[str, str]:
