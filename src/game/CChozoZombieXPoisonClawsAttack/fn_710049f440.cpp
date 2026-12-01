@@ -24,7 +24,7 @@ extern UnkConversion g_unk_71726d16c8;
 void fn_710049ee80() __attribute__((visibility("hidden")));
 void fn_710049ee8c() __attribute__((visibility("hidden")));
 
-void fn_710049f440() {
+void CChozoZombieXPoisonClawsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726d16e8.ids);
     fn_710049de64();
     fn_710009ec00(g_unk_71726d1580, g_unk_71726d16e8.field_0x30);

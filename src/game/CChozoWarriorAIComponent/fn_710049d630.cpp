@@ -35,7 +35,7 @@ extern UnkConversion g_unk_71726d1228;
 void fn_710049d3d4() __attribute__((visibility("hidden")));
 void fn_710049d3e0() __attribute__((visibility("hidden")));
 
-void fn_710049d630() {
+void CChozoWarriorAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726d1248.ids);
     InitId(&g_unk_71726d1248.field_0x18, "shield");
     InitId(&g_unk_71726d1248.field_0x20, "shieldgrapple");

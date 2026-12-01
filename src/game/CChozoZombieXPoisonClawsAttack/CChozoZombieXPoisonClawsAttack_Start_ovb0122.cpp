@@ -41,7 +41,7 @@ struct UnkPoisonClawsStart_ovb0122 {
 // (+0x8) tracks (+0x220) at +0x58 and hooks the callback fn_710049f42c (link at +0x38, handle at +0x50) up
 // to it, as fn_71005c54e4 does; then hands the owner's navigation object (+0x298) a kind-5 parameter block
 // with the flags at +0x38 and +0x39 set.
-void fn_710049e6b8(UnkPoisonClawsStart_ovb0122* self) {
+void CChozoZombieXPoisonClawsAttack_Start(UnkPoisonClawsStart_ovb0122* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x30 = 1;
     self->field_0x58 = Track_ovb0122(self->owner);
