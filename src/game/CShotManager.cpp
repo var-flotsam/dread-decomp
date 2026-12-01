@@ -315,7 +315,7 @@ void fn_7100ed5a04(UnkShotPresets* self) {
     UnkReadTarget target;
     {
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);

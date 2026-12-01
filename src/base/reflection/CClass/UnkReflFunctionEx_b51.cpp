@@ -34,14 +34,14 @@ struct UnkReflFunctionEx_7100095bdc {
 };
 static_assert(__builtin_offsetof(UnkReflFunctionEx_7100095bdc, words) == 0x100, "");
 
-// The value's address: in place when it fits in 8 bytes and isn't flagged, else through field_0x0.
+// The value's address: in place when it fits in 8 bytes and isn't flagged, else through data.
 static inline const void* ValueAddress(const UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1)
-        return v->field_0x0;
+    if (v->by_reference == 1)
+        return v->data;
     if (*reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-        return v->field_0x0;
+        return v->data;
     return v;
 }
 
@@ -50,8 +50,8 @@ void fn_7100095684(UnkReflFunctionEx_7100095bdc* self, void* owner, const UnkRef
     self->vtable = unk_7101a1b260 + 0x10;
     self->owner = owner;
     new (&self->values) base::global::CRntVector<UnkOwnedReflValue_7100095bdc>(0x59);
-    u32 by_ref = value->field_0x14;
-    self->value.field_0x0 = nullptr;
+    u32 by_ref = value->by_reference;
+    self->value.data = nullptr;
     self->value.type = nullptr;
     // A plain word store: it may alias the source's flag, which is read again.
     *reinterpret_cast<u32*>(&self->value.kind) = value->kind;

@@ -73,17 +73,17 @@ UnkReflValue fn_7100a6491c(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     UnkTriggerList* const* in;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        in = reinterpret_cast<UnkTriggerList* const*>(arg->field_0x0);
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        in = reinterpret_cast<UnkTriggerList* const*>(arg->data);
     else
         in = reinterpret_cast<UnkTriggerList* const*>(arg);
     UnkTriggerList* list = *in;
     for (u32 i = 0; i < list->count; ++i)
         (*fn_71007a804c(list->list, i))->vf_0x18(*reinterpret_cast<void**>(target + 0x30));
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

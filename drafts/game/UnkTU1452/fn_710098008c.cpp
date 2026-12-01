@@ -39,10 +39,10 @@ struct UnkEventBase_l98008c {
     void InitBase(u32 base_id) {
         owner = nullptr;
         id = base_id;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
     }
 };
 

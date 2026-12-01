@@ -49,7 +49,7 @@ void fn_7101062398(void*, void*, const UnkStrPair_0x10* path) {
     UnkReadTarget target;
     {
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, &g_unk_7172756e50, g_unk_7172757530, true);

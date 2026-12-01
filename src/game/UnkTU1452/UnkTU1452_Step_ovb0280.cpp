@@ -156,7 +156,7 @@ void fn_710098202c(UnkStandStep_ovb0280* self, void* arg, UnkReflValue* value) {
         UnkStandRequest_ovb0280 req;
         const CType* t = fn_71009b3854();
         const CType* cur = reinterpret_cast<const CType*>(value->type);
-        if (cur && value->field_0x14 == 0 &&
+        if (cur && value->by_reference == 0 &&
             (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
             fn_71000a1cc8(value, t, &req);
         } else {

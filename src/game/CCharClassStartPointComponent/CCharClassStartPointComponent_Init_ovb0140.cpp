@@ -24,7 +24,7 @@ extern char g_unk_7172a0a5e0[];
 void fn_710116b8ec(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 void fn_710116b770();
 
-void fn_710116d120() {
+void CCharClassStartPointComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172a0a628.ids);
     fn_710116aaa0();
     fn_710009ec00(g_unk_7172a0a4a0, g_unk_7172a0a628.field_0x28);

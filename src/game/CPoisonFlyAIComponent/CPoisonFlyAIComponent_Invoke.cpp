@@ -26,10 +26,10 @@ static inline __attribute__((always_inline)) UnkManager_71726af468* GetManager()
 base::reflection::UnkReflValue fn_7100639bc8() {
     fn_710063cab8(GetManager<0x3f>()->pad_0x0 + 0x80);
     base::reflection::UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
-    result.field_0x14 = 1;
+    result.by_reference = 1;
     return result;
 }
 

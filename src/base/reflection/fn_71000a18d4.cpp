@@ -13,9 +13,9 @@ using base::reflection::UnkReflValue;
 void fn_71000a18d4(UnkReflValue* out, const CType* type, const void* value, u32 by_ref) {
     if (!type)
         return;
-    out->field_0x14 = by_ref;
+    out->by_reference = by_ref;
     if (by_ref == 1) {
-        out->field_0x0 = const_cast<void*>(value);
+        out->data = const_cast<void*>(value);
         out->type = reinterpret_cast<const char*>(type);
         return;
     }
@@ -26,7 +26,7 @@ void fn_71000a18d4(UnkReflValue* out, const CType* type, const void* value, u32 
     u64 size = type->m_size;
     if (size > 8) {
         void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
-        out->field_0x0 = block;
+        out->data = block;
         if (!block)
             return;
         type->m_copyConstruct(block, value);
@@ -41,10 +41,10 @@ void fn_71000a18d4(UnkReflValue* out, const CType* type, const void* value, u32 
 // leaves the value empty.
 void fn_71000a2014(UnkReflValue* value, const CType* type) {
     if (auto* old = reinterpret_cast<const CType*>(value->type)) {
-        if (value->field_0x14 == 0) {
+        if (value->by_reference == 0) {
             if (old->m_size > 8) {
-                old->m_destroy(value->field_0x0);
-                GetDefaultAllocator()->Free(value->field_0x0);
+                old->m_destroy(value->data);
+                GetDefaultAllocator()->Free(value->data);
             } else {
                 old->m_destroy(value);
             }
@@ -55,11 +55,11 @@ void fn_71000a2014(UnkReflValue* value, const CType* type) {
         return;
     // Stored as a plain pointer: the constructor is reloaded after this store.
     *reinterpret_cast<const CType**>(&value->type) = type;
-    value->field_0x14 = 0;
+    value->by_reference = 0;
     u64 size = type->m_size;
     if (size > 8) {
         void* block = GetDefaultAllocator()->Allocate(size, 8, value->kind);
-        value->field_0x0 = block;
+        value->data = block;
         if (block)
             reinterpret_cast<void (*)(void*)>(type->m_construct)(block);
     } else {
@@ -84,8 +84,8 @@ void fn_71000a1cc8(base::reflection::UnkReflValue* value, const base::reflection
     void* p;
     if (!vt)
         p = nullptr;
-    else if (value->field_0x14 == 1 || *reinterpret_cast<const u64*>(vt + 0x18) > 8)
-        p = value->field_0x0;
+    else if (value->by_reference == 1 || *reinterpret_cast<const u64*>(vt + 0x18) > 8)
+        p = value->data;
     else
         p = value;
     dst.ptr = p;

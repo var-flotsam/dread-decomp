@@ -19,7 +19,7 @@ struct UnkDredhedDiveAttack {
 
 bool fn_71004e468c(UnkDredhedDiveAttack* self);
 
-bool fn_71004e460c(UnkDredhedDiveAttack* self, void* a, u32 b) {
+bool CDredhedDiveAttack_CanStart(UnkDredhedDiveAttack* self, void* a, u32 b) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), a, b);
     if (!ok || fn_71004e468c(self))
         return false;

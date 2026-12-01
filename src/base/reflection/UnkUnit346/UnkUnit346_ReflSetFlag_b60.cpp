@@ -15,10 +15,10 @@ struct UnkFlagged_b60 {
 UnkReflValue fn_71002609ac(void*, char* obj) {
     (*reinterpret_cast<UnkFlagged_b60**>(obj + 8))->field_0x78 = true;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
@@ -57,8 +57,8 @@ void* fn_71002613ac(UnkKeyedRecords_b60* records, UnkRecord60_b60* record);
 static inline __attribute__((always_inline)) void* ArgPtr_b60(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -78,7 +78,7 @@ UnkReflValue fn_7100260a40(void*, char* obj, UnkReflValue* const* args) {
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &found, false);
     return r;

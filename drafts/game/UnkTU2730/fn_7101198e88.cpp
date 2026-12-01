@@ -73,8 +73,8 @@ static inline CBlackboard::CSection* CutsceneSection(u32 index) {
 // The value read as an unsigned.
 static inline const u32* AsUnsigned(UnkReflValue& value) {
     fn_710009d50c(reinterpret_cast<const CType*>(value.type), fn_7100005178());
-    if (value.field_0x14 == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8)
-        return static_cast<const u32*>(value.field_0x0);
+    if (value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8)
+        return static_cast<const u32*>(value.data);
     return reinterpret_cast<const u32*>(&value);
 }
 

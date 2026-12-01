@@ -44,7 +44,7 @@ UnkReflValue fn_7100407018(UnkCentralHolder_b49* holder) {
     auto* type = reinterpret_cast<const base::reflection::CType*>(fn_7100407170());
     UnkReflValue value;
     value.kind = 2;
-    value.field_0x0 = nullptr;
+    value.data = nullptr;
     value.type = nullptr;
     fn_71000a18d4(&value, type, &ref, 0);
     return value;

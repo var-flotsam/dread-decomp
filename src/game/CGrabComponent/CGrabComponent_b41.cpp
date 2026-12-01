@@ -25,7 +25,7 @@ UnkReflValue fn_710113f59c(void*, char* obj) {
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &held, false);
     return r;

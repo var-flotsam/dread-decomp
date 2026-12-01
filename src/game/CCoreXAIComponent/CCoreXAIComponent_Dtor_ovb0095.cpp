@@ -44,7 +44,7 @@ static_assert(__builtin_offsetof(UnkCoreXAI_ovb0095, listener) == 0x149d8, "layo
 
 // CCoreXAIComponent's destructor: the listener at +0x149d8 and the handle at +0x149d0, then the base's
 // destructor fn_71003ac388.
-void fn_71004d9728(UnkCoreXAI_ovb0095* self) {
+void CCoreXAIComponent_Destroy(UnkCoreXAI_ovb0095* self) {
     self->vtable = &g_unk_7101a3fc88[2];
     self->listener.~UnkCoreXListener_ovb0095();
     self->field_0x149d0.~UnkRefPtrMember();
@@ -52,7 +52,7 @@ void fn_71004d9728(UnkCoreXAI_ovb0095* self) {
 }
 
 // The deleting form.
-void fn_71004d9800(UnkCoreXAI_ovb0095* self) {
+void CCoreXAIComponent_DestroyAndDelete(UnkCoreXAI_ovb0095* self) {
     self->vtable = &g_unk_7101a3fc88[2];
     self->listener.~UnkCoreXListener_ovb0095();
     self->field_0x149d0.~UnkRefPtrMember();

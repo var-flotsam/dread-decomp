@@ -41,7 +41,7 @@ static inline UnkValueEntry* FindEntry(UnkValueTable* t, const u64* key) {
 }
 
 static inline void ReadEntry(UnkReflValue* out, UnkValueEntry* e) {
-    out->field_0x0 = nullptr;
+    out->data = nullptr;
     out->type = nullptr;
     out->kind = e->kind;
     const char* type = e->type;
@@ -63,10 +63,10 @@ UnkReflValue fn_710000cf10(void* holder, const base::reflection::AttributeKey& a
     UnkReflValue result;
     UnkValueEntry* e = FindEntry(&self->table, key);
     if (e == &self->table.entries[self->table.count]) {
-        result.field_0x0 = nullptr;
+        result.data = nullptr;
         result.type = nullptr;
         result.kind = 2;
-        result.field_0x14 = 1;
+        result.by_reference = 1;
     } else {
         ReadEntry(&result, e);
     }
@@ -75,10 +75,10 @@ UnkReflValue fn_710000cf10(void* holder, const base::reflection::AttributeKey& a
         UnkReflValue other;
         UnkValueEntry* p = FindEntry(table, key);
         if (p == &table->entries[table->count]) {
-            other.field_0x0 = nullptr;
+            other.data = nullptr;
             other.type = nullptr;
             other.kind = 2;
-            other.field_0x14 = 1;
+            other.by_reference = 1;
         } else {
             ReadEntry(&other, p);
         }

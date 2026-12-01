@@ -14,8 +14,8 @@ using base::reflection::UnkReflValue;
 static inline __attribute__((always_inline)) void* ArgPtr_A6t_b63(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -27,7 +27,7 @@ static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char*
     bool value = *reinterpret_cast<base::global::StringPoolEntry**>(self + Offset) != &g_string_pool->empty;
     const CType* t = fn_710000d228();
     const CType* cur = reinterpret_cast<const CType*>(out->type);
-    if (cur && out->field_0x14 == 0 &&
+    if (cur && out->by_reference == 0 &&
         (cur == t ? t->m_copyAssign != nullptr
                   : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(out, t, &value);
@@ -39,7 +39,7 @@ static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char*
     const CType* int_type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, int_type, &result, false);
     return r;

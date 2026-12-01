@@ -36,8 +36,8 @@ struct UnkGuiCallOwner_b44a3 {
 static inline __attribute__((always_inline)) void* PickArg_b44a3(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+        return v->data;
     return v;
 }
 

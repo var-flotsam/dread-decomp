@@ -73,8 +73,8 @@ inline bool SetField(UnkCopyField* field, const UnkCopyRef* obj, UnkCopyRef* val
 inline void* ValueData(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
+        return v->data;
     return v;
 }
 
@@ -105,10 +105,10 @@ bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* fie
         return CopyAs<bool, fn_710000d228>(from, &source, to, &target);
     case 'e': {
         UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         fn_71000a2014(&value, from->type);
         UnkCopyRef arg = {value.type, ValueData(&value)};
         if (GetField(from, &source, &arg)) {

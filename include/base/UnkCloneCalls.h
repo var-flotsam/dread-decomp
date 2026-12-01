@@ -115,7 +115,7 @@ reflection::UnkReflValue refl_CallArgReturnOne(void*, char* obj, reflection::Unk
     const reflection::CType* type = UnkCallTraits<Tag>::type();
     reflection::UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &one, false);
     return r;
@@ -188,7 +188,7 @@ reflection::UnkReflValue refl_GetLookupF32(void*, char* obj) {
     const reflection::CType* type = UnkCallTraits<Tag>::type();
     reflection::UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;
@@ -270,7 +270,7 @@ reflection::UnkReflValue refl_GetDeepU32(void*, char* obj) {
     const reflection::CType* type = UnkCallTraits<Tag>::type();
     reflection::UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;
@@ -283,7 +283,7 @@ reflection::UnkReflValue refl_GetFalse(void*) {
     const reflection::CType* type = UnkCallTraits<Tag>::type();
     reflection::UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;

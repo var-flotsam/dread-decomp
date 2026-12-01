@@ -14,7 +14,7 @@ typedef void** UnkVtable;
 
 struct UnkNode_4ce858 : UnkBossAIComponent {};
 
-void fn_71004a4ffc(void*);
+void CCharClassCooldownXBossLavaCarpetAttack_Construct(void*);
 void fn_71004ae6f4(void*);
 void fn_71004b42b8(void*);
 void fn_71004b4ee8(void*);
@@ -32,7 +32,7 @@ static inline char* At(UnkNode_4ce858* self, u32 off) { return reinterpret_cast<
 void fn_71004ce858(UnkNode_4ce858* self) {
     fn_710041a198(self);
     self->vtable = g_unk_7101a3ebe8 + 2;
-    fn_71004a4ffc(At(self, 0x528));
+    CCharClassCooldownXBossLavaCarpetAttack_Construct(At(self, 0x528));
     fn_71004ae6f4(At(self, 0x658));
     fn_71004b42b8(At(self, 0x7e8));
     fn_71004b4ee8(At(self, 0x8e8));

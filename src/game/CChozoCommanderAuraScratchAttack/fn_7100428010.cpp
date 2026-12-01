@@ -23,7 +23,7 @@ struct UnkSelf_7100428010 {
 
 static inline f32 Sign(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
-void fn_7100428010(UnkSelf_7100428010* self) {
+void CChozoCommanderAuraScratchAttack_StartKiGrabIfTargetOnFacedSide(UnkSelf_7100428010* self) {
     UnkActor* target = fn_7100d7c990(self->field_0x8);
     if (target) {
         f32 facing = Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38)).m[2]);

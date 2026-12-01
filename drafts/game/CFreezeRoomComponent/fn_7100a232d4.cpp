@@ -80,7 +80,7 @@ static inline void ReadRooms(CBlackboard* blackboard, const CStrId& section_key,
     const char* type = value->type;
     if (!type)
         return;
-    void* p = value->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? value->field_0x0 : value;
+    void* p = value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? value->data : value;
     if (!p)
         return;
     const base::reflection::CType* t = &g_unk_7101d5c998;

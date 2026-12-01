@@ -112,8 +112,8 @@ void fn_710086c218(UnkHeatableShield_b0080* self, const void* a0, bool a1, const
                    const void* a4, const void* a5, const void* a6, const void* a7, const void* a8);
 
 static inline __attribute__((always_inline)) void* ArgPtr_b0080(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -167,9 +167,9 @@ UnkReflValue fn_710086d530(void*, char* obj, UnkReflValue* const* args) {
     if (entry != &self->values[self->count])
         entry->field_0x88 = *id;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

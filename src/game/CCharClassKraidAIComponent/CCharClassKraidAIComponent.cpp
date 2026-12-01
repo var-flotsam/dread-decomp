@@ -12,7 +12,7 @@ struct UnkKraidAIComponent_5fa760 : UnkBossAIComponent {};
 
 struct UnkLaunchPattern_71005d69b8;
 struct UnkLaunchPattern_71005dfcc4;
-void fn_71005eaafc(void* member);
+void CCharClassKraidSpinningNailsAttack_Construct(void* member);
 void fn_71005dc924(void* member);
 void fn_71005e56bc(void* member);
 void fn_71005d69b8(UnkLaunchPattern_71005d69b8* self);
@@ -36,7 +36,7 @@ void fn_71005fa760(UnkKraidAIComponent_5fa760* self) {
     At<void**>(self, 0) = g_unk_7101a542f0 + 2;
     fn_71008c2da8(Member<char>(self, 0x550));
     fn_71008c2da8(Member<char>(self, 0x5c0));
-    fn_71005eaafc(Member<char>(self, 0x630));
+    CCharClassKraidSpinningNailsAttack_Construct(Member<char>(self, 0x630));
     fn_71005dc924(Member<char>(self, 0x770));
     fn_71005e56bc(Member<char>(self, 0x860));
     fn_71005d69b8(Member<UnkLaunchPattern_71005d69b8>(self, 0x950));

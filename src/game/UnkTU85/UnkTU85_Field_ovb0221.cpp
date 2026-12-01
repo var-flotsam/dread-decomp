@@ -90,8 +90,8 @@ struct UnkReflField_ovb0221 {
 static inline void* ValueData85(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+        return v->data;
     return v;
 }
 
@@ -120,10 +120,10 @@ UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr*
 // The value of a field of the object `obj` points to, through its accessor or copied out of its storage.
 UnkReflValue fn_71000e77dc(UnkReflField_ovb0221* field, const UnkReflTypedPtr* obj) {
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     if (UnkFieldAccessor85* accessor = field->accessor) {
         void* p = obj->ptr;
         UnkReflValue v = accessor->vf_0x10(
