@@ -42,7 +42,7 @@ void fn_7100beaf3c(CClass* cls) {
     CVariable* type = AddReflectedField(cls, CStrId("eType", true), reinterpret_cast<CType*>(&base::reflection::TypeObject<EFXType>::object), 0x18, -1, -1);
     type->attrs.Add<s32>(base::reflection::attr::DefaultValue(), reinterpret_cast<CType*>(&base::reflection::TypeObject<EFXType>::object), 0);
     CVariable* path = AddReflectedField(cls, CStrId("sPath", true), base::reflection::ValueType<CFilePathStrId>(), 0x20, -1, -1);
-    path->attrs.Add<CFilePathStrId>(base::reflection::attr::DefaultValue(), CFilePathStrId(g_unk_7101d470e8));
+    path->attrs.Add<CFilePathStrId>(base::reflection::attr::DefaultValue(), CFilePathStrId(g_empty_file_path_id));
     path->attrs.Add<CRntString>(base::reflection::attr::Extension(),
                                 Join(Join(StringOf(g_unk_716e454078.extensions[0]), "|"), StringOf(g_unk_716e453ff8.extensions[0])));
     CVariable* link = AddReflectedField(cls, CStrId("eLinkType", true), reinterpret_cast<CType*>(&base::reflection::TypeObject<ELinkType>::object), 0x28, -1, -1);

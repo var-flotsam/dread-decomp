@@ -173,7 +173,7 @@ static UnkSoundHandle Start(UnkStartSystem_l0fdb1c* self, const UnkStartDesc_l0f
                             const UnkStartTrackList_l0fdb1c* list) {
     UnkSoundSystemATK* atk = reinterpret_cast<UnkSoundSystemATK*>(self);
     void* member = self;
-    CFilePathStrId path = g_unk_7101d470e8;
+    CFilePathStrId path = g_empty_file_path_id;
     u32 count = list->count;
     if (count == 0)
         return {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};

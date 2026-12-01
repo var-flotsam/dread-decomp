@@ -119,7 +119,7 @@ bool fn_7100ac4c60(UnkBossComponent* component, u64 a, u64 b, u64 c, u64 d) {
     owner->z = pos.z;
     owner->moved = true;
     UnkVec3f angles(0.0f, 0.0f, atan2f(shot->dir.y, shot->dir.x));
-    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164b89c, &g_unk_7101d470e8);
+    self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164b89c, &g_empty_file_path_id);
     if (self->def->stop_on_hit)
         self->done = true;
     return true;

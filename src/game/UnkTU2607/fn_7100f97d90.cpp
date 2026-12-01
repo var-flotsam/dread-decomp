@@ -45,7 +45,7 @@ void fn_7100f97d90(void* state) {
     asm("" : "+r"(block));
     __builtin_memset(s->block_0x3c, 0, sizeof(s->block_0x3c));
     __builtin_memset(block, 0, sizeof(s->block_0x1d4));
-    new (&s->path) CFilePathStrId(g_unk_7101d470e8);
+    new (&s->path) CFilePathStrId(g_empty_file_path_id);
     s->texture = nullptr;
     for (f32& h : s->half)
         h = 0.5f;

@@ -2,6 +2,7 @@ address,name,name_source,reason
 0x710162e2ed,g_empty_text,inferred,the empty string an id with no text reads as (StrIdBase::Text) and the CRntString constructors pass for no text
 0x71016477a8,g_vector3d_one,inferred,"three floats (1, 1, 1) in .rodata just after the zero vectors; the default scale several units copy"
 0x7101d470e0,g_empty_str_id,inferred,the guarded global CStrId built from no string by unit 0's initializer (fn_7100001390); default ids are copied from it (CStrId::Empty)
+0x7101d470e8,g_empty_file_path_id,inferred,"the global empty CFilePathStrId (CFilePathStrId::Empty): default paths are copied from it, as default ids are from g_empty_str_id"
 0x7101d47108,g_string_pool,inferred,the string-id pool: null until EnsureStringPool builds it; every CStrId constructor and destructor reads it
 0x7101d47200,g_file_path_pool,inferred,"CFilePathStrId's pool, built by EnsureFilePathPool like the string-id pool"
 0x7101d58d10,g_empty_rnt_string,inferred,"the global empty CRntString (CRntString::Empty): default strings are copied from it, a string id with no data reads as it, and paths pass it as their default modifiers"

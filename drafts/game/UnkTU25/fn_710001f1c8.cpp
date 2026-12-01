@@ -65,7 +65,7 @@ struct UnkPair_l01f1c8 {
 
 UnkPair_l01f1c8* fn_710001f1c8(UnkPair_l01f1c8* self, const UnkPair_l01f1c8* other) {
     if (self != other) {
-        UnkPair_l01f1c8 temp(other->id, g_unk_7101d470e8);
+        UnkPair_l01f1c8 temp(other->id, g_empty_file_path_id);
         self->id = static_cast<UnkPairId_l01f1c8&&>(temp.id);
         self->path = static_cast<UnkPairPath_l01f1c8&&>(temp.path);
     }

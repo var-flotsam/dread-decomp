@@ -50,7 +50,7 @@ void fn_71002eba7c(UnkIdHolder* self) {
     self->vtable = g_unk_7101a22200 + 2;
     new (&self->field_0x58) CStrId(base::global::CStrId::Empty());
     new (&self->field_0x60) CStrId(base::global::CStrId::Empty());
-    new (&self->field_0x68) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->field_0x68) CFilePathStrId(g_empty_file_path_id);
     new (&self->field_0x70) UnkModeArray;
     self->field_0xa8.data = nullptr;
     if (!g_string_pool)

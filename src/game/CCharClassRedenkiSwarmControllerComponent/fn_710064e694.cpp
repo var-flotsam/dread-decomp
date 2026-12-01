@@ -16,7 +16,7 @@ struct UnkRedenkiSwarmEntry_l64e694 {
     base::global::CFilePathStrId path;
     u64 field_0x10;
 
-    UnkRedenkiSwarmEntry_l64e694() : id(g_empty_str_id), path(g_unk_7101d470e8), field_0x10(0) {}
+    UnkRedenkiSwarmEntry_l64e694() : id(g_empty_str_id), path(g_empty_file_path_id), field_0x10(0) {}
 };
 
 struct UnkCharClassRedenkiSwarmController_l64e694 {

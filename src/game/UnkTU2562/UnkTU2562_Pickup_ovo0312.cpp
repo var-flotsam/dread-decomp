@@ -52,7 +52,7 @@ struct UnkDropRequest2_ovb0208 {
 
     UnkDropRequest2_ovb0208()
         : field_0x0(0), field_0x4(0), field_0x8(0), color0(1.0f, 1.0f, 1.0f, 1.0f), field_0x1c(0),
-          color1(1.0f, 1.0f, 1.0f, 1.0f), field_0x30(0), field_0x34(0), path{g_unk_7101d470e8.data} {
+          color1(1.0f, 1.0f, 1.0f, 1.0f), field_0x30(0), field_0x34(0), path{g_empty_file_path_id.data} {
         if (&g_file_path_pool->empty != path.data)
             ++path.data->ref_count;
     }

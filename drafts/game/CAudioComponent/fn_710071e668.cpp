@@ -67,7 +67,7 @@ struct UnkSoundRequest_l71e668 {
     u64 field_0x8 = 0;
     u32 field_0x10 = 0;
     CStrId id = g_empty_str_id;
-    CFilePathStrId path = g_unk_7101d470e8;
+    CFilePathStrId path = g_empty_file_path_id;
     u64 field_0x28 = 0;
     f32 field_0x30 = 0.0f;
     f32 field_0x34 = -1.0f;

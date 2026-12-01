@@ -500,7 +500,7 @@ struct UnkIdPathResource_b0234 {
     CFilePathStrId path;
     UnkCountedResource* resource;
 
-    UnkIdPathResource_b0234() : id(base::global::CStrId::Empty()), path(g_unk_7101d470e8), resource(nullptr) {}
+    UnkIdPathResource_b0234() : id(base::global::CStrId::Empty()), path(g_empty_file_path_id), resource(nullptr) {}
 };
 static_assert(sizeof(UnkIdPathResource_b0234) == 0x18, "layout");
 

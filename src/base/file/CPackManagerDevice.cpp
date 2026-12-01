@@ -165,14 +165,14 @@ static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_file_pa
     fn_7100066920(&self->mutex);
 }
 
-// Queues a request with the default path (g_unk_7101d470e8, base/global/CFilePathStrId.h; value
+// Queues a request with the default path (g_empty_file_path_id, base/global/CFilePathStrId.h; value
 // 0x7fffffff) and the given words.
 // NON_MATCHING(minor): scheduling and register allocation only: the original computes the slot's
 // address right after loading the ring index (before the index and count stores) and keeps it in
 // x22, ours computes it after them into the device's register. fn_7100089cf8 inlines the same
 // Enqueue and matches.
 bool fn_7100089668(UnkFileDevice* self, const UnkPathRequestArgs& args) {
-    Enqueue(self, reinterpret_cast<const UnkStrIdMemberOf<g_file_path_pool>&>(g_unk_7101d470e8), false, 0x7fffffff,
+    Enqueue(self, reinterpret_cast<const UnkStrIdMemberOf<g_file_path_pool>&>(g_empty_file_path_id), false, 0x7fffffff,
             args);
     return true;
 }

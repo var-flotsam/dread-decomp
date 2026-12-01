@@ -28,7 +28,7 @@ struct UnkShieldSoundParams_l86bd4c {
     u64 field_0x8 = 0;
     u32 field_0x10 = 0;
     CStrId id = g_empty_str_id;               // 0x18
-    CFilePathStrId path = g_unk_7101d470e8;     // 0x20
+    CFilePathStrId path = g_empty_file_path_id;     // 0x20
     u64 field_0x28 = 0;
     f32 field_0x30 = 0.0f;
     f32 field_0x34 = -1.0f;

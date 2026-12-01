@@ -93,7 +93,7 @@ void fn_7100026f70(UnkIdPair* pair);
 static inline void InitFromText(UnkStrIdPathResource* self, const base::global::CRntString& text) {
     UnkPathIdsFromText ids(text);
     new (&self->ids.id) base::global::CStrId(g_empty_str_id);
-    new (&self->ids.path) base::global::CFilePathStrId(g_unk_7101d470e8);
+    new (&self->ids.path) base::global::CFilePathStrId(g_empty_file_path_id);
     self->resource = nullptr;
     fn_71000267f8(self, ids.ids);
 }
@@ -144,7 +144,7 @@ void SetStrIdPathResourceFromResource(UnkStrIdPathResource* self, UnkCountedReso
         new (&t.path) base::global::CFilePathStrId(ids->path);
     } else {
         new (&t.id) base::global::CStrId(g_empty_str_id);
-        new (&t.path) base::global::CFilePathStrId(g_unk_7101d470e8);
+        new (&t.path) base::global::CFilePathStrId(g_empty_file_path_id);
     }
     self->ids.id = reinterpret_cast<const base::UnkStrIdMember&>(t.id);
     self->ids.path = reinterpret_cast<const base::UnkStrIdMemberOf<g_file_path_pool>&>(t.path);

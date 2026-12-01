@@ -197,7 +197,7 @@ static void Collect() {
         UnkActor_l28a764* actor = *it ? (*it)->actor : nullptr;
         UnkTargetHolder_l28a764* first = actor ? actor->Target() : nullptr;
         if (first && first->target) {
-            UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->type, &g_unk_7101d470e8);
+            UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->type, &g_empty_file_path_id);
             if (!Contains(defs, def))
                 Add(defs, def);
             if (def.ptr) {

@@ -109,7 +109,7 @@ struct UnkProjectileHit_lac4864 {
     }
 
     void Deflect(void* hit_timeline) {
-        vf_0x348(&position, Ptr(Angles()), g_unk_710164b89c, &g_unk_7101d470e8);
+        vf_0x348(&position, Ptr(Angles()), g_unk_710164b89c, &g_empty_file_path_id);
         if (hit_timeline && !timeline_started) {
             fn_7100a2cddc(hit_timeline, vf_0x2d8(), &timeline_id, 0.0f, false);
             timeline_started = true;

@@ -209,11 +209,11 @@ void fn_7100000980() {
     fn_71010c2050(&setup.field_0x0, &setup.field_0x4, &setup.field_0xc, &setup.field_0xd);
     setup.field_0x8 = 16.0f / 9.0f;  // stored again after the call
     setup.field_0xe = g_unk_7101d473c2;
-    fn_71002182c0(&setup, &g_unk_7101d470e8);
+    fn_71002182c0(&setup, &g_empty_file_path_id);
     fn_7100218a1c(g_unk_7101d47300, true);
 
     UnkStartupFlags flags = {false, g_unk_7101d473c2};
-    fn_7100adfb20(&flags, g_unk_7101d470e8);
+    fn_7100adfb20(&flags, g_empty_file_path_id);
 
     fn_7100deac9c(g_unk_7101d47310, CRntString("MAINMENU"));
     srand(0);

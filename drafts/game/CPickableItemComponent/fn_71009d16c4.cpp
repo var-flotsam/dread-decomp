@@ -97,7 +97,7 @@ struct UnkPickableRumbleParams_l9d16c4 {
     bool field_0x41;
 
     UnkPickableRumbleParams_l9d16c4()
-        : path(g_unk_7101d470e8), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
           field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
 };
