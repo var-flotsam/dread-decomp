@@ -19,8 +19,8 @@ struct Vec2;
 struct Result;
 bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2* pos, Result* out, f32 a, u32 flags, f32 b);
 f32 fn_7100977c88(void*, char* owner);
-f32 fn_710049b2fc(UnkChozoWarriorAI_b66a2* self);
-f32 fn_710049b360(UnkChozoWarriorAI_b66a2* self);
+f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkChozoWarriorAI_b66a2* self);
+f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkChozoWarriorAI_b66a2* self);
 
 // What the function fills: whether it is set, then eight points and directions.
 struct UnkUltimateGrabPoints_l4885b0 {
@@ -177,19 +177,19 @@ void fn_71004885b0(UnkUltimateGrabAttack_l4885b0* self, UnkUltimateGrabPoints_l4
     UnkVec3f back;
     UnkVec3f forward;
     if (side >= 0.0f) {
-        grab.x = fn_710049b360(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
+        grab.x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
         out->grab = Add(grab, offset);
         start_y = target->xform.m[1][3];
         start_z = target->xform.m[2][3];
-        start_x = fn_710049b2fc(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
+        start_x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
         back = UnkVec3f(1.0f, 0.0f, 0.0f);
         forward = UnkVec3f(-1.0f, 0.0f, 0.0f);
     } else {
-        grab.x = fn_710049b2fc(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
+        grab.x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
         out->grab = Add(grab, offset);
         start_y = target->xform.m[1][3];
         start_z = target->xform.m[2][3];
-        start_x = fn_710049b360(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
+        start_x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
         back = UnkVec3f(-1.0f, 0.0f, 0.0f);
         forward = UnkVec3f(1.0f, 0.0f, 0.0f);
     }
