@@ -8,7 +8,7 @@
 
 struct UnkRefl_fn_710063a360;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710063a360>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710063a360>(void*);
 
 struct UnkMemberA_b0025;
 

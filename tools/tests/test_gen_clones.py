@@ -136,7 +136,7 @@ class Casts(unittest.TestCase):
     def test_call_and_cast_arg(self):
         text = gc.call_and_cast_arg(FakeOriginal(), 0, "T", self.INSNS)
         self.assertTrue(text.endswith("template void base::reflection::refl_CallAndCastArg<T, 0x30>("
-                                      "char*, base::reflection::UnkReflObject*);"))
+                                      "char*, base::reflection::ReflectedObject*);"))
         self.assertIsNone(gc.call_and_cast_arg(FakeOriginal(), 0, "T", self.INSNS[1:]))  # no mov x19, x0
 
 

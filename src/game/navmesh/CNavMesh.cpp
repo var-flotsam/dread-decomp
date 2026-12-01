@@ -14,6 +14,7 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
@@ -358,16 +359,6 @@ struct UnkSegment2D_71001262e0;   // a segment's two points (src/game/malloc/fn_
 
 bool fn_71006f379c(const UnkDirectionFilter* self, const UnkSegment2D* seg);
 bool fn_71002afc84(const Cell* cell, const u8* side, u32 flags);
-
-// A callback with its context: the function is called with the context first.
-template <class R, class... A>
-struct UnkNavMeshCallback {
-    void* ctx;
-    R (*fn)(void* ctx, A... args);
-
-    explicit operator bool() const { return fn != nullptr; }
-    R operator()(A... args) const { return fn(ctx, args...); }
-};
 
 // The state of a nearest-side search through the mesh's bounding-box tree: the point, the cell
 // flags, two optional callbacks (a side filter and a segment verdict: 0 defers to the direction

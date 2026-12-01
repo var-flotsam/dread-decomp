@@ -37,7 +37,7 @@ UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 struct UnkRefl_fn_71005f5f1c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005f5f1c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71005f5f1c>(void*);
 
 struct UnkSplashName_l5f5c3c {
     u8 unk_0x0[0x10];

@@ -24,7 +24,7 @@ struct Unk1_71006a20a0 {
 
 struct Unk3_71006a20a0 : UnkWeakTarget {
     u8 pad_0x8[0x238];
-    base::reflection::UnkReflObject* field_0x240;  // 0x240
+    base::reflection::ReflectedObject* field_0x240;  // 0x240
 };
 
 struct Unk2_71006a20a0 {
@@ -73,10 +73,10 @@ void fn_71006a20a0(UnkMemberD_b0025* owner, void* item) {
     Unk3_71006a20a0* target = static_cast<Unk3_71006a20a0*>(item);
     if (!target)
         return;
-    base::reflection::UnkReflObject* ai = target->field_0x240;
+    base::reflection::ReflectedObject* ai = target->field_0x240;
     if (!ai)
         return;
-    if (!fn_710009d50c(ai->vf_0x0(), fn_710069ef44()))
+    if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44()))
         return;
     PushBack(self, MakeRef(fn_7100d78378(target)));
 }

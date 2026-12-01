@@ -19,7 +19,7 @@ extern UnkTunable g_unk_71726dd3f0;
 
 struct UnkRefl_fn_710028aca8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);
 
 struct UnkSancShape_A3_b71 {
     virtual void vf_0x0();

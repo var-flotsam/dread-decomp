@@ -30,7 +30,7 @@ bool CDemolitionBlockLifeComponent_GetBlackboardDeadFlag(UnkDemolitionBlockLife_
 
 struct UnkRefl_fn_710031cd8c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
 struct UnkFreeAimTutoLogicAction_b53 {
@@ -161,7 +161,7 @@ void fn_7100a3dc4c();  // the target-list callback
 
 struct UnkRefl_fn_71007bb940;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71007bb940>(void*);
 
 void CFreeAimTutoLogicAction_RegisterPlayerAndItemCallbacks(UnkFreeAimTutoAction_b53* self) {

@@ -26,7 +26,7 @@ struct UnkBreakableTarget;
 
 struct UnkRefl_fn_710028aca8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(void*);
 
 struct UnkShapeTester_A5_b68;
 

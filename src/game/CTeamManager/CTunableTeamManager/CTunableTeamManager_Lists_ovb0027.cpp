@@ -27,7 +27,7 @@ bool fn_71011058a8(UnkComponent_71011058a8* self);
 
 struct UnkRefl_fn_710031caf8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710031caf8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710031caf8>(void*);
 
 extern void* g_unk_7101cb55e8[];  // the member list's vtable
 extern void* g_unk_7101cb5628[];  // the sorted list's vtable

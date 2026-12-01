@@ -13,6 +13,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/CGameObject.h"
 #include "game/UnkPoint_ovb0229.h"
+#include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
 #include "game/UnkU16Array_b0228.h"
@@ -200,26 +201,6 @@ void fn_71002a0680(UnkKeyListOwner_b0228* self) {
     self->lists.Free();
     self->field_0x8.Free();
 }
-
-// ---- fn_71002a6124, fn_71002a93e0, fn_71002a5fe8 ----
-// A singly linked list of 4- or 8-byte values (count at +8, head and tail at +0x10/+0x18, nodes of
-// {value, next} from an allocator at +0x20 with flags at +0x28); base::UnkSList's layout. The count
-// is a union member (no type-based alias info), as the lists of the other users of these inserts.
-template <class T>
-struct UnkSortedList_ovb0229 {
-    struct Node {
-        T value;
-        Node* next;
-    };
-    u64 field_0x0;
-    union {
-        u32 count;
-    };
-    Node* head;
-    Node* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-};
 
 using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
 using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;

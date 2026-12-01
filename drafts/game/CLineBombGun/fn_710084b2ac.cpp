@@ -26,7 +26,7 @@ void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkW
 
 struct UnkRefl_fn_710084b690;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710084b690>(void*);
 
 extern const u64 g_unk_710164acf8;

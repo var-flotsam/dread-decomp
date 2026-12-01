@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkArgument.h"
 #include "game/UnkDefIterValue.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1633.h"
@@ -33,12 +34,6 @@ __attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType*
     fn_71000a18d4(&result, type, value, 0);
     return result;
 }
-
-template <class T>
-struct UnkArgument {
-    u8 unk_0x0[8];
-    T* field_0x8;
-};
 
 // Flags of the argument's object (at 0xd63d6b, 0xd641c4 and 0xd641c5).
 template <u32 Offset>

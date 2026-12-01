@@ -13,7 +13,7 @@
 struct UnkOwner;
 
 struct UnkRefl_fn_710083a2ac;
-extern template base::reflection::UnkReflObject*
+extern template base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710083a2ac>(void*);
 
 struct UnkHandle_710093aca8 {
