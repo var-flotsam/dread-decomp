@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkWaterPuzzle_b43a3.h"
 #include "types.h"
 
 #include <new>
@@ -15,11 +16,6 @@ using base::global::CStrId;
 
 extern char g_unk_7101a94758[];  // the component's vtable
 
-struct UnkWaterPuzzle_b43a3 {
-    u8 pad_0x0[0x14];
-    bool field_0x14;
-    u8 pad_0x15[0x2b];
-};
 void fn_71002b2afc(UnkWaterPuzzle_b43a3* self, const CStrId& id, f32 a, f32 b);
 
 struct UnkWaterPlatformUsable_b43a3 {
@@ -53,5 +49,5 @@ void fn_7100aa5338(UnkWaterPlatformUsable_b43a3* self) {
     self->min[1] = 3.4028235e38f;
     self->max[0] = -3.4028235e38f;
     self->max[1] = -3.4028235e38f;
-    self->puzzle.field_0x14 = true;
+    self->puzzle.flag_0x14 = true;
 }
