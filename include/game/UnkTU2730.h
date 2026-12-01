@@ -21,9 +21,9 @@ void fn_7101199ac4(void* gui, void* target, const u32* mask, f32 a, f32 b);
 extern UnkGameManagerNamedDef g_unk_7172a0bb10;  // The definition the cutscene's sub-id is read under.
 void fn_71011986c8(void* manager, const base::global::CStrId* actor, bool visible, bool flag);
 extern base::global::CStrId g_unk_7172a0bc98;
-void fn_7101198450(void* gui, base::reflection::UnkReflObject* entity);
+void fn_7101198450(void* gui, base::reflection::ReflectedObject* entity);
 u32 fn_71011986e0(void* manager, const base::global::CFilePathStrId* path);
-void fn_71011991c4(void* gui, base::reflection::UnkReflObject* entity);
+void fn_71011991c4(void* gui, base::reflection::ReflectedObject* entity);
 u32 fn_710119882c(void* manager, const base::global::CFilePathStrId* path);
 void* fn_71011986a8(void* gui, const base::global::CStrId* id);
 void fn_710119780c(UnkObj_710119770c* self, const base::global::CStrId& id);

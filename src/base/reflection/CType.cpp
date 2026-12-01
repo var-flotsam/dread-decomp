@@ -95,7 +95,7 @@ bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTyp
 #include "base/reflection/ReflectedAttributes.h"
 
 extern void* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 
 // The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
 struct UnkReflAttrsInit {
@@ -109,7 +109,7 @@ struct UnkReflAttrsInit {
     void* field_0x28;
     u32 field_0x30;
 };
-static inline base::reflection::UnkReflAttrs* AttrsOf(base::reflection::CType* type) {
+static inline base::reflection::Attributes* AttrsOf(base::reflection::CType* type) {
     auto* attrs = static_cast<UnkReflAttrsInit*>(type->m_attributes);
     if (!attrs) {
         attrs = static_cast<UnkReflAttrsInit*>(fn_71000839a0(0x38, 0x3e));
@@ -124,15 +124,15 @@ static inline base::reflection::UnkReflAttrs* AttrsOf(base::reflection::CType* t
         attrs->field_0x30 = 0;
         type->m_attributes = attrs;
     }
-    return reinterpret_cast<base::reflection::UnkReflAttrs*>(attrs);
+    return reinterpret_cast<base::reflection::Attributes*>(attrs);
 }
 
 // Adds `type` to the front of the registry's list; in editor builds it is first marked "_EditorOnly".
 void fn_710009ec00(void* list, void* object) {
     auto* type = static_cast<base::reflection::CType*>(object);
     if (g_unk_7101d5bdd8) {
-        base::reflection::UnkReflAttrs* attrs = AttrsOf(type);
-        const base::reflection::UnkReflAttrKey& key = fn_710000d120();
+        base::reflection::Attributes* attrs = AttrsOf(type);
+        const base::reflection::AttributeKey& key = fn_710000d120();
         bool value = true;
         attrs->Add(key, value);
     }

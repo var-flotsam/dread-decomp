@@ -7,14 +7,14 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkComponentOwner_d78a30 {
     u64 field_0x0;
     CStrId id;
 };
 
-struct UnkComponent_d78a30 : UnkReflObject {
+struct UnkComponent_d78a30 : ReflectedObject {
     u64 field_0x8;
     UnkComponentOwner_d78a30* owner;
 };
@@ -188,7 +188,7 @@ inline bool SameId(const CStrId& a, const CStrId& b) {
 template <const CStrId& (*Kind)(), const CClass* (*GetClass)()>
 inline void CacheAs(UnkComponent_d78a30*& slot, UnkComponent_d78a30* comp) {
     if (SameId(Kind(), comp->owner->id))
-        slot = fn_710009d50c(comp->vf_0x0(), GetClass()) ? comp : nullptr;
+        slot = fn_710009d50c(comp->refl_GetDynamicClass(), GetClass()) ? comp : nullptr;
 }
 
 struct UnkComponentCache {

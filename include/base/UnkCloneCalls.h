@@ -74,7 +74,7 @@ void refl_CastThenCall(char* self) {
     char* o = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self + 8) + Offset);
     if (!o)
         return;
-    if (fn_710009d50c(reinterpret_cast<reflection::UnkReflObject*>(o)->vf_0x0(), UnkCallTraits<Tag>::cls()))
+    if (fn_710009d50c(reinterpret_cast<reflection::ReflectedObject*>(o)->refl_GetDynamicClass(), UnkCallTraits<Tag>::cls()))
         UnkCallTraits<Tag>::call(o);
 }
 
@@ -83,7 +83,7 @@ void refl_CastThenCallArg(void*, char* obj) {
     char* o = *reinterpret_cast<char**>(*reinterpret_cast<char**>(obj) + Offset);
     if (!o)
         return;
-    if (fn_710009d50c(reinterpret_cast<reflection::UnkReflObject*>(o)->vf_0x0(), UnkCallTraits<Tag>::cls()))
+    if (fn_710009d50c(reinterpret_cast<reflection::ReflectedObject*>(o)->refl_GetDynamicClass(), UnkCallTraits<Tag>::cls()))
         UnkCallTraits<Tag>::call(o);
 }
 

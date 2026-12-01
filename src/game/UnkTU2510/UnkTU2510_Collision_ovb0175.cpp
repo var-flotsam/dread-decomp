@@ -29,7 +29,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -94,14 +94,14 @@ struct UnkBoxCtx_b0175 {
     void* box;
     void* bounds;
 };
-UnkColliderResult fn_7100d58ee4(UnkReflObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
+UnkColliderResult fn_7100d58ee4(ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
 
 bool fn_7100d5d0bc(UnkQueryCtx* c, const UnkBvhNode* node) {
     UnkBoxCtx_b0175* ctx = reinterpret_cast<UnkBoxCtx_b0175*>(c);
     UnkLeafCollider_b0175* collider = LeafCollider(ctx->table, node->index);
     if (collider && collider->enabled && (collider->GetLayers() & ctx->mask)) {
         InitSkip();
-        ctx->result.bits |= fn_7100d58ee4(reinterpret_cast<UnkReflObject*>(collider), ctx->box, ctx->bounds,
+        ctx->result.bits |= fn_7100d58ee4(reinterpret_cast<ReflectedObject*>(collider), ctx->box, ctx->bounds,
                                           ctx->mask, ctx->arg, 2).bits;
     }
     return !(ctx->result.bits & 2);
@@ -123,7 +123,7 @@ bool fn_7100d5cfb4(UnkQueryCtx* c, const UnkBvhNode* node) {
     UnkLeafCollider_b0175* collider = LeafCollider(ctx->table, node->index);
     if (collider && collider->enabled && (collider->GetLayers() & ctx->mask) && !collider->IsSame(ctx->shape)) {
         InitSkip();
-        ctx->result.bits |= fn_7100d57d68(ctx->shape, ctx->transform, reinterpret_cast<UnkReflObject*>(collider),
+        ctx->result.bits |= fn_7100d57d68(ctx->shape, ctx->transform, reinterpret_cast<ReflectedObject*>(collider),
                                           ctx->bounds, ctx->mask, ctx->arg, ctx->arg2).bits;
     }
     return !(ctx->result.bits & 2);
@@ -140,7 +140,7 @@ struct UnkSweepCtx_b0175 {
     u8 delta[8];   // 0x68
     void* field_0x70;
 };
-UnkColliderResult fn_7100d58ab4(void* a, void* b, UnkReflObject* obj, void* c, void* d, u32 layers, void* e,
+UnkColliderResult fn_7100d58ab4(void* a, void* b, ReflectedObject* obj, void* c, void* d, u32 layers, void* e,
                                 bool flag);
 
 bool fn_7100d5cd9c(UnkQueryCtx* c, const UnkBvhNode* node) {
@@ -148,7 +148,7 @@ bool fn_7100d5cd9c(UnkQueryCtx* c, const UnkBvhNode* node) {
     UnkLeafCollider_b0175* collider = LeafCollider(ctx->table, node->index);
     if (collider && collider->enabled && (collider->GetLayers() & ctx->mask) && !collider->IsSame(ctx->shape)) {
         InitSkip();
-        ctx->result.bits |= fn_7100d58ab4(ctx->shape, ctx->transform, reinterpret_cast<UnkReflObject*>(collider),
+        ctx->result.bits |= fn_7100d58ab4(ctx->shape, ctx->transform, reinterpret_cast<ReflectedObject*>(collider),
                                           ctx->delta, ctx->field_0x70, ctx->mask, ctx->arg, false).bits;
     }
     return !(ctx->result.bits & 2);
@@ -169,8 +169,8 @@ bool fn_7100d5cea8(UnkQueryCtx* c, const UnkBvhNode* node) {
     if (collider && collider->enabled && (collider->GetLayers() & ctx->mask) && ctx->self != collider) {
         InitSkip();
         UnkLeafCollider_b0175* self = ctx->self;
-        ctx->result.bits |= fn_7100d5761c(reinterpret_cast<UnkReflObject*>(self),
-                                          reinterpret_cast<UnkReflObject*>(collider), self->GetLayers(), ctx->mask,
+        ctx->result.bits |= fn_7100d5761c(reinterpret_cast<ReflectedObject*>(self),
+                                          reinterpret_cast<ReflectedObject*>(collider), self->GetLayers(), ctx->mask,
                                           ctx->arg, ctx->arg2).bits;
     }
     return !(ctx->result.bits & 2);
@@ -190,8 +190,8 @@ bool fn_7100d5cc80(UnkQueryCtx* c, const UnkBvhNode* node) {
     if (collider && collider->enabled && (collider->GetLayers() & ctx->mask) && ctx->self != collider) {
         InitSkip();
         UnkLeafCollider_b0175* self = ctx->self;
-        ctx->result.bits |= fn_7100d5823c(reinterpret_cast<UnkReflObject*>(self),
-                                          reinterpret_cast<UnkReflObject*>(collider), reinterpret_cast<const CVector2D*>(ctx->delta), self->GetLayers(),
+        ctx->result.bits |= fn_7100d5823c(reinterpret_cast<ReflectedObject*>(self),
+                                          reinterpret_cast<ReflectedObject*>(collider), reinterpret_cast<const CVector2D*>(ctx->delta), self->GetLayers(),
                                           ctx->mask, ctx->arg, false).bits;
     }
     return !(ctx->result.bits & 2);
@@ -231,7 +231,7 @@ bool fn_7100d58e24(UnkLayered_58e24* obj, const UnkBox_58e24* box, void* arg, u3
     bounds.minY = loY < y1 ? loY : y1;
     bounds.maxX = hiX > x1 ? hiX : x1;
     bounds.maxY = hiY > y1 ? hiY : y1;
-    return fn_7100d58ee4(reinterpret_cast<UnkReflObject*>(obj), const_cast<UnkBox_58e24*>(box), &bounds,
+    return fn_7100d58ee4(reinterpret_cast<ReflectedObject*>(obj), const_cast<UnkBox_58e24*>(box), &bounds,
                          obj->GetLayers(), arg, flags).bits & 1;
 }
 
@@ -280,7 +280,7 @@ bool fn_7100d58cfc(UnkSet_58cfc* self, const UnkBox_58cfc* box, void* arg, u32 f
         bounds.minY = loY < y1 ? loY : y1;
         bounds.maxX = hiX > x1 ? hiX : x1;
         bounds.maxY = hiY > y1 ? hiY : y1;
-        UnkColliderResult r = fn_7100d58ee4(reinterpret_cast<UnkReflObject*>(obj), const_cast<UnkBox_58cfc*>(box), &bounds,
+        UnkColliderResult r = fn_7100d58ee4(reinterpret_cast<ReflectedObject*>(obj), const_cast<UnkBox_58cfc*>(box), &bounds,
                                             obj->GetLayers(), arg, flags);
         if (r.bits & 1)
             hit = true;
@@ -341,7 +341,7 @@ bool fn_7100d58958(UnkShape_58958* shape, const UnkXform_58958* xf, UnkSet_58958
         box.minY = loY < ly ? loY : ly;
         box.maxX = hiX > hx ? hiX : hx;
         box.maxY = hiY > hy ? hiY : hy;
-        UnkColliderResult r = fn_7100d58ab4(shape, const_cast<UnkXform_58958*>(xf), reinterpret_cast<UnkReflObject*>(entry),
+        UnkColliderResult r = fn_7100d58ab4(shape, const_cast<UnkXform_58958*>(xf), reinterpret_cast<ReflectedObject*>(entry),
                                             const_cast<CVector2D*>(delta), &box, mask, arg, false);
         if (r.bits & 1)
             hit = true;
@@ -391,7 +391,7 @@ bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self_, void* xf_, void* other_, voi
     if (!self || !other)
         return false;
     UnkBounds2_57ca0 box(self->GetBounds(static_cast<UnkXform_57ca0*>(xf_)));
-    return fn_7100d57d68(self, xf_, reinterpret_cast<UnkReflObject*>(other), &box, other->GetLayers(), out, flags).bits & 1;
+    return fn_7100d57d68(self, xf_, reinterpret_cast<ReflectedObject*>(other), &box, other->GetLayers(), out, flags).bits & 1;
 }
 
 struct UnkShape;
@@ -531,7 +531,7 @@ struct UnkCollider_597b4 {
 
 struct UnkSelf_597b4 {
     u8 unk_0x0[8];
-    UnkReflObject* target;      // 0x8
+    ReflectedObject* target;      // 0x8
     UnkWeakTarget* second;      // 0x10
     UnkQueryTarget_597b4* query;  // 0x18
     bool hit;                   // 0x20
@@ -554,10 +554,10 @@ UnkColliderResult fn_7100d597b4(UnkSelf_597b4* self, const UnkQueryIn_597b4* q) 
     desc.values[10] = q->flags;
     fn_710092f0b4(reinterpret_cast<UnkWeakTargetSlot_A5_b63*>(&desc), self->second);
     u32 r;
-    if (fn_710009d52c(self->target->vf_0x0(), fn_7100d361c0())) {
-        UnkReflObject* obj = self->target;
+    if (fn_710009d52c(self->target->refl_GetDynamicClass(), fn_7100d361c0())) {
+        ReflectedObject* obj = self->target;
         UnkCollider_597b4* collider =
-            fn_710009d50c(obj->vf_0x0(), fn_7100d361c0()) ? reinterpret_cast<UnkCollider_597b4*>(obj) : nullptr;
+            fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100d361c0()) ? reinterpret_cast<UnkCollider_597b4*>(obj) : nullptr;
         auto* owner = collider->owner;
         r = owner ? ((q->flags & 1) ? owner->vf_0x90(q->id) : 0) : 0;
     } else {

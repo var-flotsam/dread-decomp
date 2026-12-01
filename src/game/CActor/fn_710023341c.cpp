@@ -4,19 +4,19 @@
 #include "base/UnkParallelFind.h"
 #include "base/reflection/UnkReflStatics.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorObjectMap {
     u8 pad_0x0[0xa0];
-    UnkReflObject** values;      // 0xa0
+    ReflectedObject** values;      // 0xa0
     base::global::CStrId* keys;  // 0xa8
     u32 count;                   // 0xb0
 };
 
-UnkReflObject* fn_710023341c(void* owner, const base::global::CStrId& name) {
+ReflectedObject* fn_710023341c(void* owner, const base::global::CStrId& name) {
     return UnkParallelFind(static_cast<UnkActorObjectMap*>(owner), name);
 }
 
-UnkReflObject* fn_710023348c(void* owner, const base::global::CStrId& name) {
+ReflectedObject* fn_710023348c(void* owner, const base::global::CStrId& name) {
     return UnkParallelFind(static_cast<UnkActorObjectMap*>(owner), name);
 }

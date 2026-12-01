@@ -19,7 +19,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkGuiButtonFocus_ovb0000;
 void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self);
@@ -76,9 +76,9 @@ static inline void Tint(UnkGuiDisplayObject* sprite, bool locked) {
 
 void fn_7100b02ff8(UnkDifficultyButton_lb02ff8* self) {
     fn_71011bf558(reinterpret_cast<UnkGuiButtonFocus_ovb0000*>(self));
-    UnkReflObject* object = fn_7100e033a8(g_unk_7101d47310);
+    ReflectedObject* object = fn_7100e033a8(g_unk_7101d47310);
     auto* menu = reinterpret_cast<UnkMainMenu_lb02ff8*>(
-        fn_710009d50c(object->vf_0x0(), fn_7100b34230()) ? object : nullptr);
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_7100b34230()) ? object : nullptr);
     UnkGuiDisplayObject* root = menu->root;
     if (!root)
         return;
