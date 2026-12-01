@@ -413,6 +413,46 @@ class Declarations(unittest.TestCase):
         self.assertEqual(rf.open_tokens(code), ["fn_7100123456", "UnkThing", "field_0x18", "g_unk_7101d47108", "vf_0x48",
                                                 "pad_0x40", "attrs_0x70", "asm(", "(char*)p+0x10"])
 
+    def test_placeholders_in_any_case(self):
+        code = rf.strip("#define UNK_GROW_ATTR\nUNK_GROW_ATTR T& At(u32 i); Unk_flag x; FN_7100123456(); "
+                        "u32 Unknown; UNKNOWN_LIMIT; UnkNoArg(); int unknown; MAX_UNK;")
+        self.assertEqual(rf.open_tokens(code), ["UNK_GROW_ATTR", "UNK_GROW_ATTR", "Unk_flag", "FN_7100123456"])
+
+    def test_steering_forms(self):
+        code = rf.strip('volatile u32 n; asm volatile("" ::: "memory"); if (x) {} else {} '
+                        "__attribute__((always_inline)) void f(); __attribute__((noinline)) void g(); "
+                        "[[gnu::always_inline]] void h(); __attribute__((aligned(8))) u8 b[8]; "
+                        "__builtin_memcpy(p, q, 4); for (;;) {} reinterpret_cast<u64*>(p);")
+        self.assertEqual(rf.open_tokens(code), ["volatile", "asmvolatile(", "if(x){}", "else{}",
+                                                "__attribute__((always_inline))", "__attribute__((noinline))",
+                                                "[[gnu::always_inline]]"])
+
+    def test_a_steering_form_in_reach_opens_a_function(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "Vec.h").write_text(
+                "#ifndef UNK_GROW_ATTR\n#define UNK_GROW_ATTR\n#endif\n"
+                "template <class T> struct Vec { T* data; UNK_GROW_ATTR T& GrowAt(u32 i) { return data[i]; } };\n"
+                "struct Name { __attribute__((always_inline)) Name(int) {} int id; };\n", encoding="utf-8")
+            (root / "include" / "C.h").write_text(
+                '#include "Vec.h"\nstruct CHolder { Vec<int> list; static void refl_A(); };\n'
+                "struct CNamed { Name name; static void refl_A(); };\n"
+                "struct CClean { int n; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\nDREAD_REFLECTED_DECLARED_CLASS(CNamed, X)\n'
+                    "DREAD_REFLECTED_DECLARED_CLASS(CClean, X)\nvoid CHolder::refl_A() { CHolder h; }\n"
+                    "void CNamed::refl_A() { CNamed c; }\nvoid CClean::refl_A() { CClean c; }\n")
+            src.write_text(text, encoding="utf-8")
+            headers = rf.Headers(root)
+            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers) for n in ("CHolder", "CNamed", "CClean")}
+        self.assertEqual(fam["CHolder"][0], "reflection-open")
+        self.assertIn("UNK_GROW_ATTR", [t for _, t, _ in fam["CHolder"][1]])
+        self.assertEqual(fam["CNamed"][0], "reflection-open")
+        self.assertIn("__attribute__((always_inline))", [t for _, t, _ in fam["CNamed"][1]])
+        self.assertEqual(fam["CClean"], ("reflection-declared", []))
+
 
 CURRENT = lambda row: ("current", "")  # noqa: E731
 CHANGED = lambda row: ("changed", f"1 commit to tools/refl_families.py since {row['generator_commit']}")  # noqa: E731
