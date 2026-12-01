@@ -492,7 +492,6 @@ bool fn_7101179de0(UnkAnimActionSetsOwner* self, void* id, u64 key, f32 seconds,
 
 struct UnkStruct_71007142e8;
 struct UnkParent_71002d58e4;
-void fn_71002d58e4(UnkParent_71002d58e4* self, const float* dt);
 
 struct alignas(8) UnkAnimChannel {
     u8 data[0x70];
@@ -644,7 +643,6 @@ bool fn_710117617c(UnkAnimComponent_617c* self) {
 // ---- Lists --------------------------------------------------------------------------------
 
 struct UnkOwner_710070f098;
-void SetKeyEntryInListSortedByValueDesc(UnkOwner_710070f098* self, u32 value, u32 extra);
 
 struct UnkActorTarget {
     u8 pad_0x0[0x4c0];

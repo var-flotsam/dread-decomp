@@ -56,8 +56,10 @@ void fn_7100a18e98(UnkSpawnPoint_la18e98* self) {
     UnkSpawnTable_la18e98* table = self->table;
     if (table->state != table->IsRunning()) {
         UnkSpawnSavedValue_la18e98* end = self->saved + self->saved_count;
-        for (UnkSpawnSavedValue_la18e98* it = self->saved; it != end; ++it)
-            self->table->entries[it->index].value = it->value;
+        for (UnkSpawnSavedValue_la18e98* it = self->saved; it != end; ++it) {
+            UnkSpawnSavedValue_la18e98 sv = *it;  // copy the pair first: loads it as one ldp
+            self->table->entries[sv.index].value = sv.value;
+        }
     }
     self->saved_count = 0;
     self->table = nullptr;

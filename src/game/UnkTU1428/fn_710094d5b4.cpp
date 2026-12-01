@@ -3,21 +3,9 @@
 // same collider as the current one, it replaces the saved one unless the collider (kind 0x10 by vf_0x18)
 // gives a different entry or index than the cached ones (+0x2430, +0x2438); the flag is then set. Always
 // answers true. Names and layouts are placeholders.
+#include "game/UnkAssignedSlot.h"
+#include "game/UnkTU109.h"
 #include "types.h"
-
-struct UnkPool_0x48;
-struct UnkStruct_0x48;
-
-struct UnkAssignedSlot {
-    void* ptr;
-
-    UnkAssignedSlot& operator=(const UnkAssignedSlot& other);
-};
-void fn_71002a5d1c(UnkAssignedSlot* self, const UnkAssignedSlot* other);
-__attribute__((always_inline)) inline UnkAssignedSlot& UnkAssignedSlot::operator=(const UnkAssignedSlot& other) {
-    fn_71002a5d1c(this, &other);
-    return *this;
-}
 
 struct UnkMorphBallCollider_d5b4 {
     void** vtable;
@@ -69,8 +57,6 @@ struct UnkMorphBall_d5b4 {
 };
 static_assert(__builtin_offsetof(UnkMorphBall_d5b4, saved_flag) == 0x2518, "layout");
 
-UnkStruct_0x48* ResolveHandleToPoolSlot(UnkPool_0x48*, u32);
-
 bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit) {
     if (!self->saved_flag)
         self->saved = self->current;
@@ -81,7 +67,7 @@ bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit) {
         if ((collider != nullptr) & (kind == 0x10)) {
             UnkStruct_0x48* entry =
                 ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(reinterpret_cast<u8*>(collider) + 0xa8), hit->words[0]);
-            copy = entry == self->field_0x2430 && hit->v.index == self->field_0x2438;
+            copy = entry == self->field_0x2430 && (hit->words[0] & 0xffff) == (u32)self->field_0x2438;
         }
         if (copy)
             self->saved = *hit;

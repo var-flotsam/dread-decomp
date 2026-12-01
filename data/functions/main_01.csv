@@ -3932,7 +3932,7 @@ address,size,name,name_source,subsystem,status
 0x71001c5b60,20,fn_71001c5b60,unknown,unknown,O
 0x71001c5b74,552,fn_71001c5b74,unknown,engine/reflection?,O
 0x71001c5da0,20,fn_71001c5da0,unknown,unknown,O
-0x71001c5db4,380,fn_71001c5db4,unknown,unknown,U
+0x71001c5db4,380,fn_71001c5db4,unknown,unknown,O
 0x71001c5f30,20,fn_71001c5f30,unknown,unknown,O
 0x71001c5f44,952,fn_71001c5f44,unknown,engine/reflection?,U
 0x71001c6300,4,fn_71001c6300,unknown,unknown,O

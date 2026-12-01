@@ -1627,7 +1627,7 @@ address,size,name,name_source,subsystem,status
 0x710094ca88,80,fn_710094ca88,unknown,game?,O
 0x710094cad8,2104,fn_710094cad8,unknown,game?,U
 0x710094d310,676,fn_710094d310,unknown,game?,U
-0x710094d5b4,424,fn_710094d5b4,unknown,game?,U
+0x710094d5b4,424,fn_710094d5b4,unknown,game?,O
 0x710094d75c,1092,fn_710094d75c,unknown,game?,U
 0x710094dba0,304,fn_710094dba0,unknown,game?,U
 0x710094dcd0,32,fn_710094dcd0,unknown,game?,O
@@ -4005,7 +4005,7 @@ address,size,name,name_source,subsystem,status
 0x71009d2558,1672,fn_71009d2558,unknown,game/components?,U
 0x71009d2be0,480,fn_71009d2be0,unknown,game/components?,O
 0x71009d2dc0,872,fn_71009d2dc0,unknown,game/components?,O
-0x71009d3128,1620,fn_71009d3128,unknown,game/components?,U
+0x71009d3128,1620,fn_71009d3128,unknown,game/components?,O
 0x71009d377c,176,fn_71009d377c,unknown,game/components?,O
 0x71009d382c,16,fn_71009d382c,unknown,game/components?,O
 0x71009d383c,348,CPickableItemComponent_MarkUnveiled,inferred,game/components?,O

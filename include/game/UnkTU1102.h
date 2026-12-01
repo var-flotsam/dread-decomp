@@ -18,6 +18,7 @@ void fn_71006e892c(UnkXParasiteAI* self);
 void fn_71006ea3fc(UnkXParasiteAI* self, bool flag);
 void* fn_71006eb1f0(void* h);
 void fn_71006ea824(UnkXParasiteAI* self, UnkActor* target);
+void fn_71006e9fcc(UnkXParasiteAI* self, UnkActor* target);  // src/game/UnkTU1102/UnkTU1102_Parasite_ovb0252.cpp
 extern base::global::CStrId g_unk_717270b8e0 __attribute__((visibility("hidden")));
 // Another copy of the handle assignment (base/UnkRefHandle.h), the one this unit's callback sets use.
 base::UnkRefHandle* fn_71006eb8cc(base::UnkRefHandle* self, const base::UnkRefHandle* other);

@@ -16,6 +16,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkStrIdHandle.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
@@ -24,12 +25,6 @@
 using base::global::CRntVector;
 using base::global::CStrId;
 
-bool fn_71009d2dc0(const CStrId& scenario);
-
-struct UnkStrIdHandle {
-    CStrId id;
-    void* field_0x8;
-};
 
 struct UnkPickableItem_l9d3128 {
     u8 pad_0x0[0x1a0];
@@ -63,8 +58,9 @@ static void Append(UnkScenarioList_l9d3128* list, const CStrId& id) {
         CStrId* p = static_cast<CStrId*>(list->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, list->flags));
         if (list->data) {
             CStrId* src = list->data;
-            for (u32 i = 0; i < list->count; ++i, ++src) {
-                CStrId::MoveConstructReloading(&p[i], *src);
+            CStrId* dst = p;
+            for (u32 i = 0; i < list->count; ++i, ++src, ++dst) {
+                CStrId::MoveConstruct(dst, *src);
                 src->~CStrId();
             }
             list->allocator->Free(list->data);

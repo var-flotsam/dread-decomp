@@ -63,5 +63,8 @@ void fn_7100863a8c(UnkCollisionContainer* self, const base::global::CStrId* id);
 // tools/tu_map.py puts it in the CCollisionComponent unit (src/game/CCollisionComponent/fn_71008640a4.cpp).
 UnkCollisionObject* fn_71008640a4(UnkCollisionContainer* self, const base::global::CStrId* name);
 
+// Finds `object` in the container's records and returns its index (src/game/CCollisionComponent/fn_71008640a4.cpp).
+s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);
+
 // The same lookup by the record's second id (src/game/CCollisionComponent/fn_71008640a4.cpp).
 UnkCollisionObject* fn_7100864194(UnkCollisionContainer* self, const base::global::CStrId* name);
