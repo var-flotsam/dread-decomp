@@ -81,7 +81,7 @@ bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit) {
         if ((collider != nullptr) & (kind == 0x10)) {
             UnkStruct_0x48* entry =
                 ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(reinterpret_cast<u8*>(collider) + 0xa8), hit->words[0]);
-            copy = entry == self->field_0x2430 && hit->v.index == self->field_0x2438;
+            copy = entry == self->field_0x2430 && (hit->words[0] & 0xffff) == (u32)self->field_0x2438;
         }
         if (copy)
             self->saved = *hit;
