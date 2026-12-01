@@ -4340,7 +4340,7 @@ address,size,name,name_source,subsystem,status
 0x7100fa5c1c,36,fn_7100fa5c1c,unknown,engine/reflection?,O
 0x7100fa5c40,2172,fn_7100fa5c40,unknown,engine/reflection?,U
 0x7100fa64bc,1176,fn_7100fa64bc,unknown,engine/reflection?,U
-0x7100fa6954,380,fn_7100fa6954,unknown,engine/reflection?,M
+0x7100fa6954,380,fn_7100fa6954,unknown,engine/reflection?,U
 0x7100fa6ad0,620,fn_7100fa6ad0,unknown,engine/reflection?,O
 0x7100fa6d3c,364,base::reflection::refl_InitType<CSubareaInfo*>,reflection,engine/reflection,O
 0x7100fa6ea8,96,fn_7100fa6ea8,unknown,engine/reflection?,O

@@ -920,7 +920,7 @@ address,size,name,name_source,subsystem,status
 0x710054fcd4,2416,fn_710054fcd4,unknown,unknown,U
 0x7100550644,1908,fn_7100550644,unknown,unknown,U
 0x7100550db8,96,fn_7100550db8,unknown,game?,O
-0x7100550e18,112,fn_7100550e18,unknown,game?,m
+0x7100550e18,112,fn_7100550e18,unknown,game?,M
 0x7100550e88,172,CEmmyAIComponent_IsCollisionHeadPart,inferred,unknown,O
 0x7100550f34,1340,fn_7100550f34,unknown,unknown,U
 0x7100551470,184,fn_7100551470,unknown,unknown,U

@@ -132,6 +132,22 @@ class ClassifyTest(unittest.TestCase):
         self.assertTrue(all(asmdiff.same_instructions(k) for k in ("registers (x)", "order (y)")))
         self.assertFalse(asmdiff.same_instructions("operations (1 vs 2)"))
 
+    def test_registers_means_same_class_and_width_and_branch_targets(self):
+        # (review of #830: these were `registers`)
+        cmp_w8, cmp_x8 = 0x71000D1F, 0xF1000D1F   # cmp w8, #3 / cmp x8, #3
+        self.assertEqual(self.kind([cmp_w8, BEQ, RET, RET], [cmp_x8, BEQ, RET, RET]), "conditions")
+        self.assertEqual(self.kind([ADD_W0, RET], [0x91000400, RET]), "operations")  # add w0 / add x0, x0, #1
+        beq_12 = 0x54000060  # b.eq +12
+        self.assertEqual(self.kind([cmp_w8, BEQ, NOP, RET], [cmp_w8, beq_12, NOP, RET]), "control")
+        # a tail call our object leaves to the linker (a branch to itself) is no branch inside the function
+        b_self, b_far = 0x14000000, 0x14000100
+        self.assertEqual(self.kind([ADD_W0, b_far], [ADD_W1, b_self]), "registers")
+        # x29 is never renamed: x29 against x8 is no renaming
+        mov_x0_fp, mov_x0_x8 = 0xAA1D03E0, 0xAA0803E0
+        self.assertEqual(self.kind([mov_x0_fp, RET], [mov_x0_x8, RET]), "operations")
+        # (controls: the same width, the same targets)
+        self.assertEqual(self.kind([cmp_w8, BEQ, NOP, RET], [0x71000D3F, BEQ, NOP, RET]), "registers")
+
     def test_page_offsets_are_relocations(self):
         # adrp x8; add x8, x8, #lo12: our object has 0 where the original has the address's low bits.
         adrp, add_lo, add_0 = 0x90000008, 0x91004108, 0x91000108

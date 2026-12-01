@@ -1,6 +1,8 @@
 """tools/batch/lean/coord.py and try.py: which job a function gets next, what its worker is told, and the
 attempt cap (no agents, no game data)."""
+import contextlib
 import importlib.util
+import io
 import json
 import tempfile
 import unittest
@@ -112,7 +114,7 @@ class Brief(unittest.TestCase):
 
     def test_the_brief_keeps_non_matches_out_of_src_and_names_the_forms(self):
         brief = (KIT / "worker.md").read_text(encoding="utf-8")
-        for needle in ('"match"|"registers"|"differs"|"skipped"', "build/lean/drafts/<addr>.cpp", "flatten",
+        for needle in ('"match"|"order"|"registers"|"differs"|"skipped"', "build/lean/drafts/<addr>.cpp", "flatten",
                        "Readable first", "tools/batch/lean/try.py", "## Reference matches", "BUDGET SPENT",
                        "`ATTEMPT n of N`"):
             self.assertIn(needle, brief)
@@ -282,6 +284,153 @@ class Cap(unittest.TestCase):
             "matched_on_attempt": {"1": 1, "2": 1}, "graded_attempts": 6,
             "references": {"with a reference/matched": 1, "without a reference/failed": 1,
                            "without a reference/matched": 1}})
+
+
+meter = load("usage")
+START = {"input_tokens": 2, "cache_creation_input_tokens": 80_000, "cache_read_input_tokens": 0,
+         "output_tokens": 100}
+LATER = {"input_tokens": 2, "cache_creation_input_tokens": 1_000, "cache_read_input_tokens": 80_000,
+         "output_tokens": 300}
+
+
+def transcript(folder, name, addrs, requests, model="claude-sonnet-5-5"):
+    """A worker transcript as Claude Code writes it: the brief, then for each request one line per content
+    block, every line carrying the request's usage. `requests`: (usage, number of blocks)."""
+    brief = "Follow tools/batch/lean/worker.md exactly.\n" + "\n".join(
+        f"Address: {a} ({size} bytes); context build/lean/ctx/{a}.txt" for a, size in addrs)
+    lines = [{"type": "user", "message": {"role": "user", "content": brief}}]
+    for i, (use, blocks) in enumerate(requests):
+        for _ in range(blocks):
+            lines.append({"type": "assistant", "message": {"id": f"msg_{name}_{i}", "model": model, "usage": use,
+                                                           "content": [{"type": "text", "text": "..."}]}})
+        lines.append({"type": "user", "message": {"role": "user", "content": [{"type": "tool_result"}]}})
+    path = Path(folder) / f"{name}.jsonl"
+    path.write_text("\n".join(json.dumps(x) for x in lines), encoding="utf-8")
+    return path
+
+
+class Transcripts(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def job(self, name="a", addrs=(("7100000100", 512),), requests=((START, 3), (LATER, 2)), **kw):
+        return meter.read_job(transcript(self.tmp.name, name, addrs, requests, **kw))
+
+
+class Meter(Transcripts):
+    """usage.py on made-up transcripts: each request once, its dollars, and the run's rate per matched KB."""
+
+    def test_each_request_is_counted_once_however_many_lines_it_has(self):
+        job = self.job()
+        self.assertEqual(job["addrs"], {"7100000100": 512})
+        self.assertEqual(job["requests"], [START, LATER])
+        self.assertEqual(meter.context(job["requests"][0]), 80_002)
+
+    def test_dollars_are_at_the_model_s_prices(self):
+        d = meter.dollars(self.job())   # Sonnet 5.5: input 2, output 10, cache read 0.10, 5-minute write 2.50
+        self.assertAlmostEqual(d["cache write"], 81_000 * 2.50 / 1e6)
+        self.assertAlmostEqual(d["cache read"], 80_000 * 0.10 / 1e6)
+        self.assertAlmostEqual(d["output"], 400 * 10 / 1e6)
+        self.assertAlmostEqual(d["input"], 4 * 2 / 1e6)
+        self.assertAlmostEqual(d["total"], d["cache write"] + d["cache read"] + d["output"] + d["input"])
+        self.assertAlmostEqual(d["of which the start"], 80_002 * (2.50 + 0.10) / 1e6)
+
+    def test_a_one_hour_write_is_priced_as_one(self):
+        start = dict(START, cache_creation={"ephemeral_5m_input_tokens": 30_000, "ephemeral_1h_input_tokens": 50_000})
+        d = meter.dollars(self.job(requests=((start, 1),), model="claude-opus-5-5"))
+        self.assertAlmostEqual(d["cache write"], (30_000 * 5.00 + 50_000 * 8.00) / 1e6)
+
+    def test_a_brief_that_names_no_function_is_no_worker(self):
+        self.assertIsNone(self.job(addrs=()))
+
+    def test_a_brief_passed_as_a_file_is_read_from_its_printout(self):
+        path = transcript(self.tmp.name, "f", (), [(START, 1), (LATER, 1)])
+        lines = path.read_text(encoding="utf-8").splitlines()
+        printed = {"type": "user", "message": {"role": "user", "content": [
+            {"type": "tool_result", "content": [{"type": "text", "text": "Address: 7100000300 (96 bytes); ctx"}]}]}}
+        lines[2] = json.dumps(printed)   # the result of the first request's command: the printed brief
+        path.write_text("\n".join(lines), encoding="utf-8")
+        job = meter.read_job(path)
+        self.assertEqual((job["addrs"], len(job["requests"])), ({"7100000300": 96}, 2))
+
+    def test_the_run_s_rate_is_per_matched_kb_and_the_waste_is_counted(self):
+        q = [dict(entry(attempts=[attempt("match", 100)]), size=512, status="matched"),
+             dict(entry(attempts=[attempt("differs", 60)]), addr="7100000200", size=300, status="failed")]
+        jobs = [self.job("a"), self.job("b", addrs=(("7100000200", 300),))]
+        s = meter.summary(q, jobs)
+        one = meter.dollars(jobs[0])["total"]
+        self.assertEqual((s["jobs"], s["finished"], s["matched"], s["matched_kb"]), (2, 2, 1, 0.5))
+        self.assertAlmostEqual(s["usd_per_kb"], round(2 * one / 0.5, 4), places=4)
+        self.assertAlmostEqual(s["usd_no_match"], round(one, 4), places=4)
+        self.assertEqual(s["models"]["sonnet-5-5"]["median_requests"], 2)
+        self.assertIn("per matched KB", meter.report(s, 3.0))
+
+    def test_only_jobs_of_the_queue_are_tied(self):
+        paths = [transcript(self.tmp.name, "a", [("7100000100", 512)], [(START, 1)]),
+                 transcript(self.tmp.name, "b", [("7100000999", 512)], [(START, 1)])]
+        self.assertEqual([j["addrs"] for j in meter.tied_jobs([entry()], paths)], [{"7100000100": 512}])
+
+
+class StopLine(Transcripts):
+    """coord.py wave stops handing out jobs once the run is over its line."""
+
+    def queue(self, matched=1, failed=1):
+        q = [dict(entry(attempts=[attempt("match", 100)]), addr=f"71000001{i}0", size=512, status="matched")
+             for i in range(matched)]
+        q += [dict(entry(attempts=[attempt("differs", 60)]), addr=f"71000002{i}0", size=512, status="failed")
+              for i in range(failed)]
+        jobs = [self.job(e["addr"], addrs=((e["addr"], 512),)) for e in q]
+        return q, jobs
+
+    def test_the_line_waits_for_enough_finished_functions(self):
+        q, jobs = self.queue(matched=0, failed=2)
+        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 3}, jobs))
+
+    def test_over_the_line_the_run_stops(self):
+        q, jobs = self.queue()
+        why = coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, jobs)
+        self.assertTrue(why.startswith("STOP LINE: 2 functions finished, 1 matched (0.5 KB)"))
+        self.assertIn("--past-stop-line", why)
+
+    def test_at_or_under_the_line_it_goes_on(self):
+        q, jobs = self.queue()
+        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 100.0, "stop_after": 2}, jobs))
+
+    def test_no_match_at_all_is_over_any_line(self):
+        q, jobs = self.queue(matched=0, failed=2)
+        self.assertIn("nothing matched", coord.stop_line(q, {"stop_usd_per_kb": 1000.0, "stop_after": 2}, jobs))
+
+    def test_without_transcripts_it_warns_and_goes_on(self):
+        q, _ = self.queue()
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.01, "stop_after": 2}, []))
+        self.assertIn("not applied", err.getvalue())
+
+
+class WorkerDefinition(unittest.TestCase):
+    """.claude/agents/lean-worker.md: what every worker starts with."""
+
+    def test_the_definition_keeps_the_worker_small_and_on_a_permitted_model(self):
+        text = (KIT.parents[2] / ".claude" / "agents" / "lean-worker.md").read_text(encoding="utf-8")
+        front = dict(line.split(":", 1) for line in text.split("---")[1].strip().splitlines())
+        front = {k.strip(): v.strip() for k, v in front.items()}
+        self.assertEqual(front["name"], "lean-worker")
+        self.assertIn(front["model"], ("sonnet", "opus"))   # never Fable, never inherited (owner, 2026-12-01)
+        self.assertEqual(front["omitClaudeMd"], "true")
+        self.assertEqual({t.strip() for t in front["tools"].split(",")}, {"Bash", "Read", "Edit", "Write", "Grep", "Glob"})
+        self.assertGreater(int(front["maxTurns"]), 0)
+        self.assertIn("tools/batch/lean/worker.md", text)
+
+    def test_an_attempt_is_one_message_written_with_the_file_tools(self):
+        text = " ".join((KIT / "worker.md").read_text(encoding="utf-8").split())
+        self.assertIn("One attempt is one message: write or revise the file with the Write or Edit tool", text)
+        self.assertIn("Never write files through the shell", text)
+
+    def test_the_coordinator_starts_lean_workers(self):
+        text = (KIT / "COORDINATOR.md").read_text(encoding="utf-8")
+        self.assertIn("subagent_type lean-worker", text)
+        self.assertNotIn("subagent_type general-purpose", text)
 
 
 if __name__ == "__main__":
