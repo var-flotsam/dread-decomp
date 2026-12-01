@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkArray_untyped.h"
 #include "game/UnkBounds.h"
 #include "types.h"
 
@@ -31,32 +32,6 @@ struct UnkReleasedStrId_e5f348 {
                 }
             }
             data = &pool->empty;
-        }
-    }
-};
-
-// base::global::CRntVector's layout for plain elements: moving takes over the storage, destroying frees it.
-struct UnkArray {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkArray(UnkArray&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    ~UnkArray() {
-        if (data) {
-            count = 0;
-            allocator->vf_0x48(data);
-            capacity = 0;
         }
     }
 };
