@@ -15,13 +15,13 @@ address,digest,verdict,rules,detail
 0x7100078e54,a1:3fc173749ecfaf9e19ab02496151189d,pass,4,tested
 0x71000791a8,a1:ef9c45d0baa91b686c6e8fa66d0f6217,inconclusive,4,the IR declares no result; but the original's callers read one
 0x71000793c0,a1:0634d4dcac97d22624cfc2a102ea81da,pass,4,tested
-0x710007966c,a1:98ab96f6f1b45ba83e3e0b21da197f0e,inconclusive,4,the IR declares no result; but the original's callers read one
-0x7100079b18,a1:bf18bd2344e98510b451c274efd62b68,inconclusive,4,the IR declares no result; but the original's callers read one
+0x710007966c,a1:98ab96f6f1b45ba83e3e0b21da197f0e,behaves,4,similarity 57.3%; operations;
+0x7100079b18,a1:bf18bd2344e98510b451c274efd62b68,pass,4,tested
 0x7100079de0,a1:78b3fb9d8d7210f9dddf8df646782a85,behaves,4,similarity 2.9%; operations;
 0x7100079ed0,a1:0ceec1b426f305dfef0e2de52bcb98d6,pass,4,tested (renaming not proved: +0x44 fmul: reads v1 where ours reads v3; which does not hold its value)
 0x710007ba20,a1:6e7e160062c437e038f8aa7a73b18494,pass,4,tested
 0x710007c514,a1:2d4a39104d19bd78617350158f64cadc,pass,4,tested (renaming not proved: +0x74 add: reads x9 where ours reads x8; which does not hold its value)
-0x710007f050,a1:5941442b1d2bcb5c856e1a63aa91e22a,inconclusive,4,the IR declares no result; but the original's callers read one
+0x710007f050,a1:5941442b1d2bcb5c856e1a63aa91e22a,pass,4,tested
 0x710007fe68,a1:ecde54f264f1c3cc1ced4181a198f12d,inconclusive,2,no definition of the function found in the source: its result type is not known
 0x7100080578,a1:e56cc7111d5df59a09aa313b9c4eea97,inconclusive,2,only 95% of the original's instructions ran
 0x7100086ec8,a1:1522c07ce0889396044f2a7b29eaf694,behaves,4,similarity 57.4%; operations; 1 inputs found for its mutants;
@@ -174,7 +174,7 @@ address,digest,verdict,rules,detail
 0x71007bb208,a1:9ba4b35dbedbbe2b63281f1dea27529a,pass,4,tested
 0x71007f8bc0,a1:2db095b4559122d0ec187c6edb7bf9ce,behaves,4,similarity 12.5%; operations;
 0x710080c5d4,a1:7b547674625f2d683beed02802ab10f6,inconclusive,4,the IR declares no result; but the original's callers read one
-0x71008372ac,a1:17f20d9e4d20a268f09cbd06ee86ad29,inconclusive,4,the IR declares no result; but the original's callers read one
+0x71008372ac,a1:17f20d9e4d20a268f09cbd06ee86ad29,pass,4,tested (renaming not proved: +0x144 fadd: reads v5 where ours reads v2; which does not hold its value)
 0x71008407fc,a1:0d8f867704dcdf5c822686959d77bc02,pass,4,proved: the same instructions under a consistent register renaming (block walk)
 0x71008449ec,da2c258a851d0aa3829478a40cad372d,inconclusive,2,unresolved base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id()::s_id (no address in the 
 0x710086c89c,a1:7064220056ae29298435634e7f2115df,pass,4,tested

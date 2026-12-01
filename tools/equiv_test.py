@@ -1775,8 +1775,9 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         ret = sig[0]
         if ret == UNKNOWN:
             return "inconclusive", "the result's shape in the IR is not one the test compares"
-        if ret is None and oracle.af.ret_used(a) is True:
-            # (our IR says void, but the original's callers read x0 or s0: the result would go uncompared)
+        if ret is None and ("x", 8) not in (sig[1] or ()) and oracle.af.ret_used(a) is True:
+            # (our IR says void, and no result goes through memory (x8), but the original's callers read x0 or s0:
+            # the result would go uncompared)
             return "inconclusive", "the IR declares no result, but the original's callers read one"
         agreed: list = []
         try:
@@ -1856,7 +1857,7 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
 #                and every shape tried: more than ALIAS_LIMIT shapes leave it `inconclusive` (coverage_verdict).
 
 ALIAS_BASES = 4          # inputs that alias variants are made from
-ALIAS_LIMIT = 96         # alias shapes tried at most; a function with more is not passed (coverage_verdict)
+ALIAS_LIMIT = 512        # alias shapes tried at most; a function with more is not passed (coverage_verdict)
 ALIAS_WORDS = 8          # of the pointer words an input read, the first
 ALIAS = ("k", "aliased")  # marks an alias input (coverage_verdict); the emulator ignores it
 
