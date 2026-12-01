@@ -91,7 +91,7 @@ void fn_7100b6d26c(UnkSamusMenuComposition_b0101* self) {
         for (UnkMenuMapNode_b0101* node = map->head; node;) {
             UnkMenuMapNode_b0101* next = node->next;
             fn_7100b6fd18(&node->value);
-            map->allocator->vf_0x48(node);
+            map->allocator->Free(node);
             node = next;
         }
         __builtin_memset(map->buckets.data, 0, (u64)map->buckets.capacity * sizeof(void*));

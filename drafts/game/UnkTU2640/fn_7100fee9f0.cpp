@@ -52,7 +52,7 @@ UnkIdMap_b0213* fn_7100fee9f0(UnkIdMap_b0213* self, UnkIdMap_b0213* other) {
             slot = &self->buckets[i];
         }
         UnkIdMapNode_b0213* chain = *slot;
-        auto* n = static_cast<UnkIdMapNode_b0213*>(self->allocator->vf_0x40(0x70, 8, self->flags));
+        auto* n = static_cast<UnkIdMapNode_b0213*>(self->allocator->Allocate(0x70, 8, self->flags));
         if (n) {
             const UnkIdMapValue_b0213* src = &it->value;
             asm("" : "+r"(src));  // the source address is formed before the key's reference count is touched

@@ -52,10 +52,10 @@ void fn_7100359118(UnkObject_7100359118* self) {
     u32 n = v.count;
     if (n < 11) {
         if (v.capacity < 11) {
-            u64* p = static_cast<u64*>(v.allocator->vf_0x40(11 * sizeof(u64), 8, v.flags));
+            u64* p = static_cast<u64*>(v.allocator->Allocate(11 * sizeof(u64), 8, v.flags));
             if (v.data) {
                 __builtin_memcpy(p, v.data, (u64)v.count * sizeof(u64));
-                v.allocator->vf_0x48(v.data);
+                v.allocator->Free(v.data);
             }
             v.capacity = 11;
             n = v.count;

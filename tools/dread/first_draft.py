@@ -478,6 +478,136 @@ def second_views(code: str, known: str) -> list[str]:
     return sorted(set(out))
 
 
+def _pointee_of_member(bodies: dict[str, str], owner: str, member: str) -> str:
+    """The type a struct `owner` (among `bodies`) declares its member `member` with, without namespace, or ''."""
+    body = bodies.get(owner)
+    if body is None:
+        return ""
+    m = re.search(rf"\b([A-Za-z_][\w:]*)\s*(?:const\s*)?[*&]*\s*(?:const\s+)?{re.escape(member)}\s*(?:\[[^\]]*\]\s*)*;",
+                  re.sub(r"\{[^{}]*\}", ";", body))
+    return m.group(1).split("::")[-1] if m else ""
+
+
+def _type_of_value(code: str, known: str, bodies: dict[str, str], expr: str) -> tuple[str, str]:
+    """(the type, what it is) of the operand of a cast: a global (`&g_unk_x`, `g_unk_x`), a call's result
+    (`fn_x(...)`, `Get(...)`) or a member (`self->a->b`). ('', '') when it is none of these or the type is not
+    found."""
+    both = code + "\n" + known
+    m = re.match(r"&?\s*(g_\w+)\b", expr)
+    if m:
+        d = re.search(rf"\b([A-Za-z_][\w:]*)\s*(?:const\s*)?\**\s*(?:const\s+)?{re.escape(m.group(1))}\s*(?:\[[^\]]*\]\s*)?"
+                      r"(?:__attribute__\s*\(\(.*?\)\)\s*)?[;=]", both)
+        return (d.group(1).split("::")[-1], "a global") if d else ("", "")
+    m = re.match(r"([A-Za-z_][\w:]*)\s*\(", expr)
+    if m and not m.group(1).endswith("_cast"):
+        name = m.group(1).split("::")[-1]
+        d = re.search(rf"\b([A-Za-z_][\w:]*)\s*(?:const\s*)?[*&]+\s*(?:[A-Za-z_][\w:]*::)?{re.escape(name)}\s*\(", both)
+        return (d.group(1).split("::")[-1], "a call's result") if d else ("", "")
+    m = re.match(r"([A-Za-z_]\w*)((?:\s*(?:->|\.)\s*\w+)+)\s*$", expr)
+    if m:
+        owners = declared_types(code, m.group(1))
+        for member in re.findall(r"(?:->|\.)\s*(\w+)", m.group(2)):
+            owners = {t for t in (_pointee_of_member(bodies, o, member) for o in owners) if t}
+        owner = sorted(owners)[0] if owners else ""
+        return (owner, "a member") if owner else ("", "")
+    return "", ""
+
+
+def _operand_at(code: str, i: int) -> str:
+    """The operand of a cast that starts at `i` (after its `(` for a named cast): up to the parenthesis that
+    closes it, or to the first `->`/`)`/`;` of a C-style cast's operand."""
+    depth, j = 0, i
+    while j < len(code):
+        c = code[j]
+        if c == "(":
+            depth += 1
+        elif c == ")":
+            if depth == 0:
+                break
+            depth -= 1
+        elif c in ";{}" and depth == 0:
+            break
+        j += 1
+    return code[i:j].strip()
+
+
+def views_of_values(code: str, known: str) -> list[str]:
+    """`View (of Real, a member)` for each cast to a struct the candidate defines of a value whose type is a
+    struct the file or the headers define whole: the value of a member, the result of a call, or a global (or
+    its address). second_views() sees a cast of a variable; this is the same second view reached through an
+    expression. A void* or an opaque type may still be viewed."""
+    mine = set(new_structs(code))
+    whole = defined_types(known) | (defined_types(code) - mine)
+    bodies = {**new_structs(known), **new_structs(code)}
+    out = []
+    for view in mine:
+        target = rf"(?:const\s+)?{view}\s*(?:const\s*)?[*&]+"
+        for m in re.finditer(rf"(?:reinterpret|static)_cast\s*<\s*{target}\s*>\s*\(", code):
+            real, what = _type_of_value(code, known, bodies, _operand_at(code, m.end()))
+            if real in whole and real != view:
+                out.append(f"{view} (of {real}, {what})")
+    return sorted(set(out))
+
+
+DERIVED = re.compile(r"\b(?:struct|class)\s+([A-Za-z_]\w*)\s*:\s*(?:public\s+|protected\s+|private\s+)?([A-Za-z_][\w:]*)\s*\{")
+PAD_FIRST = re.compile(rf"\s*{BYTE_TYPE}\s+(?:pad|unk)_\w*\s*\[")
+
+
+def padded_derivations(code: str, known: str) -> list[str]:
+    """`View (pads past Real)` for each struct a (masked) text derives from a struct the file or the headers
+    define whole whose own members start with padding: a second view that reaches a member of the object by
+    padding past the base instead of naming it in the base's layout."""
+    whole = defined_types(known)
+    out = []
+    for m in DERIVED.finditer(code):
+        base = m.group(2).split("::")[-1]
+        if base in whole and PAD_FIRST.match(body_at(code, m.end() - 1)):
+            out.append(f"{m.group(1)} (pads past {base})")
+    return sorted(set(out))
+
+
+ADDRESS_OF = re.compile(r"&\s*(?:\(\s*(?:\([^()]*\)|\w+_cast\s*<[^<>]*>\s*\([^()]*\))\s*\w+\s*\)|\w+_cast\s*<[^<>]*>\s*\([^()]*\)"
+                        r"|\(\s*\w+(?:\s*(?:->|\.)\s*\w+)*\s*\)|[A-Za-z_]\w*)((?:\s*(?:->|\.)\s*\w+)+)(?!\s*(?:->|\.|\[|\())")
+
+
+def address_only_members(code: str) -> list[str]:
+    """`Struct::member` for each member of a struct a (masked) text defines that is a void*, a byte or a struct of
+    padding only, and that the text only ever takes the address of, casting that address to another type or
+    comparing it with another pointer: a member made up to give an offset a name. An embedded object of unknown
+    layout whose address goes to a function as it is (its constructor, say) is not one."""
+    structs = new_structs(code)
+    outside = code
+    for body in structs.values():
+        if body:
+            outside = outside.replace(body, " " * len(body), 1)
+    addressed: dict[str, int] = {}
+    reused: set[str] = set()   # members whose address is cast to another type or compared with another pointer
+    for m in ADDRESS_OF.finditer(outside):
+        last = re.findall(r"(?:->|\.)\s*(\w+)", m.group(1))[-1]
+        addressed[last] = addressed.get(last, 0) + 1
+        before, after = outside[:m.start()].rstrip(), outside[m.end():].lstrip()
+        if (re.search(r"(?:_cast\s*<[^<>;]*>\s*\(|\(\s*(?:const\s+)?[A-Za-z_][\w:]*\s*\*+\s*\)|[!=]=)$", before)
+                or re.match(r"[!=]=", after)):
+            reused.add(last)
+    padding_only = {n for n, b in structs.items()
+                    if not re.sub(rf"\s*{BYTE_TYPE}\s+(?:pad|unk)_\w*\s*(?:\[[^\]]*\])?\s*;", "", b).strip()}
+    out = []
+    for name, body in structs.items():
+        flat = re.sub(r"\{[^{}]*\}", ";", body)
+        for m in re.finditer(r"(?:^|(?<=[;{}]))\s*((?:const\s+)?[A-Za-z_][\w:]*\s*\**)\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*;",
+                             flat):
+            kind, member = m.group(1).replace(" ", ""), m.group(2)
+            if re.match(r"(?:pad|unk)_", member) or member not in reused:
+                continue
+            if not (kind in ("void*", "constvoid*") or re.fullmatch(BYTE_TYPE.replace(r"\s+", ""), kind)
+                    or kind in padding_only):
+                continue
+            uses = len(re.findall(rf"(?:->|\.)\s*{re.escape(member)}\b", outside))
+            if uses == addressed[member]:
+                out.append(f"{name}::{member}")
+    return sorted(set(out))
+
+
 def member_types(body: str) -> list[str]:
     """The types of a struct body's data members in order, written so two layouts compare: a pointer is `ptr`
     whatever it points at, a name loses its namespace, an array keeps its size."""

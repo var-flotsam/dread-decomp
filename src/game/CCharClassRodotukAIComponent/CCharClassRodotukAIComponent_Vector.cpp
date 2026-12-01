@@ -23,10 +23,10 @@ struct UnkPodVector {
     base::IAllocator* allocator;
 
     __attribute__((always_inline)) T* Grow(u32 cap) {
-        T* p = static_cast<T*>(allocator->vf_0x40((u64)cap * sizeof(T), 8, flags));
+        T* p = static_cast<T*>(allocator->Allocate((u64)cap * sizeof(T), 8, flags));
         if (data) {
             __builtin_memcpy(p, data, (u64)count * sizeof(T));
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = cap;

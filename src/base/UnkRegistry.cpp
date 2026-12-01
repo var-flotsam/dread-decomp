@@ -16,17 +16,17 @@ __attribute__((always_inline)) static inline void Construct(UnkRegistry_0x70* se
     self->allocator = alloc;
     *reinterpret_cast<word*>(base + 0x14) = 0;
     *reinterpret_cast<word*>(base + 0x1c) = 0;
-    self->entries.field_0x14 = true;
+    self->entries.grow_on_access = true;
     self->entries.flags = 0xe;
     self->entries.allocator = GetDefaultAllocator();
     self->field_0x48 = 0;
     self->field_0x40 = 0;
     if (self->entries.count < 11) {
         if (self->entries.capacity < 11) {
-            void** p = static_cast<void**>(self->entries.allocator->vf_0x40(0x58, 8, self->entries.flags));
+            void** p = static_cast<void**>(self->entries.allocator->Allocate(0x58, 8, self->entries.flags));
             if (self->entries.data) {
                 memcpy(p, self->entries.data, (u64)self->entries.count << 3);
-                self->entries.allocator->vf_0x48(self->entries.data);
+                self->entries.allocator->Free(self->entries.data);
             }
             self->entries.capacity = 11;
             self->entries.data = p;

@@ -13,13 +13,13 @@ struct UnkCopiedVector {
     base::IAllocator* allocator;
 
     __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
-        T* p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+        T* p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
         if (data) {
             T* src = data;
             T* dst = p;
             for (u32 i = 0; i < count; ++i, ++src, ++dst)
                 new (dst) T(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;

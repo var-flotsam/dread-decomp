@@ -45,14 +45,14 @@ struct UnkStrIdLocalList_l048034 : base::UnkSListWord, base::UnkLinkedList<UnkSt
         for (UnkStrIdNode_l048034* node = head; node;) {
             UnkStrIdNode_l048034* next = node->next;
             node->id.Reset();
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
     }
 
     void PushBack(const CStrId& id) {
         UnkStrIdNode_l048034* node =
-            static_cast<UnkStrIdNode_l048034*>(allocator->vf_0x40(sizeof(UnkStrIdNode_l048034), 8, flags));
+            static_cast<UnkStrIdNode_l048034*>(allocator->Allocate(sizeof(UnkStrIdNode_l048034), 8, flags));
         if (!node)
             return;
         new (&node->id) CStrId(id);

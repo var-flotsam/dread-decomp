@@ -36,7 +36,7 @@ struct UnkIdRefVector_A1_b63 {
             for (u64 i = 0; i < items.count; ++i)
                 items.data[i].~UnkRefPtr_A1_b63();
             items.count = 0;
-            items.allocator->vf_0x48(items.data);
+            items.allocator->Free(items.data);
             items.capacity = 0;
         }
     }

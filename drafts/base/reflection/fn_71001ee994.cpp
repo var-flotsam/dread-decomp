@@ -55,7 +55,7 @@ struct UnkRegMap_l1ee994 {
     void Add(const u64& key, const void* const& value) {
         UnkRegNode_l1ee994** bucket = Bucket(key);
         UnkRegNode_l1ee994* old = *bucket;
-        auto* node = static_cast<UnkRegNode_l1ee994*>(allocator->vf_0x40(sizeof(UnkRegNode_l1ee994), 8, flags));
+        auto* node = static_cast<UnkRegNode_l1ee994*>(allocator->Allocate(sizeof(UnkRegNode_l1ee994), 8, flags));
         if (node)
             new (node) UnkRegNode_l1ee994(key, value);
         node->chain = old;

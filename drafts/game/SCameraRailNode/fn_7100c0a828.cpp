@@ -57,7 +57,7 @@ struct UnkIndexedTable;
 // Signature as src/game/SCameraRailNode/fn_7100c0a1d4.cpp declares it.
 UnkIndexedEntry* fn_7100c0a828(UnkIndexedTable* table, u32 index) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkElem50>*>(table);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 elements.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

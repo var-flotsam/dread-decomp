@@ -37,7 +37,7 @@ void fn_710002fa90(void* list) {
         UnkStrIdListNode* next = node->next;
         for (;;) {
             node->id.Reset();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             if (!next)
                 break;
             node = next;

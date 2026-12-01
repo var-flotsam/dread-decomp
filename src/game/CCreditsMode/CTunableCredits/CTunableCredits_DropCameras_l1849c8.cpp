@@ -82,7 +82,7 @@ static inline UnkCamNode_l1849c8* Erase(UnkCameraHolder_l1849c8* self, UnkCamNod
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     return next;
 }
 

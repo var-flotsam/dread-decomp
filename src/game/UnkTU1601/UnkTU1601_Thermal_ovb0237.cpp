@@ -145,7 +145,7 @@ struct UnkCallbackSetVector {
         if (capacity >= n)
             return;
         UnkCallbackSetElem* p =
-            static_cast<UnkCallbackSetElem*>(allocator->vf_0x40((u64)n * sizeof(UnkCallbackSetElem), 8, flags));
+            static_cast<UnkCallbackSetElem*>(allocator->Allocate((u64)n * sizeof(UnkCallbackSetElem), 8, flags));
         if (data) {
             UnkCallbackSetElem* src = data;
             UnkCallbackSetElem* dst = p;
@@ -153,7 +153,7 @@ struct UnkCallbackSetVector {
                 new (dst) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(*src));
                 src->~UnkCallbackSetElem();
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;
@@ -407,7 +407,7 @@ void fn_7100a91f00(UnkThermalComp_b0237* self) {
     self->id_0x570.Reset();
     if (self->devices.data) {
         fn_7100a959a0(&self->devices, 0);
-        self->devices.allocator->vf_0x48(self->devices.data);
+        self->devices.allocator->Free(self->devices.data);
         self->devices.capacity = 0;
     }
     fn_7100a9e6bc(reinterpret_cast<char*>(self));

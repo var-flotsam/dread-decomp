@@ -84,15 +84,15 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
     if (self->count == self->capacity)
         return;
     auto* records = static_cast<UnkSoundIdResource_b0038*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
-    auto* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkSoundIdResource_b0038* src = self->values) {
         UnkSoundIdResource_b0038* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkSoundIdResource_b0038(*src);
             fn_7100026f70(reinterpret_cast<UnkIdPair*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -100,7 +100,7 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
             new (&ids[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;
@@ -138,15 +138,15 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* records = static_cast<UnkSoundIdResource_b0038*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
-    auto* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (UnkSoundIdResource_b0038* src = self->values) {
         UnkSoundIdResource_b0038* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkSoundIdResource_b0038(*src);
             fn_7100026f70(reinterpret_cast<UnkIdPair*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -154,7 +154,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
             new (&ids[j]) UnkSoundKeyId_b0038(static_cast<UnkSoundKeyId_b0038&&>(*reinterpret_cast<UnkSoundKeyId_b0038*>(old)));
             reinterpret_cast<UnkSoundKeyId_b0038*>(old)->~UnkSoundKeyId_b0038();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;
@@ -325,9 +325,9 @@ void fn_710102796c(UnkSoundOwned_b0038* self) {
     }
     t->count = 0;
     if (t->keys)
-        t->allocator->vf_0x48(t->keys);
+        t->allocator->Free(t->keys);
     if (t->values)
-        t->allocator->vf_0x48(t->values);
+        t->allocator->Free(t->values);
     UnkSoundOwnerBase_b0038* p = self->owner;
     self->owner = nullptr;
     if (p)
@@ -660,7 +660,7 @@ void* fn_7101025f4c(void* self, void* source, u32 flags) {
     fn_710101fb24();
     const CClass* desc = &g_unk_71729f9c40;
     if (fn_710009d50c(desc, fn_7100016894()) && desc->m_construct) {
-        void* obj = GetDefaultAllocator()->vf_0x40(desc->m_size, 8, flags);
+        void* obj = GetDefaultAllocator()->Allocate(desc->m_size, 8, flags);
         if (obj)
             reinterpret_cast<void (*)(void*)>(desc->m_construct)(obj);
         return obj;

@@ -51,7 +51,7 @@ struct UnkIdMap_lfeeb84 {
             for (Node* n = head; n;) {
                 Node* next = n->next;
                 fn_7101005d8c(n);
-                allocator->vf_0x48(n);
+                allocator->Free(n);
                 n = next;
             }
             __builtin_memset(buckets.data, 0, (u64)buckets.capacity * sizeof(Node*));
@@ -94,7 +94,7 @@ struct UnkMap_lfeeb84 : UnkIdMap_lfeeb84<UnkNode_lfeeb84> {
         if (buckets.count)
             slot = &buckets.data[key.Hash() % buckets.capacity];
         UnkNode_lfeeb84* chained = *slot;
-        auto* n = static_cast<UnkNode_lfeeb84*>(allocator->vf_0x40(sizeof(UnkNode_lfeeb84), 8, flags));
+        auto* n = static_cast<UnkNode_lfeeb84*>(allocator->Allocate(sizeof(UnkNode_lfeeb84), 8, flags));
         if (n) {
             new (&n->key) CStrId(key);
             fn_7100fed9dc(&n->value, &value);

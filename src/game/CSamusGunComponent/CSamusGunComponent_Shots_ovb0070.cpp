@@ -41,7 +41,7 @@ static_assert(sizeof(UnkGunShot_ovb0070) == 0x18, "UnkGunShot_ovb0070 layout");
 void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n) {
     if (shots->capacity >= n)
         return;
-    auto* p = static_cast<UnkGunShot_ovb0070*>(shots->allocator->vf_0x40((u64)n * sizeof(UnkGunShot_ovb0070), 8, shots->flags));
+    auto* p = static_cast<UnkGunShot_ovb0070*>(shots->allocator->Allocate((u64)n * sizeof(UnkGunShot_ovb0070), 8, shots->flags));
     if (shots->data) {
         UnkGunShot_ovb0070* src = shots->data;
         UnkGunShot_ovb0070* dst = p;
@@ -49,7 +49,7 @@ void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n) {
             new (dst) UnkGunShot_ovb0070(static_cast<UnkGunShot_ovb0070&&>(*src));
             src->~UnkGunShot_ovb0070();
         }
-        shots->allocator->vf_0x48(shots->data);
+        shots->allocator->Free(shots->data);
     }
     shots->data = p;
     shots->capacity = n;
@@ -68,7 +68,7 @@ struct UnkGunShotArray_ovb0070 : base::global::CRntVector<UnkGunShot_ovb0070> {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkGunShot_ovb0070();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -143,7 +143,7 @@ void fn_7100858294(UnkSamusGun_ovb0070* self) {
     self->shots.count = 0;
     self->shots.capacity = 0;
     self->shots.step = 10;
-    self->shots.field_0x14 = true;
+    self->shots.grow_on_access = true;
     self->shots.flags = 0xf;
     self->shots.allocator = GetDefaultAllocator();
     self->field_0x370 = 0;

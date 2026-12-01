@@ -76,9 +76,9 @@ struct UnkTunableTable_ovb0113 {
     }
     __attribute__((always_inline)) void Free() {
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

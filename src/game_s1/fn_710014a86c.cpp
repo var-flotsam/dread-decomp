@@ -29,7 +29,7 @@ __attribute__((always_inline)) static inline void DestroyBase(UnkArrayBase_71001
     self->vtable = unk_7101a1cd10 + 0x10;
     if (self->data) {
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         if (!Deleting)
             self->capacity = 0;
     }
@@ -126,7 +126,7 @@ __attribute__((always_inline)) static inline void Destroy(UnkOwningArray_710014c
     self->object_count = 0;
     if (self->objects) {
         self->object_count = 0;
-        self->object_allocator->vf_0x48(self->objects);
+        self->object_allocator->Free(self->objects);
         self->object_capacity = 0;
     }
     DestroyBase<Deleting>(self);
@@ -154,7 +154,7 @@ struct UnkArray_710014c1e8 {
     __attribute__((always_inline)) ~UnkArray_710014c1e8() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -177,7 +177,7 @@ struct UnkHashedList_710014c1e8 {
         if (size) {
             for (UnkListNode_710014c1e8* n = head; n;) {
                 UnkListNode_710014c1e8* next = n->next;
-                allocator->vf_0x48(n);
+                allocator->Free(n);
                 n = next;
             }
             __builtin_memset(buckets.data, 0, buckets.capacity * u64(8));

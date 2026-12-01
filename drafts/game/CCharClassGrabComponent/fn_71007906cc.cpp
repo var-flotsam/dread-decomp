@@ -131,7 +131,7 @@ bool fn_71007906cc(UnkGrabClass_l7906cc* self, CRntFile* file) {
     for (UnkGrabNode_l7906cc* node = list.head; node;) {
         UnkGrabNode_l7906cc* next = node->next;
         fn_7100431cec(node);
-        list.allocator->vf_0x48(node);
+        list.allocator->Free(node);
         node = next;
     }
     list.count = 0;
@@ -156,7 +156,7 @@ bool fn_71007906cc(UnkGrabClass_l7906cc* self, CRntFile* file) {
         info.kind = GrabKind_l7906cc(kind);
         fn_7100790cbc(reinterpret_cast<UnkGrabRecord_A3_b72*>(&info.box_0x34), file);
         fn_7100790cbc(reinterpret_cast<UnkGrabRecord_A3_b72*>(&info.box_0x5c), file);
-        void* memory = list.allocator->vf_0x40(sizeof(UnkGrabNode_l7906cc), 8, list.flags);
+        void* memory = list.allocator->Allocate(sizeof(UnkGrabNode_l7906cc), 8, list.flags);
         if (memory)
             list.PushBack(new (memory) UnkGrabNode_l7906cc(info));
         fn_7100431cec(&info);

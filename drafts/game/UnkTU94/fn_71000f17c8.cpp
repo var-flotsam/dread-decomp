@@ -170,13 +170,13 @@ inline void AppendArg_l0f17c8(CRntVector<T>& args, T&& value) {
     T* data = args.data;
     if (n >= args.capacity) {
         u32 capacity = args.GrownCapacity(n);
-        T* grown = static_cast<T*>(args.allocator->vf_0x40((u64)capacity * sizeof(T), 8, args.flags));
+        T* grown = static_cast<T*>(args.allocator->Allocate((u64)capacity * sizeof(T), 8, args.flags));
         if (data) {
             for (u32 i = 0; i < n; ++i) {
                 new (&grown[i]) T(static_cast<T&&>(data[i]));
                 data[i].~T();
             }
-            args.allocator->vf_0x48(data);
+            args.allocator->Free(data);
         }
         args.data = data = grown;
         args.capacity = capacity;

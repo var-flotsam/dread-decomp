@@ -91,7 +91,7 @@ static inline __attribute__((always_inline)) void Remove_ovb0032(UnkScenarioList
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
 }
 
 static inline __attribute__((always_inline)) s32 IndexOf_ovb0032(const UnkScenarioList_ovb0032& list, u64 value) {

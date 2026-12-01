@@ -18,7 +18,7 @@ inline void UnkEnsureFilePathPool_l08c174() {
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, u32 index) {
     // The grower is declared on the same layout under another name.
     UnkResPathVec* vec = reinterpret_cast<UnkResPathVec*>(list);
-    if (list->field_0x14 && list->count <= index) {
+    if (list->grow_on_access && list->count <= index) {
         u32 capacity = list->capacity;
         if (capacity <= index && list->step != 0)
             capacity = list->GrownCapacity(index);

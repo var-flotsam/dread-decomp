@@ -32,15 +32,15 @@ void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkFXEntry_l1579c8* values = static_cast<UnkFXEntry_l1579c8*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkFXEntry_l1579c8), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkFXEntry_l1579c8), 8, self->flags));
     base::UnkStrIdMember* names = static_cast<base::UnkStrIdMember*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(base::UnkStrIdMember), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(base::UnkStrIdMember), 8, self->flags));
     if (self->values) {
         UnkFXEntry_l1579c8* src = self->values;
         UnkFXEntry_l1579c8* dst = values;
         for (u32 i = 0; i < self->count; ++i)
             *dst++ = *src++;
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->names) {
         base::UnkStrIdMember* src = self->names;
@@ -49,7 +49,7 @@ void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity) {
             new (&names[j]) base::UnkStrIdMember(static_cast<base::UnkStrIdMember&&>(*src));
             src->~UnkStrIdMemberOf();
         }
-        self->allocator->vf_0x48(self->names);
+        self->allocator->Free(self->names);
     }
     self->values = values;
     self->names = names;

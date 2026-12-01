@@ -36,7 +36,7 @@ struct UnkBehaviorTreeList_b0058 {
     void FreeNodes() {
         for (UnkBehaviorTreeEntry_b0058* e = head; e;) {
             UnkBehaviorTreeEntry_b0058* next = e->next;
-            allocator->vf_0x48(e);
+            allocator->Free(e);
             e = next;
         }
     }
@@ -71,7 +71,7 @@ void fn_71003aa538(UnkBehaviorTree_b0058* self) {
     list.pool_vtable = g_unk_7101a1a4c8 + 0x10;
     if (void* buffer = list.pool.buffer) {
         fn_71000837f4(&list.pool);
-        list.pool_allocator->vf_0x48(buffer);
+        list.pool_allocator->Free(buffer);
         list.pool_allocator = nullptr;
     }
     list.vtable = g_unk_7101a29418 + 0x10;

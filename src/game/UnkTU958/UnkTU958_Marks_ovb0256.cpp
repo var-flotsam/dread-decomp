@@ -40,7 +40,7 @@ struct UnkMarkArray_b256 {
 
 void fn_710063cb28(UnkMarkArray_b256* self, u32 n) {
     if (self->capacity < n) {
-        UnkMark_b256* p = static_cast<UnkMark_b256*>(self->allocator->vf_0x40((u64)n * sizeof(UnkMark_b256), 8, self->flags));
+        UnkMark_b256* p = static_cast<UnkMark_b256*>(self->allocator->Allocate((u64)n * sizeof(UnkMark_b256), 8, self->flags));
         UnkMark_b256* old = self->data;
         if (old) {
             UnkMark_b256* src = old;
@@ -49,7 +49,7 @@ void fn_710063cb28(UnkMarkArray_b256* self, u32 n) {
                 new (dst) UnkMark_b256(*src);
                 src->~UnkMark_b256();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

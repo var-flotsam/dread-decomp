@@ -36,7 +36,7 @@ struct UnkFXIdList_l14eeac {
     UnkFXIdNode* Erase(UnkFXIdNode* node) { return fn_7101157324(&list(), node); }
 
     void PushBack(const CStrId& id) {
-        UnkFXIdNode* node = static_cast<UnkFXIdNode*>(list().allocator->vf_0x40(sizeof(UnkFXIdNode), 8, list().flags));
+        UnkFXIdNode* node = static_cast<UnkFXIdNode*>(list().allocator->Allocate(sizeof(UnkFXIdNode), 8, list().flags));
         if (!node)
             return;
         new (&node->id) CStrId(id);

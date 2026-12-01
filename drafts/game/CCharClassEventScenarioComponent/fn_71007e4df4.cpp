@@ -24,7 +24,7 @@ UnkScenarioIdList_ovb0097* fn_71007e4df4(CRntVector<UnkScenarioIdList_ovb0097>* 
     u32 n = self->count + 1;
     if (self->capacity < n) {
         UnkScenarioIdList_ovb0097* lists = static_cast<UnkScenarioIdList_ovb0097*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkScenarioIdList_ovb0097), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkScenarioIdList_ovb0097), 8, self->flags));
         if (UnkScenarioIdList_ovb0097* old = self->data) {
             UnkScenarioIdList_ovb0097* dst = lists;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
@@ -33,7 +33,7 @@ UnkScenarioIdList_ovb0097* fn_71007e4df4(CRntVector<UnkScenarioIdList_ovb0097>* 
                 dst->count = old->count;
                 fn_71007e572c(old, 0);
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = lists;
         self->capacity = n;

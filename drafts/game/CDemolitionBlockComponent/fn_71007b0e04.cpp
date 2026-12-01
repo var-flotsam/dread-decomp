@@ -41,7 +41,7 @@ struct UnkDemolitionSets_l7b0e04 {
     base::IAllocator* allocator;
 
     void Reallocate(u32 n) {
-        auto* p = static_cast<UnkDemolitionSet_l7b0e04*>(allocator->vf_0x40((u64)n * sizeof(UnkDemolitionSet_l7b0e04), 8, flags));
+        auto* p = static_cast<UnkDemolitionSet_l7b0e04*>(allocator->Allocate((u64)n * sizeof(UnkDemolitionSet_l7b0e04), 8, flags));
         if (data) {
             UnkDemolitionSet_l7b0e04* src = data;
             UnkDemolitionSet_l7b0e04* dst = p;
@@ -50,7 +50,7 @@ struct UnkDemolitionSets_l7b0e04 {
                 (src++)->Destroy();
                 ++dst;
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

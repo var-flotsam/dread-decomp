@@ -34,9 +34,9 @@ void fn_7100c886c0(void* p) {
     UnkCutSceneTable_lc886c0* table = &self->field_0x70;
     fn_7100c88920(table);
     if (table->field_0x8)
-        table->allocator->vf_0x48(table->field_0x8);
+        table->allocator->Free(table->field_0x8);
     if (table->field_0x0)
-        table->allocator->vf_0x48(table->field_0x0);
+        table->allocator->Free(table->field_0x0);
     self->field_0x60.~UnkStrIdMemberOf();
     self->field_0x58.~UnkStrIdMemberOf();
     fn_71000df388(&self->field_0x28);

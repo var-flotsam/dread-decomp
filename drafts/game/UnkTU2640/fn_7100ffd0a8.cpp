@@ -31,7 +31,7 @@ static_assert(sizeof(UnkTU2640Rec50) == 0x50, "UnkTU2640Rec50 layout");
 
 void fn_7100ffd0a8(base::global::CRntVector<UnkTU2640Rec50>* self, const u32* index, const UnkTU2640Rec50* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i) {
+    if (self->grow_on_access && self->count <= i) {
         u32 grown = self->capacity;
         if (grown <= i && self->step != 0)
             grown = (i / self->step + 1) * self->step;

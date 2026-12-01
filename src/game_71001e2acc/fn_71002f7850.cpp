@@ -27,7 +27,7 @@ __attribute__((always_inline)) inline void Destroy(UnkSetHolder_71002f7850* self
     Clear((Set*)&self->data);
     if (self->data) {
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     operator delete(self);
 }

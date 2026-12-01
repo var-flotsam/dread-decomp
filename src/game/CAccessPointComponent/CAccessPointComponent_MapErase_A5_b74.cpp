@@ -70,7 +70,7 @@ void* fn_7100a75858(UnkAccessPointMap_A5_b74* map, const CStrId* key) {
         r = Link(n, Chain - 0x10);
     }
     fn_7100a73ec8(reinterpret_cast<UnkNamedIds*>(n));
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

@@ -35,12 +35,12 @@ struct UnkPtrList {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         for (UnkPtrListNode* n = head; n;) {
             UnkPtrListNode* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
     void PushBack(void* value) {
-        auto* node = static_cast<UnkPtrListNode*>(allocator->vf_0x40(sizeof(UnkPtrListNode), 8, flags));
+        auto* node = static_cast<UnkPtrListNode*>(allocator->Allocate(sizeof(UnkPtrListNode), 8, flags));
         if (!node)
             return;
         node->value = value;

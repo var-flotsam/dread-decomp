@@ -13,6 +13,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/CGameObject.h"
 #include "game/UnkPoint_ovb0229.h"
+#include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
 #include "game/UnkU16Array_b0228.h"
@@ -161,13 +162,13 @@ void fn_7100289554(UnkOuter_b0228* self) {
         p->sub.Destroy(g_unk_7101a20f00);
         if (p->items.data) {
             p->items.count = 0;
-            p->items.allocator->vf_0x48(p->items.data);
+            p->items.allocator->Free(p->items.data);
         }
         __builtin_operator_delete(p);
     }
     for (UnkOuterNode_b0228* n = self->head; n;) {
         UnkOuterNode_b0228* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -200,26 +201,6 @@ void fn_71002a0680(UnkKeyListOwner_b0228* self) {
     self->lists.Free();
     self->field_0x8.Free();
 }
-
-// ---- fn_71002a6124, fn_71002a93e0, fn_71002a5fe8 ----
-// A singly linked list of 4- or 8-byte values (count at +8, head and tail at +0x10/+0x18, nodes of
-// {value, next} from an allocator at +0x20 with flags at +0x28); base::UnkSList's layout. The count
-// is a union member (no type-based alias info), as the lists of the other users of these inserts.
-template <class T>
-struct UnkSortedList_ovb0229 {
-    struct Node {
-        T value;
-        Node* next;
-    };
-    u64 field_0x0;
-    union {
-        u32 count;
-    };
-    Node* head;
-    Node* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-};
 
 using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
 using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
@@ -264,7 +245,7 @@ __attribute__((always_inline)) static inline void InsertBefore(UnkPlainList_b022
     asm("" : "+r"(prev));
     if (prev) {
         u32 n = list->count;
-        Node* node = static_cast<Node*>(list->allocator->vf_0x40(16, 8, list->flags));
+        Node* node = static_cast<Node*>(list->allocator->Allocate(16, 8, list->flags));
         if (n == 0) {
             if (!node)
                 return;
@@ -296,7 +277,7 @@ __attribute__((always_inline)) static inline void InsertBefore(UnkPlainList_b022
     bump:
         list->count = list->count + 1;
     } else {
-        Node* node = static_cast<Node*>(list->allocator->vf_0x40(16, 8, list->flags));
+        Node* node = static_cast<Node*>(list->allocator->Allocate(16, 8, list->flags));
         if (!node)
             return;
         StoreValue(node, value);
@@ -320,7 +301,7 @@ struct UnkPairNodeK_b0228 {
 };
 
 struct UnkPairListK_b0228 : base::UnkVtableList<UnkPairNodeK_b0228> {
-    UnkPairNodeK_b0228* Alloc() { return static_cast<UnkPairNodeK_b0228*>(allocator->vf_0x40(16, 8, flags)); }
+    UnkPairNodeK_b0228* Alloc() { return static_cast<UnkPairNodeK_b0228*>(allocator->Allocate(16, 8, flags)); }
 };
 
 void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* point, UnkPoints_ovb0229::Node* node_pos) {
@@ -564,7 +545,7 @@ void fn_71002a9df0(UnkPair16Storage_b0228* self, const UnkPair16Storage_b0228* o
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);
@@ -608,7 +589,7 @@ struct UnkListP_b0228 {
         vtable = reinterpret_cast<void**>(g_unk_7101a20f48 + 0x10);
         for (UnkNodeP_b0228* n = head; n;) {
             UnkNodeP_b0228* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

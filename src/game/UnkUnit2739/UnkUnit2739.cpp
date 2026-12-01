@@ -31,7 +31,7 @@ void fn_71011aa820(UnkQueueOwner* self) {
             fn_71011a91c4(reinterpret_cast<UnkModelManager*>(self), n->item, 0);
         for (UnkQueueNode* n = self->head; n;) {
             UnkQueueNode* next = n->next;
-            self->allocator->vf_0x48(n);
+            self->allocator->Free(n);
             n = next;
         }
     }

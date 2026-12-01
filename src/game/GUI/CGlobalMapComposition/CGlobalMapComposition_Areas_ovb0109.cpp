@@ -80,7 +80,7 @@ struct UnkMapAreaList_ovb0109 {
             for (u32 i = 0; i < count; ++i)
                 data[i].~UnkMapAreaEntry_ovb0109();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -126,8 +126,8 @@ static UnkMapRegion_ovb0109* FindRegion(UnkMapRegions_ovb0109* self, const CStrI
 void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
     if (self->capacity >= n)
         return;
-    auto* v = static_cast<UnkMapRegion_ovb0109*>(self->allocator->vf_0x40((u64)n * 0x58, 8, self->flags));
-    auto* k = static_cast<UnkStrIdMember*>(self->allocator->vf_0x40((u64)n * 8, 8, self->flags));
+    auto* v = static_cast<UnkMapRegion_ovb0109*>(self->allocator->Allocate((u64)n * 0x58, 8, self->flags));
+    auto* k = static_cast<UnkStrIdMember*>(self->allocator->Allocate((u64)n * 8, 8, self->flags));
     if (self->values) {
         UnkMapRegion_ovb0109* src = self->values;
         UnkMapRegion_ovb0109* dst = v;
@@ -135,7 +135,7 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
             new (dst) UnkMapRegion_ovb0109(static_cast<UnkMapRegion_ovb0109&&>(*src));
             src->~UnkMapRegion_ovb0109();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         UnkStrIdMember* src = self->keys;
@@ -148,7 +148,7 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
             reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkStrIdMember();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = v;
     self->keys = k;

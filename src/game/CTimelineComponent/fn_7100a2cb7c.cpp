@@ -23,13 +23,13 @@ static inline void AppendCopy(base::global::CRntVector<UnkPendingAdd>& a, const 
     UnkPendingAdd* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkPendingAdd*>(
-            a.allocator->vf_0x40((u64)new_capacity * sizeof(UnkPendingAdd), 8, a.flags));
+            a.allocator->Allocate((u64)new_capacity * sizeof(UnkPendingAdd), 8, a.flags));
         if (UnkPendingAdd* old = a.data) {
             UnkPendingAdd* src = old;
             UnkPendingAdd* dst = p;
             for (u32 i = 0; i < a.count; ++i, ++src, ++dst)
                 new (dst) UnkPendingAdd(*src);
-            a.allocator->vf_0x48(a.data);
+            a.allocator->Free(a.data);
         }
         a.data = p;
         n = a.count;
@@ -58,7 +58,7 @@ void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* value, 
         }
         u32 v = *value;
         UnkTimedEntry* e = static_cast<UnkTimedEntry*>(
-            self->timed_allocator->vf_0x40(sizeof(UnkTimedEntry), 8, self->timed_flags));
+            self->timed_allocator->Allocate(sizeof(UnkTimedEntry), 8, self->timed_flags));
         if (!e)
             return;
         e->item.key = key;

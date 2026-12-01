@@ -62,13 +62,13 @@ struct UnkRectEntries_ovb0061 {
 
     void Reallocate(u32 new_capacity) {
         UnkRectEntry_ovb0061* p = static_cast<UnkRectEntry_ovb0061*>(
-            allocator->vf_0x40((u64)new_capacity * sizeof(UnkRectEntry_ovb0061), 8, flags));
+            allocator->Allocate((u64)new_capacity * sizeof(UnkRectEntry_ovb0061), 8, flags));
         if (data) {
             UnkRectEntry_ovb0061* src = data;
             UnkRectEntry_ovb0061* dst = p;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 new (dst) UnkRectEntry_ovb0061(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;
@@ -100,10 +100,10 @@ struct UnkRectPtrArray_ovb0061 {
     }
 
     void Reallocate(u32 n) {
-        void** p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+        void** p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
         if (data) {
             __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

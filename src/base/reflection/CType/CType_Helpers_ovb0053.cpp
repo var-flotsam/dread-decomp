@@ -98,9 +98,9 @@ __attribute__((always_inline)) void fn_710009cee0(CType* type) {
     }
     values.count = 0;
     if (values.keys)
-        values.allocator->vf_0x48(values.keys);
+        values.allocator->Free(values.keys);
     if (values.values)
-        values.allocator->vf_0x48(values.values);
+        values.allocator->Free(values.values);
     fn_7100083c00(attrs);
     type->m_attributes = nullptr;
 }
@@ -111,9 +111,9 @@ void fn_710009cc04(CType* self) {
     base::reflection::UntypedSmallDictionary& links = self->m_conversions;
     links.count = 0;
     if (links.keys)
-        links.allocator->vf_0x48(links.keys);
+        links.allocator->Free(links.keys);
     if (links.data)
-        links.allocator->vf_0x48(links.data);
+        links.allocator->Free(links.data);
     self->m_derivedTypes.Free();
     static_cast<CStrId&>(self->sName).Reset();
 }

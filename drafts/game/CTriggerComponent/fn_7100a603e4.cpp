@@ -174,7 +174,7 @@ void fn_7100a603e4(UnkTriggerComponent_la603e4* self, UnkTriggerContact_la603e4*
 
     UnkTriggerActor_la603e4* actor = contact->actor;
     UnkTriggerNode_la603e4* node = static_cast<UnkTriggerNode_la603e4*>(
-        actor->triggers.allocator->vf_0x40(sizeof(UnkTriggerNode_la603e4), 8, actor->triggers.flags));
+        actor->triggers.allocator->Allocate(sizeof(UnkTriggerNode_la603e4), 8, actor->triggers.flags));
     if (node) {
         node->actor = self->owner;
         node->next = nullptr;

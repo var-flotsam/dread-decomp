@@ -17,8 +17,8 @@ struct UnkPlayerInfoValue_b52 {
 void fn_7100f0f980(UnkPropertyArrays* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkPlayerInfoValue_b52* values = static_cast<UnkPlayerInfoValue_b52*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkPlayerInfoValue_b52), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkPlayerInfoValue_b52), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkPlayerInfoValue_b52* src = static_cast<UnkPlayerInfoValue_b52*>(self->values);
             UnkPlayerInfoValue_b52* dst = values;
@@ -26,7 +26,7 @@ void fn_7100f0f980(UnkPropertyArrays* self, u32 capacity) {
                 fn_710002f588(dst, src);
                 fn_710002f67c(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->ids) {
             // A 64-bit index for the new array beside the 32-bit counter (as fn_710000542c).
@@ -46,7 +46,7 @@ void fn_7100f0f980(UnkPropertyArrays* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         self->values = values;
         self->ids = ids;

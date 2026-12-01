@@ -4,7 +4,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-struct UnkBeamAnimation_ovb0138 : base::reflection::UnkReflObject {
-    u8 pad[0x530 - sizeof(base::reflection::UnkReflObject)];
+struct UnkBeamAnimation_ovb0138 : base::reflection::ReflectedObject {
+    u8 pad[0x530 - sizeof(base::reflection::ReflectedObject)];
     u32 field_0x530;
 };

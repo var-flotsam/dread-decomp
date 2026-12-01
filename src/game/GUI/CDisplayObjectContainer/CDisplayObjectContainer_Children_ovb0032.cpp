@@ -100,7 +100,7 @@ static inline __attribute__((always_inline)) void Remove_ovb0032(UnkChildList_ov
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
 }
 
 // Takes `child` out of the list; returns it.
@@ -159,7 +159,7 @@ void fn_71011d90f4(UnkGuiDisplayBase* self) {
         fn_71011b57c4(g_unk_717271e8f8, reinterpret_cast<UnkChildNode_ovb0032*>(children.head)->child);
         if (char* node = children.head) {
             children.head = reinterpret_cast<char*>(reinterpret_cast<UnkChildNode_ovb0032*>(node)->next);
-            children.allocator->vf_0x48(node);
+            children.allocator->Free(node);
             if (--children.count == 0)
                 children.tail = children.head;
         }
@@ -179,7 +179,7 @@ void* CDisplayObjectContainer_CreateIndexedChildOfClass(char* self, u32 index, v
     const CClass* cls = static_cast<const CClass*>(arg);
     void* mem = nullptr;
     if (fn_710009d50c(cls, fn_71011c3868()) && cls->m_construct) {
-        mem = GetDefaultAllocator()->vf_0x40(cls->m_size, 8, 0xc);
+        mem = GetDefaultAllocator()->Allocate(cls->m_size, 8, 0xc);
         if (mem)
             reinterpret_cast<void (*)(void*)>(cls->m_construct)(mem);
     }

@@ -57,7 +57,7 @@ void fn_7100600b94(UnkKraidAI2* self, void* arg, UnkKraidRequest* request) {
         self->field_0x14a14 = true;
         request->field_0xd0 = 1.0f;
     } else if (target && self->field_0x14a14) {
-        UnkKraidTargetRecord* record = *reinterpret_cast<UnkKraidTargetRecord**>(reinterpret_cast<char*>(target) + 0x1f0);
+        UnkKraidTargetRecord* record = static_cast<UnkKraidTargetRecord*>(target->field_0x1f0);
         self->field_0x14a14 = record->field_0xf9;
         if (self->field_0x14a14)
             request->field_0xd0 = 1.0f;

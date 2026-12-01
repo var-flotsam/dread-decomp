@@ -62,8 +62,8 @@ void fn_7100022e2c(UnkRegistryEntries* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkRegistryEntry_b49* values = static_cast<UnkRegistryEntry_b49*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkRegistryEntry_b49), 8, self->flags));
-    Key* keys = static_cast<Key*>(self->allocator->vf_0x40((u64)capacity * sizeof(Key), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkRegistryEntry_b49), 8, self->flags));
+    Key* keys = static_cast<Key*>(self->allocator->Allocate((u64)capacity * sizeof(Key), 8, self->flags));
     if (self->values) {
         UnkRegistryEntry_b49* src = self->values;
         UnkRegistryEntry_b49* dst = values;
@@ -71,7 +71,7 @@ void fn_7100022e2c(UnkRegistryEntries* self, u32 capacity) {
             new (dst) UnkRegistryEntry_b49(static_cast<UnkRegistryEntry_b49&&>(*src));
             fn_7100020164(reinterpret_cast<char*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         Key* src = self->keys;
@@ -80,7 +80,7 @@ void fn_7100022e2c(UnkRegistryEntries* self, u32 capacity) {
             new (&keys[j]) Key(static_cast<Key&&>(*src));
             src->~Key();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

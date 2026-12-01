@@ -59,7 +59,7 @@ void fn_7100243aac(UnkOwnedArray_7100243aac* self) {
         for (u32 i = 0; i < self->count; ++i)
             self->data[i].~UnkOwnedPtr_7100243aac();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

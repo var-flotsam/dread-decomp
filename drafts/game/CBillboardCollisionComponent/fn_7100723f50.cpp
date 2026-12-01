@@ -36,15 +36,15 @@ struct UnkBbTable_l723f50 {
     base::IAllocator* allocator;  // 0x20
 
     void Reserve(u32 n) {
-        u64* new_keys = static_cast<u64*>(allocator->vf_0x40(n * sizeof(u64), 8, flags));
-        u64* new_values = static_cast<u64*>(allocator->vf_0x40(n * sizeof(u64), 8, flags));
+        u64* new_keys = static_cast<u64*>(allocator->Allocate(n * sizeof(u64), 8, flags));
+        u64* new_values = static_cast<u64*>(allocator->Allocate(n * sizeof(u64), 8, flags));
         if (keys) {
             __builtin_memcpy(new_keys, keys, count * sizeof(u64));
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         if (values) {
             __builtin_memcpy(new_values, values, count * sizeof(u64));
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         keys = new_keys;
         values = new_values;

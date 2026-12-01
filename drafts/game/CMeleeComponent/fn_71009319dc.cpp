@@ -62,7 +62,7 @@ struct UnkStringList_l9319dc {
         while (node) {
             UnkStringNode_l9319dc* next = node->next;
             node->~UnkStringNode_l9319dc();
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         nodes.count = 0;
@@ -78,7 +78,7 @@ struct UnkStringList_l9319dc {
         u32 alloc_flags = flags;
         if (void* buffer = pool.blocks.buffer) {
             fn_71000837f4(&pool.blocks);
-            pool.backing->vf_0x48(buffer);
+            pool.backing->Free(buffer);
             pool.backing = nullptr;
         }
         if (n) {
@@ -86,7 +86,7 @@ struct UnkStringList_l9319dc {
                 alloc = GetDefaultAllocator();
             pool.backing = alloc;
             u64 size = (u64)n * sizeof(UnkStringNode_l9319dc);
-            fn_710008378c(&pool.blocks, alloc->vf_0x40(size, 8, alloc_flags), size, sizeof(UnkStringNode_l9319dc));
+            fn_710008378c(&pool.blocks, alloc->Allocate(size, 8, alloc_flags), size, sizeof(UnkStringNode_l9319dc));
         }
         allocator = reinterpret_cast<base::IAllocator*>(&pool);
     }
@@ -119,7 +119,7 @@ void fn_71009319dc(const char* text, const char* separator, UnkStringList_l9319d
                 return;
             end = p + rest;
         }
-        void* memory = list->allocator->vf_0x40(sizeof(UnkStringNode_l9319dc), 8, list->flags);
+        void* memory = list->allocator->Allocate(sizeof(UnkStringNode_l9319dc), 8, list->flags);
         auto* node = new (memory) UnkStringNode_l9319dc;
         list->nodes.PushBack(node);
         u32 length = end - p;

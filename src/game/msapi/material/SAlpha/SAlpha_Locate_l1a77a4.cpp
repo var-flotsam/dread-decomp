@@ -45,7 +45,7 @@ struct UnkMaterialValuesVector_l1a77a4 : base::global::CRntVector<UnkMaterialVal
     void Reserve(u32 n) {
         if (capacity < n) {
             UnkMaterialValues_l1a77a4* p = static_cast<UnkMaterialValues_l1a77a4*>(
-                allocator->vf_0x40((u64)n * sizeof(UnkMaterialValues_l1a77a4), 8, flags));
+                allocator->Allocate((u64)n * sizeof(UnkMaterialValues_l1a77a4), 8, flags));
             if (data) {
                 UnkMaterialValues_l1a77a4* src = data;
                 UnkMaterialValues_l1a77a4* dst = p;
@@ -53,7 +53,7 @@ struct UnkMaterialValuesVector_l1a77a4 : base::global::CRntVector<UnkMaterialVal
                     new (dst) UnkMaterialValues_l1a77a4(*src);
                     src->Destroy();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -63,7 +63,7 @@ struct UnkMaterialValuesVector_l1a77a4 : base::global::CRntVector<UnkMaterialVal
     // The element at `index`; a growable array is first extended to reach it.
     UnkMaterialValues_l1a77a4& At(u32 index) {
         u32 n = count;
-        if (field_0x14 && n <= index) {
+        if (grow_on_access && n <= index) {
             if (capacity <= index && step != 0)
                 Reserve((index / step + 1) * step);
             fn_71001a9bd0(reinterpret_cast<UnkMaterialValuesVector*>(this), index + 1);

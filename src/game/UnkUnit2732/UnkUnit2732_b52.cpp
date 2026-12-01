@@ -54,7 +54,7 @@ void fn_710119ae24(UnkObjectList_b52* self, UnkListedObject_b52* object, bool cl
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
     }
 done:
     if (clear)

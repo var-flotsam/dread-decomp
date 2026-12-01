@@ -74,7 +74,7 @@ struct UnkRewardList_ldf8288 : CRntVector<CStrId> {
             for (u64 i = 0; i < count; ++i)
                 data[i].~CStrId();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -86,7 +86,7 @@ struct UnkFlagList_ldf8288 : CRntVector<bool> {
     ~UnkFlagList_ldf8288() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

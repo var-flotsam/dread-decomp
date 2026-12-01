@@ -91,7 +91,7 @@ void fn_710000e610(UnkElem18Vector* self, u32 n) {
     if (v->capacity >= n)
         return;
     UnkBlendEntry_ovb0000* p = static_cast<UnkBlendEntry_ovb0000*>(
-        v->allocator->vf_0x40((u64)n * sizeof(UnkBlendEntry_ovb0000), 8, v->flags));
+        v->allocator->Allocate((u64)n * sizeof(UnkBlendEntry_ovb0000), 8, v->flags));
     if (v->data) {
         UnkBlendEntry_ovb0000* src = v->data;
         UnkBlendEntry_ovb0000* dst = p;
@@ -99,7 +99,7 @@ void fn_710000e610(UnkElem18Vector* self, u32 n) {
             new (dst) UnkBlendEntry_ovb0000(static_cast<UnkBlendEntry_ovb0000&&>(*src));
             src->~UnkBlendEntry_ovb0000();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = n;
@@ -201,7 +201,7 @@ void fn_710000ebe0(UnkElem18Vector* self, UnkBlendEntry_ovb0000* value, u32 inde
 
 UnkBlendEntry_ovb0000* fn_710000efe0(UnkElem18Vector* self, u32 index) {
     UnkBlendEntries_ovb0000* v = reinterpret_cast<UnkBlendEntries_ovb0000*>(self);
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 capacity = v->capacity;
         if (capacity <= index && v->step != 0)
             capacity = v->GrownCapacity(index);

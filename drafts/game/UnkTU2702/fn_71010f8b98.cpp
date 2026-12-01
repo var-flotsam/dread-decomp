@@ -70,7 +70,7 @@ struct UnkWidePoolListBase_b44a3 {
     void FreeNodes() {
         for (char* n = head; n;) {
             char* next = *reinterpret_cast<char**>(n + 0x18);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -239,7 +239,7 @@ struct UnkMap_l0f8b98 {
         if (count) {
             for (UnkMapNode_l0f8b98* n = head; n;) {
                 UnkMapNode_l0f8b98* next = n->next;
-                allocator->vf_0x48(n);
+                allocator->Free(n);
                 n = next;
             }
             __builtin_memset(buckets.data, 0, buckets.capacity * sizeof(void*));
@@ -312,7 +312,7 @@ static_assert(__builtin_offsetof(UnkAIComponentD_l0f8b98, field_0x14578) == 0x14
 static inline void FreeSets(UnkCallbackSetVector* sets) {
     if (sets->data) {
         fn_71011146c0(sets, 0);
-        sets->allocator->vf_0x48(sets->data);
+        sets->allocator->Free(sets->data);
         sets->capacity = 0;
     }
 }

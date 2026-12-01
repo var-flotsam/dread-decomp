@@ -78,7 +78,7 @@ s32 fn_710026d2e4(const char* text) {
     for (UnkListNode<0x30>* node = parts.head; node;) {
         UnkListNode<0x30>* next = node->next;
         CRntString_Destroy(reinterpret_cast<CRntString*>(node));
-        parts.allocator->vf_0x48(node);
+        parts.allocator->Free(node);
         node = next;
     }
     parts.count = 0;

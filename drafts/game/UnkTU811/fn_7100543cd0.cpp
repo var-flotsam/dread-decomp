@@ -26,12 +26,12 @@ struct UnkHistory_l543cd0 {
     base::UnkLinkedList<Node> list;  // 0x10
     u8 pad_0x38[0x38];
 
-    Node* NewNode() { return static_cast<Node*>(list.allocator->vf_0x40(sizeof(Node), 8, list.flags)); }
+    Node* NewNode() { return static_cast<Node*>(list.allocator->Allocate(sizeof(Node), 8, list.flags)); }
 
     void PopFront() {
         if (Node* node = list.head) {
             list.head = node->next;
-            list.allocator->vf_0x48(node);
+            list.allocator->Free(node);
             if (--list.count == 0)
                 list.tail = list.head;
         }

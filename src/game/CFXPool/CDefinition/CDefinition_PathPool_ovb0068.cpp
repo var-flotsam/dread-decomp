@@ -70,10 +70,10 @@ UnkFXPathIterValue_b0068* fn_710104f1c0(UnkFXPathIterValue_b0068* self, UnkFXPat
     return self;
 }
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkFXPathEntry_b0068* fn_710104ff64(base::global::CRntVector<UnkFXPathEntry_b0068>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0)
             cap = self->GrownCapacity(index);

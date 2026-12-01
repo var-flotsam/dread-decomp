@@ -103,7 +103,7 @@ struct UnkDroppedNames_lde70a8 : base::global::CRntVector<CStrId> {
     // Grows the array to n names, moving the names over and freeing the old array.
     void Grow(u32 n) {
         if (capacity < n) {
-            CStrId* p = static_cast<CStrId*>(allocator->vf_0x40((u64)n * sizeof(CStrId), 8, flags));
+            CStrId* p = static_cast<CStrId*>(allocator->Allocate((u64)n * sizeof(CStrId), 8, flags));
             if (data) {
                 CStrId* src = data;
                 CStrId* dst = p;
@@ -111,7 +111,7 @@ struct UnkDroppedNames_lde70a8 : base::global::CRntVector<CStrId> {
                     CStrId::MoveConstructReloading(dst, *src);
                     src->~CStrId();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -157,7 +157,7 @@ static inline void ClearMap(UnkActorMap_lde70a8& map) {
     for (UnkActorMapNode_lde70a8* node = map.head; node;) {
         UnkActorMapNode_lde70a8* next = node->next;
         node->name.~CStrId();
-        map.allocator->vf_0x48(node);
+        map.allocator->Free(node);
         node = next;
     }
     memset(map.buckets, 0, (u64)map.bucket_count * sizeof(UnkActorMapNode_lde70a8*));

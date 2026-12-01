@@ -286,7 +286,7 @@ static inline __attribute__((always_inline)) void Clear_ovb0076(UnkChainedMap* m
         for (auto* node = reinterpret_cast<UnkScene3DMapNode_ovb0076*>(map->tail); node;) {
             UnkScene3DMapNode_ovb0076* next = node->next;
             node->key.Reset();
-            map->allocator->vf_0x48(node);
+            map->allocator->Free(node);
             node = next;
         }
         __builtin_memset(map->buckets.data, 0, map->buckets.capacity * u64(8));

@@ -30,7 +30,7 @@ struct UnkGooplotPointList_l59b7ec : base::UnkLinkedList<UnkGooplotPoint_l59b7ec
                     head = nullptr;
                     tail = nullptr;
                 }
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return;
             }
             prev = node;

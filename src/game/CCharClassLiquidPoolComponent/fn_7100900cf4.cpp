@@ -47,9 +47,9 @@ struct UnkBoundsByName_l900cf4 : CRntSmallDictionary<CStrId, UnkBounds_l900cf4> 
     ~UnkBoundsByName_l900cf4() {
         Clear();
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 
     void Add(const CStrId& key, const UnkBounds_l900cf4& value) {

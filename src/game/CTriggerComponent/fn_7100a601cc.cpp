@@ -69,7 +69,7 @@ static inline void Erase(UnkTriggerList_la601cc* list, UnkTriggerList_la601cc::N
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

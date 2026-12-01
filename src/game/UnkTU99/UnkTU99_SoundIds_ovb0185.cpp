@@ -140,7 +140,7 @@ static inline __attribute__((always_inline)) void EraseNode_b0185(UnkSndMap_b018
         n->Prev()->Next() = n->Next();
     if (n->Next())
         n->Next()->Prev() = n->Prev();
-    m.allocator->vf_0x48(n);
+    m.allocator->Free(n);
     --m.count;
 }
 

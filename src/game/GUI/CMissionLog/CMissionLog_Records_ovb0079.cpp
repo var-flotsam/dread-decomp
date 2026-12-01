@@ -28,7 +28,7 @@ struct UnkMissionLogRecordDtor_ovb0079 {
                 data[i].~UnkStrIdMember();
             UnkStrIdMember* p = data;
             count = 0;
-            allocator->vf_0x48(p);
+            allocator->Free(p);
             capacity = 0;
         }
     }
@@ -47,7 +47,7 @@ void fn_7100b5b8b8(UnkElem38Array* self) { ClearRecords(self); }
 void fn_7100b55d4c(UnkElem38Array* self) {
     if (self->data) {
         ClearRecords(self);
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

@@ -45,7 +45,7 @@ struct UnkTypeNode_l0a4b60 {
 static inline void AddType(UnkFileCacheSet* set, const CStrId& name, CType* type) {
     ++set->version;
     UnkTypeNode_l0a4b60* node =
-        static_cast<UnkTypeNode_l0a4b60*>(set->node_allocator->vf_0x40(sizeof(UnkTypeNode_l0a4b60), 8, set->node_flags));
+        static_cast<UnkTypeNode_l0a4b60*>(set->node_allocator->Allocate(sizeof(UnkTypeNode_l0a4b60), 8, set->node_flags));
     if (node)
         new (node) UnkTypeNode_l0a4b60(name, type);
     u32 index = set->buckets.count ? name.Hash() % set->buckets.capacity : (u32)-1;

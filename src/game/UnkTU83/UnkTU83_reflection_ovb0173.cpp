@@ -75,7 +75,7 @@ static inline void SwapVec(base::global::CRntVector<CRntString>& a, base::global
     std::swap(a.count, b.count);
     std::swap(a.capacity, b.capacity);
     std::swap(a.step, b.step);
-    std::swap(a.field_0x14, b.field_0x14);
+    std::swap(a.grow_on_access, b.grow_on_access);
     std::swap(a.flags, b.flags);
     std::swap(a.allocator, b.allocator);
 }
@@ -247,12 +247,12 @@ struct UnkMovedId_ovb0173 : base::global::StrIdBase {
 // Grows an array of u32 values with string ids to `capacity` entries.
 void fn_71000df22c(UnkKeyedStrIds* self, u32 capacity) {
     if (self->capacity < capacity) {
-        u32* values = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->field_0x1c));
+        u32* values = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->field_0x1c));
         auto* ids = static_cast<UnkMovedId_ovb0173*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkMovedId_ovb0173), 8, self->field_0x1c));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkMovedId_ovb0173), 8, self->field_0x1c));
         if (self->keys) {
             __builtin_memcpy(values, self->keys, (u64)self->count * sizeof(u32));
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         if (auto* old = reinterpret_cast<UnkMovedId_ovb0173*>(self->ids)) {
             u64 j = 0;
@@ -260,7 +260,7 @@ void fn_71000df22c(UnkKeyedStrIds* self, u32 capacity) {
                 new (&ids[j]) UnkMovedId_ovb0173(static_cast<UnkMovedId_ovb0173&&>(*old));
                 old->~UnkMovedId_ovb0173();
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         self->keys = values;
         self->ids = reinterpret_cast<base::UnkStrIdMember*>(ids);

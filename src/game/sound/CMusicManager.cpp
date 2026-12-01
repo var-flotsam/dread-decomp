@@ -61,7 +61,7 @@ void fn_7100fd3804(void* block) {
     self->field_0xf10 = 0;
     for (u64 i = 0; i < self->slot_count; ++i) {
         UnkMusicSlot_0x38* slot;
-        if (self->slots.field_0x14 && self->slots.count <= i) {
+        if (self->slots.grow_on_access && self->slots.count <= i) {
             u64 cap = self->slots.capacity;
             if (cap <= i && self->slots.step != 0)
                 cap = ((u32)i / self->slots.step + 1) * self->slots.step;
@@ -84,7 +84,7 @@ void fn_7100fd3804(void* block) {
         d->field_0x8 = fn_7100fd37f0;
         slot->field_0x30 = d;
         base::global::CRntVector<u8>& active = self->slot_active;
-        if (active.field_0x14 && active.count <= i) {
+        if (active.grow_on_access && active.count <= i) {
             u64 cap = active.capacity;
             if (cap <= i && active.step != 0) {
                 u32 grown = ((u32)i / active.step + 1) * active.step;
@@ -98,10 +98,10 @@ void fn_7100fd3804(void* block) {
             if (i < cap) {
                 p = active.data;
             } else {
-                p = static_cast<u8*>(active.allocator->vf_0x40(i + 1, 8, active.flags));
+                p = static_cast<u8*>(active.allocator->Allocate(i + 1, 8, active.flags));
                 if (active.data) {
                     __builtin_memcpy(p, active.data, active.count);
-                    active.allocator->vf_0x48(active.data);
+                    active.allocator->Free(active.data);
                 }
                 active.data = p;
                 active.capacity = end;

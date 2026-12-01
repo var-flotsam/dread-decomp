@@ -72,15 +72,15 @@ template <class T, void (*Destroy)(T*)>
 __attribute__((always_inline)) static inline void ShrinkToFit(UnkKeyedArray<T>* self) {
     if (self->count == self->capacity)
         return;
-    T* values = static_cast<T*>(self->allocator->vf_0x40((u64)self->count * sizeof(T), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+    T* values = static_cast<T*>(self->allocator->Allocate((u64)self->count * sizeof(T), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (T* src = self->values) {
         T* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) T(static_cast<T&&>(*src));
             Destroy(src);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -88,7 +88,7 @@ __attribute__((always_inline)) static inline void ShrinkToFit(UnkKeyedArray<T>* 
             new (&keys[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -158,15 +158,15 @@ void fn_7100e71984(UnkKeyedArray<UnkIdWords4>* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkIdWords4*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkIdWords4), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkIdWords4), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (UnkIdWords4* src = self->values) {
         UnkIdWords4* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkIdWords4(static_cast<UnkIdWords4&&>(*src));
             src->~UnkIdWords4();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -174,7 +174,7 @@ void fn_7100e71984(UnkKeyedArray<UnkIdWords4>* self, u32 capacity) {
             new (&keys[j]) UnkKeyId_b49(static_cast<UnkKeyId_b49&&>(*reinterpret_cast<UnkKeyId_b49*>(old)));
             reinterpret_cast<UnkKeyId_b49*>(old)->~UnkKeyId_b49();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

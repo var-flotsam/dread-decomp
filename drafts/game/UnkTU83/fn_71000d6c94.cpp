@@ -63,7 +63,7 @@ UnkEntry83* fn_71000d6c94(UnkTable83* self, const CStrId* id, const UnkReflValue
         bucket = &self->buckets[index];
     }
     UnkEntry83* old = *bucket;
-    auto* node = static_cast<UnkEntry83*>(self->allocator->vf_0x40(sizeof(UnkEntry83), 8, self->flags));
+    auto* node = static_cast<UnkEntry83*>(self->allocator->Allocate(sizeof(UnkEntry83), 8, self->flags));
     if (node)
         new (node) UnkEntry83(*id, *arg);
     node->chain = old;

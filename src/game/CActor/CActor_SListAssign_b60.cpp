@@ -15,7 +15,7 @@ static inline __attribute__((always_inline)) void AssignSList(UnkValueSList_b60*
     UnkValueSList_b60::Node* n = self->head;
     while (n) {
         UnkValueSList_b60::Node* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -64,5 +64,5 @@ void fn_7100240054(UnkValueSList_b60* self, const u32* it) {
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(cur);
+    self->allocator->Free(cur);
 }

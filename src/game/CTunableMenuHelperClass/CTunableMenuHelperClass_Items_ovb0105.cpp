@@ -56,7 +56,7 @@ inline UnkTunableMenuItem_b0105::UnkTunableMenuItem_b0105(UnkTunableMenuItem_b01
     children.count = o.children.count;
     children.capacity = o.children.capacity;
     children.step = o.children.step;
-    children.field_0x14 = o.children.field_0x14;
+    children.grow_on_access = o.children.grow_on_access;
     children.flags = o.children.flags;
     children.allocator = o.children.allocator;
     o.children.data = nullptr;
@@ -70,7 +70,7 @@ inline UnkTunableMenuItem_b0105::UnkTunableMenuItem_b0105(UnkTunableMenuItem_b01
 __attribute__((noinline)) void fn_7100aded3c(base::global::CRntVector<UnkTunableMenuItem_b0105>* self, u32 n) {
     if (self->capacity < n) {
         auto* p = static_cast<UnkTunableMenuItem_b0105*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkTunableMenuItem_b0105), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkTunableMenuItem_b0105), 8, self->flags));
         if (self->data) {
             UnkTunableMenuItem_b0105* src = self->data;
             UnkTunableMenuItem_b0105* dst = p;
@@ -78,7 +78,7 @@ __attribute__((noinline)) void fn_7100aded3c(base::global::CRntVector<UnkTunable
                 new (dst) UnkTunableMenuItem_b0105(static_cast<UnkTunableMenuItem_b0105&&>(*src));
                 src->~UnkTunableMenuItem_b0105();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

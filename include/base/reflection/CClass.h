@@ -184,8 +184,6 @@ static_assert(sizeof(CClass) == 0x138, "descriptor stride observed in .bss");
 
 }  // namespace base::reflection
 
-#include "base/reflection/UnkReflNames.h"  // the earlier placeholder names, for the sources that still use them
-
 // Adds a type to the list its translation unit's static initialiser registers it in (the list
 // is a byte array in the unit's data, after the type objects; fn_710009ec00 is in CType's unit).
 void fn_710009ec00(void* list, void* type);

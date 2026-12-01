@@ -30,9 +30,9 @@ struct UnkAttackIdTable_l78d144 {
     ~UnkAttackIdTable_l78d144() {
         fn_71000d99d0(reinterpret_cast<UnkIdTable<UnkReleasedStrId>*>(this));
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

@@ -143,7 +143,7 @@ UnkIdNode_ovb0215* fn_7100199be0(UnkIdMap_ovb0215* self, const CStrId* key) {
         r = n->Next();
     }
     n->key.Reset();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

@@ -26,7 +26,7 @@ struct UnkStruct_7100233684;
 
 struct UnkRefl_fn_710092482c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710092482c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710092482c>(void*);
 
 // The surface collider's names: the collider at +0 and three more it is created with.
 struct UnkSurfaceNames_ovb0137 {

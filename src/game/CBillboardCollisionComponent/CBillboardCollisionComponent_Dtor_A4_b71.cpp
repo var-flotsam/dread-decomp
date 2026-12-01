@@ -46,9 +46,9 @@ struct UnkBbTableRel_A4_b71 {
         auto* t = reinterpret_cast<UnkBbTable_A4_b71*>(self + Offset);
         t->count = 0;
         if (t->buckets)
-            t->allocator->vf_0x48(t->buckets);
+            t->allocator->Free(t->buckets);
         if (t->data)
-            t->allocator->vf_0x48(t->data);
+            t->allocator->Free(t->data);
     }
 };
 

@@ -41,13 +41,13 @@ static inline void Append(base::global::CRntVector<T>* v, const T& value) {
         }
     T* p;
     if (cap < new_capacity) {
-        p = static_cast<T*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, v->flags));
+        p = static_cast<T*>(v->allocator->Allocate((u64)new_capacity * sizeof(T), 8, v->flags));
         if (v->data) {
             T* src = v->data;
             T* dst = p;
             for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
                 new (dst) T(*src);
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         n = v->count;
         v->data = p;

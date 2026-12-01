@@ -475,7 +475,7 @@ static_assert(sizeof(UnkObj290_b43a3) == 0x290, "UnkObj290_b43a3 layout");
 // Reallocates to n shots, moving each over and destroying the old one.
 static inline void ReallocShots_b0011(base::global::CRntVector<UnkObj290_b43a3>* self, u32 n) {
     UnkObj290_b43a3* p =
-        static_cast<UnkObj290_b43a3*>(self->allocator->vf_0x40((u64)n * sizeof(UnkObj290_b43a3), 8, self->flags));
+        static_cast<UnkObj290_b43a3*>(self->allocator->Allocate((u64)n * sizeof(UnkObj290_b43a3), 8, self->flags));
     if (UnkObj290_b43a3* old = self->data) {
         UnkObj290_b43a3* dst = p;
         for (u32 i = 0; i < self->count; ++i) {
@@ -484,7 +484,7 @@ static inline void ReallocShots_b0011(base::global::CRntVector<UnkObj290_b43a3>*
             ++dst;
             ++old;
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;

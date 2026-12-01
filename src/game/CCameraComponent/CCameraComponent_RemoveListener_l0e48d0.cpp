@@ -63,7 +63,7 @@ void fn_71010e48d0(UnkCamComponent_l0e48d0* self, UnkCamListed_l0e48d0* object) 
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
     }
 done:
     object->vf_0x48();

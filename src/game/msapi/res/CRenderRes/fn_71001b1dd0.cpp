@@ -41,7 +41,7 @@ __attribute__((always_inline)) static void PushBack(UnkResPathVec* paths, U&& va
     CFilePathStrId* p;
     if (old_capacity < new_capacity) {
         p = static_cast<CFilePathStrId*>(
-            paths->allocator->vf_0x40((u64)new_capacity * sizeof(CFilePathStrId), 8, paths->flags));
+            paths->allocator->Allocate((u64)new_capacity * sizeof(CFilePathStrId), 8, paths->flags));
         if (paths->data) {
             CFilePathStrId* src = paths->data;
             CFilePathStrId* dst = p;
@@ -49,7 +49,7 @@ __attribute__((always_inline)) static void PushBack(UnkResPathVec* paths, U&& va
                 Construct(dst, static_cast<CFilePathStrId&&>(*src));
                 src->~CFilePathStrId();
             }
-            paths->allocator->vf_0x48(paths->data);
+            paths->allocator->Free(paths->data);
         }
         n = paths->count;
         paths->data = p;

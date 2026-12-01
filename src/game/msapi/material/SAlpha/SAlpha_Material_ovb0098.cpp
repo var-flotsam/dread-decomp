@@ -158,7 +158,7 @@ struct UnkMatStageVector_ovb0098 : base::global::CRntVector<UnkMatStage_ovb0098>
 void fn_71001a7a2c(UnkMatStageVector_ovb0098* v, u32 n) {
     if (v->capacity < n) {
         UnkMatStage_ovb0098* p =
-            static_cast<UnkMatStage_ovb0098*>(v->allocator->vf_0x40((u64)n * sizeof(UnkMatStage_ovb0098), 8, v->flags));
+            static_cast<UnkMatStage_ovb0098*>(v->allocator->Allocate((u64)n * sizeof(UnkMatStage_ovb0098), 8, v->flags));
         if (v->data) {
             UnkMatStage_ovb0098* src = v->data;
             UnkMatStage_ovb0098* dst = p;
@@ -166,7 +166,7 @@ void fn_71001a7a2c(UnkMatStageVector_ovb0098* v, u32 n) {
                 new (dst) UnkMatStage_ovb0098(static_cast<UnkMatStage_ovb0098&&>(*src));
                 src->Destroy();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = n;
@@ -215,7 +215,7 @@ struct UnkMaterialValuesVector : base::global::CRntVector<UnkMaterialValues> {
     void Reserve(u32 n) {
         if (capacity < n) {
             UnkMaterialValues* p =
-                static_cast<UnkMaterialValues*>(allocator->vf_0x40((u64)n * sizeof(UnkMaterialValues), 8, flags));
+                static_cast<UnkMaterialValues*>(allocator->Allocate((u64)n * sizeof(UnkMaterialValues), 8, flags));
             if (data) {
                 UnkMaterialValues* src = data;
                 UnkMaterialValues* dst = p;
@@ -223,7 +223,7 @@ struct UnkMaterialValuesVector : base::global::CRntVector<UnkMaterialValues> {
                     new (dst) UnkMaterialValues(*src);
                     src->Destroy();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

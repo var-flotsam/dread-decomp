@@ -270,7 +270,7 @@ static inline void Erase(UnkGrabList_ovb0057* list, UnkGrabList_ovb0057::Node* p
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

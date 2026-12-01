@@ -30,6 +30,6 @@ void fn_71002b52a4(UnkUnit374_A2_b74* self) {
     for (u64 i = 0; i < self->count; ++i)
         fn_71002874dc(&self->data[i]);
     self->count = 0;
-    self->allocator->vf_0x48(self->data);
+    self->allocator->Free(self->data);
     self->capacity = 0;
 }

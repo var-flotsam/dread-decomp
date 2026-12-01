@@ -44,7 +44,7 @@ void fn_710006c1a4(UnkTimeObj_l06c1a4* self) {
     for (UnkIdNode_l06c1a4* n = self->head; n;) {
         UnkIdNode_l06c1a4* next = n->next;
         n->id.~CStrId();
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;

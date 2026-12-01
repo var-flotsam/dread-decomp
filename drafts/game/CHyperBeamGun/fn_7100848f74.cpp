@@ -42,13 +42,13 @@ using UnkBeamLegs_l848f74 = base::global::CRntVector<UnkBeamLeg_l848f74>;
 // Allocates new_capacity legs and copies the legs over, freeing the old array.
 static inline UnkBeamLeg_l848f74* MoveTo(UnkBeamLegs_l848f74* v, u32 new_capacity) {
     UnkBeamLeg_l848f74* p = static_cast<UnkBeamLeg_l848f74*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkBeamLeg_l848f74), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkBeamLeg_l848f74), 8, v->flags));
     if (v->data) {
         UnkBeamLeg_l848f74* src = v->data;
         UnkBeamLeg_l848f74* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
             new (dst) UnkBeamLeg_l848f74(*src);
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

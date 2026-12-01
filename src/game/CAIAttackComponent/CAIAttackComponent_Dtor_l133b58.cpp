@@ -30,7 +30,7 @@ struct UnkAttackList_l133b58 {
     void FreeNodes() {
         for (UnkAttackNode_l133b58* n = head; n;) {
             UnkAttackNode_l133b58* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -65,7 +65,7 @@ void fn_7101133b58(UnkAttackData_l133b58* self) {
     list.pool_vtable = g_unk_7101a1a4c8 + 0x10;
     if (void* buffer = list.pool.buffer) {
         fn_71000837f4(&list.pool);
-        list.pool_allocator->vf_0x48(buffer);
+        list.pool_allocator->Free(buffer);
         list.pool_allocator = nullptr;
     }
     list.vtable = g_unk_7101a32680 + 2;

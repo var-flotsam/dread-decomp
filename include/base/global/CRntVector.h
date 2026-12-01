@@ -18,22 +18,32 @@
 
 namespace base {
 
-// Only the slots the array and the C library functions use are named. vf_0x40 allocates (size,
-// alignment, flags); vf_0x48 frees; vf_0x50 is an allocation's usable size. An interface: its users
-// reach it only through these slots, and two implementations share them (base::UnkDefaultAllocator,
-// which GetDefaultAllocator hands out, and its sub-allocators; base/UnkDefaultAllocator.h).
+// The allocator interface, its slots named from the two implementations behind it: the default allocator
+// (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out) and its
+// sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h). Its users
+// reach it only through Allocate, Free and GetAllocationSize. The slot names are inferred.
 struct IAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void* vf_0x40(u64 size, u64 align, u32 flags);
-    virtual void vf_0x48(void* ptr);
-    virtual u64 vf_0x50(void* ptr);
+    // 0x0 and 0x8: the complete and the deleting destructor.
+    virtual ~IAllocator();
+    // Sets the allocator up over [begin, end) (the sub-allocator creates its heap there and is ready from
+    // then on; the default allocator carves its four sub-allocators from it).
+    virtual void Initialize(void* begin, void* end, const char* name, u64 arg);
+    // Takes it down again (the sub-allocator is no longer ready; the default allocator forwards to its four).
+    virtual void Finalize();
+    // While set, the sub-allocator's Allocate returns null (the default allocator ignores it and reads false).
+    virtual void SetAllocationDisabled(bool disabled);
+    virtual bool IsAllocationDisabled();
+    // The thread the allocator serves, (void*)-1 (the sub-allocator's initial value) for any: the default
+    // allocator's Allocate takes memory from a sub-allocator whose owner is the current thread or any
+    // (fn_71000813a4 compares it with nn::os::GetCurrentThread()). The default allocator ignores the set and
+    // reads (void*)-1.
+    virtual void SetOwnerThread(void* thread);
+    virtual void* GetOwnerThread();
+    // `size` bytes aligned to `align`, with the allocation flags.
+    virtual void* Allocate(u64 size, u64 align, u32 flags);
+    virtual void Free(void* ptr);
+    // The usable size of an allocation.
+    virtual u64 GetAllocationSize(void* ptr);
 };
 
 }  // namespace base
@@ -43,7 +53,7 @@ struct IAllocator {
 void fn_7100083870(void* mem, u64 size);
 // Returns the allocator new arrays are created with.
 base::IAllocator* GetDefaultAllocator();
-// Allocates `size` bytes from that allocator (its vf_0x40, 8-byte aligned) with the given flags.
+// Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags.
 void* fn_71000839a0(u64 size, u32 flags);
 // Allocates `size` bytes from that allocator, 8-byte aligned, with the given flags (the system
 // start-up fn_71001325d0 takes the RomFS cache with flags 0x16; src/base/UnkDefaultAllocatorGlobal.cpp).
@@ -68,7 +78,9 @@ struct CRntVector {
     u32 count = 0;
     u32 capacity = 0;
     u32 step = 10;  // capacity grows to the next multiple of this
-    bool field_0x14 = true;
+    // Whether GrowAt grows the array to an index past its end; the name is inferred from GrowAt
+    // (fn_71000305d8, fn_71002b9ed8), the only code that reads it.
+    bool grow_on_access = true;
     u32 flags = 0x3e;  // passed to the allocator
     IAllocator* allocator = GetDefaultAllocator();
 
@@ -84,7 +96,7 @@ struct CRntVector {
     // Takes over other's array, leaving it empty (fn_710001e28c for base::core::AssetName).
     CRntVector(CRntVector&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
+          grow_on_access(other.grow_on_access), flags(other.flags), allocator(other.allocator) {
         other.data = nullptr;
         other.count = 0;
         other.capacity = 0;
@@ -157,10 +169,10 @@ struct CRntVector {
             }
         T* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+            p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(T));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;
@@ -176,7 +188,7 @@ struct CRntVector {
     void Free() {
         if (data) {
             Clear();
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -232,7 +244,7 @@ struct CRntVector {
             allocator = other.allocator;
             flags = other.flags;
             step = other.step;
-            field_0x14 = other.field_0x14;
+            grow_on_access = other.grow_on_access;
             count = other.count;
             capacity = other.capacity;
             data = other.data;
@@ -274,12 +286,12 @@ struct CRntVector {
         }
     }
 
-    // The element at `index`. When field_0x14 is set, an index past the end first grows the
+    // The element at `index`. When grow_on_access is set, an index past the end first grows the
     // array to the next multiple of the step and then to exactly index + 1 elements,
     // value-initialising the new ones (fn_71000305d8, fn_71002b9ed8 and their copies). The
     // capacity stays in a register between the two steps.
     UNK_VECTOR_GROW_AT_ATTR T& GrowAt(u32 index) {
-        if (field_0x14 && count <= index) {
+        if (grow_on_access && count <= index) {
             u32 cap = capacity;
             if (cap <= index && step != 0) {
                 u32 grown = (index / step + 1) * step;
@@ -382,7 +394,7 @@ struct CRntVector {
     // (fn_710001e4e8 for base::core::AssetName; fn_7100c77cd0 inlines it).
     void Reserve(u32 n) {
         if (capacity < n) {
-            T* p = static_cast<T*>(allocator->vf_0x40((u64)n * sizeof(T), 8, flags));
+            T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
             if (data) {
                 if constexpr (kTrivial) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(T));
@@ -394,7 +406,7 @@ struct CRntVector {
                         src->~T();
                     }
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -435,7 +447,7 @@ private:
     // old ones destroyed.
     // Allocates new_capacity elements and moves the elements over, freeing the old array.
     T* MoveTo(u32 new_capacity) {
-        T* p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+        T* p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
         if (data) {
             if constexpr (kTrivial) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(T));
@@ -447,7 +459,7 @@ private:
                     src->~T();
                 }
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         return p;
     }
@@ -465,7 +477,7 @@ static_assert(sizeof(CRntVector<void*>) == 0x28, "CRntVector layout");
 
 template <class T>
 CRntVector<T>::CRntVector(const CRntVector& other)
-    : step(other.step), field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
+    : step(other.step), grow_on_access(other.grow_on_access), flags(other.flags), allocator(other.allocator) {
     Reserve(other.capacity);
     if constexpr (kTrivial) {
         __builtin_memcpy(data, other.data, (u64)other.count * sizeof(T));

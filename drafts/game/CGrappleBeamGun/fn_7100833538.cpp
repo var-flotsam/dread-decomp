@@ -54,7 +54,7 @@ struct UnkGrappleBeamGun_l833538 {
 
 struct UnkRefl_fn_7100833f4c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100833f4c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100833f4c>(void*);
 
 static inline char* IdTable() {
     return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());

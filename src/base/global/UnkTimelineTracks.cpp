@@ -44,7 +44,7 @@ static inline void StoreSlot(UnkTrack_06b6e4** slot, UnkTrack_06b6e4* value) {
 struct UnkTrackArray : base::global::CRntVector<UnkTrack_06b6e4*> {
     void Grow(u32 n) {
         if (capacity < n) {
-            auto** p = static_cast<UnkTrack_06b6e4**>(allocator->vf_0x40((u64)n * 8, 8, flags));
+            auto** p = static_cast<UnkTrack_06b6e4**>(allocator->Allocate((u64)n * 8, 8, flags));
             if (data) {
                 UnkTrack_06b6e4** src = data;
                 u64 k = 0;
@@ -57,7 +57,7 @@ struct UnkTrackArray : base::global::CRntVector<UnkTrack_06b6e4*> {
                     if (old)
                         old->vf_0x10();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -84,7 +84,7 @@ void fn_710006b6e4(UnkTrackArray* self, base::global::CRntFile* file) {
         const auto* view = reinterpret_cast<const UnkTypeView*>(type);
         if (!view->construct)
             continue;
-        void* p = GetDefaultAllocator()->vf_0x40(view->size, 8, 0x58);
+        void* p = GetDefaultAllocator()->Allocate(view->size, 8, 0x58);
         if (!p)
             continue;
         view->construct(p);

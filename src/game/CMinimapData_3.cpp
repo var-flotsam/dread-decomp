@@ -296,7 +296,7 @@ static inline void CopyIndices(base::global::CRntVector<u16>* list, const base::
     list->count = 0;
     list->capacity = 0;
     list->step = src->step;
-    list->field_0x14 = src->field_0x14;
+    list->grow_on_access = src->grow_on_access;
     list->flags = src->flags;
     list->allocator = src->allocator;
     list->Reserve(src->capacity);

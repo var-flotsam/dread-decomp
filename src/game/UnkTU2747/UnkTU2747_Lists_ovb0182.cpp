@@ -64,7 +64,7 @@ static inline __attribute__((always_inline)) void SetAt_ovb0182(List* self, cons
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(cur);
+        self->allocator->Free(cur);
         if (next) {
             self->InsertBefore(*v, next);
             return;
@@ -93,7 +93,7 @@ static inline __attribute__((always_inline)) void AssignSList_ovb0182(UnkValueSL
     UnkValueSList_ovb0182::Node* n = self->head;
     while (n) {
         UnkValueSList_ovb0182::Node* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -171,7 +171,7 @@ void fn_71011d2c40(UnkValueSList_ovb0182* self, const u32* it) {
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(cur);
+    self->allocator->Free(cur);
 }
 
 // --- 8-byte array erase ---

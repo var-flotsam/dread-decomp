@@ -23,10 +23,10 @@ static inline void CopyConstruct(UnkPtrArray_ovb0034* dst, const UnkPtrArray_ovb
     u32 n = src->capacity;
     if (n != 0) {
         // The array's reserve, written out: an existing array would be moved over and freed.
-        void** p = static_cast<void**>(dst->allocator->vf_0x40((u64)n * 8, 8, dst->flags));
+        void** p = static_cast<void**>(dst->allocator->Allocate((u64)n * 8, 8, dst->flags));
         if (dst->data) {
             __builtin_memcpy(p, dst->data, (u64)dst->count * 8);
-            dst->allocator->vf_0x48(dst->data);
+            dst->allocator->Free(dst->data);
         }
         dst->data = p;
         dst->capacity = n;
@@ -46,14 +46,14 @@ void fn_7100d441e0(UnkPtrArrays_ovb0034* self, const UnkPtrArray_ovb0034* value,
     if (cap <= n && self->step != 0) {
         u32 grown = (n / self->step + 1) * self->step;
         if (cap < grown) {
-            E* p = static_cast<E*>(self->allocator->vf_0x40((u64)grown * sizeof(E), 8, self->flags));
+            E* p = static_cast<E*>(self->allocator->Allocate((u64)grown * sizeof(E), 8, self->flags));
             if (E* s = self->data) {
                 E* o = p;
                 for (u32 i = 0; i < self->count; ++i, ++s, ++o) {
                     new (o) E(static_cast<E&&>(*s));
                     s->~E();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             self->data = p;
             self->capacity = grown;

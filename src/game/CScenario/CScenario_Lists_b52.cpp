@@ -47,7 +47,7 @@ static inline __attribute__((always_inline)) void Remove(UnkScenarioList_b52& li
         list.head = nullptr;
         list.tail = nullptr;
     }
-    list.allocator->vf_0x48(node);
+    list.allocator->Free(node);
 }
 
 static inline __attribute__((always_inline)) s32 IndexOf(const UnkScenarioList_b52& list, u64 value) {

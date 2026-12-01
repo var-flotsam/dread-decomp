@@ -29,7 +29,7 @@ void fn_71002cbc20(UnkEntries16_ovb0180* self, const UnkEntries16_ovb0180* other
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -154,7 +154,7 @@ void fn_71002cd720(UnkElements* self, const UnkElements* other) {
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     fn_71002cd854(self, other->capacity);

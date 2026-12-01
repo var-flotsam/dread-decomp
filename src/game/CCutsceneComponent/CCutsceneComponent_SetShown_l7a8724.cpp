@@ -36,10 +36,10 @@ static inline UnkCutsceneActor_l7a58c0* Actor(const base::UnkRefHandle& handle) 
 
 // Moves the flags to a new array of new_capacity, freeing the old one.
 static inline u8* Reallocate(base::global::CRntVector<u8>& v, u32 new_capacity) {
-    u8* p = static_cast<u8*>(v.allocator->vf_0x40(new_capacity, 8, v.flags));
+    u8* p = static_cast<u8*>(v.allocator->Allocate(new_capacity, 8, v.flags));
     if (v.data) {
         __builtin_memcpy(p, v.data, v.count);
-        v.allocator->vf_0x48(v.data);
+        v.allocator->Free(v.data);
     }
     v.data = p;
     v.capacity = new_capacity;
@@ -85,7 +85,7 @@ void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* object, u32 index, 
 
     // Grows the flags to cover the place, the new ones cleared.
     base::global::CRntVector<u8>& flags = Entry(self, index)->flags;
-    if (flags.field_0x14 && flags.count <= place) {
+    if (flags.grow_on_access && flags.count <= place) {
         u32 cap = flags.capacity;
         if (cap <= place && flags.step != 0) {
             u32 grown = (place / flags.step + 1) * flags.step;

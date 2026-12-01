@@ -56,7 +56,7 @@ UnkResPathVec fn_7100fc85d4() {
     }
     if (tmp.data) {
         tmp.count = 0;
-        tmp.allocator->vf_0x48(tmp.data);
+        tmp.allocator->Free(tmp.data);
         tmp.capacity = 0;
     }
     return result;

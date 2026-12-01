@@ -48,10 +48,10 @@ struct UnkU16Array_e509a4 {
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
         if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->vf_0x40((u64)n * sizeof(u16), 8, flags));
+            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

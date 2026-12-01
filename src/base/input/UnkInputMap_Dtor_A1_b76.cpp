@@ -24,9 +24,9 @@ static inline void DestroyA1(UnkInputMapA1* self) {
             self->values[i].Free();
     self->count = 0;
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
 }
 
 void fn_710006dc28(UnkInputMapA1* self) {

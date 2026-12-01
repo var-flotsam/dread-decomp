@@ -126,9 +126,9 @@ void fn_7100b245c0(UnkGlobalMapComposition_lb245c0* self) {
     base::global::CRntSmallDictionary<UnkStrIdMember, UnkMapRegion_lb245c0>& regions = self->regions;
     regions.Clear();
     if (regions.keys)
-        regions.allocator->vf_0x48(regions.keys);
+        regions.allocator->Free(regions.keys);
     if (regions.values)
-        regions.allocator->vf_0x48(regions.values);
+        regions.allocator->Free(regions.values);
 
     self->field_0x5a0.~CStrId();
     for (int i = 5; i >= 0; --i)

@@ -21,13 +21,13 @@ using UnkRecord138_ovb0222 = CMinimapData::SMovingMagnetSurfaceData;
 
 void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u32* indexp, const UnkRecord138_ovb0222* item) {
     u32 index = *indexp;
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = self->GrownCapacity(index);
             if (cap < grown) {
                 UnkRecord138_ovb0222* p = static_cast<UnkRecord138_ovb0222*>(
-                    self->allocator->vf_0x40((u64)grown * sizeof(UnkRecord138_ovb0222), 8, self->flags));
+                    self->allocator->Allocate((u64)grown * sizeof(UnkRecord138_ovb0222), 8, self->flags));
                 UnkRecord138_ovb0222* src = self->data;
                 if (src) {
                     UnkRecord138_ovb0222* dst = p;
@@ -35,7 +35,7 @@ void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u
                         new (dst) UnkRecord138_ovb0222(static_cast<UnkRecord138_ovb0222&&>(*src));
                         src->~UnkRecord138_ovb0222();
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = p;
                 self->capacity = grown;

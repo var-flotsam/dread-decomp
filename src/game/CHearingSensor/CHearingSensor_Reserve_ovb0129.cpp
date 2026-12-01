@@ -47,14 +47,14 @@ struct UnkHearingHolder_b0129 {
 void fn_7100f038f8(base::global::CRntVector<UnkHearingHolder_b0129>* self, u32 n) {
     if (self->capacity < n) {
         auto* p = static_cast<UnkHearingHolder_b0129*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkHearingHolder_b0129), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkHearingHolder_b0129), 8, self->flags));
         if (UnkHearingHolder_b0129* old = self->data) {
             UnkHearingHolder_b0129* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 new (dst) UnkHearingHolder_b0129(*old);
                 old->Destroy();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

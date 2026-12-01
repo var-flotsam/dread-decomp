@@ -28,7 +28,7 @@ static inline void DestroyOwned(UnkTriggerOwnedPtr_a64098* slot) {
 static inline UnkTriggerOwnedPtr_a64098* MoveTo(base::global::CRntVector<UnkTriggerOwnedPtr_a64098>* v,
                                                 u32 new_capacity) {
     UnkTriggerOwnedPtr_a64098* p = static_cast<UnkTriggerOwnedPtr_a64098*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkTriggerOwnedPtr_a64098), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkTriggerOwnedPtr_a64098), 8, v->flags));
     if (v->data) {
         UnkTriggerOwnedPtr_a64098* src = v->data;
         UnkTriggerOwnedPtr_a64098* dst = p;
@@ -36,7 +36,7 @@ static inline UnkTriggerOwnedPtr_a64098* MoveTo(base::global::CRntVector<UnkTrig
             MoveOwned(dst, src);
             DestroyOwned(src);
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

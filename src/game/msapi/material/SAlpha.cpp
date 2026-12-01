@@ -39,7 +39,7 @@ struct UnkMaterialValuesVector : base::global::CRntVector<UnkMaterialValues> {
     void Reserve(u32 n) {
         if (capacity < n) {
             UnkMaterialValues* p =
-                static_cast<UnkMaterialValues*>(allocator->vf_0x40((u64)n * sizeof(UnkMaterialValues), 8, flags));
+                static_cast<UnkMaterialValues*>(allocator->Allocate((u64)n * sizeof(UnkMaterialValues), 8, flags));
             if (data) {
                 UnkMaterialValues* src = data;
                 UnkMaterialValues* dst = p;
@@ -47,7 +47,7 @@ struct UnkMaterialValuesVector : base::global::CRntVector<UnkMaterialValues> {
                     new (dst) UnkMaterialValues(*src);
                     src->Destroy();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -88,7 +88,7 @@ void fn_71001a6f54(void*, CRntFile* file, void*, UnkMaterialValuesVector* values
         CRntFile_Read(file, &e->d.field_0x14, 4, 1);
         e->id = static_cast<CStrId&&>(UnkMovedId(name).id);
         u64 size = (u64)e->d.field_0x14 * 4;
-        void* p = GetDefaultAllocator()->vf_0x40(size, 8, 0x35);
+        void* p = GetDefaultAllocator()->Allocate(size, 8, 0x35);
         e->d.field_0x30 = p;
         fn_710007c70c(file, p, size);
     }

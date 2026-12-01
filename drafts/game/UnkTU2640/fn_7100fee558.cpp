@@ -48,7 +48,7 @@ inline void InsertCopy_lfee558(UnkChainedMap* map, const UnkNamedMapNode_lfee558
         bucket = map->buckets.data + node->key.Hash() % map->buckets.capacity;
     UnkMapNode* old = *bucket;
     auto* copy = static_cast<UnkNamedMapNode_lfee558*>(
-        map->allocator->vf_0x40(sizeof(UnkNamedMapNode_lfee558), 8, map->flags));
+        map->allocator->Allocate(sizeof(UnkNamedMapNode_lfee558), 8, map->flags));
     if (copy)
         new (copy) UnkNamedMapNode_lfee558(*node);
     copy->chain = reinterpret_cast<UnkNamedMapNode_lfee558*>(old);

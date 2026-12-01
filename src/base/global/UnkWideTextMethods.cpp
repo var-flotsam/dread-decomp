@@ -32,7 +32,7 @@ struct UnkWideTextObj {
     // Allocates `length` + 1 characters, empty.
     void Allocate(u32 length) {
         base::IAllocator* a = GetDefaultAllocator();
-        chars = static_cast<wchar_t*>(a->vf_0x40((u64)(length + 1) * 4, 8, 0x11));
+        chars = static_cast<wchar_t*>(a->Allocate((u64)(length + 1) * 4, 8, 0x11));
         wcscpy(chars, g_unk_7101647684);
         count = wcslen(chars);
     }
@@ -56,6 +56,6 @@ void fn_7100066c00(UnkWideTextObj* self, const base::global::CRntString* src) {
 void fn_7100066f04(UnkWideTextObj* self) {
     self->vtable = g_unk_7101a1a0d0 + 0x10;
     if (self->chars && self->chars != g_unk_7101647684)
-        self->GetAllocator()->vf_0x48(self->chars);
+        self->GetAllocator()->Free(self->chars);
     fn_7100083c00(self);
 }

@@ -65,16 +65,16 @@ using UnkOwnedMap_b0261 = base::global::CRntSmallDictionary<UnkReleasedId_b0261,
 void fn_7100ae3834(UnkOwnedMap_b0261* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* values = static_cast<UnkOwnedSlot_b0261*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkOwnedSlot_b0261), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkOwnedSlot_b0261), 8, self->flags));
         auto* keys = static_cast<UnkReleasedId_b0261*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReleasedId_b0261), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReleasedId_b0261), 8, self->flags));
         if (UnkOwnedSlot_b0261* src = self->values) {
             UnkOwnedSlot_b0261* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) UnkOwnedSlot_b0261(static_cast<UnkOwnedSlot_b0261&&>(*src));
                 src->~UnkOwnedSlot_b0261();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkReleasedId_b0261* src = self->keys) {
             UnkReleasedId_b0261* dst = keys;
@@ -82,7 +82,7 @@ void fn_7100ae3834(UnkOwnedMap_b0261* self, u32 capacity) {
                 new (dst) UnkReleasedId_b0261(static_cast<UnkReleasedId_b0261&&>(*src));
                 src->~UnkReleasedId_b0261();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;
@@ -115,16 +115,16 @@ using UnkKeyedMap_b0261 = base::global::CRntSmallDictionary<UnkReleasedId_b0261,
 void fn_7100ae2ef4(UnkKeyedMap_b0261* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* values = static_cast<UnkKeyedSlot_b0261*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkKeyedSlot_b0261), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkKeyedSlot_b0261), 8, self->flags));
         auto* keys = static_cast<UnkReleasedId_b0261*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReleasedId_b0261), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReleasedId_b0261), 8, self->flags));
         if (UnkKeyedSlot_b0261* src = self->values) {
             UnkKeyedSlot_b0261* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) UnkKeyedSlot_b0261(static_cast<UnkKeyedSlot_b0261&&>(*src));
                 src->~UnkKeyedSlot_b0261();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkReleasedId_b0261* src = self->keys) {
             UnkReleasedId_b0261* dst = keys;
@@ -132,7 +132,7 @@ void fn_7100ae2ef4(UnkKeyedMap_b0261* self, u32 capacity) {
                 new (dst) UnkReleasedId_b0261(static_cast<UnkReleasedId_b0261&&>(*src));
                 src->~UnkReleasedId_b0261();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

@@ -53,7 +53,7 @@ struct UnkPresetList_b0192 {
     void Free() {
         if (data) {
             Clear();
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

@@ -43,7 +43,7 @@ void fn_7100ec4d1c(UnkIdRecord_lec4d1c* self) {
     fn_7100ec4fd4(&self->entries, 0);
     if (self->entries.data) {
         fn_7100ec4fd4(&self->entries, 0);
-        self->entries.allocator->vf_0x48(self->entries.data);
+        self->entries.allocator->Free(self->entries.data);
         self->entries.capacity = 0;
     }
     Release(&self->field_0x10);

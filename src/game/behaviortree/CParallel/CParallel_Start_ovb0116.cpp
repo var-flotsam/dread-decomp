@@ -61,7 +61,7 @@ s32 fn_71003a8044(UnkParallel_ovb0116* self) {
         if (!Start_ovb0116(self->tree, child))
             continue;
         UnkParallelEntry_ovb0116* entry = static_cast<UnkParallelEntry_ovb0116*>(
-            self->allocator->vf_0x40(sizeof(UnkParallelEntry_ovb0116), 8, self->flags));
+            self->allocator->Allocate(sizeof(UnkParallelEntry_ovb0116), 8, self->flags));
         if (!entry)
             continue;
         entry->node = child;

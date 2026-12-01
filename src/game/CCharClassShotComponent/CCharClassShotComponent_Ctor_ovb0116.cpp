@@ -20,7 +20,7 @@ struct UnkCShotComponent_csc {
 static inline void Reserve_csc(UnkOwnedList* list, u32 capacity) {
     if (list->capacity >= capacity)
         return;
-    UnkOwnedPtr* p = static_cast<UnkOwnedPtr*>(list->allocator->vf_0x40(capacity * sizeof(UnkOwnedPtr), 8, list->flags));
+    UnkOwnedPtr* p = static_cast<UnkOwnedPtr*>(list->allocator->Allocate(capacity * sizeof(UnkOwnedPtr), 8, list->flags));
     if (list->data) {
         UnkOwnedPtr* src = list->data;
         UnkOwnedPtr* dst = p;
@@ -30,7 +30,7 @@ static inline void Reserve_csc(UnkOwnedList* list, u32 capacity) {
             dst->ptr = moved;
             src->~UnkOwnedPtr();
         }
-        list->allocator->vf_0x48(list->data);
+        list->allocator->Free(list->data);
     }
     list->data = p;
     list->capacity = capacity;

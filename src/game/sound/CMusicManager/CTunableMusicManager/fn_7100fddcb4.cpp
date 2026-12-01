@@ -38,7 +38,7 @@ struct UnkEntry_0x60 {
 void fn_7100fddcb4(base::global::CRntVector<UnkEntry_0x60>* v, u32 n) {
     if (v->capacity < n) {
         UnkEntry_0x60* p =
-            static_cast<UnkEntry_0x60*>(v->allocator->vf_0x40((u64)n * sizeof(UnkEntry_0x60), 8, v->flags));
+            static_cast<UnkEntry_0x60*>(v->allocator->Allocate((u64)n * sizeof(UnkEntry_0x60), 8, v->flags));
         if (v->data) {
             UnkEntry_0x60* src = v->data;
             UnkEntry_0x60* dst = p;
@@ -46,7 +46,7 @@ void fn_7100fddcb4(base::global::CRntVector<UnkEntry_0x60>* v, u32 n) {
                 new (dst) UnkEntry_0x60(*src);
                 src->~UnkEntry_0x60();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = n;

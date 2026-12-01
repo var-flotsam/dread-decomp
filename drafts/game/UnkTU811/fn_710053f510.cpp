@@ -180,7 +180,7 @@ struct UnkList_l53f510 {
         UnkListNode_l53f510* node = head;
         while (node) {
             UnkListNode_l53f510* next = node->next;
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         count = 0;
@@ -349,7 +349,7 @@ void fn_710053f510(UnkComponent* component) {
         tutorials.field_0x88.Free();
         if (tutorials.clears.data) {
             tutorials.clears.count = 0;
-            tutorials.clears.allocator->vf_0x48(tutorials.clears.data);
+            tutorials.clears.allocator->Free(tutorials.clears.data);
             tutorials.clears.capacity = 0;
         }
         Destroy(tutorials);

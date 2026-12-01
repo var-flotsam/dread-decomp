@@ -46,7 +46,7 @@ void fn_710002fd10(UnkGuiKeyList* list, CStrId* key) {
         found->value_bits = 0xbf800000;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
         if (mem) {
             UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
             node->id.data = tmp.data;
@@ -84,7 +84,7 @@ void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value) {
         found->value = value;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
         if (mem) {
             UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
             node->id.data = tmp.data;

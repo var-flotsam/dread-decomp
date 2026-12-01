@@ -113,7 +113,7 @@ struct UnkGhostAuraList_l314668 {
     void Destroy() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

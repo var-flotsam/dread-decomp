@@ -47,7 +47,7 @@ using UnkRailNodes_lc03a2c = base::global::CRntVector<UnkRailNode_b43a3>;
 // Allocates n nodes and moves the nodes over, freeing the old array.
 static inline void Reallocate(UnkRailNodes_lc03a2c* v, u32 n) {
     UnkRailNode_b43a3* p =
-        static_cast<UnkRailNode_b43a3*>(v->allocator->vf_0x40((u64)n * sizeof(UnkRailNode_b43a3), 8, v->flags));
+        static_cast<UnkRailNode_b43a3*>(v->allocator->Allocate((u64)n * sizeof(UnkRailNode_b43a3), 8, v->flags));
     if (UnkRailNode_b43a3* src = v->data) {
         UnkRailNode_b43a3* dst = p;
         for (u32 i = 0; i < v->count; ++i) {
@@ -61,7 +61,7 @@ static inline void Reallocate(UnkRailNodes_lc03a2c* v, u32 n) {
             ++src;
             ++dst;
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = n;
@@ -69,7 +69,7 @@ static inline void Reallocate(UnkRailNodes_lc03a2c* v, u32 n) {
 
 void* fn_7100c03a2c(void* target, u32 index) {
     auto* nodes = static_cast<UnkRailNodes_lc03a2c*>(target);
-    if (nodes->field_0x14 && nodes->count <= index) {
+    if (nodes->grow_on_access && nodes->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 nodes.
         u32 cap = nodes->capacity;
         if (cap <= index && nodes->step != 0) {

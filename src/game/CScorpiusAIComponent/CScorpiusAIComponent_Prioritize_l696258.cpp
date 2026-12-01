@@ -63,7 +63,7 @@ static inline void Erase(UnkScorpiusList_l696258* list, UnkScorpiusList_l696258:
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

@@ -216,7 +216,7 @@ struct UnkFreedIdArray {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkReleasedStrId();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -273,16 +273,16 @@ using UnkIdMap = base::global::CRntSmallDictionary<UnkReleasedStrId, V>;
 template <class V, void (*Destroy)(V*)>
 static inline void Reserve(UnkIdMap<V>* self, u32 capacity) {
     if (self->capacity < capacity) {
-        V* values = static_cast<V*>(self->allocator->vf_0x40((u64)capacity * sizeof(V), 8, self->flags));
+        V* values = static_cast<V*>(self->allocator->Allocate((u64)capacity * sizeof(V), 8, self->flags));
         auto* keys = static_cast<UnkReleasedStrId*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReleasedStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReleasedStrId), 8, self->flags));
         if (V* src = self->values) {
             V* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) V(static_cast<V&&>(*src));
                 Destroy(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkReleasedStrId* src = self->keys) {
             UnkReleasedStrId* dst = keys;
@@ -290,7 +290,7 @@ static inline void Reserve(UnkIdMap<V>* self, u32 capacity) {
                 new (dst) UnkReleasedStrId(static_cast<UnkReleasedStrId&&>(*src));
                 src->~UnkReleasedStrId();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;
@@ -304,16 +304,16 @@ template <class V, void (*Destroy)(V*)>
 static inline void ShrinkToFit(UnkIdMap<V>* self) {
     if (self->count == self->capacity)
         return;
-    V* values = static_cast<V*>(self->allocator->vf_0x40((u64)self->count * sizeof(V), 8, self->flags));
+    V* values = static_cast<V*>(self->allocator->Allocate((u64)self->count * sizeof(V), 8, self->flags));
     auto* keys = static_cast<UnkReleasedStrId*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkReleasedStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkReleasedStrId), 8, self->flags));
     if (V* src = self->values) {
         V* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             new (dst) V(static_cast<V&&>(*src));
             Destroy(src);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkReleasedStrId* src = self->keys) {
         for (u32 i = 0; i < self->count; ++i, ++src) {
@@ -323,7 +323,7 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
                 ++data->ref_count;
             src->~UnkReleasedStrId();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

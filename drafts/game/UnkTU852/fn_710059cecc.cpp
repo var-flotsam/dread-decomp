@@ -54,7 +54,7 @@ struct UnkRefList_l59cecc : base::UnkVtableList<UnkRefNode_l59cecc> {
             tail = nullptr;
         }
         node->ref.~UnkRefPtr();
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 };
 

@@ -106,7 +106,7 @@ void fn_71002681a8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self,
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     AppendAll(self, other);
@@ -178,11 +178,11 @@ void fn_7100268654(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self, co
 // The array as CDynamicSmartLinkGroup_MapSet_b49.cpp names it (its declaration of fn_7100268c64).
 struct UnkSmartLinkMap_b49a1;
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkSmartLinkEntry_ovb0128* fn_7100268c64(UnkSmartLinkMap_b49a1* map, u32 index) {
     base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self = reinterpret_cast<base::global::CRntVector<UnkSmartLinkEntry_ovb0128>*>(map);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0)
             cap = self->GrownCapacity(index);

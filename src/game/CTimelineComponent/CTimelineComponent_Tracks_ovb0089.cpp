@@ -60,7 +60,7 @@ struct UnkTimelineComponentFull_ovb0089 {
     void FreeTimed() {
         for (UnkTimedEntry* e = timed_head; e;) {
             UnkTimedEntry* next = e->next;
-            timed_allocator->vf_0x48(e);
+            timed_allocator->Free(e);
             e = next;
         }
         timed_count = 0;
@@ -94,8 +94,8 @@ void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n) {
     if (self->capacity >= n)
         return;
     auto* values = static_cast<UnkTimelineTrackPtr_ovb0089*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkTimelineTrackPtr_ovb0089), 8, self->flags));
-    u64* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)n * sizeof(u64), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkTimelineTrackPtr_ovb0089), 8, self->flags));
+    u64* keys = static_cast<u64*>(self->allocator->Allocate((u64)n * sizeof(u64), 8, self->flags));
     if (UnkTimelineTrackPtr_ovb0089* old = self->values) {
         UnkTimelineTrackPtr_ovb0089* dst = values;
         UnkTimelineTrackPtr_ovb0089* src = old;
@@ -103,7 +103,7 @@ void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n) {
             new (dst) UnkTimelineTrackPtr_ovb0089(std::move(*src));
             src->~UnkTimelineTrackPtr_ovb0089();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (u64* old = self->keys) {
         // Copied bitwise: the original reloads the count after each key.
@@ -111,7 +111,7 @@ void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n) {
         u64* s = old;
         for (u32 i = 0; i < self->count; ++i, ++d, ++s)
             __builtin_memcpy(d, s, sizeof(u64));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -133,8 +133,8 @@ void fn_7100a2ade0(UnkTimelineComponentFull_ovb0089* self) {
     self->tracks.DestroyAll();
     self->tracks.count = 0;
     if (self->tracks.keys)
-        self->tracks.allocator->vf_0x48(self->tracks.keys);
+        self->tracks.allocator->Free(self->tracks.keys);
     if (self->tracks.values)
-        self->tracks.allocator->vf_0x48(self->tracks.values);
+        self->tracks.allocator->Free(self->tracks.values);
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

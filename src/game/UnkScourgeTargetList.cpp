@@ -73,7 +73,7 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
     self->count = 0;

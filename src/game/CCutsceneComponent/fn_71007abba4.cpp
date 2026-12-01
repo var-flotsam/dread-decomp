@@ -27,10 +27,10 @@ struct UnkByteArray_71007abba4 {
           allocator(o.allocator) {
         u32 n = o.capacity;
         if (n) {
-            u8* p = static_cast<u8*>(allocator->vf_0x40(n, 8, flags));
+            u8* p = static_cast<u8*>(allocator->Allocate(n, 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, count);
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

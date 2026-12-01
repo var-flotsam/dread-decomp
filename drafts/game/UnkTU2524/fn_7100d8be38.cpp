@@ -103,10 +103,10 @@ static inline void Resize(CRntVector<T>& vector, u32 n) {
     if (old < n) {
         T* p = vector.data;
         if (vector.capacity < n) {
-            p = static_cast<T*>(vector.allocator->vf_0x40((u64)n * sizeof(T), 8, vector.flags));
+            p = static_cast<T*>(vector.allocator->Allocate((u64)n * sizeof(T), 8, vector.flags));
             if (vector.data) {
                 __builtin_memcpy(p, vector.data, (u64)vector.count * sizeof(T));
-                vector.allocator->vf_0x48(vector.data);
+                vector.allocator->Free(vector.data);
             }
             vector.data = p;
             vector.capacity = n;

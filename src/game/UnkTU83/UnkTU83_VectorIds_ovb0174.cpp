@@ -106,8 +106,8 @@ using base::reflection::UnkReflValue;
 void ShrinkReflValueStrIdTableToFit(UnkPropertyArrays* self) {
     if (self->count != self->capacity) {
         UnkReflValue* values = static_cast<UnkReflValue*>(
-            self->allocator->vf_0x40((u64)self->count * sizeof(UnkReflValue), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)self->count * sizeof(UnkReflValue), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkReflValue* src = static_cast<UnkReflValue*>(self->values);
             UnkReflValue* dst = values;
@@ -115,7 +115,7 @@ void ShrinkReflValueStrIdTableToFit(UnkPropertyArrays* self) {
                 fn_71000a179c(dst, src);
                 fn_71000a1c60(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->ids) {
             u64 j = 0;
@@ -123,7 +123,7 @@ void ShrinkReflValueStrIdTableToFit(UnkPropertyArrays* self) {
                 new (&ids[j]) CStrId(*old);
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         u32 n = self->count;
         self->values = values;
@@ -171,7 +171,7 @@ __attribute__((flatten)) void fn_71000cf1fc(base::global::CRntVector<UnkWord_b01
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -188,7 +188,7 @@ __attribute__((flatten)) void fn_71000e0320(base::global::CRntVector<UnkStringEl
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -245,7 +245,7 @@ void fn_7100095e98(UnkReflValueVector_7100095acc* self, const UnkReflValueElem_7
 
 static inline void Move_b0174(ReflValueVector_b0174* self, u32 new_capacity) {
     auto* p = static_cast<UnkReflValueElem_b0174*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkReflValueElem_b0174), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkReflValueElem_b0174), 8, self->flags));
     if (self->data) {
         UnkReflValueElem_b0174* src = self->data;
         UnkReflValueElem_b0174* dst = p;
@@ -253,7 +253,7 @@ static inline void Move_b0174(ReflValueVector_b0174* self, u32 new_capacity) {
             new (dst) UnkReflValueElem_b0174(static_cast<UnkReflValueElem_b0174&&>(*src));
             src->~UnkReflValueElem_b0174();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = new_capacity;
@@ -506,13 +506,13 @@ namespace {
 typedef base::global::CRntVector<UnkVec3f> Vec3Vector_b0174;
 
 __attribute__((always_inline)) inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
-    UnkVec3f* p = static_cast<UnkVec3f*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkVec3f), 8, self->flags));
+    UnkVec3f* p = static_cast<UnkVec3f*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, self->flags));
     if (self->data) {
         UnkVec3f* src = self->data;
         UnkVec3f* dst = p;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
             new (dst) UnkVec3f(*src);
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }
@@ -600,7 +600,7 @@ __attribute__((always_inline)) static inline void InitSet(UnkFileCacheSet* s) {
     s->buckets.capacity = 0;
     s->buckets.data = nullptr;
     s->buckets.step = 10;
-    s->buckets.field_0x14 = true;
+    s->buckets.grow_on_access = true;
     s->buckets.flags = 0xe;
     s->buckets.allocator = GetDefaultAllocator();
     s->first_bucket = -1;
@@ -623,7 +623,7 @@ void fn_71000a4598(UnkVersionRegistry* self_) {
     self->list_a.count = 0;
     self->list_a.capacity = 0;
     self->list_a.step = 10;
-    self->list_a.field_0x14 = true;
+    self->list_a.grow_on_access = true;
     self->list_a.flags = 0x3e;
     self->list_a.allocator = GetDefaultAllocator();
     self->list_a.Reserve(5000);
@@ -641,7 +641,7 @@ void fn_71000a4598(UnkVersionRegistry* self_) {
     self->list_b.count = 0;
     self->list_b.capacity = 0;
     self->list_b.step = 10;
-    self->list_b.field_0x14 = true;
+    self->list_b.grow_on_access = true;
     self->list_b.flags = 0xf;
     self->list_b.allocator = GetDefaultAllocator();
     self->list_b.Reserve(2);

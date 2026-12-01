@@ -49,7 +49,7 @@ void fn_71011957b0(UnkMap_b0246* self, UnkMapNode_b0246* node) {
         return;
     ResetId_b0246<&g_file_path_pool>(&node->path);
     ResetId_b0246<&g_string_pool>(&node->name);
-    self->node_allocator->vf_0x48(node);
+    self->node_allocator->Free(node);
     self->version++;
 }
 
@@ -71,13 +71,13 @@ static inline void Release_b0246(UnkPooledMap_b0246* map, void (*clear)(void*)) 
     map->nodes.vtable = g_unk_7101a1a4c8 + 0x10;
     if (buffer) {
         fn_71000837f4(&map->nodes.blocks);
-        map->nodes.parent->vf_0x48(buffer);
+        map->nodes.parent->Free(buffer);
         map->nodes.parent = nullptr;
     }
     clear(map);
     if (map->buckets.data) {
         map->buckets.count = 0;
-        map->buckets.allocator->vf_0x48(map->buckets.data);
+        map->buckets.allocator->Free(map->buckets.data);
         map->buckets.capacity = 0;
     }
 }

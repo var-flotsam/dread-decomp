@@ -60,19 +60,19 @@ using UnkPickPool_ovb0094 = base::global::CRntSmallDictionary<u64, UnkPickEntry_
 void fn_71009d4a10(UnkPickPool_ovb0094* self, u32 n) {
     if (self->capacity < n) {
         auto* entries = static_cast<UnkPickEntry_ovb0094*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkPickEntry_ovb0094), 8, self->flags));
-        auto* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)n * sizeof(u64), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkPickEntry_ovb0094), 8, self->flags));
+        auto* keys = static_cast<u64*>(self->allocator->Allocate((u64)n * sizeof(u64), 8, self->flags));
         if (UnkPickEntry_ovb0094* old = self->values) {
             UnkPickEntry_ovb0094* dst = entries;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 new (dst) UnkPickEntry_ovb0094(*old);
                 old->~UnkPickEntry_ovb0094();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             __builtin_memcpy(keys, self->keys, (u64)self->count * sizeof(u64));
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = entries;
         self->keys = keys;

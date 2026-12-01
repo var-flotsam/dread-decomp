@@ -249,6 +249,65 @@ class Screen(unittest.TestCase):
                 "    return reinterpret_cast<UnkBase_7100000100*>(self)->field_0x0;\n}")
         self.assertEqual(checks(code), "")
 
+    # The forms round 4's readers refused that the screen did not see (journal: PRs #741, #748).
+    HOLDER = ("struct UnkHolder_7100000100 {\n    UnkFoo* field_0x0;  // 0x0\n    void* field_0x8;  // 0x8\n};\n"
+              "UnkFoo* fn_7100000200(int key);\nextern UnkFoo g_unk_7100300000;\n")
+
+    def test_a_second_view_of_a_members_value(self):
+        code = (self.VIEW + "int fn_7100000100(UnkHolder_7100000100* self) {\n"
+                "    return reinterpret_cast<UnkFooView_7100000100*>(self->field_0x0)->field_0x4;\n}")
+        known = KNOWN + self.HOLDER + "// fn_7100000100\n"
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo, a member)", mb.form_checks("", code, known))
+        # a void* member may still be viewed
+        self.assertEqual(mb.form_checks("", code.replace("field_0x0)", "field_0x8)"), known), "")
+
+    def test_a_second_view_of_a_calls_result(self):
+        code = (self.VIEW + "int fn_7100000100() {\n"
+                "    return reinterpret_cast<UnkFooView_7100000100*>(fn_7100000200(3))->field_0x4;\n}")
+        known = KNOWN + self.HOLDER + "// fn_7100000100\n"
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo, a call's result)", mb.form_checks("", code, known))
+        opaque = known.replace("UnkFoo* fn_7100000200", "UnkOpaque* fn_7100000200")
+        self.assertEqual(mb.form_checks("", code, opaque), "")
+
+    def test_a_second_view_of_a_global(self):
+        code = (self.VIEW + "int fn_7100000100() {\n"
+                "    return reinterpret_cast<const UnkFooView_7100000100*>(&g_unk_7100300000)->field_0x4;\n}")
+        known = KNOWN + self.HOLDER + "// fn_7100000100\n"
+        self.assertIn("UnkFooView_7100000100 (of UnkFoo, a global)", mb.form_checks("", code, known))
+        self.assertEqual(mb.form_checks("", code, known.replace("extern UnkFoo g_", "extern UnkOpaque g_")), "")
+
+    def test_a_view_that_derives_from_a_defined_struct_and_pads_past_it(self):
+        code = ("struct UnkFooMore_7100000100 : UnkFoo {\n    u8 pad_0x8[0x10];\n    int field_0x18;  // 0x18\n};\n\n"
+                "int fn_7100000100(UnkFooMore_7100000100* self) {\n    return self->field_0x18;\n}")
+        self.assertIn("UnkFooMore_7100000100 (pads past UnkFoo)", checks(code))
+        # a type of its own that only adds members after the base is a subclass, not a view
+        self.assertEqual(checks(code.replace("    u8 pad_0x8[0x10];\n", "")), "")
+
+    def test_an_atomic_load_or_an_assumption_in_place_of_a_barrier(self):
+        for code, what in (("int fn_7100000100(UnkFoo* self) {\n"
+                            "    return __atomic_load_n(&self->limit, __ATOMIC_RELAXED);\n}", "an atomic builtin"),
+                           ("int fn_7100000100(UnkFoo* self) {\n    __builtin_assume(self->count > 0);\n"
+                            "    return self->limit;\n}", "an assumption")):
+            self.assertEqual(checks(code), f"adds {what}")
+            self.assertEqual(checks(code, old=code), "")
+
+    def test_a_member_made_up_only_to_take_its_address(self):
+        code = ("struct UnkNode_7100000100 {\n    u8 pad_0x0[0x30];\n    void* field_0x30;  // 0x30\n};\n\n"
+                "void fn_7100000300(UnkFoo* list);\n"
+                "void fn_7100000100(UnkNode_7100000100* self) {\n"
+                "    fn_7100000300(reinterpret_cast<UnkFoo*>(&self->field_0x30));\n}")
+        known = KNOWN + "// fn_7100000100 fn_7100000300\n"
+        self.assertIn("UnkNode_7100000100::field_0x30", mb.form_checks("", code, known))
+        padding = code.replace("void* field_0x30;", "UnkPad_7100000100 field_0x30;").replace(
+            "struct UnkNode", "struct UnkPad_7100000100 {\n    u8 pad_0x0[0x18];\n};\nstruct UnkNode")
+        self.assertIn("UnkNode_7100000100::field_0x30", mb.form_checks("", padding, known))
+        # an embedded object whose address goes to a function as it is (its constructor) is an object
+        self.assertEqual(mb.form_checks("", padding.replace("reinterpret_cast<UnkFoo*>(&self->field_0x30)",
+                                                            "&self->field_0x30"), known), "")
+        # a member that is also read is a member
+        read = code.replace("    fn_7100000300(", "    if (!self->field_0x30)\n        return;\n    fn_7100000300(")
+        self.assertEqual(mb.form_checks("", read, known), "")
+
     def test_a_struct_that_repeats_one_a_header_defines(self):
         header = ("--- include/base/UnkValue.h ---\n```cpp\nstruct UnkValue {\n    void* field_0x0;\n"
                   "    const char* type;\n    u32 kind;\n    u32 field_0x14;\n};\n```\n")

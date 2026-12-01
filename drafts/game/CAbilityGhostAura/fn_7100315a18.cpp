@@ -93,13 +93,13 @@ static inline void Append(UnkGhostAuraClimbPoints_l315a18* v, const UnkGhostAura
     UnkGhostAuraClimbPoint_l315a18* p;
     if (cap < new_capacity) {
         p = static_cast<UnkGhostAuraClimbPoint_l315a18*>(
-            v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkGhostAuraClimbPoint_l315a18), 8, v->flags));
+            v->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraClimbPoint_l315a18), 8, v->flags));
         if (v->data) {
             UnkGhostAuraClimbPoint_l315a18* src = v->data;
             UnkGhostAuraClimbPoint_l315a18* dst = p;
             for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
                 new (dst) UnkGhostAuraClimbPoint_l315a18(*src);
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         n = v->count;
         v->data = p;

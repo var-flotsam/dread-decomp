@@ -151,7 +151,7 @@ void fn_7100ecb4ac(UnkMap_ecb4ac* self) {
                 if (value && --value->ref_count == 0)
                     fn_710001737c(value);
                 node->key.~UnkPathId_ecb4ac();
-                self->allocator->vf_0x48(node);
+                self->allocator->Free(node);
                 ++self->freed;
                 node = next;
             }

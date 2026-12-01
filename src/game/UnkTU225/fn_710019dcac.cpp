@@ -23,7 +23,7 @@ void fn_710019dcac(UnkGfxSceneRegistry* self) {
     m->buckets.count = 0;
     m->buckets.capacity = 0;
     m->buckets.step = 10;
-    m->buckets.field_0x14 = true;
+    m->buckets.grow_on_access = true;
     m->buckets.flags = 0xe;
     base::IAllocator* a = GetDefaultAllocator();
     m->buckets.allocator = a;
@@ -41,7 +41,7 @@ void fn_710019dcac(UnkGfxSceneRegistry* self) {
         auto* node = static_cast<UnkGfxCameraNode*>(m->first);
         while (node) {
             UnkGfxCameraNode* next = node->next;
-            m->alloc->vf_0x48(node);
+            m->alloc->Free(node);
             node = next;
         }
         __builtin_memset(m->buckets.data, 0, m->buckets.capacity * u64(8));

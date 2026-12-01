@@ -62,7 +62,7 @@ static inline void MoveRecords(UnkIdValuesArrays* self, UnkMovedIdValuesVector* 
         UnkMovedIdValuesVector* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst)
             new (dst) UnkMovedIdValuesVector(static_cast<UnkMovedIdValuesVector&&>(*old));
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
 }
 
@@ -72,9 +72,9 @@ void fn_7100eb166c(UnkIdValuesArrays* self) {
     if (self->count == self->capacity)
         return;
     auto* records = static_cast<UnkMovedIdValuesVector*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkMovedIdValuesVector), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkMovedIdValuesVector), 8, self->flags));
     auto* ids = static_cast<UnkReleasedStrId_eb1824*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkReleasedStrId_eb1824), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkReleasedStrId_eb1824), 8, self->flags));
     MoveRecords(self, records);
     if (UnkReleasedStrId_eb1824* old = self->keys) {
         UnkReleasedStrId_eb1824* dst = ids;
@@ -82,7 +82,7 @@ void fn_7100eb166c(UnkIdValuesArrays* self) {
             new (dst) UnkReleasedStrId_eb1824(*old);
             old->~UnkReleasedStrId_eb1824();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = reinterpret_cast<base::global::CRntVector<UnkIdValues_eb1824>*>(records);
     self->keys = ids;
@@ -93,8 +93,8 @@ void fn_7100b48944(UnkIdValuesArrays* self, u32 n) {
     if (self->capacity >= n)
         return;
     auto* records = static_cast<UnkMovedIdValuesVector*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkMovedIdValuesVector), 8, self->flags));
-    auto* ids = static_cast<UnkReleasedStrId_eb1824*>(self->allocator->vf_0x40((u64)n * sizeof(UnkReleasedStrId_eb1824), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkMovedIdValuesVector), 8, self->flags));
+    auto* ids = static_cast<UnkReleasedStrId_eb1824*>(self->allocator->Allocate((u64)n * sizeof(UnkReleasedStrId_eb1824), 8, self->flags));
     MoveRecords(self, records);
     if (UnkReleasedStrId_eb1824* old = self->keys) {
         UnkReleasedStrId_eb1824* dst = ids;
@@ -102,7 +102,7 @@ void fn_7100b48944(UnkIdValuesArrays* self, u32 n) {
             new (dst) UnkReleasedStrId_eb1824(static_cast<UnkReleasedStrId_eb1824&&>(*old));
             old->~UnkReleasedStrId_eb1824();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = reinterpret_cast<base::global::CRntVector<UnkIdValues_eb1824>*>(records);
     self->keys = ids;

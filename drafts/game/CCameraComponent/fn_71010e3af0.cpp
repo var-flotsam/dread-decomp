@@ -146,7 +146,7 @@ struct UnkCamList_l0e3af0 {
                     head = nullptr;
                     tail = nullptr;
                 }
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return next;
             }
             prev = n;

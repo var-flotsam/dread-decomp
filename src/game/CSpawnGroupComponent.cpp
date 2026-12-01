@@ -39,11 +39,11 @@ struct UnkKeyVector : base::global::CRntVectorReloading<s64> {
             }
         s64* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<s64*>(allocator->vf_0x40((u64)new_capacity * sizeof(s64), 8, flags));
+            p = static_cast<s64*>(allocator->Allocate((u64)new_capacity * sizeof(s64), 8, flags));
             if (s64* old = data) {
                 for (u32 i = 0; i < count; ++i)
                     reinterpret_cast<a_s64*>(p)[i] = old[i];
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;

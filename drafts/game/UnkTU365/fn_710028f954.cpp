@@ -46,7 +46,7 @@ struct UnkNavVertexArray_28f954 {
     ~UnkNavVertexArray_28f954() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -156,13 +156,13 @@ struct UnkNavPointArray_28f954 {
         UnkNavPoint_28f954* p;
         if (cap < new_capacity) {
             p = static_cast<UnkNavPoint_28f954*>(
-                allocator->vf_0x40((u64)new_capacity * sizeof(UnkNavPoint_28f954), 8, flags));
+                allocator->Allocate((u64)new_capacity * sizeof(UnkNavPoint_28f954), 8, flags));
             if (data) {
                 UnkNavPoint_28f954* src = data;
                 UnkNavPoint_28f954* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++src)
                     new (dst) UnkNavPoint_28f954(*src);
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;
@@ -247,7 +247,7 @@ struct UnkPointList_28f954 {
     ~UnkPointList_28f954() {
         for (UnkPointNode_28f954* n = head; n;) {
             UnkPointNode_28f954* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -268,7 +268,7 @@ struct UnkPointList_28f954 {
     }
 
     UnkPointNode_28f954* NewNode(const CVector2D& p) {
-        UnkPointNode_28f954* n = static_cast<UnkPointNode_28f954*>(allocator->vf_0x40(0x10, 8, 0x13));
+        UnkPointNode_28f954* n = static_cast<UnkPointNode_28f954*>(allocator->Allocate(0x10, 8, 0x13));
         if (n) {
             n->p.x = p.x;
             n->p.y = p.y;

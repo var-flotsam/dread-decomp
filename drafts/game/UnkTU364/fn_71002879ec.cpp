@@ -37,7 +37,7 @@ static_assert(sizeof(UnkSideTable_l2879ec) == 0x128, "layout");
 // Clears the flag at `index`, first growing the array to reach it when that is allowed: to the
 // next multiple of the step, then to exactly index + 1 flags, the new ones cleared.
 static void ClearFlag(CRntVector<u8>* flags, u32 index) {
-    if (flags->field_0x14 && flags->count <= index) {
+    if (flags->grow_on_access && flags->count <= index) {
         u32 cap = flags->capacity;
         if (cap <= index && flags->step != 0) {
             u32 grown = (index / flags->step + 1) * flags->step;

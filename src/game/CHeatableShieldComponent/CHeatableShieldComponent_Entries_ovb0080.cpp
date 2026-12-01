@@ -55,9 +55,9 @@ void fn_710086ad24(UnkHeatableShieldD_b0080* self) {
     }
     self->count = 0;
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->entries)
-        self->allocator->vf_0x48(self->entries);
+        self->allocator->Free(self->entries);
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }
 

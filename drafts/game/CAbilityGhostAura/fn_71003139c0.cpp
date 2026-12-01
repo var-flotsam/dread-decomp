@@ -75,7 +75,7 @@ static inline u8 Landing(const UnkGhostAuraEntry_b0040& e) {
 // The entry at `index`, growing the trail to cover it first when it may grow (CRntVector::GrowAt with the
 // unit's out-of-line resize).
 static inline UnkGhostAuraEntry_b0040& At(UnkGhostAuraTrail_l3139c0* trail, u32 index) {
-    if (trail->field_0x14 && trail->count <= index) {
+    if (trail->grow_on_access && trail->count <= index) {
         if (trail->capacity <= index && trail->step != 0)
             trail->Reserve(trail->GrownCapacity(index));
         fn_7100314c88(trail, index + 1);

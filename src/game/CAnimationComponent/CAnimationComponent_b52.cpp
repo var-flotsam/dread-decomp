@@ -50,7 +50,7 @@ struct UnkAnimResRef_b52 {
 void fn_710117c2e4(base::global::CRntVector<UnkAnimResRef_b52>* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkAnimResRef_b52*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkAnimResRef_b52), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkAnimResRef_b52), 8, self->flags));
         if (self->data) {
             UnkAnimResRef_b52* src = self->data;
             UnkAnimResRef_b52* dst = p;
@@ -58,7 +58,7 @@ void fn_710117c2e4(base::global::CRntVector<UnkAnimResRef_b52>* self, u32 capaci
                 new (dst) UnkAnimResRef_b52(static_cast<UnkAnimResRef_b52&&>(*src));
                 src->~UnkAnimResRef_b52();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

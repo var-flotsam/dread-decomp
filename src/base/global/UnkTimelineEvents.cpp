@@ -28,7 +28,7 @@ static inline void StoreSlot(T* slot, T value) {
 struct UnkEventArray : base::global::CRntVector<UnkTimelineEvent_068f5c*> {
     __attribute__((always_inline)) void Grow(u32 n) {
         if (capacity < n) {
-            auto** p = static_cast<UnkTimelineEvent_068f5c**>(allocator->vf_0x40((u64)n * 8, 8, flags));
+            auto** p = static_cast<UnkTimelineEvent_068f5c**>(allocator->Allocate((u64)n * 8, 8, flags));
             if (data) {
                 UnkTimelineEvent_068f5c** src = data;
                 u64 k = 0;
@@ -41,7 +41,7 @@ struct UnkEventArray : base::global::CRntVector<UnkTimelineEvent_068f5c*> {
                     if (old)
                         old->vf_0x10();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

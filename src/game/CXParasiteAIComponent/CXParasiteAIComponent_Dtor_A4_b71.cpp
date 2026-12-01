@@ -28,16 +28,16 @@ void fn_71006e6184(UnkXParasiteAI* self) {
             bindings.values[i].effect.~UnkStrIdMemberOf();
     bindings.count = 0;
     if (bindings.keys)
-        bindings.allocator->vf_0x48(bindings.keys);
+        bindings.allocator->Free(bindings.keys);
     if (bindings.values)
-        bindings.allocator->vf_0x48(bindings.values);
+        bindings.allocator->Free(bindings.values);
 
     base::global::CRntVector<UnkWeakHandle*>& entries = self->entries;
     if (entries.data) {
         for (u64 i = 0; i < entries.count; ++i)
             Release(entries.data[i]);
         entries.count = 0;
-        entries.allocator->vf_0x48(entries.data);
+        entries.allocator->Free(entries.data);
         entries.capacity = 0;
     }
 

@@ -51,7 +51,7 @@ void CCollider_Destroy(UnkColliderDtor* self) {
     self->list_vtable = reinterpret_cast<void**>(g_unk_7101aa8660 + 0x10);
     for (UnkColliderListNode* n = self->head; n;) {
         UnkColliderListNode* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;

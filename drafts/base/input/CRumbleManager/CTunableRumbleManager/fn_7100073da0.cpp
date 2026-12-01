@@ -106,7 +106,7 @@ bool fn_7100073da0(Unk7_7100073da0* self, UnkRumbleEffect_7100073da0* effect) {
                 fn_710001737c(res);
                 fn_71000741d4(reinterpret_cast<UnkFileHashMap*>(&self->field_0x20d0),
                               reinterpret_cast<const FileKey*>(&file->field_0x18));
-                GetDefaultAllocator()->vf_0x48(file);
+                GetDefaultAllocator()->Free(file);
             }
         }
         fn_7100070548(self, effect);

@@ -5,12 +5,12 @@
 #include "game/UnkTU56.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
-#include "base/reflection/UnkReflNames.h"
+#include "base/reflection/CClass.h"
 
 u64 fn_71001329f0();
 u64 fn_7100fc3510();
 u32 fn_710002ec40(void* table, base::global::CRntString* path);
-bool fn_71010477f0(base::reflection::UnkReflObject* self, const base::global::CRntFile* file);
+bool fn_71010477f0(base::reflection::ReflectedObject* self, const base::global::CRntFile* file);
 extern u8 g_unk_71729f0020[] __attribute__((visibility("hidden")));
 
 struct UnkSaveState_7100fc6c14 {
@@ -56,7 +56,7 @@ s32 fn_7100fc6c14(UnkSaveState_7100fc6c14* self, UnkSaveObject_7100fc6c14* obj) 
                 base::global::CRntFile file;
                 fn_710007c080(&file, buffer, 0x16, 0);
                 obj->vf_0x18();
-                if (fn_71010477f0(reinterpret_cast<base::reflection::UnkReflObject*>(obj), &file))
+                if (fn_71010477f0(reinterpret_cast<base::reflection::ReflectedObject*>(obj), &file))
                     result = 0;
                 fn_710007c144(&file);
                 fn_710007c0e4(&file);

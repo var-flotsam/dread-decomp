@@ -70,14 +70,14 @@ struct UnkStrIdValueElem {
 template <class Tag, class T>
 inline void refl_StrIdValueReallocate(global::CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32 n) {
     using E = UnkStrIdValueElem<Tag, T>;
-    E* p = static_cast<E*>(v->allocator->vf_0x40((u64)n * sizeof(E), 8, v->flags));
+    E* p = static_cast<E*>(v->allocator->Allocate((u64)n * sizeof(E), 8, v->flags));
     if (E* s = v->data) {
         E* o = p;
         for (u32 i = 0; i < v->count; ++i, ++s, ++o) {
             new (o) E(*s);
             s->~E();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = n;
@@ -98,7 +98,7 @@ void refl_StrIdValueResize(global::CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32
 template <class Tag, class T>
 __attribute__((always_inline)) inline UnkStrIdValueElem<Tag, T>& refl_StrIdValueGrowAtInline(
     global::CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32 index) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = (index / v->step + 1) * v->step;
@@ -142,7 +142,7 @@ void refl_StrIdValueVecCopy(global::CRntVector<UnkStrIdValueElem<Tag, T>>* self,
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     if (u32 n = other->capacity)
@@ -170,14 +170,14 @@ void refl_StrIdValueInsert(global::CRntVector<UnkStrIdValueElem<Tag, T>>* v, con
             }
         E* p;
         if (cap < new_capacity) {
-            p = static_cast<E*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(E), 8, v->flags));
+            p = static_cast<E*>(v->allocator->Allocate((u64)new_capacity * sizeof(E), 8, v->flags));
             if (E* s = v->data) {
                 E* o = p;
                 for (u32 i = 0; i < v->count; ++i, ++s, ++o) {
                     new (o) E(*s);
                     s->~E();
                 }
-                v->allocator->vf_0x48(v->data);
+                v->allocator->Free(v->data);
             }
             index = v->count;
             v->data = p;

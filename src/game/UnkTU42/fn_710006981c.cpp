@@ -18,8 +18,8 @@ void fn_710006981c(UnkTimedEvents* timed, u32 capacity) {
     auto* self = reinterpret_cast<UnkTimedEventsStorage_l06981c*>(timed);
     if (self->capacity >= capacity)
         return;
-    auto* events = static_cast<UnkOwnedPtr*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkOwnedPtr), 8, self->flags));
-    f32* times = static_cast<f32*>(self->allocator->vf_0x40((u64)capacity * sizeof(f32), 8, self->flags));
+    auto* events = static_cast<UnkOwnedPtr*>(self->allocator->Allocate((u64)capacity * sizeof(UnkOwnedPtr), 8, self->flags));
+    f32* times = static_cast<f32*>(self->allocator->Allocate((u64)capacity * sizeof(f32), 8, self->flags));
     if (UnkOwnedPtr* src = self->values) {
         for (u64 i = 0; i < self->count; ++i, ++src) {
             UnkOwned* moved = src->ptr;
@@ -27,11 +27,11 @@ void fn_710006981c(UnkTimedEvents* timed, u32 capacity) {
             events[i].ptr = moved;
             src->~UnkOwnedPtr();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         memcpy(times, self->keys, (u64)self->count * sizeof(f32));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = events;
     self->keys = times;

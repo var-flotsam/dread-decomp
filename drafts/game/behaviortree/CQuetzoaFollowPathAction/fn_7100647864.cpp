@@ -169,7 +169,7 @@ struct UnkPathRequest_l647864 {
         vtable = reinterpret_cast<void**>(g_unk_7101a264d0 + 0x10);
         if (void* data = reinterpret_cast<void*>(flagged[2].field_0x8)) {
             reinterpret_cast<u32*>(&flagged[2].field_0x10)[0] = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             reinterpret_cast<u32*>(&flagged[2].field_0x10)[1] = 0;
         }
     }

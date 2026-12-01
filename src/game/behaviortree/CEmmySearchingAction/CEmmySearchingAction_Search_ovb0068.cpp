@@ -250,7 +250,7 @@ bool fn_710051c9b0(UnkSearch_b0068* self) {
                     list.vtable = g_unk_7101a47f88 + 2;
                     for (UnkSearchNode_b0068* node = list.head; node;) {
                         UnkSearchNode_b0068* next = node->next;
-                        list.allocator->vf_0x48(node);
+                        list.allocator->Free(node);
                         node = next;
                     }
                 }

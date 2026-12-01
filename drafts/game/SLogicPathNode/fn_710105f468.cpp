@@ -41,14 +41,14 @@ using UnkPathEntries_l05f468 = base::global::CRntVector<UnkPathEntry_l05f468>;
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkPathEntry_l05f468* MoveTo(UnkPathEntries_l05f468* v, u32 new_capacity) {
     UnkPathEntry_l05f468* p = static_cast<UnkPathEntry_l05f468*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkPathEntry_l05f468), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkPathEntry_l05f468), 8, v->flags));
     if (UnkPathEntry_l05f468* src = v->data) {
         UnkPathEntry_l05f468* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
             new (dst) UnkPathEntry_l05f468(static_cast<UnkPathEntry_l05f468&&>(*src));
             src->~UnkPathEntry_l05f468();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

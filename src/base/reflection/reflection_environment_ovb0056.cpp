@@ -226,7 +226,7 @@ __attribute__((noinline)) void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
             for (u64 j = 0; j < group->count; ++j)
                 group->data[j].path.~UnkStrIdMemberOf();
             group->count = 0;
-            group->allocator->vf_0x48(group->data);
+            group->allocator->Free(group->data);
             group->capacity = 0;
         }
     }
@@ -236,7 +236,7 @@ __attribute__((noinline)) void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
 inline UnkMusicLayers::~UnkMusicLayers() {
     if (data) {
         fn_7100d90460(reinterpret_cast<UnkRecord50Vec_b56*>(this), 0);
-        allocator->vf_0x48(data);
+        allocator->Free(data);
         capacity = 0;
     }
 }
@@ -246,7 +246,7 @@ inline UnkMusicItems::~UnkMusicItems() {
         for (u64 i = 0; i < count; ++i)
             data[i].vf_0x8();
         count = 0;
-        allocator->vf_0x48(data);
+        allocator->Free(data);
         capacity = 0;
     }
 }

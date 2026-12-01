@@ -45,7 +45,7 @@ struct UnkElement {
 void fn_71002cd854(base::global::CRntVector<UnkElement>* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkElement* fresh = static_cast<UnkElement*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkElement), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkElement), 8, self->flags));
         UnkElement* dst = fresh;
         if (self->data) {
             UnkElement* src = self->data;
@@ -53,7 +53,7 @@ void fn_71002cd854(base::global::CRntVector<UnkElement>* self, u32 capacity) {
                 new (dst) UnkElement(static_cast<UnkElement&&>(*src));
                 src->~UnkElement();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = fresh;
         self->capacity = capacity;

@@ -6,13 +6,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
-
-struct UnkInfesterOwnerSlot_b44a2 {
-    u8 pad_0x0[0x1a0];
-    void* field_0x1a0;
-};
 
 struct UnkInfesterAI_b44a2 {
     u8 pad_0x0[0x30];
@@ -25,11 +21,9 @@ struct UnkInfesterAI_b44a2 {
 };
 
 void fn_71005cb394(UnkInfesterAI_b44a2* self) {
-    void* slot = *reinterpret_cast<void**>(reinterpret_cast<char*>(self->owner) + 0x278);
-    if (!fn_7101136308(slot))
+    if (!fn_7101136308(self->owner->field_0x278))
         return;
-    auto* s = *reinterpret_cast<UnkInfesterOwnerSlot_b44a2**>(reinterpret_cast<char*>(self->owner) + 0x278);
-    if (s->field_0x1a0 == self->field_0x14758) {
+    if (self->owner->field_0x278->field_0x1a0 == self->field_0x14758) {
         self->field_0x146de = true;
         return;
     }

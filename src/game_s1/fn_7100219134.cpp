@@ -28,7 +28,7 @@ static inline void DestroyList(List* self) {
     for (char* n = self->head; n;) {
         char* next = *reinterpret_cast<char**>(n + Next);
         DestroyNode(n);
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -60,7 +60,7 @@ void fn_7100103cb8(UnkNodeList_7100219134* self) {
 void fn_710023fe88(UnkNodeList_7100219134* self) {
     for (char* n = self->head; n;) {
         char* next = *reinterpret_cast<char**>(n + 8);
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -72,7 +72,7 @@ void fn_710023fe88(UnkNodeList_7100219134* self) {
 void fn_7100d82e8c(UnkNodeList_7100219134* self) {
     for (char* n = self->head; n;) {
         char* next = *reinterpret_cast<char**>(n + 8);
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -82,7 +82,7 @@ void fn_7100d82e8c(UnkNodeList_7100219134* self) {
 void fn_71011d2a74(UnkNodeList_7100219134* self) {
     for (char* n = self->head; n;) {
         char* next = *reinterpret_cast<char**>(n + 8);
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;

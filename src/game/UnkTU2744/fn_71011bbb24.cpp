@@ -30,8 +30,8 @@ void fn_71011bbb24(UnkGuiLayerSlotArrays* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkGuiLayerSlot* values = static_cast<UnkGuiLayerSlot*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkGuiLayerSlot), 8, self->flags));
-    CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkGuiLayerSlot), 8, self->flags));
+    CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (self->values) {
         UnkGuiLayerSlot* src = self->values;
         UnkGuiLayerSlot* dst = values;
@@ -39,7 +39,7 @@ void fn_71011bbb24(UnkGuiLayerSlotArrays* self, u32 capacity) {
             new (dst) UnkGuiLayerSlot(*src);
             fn_71011f5eb4(reinterpret_cast<UnkGuiRenderLayer*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         CStrId* src = self->keys;
@@ -49,7 +49,7 @@ void fn_71011bbb24(UnkGuiLayerSlotArrays* self, u32 capacity) {
             src->data = &g_string_pool->empty;
             src->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

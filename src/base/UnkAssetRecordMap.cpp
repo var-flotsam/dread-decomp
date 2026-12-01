@@ -44,9 +44,9 @@ struct UnkAssetKeyedMap {
                 values[i].~V();
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -72,7 +72,7 @@ struct UnkAssetPathIdVector {
             for (u32 i = 0; i < count; ++i)
                 data[i].~UnkAssetPathId();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -116,9 +116,9 @@ void fn_7100017ce8(UnkRecord80* record) {
 void fn_7100017948(UnkIdMap<UnkRecord80>* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkRecord80* values = static_cast<UnkRecord80*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkRecord80), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkRecord80), 8, self->flags));
         UnkAssetStrId* keys = static_cast<UnkAssetStrId*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkAssetStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkAssetStrId), 8, self->flags));
         if (self->values) {
             UnkRecord80* src = self->values;
             UnkRecord80* dst = values;
@@ -126,7 +126,7 @@ void fn_7100017948(UnkIdMap<UnkRecord80>* self, u32 capacity) {
                 new (dst) UnkRecord80(static_cast<UnkRecord80&&>(*src));
                 fn_7100017ce8(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             UnkAssetStrId* src = self->keys;
@@ -134,7 +134,7 @@ void fn_7100017948(UnkIdMap<UnkRecord80>* self, u32 capacity) {
                 new (&keys[i]) UnkAssetStrId(static_cast<UnkAssetStrId&&>(*src));
                 src->~UnkAssetStrId();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

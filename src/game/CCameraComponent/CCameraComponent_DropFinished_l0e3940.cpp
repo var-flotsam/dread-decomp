@@ -66,7 +66,7 @@ static inline UnkCamNode_l0e3940* Erase(UnkCamComponent_l0e3940* self, UnkCamNod
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     return next;
 }
 

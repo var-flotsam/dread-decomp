@@ -119,15 +119,15 @@ void fn_710010d9fc(base::global::CRntVector<E>* tree, base::global::CRntVector<E
     u32 n = last - first;
     u32 word;
     if (n < 2) {
-        if (boxes->field_0x14 && boxes->count <= first) {
+        if (boxes->grow_on_access && boxes->count <= first) {
             if (boxes->capacity <= first && boxes->step != 0) {
                 u32 c = boxes->GrownCapacity(first);
                 if (boxes->capacity < c) {
-                    E* p = static_cast<E*>(boxes->allocator->vf_0x40((u64)c * sizeof(E), 8, boxes->flags));
+                    E* p = static_cast<E*>(boxes->allocator->Allocate((u64)c * sizeof(E), 8, boxes->flags));
                     if (boxes->data) {
                         for (u32 i = 0; i < boxes->count; ++i)
                             new (&p[i]) E(boxes->data[i]);
-                        boxes->allocator->vf_0x48(boxes->data);
+                        boxes->allocator->Free(boxes->data);
                     }
                     boxes->data = p;
                     boxes->capacity = c;

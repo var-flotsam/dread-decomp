@@ -64,7 +64,7 @@ struct UnkIdMap_lf8e688 {
             bucket = &buckets[key.Hash() % bucket_count];
         UnkIdNode_lf8e688* chained = *bucket;
         UnkIdNode_lf8e688* n =
-            static_cast<UnkIdNode_lf8e688*>(allocator->vf_0x40(sizeof(UnkIdNode_lf8e688), 8, flags));
+            static_cast<UnkIdNode_lf8e688*>(allocator->Allocate(sizeof(UnkIdNode_lf8e688), 8, flags));
         if (n)
             UnkIdNode_lf8e688::Construct(n, key, value);
         n->chain = chained;

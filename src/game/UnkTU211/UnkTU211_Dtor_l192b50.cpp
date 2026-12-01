@@ -63,12 +63,12 @@ void fn_7100192b50(UnkObject_l192b50* self) {
             self->objects[i] = nullptr;
         }
     }
-    allocator->vf_0x48(self->objects);
+    allocator->Free(self->objects);
     self->objects = nullptr;
 
     for (u32 i = 0; i < self->decal_count; ++i)
         fn_71001a080c(g_unk_716e352450, self->decals[i]);
-    allocator->vf_0x48(self->decals);
+    allocator->Free(self->decals);
     self->decals = nullptr;
 
     self->resources.Clear();
@@ -79,7 +79,7 @@ void fn_7100192b50(UnkObject_l192b50* self) {
             self->parts[i] = nullptr;
         }
     }
-    allocator->vf_0x48(self->parts);
+    allocator->Free(self->parts);
     self->parts = nullptr;
 
     for (u32 i = 0; i < self->other_count; ++i) {
@@ -88,7 +88,7 @@ void fn_7100192b50(UnkObject_l192b50* self) {
             self->others[i] = nullptr;
         }
     }
-    allocator->vf_0x48(self->others);
+    allocator->Free(self->others);
     self->others = nullptr;
 
     fn_7100192df4(self->holder);

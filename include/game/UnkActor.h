@@ -8,8 +8,11 @@
 
 #include "types.h"
 
+class CLifeComponent;
+struct UnkAttackComponent;
 struct UnkCollisionContainer;
 struct UnkInventory;
+struct UnkPlayerMovementCache;
 struct UnkVec3f;
 
 struct UnkActor {
@@ -24,11 +27,17 @@ struct UnkActor {
     f32 field_0x64;      // translation z
     u8 pad_0x68[0x150];
     void* field_0x1b8;   // tested with fn_7101161088
-    u8 pad_0x1c0[0x18];
+    CLifeComponent* field_0x1c0;  // the life component: fn_7101161088 (CLifeComponent's unit) tests it, and
+                                  // fn_710116a170 and fn_7101167da0 (CPlayerLifeComponent's) take the player's
+    u8 pad_0x1c8[0x8];
+    void* field_0x1d0;   // the Shelmit's grab tests two flag bits at +0x248 of it
     void* field_0x1d8;
-    u8 pad_0x1e0[0x18];
+    u8 pad_0x1e0[0x10];
+    void* field_0x1f0;   // the follow-path actions copy a position from its +0x40 (game/UnkSource.h); the Shelmit
+                         // grab reads it as a blend movement, Kraid as a record
     void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
-    u8 pad_0x200[0x8];
+    UnkPlayerMovementCache* field_0x200;  // the movement: the player's goes to fn_71010d7a6c and fn_71010d7aac
+                                          // (the unit tools/tu_map.py names after CPlayerMovement)
     void* field_0x208;   // queried with fn_71009e12d0, fn_71009e8590, fn_71009e75e8
     void* field_0x210;   // tested for null beside field_0x208 (fn_710069f92c)
     void* field_0x218;
@@ -40,7 +49,7 @@ struct UnkActor {
     void* field_0x260;
     u8 pad_0x268[0x8];
     UnkInventory* field_0x270;
-    u8 pad_0x278[0x8];
+    UnkAttackComponent* field_0x278;  // the attack component (game/UnkAttackComponent.h)
     void* field_0x280;   // the effects and parts the actor shows (fn_7101152988, fn_7101152b90)
     u8 pad_0x288[0x8];
     void* field_0x290;   // the target slot: its +0x40 is the UnkWeakHandle (game_s2/UnkWeakHandle.h) of the target
@@ -64,6 +73,9 @@ struct UnkActor {
     }
 };
 static_assert(sizeof(UnkActor) == 0x380, "UnkActor placeholder layout");
+static_assert(__builtin_offsetof(UnkActor, field_0x1c0) == 0x1c0, "UnkActor placeholder layout");
+static_assert(__builtin_offsetof(UnkActor, field_0x200) == 0x200, "UnkActor placeholder layout");
+static_assert(__builtin_offsetof(UnkActor, field_0x278) == 0x278, "UnkActor placeholder layout");
 
 // The actor an actor is acting against: the target that its slot at +0x290 holds through a weak
 // handle (null when the handle is empty), else the player (fn_7100dec788 of the game manager

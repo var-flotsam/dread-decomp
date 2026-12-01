@@ -57,16 +57,16 @@ void fn_7100e5bdf0(UnkKeyedItems_o0313<UnkBoundsItem_o0313>* self) {
     using V = UnkBoundsItem_o0313;
     if (self->count == self->capacity)
         return;
-    V* items = static_cast<V*>(self->allocator->vf_0x40((u64)self->count * sizeof(V), 8, self->flags));
+    V* items = static_cast<V*>(self->allocator->Allocate((u64)self->count * sizeof(V), 8, self->flags));
     auto* keys = static_cast<UnkMinimapId_o0313*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkMinimapId_o0313), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkMinimapId_o0313), 8, self->flags));
     if (V* src = self->values) {
         V* dst = items;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             new (dst) V(static_cast<V&&>(*src));
             src->~V();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkMinimapId_o0313* src = self->keys) {
         CStrId* dst = reinterpret_cast<CStrId*>(keys);
@@ -74,7 +74,7 @@ void fn_7100e5bdf0(UnkKeyedItems_o0313<UnkBoundsItem_o0313>* self) {
             new (dst) CStrId(*reinterpret_cast<CStrId*>(src));
             reinterpret_cast<CStrId*>(src)->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = items;
     self->keys = keys;
@@ -104,9 +104,9 @@ void fn_7100e5dd0c(UnkStrIdVecMap_b0223* map) {
     if (self->count == self->capacity)
         return;
     UnkVecRawB* new_items =
-        static_cast<UnkVecRawB*>(self->allocator->vf_0x40((u64)self->count * sizeof(UnkVecRawB), 8, self->flags));
+        static_cast<UnkVecRawB*>(self->allocator->Allocate((u64)self->count * sizeof(UnkVecRawB), 8, self->flags));
     CStrId* new_keys =
-        static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * 8, 8, self->flags));
+        static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * 8, 8, self->flags));
     UnkVecRawB* src = self->values;
     if (src) {
         UnkVecRawB* dst = new_items;
@@ -120,7 +120,7 @@ void fn_7100e5dd0c(UnkStrIdVecMap_b0223* map) {
             dst->allocator = src->allocator;
             __builtin_memset(src, 0, 16);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* src = self->keys) {
         CStrId* dst = new_keys;
@@ -128,7 +128,7 @@ void fn_7100e5dd0c(UnkStrIdVecMap_b0223* map) {
             new (dst) CStrId(*src);
             src->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = new_items;
     self->keys = new_keys;

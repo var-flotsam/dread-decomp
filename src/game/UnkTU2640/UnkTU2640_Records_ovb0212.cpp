@@ -90,10 +90,10 @@ struct UnkWordVec_b0212 {
     // Grows the array to n words, moving the old ones over.
     __attribute__((always_inline)) void Reserve(u32 n) {
         if (capacity < n) {
-            u64* p = static_cast<u64*>(allocator->vf_0x40((u64)n * sizeof(u64), 8, flags));
+            u64* p = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -169,7 +169,7 @@ static inline void DestroyIdVecId_b0212(UnkIdVecId_b0212<Tag>* self) {
     self->id_0x30.~UnkStrIdMemberOf();
     if (v.data) {
         fn_7100d90460(&v, 0);
-        v.allocator->vf_0x48(v.data);
+        v.allocator->Free(v.data);
         v.capacity = 0;
     }
     self->id_0x0.~UnkStrIdMemberOf();
@@ -191,7 +191,7 @@ void fn_7100fed6cc(char* self) {
         while (n) {
             char* next = *reinterpret_cast<char**>(n + 0x38);
             fn_7101005d8c(n);
-            m->map_0x8.allocator->vf_0x48(n);
+            m->map_0x8.allocator->Free(n);
             n = next;
         }
         __builtin_memset(m->map_0x8.buckets.data, 0, (u64)m->map_0x8.buckets.capacity * sizeof(char*));
@@ -219,7 +219,7 @@ void fn_7100fee034(char* self) {
             UnkIdMapNode_b0212* next = n->next;
             fn_7100fed6cc(reinterpret_cast<char*>(n->value));
             n->key.~UnkStrIdMemberOf();
-            m->map_0x8.allocator->vf_0x48(n);
+            m->map_0x8.allocator->Free(n);
             n = next;
         }
         __builtin_memset(m->map_0x8.buckets.data, 0, (u64)m->map_0x8.buckets.capacity * sizeof(char*));
@@ -267,7 +267,7 @@ void fn_7100ffee68(void* obj) {
     UnkRecord50Vec_b56& v = self->vec_0x0;
     if (v.data) {
         fn_7100d90460(&v, 0);
-        v.allocator->vf_0x48(v.data);
+        v.allocator->Free(v.data);
         v.capacity = 0;
     }
 }
@@ -489,7 +489,7 @@ struct UnkVecIdMap_b0212 {
             b = buckets + i;
         }
         UnkVecIdNode_b0212* old = *b;
-        auto* n = static_cast<UnkVecIdNode_b0212*>(allocator->vf_0x40(sizeof(UnkVecIdNode_b0212), 8, flags));
+        auto* n = static_cast<UnkVecIdNode_b0212*>(allocator->Allocate(sizeof(UnkVecIdNode_b0212), 8, flags));
         if (n)
             new (n) UnkVecIdNode_b0212(key, static_cast<V&&>(value));
         n->chain = old;
@@ -575,7 +575,7 @@ static inline __attribute__((always_inline)) void* Erase(void* map, const CStrId
         r = Link<Chain>(n, Chain - 0x10);
     }
     destroy(n);
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

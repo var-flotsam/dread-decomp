@@ -20,18 +20,18 @@ struct UnkKeyedPtrs_b52 {
     __attribute__((always_inline)) void Grow(u32 new_capacity) {
         if (count >= new_capacity)
             return;
-        void** new_values = static_cast<void**>(allocator->vf_0x40((u64)new_capacity * sizeof(void*), 8, flags));
-        u64* new_keys = static_cast<u64*>(allocator->vf_0x40((u64)new_capacity * sizeof(u64), 8, flags));
+        void** new_values = static_cast<void**>(allocator->Allocate((u64)new_capacity * sizeof(void*), 8, flags));
+        u64* new_keys = static_cast<u64*>(allocator->Allocate((u64)new_capacity * sizeof(u64), 8, flags));
         if (values) {
             memcpy(new_values, values, (u64)count * sizeof(void*));
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         if (u64* src = keys) {
             // Copied bytewise: the original rereads the count after each key.
             u64 j = 0;
             for (u32 i = 0; i < count; ++i, ++j)
                 new_keys[j] = src[j];
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         values = new_values;
         keys = new_keys;

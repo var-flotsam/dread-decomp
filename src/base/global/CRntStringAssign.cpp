@@ -24,7 +24,7 @@ static inline void ClearInline(CRntString& s) {
         if (!s.data)
             return;
         if (s.data != g_unk_7101647847)
-            s.GetAllocator()->vf_0x48(s.data);
+            s.GetAllocator()->Free(s.data);
     }
     s.data = nullptr;
     s.length = 0;
@@ -46,7 +46,7 @@ void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
     if (length == 0) {
         if (self->data) {
             if (self->data != g_unk_7101647847)
-                self->GetAllocator()->vf_0x48(self->data);
+                self->GetAllocator()->Free(self->data);
             self->data = nullptr;
             self->length = 0;
             self->key = -1;

@@ -48,7 +48,7 @@ using UnkTU2571Entries_ec9780 = base::global::CRntVector<UnkTU2571Entry_ec9780>;
 
 // Moves the records into a new array of `n` and frees the old one.
 static inline void Reallocate(UnkTU2571Entries_ec9780* self, u32 n) {
-    auto* p = static_cast<UnkTU2571Entry_ec9780*>(self->allocator->vf_0x40((u64)n * sizeof(UnkTU2571Entry_ec9780), 8, self->flags));
+    auto* p = static_cast<UnkTU2571Entry_ec9780*>(self->allocator->Allocate((u64)n * sizeof(UnkTU2571Entry_ec9780), 8, self->flags));
     if (self->data) {
         UnkTU2571Entry_ec9780* src = self->data;
         UnkTU2571Entry_ec9780* dst = p;
@@ -56,7 +56,7 @@ static inline void Reallocate(UnkTU2571Entries_ec9780* self, u32 n) {
             new (dst) UnkTU2571Entry_ec9780(static_cast<UnkTU2571Entry_ec9780&&>(*src));
             src->~UnkTU2571Entry_ec9780();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;
@@ -69,7 +69,7 @@ struct UnkMusicEntry_b0166;
 
 UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* list, u32 index) {
     auto* self = reinterpret_cast<UnkTU2571Entries_ec9780*>(list);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

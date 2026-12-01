@@ -51,7 +51,7 @@ UnkIdMap_b0213* fn_7100fee85c(UnkIdMap_b0213* self, const UnkIdMap_b0213* other)
             slot = &self->buckets[i];
         }
         UnkIdMapNode_b0213* chain = *slot;
-        auto* n = static_cast<UnkIdMapNode_b0213*>(self->allocator->vf_0x40(0x70, 8, self->flags));
+        auto* n = static_cast<UnkIdMapNode_b0213*>(self->allocator->Allocate(0x70, 8, self->flags));
         if (n) {
             void* src = const_cast<UnkIdMapValue_b0213*>(&it->value);
             new (&n->key) CStrId(it->key);

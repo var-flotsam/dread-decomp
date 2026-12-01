@@ -202,7 +202,7 @@ void fn_7100a6ce48(UnkAp_la6ce48* self) {
         while (node) {
             UnkApMapNode_la6ce48* next = node->next;
             fn_7100a73ec8(reinterpret_cast<UnkNamedIds*>(node));
-            map.allocator->vf_0x48(node);
+            map.allocator->Free(node);
             node = next;
         }
         __builtin_memset(map.buckets.data, 0, (u64)map.buckets.capacity * sizeof(UnkMapNode*));

@@ -11,13 +11,13 @@ using UnkPoints_l122b2c = base::global::CRntVector<UnkVec3f>;
 
 // Allocates new_capacity points and copies the points over, freeing the old array.
 static inline UnkVec3f* MoveTo(UnkPoints_l122b2c* v, u32 new_capacity) {
-    UnkVec3f* p = static_cast<UnkVec3f*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkVec3f), 8, v->flags));
+    UnkVec3f* p = static_cast<UnkVec3f*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, v->flags));
     if (v->data) {
         UnkVec3f* src = v->data;
         UnkVec3f* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
             new (dst) UnkVec3f(*src);
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

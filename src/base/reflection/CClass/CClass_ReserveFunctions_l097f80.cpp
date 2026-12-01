@@ -110,15 +110,15 @@ void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkReflFunctionData* values =
-        static_cast<UnkReflFunctionData*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkReflFunctionData), 8, self->field_0x1c));
-    CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->field_0x1c));
+        static_cast<UnkReflFunctionData*>(self->allocator->Allocate((u64)capacity * sizeof(UnkReflFunctionData), 8, self->field_0x1c));
+    CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->field_0x1c));
     if (UnkReflFunctionData* old = self->data) {
         UnkReflFunctionData* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             new (dst) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(*old));
             old->Destroy();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -126,7 +126,7 @@ void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>* self, u32 capacity) {
             CStrId::MoveConstructReloading(&keys[j], *old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->data = values;
     self->keys = keys;

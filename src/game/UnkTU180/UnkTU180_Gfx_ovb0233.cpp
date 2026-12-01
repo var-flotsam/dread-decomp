@@ -34,8 +34,8 @@ void fn_710015d5d8(UnkNamedTable_b0233d3* self, u32 newCapacity) {
     if (self->capacity >= newCapacity)
         return;
     auto* newEntries = static_cast<UnkNamedEntry_b0233d3*>(
-        self->allocator->vf_0x40(static_cast<u64>(newCapacity) << 6, 8, self->flags));
-    auto* newValues = static_cast<u64*>(self->allocator->vf_0x40(static_cast<u64>(newCapacity) << 3, 8, self->flags));
+        self->allocator->Allocate(static_cast<u64>(newCapacity) << 6, 8, self->flags));
+    auto* newValues = static_cast<u64*>(self->allocator->Allocate(static_cast<u64>(newCapacity) << 3, 8, self->flags));
     UnkNamedEntry_b0233d3* old = self->entries;
     if (old) {
         UnkNamedEntry_b0233d3* dst = newEntries;
@@ -46,11 +46,11 @@ void fn_710015d5d8(UnkNamedTable_b0233d3* self, u32 newCapacity) {
             dst++;
             old++;
         }
-        self->allocator->vf_0x48(self->entries);
+        self->allocator->Free(self->entries);
     }
     if (self->values) {
         memcpy(newValues, self->values, static_cast<u64>(self->count) << 3);
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     self->entries = newEntries;
     self->values = newValues;

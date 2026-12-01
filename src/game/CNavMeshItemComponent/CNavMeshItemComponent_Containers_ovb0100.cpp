@@ -331,7 +331,7 @@ static inline void MoveVector(UnkNavElemVector_ovb0100* dst, UnkNavElemVector_ov
     dst->count = src->count;
     dst->capacity = src->capacity;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     src->data = nullptr;
@@ -344,7 +344,7 @@ static inline void CopyConstructVector(UnkNavElemVector_ovb0100* dst, const UnkN
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);
@@ -386,15 +386,15 @@ __attribute__((noinline)) void fn_71009c45d4(UnkNavElemMap_ovb0100* self) {
     if (self->count == self->capacity)
         return;
     auto* values = static_cast<UnkNavElemVector_ovb0100*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkNavElemVector_ovb0100), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkNavElemVector_ovb0100), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkNavElemVector_ovb0100* src = self->values) {
         UnkNavElemVector_ovb0100* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             MoveVector(dst, src);
             src->Free();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* src = self->keys) {
         CStrId* dst = keys;
@@ -402,7 +402,7 @@ __attribute__((noinline)) void fn_71009c45d4(UnkNavElemMap_ovb0100* self) {
             new (dst) CStrId(*src);
             src->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -496,10 +496,10 @@ struct UnkNavPtrList_ovb0100 {
           allocator(other.allocator) {
         void** p = nullptr;
         if (u32 n = other.capacity) {
-            p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+            p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -514,10 +514,10 @@ struct UnkNavPtrList_ovb0100 {
             u32 n = other.capacity;
             void** p;
             if (capacity < n) {
-                p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+                p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = n;

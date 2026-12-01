@@ -44,7 +44,7 @@ struct UnkSwarmEntry_l74ea40 {
     ~UnkSwarmEntry_l74ea40() {
         if (buffer) {
             size = 0;
-            allocator->vf_0x48(buffer);
+            allocator->Free(buffer);
             capacity = 0;
         }
         vtable = g_unk_7101a20a08 + 0x10;
@@ -66,19 +66,19 @@ void fn_710074ea40(UnkSwarmEntryArray_l74ea40* self, u32 n) {
     if (self->capacity >= n)
         return;
     auto* entries = static_cast<UnkSwarmEntry_l74ea40*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkSwarmEntry_l74ea40), 8, self->flags));
-    auto* items = static_cast<void**>(self->allocator->vf_0x40((u64)n * sizeof(void*), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkSwarmEntry_l74ea40), 8, self->flags));
+    auto* items = static_cast<void**>(self->allocator->Allocate((u64)n * sizeof(void*), 8, self->flags));
     if (UnkSwarmEntry_l74ea40* old = self->values) {
         UnkSwarmEntry_l74ea40* dst = entries;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             new (dst) UnkSwarmEntry_l74ea40(*old);
             old->~UnkSwarmEntry_l74ea40();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         memcpy(items, self->keys, (u64)self->count * sizeof(void*));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = entries;
     self->keys = items;

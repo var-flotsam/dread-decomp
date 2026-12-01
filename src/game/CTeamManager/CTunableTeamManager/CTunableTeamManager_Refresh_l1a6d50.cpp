@@ -77,7 +77,7 @@ void CTeamManager_RebuildSortedList(UnkTeamManager* object) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }
-        entries.allocator->vf_0x48(node);
+        entries.allocator->Free(node);
         node = next;
     }
     entries.count = 0;

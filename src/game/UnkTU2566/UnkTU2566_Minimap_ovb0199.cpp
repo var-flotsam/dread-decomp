@@ -179,9 +179,9 @@ UnkMinimapRecord::~UnkMinimapRecord() {
     }
     items.count = 0;
     if (items.keys)
-        items.allocator->vf_0x48(items.keys);
+        items.allocator->Free(items.keys);
     if (items.values)
-        items.allocator->vf_0x48(items.values);
+        items.allocator->Free(items.values);
 }
 
 // ---- fn_7100ea6234 ----

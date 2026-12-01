@@ -12,7 +12,7 @@ using FireBallDefVector = base::global::CRntVector<CCooldownXBossFireBallDef>;
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 static inline CCooldownXBossFireBallDef* MoveTo(FireBallDefVector* v, u32 new_capacity) {
     CCooldownXBossFireBallDef* p = static_cast<CCooldownXBossFireBallDef*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(CCooldownXBossFireBallDef), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(CCooldownXBossFireBallDef), 8, v->flags));
     if (CCooldownXBossFireBallDef* src = v->data) {
         CCooldownXBossFireBallDef* dst = p;
         for (u32 i = 0; i < v->count; ++i) {
@@ -21,7 +21,7 @@ static inline CCooldownXBossFireBallDef* MoveTo(FireBallDefVector* v, u32 new_ca
             ++src;
             ++dst;
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

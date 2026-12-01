@@ -34,14 +34,14 @@ __attribute__((always_inline)) static inline void InsertItem12(base::global::CRn
             }
         if (cap < new_capacity) {
             p = static_cast<UnkItem12*>(
-                self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkItem12), 8, self->flags));
+                self->allocator->Allocate((u64)new_capacity * sizeof(UnkItem12), 8, self->flags));
             if (UnkItem12* src = self->data) {
                 UnkItem12* dst = p;
                 for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
                     new (dst) UnkItem12(static_cast<UnkItem12&&>(*src));
                     src->~UnkItem12();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             index = self->count;
             self->data = p;
@@ -55,14 +55,14 @@ __attribute__((always_inline)) static inline void InsertItem12(base::global::CRn
             u32 grown = (n / self->step + 1) * self->step;
             if (cap < grown) {
                 UnkItem12* q =
-                    static_cast<UnkItem12*>(self->allocator->vf_0x40((u64)grown * sizeof(UnkItem12), 8, self->flags));
+                    static_cast<UnkItem12*>(self->allocator->Allocate((u64)grown * sizeof(UnkItem12), 8, self->flags));
                 if (UnkItem12* src = self->data) {
                     UnkItem12* dst = q;
                     for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
                         new (dst) UnkItem12(static_cast<UnkItem12&&>(*src));
                         src->~UnkItem12();
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = q;
                 self->capacity = grown;

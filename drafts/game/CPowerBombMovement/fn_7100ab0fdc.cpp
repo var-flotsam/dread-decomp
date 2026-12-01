@@ -180,7 +180,7 @@ struct UnkPowerBombMovement_lab0fdc {
         UnkPbTileNode_lab0fdc** bucket = Bucket(id);
         UnkPbTileNode_lab0fdc* first = *bucket;
         UnkPbTileNode_lab0fdc* node =
-            new (allocator->vf_0x40(sizeof(UnkPbTileNode_lab0fdc), 8, allocFlags)) UnkPbTileNode_lab0fdc(id, handle);
+            new (allocator->Allocate(sizeof(UnkPbTileNode_lab0fdc), 8, allocFlags)) UnkPbTileNode_lab0fdc(id, handle);
         node->chain = first;
         *bucket = node;
         if (!head) {

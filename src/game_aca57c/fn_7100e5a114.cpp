@@ -77,22 +77,22 @@ void fn_7100e5a114(UnkRecordTable* self) {
     if (self->count == self->capacity)
         return;
     UnkRecord60* records =
-        static_cast<UnkRecord60*>(self->allocator->vf_0x40((u64)self->count * sizeof(UnkRecord60), 8, self->flags));
-    UnkTableId* ids = static_cast<UnkTableId*>(self->allocator->vf_0x40((u64)self->count * sizeof(UnkTableId), 8, self->flags));
+        static_cast<UnkRecord60*>(self->allocator->Allocate((u64)self->count * sizeof(UnkRecord60), 8, self->flags));
+    UnkTableId* ids = static_cast<UnkTableId*>(self->allocator->Allocate((u64)self->count * sizeof(UnkTableId), 8, self->flags));
     if (UnkRecord60* old = self->values) {
         UnkRecord60* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
             new (dst) UnkRecord60(static_cast<UnkRecord60&&>(*old));
             fn_7100e4a1d0(old);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkTableId* old = self->keys) {
         for (u64 i = 0; (u32)i < self->count; ++i, ++old) {
             new (&ids[i]) UnkTableId(*old);
             old->~UnkTableId();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;

@@ -30,7 +30,7 @@ void fn_7101130010(UnkReflValueArray* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkReflValue* values =
-        static_cast<UnkReflValue*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkReflValue), 8, self->flags));
+        static_cast<UnkReflValue*>(self->allocator->Allocate((u64)capacity * sizeof(UnkReflValue), 8, self->flags));
     UnkReflValue* src = self->data;
     if (src) {
         if (self->count) {
@@ -56,7 +56,7 @@ void fn_7101130010(UnkReflValueArray* self, u32 capacity) {
             }
             src = self->data;
         }
-        self->allocator->vf_0x48(src);
+        self->allocator->Free(src);
     }
     self->data = values;
     self->capacity = capacity;

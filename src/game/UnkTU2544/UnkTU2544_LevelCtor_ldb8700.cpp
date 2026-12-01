@@ -59,13 +59,13 @@ static inline void AddItem(CRntVector<UnkRushLevelItem_db8700>& items, const Unk
     UnkRushLevelItem_db8700* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkRushLevelItem_db8700*>(
-            items.allocator->vf_0x40((u64)new_capacity * sizeof(UnkRushLevelItem_db8700), 8, items.flags));
+            items.allocator->Allocate((u64)new_capacity * sizeof(UnkRushLevelItem_db8700), 8, items.flags));
         if (items.data) {
             UnkRushLevelItem_db8700* dst = p;
             UnkRushLevelItem_db8700* src = items.data;
             for (u32 i = 0; i < items.count; ++i)
                 *dst++ = *src++;
-            items.allocator->vf_0x48(items.data);
+            items.allocator->Free(items.data);
         }
         n = items.count;
         items.data = p;

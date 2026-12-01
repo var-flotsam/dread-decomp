@@ -37,7 +37,7 @@ UnkCacheEntry_l0862c4* fn_71000862c4(UnkCacheSet_l0862c4* set, const UnkCacheKey
     if (flags & 1)
         entry->flag = 1;
     set->version++;
-    auto* node = static_cast<UnkCacheNode_l0862c4*>(set->node_allocator->vf_0x40(0x18, 8, set->node_flags));
+    auto* node = static_cast<UnkCacheNode_l0862c4*>(set->node_allocator->Allocate(0x18, 8, set->node_flags));
     if (node) {
         node->key = *key;
         node->value = entry;

@@ -80,19 +80,19 @@ __attribute__((always_inline)) static inline void Reserve(UnkOuterMap* self, u32
     if (self->capacity >= capacity)
         return;
     auto* values =
-        static_cast<UnkInnerMap*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkInnerMap), 8, self->flags));
-    auto* keys = static_cast<UnkKeyId*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkKeyId), 8, self->flags));
+        static_cast<UnkInnerMap*>(self->allocator->Allocate((u64)capacity * sizeof(UnkInnerMap), 8, self->flags));
+    auto* keys = static_cast<UnkKeyId*>(self->allocator->Allocate((u64)capacity * sizeof(UnkKeyId), 8, self->flags));
     if (UnkInnerMap* src = self->values) {
         UnkInnerMap* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkInnerMap(static_cast<UnkInnerMap&&>(*src));
             Clear(src);
             if (src->keys)
-                src->allocator->vf_0x48(src->keys);
+                src->allocator->Free(src->keys);
             if (src->values)
-                src->allocator->vf_0x48(src->values);
+                src->allocator->Free(src->values);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkKeyId* old = self->keys) {
         u64 j = 0;
@@ -100,7 +100,7 @@ __attribute__((always_inline)) static inline void Reserve(UnkOuterMap* self, u32
             new (&keys[j]) UnkKeyId(static_cast<UnkKeyId&&>(*old));
             old->~UnkKeyId();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -137,9 +137,9 @@ struct UnkRecordMap : UnkInnerMap {
     __attribute__((always_inline)) ~UnkRecordMap() {
         ClearRecordMap(this);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 struct UnkRecordMaps {
@@ -207,18 +207,18 @@ void fn_710027f9d0(base::global::CRntVector<UnkNavLoadMap<UnkNavLoadMap<base::gl
     if (v->capacity >= capacity)
         return;
     auto* data =
-        static_cast<UnkInnerMap*>(v->allocator->vf_0x40((u64)capacity * sizeof(UnkInnerMap), 8, v->flags));
+        static_cast<UnkInnerMap*>(v->allocator->Allocate((u64)capacity * sizeof(UnkInnerMap), 8, v->flags));
     if (UnkInnerMap* src = v->data) {
         UnkInnerMap* dst = data;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
             new (dst) UnkInnerMap(static_cast<UnkInnerMap&&>(*src));
             fn_710027f8ac(reinterpret_cast<UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLoadPathRecord>>>*>(src));
             if (src->keys)
-                src->allocator->vf_0x48(src->keys);
+                src->allocator->Free(src->keys);
             if (src->values)
-                src->allocator->vf_0x48(src->values);
+                src->allocator->Free(src->values);
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = data;
     v->capacity = capacity;
