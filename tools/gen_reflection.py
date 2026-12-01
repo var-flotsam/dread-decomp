@@ -837,8 +837,16 @@ def keyed_getters() -> tuple[dict[int, tuple[str, str]], frozenset[str]]:
 def types_by_type(text: str, keyed: dict[int, tuple[str, str]], enums: frozenset[str] = frozenset()) -> str:
     """`text` with each call of a type-keyed getter (keyed_getters) written by its type: &PrimitiveType<T>::Get()
     or PointerType<T>::Get(). T's declarations and an explicit instantiation declaration go after the file's
-    includes, so that the call stays a call, as in the original; the getter's own declaration goes."""
-    used = {int(a, 16) for a in re.findall(r"\bfn_([0-9a-f]{10})\(\)", text)} & set(keyed)
+    includes, so that the call stays a call, as in the original; the getter's own declaration goes. A getter only
+    declared (the field macros already wrote its uses by name) loses its declaration and brings nothing."""
+    getter_decl = re.compile(r"(?:const )?(?:base::reflection::)?CType\* fn_([0-9a-f]{10})\(\);")
+    code = [line for line in text.split(chr(10)) if not getter_decl.fullmatch(line)]
+    used = {int(a, 16) for line in code for a in re.findall(r"\bfn_([0-9a-f]{10})\(\)", line)} & set(keyed)
+    named = {int(a, 16) for line in code for a in re.findall(r"\bfn_([0-9a-f]{10})\b", line)}
+    unused = [line for line in text.split(chr(10)) if (m := getter_decl.fullmatch(line))
+              and int(m.group(1), 16) in keyed and int(m.group(1), 16) not in named]
+    if unused:
+        text = chr(10).join(line for line in text.split(chr(10)) if line not in unused)
     if not used:
         return text
     first: list[str] = []

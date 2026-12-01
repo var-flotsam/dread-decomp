@@ -307,6 +307,15 @@ class TypesByType(unittest.TestCase):
         self.assertIn("const base::reflection::CType* fn_7100000100();", out)
         self.assertIn("g<&fn_7100000100>(&base::reflection::PrimitiveType<float>::Get())", out)
 
+    def test_a_getter_only_declared_loses_its_declaration(self):
+        # the field macros wrote its uses by name: nothing calls it, so nothing about its type is added
+        text = "\n".join(['#include "a.h"', "const base::reflection::CType* fn_7100000100();",
+                          "const base::reflection::CType* fn_7100000400();",
+                          'DREAD_REFLECTED_FIELD_OF("float", "fSpeed", 0x10);'])
+        self.assertEqual(gr.types_by_type(text, self.KEYED),
+                         "\n".join(['#include "a.h"', "const base::reflection::CType* fn_7100000400();",
+                                    'DREAD_REFLECTED_FIELD_OF("float", "fSpeed", 0x10);']))
+
     def test_nothing_keyed_leaves_the_text(self):
         self.assertEqual(gr.types_by_type("int x = fn_7100000400();", self.KEYED), "int x = fn_7100000400();")
 
