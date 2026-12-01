@@ -47,10 +47,9 @@ struct UnkPathIterValue {
     s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
 
     __attribute__((always_inline)) ~UnkPathIterValue() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             value.~Value();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

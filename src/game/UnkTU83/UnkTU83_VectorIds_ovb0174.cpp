@@ -327,7 +327,7 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
             base::global::StringPoolEntry* d = other->ids[i].data;
-            __builtin_memcpy(&self->ids[i], &d, sizeof(d));
+            self->ids[i].data = d;
             if (&g_string_pool->empty != d)
                 ++d->ref_count;
         }

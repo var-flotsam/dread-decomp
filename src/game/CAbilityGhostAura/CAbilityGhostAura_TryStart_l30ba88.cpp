@@ -15,6 +15,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreGhostAuraTrack.h"
 #include "types.h"
 
 struct UnkPart;
@@ -75,10 +76,6 @@ struct UnkGhostAuraLink_l30ba88 {
     UnkGhostAuraMeterHolder_l30ba88* meters;  // 0xe8
 };
 
-struct UnkIgnoreTrack_l30ba88 {
-    u8 pad_0x0[0x18];
-    bool ignore;  // 0x18
-};
 
 struct UnkSuitPlayer_l30ba88 {
     u8 pad_0x0[0x270];
@@ -133,7 +130,7 @@ void fn_710030ba88(UnkGhostAura_l30ba88* self, u32 arg) {
     bool not_full = meter ? !(meter->value >= meter->max) : true;
     UnkTrackQuery query = {fn_7100d0b788(), nullptr, -1.0f};
     fn_710117b08c(animation, &query);
-    bool ignored = query.result ? reinterpret_cast<UnkIgnoreTrack_l30ba88*>(query.result)->ignore : false;
+    bool ignored = query.result ? static_cast<CCharClassIgnoreGhostAuraTrack*>(query.result)->bCancelAbility : false;
     self->field_0x49b = self->field_0x49b ? not_full : 0;
     if (!movement || ignored || self->state != 0)
         return;

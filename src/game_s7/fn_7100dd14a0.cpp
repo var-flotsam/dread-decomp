@@ -31,13 +31,11 @@ extern f32 g_unk_7101aa94a0;
 extern f32 g_unk_7101aa94a8;
 extern f32 g_unk_7101aa94ac;
 extern StrIdBase g_unk_71727bca38;
-extern UnkEnumType g_unk_71727bcb40;
 extern UnkPropertyEx<> g_unk_71727bca40;
 extern void* g_unk_7101aa94d8[];
 void fn_7100dcfb6c(void* p);
 void fn_7100db464c(void* p);
 extern UnkPropertyEx<> g_unk_71727bca80;
-extern UnkPropertyEx<> g_unk_71727bcb00;
 void fn_7100db49e4(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);
 void fn_7100db4718();
 extern char g_unk_71727bcc78[];
@@ -109,9 +107,6 @@ extern void* g_unk_7101aa9530[];
 extern void* g_unk_7101aa9560[];
 extern void* g_unk_7101aa9588[];
 void fn_7100db78b0(void* self);  // its destructor, as registered
-extern StrIdBase g_unk_71727bd268;
-extern StrIdBase g_unk_71727bd280;
-extern StrIdBase g_unk_71727bd298;
 
 void InitBossRushManagerStatics() {
     InitHeaderIds(&g_unk_71727bdb68.ids);

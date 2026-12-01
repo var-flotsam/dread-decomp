@@ -22,7 +22,7 @@ struct UnkShapeList2_b0217 {
 
 UnkBox6_b0217 fn_7100d6211c(UnkShapeList2_b0217* self, const void* transform) {
     UnkBox6_b0217 r;
-    __builtin_memset(&r, 0, sizeof(r));
+    r = {};
     if (self->count) {
         r.min_x = 3.4028235e38f;
         r.min_y = 3.4028235e38f;

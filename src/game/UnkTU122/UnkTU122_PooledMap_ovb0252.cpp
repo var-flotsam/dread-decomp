@@ -41,7 +41,9 @@ struct UnkDeletable_b0252 {
 };
 
 struct UnkResourceHolder_b0252 {
-    u8 pad_0x0[0x10];
+    u8 pad_0x0[8];
+    u8 field_0x8;  // the map node, passed by address
+    u8 pad_0x9[7];
     UnkCountedResource* resource;  // 0x10
     u8 pad_0x18[8];
     UnkDeletable_b0252 sub;  // 0x20
@@ -66,9 +68,9 @@ void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkReso
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), name);
     void* node = nullptr;
     if (object) {
-        fn_710020d32c(reinterpret_cast<char*>(object) + 0x20);
+        fn_710020d32c(reinterpret_cast<char*>(&object->sub));
         Assign(&object->resource, resource);
-        node = reinterpret_cast<u8*>(object) + 8;
+        node = &object->field_0x8;
         if (resource) {
             Assign(&object->second, resource);
             object->sub.Refresh();

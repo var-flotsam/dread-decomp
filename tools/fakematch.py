@@ -37,11 +37,24 @@ Kinds:
                     (a cast says that). Not counted: a value or a pointer to it (`u64 key; const u64* key_ref;`),
                     a float beside an integer (a bit cast), arrays and aggregates (storage of one of several
                     kinds). In a function, a hit in that function; in a type of the file, a hit in each function
-                    of the file that reaches the union: by a member's name after `.` or `->` (by the union's own
-                    name when it has one, or its variable's), or by the bare name in a function of that type
+                    of the file that reaches the union: by a member's name after `.` or `->` when the function
+                    names its type or a type of the file that holds one by value, derives from it or aliases it,
+                    through a pointer the file declares to point at one (`counted->ref_count`), by the union's
+                    own name when it has one, or by the bare name in a function of that type
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
 are also totalled in bytes, so the report gives "matched bytes in functions with a fake-match form".
+
+A steering form (tools/progress.py's STEERING) in an inline function of the file (defined in its type,
+declared `inline` or always inline, or a template), or in any function of a file-local header (a header under
+src/ the file includes, not one under include/), is also a hit in each function of the file that calls it,
+`via` that helper, and a helper that calls one is a helper in turn. A call is the helper's name followed by
+`(`; a constructor, destructor or operator, called without its name, is called by a function that names a
+type of the file carrying the helper's type (holding one, deriving from it, an alias of it) and builds one
+(a constructor), builds, deletes or destroys one (a destructor), or uses the operator; for `operator=`, on
+something the text shows is of that type: a name declared with it, a pointer to it dereferenced, or a call's
+result (`self->Element() = ...`). The text has no types, so these are a bound, not a proof: a helper of the
+same name elsewhere, or an assignment through a call to another type, counts too.
 
 Usage:
   python tools/fakematch.py                     # counts per kind; exit 0
@@ -108,6 +121,7 @@ class Hit:
     line: int
     kind: str
     function: str | None
+    via: str | None = None   # for a hit by a call: the inline function of the file the form is in
 
 
 def strip_comments(text: str) -> str:
@@ -195,6 +209,8 @@ _TYPE_BLOCK = re.compile(r"^(?:template\s*<[^{}]*>\s*)?(?:typedef\s+)?(struct|cl
 _OTHER_BLOCK = re.compile(r"^(?:namespace|enum|extern)\b")
 _BODY_END = re.compile(r"(?:\)|\bconst|\boverride|\bfinal|\bnoexcept|\bvolatile|&)\s*$")
 _ACCESS = re.compile(r"^\s*(?:(?:public|private|protected)\s*:(?!:)\s*)+")
+# A function's name in its head: qualified, a destructor, or an operator (`operator=`, `operator()`).
+_FUNC_NAME = re.compile(r"((?:[A-Za-z_]\w*\s*::\s*)*(?:operator\s*(?:\(\)|[^\s(]+)|~?[A-Za-z_]\w*))\s*\(")
 _WIDTHS = {"bool": 1, "char": 1, "u8": 1, "s8": 1, "int8_t": 1, "uint8_t": 1, "short": 2, "u16": 2, "s16": 2,
            "int16_t": 2, "uint16_t": 2, "int": 4, "u32": 4, "s32": 4, "int32_t": 4, "uint32_t": 4, "long": 8,
            "u64": 8, "s64": 8, "int64_t": 8, "uint64_t": 8, "uintptr_t": 8, "intptr_t": 8, "uptr": 8, "size_t": 8}
@@ -208,6 +224,30 @@ class Block:
     name: str         # the function's or type's name as written ("" when none)
     head: int         # the offset its head starts at (after the `;`, `{` or `}` before it)
     parent: int       # the index of the block it is in, -1 at file scope
+
+
+_NOT_A_FUNCTION = frozenset("void bool char short int long float double unsigned signed auto const if for while switch "
+                            "return sizeof alignof decltype static_cast reinterpret_cast const_cast typeid".split())
+
+
+def _function_name(head: str) -> str:
+    """The name a function's head defines: after its attributes and its template parameters, the first name
+    before a `(` that is not a type or keyword (`void (*f)(T*)` in a parameter is none)."""
+    h = _ATTR.sub("", head).lstrip()
+    while h.startswith("template"):
+        i, depth = h.find("<"), 0
+        if i < 0:
+            break
+        for j in range(i, len(h)):
+            depth += {"<": 1, ">": -1}.get(h[j], 0)
+            if depth == 0:
+                break
+        h = h[j + 1:].lstrip()
+    for m in _FUNC_NAME.finditer(h):
+        name = re.sub(r"\s+", "", m.group(1))
+        if name.split("::")[-1] not in _NOT_A_FUNCTION:
+            return name
+    return ""
 
 
 def blocks(code: str) -> list[Block]:
@@ -228,8 +268,7 @@ def blocks(code: str) -> list[Block]:
             elif _OTHER_BLOCK.match(h) or "(" not in h:
                 kind, name = "other", ""
             elif _BODY_END.search(h) or re.search(r"->\s*[\w:<>*&\s]+$", h):
-                kind, m = "function", re.search(r"(~?[A-Za-z_][\w:~]*)\s*\(", _ATTR.sub("", h))
-                name = m.group(1) if m else ""
+                kind, name = "function", _function_name(h)
             else:
                 kind, name = "other", ""   # an initializer brace (`: id{}`, `x(1, {2})`)
             out.append(Block(i, len(code), kind, name, head, stack[-1] if stack else -1))
@@ -434,7 +473,29 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 if m:
                     hits.append(Hit(path, start + body[:m.start()].count("\n"), "inlining", name))
     hits += union_hits(path, code, lineno, owner)
+    hits += helpers_of(path, code, hits, header=not path.endswith((".cpp", ".c")),
+                       given=local_header_helpers(path, text, tags), lineno=lineno)[1]
     return sorted(hits, key=lambda h: (h.line, h.kind))
+
+
+def carriers_of(code: str, found: list[Block], tail: str, by_value: bool = False) -> set[str]:
+    """`tail` (a type's name) and the names of `code` that carry one: a type of the file whose block names one
+    (holds one, derives from one), an alias of one (`using X = ...`, `typedef ... X;`). Empty for no type.
+    by_value: only a type that holds one by value or derives from one, not one that holds a pointer to one."""
+    carriers = {tail} if tail else set()
+    while tail:
+        any_ = r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
+        held = re.compile(any_ + r"\s*(?:<[^<>;{}]*>\s*)?[A-Za-z_]\w*\s*[;\[=,{]"
+                          if by_value else any_)
+        base = re.compile(r":[^{;]*" + any_)
+        more = {b.name.split("::")[-1] for b in found if b.kind == "type" and b.name
+                and (held.search(code[b.start:b.end]) or base.search(code[b.head:b.start]))}
+        more |= set(re.findall(r"\busing\s+(\w+)\s*=[^;]*" + any_, code))
+        more |= set(re.findall(r"\btypedef\b[^;{}]*" + any_ + r"[^;{}]*?\b(\w+)\s*;", code))
+        if more <= carriers:
+            break
+        carriers |= more
+    return carriers
 
 
 def union_hits(path: str, code: str, lineno, owner) -> list[Hit]:
@@ -471,31 +532,30 @@ def union_hits(path: str, code: str, lineno, owner) -> list[Hit]:
             continue
         home = next((b.name for b in outer if b.kind == "type" and b.name), "")
         hits.append(Hit(path, ln, "union", f"{home.split('::')[-1]}::(member)" if home else owner(ln)))
-        rx = []
-        if dotted:
-            rx.append(r"(?:\.|->)\s*(?:" + "|".join(map(re.escape, dotted)) + r")\b")
+        rx = []   # what reaches it in any function
+        gated = r"(?:\.|->)\s*(?:" + "|".join(map(re.escape, dotted)) + r")\b" if dotted else None
         if own:
             rx.append(r"\b(?:" + "|".join(map(re.escape, own)) + r")\b")
         tail = home.split("::")[-1]
         # A member's name reaches it only in a function that names its type, or a type of the file that holds
-        # one, derives from it or is an alias of it (a name such as `id` is no proof alone).
-        carriers = {tail} if tail else set()
-        while tail:
-            more = {b.name.split("::")[-1] for b in found if b.kind == "type" and b.name
-                    and re.search(r"\b(?:" + "|".join(map(re.escape, carriers)) + r")\b", code[b.head:b.end])}
-            more |= set(re.findall(r"\busing\s+(\w+)\s*=[^;]*\b(?:" + "|".join(map(re.escape, carriers)) + r")\b", code))
-            if more <= carriers:
-                break
-            carriers |= more
+        # one by value, derives from it or is an alias of it (a name such as `id` is no proof alone), or through
+        # a pointer of the file declared to point at one (`counted->ref_count`).
+        carriers = carriers_of(code, found, tail, by_value=True)
         named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b") if carriers else None
+        if dotted and carriers:
+            ptrs = set(re.findall(r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b\s*\*+\s*(?:const\s+)?"
+                                  r"([A-Za-z_]\w*)\s*[;,=)\[]", code))
+            if ptrs:
+                rx.append(r"\b(?:" + "|".join(map(re.escape, sorted(ptrs))) + r")\s*->\s*(?:"
+                          + "|".join(map(re.escape, dotted)) + r")\b")
         for i, b in funcs:
             if b.start <= pos < b.end:
                 continue
             text = code[b.head:b.end]
-            if dotted and not own and named is not None and not named.search(text) and not any(
-                    a.kind == "type" and a.name.split("::")[-1] in carriers for a in chain(b.parent)):
-                continue
             pats = list(rx)
+            if gated and (own or named is None or named.search(text) or any(
+                    a.kind == "type" and a.name.split("::")[-1] in carriers for a in chain(b.parent))):
+                pats.append(gated)
             if bare and tail and (any(a.kind == "type" and a.name.split("::")[-1] == tail for a in chain(b.parent))
                                   or re.search(r"\b" + re.escape(tail) + r"\s*::\s*~?\w+\s*$", b.name)):
                 pats.append(r"(?<![\w.>])(?:" + "|".join(map(re.escape, bare)) + r")\b")
@@ -503,6 +563,191 @@ def union_hits(path: str, code: str, lineno, owner) -> list[Hit]:
             if m:
                 hits.append(Hit(path, lineno(b.head + m.start()), "union", b.name or owner(lineno(b.start))))
     return hits
+
+
+@dataclass(frozen=True)
+class Helper:
+    """An inline function with a steering form (directly, or by a call of another): what reaches its body."""
+    name: str            # its own name, unqualified (`AssignId`, `operator=`, `~UnkElement`)
+    type: str            # the type it is a member of ("" for a free function)
+    kinds: frozenset     # the steering kinds in it
+
+
+def _steering_kinds() -> tuple[str, ...]:
+    from progress import STEERING
+    return STEERING
+
+
+def _is_inline(code: str, found: list[Block], b: Block) -> bool:
+    """A function a call inlines as source would: defined in its type, or declared `inline` (or always inline),
+    or a template."""
+    k = b.parent
+    while k >= 0:
+        if found[k].kind == "type":
+            return True
+        k = found[k].parent
+    return bool(re.search(r"\binline\b|\balways_inline\b|\btemplate\b", code[b.head:b.start]))
+
+
+def _member_of(found: list[Block], b: Block) -> str:
+    """The type `b` is a member function of: the type it is defined in, or its name's qualifier."""
+    k = b.parent
+    while k >= 0:
+        if found[k].kind == "type" and found[k].name:
+            return found[k].name.split("::")[-1]
+        k = found[k].parent
+    parts = b.name.split("::")
+    return parts[-2] if len(parts) > 1 else ""
+
+
+def _call(h: Helper, carriers: set[str], code: str):
+    """How a function's text calls the helper `h` (a function of the text that gives the offset of the call, or
+    None): by its name, or, for a constructor, destructor or operator (called without its name), by naming a
+    type that carries `h.type` and doing what calls it: building one, destroying one, the operator."""
+    if not h.name.startswith("operator") and h.name.lstrip("~") != h.type:
+        by_name = re.compile(r"(?<![\w~])" + re.escape(h.name) + r"\s*\(")
+        return lambda text: (lambda m: m.start() if m else None)(by_name.search(text))
+    if not carriers:
+        return lambda text: None
+    types = r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
+    built = r"\bnew\b[^;]*?" + types + "|" + types + r"(?:\s*[({]|\s+[A-Za-z_]\w*\s*[;({=\[])"
+    if h.name == h.type:   # a constructor: an object of it built
+        rx = re.compile(built)
+    elif h.name.startswith("~"):   # a destructor: built, deleted or destroyed by name
+        rx = re.compile(built + r"|\bdelete\b|~\s*" + types)
+    else:
+        op = h.name[len("operator"):].strip()
+        rx = re.compile({"=": r"(?<![=!<>+\-*/%&|^])=(?!=)", "()": r"\)\s*\("}.get(op, re.escape(op) or types))
+    named = re.compile(types)
+    # For an assignment: what it assigns to must be of the type, as far as the text shows: a name the file
+    # declares with a carrying type by value or reference (`x = `, `a.x = `), a pointer so declared and
+    # dereferenced (`*p = `, `p[i] = `), or a call's result (`self->Element() = `: no declaration says otherwise).
+    # A declaration with an initializer (`T* p = ...`) is no assignment.
+    declared = re.compile(types + r"\s*(?:<[^<>;{}]*>\s*)?(?:const\s*)?([*&]*)\s*(?:const\s+)?([A-Za-z_]\w*)\s*[;,=)({\[]")
+    values = {n for s, n in declared.findall(code) if "*" not in s}
+    pointers = {n for s, n in declared.findall(code) if "*" in s}
+
+    def assigns(lhs: str) -> bool:
+        if lhs.endswith(")"):
+            return True
+        indexed = lhs.endswith("]")
+        if indexed:
+            lhs = re.sub(r"\[[^\[\]]*\]$", "", lhs).rstrip()
+        last = re.search(r"([A-Za-z_]\w*)$", lhs)
+        if not last:
+            return False
+        name, before = last.group(1), lhs[:last.start()].rstrip()
+        if before.endswith((".", "->")):
+            return name in values or (indexed and name in pointers)
+        if re.search(r"[\w>&*]$", before) and not re.search(r"(?:^|[^\w])(?:[;{}(,=?:]|return)\s*\*$", before):
+            return False   # a declaration (`T x = `, `T* p = `)
+        if before.endswith("*"):
+            return name in pointers
+        return name in values or (indexed and name in pointers)
+
+    def find(text: str) -> int | None:
+        if not named.search(text):
+            return None
+        if h.name != "operator=":
+            m = rx.search(text)
+            return m.start() if m else None
+        for m in rx.finditer(text):
+            if assigns(text[:m.start()].rstrip()):
+                return m.start()
+        return None
+    return find
+
+
+_LOCAL_HELPERS: dict[Path, list[Helper]] = {}
+
+
+def local_header_helpers(path: str, code: str, tags: set[str] | None = None) -> list[Helper]:
+    """The steering helpers of the file-local headers `code` (the file `path`) includes: a header under src/
+    beside it, not one under include/ (whose forms the headline does not follow). `tags`: as scan_text's."""
+    out: list[Helper] = []
+    root = ROOT.resolve()
+    base = (root / path).parent
+    for inc in re.findall(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', code, re.M):
+        p = (base / inc).resolve()
+        try:
+            p.relative_to(root / "src")
+        except ValueError:
+            continue
+        if not p.is_file():
+            continue
+        if p not in _LOCAL_HELPERS:
+            _LOCAL_HELPERS[p] = []   # an include cycle sees none
+            text = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
+            rel = p.relative_to(root).as_posix()
+            _LOCAL_HELPERS[p] = helpers_of(rel, strip_comments(text), scan_text(rel, text, tags), header=True)[0]
+        out += _LOCAL_HELPERS[p]
+    return out
+
+
+def helpers_of(path: str, code: str, hits: list[Hit], header: bool = False, given: list[Helper] | None = None,
+               lineno=None) -> tuple[list[Helper], list[Hit]]:
+    """(the steering helpers of `code`, the hits its functions get by calling one): a helper is an inline
+    function of the file (every function of a header) with a steering form in it, or with a call of a helper
+    (`given`: those of its file-local headers). Each function of the file that calls one gets a hit of each of
+    its kinds, `via` the helper, at the call."""
+    steering = set(_steering_kinds())
+    found = blocks(code)
+    line_of = [0] + [k + 1 for k, ch in enumerate(code) if ch == "\n"]
+    if lineno is None:
+        import bisect
+        lineno = lambda pos: bisect.bisect_right(line_of, pos)   # noqa: E731
+    funcs = []
+    for b in found:
+        if b.kind != "function":
+            continue
+        k, nested = b.parent, False
+        while k >= 0:
+            nested |= found[k].kind == "function"
+            k = found[k].parent
+        if not nested:
+            first = b.head + len(code[b.head:b.start]) - len(code[b.head:b.start].lstrip())
+            funcs.append((b, lineno(first), lineno(b.end - 1)))
+    direct: dict[int, set[str]] = defaultdict(set)
+    for h in hits:
+        if h.kind in steering and h.via is None:
+            for i, (b, lo, hi) in enumerate(funcs):
+                if lo <= h.line <= hi:
+                    direct[i].add(h.kind)
+                    break
+    helpers = list(given or [])
+    for i, kinds in direct.items():
+        b = funcs[i][0]
+        if header or _is_inline(code, found, b):
+            helpers.append(Helper(b.name.split("::")[-1], _member_of(found, b), frozenset(kinds)))
+    out: list[Hit] = []
+    done: set[int] = set()
+    calls: dict[Helper, object] = {}
+    changed = True
+    while changed:
+        changed = False
+        for i, (b, lo, hi) in enumerate(funcs):
+            if i in done:
+                continue
+            own = b.name.split("::")[-1]
+            text = code[b.head:b.end]
+            reached: set[str] = set()
+            for h in list(helpers):
+                if h.name == own and h.type == _member_of(found, b):
+                    continue   # itself
+                if h not in calls:
+                    calls[h] = _call(h, carriers_of(code, found, h.type), code)
+                at = calls[h](text)
+                if at is None:
+                    continue
+                for kind in sorted(h.kinds - direct.get(i, set()) - reached):
+                    out.append(Hit(path, lineno(b.head + at), kind, b.name, via=h.name))
+                reached |= h.kinds
+            if reached:
+                done.add(i)
+                if (header or _is_inline(code, found, b)) and i not in direct:
+                    helpers.append(Helper(own, _member_of(found, b), frozenset(reached)))
+                    changed = True
+    return helpers, out
 
 
 def hand_written(paths: list[Path]) -> list[Path]:
@@ -732,7 +977,7 @@ def main() -> int:
     if args.list:
         for h in hits:
             if args.kind in (None, h.kind):
-                print(f"{h.path}:{h.line}  {h.kind:18}  {h.function or '?'}")
+                print(f"{h.path}:{h.line}  {h.kind:18}  {h.function or '?'}" + (f"  (via {h.via})" if h.via else ""))
         return 1 if args.strict and any(h.kind == "barrier-no-comment" for h in hits) else 0
 
     table = sizes()

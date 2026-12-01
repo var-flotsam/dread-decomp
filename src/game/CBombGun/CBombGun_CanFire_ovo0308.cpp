@@ -20,6 +20,7 @@
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2734.h"
+#include "reflected/CCharClassTweakBombCharClassTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -85,7 +86,7 @@ bool fn_7100830d38(UnkBombGun_b0266* self) {
     UnkSubAreaGuiCache* cache = GuiCache_ovb0266();
     s32 count;
     if (!no_track)
-        count = fn_710119db04(cache, &query.result->sources);
+        count = fn_710119db04(cache, &static_cast<CCharClassTweakBombCharClassTrack*>(query.result)->sCharClass);
     else
         count = fn_710119db04(cache, &GameManagerIdTable().field_0x980);
     if (!base_ok)
