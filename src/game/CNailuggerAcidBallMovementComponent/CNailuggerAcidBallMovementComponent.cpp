@@ -18,8 +18,13 @@ struct UnkNailuggerAcidBallRequest {
 
 extern CStrId g_unk_71726f8838 __attribute__((visibility("hidden")));
 
+struct UnkNailuggerAcidBallTunable_7100626c90 {
+    u8 pad_0x0[0x41c];
+    f32 field_0x41c;  // 0x41c
+};
+
 void CNailuggerAcidBallMovementComponent_FillSpitDamageRequest(void* self, UnkNailuggerAcidBallRequest* request) {
     fn_71008c1538(reinterpret_cast<UnkRequest*>(request),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x41c));
+                  reinterpret_cast<const UnkNailuggerAcidBallTunable_7100626c90&>(g_unk_7172716160).field_0x41c);
     request->id = g_unk_71726f8838;
 }

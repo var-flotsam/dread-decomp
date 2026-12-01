@@ -41,6 +41,14 @@ struct UnkTimerF_7101192944 {
     f32 fade;                            // +0x34
 };
 
+// Calls the stored callback with its argument, then clears it.
+static inline void FireCallbackOnce(UnkCallback_7101192944* cb) {
+    if (void (*fn)(void*) = cb->fn) {
+        fn(cb->arg);
+        *cb = UnkCallback_7101192944();
+    }
+}
+
 f32 fn_7101192944(UnkTimerF_7101192944* self, f32 dt) {
     f32 t = self->elapsed + dt;
     self->elapsed = t;
@@ -63,12 +71,7 @@ f32 fn_7101192944(UnkTimerF_7101192944* self, f32 dt) {
         if (n && n->field_0x10)
             fn_7100b8538c(static_cast<UnkUnit2728Target*>(n->field_0x10));
         self->field_0x28 = 0;
-        if (void (*fn)(void*) = self->callback.fn) {
-            UnkCallback_7101192944* cb = &self->callback;
-            asm("" : "+r"(cb));
-            fn(cb->arg);
-            *cb = UnkCallback_7101192944{};
-        }
+        FireCallbackOnce(&self->callback);
     }
     self->total += dt;
     return self->total;

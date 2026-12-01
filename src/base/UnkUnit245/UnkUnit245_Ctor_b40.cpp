@@ -5,22 +5,49 @@
 #include "game/UnkTU308.h"
 #include "types.h"
 
+struct UnkSphere_71001bb60c {
+    u8 pad_0x0[0x50];
+};
+
+struct UnkObj_71001bb60c {
+    u64 field_0x0;                      // 0x0
+    u32 field_0x8;                      // 0x8
+    u8 pad_0xc[4];
+    void* field_0x10;                   // 0x10
+    u32 field_0x18;                     // 0x18
+    u8 pad_0x1c[4];
+    UnkSphere_71001bb60c field_0x20;    // 0x20
+    u8 field_0x70;                      // 0x70
+    u8 pad_0x71[3];
+    f32 field_0x74;                     // 0x74
+    u32 field_0x78;                     // 0x78
+    f32 field_0x7c;                     // 0x7c
+    u64 field_0x80;                     // 0x80
+    u64 field_0x88;                     // 0x88
+    u32 field_0x90;                     // 0x90
+    u8 pad_0x94[4];
+    u64 field_0x98;                     // 0x98
+    u64 field_0xa0;                     // 0xa0
+    u64 field_0xa8;                     // 0xa8
+};
+
 void fn_71001bb60c(char* self) {
-    *(u64*)(self + 0x0) = 0;
-    *(u32*)(self + 0x8) = 0xffffffff;
-    *(u32*)(self + 0x18) = 0;
-    *(u64*)(self + 0x10) = 0;
-    fn_710021685c(self + 0x20);
-    *(u8*)(self + 0x70) = 0;
-    *(f32*)(self + 0x74) = 1.0f;
-    *(u32*)(self + 0x78) = 0;
-    *(f32*)(self + 0x7c) = 1.0f;
-    *(u64*)(self + 0x80) = 0;
-    *(u64*)(self + 0x88) = 0;
-    *(u32*)(self + 0x90) = 2;
-    *(u64*)(self + 0x98) = 0;
-    *(u64*)(self + 0xa0) = 0;
-    *(u64*)(self + 0xa8) = 0;
-    *(char**)(self + 0x10) = self;
-    *(u64*)(self + 0x0) = 0x100004000;
+    UnkObj_71001bb60c* obj = reinterpret_cast<UnkObj_71001bb60c*>(self);
+    obj->field_0x0 = 0;
+    obj->field_0x8 = 0xffffffff;
+    obj->field_0x18 = 0;
+    obj->field_0x10 = nullptr;
+    fn_710021685c(&obj->field_0x20);
+    obj->field_0x70 = 0;
+    obj->field_0x74 = 1.0f;
+    obj->field_0x78 = 0;
+    obj->field_0x7c = 1.0f;
+    obj->field_0x80 = 0;
+    obj->field_0x88 = 0;
+    obj->field_0x90 = 2;
+    obj->field_0x98 = 0;
+    obj->field_0xa0 = 0;
+    obj->field_0xa8 = 0;
+    obj->field_0x10 = obj;
+    obj->field_0x0 = 0x100004000;
 }
