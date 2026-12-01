@@ -9,6 +9,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkArray_b218.h"
+#include "game/UnkBBElement_b218.h"
 #include "game/UnkMap_b218.h"
 #include "game/UnkPartArray_b218.h"
 #include "game/UnkRecord_b218.h"
@@ -101,13 +102,6 @@ struct UnkBBItem_b218 {
     u8 pad_0x114[0x14];
     void* field_0x128;
 };
-
-// One 0x190-byte element of a billboard node; its destructor and update are out of line.
-struct UnkBBElement_b218 {
-    u8 data[0x190];
-    ~UnkBBElement_b218() asm("fn_7100744d48");
-};
-void fn_7100744e4c(UnkBBElement_b218* element, f32 dt);
 
 struct UnkBillboardNode_b218 {
     u32 id;  // 0x0
