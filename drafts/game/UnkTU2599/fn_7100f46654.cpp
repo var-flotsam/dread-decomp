@@ -90,7 +90,7 @@ struct SCubeMap {
     f32 fInterp;
     bool bEnabled;
     // The texture path's string, copied without a reference here.
-    base::global::UnkStringData* sTexturePath;  // 0x8
+    base::global::StringPoolEntry* sTexturePath;  // 0x8
 };
 
 struct SSSAO {

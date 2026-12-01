@@ -13,7 +13,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkMoveSlot_0xb0;
 
@@ -200,12 +200,12 @@ struct UnkBlock_l76e964 {
 
 // A string id left empty: the pool's empty string.
 struct UnkEmptyStrId_l76e964 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     UnkEmptyStrId_l76e964() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
 };
 

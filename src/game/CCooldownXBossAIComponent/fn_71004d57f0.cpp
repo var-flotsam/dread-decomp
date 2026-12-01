@@ -7,18 +7,18 @@ using namespace unk_static_init;
 
 struct UnkStatics_71004d57f0 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
-    UnkStrIdBase field_0x38;
-    UnkStrIdBase field_0x40;
-    UnkStrIdBase field_0x48;
-    UnkStrIdBase field_0x50;
-    UnkStrIdBase field_0x58;
-    UnkStrIdBase field_0x60;
-    UnkStrIdBase field_0x68;
-    UnkStrIdBase field_0x70;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
+    StrIdBase field_0x38;
+    StrIdBase field_0x40;
+    StrIdBase field_0x48;
+    StrIdBase field_0x50;
+    StrIdBase field_0x58;
+    StrIdBase field_0x60;
+    StrIdBase field_0x68;
+    StrIdBase field_0x70;
     u8 pad_0x78[0x28];
     u8 field_0xa0[8];
     u8 pad_0xa8[0x18];
@@ -37,7 +37,7 @@ struct UnkStatics_71004d57f0 {
     u8 field_0x180[8];
 };
 extern UnkStatics_71004d57f0 g_unk_71726d86d8 __attribute__((visibility("hidden")));
-void fn_71004cee70(void* self, const UnkStrIdBase* ids, u32 count);
+void fn_71004cee70(void* self, const StrIdBase* ids, u32 count);
 void fn_71004cf1d4(void* self);  // its destructor, as registered
 extern char g_unk_71726d86d0[];
 

@@ -10,8 +10,8 @@
 
 struct UnkXParasiteGoToPointAction : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
-    base::global::UnkStringData* field_0x30;
-    base::global::UnkStringData* field_0x38;
+    base::global::StringPoolEntry* field_0x30;
+    base::global::StringPoolEntry* field_0x38;
     u8 pad_0x40[4];
     u8 field_0x44[0x2d];
     u8 pad_0x71[3];
@@ -19,11 +19,11 @@ struct UnkXParasiteGoToPointAction : UnkBehaviorTreeNodeBase {
     base::global::CRntVector<void*> field_0x78;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_xp(base::global::UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_xp(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_71006e2404(UnkXParasiteGoToPointAction* self) {

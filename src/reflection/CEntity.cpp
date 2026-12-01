@@ -41,7 +41,7 @@ void fn_7100d71c98(CFunction* fn, const char* name);
 namespace CEntity {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_oBBox_GetterFunction", &base::reflection::TypeObject<base::spatial::CAABox>::object, 0, fn_7100d823f4);
+    DREAD_REFLECTED_FUNCTION_OF("_oBBox_GetterFunction", &base::reflection::TypeObject<base::spatial::CAABox>::object, ByValue, fn_7100d823f4);
     CVariable* field0 = AddReflectedField(cls, CStrId("oBBox", true), &base::reflection::TypeObject<base::spatial::CAABox>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlow(), 1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
@@ -49,7 +49,7 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Bounding Box", true));
     field0->attrs.Add<bool>(base::reflection::attr::WidgetReadOnly(), true);
     DREAD_REFLECTED_FIELD(bool, "bIsInFrustum", 0xffffffff, (DisplayName, CStrId("Inside Frustum", true)), (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bIsInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100d82448);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsInFrustum_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d82448);
     fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("bIsInFrustum")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("PlayEntityLoop") {
         fn_7100d71900(fn, "PlayEntityLoop");
@@ -71,7 +71,7 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Deletes the entity after float seconds");
     }
     DREAD_REFLECTED_FUNCTION("StartTimeline") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartTimeline", &base::reflection::TypeObject<void>::object, 0, fn_7100d82864);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartTimeline", &base::reflection::TypeObject<void>::object, ByValue, fn_7100d82864);
         fn_7100d826c8(fn);
     }
     DREAD_REFLECTED_FUNCTION("EndTimeline")

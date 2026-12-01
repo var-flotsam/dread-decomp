@@ -22,7 +22,7 @@ struct UnkTunableLine {
     const char* Data() const { return Str()->data; }
     u32 Length() const { return Str()->length; }
     // The text, or the empty string for none.
-    const char* CStr() const { return Data() ? Data() : g_unk_710162e2ed; }
+    const char* CStr() const { return Data() ? Data() : g_empty_text; }
     bool IsEmpty() const { return !Data() || !Data()[0]; }
 
     // An empty string over the inline buffer.

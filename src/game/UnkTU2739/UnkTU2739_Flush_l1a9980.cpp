@@ -7,7 +7,7 @@
 #include "game/UnkTU2739.h"
 #include "types.h"
 
-using FileKey = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkFileHashMap;
 struct UnkOwner_710104de9c;

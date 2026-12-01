@@ -358,52 +358,52 @@ namespace CCharClassAttackComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sDefaultDamageID", 0x58, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Default damage ID"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078d8c0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDamageSource_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078d8c0);
     DREAD_REFLECTED_FUNCTION("_m_sDamageSource_SetterFunction")
         fn_710078bfc4(fn, "_m_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDamageSource", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Damage source"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bRotateToInstigatorHitCollider_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710078da0c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bRotateToInstigatorHitCollider_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078da0c);
     DREAD_REFLECTED_FUNCTION("_m_bRotateToInstigatorHitCollider_SetterFunction")
         fn_710078c140(fn, "_m_bRotateToInstigatorHitCollider_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bRotateToInstigatorHitCollider", (DefaultValue, false), (Description, "Rotate To Instigator Hit Collider"));
     DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", 0x70, (DefaultValue, 0), (Description, "Damage source"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessDownDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078da9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessDownDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078da9c);
     DREAD_REFLECTED_FUNCTION("_m_sSuccessDownDefaultAnim_SetterFunction")
         fn_710078c2bc(fn, "_m_sSuccessDownDefaultAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSuccessDownDefaultAnim", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Down anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessUpDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078db9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessUpDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078db9c);
     DREAD_REFLECTED_FUNCTION("_m_sSuccessUpDefaultAnim_SetterFunction")
         fn_710078c438(fn, "_m_sSuccessUpDefaultAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSuccessUpDefaultAnim", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Up anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessFrontDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078dc9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessFrontDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078dc9c);
     DREAD_REFLECTED_FUNCTION("_m_sSuccessFrontDefaultAnim_SetterFunction")
         fn_710078c5b4(fn, "_m_sSuccessFrontDefaultAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSuccessFrontDefaultAnim", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Front anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessBackDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078dd9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sSuccessBackDefaultAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078dd9c);
     DREAD_REFLECTED_FUNCTION("_m_sSuccessBackDefaultAnim_SetterFunction")
         fn_710078c730(fn, "_m_sSuccessBackDefaultAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSuccessBackDefaultAnim", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Back anim"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreReaction_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710078de9c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreReaction_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078de9c);
     DREAD_REFLECTED_FUNCTION("_m_bIgnoreReaction_SetterFunction")
         fn_710078c8ac(fn, "_m_bIgnoreReaction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreReaction", (DefaultValue, false), (Description, "Ignore damage reaction [false]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_bForceReaction_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710078df2c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bForceReaction_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078df2c);
     DREAD_REFLECTED_FUNCTION("_m_bForceReaction_SetterFunction")
         fn_710078ca28(fn, "_m_bForceReaction_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bForceReaction", (DefaultValue, false), (Description, "Force damage reaction [false]"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_eDamageStrengthOnForcedReaction_GetterFunction", &base::reflection::TypeObject<EDamageStrength>::object, 0, fn_710078dfbc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_eDamageStrengthOnForcedReaction_GetterFunction", &base::reflection::TypeObject<EDamageStrength>::object, ByValue, fn_710078dfbc);
     DREAD_REFLECTED_FUNCTION("_m_eDamageStrengthOnForcedReaction_SetterFunction")
         fn_710078cba4(fn, "_m_eDamageStrengthOnForcedReaction_SetterFunction");
     CVariable* field10 = AddReflectedField(cls, CStrId("eDamageStrengthOnForcedReaction", true), &base::reflection::TypeObject<EDamageStrength>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field10->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<EDamageStrength>::object, 3);
     field10->attrs.Add<const char*>(base::reflection::attr::Description(), "Override damage strength reaction when forcing reaction [DEFAULT]");
-    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreInmune_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710078e048);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bIgnoreInmune_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710078e048);
     DREAD_REFLECTED_FUNCTION("_m_bIgnoreInmune_SetterFunction")
         fn_710078cd18(fn, "_m_bIgnoreInmune_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreInmune", (DefaultValue, false), (Description, "Ignore Player Inmune [false]"));
     CVariable* field12 = AddReflectedField(cls, CStrId("dictDamageIDOverrides", true), &base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>>::object, 0xa0, -1, -1);
     field12->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    DREAD_REFLECTED_FUNCTION_OF("_sIgnoreBumpColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_710078e0d8);
+    DREAD_REFLECTED_FUNCTION_OF("_sIgnoreBumpColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078e0d8);
     DREAD_REFLECTED_FUNCTION("_sIgnoreBumpColliders_SetterFunction")
         fn_710078ce94(fn, "_sIgnoreBumpColliders_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sIgnoreBumpColliders", (DefaultValue, CStrId(CStrId::Empty())));

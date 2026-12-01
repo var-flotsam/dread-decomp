@@ -74,7 +74,7 @@ __attribute__((always_inline)) inline void UnkSplitStrIds(const base::global::CS
     fn_710008377c(&list.blocks);
     list.field_0x68 = 0;
     list.field_0x6c = false;
-    if (name->data != &g_unk_7101d47108->empty)
+    if (name->data != &g_string_pool->empty)
         fn_71007fcdf4(base::reflection::refl_RntStringOf(*name).data, ",", &list);
     for (u32 i = 0; i < out->count; ++i)
         out->data[i].Reset();
@@ -100,9 +100,9 @@ __attribute__((always_inline)) inline void UnkSplitStrIds(const base::global::CS
                     // An empty id, constructed in place.
                     base::global::CStrId& id = out->data[k];
                     id.data = nullptr;
-                    if (!g_unk_7101d47108)
-                        base::global::UnkEnsureStringPool();
-                    id.data = &g_unk_7101d47108->empty;
+                    if (!g_string_pool)
+                        base::global::EnsureStringPool();
+                    id.data = &g_string_pool->empty;
                 }
                 out->count = n;
             }

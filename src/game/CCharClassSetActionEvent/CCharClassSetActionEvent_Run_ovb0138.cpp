@@ -44,7 +44,7 @@ static inline f32 Random(f32 lo, f32 hi) {
 void CCharClassSetActionEvent_ApplyActionToActorByProbability(UnkSetActionEvent_ovb0138* self, UnkActionActor_ovb0138** target) {
     if (!*target)
         return;
-    if (self->action.data == &g_unk_7101d47108->empty)
+    if (self->action.data == &g_string_pool->empty)
         return;
     if (self->chance < 1.0f && !(Random(0.0f, 1.0f) <= self->chance))
         return;

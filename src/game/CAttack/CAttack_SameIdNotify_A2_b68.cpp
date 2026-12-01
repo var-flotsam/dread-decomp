@@ -48,7 +48,7 @@ void* CAttack_GetPreset(UnkAttack_A2_b68* self, u32 value) {
         return nullptr;
     if (UnkAttackActor_A2_b68* actor = self->actor) {
         if (UnkAttackAI_A2_b68* ai = actor->ai) {
-            if (reinterpret_cast<void*>(ai->id) != &g_unk_7101d47108->empty) {
+            if (reinterpret_cast<void*>(ai->id) != &g_string_pool->empty) {
                 ++ai->id->use_count;
                 UnkIdData_A2_b68* id = ai->id;
                 UnkAttackTarget_A2_b68* target = self->target;

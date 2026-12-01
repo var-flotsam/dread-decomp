@@ -16,11 +16,11 @@ using base::reflection::CType;
 struct UnkStatics_7100ef2780 {
     HeaderIds ids;
     u8 pad_0x18[0x8];
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
     u8 pad_0x38[0x10];
-    UnkStrIdBase field_0x48;
+    StrIdBase field_0x48;
     u8 pad_0x50[0x18];
     f32 field_0x68;
     f32 field_0x6c;
@@ -67,7 +67,7 @@ void fn_7100ee0df0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)
 void fn_7100ee021c();
 extern char g_unk_71729da9e8[];
 extern char g_unk_71729da9e9[];
-extern UnkStrIdBase g_unk_71729da9f0[9];
+extern StrIdBase g_unk_71729da9f0[9];
 
 void InitSubAreaManagerStatics() {
     InitHeaderIds(&g_unk_71729daec0.ids);

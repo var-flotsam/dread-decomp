@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflTypeOf;
+using base::reflection::ValueType;
 using base::reflection::UnkTunableRegistry;
 
 void fn_710013c3c8(void* notifier, void* object, const CStrId* property);
@@ -51,7 +51,7 @@ static inline void Assign(CVector3D& field, const CVector3D& value) {
 template <class T, T UnkMinimapSettings::*Field>
 __attribute__((always_inline)) static inline void SetProperty(UnkMinimapSettings* self, const T* value,
                                                               const char* name) {
-    if (UnkReflTypeOf<T>::Get()->m_equals(&(self->*Field), value))
+    if (ValueType<T>()->m_equals(&(self->*Field), value))
         return;
     Assign(self->*Field, *value);
     UnkTunableRegistry* notifier = g_unk_7101d47350;

@@ -140,7 +140,7 @@ class Screen(unittest.TestCase):
         more = "int CFoo::GetLimit(UnkFoo* self) {\n    return *(int*)((char*)self + 0x4);\n}"
         text, why = self.screen(more, pool="near", name="CFoo::GetLimit")
         self.assertIsNone(text)
-        self.assertIn("steering", why)
+        self.assertIn("byte-pointer arithmetic", why)      # the offset cast, refused before fakematch reads it
 
 
 HEADER = "#pragma once\n\nnamespace base {\n\n" + "".join(
@@ -331,13 +331,26 @@ class Budget(unittest.TestCase):
     def submit(self, run, batches, budget=180.0, cap=70.0):
         return mb.cmd_submit(SimpleNamespace(run=run, budget=budget, cap=cap), client=fake_client(batches))
 
-    def test_refuses_past_the_match_cap(self):
+    def test_refuses_past_the_pools_cap(self):
         self.make_run("match-a")
-        self.ledger(run="match-old", kind="match-near", batch_id="b1", dollars="69.99")
+        self.ledger(run="match-old", kind="match-clean", batch_id="b1", dollars="69.99")
         batches = FakeBatches()
         self.assertEqual(self.submit("match-a", batches), 2)
         self.assertEqual(batches.created, [])
         self.assertFalse((nb.STATE / "match-a" / "batch.json").exists())
+
+    def test_another_pools_spend_does_not_count_against_the_cap(self):
+        self.make_run("match-a")
+        self.ledger(run="match-old", kind="match-near", batch_id="b1", dollars="69.99")
+        self.ledger(run="fd-old", kind="match-first", batch_id="b2", dollars="60")
+        batches = FakeBatches()
+        self.assertEqual(self.submit("match-a", batches), 0)
+        self.assertEqual(len(batches.created), 1)
+
+    def test_the_default_cap_is_the_pools_own(self):
+        self.make_run("match-a")
+        self.ledger(run="match-old", kind="match-clean", batch_id="b1", dollars=str(mb.POOL_CAP["clean"] - 0.01))
+        self.assertEqual(self.submit("match-a", FakeBatches(), cap=None), 2)
 
     def test_other_tools_spend_counts_against_the_budget_not_the_cap(self):
         self.make_run("match-a")

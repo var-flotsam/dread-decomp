@@ -14,12 +14,12 @@ struct UnkPlayer;
 
 struct UnkPlayPlayerTimelineEvent_b60 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* timeline;
+    base::global::StringPoolEntry* timeline;
     s32 mode;
 };
 
 void CCharClassPlayPlayerTimelineEvent_PlayTimelineOnPlayer(UnkPlayPlayerTimelineEvent_b60* self) {
-    if (self->timeline == &g_unk_7101d47108->empty)
+    if (self->timeline == &g_string_pool->empty)
         return;
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)

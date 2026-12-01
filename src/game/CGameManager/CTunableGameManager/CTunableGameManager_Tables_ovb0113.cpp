@@ -9,8 +9,8 @@
 #include "game/CGameManager/CTunableGameManager.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // As src/game/CActorComponent/fn_71002520fc.cpp declares it.
 template <class Value>
@@ -35,15 +35,15 @@ struct UnkTunableSlot_ovb0113 {
 };
 
 struct UnkTunableId_ovb0113 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     __attribute__((always_inline)) void Reset() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

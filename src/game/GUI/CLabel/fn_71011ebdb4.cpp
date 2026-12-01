@@ -8,7 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_71011ebdb4 {
     void* vtable;
@@ -23,7 +23,7 @@ struct UnkStruct_71011ebdb4 {
     UnkWideStr_0x20 field_0x238;
     bool field_0x258;
     u8 unk_0x259[0x7];
-    UnkStringData* field_0x260;
+    StringPoolEntry* field_0x260;
     u8 field_0x268[0x30];
     void* field_0x298;
     u32 unk_0x2a0;
@@ -75,9 +75,9 @@ void fn_71011ebdb4(UnkStruct_71011ebdb4* self) {
     fn_7100066b38(&self->field_0x238, "");
     self->field_0x258 = true;
     self->field_0x260 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x260 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x260 = &g_string_pool->empty;
     fn_710007e6c4(self->field_0x268);
     self->field_0x298 = nullptr;
     self->field_0x2a4 = 2;

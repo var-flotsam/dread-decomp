@@ -20,7 +20,7 @@ struct UnkLock : UnkHashStream_0x38 {
 
 // A string id whose destructor decrements and tests the count in two steps (fn_710050e8e4).
 struct UnkStrId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 };
 
 struct UnkPropBag;

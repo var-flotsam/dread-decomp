@@ -32,7 +32,7 @@ UnkQuadNode_ovb0259* fn_710035d9e0(void* pool, const base::global::CFilePathStrI
     UnkQuadNode_ovb0259* result = nullptr;
     if (quad) {
         fn_710020a43c(reinterpret_cast<UnkModelNode*>(quad->node));
-        if (path->data != &g_unk_7101d47200->empty && !fn_710035db30(reinterpret_cast<UnkResHolder2*>(quad), *path)) {
+        if (path->data != &g_file_path_pool->empty && !fn_710035db30(reinterpret_cast<UnkResHolder2*>(quad), *path)) {
             fn_7100147ca4(reinterpret_cast<UnkTaggedObject*>(quad));
             operator delete(quad);
             return nullptr;

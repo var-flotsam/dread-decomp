@@ -487,7 +487,7 @@ Ask the Claude Message Batches API for candidate rewrites of functions, and keep
 python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
 python tools/match_batch.py --version 2.1.0 build --run match-n1 --pool near [--limit 30] [--min-similarity 95] [--dry-run]
 python tools/match_batch.py --version 2.1.0 build --run match-fd1 --pool first-draft --band 256-511 [--ready]
-python tools/match_batch.py submit --run R [--budget 180] [--cap 80] [--min-band-rate 0.03] [--force-band]
+python tools/match_batch.py submit --run R [--budget 180] [--cap N] [--min-band-rate 0.03] [--force-band]
 python tools/match_batch.py status --run R
 python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
 python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] [--dry-run]  # compile every candidate
@@ -561,6 +561,17 @@ The week's sample of newly decompiled hand-written functions, for a person or an
 ```sh
 python tools/sample_review.py                                   # the last 7 days of origin/main, 20 functions
 python tools/sample_review.py --since 2026-11-05 --count 20 --seed 2026-W46
+```
+
+### `tools/refl_families.py`
+
+The sub-families of the generated reflection sources (src/reflection/*.cpp), for the sampled read.
+
+```sh
+python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
+python tools/refl_families.py --census                               # placeholders in reach, by how far
+python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
+python tools/refl_families.py --sample reflection-declared --seed N [--count 20]   # a read's sample
 ```
 
 ### `tools/dashboard_export.py`

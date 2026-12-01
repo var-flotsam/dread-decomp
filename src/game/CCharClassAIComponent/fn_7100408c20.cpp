@@ -83,13 +83,13 @@ struct SDeathImpactDisplacement {
 // pool exists, with no check of it in between (CStrId's inline constructor checks it). It is
 // released as a CStrId.
 struct UnkEmptyStrIdValue {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkEmptyStrIdValue() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkEmptyStrIdValue() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
     const CStrId& Get() const { return *reinterpret_cast<const CStrId*>(this); }
@@ -127,7 +127,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bUseElectricAreaAttackFX_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bUseElectricAreaAttackFX_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415b48);
         }
@@ -141,7 +142,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fElectricAreaAttackMaxDist_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fElectricAreaAttackMaxDist_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415bd8);
         }
@@ -155,7 +157,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fShortDistance_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fShortDistance_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415c68);
         }
@@ -168,7 +171,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fLongDistance_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fLongDistance_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415cf8);
         }
@@ -184,7 +188,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bSuspendIfNotInFrustum_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bSuspendIfNotInFrustum_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415d88);
         }
@@ -198,7 +203,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_eInFrustumMode_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_eInFrustumMode_GetterFunction", true);
             fn->return_type = &base::reflection::TypeObject<EInFrustumMode>::object;
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&CCharClassAIComponent_GetInFrustumModeReflValue);
         }
@@ -212,7 +218,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsAdjustHeightOnMelee_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bWantsAdjustHeightOnMelee_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415ea4);
         }
@@ -226,7 +233,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsMeleeCamera_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bWantsMeleeCamera_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415f34);
         }
@@ -239,7 +247,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraMinExtraZDist_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fMeleeCameraMinExtraZDist_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415fc4);
         }
@@ -252,7 +261,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraTime_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fMeleeCameraTime_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416054);
         }
@@ -265,7 +275,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCounterCameraMinExtraZDist_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_fMeleeCounterCameraMinExtraZDist_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004160e4);
         }
@@ -314,7 +325,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshNavigationModes_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_sNavMeshNavigationModes_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416174);
         }
@@ -327,7 +339,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshEnvironmentTypes_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_sNavMeshEnvironmentTypes_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_710041621c);
         }
@@ -340,7 +353,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004162c4);
         }
@@ -353,7 +367,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_710041636c);
         }
@@ -369,7 +384,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshGlobalSmartLinkTypes_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_sNavMeshGlobalSmartLinkTypes_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416414);
         }
@@ -382,7 +398,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_fVisitedNavMeshEdgesDistance_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_fVisitedNavMeshEdgesDistance_GetterFunction", true);
             fn->return_type = fn_710000abbc();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004164bc);
         }
@@ -503,7 +520,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bMeleeBigAIReaction_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bMeleeBigAIReaction_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416554);
         }
@@ -517,7 +535,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bAllowMultipleMeleeHits_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_bAllowMultipleMeleeHits_GetterFunction", true);
             fn->return_type = fn_710000d228();
-            fn->field_0xb2 = 0;
+            fn->returns_reference = false;
+            fn->returns_const = false;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004165e4);
         }
@@ -566,7 +585,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sDefaultInvulnerableDamageMask_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_sDefaultInvulnerableDamageMask_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416674);
         }
@@ -580,7 +600,8 @@ void fn_7100408c20(CClass* cls) {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sArmoredInvulnerableDamageMask_GetterFunction", true))) {
             fn->name = base::global::UnkStrId("_m_sArmoredInvulnerableDamageMask_GetterFunction", true);
             fn->return_type = fn_7100009658();
-            fn->field_0xb2 = 0x101;
+            fn->returns_reference = true;
+            fn->returns_const = true;
             fn->field_0x40 = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004167c0);
         }

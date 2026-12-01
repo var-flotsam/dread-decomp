@@ -22,7 +22,7 @@ using base::global::CStrId;
 // bitwise (the original reloads `count` after storing it), a stored id is copied.
 static void Construct(CFilePathStrId* p, CFilePathStrId&& value) {
     __builtin_memcpy(p, &value, sizeof(CFilePathStrId));
-    value.data = &g_unk_7101d47200->empty;
+    value.data = &g_file_path_pool->empty;
 }
 static void Construct(CFilePathStrId* p, const CFilePathStrId& value) { new (p) CFilePathStrId(value); }
 

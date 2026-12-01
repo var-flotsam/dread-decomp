@@ -152,11 +152,11 @@ s32 fn_7100dfde4c(UnkGameManager* manager) {
     UnkUserDataOwner* owner = Singleton_ldfde4c<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308);
     s32 result;
     {
-        CRntString none(g_unk_710162e2ed);
+        CRntString none(g_empty_text);
         result = fn_71012034b0(owner, 1, &scenario, &name, &blackboards, false,
                                reinterpret_cast<void (*)()>(&fn_7100df7468), false, &none);
     }
     const char* text = scenario.data;
-    fn_7100000790("slots.SetDirtyByProfileID", "s", text ? text : g_unk_710162e2ed);
+    fn_7100000790("slots.SetDirtyByProfileID", "s", text ? text : g_empty_text);
     return result;
 }

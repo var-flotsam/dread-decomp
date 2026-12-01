@@ -9,7 +9,7 @@
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkBroadphaseHandlerNode;
 
@@ -25,7 +25,7 @@ struct UnkBroadphaseObject_ld357d8 {
     u8 pad_0x8[0x8];
     u64 field_0x10;
     s64 field_0x18;
-    UnkStringData* name;  // 0x20
+    StringPoolEntry* name;  // 0x20
     bool field_0x28;
     u8 pad_0x29[7];
     u64 field_0x30;
@@ -77,9 +77,9 @@ void fn_7100d357d8(UnkBroadphaseObject_ld357d8* self) {
     self->field_0x10 = 0;
     self->field_0x18 = -1;
     self->name = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->name = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->name = &g_string_pool->empty;
     self->field_0x28 = false;
     self->field_0x30 = 0;
     self->field_0x38 = -1;

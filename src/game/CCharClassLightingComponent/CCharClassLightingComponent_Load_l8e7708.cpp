@@ -71,7 +71,7 @@ void fn_71008e7708(UnkLightingComponent_l8e7708* self) {
     }
     self->lights.count = 0;
 
-    if (self->name.data == &g_unk_7101d47108->empty || self->path.data == &g_unk_7101d47200->empty)
+    if (self->name.data == &g_string_pool->empty || self->path.data == &g_file_path_pool->empty)
         return;
     UnkLightsDef_l8e7708* def = self->def;
     if (!def || !fn_710009d50c(def->refl_GetDynamicClass(), fn_7100d9cf20()))

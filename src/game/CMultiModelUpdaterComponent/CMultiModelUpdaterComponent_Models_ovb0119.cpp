@@ -13,8 +13,8 @@
 #include "base/global/CRntVector.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkModelEntry_A5_b67;
 struct UnkMultiModel_A5_b67;
@@ -81,14 +81,14 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
             __builtin_memcpy(&keys[j], src, sizeof(base::UnkPooledString));
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             src->data = &pool->empty;
-            if ((pool = g_unk_7101d47108)) {
+            if ((pool = g_string_pool)) {
                 if (src->data != &pool->empty) {
                     --src->data->ref_count;
                     if (src->data->ref_count == 0) {
                         StringPool_Release(pool, src->data);
-                        pool = g_unk_7101d47108;
+                        pool = g_string_pool;
                     }
                 }
                 src->data = &pool->empty;

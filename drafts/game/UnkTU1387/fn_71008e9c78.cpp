@@ -122,7 +122,7 @@ void fn_71008e9c78(UnkLightAim_l8e9c78* self) {
     s32 mode = self->def->mode;
     UnkVec3_b42 value = LightValue(Unscaled(object->transform), mode);
     UnkNodeName_l8e9c78* node = self->def->node;
-    if (node != reinterpret_cast<UnkNodeName_l8e9c78*>(&g_unk_7101d47108->empty)) {
+    if (node != reinterpret_cast<UnkNodeName_l8e9c78*>(&g_string_pool->empty)) {
         if (UnkEntity* model = self->object->model) {
             UnkMatrix44 matrix;
             if (NodeMatrix(model, node->hash, &matrix)) {

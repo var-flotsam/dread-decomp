@@ -7,7 +7,7 @@
 #include "game/CCharClassComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_71008bca30;
 extern void* g_unk_7101a7aa50[];  // the class's vtable
@@ -15,8 +15,8 @@ extern void* g_unk_7101a7aa50[];  // the class's vtable
 struct UnkActionSwitcherDef_b44a2 {
     void** vtable;
     u8 pad_0x8[0x50];
-    UnkStringData* field_0x58;  // CStrId
-    UnkStringData* field_0x60;  // CStrId
+    StringPoolEntry* field_0x58;  // CStrId
+    StringPoolEntry* field_0x60;  // CStrId
     u16 field_0x68;
 };
 
@@ -24,9 +24,9 @@ void fn_7100877574(UnkActionSwitcherDef_b44a2* self) {
     __builtin_memset(self, 0, 0x58);
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = g_unk_7101a7aa50 + 2;
-    UnkStringData* id = base::global::CStrId::Empty().data;
+    StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0x58 = id;
-    bool counted = &g_unk_7101d47108->empty != id;
+    bool counted = &g_string_pool->empty != id;
     if (counted)
         ++id->ref_count;
     self->field_0x60 = id;

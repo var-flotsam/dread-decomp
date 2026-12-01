@@ -67,7 +67,7 @@ inline bool IsRegistered(const CRntString& path) {
         g_unk_7101d4b5a0 = registry;
     }
     UnkStrPair_0x10 key;
-    fn_710008d680(&key, path.data ? path.data : g_unk_710162e2ed);
+    fn_710008d680(&key, path.data ? path.data : g_empty_text);
     bool found = fn_7100087850(registry, &key);
     fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&key));
     return found;

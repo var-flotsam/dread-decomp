@@ -14,7 +14,7 @@ struct UnkCachedObject {
     virtual void vf_0x20();
     virtual void vf_0x28();  // unload
     base::UnkStrIdMember name;                      // +0x8
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // +0x10
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // +0x10
 };
 
 void fn_7100019fc0(void* obj, bool destroy) {

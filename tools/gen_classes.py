@@ -113,6 +113,9 @@ MEMBER_TYPES = {
 SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     "u8": ("u8", 1, 1, None), "s8": ("s8", 1, 1, None), "u16": ("u16", 2, 2, None), "s16": ("s16", 2, 2, None),
     "u64": ("u64", 8, 8, None), "s64": ("s64", 8, 8, None), "f64": ("f64", 8, 8, None),
+    # A class object, as a root keeps the one its constructor is given (base/reflection/ReflectedClass.h,
+    # which every header includes, declares CClass).
+    "const base::reflection::CClass*": ("const base::reflection::CClass*", 8, 8, None),
 }
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 

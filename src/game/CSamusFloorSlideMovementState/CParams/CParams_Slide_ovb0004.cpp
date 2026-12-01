@@ -41,8 +41,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // ---- shared declarations ----
 
@@ -64,7 +64,7 @@ struct UnkAirRequest_B71a6;
 
 static inline const UnkQualifiedId& GetQualifiedId_ovb0004(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -103,7 +103,7 @@ struct UnkSlideCollisionObject_ovb0004 {
 struct UnkSlideShape_ovb0004 {
     u8 pad_0x0[0x18];
     void* kind;
-    UnkStringData* name;
+    StringPoolEntry* name;
     u8 pad_0x28[0x130];
     UnkSlideBody_ovb0004* body;
 };
@@ -402,7 +402,7 @@ void fn_71009921a8(UnkSlideState_ovb0004* self) {
             self->movement->vf_0x2b0(object);
     }
     self->state = 0;
-    if (self->ids.id.data != &g_unk_7101d47108->empty && self->ids.path.data != &g_unk_7101d47200->empty)
+    if (self->ids.id.data != &g_string_pool->empty && self->ids.path.data != &g_file_path_pool->empty)
         fn_7100d7c548(reinterpret_cast<UnkActor*>(self->owner), &self->ids, 0.2f, 0.0f);
     fn_710002fa90(self->timer);
 }
@@ -418,7 +418,7 @@ bool fn_71009965d4(UnkSlideState_ovb0004* self, UnkSlideRequest_ovb0004* request
     UnkSlideMovement_ovb0004* movement = self->movement;
     UnkVec3f v(movement->x, movement->y, movement->z);
     if (self->vf_38(false, true, &v)) {
-        if (request->id.data == &g_unk_7101d47108->empty)
+        if (request->id.data == &g_string_pool->empty)
             request->id = g_unk_717273b7c8;
         fn_710099230c(self);
         return false;
@@ -672,7 +672,7 @@ void fn_7100991b30(UnkFloorSlideStateData_ovb0004* self) {
     self->field_0x2a8 = 0;
     self->field_0x2ac = false;
     self->kind = 3;
-    if (self->path.ids.id.data == &g_unk_7101d47108->empty || self->path.ids.path.data == &g_unk_7101d47200->empty) {
+    if (self->path.ids.id.data == &g_string_pool->empty || self->path.ids.path.data == &g_file_path_pool->empty) {
         UnkPathSource_ovb0004* source = g_unk_717273b7d8;
         ++source->use_count;
         fn_71000267f8(&self->path, UnkPathIdsFromText(source->text).ids);
@@ -680,8 +680,8 @@ void fn_7100991b30(UnkFloorSlideStateData_ovb0004* self) {
 }
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
-static inline void ReleaseId_ovb0004(UnkStringData** id, UnkStringPool** global_pool) {
-    if (UnkStringPool* pool = *global_pool) {
+static inline void ReleaseId_ovb0004(StringPoolEntry** id, StringPool** global_pool) {
+    if (StringPool* pool = *global_pool) {
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
@@ -701,7 +701,7 @@ void fn_7100991d0c(void* p) {
     if (UnkCountedResource* resource = self->path.resource)
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
-    ReleaseId_ovb0004(&self->path.ids.path.data, &g_unk_7101d47200);
-    ReleaseId_ovb0004(&self->path.ids.id.data, &g_unk_7101d47108);
+    ReleaseId_ovb0004(&self->path.ids.path.data, &g_file_path_pool);
+    ReleaseId_ovb0004(&self->path.ids.id.data, &g_string_pool);
     fn_710099d3ac(self);
 }

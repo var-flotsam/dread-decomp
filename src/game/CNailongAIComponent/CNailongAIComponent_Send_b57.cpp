@@ -24,7 +24,7 @@ void fn_7100621174(UnkNailongAI_b57a4* self, void* arg) {
     fn_710110cca4(self, arg);
     UnkAnimationComponent* target = self->owner->field_0x220;
     if (target) {
-        base::global::UnkStringData* id = fn_7101177ae8(target, 0xf4061ff25a2163d6)->data;
+        base::global::StringPoolEntry* id = fn_7101177ae8(target, 0xf4061ff25a2163d6)->data;
         u64 hash = id->Key();
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;

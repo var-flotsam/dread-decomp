@@ -17,17 +17,17 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 // A string id on `Pool`: copies retain, moves leave the empty id behind, and the release is done in
 // two steps (the id and the count are reloaded after the decrement).
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkRumbleStrId_ovb0083 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumbleStrId_ovb0083(UnkStringData* d) : data(d) {
+    explicit UnkRumbleStrId_ovb0083(StringPoolEntry* d) : data(d) {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
@@ -35,7 +35,7 @@ struct UnkRumbleStrId_ovb0083 {
         other.data = &Pool->empty;
     }
     ~UnkRumbleStrId_ovb0083() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -52,7 +52,7 @@ struct UnkRumbleStrId_ovb0083 {
 struct UnkRumbleEntry_ovb0083 {
     UnkRumbleTarget_ovb0083* target = nullptr;  // the rumble's handle, current while target->id == id
     s64 id = -1;
-    UnkRumbleStrId_ovb0083<g_unk_7101d47200> path{g_unk_7101d470e8.data};  // 0x10
+    UnkRumbleStrId_ovb0083<g_file_path_pool> path{g_unk_7101d470e8.data};  // 0x10
     u64 field_0x18 = 0;
     s32 field_0x20 = 0x7fffffff;
     UnkVec3f field_0x24 = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
@@ -66,7 +66,7 @@ struct UnkRumbleEntry_ovb0083 {
     f32 field_0x4c = 1.0f;
     bool field_0x50 = false;
     bool field_0x51 = false;
-    UnkRumbleStrId_ovb0083<g_unk_7101d47108> name{base::global::CStrId::Empty().data};  // 0x58
+    UnkRumbleStrId_ovb0083<g_string_pool> name{base::global::CStrId::Empty().data};  // 0x58
     bool field_0x60 = true;
     bool field_0x61 = true;
     bool restart = false;  // 0x62

@@ -64,7 +64,7 @@ static inline void Face(UnkSamusMovement_l9eaa88* self, f32 yaw) {
 // Plays `action` when there is one (refl_EmitU32 with the caller's slots for the value and the type id).
 static inline void Play(UnkSamusMovement_l9eaa88* self, const CStrId& action, base::reflection::UnkReflTypeIdArg* mode,
                         base::reflection::UnkReflTypeIdArg* mask) {
-    if (&g_unk_7101d47108->empty != action.data) {
+    if (&g_string_pool->empty != action.data) {
         void* animation = self->actor->animation;
         u64 key = action.data->Key();
         mode->id = 0;

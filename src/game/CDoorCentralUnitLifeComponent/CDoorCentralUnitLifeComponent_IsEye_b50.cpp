@@ -4,11 +4,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkDoorPart {
     u8 unk_0x0[0x20];
-    UnkStringData* name;  // 0x20
+    StringPoolEntry* name;  // 0x20
 };
 
 bool CDoorCentralUnitLifeComponent_IsPartNamedEye(void*, const UnkDoorPart* part) {

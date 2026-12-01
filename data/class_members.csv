@@ -18,3 +18,7 @@ CCooldownXBossFireBallDef,0x8,bool,bEnabled,true,fn_71004c095c,
 CCooldownXBossFireBallDef,0xc,f32,fPreparationTimeOffset,0.0f,fn_71004c095c,
 CCooldownXBossFireBallDef,0x10,bool,bBreakable,false,fn_71004c095c,
 base::tunable::CTunable,0x8,base::global::CStrId,field_0x8,,"fn_7100072940 (base::refl_RegisterNamed, base/UnkNamedRegistry.h)","the category it is registered under, set with sName when the manager files it"
+base::global::timeline::CTrack,0x8,const base::reflection::CClass*,cls,,"fn_710006afb8 (the constructor stores its argument; each track's constructor passes its own class, src/game/CCharClassFireActionTrack/fn_7100cf7214.cpp), fn_710006bb80 (src/game/nn/time/time_Timeline_ovb0044.cpp)","the track's class, which a search by class compares (the name is inferred)"
+base::global::timeline::CTrack,0x10,f32,start,,"fn_710006bb80, CSamusModelUpdaterComponent_GetModelOffset (fn_710093ab9c); fn_710006afd4 reads it from the file, in tenths","the time from which it covers its timeline (the name is inferred)"
+base::global::timeline::CTrack,0x14,f32,end,,"fn_710006bb80, CSamusModelUpdaterComponent_GetModelOffset (fn_710093ab9c); fn_710006afd4 reads it from the file, in tenths","the time up to which it covers it (the name is inferred)"
+base::global::timeline::CEvent,0x8,u32,props,,"fn_7100068bec (src/base/UnkEventDispatch.cpp); fn_710006790c reads it from the file","a TEventPropsFlags: a bit per EEventProps, the layers in the low byte, Discardable 0x100 and DiscardableOnSync 0x200 (the name is inferred)"

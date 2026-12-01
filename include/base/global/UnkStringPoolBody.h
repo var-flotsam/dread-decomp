@@ -1,10 +1,10 @@
 #pragma once
 
-// The string pool's own layout (0xe8 bytes). g_unk_7101d47108 and g_unk_7101d47200 point at it, and
+// The string pool's own layout (0xe8 bytes). g_string_pool and g_file_path_pool point at it, and
 // it is what base::global::UnkStringPoolHolder (base/global/CStrId.h) is: the holder's constructor
 // builds the pool in place and its destructor tears it down. The code that has the pool as a
 // pointer to bytes (src/base/global/fn_71000801e4.cpp, fn_71000803a4.cpp, ...) reaches the same
-// fields by offset; the layouts in base/global/UnkStringPool.h are the placeholders for them. Names
+// fields by offset; the layouts in base/global/StringPool.h are the placeholders for them. Names
 // are placeholders inferred from the code.
 
 #include "base/UnkBlockFreeList.h"
@@ -16,7 +16,7 @@
 
 namespace base::global {
 
-// What a string id points at (UnkStringData in base/global/CStrId.h shows its first fields).
+// What a string id points at (StringPoolEntry in base/global/CStrId.h shows its first fields).
 struct UnkStringEntry {
     char* heap_copy;     // +0: the pool's copy of the string, when it keeps one
     s32 ref_count;       // +8
@@ -37,7 +37,7 @@ struct UnkPoolNode {
 static_assert(sizeof(UnkPoolNode) == 0x58, "UnkPoolNode layout");
 
 // The pool's chained hash set (base/global/UnkBucketSet.h). `version` counts changes
-// (UnkPoolBucketRef in base/global/UnkStringPool.h).
+// (UnkPoolBucketRef in base/global/StringPool.h).
 using UnkPoolSet = UnkBucketSet<UnkPoolNode>;
 
 // The block pool the set's nodes' memory comes from, laid out as UnkBlockPool
@@ -65,7 +65,7 @@ static_assert(__builtin_offsetof(UnkStringPoolState, set) == sizeof(UnkStringEnt
 static_assert(__builtin_offsetof(UnkPoolSetWithNodes, nodes) == sizeof(UnkPoolSet), "the node pool follows the set");
 
 struct UnkStringPoolBody {
-    UnkStringPool** slot;  // +0: the global this pool is published in once it's built
+    StringPool** slot;  // +0: the global this pool is published in once it's built
     bool field_0x8;
     UnkStringPoolState state;  // +0x10
 };

@@ -56,7 +56,7 @@ void fn_71011b9a1c(UnkGuiRefs_b0209* self, const char* const* name) {
         return;
     const char* text = *name;
     if (!text)
-        text = g_unk_710162e2ed;
+        text = g_empty_text;
     UnkGuiRefNode_b0209* found = nullptr;
     {
         CStrId id(text, true);

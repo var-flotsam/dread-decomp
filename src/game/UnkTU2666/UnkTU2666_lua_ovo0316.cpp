@@ -20,7 +20,7 @@
 #include "game/UnkTU2677.h"
 #include "game/UnkTU341.h"
 #include "game/sound/CMusicManager.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -197,7 +197,7 @@ s32 TeleportEntityToStartPoint(lua_State* L) {
 void fn_7100dffe04(UnkGameManager* self, s32 value);
 
 static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
-    if (def.qid.id.data == &g_unk_7101d47108->empty)
+    if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }

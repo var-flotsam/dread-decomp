@@ -17,10 +17,10 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 using UnkPathString_l01b12c = UnkBufferString<0x100, g_unk_7101a194b8>;
 
@@ -32,32 +32,32 @@ inline const CRntString& IdString(const Id& id) {
 }
 
 // The string and the text of a pooled string, counting the read.
-inline const CRntString& StringOf(UnkStringData* data) {
+inline const CRntString& StringOf(StringPoolEntry* data) {
     ++data->reads;
     return data->String();
 }
-inline const char* TextOf(UnkStringData* data) {
+inline const char* TextOf(StringPoolEntry* data) {
     ++data->reads;
-    return data->text ? data->text : g_unk_710162e2ed;
+    return data->text ? data->text : g_empty_text;
 }
 
 inline bool IsEmpty(const CRntString& str) { return !str.data || !str.data[0]; }
 
 // A file-path id built from a string (fn_710001a270).
-struct UnkPathTemp_l01b12c : UnkFilePathStrIdBase {
+struct UnkPathTemp_l01b12c : FilePathStrIdBase {
     explicit UnkPathTemp_l01b12c(const CRntString& str) { fn_710001a270(this, str, true); }
     // Another reference to a path.
-    UnkPathTemp_l01b12c(const UnkFilePathStrIdBase& other) : UnkFilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+    UnkPathTemp_l01b12c(const FilePathStrIdBase& other) : FilePathStrIdBase(other) {
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPathTemp_l01b12c() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
-            UnkStringData* d = data;
+        if (StringPool* pool = g_file_path_pool) {
+            StringPoolEntry* d = data;
             if (d && d != &pool->empty) {
                 if (--d->ref_count == 0) {
                     StringPool_Release(pool, d);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -66,37 +66,37 @@ struct UnkPathTemp_l01b12c : UnkFilePathStrIdBase {
 };
 
 struct UnkPairId_l01b12c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPairId_l01b12c() = default;
-    UnkPairId_l01b12c(const UnkStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+    UnkPairId_l01b12c(const StrIdBase& other) : data(other.data) {
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
 };
 
 struct UnkPairPath_l01b12c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPairPath_l01b12c() = default;
-    UnkPairPath_l01b12c(const UnkFilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+    UnkPairPath_l01b12c(const FilePathStrIdBase& other) : data(other.data) {
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     // Releases the path, then takes the other's, which keeps the empty one.
     UnkPairPath_l01b12c& operator=(UnkPathTemp_l01b12c&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
 };
@@ -111,7 +111,7 @@ struct UnkPair_l01b12c {
     explicit UnkPair_l01b12c(const CFilePathStrId& path) {
         fn_710008d2ec(reinterpret_cast<UnkStrPair_0x10*>(this), &path);
     }
-    UnkPair_l01b12c(const UnkPairId_l01b12c* id, const UnkFilePathStrIdBase& path) {
+    UnkPair_l01b12c(const UnkPairId_l01b12c* id, const FilePathStrIdBase& path) {
         fn_710008d88c(reinterpret_cast<UnkStrIdPathPair*>(this), id, &path);
     }
     ~UnkPair_l01b12c() { fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(this)); }
@@ -127,7 +127,7 @@ struct UnkEntry_l01b12c {
     CStrId* names;    // 0x50
     u32 name_count;   // 0x58
     u8 pad_0x5c[0x1c];
-    UnkFilePathStrIdBase dir;  // 0x78
+    FilePathStrIdBase dir;  // 0x78
 };
 static_assert(sizeof(UnkEntry_l01b12c) == 0x80, "UnkEntry_l01b12c layout");
 
@@ -170,12 +170,12 @@ UnkPair_l01b12c fn_710001b12c(UnkTable_l01b12c* self, const UnkKey_l01b12c* key,
 
     UnkPair_l01b12c name(key->path);
     UnkPathString_l01b12c found;
-    if (e->dir.data != &g_unk_7101d47200->empty) {
+    if (e->dir.data != &g_file_path_pool->empty) {
         UnkPathTemp_l01b12c dirs[2] = {self->dir, *dir};
         for (const UnkPathTemp_l01b12c& d : dirs) {
-            if (result.id.data != &g_unk_7101d47108->empty && result.path.data != &g_unk_7101d47200->empty)
+            if (result.id.data != &g_string_pool->empty && result.path.data != &g_file_path_pool->empty)
                 break;
-            if (d.data == &g_unk_7101d47200->empty)
+            if (d.data == &g_file_path_pool->empty)
                 continue;
             // The directory's text up to and including its last '/'.
             s32 slash = CRntString_FindLastChar(&StringOf(d.data), '/', -1);

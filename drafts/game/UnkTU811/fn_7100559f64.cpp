@@ -158,7 +158,7 @@ static inline UnkRumble_l559f64* Playing(const UnkHyperBeamEffectHandle& handle)
 
 // Whether the rumble plays `path` (never the empty path).
 static inline bool Plays(const UnkRumble_l559f64* rumble, const CFilePathStrId& path) {
-    return path.data != &g_unk_7101d47200->empty && rumble->path == path;
+    return path.data != &g_file_path_pool->empty && rumble->path == path;
 }
 
 static inline void Stop(UnkHyperBeamEffectHandle& handle, UnkRumble_l559f64* rumble, f32 time, f32 value) {

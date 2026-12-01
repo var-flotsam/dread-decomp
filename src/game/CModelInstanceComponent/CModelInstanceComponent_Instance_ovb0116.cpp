@@ -44,7 +44,7 @@ void fn_710093704c(UnkModelInstanceComponent_mic* self) {
 }
 
 void fn_7100936da0(UnkModelInstanceComponent_mic* self) {
-    if (self->model.data == &g_unk_7101d47200->empty)
+    if (self->model.data == &g_file_path_pool->empty)
         return;
     if (self->instance != kNoInstance_mic)
         return;

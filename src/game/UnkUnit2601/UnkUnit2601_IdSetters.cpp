@@ -9,8 +9,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkValueSet_ids {
     u8 unk_0x0[0x18];
@@ -44,8 +44,8 @@ static inline __attribute__((always_inline)) const T* PickArg_ids(UnkValueSource
 // CFilePathStrId's counted assignment, as CStrId's.
 static inline __attribute__((always_inline)) void AssignPath_ids(CFilePathStrId* self, const CFilePathStrId& other) {
     if (self->data != other.data) {
-        UnkStringData* d = other.data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = other.data;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (self->data != &pool->empty) {

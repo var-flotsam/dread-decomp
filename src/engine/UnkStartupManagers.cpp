@@ -129,7 +129,7 @@ void fn_7100adfb20(const UnkStartupFlags* flags, CFilePathStrId root) {
     fn_7100dde0e4(Singleton<UnkGameObject_0x150, 0x150, 0x3f, fn_7100dde0c8>(g_unk_7101d47370));
     fn_7100ef378c(Singleton<UnkStruct_0x128, 0x150, 0x3f, fn_7100ef3494>(g_unk_7101d47320));
     fn_7100dde79c(Singleton<UnkGameObject_0x60, 0x60, 0x3f, fn_7100dde718>(g_unk_7101d47378));
-    fn_710109cc50(0, CRntString(g_unk_710162e2ed));
+    fn_710109cc50(0, CRntString(g_empty_text));
     fn_7100db256c(Singleton<void, 0x60, 0x3f, fn_7100db23bc>(g_unk_7172758b18));
     fn_7100deacd0(Singleton<UnkGameManager, 0x2b38, 0x3f, fn_7100de4b98>(g_unk_7101d47310));
     fn_7100e00900(g_unk_7101d47310, true, false);

@@ -7,17 +7,17 @@
 #include "game/UnkTU936.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkOffsetIdValue {
     char* vtable;
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 value[2];
 
     UnkOffsetIdValue(UnkOffsetIdValue&& other) {
         vtable = g_unk_7101a56178 + 0x10;
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         __builtin_memcpy(value, other.value, sizeof(value));
     }

@@ -113,7 +113,7 @@ void fn_7100afb024(UnkCopySlotButton_ovb0131* self) {
     {
         CStrId back("#GUI_B_BACK", true);
         CStrId accept("#GUI_A_ACCEPT", true);
-        CStrId text(prompt->data ? prompt->data : g_unk_710162e2ed, true);
+        CStrId text(prompt->data ? prompt->data : g_empty_text, true);
         UnkCopySlotCallback_ovb0131 accept_callback = {self, fn_7100afb870};
         UnkCopySlotCallback_ovb0131 back_callback = {self, fn_7100afb874};
         CPopUpComposition_ShowAcceptBackPrompt(reinterpret_cast<UnkGuiComposition_ovb0090*>(popup), &text, &accept, &back,

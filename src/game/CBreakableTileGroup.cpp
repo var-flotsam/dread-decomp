@@ -276,7 +276,7 @@ static inline u64 LayerKey(const base::global::CStrId& id) {
 }
 
 static inline bool HasLayer(const UnkQueryObj* self) {
-    return self->field_0x30->field_0x14 && self->field_0x20.data != &g_unk_7101d47108->empty;
+    return self->field_0x30->field_0x14 && self->field_0x20.data != &g_string_pool->empty;
 }
 
 static inline void ReleaseRenderObject(UnkQueryObj* self) {

@@ -21,7 +21,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkAmiiboComposition_laf0d38;
 
@@ -66,7 +66,7 @@ struct UnkScorpiusLazyLink_l693150 {
 
 struct UnkScorpiusEvent_l693150 {
     u8 pad_0x0[0x10];
-    base::global::UnkStringData* id;  // 0x10
+    base::global::StringPoolEntry* id;  // 0x10
 };
 
 struct UnkScorpiusAI_l693150 {

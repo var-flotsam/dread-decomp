@@ -274,7 +274,7 @@ bool fn_7101067698(UnkCutscene_l067698* self, const CFilePathStrId* path) {
             self->state = 1;
 
             // Reports the cutscene's name, outside a game in progress.
-            if (self->field_0x38.data != &g_unk_7101d47108->empty) {
+            if (self->field_0x38.data != &g_string_pool->empty) {
                 CStrId name = self->field_0x38;
                 if (!self->field_0x523) {
                     if (!fn_7100deac04(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310)) {
@@ -286,7 +286,7 @@ bool fn_7101067698(UnkCutscene_l067698* self, const CFilePathStrId* path) {
 
             ++self->name.data->reads;
             CRntString stream = Concat(CRntString_ConcatCStringFirst("streams_cutscenes_", &self->name.data->String()), "_wav");
-            self->stream_path = CFilePathStrId(stream.data ? stream.data : g_unk_710162e2ed, true);
+            self->stream_path = CFilePathStrId(stream.data ? stream.data : g_empty_text, true);
             ok = self->state == 1;
         }
     }

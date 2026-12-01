@@ -101,7 +101,7 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
         self->radius = r < self->maxRadius ? r : self->maxRadius;
     }
 
-    if (self->joint.data != &g_unk_7101d47108->empty) {
+    if (self->joint.data != &g_string_pool->empty) {
         UnkShockFxHost_l9f4080* host = nullptr;
         if ((self->followPos || self->followAngle) && self->holder && (host = self->holder->host) && host->model) {
             u64 key = self->joint.data->Key();
@@ -138,7 +138,7 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
             fn_7100232c68(self->owner);
     }
 
-    if (self->effect.data != &g_unk_7101d47200->empty && self->holder && self->holder->host) {
+    if (self->effect.data != &g_file_path_pool->empty && self->holder && self->holder->host) {
         char* fxObject = self->holder->host->fxObject;
         if (fxObject) {
             UnkVec3f dir = self->vf_0x170();

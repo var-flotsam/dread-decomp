@@ -41,7 +41,7 @@ static_assert(__builtin_offsetof(UnkBillboardComponent_l726ff4, billboard_a) == 
 // The resource type a path names: a material for a ".bsmat" path, a texture otherwise.
 static inline const UnkResType& PathType(const CFilePathStrId& path) {
     ++path.data->reads;
-    if (path.data == &g_unk_7101d47200->empty)
+    if (path.data == &g_file_path_pool->empty)
         return g_unk_716e4540f8;
     return CRntString_Contains(&path.data->String(), ".bsmat") ? g_unk_716e453f78 : g_unk_716e4540f8;
 }
@@ -57,12 +57,12 @@ bool fn_7100726ff4(UnkBillboardComponent_l726ff4* self, void* arg) {
     self->char_class = char_class;
 
     // Each path names a billboard to create: none for an empty path or one that is not registered.
-    if (self->char_class->path_a.data != &g_unk_7101d47200->empty) {
+    if (self->char_class->path_a.data != &g_file_path_pool->empty) {
         UnkBillboardObject_ovb0113* billboard;  // set just before the creation
         const UnkResType& type = PathType(self->char_class->path_a);
         UnkResKey key(type.name, self->char_class->path_a);
         UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
-        if (found.type.data != &g_unk_7101d47108->empty && found.path.data != &g_unk_7101d47200->empty) {
+        if (found.type.data != &g_string_pool->empty && found.path.data != &g_file_path_pool->empty) {
             UnkRenderManager* manager = g_unk_7101d47300;
             billboard = nullptr;
             fn_7100729eac(reinterpret_cast<UnkBillboardSet_ovb0113*>(manager->field_0x218), &found, &billboard,
@@ -71,12 +71,12 @@ bool fn_7100726ff4(UnkBillboardComponent_l726ff4* self, void* arg) {
             self->billboard_a = billboard;
         }
     }
-    if (self->char_class->path_b.data != &g_unk_7101d47200->empty) {
+    if (self->char_class->path_b.data != &g_file_path_pool->empty) {
         UnkBillboardObject_ovb0113* billboard;  // set just before the creation
         const UnkResType& type = PathType(self->char_class->path_b);
         UnkResKey key(type.name, self->char_class->path_b);
         UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
-        if (found.type.data != &g_unk_7101d47108->empty && found.path.data != &g_unk_7101d47200->empty) {
+        if (found.type.data != &g_string_pool->empty && found.path.data != &g_file_path_pool->empty) {
             UnkRenderManager* manager = g_unk_7101d47300;
             billboard = nullptr;
             fn_7100729eac(reinterpret_cast<UnkBillboardSet_ovb0113*>(manager->field_0x218), &found, &billboard,

@@ -10,7 +10,7 @@
 
 using namespace unk_prop;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using base::reflection::ReflectedObject;
 
 // A character class object: its name at +0x98.
@@ -46,7 +46,7 @@ u32 CGrabComponent_GetGrabbedCharClassNameProp(UnkGrabComponent_b3eb5c* self, Un
     if (!Is(p, Key(0x1220)) || p->set)
         return fn_71010c4250(self, prop);
     UnkGrabOwner_b3eb5c* owner = self->field_0xd0 ? self->field_0xd0->owner : nullptr;
-    CStrId name(UnkStrIdInline(), nullptr, false);
+    CStrId name(StrIdInline(), nullptr, false);
     if (owner && owner->object && IsCharClass(owner->object)) {
         ReflectedObject* obj = owner->object;
         name = static_cast<UnkGrabCharClass_b3eb5c*>(IsCharClass(obj) ? obj : nullptr)->name;

@@ -24,6 +24,20 @@ def load_functions():
     return funcs
 
 
+READS_ONLY = re.compile(r"^(?:st\w+|cmp|cmn|tst|ccmp|ccmn|cbn?z|tbn?z|b|b\.\w+|br|ret|prfm|nop)$")
+
+
+def written(mnemonic, ops):
+    """The x registers an instruction writes, as far as the listing's notes need: every caller-saved one for a
+    call, else its first operand (the first two of a load pair) unless the instruction only reads it."""
+    if mnemonic in ("bl", "blr"):
+        return [f"x{n}" for n in range(19)]
+    if READS_ONLY.match(mnemonic):
+        return []
+    regs = re.findall(r"\b[xw](\d+)\b", ops.split("[")[0])
+    return [f"x{n}" for n in regs[:2 if mnemonic.startswith("ldp") else 1]]
+
+
 class Binary:
     def __init__(self):
         from elftools.elf.elffile import ELFFile
@@ -82,6 +96,9 @@ class Binary:
                         s = self.read(a, 48).split(b"\0")[0]
                         printable = len(s) >= 1 and all(32 <= c < 127 or c in (9, 10) for c in s)
                         note = f'"{s.decode().encode("unicode_escape").decode()}"' if printable else name(a)
+                # a register that is written no longer holds the page an adrp gave it
+                for reg in written(i.mnemonic, ops):
+                    pages.pop(reg, None)
             lines.append(f"{i.address:x}: {i.mnemonic} {ops}" + (f"    ; {note}" if note else ""))
         return "\n".join(lines), syms
 

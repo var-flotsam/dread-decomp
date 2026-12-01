@@ -112,7 +112,7 @@ static inline void PushBackMove(base::UnkStrIdVec* names, CStrId& id) {
         }
     names->Reserve(c);
     __builtin_memcpy(&names->data[names->count], &id.data, 8);
-    id.data = &g_unk_7101d47108->empty;
+    id.data = &g_string_pool->empty;
     ++names->count;
 }
 
@@ -181,7 +181,7 @@ bool CActorDef_InitFromContext(UnkActorDefLoad_ovb0118* self, UnkActorDefContext
     if (context->stream && !self->vf_0x30(context->stream))
         return false;
     self->name = context->name;
-    bool ok = self->name.data != &g_unk_7101d47108->empty;
+    bool ok = self->name.data != &g_string_pool->empty;
     ok &= self->vf_0x48();
     for (UnkActorDefPart2_ovb0118 **part = self->parts.data, **end = part + self->parts.count; part != end; ++part)
         ok &= (*part)->vf_0x20(self);

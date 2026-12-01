@@ -15,9 +15,9 @@ using base::global::CStrId;
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100c9115c(UnkElem40_b42a3* self) {

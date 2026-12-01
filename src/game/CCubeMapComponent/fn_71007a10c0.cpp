@@ -7,7 +7,7 @@ using namespace unk_static_init;
 struct UnkStatics_71007a10c0 {
     HeaderIds ids;
     u8 pad_0x18[0x8];
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x20;
     u8 pad_0x28[0x20];
     u8 field_0x48[8];
 };

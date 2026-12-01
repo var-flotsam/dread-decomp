@@ -62,10 +62,24 @@ struct CFunction {
     base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
     base::global::UnkStrId name;
     const CType* return_type;
+    // Passed to the invoker as its first argument (matched src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp:
+    // `invoker(field_0x40, object, args)`). Every registration sets it null and every invoker ignores it, so
+    // what it is for is not shown.
     void* field_0x40;
     void* invoker;  // the function that calls the accessor
     u8 unk_0x50[0x62];
-    u16 field_0xb2;
+    // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
+    // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
+    // (slot 7: the first and not the second), the move constructor, which copies both, and one unmatched
+    // function.
+    // returns_reference: of the 1,117 registrations that set it, 1,116 have an invoker that ends by wrapping a
+    // pointer to the result in place (the result constructor called with 1 as its last argument), and every
+    // registration of a non-void function that leaves it clear has one that wraps a copy (0 there).
+    // returns_const: a dictionary's TKeyElementIterator registers its element getter with the first flag
+    // alone and its TKeyElementConstIterator registers the same getter with both (matched
+    // src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp; 205 element getters each way across the binary).
+    bool returns_reference;
+    bool returns_const;
     u8 unk_0xb4[0x4];
 
     Attributes* Attrs() { return vtbl->vf_0x48(this); }

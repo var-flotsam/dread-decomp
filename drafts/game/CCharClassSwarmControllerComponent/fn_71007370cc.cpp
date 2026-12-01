@@ -35,7 +35,7 @@ struct UnkSwarmIdList_l7370cc {
     void Add(CStrId& id) {
         CStrId* slot = &items()[count];
         slot->data = id.data;
-        id.data = &g_unk_7101d47108->empty;
+        id.data = &g_string_pool->empty;
         ++count;
     }
 

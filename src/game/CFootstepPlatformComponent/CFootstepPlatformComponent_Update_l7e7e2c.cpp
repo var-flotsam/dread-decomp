@@ -46,7 +46,7 @@ struct UnkFootstepPlatform_l7e7e2c {
     f32 reset_time;   // 0xd4
     f32 reset_limit;  // 0xd8
     u32 pad_0xdc;
-    base::global::UnkStrIdBase script;  // 0xe0
+    base::global::StrIdBase script;  // 0xe0
 };
 static_assert(__builtin_offsetof(UnkFootstepPlatform_l7e7e2c, script) == 0xe0, "layout");
 
@@ -91,7 +91,7 @@ void fn_71007e7e2c(UnkFootstepPlatform_l7e7e2c* self, f32 dt) {
             }
             self->pending = false;
             self->wait = 0.0f;
-            if (self->script.data != &g_unk_7101d47108->empty) {
+            if (self->script.data != &g_string_pool->empty) {
                 if (fn_71010c0bb0(g_unk_7172a01d18, self->script.Text())) {
                     fn_7100fbc4e0(g_unk_7172a01d18, self->owner);
                     char result[0x100];

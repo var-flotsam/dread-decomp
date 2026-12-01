@@ -53,9 +53,9 @@ void fn_71002eba7c(UnkIdHolder* self) {
     new (&self->field_0x68) CFilePathStrId(g_unk_7101d470e8);
     new (&self->field_0x70) UnkModeArray;
     self->field_0xa8.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0xa8.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0xa8.data = &g_string_pool->empty;
     new (&self->field_0xb0) base::global::CRntVector<void*>(0xf);
     self->field_0xd8 = 0;
     self->field_0xf0 = 0;

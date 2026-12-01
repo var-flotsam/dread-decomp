@@ -81,7 +81,7 @@ bool fn_71003667b0(UnkAttackPreset_l3667b0* self, UnkPresetContext_l3667b0* ctx,
         return false;
     bool ready = true;
     // Only a cooldown the AI's id at +0x1780 leaves in force is checked.
-    if (ai && self->cooldown > 0.0f && ai->field_0x1780.data == &g_unk_7101d47108->empty) {
+    if (ai && self->cooldown > 0.0f && ai->field_0x1780.data == &g_string_pool->empty) {
         for (UnkPresetRecord_l3667b0* record = ctx->records->head; record; record = record->next) {
             if (AsCharClassAttack(record->slot->attack) == attack) {
                 ready = !(g_unk_7101d47310->field_0x2444 - record->time < self->cooldown);

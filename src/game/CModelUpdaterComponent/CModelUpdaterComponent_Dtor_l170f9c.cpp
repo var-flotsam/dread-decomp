@@ -13,8 +13,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 // The cache of loaded models, created on first use.
@@ -42,8 +42,8 @@ static inline UnkResourceCache_ca4ec* ModelCache() {
 }
 
 // A string id's destructor on the pool `global` points to (decrement and test in two steps).
-static inline void ReleaseId(UnkStringData*& data, UnkStringPool*& global) {
-    if (UnkStringPool* pool = global) {
+static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {
+    if (StringPool* pool = global) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
@@ -67,7 +67,7 @@ struct UnkModelOwner_l170f9c {
 
 struct UnkModelEventNode_l170f9c {
     u8 pad_0x0[0x18];
-    UnkStringData* name;  // 0x18
+    StringPoolEntry* name;  // 0x18
     u32 field_0x20;
     UnkModelEventNode_l170f9c* next;  // 0x28
 };
@@ -84,7 +84,7 @@ struct UnkModelEventList_l170f9c {
         vtable = g_unk_7101cb46a0 + 2;
         for (UnkModelEventNode_l170f9c* n = head; n;) {
             UnkModelEventNode_l170f9c* next = n->next;
-            ReleaseId(n->name, g_unk_7101d47108);
+            ReleaseId(n->name, g_string_pool);
             allocator->vf_0x48(n);
             n = next;
         }
@@ -107,7 +107,7 @@ struct UnkModelUpdater_l170f9c : UnkBaseComponent {
     UnkModel_l170f9c* model;  // 0x50
     CFilePathStrId path;  // 0x58
     u8 pad_0x60[0x28];
-    UnkStringData* name;  // 0x88
+    StringPoolEntry* name;  // 0x88
     u8 pad_0x90[0x90];
     UnkModelEventList_l170f9c events;  // 0x120
     UnkShared_l170f9c* shared;  // 0x150
@@ -121,7 +121,7 @@ static_assert(__builtin_offsetof(UnkModelUpdater_l170f9c, setup) == 0x160, "layo
 // Hands the loaded model back to the model cache when the owner is a character; false when the cache
 // does not take it.
 static inline bool ReturnToCache(UnkModelUpdater_l170f9c* self) {
-    if (self->loaded_path.data == &g_unk_7101d47200->empty)
+    if (self->loaded_path.data == &g_file_path_pool->empty)
         return false;
     UnkResourceCache_ca4ec* cache = ModelCache();
     ReflectedObject* object = static_cast<UnkModelOwner_l170f9c*>(self->field_0x30)->object;
@@ -148,8 +148,8 @@ void fn_7101170f9c(UnkModelUpdater_l170f9c* self) {
             shared->vf_0x10();
     }
     self->events.~UnkModelEventList_l170f9c();
-    ReleaseId(self->name, g_unk_7101d47108);
-    ReleaseId(self->path.data, g_unk_7101d47200);
-    ReleaseId(self->loaded_path.data, g_unk_7101d47200);
+    ReleaseId(self->name, g_string_pool);
+    ReleaseId(self->path.data, g_file_path_pool);
+    ReleaseId(self->loaded_path.data, g_file_path_pool);
     fn_71010c4194(self);
 }

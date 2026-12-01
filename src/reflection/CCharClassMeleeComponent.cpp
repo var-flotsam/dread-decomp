@@ -23,7 +23,7 @@ void fn_710092816c(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassMeleeComponent::refl_AddAttributes(CClass*) {}
 void CCharClassMeleeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoLockOnMelee_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71009284a4);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoLockOnMelee_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009284a4);
     DREAD_REFLECTED_FUNCTION("_m_bAutoLockOnMelee_SetterFunction")
         fn_710092816c(fn, "_m_bAutoLockOnMelee_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoLockOnMelee", (DefaultValue, true));

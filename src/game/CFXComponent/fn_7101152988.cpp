@@ -70,7 +70,7 @@ void CFXComponent_AddNamedEffect(UnkRinkaControl_ovb0090* control, UnkFxObject_o
                    void* a, u32 b) {
     UnkFXComponent_l152988* self = reinterpret_cast<UnkFXComponent_l152988*>(control);
     const CStrId& name = *reinterpret_cast<const CStrId*>(table);
-    if (name.data == &g_unk_7101d47108->empty) {
+    if (name.data == &g_string_pool->empty) {
         fn_710115596c(reinterpret_cast<UnkRinkaControl_ruc*>(control), fx);
         return;
     }

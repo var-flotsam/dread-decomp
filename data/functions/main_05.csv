@@ -315,7 +315,7 @@ address,size,name,name_source,subsystem,status
 0x710051270c,1160,fn_710051270c,unknown,ai/behaviortree?,U
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
 0x7100512e60,788,fn_7100512e60,unknown,ai/behaviortree?,U
-0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,U
+0x7100513174,264,fn_7100513174,unknown,ai/behaviortree?,O
 0x710051327c,556,fn_710051327c,unknown,ai/behaviortree?,U
 0x71005134a8,540,fn_71005134a8,unknown,ai/behaviortree?,U
 0x71005136c4,8,fn_71005136c4,unknown,ai/behaviortree?,O
@@ -5391,7 +5391,7 @@ address,size,name,name_source,subsystem,status
 0x71005fd9cc,420,fn_71005fd9cc,unknown,game/ai?,O
 0x71005fdb70,16,fn_71005fdb70,unknown,game/ai?,O
 0x71005fdb80,2456,fn_71005fdb80,unknown,game/ai?,U
-0x71005fe518,284,fn_71005fe518,unknown,game/ai?,U
+0x71005fe518,284,fn_71005fe518,unknown,game/ai?,O
 0x71005fe634,300,fn_71005fe634,unknown,game/ai?,O
 0x71005fe760,300,CKraidAIComponent_CloseMouth,inferred,game/ai?,O
 0x71005fe88c,336,fn_71005fe88c,unknown,game/ai?,O

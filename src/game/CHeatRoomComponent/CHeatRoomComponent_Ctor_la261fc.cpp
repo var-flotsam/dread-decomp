@@ -51,9 +51,9 @@ static_assert(__builtin_offsetof(UnkHeatRoom_la261fc, field_0xc80) == 0xc80, "la
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100a261fc(UnkHeatRoom_la261fc* self) {

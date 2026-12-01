@@ -25,7 +25,7 @@ void fn_7100422084(CFunction* fn, const char* name);
 namespace CCharClassChozoCommanderPowerPulseAttack {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fFinalAngleDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100422470);
+    DREAD_REFLECTED_FUNCTION_OF("_fFinalAngleDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100422470);
     DREAD_REFLECTED_FUNCTION("_fFinalAngleDeg_SetterFunction")
         fn_7100422084(fn, "_fFinalAngleDeg_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFinalAngleDeg", (DefaultValue, 55.0f));

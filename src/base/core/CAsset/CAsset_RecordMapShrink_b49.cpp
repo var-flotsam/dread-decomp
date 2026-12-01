@@ -14,7 +14,7 @@
 #include "types.h"
 
 using UnkAssetStrId = base::UnkStrIdMember;
-using UnkAssetPathId = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkAssetPathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // As src/base/UnkAssetRecordMap.cpp defines them.
 template <class V, class K>
@@ -71,9 +71,9 @@ void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++src) {
                 asm("" : "+r"(src));  // the old keys are walked by pointer
-                base::global::UnkStringData* data = src->data;
+                base::global::StringPoolEntry* data = src->data;
                 keys[j].data = data;
-                if (&g_unk_7101d47108->empty != data)
+                if (&g_string_pool->empty != data)
                     ++data->ref_count;
                 src->~UnkAssetStrId();
             }

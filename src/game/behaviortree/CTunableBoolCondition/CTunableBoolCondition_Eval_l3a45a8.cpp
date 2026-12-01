@@ -109,7 +109,7 @@ static inline bool Get(UnkTunableObject_l3a45a8* obj, u64 key, bool* out) {
 
 bool CTunableBoolCondition_GetTunableValueOrDefault(UnkTunableBoolCondition_l3a45a8* self) {
     bool value = self->value;
-    if (self->group.data != &g_unk_7101d47108->empty && self->name.data != &g_unk_7101d47108->empty) {
+    if (self->group.data != &g_string_pool->empty && self->name.data != &g_string_pool->empty) {
         UnkTunableTable_l3a45a8* table = reinterpret_cast<UnkTunableTable_l3a45a8*>(Registry());
         ++self->group.data->reads;
         if (UnkTunableObject_l3a45a8* tunable = table->Find(self->group))

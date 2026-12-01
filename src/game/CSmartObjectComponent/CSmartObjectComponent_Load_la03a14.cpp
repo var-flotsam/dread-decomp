@@ -12,9 +12,9 @@
 #include "types.h"
 
 using base::global::CRntFile;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
-using base::global::UnkStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
+using base::global::StrIdBase;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
@@ -67,14 +67,14 @@ static inline void Set(UnkSmartObjectObject_la03a14* obj, u64 key, void* in) {
 
 // A string id as this loader builds it for a field: its destructor releases the string as CStrId's
 // does, but decrements and tests the count in one step.
-struct UnkFieldId_la03a14 : UnkStrIdBase {
-    using UnkStrIdBase::UnkStrIdBase;
+struct UnkFieldId_la03a14 : StrIdBase {
+    using StrIdBase::StrIdBase;
     ~UnkFieldId_la03a14() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -4,7 +4,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStatics_716e596638 {
     bool pending;  // a region waits to be uploaded
@@ -16,16 +16,16 @@ struct UnkStatics_716e596638 {
     u32 y_end;
     f32 field_0x18[3];
     u8 pad_0x24[0x4];
-    UnkStrIdBase binaries;
-    UnkStrIdBase sources;
-    UnkStrIdBase minimap_pass;
-    UnkStrIdBase minimap_mask_pass;
-    UnkStrIdBase minimap_zone_pass;
-    UnkStrIdBase minimap_color_pass;
-    UnkStrIdBase minimap_maproom_pass;
-    UnkStrIdBase minimap_2d_pass;
-    UnkStrIdBase minimap_filter_pass;
-    UnkStrIdBase minimap;
+    StrIdBase binaries;
+    StrIdBase sources;
+    StrIdBase minimap_pass;
+    StrIdBase minimap_mask_pass;
+    StrIdBase minimap_zone_pass;
+    StrIdBase minimap_color_pass;
+    StrIdBase minimap_maproom_pass;
+    StrIdBase minimap_2d_pass;
+    StrIdBase minimap_filter_pass;
+    StrIdBase minimap;
     u32* pixels;  // 0x78
 };
 static_assert(__builtin_offsetof(UnkStatics_716e596638, pixels) == 0x78, "UnkStatics_716e596638 layout");

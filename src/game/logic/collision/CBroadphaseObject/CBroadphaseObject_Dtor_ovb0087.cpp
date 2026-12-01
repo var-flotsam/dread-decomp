@@ -9,8 +9,8 @@
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkCameraCtrl_ovb0049;
 
@@ -25,7 +25,7 @@ struct UnkBroadphaseHandlerNode {
 struct UnkBroadphaseHandlerOwner {
     char* vtable;
     u8 pad_0x8[0x18];
-    UnkStringData* name;  // 0x20
+    StringPoolEntry* name;  // 0x20
     u8 pad_0x28[0xc8];
     char* vtable_0xf0;
     s32 count;                       // 0xf8
@@ -49,12 +49,12 @@ void fn_7100d35944(UnkBroadphaseHandlerOwner* self) {
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (self->name && self->name != &pool->empty) {
             --self->name->ref_count;
             if (self->name->ref_count == 0) {
                 StringPool_Release(pool, self->name);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->name = &pool->empty;

@@ -22,7 +22,7 @@ void fn_71009f3394();
 void fn_71009f2f60(CFunction* fn, const char* name);
 void CSceneModelAnimationComponent::refl_AddAttributes(CClass*) {}
 void CSceneModelAnimationComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sModelAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71009f3394);
+    DREAD_REFLECTED_FUNCTION_OF("_sModelAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009f3394);
     DREAD_REFLECTED_FUNCTION("_sModelAnim_SetterFunction")
         fn_71009f2f60(fn, "_sModelAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sModelAnim", (DefaultValue, CStrId("default", true)), (Description, base::global::CRntString("Sets the animation for all the scene models")));

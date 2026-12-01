@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace refl_reserve_functions_l097f80 {
 
@@ -60,8 +60,8 @@ struct UnkKeyedArray {
 struct UnkReflFunctionData {
     // The name: moved, the source gets the pool's empty id.
     struct Name {
-        UnkStringData* data;
-        Name(Name&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+        StringPoolEntry* data;
+        Name(Name&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     };
     // The two fields after the keyed array. Their copy is read before the array's source is
     // cleared and written after it (the order the original's move constructor has).

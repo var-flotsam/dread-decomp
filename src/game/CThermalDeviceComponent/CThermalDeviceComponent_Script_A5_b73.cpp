@@ -25,7 +25,7 @@ struct UnkThermalDevice_A5_b73 {
 
 void CThermalDeviceComponent_RunOnEnterUseLuaCallback(UnkThermalDevice_A5_b73* self) {
     fn_7100a925a0(self);
-    if ((u64)self->script == (u64)&g_unk_7101d47108->empty)
+    if ((u64)self->script == (u64)&g_string_pool->empty)
         return;
     ++*reinterpret_cast<UnkAliasS32_A5_b73*>(&self->script->uses);
     const char* text = self->script->text;

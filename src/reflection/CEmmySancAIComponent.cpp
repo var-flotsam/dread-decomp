@@ -35,10 +35,10 @@ namespace CEmmySancAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("StartSancShutterPerceptionModifier") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartSancShutterPerceptionModifier", &base::reflection::TypeObject<void>::object, 0, fn_71005003fc);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartSancShutterPerceptionModifier", &base::reflection::TypeObject<void>::object, ByValue, fn_71005003fc);
         fn_7100500260(fn);
     }
-    DREAD_REFLECTED_FUNCTION_OF("StopSancShutterPerceptionModifier", &base::reflection::TypeObject<void>::object, 0, fn_71005004a4);
+    DREAD_REFLECTED_FUNCTION_OF("StopSancShutterPerceptionModifier", &base::reflection::TypeObject<void>::object, ByValue, fn_71005004a4);
     CVariable* field0 = AddReflectedField(cls, CStrId("tFast4LegTransformationMagnet", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x2a700, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpForceEmmyPerceptionVisionConeOffShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x2a730, -1, -1);

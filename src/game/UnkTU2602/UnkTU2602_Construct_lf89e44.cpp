@@ -15,8 +15,8 @@ struct UnkNamedSlots_lf89e44 {
 
 void fn_7100f89e44(UnkNamedSlots_lf89e44* self) {
     self->name.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->name.data = &g_string_pool->empty;
     new (&self->slots) UnkRenderPassSlots();
 }

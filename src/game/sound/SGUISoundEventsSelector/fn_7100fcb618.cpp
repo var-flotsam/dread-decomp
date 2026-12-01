@@ -6,25 +6,25 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string id held by an event: copies take a reference, moves take the pointer and leave the
 // pool's empty string (CStrId has no move constructor).
 struct UnkSoundEventId_fcb618 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkSoundEventId_fcb618(const UnkSoundEventId_fcb618& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkSoundEventId_fcb618(UnkSoundEventId_fcb618&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkSoundEventId_fcb618(UnkSoundEventId_fcb618&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkSoundEventId_fcb618() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

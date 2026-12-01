@@ -12,13 +12,13 @@
 
 using base::global::CStrId;
 using unk_static_init::HeaderIds;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // The unit's statics (built by fn_710113f730).
 struct UnkStatics_710113f730 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
     u8 pad_0x28[0x18];
     u8 field_0x40[8];
 };
@@ -66,7 +66,7 @@ static inline UnkGrabCharClass_l13c060* AsGrabCharClass(UnkGrabCharClass_l13c060
 }
 
 static inline bool HasText(const CStrId& id) {
-    return id.data != &g_unk_7101d47108->empty;
+    return id.data != &g_string_pool->empty;
 }
 
 // Eight link flags as bits.

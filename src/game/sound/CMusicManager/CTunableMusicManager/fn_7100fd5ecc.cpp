@@ -75,12 +75,12 @@ struct UnkMusicMgr_lfd5ecc {
 // Releases a path id, leaving the empty id (the two-step release: the count is reread after the decrement).
 static inline void ResetPath_lfd5ecc(CFilePathStrId& id) {
     using namespace base::global;
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    if (StringPool* pool = g_file_path_pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;
@@ -88,7 +88,7 @@ static inline void ResetPath_lfd5ecc(CFilePathStrId& id) {
 }
 
 static inline const char* CStr_lfd5ecc(const CRntString* s) {
-    return s->data ? s->data : g_unk_710162e2ed;
+    return s->data ? s->data : g_empty_text;
 }
 
 void fn_7100fd5ecc(UnkMusicMgr_lfd5ecc* self, u32 index, bool hold, f32 time) {
@@ -104,7 +104,7 @@ void fn_7100fd5ecc(UnkMusicMgr_lfd5ecc* self, u32 index, bool hold, f32 time) {
         fn_7100108a84(reinterpret_cast<UnkMgr*>(g_unk_7101d4d820), reinterpret_cast<UnkHandle_7100fdd2b4*>(&first), fade);
 
     // The played path's string, counting the read. The pooled text is a whole CRntString in the original
-    // (UnkStringData lays out only its text and key), copied here as one.
+    // (StringPoolEntry lays out only its text and key), copied here as one.
     ++first.path.data->reads;
     const CRntString* played = &first.path.data->String();
     UnkString40_lfd5ecc path;

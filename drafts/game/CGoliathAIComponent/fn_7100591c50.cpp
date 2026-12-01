@@ -35,7 +35,7 @@ u32 fn_7100591c50(UnkGoliathAI_l591c50* self, void* object) {
         if (UnkCollisionContainer* collision = self->owner->collision) {
             CStrId id(*fn_7100864018(collision, object));
             const CRntString& name = Name(id);
-            if (id.data != &g_unk_7101d47108->empty)
+            if (id.data != &g_string_pool->empty)
                 result = CRntString_Contains(&name, g_unk_71726e6740.Text());
         }
     }

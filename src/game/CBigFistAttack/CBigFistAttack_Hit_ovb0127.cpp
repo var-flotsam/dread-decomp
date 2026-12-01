@@ -74,12 +74,12 @@ extern UnkBigFistNameEntry_ovb0127* g_unk_71726c0550[3] __attribute__((visibilit
 static inline const char* Text(UnkBigFistNameEntry_ovb0127* const& id) {
     ++id->uses;
     const char* s = id->text.data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 static inline bool Contains(UnkBigFistNameEntry_ovb0127* const& name, UnkBigFistNameEntry_ovb0127* const& part) {
     ++name->uses;
-    if (name == reinterpret_cast<UnkBigFistNameEntry_ovb0127*>(&g_unk_7101d47108->empty))
+    if (name == reinterpret_cast<UnkBigFistNameEntry_ovb0127*>(&g_string_pool->empty))
         return false;
     return CRntString_Contains(&name->text, Text(part));
 }

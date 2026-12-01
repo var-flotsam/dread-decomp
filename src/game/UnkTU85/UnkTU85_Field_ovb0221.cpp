@@ -182,9 +182,9 @@ struct UnkFieldNew85 {
 
 void fn_71000e6e4c(UnkFieldNew85* self, void* type) {
     self->name.data = nullptr;
-    if (__builtin_expect(!g_unk_7101d47108, 1))
-        base::global::UnkEnsureStringPool();
-    self->name.data = &g_unk_7101d47108->empty;
+    if (__builtin_expect(!g_string_pool, 1))
+        base::global::EnsureStringPool();
+    self->name.data = &g_string_pool->empty;
     self->offset = 0xffffffff;
     self->type = type;
     InitWord85(&self->word_0x18);

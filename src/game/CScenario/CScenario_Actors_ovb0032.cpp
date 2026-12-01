@@ -251,7 +251,7 @@ static inline const char* TextOrEmpty_ovb0032(const CStrId& id) {
     UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
     ++entry->tail.field_0x44;
     const char* text = entry->buffer.data;
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 struct UnkScenarioScript_ovb0032 {

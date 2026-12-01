@@ -14,7 +14,7 @@
 
 using base::global::CFilePathStrId;
 
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;  // a file-path id
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* self, u32 index);
 
 struct UnkPathOwner_l0366a4 {
@@ -41,7 +41,7 @@ static inline void Erase(UnkResPathVec* list, u32 index) {
         list->data[index].~CFilePathStrId();
         for (u32 i = index; i < list->count - 1; ++i) {
             list->data[i].data = list->data[i + 1].data;
-            list->data[i + 1].data = &g_unk_7101d47200->empty;
+            list->data[i + 1].data = &g_file_path_pool->empty;
             list->data[i + 1].~CFilePathStrId();
         }
         list->count = list->count - 1;
@@ -72,7 +72,7 @@ void fn_71010366a4(UnkPathOwner_l0366a4* self, UnkResPathVec* other) {
     }
     for (u32 i = 0; i < other->count; ++i) {
         CFilePathStrId* id = PathAt(other, i);
-        if (id->data == &g_unk_7101d47200->empty)
+        if (id->data == &g_file_path_pool->empty)
             continue;
         if (Contains(&self->paths, *id))
             continue;

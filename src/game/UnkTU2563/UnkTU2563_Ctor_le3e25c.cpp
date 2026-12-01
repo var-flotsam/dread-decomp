@@ -71,9 +71,9 @@ void fn_7100e3e25c(UnkMapData_e3e25c* self) {
     fn_7100016ad8(self);
     self->vtable = g_unk_7101aa9cf8 + 2;
     self->field_0x60.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x60.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x60.data = &g_string_pool->empty;
     self->field_0x68 = 0;
     self->field_0x70 = 0;
     new (&self->pool) UnkSlotPool_e3e25c;

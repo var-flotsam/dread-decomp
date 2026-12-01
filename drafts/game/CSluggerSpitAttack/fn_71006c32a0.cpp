@@ -105,7 +105,7 @@ bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const 
                    UnkWeakHandle** out, f32 speed, f32 height) {
     CStrId id(*ProjectileId(self));
     UnkReflObject* spawned = nullptr;
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         UnkActorDefFactory* factory = g_unk_71726a0220;
         ++id.data->reads;
         u32 type = g_unk_7172a0ba48;

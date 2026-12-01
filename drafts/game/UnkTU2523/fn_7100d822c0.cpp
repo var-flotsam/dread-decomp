@@ -58,7 +58,7 @@ struct UnkCtorObject_ld822c0 {
 void fn_7100d822c0(UnkCtorObject_ld822c0* self) {
     const char* text = refl_GlobalRntString().data;
     if (!text)
-        text = g_unk_710162e2ed;
+        text = g_empty_text;
     fn_7100231cf8(self, text);
     self->field_0x312 = false;
     self->field_0x310 = false;

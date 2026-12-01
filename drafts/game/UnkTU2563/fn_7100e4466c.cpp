@@ -135,8 +135,8 @@ void fn_7100e4466c(UnkMinimapDoors_le4466c* self) {
         back.x = (door->backMin.x + door->backMax.x) * 0.5f + reach.x;
         back.y = (door->backMin.y + door->backMax.y) * 0.5f + reach.y;
 
-        CStrId frontRoom(base::global::UnkStrIdInline(), nullptr, false);
-        CStrId backRoom(base::global::UnkStrIdInline(), nullptr, false);
+        CStrId frontRoom(base::global::StrIdInline(), nullptr, false);
+        CStrId backRoom(base::global::StrIdInline(), nullptr, false);
         for (UnkRoomTracker_le4466c **t = trackers.data, **end = t + trackers.count; t != end; ++t) {
             UnkRoomTracker_le4466c* tracker = *t;
             UnkRoomShape_le4466c* shape = tracker->shape;

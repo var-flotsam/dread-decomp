@@ -135,19 +135,19 @@ UnkRecord80_7100e509a4* fn_7100e51a60(UnkRecord80_7100e509a4* self, UnkRecord80_
     self->field_0x4 = other->field_0x4;
     self->field_0x8 = other->field_0x8;
     self->field_0xc = other->field_0xc;
-    if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
-        base::global::UnkStringData*& data = self->field_0x10.data;
+    if (base::global::StringPool* pool = g_string_pool) {
+        base::global::StringPoolEntry*& data = self->field_0x10.data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         data = &pool->empty;
     }
     self->field_0x10.data = other->field_0x10.data;
-    other->field_0x10.data = &g_unk_7101d47108->empty;
+    other->field_0x10.data = &g_string_pool->empty;
     MoveAssign(&self->field_0x18, &other->field_0x18);
     MoveAssign(&self->field_0x40, &other->field_0x40);
     self->field_0x68 = other->field_0x68;

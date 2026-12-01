@@ -13,7 +13,7 @@ extern const char* const g_unk_7101a26f80[] __attribute__((visibility("hidden"))
 static inline const char* ResultName(s32 result) {
     if (result >= 1 && result <= 7)
         return g_unk_7101a26f80[result - 1];
-    return g_unk_710162e2ed;
+    return g_empty_text;
 }
 
 struct UnkBaseCondition_ovb0127 {

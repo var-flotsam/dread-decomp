@@ -21,15 +21,15 @@ struct UnkActorDef_b61 {
 
 struct UnkActorIds_b61 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* name;  // 0x18
-    base::global::UnkStringData* path;  // 0x20
+    base::global::StringPoolEntry* name;  // 0x18
+    base::global::StringPoolEntry* path;  // 0x20
     ReflectedObject* def;                 // 0x28
 };
 
 UnkReflValue fn_710023e1ac(void*, char* obj) {
     auto* self = *reinterpret_cast<UnkActorIds_b61**>(obj + 8);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
-    if (self->name != &g_unk_7101d47108->empty && self->path != &g_unk_7101d47200->empty) {
+    if (self->name != &g_string_pool->empty && self->path != &g_file_path_pool->empty) {
         ReflectedObject* def = self->def;
         if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->refl_GetDynamicClass()),
                                   reinterpret_cast<const CType*>(fn_7100254b14())))

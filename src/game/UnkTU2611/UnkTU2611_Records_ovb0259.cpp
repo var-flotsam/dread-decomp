@@ -28,7 +28,7 @@
 
 using namespace unk_static_init;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 void fn_7100fab0dc(char* p0);
 void fn_7100fa4eb8(void* dst, void* src);
@@ -36,12 +36,12 @@ void fn_7100fa64bc(void* self);
 void fn_7100fa5c40(void* self, void* arg);
 
 struct UnkIdNine_ovb0259 {
-    UnkStringData* ids[9];
+    StringPoolEntry* ids[9];
 };
 
-static inline void CopyId(UnkStringData*& dst, UnkStringData* src) {
+static inline void CopyId(StringPoolEntry*& dst, StringPoolEntry* src) {
     dst = src;
-    if (&g_unk_7101d47108->empty != src)
+    if (&g_string_pool->empty != src)
         ++src->ref_count;
 }
 
@@ -62,7 +62,7 @@ void fn_7100fab330(UnkIdNine_ovb0259* self, UnkIdNine_ovb0259* other) {
 struct UnkGeneratorRecord_ovb0120;
 
 struct UnkRecord_ovb0259_fab330 {
-    UnkStringData* id;  // 0x0
+    StringPoolEntry* id;  // 0x0
     void* field_0x8;
     void* data;  // 0x10
     u32 count;   // 0x18
@@ -85,7 +85,7 @@ void fn_7100fab18c(UnkGeneratorRecord_ovb0120* self_, UnkGeneratorRecord_ovb0120
     UnkRecord_ovb0259_fab330* self = reinterpret_cast<UnkRecord_ovb0259_fab330*>(self_);
     UnkRecord_ovb0259_fab330* other = reinterpret_cast<UnkRecord_ovb0259_fab330*>(other_);
     self->id = other->id;
-    if (&g_unk_7101d47108->empty != self->id)
+    if (&g_string_pool->empty != self->id)
         ++self->id->ref_count;
     self->field_0x8 = other->field_0x8;
     self->data = other->data;
@@ -153,7 +153,7 @@ struct UnkNamePart_ovb0259 {
 };
 
 struct UnkNameSet_ovb0259 {
-    UnkStringData* id;  // 0x0
+    StringPoolEntry* id;  // 0x0
     u8 pad_0x8[0x148];
     UnkNamePart_ovb0259** parts;  // 0x150
     u32 count;                    // 0x158
@@ -162,7 +162,7 @@ struct UnkNameSet_ovb0259 {
 void fn_7100fac824(UnkNameSet_ovb0259* self, CBlackboard* blackboard) {
     UnkTypedValue v;
     base::UnkNamedEntry entry;
-    CRntString_ConstructFromCString(&entry, g_unk_710162e2ed);
+    CRntString_ConstructFromCString(&entry, g_empty_text);
     base::global::CRntString* text = reinterpret_cast<base::global::CRntString*>(&entry);
     for (UnkNamePart_ovb0259 **p = self->parts, **end = p + self->count; p != end; ++p) {
         if (text->length != 0)
@@ -216,9 +216,9 @@ bool fn_7100fab880(UnkNameSet_ovb0259* self_, bool flag) {
         }
     kinds->Reserve(c);
     CStrId* slot = &self->data[self->count];
-    UnkStringData* d = key.data;
+    StringPoolEntry* d = key.data;
     __builtin_memcpy(slot, &d, 8);
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     ++self->count;
     void* sub = self->field_0x38;

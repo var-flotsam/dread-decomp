@@ -8,13 +8,13 @@ using namespace unk_static_init;
 // A sphere colour with its model's name.
 struct UnkSphereByColor_la8d160 {
     u32 color;
-    UnkStrIdBase name;
+    StrIdBase name;
     UnkSphereByColor_la8d160(u32 c, const char* n) : color(c), name(n, true) {}
 };
 
 struct UnkStatics_7100a8d160 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
+    StrIdBase field_0x18;
     CStrId spheres[8];  // 0x20
     u8 pad_0x60[0x8];
     f32 field_0x68[2];

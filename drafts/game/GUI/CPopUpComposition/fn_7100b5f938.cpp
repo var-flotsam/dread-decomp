@@ -16,7 +16,7 @@
 
 using base::UnkDeferredSet;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 // Whether the game manager plays the full entry animations.
 bool fn_7100deac24(UnkGameManager* self);
@@ -112,7 +112,7 @@ void fn_7100b5f938(UnkPopUpComposition_ovb0085* composition, u32 mode) {
     static CStrId s_reduced_top("OnEnter_reduced_Top", true);
     static CStrId s_reduced_bottom("OnEnter_reduced_Bottom", true);
 
-    CStrId animation(UnkStrIdInline(), nullptr, true);
+    CStrId animation(StrIdInline(), nullptr, true);
     switch (mode) {
     case 2:
         animation = s_reduced_bottom;

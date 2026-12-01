@@ -32,7 +32,7 @@ struct UnkStr_7100134020 {
     UnkStrData_7100134020* data;
 
     UnkStr_7100134020(UnkStr_7100134020&& o) : data(o.data) {
-        o.data = (UnkStrData_7100134020*)&g_unk_7101d47108->empty;
+        o.data = (UnkStrData_7100134020*)&g_string_pool->empty;
     }
     const char* CStr() const {
         ++data->field_0x44;

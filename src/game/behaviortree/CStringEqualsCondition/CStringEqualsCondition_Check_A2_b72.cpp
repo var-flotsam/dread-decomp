@@ -40,7 +40,7 @@ struct UnkStringEqualsCondition_A2_b72 {
 };
 
 bool CStringEqualsCondition_CheckBlackboardValueEqualsRawValue(UnkStringEqualsCondition_A2_b72* self) {
-    if (self->sBlackboardValue.data == &g_unk_7101d47108->empty)
+    if (self->sBlackboardValue.data == &g_string_pool->empty)
         return false;
     UnkInlineString_A2_b72 str;
     CBehavior_ReadStringProperty(self, &self->sBlackboardValue, &str);

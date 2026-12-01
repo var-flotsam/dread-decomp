@@ -114,7 +114,7 @@ void EraseNamedSetNodeAtIterator(UnkNamedSet_b257j* self, UnkSetIter_b257j* it) 
 
 // ---- the resource a key names (compare src/base/UnkResRegistry.cpp, fn_71000ead80) ----
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // What a pooled id's data hashes by: the two words of its key.
 struct UnkIdHashView_b257j {
@@ -123,7 +123,7 @@ struct UnkIdHashView_b257j {
     u32 key_hi;
 };
 
-static inline u32 IdHash_b257j(const UnkStringData* data) {
+static inline u32 IdHash_b257j(const StringPoolEntry* data) {
     const UnkIdHashView_b257j* v = reinterpret_cast<const UnkIdHashView_b257j*>(data);
     return v->key_lo ^ v->key_hi;
 }
@@ -138,7 +138,7 @@ struct UnkResRegistryFull_b257j {
 
 struct UnkResObject_b257j {
     virtual const base::reflection::CClass* vf_0x0();
-    UnkStringData* type;  // 0x8
+    StringPoolEntry* type;  // 0x8
     base::global::CFilePathStrId path;  // 0x10
 };
 
@@ -162,7 +162,7 @@ void fn_71000eb628(UnkResRegistry* registry, UnkResObject_b257j* object) {
             bucket = h;
             node = *fn_71000ec52c(types, bucket);
             if (node) {
-                UnkStringData* type = object->type;
+                StringPoolEntry* type = object->type;
                 if (node->name.data != type) {
                     for (;;) {
                         previous = node;

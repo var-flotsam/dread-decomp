@@ -18,7 +18,7 @@ void fn_7100fdb640(UnkDoorStateMachine_b58* self, const UnkModeName_lfdb640* nam
     UnkGameManager* manager = g_unk_7101d47310;
     if (fn_7100deabe4(manager) || fn_7100deac04(manager) || fn_7100deac44(manager) || fn_7100deac64(manager))
         return;
-    u32 mode = fn_7100fdb794(name->data ? name->data : g_unk_710162e2ed);
+    u32 mode = fn_7100fdb794(name->data ? name->data : g_empty_text);
     if (mode == 0)
         mode = 3;
     self->pending = mode;

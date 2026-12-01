@@ -12,8 +12,8 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkGoliathAI_b55;
 struct UnkGoliathHitInfo_b55;
@@ -21,13 +21,13 @@ struct UnkGoliathHitTarget_b55;
 
 // A copied string id whose destructor does not test for a null id.
 struct UnkSclawkId_ovb0125 {
-    UnkStringData* data;
-    UnkSclawkId_ovb0125(UnkStringData* d) : data(d) {
-        if (&g_unk_7101d47108->empty != data)
+    StringPoolEntry* data;
+    UnkSclawkId_ovb0125(StringPoolEntry* d) : data(d) {
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkSclawkId_ovb0125() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

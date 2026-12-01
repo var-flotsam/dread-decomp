@@ -133,8 +133,8 @@ void fn_7100a05fec(UnkReturnAreaSmartObject_ovb0123* self, const CStrId* name) {
     auto* player = reinterpret_cast<UnkReturnAreaPlayer_ovb0123*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->grabber)
         return;
-    if (name->data != &g_unk_7101d47108->empty) {
-        if (self->field_0x68.data == &g_unk_7101d47108->empty)
+    if (name->data != &g_string_pool->empty) {
+        if (self->field_0x68.data == &g_string_pool->empty)
             return;
         self->grab.name = self->field_0x68;
         fn_7100a0610c(self, 0.25f, 1, true);

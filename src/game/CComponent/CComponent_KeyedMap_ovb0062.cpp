@@ -10,8 +10,8 @@
 #include <new>
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkKeyedValues_71002eef6c;
 using UnkValuesByKey = base::UnkKeyedArray<UnkKeyedValues_71002eef6c, u64, u64>;
@@ -42,9 +42,9 @@ UnkKeyedStrIdMap_ovb0062* fn_71010c6a10(UnkKeyedStrIdMap_ovb0062* self, const Un
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         // Copy-constructs the key; the pointer is stored as bytes, so the count is reloaded.
-        UnkStringData* data = other->keys[i].data;
+        StringPoolEntry* data = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     return self;
@@ -53,22 +53,22 @@ UnkKeyedStrIdMap_ovb0062* fn_71010c6a10(UnkKeyedStrIdMap_ovb0062* self, const Un
 // A key as the erase moves it: the moved-from id is cleared through a union, then released in
 // two steps.
 union UnkSwapKeySlot_ovb0062 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkSwapKey_ovb0062 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkSwapKey_ovb0062(UnkSwapKey_ovb0062&& other) : data(other.data) {
-        reinterpret_cast<UnkSwapKeySlot_ovb0062*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkSwapKeySlot_ovb0062*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkSwapKey_ovb0062() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

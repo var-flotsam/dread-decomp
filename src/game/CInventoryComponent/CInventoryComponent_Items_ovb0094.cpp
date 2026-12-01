@@ -118,7 +118,7 @@ void fn_7101149354(UnkInvSection_ovb0094* self, const base::global::CRntString& 
 // The item's qualified id, built on first use (as src/game_s7/fn_7100fc4b34.cpp's).
 static inline UnkQualifiedId& Qid_ovb0094(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -175,7 +175,7 @@ void fn_710114112c(UnkInvComponent_ovb0094* self) {
     self->map.ResizeBuckets(11);
     self->id.data = nullptr;
     {
-        base::global::UnkStrIdBase empty(base::global::UnkStrIdInline(), nullptr, true);
+        base::global::StrIdBase empty(base::global::StrIdInline(), nullptr, true);
         self->id.data = empty.data;
     }
     self->field_0x90 = nullptr;

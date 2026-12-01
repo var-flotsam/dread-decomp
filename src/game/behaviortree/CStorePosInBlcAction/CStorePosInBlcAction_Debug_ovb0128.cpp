@@ -47,9 +47,9 @@ struct UnkDebugText_ovb0128 {
 };
 
 UnkDebugText_ovb0128 CStorePosInBlcAction_BuildDebugText(UnkStorePosInBlc_ovb0128* self) {
-    UnkDebugBuffer_ovb0128 text(g_unk_710162e2ed);
+    UnkDebugBuffer_ovb0128 text(g_empty_text);
     UnkDebugBuffer_ovb0128 source;
-    if (self->source.data == &g_unk_7101d47108->empty) {
+    if (self->source.data == &g_string_pool->empty) {
         CRntString_AssignCString(source.Str(), "Owner");
     } else if (!reinterpret_cast<bool (*)(UnkStringEqualsCondition_A2_b72*, CStrId*, UnkInlineString_A2_b72*)>(
                    CBehavior_ReadStringProperty)(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->source,

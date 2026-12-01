@@ -31,7 +31,7 @@ struct UnkEmmyIdEvent_b57a3 {
 bool fn_710054c504(UnkEmmyAI_b57a3* self, bool flag);
 
 void fn_71005521a0(UnkEmmyAI_b57a3* self, UnkEmmyIdEvent_b57a3* event) {
-    if (!event || event->id.data == &g_unk_7101d47108->empty)
+    if (!event || event->id.data == &g_string_pool->empty)
         return;
     if (!self->owner->field_0x220)
         return;

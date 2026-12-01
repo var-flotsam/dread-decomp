@@ -5,19 +5,19 @@
 #include "types.h"
 #include "base/global/CStrId.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id stolen by a move. The pointer is held as an integer: the original keeps the pool
 // it loaded across the stores to the moved-from ids, which a pointer-typed store would forbid.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkMovedStrId {
     u64 data;
 
     UnkMovedStrId(UnkMovedStrId&& other) : data(other.data) { other.data = (u64)&(*Pool)->empty; }
 };
-using UnkMovedId = UnkMovedStrId<&g_unk_7101d47108>;
-using UnkMovedPath = UnkMovedStrId<&g_unk_7101d47200>;
+using UnkMovedId = UnkMovedStrId<&g_string_pool>;
+using UnkMovedPath = UnkMovedStrId<&g_file_path_pool>;
 
 // A buffer whose move takes the pointers and count and clears them in the source.
 struct UnkMovedBuffer {

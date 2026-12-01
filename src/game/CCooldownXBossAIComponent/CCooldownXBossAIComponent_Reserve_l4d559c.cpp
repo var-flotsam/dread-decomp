@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkCooldownXRecord_ovb0088;
 
@@ -38,9 +38,9 @@ struct UnkCountedRef_l4d559c {
 
 // A string id taken over from another, which is left with the empty id.
 struct UnkMovedId_l4d559c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    UnkMovedId_l4d559c(UnkMovedId_l4d559c&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkMovedId_l4d559c(UnkMovedId_l4d559c&& other) : data(other.data) { other.data = &g_string_pool->empty; }
 };
 
 struct UnkMovedIds_l4d559c {

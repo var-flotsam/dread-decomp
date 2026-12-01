@@ -19,12 +19,12 @@ struct UnkTail_l2ce1d0 {
 
 struct UnkElem_l2ce1d0 {
     base::global::CRntVector<void*> list;  // 0x0
-    base::global::UnkStringData* id;       // 0x28
+    base::global::StringPoolEntry* id;       // 0x28
     UnkTail_l2ce1d0 field_0x30;
 
     // Takes a reference to the id with an int-typed increment.
     void RefId() {
-        if (&g_unk_7101d47108->empty != id) {
+        if (&g_string_pool->empty != id) {
             s32* count = &id->ref_count;
             ++*count;
         }

@@ -6,7 +6,7 @@
 struct UnkStatics_710058c890 {
     unk_static_init::HeaderIds ids;
     u8 pad_0x18[0x8];
-    base::global::UnkStrIdBase field_0x20;
+    base::global::StrIdBase field_0x20;
     unk_static_init::UnkFilePathStrIdBase field_0x28;
     unk_static_init::UnkFilePathStrIdBase field_0x30;
     u8 pad_0x38[0x28];

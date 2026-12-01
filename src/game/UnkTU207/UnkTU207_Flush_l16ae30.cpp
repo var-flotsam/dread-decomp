@@ -40,7 +40,7 @@ static inline UnkEntry_u207& GrowAt(base::global::CRntVector<UnkEntry_u207>& v, 
         for (u32 i = v.count; i < index + 1; ++i) {
             UnkEntry_u207* entry = &v.data[i];
             entry->target = nullptr;
-            new (&entry->id) CStrId(g_unk_710162e2ed, true);
+            new (&entry->id) CStrId(g_empty_text, true);
         }
         v.count = index + 1;
     }

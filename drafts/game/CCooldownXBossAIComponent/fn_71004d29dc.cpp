@@ -156,7 +156,7 @@ void fn_71004d29dc(UnkCooldownAI_l4d29dc* self) {
             continue;
         if (!fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(shape), shape->body, body, nullptr, 0))
             continue;
-        if (Track(query)->name.data == &g_unk_7101d47108->empty)
+        if (Track(query)->name.data == &g_string_pool->empty)
             continue;
 
         UnkShapesDamageRequest_l4d29dc request;

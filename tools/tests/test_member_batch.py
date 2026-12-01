@@ -64,7 +64,7 @@ DUMP = """\
 
 *** Dumping AST Record Layout
          0 | class base::global::CStrId
-         0 |   class base::global::UnkStrIdBase (base)
+         0 |   class base::global::StrIdBase (base)
          0 |     u64 m_hash
            | [sizeof=8, dsize=8, align=8,
            |  nvsize=8, nvalign=8]

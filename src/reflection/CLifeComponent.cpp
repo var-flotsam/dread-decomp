@@ -48,7 +48,7 @@ void CLifeComponent::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set on damage lua callback"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_710116132c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fMaxLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710116132c);
     DREAD_REFLECTED_FUNCTION("_m_fMaxLife_SetterFunction")
         fn_710115f12c(fn, "_m_fMaxLife_SetterFunction");
     CVariable* field1 = AddReflectedField(cls, CStrId("fMaxLife", true), &base::reflection::PrimitiveType<float>::Get(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
@@ -58,12 +58,12 @@ void CLifeComponent::refl_AddFields(CClass* cls) {
     field1->attrs.Add(base::reflection::attr::CompleteGameModelActionTreeFrom(), &base::reflection::TypeObject<CompleteInfo>::object, base::reflection::UnkReflStringList(0x0, base::reflection::UnkReflList<base::global::CRntString>({""}, 0xa, nullptr, 0xf)));
     field1->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
     DREAD_REFLECTED_FIELD(f32, "fCurrentLife", offsetof(CLifeComponent, fCurrentLife), (Persistence, 0), (EditorVisible, false), (DefaultValue, -1.0f), (Description, "Current Life"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71011613dc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fCurrentLife_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011613dc);
     fn_71000e8118(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
     DREAD_REFLECTED_FUNCTION("_m_fCurrentLife_SetterFunction")
         fn_710115f2a8(fn, "_m_fCurrentLife_SetterFunction");
     fn_71000e8180(base::reflection::refl_FindField(cls, base::global::CName("fCurrentLife")), cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_m_bCurrentLifeLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7101161490);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bCurrentLifeLocked_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7101161490);
     DREAD_REFLECTED_FUNCTION("_m_bCurrentLifeLocked_SetterFunction")
         fn_710115f424(fn, "_m_bCurrentLifeLocked_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCurrentLifeLocked", (DefaultValue, false), (ShowInConfig, true), (Description, "Player life locked"), (InternalTag, "General"), (Persistence, 0), (EditorVisible, false));
@@ -83,7 +83,7 @@ void CLifeComponent::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("ForceDead") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDead", &base::reflection::TypeObject<void>::object, 0, fn_7101161700);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ForceDead", &base::reflection::TypeObject<void>::object, ByValue, fn_7101161700);
         fn_7100302d14(fn);
     }
 }

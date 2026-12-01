@@ -75,8 +75,8 @@ bool fn_710089091c(UnkShootActivator_l89091c* self) {
 
     fn_71000267f8(&self->sound, self->vtable->vf_0x200(self));
 
-    if (self->sound.ids.id.data != &g_unk_7101d47108->empty &&
-        self->sound.ids.path.data != &g_unk_7101d47200->empty) {
+    if (self->sound.ids.id.data != &g_string_pool->empty &&
+        self->sound.ids.path.data != &g_file_path_pool->empty) {
         if (ReflectedObject* resource = reinterpret_cast<ReflectedObject*>(self->sound.resource)) {
             if (fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18())) {
                 UnkAudioPreset_l89091c* preset = static_cast<UnkAudioPreset_l89091c*>(resource);

@@ -283,10 +283,10 @@ u64 fn_7101214040(UnkAtkTaskManager* manager) {
             clear:
                 result = 0;
             } else {
-                fn_71012390c0(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+                fn_71012390c0(g_empty_text, g_empty_text, g_empty_text, 0);
             }
         } else if (kind == 0x5200) {
-            fn_71012390c0(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+            fn_71012390c0(g_empty_text, g_empty_text, g_empty_text, 0);
         }
     }
     fn_71012392e0(AtkTaskLock());
@@ -298,7 +298,7 @@ void fn_7101213dd8(UnkAtkRenderer_b0148* self) {
     alignas(8) u32 result = fn_710123a3c0(self->config, self->sink, self->mix, g_unk_710164d634, self->field_0x954 ? 2 : 6,
                                self->buffer, self->buffer_size, 2);
     if (result != 0)
-        fn_71012390d0(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0, &result, g_unk_710162e2ed);
+        fn_71012390d0(g_empty_text, g_empty_text, g_empty_text, 0, &result, g_empty_text);
     fn_71012392e0(AtkTaskLock());
     self->status = 1;
 }
@@ -310,7 +310,7 @@ void fn_7101213e74(UnkAtkRenderer_b0148* self, u32 flags) {
     alignas(8) u32 result = fn_710123a3c0(self->config, self->sink2, self->mix, g_unk_710164d634, self->field_0x954 ? 2 : 6,
                                self->buffer2, self->buffer_size2, 2);
     if (result != 0)
-        fn_71012390d0(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0, &result, g_unk_710162e2ed);
+        fn_71012390d0(g_empty_text, g_empty_text, g_empty_text, 0, &result, g_empty_text);
     fn_71012392e0(AtkTaskLock());
     self->state = 1;
 }

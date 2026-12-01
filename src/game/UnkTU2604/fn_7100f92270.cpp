@@ -5,7 +5,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkTU2604HashedStr {
     u8 pad_0x0[0x30];
@@ -25,7 +25,7 @@ struct UnkTU2604AssignRecord {
 };
 
 struct UnkTU2604AssignNode {
-    UnkStringData* key;
+    StringPoolEntry* key;
     UnkTU2604AssignRecord value;  // 0x8
     u8 pad_0x28[0x10];
     UnkTU2604AssignNode* next;  // 0x38
@@ -37,14 +37,14 @@ struct UnkTU2604AssignMap {
     u32 count;
     u32 bucket_count;
 
-    UnkTU2604AssignNode** BucketFor(UnkStringData* key) {
+    UnkTU2604AssignNode** BucketFor(StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
         const UnkTU2604HashedStr* h = reinterpret_cast<const UnkTU2604HashedStr*>(key);
         u32 index = (h->hash_lo ^ h->hash_hi) % bucket_count;
         return buckets + index;
     }
-    UnkTU2604AssignNode* Find(UnkStringData* key) {
+    UnkTU2604AssignNode* Find(StringPoolEntry* key) {
         UnkTU2604AssignNode** slot = BucketFor(key);
         if (!slot)
             return nullptr;

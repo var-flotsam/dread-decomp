@@ -42,7 +42,7 @@ static_assert(__builtin_offsetof(UnkPositionalSound_ovb56, fFadeOutTime) == 0xbc
 bool fn_710114bbd4(UnkPositionalSound_ovb56* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
     for (int i = 0; i < 4; ++i) {
-        if (self->paths[i].data != &g_unk_7101d47200->empty)
+        if (self->paths[i].data != &g_file_path_pool->empty)
             fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(&self->paths[i]));
     }
     return result;
@@ -51,7 +51,7 @@ bool fn_710114bbd4(UnkPositionalSound_ovb56* self, void* arg) {
 // Hands every non-empty path back to the sound manager, then runs the base (fn_710024f910).
 void fn_710114bc94(UnkPositionalSound_ovb56* self) {
     for (int i = 0; i < 4; ++i) {
-        if (self->paths[i].data != &g_unk_7101d47200->empty)
+        if (self->paths[i].data != &g_file_path_pool->empty)
             fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(&self->paths[i]));
     }
     fn_710024f910(reinterpret_cast<UnkLightingComponent3*>(self));
@@ -112,14 +112,14 @@ static inline const char* Use_ovb56(const CFilePathStrId* path) {
 const char* CPositionalSoundComponent_PickRandomSoundPath(UnkPositionalSound_ovb56* self) {
     s32 found = 0;
     for (s32 i = 0; i < self->path_count; ++i) {
-        if (self->paths[i].data != &g_unk_7101d47200->empty)
+        if (self->paths[i].data != &g_file_path_pool->empty)
             ++found;
     }
     if (found) {
         s32 pick = rand() % found;
         s32 seen = 0;
         for (s32 i = 0; i < self->path_count; ++i) {
-            if (self->paths[i].data == &g_unk_7101d47200->empty)
+            if (self->paths[i].data == &g_file_path_pool->empty)
                 continue;
             if (++seen >= pick)
                 return Use_ovb56(&self->paths[pick]);

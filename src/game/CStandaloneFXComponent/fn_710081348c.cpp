@@ -24,7 +24,7 @@ struct UnkStruct_710081348c_Desc {
 
 struct UnkStruct_710081348c {
     UnkStruct_710081348c_Desc* field_0x0;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> field_0x8;
+    base::UnkStrIdMemberOf<g_file_path_pool> field_0x8;
     u8 pad_0x10[0x28];
     void* field_0x38;
 };

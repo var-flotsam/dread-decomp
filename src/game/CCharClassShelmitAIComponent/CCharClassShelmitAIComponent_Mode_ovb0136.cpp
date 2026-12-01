@@ -46,7 +46,7 @@ u32 fn_71006b92b8(void* self, UnkActor* actor, UnkActor* other, const UnkShelmit
         return 2;
     if (track && fn_710117b348(track, fn_7100bfca98()))
         return 1;
-    if (name.data != &g_unk_7101d47108->empty &&
+    if (name.data != &g_string_pool->empty &&
         name.data->Key() == 0xae488c85e788b697)
         return 0;
     if (ai && !fn_71006bc178(reinterpret_cast<UnkShelmitAI_sis*>(ai)))

@@ -29,7 +29,7 @@ static_assert(__builtin_offsetof(UnkIdPairMap, nodes) == 0x40, "UnkIdPairMap pla
 
 struct UnkIdPairMapEntry {
     base::UnkStrIdMember name;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     base::UnkStrIdMember field_0x10;
     u8 pad_0x18[0x18];
     UnkIdPairMap map;

@@ -15,23 +15,23 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The id's text, counting the read.
-static inline const char* const& TextOf(UnkStringData* const& id) {
+static inline const char* const& TextOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->text;
 }
 
 // The id's whole string, counting the read.
-static inline const CRntString& StringOf(UnkStringData* const& id) {
+static inline const CRntString& StringOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->String();
 }
 
 struct UnkCentralUnitActor_l77561c {
     u8 pad_0x0[0x30];
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkCentralUnitTarget_l77561c : base::UnkRefCounted {
@@ -48,7 +48,7 @@ struct UnkCentralUnitProto_l77561c {
     u32 state;
     u8 pad_0x9a4[4];
     base::UnkRefHandle handle;
-    UnkStringData* combat_id;
+    StringPoolEntry* combat_id;
 
     // The target behind the actor reference, resolving it first in state 1.
     UnkCentralUnitTarget_l77561c* Target() {
@@ -72,7 +72,7 @@ void fn_710077561c(UnkCentralUnitProto* unit) {
     if (target && target->actor && fn_7100dfbe3c(g_unk_7101d47310)) {
         CRntString tag(StringOf(self->owner->name));
         CRntString_AppendCString(&tag, "_startcombat");
-        if (self->combat_id != &g_unk_7101d47108->empty)
+        if (self->combat_id != &g_string_pool->empty)
             fn_7100dfc344(g_unk_7101d47310, TextOf(self->combat_id), reinterpret_cast<const char* const&>(tag.data),
                           StringOf(self->Target()->actor->name), true);
         else

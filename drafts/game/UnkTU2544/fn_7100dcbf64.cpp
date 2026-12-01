@@ -8,7 +8,7 @@
 #include "types.h"
 
 struct UnkIdHolder_dcbf64 {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
 };
 
 struct UnkEntryObject_dcbf64 {

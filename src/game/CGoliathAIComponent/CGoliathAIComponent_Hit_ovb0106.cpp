@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
@@ -63,7 +63,7 @@ struct UnkManager;
 
 struct UnkGoliathActor_ovb0106 {
     u8 pad_0x0[0x30];
-    UnkStringData* name;  // 0x30
+    StringPoolEntry* name;  // 0x30
 };
 
 struct UnkGoliathAI3_ovb0106 {

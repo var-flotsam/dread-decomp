@@ -54,8 +54,8 @@ static inline u64 IdHash(const CStrId& id) {
 
 // The pool's empty entry formed from the pool's address as bytes (fn_7100fac2d4 compares an id
 // with it this way round).
-static inline const base::global::UnkStringData* EmptyData() {
-    return reinterpret_cast<const base::global::UnkStringData*>(reinterpret_cast<const char*>(g_unk_7101d47108) + 0x10);
+static inline const base::global::StringPoolEntry* EmptyData() {
+    return reinterpret_cast<const base::global::StringPoolEntry*>(reinterpret_cast<const char*>(g_string_pool) + 0x10);
 }
 
 void fn_71011a3714(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to, bool arg4);
@@ -213,7 +213,7 @@ void fn_7100facbe8(UnkSubareaSetupState* self, u32 index, const UnkSubareaSetup*
                    const UnkSubareaSetup* to, bool enable) {
     CStrId a = from->ids[index];
     u64 from_hash = IdHash(a);
-    bool to_set = &g_unk_7101d47108->empty != to->ids[index].data;
+    bool to_set = &g_string_pool->empty != to->ids[index].data;
     CStrId b = to->ids[index];
     u64 to_hash = IdHash(b);
     if (to_set && from_hash != to_hash) {
@@ -261,7 +261,7 @@ void fn_7100facbe8(UnkSubareaSetupState* self, u32 index, const UnkSubareaSetup*
             break;
         }
     }
-    if (!enable && b.data != &g_unk_7101d47108->empty)
+    if (!enable && b.data != &g_string_pool->empty)
         self->current[index] = b;
 }
 
@@ -395,7 +395,7 @@ template <class Entry, class List>
 static inline Entry* FindNamed(List* self, const CStrId* id) {
     Entry** it = self->data;
     Entry** end = it + self->count;
-    const base::global::UnkStringData* want = id->data;
+    const base::global::StringPoolEntry* want = id->data;
     for (; it != end; ++it) {
         Entry* entry = *it;
         if (entry && entry->id.data == want)

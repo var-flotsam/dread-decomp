@@ -320,7 +320,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
     }
     if (self->turns != 0 && !fn_710117b348(animation, fn_7100d2b3a8()) &&
         !fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(self->ai)) && fn_71006d5d68(self->ai) &&
-        turn.data != &g_unk_7101d47108->empty) {
+        turn.data != &g_string_pool->empty) {
         UnkReflTypeIdArg mode;
         mode.id = 0;
         UnkReflTypeIdArg mask;

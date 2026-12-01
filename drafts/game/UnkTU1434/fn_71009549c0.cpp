@@ -9,13 +9,13 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // One animation name of the set: a pooled string id.
 struct UnkAnimName_l9549c0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    bool IsSet() const { return data != &g_unk_7101d47108->empty; }
+    bool IsSet() const { return data != &g_string_pool->empty; }
     u64 Key() const { return data->Key(); }
 };
 

@@ -21,7 +21,8 @@ void fn_7100add284(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("AddElement", true))) {
         fn->name = base::global::UnkStrId("AddElement", true);
         fn->return_type = (fn_7100add190(), &g_unk_71727586d0);
-        fn->field_0xb2 = 0x1;
+        fn->returns_reference = true;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_7100adeaf4);
     }
@@ -30,7 +31,8 @@ void fn_7100add284(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetInfo", true))) {
         fn->name = base::global::UnkStrId("SetInfo", true);
         fn->return_type = &base::reflection::TypeObject<void>::object;
-        fn->field_0xb2 = 0;
+        fn->returns_reference = false;
+        fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CTunableMenuHelperClass_InvokeSetInfo);
         fn_7100500260(fn);

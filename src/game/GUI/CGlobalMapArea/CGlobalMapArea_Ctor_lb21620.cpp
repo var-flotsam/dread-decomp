@@ -35,9 +35,9 @@ static_assert(__builtin_offsetof(UnkGlobalMapArea_b21620, id_0x2b0) == 0x2b0, "l
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100b21620(UnkGlobalMapArea_b21620* self) {

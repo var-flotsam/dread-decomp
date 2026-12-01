@@ -11,12 +11,12 @@
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
 // for the release call (as CStrId's copy assignment, on the file-path pool).
 struct UnkBlendPathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkBlendPathId& operator=(const UnkBlendPathId& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

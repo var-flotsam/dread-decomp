@@ -8,8 +8,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The base class's constructor (stores its vtable and clears the word at +8).
 void fn_7100f10c4c(void* self);
@@ -19,13 +19,13 @@ void fn_7100f0f4d0();
 
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.
 struct UnkPlayerInfoId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    UnkPlayerInfoId(const base::global::UnkStrIdBase& other, UnkStringPool* const& pool) : data(other.data) {
+    UnkPlayerInfoId(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
     }
-    UnkPlayerInfoId(const base::global::UnkFilePathStrIdBase& other, UnkStringPool* const& pool) : data(other.data) {
+    UnkPlayerInfoId(const base::global::FilePathStrIdBase& other, StringPool* const& pool) : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
     }
@@ -37,7 +37,7 @@ struct UnkPlayerInfoRecord {
     u64 field_0x10;
 
     UnkPlayerInfoRecord()
-        : name(base::global::CStrId::Empty(), g_unk_7101d47108), path(g_unk_7101d470e8, g_unk_7101d47200), field_0x10(0) {}
+        : name(base::global::CStrId::Empty(), g_string_pool), path(g_unk_7101d470e8, g_file_path_pool), field_0x10(0) {}
 };
 
 // A callback bound to its owner.

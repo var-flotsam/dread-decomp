@@ -11,8 +11,8 @@ using namespace unk_static_init;
 
 struct UnkStatics_710113f730 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
     u8 pad_0x28[0x18];
     u8 field_0x40[8];
 };

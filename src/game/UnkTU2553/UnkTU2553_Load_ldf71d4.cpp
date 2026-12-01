@@ -107,7 +107,7 @@ s32 fn_7100df71d4(UnkGameManager* manager, const CRntString& name) {
         files.Free();
     }
     UnkUserDataOwner* owner = Singleton_ldf71d4<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308);
-    CRntString none(g_unk_710162e2ed);
+    CRntString none(g_empty_text);
     return fn_71012034b0(owner, 3, &name, &scenario, &blackboards, true,
                          reinterpret_cast<void (*)()>(&fn_7100df7468), false, &none);
 }

@@ -14,8 +14,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
 struct UnkVec3f;
@@ -59,18 +59,18 @@ struct UnkLavaPoolEnter_l8fc90c {
 
 // A string id built from a string's text, out of line (fn_7100000850).
 struct UnkTextStrId_l8fc90c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l8fc90c(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l8fc90c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

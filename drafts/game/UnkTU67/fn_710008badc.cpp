@@ -50,7 +50,7 @@ bool fn_71000812ac(UnkTableReader* reader, char* out, s64 size);
 // Sets up the map's storage: `buckets` buckets and a pool of `nodes` nodes.
 void fn_710008c020(char* map, u32 buckets, u32 nodes);
 
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 
 // A pack set: its name and the indices of its paths.

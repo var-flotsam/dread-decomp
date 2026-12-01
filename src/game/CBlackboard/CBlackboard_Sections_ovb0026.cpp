@@ -34,9 +34,9 @@ extern template void base::UnkCloneKeyedArray<UnkClone_fn_710104afb4>::Reserve(u
 
 template <class T>
 struct UnkKeyedArray_b62a1;
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
-using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
+using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity);
 
 using base::global::CRntString;
@@ -87,7 +87,7 @@ struct UnkBlackboardGroups_b0026 {
 // Move-constructs a section: the key is taken over, the data copied (fn_7100af0030).
 void fn_7101049ee4(CBlackboard::CSection* self, CBlackboard::CSection* other) {
     self->key.data = other->key.data;
-    other->key.data = &g_unk_7101d47108->empty;
+    other->key.data = &g_string_pool->empty;
     __builtin_memcpy(&self->blackboard, &other->blackboard, 0x10);
     fn_7100af0030(&self->data, &other->data);
     self->data.field_0x38 = other->data.field_0x38;
@@ -123,7 +123,7 @@ CBlackboard::CSection** fn_7101048588(UnkSectionArray_b0026* self, CBlackboard::
         CStrId* keys = self->keys;
         last = self->count - 1;
         __builtin_memcpy(&keys[i], &keys[last], sizeof(CStrId));
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         __builtin_memcpy(&keys[last], &empty, sizeof(empty));
         self->keys[self->count - 1].Reset();
     }
@@ -180,9 +180,9 @@ struct UnkBuiltStrId_b0026 {
 // Constructs a copy of `src` at `dst`; the pointer is stored untyped (the original reloads the
 // array after it).
 static inline void CopyId(CStrId* dst, const CStrId& src) {
-    base::global::UnkStringData* data = src.data;
+    base::global::StringPoolEntry* data = src.data;
     __builtin_memcpy(dst, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 
@@ -295,7 +295,7 @@ struct UnkBlackboardStrings_b0026 {
 
 // Replaces `str` by its lower-case copy.
 static inline void ToLower(CRntString* str) {
-    const char* text = str->data ? str->data : g_unk_710162e2ed;
+    const char* text = str->data ? str->data : g_empty_text;
     char lower[0x100];
     lower[0] = '\0';
     u32 length = __builtin_strlen(text);

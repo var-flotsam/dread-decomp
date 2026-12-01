@@ -64,7 +64,7 @@ struct UnkPoint_l4697e8 {
 struct UnkShockWaveDesc_l4697e8 {
     u8 pad_0x0[0x8];
     UnkDamage_l4697e8 damage;  // 0x8
-    base::global::UnkStringData* effect;  // 0xc0: a string id
+    base::global::StringPoolEntry* effect;  // 0xc0: a string id
     u8 pad_0xc8[0x10c - 0xc8];
     u32 kind;  // 0x10c
     u8 pad_0x110[0x4];
@@ -84,7 +84,7 @@ struct UnkShockWaveDesc_l4697e8 {
     u8 pad_0x1a5[0x3];
     f32 field_0x1a8;
     u8 pad_0x1ac[0x4];
-    base::global::UnkStringData* name;  // 0x1b0: a string id
+    base::global::StringPoolEntry* name;  // 0x1b0: a string id
     u8 pad_0x1b8[0x210 - 0x1b8];
 
     UnkShockWaveDesc_l4697e8() { fn_71009f35b0(reinterpret_cast<char*>(this)); }

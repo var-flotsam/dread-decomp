@@ -140,7 +140,7 @@ struct UnkSuitPlayer_ovb0083 {
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -206,7 +206,7 @@ void CHeatRoomComponent_RestorePreviousVisualPreset(UnkHeatRoom_ovb0083* self, U
     fn_7100a45f08(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (self->field_0x9b8 == 0 && self->sets_environment &&
-        self->previous_environment.data != &g_unk_7101d47108->empty && actor->state &&
+        self->previous_environment.data != &g_string_pool->empty && actor->state &&
         actor->state->field_0x70 != 2) {
         if (fn_7100d8efc8(EnvironmentManager())->data == self->environment.data)
             fn_7100d8e32c(EnvironmentManager(), &self->previous_environment, false, false);
@@ -230,7 +230,7 @@ struct UnkHeatRoomMembers_ovb0083 {
     char* vtable;
     u8 pad_0x8[0xc20];
     base::global::CRntVector<UnkHeatPart_ovb0083> parts;  // 0xc28
-    base::UnkStrIdMemberOf<g_unk_7101d47200> sound_path;  // 0xc50
+    base::UnkStrIdMemberOf<g_file_path_pool> sound_path;  // 0xc50
     base::UnkStrIdMember environment;  // 0xc58
     base::UnkStrIdMember previous_environment;  // 0xc60
 };

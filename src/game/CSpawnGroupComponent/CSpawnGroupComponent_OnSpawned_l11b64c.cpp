@@ -31,7 +31,7 @@ struct UnkSpawnActor_l11b64c {
 // The text of an actor's id (the use count of its string is incremented first).
 static inline const char* IdText(UnkSpawnActor_l11b64c* actor) {
     const char* text = base::reflection::refl_RntStringOf(actor->id).data;
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 // A counted reference to a weak handle, held while it is appended.

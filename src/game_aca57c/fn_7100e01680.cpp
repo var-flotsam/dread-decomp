@@ -67,12 +67,12 @@ void* fn_7100e01680(UnkObj_7100e01680* self) {
             // Move-assign: release the old id, then take over the new one.
             id.~CStrId();
             id.data = tmp.data;
-            tmp.data = &g_unk_7101d47108->empty;
+            tmp.data = &g_string_pool->empty;
         }
         CRntString_Clear(str);
         CRntString_Destroy(str);
     }
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return nullptr;
     u64 hash = reinterpret_cast<UnkHashedName*>(id.data)->hash;
     return fn_71011a3d74(self->field_0x608, &hash);

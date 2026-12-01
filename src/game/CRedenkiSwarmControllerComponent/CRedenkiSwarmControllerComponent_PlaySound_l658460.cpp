@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
 struct UnkStrIdPathPair;
@@ -23,25 +23,25 @@ using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStr
 // A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
 // UnkStrIdPathResource), each counted.
 struct UnkSoundRecord_l658460 {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
     UnkCountedResource* resource;
 
     UnkSoundRecord_l658460() {
         id = base::global::CStrId::Empty().data;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         path = g_unk_7101d470e8.data;
-        if (&g_unk_7101d47200->empty != path)
+        if (&g_file_path_pool->empty != path)
             ++path->ref_count;
         resource = nullptr;
     }
     UnkSoundRecord_l658460(const UnkSoundRecord_l658460& other) {
         id = other.id;
-        if (&g_unk_7101d47108->empty != id)
+        if (&g_string_pool->empty != id)
             ++id->ref_count;
         path = other.path;
-        if (&g_unk_7101d47200->empty != path)
+        if (&g_file_path_pool->empty != path)
             ++path->ref_count;
         resource = nullptr;
         if (UnkCountedResource* r = other.resource) {
@@ -57,7 +57,7 @@ struct UnkSoundRecord_l658460 {
         return *this;
     }
 
-    bool IsSet() const { return id != &g_unk_7101d47108->empty && path != &g_unk_7101d47200->empty; }
+    bool IsSet() const { return id != &g_string_pool->empty && path != &g_file_path_pool->empty; }
 };
 static_assert(sizeof(UnkSoundRecord_l658460) == 0x18, "UnkSoundRecord_l658460 layout");
 

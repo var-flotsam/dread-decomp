@@ -8,7 +8,7 @@
 #include "base/reflection/UnkReflFunctionVtable.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace refl_function_iter_a1_b75 {
 

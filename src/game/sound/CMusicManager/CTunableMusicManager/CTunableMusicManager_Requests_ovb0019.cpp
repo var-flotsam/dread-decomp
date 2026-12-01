@@ -240,7 +240,7 @@ struct UnkNode_0x68 {
     u8 pad_0x0[0x28];
     UnkPathList_ovb0019 paths;  // 0x28
     u64 field_0x50;
-    UnkPooledId<&g_unk_7101d47108> name;  // 0x58
+    UnkPooledId<&g_string_pool> name;  // 0x58
     UnkNode_0x68* next;  // 0x60
     UnkNode_0x68* prev;  // 0x68
 };

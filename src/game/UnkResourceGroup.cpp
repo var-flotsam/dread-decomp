@@ -18,8 +18,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The file device singleton (created on first use; src/game/CGameManager.cpp).
 extern base::file::UnkFileDevice* g_unk_7101d4d828;
@@ -44,13 +44,13 @@ struct UnkIdTextData_ecb00c {
 
 // The same release for a path id that stays (it is left the empty id).
 static inline void ResetPath(CFilePathStrId* id) {
-    UnkStringData*& data = id->data;
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+    StringPoolEntry*& data = id->data;
+    if (StringPool* pool = g_file_path_pool) {
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         data = &pool->empty;
@@ -60,7 +60,7 @@ static inline void ResetPath(CFilePathStrId* id) {
 static inline const char* IdText(UnkPathIdTwoStep& id) {
     ++reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->reads;
     const CRntString& str = reinterpret_cast<UnkIdTextData_ecb00c*>(id.data)->str;
-    return str.data ? str.data : g_unk_710162e2ed;
+    return str.data ? str.data : g_empty_text;
 }
 
 struct UnkListedPath {
@@ -160,7 +160,7 @@ void fn_7100ecb00c(UnkResourceGroup* self) {
     for (UnkPathIdTwoStep* it = self->files.data, *end = it + self->files.count; it != end; ++it)
         fn_710008987c(FileDevice(), reinterpret_cast<CFilePathStrId*>(it), 0);
     self->files.Clear();
-    if (self->directory.data != &g_unk_7101d47200->empty) {
+    if (self->directory.data != &g_file_path_pool->empty) {
         UnkFilePathList list;
         fn_7100089eec(FileDevice(), &self->directory, &list);
         for (UnkListedPath* n = list.head; n; n = n->next) {

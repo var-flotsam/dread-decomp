@@ -83,7 +83,7 @@ static inline bool IsZero(const UnkTurnVec_l6bb2c4& v) { return IsZero(v.x) && I
 
 static inline f32 Sign(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
-static inline bool IsEmpty(const CStrId& id) { return &g_unk_7101d47108->empty == id.data; }
+static inline bool IsEmpty(const CStrId& id) { return &g_string_pool->empty == id.data; }
 
 void fn_71006bb2c4(UnkShelmitAI_l6bb2c4* self, UnkShelmitActor_l6bb2c4* other, UnkShelmitRequest_l6bb2c4* request) {
     fn_7101105c90(reinterpret_cast<UnkKraidAI2*>(self), other, reinterpret_cast<UnkKraidRequest*>(request));

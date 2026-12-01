@@ -29,12 +29,12 @@ struct UnkStrIdOut_b0266 {
     UnkStrIdOut_b0266(const UnkStrIdOut_b0266&);
 
     void Release() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (raw.data && raw.data != &pool->empty) {
                 --raw.data->ref_count;
                 if (raw.data->ref_count == 0) {
                     StringPool_Release(pool, raw.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             raw.data = &pool->empty;

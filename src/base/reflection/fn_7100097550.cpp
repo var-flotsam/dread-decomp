@@ -16,7 +16,7 @@
 #include "game/UnkTU83.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::AttributeKey;
@@ -104,7 +104,8 @@ struct UnkReflFunctionData {
         u32 field_0xb0_w;
         struct {
             u16 field_0xb0;
-            u16 field_0xb2;
+            bool returns_reference;
+            bool returns_const;
         };
     };
 
@@ -121,7 +122,9 @@ struct UnkReflFunctionData {
 static_assert(sizeof(UnkReflFunctionData) == sizeof(CFunction), "CFunction layout");
 static_assert(__builtin_offsetof(UnkReflFunctionData, return_type) == __builtin_offsetof(CFunction, return_type),
               "CFunction layout");
-static_assert(__builtin_offsetof(UnkReflFunctionData, field_0xb2) == __builtin_offsetof(CFunction, field_0xb2),
+static_assert(__builtin_offsetof(UnkReflFunctionData, returns_reference) == __builtin_offsetof(CFunction, returns_reference),
+              "CFunction layout");
+static_assert(__builtin_offsetof(UnkReflFunctionData, returns_const) == __builtin_offsetof(CFunction, returns_const),
               "CFunction layout");
 
 // An attribute value: stored in place, or through `ptr` when flagged (field_0x14 == 1) or
@@ -143,7 +146,7 @@ struct UnkReflAttrsData {
         UnkReflAttrValue* v = values.Find(key.name);
         if (v == values.End())
             return def;
-        if (!v->type || !fn_710009d50c(v->type, base::reflection::UnkReflTypeOf<T>::Get()))
+        if (!v->type || !fn_710009d50c(v->type, base::reflection::ValueType<T>()))
             return def;
         if (v->field_0x14 == 1 || v->type->m_size >= 9)
             return *static_cast<const T*>(v->ptr);
@@ -172,9 +175,9 @@ CFunction* AddReflectedFunction(CClass* cls, const CStrId& name) {
         // The name's copy: the pointer is stored bytewise (the original reloads the count and
         // the array after it on both paths), then the string is retained.
         CStrId* key = &fns.keys[fns.count];
-        UnkStringData* data = name.data;
+        StringPoolEntry* data = name.data;
         __builtin_memcpy(key, &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
         new (&fns.data[fns.count]) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(init));
         ++fns.count;

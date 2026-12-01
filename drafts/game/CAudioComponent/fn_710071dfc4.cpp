@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 extern bool g_unk_717270f624;
 extern s32 g_unk_717270f620;
@@ -21,15 +21,15 @@ void fn_710071f97c(UnkAudioLinkCopy_ovb0015* self, const UnkAudioLinkCopy_ovb001
 
 // CStrId::Reset on the file-path pool.
 struct UnkAudioPathId_l71dfc4 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     void Reset() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
