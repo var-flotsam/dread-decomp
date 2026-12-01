@@ -420,18 +420,28 @@ bool GetMovementSpeedLimitAndDecayRate(UnkMove_b152* self, UnkVec2_b152* out) {
     return true;
 }
 
+struct UnkRunInfoView_71009e754c {
+    u8 pad_0x0[0xe4];
+    f32 field_0xe4;  // 0xe4
+};
+
+struct UnkTunableView_71009e754c {
+    u8 pad_0x0[0x30];
+    f32 field_0x30;  // 0x30
+};
+
 f32 fn_71009e754c(UnkMove_b152* self) {
     f32 value;
     void* cls = self->actor->field_0x220;
     if (cls && fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d272e8()))
         value = fn_71007965a8(self->info);
     else if (self->field_0x7e4)
-        value = *reinterpret_cast<f32*>(reinterpret_cast<u8*>(self->info) + 0xe4);
+        value = reinterpret_cast<UnkRunInfoView_71009e754c*>(self->info)->field_0xe4;
     else
         value = fn_71007965c0(self->info);
     if (UnkAbility* ability = fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {
         if (fn_710033cf20(ability))
-            value *= *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726b0fc0) + 0x30);
+            value *= reinterpret_cast<UnkTunableView_71009e754c&>(g_unk_71726b0fc0).field_0x30;
     }
     return value;
 }
