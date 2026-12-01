@@ -48,10 +48,9 @@ struct UnkIterValue {
         }
     }
     ~UnkIterValue() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             reinterpret_cast<Value*>(storage)->~Value();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
