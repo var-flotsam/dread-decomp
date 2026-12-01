@@ -222,7 +222,7 @@ struct UnkTunnelTrapListener_ovb0136 {
     u8 pad_0x8[0x10];
     WeakHandle* handle;  // 0x18
 
-    __attribute__((always_inline)) ~UnkTunnelTrapListener_ovb0136() {
+    ~UnkTunnelTrapListener_ovb0136() {
         vtable = g_unk_7101a22d48 + 2;
         if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)

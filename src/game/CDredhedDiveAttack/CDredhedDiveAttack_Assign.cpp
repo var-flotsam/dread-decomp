@@ -11,8 +11,8 @@ struct CDredhedDiveAttackValue : UnkLevel0 {
     u8 field_0x40[0x19];
 };
 
-__attribute__((always_inline)) inline CDredhedDiveAttackValue* Assign(CDredhedDiveAttackValue* dst,
-                                                                      const CDredhedDiveAttackValue* src) {
+inline inline CDredhedDiveAttackValue* Assign(CDredhedDiveAttackValue* dst,
+                                              const CDredhedDiveAttackValue* src) {
     if (dst != src)
         *dst = *src;
     return dst;

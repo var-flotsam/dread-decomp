@@ -20,8 +20,8 @@ struct UnkMlogMessage_ovb0139 {
     base::global::CStrId text;
     base::global::CRntVector<base::UnkStrIdMember> args;
 
-    __attribute__((always_inline)) UnkMlogMessage_ovb0139(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
-    __attribute__((always_inline)) ~UnkMlogMessage_ovb0139() { args.Free(); }
+    UnkMlogMessage_ovb0139(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
+    inline ~UnkMlogMessage_ovb0139() { args.Free(); }
 };
 
 struct UnkTutorialHolder_ovb0139 {

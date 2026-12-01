@@ -11,7 +11,7 @@
 extern void* g_unk_7101a522b8[];  // unit 893's set
 
 template <u32 Next>
-__attribute__((always_inline)) inline void UnkKeepNode_b44a2(UnkListNode<Next>*) {}
+inline void UnkKeepNode_b44a2(UnkListNode<Next>*) {}
 
 struct UnkNodeSetTag_b44a2;
 using UnkNodeSetList_b44a2 = UnkNodeOwner<UnkListNode<8>, UnkKeepNode_b44a2<8>>;
@@ -29,7 +29,7 @@ struct UnkNodeSet_b44a2 {
         list.Destroy(g_unk_7101a32660, g_unk_7101a32680);
     }
 
-    __attribute__((always_inline)) s32 IndexOf(u64 v) {
+    s32 IndexOf(u64 v) {
         u32 i = 0;
         for (auto* n = Values()->head; n; n = n->next, ++i) {
             if (n->value == v)
@@ -38,7 +38,7 @@ struct UnkNodeSet_b44a2 {
         return -1;
     }
 
-    __attribute__((always_inline)) void Add(u64 v) {
+    void Add(u64 v) {
         if (IndexOf(v) < 0)
             Values()->PushBack(v);
     }

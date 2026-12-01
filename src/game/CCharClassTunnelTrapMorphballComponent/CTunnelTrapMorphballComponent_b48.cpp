@@ -46,7 +46,7 @@ struct UnkTunnelTrap_b48 {
     u32 count;
 
     // The flag `property` names, false when the section or the flag is missing.
-    __attribute__((always_inline)) bool ReadFlag(UnkProperty& property) {
+    inline bool ReadFlag(UnkProperty& property) {
         bool value = false;
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard::CSection* section = fn_71010472e0(&manager->field_0x968, fn_71011a2fbc(manager->field_0x608));

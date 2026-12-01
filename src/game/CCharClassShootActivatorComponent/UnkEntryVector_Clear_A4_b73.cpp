@@ -20,7 +20,7 @@ struct UnkClearEntry_A4_b73 {
     base::UnkRefHandle owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
-    __attribute__((always_inline)) void Destroy() {
+    inline void Destroy() {
         id.Reset();
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         if (base::UnkRefCounted* p = owner.ptr) {
@@ -110,7 +110,7 @@ struct UnkPushEntry_A4_b73 {
     base::UnkRefHandle owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
-    __attribute__((always_inline)) UnkPushEntry_A4_b73(const UnkPushEntry_A4_b73& o) : id(o.id) {}
+    UnkPushEntry_A4_b73(const UnkPushEntry_A4_b73& o) : id(o.id) {}
 };
 
 struct UnkEntryVector;

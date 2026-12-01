@@ -25,7 +25,7 @@ struct UnkBillboard_bbd : UnkBaseComponent {
     UnkItemBase_71011a91c4* item[2];  // 0x120
 };
 
-static inline __attribute__((always_inline)) void Release_bbd(const u32* id) {
+static inline void Release_bbd(const u32* id) {
     if (*id == 0xffffffff)
         return;
     void* manager = g_unk_71726da048;

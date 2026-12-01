@@ -14,7 +14,7 @@ struct UnkStruct_710117af10;
 struct UnkCls_710117af10;
 bool CAnimationComponent_SendActionByIdPairToMainTrack(char* self, void* a, void* b);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b40a3(UnkReflValue* arg) {
+static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -38,7 +38,7 @@ UnkReflValue fn_710117bc98(void*, char* obj, UnkReflValue* const* args) {
     return r;
 }
 
-static inline __attribute__((always_inline)) UnkReflValue ReturnBool_b40a3(bool& v) {
+static inline UnkReflValue ReturnBool_b40a3(bool& v) {
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;

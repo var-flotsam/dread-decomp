@@ -176,7 +176,7 @@ void fn_710088c874(UnkMushroomLinkTarget_ov110* list, UnkMushroomLinkTarget_ov11
 struct UnkMushroomHolderTag_ov110;
 using UnkMushroomHolder_ov110 = base::UnkValueHolder<UnkMushroomHolderTag_ov110>;
 
-static inline __attribute__((always_inline)) void DestroyHolder_ov110(UnkMushroomHolder_ov110* self) {
+static inline void DestroyHolder_ov110(UnkMushroomHolder_ov110* self) {
     for (int i = 3; i >= 0; --i)
         self->pairs[i].~UnkClearedPair();
     self->vtable = g_unk_7101a7c450 + 0x10;
@@ -197,7 +197,7 @@ struct UnkMushroomListener_ov110 {
     UnkMushroomLink_ov110* link;  // 0x18
 };
 
-static inline __attribute__((always_inline)) void DestroyListener_ov110(UnkMushroomListener_ov110* self) {
+static inline void DestroyListener_ov110(UnkMushroomListener_ov110* self) {
     self->vtable = &g_unk_7101a22d48[2];
     UnkMushroomLink_ov110* link = self->link;
     if (!link)

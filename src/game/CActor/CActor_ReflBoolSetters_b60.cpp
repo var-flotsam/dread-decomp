@@ -31,13 +31,13 @@ struct UnkActorFlags_b60 : UnkVirtual_b60 {
     bool field_0x1b4;
 };
 
-static inline __attribute__((always_inline)) const bool* BoolArg_b60(const UnkReflValue* v) {
+static inline const bool* BoolArg_b60(const UnkReflValue* v) {
     if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) >= 9)
         return static_cast<const bool*>(v->data);
     return reinterpret_cast<const bool*>(v);
 }
 
-static inline __attribute__((always_inline)) UnkReflValue EmptyStatus_b60() {
+static inline UnkReflValue EmptyStatus_b60() {
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

@@ -15,7 +15,7 @@ extern template void UnkSListA_A1_b74::InsertBefore(const u64&, UnkSListA_A1_b74
 extern template void UnkSListB_A1_b74::InsertBefore(const u64&, UnkSListB_A1_b74::Node*);
 
 template <class List>
-static inline __attribute__((always_inline)) typename List::Node* At_A1_b74(List* self, u32 i) {
+static inline typename List::Node* At_A1_b74(List* self, u32 i) {
     typename List::Node* n = self->head;
     for (u32 k = 0; k < self->count; ++k, n = n->next)
         if (k == i)
