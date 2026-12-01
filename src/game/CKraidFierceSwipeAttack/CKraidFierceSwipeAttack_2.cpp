@@ -17,7 +17,7 @@ struct UnkKraidFierceSwipe : UnkAttackBase {
 
 void fn_71005f2020(UnkKraidFierceSwipe* self);
 
-void fn_71005f4444(UnkKraidFierceSwipe* self) {
+void CKraidFierceSwipeAttack_Reset(UnkKraidFierceSwipe* self) {
     if (UnkWeakHandle* handle = self->field_0x50) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x38);

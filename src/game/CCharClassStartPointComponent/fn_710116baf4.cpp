@@ -25,11 +25,11 @@ struct UnkObject_710116baf4 : UnkBase_0x40 {
     ~UnkObject_710116baf4() { vtable = &g_unk_7101cb41c0[2]; }
 };
 
-void fn_710116ba70(UnkObject_710116baf4& self) {
+void CStartPointComponent_Destroy(UnkObject_710116baf4& self) {
     self.~UnkObject_710116baf4();
 }
 
-void fn_710116baf4(UnkObject_710116baf4& self) {
+void CStartPointComponent_DeletingDestroy(UnkObject_710116baf4& self) {
     delete &self;
 }
 

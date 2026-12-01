@@ -4793,7 +4793,7 @@ address,size,name,name_source,subsystem,status
 0x71005ea79c,244,CCharClassKraidSpinningNailsAttack::refl_GetClass,reflection,game/characters,O
 0x71005ea890,268,CCharClassKraidSpinningNailsAttack::refl_AddFields,reflection,game/characters,O
 0x71005ea99c,352,CCharClassKraidSpinningNailsAttack::refl_InitClass,reflection,game/characters,O
-0x71005eaafc,128,fn_71005eaafc,unknown,game/characters?,O
+0x71005eaafc,128,CCharClassKraidSpinningNailsAttack_Construct,inferred,game/characters?,O
 0x71005eab7c,512,fn_71005eab7c,unknown,game/characters?,O
 0x71005ead7c,36,fn_71005ead7c,unknown,unknown,O
 0x71005eada0,28,fn_71005eada0,unknown,game?,O
@@ -5177,7 +5177,7 @@ address,size,name,name_source,subsystem,status
 0x71005f2c40,80,fn_71005f2c40,unknown,game/ai?,O
 0x71005f2c90,96,fn_71005f2c90,unknown,game/ai?,O
 0x71005f2cf0,620,CKraidBouncingCreaturesAttack_StartAndPickPattern,inferred,game/ai?,O
-0x71005f2f5c,360,fn_71005f2f5c,unknown,game/ai?,O
+0x71005f2f5c,360,CKraidBouncingCreaturesAttack_Update,inferred,game/ai?,O
 0x71005f30c4,100,fn_71005f30c4,unknown,game/ai?,O
 0x71005f3128,188,fn_71005f3128,unknown,game/ai?,O
 0x71005f31e4,708,CKraidBouncingCreaturesAttack_LaunchNextPatternCreature,inferred,game/ai?,O
@@ -5206,7 +5206,7 @@ address,size,name,name_source,subsystem,status
 0x71005f4208,4,fn_71005f4208,unknown,game/ai?,O
 0x71005f420c,188,fn_71005f420c,unknown,game/ai?,O
 0x71005f42c8,380,fn_71005f42c8,unknown,game/ai?,O
-0x71005f4444,172,fn_71005f4444,unknown,game/ai?,O
+0x71005f4444,172,CKraidFierceSwipeAttack_Reset,inferred,game/ai?,O
 0x71005f44f0,268,fn_71005f44f0,unknown,game/ai?,U
 0x71005f45fc,132,fn_71005f45fc,unknown,game/ai?,O
 0x71005f4680,408,fn_71005f4680,unknown,game/ai?,U

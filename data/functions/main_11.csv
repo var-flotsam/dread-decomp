@@ -1566,8 +1566,8 @@ address,size,name,name_source,subsystem,status
 0x710116b5f4,380,fn_710116b5f4,unknown,game/components?,O
 0x710116b770,380,fn_710116b770,unknown,engine/reflection?,O
 0x710116b8ec,388,TCheckpointOffset::refl_InitClass,reflection,game/components?,O
-0x710116ba70,132,fn_710116ba70,unknown,unknown,O
-0x710116baf4,140,fn_710116baf4,unknown,unknown,O
+0x710116ba70,132,CStartPointComponent_Destroy,inferred,unknown,O
+0x710116baf4,140,CStartPointComponent_DeletingDestroy,inferred,unknown,O
 0x710116bb80,112,CCharClassStartPointComponent_CopyProjectOnFloorFromCharClass,inferred,unknown,O
 0x710116bbf0,1336,CCharClassStartPointComponent_ReadFieldsFromFile,inferred,engine/reflection?,O
 0x710116c128,608,fn_710116c128,unknown,game/components?,O
@@ -1607,7 +1607,7 @@ address,size,name,name_source,subsystem,status
 0x710116d034,36,TCheckpointOffset::refl_Destroy,reflection,game/components?,O
 0x710116d058,100,TCheckpointOffset::refl_CopyAssign,reflection,game/components?,O
 0x710116d0bc,100,TCheckpointOffset::refl_MoveAssign,reflection,game/components?,O
-0x710116d120,532,fn_710116d120,unknown,game/components?,O
+0x710116d120,532,CCharClassStartPointComponent_InitStatics,inferred,game/components?,O
 0x710116d334,4,CInterpolationComponent::refl_AddAttributes,reflection,game/components,O
 0x710116d338,244,CInterpolationComponent::refl_GetClass,reflection,game/components,O
 0x710116d42c,4,CInterpolationComponent::refl_AddFields,reflection,game/components,O
