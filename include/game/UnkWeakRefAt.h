@@ -8,3 +8,6 @@ struct UnkWeakRefAt {
     u8 pad_0x0[Offset];
     WeakHandle* ref;
 };
+
+// Makes the weak reference at offset 0 refer to another object's handle (game_aca57c/fn_7100d78378).
+void SetWeakRefAt0ToObjectHandle(UnkWeakRefAt<0>* self, UnkWeakTarget* other);
