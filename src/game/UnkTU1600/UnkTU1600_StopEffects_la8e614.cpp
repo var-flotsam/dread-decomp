@@ -3,6 +3,7 @@
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkFxId_b0233.h"
+#include "game/UnkTU1600.h"
 #include "game/UnkTeleporterFxEntry_b0233.h"
 #include "game/UnkTeleporterFx_b0233.h"
 #include "game/UnkTeleporterSelf_b0233.h"
@@ -10,7 +11,6 @@
 
 using base::global::StringPoolEntry;
 
-extern UnkTeleporterFxEntry_b0233 g_unk_7172751a60[8] __attribute__((visibility("hidden")));
 
 void fn_7100a8e614(UnkTeleporterSelf_b0233* self) {
 #pragma clang loop unroll(full)

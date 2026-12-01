@@ -32,7 +32,6 @@ struct UnkOwner {
     UnkAttack* field_0x220;
 };
 
-extern const u64 g_unk_7101649988 __attribute__((visibility("hidden")));
 
 void fn_710048a194(UnkSelf_710048a194* self, f32 delta) {
     self->field_0x138 = self->field_0x138 + delta;

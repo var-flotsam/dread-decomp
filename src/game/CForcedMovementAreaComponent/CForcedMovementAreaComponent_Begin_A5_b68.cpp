@@ -6,11 +6,11 @@
 #include "base/math/CVector.h"
 #include "game/CInputComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayer.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
-struct UnkPlayer;
 
 struct UnkForcedMovementTarget_A5_b68;
 void* fn_71007ec92c(void* p);
@@ -41,7 +41,7 @@ void fn_71007ec5e4(UnkForcedMovementArea_A5_b68* self, UnkForcedMovementArg_A5_b
     if (target)
         fn_71010dae74(target);
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
-    if (player && *reinterpret_cast<void**>(reinterpret_cast<char*>(player) + 0x1d8))
-        fn_7100872858(*reinterpret_cast<void**>(reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310)) + 0x1d8),
+    if (player && player->field_0x1d8)
+        fn_7100872858(fn_7100dec788(g_unk_7101d47310)->field_0x1d8,
                       g_unk_717271fdc8);
 }

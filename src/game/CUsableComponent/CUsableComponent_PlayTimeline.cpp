@@ -2,10 +2,10 @@
 // the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1) chooses one of two
 // timeline ids (constants in .rodata) for the actor at +0x30 of the object at 8 (fn_7100d7c828). Returns
 // an empty result of kind 2. Names and layouts are placeholders.
+#include "game/CUsableComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern const u64 g_unk_710164b648[];
 extern const u64 g_unk_710164b658[];
 
 struct UnkValueSet_b38a3u {

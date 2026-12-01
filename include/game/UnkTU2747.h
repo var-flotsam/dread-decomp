@@ -15,6 +15,9 @@ struct UnkColor;
 void fn_71011ce488(UnkGuiDisplayObject* self, const unk_gui::UnkColor* color);
 
 struct UnkSprite_spr;
+struct UnkGuiEntryIter;
+// Applies the entry the iterator is at; true when that changed the object.
+bool fn_71011cd5dc(UnkGuiDisplayObject* self, const UnkGuiEntryIter* __attribute__((noescape)) it);
 struct UnkDisplayContainer_l1d9e90;
 struct UnkChangeMenuStateButton_b48a3;
 struct UnkGallery_A5_b75;

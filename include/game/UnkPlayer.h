@@ -12,7 +12,9 @@ struct UnkPlayer {
     u8 pad_0x0[0x1b8];
     UnkAmmo* ammo;
     UnkPlayerSub* field_0x1c0;
-    u8 pad_0x1c8[0x28];
+    u8 pad_0x1c8[0x10];
+    void* field_0x1d8;
+    u8 pad_0x1e0[0x10];
     void* field_0x1f0;
     u8 pad_0x1f8[0x10];
     UnkHelper* field_0x208;
