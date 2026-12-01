@@ -50,7 +50,7 @@ struct UnkPreset_l08e6e0 {
     CFilePathStrId path;
     UnkCountedResource* resource;
 
-    UnkPreset_l08e6e0() : id(g_unk_7101d470e0), path(g_unk_7101d470e8), resource(nullptr) {}
+    UnkPreset_l08e6e0() : id(g_empty_str_id), path(g_unk_7101d470e8), resource(nullptr) {}
     // Empties the ids and drops the resource (the ids' destructors run after it).
     void Release() {
         fn_7100027044(Resource());

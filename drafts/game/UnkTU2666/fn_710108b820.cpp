@@ -73,7 +73,7 @@ struct UnkSoundParams_l08b820 {
     bool field_0x6e;
 
     UnkSoundParams_l08b820()
-        : field_0x0(0), field_0x4(0), field_0x8(0), field_0x10(0), id(g_unk_7101d470e0),
+        : field_0x0(0), field_0x4(0), field_0x8(0), field_0x10(0), id(g_empty_str_id),
           path(g_unk_7101d470e8), field_0x28(0.0f), field_0x2c(0.0f), field_0x30(0.0f),
           field_0x34(-1.0f), field_0x38(1.0f), field_0x3c(500.0f), field_0x40(2000.0f),
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
@@ -116,7 +116,7 @@ s32 fn_710108b820(lua_State* L) {
         s_params.path = CFilePathStrId(file, true);
         s_params.field_0x6d = true;
         s_params.SetRange(value_0x38, value_0x44);
-        fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(entity), &s_params, &g_unk_7101d470e0, false,
+        fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(entity), &s_params, &g_empty_str_id, false,
                       false, true);
     }
     return 0;

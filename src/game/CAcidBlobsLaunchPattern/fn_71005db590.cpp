@@ -68,7 +68,7 @@ extern UnkTunable g_unk_71726ed8f8;
 extern void* g_unk_7101a534a0[];
 extern char g_unk_71726ed921[];
 
-void fn_71005db590() {
+void CAcidBlobsLaunchPattern_InitStatics() {
     InitHeaderIds(&g_unk_71726ee3c8.ids);
     fn_71005d3704();
     fn_710009ec00(g_unk_71726ed0d8, g_unk_71726ee3c8.field_0x30);

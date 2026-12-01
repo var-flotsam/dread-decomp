@@ -43,36 +43,6 @@ struct UnkTypeVirtuals_ovb0053 {
     virtual s32 vf_0x38();
 };
 
-// The type's attribute container (CType+0x80): values, string-id keys, count, and the allocator.
-using UnkTypeAttrs_ovb0053 = base::global::CRntSmallDictionary<CStrId, UnkReflValue>;
-
-// The same container as fn_710009dd6c creates it on first use.
-struct UnkReflAttrsInit_ovb0053 {
-    void* values;
-    void* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-    void* field_0x28;
-    u32 field_0x30;
-};
-
-// Its lookup by key.
-struct UnkAttrTable_ovb0053 {
-    UnkReflValue* values;
-    const void* const* keys;
-    u32 count;
-
-    UnkReflValue* Find(const AttributeKey& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key.name.data)
-                return &values[i];
-        return &values[count];
-    }
-};
-
 // A conversion registered for a type (the container at CType+0xb8: values at +0xb8, keys at +0xc0,
 // count at +0xc8), keyed by the hash of the target type's name.
 struct UnkTypeConversion_ovb0053 {
@@ -114,22 +84,23 @@ static inline u64 NameKey_ovb0053(const CType* t) {
 
 // Releases the type's attribute container (CType+0x80): the keys, the values, the arrays and the container.
 __attribute__((always_inline)) void fn_710009cee0(CType* type) {
-    auto* attrs = static_cast<UnkTypeAttrs_ovb0053*>(type->m_attributes);
+    Attributes* attrs = type->m_attributes;
     if (!attrs)
         return;
-    if (attrs->keys) {
-        for (u64 i = 0; i < attrs->count; ++i)
-            attrs->keys[i].Reset();
+    auto& values = attrs->values;
+    if (values.keys) {
+        for (u64 i = 0; i < values.count; ++i)
+            values.keys[i].Reset();
     }
-    if (attrs->values) {
-        for (u64 i = 0; i < attrs->count; ++i)
-            fn_71000a1c60(&attrs->values[i]);
+    if (values.values) {
+        for (u64 i = 0; i < values.count; ++i)
+            fn_71000a1c60(&values.values[i]);
     }
-    attrs->count = 0;
-    if (attrs->keys)
-        attrs->allocator->Free(attrs->keys);
-    if (attrs->values)
-        attrs->allocator->Free(attrs->values);
+    values.count = 0;
+    if (values.keys)
+        values.allocator->Free(values.keys);
+    if (values.values)
+        values.allocator->Free(values.values);
     fn_7100083c00(attrs);
     type->m_attributes = nullptr;
 }
@@ -184,9 +155,9 @@ UnkReflTypedPtr fn_710009ee40(UnkReflHolder_ovb0053& holder) {
 // The value an attribute holds under `key`, or an empty value when the type has none.
 UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key) {
     UnkReflValue r;
-    if (auto* attrs = static_cast<UnkAttrTable_ovb0053*>(type->m_attributes)) {
-        UnkReflValue* it = attrs->Find(key);
-        if (it != &attrs->values[attrs->count]) {
+    if (Attributes* attrs = type->m_attributes) {
+        UnkReflValue* it = attrs->values.Find(key.name);
+        if (it != attrs->values.End()) {
             r.field_0x0 = nullptr;
             r.type = nullptr;
             r.kind = it->kind;
@@ -332,21 +303,21 @@ void fn_710009d1ec(CType* type, base::global::CRntVector<CType*>* out, bool flag
 
 // The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
 static inline Attributes* AttrsOf_ovb0053(CType* type) {
-    auto* attrs = static_cast<UnkReflAttrsInit_ovb0053*>(type->m_attributes);
+    Attributes* attrs = type->m_attributes;
     if (!attrs) {
-        attrs = static_cast<UnkReflAttrsInit_ovb0053*>(fn_71000839a0(0x38, 0x3e));
-        attrs->values = nullptr;
-        attrs->keys = nullptr;
-        attrs->count = 0;
-        attrs->capacity = 0;
-        attrs->step = 10;
-        attrs->flags = 0x3e;
-        attrs->allocator = GetDefaultAllocator();
-        attrs->field_0x28 = nullptr;
-        attrs->field_0x30 = 0;
+        attrs = static_cast<Attributes*>(fn_71000839a0(0x38, 0x3e));
+        attrs->values.values = nullptr;
+        attrs->values.keys = nullptr;
+        attrs->values.count = 0;
+        attrs->values.capacity = 0;
+        attrs->values.step = 10;
+        attrs->values.flags = 0x3e;
+        attrs->values.allocator = GetDefaultAllocator();
+        attrs->default_type = nullptr;
+        attrs->target = base::reflection::EAttributeTarget::Type;
         type->m_attributes = attrs;
     }
-    return reinterpret_cast<Attributes*>(attrs);
+    return attrs;
 }
 
 // The type's own hash (vtable slot 0x38), computed once and kept at +0x24.

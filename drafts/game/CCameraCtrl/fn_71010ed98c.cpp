@@ -205,6 +205,6 @@ void fn_71010ed98c(UnkFixedCamera_fc* self, UnkArg_fc* arg, u32 flag) {
     fn_71010eea84(self->field_0xd8, &me);
     if (self->script.data != &g_string_pool->empty) {
         fn_7100000790(self->script.Text(), "o", self);
-        self->script = g_unk_7101d470e0;
+        self->script = g_empty_str_id;
     }
 }

@@ -170,7 +170,7 @@ static const CStrId* PickAction(UnkMeleeComponent* self, UnkAnimationComponent* 
 static inline const CStrId& CurrentAction(UnkMeleeComponent* self) {
     if (!self->has_action) {
         UnkMeleeActionSource* source = self->owner->source;
-        return source ? source->vf_0x3d0() : g_unk_7101d470e0;
+        return source ? source->vf_0x3d0() : g_empty_str_id;
     }
     return self->action;
 }

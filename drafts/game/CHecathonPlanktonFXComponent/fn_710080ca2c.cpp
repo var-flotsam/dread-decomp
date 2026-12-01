@@ -125,7 +125,7 @@ bool fn_710080ca2c(UnkPlanktonFX_l80ca2c* self, void* arg) {
         UnkPlanktonEmitter_l808234& emitter = self->emitters.At(i);
         {
             UnkModel* model = nullptr;
-            fn_71006cae2c(manager->field_0x218, self->path_0x48, &model, &g_unk_7101d470e0);
+            fn_71006cae2c(manager->field_0x218, self->path_0x48, &model, &g_empty_str_id);
             fn_7100219ae0(manager, Node_l80ca2c(model), 0);
             emitter.model = model;
         }

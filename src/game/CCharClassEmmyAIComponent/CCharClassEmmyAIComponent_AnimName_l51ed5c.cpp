@@ -144,7 +144,7 @@ const CStrId* fn_710051ed5c(UnkEmmyAIComponent_l51ed5c* self, UnkEmmyOwner_l51ed
     if (!owner || !(target = owner->target))
         return &g_unk_71726df5a0[1];
     if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(target)))
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     UnkNavMeshCell* cell = target->vf_0x2d0();
     if (cell && fn_71002b005c(cell) &&
         fn_7101176e78(owner->animation, reinterpret_cast<void*>(g_unk_71726df5d0.data->Key()), nullptr))

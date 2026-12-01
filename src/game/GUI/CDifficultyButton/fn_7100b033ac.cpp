@@ -61,7 +61,7 @@ struct UnkDifficultyButton {
 
 static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&def.qid, &def, g_unk_7101d470e0);
+        fn_7100ae9a10(&def.qid, &def, g_empty_str_id);
     return def.qid;
 }
 static inline const UnkQualifiedId& DefId(UnkPropertyEx<>& def) {

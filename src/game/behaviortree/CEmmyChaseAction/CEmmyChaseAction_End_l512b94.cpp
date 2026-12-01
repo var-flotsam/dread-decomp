@@ -113,7 +113,7 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
     if (ai)
         ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
     CBlackboard* blackboard = &reinterpret_cast<UnkEmmyAI_l512b94*>(ai)->blackboard;
-    SetProperty(blackboard, &g_unk_71726debd8, &g_unk_7101d470e0);
+    SetProperty(blackboard, &g_unk_71726debd8, &g_empty_str_id);
     bool chasing = false;
     SetProperty(blackboard, &g_unk_71726df1a8, &chasing);
 

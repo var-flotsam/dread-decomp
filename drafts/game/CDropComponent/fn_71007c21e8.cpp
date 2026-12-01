@@ -78,7 +78,7 @@ static inline f32 RandomRange(f32 min, f32 max) {
 static inline bool DropOne(UnkDropComp_7c21e8* self, UnkDropPart_7c21e8* part,
                            base::global::CRntVector<base::global::CStrId>* names, u32& next,
                            UnkDropArea_7c21e8* area, UnkDropCounts_7c21e8* counts) {
-    base::global::CStrId name(g_unk_7101d470e0);
+    base::global::CStrId name(g_empty_str_id);
     if (names && names->count)
         name = names->data[next];
     bool dropped = fn_71007c34c8(self->owner, &DropManager()->field_0x7848, part, &name, area, counts);

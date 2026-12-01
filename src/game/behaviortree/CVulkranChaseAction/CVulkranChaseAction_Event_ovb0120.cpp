@@ -59,9 +59,9 @@ static inline bool SameId(StringPoolEntry* const* a, StringPoolEntry* const* b) 
 
 bool fn_71006d808c(UnkVulkranChaseEv_ovb0120* self, const UnkVulkranEvent_ovb0120* event) {
     if (event->kind == 1 || event->kind == 2) {
-        StringPoolEntry* const* name = &g_unk_7101d470e0.data;
+        StringPoolEntry* const* name = &g_empty_str_id.data;
         if (UnkVulkranEventHolder_ovb0120* holder = event->holder)
-            name = holder->source ? &holder->source->name : &g_unk_7101d470e0.data;
+            name = holder->source ? &holder->source->name : &g_empty_str_id.data;
         if (*name != &g_string_pool->empty && self->target && self->anims && *name == self->name) {
             self->field_0x5a = true;
             fn_71006d7f78(reinterpret_cast<UnkVulkranChaseAction*>(self));

@@ -139,7 +139,7 @@ inline const base::global::CStrId& TurnKeyId_l134718() {
 }
 
 static inline u64 TurnKey() {
-    return static_cast<const base::global::UnkHashedString*>(TurnKeyId_l134718().data)->Key();
+    return static_cast<const base::global::StringPoolEntry*>(TurnKeyId_l134718().data)->Key();
 }
 
 struct UnkTurnAction_l134718 {

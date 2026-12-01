@@ -54,7 +54,7 @@ extern UnkEnumType g_unk_71726ff368;
 void fn_710066f8b4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726ff4d8[];
 
-void fn_7100671920() {
+void CCharClassRodotukAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726ff920.ids);
     fn_710066cd74();
     fn_710009ec00(g_unk_71726fede8, g_unk_71726ff920.field_0x28);

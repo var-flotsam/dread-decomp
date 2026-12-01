@@ -45,7 +45,7 @@ UnkWeakTarget* fn_7101066438(UnkSlotOwner_b0181* self) {
     fn_71010661a0(self, &first, &second);
     u8 changed = first;
     if (changed) {
-        fn_7100df31b8(g_unk_7101d47310, 1, true, true, g_unk_7101d470e0, 0);
+        fn_7100df31b8(g_unk_7101d47310, 1, true, true, g_empty_str_id, 0);
     } else if (second) {
         fn_7100df3418(g_unk_7101d47310, 1, true, nullptr);
     }

@@ -33,7 +33,7 @@ struct UnkRodotukSuckAttack_b57a4 {
     }
 };
 
-void fn_710066a9e0(UnkRodotukSuckAttack_b57a4* self, f32 dt) {
+void CRodotukSuckAttack_Update(UnkRodotukSuckAttack_b57a4* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     if (self->field_0x60 != 1)
         return;

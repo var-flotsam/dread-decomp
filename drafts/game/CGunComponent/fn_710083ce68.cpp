@@ -119,7 +119,7 @@ static inline void RestoreGrapple_l83ce68(UnkGunComponent_l83ce68* self, const C
             fn_710083ad6c(reinterpret_cast<UnkSamusGunComponent*>(self));
         return;
     }
-    self->id = g_unk_7101d470e0;
+    self->id = g_empty_str_id;
 }
 
 void fn_710083ce68(UnkGunComponent_l83ce68* self, bool select) {

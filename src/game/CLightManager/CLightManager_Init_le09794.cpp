@@ -94,7 +94,7 @@ struct UnkLightsDefRegistration {
     void (*callback_0x40)(void* context, void* arg);
 
     UnkLightsDefRegistration(const void* desc, void* factory)
-        : desc(desc), factory(factory), id(g_unk_7101d470e0), path(g_unk_7101d470e8), field_0x28(nullptr),
+        : desc(desc), factory(factory), id(g_empty_str_id), path(g_unk_7101d470e8), field_0x28(nullptr),
           callback_0x30(fn_71000204c4), field_0x38(nullptr), callback_0x40(fn_71000204cc) {}
 };
 
@@ -104,7 +104,7 @@ template <class Light, class Base, class Map>
 static inline Light* NewLight(Base* (*create)(Map*, UnkCountedResource*, Light**, const void*)) {
     UnkRenderManager* renderer = g_unk_7101d47300;
     Light* light = nullptr;
-    create(reinterpret_cast<Map*>(renderer->field_0x218), nullptr, &light, &g_unk_7101d470e0);
+    create(reinterpret_cast<Map*>(renderer->field_0x218), nullptr, &light, &g_empty_str_id);
     fn_7100219ae0(renderer, light ? reinterpret_cast<UnkSceneNode*>(&light->base) : nullptr, 0);
     return light;
 }

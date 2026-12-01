@@ -90,7 +90,7 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l5596c4, config) == 0x29ee0, "layout"
 
 static inline UnkSoundHandle Play(UnkEmmyAI_l5596c4* self, UnkSoundDesc* desc) {
     return fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity), desc,
-                         const_cast<CStrId*>(&g_unk_7101d470e0), false, true, true);
+                         const_cast<CStrId*>(&g_empty_str_id), false, true, true);
 }
 
 void fn_71005596c4(UnkEmmyAI_l5596c4* self) {

@@ -250,5 +250,5 @@ void fn_7100e15cec(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner,
         }
     }
 
-    StoreName(entry, owner, blackboard, item ? item->name->name : g_unk_7101d470e0);
+    StoreName(entry, owner, blackboard, item ? item->name->name : g_empty_str_id);
 }

@@ -89,7 +89,7 @@ UnkEnumType* fn_7100757fd0();
 void fn_71007580ac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172712430[];
 
-void fn_71007618d0() {
+void CBreakableTileGroupComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172713268.ids);
     InitId(&g_unk_7172711530, "TILEGROUP");
     InitProperty(&g_unk_7172711538, g_unk_7101a6e558, g_unk_71726db788, "TileStates", TypeOf<fn_7100007f84>(),

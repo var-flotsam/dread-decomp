@@ -41,7 +41,7 @@ const CStrId* fn_71006a4260(UnkShakernautAttack_l6a4260* self) {
         UnkTrackQuery query = {fn_7100c4dd48(), nullptr, -1.0f};
         fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
         if (!query.result)
-            return &g_unk_7101d470e0;
+            return &g_empty_str_id;
         result = &query.result->sources;
     }
     return result;

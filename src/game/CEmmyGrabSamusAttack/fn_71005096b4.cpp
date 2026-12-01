@@ -76,7 +76,7 @@ void fn_71005096b4(UnkStruct_71005077f8* self_, u32 kind) {
     f32 samus_distance = Min_l5096b4(g.bands[0], self->samus_distance);
     f32 emmy_distance = Min_l5096b4(g.bands[0], self->emmy_distance);
     UnkInlineStr50 name;
-    self->id = g_unk_7101d470e0;
+    self->id = g_empty_str_id;
     bool samus = samus_distance >= emmy_distance && kind == 13;
     CRntString_Assign(name.Str(), samus ? g.samus_suffix.Str() : g.emmy_suffix.Str());
     f32 value = samus ? samus_distance : emmy_distance;

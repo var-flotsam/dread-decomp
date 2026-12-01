@@ -62,7 +62,7 @@ struct UnkEnvStreamDesc_d8db30 {
     f32 field_0x38;
 
     UnkEnvStreamDesc_d8db30()
-        : group(0), path(g_unk_7101d470e0), name(g_unk_7101d470e0),
+        : group(0), path(g_empty_str_id), name(g_empty_str_id),
           direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
           field_0x34(0.0f), field_0x38(-1.0f) {}
     ~UnkEnvStreamDesc_d8db30();  // fn_7100d8ef0c
@@ -140,7 +140,7 @@ void fn_7100d8db30(UnkUnit2525_b51* manager, void* resource, bool force) {
             fn_7100108be8(sounds, &channels, 0.0f);
         }
         self->sound = nullptr;
-        self->sound_name = g_unk_7101d470e0;
+        self->sound_name = g_empty_str_id;
         return;
     }
 

@@ -117,7 +117,7 @@ void fn_710094ac7c(UnkBallMovement_l94ac7c* self) {
         s_params.path = g_unk_7172739460;
     else
         s_params.path = g_unk_7172739468;
-    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->actor), &s_params, &g_unk_7101d470e0, false, true, true);
+    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->actor), &s_params, &g_empty_str_id, false, true, true);
 
     if (self->field_0x2644) {
         self->field_0x2644 = false;

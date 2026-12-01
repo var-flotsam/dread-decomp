@@ -27,7 +27,7 @@ struct UnkObsydomithonAI_l62e858 {
 
 CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
     if (!other)
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     UnkActor* owner = self->owner;
     UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkEntity* model = static_cast<UnkEntity*>(owner ? owner->field_0x228 : nullptr);

@@ -59,15 +59,15 @@ struct UnkKinds_lfaa3d8 {
     u32 field_0x74;                // 0x17c
 
     __attribute__((always_inline)) void Clear() {
-        ids[0] = g_unk_7101d470e0;
-        ids[1] = g_unk_7101d470e0;
-        ids[2] = g_unk_7101d470e0;
-        ids[3] = g_unk_7101d470e0;
-        ids[4] = g_unk_7101d470e0;
-        ids[5] = g_unk_7101d470e0;
-        ids[6] = g_unk_7101d470e0;
-        ids[7] = g_unk_7101d470e0;
-        ids[8] = g_unk_7101d470e0;
+        ids[0] = g_empty_str_id;
+        ids[1] = g_empty_str_id;
+        ids[2] = g_empty_str_id;
+        ids[3] = g_empty_str_id;
+        ids[4] = g_empty_str_id;
+        ids[5] = g_empty_str_id;
+        ids[6] = g_empty_str_id;
+        ids[7] = g_empty_str_id;
+        ids[8] = g_empty_str_id;
         list.Clear();
         field_0x70 = UnkSubareaStaticZero().value;
         field_0x74 = UnkSubareaStaticZero().value;
@@ -96,7 +96,7 @@ static_assert(__builtin_offsetof(UnkSubAreaRecord_0x188, kinds) == 0x108);
 static_assert(__builtin_offsetof(UnkSubAreaRecord_0x188, kinds.field_0x70) == 0x178);
 
 void fn_7100faa3d8(UnkSubAreaRecord_0x188* self) {
-    self->name = g_unk_7101d470e0;
+    self->name = g_empty_str_id;
     self->field_0x8 = nullptr;
     self->count = 0;
     fn_7100fa64bc(self->sub);

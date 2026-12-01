@@ -68,7 +68,7 @@ struct UnkSwarmSoundRecord_l74a6b8 {
         UnkSwarmAudioPreset_l74a6b8* p = preset;
         if (p && fn_710009d50c(p->refl_GetDynamicClass(), fn_710102df18()))
             return p->name;
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     }
 };
 
@@ -155,7 +155,7 @@ void fn_710074a6b8(UnkSwarmSoundController_l74a6b8* self, const CRntVector<UnkSw
         UnkSwarmSoundRecord_l74a6b8 record = self->SoundFor(level);
         if (!sound->IsValid()) {
             *sound = self->Play(&record, &size.position);
-            const CStrId& name = sound->IsValid() ? sound->ref->sound->name : g_unk_7101d470e0;
+            const CStrId& name = sound->IsValid() ? sound->ref->sound->name : g_empty_str_id;
             self->List(i)->sound = name;
             *self->Sound(i) = *sound;
         } else {

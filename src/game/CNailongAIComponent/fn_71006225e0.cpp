@@ -23,7 +23,7 @@ extern UnkConversion g_unk_71726f7e20;
 void fn_710062228c() __attribute__((visibility("hidden")));
 void fn_7100622298() __attribute__((visibility("hidden")));
 
-void fn_71006225e0() {
+void CNailongAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f7e40.ids);
     InitId(&g_unk_71726f7e40.field_0x18, "CNailongAIComponent Custom wings layer freeze");
     fn_710061f464();

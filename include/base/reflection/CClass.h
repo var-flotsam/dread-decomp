@@ -23,6 +23,7 @@ using SlotFn = void (*)();
 
 class CType;
 class CClass;
+struct Attributes;  // an element's attributes (base/reflection/ReflectedAttributes.h)
 
 // Type-erased per-type functions a descriptor points to (CType+0x28..+0x68). Signatures are
 // inferred from the code shapes in main; the roles in the comments are guesses.
@@ -123,11 +124,11 @@ public:
     TypeOfFn m_typeOf;                          // 0x68
     ClassSetupFn m_addAttributes;               // 0x70: adds the type's attributes to m_attributes
     const CType* m_parent;
-    void* m_attributes = nullptr;  // 0x80: the attribute container, created on first use (TypeAttributes)
-    void* m_nextRegistered = nullptr;  // 0x88: the next type in the registry's list (fn_710009ec00 links it)
+    Attributes* m_attributes = nullptr;  // 0x80: the attribute container, created on first use (TypeAttributes)
+    CType* m_nextRegistered = nullptr;   // 0x88: the next type in the registry's list (fn_710009ec00 links it)
     // 0x90: the types derived from this one, as the drafts of the registry's start-up pass (fn_71000a4b60)
     // and of CPointerType's referred types (fn_710009c150) read it; no matching function fills it yet.
-    base::global::CRntVector<void*> m_derivedTypes;
+    base::global::CRntVector<CType*> m_derivedTypes;
     // 0xb8: the conversions registered for the type, each under the hash of the other type's name; a null
     // one says the type is not converted (fn_710009d52c, fn_710009d7a8).
     UntypedSmallDictionary m_conversions;

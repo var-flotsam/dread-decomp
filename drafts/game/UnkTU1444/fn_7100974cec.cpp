@@ -115,7 +115,7 @@ UnkCollider_l974cec* fn_7100974cec(UnkUnit1444_l974cec* self, const CStrId* name
     UnkCollider_l974cec* collider = reinterpret_cast<UnkCollider_l974cec*>(
         fn_71008640a4(reinterpret_cast<UnkCollisionContainer*>(container), name));
     if (!collider) {
-        collider = container->Create(name, reinterpret_cast<const CStrId*>(&g_unk_717273a790), &g_unk_7101d470e0,
+        collider = container->Create(name, reinterpret_cast<const CStrId*>(&g_unk_717273a790), &g_empty_str_id,
                                      ColliderKindId_l974cec(), 0x10002000);
         if (group && collider) {
             group->members.Add(collider);

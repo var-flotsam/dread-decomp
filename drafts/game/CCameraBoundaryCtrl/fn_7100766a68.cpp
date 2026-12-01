@@ -147,7 +147,7 @@ bool fn_7100766a68(UnkCameraBoundaryCtrl_l766a68* self, const CVector3D* pos, bo
     *left = false;
     UnkSubAreaManager_l766a68* manager = SubAreaManager();
     UnkBoundaryArea_l766a68* area = AreaOf(self->owner->object->area);
-    CStrId name = area ? CStrId(area->name) : CStrId(g_unk_7101d470e0);
+    CStrId name = area ? CStrId(area->name) : CStrId(g_empty_str_id);
     if (area) {
         auto* record = reinterpret_cast<UnkBoundaryRecord_l766a68*>(
             fn_7100ee2d84(reinterpret_cast<UnkObjMgrB_b189*>(manager), &area->name));

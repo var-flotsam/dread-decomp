@@ -139,7 +139,7 @@ static inline const UnkVec3f& Zero_l82a87c() { return reinterpret_cast<const Unk
 static inline void StartEffect_l82a87c(void* component, UnkFxObject_ovb0041* effect, UnkVec3f offset,
                                        UnkVec3f rotation) {
     using Start = void (*)(void*, void*, u32, u32, const base::global::CStrId*, UnkVec3f, UnkVec3f, void*);
-    reinterpret_cast<Start>(fn_710115217c)(component, effect, 0, 4, &g_unk_7101d470e0, offset, rotation,
+    reinterpret_cast<Start>(fn_710115217c)(component, effect, 0, 4, &g_empty_str_id, offset, rotation,
                                            const_cast<char*>(g_empty_text));
 }
 

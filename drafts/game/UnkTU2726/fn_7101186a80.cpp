@@ -57,7 +57,7 @@ static inline UnkLanguage* Language() {
 static inline UnkItemBase_71011a91c4* Create(const CFilePathStrId* path) {
     UnkRenderManager* manager = g_unk_7101d47300;
     UnkQuadNode_ovb0259* created = nullptr;
-    fn_710035d9e0(manager->field_0x218, path, &created, &g_unk_7101d470e0);
+    fn_710035d9e0(manager->field_0x218, path, &created, &g_empty_str_id);
     fn_7100219ae0(manager, reinterpret_cast<UnkSceneNode*>(created), 2);
     return reinterpret_cast<UnkItemBase_71011a91c4*>(created);
 }

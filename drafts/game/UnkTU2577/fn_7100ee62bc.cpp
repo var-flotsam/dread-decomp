@@ -140,8 +140,8 @@ bool fn_7100eea7b0(void* manager);
 void fn_71000303c0(UnkDeferredSet<UnkDeferredCallback<bool>>* s, const bool* arg);
 
 // The sub-area's ids, the global empty id without one.
-static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : g_unk_7101d470e0; }
-static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : g_unk_7101d470e0; }
+static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : g_empty_str_id; }
+static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : g_empty_str_id; }
 
 // The camera controller's slot 9.
 static inline void CameraSnap(UnkCameraCtrl* camera, f32 time, bool flag) {

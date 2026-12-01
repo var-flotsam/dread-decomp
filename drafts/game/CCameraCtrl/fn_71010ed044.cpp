@@ -115,8 +115,8 @@ void fn_71010ed044(UnkBase_7100763ed4* base) {
     self->follow = nullptr;
     self->field_0xc0 = -1.0f;
     self->field_0xc4 = -1.0f;
-    new (&self->field_0xc8) CStrId(g_unk_7101d470e0);
-    new (&self->on_reset) CStrId(g_unk_7101d470e0);
+    new (&self->field_0xc8) CStrId(g_empty_str_id);
+    new (&self->on_reset) CStrId(g_empty_str_id);
     InitLists(&self->field_0xd8);
     InitLists(&self->field_0x158);
 }

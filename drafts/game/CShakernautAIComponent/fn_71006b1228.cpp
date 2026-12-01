@@ -51,7 +51,7 @@ struct UnkSoundRequest_l6b1228 {
     bool field_0x6e;
 
     UnkSoundRequest_l6b1228()
-        : field_0x0(0), field_0x4(0.0f), field_0x8(0), field_0xc(0), field_0x10(0), id(g_unk_7101d470e0),
+        : field_0x0(0), field_0x4(0.0f), field_0x8(0), field_0xc(0), field_0x10(0), id(g_empty_str_id),
           path(g_unk_7101d470e8), pos{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f),
           field_0x3c(500.0f), field_0x40(2000.0f), field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f),
           field_0x50(0.0f), field_0x54(-1.0f), field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f),
@@ -145,6 +145,6 @@ void fn_71006b1228(UnkShakernautAI_l6b1228* self, bool first) {
     request.field_0x4c = 0.0f;
     request.field_0x6c = true;
     request.field_0x6d = true;
-    sound->handle = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->actor), &request, &g_unk_7101d470e0,
+    sound->handle = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->actor), &request, &g_empty_str_id,
                                   false, true, true);
 }

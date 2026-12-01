@@ -86,7 +86,7 @@ static inline const CStrId* SpitName(UnkActor* owner) {
                 return fn_71003f6358(char_class);
         }
     }
-    return &g_unk_7101d470e0;
+    return &g_empty_str_id;
 }
 
 bool fn_71003f3390(UnkBigkranXSpitAttack_3f3390* self, const UnkVec3f* position, const UnkVec3f* target,

@@ -194,7 +194,7 @@ void fn_71008d9648(UnkLinkBuilder_l8d9648* self, const UnkNavPath_l8d9648* from_
     fn_71002b5aa8(reinterpret_cast<UnkLinkRecord_l2b5aa8*>(&desc), &from.edge.cell, &from.edge.side,
                   reinterpret_cast<const UnkPoint2_l2b5aa8*>(&from.point), &g_unk_710164b0f8, 0, &to.edge.cell,
                   &to.edge.side, reinterpret_cast<const UnkPoint2_l2b5aa8*>(&to.point), &g_unk_710164b0f8, 0,
-                  &g_unk_7101d470e0, false, 0, 0, false, false, 0, self->entries, self->keys_a, self->keys_b,
+                  &g_empty_str_id, false, 0, 0, false, false, 0, self->entries, self->keys_a, self->keys_b,
                   self->keys_c);
     fn_71002b6280(reinterpret_cast<UnkSelf*>(&desc), reinterpret_cast<UnkWeakTarget*>(door->entity));
     desc.field_0x41 = true;

@@ -217,7 +217,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
             desc.field_0x20[2] = 1.0f;
             desc.field_0x20[3] = 1.0f;
             fn_7100d7c614(reinterpret_cast<UnkActor*>(owner), reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc),
-                          &g_unk_7101d470e0, 0, 1, 1);
+                          &g_empty_str_id, 0, 1, 1);
         }
     } else {
         void* playing = self->sound.Get();
@@ -242,7 +242,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
             desc.field_0x20[3] = 1.0f;
             UnkHyperBeamEffectHandle rumble =
                 fn_7100d7c614(reinterpret_cast<UnkActor*>(owner), reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc),
-                              &g_unk_7101d470e0, 0, 1, 1);
+                              &g_empty_str_id, 0, 1, 1);
             self->rumble.slot = reinterpret_cast<UnkSlotHandle_l3041c0::Slot*>(rumble.ref);
             self->rumble.id = rumble.serial;
         }

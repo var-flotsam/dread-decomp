@@ -25,7 +25,7 @@ extern UnkPropertyEx<> g_unk_71727ca150;
 static inline const UnkQualifiedId& DefId_lae8eb0(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(def), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(def), g_empty_str_id);
     return qid;
 }
 

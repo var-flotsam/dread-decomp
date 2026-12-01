@@ -1,4 +1,4 @@
-// The string pool's constructor and destructor (base::global::UnkStringPoolHolder, the weak
+// The string pool's constructor and destructor (base::global::StringPoolStorage, the weak
 // function-local static the string-id constructors create when there's no pool yet). The
 // constructor builds the pool in place: the empty string, the hash set with its node allocator,
 // and the empty string's node in the set; it publishes the pool in its global last. The destructor
@@ -17,30 +17,29 @@ using base::global::UnkPoolNode;
 using base::global::UnkPoolSetWithNodes;
 using base::global::StringPool;
 using base::global::UnkStringPoolBody;
-using base::global::UnkStringPoolHolder;
+using base::global::StringPoolStorage;
 using base::global::UnkStringPoolState;
 
-static_assert(sizeof(UnkStringPoolHolder) == sizeof(UnkStringPoolBody), "the holder's storage is the pool body");
+static_assert(sizeof(StringPoolStorage) == sizeof(UnkStringPoolBody), "the storage is the pool body");
 
-// Clang 9, the matching compiler, ignores the asm labels on the holder's constructor and destructor
-// (base/global/CStrId.h) and emits their mangled symbols, so these aliases give the definitions the
-// addresses' names; the callers keep referring to the members. A newer Clang, the port's, names the
-// definitions by their labels, and an alias to a symbol it doesn't emit is an error there.
-// check.py reads the NON_MATCHING note below as the constructor alias's: keep the note directly
-// above the #if and the alias declaration over two lines, as they are.
+// The constructor and destructor are emitted under their mangled names (base/global/CStrId.h names
+// their addresses in comments, for tools/check.py), so these aliases give the definitions the
+// addresses' names as well, for code that calls them by address (src/lifted/). check.py reads the
+// NON_MATCHING note below as the constructor alias's: keep the note directly above the #if and the
+// alias declaration over two lines, as they are.
 // NON_MATCHING(minor): scheduling. Clang puts the move of the 0x25 flags constant one instruction
 // ahead of the pre-indexed store of the empty string's heap copy; the original has it after.
-#if defined(__clang__) && __clang_major__ <= 9
-void fn_710007fe68(UnkStringPoolHolder*, u32, StringPool**)
-    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderC1EjPPNS0_10StringPoolE")));
-void fn_7100080004(UnkStringPoolHolder*)
-    __attribute__((alias("_ZN4base6global19UnkStringPoolHolderD1Ev")));
+#if defined(__clang__)
+void fn_710007fe68(StringPoolStorage*, u32, StringPool**)
+    __attribute__((alias("_ZN4base6global17StringPoolStorageC1EjPPNS0_10StringPoolE")));
+void fn_7100080004(StringPoolStorage*)
+    __attribute__((alias("_ZN4base6global17StringPoolStorageD1Ev")));
 #endif
 
 // The constructor (fn_710007fe68; its match status is annotated on the alias above).
-UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
+StringPoolStorage::StringPoolStorage(u32 capacity, StringPool** published_in) {
     UnkStringPoolBody* self = reinterpret_cast<UnkStringPoolBody*>(this);
-    self->slot = pool;
+    self->slot = published_in;
     self->field_0x8 = false;
     self->state.empty.ref_count = 0;
     fn_710007ecb4(reinterpret_cast<char*>(&self->state.empty.buffer), "", 0, -1);
@@ -64,7 +63,7 @@ UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
     state->set.nodes.field_0x38 = 0;
     state->set.nodes.field_0x3c = false;
     char* set = reinterpret_cast<char*>(&state->set);
-    fn_7100080578(&state->set, a, a);
+    fn_7100080578(&state->set, capacity, capacity);
     self->state.empty.ref_count = 1;
 
     // The empty string's node, under the key -1.
@@ -98,7 +97,7 @@ UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
 
 // The destructor (fn_7100080004): frees every node, empties the set, clears the global the pool
 // was published in and destroys the empty string.
-UnkStringPoolHolder::~UnkStringPoolHolder() {
+StringPoolStorage::~StringPoolStorage() {
     UnkStringPoolBody* self = reinterpret_cast<UnkStringPoolBody*>(this);
     UnkStringPoolState& s = self->state;
     char* set = reinterpret_cast<char*>(&s.set);

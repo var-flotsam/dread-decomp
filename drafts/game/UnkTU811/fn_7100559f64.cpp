@@ -219,7 +219,7 @@ static inline void Start(UnkEmmyAI_l559f64* self, const CFilePathStrId& path, f3
     desc.field_0x3c = pulse ? 1.0f : intensity + 1.0f;
     desc.field_0x40 = true;
     self->handle = fn_7100d7c614(reinterpret_cast<UnkActor*>(self->owner),
-                                 reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc), &g_unk_7101d470e0, 0, 1, 1);
+                                 reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc), &g_empty_str_id, 0, 1, 1);
 }
 
 bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 value) {

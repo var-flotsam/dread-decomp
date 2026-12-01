@@ -31,11 +31,11 @@ struct UnkOwner_71006783a8 {
     }
 };
 
-void fn_71006783a8(UnkOwner_71006783a8* self) {
+void CSabotoruAIComponent_Destroy(UnkOwner_71006783a8* self) {
     self->Destroy();
 }
 
-void fn_710067844c(UnkOwner_71006783a8* self) {
+void CSabotoruAIComponent_DeletingDestroy(UnkOwner_71006783a8* self) {
     self->Destroy();
     operator delete(self);
 }

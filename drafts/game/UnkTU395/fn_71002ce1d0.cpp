@@ -30,7 +30,7 @@ struct UnkElem_l2ce1d0 {
         }
     }
 
-    UnkElem_l2ce1d0() : list(0xf), id(g_unk_7101d470e0.data) {
+    UnkElem_l2ce1d0() : list(0xf), id(g_empty_str_id.data) {
         RefId();
     }
 };

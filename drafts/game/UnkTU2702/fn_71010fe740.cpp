@@ -321,7 +321,7 @@ void fn_71010fe740(UnkResetAI_l0fe740* self) {
     self->field_0x1710 = 0;
     self->field_0x1714 = false;
     self->field_0x1715 = true;
-    self->field_0x1780 = g_unk_7101d470e0;
+    self->field_0x1780 = g_empty_str_id;
     self->field_0x1788 = 0;
     self->field_0x1518 = 0;
     self->field_0x179c = 0;

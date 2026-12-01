@@ -107,7 +107,7 @@ void fn_71010ea53c(UnkAnimatedCameraUpdate_l0ea53c* self, f32 dt, bool flag) {
                 !(player && player->grab && fn_710113d83c(player->grab))) {
                 fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(),
                               false);
-                self->field_0x5a0 = g_unk_7101d470e0;
+                self->field_0x5a0 = g_empty_str_id;
             }
             if (self->field_0x658)
                 fn_71010ee8bc(self, flag ? -1.0f : dt);

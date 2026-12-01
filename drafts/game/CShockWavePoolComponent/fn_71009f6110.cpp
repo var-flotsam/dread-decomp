@@ -299,7 +299,7 @@ void fn_71009f6110(UnkShockWavePoolStart* self, const UnkShockWavePoolParams* pa
         {
             UnkShockWavePoolModel* model = nullptr;
             fn_71006cae2c(manager->field_0x218, self->params.model_path, reinterpret_cast<UnkModel**>(&model),
-                          &g_unk_7101d470e0);
+                          &g_empty_str_id);
             fn_7100219ae0(manager, Node(model), 0);
             self->model = model;
         }

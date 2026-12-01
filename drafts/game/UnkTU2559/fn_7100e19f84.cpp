@@ -80,7 +80,7 @@ static inline void ReadFloat_le19f84(CBlackboard* blackboard, const CStrId& sect
                                      f32* out) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(def), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(def), g_empty_str_id);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395b34(s, &qid.id, out);
 }

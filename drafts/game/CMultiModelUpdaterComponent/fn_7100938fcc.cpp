@@ -159,7 +159,7 @@ bool fn_7100938fcc(UnkMultiModel_A5_b67* component, UnkModelEntry_A5_b67* modelE
             UnkModelInstance_l938fcc* created = nullptr;
             fn_7100141f1c(reinterpret_cast<UnkPoolMap_b0252*>(manager->field_0x218), resource,
                           reinterpret_cast<UnkResourceHolder_b0252**>(&created),
-                          reinterpret_cast<UnkTaggedSubArg*>(&g_unk_7101d470e0));
+                          reinterpret_cast<UnkTaggedSubArg*>(&g_empty_str_id));
             fn_7100219ae0(manager, created ? reinterpret_cast<UnkSceneNode*>(created->node) : nullptr, layer);
             self->model = created;
             created->skeleton->scene->dirty = 1;

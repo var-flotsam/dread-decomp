@@ -46,7 +46,7 @@ struct UnkBillboardSoundDesc_l728a34 {
     bool field_0x6e;
 
     UnkBillboardSoundDesc_l728a34()
-        : kind(0), field_0x4(0), field_0x8(0), field_0x10(0), name(g_unk_7101d470e0), path(g_unk_7101d470e8),
+        : kind(0), field_0x4(0), field_0x8(0), field_0x10(0), name(g_empty_str_id), path(g_unk_7101d470e8),
           position{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f), field_0x3c(500.0f), field_0x40(2000.0f),
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
           field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),

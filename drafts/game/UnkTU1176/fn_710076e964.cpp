@@ -261,7 +261,7 @@ void fn_710076e964(UnkCentralUnitComponent_l76e964* self) {
     self->field_0x3f0 = 0;
     for (UnkCallbackSet_l76e964& set : self->sets_0x3f8)
         new (&set) UnkCallbackSet_l76e964(g_unk_7101a33fa0 + 2);
-    new (&self->name) CStrId(g_unk_7101d470e0);
+    new (&self->name) CStrId(g_empty_str_id);
     new (&self->set_0x540) UnkCallbackSet_l76e964(g_unk_7101a33fa0 + 2);
     new (&self->list_0x580) CRntVector<void*>(15);
     new (&self->set_0x5a8) UnkCallbackSet_l76e964(g_unk_7101a20950 + 2);
