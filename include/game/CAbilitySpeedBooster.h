@@ -23,3 +23,5 @@ struct UnkTunable;
 }  // namespace base
 extern base::reflection::UnkTunable g_unk_71726b0fc0;  // CTunableAbilitySpeedBooster
 extern const u64 g_unk_7101648ff8;
+extern const u64 g_unk_7101649028;
+extern const u64 g_unk_7101649030;
