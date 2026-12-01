@@ -38,8 +38,6 @@ struct UnkIdList {
     }
 };
 
-extern void* g_unk_7101cb38a8[];
-
 template <void** Vtable, class Node, u32 Pad>
 struct UnkIdListOwner {
     void** vtable;
