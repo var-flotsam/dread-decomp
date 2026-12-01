@@ -57,7 +57,7 @@ struct UnkEvent_b257f {
     u64 mask;  // 0x20
 };
 
-static inline __attribute__((always_inline)) void DestroyItem_b257f(UnkItem_b257f* item) {
+static inline void DestroyItem_b257f(UnkItem_b257f* item) {
     if (item->handle) {
         item->handle->vf_0x8();
         item->handle = nullptr;

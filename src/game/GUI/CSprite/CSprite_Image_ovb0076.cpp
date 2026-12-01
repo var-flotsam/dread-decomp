@@ -65,7 +65,7 @@ struct UnkSprite_ovb0076 {
 };
 static_assert(__builtin_offsetof(UnkSprite_ovb0076, field_0x1e8) == 0x1e8, "UnkSprite_ovb0076 layout");
 
-static inline __attribute__((always_inline)) bool NameIs_ovb0076(const CStrId& id, const char* name) {
+static inline bool NameIs_ovb0076(const CStrId& id, const char* name) {
     CRntString str(name);
     UnkStrIdText_ovb0076* text = reinterpret_cast<UnkStrIdText_ovb0076*>(id.data);
     ++text->field_0x44;
@@ -73,7 +73,7 @@ static inline __attribute__((always_inline)) bool NameIs_ovb0076(const CStrId& i
 }
 
 // The id's text, counting the use.
-static inline __attribute__((always_inline)) const CRntString* Text_ovb0076(const CStrId& id) {
+static inline const CRntString* Text_ovb0076(const CStrId& id) {
     ++reinterpret_cast<UnkStrIdText_ovb0076*>(id.data)->field_0x44;
     return &id.data->String();
 }
@@ -187,8 +187,8 @@ struct UnkPixelScale_ovb0076 {
 static UnkPixelScale_ovb0076* s_pixel_scale_ovb0076 = nullptr;
 
 // The size of the sprite's image in the frame, or zero.
-static inline __attribute__((always_inline)) void ImageSize_ovb0076(UnkSprite2_ovb0076* self, s32 frame,
-                                                                    base::math::CVector2D& size) {
+static inline void ImageSize_ovb0076(UnkSprite2_ovb0076* self, s32 frame,
+                                     base::math::CVector2D& size) {
     if (frame != 0x7fffffff) {
         if (self->image) {
             UnkLabelVec2 v = fn_7100b82b18(self->image, frame);

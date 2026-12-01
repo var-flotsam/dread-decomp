@@ -33,7 +33,7 @@ UnkReflValue fn_71011efb58(void*, char* obj, UnkReflValue* const* args) {
 
 void fn_7100066c00(void* self, const void* source);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b40a3(UnkReflValue* arg) {
+static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

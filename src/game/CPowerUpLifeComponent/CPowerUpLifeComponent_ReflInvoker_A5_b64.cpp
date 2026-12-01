@@ -7,7 +7,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5p_b64(UnkReflValue* arg, const char* type) {
+static inline void* ArgPtr_A5p_b64(UnkReflValue* arg, const char* type) {
     if (!type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
@@ -16,7 +16,7 @@ static inline __attribute__((always_inline)) void* ArgPtr_A5p_b64(UnkReflValue* 
 }
 
 template <u32 Slot>
-static inline __attribute__((always_inline)) UnkReflValue InvokeInt2_A5p_b64(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue InvokeInt2_A5p_b64(char* obj, UnkReflValue* const* args) {
     typedef s32 (*Fn)(void*, void*, void*);
     void* self = *reinterpret_cast<void**>(obj + 8);
     void** vtable = *reinterpret_cast<void***>(self);

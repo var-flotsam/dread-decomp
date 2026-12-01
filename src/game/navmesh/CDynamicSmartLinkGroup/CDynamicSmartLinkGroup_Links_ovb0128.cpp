@@ -123,7 +123,7 @@ base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* fn_7100268474(base::global:
 }
 
 // Destroys the entry at `index` and moves the later ones down.
-__attribute__((flatten)) void fn_7100268ab8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self, u32 index) {
+void fn_7100268ab8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self, u32 index) {
     if (index < self->count) {
         u64 i = index;
         self->data[i].~UnkSmartLinkEntry_ovb0128();
@@ -203,7 +203,7 @@ struct UnkSmartLinkGroup_ovb0128 {
     UnkLinkPath_ovb0128 path;                           // 0x58
     base::global::CRntVector<UnkSmartLinkEntry_ovb0128> links;   // 0x60
 
-    __attribute__((always_inline)) ~UnkSmartLinkGroup_ovb0128() {
+    ~UnkSmartLinkGroup_ovb0128() {
         vtable = &g_unk_7101a20cc0[2];
         links.Free();
     }

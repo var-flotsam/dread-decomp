@@ -61,7 +61,7 @@ void fn_710084d9d0(UnkLockOnMissileGun* self) {
 
 // The destructor: drops the target references, then the base destructor (fn_710084e8fc); the
 // deleting form frees the object after.
-static inline __attribute__((always_inline)) void Destroy(UnkLockOnMissileGun* self) {
+static inline void Destroy(UnkLockOnMissileGun* self) {
     self->vtable = g_unk_7101a784a8 + 0x10;
     for (u64 i = 0; i < self->count; i++) {
         if (UnkRefObject* p = self->targets[i].ref) {

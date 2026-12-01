@@ -24,7 +24,7 @@ struct UnkNamedRecord_b0228 {
     UnkSubObject2_b0228 sub;  // 0x10
     UnkU16Array_b0228 list;   // 0x38
 
-    __attribute__((always_inline)) UnkNamedRecord_b0228(const UnkNamedRecord_b0228& o)
+    inline UnkNamedRecord_b0228(const UnkNamedRecord_b0228& o)
         : name(o.name), small(o.small), sub(o.sub), list(o.list) {}
 };
 static_assert(sizeof(UnkNamedRecord_b0228) == 0x60, "UnkNamedRecord_b0228 layout");

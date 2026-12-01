@@ -21,7 +21,7 @@ using base::global::StringPool;
 struct UnkEntryId {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkEntryId() {
+    UnkEntryId() {
         data = nullptr;
         if (!g_string_pool)
             base::global::EnsureStringPool();
@@ -48,7 +48,7 @@ struct UnkEntry_0x58 {
     u32 field_0x4c;
     u64 field_0x50;
 
-    __attribute__((always_inline)) UnkEntry_0x58() : field_0x50(0) {
+    UnkEntry_0x58() : field_0x50(0) {
         for (u32& v : field_0x8)
             v = 0;
     }

@@ -24,7 +24,7 @@ struct UnkIdRecord60;
 struct UnkLightsId_ovb0078 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;

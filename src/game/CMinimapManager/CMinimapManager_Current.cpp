@@ -25,7 +25,7 @@ void fn_7100b42fa4(void* object);
 
 // Unless one of the table's words equals Stop, passes the entry's object (or null) to Fn.
 template <u32 Stop, void (*Fn)(void*)>
-static inline __attribute__((always_inline)) void PassCurrent(UnkMinimapManagerState* self) {
+static inline void PassCurrent(UnkMinimapManagerState* self) {
     UnkMinimapState* state = &self->state;
     const u32* p = state->table;
     for (u64 n = state->count; n != 0; --n, ++p)

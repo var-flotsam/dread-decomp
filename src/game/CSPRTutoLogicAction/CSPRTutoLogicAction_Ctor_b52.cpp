@@ -23,7 +23,7 @@ struct UnkSPRTutoCallbackSet_b52 {
     u32 field_0x30;
     void* owner;
 
-    __attribute__((always_inline)) void Init() {
+    void Init() {
         vtable = g_unk_7101a20998 + 2;
         new (&items) base::global::CRntVector<UnkSPRTutoCallable_b52*>(0xf);
         field_0x30 = 0;
@@ -55,7 +55,7 @@ struct UnkSPRTutoLogicAction_b52 {
 };
 static_assert(__builtin_offsetof(UnkSPRTutoLogicAction_b52, field_0xe8) == 0xe8, "layout");
 
-__attribute__((always_inline)) static inline void Construct_b52(UnkSPRTutoLogicAction_b52* self) {
+inline static inline void Construct_b52(UnkSPRTutoLogicAction_b52* self) {
     fn_7100a55aa4(reinterpret_cast<UnkChangeSetupLogicActionDef*>(self));
     self->vtable = g_unk_7101a8f458 + 0x10;
     self->first.Init();

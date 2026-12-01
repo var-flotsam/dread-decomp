@@ -57,7 +57,7 @@ struct UnkPathOwner_b56a3 {
     UnkStarts_b56a3 starts;
 };
 
-static inline __attribute__((always_inline)) void PickPath_b56a3(UnkPathOwner_b56a3* self, UnkPathList_b56a3* list,
+static inline void PickPath_b56a3(UnkPathOwner_b56a3* self, UnkPathList_b56a3* list,
                                                                   void* vtable) {
     UnkPathNode_b56a3** ends = &list->head;
     for (UnkPathNode_b56a3* node = ends[0]; node;) {

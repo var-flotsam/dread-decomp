@@ -41,7 +41,7 @@ struct UnkLight_b42 {
 };
 static_assert(__builtin_offsetof(UnkLight_b42, current) == 0x74, "UnkLight_b42 layout");
 
-static inline __attribute__((always_inline)) void Set3D_b42(CVector3D& v, f32 x, f32 y, f32 z) {
+static inline void Set3D_b42(CVector3D& v, f32 x, f32 y, f32 z) {
     v.x = x;
     v.y = y;
     v.z = z;

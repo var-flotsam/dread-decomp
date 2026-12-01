@@ -65,7 +65,7 @@ struct UnkQuadArray {
 
     void Clear() { size = 0; }
 
-    __attribute__((always_inline)) void Reserve(u32 newCapacity) {
+    void Reserve(u32 newCapacity) {
         if (capacity < newCapacity) {
             T* newData = static_cast<T*>(allocator->Alloc(static_cast<u64>(newCapacity) * sizeof(T), 8, tag));
             if (data != nullptr) {
@@ -77,7 +77,7 @@ struct UnkQuadArray {
         }
     }
 
-    __attribute__((always_inline)) void PushBack(const T& value) {
+    inline void PushBack(const T& value) {
         u32 newCapacity = capacity;
         if (capacity <= size) {
             if (grow != 0) {

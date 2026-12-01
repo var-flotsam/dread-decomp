@@ -38,7 +38,7 @@ struct UnkPowerGenerator_b56 {
     bool field_0x138;
 };
 
-static inline __attribute__((always_inline)) void Send_b56pg(void* target, u64 hash, u32 modeId) {
+static inline void Send_b56pg(void* target, u64 hash, u32 modeId) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = modeId;
     base::reflection::UnkReflTypeIdArg mask;

@@ -44,13 +44,13 @@ struct UnkEraseMap_A6b73 {
 };
 
 template <u32 Chain>
-static inline __attribute__((always_inline)) char*& Link(char* n, u32 off) {
+static inline char*& Link(char* n, u32 off) {
     return *reinterpret_cast<char**>(n + off);
 }
 
 // KeyAndValue: release the value at +8 then the key; otherwise destroy the node.
 template <u32 Chain, bool KeyAndValue, typename F>
-static inline __attribute__((always_inline)) void* Erase(void* map, const CStrId* key, F destroy) {
+static inline void* Erase(void* map, const CStrId* key, F destroy) {
     UnkEraseMap_A6b73* self = static_cast<UnkEraseMap_A6b73*>(map);
     auto* k = key->data;
     u64 h = reinterpret_cast<const UnkHashView_A6b73*>(k)->hash;

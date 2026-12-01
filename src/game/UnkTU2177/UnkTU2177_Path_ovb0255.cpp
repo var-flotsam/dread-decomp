@@ -107,7 +107,7 @@ struct UnkPathUser_b0255 {
     void* target;  // 0x10
 };
 
-__attribute__((noinline)) bool fn_7100c77a9c(UnkPathUser_b0255* self, UnkPathRef_b0255* ref) {
+bool fn_7100c77a9c(UnkPathUser_b0255* self, UnkPathRef_b0255* ref) {
     UnkWorld_b0255* world = ref->holder->owner->world;
     if ((world != nullptr) & (world->vf_0x18() == 0x10)) {
         UnkPool_0x48* pool = reinterpret_cast<UnkPool_0x48*>(world->pool);

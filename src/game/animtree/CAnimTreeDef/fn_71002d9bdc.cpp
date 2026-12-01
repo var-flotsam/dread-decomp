@@ -19,10 +19,10 @@ struct UnkLinkDefIterValue {
     };
     s32 state;
 
-    __attribute__((always_inline)) void* Get() { return state == 2 ? ref : value; }
+    void* Get() { return state == 2 ? ref : value; }
 };
 
-__attribute__((always_inline)) static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument) {
+inline static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument) {
     void* def = argument->field_0x8->Get();
     fn_71002d7ab4();
     UnkReflValue result;

@@ -239,7 +239,7 @@ static_assert(__builtin_offsetof(UnkHeatRoomMembers_ovb0083, sound_path) == 0xc5
 struct UnkLiquidPoolDtor_ovb0075;
 
 // The destructor: the ids, then the parts, then the base's (fn_7100a45a84).
-__attribute__((flatten)) void fn_7100a26518(UnkHeatRoomMembers_ovb0083* self) {
+void fn_7100a26518(UnkHeatRoomMembers_ovb0083* self) {
     self->vtable = g_unk_7101a8d620 + 0x10;
     self->previous_environment.~UnkStrIdMemberOf();
     self->environment.~UnkStrIdMemberOf();

@@ -32,7 +32,7 @@ struct UnkLazyHandle_b47 {
     base::UnkRefHandle handle;
 
     // Resolves the handle first; whether it names an object.
-    __attribute__((always_inline)) bool Resolve() {
+    bool Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
@@ -44,7 +44,7 @@ struct UnkLazyHandle_b47 {
         return c && c->raw_0x10;
     }
     // The object (the original reloads it after the test).
-    __attribute__((always_inline)) void* Object() {
+    void* Object() {
         auto* c = static_cast<UnkCountedMagma_b47*>(handle.ptr);
         return *reinterpret_cast<void* volatile*>(&c->field_0x10);
     }

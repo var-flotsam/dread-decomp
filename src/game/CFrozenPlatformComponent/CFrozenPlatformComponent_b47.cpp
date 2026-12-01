@@ -24,7 +24,7 @@ struct UnkLazyHandle_FrozenB47 {
     u32 pad;
     base::UnkRefHandle handle;
 
-    __attribute__((always_inline)) bool Resolve() {
+    bool Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
@@ -36,7 +36,7 @@ struct UnkLazyHandle_FrozenB47 {
         return c && c->raw_0x10;
     }
     // The object (the original reloads it after the test).
-    __attribute__((always_inline)) void* Object() {
+    void* Object() {
         auto* c = static_cast<UnkCounted_FrozenB47*>(handle.ptr);
         return *reinterpret_cast<void* volatile*>(&c->field_0x10);
     }

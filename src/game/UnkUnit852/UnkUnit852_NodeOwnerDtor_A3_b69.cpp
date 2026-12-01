@@ -6,7 +6,7 @@
 #include "game/UnkTU852.h"
 #include "types.h"
 
-__attribute__((always_inline)) inline void UnkDestroyRefNode_A3_b69(UnkListNode<8>* node) {
+inline inline void UnkDestroyRefNode_A3_b69(UnkListNode<8>* node) {
     reinterpret_cast<base::UnkRefPtrMember*>(node)->~UnkRefPtrMember();
 }
 

@@ -115,7 +115,7 @@ void CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener(UnkGasAtta
 }
 
 // Hands the target a kind-5 block facing along the owner's third matrix column.
-__attribute__((always_inline)) static inline void SendFacing(UnkActor* owner, void* target) {
+inline static inline void SendFacing(UnkActor* owner, void* target) {
     UnkGasParams params;
     params.field_0x1c = 0;
     __builtin_memset(params.field_0x20, 0, 16);
