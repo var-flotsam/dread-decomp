@@ -280,6 +280,17 @@ python tools/trymatch.py --version 2.1.0 scratch.cpp -v              # side-by-s
 python tools/trymatch.py --version 2.1.0 scratch.cpp -- -fno-inline  # extra compiler flags
 ```
 
+### `tools/unit_try.py`
+
+Build a draft inside its translation unit, as the original compiled it, and diff the draft's functions.
+
+```sh
+python tools/unit_try.py --version 2.1.0 drafts/game/UnkTU2553/fn_7100df492c.cpp
+python tools/unit_try.py --version 2.1.0 0x7100df492c --with-drafts -v   # a draft (or src file) by address
+python tools/unit_try.py --version 2.1.0 0x710015ddc0 --unit 180 --add src/game/UnkTU181/foo.cpp
+python tools/unit_try.py --version 2.1.0 src/game/CGameManager.cpp --only 0x7100df19c0 --minimal
+```
+
 ### `tools/asmdiff.py`
 
 Compare functions in a compiled AArch64 object file against the original binary.
