@@ -27,7 +27,7 @@ namespace base::global {
 
 class CRntString {
 public:
-    // The global empty string (g_unk_7101d58d10, below): default strings are copied from it.
+    // The global empty string (g_empty_rnt_string, below): default strings are copied from it.
     static CRntString& Empty();
 
     // Leaves owns_allocator unset (inlined in fn_710007eee0).
