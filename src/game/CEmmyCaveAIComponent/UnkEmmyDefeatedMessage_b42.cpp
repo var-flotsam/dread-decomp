@@ -20,7 +20,7 @@ __attribute__((always_inline)) static inline void SendDefeated(const char* text,
 }
 
 void CEmmyCaveAIComponent_SendDefeatedMessageAndCallOnEmmyCaveDead() { SendDefeated("#MLOG_DEFEAT_EMMY_CAVE", "CurrentScenario.OnEmmyCaveDead"); }
-void fn_71004f2d5c() { SendDefeated("#MLOG_DEFEAT_EMMY_FOREST", "CurrentScenario.OnEmmyForestDead"); }
-void fn_71004f7a30() { SendDefeated("#MLOG_DEFEAT_EMMY_LAB", "CurrentScenario.OnEmmyBaseLabDead"); }
-void fn_71004f934c() { SendDefeated("#MLOG_DEFEAT_EMMY_MAGMA", "CurrentScenario.OnEmmyMagmaDead"); }
-void fn_71004ff94c() { SendDefeated("#MLOG_DEFEAT_EMMY_SANC", "CurrentScenario.OnEmmySancDead"); }
+void CEmmyForestAIComponent_SendDefeatedMessageAndCallOnEmmyForestDead() { SendDefeated("#MLOG_DEFEAT_EMMY_FOREST", "CurrentScenario.OnEmmyForestDead"); }
+void CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead() { SendDefeated("#MLOG_DEFEAT_EMMY_LAB", "CurrentScenario.OnEmmyBaseLabDead"); }
+void CEmmyMagmaAIComponent_SendDefeatedMessageAndCallOnEmmyMagmaDead() { SendDefeated("#MLOG_DEFEAT_EMMY_MAGMA", "CurrentScenario.OnEmmyMagmaDead"); }
+void CEmmySancAIComponent_SendDefeatedMessageAndCallOnEmmySancDead() { SendDefeated("#MLOG_DEFEAT_EMMY_SANC", "CurrentScenario.OnEmmySancDead"); }

@@ -31,7 +31,7 @@ struct CGoliathXBurstProjectionBombMovement {
     u16 field_0xda8;
 };
 
-void fn_710058a668(CGoliathXBurstProjectionBombMovement* self) {
+void CGoliathXBurstProjectionBombMovement_ResetState(CGoliathXBurstProjectionBombMovement* self) {
     fn_7100aaa024(self);
     self->field_0x4f0 = self->data->field_0x100;
     self->field_0x4f4 = 0;
