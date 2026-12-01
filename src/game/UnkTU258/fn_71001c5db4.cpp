@@ -371,7 +371,7 @@ void fn_71001c5db4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     if (!item)
         return;
     bool masked = (item->field_0x18 & self->field_0x317a998) == 0;
-    if (skip | masked)
+    if (skip != masked || skip)
         return;
     if (!list->field_0x32)
         fn_710015a260(0);
