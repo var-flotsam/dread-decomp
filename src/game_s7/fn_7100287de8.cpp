@@ -3,12 +3,14 @@
 // The list at the given index of an array of owned-object lists, growing the array first when
 // the index is past its end (CRntVector::GrowAt; fn_71004a972c and its copies are the same). The new
 // lists are empty ones.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "game_s2/UnkOwnedList.h"
 
-UnkOwnedList* GetOrGrowOwnedListAt(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* GetOrGrowOwnedListAt(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
 
-UnkOwnedList* fn_7100738c9c(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* fn_7100738c9c(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
 
-UnkOwnedList* fn_710073d630(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkOwnedList* fn_710073d630(base::global::CRntVector<UnkOwnedList>* self, u32 index) { return &self->GrowAt(index); }
 

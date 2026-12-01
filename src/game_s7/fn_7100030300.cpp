@@ -8,6 +8,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkIdListOwner.h"
 #include "game/UnkIdNodeList.h"
 #include "game/UnkIdNode_0x10.h"
 #include "game/UnkIdNode_0x18.h"
@@ -17,14 +18,6 @@
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-template <void** Vtable, class Node, u32 Pad>
-struct UnkIdListOwner {
-    void** vtable;
-    UnkIdList<Node, Pad> list;
-
-    ~UnkIdListOwner() { vtable = &Vtable[2]; }
-};
 
 void fn_7100030300(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode_0x18, 0>& self) {
     delete &self;

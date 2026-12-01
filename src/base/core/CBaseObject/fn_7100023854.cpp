@@ -3,6 +3,7 @@
 // context. The callers (constructors that finish with it) name the object UnkNode. Names are
 // placeholders.
 #include "base/UnkClassEntry.h"
+#include "base/UnkClassEntryContext.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTU85.h"
@@ -16,11 +17,6 @@ struct UnkBaseObjectView {
     void** vtable;
 
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkBaseObjectView*)>(vtable[0])(this); }
-};
-
-struct UnkClassEntryContext {
-    const CClass* cls;
-    UnkNode* object;
 };
 
 void fn_7100023854(UnkNode* node) {

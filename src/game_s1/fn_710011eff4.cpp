@@ -4,15 +4,11 @@
 // (the storage is kept), the other's array is taken and left empty.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkFreedVectorRecord.h"
 #include "types.h"
 
 // The data pointer is a union member (no type-based alias info: it is reloaded after the
 // element's other fields are moved).
-
-struct UnkFreedVectorRecord {
-    UnkFreedVector<u32> array;
-    u64 unk_0x28[4];
-};
 
 UnkMovedArray<UnkFreedVectorRecord>* fn_710011eff4(UnkMovedArray<UnkFreedVectorRecord>* self,
                                                    UnkMovedArray<UnkFreedVectorRecord>* other) {

@@ -4,6 +4,7 @@
 // +0xe8 (g_unk_7101d4ea78, inside the getter's static) with the object's dynamic class and the
 // object as the context, as fn_7100023854 does. Names are placeholders.
 #include "base/UnkClassEntry.h"
+#include "base/UnkClassEntryContext.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTU85.h"
 #include "reflected/base/core/CBaseObject.h"
@@ -16,11 +17,6 @@ extern base::reflection::UntypedSmallDictionary g_unk_7101d4ea78 __attribute__((
 
 // The entry walk's types as src/base/core/CBaseObject/fn_7100023854.cpp declares them.
 struct UnkNode;
-
-struct UnkClassEntryContext {
-    const CClass* cls;
-    UnkNode* object;
-};
 
 struct UnkBaseObject_7100024e38 {
     void** vtable;
