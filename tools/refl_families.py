@@ -18,26 +18,36 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          its functions sit in a namespace and its fields at bare offsets.
   reflection-functions   the class is declared, and the function's own text registers a reflected function or a
                          property (DREAD_REFLECTED_FUNCTION..., DREAD_REFLECTED_...PROPERTY, AddReflectedFunction).
-  reflection-open        a placeholder is in reach of the function's own text: in the text itself, in a
-                         declaration it names, or in a type such a declaration names (below).
+  reflection-open        a placeholder is in reach of the function's own text: in the text itself, in what
+                         it names, or in what that brings in turn, to any depth (below).
   reflection-declared    the rest: the class is declared, and nothing in reach is a placeholder.
 
 A function's own text is its definition (`... T::refl_<Role>(...) { ... }`); for the two functions the class
 macro makes (T::refl_GetClass and the descriptor constructor) it is the macro's line and the class's
 `struct T::refl_Description { ... };`. A function whose definition is not found is judged on its file.
 
-In reach: each identifier of the text is looked up in the source and the headers it includes (under include/
-and beside the source, followed through their own includes). A macro's definition is text of the same step.
-Step 1 is the declarations of those identifiers: a struct, class, union or enum's whole block, and the
-statement that declares a function, member, variable or alias of that name (not a constructor, a destructor
-or a member defined out of its class, which the type's block has, and not the statements inside a function's body). Step 2 is the blocks of the types
-that the step-1 statements name (the type of a member the text names, the return and parameter types of a
-function it calls). A class's inherited members are its members, so every type block reached brings the blocks
-of its base classes, all the way up (the coordinator's review of #729); the types of the members inside a
-block are not followed. A string DREAD_REFLECTED_FIELD_OF names a type by is looked up as the source does, in
-src/reflection/ReflectedTypes.h (the statement after the comparison with that name). Lookups are by name
-only, with no scopes or overloads, so a name two headers declare brings both: the rule errs towards
-reflection-open.
+In reach, so that the rule agrees with a strict reader (the read of 2026-11-30 in data/family_reads.csv, which
+failed on what the rule then did not follow): each identifier of the text is looked up in the source and the
+headers it includes (under include/ and beside the source, followed through their own includes). A macro's
+definition is text of the same step. What a name brings, one step on, and what that brings, to any depth:
+  - a declaration: the statement that declares a function, member, variable or alias of that name (with its
+    `asm(...)` label), and the types it names (a return or parameter type, a variable's type);
+  - a function a header defines (in its class's block or out of it, inline or a template): its head and body,
+    and the class it is a member of; what the body names goes on, but for its own parameters and locals and
+    its class's data members (in reach with the class);
+  - a type: a struct, class, union or enum's whole block (with the bodies of the functions defined in it),
+    the constructors and destructor a header defines for it (a temporary runs them, an object of it is built
+    and destroyed by them), and the same of its base classes, all the way up (a class's inherited members are
+    its members: the coordinator's review of #729), at the step the type is reached. Its data members go on:
+    a member held by value (or an array of them) brings its statement, so its type and that type's members in
+    turn; a pointer or reference brings only its initializer, since the pointee is not part of the object
+    (code that uses the pointee names it).
+Not followed: a function's body in the source itself (the generated source's other functions are read on their
+own text), a member function's name in a block (only the functions code names), and the statements inside a
+function's body in its declaration (a body is followed only as above). A string DREAD_REFLECTED_FIELD_OF names a
+type by is looked up as the source does, in src/reflection/ReflectedTypes.h (the statement after the comparison
+with that name). Lookups are by name only, with no scopes or overloads, so a name two headers declare brings
+both: the rule errs towards reflection-open.
 
 Placeholder here (OPEN): `fn_<addr>`, an `Unk...` name other than UnkNoArg, `field_...`, `unk_...`,
 `g_unk_...`, `vf_<slot>` (tools/progress.py's PLACEHOLDER); any other name that carries an offset (`pad_0x40`,
@@ -73,7 +83,7 @@ SUBFAMILIES = {
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
 }
-DEPTH = 2
+DEPTH = None   # the rule follows every step (reach)
 
 OPEN = re.compile(progress.PLACEHOLDER.pattern + r"|\b[A-Za-z_]\w*_0x[0-9a-fA-F]+\w*|\b(?:asm|__asm__)\s*\("
                   r"|" + fakematch.PATTERNS["offset-cast"].pattern)
@@ -96,6 +106,11 @@ _SCOPE = re.compile(r"(?:template\s*<[^{}]*>\s*)?(?:(?:inline\s+)?namespace\b|ex
                     r"|(?:typedef\s+)?(?:struct|class|union|enum)\b[^()]*$)", re.S)
 _LABEL = re.compile(r"\b(?:asm|__asm__|__attribute__)\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
 _FIELD_OF = re.compile(r"\bDREAD_REFLECTED_FIELD_OF\s*\(\s*\"((?:\\.|[^\"\\\n])*)\"")
+_ACCESS = re.compile(r"^\s*(?:(?:public|private|protected)\s*:(?!:)\s*)+")
+_TYPE_NAME = re.compile(r"^(?:typedef\s+)?(?:struct|class|union)\s+(?:\w+\s*::\s*)*(\w+)")
+_OWNER = re.compile(r"(\w+)\s*(?:<[^()<>]*>)?\s*::\s*~?\s*$")
+_BRACE_INIT = re.compile(r"\)\s*(?:const\s*)?:(?!:).*[\w>]\s*$", re.S)   # `: member{...}` among a constructor's initializers
+_NOT_A_MEMBER = re.compile(r"^(?:static_assert|friend|using|typedef)\b")
 _NOT_A_NAME = frozenset(
     "if else for while do switch case default return sizeof alignof decltype static_assert typeid throw new delete "
     "operator asm __asm__ __attribute__ defined noexcept alignas static_cast const_cast reinterpret_cast dynamic_cast "
@@ -173,6 +188,100 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
     return decls, macros, includes
 
 
+def _head(chunk: str) -> str:
+    return _ACCESS.sub("", chunk).strip()
+
+
+def definitions(text: str) -> list[tuple[str, str, str]]:
+    """The functions `text` defines with a body, in a type's block or out of it: [(name, owner, its head and
+    body)], owner being the class whose member it is ("" for a free function); a constructor's name is its
+    class's, a destructor's is `~` and its class's. A constructor's head carries its initializers."""
+    code = _DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), strip(text))
+    out: list[tuple[str, str, str]] = []
+    owners: list[str] = []   # per open scope that holds declarations: the type's name, "" for a namespace
+    i = start = paren = 0
+    while i < len(code):
+        ch = code[i]
+        if ch in "()":
+            paren += 1 if ch == "(" else -1
+        elif ch in ";{}" and paren <= 0:
+            paren = 0
+            head = _head(code[start:i])
+            if ch == "{" and _SCOPE.match(head):
+                t = _TYPE_NAME.match(head)
+                owners.append(t.group(1) if t else "")
+            elif ch == "{":
+                if _BRACE_INIT.search(head):   # an initializer `member{...}`, not the body yet
+                    i = _close(code, i)
+                    continue
+                end = _close(code, i)
+                named = _LABEL.sub(" ", head)
+                call = next((c for c in _BEFORE_PAREN.finditer(named) if c.group(1) not in _NOT_A_NAME), None)
+                if call:
+                    before = named[:call.start(1)]
+                    q = _OWNER.search(before)
+                    owner = q.group(1) if q else owners[-1] if owners else ""
+                    name = ("~" if before.rstrip().endswith("~") else "") + call.group(1)
+                    out.append((name, owner, code[start:end].strip()))
+                i = start = end
+                continue
+            elif ch == "}" and owners:
+                owners.pop()
+            start = i + 1
+        i += 1
+    return out
+
+
+def members(block: str) -> list[tuple[str, str, str]]:
+    """The data members a type's block declares, the members of the unions and types nested in it included:
+    [(name, statement, what it brings)]. What a member brings is its whole statement when the object holds a
+    value of its type (or an array of them), and only its initializer when it holds a pointer or reference: the
+    pointee is not part of the object (code that uses it brings it). Not its member functions, nor what their
+    bodies hold."""
+    a, b = block.find("{"), block.rfind("}")
+    code = block[a + 1:b] if a != -1 and b > a else ""
+    out: list[tuple[str, str, str]] = []
+    i = start = paren = 0
+    while i < len(code):
+        ch = code[i]
+        if ch in "()":
+            paren += 1 if ch == "(" else -1
+        elif ch in ";{}" and paren <= 0:
+            paren = 0
+            head = _head(code[start:i])
+            if ch == "{" and not _SCOPE.match(head):
+                if "(" not in head or _BRACE_INIT.search(head):   # an initializer `x{0}`: the statement goes on
+                    i = _close(code, i)
+                    continue
+                i = start = _close(code, i)   # a member function's body: not a member
+                continue
+            if ch == ";" and head and not _NOT_A_MEMBER.match(head):
+                named = _LABEL.sub(" ", head)
+                eq = re.search(r"(?<![=!<>])=(?!=)|\{", named)
+                decl, init = (named[:eq.start()], named[eq.end():]) if eq else (named, "")
+                fp = re.search(r"\(\s*[*&]\s*(\w+)\s*\)", decl)
+                if fp or not (re.search(r"\boperator\b", decl)
+                              or any(c.group(1) not in _NOT_A_NAME for c in _BEFORE_PAREN.finditer(decl))):
+                    m = fp or _LAST_NAME.search(decl)
+                    pointer = bool(fp) or bool(m and re.search(r"[*&]\s*(?:const\s+)?$", decl[:m.start(1)]))
+                    out.append((m.group(1) if m else "", head, init if pointer else head))
+            start = i + 1
+        i += 1
+    return out
+
+
+_LOCAL = re.compile(r"(?:^|[;{}(,])\s*(?:(?:const|static|constexpr)\s+)*([A-Za-z_][\w:]*(?:<[^;{}()]*?>)?)"
+                    r"(?:\s*[*&]+\s*|\s+)(?:const\s+)?([A-Za-z_]\w*)\s*(?=[=;,)\[{]|:(?!:))")
+_NOT_A_TYPE = frozenset("return delete else case goto throw new sizeof".split())
+
+
+def own_names(definition: str) -> frozenset[str]:
+    """The names a function's definition declares itself, its parameters and its locals (`T name` followed by
+    `=`, `;`, `,`, `)`, `[`, `{` or `:`): they name nothing outside it."""
+    return frozenset(m.group(2) for m in _LOCAL.finditer(_LABEL.sub(" ", definition))
+                     if m.group(1) not in _NOT_A_TYPE and m.group(2) not in _NOT_A_NAME)
+
+
 class Headers:
     """The declarations visible to a source: its own file-scope text and the headers it includes, read once."""
 
@@ -184,7 +293,10 @@ class Headers:
         self._sources: dict[Path, tuple] = {}
         self.decls: dict[str, list[tuple[Path, bool, str]]] = {}   # name -> (file, is a type, declaration)
         self.macros: dict[str, list[tuple[Path, str]]] = {}
+        self.defs: dict[str, list[tuple[Path, str, str]]] = {}   # name -> (file, owner, head and body)
         self._facts: dict[str, tuple[list[str], frozenset[str]]] = {}
+        self._members: dict[str, list[tuple[str, str, str]]] = {}
+        self._own: dict[str, frozenset[str]] = {}
 
     def parsed(self, path: Path) -> tuple:
         if path not in self._parsed:
@@ -194,7 +306,19 @@ class Headers:
                 self.decls.setdefault(name, []).extend((path, kind, d) for kind, d in found)
             for name, body in self._parsed[path][1].items():
                 self.macros.setdefault(name, []).append((path, body))
+            for name, owner, body in definitions(text):
+                self.defs.setdefault(name, []).append((path, owner, body))
         return self._parsed[path]
+
+    def members(self, block: str) -> list[tuple[str, str, str]]:
+        if block not in self._members:
+            self._members[block] = members(block)
+        return self._members[block]
+
+    def own_names(self, definition: str) -> frozenset[str]:
+        if definition not in self._own:
+            self._own[definition] = own_names(definition)
+        return self._own[definition]
 
     def facts(self, text: str) -> tuple[list[str], frozenset[str]]:
         """(its placeholders, its identifiers) of a declaration's text, worked out once."""
@@ -242,49 +366,99 @@ class Headers:
         return self._types.get(name, "")
 
 
-def reach(text: str, raw: str, src: Path, headers: Headers, depth: int = DEPTH) -> list[tuple[int, str, str]]:
+def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = DEPTH,
+          first: bool = False) -> list[tuple[int, str, str]]:
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
-    step 0 being the text itself. `depth` 0 looks at the text alone, 1 at the declarations it names too, 2
-    (the rule) at the types those name as well; the census tries each."""
+    nearest first, step 0 being the text itself. `depth` bounds the steps (None, the rule: no bound; the census
+    also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide."""
     found = [(0, t, "") for t in open_tokens(text)]
     visible = headers.visible(src)
-    extra = [(n, headers.type_named(n)) for n in _FIELD_OF.findall(raw)] if depth else []
+    own = src.resolve()
+    limit = float("inf") if depth is None else depth
+    extra = [(n, headers.type_named(n)) for n in _FIELD_OF.findall(raw)] if limit else []
     found += [(1, t, n) for n, s in extra for t in open_tokens(s)]
-    seen: set[tuple[str, bool]] = set()
-    seen_macros: set[str] = set()
-    layer = [text] + [t for _, t in extra if t]
-    for step in range(1, min(depth, 2) + 1):
-        nxt: list[str] = []
+    seen: set[tuple[str, str]] = set()
+
+    def types_named(name: str):
+        return [d for path, is_type, d in headers.decls.get(name, ()) if is_type and path in visible]
+
+    def fields_of(owner: str) -> set[str]:
+        """The names of the data members of `owner` and its bases."""
+        out, todo, done = set(), [owner], set()
+        while todo:
+            t = todo.pop()
+            for block in types_named(t):
+                if block not in done:
+                    done.add(block)
+                    out.update(n for n, _, _ in headers.members(block))
+                    todo.extend(base_names(block))
+        return out
+
+    def bodies(name: str, owner: str | None, step: int, via: str, nxt: list) -> None:
+        """The bodies a header (not the source itself) defines for `name` (of `owner` only, when given), and the
+        class each is a member of; what a body names goes on to the next step, but for its own parameters and
+        locals and its class's data members (in reach with the class)."""
+        for path, o, body in headers.defs.get(name, ()):
+            if (owner is None or o == owner) and path in visible and path != own and ("def", body) not in seen:
+                seen.add(("def", body))
+                found.extend((step, t, via) for t in headers.facts(body)[0])
+                nxt.append((body, "all", headers.own_names(body) | (fields_of(o) if o else set())))
+                for block in types_named(o) if o else ():
+                    if ("type", block) not in seen:
+                        seen.add(("type", block))
+                        code_of_type(step, o, block, nxt)
+
+    def code_of_type(step: int, name: str, block: str, nxt: list) -> None:
+        """A type reached at `step`: its block, its constructors and destructor (wherever a header defines them) and
+        its bases' (a class's inherited members are its members), all the way up, at that step; what its data
+        members bring goes on to the next."""
+        todo = [(name, name, block)]
+        while todo:
+            via, tname, block = todo.pop()
+            found.extend((step, t, via) for t in headers.facts(block)[0])
+            nxt.extend((brings, "all", {mname}) for mname, _, brings in headers.members(block) if brings.strip())
+            for key in (tname, "~" + tname):
+                bodies(key, tname, step, f"{via}::{key}", nxt)
+            for base in base_names(block):
+                for b in types_named(base):
+                    if ("type", b) not in seen:
+                        seen.add(("type", b))
+                        todo.append((f"{tname} : {base}", base, b))
+
+    layer = [(text, "all", ())] + [(t, "all", ()) for _, t in extra if t]
+    step = 0
+    while layer and step < limit and not (first and found):
+        step += 1
+        nxt: list = []
         todo = list(layer)
         while todo:
-            for name in headers.facts(todo.pop())[1]:
+            code, mode, skip = todo.pop()
+            for name in headers.facts(code)[1]:
+                if name in skip:   # a declaration's own name; a body's own names
+                    continue
                 if name in headers.macros:   # a macro's definition is text of the same step; its uses declare nothing
-                    if name not in seen_macros:
-                        seen_macros.add(name)
+                    if ("macro", name) not in seen:
+                        seen.add(("macro", name))
                         for path, body in headers.macros[name]:
                             if path in visible:
-                                found += [(step - 1, t, name) for t in headers.facts(body)[0]]
-                                todo.append(body)
+                                found.extend((step - 1, t, name) for t in headers.facts(body)[0])
+                                todo.append((body, "all", ()))
                     continue
                 for path, is_type, d in headers.decls.get(name, ()):
-                    if path not in visible or (step == 2 and not is_type) or (d, is_type) in seen:
+                    key = ("type" if is_type else "decl", d)
+                    if path not in visible or (mode == "types" and not is_type) or key in seen:
                         continue
-                    seen.add((d, is_type))
-                    found += [(step, t, name) for t in headers.facts(d)[0]]
-                    if not is_type:
-                        nxt.append(d)   # the rule goes on from what a statement names, not from a type's block
-                        continue
-                    bases = [(name, d)]   # but a class's inherited members are its members: its bases, all the way up
-                    while bases:
-                        via, block = bases.pop()
-                        for base in base_names(block):
-                            for path2, is_type2, b in headers.decls.get(base, ()):
-                                if is_type2 and path2 in visible and (b, True) not in seen:
-                                    seen.add((b, True))
-                                    found += [(step, t, f"{via} : {base}") for t in headers.facts(b)[0]]
-                                    bases.append((base, b))
+                    seen.add(key)
+                    if is_type:
+                        code_of_type(step, name, d, nxt)
+                    else:
+                        found.extend((step, t, name) for t in headers.facts(d)[0])
+                        nxt.append((d, "types", {name}))   # a declaration goes on to its types, not its parameters' names
+                if mode == "all":   # code that names a function brings the function's body, when a header has it
+                    bodies(name, None, step, name, nxt)
         layer = nxt
+    found.sort(key=lambda f: f[0])
     return found
 
 
@@ -329,10 +503,11 @@ def own_text(code: str, cls: str, role: str, macro_line: tuple[int, int]) -> lis
     return spans or None
 
 
-def classify(raw: str, name: str, src: Path, headers: Headers, depth: int = DEPTH) -> tuple[str, list]:
+def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None = DEPTH,
+             first: bool = False) -> tuple[str, list]:
     """(sub-family, why) of the function `name` (as check.py's cache names it) of the source `src` whose text
     is `raw`. `why` is the placeholders in reach for reflection-open and reflection-declared (empty for the
-    latter), else a one-line reason."""
+    latter; with `first`, those of the nearest step that has any), else a one-line reason."""
     raw, code, macros = headers.source(src, raw)
     who = class_of(name)
     macro = None
@@ -350,7 +525,7 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int = DEPT
     m = _REGISTERS.search(text)
     if m:
         return "reflection-functions", [m.group(0)]
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth)
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first)
     return ("reflection-open" if found else "reflection-declared"), found
 
 
@@ -375,7 +550,7 @@ def classified(version: str, depth: int = DEPTH):
     for src, a, name in functions(version):
         if src not in texts:
             texts[src] = src.read_text(encoding="utf-8", errors="replace") if src.is_file() else ""
-        fam, why = classify(texts[src], name, src, headers, depth)
+        fam, why = classify(texts[src], name, src, headers, depth, first=True)
         yield src, a, name, fam, why
 
 
@@ -428,14 +603,15 @@ def main() -> int:
         size = sum(sizes.get(r[1], 0) for r in mine)
         print(f"\nOf the {len(mine):,} functions ({size:,} bytes) of a declared class that register nothing, those "
               "with a placeholder (the first one found, and the name that led to it):")
-        labels = {0: "in their own text", 1: "or in a declaration it names",
-                  2: "or in a type such a declaration names (the rule: these are reflection-open)"}
-        for depth in (0, 1, 2):
+        labels = {0: "in their own text", 1: "or in a declaration it names (or its body, or a type it names)",
+                  2: "or one step further (a type such a declaration names, a member of a type named)",
+                  None: "or anywhere in reach (the rule: these are reflection-open)"}
+        for depth in (0, 1, 2, None):
             n = b = 0
             tokens: dict[tuple[str, str], list[int]] = {}
             for src, a, name, _, _ in mine:
                 texts.setdefault(src, src.read_text(encoding="utf-8", errors="replace"))
-                fam, why = classify(texts[src], name, src, headers, depth)
+                fam, why = classify(texts[src], name, src, headers, depth, first=True)
                 if fam == "reflection-open":
                     n += 1
                     b += sizes.get(a, 0)
@@ -446,6 +622,18 @@ def main() -> int:
                   f"{100 * b / max(size, 1):.2f}%)")
             for (tok, via), (c, cb) in sorted(tokens.items(), key=lambda kv: -kv[1][1])[:10]:
                 print(f"      {c:,} ({cb:,} bytes)  {tok}  (through {via or 'its own text'})")
+        print("\nThe first placeholder in reach (the rule), by where it is: the declaration or type it is in, all the "
+              "functions it is first for:")
+        where: dict[str, list] = {}
+        for src, a, name, _, _ in mine:
+            fam, why = classify(texts[src], name, src, headers, None, first=True)
+            if fam == "reflection-open":
+                w = where.setdefault(why[0][2].split(" : ")[-1] or "its own text", [0, 0, set()])
+                w[0] += 1
+                w[1] += sizes.get(a, 0)
+                w[2].add(why[0][1])
+        for place, (c, cb, toks) in sorted(where.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))[:10]:
+            print(f"      {c:,} ({cb:,} bytes)  {place}: {', '.join(sorted(toks)[:6])}")
     return 0
 
 
