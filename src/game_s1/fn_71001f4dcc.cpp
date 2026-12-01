@@ -8,16 +8,11 @@
 #include "game/UnkTU167.h"
 #include "game/UnkTU275.h"
 #include "game/UnkTU308.h"
+#include "game/UnkWidgetMember.h"
 #include "game/UnkWidgetVtable.h"
 #include "types.h"
 
 struct UnkWidgetArg;
-struct UnkWidgetMember {
-    u8 data[8];
-    UnkWidgetMember() {}
-    UnkWidgetMember(const UnkWidgetMember&) {}
-};
-
 struct UnkWidgetBuffer {
     s64 field_0x0, field_0x8;
     s32 field_0x10;
