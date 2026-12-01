@@ -3,7 +3,7 @@
 // too soon, keeps the previous and the final target, the elapsed time, and tells every registered
 // listener. Names and layouts are placeholders.
 #include "game_s2/UnkChargeComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkListener_daec80 {
@@ -34,11 +34,11 @@ UnkListenerList_daec80* fn_7100502868();
 
 struct UnkAIRecord_daec80 {
     u8 unk_0x0[0x118];
-    UnkWeakHandle* target;  // 0x118
+    WeakHandle* target;  // 0x118
     f32 time;               // 0x120
     bool changed_early;     // 0x124
-    UnkWeakHandle* previous_target;  // 0x128
-    UnkWeakHandle* final_target;     // 0x130
+    WeakHandle* previous_target;  // 0x128
+    WeakHandle* final_target;     // 0x130
     f32 final_time;                  // 0x138
 };
 static_assert(__builtin_offsetof(UnkAIRecord_daec80, final_time) == 0x138, "layout");
@@ -54,7 +54,7 @@ void fn_7100daec80(UnkEmmyRegistry_b55* registry, void* actor, bool start) {
         AssignRef(&self->target, target ? GetWeakHandle(target) : nullptr);
         return;
     }
-    UnkWeakHandle* current = self->target;
+    WeakHandle* current = self->target;
     if ((current ? current->target : nullptr) != target &&
         self->time < g_unk_71726e0aa8.field_0xfc)
         self->changed_early = true;

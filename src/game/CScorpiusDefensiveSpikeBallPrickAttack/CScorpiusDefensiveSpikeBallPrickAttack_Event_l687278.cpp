@@ -9,7 +9,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -64,7 +64,7 @@ struct UnkPrickAttack_l687278 {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x38 - 0x10];
     u8 link[0x18];          // 0x38
-    UnkWeakHandle* handle;  // 0x50
+    WeakHandle* handle;  // 0x50
 };
 
 bool fn_7100687278(UnkPrickAttack_l687278* self, UnkPrickEvent_l687278* event) {
@@ -77,7 +77,7 @@ bool fn_7100687278(UnkPrickAttack_l687278* self, UnkPrickEvent_l687278* event) {
     void* track = self->owner->field_0x220;
     if (!track)
         return true;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);

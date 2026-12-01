@@ -24,5 +24,5 @@ void fn_71008053d8(UnkBoneToConstantComponent* self) {
     self->field_0x58 = ~0ull;
     self->field_0x60 = ~0ull;
     self->field_0x1c = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

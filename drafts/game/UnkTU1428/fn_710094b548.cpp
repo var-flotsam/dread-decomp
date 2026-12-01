@@ -8,7 +8,7 @@
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 namespace base {
@@ -24,11 +24,11 @@ struct UnkMorphBall_eb64;
 
 // A counted reference to a weak handle, released through the handle's virtual 0x10.
 struct UnkHitRef_l94b548 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
     UnkHitRef_l94b548() : ptr(nullptr) {}
     ~UnkHitRef_l94b548() {
-        if (UnkWeakHandle* p = ptr) {
+        if (WeakHandle* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -80,7 +80,7 @@ struct UnkMorphBall_l94b548 {
     u8 pad_0x8[0x28];
     UnkMorphBallActor_l94b548* owner;  // 0x30
     u8 pad_0x38[0x178 - 0x38];
-    UnkWeakHandle* field_0x178;
+    WeakHandle* field_0x178;
     u8 pad_0x180[0x18];
     UnkVec3f field_0x198;
     u8 pad_0x1a4[0x3d0 - 0x1a4];

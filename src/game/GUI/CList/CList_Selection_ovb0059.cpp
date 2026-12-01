@@ -179,7 +179,7 @@ void CList_SelectItemById(UnkList_ovb0059* self, const CStrId* id) {
 
 void fn_7101201a70(UnkList_ovb0059* self, UnkSmArg_A6_b62* arg) {
     fn_71011d9a44(reinterpret_cast<UnkSmBase_A6_b62*>(self), arg);
-    UnkWeakHandle* handle = *reinterpret_cast<UnkWeakHandle**>(arg);
+    WeakHandle* handle = *reinterpret_cast<WeakHandle**>(arg);
     void* target = handle ? handle->target : nullptr;
     if (target == self->ItemAt(self->selected))
         fn_7101200790(self);

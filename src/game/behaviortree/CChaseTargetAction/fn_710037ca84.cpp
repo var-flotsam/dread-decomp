@@ -47,5 +47,5 @@ void fn_710037ca84(UnkNode* self) {
     St<u64>(self, 0xc8, 0xbf80000000000000ull);
     St<u64>(self, 0xd0, 0);
     St<u32>(self, 0xd8, 0);
-    fn_7100023854(self);
+    CBaseObject_ApplyDefaultValues(self);
 }

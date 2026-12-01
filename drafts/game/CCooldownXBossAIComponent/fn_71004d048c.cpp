@@ -14,7 +14,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -54,7 +54,7 @@ struct UnkCooldownXIds_l4d048c {
 // A spawned part: six ids, a weak handle to it and whether it is set.
 struct UnkCooldownXPart_l4d048c {
     UnkCooldownXIds_l4d048c names;
-    UnkWeakHandle* handle;  // 0x30
+    WeakHandle* handle;  // 0x30
     bool active;            // 0x38
 
     UnkCooldownXPart_l4d048c()

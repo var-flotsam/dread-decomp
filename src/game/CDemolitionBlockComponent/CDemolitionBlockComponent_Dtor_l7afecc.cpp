@@ -7,7 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CDemolitionBlockComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // An array element (0x40 bytes) destroyed through its vtable.

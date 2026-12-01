@@ -187,7 +187,7 @@ void fn_7100a8e4c0(UnkTeleporterSelf_b0233* self) {
 // ---- fn_7100a8e9b4 ----
 
 struct UnkWeakTarget;
-struct UnkWeakHandle;
+struct WeakHandle;
 
 struct UnkTeleporterHandlesVtable_b0233 {
     u8 pad_0x0[0x2a0];

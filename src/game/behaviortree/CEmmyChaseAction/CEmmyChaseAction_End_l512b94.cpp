@@ -19,7 +19,7 @@
 #include "game/behaviortree/CEmmyStateAction.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -67,7 +67,7 @@ struct UnkEmmyChaseAction_l512b94 {
     UnkEmmyChaseOwner_l512b94* owner;  // 0x18
     u8 pad_0x20[0x60 - 0x20];
     u8 field_0x60[0x18];
-    UnkWeakHandle* field_0x78;
+    WeakHandle* field_0x78;
 };
 
 void fn_7100511f04(UnkEmmyChaseAction_l512b94* self, u32 a, bool b, f32 time);
@@ -117,7 +117,7 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
     bool chasing = false;
     SetProperty(blackboard, &g_unk_71726df1a8, &chasing);
 
-    if (UnkWeakHandle* handle = self->field_0x78) {
+    if (WeakHandle* handle = self->field_0x78) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x60);
         ResetRef(&self->field_0x78);

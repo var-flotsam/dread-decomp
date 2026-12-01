@@ -12,7 +12,7 @@
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkTU2702.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "types.h"
@@ -66,7 +66,7 @@ struct UnkLandLink_l482624 {
 
     // Stops listening to the animation the handle points at, and drops the handle.
     void Detach() {
-        if (UnkWeakHandle* h = ref.handle) {
+        if (WeakHandle* h = ref.handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, this);
             ResetRef(&ref.handle);

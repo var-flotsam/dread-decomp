@@ -11,7 +11,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,8 +28,8 @@ bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self, void* body, void* other, void
 
 struct UnkShapesDamageRequest_l4d29dc {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* target;  // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* target;  // 0x10
     u8 pad_0x18[0x12];
     bool field_0x2a;
     u8 pad_0x2b[0x3d];

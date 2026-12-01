@@ -10,7 +10,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -74,8 +74,8 @@ struct UnkCollisionMsg_l7ffa70 {
 
 struct UnkDamageRequest_l7ffa70 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* owner;   // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* owner;   // 0x10
     u8 pad_0x18[0x48];
     UnkCollider_l7ffa70* collider;  // 0x60
     UnkVec3_l7ffa70 points[4];      // 0x68

@@ -30,7 +30,7 @@
 #include "game/UnkTilePoint.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkXformNode.h"

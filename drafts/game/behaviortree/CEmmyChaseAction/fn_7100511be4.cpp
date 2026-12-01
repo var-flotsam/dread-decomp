@@ -17,7 +17,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game_s2/UnkChargeComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -113,7 +113,7 @@ struct UnkEmmyChaseAction_l511be4 {
     f32 field_0x58;
     f32 field_0x5c;
     UnkChaseListener_l511be4 listener;  // 0x60
-    UnkWeakHandle* animation;           // 0x78
+    WeakHandle* animation;           // 0x78
     bool field_0x80;
     u8 pad_0x81[0x3];
     u32 field_0x84;
@@ -201,7 +201,7 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     UnkChaseListener_l511be4* listener = &self->listener;
     listener->callback = {self, fn_7100514074};
     UnkWeakTarget* target = self->owner->animation;
-    if (UnkWeakHandle* handle = self->animation) {
+    if (WeakHandle* handle = self->animation) {
         if (UnkWeakTarget* old = handle->target)
             fn_710117b3f0(old, listener);
         ResetRef(&self->animation);

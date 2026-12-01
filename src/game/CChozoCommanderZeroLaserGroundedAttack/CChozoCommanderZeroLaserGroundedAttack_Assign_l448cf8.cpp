@@ -4,7 +4,7 @@
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderGroundAttackLayout.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct CChozoCommanderZeroLaserGroundedAttack : CChozoCommanderGroundAttack {
     CChozoCommanderZeroLaserGroundedAttack(const CChozoCommanderZeroLaserGroundedAttack& other);

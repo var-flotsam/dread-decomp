@@ -10,7 +10,7 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As in src/game/CKraidBouncingCreaturesMovementComponent/CKraidBouncingCreaturesMovementComponent_3.cpp.
@@ -21,7 +21,7 @@ struct UnkKraidCreatureVec {
     UnkKraidCreatureVec(const UnkKraidCreatureVec& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
-static inline UnkWeakTarget* Target(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* Target(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
@@ -72,8 +72,8 @@ struct UnkMover_lac82c0 {
 // The weapon's damage request (copied with fn_71008c1090, destroyed with fn_71008c1558).
 struct UnkDamageRequest_lac82c0 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* mover;   // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* mover;   // 0x10
     u8 pad_0x18[0x49 - 0x18];
     bool has_direction;  // 0x49
     u8 pad_0x4a[2];
@@ -132,7 +132,7 @@ struct UnkWeaponMovement_lac82c0 {
     u8 pad_0x8[0x28];
     UnkWeaponOwner_lac82c0* owner;  // 0x30
     u8 pad_0x38[0x230 - 0x38];
-    UnkWeakHandle* field_0x230;
+    WeakHandle* field_0x230;
     u8 pad_0x238[0x348 - 0x238];
     UnkDamageRequest_lac82c0 request;  // 0x348
 

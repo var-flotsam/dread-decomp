@@ -7,7 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // CAttack (reflection: size 0x28), the root class. Only its layout and vtable are needed.
@@ -40,7 +40,7 @@ struct UnkGoliathXSlamAttack_b58a3;
 base::global::CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner);
 
 // A counted pointer whose copy starts empty and assigns only when the source holds an object (the
-// reference-counted types are game_s2/UnkWeakHandle.h's).
+// reference-counted types are game_s2/WeakHandle.h's).
 template <class T>
 struct UnkAttackCountedRef {
     T* ptr = nullptr;
@@ -74,7 +74,7 @@ struct UnkAttackListener {
     virtual ~UnkAttackListener();
     u64 field_0x8;
     u64 field_0x10;
-    UnkAttackCountedRef<UnkWeakHandle> owner;
+    UnkAttackCountedRef<WeakHandle> owner;
 
     UnkAttackListener(const UnkAttackListener& other)
         : field_0x8(other.field_0x8), field_0x10(other.field_0x10), owner(other.owner) {}
@@ -93,7 +93,7 @@ struct UnkAttackListener_7101a2aef8 {
     virtual ~UnkAttackListener_7101a2aef8();
     u64 field_0x8;
     u64 field_0x10;
-    UnkAttackCountedRef<UnkWeakHandle> owner;
+    UnkAttackCountedRef<WeakHandle> owner;
 
     UnkAttackListener_7101a2aef8(const UnkAttackListener_7101a2aef8& other)
         : field_0x8(other.field_0x8), field_0x10(other.field_0x10), owner(other.owner) {}

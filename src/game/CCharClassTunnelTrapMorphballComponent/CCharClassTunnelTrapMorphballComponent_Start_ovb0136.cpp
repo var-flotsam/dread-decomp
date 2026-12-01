@@ -35,7 +35,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
@@ -74,7 +74,7 @@ struct UnkTunnelTrapComponent_ovb0136 {
     UnkTunnelTrapOwner_ovb0136* owner;  // 0x30
     u8 pad_0x38[0x18];
     UnkTunnelTrapLink_ovb0136 link;  // 0x50
-    UnkWeakHandle* handle;           // 0x68
+    WeakHandle* handle;           // 0x68
     u8 pad_0x70[0x60];
     UnkTunnelTrapDef_ovb0136* def;  // 0xd0
 
@@ -92,10 +92,10 @@ void CTunnelTrapMorphballComponent_ActivateTrap(UnkTunnelTrapMorphball* trap) {
         UnkTunnelTrapLink_ovb0136* link = &self->link;
         link->context = self;
         link->callback = fn_7100a45150;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;
@@ -156,7 +156,7 @@ struct UnkTunnelTrapComponent2_ovb0136 {
     u8 pad_0x38[0x8];
     u8 field_0x40[0x10];
     u8 link[0x18];          // 0x50
-    UnkWeakHandle* handle;  // 0x68
+    WeakHandle* handle;  // 0x68
     u8 pad_0x70[0x38];
     UnkTunnelTrapPart_ovb0136* parts;  // 0xa8
     u32 part_count;                    // 0xb0
@@ -201,7 +201,7 @@ bool fn_7100a44788(UnkTunnelTrapComponent2_ovb0136* self, const s32* state) {
         if (player->field_0x1d8)
             fn_7100872858(player->field_0x1d8, g_unk_717274a6f0);
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);
@@ -220,14 +220,14 @@ struct UnkTunnelTrapPart2_ovb0136 {
 struct UnkTunnelTrapListener_ovb0136 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 
     __attribute__((always_inline)) ~UnkTunnelTrapListener_ovb0136() {
         vtable = g_unk_7101a22d48 + 2;
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, this);
-            if (UnkWeakHandle* p = handle) {
+            if (WeakHandle* p = handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
             }

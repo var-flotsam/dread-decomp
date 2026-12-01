@@ -1,7 +1,7 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
 #include "game/CLiquidSimulationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkLiquidSimulation_7100905d8c {
     u8 pad_0x0[0x50];

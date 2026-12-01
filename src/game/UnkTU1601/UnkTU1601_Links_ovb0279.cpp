@@ -13,7 +13,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkThermalDevice_b0279.h"
 #include "game/UnkThermalLink_b0279.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -46,7 +46,7 @@ static inline void ResolveLink(UnkThermalLink_b0279* link) {
 }
 
 static inline UnkWeakTarget* LinkTarget(UnkThermalLink_b0279* link) {
-    UnkWeakHandle* h = link->handle.ptr;
+    WeakHandle* h = link->handle.ptr;
     return h ? h->target : nullptr;
 }
 

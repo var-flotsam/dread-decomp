@@ -12,7 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU2730.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkPlayer;
@@ -48,7 +48,7 @@ struct UnkKraidFinishPlayer_l5fc728 {
 struct UnkKraidAI_l5fc728 {
     u8 pad_0x0[0x14e08];
     u8 field_0x14e08[0x18];
-    UnkWeakHandle* field_0x14e20;
+    WeakHandle* field_0x14e20;
 };
 
 static inline u64 PartHash_l5fc728(u64 offset) {
@@ -68,7 +68,7 @@ inline void SendWithMode_l5fc728(void* target, u64 hash, u64 kind, u32 m) {
 
 void fn_71005fc728(UnkKraidAI_l5fc728* self) {
     fn_71010ff2b8(reinterpret_cast<char*>(self));
-    if (UnkWeakHandle* handle = self->field_0x14e20) {
+    if (WeakHandle* handle = self->field_0x14e20) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x14e08);
         ResetRef(&self->field_0x14e20);

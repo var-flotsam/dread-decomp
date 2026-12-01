@@ -3,10 +3,10 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
 #include "game_s2/UnkChargeComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-UnkWeakHandle* fn_7100d78378(UnkWeakTarget* self);
+WeakHandle* fn_7100d78378(UnkWeakTarget* self);
 struct UnkPlayerMovementD_b0204;
 void fn_71010d80e8(UnkPlayerMovementD_b0204* self, u32 kind);
 void fn_71010d9f88(UnkPlayerMovementD_b0204* self);
@@ -53,7 +53,7 @@ struct UnkUserB_b0204 {
 
 struct UnkRefHolder_b0204 {
     u8 pad_0x0[0x7e8];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 struct UnkHolderArg_b0204 {
@@ -70,12 +70,12 @@ bool fn_71010d9774(UnkRefHolder_b0204* self, UnkHolderArg_b0204* arg, bool flag)
                 if (user->field_0x30)
                     AssignRef(&self->handle, fn_7100d78378(user->field_0x30));
                 else
-                    AssignRef(&self->handle, static_cast<UnkWeakHandle*>(nullptr));
+                    AssignRef(&self->handle, static_cast<WeakHandle*>(nullptr));
                 u32 r = reinterpret_cast<u32 (*)(UnkUserB_b0204*, UnkHolderArg_b0204*, bool)>(user->vtable[0x170 / 8])(user, arg, flag);
                 return r & 1;
             }
         }
     }
-    AssignRef(&self->handle, static_cast<UnkWeakHandle*>(nullptr));
+    AssignRef(&self->handle, static_cast<WeakHandle*>(nullptr));
     return false;
 }

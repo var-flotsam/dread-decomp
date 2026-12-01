@@ -1,6 +1,6 @@
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern u32 g_unk_71727bebb8;

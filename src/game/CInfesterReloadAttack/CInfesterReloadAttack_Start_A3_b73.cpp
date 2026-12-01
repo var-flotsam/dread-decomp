@@ -8,7 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
@@ -34,10 +34,10 @@ struct UnkReloadAttack_A3_b73 {
 };
 
 static inline void UnhookTrack_A3_b73(UnkReloadAttack_A3_b73* self, UnkReloadTrackLink_A3_b73* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

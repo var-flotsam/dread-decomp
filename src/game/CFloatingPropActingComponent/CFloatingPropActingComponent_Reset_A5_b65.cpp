@@ -2,13 +2,13 @@
 // object the weak handle at +0x40 names (as fn_71007e664c in CFloatingPropActingComponent_b50.cpp).
 // Names are placeholders.
 #include "game/CFloatingPropActingComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "../../game_s7/UnkPropBagS7.h"
 
 struct UnkFloatingProp_A5_b65 {
     u8 pad_0x0[0x40];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void fn_71007e662c(UnkFloatingProp_A5_b65* self) {

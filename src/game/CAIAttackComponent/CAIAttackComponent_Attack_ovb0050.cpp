@@ -13,7 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU56.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/CAttack.h"
 
@@ -31,13 +31,13 @@ struct UnkAIAttackComponent2_ovb0050 {
     UnkAIAttackOwner2_ovb0050* owner;  // 0x30
     u8 pad_0x38[0x2d0];
     u8 link[0x18];          // 0x308
-    UnkWeakHandle* handle;  // 0x320
+    WeakHandle* handle;  // 0x320
 };
 
 // The handle's slot, addressed from the raw bytes: the original computes it apart from the other
 // accesses to the handle.
-static inline UnkWeakHandle** HandleSlot(UnkAIAttackComponent2_ovb0050* self) {
-    return reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<u8*>(self) + 0x320);
+static inline WeakHandle** HandleSlot(UnkAIAttackComponent2_ovb0050* self) {
+    return reinterpret_cast<WeakHandle**>(reinterpret_cast<u8*>(self) + 0x320);
 }
 
 bool CAIAttackComponent_RefetchHandleAndRelink(UnkAIAttackComponent2_ovb0050* self) {
@@ -45,7 +45,7 @@ bool CAIAttackComponent_RefetchHandleAndRelink(UnkAIAttackComponent2_ovb0050* se
     if (!source)
         return true;
     void* link = self->link;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target) {
             fn_71010cb2fc(handle->target, link);
             if (!self->handle)
