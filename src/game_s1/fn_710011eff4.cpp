@@ -2,59 +2,12 @@
 // data (the comments are adapted from the original's): fn_710011eff4, fn_7100125584, fn_7100124084. Move-assignments
 // of arrays of records holding an array (which frees its storage) and 0x20 more bytes: the old elements are destroyed
 // (the storage is kept), the other's array is taken and left empty.
+#include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-template <class T>
-struct UnkMovedArray {
-    T* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    template <class Index = u64>
-    __attribute__((always_inline)) void MoveFrom(UnkMovedArray* src) {
-        for (Index i = 0; i < count; ++i)
-            data[i].~T();
-        count = 0;
-        allocator = src->allocator;
-        flags = src->flags;
-        step = src->step;
-        field_0x14 = src->field_0x14;
-        count = src->count;
-        capacity = src->capacity;
-        data = src->data;
-        src->data = nullptr;
-        src->count = 0;
-        src->capacity = 0;
-    }
-};
-
 // The data pointer is a union member (no type-based alias info: it is reloaded after the
 // element's other fields are moved).
-template <class T>
-struct UnkFreedVector {
-    union {
-        T* data;
-    };
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkFreedVector() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
 
 struct UnkFreedVectorRecord {
     UnkFreedVector<u32> array;

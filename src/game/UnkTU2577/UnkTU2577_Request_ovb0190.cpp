@@ -42,7 +42,21 @@ struct UnkItem_b190 {
     CStrId id;  // 0x10
 };
 struct UnkNamedObjectPtr_b190 {
-    UnkNamedObject_b190* ptr;
+    union {
+        UnkNamedObject_b190* ptr;
+    };
+    explicit UnkNamedObjectPtr_b190(UnkNamedObject_b190* p) : ptr(p) {}
+    UnkNamedObjectPtr_b190(UnkNamedObjectPtr_b190&& o) {
+        UnkNamedObject_b190* moved = o.ptr;
+        o.ptr = nullptr;
+        ptr = moved;
+    }
+    ~UnkNamedObjectPtr_b190() {
+        UnkNamedObject_b190* p = ptr;
+        ptr = nullptr;
+        if (p)
+            p->vf_0x8();
+    }
 };
 
 struct UnkSubAreaMgr_b190_ee4704 {

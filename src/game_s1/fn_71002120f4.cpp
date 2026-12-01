@@ -1,13 +1,8 @@
 // Rebuilds the quantised bounds of an object: after the base update, reads its minimum and
 // maximum corner through two virtual getters and stores each component times ten as an int.
 #include "game/UnkBounded.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkVec3f {
-    f32 x, y, z;
-    UnkVec3f() {}
-    UnkVec3f(const UnkVec3f& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 void fn_7100216090(UnkBounded* self, const void* arg);  // reads the source at `arg`
 

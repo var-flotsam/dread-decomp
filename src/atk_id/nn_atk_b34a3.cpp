@@ -198,7 +198,11 @@ f32 fn_7101230ab4(const UnkAtkOptionalParamsOwner4* self) {
 // by fn_7101211a64). False when a step fails.
 struct UnkAtkArchive;
 struct UnkAtkLoader {
-    u8 pad_0x0[0x8];
+    virtual void vf_0x0() = 0;
+    virtual void vf_0x8() = 0;
+    virtual void Register(u32 file_id, void* data) = 0;  // 0x10
+    virtual void vf_0x18() = 0;
+    virtual void* Find(u32 file_id) = 0;  // 0x20
     UnkAtkArchive* archive;  // 0x8
 };
 bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);

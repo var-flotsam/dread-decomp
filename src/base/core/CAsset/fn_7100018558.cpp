@@ -7,6 +7,7 @@
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkRecord80.h"
 #include "types.h"
 
 using namespace base::global;
@@ -43,9 +44,6 @@ static inline UnkStrIdKeyedMap<V>* Assign(UnkStrIdKeyedMap<V>* self, const UnkSt
     return self;
 }
 
-struct UnkRecord80 {
-    u64 unk_0x0[0x80 / 8];
-};
 using UnkIdRecordMap = UnkStrIdKeyedMap<UnkRecord80>;
 void fn_710001871c(UnkIdRecordMap* self);             // frees the storage
 void fn_7100017948(UnkIdRecordMap* self, u32 capacity);  // Reserve

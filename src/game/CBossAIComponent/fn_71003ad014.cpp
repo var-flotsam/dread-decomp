@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCameraComponent.h"
+#include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
@@ -30,11 +31,6 @@ struct UnkCameraOwner {
 
     void vf_0x830() { reinterpret_cast<void (*)(UnkCameraOwner*)>(vtable[0x830 / 8])(this); }
     UnkCameraState* state() { return &field_0x148d8; }
-};
-
-struct UnkCameraCtrl {
-    void** vtable;
-    const void* vf_0x0() { return reinterpret_cast<const void* (*)(UnkCameraCtrl*)>(vtable[0])(this); }
 };
 
 void CBossCameraCtrl_AddTarget(UnkCameraCtrl* ctrl, void* arg);
