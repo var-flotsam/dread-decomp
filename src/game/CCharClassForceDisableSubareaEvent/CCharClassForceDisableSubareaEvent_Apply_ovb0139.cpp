@@ -25,7 +25,7 @@ inline u32 UnkSubareaAllMask() {
 }
 
 void CCharClassForceDisableSubareaEvent_ApplyDisableSubareaMask(UnkSubareaEvent_ovb0139* self) {
-    if (self->setup.data == &g_unk_7101d47108->empty)
+    if (self->setup.data == &g_string_pool->empty)
         return;
     alignas(8) u32 mask = 0;
     if (self->all) {

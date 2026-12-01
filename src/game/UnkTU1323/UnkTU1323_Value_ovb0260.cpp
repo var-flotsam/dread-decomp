@@ -8,8 +8,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkHeatableValue_0xd0;
 struct UnkIdRecord_0x28;

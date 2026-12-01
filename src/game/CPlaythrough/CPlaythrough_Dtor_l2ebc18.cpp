@@ -12,16 +12,16 @@
 #include "game/CPlaythrough.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkRecords_l2ef66c;
 void fn_71002ef66c(UnkRecords_l2ef66c* self, u32 n);
 void fn_71002ef8a4(base::UnkDeferredSet<void>* set, void* item);
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
-static inline void ReleaseId(UnkStringData** id, UnkStringPool** global_pool) {
-    if (UnkStringPool* pool = *global_pool) {
+static inline void ReleaseId(StringPoolEntry** id, StringPool** global_pool) {
+    if (StringPool* pool = *global_pool) {
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
@@ -107,13 +107,13 @@ struct UnkIdTable_l2ebc18 {
 struct UnkPlaythrough_l2ebc18 {
     void** vtable;
     u8 pad_0x8[0x50];
-    UnkStringData* field_0x58;        // CStrId
-    UnkStringData* field_0x60;        // CStrId
-    UnkStringData* field_0x68;        // CFilePathStrId
+    StringPoolEntry* field_0x58;        // CStrId
+    StringPoolEntry* field_0x60;        // CStrId
+    StringPoolEntry* field_0x68;        // CFilePathStrId
     UnkCountedResource* resource;     // 0x70
     UnkIdTable_l2ebc18 table;         // 0x78
     u8 pad_0xa0[0x8];
-    UnkStringData* field_0xa8;        // CStrId
+    StringPoolEntry* field_0xa8;        // CStrId
     UnkRecordArray_l2ebc18 records;   // 0xb0
     u8 pad_0xd8[0x28];
     UnkOwnedPtr_l2ebc18 field_0x100;
@@ -129,14 +129,14 @@ void fn_71002ebc18(UnkPlaythrough_l2ebc18* self) {
     self->field_0x108.Reset();
     self->field_0x100.Reset();
     self->records.Free();
-    ReleaseId(&self->field_0xa8, &g_unk_7101d47108);
+    ReleaseId(&self->field_0xa8, &g_string_pool);
     self->table.Destroy();
     fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&self->field_0x60));
     if (UnkCountedResource* p = self->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    ReleaseId(&self->field_0x68, &g_unk_7101d47200);
-    ReleaseId(&self->field_0x60, &g_unk_7101d47108);
-    ReleaseId(&self->field_0x58, &g_unk_7101d47108);
+    ReleaseId(&self->field_0x68, &g_file_path_pool);
+    ReleaseId(&self->field_0x60, &g_string_pool);
+    ReleaseId(&self->field_0x58, &g_string_pool);
     fn_7100016f88(self);
 }

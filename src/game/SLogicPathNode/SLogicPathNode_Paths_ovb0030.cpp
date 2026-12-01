@@ -238,7 +238,8 @@ void fn_7101055b34(CFunction* fn, const char* name) {
     fn->name = base::global::UnkStrId(name, true);
     fn_7101054330();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_71729ffb90);
-    fn->field_0xb2 = 0x101;
+    fn->returns_reference = true;
+    fn->returns_const = true;
     fn->field_0x40 = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_710105d0d0);
     fn_710011ddc0(fn);

@@ -55,59 +55,59 @@ void fn_71008efa44();
 void fn_71008eee98(CFunction* fn, const char* name);
 void CBaseLightComponent::refl_AddAttributes(CClass*) {}
 void CBaseLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vLightPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0x100, fn_71008ef0bc);
+    DREAD_REFLECTED_FUNCTION_OF("_vLightPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71008ef0bc);
     DREAD_REFLECTED_FUNCTION("_vLightPos_SetterFunction")
         fn_71008edb54(fn, "_vLightPos_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vLightPos");
-    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71008ef184);
+    DREAD_REFLECTED_FUNCTION_OF("_fIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef184);
     DREAD_REFLECTED_FUNCTION("_fIntensity_SetterFunction")
         fn_71008edcd0(fn, "_fIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_fVIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71008ef23c);
+    DREAD_REFLECTED_FUNCTION_OF("_fVIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef23c);
     DREAD_REFLECTED_FUNCTION("_fVIntensity_SetterFunction")
         fn_71008ede4c(fn, "_fVIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fVIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_fFIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71008ef2f4);
+    DREAD_REFLECTED_FUNCTION_OF("_fFIntensity_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ef2f4);
     DREAD_REFLECTED_FUNCTION("_fFIntensity_SetterFunction")
         fn_71008edfc8(fn, "_fFIntensity_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fFIntensity");
-    DREAD_REFLECTED_FUNCTION_OF("_vAmbient_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), 0x101, fn_71008ef3ac);
+    DREAD_REFLECTED_FUNCTION_OF("_vAmbient_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef3ac);
     DREAD_REFLECTED_FUNCTION("_vAmbient_SetterFunction")
         fn_71008ee144(fn, "_vAmbient_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vAmbient");
-    DREAD_REFLECTED_FUNCTION_OF("_vDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), 0x101, fn_71008ef468);
+    DREAD_REFLECTED_FUNCTION_OF("_vDiffuse_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef468);
     DREAD_REFLECTED_FUNCTION("_vDiffuse_SetterFunction")
         fn_71008ee2c0(fn, "_vDiffuse_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vDiffuse", (DefaultValue, base::math::CVector4D{1.0f, 1.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FUNCTION_OF("_vSpecular0_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), 0x101, fn_71008ef524);
+    DREAD_REFLECTED_FUNCTION_OF("_vSpecular0_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef524);
     DREAD_REFLECTED_FUNCTION("_vSpecular0_SetterFunction")
         fn_71008ee43c(fn, "_vSpecular0_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vSpecular0");
-    DREAD_REFLECTED_FUNCTION_OF("_vSpecular1_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), 0x101, fn_71008ef5e0);
+    DREAD_REFLECTED_FUNCTION_OF("_vSpecular1_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef5e0);
     DREAD_REFLECTED_FUNCTION("_vSpecular1_SetterFunction")
         fn_71008ee5b8(fn, "_vSpecular1_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vSpecular1");
-    DREAD_REFLECTED_FUNCTION_OF("_bVertexLight_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008ef69c);
+    DREAD_REFLECTED_FUNCTION_OF("_bVertexLight_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef69c);
     DREAD_REFLECTED_FUNCTION("_bVertexLight_SetterFunction")
         fn_71008ee734(fn, "_bVertexLight_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bVertexLight");
-    DREAD_REFLECTED_FUNCTION_OF("_eLightPreset_GetterFunction", &base::reflection::TypeObject<engine::utils::ELightPreset>::object, 0, fn_71008ef758);
+    DREAD_REFLECTED_FUNCTION_OF("_eLightPreset_GetterFunction", &base::reflection::TypeObject<engine::utils::ELightPreset>::object, ByValue, fn_71008ef758);
     DREAD_REFLECTED_FUNCTION("_eLightPreset_SetterFunction")
         fn_71008ee8b0(fn, "_eLightPreset_SetterFunction");
     CVariable* field9 = AddReflectedField(cls, CStrId("eLightPreset", true), &base::reflection::TypeObject<engine::utils::ELightPreset>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
-    DREAD_REFLECTED_FUNCTION_OF("_vLightPresetParams_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), 0x101, fn_71008ef810);
+    DREAD_REFLECTED_FUNCTION_OF("_vLightPresetParams_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector4D>::Get(), ByConstReference, fn_71008ef810);
     DREAD_REFLECTED_FUNCTION("_vLightPresetParams_SetterFunction")
         fn_71008eea24(fn, "_vLightPresetParams_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector4D, "vLightPresetParams");
-    DREAD_REFLECTED_FUNCTION_OF("_bSubstractive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008ef8cc);
+    DREAD_REFLECTED_FUNCTION_OF("_bSubstractive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef8cc);
     DREAD_REFLECTED_FUNCTION("_bSubstractive_SetterFunction")
         fn_71008eeba0(fn, "_bSubstractive_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSubstractive");
-    DREAD_REFLECTED_FUNCTION_OF("_bUseFaceCull_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008ef988);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseFaceCull_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ef988);
     DREAD_REFLECTED_FUNCTION("_bUseFaceCull_SetterFunction")
         fn_71008eed1c(fn, "_bUseFaceCull_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseFaceCull");
-    DREAD_REFLECTED_FUNCTION_OF("_bUseSpecular_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008efa44);
+    DREAD_REFLECTED_FUNCTION_OF("_bUseSpecular_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008efa44);
     DREAD_REFLECTED_FUNCTION("_bUseSpecular_SetterFunction")
         fn_71008eee98(fn, "_bUseSpecular_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseSpecular");

@@ -47,9 +47,9 @@ void fn_7100b013b8(UnkDialogComposition_lb013b8* self) {
     self->field_0x248.owner = self;
     self->field_0x248.fn = fn_7100b02684;
     self->page.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->page.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->page.data = &g_string_pool->empty;
     for (base::global::CRntVector<void*>& list : self->lists)
         new (&list) base::global::CRntVector<void*>(0xf);
     self->field_0x2e0 = false;

@@ -40,14 +40,14 @@ struct UnkSoundTarget_lcdc910 {
     UnkEntityWithSound* entity;
 };
 
-void fn_7100cdc910(UnkLoopSoundEvent_ovb0066* self, UnkStrIdMemberOf<g_unk_7101d47200>* path,
+void fn_7100cdc910(UnkLoopSoundEvent_ovb0066* self, UnkStrIdMemberOf<g_file_path_pool>* path,
                    UnkStrIdMember* sound, const CStrId* a, const CStrId* b, f32 f0, f32 f1, f32 f2, f32 f3,
                    bool c, bool d, f32 f4, f32 f5, f32 f6, f32 f7, bool e, bool g, f32 f8, void* arg) {
     static UnkSoundDesc s_desc;
     s_desc.kind.field_0x0 = 0;
     s_desc.path = *reinterpret_cast<const CFilePathStrId*>(path);
     const CStrId* name = b;
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         name = &GameManagerIdTable().field_0xd90;
     s_desc.kind.field_0x4 = fn_7100106820(name->Text());
     s_desc.field_0x6d = true;

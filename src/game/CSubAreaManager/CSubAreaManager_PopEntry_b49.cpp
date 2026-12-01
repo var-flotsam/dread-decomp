@@ -5,8 +5,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkSubAreaExtra_b49a6 {
     u16 field_0x0;
@@ -14,19 +14,19 @@ struct UnkSubAreaExtra_b49a6 {
 };
 
 struct UnkSubAreaEntry_b49a6 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     UnkSubAreaExtra_b49a6 extra;  // 0x8
 
     ~UnkSubAreaEntry_b49a6();  // not reached here: the result is built in place
 
     // The id's two-step release (as base::global::CStrId::Reset).
     void ResetId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
                     StringPool_Release(pool, id);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id = &pool->empty;
@@ -35,7 +35,7 @@ struct UnkSubAreaEntry_b49a6 {
 
     UnkSubAreaEntry_b49a6(UnkSubAreaEntry_b49a6&& other) {
         id = other.id;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         other.id = empty;
         __builtin_memcpy(&extra, &other.extra, 3);
     }

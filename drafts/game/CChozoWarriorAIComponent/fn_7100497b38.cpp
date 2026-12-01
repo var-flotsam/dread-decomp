@@ -5,7 +5,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStrIds3_l497b38 {
     CStrId ids[3];
@@ -14,12 +14,12 @@ struct UnkStrIds3_l497b38 {
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
-void fn_7100497b38(void* self, const UnkStrIdBase* ids, u64 count) {
+void fn_7100497b38(void* self, const StrIdBase* ids, u64 count) {
     UnkStrIds3_l497b38* record = static_cast<UnkStrIds3_l497b38*>(self);
     InitEmptyStrId(&record->ids[0]);
     InitEmptyStrId(&record->ids[1]);

@@ -18,7 +18,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -33,11 +33,11 @@ using UnkEnvFadeColor = base::math::UnkVector4D;
 // of each kind follow it.
 struct UnkTransition_UnkEnvironmentVisuals {
     void* field_0x0;
-    UnkStringData* preset;  // a CStrId
+    StringPoolEntry* preset;  // a CStrId
 };
 
 // The preset's hash: the CRC-64 its string id keeps.
-static inline s64 PresetKey(const UnkStringData* id) {
+static inline s64 PresetKey(const StringPoolEntry* id) {
     return reinterpret_cast<const UnkStringEntry*>(id)->buffer.key;
 }
 
@@ -222,7 +222,7 @@ void fn_7100f991b4(f32 a, f32 b, f32 c, f32 time, UnkEnvironmentFade* self);
 void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool force) {
     if (!data)
         return;
-    if (self->field_0x18.data == &g_unk_7101d47108->empty || force) {
+    if (self->field_0x18.data == &g_string_pool->empty || force) {
         UnkEnvironmentFade* fade = self->Fade();
         fn_7100f97f64(0.0f, fade, &data->field_0x4);
         fn_7100f9800c(data->field_0x18, 0.0f, fade);

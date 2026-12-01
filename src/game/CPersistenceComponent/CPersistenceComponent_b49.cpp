@@ -19,7 +19,7 @@ struct UnkPersistenceKey_b49 {
     CStrId id;
     u64 field_0x8;
 
-    bool IsSet() const { return id.data != &g_unk_7101d47108->empty; }
+    bool IsSet() const { return id.data != &g_string_pool->empty; }
 };
 
 struct UnkPersistenceDef_b49 {

@@ -57,8 +57,8 @@ UnkReflValue fn_7100a647d4(void*, char* obj, UnkReflValue* const* args) {
     if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         in = arg->field_0x0;
     target->field_0x420 = *static_cast<const CStrId*>(in);
-    base::global::UnkStringData* id = target->field_0x420.data;
-    if (id != &g_unk_7101d47108->empty) {
+    base::global::StringPoolEntry* id = target->field_0x420.data;
+    if (id != &g_string_pool->empty) {
         u64 hash = reinterpret_cast<UnkTriggerIdHash_ovb0067*>(id)->hash;
         if (hash == 0x56c03b185c54c35eull)
             SetRange(target, Tunable()->field_0x24);

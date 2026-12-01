@@ -8,21 +8,21 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkCaterzillaAIScale_b49;
 struct UnkCaterzillaOut_b49;
 
 // A copied string id whose destructor does not test for a null id.
 struct UnkYamplotId_l6f1ed8 {
-    UnkStringData* data;
+    StringPoolEntry* data;
     UnkYamplotId_l6f1ed8(const UnkYamplotId_l6f1ed8& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkYamplotId_l6f1ed8() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != &pool->empty && --data->ref_count == 0)
                 StringPool_Release(pool, data);
         }

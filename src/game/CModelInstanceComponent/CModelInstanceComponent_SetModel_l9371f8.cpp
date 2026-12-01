@@ -34,7 +34,7 @@ void fn_71009371f8(UnkModelInstanceComponent_l9371f8* self, const CFilePathStrId
         self->instance = 0xffffffffu;
     }
     self->model = *path;
-    if (self->model.data == &g_unk_7101d47200->empty)
+    if (self->model.data == &g_file_path_pool->empty)
         return;
     if (!fn_7100e0484c(g_unk_7101d47310, &self->model)) {
         self->model = g_unk_7172738f90;

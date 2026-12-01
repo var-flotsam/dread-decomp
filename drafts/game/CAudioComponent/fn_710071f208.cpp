@@ -136,7 +136,7 @@ inline bool InRange_l71f208(const UnkVec3_l71f208& at, const UnkSoundObjectView_
 }
 
 void fn_710071f208(UnkAudioComponent_l71f208* self, UnkAudioEntry_l71f208* entry) {
-    if (entry->id.data == &g_unk_7101d47108->empty || entry->path.data == &g_unk_7101d47200->empty)
+    if (entry->id.data == &g_string_pool->empty || entry->path.data == &g_file_path_pool->empty)
         return;
     UnkAudioPreset_l71f208* preset = entry->preset;
     if (!preset || !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))

@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkNode_71002edacc {
     u8 pad_0x0[0x8];
@@ -29,7 +29,7 @@ void fn_71002edacc(UnkHolder_71002edacc* self) {
         node->field_0x30 = nullptr;
         if (owned)
             owned->vf_0x10();
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (node->field_0x8.data && node->field_0x8.data != &pool->empty) {
                 --node->field_0x8.data->ref_count;
                 if (node->field_0x8.data->ref_count == 0)
@@ -38,12 +38,12 @@ void fn_71002edacc(UnkHolder_71002edacc* self) {
         }
         fn_7100083c00(node);
     }
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (self->field_0x0.data && self->field_0x0.data != &pool->empty) {
             --self->field_0x0.data->ref_count;
             if (self->field_0x0.data->ref_count == 0) {
                 StringPool_Release(pool, self->field_0x0.data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->field_0x0.data = &pool->empty;

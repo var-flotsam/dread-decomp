@@ -58,7 +58,7 @@ void fn_71007905b8(UnkCharClassGrab_ovb0120* self) {
     self->field_0x70 = 0;
     self->allocator = GetDefaultAllocator();
     self->field_0x80 = 0x13;
-    new (&self->sFireCameraFXPreset) CStrId(g_unk_710162e2ed, true);
+    new (&self->sFireCameraFXPreset) CStrId(g_empty_text, true);
     self->field_0x90 = UnkGrabClassDefaultMask();
     self->field_0x18 = 0x10cc;
 }

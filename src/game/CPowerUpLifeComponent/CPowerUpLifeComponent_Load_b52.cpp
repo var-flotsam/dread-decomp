@@ -49,7 +49,7 @@ void CPowerUpLifeComponent_ResolveLinkFromName(UnkPowerUpLife_b52* self) {
     if (self->ref && self->ref->field_0x10)
         return;
     UnkPowerUpLifeName_b52* name = reinterpret_cast<UnkPowerUpLifeName_b52*>(self->name.data);
-    if (self->name.data == &g_unk_7101d47108->empty)
+    if (self->name.data == &g_string_pool->empty)
         return;
     UnkActorDefFactory* factory = g_unk_71726a0220;
     u32 id = g_unk_7172a0ba48;

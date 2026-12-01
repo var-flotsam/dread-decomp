@@ -20,7 +20,8 @@ struct UnkInputEntryMap_b67a1 {
     }
 };
 
-void fn_710006d9bc(UnkInputEntryMap_b67a1* map, UnkInputEntry_b67a1* it);
+// Returns the entry now at `it` (src/game/UnkTU46/fn_710006d9bc.cpp); not used here.
+UnkInputEntry_b67a1* fn_710006d9bc(UnkInputEntryMap_b67a1* map, UnkInputEntry_b67a1* it);
 
 struct UnkInputOwner_b67a1 {
     u8 pad_0x0[0x8];

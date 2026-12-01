@@ -9,8 +9,8 @@
 #include "base/math/UnkZeroVector3.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Three floats copied one by one.
 struct UnkRumbleOffset_l9dbeec {
@@ -21,11 +21,11 @@ struct UnkRumbleOffset_l9dbeec {
 
 // A string id on `Pool`: copies retain, moves leave the empty id behind, and the release is done in
 // two steps (the id and the count are reloaded after the decrement).
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkRumbleStrId_l9dbeec {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkRumbleStrId_l9dbeec(UnkStringData* d) : data(d) {
+    explicit UnkRumbleStrId_l9dbeec(StringPoolEntry* d) : data(d) {
         if (&Pool->empty != data)
             ++data->ref_count;
     }
@@ -33,7 +33,7 @@ struct UnkRumbleStrId_l9dbeec {
         other.data = &Pool->empty;
     }
     ~UnkRumbleStrId_l9dbeec() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -55,7 +55,7 @@ struct UnkRumbleTarget_l9dbeec {
 struct UnkRumbleEntry_l9dbeec {
     UnkRumbleTarget_l9dbeec* target = nullptr;  // the rumble's handle, current while target->id == id
     s64 id = -1;
-    UnkRumbleStrId_l9dbeec<g_unk_7101d47200> path{g_unk_7101d470e8.data};  // 0x10
+    UnkRumbleStrId_l9dbeec<g_file_path_pool> path{g_unk_7101d470e8.data};  // 0x10
     u64 field_0x18 = 0;
     s32 field_0x20 = 0x7fffffff;
     UnkRumbleOffset_l9dbeec field_0x24{g_unk_710164779c};
@@ -69,7 +69,7 @@ struct UnkRumbleEntry_l9dbeec {
     f32 field_0x4c = 1.0f;
     bool field_0x50 = false;
     bool field_0x51 = false;
-    UnkRumbleStrId_l9dbeec<g_unk_7101d47108> name{g_unk_7101d470e0.data};  // 0x58
+    UnkRumbleStrId_l9dbeec<g_string_pool> name{g_unk_7101d470e0.data};  // 0x58
     bool field_0x60 = true;
     bool field_0x61 = true;
     bool restart = false;  // 0x62

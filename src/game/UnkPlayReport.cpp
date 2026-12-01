@@ -57,9 +57,9 @@ static inline void Append(base::global::CRntVector<UnkRecord_7101147868>* v, Unk
     fn_7100ec51e8(v, capacity);
     UnkRecord_7101147868* dst = &v->data[v->count];
     dst->field_0x0.data = record.field_0x0.data;
-    record.field_0x0.data = &g_unk_7101d47108->empty;
+    record.field_0x0.data = &g_string_pool->empty;
     dst->field_0x8.data = record.field_0x8.data;
-    record.field_0x8.data = &g_unk_7101d47108->empty;
+    record.field_0x8.data = &g_string_pool->empty;
     // The value and its kind, stored through plain pointers (the original reloads the count after
     // them, not the pool).
     u64* value = &dst->field_0x10;
@@ -76,7 +76,7 @@ static inline const CStrId& IdTableKey(u32 offset) {
 // An item's qualified id (game/UnkGameBlackboard.h), built on first use.
 static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

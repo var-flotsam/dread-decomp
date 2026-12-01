@@ -114,7 +114,7 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
     fn_71009517dc(self, dt);
     if (self->on)
         return;
-    if (self->def->id.data == &g_unk_7101d47108->empty)
+    if (self->def->id.data == &g_string_pool->empty)
         return;
     auto* player = reinterpret_cast<UnkWeightPlayer_l953638*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200 || !player->field_0x200->holder || !player->field_0x200->holder->link)
@@ -146,6 +146,6 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
     }
     UnkWeightValue_l953638* values = self->values;
     SetSectionBool(blackboard, section_id, &values[index].name, true);
-    if (self->on_function.data != &g_unk_7101d47108->empty)
+    if (self->on_function.data != &g_string_pool->empty)
         fn_7100000790(self->on_function.Text(), "o", self->owner);
 }

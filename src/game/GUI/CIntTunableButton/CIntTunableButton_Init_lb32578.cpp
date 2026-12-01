@@ -91,12 +91,12 @@ void fn_7100b32578(UnkIntTunableButton_lb32578* self) {
         const UnkIntTunableOptionText_lb32578* text = &self->options->texts[index];
         fn_71011ecfbc(self->label, reinterpret_cast<const char32_t*>(text));
     } else {
-        CRntString text(g_unk_710162e2ed);
+        CRntString text(g_empty_text);
         fn_710007f634(&text, self->value);
         fn_71011ec424(self->label, text);
     }
     fn_71011cd5a0(self->label);
     fn_71011ed018(Sub(self), 0);
-    if (self->script.data != &g_unk_7101d47108->empty)
+    if (self->script.data != &g_string_pool->empty)
         fn_7100000790(self->script.Text(), "i", self->value);
 }

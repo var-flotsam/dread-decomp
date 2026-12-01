@@ -43,18 +43,34 @@
 #define DREAD_REFLECTED_FUNCTION(NAME) \
     if (base::reflection::CFunction* fn = AddReflectedFunction(cls, base::global::CStrId(NAME, true)))
 
+// How a reflected function gives its result: the two flags of its CFunction (returns_reference and
+// returns_const, base/reflection/ReflectedAttributes.h; the names are inferred there), as one word of a
+// registration. A function that returns nothing is ByValue.
+namespace base::reflection {
+struct ResultPassing {
+    bool reference;
+    bool is_const;
+};
+inline constexpr ResultPassing ByValue{false, false};
+inline constexpr ResultPassing ByConstValue{false, true};
+inline constexpr ResultPassing ByReference{true, false};
+inline constexpr ResultPassing ByConstReference{true, true};
+}  // namespace base::reflection
+
 // The description a registration gives `fn` in place: its name (the string it is registered under), return
-// type, flags and invoker (the function that calls the accessor), set in this order.
-#define DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, FLAGS, INVOKER) \
-    fn->name = base::global::UnkStrId(NAME, true);                                \
-    fn->return_type = RETURN_TYPE;                                                \
-    fn->field_0xb2 = FLAGS;                                                       \
-    fn->field_0x40 = nullptr;                                                     \
+// type, how the result is given (ByValue, ByConstValue, ByReference or ByConstReference) and invoker (the
+// function that calls the accessor), set in this order.
+#define DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, RESULT, INVOKER) \
+    fn->name = base::global::UnkStrId(NAME, true);                                 \
+    fn->return_type = RETURN_TYPE;                                                 \
+    fn->returns_reference = base::reflection::RESULT.reference;                    \
+    fn->returns_const = base::reflection::RESULT.is_const;                         \
+    fn->field_0x40 = nullptr;                                                      \
     fn->invoker = reinterpret_cast<void*>(&INVOKER)
 
 // A reflected function whose registration is its description alone, in one line.
-#define DREAD_REFLECTED_FUNCTION_OF(NAME, RETURN_TYPE, FLAGS, INVOKER) \
-    DREAD_REFLECTED_FUNCTION(NAME) { DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, FLAGS, INVOKER); }
+#define DREAD_REFLECTED_FUNCTION_OF(NAME, RETURN_TYPE, RESULT, INVOKER) \
+    DREAD_REFLECTED_FUNCTION(NAME) { DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, RESULT, INVOKER); }
 
 // A field holding an object of reflected class T (its descriptor from T::refl_GetClass).
 #define DREAD_REFLECTED_CLASS_FIELD(T, NAME, OFFSET, ...)                                              \

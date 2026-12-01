@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a9c938[];
 

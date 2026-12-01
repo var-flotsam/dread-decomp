@@ -14,8 +14,8 @@
 #include "../CAccessPointCommanderComponent/UnkStrIdHashedInit.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkInventory;
 
@@ -37,16 +37,16 @@ struct UnkSamusModelUpdater_l93a82c {
 // A model name: a string id built from a literal whose length and hash the caller computed
 // (CStrId's layout).
 struct UnkModelName_l93a82c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkModelName_l93a82c(const char* str, u64 length, u64 hash, bool flag);  // fn_71000406dc
     ~UnkModelName_l93a82c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -56,7 +56,7 @@ struct UnkModelName_l93a82c {
 
 static inline bool HasItem_l93a82c(UnkInventory* inventory, UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return fn_71011428bc(inventory, qid);
 }

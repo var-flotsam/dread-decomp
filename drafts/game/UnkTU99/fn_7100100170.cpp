@@ -14,7 +14,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::snd::UnkSoundSystemATK;
 
 bool fn_7100132cd0();
@@ -26,7 +26,7 @@ void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 comman
 // A sound the system plays: the path id's data (its hash is at +0x30), three flags and a level.
 struct UnkSndVoice_b0185 {
     u8 pad_0x0[0x90];
-    UnkStringData* path;  // 0x90
+    StringPoolEntry* path;  // 0x90
     u8 pad_0x98[0x6c];
     f32 field_0x104;
     u8 pad_0x108[0x8];
@@ -94,7 +94,7 @@ union UnkPathIdSlot_b0185 {
 };
 
 // Releases the id in `slot` (whose data pointer was read once as `data`) like its destructor.
-#define RELEASE_ID_b0185(slot, data)                                      if (base::global::UnkStringPool* pool = g_unk_7101d47200) {              if (data && data != &pool->empty) {                                       if (--data->ref_count == 0) {                                             StringPool_Release(pool, data);                                            pool = g_unk_7101d47200;                                          }                                                                 }                                                                     slot.id.data = &pool->empty;                                      }
+#define RELEASE_ID_b0185(slot, data)                                      if (base::global::StringPool* pool = g_file_path_pool) {              if (data && data != &pool->empty) {                                       if (--data->ref_count == 0) {                                             StringPool_Release(pool, data);                                            pool = g_file_path_pool;                                          }                                                                 }                                                                     slot.id.data = &pool->empty;                                      }
 
 
 // ---- the id maps ----
@@ -306,7 +306,7 @@ bool fn_7100100170(UnkSndSys_b0185* self, const char* path) {
         fn_710006691c(mutex);
         UnkPathIdSlot_b0185 slot;
         new (&slot.id) CFilePathStrId(fn_71000f63b0(CFilePathStrId(path, true)));
-        UnkStringData* data = slot.id.data;
+        StringPoolEntry* data = slot.id.data;
         found = FindFile_b0185(self, data->Key()) != nullptr;
         RELEASE_ID_b0185(slot, data)
         fn_7100066920(mutex);

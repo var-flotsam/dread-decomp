@@ -11,7 +11,7 @@
 
 extern void* g_unk_7101a7dca0[];
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkDemolitionBlockLifeComponent_ovb0120 {
     void** vtable;
@@ -30,11 +30,11 @@ struct UnkDemolitionBlockLifeComponent_ovb0120 {
     base::global::CStrId field_0x148;
 };
 
-static inline void InitEmptyId(UnkStringData** id) {
+static inline void InitEmptyId(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_71008af84c(UnkDemolitionBlockLifeComponent_ovb0120* self) {

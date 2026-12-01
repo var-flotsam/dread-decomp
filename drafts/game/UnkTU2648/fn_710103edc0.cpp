@@ -14,8 +14,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
 
 using UnkPresetText_l03edc0 = UnkBufferString<0x100, g_unk_7101a194b8>;
 
@@ -26,13 +26,13 @@ struct UnkPresetSource_l03edc0 {
 
 // A string id, returned in memory.
 struct UnkPresetId_l03edc0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkPresetId_l03edc0(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     UnkPresetId_l03edc0(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPresetId_l03edc0();
@@ -60,7 +60,7 @@ static inline void CopyLower(char* dst, const char* src) {
 }
 
 UnkPresetId_l03edc0 fn_710103edc0(const UnkPresetSource_l03edc0* self) {
-    if (self->name.data == &g_unk_7101d47108->empty || self->path.data == &g_unk_7101d47200->empty)
+    if (self->name.data == &g_string_pool->empty || self->path.data == &g_file_path_pool->empty)
         return g_unk_7101d470e0;
     char lower[0x200];
     const CRntString* text = Text(self->path);

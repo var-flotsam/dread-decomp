@@ -8,16 +8,16 @@
 #include "game/UnkTU2612.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id on the given pool whose release decrements and tests the count in two steps.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkPathElem {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     ~UnkPathElem() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -79,8 +79,8 @@ struct UnkPathIter {
     }
 };
 
-using UnkFilePathElem = UnkPathElem<g_unk_7101d47200>;
-using UnkStrIdElem = UnkPathElem<g_unk_7101d47108>;
+using UnkFilePathElem = UnkPathElem<g_file_path_pool>;
+using UnkStrIdElem = UnkPathElem<g_string_pool>;
 
 template <class Elem, u32 N>
 struct UnkPathArray {

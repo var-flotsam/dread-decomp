@@ -229,7 +229,7 @@ written out; on 2026-11-12, when there were 1,090:
 - 651 name a pointed-to struct differently (the definition has its file's own struct, the callers theirs
   or `void*`);
 - 190 differ in another parameter type, 143 in the result's type (`fn_7101177ae8` returned `const CStrId*` where its
-  ten callers declared `UnkStringData**`, until its callers were changed);
+  ten callers declared `StringPoolEntry**`, until its callers were changed);
 - 106 only write a namespace out on one side (`const CStrId&` after a `using`, `const base::global::CStrId&`
   in the header).
 

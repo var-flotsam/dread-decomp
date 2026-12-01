@@ -57,7 +57,7 @@ void CBaseTriggerComponent::refl_AddFields(CClass* cls) {
     }
     DREAD_REFLECTED_FIELD(bool, "bCheckAllEntities", offsetof(CBaseTriggerComponent, bCheckAllEntities), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION("DisableLogic") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DisableLogic", &base::reflection::TypeObject<void>::object, 0, fn_7100a4953c);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("DisableLogic", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a4953c);
         fn_71003540d8(fn);
     }
 }

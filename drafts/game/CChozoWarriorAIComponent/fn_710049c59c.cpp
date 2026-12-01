@@ -123,7 +123,7 @@ static inline f32 Travel(UnkChozoWarriorAI_l49c59c* self, UnkStruct_7101176ea8* 
 }
 
 CStrId fn_710049c59c(UnkChozoWarriorAI_l49c59c* self) {
-    CStrId result(g_unk_710162e2ed, true);
+    CStrId result(g_empty_text, true);
     UnkActor* owner = self->owner;
     UnkStruct_7101176ea8* actions = static_cast<UnkStruct_7101176ea8*>(owner->field_0x220);
     void* tracked = owner->field_0x1f8;

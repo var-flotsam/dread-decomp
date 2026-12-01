@@ -123,7 +123,7 @@ void fn_7100000610() {
 #include "game/UnkRenderManager.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 extern u32 g_unk_7101a20300;  // a word in .data (reached through the GOT); the first thing set
 // Two more of the debug start-up settings in base::global's .bss (after g_unk_7101d473c0 and
@@ -194,7 +194,7 @@ void fn_7100000980() {
     settings.field_0x18 = {nullptr, fn_7100001714};
     settings.field_0x28 = {nullptr, fn_7100001718};
     settings.field_0x3b = false;
-    fn_7100015c70(&settings, CFilePathStrId(UnkStrIdInline(), "./", true));
+    fn_7100015c70(&settings, CFilePathStrId(StrIdInline(), "./", true));
 
     UnkRenderSetup setup;
     setup.field_0x0 = 0;
@@ -468,7 +468,7 @@ void fn_7100000d40() {
         bool morph_ball = false;
         if (UnkInventory* inventory = player->inventory) {
             UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275a8d8);
-            if ((u64)qid.id.data == (u64)g_unk_7101d47108 + 0x10)
+            if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
                 fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), base::global::CStrId::Empty());
             morph_ball = fn_71011428bc(inventory, qid);
         }
@@ -508,9 +508,9 @@ extern u64 g_unk_7101d470f0;
 void fn_7100001390() {
     if (!(*reinterpret_cast<u8*>(&g_unk_7101d470f0) & 1)) {
         base::global::CStrId::Empty().data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        base::global::CStrId::Empty().data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        base::global::CStrId::Empty().data = &g_string_pool->empty;
         fn_7100000250(CStrId_Destroy, &base::global::CStrId::Empty(), g_unk_7101a19000);
         g_unk_7101d470f0 = 1;
     }

@@ -185,7 +185,7 @@ void fn_7100b4e5b0(UnkDifficultySelector_lb4e5b0* self, UnkDifficultyOwner_lb4e5
             level = 1;
         CRntString key("#GUI_DIFSELECTOR_LABEL_TITLE_DIFSELECT_");
         fn_710007f634(&key, level);
-        CRntString text(key.data ? key.data : g_unk_710162e2ed);
+        CRntString text(key.data ? key.data : g_empty_text);
         fn_71011ec424(title, text);
     }
 }

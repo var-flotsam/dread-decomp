@@ -73,7 +73,7 @@ struct UnkDropTunable_df28d0 {
     bool field_0x2a;
 };
 
-static inline const char* Text(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* Text(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 void fn_7100df28d0(UnkGameManager* manager, const CRntString& a, const CRntString& b, const CRntString& c,
                    const CStrId& id, u32 flag, const CRntString& d, const CStrId& e, u32 f, void* g, f32 h) {

@@ -7,11 +7,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkCentralUnitProtoDef {
     u8 pad_0x0[0x30];
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkCentralUnitProto {

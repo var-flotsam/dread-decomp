@@ -48,9 +48,9 @@ UnkResPathVec fn_7100fc85d4() {
             }
         fn_7100018450(&result, new_capacity);
         CFilePathStrId* slot = &result.data[result.count];
-        base::global::UnkStringData* value = holder->path.data;
+        base::global::StringPoolEntry* value = holder->path.data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++result.count;
     }
@@ -62,7 +62,7 @@ UnkResPathVec fn_7100fc85d4() {
     return result;
 }
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkIdRecord_b260 {
     u8 unk_0x0[8];
@@ -71,13 +71,13 @@ struct UnkIdRecord_b260 {
 };
 
 // CFilePathStrId over the file-path pool, released in two steps by the destructor below.
-static inline void ResetPath(base::global::UnkFilePathStrIdBase& id);
+static inline void ResetPath(base::global::FilePathStrIdBase& id);
 
 struct UnkIdPair_b260 {
     CStrId name;
-    base::global::UnkFilePathStrIdBase path;
+    base::global::FilePathStrIdBase path;
     UnkIdPair_b260(const CStrId& n, const CFilePathStrId& p) : name(n), path(p) {
-        if (&g_unk_7101d47200->empty != path.data)
+        if (&g_file_path_pool->empty != path.data)
             ++path.data->ref_count;
     }
     ~UnkIdPair_b260() { ResetPath(path); }
@@ -86,13 +86,13 @@ struct UnkIdPair_b260 {
 void fn_7101025984(UnkDropTarget* target, UnkIdPair_b260* pair);
 
 // CStrId::Reset on the file-path pool.
-static inline void ResetPath(base::global::UnkFilePathStrIdBase& id) {
-    if (UnkStringPool* pool = g_unk_7101d47200) {
+static inline void ResetPath(base::global::FilePathStrIdBase& id) {
+    if (StringPool* pool = g_file_path_pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;

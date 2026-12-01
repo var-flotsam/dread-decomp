@@ -49,7 +49,7 @@ static inline UnkFxEntry_l78f700& GrowAt(base::global::CRntVector<UnkFxEntry_l78
         fn_710078fe5c(&v, index + 1);
         for (u32 i = v.count; i < index + 1; ++i) {
             UnkFxEntry_l78f700* entry = &v.data[i];
-            new (&entry->path) CFilePathStrId(g_unk_710162e2ed, true);
+            new (&entry->path) CFilePathStrId(g_empty_text, true);
             entry->field_0x8 = 0;
         }
         v.count = index + 1;

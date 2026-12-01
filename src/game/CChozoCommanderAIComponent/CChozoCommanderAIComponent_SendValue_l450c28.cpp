@@ -25,14 +25,14 @@ struct UnkStrIdData_l450c28 {
 
 // A held reference to a pooled name: taken from a string id, released without the id's null test.
 struct UnkTrackName_l450c28 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkTrackName_l450c28(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkTrackName_l450c28() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);

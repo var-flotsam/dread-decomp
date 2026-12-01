@@ -74,5 +74,5 @@ UnkAtkSystem_b0150::UnkAtkSystem_b0150() {
     param.flag = 0;
     param.count = 14;
     if (!nn::audio::IsValidAudioRendererParameter(*Param(&param)))
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0);
 }

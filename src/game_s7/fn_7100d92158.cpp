@@ -8,8 +8,8 @@
 #include "game/UnkTU2527.h"
 #include "game/UnkTU27.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkDesc_7100d92158;
 

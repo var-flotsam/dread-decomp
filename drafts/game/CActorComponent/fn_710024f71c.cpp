@@ -9,8 +9,8 @@
 #include "game/UnkTU83.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern char g_unk_717269fef8[] __attribute__((visibility("hidden")));
 
@@ -47,8 +47,8 @@ struct UnkNewComponent {
 };
 
 UnkNewComponent* fn_710024f71c(UnkNamedOwner* self) {
-    UnkStringData* name = reinterpret_cast<UnkStringData*>(self->named->name);
-    if (name != &g_unk_7101d47108->empty)
+    StringPoolEntry* name = reinterpret_cast<StringPoolEntry*>(self->named->name);
+    if (name != &g_string_pool->empty)
         ++name->ref_count;
     UnkNewComponent* result = nullptr;
     UnkVersionRegistry* registry = g_unk_7101d4c8d0;
@@ -68,7 +68,7 @@ UnkNewComponent* fn_710024f71c(UnkNamedOwner* self) {
             }
         }
     }
-    UnkStringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         if (name != &pool->empty) {
             if (--name->ref_count == 0)

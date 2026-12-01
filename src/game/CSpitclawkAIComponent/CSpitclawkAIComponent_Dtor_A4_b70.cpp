@@ -18,7 +18,7 @@ struct base::UnkDtorTraits<UnkSpitclawkDtor_A4_b70> {
 };
 
 template <u32 Offset>
-using UnkSpitclawkPathAt_A4_b70 = base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_7101d47200>, Offset>;
+using UnkSpitclawkPathAt_A4_b70 = base::UnkMemberAt<base::UnkStrIdMemberOf<g_file_path_pool>, Offset>;
 
 struct UnkSpitclawkString_A4_b70 {
     static void Release(char* self) { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(self + 0x158)); }

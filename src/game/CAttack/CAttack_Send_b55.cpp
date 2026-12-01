@@ -67,8 +67,8 @@ void fn_7100362a50(UnkAttack_b55* self) {
         return;
     const CStrId* src = self->preset->vf_0x50();
     CStrId id(*src);
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         id = target->field_0x2b8;
-    if (id.data != &g_unk_7101d47108->empty)
+    if (id.data != &g_string_pool->empty)
         SendMode_b55(target, id.data->Key(), 2);
 }

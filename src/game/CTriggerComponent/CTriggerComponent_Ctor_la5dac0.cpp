@@ -73,9 +73,9 @@ static_assert(__builtin_offsetof(UnkTriggerComponent_la5dac0, field_0x420) == 0x
 // An empty string id: the default constructor, inlined.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 // The component's state as a fresh one has it.
@@ -90,7 +90,7 @@ static inline void ResetTrigger(UnkTriggerComponent_la5dac0* self) {
     self->field_0x203 = false;
     self->bCheckAllEntities = false;
     self->field_0x205 = false;
-    CRntString_AssignCString(&self->text, g_unk_710162e2ed);
+    CRntString_AssignCString(&self->text, g_empty_text);
     self->field_0x240 = false;
     self->field_0x244 = 0;
     self->field_0x248 = 0;
@@ -116,7 +116,7 @@ void CTriggerComponent_Construct(void* p) {
     self->field_0x50 = 0x1090;
     self->field_0x58 = 0;
     self->count = 0;
-    new (&self->name) CStrId(g_unk_710162e2ed, true);
+    new (&self->name) CStrId(g_empty_text, true);
     MakeEmpty(&self->sOnEnable);
     MakeEmpty(&self->sOnDisable);
     fn_710007e6c4(&self->text);

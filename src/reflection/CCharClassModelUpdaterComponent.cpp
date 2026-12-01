@@ -25,7 +25,7 @@ void CCharClassModelUpdaterComponent::refl_AddAttributes(CClass*) {}
 void CCharClassModelUpdaterComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vInitPosWorldOffset", offsetof(CCharClassModelUpdaterComponent, vInitPosWorldOffset), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (Description, "Pos World Offset"));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vInitAngWorldOffset", offsetof(CCharClassModelUpdaterComponent, vInitAngWorldOffset), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}), (Description, "Ang World Offset"));
-    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_710079252c);
+    DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710079252c);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
         fn_7100792280(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));

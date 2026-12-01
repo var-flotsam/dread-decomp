@@ -22,10 +22,10 @@ struct UnkResFactoryEntry_l02038c {
 
 struct UnkResFactoryMap_l02038c {
     UnkResFactoryEntry_l02038c* values;
-    base::global::UnkStringData** keys;
+    base::global::StringPoolEntry** keys;
     u32 count;
 
-    UnkResFactoryEntry_l02038c* Find(base::global::UnkStringData* const& key) {
+    UnkResFactoryEntry_l02038c* Find(base::global::StringPoolEntry* const& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];

@@ -115,7 +115,7 @@ struct UnkMinimapName {
     u8 unk_0x0[0x30];
 
     __attribute__((always_inline)) UnkMinimapName() {
-        CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), g_unk_710162e2ed);
+        CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), g_empty_text);
     }
     __attribute__((always_inline)) ~UnkMinimapName() {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this));
@@ -719,7 +719,7 @@ __attribute__((always_inline)) inline void UnkMinimapShowKind(UnkMinimapOwner* s
 // the return; ours sends it through the found-position check (which then fails), and the loop
 // setup's two copies swap places.
 void fn_7100e9d1f8(UnkMinimapOwner* self, s32 kind) {
-    if (self->field_0x110.data == &g_unk_7101d47108->empty)
+    if (self->field_0x110.data == &g_string_pool->empty)
         return;
     base::global::CRntVector<base::global::CStrId>* kinds = &self->hidden_kinds;
     base::global::CStrId* data = kinds->data;

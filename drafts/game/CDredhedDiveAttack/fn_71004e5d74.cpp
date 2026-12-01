@@ -6,8 +6,8 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A pooled string as this id reads it: a plain (not union) reference count, so the pool is not
 // reloaded after the count changes.
@@ -22,16 +22,16 @@ struct UnkDredhedString_l4e5d74 {
 struct UnkDredhedId_l4e5d74 {
     UnkDredhedString_l4e5d74* data;
     UnkDredhedId_l4e5d74(const UnkDredhedId_l4e5d74& other) : data(other.data) {
-        if (Empty(g_unk_7101d47108) != data)
+        if (Empty(g_string_pool) != data)
             ++data->ref_count;
     }
     ~UnkDredhedId_l4e5d74() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data != Empty(pool) && --data->ref_count == 0)
-                StringPool_Release(pool, reinterpret_cast<UnkStringData*>(data));
+                StringPool_Release(pool, reinterpret_cast<StringPoolEntry*>(data));
         }
     }
-    static UnkDredhedString_l4e5d74* Empty(UnkStringPool* pool) {
+    static UnkDredhedString_l4e5d74* Empty(StringPool* pool) {
         return reinterpret_cast<UnkDredhedString_l4e5d74*>(&pool->empty);
     }
 };

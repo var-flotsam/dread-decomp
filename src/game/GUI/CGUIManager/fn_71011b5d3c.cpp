@@ -2,7 +2,7 @@
 // the root's menu (game/UnkGuiRoot.h). "[Root]" names the menu itself; any other path is looked up
 // among its children (fn_71011d9508). Null without a menu.
 #include "../../../game_s7/UnkGuiS7.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "game/UnkGuiRoot.h"
 
 UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const char* const* path) {

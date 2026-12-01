@@ -13,7 +13,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkRegistry_710014c790;
 extern UnkRegistry_710014c790* unk_710b372d68;  // the registry (reached through the GOT)
@@ -35,7 +35,7 @@ struct UnkRegistered_l14c890 {
 };
 
 // An id's text as the string it was pooled from, counting the read.
-static inline const CRntString& RntText(const UnkStrIdBase& id) {
+static inline const CRntString& RntText(const StrIdBase& id) {
     ++id.data->reads;
     return *reinterpret_cast<const CRntString*>(&id.data->text);
 }

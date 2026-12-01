@@ -35,7 +35,7 @@ void refl_AddFields(CClass* cls) {
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FUNCTION_OF("_iMaxNumMissiles_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_7101149248);
+    DREAD_REFLECTED_FUNCTION_OF("_iMaxNumMissiles_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7101149248);
     DREAD_REFLECTED_FUNCTION("_iMaxNumMissiles_SetterFunction")
         fn_710113ff7c(fn, "_iMaxNumMissiles_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iMaxNumMissiles", (DefaultValue, 100), (ShowInConfig, true), (Description, "Max missiles"), (MinValueI, 0), (MaxValueI, 500), (ControlIntStep, 1), (InternalTag, "General"));

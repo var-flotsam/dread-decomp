@@ -163,7 +163,7 @@ void fn_7100388fac(UnkPatrolAction_l388fac* self) {
             point.z = 0.0f;
             if (fn_71010fcd04(ai, &self->state, &flags, &point, 0.0f)) {
                 f32 push = 0.0f;
-                if (self->push.data != &g_unk_7101d47108->empty)
+                if (self->push.data != &g_string_pool->empty)
                     fn_7100394e2c(reinterpret_cast<UnkSelf*>(self), &self->push, &push);
                 f32 x, y, z = 0.0f;
                 if (self->ai->config->origin_mode == 1) {

@@ -39,9 +39,9 @@ static inline void* SubAreaManager() {
 }
 
 void CCharClassSetSubAreaSetupEvent_Apply(UnkSetSubAreaSetupEvent_ovb0136* self) {
-    if (self->setup.data == &g_unk_7101d47108->empty)
+    if (self->setup.data == &g_string_pool->empty)
         return;
-    if (self->subArea.data == &g_unk_7101d47108->empty) {
+    if (self->subArea.data == &g_string_pool->empty) {
         fn_7100eea3fc(SubAreaManager(), &self->setup, self->bPersistent, false);
         return;
     }

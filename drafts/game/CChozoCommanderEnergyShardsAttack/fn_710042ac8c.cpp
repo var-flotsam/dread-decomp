@@ -99,7 +99,7 @@ void fn_710042ac8c(UnkShardsAttack_42ac8c* self) {
     }
 
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    base::global::UnkStringData* name = g_unk_71726c7590.data;
+    base::global::StringPoolEntry* name = g_unk_71726c7590.data;
     ++name->reads;
     const char* path = reinterpret_cast<const char*>(&name->String());
     UnkShardDefType_42ac8c type;

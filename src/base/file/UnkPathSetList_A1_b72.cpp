@@ -36,11 +36,11 @@ struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
 };
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 
 struct UnkPathSetNode_A1b72 {
-    base::global::UnkStringData* key;
+    base::global::StringPoolEntry* key;
     base::global::CRntVector<u32> indices;  // 0x8
     u8 pad_0x30[0x10];
     UnkPathSetNode_A1b72* chain;  // 0x40
@@ -65,7 +65,7 @@ bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathLis
     auto* self = static_cast<UnkPathSetOwner_A1b72*>(base_object);
     if (!self->bucket_count)
         return false;
-    base::global::UnkStringData* key = path.data;
+    base::global::StringPoolEntry* key = path.data;
     u64 h = reinterpret_cast<const UnkHashView_A1b72*>(key)->hash;
     u32 b = ((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity;
     UnkPathSetNode_A1b72** bucket = &self->buckets[b];
@@ -84,9 +84,9 @@ bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathLis
         auto* n = static_cast<UnkListedPath*>(out->allocator->vf_0x40(0x10, 8, out->flags));
         if (!n)
             continue;
-        base::global::UnkStringData* d = id->data;
+        base::global::StringPoolEntry* d = id->data;
         n->id.data = d;
-        if (&g_unk_7101d47200->empty != d)
+        if (&g_file_path_pool->empty != d)
             ++d->ref_count;
         n->next = nullptr;
         u32 c;

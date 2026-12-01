@@ -6,11 +6,11 @@
 // A string id assigned like CStrId; the old one is released in two steps (the original reloads
 // `data` and the count after the decrement).
 struct UnkDropItemName_ovb0136 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkDropItemName_ovb0136& operator=(const UnkDropItemName_ovb0136& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47108;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

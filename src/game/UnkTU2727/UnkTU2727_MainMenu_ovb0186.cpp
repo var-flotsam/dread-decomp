@@ -26,7 +26,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
 
 extern void* g_unk_7101cb51b8[];               // the menu's vtable

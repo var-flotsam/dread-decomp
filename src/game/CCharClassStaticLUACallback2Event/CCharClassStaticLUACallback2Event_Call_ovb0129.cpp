@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -29,7 +29,7 @@ struct UnkLuaIdData_b0129 {
 };
 
 struct UnkLuaId_b0129 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkLuaIdData_b0129* Data() const { return reinterpret_cast<UnkLuaIdData_b0129*>(data); }
 };
@@ -45,7 +45,7 @@ static inline UnkLuaId_b0129& TrueId() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_717279ea68.guard), __ATOMIC_ACQUIRE) & 1),
                          0)) {
         if (__cxa_guard_acquire(&g_unk_717279ea68.guard)) {
-            new (&g_unk_717279ea68.id) UnkStrIdBase("true", true);
+            new (&g_unk_717279ea68.id) StrIdBase("true", true);
             fn_7100000250(CStrId_Destroy, &g_unk_717279ea68.id, g_unk_7101a19000);
             __cxa_guard_release(&g_unk_717279ea68.guard);
         }
@@ -55,7 +55,7 @@ static inline UnkLuaId_b0129& TrueId() {
 
 static inline const char* Text(UnkLuaId_b0129& id) {
     ++id.Data()->reads;
-    return id.Data()->text.data ? id.Data()->text.data : g_unk_710162e2ed;
+    return id.Data()->text.data ? id.Data()->text.data : g_empty_text;
 }
 
 // Whether the id's text contains the key's (false for the empty id).
@@ -63,7 +63,7 @@ static inline bool Contains(UnkLuaId_b0129& id, UnkLuaId_b0129& key) {
     ++key.Data()->reads;
     const char* k = key.Data()->text.data;
     ++id.Data()->reads;
-    return id.data != &g_unk_7101d47108->empty && CRntString_Contains(&id.Data()->text, k);
+    return id.data != &g_string_pool->empty && CRntString_Contains(&id.Data()->text, k);
 }
 
 struct UnkLuaCallback2Event_b0129 {

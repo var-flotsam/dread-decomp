@@ -25,7 +25,7 @@ void fn_71007fc518(CFunction* fn, const char* name);
 void CCharClassFrozenAsPlatformComponent::refl_AddAttributes(CClass*) {}
 void CCharClassFrozenAsPlatformComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sCollisionMaskToFreeze", offsetof(CCharClassFrozenAsPlatformComponent, sCollisionMaskToFreeze), (DefaultValue, base::global::CRntString("DAMAGE")), (Description, "Collision Mask to create the ice platform"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sCollisionTagsExcludedFromFreezing_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71007fd394);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sCollisionTagsExcludedFromFreezing_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007fd394);
     DREAD_REFLECTED_FUNCTION("_m_sCollisionTagsExcludedFromFreezing_SetterFunction")
         fn_71007fc518(fn, "_m_sCollisionTagsExcludedFromFreezing_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollisionTagsExcludedFromFreezing", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Comma separated list of collision tags to exclude in the ice platform created"));

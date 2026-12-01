@@ -151,7 +151,7 @@ void fn_71009ec09c(UnkShotMovement_l9ec09c* self, UnkShotArgs_l9ec09c* args) {
     if (self->stealth) {
         UnkTrackQuery stealth = {fn_7100d33d28(), nullptr, -1.0f};
         fn_710117b08c(animation, &stealth);
-        if (stealth.result && stealth.result->sources.data != &g_unk_7101d47108->empty) {
+        if (stealth.result && stealth.result->sources.data != &g_string_pool->empty) {
             Send_l9ec09c(animation, stealth.result->sources.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
             return;
         }

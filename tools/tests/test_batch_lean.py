@@ -31,6 +31,36 @@ def attempt(outcome, best=0, model="sonnet"):
     return {"outcome": outcome, "best": best, "model": model, "blocker": "x9 and x10 swapped"}
 
 
+class Listing(unittest.TestCase):
+    """context.py's annotated listing, on three made-up instructions (no game bytes)."""
+
+    def test_written_registers(self):
+        context = load("context")
+        self.assertEqual(context.written("ldr", "x8, [x8, #0x488]"), ["x8"])
+        self.assertEqual(context.written("ldr", "w9, [x8, #0x10]"), ["x9"])
+        self.assertEqual(context.written("ldp", "x9, x10, [x8]"), ["x9", "x10"])
+        self.assertEqual(context.written("str", "x8, [x9, #0x10]"), [])
+        self.assertEqual(context.written("cmp", "x8, x9"), [])
+        self.assertIn("x8", context.written("bl", "#0x7100000000"))
+        self.assertNotIn("x19", context.written("bl", "#0x7100000000"))
+
+    def test_a_register_loaded_from_its_page_is_no_longer_the_page(self):
+        try:
+            import capstone  # noqa: F401
+        except ImportError:
+            self.skipTest("capstone is not installed")
+        context = load("context")
+        # adrp x8, <page>; ldr x8, [x8, #0x488]; add x8, x8, #0x10
+        code = b"".join(w.to_bytes(4, "little") for w in (0xB0000008, 0xF9424508, 0x91004108))
+        binary = object.__new__(context.Binary)
+        binary.read = lambda a, n: code[:n] if a == 0x7100000000 else b""
+        binary.slots = {0x7100001488: 0x7100300000}
+        text, _ = binary.disasm(0x7100000000, 12, {})
+        lines = text.split("\n")
+        self.assertIn("GOT slot -> g_unk_7100300000", lines[1])
+        self.assertNotIn(";", lines[2])      # the add offsets the loaded pointer, not the page
+
+
 class Plan(unittest.TestCase):
     def test_first_pass_by_size(self):
         self.assertEqual(coord.plan(entry(), {}), ("sonnet", 2))

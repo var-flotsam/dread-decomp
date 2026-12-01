@@ -126,7 +126,7 @@ struct UnkEnemyMovement_l0cab4c {
 };
 
 static inline bool HasValue(const CStrId* id) {
-    return id->data != &g_unk_7101d47108->empty;
+    return id->data != &g_string_pool->empty;
 }
 
 // Plays the main track's action backwards for the rest of the current one.

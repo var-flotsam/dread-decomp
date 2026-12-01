@@ -10,12 +10,12 @@
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
 // for the release call.
 struct UnkBlendPathId_b49a1 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkBlendPathId_b49a1& operator=(const UnkBlendPathId_b49a1& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -30,18 +30,18 @@ struct UnkBlendPathId_b49a1 {
 
     // Moved in: the old id is released (leaving the pool's empty string), then the other's taken.
     UnkBlendPathId_b49a1& operator=(UnkBlendPathId_b49a1&& other) {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
 };

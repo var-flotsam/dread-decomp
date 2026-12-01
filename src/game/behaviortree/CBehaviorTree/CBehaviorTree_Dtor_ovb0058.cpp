@@ -47,7 +47,7 @@ struct UnkBehaviorTree_b0058 {
     u8 pad_0x8[0x10];
     UnkBehaviorTreeList_b0058 pending;  // 0x18
     base::UnkRefCounted* field_0x88;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x90
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x90
 };
 static_assert(__builtin_offsetof(UnkBehaviorTree_b0058, path) == 0x90, "layout");
 

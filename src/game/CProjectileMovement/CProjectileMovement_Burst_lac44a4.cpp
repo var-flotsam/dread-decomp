@@ -40,10 +40,10 @@ struct UnkBurstSpawned_lac44a4 {
 
 struct UnkBurstDef_lac44a4 {
     u8 pad_0x0[0xf0];
-    base::UnkStrIdMemberOf<g_unk_7101d47108> event;  // 0xf0
+    base::UnkStrIdMemberOf<g_string_pool> event;  // 0xf0
 };
 
-typedef base::UnkStrIdMemberOf<g_unk_7101d47200> UnkBurstPath_lac44a4;
+typedef base::UnkStrIdMemberOf<g_file_path_pool> UnkBurstPath_lac44a4;
 
 struct UnkProjectileBurst_lac44a4 {
     u8 pad_0x0[0x40];
@@ -68,11 +68,11 @@ static inline UnkModelManager* ModelManager() {
 
 void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4* self, const UnkVec3f* at, const UnkVec3f* angle,
                    const UnkVec3f* dir, const UnkBurstPath_lac44a4* path) {
-    if (self->effect.data != &g_unk_7101d47200->empty) {
+    if (self->effect.data != &g_file_path_pool->empty) {
         UnkVec3f angles = *angle;
         angles.z += self->height;
         UnkModelManager* manager = ModelManager();
-        const UnkBurstPath_lac44a4* effect = path->data == &g_unk_7101d47200->empty ? &self->effect : path;
+        const UnkBurstPath_lac44a4* effect = path->data == &g_file_path_pool->empty ? &self->effect : path;
         UnkVec3f position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
         UnkVec3f rotation = angles;
         UnkVec3f scale(1.0f, 1.0f, 1.0f);
@@ -101,6 +101,6 @@ void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4*
             fn_7100216934(reinterpret_cast<char*>(&record));
         }
     }
-    if (self->def->event.data != &g_unk_7101d47108->empty)
+    if (self->def->event.data != &g_string_pool->empty)
         fn_7100e038b0(g_unk_7101d47310, &self->def->event, reinterpret_cast<UnkVec*>(self->field_0x40), 0);
 }

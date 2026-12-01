@@ -55,9 +55,9 @@ void fn_710105263c(UnkLogicCamera_ovb0070* self) {
 // An id constructed empty: the empty string of the pool, created first if there is none.
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 // The copy constructor: the parent constructor fn_7101043904, the class vtable, two empty ids (not

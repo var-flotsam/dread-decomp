@@ -5,14 +5,14 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 // The nine ids.
@@ -33,7 +33,7 @@ struct UnkStrIds_lfadb10 {
 };
 static_assert(sizeof(UnkStrIds_lfadb10) == 0x48, "nine ids");
 
-void fn_7100fadb10(void* self, const UnkStrIdBase* ids, u32 count) {
+void fn_7100fadb10(void* self, const StrIdBase* ids, u32 count) {
     auto* array = static_cast<UnkStrIds_lfadb10*>(self);
     MakeEmpty(&array->field_0x0);
     MakeEmpty(&array->field_0x8);
@@ -47,7 +47,7 @@ void fn_7100fadb10(void* self, const UnkStrIdBase* ids, u32 count) {
     u32 n = count;
     if (n <= UnkStrIds_lfadb10::kCount) {
         u32 i = 0;
-        for (const UnkStrIdBase* it = ids; it != ids + count; ++it) {
+        for (const StrIdBase* it = ids; it != ids + count; ++it) {
             CStrId id = static_cast<const CStrId&>(*it);
             (*array)[i++] = id;
         }

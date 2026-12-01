@@ -87,7 +87,7 @@ static inline bool IsLocalGunBusy(UnkOwner* owner) {
 // The qualified id of an item property, built on first use.
 static inline const UnkQualifiedId& ItemId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -104,7 +104,7 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
         fn_71003053c4(self, UnkNoArg(), false);
 
     if (reason != 2)
-        fn_7100305088(reinterpret_cast<UnkEnergyWavePlayer_l304c84*>(owner)->script, "OnAbilityEWBegin", g_unk_710162e2ed);
+        fn_7100305088(reinterpret_cast<UnkEnergyWavePlayer_l304c84*>(owner)->script, "OnAbilityEWBegin", g_empty_text);
     UnkEnergyWavePlayer_l304c84* local = LocalPlayer();
     if (UnkSamusGunComponent* gun = local->gun) {
         auto* typed = reinterpret_cast<UnkEnergyWaveGun*>(gun);

@@ -24,7 +24,7 @@ void fn_71004f1524();
 namespace CEmmyCaveAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, 0, fn_71004f1524);
+    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, ByValue, fn_71004f1524);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

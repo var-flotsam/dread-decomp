@@ -11,8 +11,8 @@
 #include "types.h"
 
 struct UnkMovePair_l01ead8 {
-    base::UnkPooledStrId<g_unk_7101d47108> id;
-    base::UnkPooledStrId<g_unk_7101d47200> path;
+    base::UnkPooledStrId<g_string_pool> id;
+    base::UnkPooledStrId<g_file_path_pool> path;
 };
 
 static inline void Reserve_l01ead8(base::global::CRntVector<UnkMovePair_l01ead8>* self, u32 n) {

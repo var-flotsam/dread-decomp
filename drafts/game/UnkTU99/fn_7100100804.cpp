@@ -17,13 +17,13 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPool;
 using base::snd::UnkSoundSystemATK;
 
 // A file-path id's pooled string (whose CRC-64 is the file's key). It is a whole CRntString in the
-// original; UnkStringData lays out only its text and key.
-static inline const CRntString& PooledString(const UnkFilePathStrIdBase& id) {
+// original; StringPoolEntry lays out only its text and key.
+static inline const CRntString& PooledString(const FilePathStrIdBase& id) {
     return id.data->String();
 }
 
@@ -34,24 +34,24 @@ static inline const CRntString& PathString(const CFilePathStrId& id) {
 }
 static inline const char* PathChars(const CFilePathStrId& id) {
     const char* s = PathString(id).data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // A file-path id built from a string out of line (fn_710001a270) and released like one.
-struct UnkBuiltPathId_l100804 : UnkFilePathStrIdBase {
+struct UnkBuiltPathId_l100804 : FilePathStrIdBase {
     explicit UnkBuiltPathId_l100804(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkBuiltPathId_l100804() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
     }
-    const CFilePathStrId& Id() const { return static_cast<const CFilePathStrId&>(static_cast<const UnkFilePathStrIdBase&>(*this)); }
+    const CFilePathStrId& Id() const { return static_cast<const CFilePathStrId&>(static_cast<const FilePathStrIdBase&>(*this)); }
 };
 
 // A loaded file of the sound system's map: its key, how many users it has, and the next node of its
@@ -87,7 +87,7 @@ bool fn_7100100804(UnkSoundSystemATK* self, const CFilePathStrId& path) {
         found = false;
         {
             CRntString name(PathString(path));
-            if (path.data != &g_unk_7101d47200->empty && PathChars(path)[0] != '/') {
+            if (path.data != &g_file_path_pool->empty && PathChars(path)[0] != '/') {
                 CRntString_AssignCString(&name, "/");
                 CRntString_AppendCString(&name, PathChars(path));
             }

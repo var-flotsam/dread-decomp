@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::UnkStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a60148[];
 void fn_710067dfdc(char*);
@@ -19,15 +19,15 @@ struct UnkScorpiusGasAttack_ovb0138 {
     u8 pad_0x8[0xc0];
     UnkStrId name;  // 0xc8
     u8 pad_0xd0[0x28];
-    UnkStringData* ids[2];  // 0xf8
+    StringPoolEntry* ids[2];  // 0xf8
 };
 static_assert(__builtin_offsetof(UnkScorpiusGasAttack_ovb0138, ids) == 0xf8, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 // Declared as src/game/CCharClassScorpiusAIComponent/CCharClassScorpiusAIComponent_b40.cpp declares it.

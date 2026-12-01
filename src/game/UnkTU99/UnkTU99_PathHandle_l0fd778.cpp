@@ -56,13 +56,13 @@ UnkSoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path
     fn_710006691c(&system->mutex);
     UnkPathIdSlot slot;
     new (&slot.id) CFilePathStrId(fn_71000f63b0(path));
-    base::global::UnkStringData* data = slot.id.data;
+    base::global::StringPoolEntry* data = slot.id.data;
     u64 key = data->Key();
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         slot.id.data = &pool->empty;

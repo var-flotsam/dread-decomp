@@ -29,7 +29,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
 
@@ -46,7 +46,7 @@ void fn_71008439f4(UnkItem_710083e9d4* gun);
 
 struct UnkRefl_fn_71004daf78;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(void*);
 
 extern __attribute__((visibility("hidden"))) char g_unk_71727302a0[];
@@ -57,10 +57,10 @@ extern __attribute__((visibility("hidden"))) CStrId g_unk_71727302b0;
 
 // A string id built from a string (fn_7100000850).
 struct UnkCommanderXName_l8be4e0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkCommanderXName_l8be4e0(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkCommanderXName_l8be4e0() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
     const CStrId* Id() const { return reinterpret_cast<const CStrId*>(this); }

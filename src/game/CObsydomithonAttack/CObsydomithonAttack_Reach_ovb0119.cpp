@@ -141,7 +141,7 @@ bool fn_710062a120(UnkObsydomithonAttack_b0119* self, UnkObsydomithonEvent_b0119
     UnkAnimationComponent* anim = self->owner ? self->owner->anim : nullptr;
     const CStrId& id = event->field_0x8 && event->field_0x8->field_0x10 ? event->field_0x8->field_0x10->id
                                                                          : base::global::CStrId::Empty();
-    if (!anim || id.data == &g_unk_7101d47108->empty)
+    if (!anim || id.data == &g_string_pool->empty)
         return true;
     switch (event->kind) {
     case 3:

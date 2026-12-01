@@ -98,9 +98,9 @@ void CIntTunableButton_StepTunableValue(UnkIntTunableButton_ovb0134* self, s32 d
         }
     }
     UnkScriptName_ovb0134* script = self->script;
-    if (script != reinterpret_cast<UnkScriptName_ovb0134*>(&g_unk_7101d47108->empty)) {
+    if (script != reinterpret_cast<UnkScriptName_ovb0134*>(&g_string_pool->empty)) {
         ++script->use_count;
         const char* name = self->script->text;
-        fn_7100000790(name ? name : g_unk_710162e2ed, "i", self->value);
+        fn_7100000790(name ? name : g_empty_text, "i", self->value);
     }
 }

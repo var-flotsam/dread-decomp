@@ -44,7 +44,7 @@ base::global::CFilePathStrId fn_710025539c(UnkKey_71011938bc* const* key);
 // path is empty) and adds it to the cache.
 UnkCountedResource* CreateAndCacheResourceOnLookupMiss(UnkCache_71011938bc* self, UnkKey_71011938bc* const* key,
                                   const base::global::CFilePathStrId* path) {
-    base::global::CFilePathStrId tmp = path->data != &g_unk_7101d47200->empty
+    base::global::CFilePathStrId tmp = path->data != &g_file_path_pool->empty
                                            ? base::global::CFilePathStrId(*path)
                                            : fn_710025539c(key);
     UnkCounted_71011934b0* v =

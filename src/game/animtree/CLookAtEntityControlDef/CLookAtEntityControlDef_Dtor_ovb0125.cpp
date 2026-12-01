@@ -15,7 +15,7 @@
 
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 extern void* g_unk_7101a21af8[];
 
@@ -33,8 +33,8 @@ void CLookAtEntityControlDef_DestroyAndDelete(UnkLookAtDef_ovb0125* self) {
     self->vtable = g_unk_7101a21af8 + 2;
     self->sBone.Reset();
     self->vtable = g_unk_7101a21718 + 2;
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        base::global::UnkStringData* data = self->sName.data;
+    if (StringPool* pool = g_string_pool) {
+        base::global::StringPoolEntry* data = self->sName.data;
         if (data && data != &pool->empty) {
             --data->ref_count;
             if (self->sName.data->ref_count == 0)

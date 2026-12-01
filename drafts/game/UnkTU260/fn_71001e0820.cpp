@@ -20,10 +20,10 @@ struct UnkCountScale_71001e0820 {
 struct __attribute__((packed, aligned(4))) UnkStatics_71001e0820 {
     u32 field_0x0;
     u8 pad_0x4[0x18];
-    UnkStrIdBase field_0x1c;
-    UnkStrIdBase field_0x24;
-    UnkStrIdBase markers[26];  // the profiler marker names
-    UnkStrIdBase passes[28];  // the render pass names
+    StrIdBase field_0x1c;
+    StrIdBase field_0x24;
+    StrIdBase markers[26];  // the profiler marker names
+    StrIdBase passes[28];  // the render pass names
     u8 pad_0x1dc[0x328];
     u64 field_0x504;
     UnkPair_71001e0820 field_0x50c;

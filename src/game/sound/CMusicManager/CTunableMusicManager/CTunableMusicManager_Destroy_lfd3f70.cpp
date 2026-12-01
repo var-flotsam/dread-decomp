@@ -27,7 +27,7 @@ struct UnkMusicEntry_0x60 {
     u8 pad_0x0[0x28];
     UnkMusicPathList paths;                          // 0x28
     u8 pad_0x50[0x8];
-    UnkPooledId<&g_unk_7101d47108> name;                // 0x58
+    UnkPooledId<&g_string_pool> name;                // 0x58
 };
 static_assert(sizeof(UnkMusicEntry_0x60) == 0x60, "UnkMusicEntry_0x60 layout");
 

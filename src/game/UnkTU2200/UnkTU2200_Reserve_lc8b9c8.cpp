@@ -11,7 +11,7 @@
 #include "game/UnkTU2200.h"
 #include "types.h"
 
-using UnkPathIdMember_lc8b9c8 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_lc8b9c8 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The entry's second table (cleared by fn_7100c88920 when the entry is destroyed): taken over on a move.
 struct UnkCutSceneTable_lc8b9c8 {

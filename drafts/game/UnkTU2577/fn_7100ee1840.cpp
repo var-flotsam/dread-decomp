@@ -9,21 +9,21 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
-extern UnkStrIdBase g_unk_71729da9f0[9];
+extern StrIdBase g_unk_71729da9f0[9];
 
 // An id holding the pool's empty string (making the pool if there is none yet).
 struct UnkEmptyStrId_ee1840 : CStrId {
-    UnkEmptyStrId_ee1840() : CStrId(base::global::UnkStrIdInline(), nullptr, false) {}
+    UnkEmptyStrId_ee1840() : CStrId(base::global::StrIdInline(), nullptr, false) {}
 };
 
 // An id built from a string out of line (fn_7100000850), released like CStrId.
 struct UnkBuiltStrId_ee1840 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkBuiltStrId_ee1840(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), str, true);
     }
     ~UnkBuiltStrId_ee1840() { AsId().~CStrId(); }
     CStrId& AsId() { return *reinterpret_cast<CStrId*>(this); }

@@ -13,7 +13,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkFxPooledObject {
     void** vtable;
@@ -32,7 +32,7 @@ void* fn_7100339900(UnkRenderPool* pool, const CFilePathStrId* path, UnkSonarMod
 
 // A node of the manager's map: a path's string and its pool.
 struct UnkFxPoolNode_l846678 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     UnkFxObjectPool* pool;  // 0x8
     u8 pad_0x10[0x10];
     UnkFxPoolNode_l846678* next;  // 0x20
@@ -89,7 +89,7 @@ static inline void Erase(UnkFxTakenList_l846678* list, UnkFxTakenList_l846678::N
 static inline UnkFxPooledObject* Take(UnkFxManager_l846678* self, const CFilePathStrId* path, u32 mode) {
     if (self->pools.buckets.count == 0)
         return nullptr;
-    UnkStringData* key = path->data;
+    StringPoolEntry* key = path->data;
     u32 hash = key->hash[0] ^ key->hash[1];
     UnkMapNode** bucket = &self->pools.buckets.data[hash % self->pools.buckets.capacity];
     if (!bucket)

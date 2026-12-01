@@ -1,15 +1,15 @@
 // The string pool's release: called when a string id's reference count drops to zero. It
 // frees the string's heap copy, then finds the string's node in the pool's chained hash set
 // (keyed by the string's CRC-64, fn_7100001570) and erases it (layouts in
-// base/global/UnkStringPool.h).
+// base/global/StringPool.h).
 #include <new>
 
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 
 using base::global::UnkPoolIter;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 namespace base::global {
 
@@ -38,7 +38,7 @@ inline void UnkPoolFind(UnkPoolIter* it, char* set, u64 key) {
 // NON_MATCHING(minor): block layout of the inlined lookup. The original computes the
 // iterator's `ref` address (sp+0x10) in both branches and stores through it after the join,
 // and stores a not-found result with one `stp`; we fold the address (3 instructions fewer).
-void StringPool_Release(UnkStringPool* pool_, UnkStringData* data_) {
+void StringPool_Release(StringPool* pool_, StringPoolEntry* data_) {
     char* pool = reinterpret_cast<char*>(pool_);
     char* data = reinterpret_cast<char*>(data_);
     // Loaded before the empty-string test, as in the original.

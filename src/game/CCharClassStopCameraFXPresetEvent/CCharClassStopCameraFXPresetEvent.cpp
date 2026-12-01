@@ -8,10 +8,10 @@
 
 struct UnkStopCameraFXPresetEvent {
     u8 pad_0x0[0x10];
-    base::global::UnkStringData* preset;
+    base::global::StringPoolEntry* preset;
 };
 
 void CCharClassStopCameraFXPresetEvent_ForwardPresetToManagerIfSet(UnkStopCameraFXPresetEvent* self) {
-    if (self->preset != &g_unk_7101d47108->empty)
+    if (self->preset != &g_string_pool->empty)
         fn_7100e03a78(g_unk_7101d47310, &self->preset);
 }

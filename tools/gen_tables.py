@@ -26,7 +26,7 @@ diffed, and the result printed. The table's destructor isn't generated: it diffe
 register allocation.
 
 Generating video_map also depends on CFilePathStrId's copy being a defaulted copy of its pointer
-(UnkFilePathStrIdBase), as UnkStrIdBase's is for CStrId: the pointer is then copied as an integer,
+(FilePathStrIdBase), as StrIdBase's is for CStrId: the pointer is then copied as an integer,
 which fixes the operand order of the compare in its copy constructor.
 
 Usage: python tools/gen_tables.py --version 2.1.0
@@ -218,16 +218,16 @@ struct UnkTable_fn_{table_ctor:x};
 // tests in two steps (ref_count is a union member, so the id and count are reloaded).
 template <class Tag>
 struct UnkStrIdHashed {{
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
     ~UnkStrIdHashed() {{
-        if (UnkStringPool* pool = g_unk_7101d47108) {{
+        if (StringPool* pool = g_string_pool) {{
             if (data && data != &pool->empty) {{
                 --data->ref_count;
                 if (data->ref_count == 0) {{
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }}
             }}
             data = &pool->empty;
@@ -256,13 +256,13 @@ template UnkStrIdTable<UnkTable_fn_{table_ctor:x}>::UnkStrIdTable();
 template <class Tag>
 UnkStrIdHashed<Tag>::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag) {{
     data = nullptr;
-    if (!g_unk_7101d47108)
-        UnkEnsureStringPool();
-    data = StringPool_Find(g_unk_7101d47108, hash);
+    if (!g_string_pool)
+        EnsureStringPool();
+    data = StringPool_Find(g_string_pool, hash);
     if (data)
         ++data->ref_count;
     else
-        data = StringPool_Insert(g_unk_7101d47108, hash, str, length, flag);
+        data = StringPool_Insert(g_string_pool, hash, str, length, flag);
 }}
 template UnkStrIdH::UnkStrIdHashed(const char* str, u64 length, u64 hash, bool flag);
 
@@ -436,8 +436,8 @@ struct UnkVideo {{
 
 // A node's copy of an UnkVideo, moved in: the ids are taken over and the source's set to empty.
 struct UnkVideoValue {{
-    UnkStringData* path;
-    UnkStringData* label;
+    StringPoolEntry* path;
+    StringPoolEntry* label;
     u8 unk_0x10;
     u8 unk_0x11;
     u8 unk_0x12;
@@ -446,9 +446,9 @@ struct UnkVideoValue {{
 
     UnkVideoValue(UnkVideo& v) {{
         path = v.path.data;
-        v.path.data = &g_unk_7101d47200->empty;
+        v.path.data = &g_file_path_pool->empty;
         label = v.label.data;
-        v.label.data = &g_unk_7101d47108->empty;
+        v.label.data = &g_string_pool->empty;
         unk_0x10 = v.unk_0x10;
         unk_0x11 = v.unk_0x11;
         unk_0x12 = v.unk_0x12;

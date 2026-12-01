@@ -11,8 +11,8 @@
 #include "types.h"
 
 struct UnkCopyPair_l01e870 {
-    base::UnkPooledStrId<g_unk_7101d47108> id;
-    base::UnkPooledStrId<g_unk_7101d47200> path;
+    base::UnkPooledStrId<g_string_pool> id;
+    base::UnkPooledStrId<g_file_path_pool> path;
 };
 
 static inline void Reserve_l01e870(base::global::CRntVector<UnkCopyPair_l01e870>* self, u32 n) {

@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -18,9 +18,9 @@
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::UnkReflAttrKey;
@@ -113,7 +113,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
         field_0x0 = nullptr;
         type = nullptr;
         kind = 2;
-        fn_71000a18d4(this, base::reflection::UnkReflTypeOf<T>::Get(), &value, true);
+        fn_71000a18d4(this, base::reflection::ValueType<T>(), &value, true);
     }
     UnkOwnedValue_l0f17c8(UnkOwnedValue_l0f17c8&& other) { fn_71000a179c(this, &other); }
     ~UnkOwnedValue_l0f17c8() { fn_71000a1c60(this); }
@@ -142,18 +142,18 @@ struct UnkAttrSet_l0f17c8 {
 
 // A string id made from a string's text out of line, released like CStrId.
 struct UnkTextStrId_l0f17c8 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l0f17c8(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l0f17c8() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -217,7 +217,7 @@ bool fn_71000f17c8(UnkTypedRefWriter* self) {
     if (names_value.type) {
         const auto* names = static_cast<const CRntVector<CRntString>*>(UnkOwnedValue_l0f17c8::Address(names_value));
         if (names->count > depth &&
-            StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(&names->data[depth])), g_unk_710162e2ed)) {
+            StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(&names->data[depth])), g_empty_text)) {
             UnkTextStrId_l0f17c8 name(names->data[depth]);
             void* owner = fn_71000978e4(reinterpret_cast<char*>(cls), name.Id());
 

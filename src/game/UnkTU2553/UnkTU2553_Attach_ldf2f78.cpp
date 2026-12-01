@@ -26,11 +26,11 @@ struct UnkScriptName_ldf2f78 {
     UnkScriptNameData_ldf2f78* data;
 
     bool IsEmpty() const {
-        return data == reinterpret_cast<UnkScriptNameData_ldf2f78*>(&g_unk_7101d47108->empty);
+        return data == reinterpret_cast<UnkScriptNameData_ldf2f78*>(&g_string_pool->empty);
     }
     const char* CStr() const {
         ++data->use_count;
-        return data->str ? data->str : g_unk_710162e2ed;
+        return data->str ? data->str : g_empty_text;
     }
 };
 
@@ -70,7 +70,7 @@ void fn_7100df2f78(UnkAttachOwner_ldf2f78* self, void* arg, s32 event) {
         ResetRef(&self->handle);
         fn_7101199818(g_unk_7101d47330, self);
         if (!self->callback.IsEmpty())
-            fn_7100000790(self->callback.CStr(), g_unk_710162e2ed, false);
+            fn_7100000790(self->callback.CStr(), g_empty_text, false);
         return;
     }
 

@@ -35,7 +35,7 @@ UnkLabelVec2 fn_71011b80b8(s32 key, const UnkLabelVec2& v) {
 // the object at +0x8 and the chain at +0x20; ids hash by their data's 64-bit hash at +0x30, the two
 // halves xored, modulo the divisor at +0x114).
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkGuiPathKeyData {
     u8 pad_0x0[0x30];
@@ -86,7 +86,7 @@ void* fn_71011b8470(UnkGuiPathCache* self, const CFilePathStrId* key);
 // pass it in x1), so it must be declared or the port drops it (tools/forwarded_args.py).
 void* CGUIManager_GetOrLoadCachedByPath(UnkGuiPathCache* self, const base::global::CStrId* name) {
     CFilePathStrId key = fn_71011b85fc(self, name);
-    if (key.data == &g_unk_7101d47200->empty)
+    if (key.data == &g_file_path_pool->empty)
         return nullptr;
     if (UnkGuiPathNode* n = self->map.Find(reinterpret_cast<UnkGuiPathKeyData*>(key.data)))
         return n->value;

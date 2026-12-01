@@ -14,7 +14,7 @@ extern CStrId g_unk_7172763718 __attribute__((visibility("hidden")));
 
 struct UnkMainMenuComposition_ovb0126 {
     u8 pad_0x0[0x130];
-    base::global::UnkStringData* name;
+    base::global::StringPoolEntry* name;
 };
 
 struct UnkMainMenuAnimated_ovb0126 {

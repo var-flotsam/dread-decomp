@@ -47,8 +47,8 @@ void fn_7100878d94();
 void fn_7100878dd4();
 void CActivatableComponent::refl_AddAttributes(CClass*) {}
 void CActivatableComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("Activate", &base::reflection::TypeObject<void>::object, 0, fn_7100878d94);
-    DREAD_REFLECTED_FUNCTION_OF("Deactivate", &base::reflection::TypeObject<void>::object, 0, fn_7100878dd4);
+    DREAD_REFLECTED_FUNCTION_OF("Activate", &base::reflection::TypeObject<void>::object, ByValue, fn_7100878d94);
+    DREAD_REFLECTED_FUNCTION_OF("Deactivate", &base::reflection::TypeObject<void>::object, ByValue, fn_7100878dd4);
 }
 bool CActivatableComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CActivatableComponent::refl_Hash() { return -1; }

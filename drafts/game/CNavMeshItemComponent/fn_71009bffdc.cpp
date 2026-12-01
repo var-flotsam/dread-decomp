@@ -174,7 +174,7 @@ static inline bool OwnerLifeIs(UnkNavMeshItem_l9bffdc* self) {
 
 static inline const UnkQualifiedId& NodesQualifiedId() {
     UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(g_unk_717273e210.field_0x10);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&g_unk_717273e210), g_unk_7101d470e0);
     return qid;
 }

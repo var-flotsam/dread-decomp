@@ -68,7 +68,7 @@ struct UnkStringList_l02e6e0 {
     }
 };
 
-static inline const char* Text_l02e6e0(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* Text_l02e6e0(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 // A buffer from the default allocator, freed when it goes out of scope.
 template <class T>

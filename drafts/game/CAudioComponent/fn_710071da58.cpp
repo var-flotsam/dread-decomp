@@ -12,7 +12,7 @@
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::ReflectedObject;
 
 // As src/game/CAudioComponent/CAudioComponent_Sounds_ovb0015.cpp has them.
@@ -123,9 +123,9 @@ void fn_710071da58(UnkAudioComponent_l71da58* self) {
             ++it;
             continue;
         }
-        if (it->name.data != &g_unk_7101d47108->empty) {
+        if (it->name.data != &g_string_pool->empty) {
             for (UnkAudioLink_l71da58 *link = self->links, *end = link + self->link_count; link != end; ++link) {
-                if (link->name.data == &g_unk_7101d47108->empty || link->path.data == &g_unk_7101d47200->empty)
+                if (link->name.data == &g_string_pool->empty || link->path.data == &g_file_path_pool->empty)
                     continue;
                 ReflectedObject* resource = link->resource;
                 if (!resource || !fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()))

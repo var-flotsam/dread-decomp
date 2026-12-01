@@ -118,10 +118,10 @@ struct UnkIdPair;
 // CFilePathStrId's copy constructor with the pointer assigned in the body (the original loads it
 // after the record's address is formed).
 struct UnkPathId_ovb0039 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkPathId_ovb0039(const UnkPathId_ovb0039& other) {
         data = other.data;
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
 };
@@ -154,9 +154,9 @@ struct UnkSoundPairList_ovb0039 {
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
 static inline void CopyId(CStrId* dst, const CStrId* src) {
-    base::global::UnkStringData* data = src->data;
+    base::global::StringPoolEntry* data = src->data;
     dst->data = data;
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

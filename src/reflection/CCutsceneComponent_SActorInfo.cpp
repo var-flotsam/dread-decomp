@@ -39,7 +39,7 @@ namespace CCutsceneComponent::SActorInfo {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sId", 0x30);
-    DREAD_REFLECTED_FUNCTION_OF("_m_lnkActor_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x101, fn_71007ad0ec);
+    DREAD_REFLECTED_FUNCTION_OF("_m_lnkActor_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByConstReference, fn_71007ad0ec);
     DREAD_REFLECTED_FUNCTION("_m_lnkActor_SetterFunction")
         fn_71007a2ac8(fn, "_m_lnkActor_SetterFunction");
     CVariable* field1 = AddReflectedField(cls, CStrId("lnkActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
@@ -303,10 +303,10 @@ using base::reflection::CFunction;
 void fn_71007abea0();
 void fn_71007abef0();
 void fn_71007a13a4(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_71007abea0);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007abea0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", CCutsceneComponent::SActorInfo::refl_GetClass(), 0x1, fn_71007abef0);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", CCutsceneComponent::SActorInfo::refl_GetClass(), ByReference, fn_71007abef0);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), CCutsceneComponent::SActorInfo::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -318,10 +318,10 @@ using base::reflection::CFunction;
 void fn_71007ac010();
 void fn_71007ac060();
 void fn_71007a1994(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_71007ac010);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007ac010);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", CCutsceneComponent::SActorInfo::refl_GetClass(), 0x101, fn_71007ac060);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", CCutsceneComponent::SActorInfo::refl_GetClass(), ByConstReference, fn_71007ac060);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), CCutsceneComponent::SActorInfo::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }

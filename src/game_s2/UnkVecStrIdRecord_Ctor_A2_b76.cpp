@@ -9,11 +9,11 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkVecStrIdRecord_A2_b76 {
     base::global::CRntVector<void*> field_0x0;
-    UnkStringData* field_0x28;
+    StringPoolEntry* field_0x28;
 };
 
 void fn_71003eea0c_A2_b76(UnkVecStrIdRecord_A2_b76* self) asm("_Z13fn_71003eea0cv");
@@ -21,7 +21,7 @@ void fn_71003eea0c_A2_b76(UnkVecStrIdRecord_A2_b76* self) {
     __builtin_memset(self, 0, sizeof(*self));
     new (&self->field_0x0) base::global::CRntVector<void*>(0xf);
     self->field_0x28 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x28 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x28 = &g_string_pool->empty;
 }

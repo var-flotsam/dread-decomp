@@ -40,7 +40,7 @@ struct UnkSelf;
 
 template <class T>
 static inline bool IsSet(T* data) {
-    return reinterpret_cast<u64>(data) != reinterpret_cast<u64>(&g_unk_7101d47108->empty);
+    return reinterpret_cast<u64>(data) != reinterpret_cast<u64>(&g_string_pool->empty);
 }
 
 void fn_7100393378(UnkWaitAction_b0105* self) {
@@ -59,7 +59,7 @@ void fn_7100393378(UnkWaitAction_b0105* self) {
         ++self->name->uses;
         const char* name = self->name->text;
         fn_710013c7e0(registry, group, name, &self->time);
-    } else if (self->key.data != &g_unk_7101d47108->empty) {
+    } else if (self->key.data != &g_string_pool->empty) {
         fn_7100394e2c(reinterpret_cast<UnkSelf*>(self), &self->key, &self->time);
     }
     self->field_0x51 = self->field_0x50;

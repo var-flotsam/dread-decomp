@@ -25,7 +25,7 @@ void CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_AddAttributes(CClass*
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Camera", true));
 }
 void CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sBone_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), 0x101, fn_7100c47e64);
+    DREAD_REFLECTED_FUNCTION_OF("_sBone_GetterFunction", &base::reflection::PrimitiveType<base::global::CName>::Get(), ByConstReference, fn_7100c47e64);
     DREAD_REFLECTED_FUNCTION("_sBone_SetterFunction")
         fn_7100c47bb8(fn, "_sBone_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CName, "sBone", (DefaultValue, base::global::CName("")));

@@ -82,7 +82,7 @@ void fn_7100926cd4(UnkMaterialFXComponent_l926cd4* self, const UnkMaterialFXRequ
     if (!holder || !holder->source)
         return;
     UnkMaterialFXSource_l926cd4* source = holder->source;
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         u32 index = -1;
         u64 key = id.data->Key();
         if (fn_7100199d88(source->lookup->table, &key, &index))

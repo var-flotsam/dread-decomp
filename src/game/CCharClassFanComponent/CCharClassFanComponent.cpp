@@ -6,7 +6,7 @@
 #include "game/CCharClassComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStruct_71008bca30;
 extern void* g_unk_7101a7b560[];
@@ -17,7 +17,7 @@ struct UnkFanDef {
     bool field_0x58;
     u8 pad_0x59[0x7];
     u64 field_0x60;
-    UnkStringData* field_0x68;
+    StringPoolEntry* field_0x68;
 };
 
 void fn_710087f474(UnkFanDef* self) {
@@ -25,11 +25,11 @@ void fn_710087f474(UnkFanDef* self) {
     self->field_0x58 = true;
     self->field_0x60 = 0;
     self->vtable = g_unk_7101a7b560 + 2;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    self->field_0x60 = (u64)&g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    self->field_0x60 = (u64)&g_file_path_pool->empty;
     self->field_0x68 = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    self->field_0x68 = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    self->field_0x68 = &g_file_path_pool->empty;
 }

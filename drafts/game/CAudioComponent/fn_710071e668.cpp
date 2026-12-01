@@ -200,7 +200,7 @@ static void Play_l71e668(UnkAudio_l71e668* self, UnkSoundEntry_l71e668* entry, b
     request.volume = entry->volume * self->volumes[entry->volume_index];
     request.field_0x10 = self->values[request.field_0x0];
     request.loop = entry->loop;
-    if (entry->ids.id.data == &g_unk_7101d47108->empty || entry->ids.path.data == &g_unk_7101d47200->empty) {
+    if (entry->ids.id.data == &g_string_pool->empty || entry->ids.path.data == &g_file_path_pool->empty) {
         entry->handle = CAudioComponent_PlaySoundWithLimitCheck(reinterpret_cast<UnkAudio_b50*>(self),
                                       reinterpret_cast<const UnkSoundRequest_b50*>(&request));
     } else if (!self->CanPlay()) {
@@ -298,7 +298,7 @@ void fn_710071e668(UnkAudio_l71e668* self, UnkSoundEntry_l71e668* entry, f32 dt)
     if (!sound)
         return;
     for (UnkPresetRecord_l71e668 *r = self->records, *e = r + self->record_count; r != e; ++r) {
-        if (r->ids.id.data == &g_unk_7101d47108->empty || r->ids.path.data == &g_unk_7101d47200->empty)
+        if (r->ids.id.data == &g_string_pool->empty || r->ids.path.data == &g_file_path_pool->empty)
             continue;
         ReflectedObject* preset = r->preset;
         if (!preset || !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))

@@ -6,7 +6,7 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using FilePathMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using FilePathMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkSlotValue_l1a8d38 {
     u64 field_0x0;

@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkObject_71003ad278;
 void fn_71003ad278(UnkObject_71003ad278* self);
@@ -38,13 +38,13 @@ struct UnkCooldownXIdBlock_l4d048c {
 extern UnkCooldownXIdBlock_l4d048c g_unk_71726d86d8 __attribute__((visibility("hidden")));
 
 // A record's id: copied and assigned as a CStrId, released by the record's destructor (fn_71004d0b00).
-struct UnkPartId_l4d048c : base::global::UnkStrIdBase {
-    UnkPartId_l4d048c(const UnkStrIdBase& other) : UnkStrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+struct UnkPartId_l4d048c : base::global::StrIdBase {
+    UnkPartId_l4d048c(const StrIdBase& other) : StrIdBase(other) {
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkPartId_l4d048c(const UnkPartId_l4d048c& other) : UnkPartId_l4d048c(static_cast<const UnkStrIdBase&>(other)) {}
-    CStrId& Id() { return static_cast<CStrId&>(static_cast<UnkStrIdBase&>(*this)); }
+    UnkPartId_l4d048c(const UnkPartId_l4d048c& other) : UnkPartId_l4d048c(static_cast<const StrIdBase&>(other)) {}
+    CStrId& Id() { return static_cast<CStrId&>(static_cast<StrIdBase&>(*this)); }
 };
 
 struct UnkCooldownXIds_l4d048c {
@@ -104,7 +104,7 @@ static inline void Add(UnkCooldownXParts_l4d048c* parts, const UnkCooldownXPart_
     if (parts->count == parts->capacity)
         fn_71004d559c(reinterpret_cast<base::global::CRntSmallDictionary<CStrId, UnkCooldownXRecord_l4d559c>*>(parts),
                       parts->count + parts->step);
-    new (&parts->keys[parts->count]) CStrId(static_cast<const CStrId&>(static_cast<const base::global::UnkStrIdBase&>(part.names.ids[0])));
+    new (&parts->keys[parts->count]) CStrId(static_cast<const CStrId&>(static_cast<const base::global::StrIdBase&>(part.names.ids[0])));
     new (&parts->values[parts->count]) UnkCooldownXPart_l4d048c(part);
     ++parts->count;
 }
@@ -117,7 +117,7 @@ void fn_71004d048c(UnkCooldownXAI_l4d048c* self) {
     self->field_0x15654 = false;
     self->parts.Clear();
     for (u32 slot = 0; slot < 4; ++slot) {
-        UnkStringData* name = g_unk_71726d8710.data;
+        StringPoolEntry* name = g_unk_71726d8710.data;
         UnkActorDefFactory* factory = g_unk_71726a0220;
         ++name->reads;
         UnkCooldownXDefType_l4d048c type;

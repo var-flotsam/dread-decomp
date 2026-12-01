@@ -8,8 +8,8 @@
 #include "game/UnkTU2640.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkPathRecord_ovb0214 {
     UnkPathIdTwoStep id;

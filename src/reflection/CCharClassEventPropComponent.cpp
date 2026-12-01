@@ -46,7 +46,7 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventPropComponent, CCharClassComponent
 void fn_71007dcd08();
 void CEventPropComponent::refl_AddAttributes(CClass*) {}
 void CEventPropComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("LaunchEvent", &base::reflection::TypeObject<void>::object, 0, fn_71007dcd08);
+    DREAD_REFLECTED_FUNCTION_OF("LaunchEvent", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dcd08);
 }
 bool CEventPropComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CEventPropComponent::refl_Hash() { return -1; }

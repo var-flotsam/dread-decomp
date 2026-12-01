@@ -293,7 +293,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
         fn_71011eec70(self);
         s32 page_runs = CLabel_GetVisibleLineCount(reinterpret_cast<UnkLabelFontView_b52*>(self));
         UnkGuiRoot** root = &g_unk_717271e8f8;
-        if (!self->font && State(self)->field_0x38 != 0x7fffffff && self->font_id.data != &g_unk_7101d47108->empty)
+        if (!self->font && State(self)->field_0x38 != 0x7fffffff && self->font_id.data != &g_string_pool->empty)
             self->font = static_cast<UnkFrameOwner*>(CGUIManager_GetOrLoadCachedByPath(*root, &self->font_id));
         UnkFrameOwner* font = self->font;
         UnkLabelSkin* skin =

@@ -4,7 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 char* fn_7100d45754(char* p0);
 
@@ -25,7 +25,7 @@ struct UnkRecord {
     u8 pad_0x8[8];
     void* owner;
     u64 field_0x18;
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkRecordNode {
@@ -75,10 +75,10 @@ UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledSt
         }
     }
     rec->owner = owner;
-    UnkStringData* cur = rec->name;
+    StringPoolEntry* cur = rec->name;
     if (cur != name->data) {
-        UnkStringData* incoming = name->data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* incoming = name->data;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (incoming != empty) {
             incoming->ref_count++;
             cur = rec->name;
@@ -86,7 +86,7 @@ UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledSt
         if (cur != empty) {
             cur->ref_count--;
             if (rec->name->ref_count == 0)
-                StringPool_Release(g_unk_7101d47108, rec->name);
+                StringPool_Release(g_string_pool, rec->name);
         }
         __builtin_memcpy(&rec->name, &incoming, sizeof(incoming));
     }

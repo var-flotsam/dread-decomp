@@ -53,7 +53,7 @@ void CAttackAction_StartAttack(UnkAttackAction_ovb0128* self) {
     self->started = false;
     // A copy of the string at +0x30 (only its string part is read).
     UnkAttackName_ovb0128 name(*reinterpret_cast<const UnkAttackName_ovb0128*>(&self->name));
-    if (self->name_property.data != &g_unk_7101d47108->empty)
+    if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
     UnkAttackAI_ovb0128* ai = self->actor ? self->actor->ai : nullptr;

@@ -5,7 +5,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHashedStr_71011b8724 {
     u8 pad_0x0[0x30];
@@ -14,7 +14,7 @@ struct UnkHashedStr_71011b8724 {
 };
 
 struct UnkNode_71011b8724 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     u8 value[0x50];            // +0x8
     UnkNode_71011b8724* next;  // +0x58
 };

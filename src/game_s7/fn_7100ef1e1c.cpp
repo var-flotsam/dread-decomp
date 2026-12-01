@@ -7,8 +7,8 @@
 #include "game/UnkIdVector.h"
 #include "game/UnkNamedIds.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100ef1e1c(UnkNamedIds* self) {
     self->~UnkNamedIds();

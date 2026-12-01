@@ -12,8 +12,8 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkStruct_71005077f8;
 struct UnkGrabAttack_b59a3;
@@ -64,14 +64,14 @@ void fn_710050d07c(UnkGrabAttack_A3_b68* self) {
     self->field_0x6c0 = -1.0f;
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
-    UnkStringData* data = id.data;
-    if (data != &g_unk_7101d47108->empty)
+    StringPoolEntry* data = id.data;
+    if (data != &g_string_pool->empty)
         fn_710050a500(reinterpret_cast<UnkGrabAttack_b59a3*>(self), reinterpret_cast<const UnkGrabId_b59a3*>(&id));
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = &pool->empty;
@@ -88,14 +88,14 @@ void fn_710050eca0(UnkGrabAttack_A3_b68* self) {
     UnkStruct_7101176ea8* anim = player->field_0x220;
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
-    UnkStringData* data = id.data;
+    StringPoolEntry* data = id.data;
     auto* entry = static_cast<UnkAnimEntry_A3_b68*>(
         fn_7101176d34(anim, *reinterpret_cast<void**>(reinterpret_cast<char*>(data) + 0x30)));
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = &pool->empty;

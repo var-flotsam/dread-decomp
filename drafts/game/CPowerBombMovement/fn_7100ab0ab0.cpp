@@ -219,7 +219,7 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         f32 t = self->radius / tunables.field_0x28;
         {
             base::global::CRntString curve("aaaaqq");
-            t = fn_7100076020(t, curve.data ? curve.data : g_unk_710162e2ed);
+            t = fn_7100076020(t, curve.data ? curve.data : g_empty_text);
         }
         self->field_0x4c4 = t * self->radius;
         fn_7100ab0fdc(self, self->field_0x4c4);

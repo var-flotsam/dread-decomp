@@ -189,7 +189,7 @@ bool fn_71008567ec(UnkPowerBombGun_l8567ec* self) {
 
     if (self->owner && self->owner->script) {
         ++self->script_name.data->reads;
-        fn_7100305088(self->owner->script, self->script_name.data->text, g_unk_710162e2ed);
+        fn_7100305088(self->owner->script, self->script_name.data->text, g_empty_text);
     }
 
     UnkWeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor));

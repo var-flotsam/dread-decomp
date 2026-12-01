@@ -99,7 +99,7 @@ s32 fn_7100dfeb10(UnkGameManager* manager, bool flag) {
     CRntString name(self->field_0x7f0);
     self->SetPending(self->field_0x1ac0, &self->field_0x1ab0);
     UnkUserDataOwner* owner = Singleton_dfeb10<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308);
-    CRntString none(g_unk_710162e2ed);
+    CRntString none(g_empty_text);
     return fn_71012034b0(owner, 0, &self->field_0x7f0, &name, &blackboards, true,
                          reinterpret_cast<void (*)()>(&fn_7100df7468), flag, &none);
 }

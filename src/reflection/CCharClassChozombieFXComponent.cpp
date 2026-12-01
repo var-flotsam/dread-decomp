@@ -19,7 +19,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassChozombieFXComponent::refl_AddAttributes(CClass*) {}
 void CCharClassChozombieFXComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CCharClassChozombieFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "", true)));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CCharClassChozombieFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "", true)));
     DREAD_REFLECTED_FIELD(f32, "fScale", offsetof(CCharClassChozombieFXComponent, fScale), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(base::math::CVector3D, "vRotation", offsetof(CCharClassChozombieFXComponent, vRotation), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
     DREAD_REFLECTED_FIELD(f32, "fInstanceLifeTime", offsetof(CCharClassChozombieFXComponent, fInstanceLifeTime), (DefaultValue, 4.0f));

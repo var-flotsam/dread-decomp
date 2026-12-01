@@ -66,7 +66,7 @@ void fn_7100fb9564(void* object) {
 void fn_7100b02384(UnkMissionLogTarget_ovb0079* self);
 
 // The target's id slot taking a temporary's id (the move assignment, with the temporary's release folded away).
-struct UnkIdSlot_ovb0215 : base::global::UnkStrIdBase {
+struct UnkIdSlot_ovb0215 : base::global::StrIdBase {
     void Take(base::global::UnkStrId& other) { MoveFrom(other); }
 };
 

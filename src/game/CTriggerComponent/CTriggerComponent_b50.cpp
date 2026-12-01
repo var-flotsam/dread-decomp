@@ -20,8 +20,8 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     fn_7100de9540(g_unk_7101d47310, &g_unk_717274e4d0, reinterpret_cast<UnkWeakTarget*>(self));
     char* m = self + 0x280;
-    base::global::UnkStringData* d =
-        *reinterpret_cast<base::global::UnkStringData* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
+    base::global::StringPoolEntry* d =
+        *reinterpret_cast<base::global::StringPoolEntry* const*>(*reinterpret_cast<char**>(self + 0x18) + 0x30);
     {
         union Id {
             base::global::CStrId id;
@@ -29,7 +29,7 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
             ~Id() { id.~CStrId(); }
         } u;
         u.id.data = d;
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a5e2f4>(
             reinterpret_cast<base::reflection::UnkReflRegistryMap*>(m), u.id);

@@ -6,7 +6,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHandleArray {
     UnkWeakHandle** data;

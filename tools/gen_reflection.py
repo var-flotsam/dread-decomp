@@ -375,7 +375,7 @@ def analyse(orig: asmdiff.Original, g: Getter, getters: set[int], ref_sig: str,
             if t in getters and t != g.address:
                 g.parent = t
             elif t == gen_types.KIND_HASH:
-                # The name's constructor is inlined (base::global::UnkStrIdInline): a few base
+                # The name's constructor is inlined (base::global::StrIdInline): a few base
                 # library getters. Their files are verified by compiling them.
                 g.inline_name = True
             elif inits and t in inits:
@@ -450,7 +450,7 @@ STRH_B2_X19 = 0x79000000 | (0xB2 // 2) << 10 | 19 << 5  # strh wN, [x19, #0xb2]
 
 
 def initialiser_candidates(orig: asmdiff.Original) -> list[int]:
-    """Functions that store a reflected function's u16 at +0xb2 through x19."""
+    """Functions that store a reflected function's two flags at +0xb2 (one 16-bit store) through x19."""
     out = []
     for a, size in sorted(orig.sizes.items()):
         if a in HAND_WRITTEN:
@@ -1066,11 +1066,13 @@ def functions_by_macro(text: str) -> str:
     return with_include(new, '#include "base/reflection/ReflectedFields.h"') if new != text else text
 
 
-# A reflected function described in place (tools/refl_attrs.py): its name, return type, flags and invoker.
+# A reflected function described in place (tools/refl_attrs.py): its name, return type, the two flags that say
+# how it gives its result (one word of the macro: refl_attrs.RESULT_WORDS) and invoker.
 DESCRIPTION_RE = re.compile(r'^(\s*)DREAD_REFLECTED_FUNCTION\(("(?:[^"\\]|\\.)*")\) \{\n'
                             r'\s*fn->name = base::global::UnkStrId\(\2, true\);\n'
                             r'\s*fn->return_type = ?([^;\n]+);\n'
-                            r'\s*fn->field_0xb2 = (\w+);\n'
+                            r'\s*fn->returns_reference = (true|false);\n'
+                            r'\s*fn->returns_const = (true|false);\n'
                             r'\s*fn->field_0x40 = nullptr;\n'
                             r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n'
                             r'(\1\}\n)?', re.M)
@@ -1091,22 +1093,27 @@ def functions_in_one_line(text: str) -> str:
     """`text` with each reflected function described in place written DREAD_REFLECTED_FUNCTION_OF (one line, when
     the description is all its registration does) or DREAD_REFLECTED_FUNCTION_DESCRIPTION at the head of its
     block (base/reflection/ReflectedFields.h); the macros expand to the same statements."""
+    def word(reference: str, const: str) -> str:
+        return refl_attrs.RESULT_WORDS[reference == "true", const == "true"]
+
     def one(m: re.Match) -> str:
-        indent, name, ret, flags, invoker, close = m.groups()
-        args = f"{name}, {macro_argument(ret.strip())}, {flags}, {invoker}"
+        indent, name, ret, reference, const, invoker, close = m.groups()
+        args = f"{name}, {macro_argument(ret.strip())}, {word(reference, const)}, {invoker}"
         if close:
             return f"{indent}DREAD_REFLECTED_FUNCTION_OF({args});\n"
         return f"{indent}DREAD_REFLECTED_FUNCTION({name}) {{\n{indent}    DREAD_REFLECTED_FUNCTION_DESCRIPTION({args});\n"
     new = DESCRIPTION_RE.sub(one, text)
     new = INIT_DESCRIPTION_RE.sub(lambda m: f"{m.group(1)}DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, "
-                                             f"{macro_argument(m.group(2).strip())}, {m.group(3)}, {m.group(4)});\n", new)
+                                             f"{macro_argument(m.group(2).strip())}, {word(m.group(3), m.group(4))}, "
+                                             f"{m.group(5)});\n", new)
     return with_include(new, '#include "base/reflection/ReflectedFields.h"') if new != text else text
 
 
 # The same description in an out-of-line initialiser, `void fn_<addr>(CFunction* fn, const char* name)`.
 INIT_DESCRIPTION_RE = re.compile(r'^(\s*)fn->name = base::global::UnkStrId\(name, true\);\n'
                                  r'\s*fn->return_type = ?([^;\n]+);\n'
-                                 r'\s*fn->field_0xb2 = (\w+);\n'
+                                 r'\s*fn->returns_reference = (true|false);\n'
+                                 r'\s*fn->returns_const = (true|false);\n'
                                  r'\s*fn->field_0x40 = nullptr;\n'
                                  r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n', re.M)
 

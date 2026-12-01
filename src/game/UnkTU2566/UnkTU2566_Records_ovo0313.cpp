@@ -9,8 +9,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 #define HIDDEN __attribute__((visibility("hidden")))
 
@@ -26,7 +26,7 @@ struct UnkMmOwner_o0313 {
 
 void fn_7100e95130(UnkMapData* map, u64 id) {
     UnkMmOwner_o0313* self = (UnkMmOwner_o0313*)map;
-    if (self->field_0x110.data == &g_unk_7101d47108->empty)
+    if (self->field_0x110.data == &g_string_pool->empty)
         return;
     const CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
     if (self->field_0x110.data != current->data)
@@ -37,7 +37,7 @@ void fn_7100e95130(UnkMapData* map, u64 id) {
 
 // A string id (released in two steps) and five words; 0x20 bytes.
 struct UnkIdRecord_o0313 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;
@@ -46,12 +46,12 @@ struct UnkIdRecord_o0313 {
     u32 pad_0x1c;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id && id != &pool->empty) {
                 --id->ref_count;
                 if (id->ref_count == 0) {
                     StringPool_Release(pool, id);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id = &pool->empty;
@@ -77,7 +77,7 @@ UnkIdRecord_o0313* fn_7100e98348(UnkIdRecordTable_o0313* self, UnkIdRecord_o0313
         UnkIdRecord_o0313* dst = &self->records[index];
         UnkIdRecord_o0313* src = &self->records[last];
         dst->id = src->id;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         src->id = empty;
         dst->field_0x8 = src->field_0x8;
         dst->field_0xc = src->field_0xc;

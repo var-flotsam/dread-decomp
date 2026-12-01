@@ -38,31 +38,31 @@ void fn_71011fe3d8();
 void fn_71011fc8f4(CFunction* fn, const char* name);
 void GUI::CSpriteGrid::refl_AddAttributes(CClass*) {}
 void GUI::CSpriteGrid::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_Image_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), 0x101, fn_71011fde04);
+    DREAD_REFLECTED_FUNCTION_OF("_Image_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_71011fde04);
     DREAD_REFLECTED_FUNCTION("_Image_SetterFunction")
         fn_71011fc00c(fn, "_Image_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "Image");
-    DREAD_REFLECTED_FUNCTION_OF("_CellDefaultSpriteSheetItem_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_71011fdf34);
+    DREAD_REFLECTED_FUNCTION_OF("_CellDefaultSpriteSheetItem_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011fdf34);
     DREAD_REFLECTED_FUNCTION("_CellDefaultSpriteSheetItem_SetterFunction")
         fn_71011fc188(fn, "_CellDefaultSpriteSheetItem_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "CellDefaultSpriteSheetItem");
-    DREAD_REFLECTED_FUNCTION_OF("_GridSizeX_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011fe028);
+    DREAD_REFLECTED_FUNCTION_OF("_GridSizeX_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011fe028);
     DREAD_REFLECTED_FUNCTION("_GridSizeX_SetterFunction")
         fn_71011fc304(fn, "_GridSizeX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "GridSizeX");
-    DREAD_REFLECTED_FUNCTION_OF("_GridSizeY_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011fe114);
+    DREAD_REFLECTED_FUNCTION_OF("_GridSizeY_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011fe114);
     DREAD_REFLECTED_FUNCTION("_GridSizeY_SetterFunction")
         fn_71011fc480(fn, "_GridSizeY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "GridSizeY");
-    DREAD_REFLECTED_FUNCTION_OF("_CellSizeX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71011fe200);
+    DREAD_REFLECTED_FUNCTION_OF("_CellSizeX_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011fe200);
     DREAD_REFLECTED_FUNCTION("_CellSizeX_SetterFunction")
         fn_71011fc5fc(fn, "_CellSizeX_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CellSizeX");
-    DREAD_REFLECTED_FUNCTION_OF("_CellSizeY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71011fe2ec);
+    DREAD_REFLECTED_FUNCTION_OF("_CellSizeY_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011fe2ec);
     DREAD_REFLECTED_FUNCTION("_CellSizeY_SetterFunction")
         fn_71011fc778(fn, "_CellSizeY_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CellSizeY");
-    DREAD_REFLECTED_FUNCTION_OF("_BlendMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_71011fe3d8);
+    DREAD_REFLECTED_FUNCTION_OF("_BlendMode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011fe3d8);
     DREAD_REFLECTED_FUNCTION("_BlendMode_SetterFunction")
         fn_71011fc8f4(fn, "_BlendMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "BlendMode");

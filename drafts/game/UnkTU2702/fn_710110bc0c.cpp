@@ -186,7 +186,7 @@ static inline UnkAttackEntry_l10bc0c* EntryFor(UnkAttack_l10bc0c* attack, u32 id
 static inline bool SameAttack(UnkAttack_l10bc0c* a, UnkAttack_l10bc0c* b) {
     if (a == b)
         return true;
-    return a->def->group.data != &g_unk_7101d47108->empty && a->def->group.data == b->def->group.data;
+    return a->def->group.data != &g_string_pool->empty && a->def->group.data == b->def->group.data;
 }
 
 static inline f32 RandomRange(f32 min, f32 max) {

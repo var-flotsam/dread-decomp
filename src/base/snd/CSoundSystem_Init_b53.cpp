@@ -7,7 +7,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using base::snd::UnkSoundSystemATK;
 
 bool fn_71000f7800(UnkSoundSystemATK* self);
@@ -17,6 +17,6 @@ void fn_7100107a04(u8* self) {
     fn_71000668f8(reinterpret_cast<nn::os::MutexType*>(self + 0x400920));
     UnkSoundSystemATK* atk = reinterpret_cast<UnkSoundSystemATK*>(self + 8);
     fn_71000f7800(atk);
-    CFilePathStrId package(UnkStrIdInline(), "packs/system/system.pkg", true);
+    CFilePathStrId package(StrIdInline(), "packs/system/system.pkg", true);
     fn_7100100804(atk, package);
 }

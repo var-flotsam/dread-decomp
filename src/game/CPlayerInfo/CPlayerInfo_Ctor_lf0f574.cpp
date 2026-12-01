@@ -23,7 +23,7 @@ struct UnkPlayerInfo_lf0f574 {
 
 void fn_7100f0f574(UnkPlayerInfo_lf0f574* self) {
     self->vtable = g_unk_7101caa4b0 + 2;
-    new (&self->field_0x8) base::global::CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x8) base::global::CStrId(g_empty_text, true);
     new (&self->field_0x10) base::global::CRntVector<UnkPlayerInfoElem_lf0f574>(5);
     self->field_0x10.Reserve(20);
 }

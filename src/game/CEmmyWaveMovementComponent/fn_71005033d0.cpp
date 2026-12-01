@@ -6,11 +6,11 @@ using namespace unk_static_init;
 
 struct UnkStatics_71005033d0 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
     UnkFilePathStrIdBase field_0x28;
     UnkFilePathStrIdBase field_0x30;
-    UnkStrIdBase field_0x38;
+    StrIdBase field_0x38;
     u8 pad_0x40[0x8];
     f32 field_0x48[2];
     bool field_0x50;

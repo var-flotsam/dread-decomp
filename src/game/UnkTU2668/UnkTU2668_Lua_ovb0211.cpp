@@ -154,7 +154,7 @@ struct UnkInlineString_710109c6d0 {
 };
 
 void fn_710109c6d0(CRntString* name, UnkInlineString_710109c6d0* out) {
-    CRntString_AssignCString(out->Str(), g_unk_710162e2ed);
+    CRntString_AssignCString(out->Str(), g_empty_text);
     s32 dot = CRntString_FindLastChar(name, '.', -1);
     if (dot < 0)
         return;

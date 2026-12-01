@@ -22,9 +22,9 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // A localized text (0x20 bytes: the UTF-32 characters at +0x8, null when empty, and their count at
 // +0x10), with its constructors and destructor.
@@ -33,19 +33,19 @@ static_assert(sizeof(UnkLanguageText) == 0x20, "UnkLanguageText placeholder layo
 // A node's key: a string id released in two steps (the original reloads the id and its count after
 // the decrement).
 struct UnkLanguageKey {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkLanguageKey(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkLanguageKey() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -200,7 +200,7 @@ void fn_710119cb44(UnkLanguage* self, const char* path, bool keep_texts) {
             continue;
         // The id's string (counting the use), null for the empty id.
         ++e->tail.field_0x44;
-        const CRntString* str = e == reinterpret_cast<UnkStringEntry*>(&g_unk_7101d47108->empty) ? nullptr : &e->buffer;
+        const CRntString* str = e == reinterpret_cast<UnkStringEntry*>(&g_string_pool->empty) ? nullptr : &e->buffer;
         if (str && CRntString_Contains(str, "CREDIT_")) {
             fn_710119ce68(self, id, text);
         } else if (!keep_texts) {

@@ -45,7 +45,7 @@
 #include "game/lua_lib.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "game/sound/CMusicManager.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -233,7 +233,7 @@ s32 HUDShowMessage(lua_State* L) {
             void* object = entry ? entry->composition : nullptr;
             CStrId a(first, true);
             CStrId b(second, true);
-            auto show = reinterpret_cast<bool (*)(void*, base::global::UnkStringData**, void*, bool, bool)>(
+            auto show = reinterpret_cast<bool (*)(void*, base::global::StringPoolEntry**, void*, bool, bool)>(
                 fn_7100b5fd6c);
             result = show(object, &a.data, &b, true, false);
         }
@@ -797,7 +797,7 @@ s32 FormatSavedGames(lua_State*) {
     for (UnkPairNode_b0163* node = list.head; node; node = node->next)
         reinterpret_cast<UnkRegistryNotify_b0163*>(Registry_b0163())->Notify(node, true);
     fn_7100df9728(g_unk_7101d47310);
-    fn_7100000790("slots.SetAllDirty", g_unk_710162e2ed);
+    fn_7100000790("slots.SetAllDirty", g_empty_text);
     reinterpret_cast<u8*>(g_unk_7101d47310)[0x1aa8] = 1;
     fn_7100133020();
     return 0;

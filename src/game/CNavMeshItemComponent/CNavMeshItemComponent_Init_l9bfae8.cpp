@@ -71,7 +71,7 @@ void fn_71009bfae8(UnkNavMeshItem_l9bfae8* self) {
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710051d464(s, &key, &source_id);
     }
-    if (source_id.data != &g_unk_7101d47108->empty) {
+    if (source_id.data != &g_string_pool->empty) {
         u64 id = source_id.data->Key();
         if (!self->current || self->current->desc->id != id) {
             UnkNavMeshSource_l9bfae8* found = nullptr;

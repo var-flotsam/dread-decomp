@@ -15,7 +15,7 @@ struct UnkStatics_71007618d0 {
     u8 field_0x20[8];
 };
 extern UnkStatics_71007618d0 g_unk_7172713268 __attribute__((visibility("hidden")));
-extern UnkStrIdBase g_unk_7172711530;
+extern StrIdBase g_unk_7172711530;
 extern void* g_unk_7101a6e558[];
 void fn_710075d124(UnkProperty* p);
 void fn_71007534a8(void* p);

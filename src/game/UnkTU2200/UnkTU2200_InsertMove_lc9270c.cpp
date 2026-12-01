@@ -11,12 +11,12 @@
 #include "types.h"
 
 struct UnkCutSceneEntry_lc9270c {
-    base::UnkPooledStrId<g_unk_7101d47108> field_0x0;
+    base::UnkPooledStrId<g_string_pool> field_0x0;
     u32 field_0x8;
-    base::UnkPooledStrId<g_unk_7101d47200> field_0x10;
-    base::UnkPooledStrId<g_unk_7101d47108> field_0x18;
-    base::UnkPooledStrId<g_unk_7101d47108> field_0x20;
-    base::UnkPooledStrId<g_unk_7101d47108> field_0x28;
+    base::UnkPooledStrId<g_file_path_pool> field_0x10;
+    base::UnkPooledStrId<g_string_pool> field_0x18;
+    base::UnkPooledStrId<g_string_pool> field_0x20;
+    base::UnkPooledStrId<g_string_pool> field_0x28;
     u64 field_0x30;
     u32 field_0x38;
 

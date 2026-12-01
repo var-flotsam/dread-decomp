@@ -115,7 +115,7 @@ void fn_7100eca4ec(UnkResourceCache_ca4ec* self) {
 
 // ---- Clearing the map ----
 
-using UnkPathId_ecb4ac = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathId_ecb4ac = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkNode_ecb4ac {
     UnkPathId_ecb4ac key;       // 0x0

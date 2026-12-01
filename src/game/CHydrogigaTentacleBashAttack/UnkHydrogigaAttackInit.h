@@ -27,7 +27,7 @@ static inline __attribute__((always_inline)) void PushMove(base::UnkStrIdVec* id
         }
     ids->Reserve(c);
     __builtin_memcpy(&ids->data[ids->count], &v.data, 8);
-    v.data = &g_unk_7101d47108->empty;
+    v.data = &g_string_pool->empty;
     ++ids->count;
 }
 
