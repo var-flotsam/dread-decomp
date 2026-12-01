@@ -31,7 +31,7 @@ struct UnkRewardsPartN_b43a3 : UnkRewardsPartRaw_b43a3 {
 };
 
 template <u32 Name>
-static inline __attribute__((always_inline)) void DestroyPart_b43a3(char* raw, char* vtable) {
+static inline void DestroyPart_b43a3(char* raw, char* vtable) {
     auto* p = reinterpret_cast<UnkRewardsPartN_b43a3<Name>*>(raw);
     p->vtable = vtable + 0x10;
     CRntString_Clear(&p->holder);

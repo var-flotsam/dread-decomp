@@ -41,7 +41,7 @@ struct UnkVariantRecord {
 // Alt reads the state at its byte offset: another access path, so the two resets of
 // fn_7100c051e8 are not merged (the original keeps them apart).
 template <u32 Record, bool Alt = false>
-__attribute__((always_inline)) static inline void ResetVariant(char* self) {
+static inline void ResetVariant(char* self) {
     UnkVariantRecord* r = reinterpret_cast<UnkVariantRecord*>(self + Record);
     u32 state = Alt ? *reinterpret_cast<u32*>(self + Record + 0x58) : r->state;
     switch (state) {

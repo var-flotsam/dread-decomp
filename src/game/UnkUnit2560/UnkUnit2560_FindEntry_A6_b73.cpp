@@ -19,7 +19,7 @@ struct UnkHashNode_A6b73 {
 };
 
 template <u32 Map, u32 Chain, u32 Stride>
-static inline __attribute__((always_inline)) void* FindEntry(void* self_, u64* outer, void* inner_) {
+static inline void* FindEntry(void* self_, u64* outer, void* inner_) {
     char* self = static_cast<char*>(self_);
     if (*reinterpret_cast<u32*>(self + Map + 8) == 0)
         return nullptr;

@@ -16,7 +16,7 @@ struct UnkGuiDisplayBase;
 void fn_71011d90f4(UnkGuiDisplayBase* self);
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline void Reset(UnkGuiResetObject<Offset>* self) {
+static inline void Reset(UnkGuiResetObject<Offset>* self) {
     fn_71011d90f4(reinterpret_cast<UnkGuiDisplayBase*>(self));
     self->second = 0;
     self->first = 0;

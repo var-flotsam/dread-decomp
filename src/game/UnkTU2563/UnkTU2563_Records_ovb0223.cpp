@@ -56,7 +56,7 @@ struct UnkRec138Vec_b0223 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    void Reserve(u32 n) {
         if (capacity < n) {
             UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->Allocate((u64)n * sizeof(UnkRec138_b0223), 8, flags));
             if (data) {
@@ -72,7 +72,7 @@ struct UnkRec138Vec_b0223 {
             capacity = n;
         }
     }
-    __attribute__((always_inline)) void PushBackCopy(const UnkRec138_b0223& value) {
+    inline void PushBackCopy(const UnkRec138_b0223& value) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;
@@ -116,7 +116,7 @@ UnkRec138Vec_b0223* fn_7100e62780(UnkRec138Vec_b0223* self, const UnkRec138Vec_b
 }
 
 struct UnkRec138Insert_b0223 : UnkRec138Vec_b0223 {
-    __attribute__((always_inline)) UnkRec138_b0223* MoveTo(u32 new_capacity) {
+    UnkRec138_b0223* MoveTo(u32 new_capacity) {
         UnkRec138_b0223* p = static_cast<UnkRec138_b0223*>(allocator->Allocate((u64)new_capacity * sizeof(UnkRec138_b0223), 8, flags));
         if (data) {
             UnkRec138_b0223* src = data;
@@ -263,7 +263,7 @@ struct UnkWithShape : UnkPoolComp_b0223 {
 // Shifts and bounds of one record: the points of the record moved by the owner's position, flattened to a height,
 // then the 2D bounds of the points.
 template <u32 ShapeOff, u32 RoomOff, u32 ZBits, bool ViaTracker, class Cls>
-static inline __attribute__((always_inline)) void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, Cls cls) {
+static inline void ForEachPlace(UnkRoom_b0223* self, UnkHandleList_b0223* list, Cls cls) {
     for (UnkHandle_b0223 **it = list->data, **end = list->data + list->count; it != end; ++it) {
         UnkHandle_b0223* handle = *it;
         if (!handle)
@@ -431,11 +431,11 @@ struct UnkU16Array_b0223 {
     base::IAllocator* allocator;
 
     // base::global::CRntVector's defaults.
-    __attribute__((always_inline)) UnkU16Array_b0223()
+    UnkU16Array_b0223()
         : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(0xf),
           allocator(GetDefaultAllocator()) {}
     // Takes the settings, reserves the source's capacity and copies the elements.
-    __attribute__((always_inline)) UnkU16Array_b0223(const UnkU16Array_b0223& other)
+    UnkU16Array_b0223(const UnkU16Array_b0223& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
@@ -451,14 +451,14 @@ struct UnkU16Array_b0223 {
         __builtin_memcpy(data, other.data, (u64)other.count * sizeof(u16));
         count = other.count;
     }
-    __attribute__((always_inline)) UnkU16Array_b0223(UnkU16Array_b0223&& other)
+    UnkU16Array_b0223(UnkU16Array_b0223&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
           field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
         other.data = nullptr;
         other.count = 0;
         other.capacity = 0;
     }
-    __attribute__((always_inline)) ~UnkU16Array_b0223() {
+    ~UnkU16Array_b0223() {
         if (data) {
             count = 0;
             allocator->Free(data);
@@ -478,10 +478,10 @@ struct UnkRec60_b0223 {
 
     UnkRec60_b0223() = default;
 
-    __attribute__((always_inline)) UnkRec60_b0223(const UnkRec60_b0223& other)
+    UnkRec60_b0223(const UnkRec60_b0223& other)
         : field_0x0(other.field_0x0), field_0x28(other.field_0x28), field_0x50(other.field_0x50),
           field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-    __attribute__((always_inline)) UnkRec60_b0223(UnkRec60_b0223&& other)
+    UnkRec60_b0223(UnkRec60_b0223&& other)
         : field_0x0(static_cast<UnkPart48&&>(other.field_0x0)),
           field_0x28(static_cast<UnkU16Array_b0223&&>(other.field_0x28)), field_0x50(other.field_0x50),
           field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
@@ -812,7 +812,7 @@ struct UnkItemList_b0223 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void MoveFrom(UnkItemList_b0223* src) {
+    void MoveFrom(UnkItemList_b0223* src) {
         data = src->data;
         count = src->count;
         capacity = src->capacity;
@@ -834,7 +834,7 @@ struct UnkListItem_b0223 {
     StringPoolEntry* name1;  // 0x30
     UnkItemList_b0223 list;  // 0x38
 
-    __attribute__((always_inline)) UnkListItem_b0223(UnkListItem_b0223&& other)
+    UnkListItem_b0223(UnkListItem_b0223&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc), field_0x10(other.field_0x10), field_0x14(other.field_0x14),
           field_0x18(other.field_0x18), field_0x1c(other.field_0x1c), field_0x20(other.field_0x20),

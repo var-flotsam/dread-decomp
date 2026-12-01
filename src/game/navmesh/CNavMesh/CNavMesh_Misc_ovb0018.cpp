@@ -408,7 +408,7 @@ struct UnkNavCellRecord9600 {
     base::global::CRntVector<u16>& Vertices() { return *reinterpret_cast<base::global::CRntVector<u16>*>(vertices_raw); }
     base::global::CRntVector<UnkNavMeshEdge>& Edges() { return *reinterpret_cast<base::global::CRntVector<UnkNavMeshEdge>*>(edges_raw); }
 
-    __attribute__((always_inline)) UnkNavCellRecord9600(UnkNavCellRecord9600&& src) {
+    UnkNavCellRecord9600(UnkNavCellRecord9600&& src) {
         base::global::CRntVector<u16>& vertices = Vertices();
         base::global::CRntVector<u16>& other = src.Vertices();
         id = src.id;
@@ -497,7 +497,7 @@ struct UnkNavEdgeCopyEbe4 {
 static_assert(sizeof(UnkNavEdgeCopyEbe4) == sizeof(UnkNavMeshEdge), "UnkNavEdgeCopyEbe4 layout");
 
 // The edge array's copy constructor: the other's settings, its capacity, then its edges one by one.
-__attribute__((flatten)) void fn_710027ebe4(base::global::CRntVector<UnkNavMeshEdge>* self, const base::global::CRntVector<UnkNavMeshEdge>* other) {
+void fn_710027ebe4(base::global::CRntVector<UnkNavMeshEdge>* self, const base::global::CRntVector<UnkNavMeshEdge>* other) {
     auto* dst = reinterpret_cast<base::global::CRntVector<UnkNavEdgeCopyEbe4>*>(self);
     auto* src = reinterpret_cast<const base::global::CRntVector<UnkNavEdgeCopyEbe4>*>(other);
     dst->data = nullptr;
@@ -520,7 +520,7 @@ struct UnkNavLinkKeyE258 {
 };
 
 // The key array's copy constructor: the other's settings, its capacity, then its keys one by one.
-__attribute__((flatten)) void fn_710027e258(void* self, const void* other) {
+void fn_710027e258(void* self, const void* other) {
     auto* dst = static_cast<base::global::CRntVector<UnkNavLinkKeyE258>*>(self);
     auto* src = static_cast<const base::global::CRntVector<UnkNavLinkKeyE258>*>(other);
     dst->data = nullptr;

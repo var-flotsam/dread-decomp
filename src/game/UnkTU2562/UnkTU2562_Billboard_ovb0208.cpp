@@ -167,7 +167,7 @@ void fn_7100e2c28c(void* self_) {
 }
 
 // Applies the slot's position to the item registered for its handle.
-static inline __attribute__((always_inline)) void ApplySlot(UnkDropManagerE_ovb0208* self, UnkDropSlot_ovb0208* slot) {
+static inline void ApplySlot(UnkDropManagerE_ovb0208* self, UnkDropSlot_ovb0208* slot) {
     u64 handle = slot->handle;
     if (handle == ~0ull)
         return;

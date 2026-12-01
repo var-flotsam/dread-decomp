@@ -516,7 +516,7 @@ struct UnkLocal_w {
     base::IAllocator* allocator;  // 0x48
     u64 pad_0x50;
     UnkLocal_w(void* actor, void* arg);  // fn_71002c6f80
-    __attribute__((always_inline)) ~UnkLocal_w() {
+    ~UnkLocal_w() {
         vtable = reinterpret_cast<void**>(g_unk_7101a21540 + 0x10);
         for (UnkLocalNode_w* n = head; n;) {
             UnkLocalNode_w* next = n->next;

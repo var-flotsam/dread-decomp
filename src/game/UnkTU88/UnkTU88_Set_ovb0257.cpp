@@ -32,7 +32,7 @@ using UnkNamedSet_b257j = base::global::UnkBucketSet<UnkSetNode_b257j>;
 UnkSetNode_b257j** fn_71000ec52c(UnkNamedSet_b257j* set, u32 index);
 
 // Destroys a node: its list, its name, then the node itself.
-static inline __attribute__((always_inline)) void DestroyNode_b257j(UnkNamedSet_b257j* set, UnkSetNode_b257j* node) {
+static inline void DestroyNode_b257j(UnkNamedSet_b257j* set, UnkSetNode_b257j* node) {
     fn_71000ea064(&node->list);
     if (node->list.data) {
         node->list.count = 0;

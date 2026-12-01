@@ -12,7 +12,7 @@ struct UnkU1038Node_A4_b71 {
 };
 
 struct UnkU1038List_A4_b71 : base::UnkVtableList<UnkU1038Node_A4_b71> {
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (UnkU1038Node_A4_b71* n = head; n;) {
             UnkU1038Node_A4_b71* cur = n;
             n = n->next;

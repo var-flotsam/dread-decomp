@@ -30,7 +30,7 @@ struct UnkRecordArrayVariant {
 
 // Alt reads the state at its byte offset, so the two resets of fn_7100c0621c are not merged.
 template <u32 Array, char* Vtable, bool Alt = false, class Record = UnkRecord58_c060d8>
-__attribute__((always_inline)) static inline void ResetArrayVariant(char* self) {
+static inline void ResetArrayVariant(char* self) {
     auto* v = reinterpret_cast<UnkRecordArrayVariant<Record>*>(self + Array);
     u32 state = Alt ? *reinterpret_cast<u32*>(self + Array + 0x50) : v->state;
     switch (state) {

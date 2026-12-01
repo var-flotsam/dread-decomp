@@ -19,7 +19,7 @@
 #include "types.h"
 
 // Releases the five handles of every record and empties the group.
-__attribute__((noinline)) void fn_7100d48e50(UnkSlotGroup_ovb0244* self) {
+void fn_7100d48e50(UnkSlotGroup_ovb0244* self) {
     for (u64 i = 0; i < self->count; ++i)
         self->items[i].~UnkSlotRecord_ovb0244();
     self->count = 0;

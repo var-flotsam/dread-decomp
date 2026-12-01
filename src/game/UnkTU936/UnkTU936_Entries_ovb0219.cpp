@@ -19,19 +19,19 @@ struct UnkEntry_ovb0219 {
     base::global::StringPoolEntry* id;  // released by the destructor behind vtable slot 1
     u64 words[2];
 
-    __attribute__((always_inline)) UnkEntry_ovb0219(const UnkEntry_ovb0219& other) {
+    UnkEntry_ovb0219(const UnkEntry_ovb0219& other) {
         vtable = reinterpret_cast<void (**)(UnkEntry_ovb0219*)>(g_unk_7101a56178 + 0x10);
         id = other.id;
         if (&g_string_pool->empty != id)
             ++id->ref_count;
         __builtin_memcpy(words, other.words, 16);
     }
-    __attribute__((always_inline)) ~UnkEntry_ovb0219() { vtable[1](this); }
+    ~UnkEntry_ovb0219() { vtable[1](this); }
 };
 
 using Entry = UnkEntry_ovb0219;
 
-__attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
+inline static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
     Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;
@@ -45,7 +45,7 @@ __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVec
     return p;
 }
 
-__attribute__((noinline)) void fn_710061c9ec(base::global::CRntVector<Entry>* self, const Entry* value);
+void fn_710061c9ec(base::global::CRntVector<Entry>* self, const Entry* value);
 
 void fn_710061c9ec(base::global::CRntVector<Entry>* self, const Entry* value) {
     u32 n = self->count;
@@ -143,7 +143,7 @@ inline void MoveInto_ovb0219(UnkOwnedPtr* dst, UnkOwnedPtr* src) {
 
 struct UnkOwnedPtrVector_ovb0219 : base::global::CRntVector<UnkOwnedPtr> {};
 
-static inline __attribute__((always_inline)) void Erase_ovb0219(UnkOwnedPtrVector_ovb0219* self, const u32* index) {
+static inline void Erase_ovb0219(UnkOwnedPtrVector_ovb0219* self, const u32* index) {
     u32 at = *index;
     if (at < self->count) {
         u64 i = at;

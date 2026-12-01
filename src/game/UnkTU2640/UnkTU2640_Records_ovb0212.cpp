@@ -88,7 +88,7 @@ struct UnkWordVec_b0212 {
     base::IAllocator* allocator;
 
     // Grows the array to n words, moving the old ones over.
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    void Reserve(u32 n) {
         if (capacity < n) {
             u64* p = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
             if (data) {
@@ -480,7 +480,7 @@ struct UnkVecIdMap_b0212 {
     UnkVecIdNode_b0212* head;
 
     template <class V>
-    __attribute__((always_inline)) UnkVecIdNode_b0212* Insert(StringPoolEntry* const* key, V&& value) {
+    inline UnkVecIdNode_b0212* Insert(StringPoolEntry* const* key, V&& value) {
         UnkVecIdNode_b0212** b = nullptr;
         if (bucket_used) {
             const auto* d = reinterpret_cast<const UnkHashedData_b0212*>(*key);
@@ -540,12 +540,12 @@ struct UnkEraseMap_b0212 {
 };
 
 template <u32 Chain>
-static inline __attribute__((always_inline)) char*& Link(char* n, u32 off) {
+static inline char*& Link(char* n, u32 off) {
     return *reinterpret_cast<char**>(n + off);
 }
 
 template <u32 Chain, typename F>
-static inline __attribute__((always_inline)) void* Erase(void* map, const CStrId* key, F destroy) {
+static inline void* Erase(void* map, const CStrId* key, F destroy) {
     UnkEraseMap_b0212* self = static_cast<UnkEraseMap_b0212*>(map);
     auto* k = key->data;
     u64 h = reinterpret_cast<const UnkHashView_b0212*>(k)->hash;

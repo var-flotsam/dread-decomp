@@ -295,7 +295,7 @@ struct UnkPowerDescWatch {
     u64 field_0x8;
     u64 field_0x10;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         if (set) {
             fn_71004f3ea4(set, &set);
             set = nullptr;
@@ -314,7 +314,7 @@ struct UnkPowerDescPtrVector {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Free() {
+    void Free() {
         if (data) {
             count = 0;
             allocator->Free(data);

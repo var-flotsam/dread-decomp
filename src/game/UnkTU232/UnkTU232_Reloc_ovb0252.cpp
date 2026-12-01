@@ -39,7 +39,7 @@ struct UnkRelocOwner_b0252 {
     UnkResourceRef_b0252 second;   // 0x20
 
     // Turns the header's pointers into offsets from the header and drops the resources.
-    __attribute__((always_inline)) void Unlink() {
+    void Unlink() {
         if (header && linked) {
             u64 base = reinterpret_cast<u64>(header);
             if (u64 v = header->field_0x8) {

@@ -29,7 +29,7 @@ static void Construct(CFilePathStrId* p, const CFilePathStrId& value) { new (p) 
 // CRntVector's PushBack (base/global/CRntVector.h) on the record's list, inlined: growth moves the
 // elements one by one.
 template <class U>
-__attribute__((always_inline)) static void PushBack(UnkResPathVec* paths, U&& value) {
+static void PushBack(UnkResPathVec* paths, U&& value) {
     u32 n = paths->count;
     u32 old_capacity = paths->capacity;
     u32 new_capacity = old_capacity;

@@ -36,7 +36,7 @@ struct UnkBoundObj;
 struct UnkAssignedRecord_a1ba4;
 
 // Releases the payload a value owns (shared by the holders below).
-static inline __attribute__((always_inline)) void DestroyPayload(UnkReflValue* v) {
+static inline void DestroyPayload(UnkReflValue* v) {
     if (v->type) {
         bool released = fn_7100deabe4(g_unk_7101d47310);
         void* payload = nullptr;

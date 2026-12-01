@@ -15,7 +15,7 @@ struct UnkU1115Tag_A4_b71;
 
 template <class T>
 struct UnkU1115Vec_A4_b71 : base::global::CRntVector<T> {
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (this->data) {
             for (u64 i = 0; i < this->count; ++i)
                 this->data[i].~T();
@@ -92,7 +92,7 @@ struct base::UnkDtorTraits<UnkU1115Tag_A4_b71> {
     static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a6b820); }
 };
 
-__attribute__((flatten)) void fn_71006f8f24(char* self) {
+void fn_71006f8f24(char* self) {
     base::refl_DtorNoBase<UnkU1115Tag_A4_b71, UnkU1115Drain_A4_b71, UnkU1115PlainVec_A4_b71<0x98>,
                           UnkU1115PlainVec_A4_b71<0x68>, UnkU1115PlainTable_A4_b71<0x40>,
                           UnkU1115RecordTable_A4_b71<0x18>, base::UnkStrIdAt<8>>(self);

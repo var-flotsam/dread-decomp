@@ -17,6 +17,6 @@ struct base::UnkDtorTraits<UnkUnit1694RefPair_b44a3> {
     }
 };
 
-__attribute__((flatten)) void fn_7100b4edcc(char* self) {
+void fn_7100b4edcc(char* self) {
     base::refl_Dtor<UnkUnit1694RefPair_b44a3, base::UnkRefPtrAt<0x18>, base::UnkRefPtrAt<0x10>>(self);
 }

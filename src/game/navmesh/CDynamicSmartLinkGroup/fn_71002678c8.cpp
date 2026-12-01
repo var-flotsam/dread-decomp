@@ -15,7 +15,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-__attribute__((always_inline)) static inline UnkReflValue GetRulesSet(UnkArgument<UnkDefIterValue<0x10>>* argument) {
+inline static inline UnkReflValue GetRulesSet(UnkArgument<UnkDefIterValue<0x10>>* argument) {
     void* def = argument->field_0x8->Get();
     fn_7100265b1c();
     UnkReflValue result;
@@ -30,7 +30,7 @@ UnkReflValue fn_71002678c8(void* unused, UnkArgument<UnkDefIterValue<0x10>>* arg
 
 UnkReflValue fn_7100267b5c(void* unused, UnkArgument<UnkDefIterValue<0x10>>* argument) { return GetRulesSet(argument); }
 
-__attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType* type, const void* value) {
+inline static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;

@@ -107,7 +107,7 @@ struct UnkDamageActor_b0258e {
 struct UnkRequest;
 f32 CAbilityEnergyWave_GetWeaponBoostDamageMult(void* stats);
 
-__attribute__((noinline)) void fn_7100ecdcb0(UnkAttackData_b0258e* a, UnkDamageReq_b0258e* req, UnkDamageActor_b0258e* actor, const u32* pos,
+void fn_7100ecdcb0(UnkAttackData_b0258e* a, UnkDamageReq_b0258e* req, UnkDamageActor_b0258e* actor, const u32* pos,
                    const u32* dir, f32 value) {
     f32 scale = a->scale;
     u32 flags = a->flags;

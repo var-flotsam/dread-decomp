@@ -35,7 +35,7 @@ struct UnkKeyArray_ovb0020 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 n) {
+    void Reallocate(u32 n) {
         T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
         if (T* old = data) {
             T* dst = p;
@@ -60,7 +60,7 @@ struct UnkKeyArray_ovb0020 {
             PushBack(*it);
     }
 
-    __attribute__((always_inline)) void PushBack(const T& value) {
+    void PushBack(const T& value) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;

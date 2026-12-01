@@ -36,7 +36,7 @@ struct UnkSprite_b41a3 {
     u32 field_0x1c4;
 };
 
-static inline __attribute__((always_inline)) void SetDirty_b41a3(UnkSprite_b41a3* target) {
+static inline void SetDirty_b41a3(UnkSprite_b41a3* target) {
     if (!target->dirty) {
         target->dirty = true;
         reinterpret_cast<void (*)(UnkSprite_b41a3*)>(target->vtable[0xa0 / 8])(target);
@@ -44,7 +44,7 @@ static inline __attribute__((always_inline)) void SetDirty_b41a3(UnkSprite_b41a3
 }
 
 template <u32 UnkSprite_b41a3::*Field>
-static inline __attribute__((always_inline)) UnkReflValue SetEnumByName_b41a3(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue SetEnumByName_b41a3(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     auto* target = *reinterpret_cast<UnkSprite_b41a3**>(obj + 8);
     const CStrId* id;
@@ -85,7 +85,7 @@ UnkReflValue fn_71011faedc(void*, char* obj, UnkReflValue* const* args) {
 // as a reflected string id (fn_7100009658).
 
 template <u32 Offset, s32 Last, const char* const* Names>
-static inline __attribute__((always_inline)) UnkReflValue GetEnumName_b41a3(char* obj) {
+static inline UnkReflValue GetEnumName_b41a3(char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     s32 value = *reinterpret_cast<s32*>(target + Offset);
     CStrId name = value <= Last ? CStrId(Names[static_cast<u32>(value)], true) : CStrId(base::global::CStrId::Empty());

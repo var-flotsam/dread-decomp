@@ -59,7 +59,7 @@ void fn_7100560b98(UnkEmmyComp_b0275* self);
 void fn_7100560d14(UnkEmmyTarget_b0275* target, bool flag, u32 mode, UnkEmmyList_b0275* list);
 void fn_7100560e8c(UnkEmmyComp_b0275* self, UnkEmmyNode_b0275* node);
 
-static inline __attribute__((always_inline)) bool SameOwner(UnkEmmyComp_b0275* self, UnkEmmyTarget_b0275* target) {
+static inline bool SameOwner(UnkEmmyComp_b0275* self, UnkEmmyTarget_b0275* target) {
     UnkEmmyHolder_b0275* holder = self->holder;
     void* owner = target->field_0x8;
     return owner == holder->field_0x8;

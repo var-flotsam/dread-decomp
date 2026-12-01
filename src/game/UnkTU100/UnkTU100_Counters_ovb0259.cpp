@@ -34,7 +34,7 @@ struct UnkFileReader;
 extern const char* g_unk_7101a1bd30;
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) __attribute__((noinline)) UnkCounter_ovb0259* fn_71001047e0(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
+__attribute__((flatten)) UnkCounter_ovb0259* fn_71001047e0(base::global::CRntVector<UnkCounter_ovb0259>* v, u32 index) {
     return &v->GrowAt(index);
 }
 
