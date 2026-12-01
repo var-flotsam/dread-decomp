@@ -67,6 +67,7 @@ Usage:
   python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
+  python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
   python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
   ... --shard K/N      # with --drafts, --all-drafts or --survivors, the K-th of N parts (run them in parallel)
   ... --no-kill        # no targeted search for a passing mutant (the mutation check as before 2026-11-19)
