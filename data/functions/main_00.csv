@@ -653,7 +653,7 @@ address,size,name,name_source,subsystem,status
 0x71000173e0,1176,fn_71000173e0,unknown,engine/base?,U
 0x7100017878,180,fn_7100017878,unknown,engine/base?,O
 0x710001792c,28,fn_710001792c,unknown,engine/base?,O
-0x7100017948,600,fn_7100017948,unknown,engine/base?,m
+0x7100017948,600,fn_7100017948,unknown,engine/base?,M
 0x7100017ba0,328,fn_7100017ba0,unknown,engine/base?,O
 0x7100017ce8,1060,fn_7100017ce8,unknown,engine/base?,m
 0x710001810c,312,fn_710001810c,unknown,engine/base?,O
@@ -1453,7 +1453,7 @@ address,size,name,name_source,subsystem,status
 0x7100068e08,172,fn_7100068e08,unknown,engine/reflection?,O
 0x7100068eb4,168,fn_7100068eb4,unknown,engine/reflection?,O
 0x7100068f5c,2240,fn_7100068f5c,unknown,engine/reflection?,O
-0x710006981c,288,fn_710006981c,unknown,engine/reflection?,m
+0x710006981c,288,fn_710006981c,unknown,engine/reflection?,M
 0x710006993c,100,fn_710006993c,unknown,engine/reflection?,U
 0x71000699a0,100,fn_71000699a0,unknown,engine/reflection?,U
 0x7100069a04,28,MakeEntryRangeFromPositionToTableEnd,inferred,engine/reflection?,O
@@ -1804,7 +1804,7 @@ address,size,name,name_source,subsystem,status
 0x7100078218,172,fn_7100078218,unknown,engine/reflection?,O
 0x71000782c4,80,fn_71000782c4,unknown,engine/reflection?,M
 0x7100078314,136,fn_7100078314,unknown,engine/reflection?,O
-0x710007839c,1176,fn_710007839c,unknown,engine/reflection?,M
+0x710007839c,1176,fn_710007839c,unknown,engine/reflection?,U
 0x7100078834,752,fn_7100078834,unknown,engine/reflection?,U
 0x7100078b24,376,fn_7100078b24,unknown,engine/reflection?,U
 0x7100078c9c,60,fn_7100078c9c,unknown,engine/reflection?,O
@@ -1816,7 +1816,7 @@ address,size,name,name_source,subsystem,status
 0x7100078fc8,368,fn_7100078fc8,unknown,engine/reflection?,m
 0x7100079138,52,fn_7100079138,unknown,engine/reflection?,O
 0x710007916c,60,fn_710007916c,unknown,engine/reflection?,O
-0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,M
+0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,U
 0x71000793c0,452,fn_71000793c0,unknown,engine/reflection?,m
 0x7100079584,232,fn_7100079584,unknown,engine/reflection?,U
 0x710007966c,328,fn_710007966c,unknown,engine/reflection?,M
@@ -2195,7 +2195,7 @@ address,size,name,name_source,subsystem,status
 0x7100086e1c,152,CFileCacheDevice_DestroyAndDelete,inferred,engine/base?,O
 0x7100086eb4,12,fn_7100086eb4,unknown,engine/base?,O
 0x7100086ec0,8,fn_7100086ec0,unknown,engine/base?,O
-0x7100086ec8,216,fn_7100086ec8,unknown,engine/base?,m
+0x7100086ec8,216,fn_7100086ec8,unknown,engine/base?,M
 0x7100086fa0,332,fn_7100086fa0,unknown,engine/base?,U
 0x71000870ec,36,fn_71000870ec,unknown,engine/base?,O
 0x7100087110,20,fn_7100087110,unknown,engine/base?,O

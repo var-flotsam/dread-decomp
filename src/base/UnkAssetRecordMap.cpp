@@ -78,9 +78,11 @@ void fn_7100017ce8(UnkRecord80* record) {
 }
 
 // Grows both arrays to `capacity` entries, moving the records and keys over.
-// NON_MATCHING(minor): in the key loop the original compares the low 32 bits of the counter
-// (cmp w, w instead of cmp x, w uxtw) and keeps the moved-from pool in x8 (ours x9, with the
-// other temporaries one register up); the same loads, stores and calls.
+// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with full
+// coverage; owes a match. In the key loop the original compares the low 32 bits of the counter
+// (cmp w, w instead of cmp x, w uxtw: another width, so not a register renaming) and keeps the
+// moved-from pool in x8 (ours x9, with the other temporaries one register up); the same loads,
+// stores and calls.
 void fn_7100017948(UnkIdMap<UnkRecord80>* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkRecord80* values = static_cast<UnkRecord80*>(

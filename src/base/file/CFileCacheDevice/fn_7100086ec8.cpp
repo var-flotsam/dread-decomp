@@ -43,7 +43,7 @@ struct UnkFileCacheDevice_l086ec8 {
 
 u64 fn_7100085610(char* p0, char* p1);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(functional): Operations differ from the original (registers of another width); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_7100086ec8(UnkFileCacheDevice_l086ec8* self, UnkCacheFile_l086ec8* file, UnkCacheResult_l086ec8* result,
                   const u32* wanted) {
     if (self->sizes.enabled) {

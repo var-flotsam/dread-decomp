@@ -13,7 +13,7 @@ struct UnkTimedEvents;
 // The timed events with the allocation flags and the allocator that follow them.
 using UnkTimedEventsStorage_l06981c = base::global::CRntSmallDictionary<f32, UnkOwnedPtr>;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(functional): Conditions differ from the original (a register of another width); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710006981c(UnkTimedEvents* timed, u32 capacity) {
     auto* self = reinterpret_cast<UnkTimedEventsStorage_l06981c*>(timed);
     if (self->capacity >= capacity)

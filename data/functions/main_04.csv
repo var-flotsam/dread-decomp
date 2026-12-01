@@ -2962,7 +2962,7 @@ address,size,name,name_source,subsystem,status
 0x71004864fc,124,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_AddFields,reflection,game/ai,O
 0x7100486578,388,CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_InitClass,reflection,game/ai,O
 0x71004866fc,696,fn_71004866fc,unknown,game/ai?,O
-0x71004869b4,976,fn_71004869b4,unknown,game/ai?,M
+0x71004869b4,976,fn_71004869b4,unknown,game/ai?,U
 0x7100486d84,100,fn_7100486d84,unknown,unknown,O
 0x7100486de8,1568,fn_7100486de8,unknown,unknown,O
 0x7100487408,92,fn_7100487408,unknown,game/ai?,O
