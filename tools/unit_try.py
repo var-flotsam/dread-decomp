@@ -24,7 +24,7 @@ directly.
 The report: the draft's functions as trymatch.py prints them (KIND, SHAPE, RELOC lines), then the rest of the
 unit: how many of the unit's functions the assembly has (from src/, from drafts) and which are missing (-v; a
 static of a missing function cannot be reproduced), and every unit function whose result differs from the one
-tools/check.py's cache has for it alone (GAINED: matches only in the unit; LOST: matches only alone, usually a
+its status in data/functions/ gives it alone (GAINED: matches only in the unit; LOST: matches only alone, usually a
 source with a placeholder layout of the unit's statics). --minimal then finds the fewest sources the match needs.
 
 A function that matches only here lands in a source of its unit beside what it needs (tools/drafts.py absorb, or
@@ -265,19 +265,6 @@ def cached_addresses(version: str) -> dict[str, list[int]]:
             if (ROOT / "src" / (rel + ext)).is_file():
                 out[f"src/{rel}{ext}"] = [e["address"] for e in entries]
                 break
-    return out
-
-
-def cached_matches(version: str) -> dict[int, bool]:
-    """Address -> whether it matches alone, by tools/check.py's diff cache (byte match, no RELOC line)."""
-    cache = ROOT / "build" / "check" / version
-    out: dict[int, bool] = {}
-    for p in cache.rglob("*.o.diff.json") if cache.is_dir() else []:
-        try:
-            for e in json.loads(p.read_text(encoding="utf-8")).get("entries", []):
-                out[e["address"]] = bool(e["matching"]) and not e.get("reloc_lines")
-        except (OSError, ValueError):
-            continue
     return out
 
 
@@ -602,7 +589,7 @@ def main() -> int:
     if args.verbose and missing:
         print("  missing: " + ", ".join(f"{a:#x} ({rows[f'0x{a:x}']['size'] if f'0x{a:x}' in rows else '?'} B)"
                                         for a in missing))
-    alone = cached_matches(args.version)
+    alone = {int(a, 16): r["status"] == "O" for a, r in rows.items() if r["status"] in ("O", "m", "M", "W")}
     path_of = {s: m.path for m in reversed(modules) for s in m.defined}
     for res in results:
         a = res.address
