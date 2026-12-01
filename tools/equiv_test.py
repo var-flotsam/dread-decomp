@@ -113,20 +113,80 @@ COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 
 # --- the parts that need no game data (tools/tests/test_equiv_test.py) -------------------------------
 
+DIGEST = "a1"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for.
+#                A row whose digest has no prefix was written by legacy_digest (symbol spellings); it stays
+#                current while that legacy digest still matches, until `--rehash` rewrites it as "a1".
+OWN_ADDRESS = re.compile(r"(?:fn|g_unk|unk)_([0-9a-f]{10})")
+
+
+def symbol_address(symbol: str) -> int | None:
+    """The original address a (normalised) relocation symbol stands for, or None: a plain fn_/g_unk_/unk_<addr>,
+    or a mangled function or global whose own name is one (the last source-name of its nested name _ZN...E, or
+    its only source-name, _Z<n><name>...). The enclosing class and the parameter types are left out, so a type
+    rename, which changes those spellings and no code, does not change the address."""
+    from dread.names import source_names
+    m = OWN_ADDRESS.fullmatch(symbol)
+    if m:
+        return int(m.group(1), 16)
+    if not symbol.startswith("_Z"):
+        return None
+    rest = symbol[2:]
+    if rest.startswith("N"):
+        i = 1
+        while i < len(rest) and rest[i] in "rVKRO":  # cv- and ref-qualifiers of a member function
+            i += 1
+        rest = rest[i:]
+        own, end = None, 0
+        for s, e, ident in source_names(rest):
+            if s != end:
+                break
+            own, end = ident, e
+        if own is None or not rest[end:].startswith("E"):
+            return None
+    else:
+        names = source_names(rest)
+        if not names or names[0][0] != 0:
+            return None
+        own = names[0][2]
+    m = OWN_ADDRESS.fullmatch(own)
+    return int(m.group(1), 16) if m else None
+
+
+def _hash(code: bytes, relocs, by_address: bool) -> str:
+    from dread.names import normalise_symbol
+    h = hashlib.sha256(code)
+    for off, r in sorted((relocs or {}).items()):
+        if r.section:
+            what = (r.data or b"").hex()
+        else:
+            symbol = normalise_symbol(r.symbol)
+            a = symbol_address(symbol) if by_address else None
+            what = f"{f'@{a:x}' if a is not None else symbol}+{r.addend}"
+        h.update(f"|{off}:{r.type}:{what}".encode())
+    return h.hexdigest()[:32]
+
+
 def digest(code: bytes, relocs=None) -> str:
     """The identity of a judged function: its bytes in the object and what its relocations name. The bytes
     alone are not enough: the relocated fields are still zero there, so the same bytes can call another
     function or read another global. `relocs` maps an offset to an object with type, symbol, addend,
     section and data (asmdiff.ObjReloc); a string or constant counts by its content, not its place. A symbol
-    that names a function of data/names.csv, or a global of data/global_names.csv, counts as its placeholder
-    would (dread.names.normalise_symbol): a rename changes no code, so it leaves the digest of every caller as
-    it was."""
-    from dread.names import normalise_symbol
-    h = hashlib.sha256(code)
-    for off, r in sorted((relocs or {}).items()):
-        what = (r.data or b"").hex() if r.section else f"{normalise_symbol(r.symbol)}+{r.addend}"
-        h.update(f"|{off}:{r.type}:{what}".encode())
-    return h.hexdigest()[:32]
+    is first normalised (dread.names.normalise_symbol: a function of data/names.csv, or a global of
+    data/global_names.csv, is spelled as its placeholder); one that then stands for an original address
+    (symbol_address) counts as that address, so neither a rename of the callee nor of a type in its
+    parameters or class changes the digest; another callee or global does. Any other symbol (a library's,
+    a vtable's) counts as spelled."""
+    return f"{DIGEST}:{_hash(code, relocs, True)}"
+
+
+def legacy_digest(code: bytes, relocs=None) -> str:
+    """The digest before "a1": normalised spellings, no prefix. Read only for rows written before."""
+    return _hash(code, relocs, False)
+
+
+def digests(code: bytes, relocs=None) -> tuple[str, str]:
+    """(digest, legacy_digest): what current() compares a row with, whichever format it was written in."""
+    return digest(code, relocs), legacy_digest(code, relocs)
 
 
 def with_headers(text: str) -> str:
@@ -650,10 +710,12 @@ def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
             w.writerow({k: rows[a].get(k, "") for k in FIELDS})
 
 
-def current(row: dict | None, code_digest: str, verdict: str = "pass") -> bool:
+def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str = "pass") -> bool:
     """A table row counts when it is a pass (or, with verdict="behaves", a functional pass), under today's
-    rules, of exactly this code."""
-    return bool(row) and row["verdict"] == verdict and row["digest"] == code_digest and row["rules"] == str(RULES)
+    rules, of exactly this code. `code_digest` is digest(), or digests() to accept a row written before "a1"
+    (its legacy digest has no prefix, so it can only equal the legacy one)."""
+    known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
+    return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
 
 
 def short(detail: str, limit: int = 110) -> str:
@@ -1145,6 +1207,44 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
         return list(ex.map(one, files))
 
 
+def rehash(version: str, path: Path = TABLE) -> int:
+    """--rehash: each row of data/equivalence.csv still in the legacy digest format (no "a1:" prefix) whose
+    legacy digest matches the code src/ compiles to now gets that same code's current digest; nothing is
+    judged again. It compiles the files of src/ marked NON_MATCHING(minor) or NON_MATCHING(functional), and
+    needs the game files to tell which function of an object is at which address. A legacy row that matches
+    no code (it was already stale) is left as it is, for check.py to report."""
+    import asmdiff
+    import check
+    table = read_table(path)
+    legacy = {a for a, r in table.items() if ":" not in r["digest"]}
+    if not legacy:
+        print("rehash: no row is in the legacy format")
+        return 0
+    r = subprocess.run(["git", "grep", "-l", "-e", "NON_MATCHING(minor)", "-e", "NON_MATCHING(functional)",
+                        "--", "src"], cwd=ROOT, capture_output=True, text=True)
+    files = [ROOT / f for f in r.stdout.split() if f.endswith(".cpp")]
+    orig = asmdiff.Original(version)
+    rows, _ = check.load_csv()
+    by_name = check.csv_by_name(rows)
+    n = 0
+    for src, obj, err in compile_all(files):
+        if err:
+            continue
+        funcs = asmdiff.read_object(obj)
+        by_symbol = {f.symbol: f for f in funcs}
+        results = check.diff_with_targets(funcs, orig, by_name, source=src.relative_to(ROOT).as_posix())[0]
+        for res in results:
+            row, f = table.get(res.address), by_symbol.get(res.symbol)
+            if res.address in legacy and f and row["digest"] == legacy_digest(f.code, f.relocs):
+                row["digest"] = digest(f.code, f.relocs)
+                legacy.discard(res.address)
+                n += 1
+    write_table(table, path)
+    print(f"rehash: {n} rows rewritten as {DIGEST}; {len(legacy)} legacy rows match no code src/ compiles to now "
+          "(left as they are)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
@@ -1165,6 +1265,9 @@ def main() -> int:
                     help="with --drafts or --all-drafts: only every N-th row from the K-th (parallel runs)")
     ap.add_argument("--write", action="store_true", help="record verdicts of functions under src/ in data/equivalence.csv")
     ap.add_argument("--json", type=Path, help="write every verdict with its detail")
+    ap.add_argument("--rehash", action="store_true",
+                    help="judge nothing: rewrite the rows of data/equivalence.csv still in the legacy digest format "
+                         "with the current one (see rehash())")
     ap.add_argument("--budget", type=float, default=60.0, help="seconds per function (default 60)")
     args = ap.parse_args()
     args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors)
@@ -1172,6 +1275,8 @@ def main() -> int:
     KILL = not args.no_kill
     global TCE
     TCE = not args.no_tce
+    if args.rehash:
+        return rehash(args.version)
     files = sources(args)
     if not files:
         ap.error("no files: name some, or --minor, or --drafts")
