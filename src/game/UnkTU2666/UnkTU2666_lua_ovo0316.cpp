@@ -39,7 +39,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::CFilePathStrId;
 struct lua_State;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkNamedKey_b0163 {
     u8 pad_0x0[0x30];
@@ -97,7 +97,7 @@ static inline s32 SetEntitySound_b0163(lua_State* L) {
         if (kVolume)
             fn_7100105d34(ref->sound, value, false, 0.2f);
         else
-            SetSoundVoicePitchOverDuration(ref->sound, value, 0.2f);
+            fn_7100105da8(ref->sound, value, 0.2f);
     }
     return 0;
 }
@@ -138,8 +138,8 @@ s32 HasEntityComponent(lua_State* L) {
         return 0;
     new (&slot.id) CStrId(component_name, true);
     bool result = false;
-    if (UnkReflObject* component = fn_710023341c(entity, slot.id)) {
-        const base::reflection::CClass* type = component->vf_0x0();
+    if (ReflectedObject* component = fn_710023341c(entity, slot.id)) {
+        const base::reflection::CClass* type = component->refl_GetDynamicClass();
         result = fn_710009d50c(type, fn_710024e3c8());
     }
     s32 pushed = fn_71010c0b40(L, "b", result);

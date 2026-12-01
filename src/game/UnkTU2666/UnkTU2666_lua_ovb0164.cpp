@@ -147,7 +147,7 @@ s32 GetItemAmount(lua_State* L) {
 
 struct UnkCompEntry_b0164 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;  // 0x10
+    base::reflection::ReflectedObject* object;  // 0x10
 };
 struct UnkCompOwner_b0164 {
     u8 pad_0x0[0xa0];
@@ -172,10 +172,10 @@ s32 fn_710107d680(lua_State* L) {
                 UnkCompEntry_b0164* entry = *it;
                 if (!entry)
                     continue;
-                base::reflection::UnkReflObject* object = entry->object;
+                base::reflection::ReflectedObject* object = entry->object;
                 if (!object)
                     continue;
-                if (!fn_710009d50c(object->vf_0x0(), fn_71002525c0()))
+                if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_71002525c0()))
                     continue;
                 CStrId* key = reinterpret_cast<CStrId*>(reinterpret_cast<u8*>(object) + 8);
                 bool flag = fn_710024fbc8(entry);
@@ -308,14 +308,14 @@ s32 IsDebugPadButtonPressed(lua_State* L) {
 }
 }  // namespace lua_bind
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCameraCtrl;
 void fn_7101043f74(UnkCameraCtrl* component, UnkPropBag* bag);
 
 namespace lua_bind {
 s32 GetActorComponentVariables(lua_State* L) {
-    UnkReflObject* component = nullptr;
+    ReflectedObject* component = nullptr;
     {
         const char* first;
         const char* second;
@@ -324,7 +324,7 @@ s32 GetActorComponentVariables(lua_State* L) {
                 CStrId id(second, true);
                 component = fn_710023341c(entity, id);
                 if (component)
-                    component = fn_710009d50c(component->vf_0x0(), fn_710024e3c8()) ? component : nullptr;
+                    component = fn_710009d50c(component->refl_GetDynamicClass(), fn_710024e3c8()) ? component : nullptr;
             }
         }
     }

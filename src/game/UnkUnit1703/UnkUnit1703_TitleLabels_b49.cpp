@@ -18,7 +18,7 @@
 #include "game/UnkTitleScreenA.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTitleTarget;
 void fn_7100b36770(UnkTitleTarget* target);
@@ -76,8 +76,8 @@ void fn_7100b53d58(UnkTitleScreenB* self, f32 dt) {
     if (nintendo)
         SetLabel(nintendo, 0);
     fn_7100b541d0(self);
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    fn_7100b35704(menu && fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr, self->field_0x14, true);
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    fn_7100b35704(menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr, self->field_0x14, true);
 }
 
 // fn_7100b52a80: on entering the title screen (fn_7100b52f04 first) the "PressALabel" and

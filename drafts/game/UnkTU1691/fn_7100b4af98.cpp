@@ -14,7 +14,7 @@
 
 using base::global::CStrId;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
@@ -38,7 +38,7 @@ struct UnkClearRecordCallback_lb4af98 {
 
 struct UnkMainMenu_lb4af98 {
     u8 pad_0x0[0x540];
-    UnkReflObject* popup;  // 0x540
+    ReflectedObject* popup;  // 0x540
 };
 
 // The prompt's text: built empty, then given the mode's text (the old string released, the new one
@@ -76,11 +76,11 @@ struct UnkPromptText_lb4af98 : UnkEmptyStrId {
 void fn_7100b4af98(UnkClearRecordButton_lb4af98* self) {
     if (!self->field_0xd1 && !self->field_0xd2)
         return;
-    UnkReflObject* object = fn_7100e033a8(g_unk_7101d47310);
+    ReflectedObject* object = fn_7100e033a8(g_unk_7101d47310);
     UnkMainMenu_lb4af98* menu =
-        fn_710009d50c(object->vf_0x0(), fn_7100b34230()) ? reinterpret_cast<UnkMainMenu_lb4af98*>(object) : nullptr;
-    UnkReflObject* popup = menu->popup;
-    if (!popup || !fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()))
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_7100b34230()) ? reinterpret_cast<UnkMainMenu_lb4af98*>(object) : nullptr;
+    ReflectedObject* popup = menu->popup;
+    if (!popup || !fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     CStrId back("#GUI_B_BACK", true);
     CStrId accept("#GUI_A_ACCEPT", true);

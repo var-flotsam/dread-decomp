@@ -95,7 +95,7 @@ void fn_71001da650(UnkRenderOwner_71001da650* self, void*, void*, const f32* val
     fn_71001d1e78(self->target, x, y, z, 0.0f);
     fn_71001cc570(self->target);
     fn_71001cde48(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd70(self->target);
 }

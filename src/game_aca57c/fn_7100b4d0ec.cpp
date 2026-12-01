@@ -17,19 +17,19 @@
 using base::global::CRntString;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 template <s32 Value>
 __attribute__((always_inline)) static inline bool SetUp(UnkMenuScreen* self, const char* name) {
-    self->composition = GetGuiCompositionHandleByName(g_unk_717271e8f8, CRntString(name)).Get();
+    self->composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
     if (UnkGuiDisplayObject* composition = self->composition) {
         fn_71011cdce8(composition, 0);
         fn_71011cf2a4(self->composition, 0);
         fn_71011cf364(self->composition, Value);
         fn_71011cde44(self->composition, 2);
-        UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
+        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
         if (menu)
-            menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
+            menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
         fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(menu), self->composition);
     }
     return true;

@@ -110,7 +110,7 @@ void* fn_71000ccca8(void*, void*);
 extern UnkConversion g_unk_7101d5c410;
 void fn_71000ccd38();
 extern UnkConversion g_unk_7101d5c430;
-void* AssignDefaultPoolStrIdFromRntString(void*, void*);
+void* fn_71000ccd84(void*, void*);
 extern UnkConversion g_unk_7101d5c450;
 void fn_71000a89b0();
 extern UnkConversion g_unk_7101d5c470;
@@ -124,7 +124,7 @@ void fn_71000a8a50();
 extern UnkConversion g_unk_7101d5c4f0;
 void fn_71000bc608() __attribute__((visibility("hidden")));
 extern UnkConversion g_unk_7101d5c510;
-void* AssignFilePathStrIdFromRefCountedStringHandle(void*, void*);
+void* fn_71000cce60(void*, void*);
 extern UnkConversion g_unk_7101d5c530;
 void fn_71000a8a90();
 extern UnkConversion g_unk_7101d5c550;
@@ -527,7 +527,7 @@ extern UnkConversion g_unk_7101d61290;
 void AssignRntStringVectorFromHeldString();
 extern UnkConversion g_unk_7101d612b0;
 
-void InitBaseCollectionReflectionTypeStatics() {
+void fn_71000e2800() {
     fn_710009ec00(g_unk_7101d5bddc, TypeOf<fn_710000fd7c>());
     fn_710009ec00(g_unk_7101d5bddd, fn_71000a6eb0());
     fn_710009ec00(g_unk_7101d5bdde, fn_71000a6f8c());
@@ -592,14 +592,14 @@ void InitBaseCollectionReflectionTypeStatics() {
     InitConversion(&g_unk_7101d5c3f0, fn_710009fb38, TypeOf<fn_7100007f84>, fn_71000ccc5c);
     InitConversion(&g_unk_7101d5c410, fn_710009fb38, TypeOf<fn_7100009658>, reinterpret_cast<void (*)()>(&fn_71000ccca8));
     InitConversion(&g_unk_7101d5c430, fn_710009ffd4, TypeOf<fn_7100007f84>, fn_71000ccd38);
-    InitConversion(&g_unk_7101d5c450, fn_710009ffd4, TypeOf<fn_7100009658>, reinterpret_cast<void (*)()>(&AssignDefaultPoolStrIdFromRntString));
+    InitConversion(&g_unk_7101d5c450, fn_710009ffd4, TypeOf<fn_7100009658>, reinterpret_cast<void (*)()>(&fn_71000ccd84));
     InitConversion(&g_unk_7101d5c470, fn_710009ffd4, TypeOf<fn_71000081e8>, fn_71000a89b0);
     InitConversion(&g_unk_7101d5c490, fn_71000a0318, TypeOf<fn_7100007f84>, fn_71000cce14);
     InitConversion(&g_unk_7101d5c4b0, TypeOf<fn_7100009658>, TypeOf<fn_7100007f84>, fn_71000a89d0);
     InitConversion(&g_unk_7101d5c4d0, TypeOf<fn_7100009658>, fn_710009fb38, fn_71000a8a10);
     InitConversion(&g_unk_7101d5c4f0, TypeOf<fn_7100009658>, fn_710009ffd4, fn_71000a8a50);
     InitConversion(&g_unk_7101d5c510, TypeOf<fn_7100009658>, TypeOf<fn_71000081e8>, fn_71000bc608);
-    InitConversion(&g_unk_7101d5c530, TypeOf<fn_7100009658>, TypeOf<fn_710000ad9c>, reinterpret_cast<void (*)()>(&AssignFilePathStrIdFromRefCountedStringHandle));
+    InitConversion(&g_unk_7101d5c530, TypeOf<fn_7100009658>, TypeOf<fn_710000ad9c>, reinterpret_cast<void (*)()>(&fn_71000cce60));
     InitConversion(&g_unk_7101d5c550, TypeOf<fn_710000ad9c>, TypeOf<fn_7100007f84>, fn_71000a8a90);
     InitConversion(&g_unk_7101d5c570, TypeOf<fn_710000ad9c>, fn_710009fb38, fn_71000a8ad0);
     InitConversion(&g_unk_7101d5c590, TypeOf<fn_710000ad9c>, fn_710009ffd4, fn_71000a8b10);

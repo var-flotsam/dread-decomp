@@ -22,7 +22,7 @@ void fn_71001cdd6c(UnkRenderTargetA1* target, CStrId id);
 void fn_71001cdd70(UnkRenderTargetA1* target);
 void fn_71001cdd74(UnkRenderTargetA1* target, void* block);
 void fn_71001cdba4(UnkRenderTargetA1* target, void* block);
-void PopPairListStackAndReapplyTop(UnkRenderTargetA1* target);
+void fn_71001cdd18(UnkRenderTargetA1* target);
 void fn_71001cde48(UnkRenderTargetA1* target);
 void fn_71001cb604(UnkRenderTargetA1* target, u32 a, void* b, void* c, void* d, void* e);
 void* fn_710015c450(UnkBoundTarget* target);
@@ -219,7 +219,7 @@ void fn_71001de554(UnkRenderOwner_b0237* self) {
     fn_71001cb604(self->target, 1, nullptr, nullptr, nullptr, nullptr);
     fn_71001ce704(self->target, 1);
     fn_71001cde48(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd70(self->target);
 }
@@ -240,7 +240,7 @@ void fn_71001dea8c(UnkRenderOwner_b0237* self) {
     fn_71001ced08(self->target, self->flag_0xae51);
     SetGraphicsSlotPointer(9, fn_710015c450(self->slot_0x498), true);
     fn_71001d6b94(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cdd70(self->target);
     fn_71001cde48(self->target);
     PopStateStackAndApplyNewTop(true);
@@ -309,7 +309,7 @@ void fn_71001debe8(UnkRenderOwner_b0237* self) {
     bound[3] = fn_710015c450(self->slot_0x498);
     fn_71001d09fc(self->target, g_unk_7101a1e970);
     fn_71001d54e0(self->target, &self->field_0x118, self->block_0x8, bound, 4);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd70(self->target);
 }
@@ -337,7 +337,7 @@ void fn_71001de3a8(UnkRenderOwner_b0237* self) {
         UnkRenderTargetA1* target = self->target;
         fn_71001d4dbc(target, fn_710015c450(reinterpret_cast<UnkBoundTarget*>(self->field_0x418)),
                       &self->rect_0x100);
-        PopPairListStackAndReapplyTop(self->target);
+        fn_71001cdd18(self->target);
     }
     PopStateStackAndApplyNewTop(true);
     fn_71001cdd70(self->target);
@@ -370,7 +370,7 @@ void fn_71001da650(UnkRenderOwner_b0237* self, void* a, void* b, f32* values) {
     fn_71001d1e78(self->target, x, y, z, 0.0f);
     fn_71001cc570(self->target);
     fn_71001cde48(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd70(self->target);
 }

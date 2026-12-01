@@ -36,7 +36,7 @@ StringPoolEntry* StringPool_Insert(StringPool* pool_, u64 hash, const char* str,
     first = bucket < first ? bucket : first;
     if (first == bucket)
         *reinterpret_cast<char**>(set + 0x30) = node;
-    char** slot = StringPool_Bucket(set, bucket);
+    char** slot = fn_7100080824(set, bucket);
     *reinterpret_cast<char**>(node + 0x50) = *slot;
     *slot = node;
     ++*reinterpret_cast<u32*>(set + 0x44);

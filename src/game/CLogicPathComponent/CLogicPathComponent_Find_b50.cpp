@@ -12,7 +12,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_7172735b90 __attribute__((visibility("hidden")));  // CLogicPathComponent's id
 extern CType g_unk_7172735b98 __attribute__((visibility("hidden")));   // its type
@@ -20,10 +20,10 @@ extern CType g_unk_7172735b98 __attribute__((visibility("hidden")));   // its ty
 void* CLogicPathComponent_FindById(const CStrId* key) {
     UnkGameManagerIdList* list =
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(&g_unk_7172735b90));
-    UnkReflObject* obj = fn_710024e2e8(list, const_cast<CStrId*>(key));
+    ReflectedObject* obj = fn_710024e2e8(list, const_cast<CStrId*>(key));
     if (obj == nullptr)
         return nullptr;
-    const CType* type = obj->vf_0x0();
+    const CType* type = obj->refl_GetDynamicClass();
     fn_71009120e4();
     return fn_710009d50c(type, &g_unk_7172735b98) ? obj : nullptr;
 }

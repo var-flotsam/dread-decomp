@@ -20,7 +20,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Assigns a 3D vector's x and y to a 2D one (the source type as src/game/CBatalloonAIComponent/fn_71003de7b4.cpp names it).
 struct UnkVec3;
@@ -56,7 +56,7 @@ static inline CVector3D Translation(const UnkColliderXform* x) {
 }
 
 // A game::logic::collision::CCollider.
-struct UnkCollider : UnkReflObject {
+struct UnkCollider : ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -78,7 +78,7 @@ struct UnkCollider : UnkReflObject {
 
 // A game::logic::collision::CColliderGroup: its colliders in an inline array (raw storage: the
 // original compares begin() + count with begin() as a byte offset).
-struct UnkColliderGroup : UnkReflObject {
+struct UnkColliderGroup : ReflectedObject {
     u8 unk_0x8[0x11c];
     u32 count;  // 0x124
     u8 colliders[8 * sizeof(UnkCollider*)];
@@ -87,23 +87,23 @@ struct UnkColliderGroup : UnkReflObject {
     UnkCollider** end() { return begin() + count; }
 };
 
-static inline bool IsCollider(UnkReflObject* obj) {
-    return fn_710009d52c(obj->vf_0x0(), fn_7100d361c0());
+static inline bool IsCollider(ReflectedObject* obj) {
+    return fn_710009d52c(obj->refl_GetDynamicClass(), fn_7100d361c0());
 }
 
-static inline UnkCollider* AsCollider(UnkReflObject* obj) {
-    return obj ? (fn_710009d50c(obj->vf_0x0(), fn_7100d361c0()) ? static_cast<UnkCollider*>(obj) : nullptr)
+static inline UnkCollider* AsCollider(ReflectedObject* obj) {
+    return obj ? (fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100d361c0()) ? static_cast<UnkCollider*>(obj) : nullptr)
                : nullptr;
 }
 
-static inline UnkColliderGroup* AsGroup(UnkReflObject* obj) {
-    return obj ? (fn_710009d50c(obj->vf_0x0(), fn_7100d454fc()) ? static_cast<UnkColliderGroup*>(obj) : nullptr)
+static inline UnkColliderGroup* AsGroup(ReflectedObject* obj) {
+    return obj ? (fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100d454fc()) ? static_cast<UnkColliderGroup*>(obj) : nullptr)
                : nullptr;
 }
 
 UnkColliderResult fn_7100d57fd4(void* a, void* b, UnkCollider* collider, void* c, void* d, u32 e);
 
-UnkColliderResult fn_7100d57d68(void* a, void* b, UnkReflObject* obj, void* c, u32 layers, void* d, u32 e) {
+UnkColliderResult fn_7100d57d68(void* a, void* b, ReflectedObject* obj, void* c, u32 layers, void* d, u32 e) {
     if (IsCollider(obj)) {
         return fn_7100d57fd4(a, b, AsCollider(obj), c, d, e);
     } else {
@@ -121,7 +121,7 @@ UnkColliderResult fn_7100d57d68(void* a, void* b, UnkReflObject* obj, void* c, u
 UnkColliderResult fn_7100d590ac(UnkCollider* collider, void* a, void* b, void* c, u32 d);
 
 // A single collider is tested with 2 as the last argument whatever `d` is (as in the original).
-UnkColliderResult fn_7100d58ee4(UnkReflObject* obj, void* a, void* b, u32 layers, void* c, u32 d) {
+UnkColliderResult fn_7100d58ee4(ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d) {
     if (IsCollider(obj)) {
         return fn_7100d590ac(AsCollider(obj), a, b, c, 2);
     } else {
@@ -138,7 +138,7 @@ UnkColliderResult fn_7100d58ee4(UnkReflObject* obj, void* a, void* b, u32 layers
 
 UnkColliderResult fn_7100d595a4(void* a, void* b, UnkCollider* collider, void* c, void* d, void* e, bool flag);
 
-UnkColliderResult fn_7100d58ab4(void* a, void* b, UnkReflObject* obj, void* c, void* d, u32 layers, void* e,
+UnkColliderResult fn_7100d58ab4(void* a, void* b, ReflectedObject* obj, void* c, void* d, u32 layers, void* e,
                                 bool flag) {
     if (IsCollider(obj)) {
         UnkCollider* collider = AsCollider(obj);
@@ -159,7 +159,7 @@ UnkColliderResult fn_7100d58ab4(void* a, void* b, UnkReflObject* obj, void* c, v
 
 UnkColliderResult fn_7100d57ab4(UnkCollider* a, UnkCollider* b, void* c, u32 d);
 
-UnkColliderResult fn_7100d5761c(UnkReflObject* objA, UnkReflObject* objB, u32 layersA, u32 layersB, void* c, u32 d) {
+UnkColliderResult fn_7100d5761c(ReflectedObject* objA, ReflectedObject* objB, u32 layersA, u32 layersB, void* c, u32 d) {
     if (IsCollider(objA)) {
         UnkCollider* a = AsCollider(objA);
         if (IsCollider(objB)) {
@@ -226,7 +226,7 @@ static inline void SweepOffset(CVector2D* d, const CVector2D* delta, UnkCollider
 
 // The sweep of `objA` by `delta` against `objB`. Two single colliders are tested with `delta` as it
 // is: `ownMotion` only applies when either side is a group (as in the original).
-UnkColliderResult fn_7100d5823c(UnkReflObject* objA, UnkReflObject* objB, const CVector2D* delta, u32 layersA,
+UnkColliderResult fn_7100d5823c(ReflectedObject* objA, ReflectedObject* objB, const CVector2D* delta, u32 layersA,
                                 u32 layersB, void* c, bool ownMotion) {
     if (IsCollider(objA)) {
         UnkCollider* a = AsCollider(objA);

@@ -19,7 +19,7 @@ bool fn_71001c3040(void* object, u64 hash, u32 a, const f32* values, u32 count, 
 void fn_71001c3270(UnkResetOwner* self);
 bool fn_71001c32bc(UnkSource_710020c780* source, const u64* key, u32 flag, f32* out);
 bool fn_71001c287c(void* target, u32 a, u32 b, base::math::CVector4D* colour, u32 c);
-void fn_71001c09c4(UnkSource_710020c780* source, base::reflection::UnkReflObject* obj);
+void fn_71001c09c4(UnkSource_710020c780* source, base::reflection::ReflectedObject* obj);
 bool fn_71001c2bac(UnkSlots* self, u64 key, u32 kind, base::color::CColor4F* out, u32 mode);
 bool fn_71001c2ec0(void* target, u32 a, u32 b, base::math::CVector4D* colour, u32 c, f32 time);
 u32 fn_71001c1440(UnkPowerBombPartList_ovb0127* list);

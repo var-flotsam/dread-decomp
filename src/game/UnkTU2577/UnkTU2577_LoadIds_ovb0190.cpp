@@ -29,7 +29,7 @@ struct UnkSubAreaMgr_b190_ee96f0 {
 static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee96f0, loaded) == 0x338, "layout");
 
 bool fn_710119e4ec(UnkSubAreaGuiCache* self, const CStrId* id, bool flag);
-void fn_710111b040(base::reflection::UnkReflObject* component, const CStrId* id);
+void fn_710111b040(base::reflection::ReflectedObject* component, const CStrId* id);
 
 void fn_7100ee96f0(UnkSubAreaMgr_b190_ee96f0* self, UnkIdSource_b190* source) {
     fn_71000839c0(true);
@@ -50,8 +50,8 @@ void fn_7100ee96f0(UnkSubAreaMgr_b190_ee96f0* self, UnkIdSource_b190* source) {
     UnkSubAreaEntityList* entities = fn_7101119514();
     for (u32 i = 0; i < entities->count; ++i) {
         UnkSubAreaEntity* e = entities->data[i];
-        base::reflection::UnkReflObject* component = e ? e->field_0x10 : nullptr;
-        if (component && !fn_710009d50c(component->vf_0x0(), fn_7101117478()))
+        base::reflection::ReflectedObject* component = e ? e->field_0x10 : nullptr;
+        if (component && !fn_710009d50c(component->refl_GetDynamicClass(), fn_7101117478()))
             component = nullptr;
         for (const CStrId *it = source->ids.data, *end = it + source->ids.count; it != end; ++it)
             fn_710111b040(component, it);
