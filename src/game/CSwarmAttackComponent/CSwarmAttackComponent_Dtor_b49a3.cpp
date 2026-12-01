@@ -16,7 +16,7 @@ struct UnkSwarmAttackComponent_b49a3 {
 
 void fn_7101135ff0(UnkSwarmAttackComponent_b49a3* self);
 
-void fn_71007462fc(UnkSwarmAttackComponent_b49a3* self) {
+void CSwarmAttackComponent_Destroy(UnkSwarmAttackComponent_b49a3* self) {
     self->vtable = g_unk_7101a6da50 + 2;
     self->vtable_0x40 = g_unk_7101a6da50 + 0x3e;
     if (UnkRefObject* p = self->field_0x140) {

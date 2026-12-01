@@ -3604,7 +3604,7 @@ address,size,name,name_source,subsystem,status
 0x71008a34e0,8,CLandmarkComponent::refl_CopyAssign,reflection,game/components,O
 0x71008a34e8,8,CLandmarkComponent::refl_MoveAssign,reflection,game/components,O
 0x71008a34f0,72,fn_71008a34f0,unknown,game/components?,O
-0x71008a3540,308,fn_71008a3540,unknown,game/components?,O
+0x71008a3540,308,CLandmarkComponent_InitStatics,inferred,game/components?,O
 0x71008a3674,4,CBasicLifeComponent::refl_AddAttributes,reflection,game/components,O
 0x71008a3678,244,CBasicLifeComponent::refl_GetClass,reflection,game/components,O
 0x71008a376c,312,CBasicLifeComponent::refl_AddFields,reflection,game/components,O
