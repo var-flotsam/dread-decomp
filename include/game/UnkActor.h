@@ -30,7 +30,7 @@ struct UnkActor {
     void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
     u8 pad_0x200[0x8];
     void* field_0x208;   // queried with fn_71009e12d0, fn_71009e8590, fn_71009e75e8
-    u8 pad_0x210[0x8];
+    void* field_0x210;   // tested for null beside field_0x208 (fn_710069f92c)
     void* field_0x218;
     void* field_0x220;   // the character class: tracks are looked up in it (fn_71011771e0, fn_710117b348)
     void* field_0x228;   // what shape queries run against (fn_71011735e8)

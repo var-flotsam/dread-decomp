@@ -215,7 +215,8 @@ type for a parameter, convert inside the body (a static_cast or a typed local), 
 declaration from a caller's file comes with the types of that file it names; those are local to that file: \
 forward-declare such a type before your function (`struct X;`, never a second definition of it) when the \
 declaration passes it by pointer or reference, and only when it passes or returns it by value define a type \
-of your own with the same members, and say so in `change`."""
+of your own with the same members under a name of its own (Unk<What>_<this function's address>, never the \
+caller's name for it, which the tree has already), and say so in `change`."""
 
 DECLARED_APART = """\
 The declarations do not agree with each other (all are shown). Take the header's when a header has one, else \
