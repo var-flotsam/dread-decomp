@@ -36,10 +36,9 @@ struct UnkLongStringIterValue_A6_b74 {
     __attribute__((always_inline)) ~UnkLongStringIterValue_A6_b74() { Reset(); }
 
     __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             value.element.Destroy();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

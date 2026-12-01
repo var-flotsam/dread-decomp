@@ -97,7 +97,7 @@ bool fn_7100a6e8a4(UnkAp_la6e8a4* self, UnkApUser_la6e8a4* user, const char* con
     UnkApOwner_la6e8a4* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix;
-        __builtin_memset(&matrix, 0, sizeof(matrix));
+        matrix = {};
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;

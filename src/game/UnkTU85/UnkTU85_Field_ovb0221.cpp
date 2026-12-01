@@ -101,7 +101,7 @@ UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr*
     UnkReflTypedPtr r;
     if (self->offset == 0xffffffff) {
         UnkReflTypedPtr o;
-        __builtin_memcpy(&o, obj, sizeof(o));
+        o = *obj;
         void* p = o.ptr;
         UnkTypedRef typed = {reinterpret_cast<const CType*>(fn_710009dcd8(o.type, p)), p};
         UnkReflValue value = self->accessor->vf_0x10(typed, UnkFieldArgs85{nullptr, nullptr}, 0);

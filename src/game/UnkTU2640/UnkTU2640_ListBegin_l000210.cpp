@@ -33,10 +33,9 @@ struct UnkTU2640ListIter {
     ~UnkTU2640ListIter() { Reset(); }
 
     void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             pair.~UnkTU2640Pair<Destroy>();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
