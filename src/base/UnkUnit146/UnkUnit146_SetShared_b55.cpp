@@ -3,21 +3,22 @@
 // Names are placeholders.
 #include <memory>
 
+#include "base/animation/CAnimationBlendSkeletonTransformer.h"
+#include "base/animation/CAnimationSkeletonTransformer.h"
 #include "types.h"
-
-void CAnimationSkeletonTransformer_SetSharedPtr(void* obj, std::shared_ptr<void> value, bool flag, s64 index);
-void fn_71000038f8(void* obj, std::shared_ptr<void> value, bool flag, s64 index, f32 time);  // stores `time` (+0xe8)
 
 struct UnkSharedTarget {
     u8 pad_0x0[0x10];
     u8 field_0x10[1];
 };
 
-void fn_710014af54(UnkSharedTarget* self, const std::shared_ptr<void>& value) {
-    CAnimationSkeletonTransformer_SetSharedPtr(self->field_0x10, value, true, -1);
+// `time` (s0) reaches the callee untouched in the original, as in fn_710014b37c: the callee takes a
+// time (fn_71000038f8 passes it -1.0) and this function loads none.
+void fn_710014af54(UnkSharedTarget* self, const std::shared_ptr<void>& value, f32 time) {
+    CAnimationSkeletonTransformer_SetSharedPtr(self->field_0x10, value, true, -1, time);
 }
 
 // `time` (s0) reaches fn_71000038f8 untouched in the original (tools/forwarded_args.py).
 void fn_710014b37c(UnkSharedTarget* self, const std::shared_ptr<void>& value, f32 time) {
-    fn_71000038f8(self->field_0x10, value, true, -1, time);
+    fn_71000038f8(self->field_0x10, value, 1, -1, time);
 }

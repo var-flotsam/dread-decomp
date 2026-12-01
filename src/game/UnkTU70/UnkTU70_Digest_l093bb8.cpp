@@ -25,12 +25,6 @@ struct UnkReflValueArg;
 // The hash of a value given as a type and a typed reference.
 u32 fn_710009db88(const base::reflection::CType* type, const UnkReflValueRef* value);
 
-// A known attribute as the registry holds it; the flag at +0x15 puts it in the digest.
-struct UnkReflAttrDigestInfo {
-    u8 pad_0x0[0x15];
-    bool digested;
-};
-
 // One attribute as an iterator over the attribute arrays yields it: the key and value pointed to
 // (kind 2), or a key and value of its own (kind 1), or nothing (kind 0).
 struct UnkReflAttrEntry {
@@ -75,15 +69,16 @@ struct UnkReflAttrEntry {
 };
 
 u32 HashFlaggedAttributeKeysAndValues(void* ref) {
-    auto* attrs = static_cast<UnkPropertyArrays*>(ref);
+    auto& attrs = static_cast<base::reflection::Attributes*>(ref)->values;
     UnkScopedHashStream stream(0x16, nullptr);
-    u32 count = attrs->count;
-    auto* values = static_cast<UnkReflValue*>(attrs->values);
-    UnkReflAttrEntry end(&attrs->ids[count], &values[count]);
-    for (UnkReflAttrEntry it(attrs->ids, values); it != end; ++it) {
-        auto* info = static_cast<UnkReflAttrDigestInfo*>(base::refl_KeyedFind<UnkClone_fn_71000a53c0, 0xc0, 0x18>(
+    u32 count = attrs.count;
+    UnkReflValue* values = attrs.values;
+    UnkReflAttrEntry end(&attrs.keys[count], &values[count]);
+    for (UnkReflAttrEntry it(attrs.keys, values); it != end; ++it) {
+        // The registry's copy of the key (base::reflection::AttributeKey).
+        auto* info = static_cast<base::reflection::AttributeKey*>(base::refl_KeyedFind<UnkClone_fn_71000a53c0, 0xc0, 0x18>(
             reinterpret_cast<char*>(g_unk_7101d4c8d0), reinterpret_cast<const base::UnkStrIdMember*>(it.Key())));
-        if (!info || !info->digested)
+        if (!info || !info->hashed)
             continue;
         stream.Put(it.Key()->data->Key());
         UnkReflValueRef arg;

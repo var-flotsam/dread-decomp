@@ -4858,7 +4858,7 @@ address,size,name,name_source,subsystem,status
 0x7100acf604,500,base::reflection::refl_InitType<base::global::CRntVector<SWorldGraphNode>>,reflection,engine/reflection,O
 0x7100acf7f8,220,base::reflection::refl_GetType<SWorldGraphNode*>,reflection,engine/reflection,O
 0x7100acf8d4,180,fn_7100acf8d4,unknown,engine/reflection?,O
-0x7100acf988,396,fn_7100acf988,unknown,engine/reflection?,U
+0x7100acf988,396,fn_7100acf988,unknown,engine/reflection?,O
 0x7100acfb14,516,fn_7100acfb14,unknown,engine/reflection?,O
 0x7100acfd18,348,fn_7100acfd18,unknown,engine/reflection?,O
 0x7100acfe74,548,fn_7100acfe74,unknown,engine/reflection?,O
