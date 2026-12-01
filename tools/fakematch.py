@@ -41,6 +41,11 @@ Kinds:
                     names its type or a type of the file that holds one by value, derives from it or aliases it,
                     through a pointer the file declares to point at one (`counted->ref_count`), by the union's
                     own name when it has one, or by the bare name in a function of that type
+  tag               a call of a form a header picks by a tag rather than by what the code does: an empty struct
+                    that is a parameter type of an explicit specialization a header defines (`template <>`), the
+                    one form of a member template the class declares for any tag (base::global::UnkCopyByPointer,
+                    which picks CFilePathStrId's copy that reads the other id's pointer, in
+                    game/sound/SoundPathCopyTag.h). Building the tag is a hit as for `inlining`'s tags
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
 are also totalled in bytes, so the report gives "matched bytes in functions with a fake-match form".
@@ -91,7 +96,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from progress import GENERATED_DIRS  # noqa: E402
 
 KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store", "inlining",
-         "union")
+         "union", "tag")
 _BYTE_T = r"(?:const\s+)?(?:char|u8|s8|unsigned\s+char|signed\s+char|uintptr_t|uptr|intptr_t|size_t|u64|s64)"
 PATTERNS = {
     "offset-cast": re.compile(
@@ -175,14 +180,16 @@ def function_starts(code: str) -> list[tuple[int, str]]:
     return starts
 
 
-def inline_tags(texts) -> set[str]:
-    """The tags of `texts` (headers): the empty structs that are a parameter type of a definition with an
-    inlining attribute (module docstring, `inlining`)."""
+_SPECIALIZATION = re.compile(r"\btemplate\s*<\s*>(?!\s*(?:struct|class|union)\b)")
+
+
+def _tags_after(texts, rx: re.Pattern) -> set[str]:
+    """The empty structs of `texts` that are a parameter type of a definition that follows a match of `rx`."""
     empty, params = set(), set()
     for text in texts:
         code = strip_comments(text)
         empty.update(_EMPTY_TYPE.findall(code))
-        for m in PATTERNS["inlining"].finditer(code):
+        for m in rx.finditer(code):
             head = code[m.end():]
             brace, semi = head.find("{"), head.find(";")
             paren = head.find("(", 0, brace)
@@ -191,15 +198,28 @@ def inline_tags(texts) -> set[str]:
     return empty & params
 
 
-_HEADER_TAGS: set[str] | None = None
+def inline_tags(texts) -> set[str]:
+    """The tags of `texts` (headers): the empty structs that are a parameter type of a definition with an
+    inlining attribute (module docstring, `inlining`)."""
+    return _tags_after(texts, PATTERNS["inlining"])
 
 
-def header_tags() -> set[str]:
-    """inline_tags of the headers under include/, read once."""
+def form_tags(texts) -> set[str]:
+    """The tags of `texts` (headers) that pick a form: the empty structs that are a parameter type of an explicit
+    specialization's definition (module docstring, `tag`)."""
+    return _tags_after(texts, _SPECIALIZATION)
+
+
+_HEADER_TAGS: dict[str, str] | None = None
+
+
+def header_tags() -> dict[str, str]:
+    """{tag: the kind building it is} of the headers under include/ (inline_tags: `inlining`, form_tags: `tag`),
+    read once."""
     global _HEADER_TAGS
     if _HEADER_TAGS is None:
-        _HEADER_TAGS = inline_tags(p.read_text(encoding="utf-8", errors="replace")
-                                   for p in sorted((ROOT / "include").rglob("*.h")))
+        texts = [p.read_text(encoding="utf-8", errors="replace") for p in sorted((ROOT / "include").rglob("*.h"))]
+        _HEADER_TAGS = dict.fromkeys(form_tags(texts), "tag") | dict.fromkeys(inline_tags(texts), "inlining")
     return _HEADER_TAGS
 
 
@@ -406,10 +426,11 @@ def steering_unions(code: str) -> list[tuple[int, list[str], list[str], list[str
     return out
 
 
-def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
-    """The hits in `text` (the file `path`). `tags`: the tags that choose a header's inlining definition
-    (header_tags() when None)."""
+def scan_text(path: str, text: str, tags: set[str] | dict[str, str] | None = None) -> list[Hit]:
+    """The hits in `text` (the file `path`). `tags`: the tags that choose a header's definition, {tag: kind}, or a
+    set of tags of inlining definitions (header_tags() when None)."""
     tags = header_tags() if tags is None else tags
+    tags = tags if isinstance(tags, dict) else dict.fromkeys(tags, "inlining")
     text = text.replace("\r\n", "\n")
     code = strip_comments(text)
     raw = text.split("\n")
@@ -453,16 +474,17 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 if not above.startswith("//") and "//" not in raw[ln - 1]:
                     hits.append(Hit(path, ln, "barrier-no-comment", owner(ln)))
             hits.append(Hit(path, ln, kind, owner(ln)))
-    if tags:   # a call of a header's inlining definition, by its tag
-        carriers = set()
-        for m in re.finditer(r"\b(?:" + "|".join(map(re.escape, sorted(tags))) + r")\b\s*(?:\(\s*\)|\{\s*\})", code):
-            ln = lineno(m.start())
-            hits.append(Hit(path, ln, "inlining", owner(ln)))
+    if tags:   # a call of a header's definition, by its tag
+        carriers: dict[str, str] = {}
+        for m in re.finditer(r"\b(" + "|".join(map(re.escape, sorted(tags))) + r")\b\s*(?:\(\s*\)|\{\s*\})", code):
+            ln, kind = lineno(m.start()), tags[m.group(1)]
+            hits.append(Hit(path, ln, kind, owner(ln)))
             if (owner(ln) or "").endswith("::(member)"):
-                carriers.add(owner(ln)[:-len("::(member)")])
+                carriers.setdefault(owner(ln)[:-len("::(member)")], kind)
         if carriers:   # built in a type of this file: the functions that build an object of it
-            types = r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
-            built = re.compile(r"\bnew\b[^;]*?" + types + "|" + types + r"(?:\s*[({]|\s+[A-Za-z_]\w*\s*[;({=\[])")
+            types = r"\b(" + "|".join(map(re.escape, sorted(carriers))) + r")\b"
+            built = re.compile(r"\bnew\b[^;]*?" + types + "|" + types.replace("(", "(?P<b>", 1)
+                               + r"(?:\s*[({]|\s+[A-Za-z_]\w*\s*[;({=\[])")
             lines = code.split("\n")
             for k, (start, name) in enumerate(starts):
                 if name.endswith("::(member)"):
@@ -471,7 +493,8 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 body = "\n".join(lines[start - 1:end])
                 m = built.search(body)
                 if m:
-                    hits.append(Hit(path, start + body[:m.start()].count("\n"), "inlining", name))
+                    kind = carriers[m.group(1) or m.group("b")]
+                    hits.append(Hit(path, start + body[:m.start()].count("\n"), kind, name))
     hits += union_hits(path, code, lineno, owner)
     hits += helpers_of(path, code, hits, header=not path.endswith((".cpp", ".c")),
                        given=local_header_helpers(path, text, tags), lineno=lineno)[1]

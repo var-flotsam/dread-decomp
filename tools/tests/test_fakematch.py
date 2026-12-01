@@ -81,11 +81,34 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(hits, [(3, "inlining", "Tip::(member)"), (6, "inlining", "fn_7100000100")])
 
     def test_the_string_id_tag_is_found_in_the_headers(self):
-        self.assertIn("StrIdInline", fakematch.header_tags())
+        self.assertEqual(fakematch.header_tags().get("StrIdInline"), "inlining")
+
+    def test_tags_of_a_header_s_explicit_specializations(self):
+        header = ("struct Pick {};\nstruct Other {};\nstruct Id {\n    template <class Tag>\n"
+                  "    Id(Tag, const Id& other);\n};\n"
+                  "template <>\ninline Id::Id(Pick, const Id& other) : p(other.p) {}\n"
+                  "template <> struct Traits<Other> {};\n"
+                  "inline void Plain(Other o) {}\n")
+        self.assertEqual(fakematch.form_tags([header]), {"Pick"})
+        self.assertEqual(fakematch.inline_tags([header]), set())
+
+    def test_building_a_form_tag_is_a_tag_hit(self):
+        src = ("struct Desc {\n    Id id;\n    template <class... T>\n"
+               "    explicit Desc(T... t) : id(t..., Empty()) {}\n};\n"
+               "void fn_7100000100() {\n    Desc d(Pick{});\n}\n"
+               "void fn_7100000200() {\n    Desc d;\n}\n"
+               "void fn_7100000300() {\n    Id a(Inline(), \"a\");\n}\n")
+        hits = [(h.line, h.kind, h.function) for h in
+                fakematch.scan_text("x.cpp", src, {"Pick": "tag", "Inline": "inlining"})]
+        self.assertEqual(hits, [(7, "tag", "fn_7100000100"), (13, "inlining", "fn_7100000300")])
+
+    def test_the_sound_path_copy_tag_is_found_in_the_headers(self):
+        self.assertEqual(fakematch.header_tags().get("UnkCopyByPointer"), "tag")
 
     def test_an_inlining_attribute_steers_the_headline(self):
         import progress
         self.assertIn("inlining", progress.STEERING)
+        self.assertIn("tag", progress.STEERING)
 
     def test_union_kinds(self):
         steer = ["s32 ref_count;", "CStrId id;", "void* object; u64 raw;", "A* owner; B* weak_owner;",
