@@ -27,7 +27,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CEvaluator();
-    u8 pad_0x8[0x8];
+    base::global::CStrId name;  // 0x8: the evaluator's name, one per evaluator class (the name is inferred)
     f32 fWeight;  // 0x10
     base::global::CStrId sFunction;  // 0x18
 };
@@ -35,6 +35,7 @@ public:
 static_assert(sizeof(querysystem::CEvaluator) == 0x20, "querysystem::CEvaluator size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(querysystem::CEvaluator, name) == 0x8, "querysystem::CEvaluator::name");
 static_assert(offsetof(querysystem::CEvaluator, fWeight) == 0x10, "querysystem::CEvaluator::fWeight");
 static_assert(offsetof(querysystem::CEvaluator, sFunction) == 0x18, "querysystem::CEvaluator::sFunction");
 #pragma GCC diagnostic pop

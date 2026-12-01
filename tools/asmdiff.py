@@ -657,14 +657,19 @@ def classify(orig: bytes, ours: bytes) -> str:
     what to fix first (a later kind is only meaningful once the earlier ones agree):
 
     calls        a different number of calls: a missing or extra inline helper, or an incomplete body
-    control flow different branch, jump or return counts: guard shape, early returns, loop form
+    control flow different branch, jump or return counts: guard shape, early returns, loop form; or the
+                 same instructions in the same order with a branch inside the function to another place
     conditions   only branch conditions and compares differ: guard polarity, compare operand order, or
                  a bool tested as an int (tbz versus cbz)
     operations   same calls and control flow, different instructions: widths, types, expressions
     order        the same instructions in another order (registers may differ too): statement and
                  declaration order, local lifetimes
-    registers    the same instructions in the same order, only the registers differ: register
-                 allocation alone (tools/dread/renaming.py can prove such a pair equivalent)
+    registers    the same instructions in the same order, mnemonic for mnemonic and operand for operand,
+                 only which register of the same class and width differs (and not x18, x29, x30, sp), with
+                 every branch inside the function to the same place: register allocation alone
+                 (tools/dread/renaming.py can prove such a pair equivalent). Since the review of #830 a
+                 register of another width (w against x) is an operations difference and another branch
+                 target a control-flow one; neither is tier 2.
     match        the bytes are the same (relocation targets are checked separately)
 
     `order` and `registers` are the two kinds a permuter can help with. Until 2026-12-01 both were
@@ -688,6 +693,8 @@ def classify(orig: bytes, ours: bytes) -> str:
         return f"operations ({len(ma)} vs {len(mb)} instructions, original first)"
     if _register_free(orig, ordered=True) != _register_free(ours, ordered=True):
         return "order (same instructions in another order)"
+    if _register_free(orig, ordered=True, targets=True) != _register_free(ours, ordered=True, targets=True):
+        return "control flow (same instructions, a branch to another place, original first)"
     return "registers (same instructions in the same order, other registers)"
 
 
@@ -743,19 +750,32 @@ def _is_test(insn: str) -> bool:
     return m.startswith("b.") or m in _COND_BRANCHES or m in ("cmp", "cmn", "tst", "ccmp", "ccmn", "cset", "csel")
 
 
-_REG = re.compile(r"\b(?:[xwqdsbhv]\d+|[xw]zr|sp|lr|fp)(?:\.\w+)?\b")
+_REG = re.compile(r"\b(?:([xwqdsbhv])(\d+)|[xw]zr|w?sp|lr|fp)((?:\.\w+)?)\b")
+_FIXED_REGS = {"x18", "w18", "x29", "w29", "x30", "w30"}
 _BASE = re.compile(r"\[(\w+)")
-_MEM0 = re.compile(r"\[r\]")
+_MEM0 = re.compile(r"\[(x|sp|x29|fp)\]")
 _IMM = re.compile(r"#-?(?:0x[0-9a-f]+|\d+)")
 
 
-def _register_free(code: bytes, ordered: bool = False) -> list[str]:
-    """The function's instructions with registers and branch targets blanked out, sorted (or, `ordered`, in
-    the function's order): equal sorted lists mean the two versions differ only in register choice and
-    instruction order, equal ordered lists in register choice alone. Immediates and memory
-    offsets are kept (a different field offset or constant is an operations difference), except the low
-    12 bits of an address an adrp started: those are a relocated field in our object, filled in only in
-    the original."""
+def _reg_class(m: re.Match) -> str:
+    """A register as its class and width only (x, w, s, d, q, b, h, v with its arrangement): the renamings
+    classify allows keep both (review of #830: a w register against an x one was `registers`). The zero
+    registers, sp and the registers never renamed (x18, x29, x30) stay as they are."""
+    tok = m.group(0)
+    if not m.group(1) or tok.split(".")[0] in _FIXED_REGS:
+        return tok
+    return m.group(1) + m.group(3)
+
+
+def _register_free(code: bytes, ordered: bool = False, targets: bool = False) -> list[str]:
+    """The function's instructions with each register reduced to its class and width (_reg_class) and branch
+    targets blanked out, sorted (or, `ordered`, in the function's order): equal sorted lists mean the two
+    versions differ only in register choice and instruction order, equal ordered lists in register choice
+    alone. `targets`: a branch to a place inside the function keeps that place (its offset), so the same
+    instructions branching elsewhere differ (review of #830); a call or a branch out of the function stays
+    blank (our object leaves it to the linker). Immediates and memory offsets are kept (a different field
+    offset or constant is an operations difference), except the low 12 bits of an address an adrp started:
+    those are a relocated field in our object, filled in only in the original."""
     import capstone
     cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     out = []
@@ -770,11 +790,16 @@ def _register_free(code: bytes, ordered: bool = False) -> list[str]:
             pages.add(regs[0])
         elif regs and regs[0] in pages:
             pages.discard(regs[0])
-        ops = "" if (m in ("b", "bl", "adrp", "adr") or m.startswith("b.")) else _REG.sub("r", i.op_str)
+        ops = "" if (m in ("b", "bl", "adrp", "adr") or m.startswith("b.")) else _REG.sub(_reg_class, i.op_str)
         if lo12:  # ours prints a zero offset as [x8], the original as [x8, #0x120]
-            ops = _IMM.sub("#lo12", _MEM0.sub("[r, #0]", ops))
+            ops = _IMM.sub("#lo12", _MEM0.sub(r"[\1, #0]", ops))
         if m in _COND_BRANCHES:
             ops = ops.rsplit(",", 1)[0]  # drop the branch target, keep the tested bit
+        if targets and (m == "b" or m.startswith("b.") or m in _COND_BRANCHES):
+            t = re.search(r"#(0x[0-9a-f]+|\d+)$", i.op_str)
+            # (a branch to itself is our object's unfilled tail call, which the linker fills: blank)
+            if t and int(t.group(1), 0) < len(code) and int(t.group(1), 0) != i.address:
+                ops += f" @{int(t.group(1), 0):#x}"
         out.append(f"{m} {ops}")
     return out if ordered else sorted(out)
 

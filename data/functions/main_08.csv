@@ -196,7 +196,7 @@ address,size,name,name_source,subsystem,status
 0x7100808574,36,fn_7100808574,unknown,game/components?,O
 0x7100808598,11976,fn_7100808598,unknown,game/components?,U
 0x710080b460,4468,fn_710080b460,unknown,game/components?,U
-0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,M
+0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,U
 0x710080c944,120,fn_710080c944,unknown,game/components?,O
 0x710080c9bc,112,CHecathonPlanktonFXComponent_ClearModelParam,inferred,game/components?,O
 0x710080ca2c,1444,fn_710080ca2c,unknown,game/components?,U

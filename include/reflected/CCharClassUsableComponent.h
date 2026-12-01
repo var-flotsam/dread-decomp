@@ -61,7 +61,6 @@ public:
     f32 fStationNotUsedInterpTime;  // 0x1a8
     f32 fPostponeFadeInTime;  // 0x1ac
     f32 fFadeInTime;  // 0x1b0
-    u8 pad_0x1b4[0x4];
 };
 static_assert(sizeof(CCharClassUsableComponent) == 0x1b8, "CCharClassUsableComponent size");
 #pragma GCC diagnostic push

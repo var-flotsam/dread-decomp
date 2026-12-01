@@ -30,7 +30,6 @@ public:
     f32 fMagnetSurfaceMaxIntensityOnGrappleNotAllowed;  // 0x68
     base::global::CStrId sGrappleHelperColliderId;  // 0x70
     f32 fGrappleHelperMaxSegmentLengthToUseCenter;  // 0x78
-    u8 pad_0x7c[0x4];
 };
 static_assert(sizeof(CCharClassHangableGrappleSurfaceComponent) == 0x80, "CCharClassHangableGrappleSurfaceComponent size");
 #pragma GCC diagnostic push

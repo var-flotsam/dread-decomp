@@ -5,7 +5,7 @@
 
 bool fn_710054ead0(UnkEmmyAI_b0193*);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers.
+// NON_MATCHING(functional): Control flow differs from the original (a branch to another place); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_7100550e18(UnkEmmyAI_b0193* self) {
     u32 result = 0;
     if (self->field_0x2a258) {

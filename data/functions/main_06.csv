@@ -1798,7 +1798,7 @@ address,size,name,name_source,subsystem,status
 0x7100643d14,388,CQuetzoaChargeAttack::refl_InitClass,reflection,game/ai,O
 0x7100643e98,56,fn_7100643e98,unknown,game/ai?,O
 0x7100643ed0,96,fn_7100643ed0,unknown,game/ai?,O
-0x7100643f30,336,fn_7100643f30,unknown,game/ai?,m
+0x7100643f30,336,fn_7100643f30,unknown,game/ai?,M
 0x7100644080,4,fn_7100644080,unknown,game/ai?,O
 0x7100644084,196,fn_7100644084,unknown,game/ai?,U
 0x7100644148,868,fn_7100644148,unknown,game/ai?,U
@@ -2038,7 +2038,7 @@ address,size,name,name_source,subsystem,status
 0x710064d104,244,CCharClassRedenkiSwarmControllerComponent::refl_GetClass,reflection,game/characters,O
 0x710064d1f8,4888,CCharClassRedenkiSwarmControllerComponent::refl_AddFields,reflection,game/characters,O
 0x710064e510,388,CCharClassRedenkiSwarmControllerComponent::refl_InitClass,reflection,game/characters,O
-0x710064e694,1192,fn_710064e694,unknown,game/characters?,M
+0x710064e694,1192,fn_710064e694,unknown,game/characters?,U
 0x710064eb3c,192,fn_710064eb3c,unknown,game/characters?,O
 0x710064ebfc,28,fn_710064ebfc,unknown,game/characters?,O
 0x710064ec18,36,fn_710064ec18,unknown,game/characters?,O
@@ -6055,7 +6055,7 @@ address,size,name,name_source,subsystem,status
 0x71006fceb4,2136,fn_71006fceb4,unknown,unknown,U
 0x71006fd70c,828,fn_71006fd70c,unknown,engine/reflection?,U
 0x71006fda48,348,fn_71006fda48,unknown,unknown,U
-0x71006fdba4,504,fn_71006fdba4,unknown,engine/reflection?,M
+0x71006fdba4,504,fn_71006fdba4,unknown,engine/reflection?,U
 0x71006fdd9c,736,fn_71006fdd9c,unknown,unknown,U
 0x71006fe07c,240,fn_71006fe07c,unknown,unknown,O
 0x71006fe16c,496,fn_71006fe16c,unknown,unknown,O
