@@ -949,7 +949,7 @@ address,size,name,name_source,subsystem,status
 0x710034f2d8,72,fn_710034f2d8,unknown,game/components?,O
 0x710034f320,68,fn_710034f320,unknown,game/components?,O
 0x710034f364,16,fn_710034f364,unknown,game/components?,O
-0x710034f374,464,CacheShotOrientationAxis,inferred,game/components?,O
+0x710034f374,464,fn_710034f374,unknown,game/components?,O
 0x710034f544,8,fn_710034f544,unknown,game/components?,O
 0x710034f54c,908,fn_710034f54c,unknown,game/components?,U
 0x710034f8d8,4,fn_710034f8d8,unknown,game/components?,O

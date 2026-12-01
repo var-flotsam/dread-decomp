@@ -13,7 +13,7 @@ struct UnkTargetState108 {
 
 struct UnkTarget108;  // src/base/UnkUnit108/UnkUnit108_SetEnabled.cpp
 
-void SetPolylineClosed(UnkTargetState108* self, bool enabled) {
+void fn_7100119f98(UnkTargetState108* self, bool enabled) {
     self->enabled = enabled;
     if (enabled) {
         if (self->state == 2)

@@ -88,7 +88,7 @@ struct UnkArenaTable_ovb0108 {
     UnkStrIdTable table;
 
     ~UnkArenaTable_ovb0108() {
-        ClearStrIdKeyedRecord10Table(&table);
+        fn_71004f11f8(&table);
         if (table.keys)
             table.allocator->vf_0x48(table.keys);
         if (table.values)
