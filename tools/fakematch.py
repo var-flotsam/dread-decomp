@@ -973,7 +973,8 @@ def unneeded_inlining(files: list[Path], write: bool, jobs: int = 8,
     """Try every inlining attribute of these sources: take it out, compile, and compare every function of the
     object (its bytes and what its relocations name) with what it was; for a header, every source that includes
     it. [{file, line, which, function, result, without}], result being `not needed` (nothing changed), `inline`
-    (an always_inline on a declaration without `inline`: with `inline` in its place nothing changed), `needed`
+    (an always_inline on a declaration without `inline`: with `inline` in its place nothing changed; tried
+    first for a function at the file's own scope, so that it stays an inline helper to scan_text), `needed`
     (`without` says what changed first) or `not tried`. All of a file's attributes are tried together first,
     then one at a time from the bottom. With write, the attributes that are not needed stay out (and `inline`
     in). Headers first, one at a time; then the other files in parallel. Needs the project compiler, no dump."""
@@ -1012,29 +1013,39 @@ def unneeded_inlining(files: list[Path], write: bool, jobs: int = 8,
                     return (f"{u.name}: " if u != path else "") + d
             return ""
 
+        # A function of the file's own scope asked to be inlined is tried with `inline` first: what a helper
+        # written to be inlined says, and what keeps it a helper to the scan above (a member defined in its type
+        # and a template are helpers already).
+        code = strip_comments(text)
+        typed = [(b.start, b.end) for b in blocks(code) if b.kind == "type"]
+        first = {s: w == "always_inline" and needs_hint(text, s) and not any(a < s < b for a, b in typed)
+                 and "template" not in code[max(code.rfind(c, 0, s) for c in ";{}") + 1:s]
+                 for s, _, w in attrs}
         final = raw
         try:
             every = text
             for s, e, _ in reversed(attrs):
-                every = without_attribute(every, s, e)
+                every = without_attribute(every, s, e, hint=first[s])
             if not changes(every):
-                for r in rows:
-                    r["result"] = "not needed"
+                for (s, _, _), r in zip(attrs, rows):
+                    r["result"] = "inline" if first[s] else "not needed"
                 cur = every
             else:
                 cur = text
                 for (s, e, w), r in reversed(list(zip(attrs, rows))):   # bottom up: the offsets above stay
-                    trial = without_attribute(cur, s, e)
-                    why = changes(trial)
-                    if not why:
-                        r["result"], cur = "not needed", trial
-                        continue
+                    tries = [(False, "not needed")]
                     if w == "always_inline" and needs_hint(cur, s):
-                        hinted = without_attribute(cur, s, e, hint=True)
-                        if not changes(hinted):
-                            r["result"], cur = "inline", hinted
-                            continue
-                    r["result"], r["without"] = "needed", why
+                        tries = [(True, "inline")] + tries if first[s] else tries + [(True, "inline")]
+                    why = ""
+                    for hint, result in tries:
+                        trial = without_attribute(cur, s, e, hint=hint)
+                        found = changes(trial)
+                        if not found:
+                            r["result"], cur = result, trial
+                            break
+                        why = why or found
+                    else:
+                        r["result"], r["without"] = "needed", why
             if write:
                 final = cur.replace("\n", newline).encode("utf-8")
         finally:
