@@ -15,6 +15,7 @@
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
@@ -27,8 +28,7 @@ struct UnkMtx44_b46a2 {
 };
 
 struct UnkStruct_71007142e8;
-struct UnkParent;
-void fn_71002d58e4(UnkParent* self, const float* dt);
+struct UnkParent_71002d58e4;
 
 struct alignas(8) UnkAnimChannel {
     u8 data[0x70];
@@ -43,7 +43,6 @@ struct UnkAnimUpdate {
 };
 
 struct UnkPlayer;
-f32 fn_71010d6858();
 
 // The slow-motion flags as bytes of the game manager's word at +0xc4.
 struct UnkSlomoFlags {
@@ -51,9 +50,8 @@ struct UnkSlomoFlags {
     u8 unk_0xc5;
     bool paused;  // 0xc6
 };
-bool CRntString_ContainsString(const CRntString* a, const CRntString* b);
+bool CRntString_ContainsString(const CRntString* self, const CRntString* other);
 void fn_710117954c(UnkWeighted_7100714808* self, const UnkAnimChannel* channel);
-void fn_7100714808(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other, bool flag);
 
 // The flags the placement clears from the owner's word at +0x90.
 extern u32 g_unk_7172a0ae60 __attribute__((visibility("hidden")));
@@ -155,6 +153,16 @@ inline const CRntString* StringOf_l178f24(const CStrId& id) {
 }
 
 // The time step of the owner's parts: the player's is slowed while slow motion is on.
+inline f32 PartStepOf_l178f24(UnkAnimOwner_l178f24* owner, f32 dt) {
+    UnkGameManager* manager = g_unk_7101d47310;
+    UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
+    if ((manager->field_0xc8 != 0 || manager->field_0x10c) && slomo->enabled && !slomo->paused &&
+        (void*)owner == (void*)fn_7100dec788(manager))
+        return fn_71010d6858() * dt;
+    return dt;
+}
+
+// The time step of the owner's parts: the player's is slowed while slow motion is on.
 inline f32 PartStep_l178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
     UnkGameManager* manager = g_unk_7101d47310;
     UnkSlomoFlags* slomo = reinterpret_cast<UnkSlomoFlags*>(&manager->field_0xc4);
@@ -191,19 +199,20 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
         }
     }
 
-    UnkAnimPart_l178f24* part = self->owner->part;
+    UnkAnimOwner_l178f24* owner = self->owner;
+    UnkAnimPart_l178f24* part = owner->part;
     if (part && part->enabled)
-        part->vf_0x1d8(PartStep_l178f24(self, dt));
+        part->vf_0x1d8(PartStepOf_l178f24(owner, dt));
     self->vf_0x168(dt);
 
     UnkAnimUpdate update;
     update.flag = self->field_0x4b8;
     update.dt = dt;
-    fn_71002d58e4(reinterpret_cast<UnkParent*>(self->tracks), &update.dt);
+    fn_71002d58e4(reinterpret_cast<UnkParent_71002d58e4*>(self->tracks), &update.dt);
     auto* blend = reinterpret_cast<UnkWeighted_7100714808*>(self->blend);
     fn_710117954c(blend, &update.channels[0]);
     fn_7100714604(blend, reinterpret_cast<const UnkWeighted_7100714808*>(self->field_0x1e8));
-    fn_7100714808(blend, reinterpret_cast<const UnkWeighted_7100714808*>(self->field_0x178), true);
+    fn_7100714808(blend, reinterpret_cast<UnkStruct_71007142e8_ovb0257*>(self->field_0x178), 1);
 
     if (part && part->enabled)
         part->vf_0x1e0(PartStep_l178f24(self, dt));

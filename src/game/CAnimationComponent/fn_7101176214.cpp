@@ -45,9 +45,11 @@ struct UnkS12 {
     u32 a, b, c;
 };
 
-struct UnkAnimList_l176214;
-void fn_71002df844(UnkTrackSet* tracks);
-void SetKeyEntryInListSortedByValueDesc(UnkAnimList_l176214* list, u32 value, bool flag);
+// Defined in src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp.
+struct UnkAnimTreeNode_ovb0097;
+void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
+// Defined in src/game/UnkTU1135/UnkTU1135_Insert_l70f098.cpp.
+struct UnkOwner_710070f098;
 
 // A linked list of nodes from its own allocator.
 struct UnkAnimListNode_l176214 {
@@ -121,7 +123,7 @@ static const u64 kMainTrack = 0xf4061ff25a2163d6;
 static inline const UnkS16& DefaultTime() { return reinterpret_cast<const UnkS16&>(g_unk_710164b968); }
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_string_pool->empty == id.data;
+    return id.data == reinterpret_cast<base::global::StringPoolEntry*>(reinterpret_cast<u8*>(g_string_pool) + 0x10);
 }
 
 static inline void* TrackData(UnkAnimComponent_l176214* self, u64 key) {
@@ -155,9 +157,10 @@ void fn_7101176214(UnkAnimComponent_l176214* self) {
 
     if (!self->tracks)
         return;
-    fn_71002df844(self->tracks);
+    fn_71002df844(reinterpret_cast<UnkAnimTreeNode_ovb0097*>(self->tracks));
     if (char_class->field_0x70)
-        SetKeyEntryInListSortedByValueDesc(&self->list_0x4c0, char_class->field_0x70, false);
+        SetKeyEntryInListSortedByValueDesc(reinterpret_cast<UnkOwner_710070f098*>(&self->list_0x4c0),
+                                           char_class->field_0x70, 0);
 
     // The start action, or the default one when the class names none.
     u32 blend_value = char_class->field_0x78;

@@ -9,9 +9,16 @@
 
 struct CBlackboard;
 struct UnkGameManagerSub_0x1af8;
+struct UnkObserverGroupOwner_ovb0055;
+struct UnkObserverGroupItems_ovb0055;
+struct UnkOwner_7100ca7634;
 
 extern void* g_unk_7101aa52d0[];
 extern char g_unk_7101aa52b0[];  // The observer's vtable.
 extern void* g_unk_7101aa5328[];
 void fn_7100ca7a60(UnkGameManagerSub_0x1af8* self, CBlackboard* blackboard, const base::global::CStrId* section);
 void fn_7100ca9158(base::UnkPairArrays* pairs, u32 capacity);  // Reserves room for `capacity` pairs.
+// Adds (or finds) the observer group under `key` and answers its items.
+UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055* self, const base::global::CStrId* key);
+// Answers the value the hash map at +0x8 keeps under `key`, or null.
+void* fn_7100ca7634(UnkOwner_7100ca7634* self, const base::global::CStrId* key);

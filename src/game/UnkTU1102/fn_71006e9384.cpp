@@ -24,7 +24,6 @@ struct UnkXParasiteMode_A3_b75 {
     u64 unk_0x8;
 };
 
-void fn_71006e9fcc(UnkXParasiteAI* self, UnkActor* target);
 
 // The blackboard properties: the owner's position (a CVector3D) and a flag (a bool).
 extern u8 g_unk_717270b8b8[] __attribute__((visibility("hidden")));
@@ -83,9 +82,10 @@ void fn_71006e9384(UnkXParasiteAI* self, const UnkXParasiteMode_A3_b75* mode) {
         }
     }
     if (self->state == 3) {
+        CBlackboard* blackboard = &self->blackboard;
         UnkActor* owner = self->owner;
         CVector3D pos = Translation(owner);
-        SetProperty(&self->blackboard, g_unk_717270b8b8, pos);
+        SetProperty(blackboard, g_unk_717270b8b8, pos);
     }
     if (self->state == 4) {
         fn_71006e9fcc(self, nullptr);
