@@ -166,7 +166,6 @@ u32 fn_7100a8f448(UnkTeleporter_b0233* self, bool flag) {
 
 // ---- fn_7100a8e4c0 ----
 
-extern UnkTeleporterFxEntry_b0233 g_unk_7172751a60[8] __attribute__((visibility("hidden")));
 
 void fn_7100a8e614(UnkTeleporterSelf_b0233* self);
 struct UnkEnergyWaveFxComp_b49;
