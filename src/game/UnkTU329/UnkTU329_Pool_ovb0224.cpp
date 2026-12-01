@@ -118,7 +118,7 @@ void fn_7100222970(void* list);
 __attribute__((visibility("hidden"))) void* fn_71002237f0(u64 size, u64 align, void* user);
 __attribute__((visibility("hidden"))) void fn_7100223860(void* pointer, void* user);
 __attribute__((visibility("hidden"))) void* fn_7100223980(void* pointer, u64 size, void* user);
-void RunMovieInputHandlerThread(void* arg);
+void fn_7100223b8c(void* arg);
 struct UnkRenderTargetOwner;
 void fn_7100223c2c(UnkRenderTargetOwner* self);
 extern char g_unk_716e599f08[] __attribute__((visibility("hidden")));
@@ -143,6 +143,6 @@ void fn_71002236ac(UnkPlayer* player) {
     movie::SetAllocator(fn_71002237f0, fn_7100223860, fn_7100223980, nullptr);
     nn::os::InitializeMessageQueue(reinterpret_cast<nn::os::MessageQueueType*>(self->queue),
                                    self->field_0x9e0, 0x100);
-    fn_7100066744(thread, "MovieInputHandler", RunMovieInputHandlerThread, 0, 0x10, self);
+    fn_7100066744(thread, "MovieInputHandler", fn_7100223b8c, 0, 0x10, self);
     fn_7100223c2c(reinterpret_cast<UnkRenderTargetOwner*>(self));
 }

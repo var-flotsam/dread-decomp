@@ -96,7 +96,7 @@ void fn_71006e9fcc(UnkXParasiteAI* self, UnkActor* target) {
 struct UnkStruct_710024fa0c;
 struct UnkXParasiteMode_A3_b75;
 
-void SetXParasiteEffectAndBindingSlots(UnkXParasiteAI* self, bool on);
+void fn_71006e75e8(UnkXParasiteAI* self, bool on);
 
 static inline bool Moving(UnkXParasiteAI* s) {
     return s->field_0x14714 - 0.001f > 0.0f || s->field_0x14714 + 0.001f < 0.0f || s->field_0x14718 - 0.001f > 0.0f ||
@@ -130,11 +130,11 @@ void fn_71006e8a18(UnkXParasiteAI* self) {
             }
             self->released = true;
         } else {
-            XParasiteAI_FleeFromTarget(self);
+            fn_71006e892c(self);
         }
         fn_7100232c68(self->owner);
     } else {
-        SetXParasiteEffectAndBindingSlots(self, true);
+        fn_71006e75e8(self, true);
     }
     fn_71006e9384(self, reinterpret_cast<const UnkXParasiteMode_A3_b75*>(&self->field_0x146e4));
     self->field_0x146e4 = 0x7fffffff;
@@ -161,7 +161,7 @@ struct UnkXParasitePartHandle_8208 {
 
 using base::math::CVector3D;
 
-void XParasiteAI_SetEffectActive(UnkXParasiteAI* self, bool on) {
+void fn_71006e8208(UnkXParasiteAI* self, bool on) {
     if (self->field_0x14724 == 4)
         return;
     void* control = self->owner->field_0x280;
@@ -199,7 +199,7 @@ void XParasiteAI_SetEffectActive(UnkXParasiteAI* self, bool on) {
     }
 }
 
-void XParasiteAI_Reset(UnkXParasiteAI* self) {
+void fn_71006e6d10(UnkXParasiteAI* self) {
     fn_71003695b8(reinterpret_cast<UnkBehaviorTreeAI*>(self));
     ResetRef(&self->field_0x146d0);
     self->field_0x14724 = 5;

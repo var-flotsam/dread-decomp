@@ -200,7 +200,7 @@ void fn_7100ed7634(UnkShotManager_b0011* self) {
 }
 
 // Appends a copy of an effect.
-void CShotManager_AppendEffectCopy(base::global::CRntVector<UnkShotEffect_b0011>* self, const UnkShotEffect_b0011* effect) {
+void fn_7100ede44c(base::global::CRntVector<UnkShotEffect_b0011>* self, const UnkShotEffect_b0011* effect) {
     self->PushBackCopy(*effect);
 }
 
@@ -453,14 +453,14 @@ inline void UnkRefRecord18Vec_b0011::Reserve(u32 n) {
     fn_710085c338(this, n);
 }
 
-void CShotManager_CopyConstructRefPtrAndWordVector(UnkRefRecord10Vec_b0011* self, const UnkRefRecord10Vec_b0011* other) { self->CopyFrom(*other); }
+void fn_7100ede32c(UnkRefRecord10Vec_b0011* self, const UnkRefRecord10Vec_b0011* other) { self->CopyFrom(*other); }
 
 void fn_7100ede1f0(UnkRefRecord18Vec_b0011* self, const UnkRefRecord18Vec_b0011* other) { self->CopyFrom(*other); }
 
 struct UnkShotWeakTarget_b0011;
 
 // Copy assignment: cleared, reserved to the other's capacity, and each element appended.
-base::global::CRntVector<UnkShotWeakRef_b0011>* CShotManager_CopyAssignWeakRefVector(base::global::CRntVector<UnkShotWeakRef_b0011>* self,
+base::global::CRntVector<UnkShotWeakRef_b0011>* fn_7100eddaac(base::global::CRntVector<UnkShotWeakRef_b0011>* self,
                                                      const base::global::CRntVector<UnkShotWeakRef_b0011>* other) {
     if (self != other) {
         self->Clear();
