@@ -3,7 +3,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU811.h"
 
-inline static inline u32 GunSoundKind_A5_b66(u32 flags) {
+static inline u32 GunSoundKind_A5_b66(u32 flags) {
     u32 kind = (flags & 0x400) ? 6 : 5;
     if (flags & 0x8000000)
         kind = 7;

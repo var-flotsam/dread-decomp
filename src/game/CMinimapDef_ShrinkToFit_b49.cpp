@@ -104,7 +104,7 @@ void fn_7100e71e04(UnkKeyedArray<UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, 
 // The 0xc8-byte record's default constructor (fn_7100e6dfbc): the three ids empty, the string built
 // on its storage, the words at +0xa8 and +0xac and the four at +0xb4 cleared; +0x8, +0xb0 and +0xc4
 // are left as they are.
-inline static inline void InitEmptyId(UnkMovedStrId* id) {
+static inline void InitEmptyId(UnkMovedStrId* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

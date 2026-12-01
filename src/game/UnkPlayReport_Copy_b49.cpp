@@ -19,7 +19,7 @@ struct UnkPlayReportRecord_b49 {
 void* fn_7100ec55ac(base::global::CRntVector<UnkPlayReportRecord_b49>* self, const base::global::CRntVector<UnkPlayReportRecord_b49>* other);
 
 // An empty id: the string id constructor for "" (the length folded) inlined.
-inline static inline void InitEmptyId(CStrId* id) {
+static inline void InitEmptyId(CStrId* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

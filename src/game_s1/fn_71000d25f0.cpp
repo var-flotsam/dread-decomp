@@ -36,7 +36,7 @@ bool fn_71000e17a8(const base::global::CRntVector<u8>* a, const base::global::CR
 struct UnkKeyedWords;
 using UnkWordsByKey = base::UnkKeyedArray<UnkKeyedWords, u64, u32>;
 
-inline static inline void Set(UnkWordsByKey* a, const u64* key, const u32* value) {
+static inline void Set(UnkWordsByKey* a, const u64* key, const u32* value) {
     u32* p = a->Find(*key);
     if (p != a->End())
         *p = *value;

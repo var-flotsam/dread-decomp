@@ -33,7 +33,7 @@ struct UnkStateMachine_acb14c {
     s32 pending;
 };
 
-inline static inline UnkState_acb14c* FindState(UnkStateMachine_acb14c* self, s32 id) {
+static inline UnkState_acb14c* FindState(UnkStateMachine_acb14c* self, s32 id) {
     for (UnkStatePtr *p = self->states, *e = p + self->count; p != e; ++p) {
         if ((*p)->id == id)
             return *p;

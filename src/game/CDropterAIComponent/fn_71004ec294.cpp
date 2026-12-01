@@ -46,7 +46,7 @@ struct __attribute__((packed)) UnkComponent_4ec294 {
 
 void fn_71004e8ea0(void* state, char* data);
 
-inline static inline void CreateEffect(UnkSceneObject*& slot, const u64* key) {
+static inline void CreateEffect(UnkSceneObject*& slot, const u64* key) {
     UnkRenderManager* manager = g_unk_7101d47300;
     UnkSceneObject* effect = nullptr;
     fn_7100149930(manager->field_0x218, nullptr, &effect, &base::global::CStrId::Empty());

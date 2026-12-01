@@ -65,7 +65,7 @@ struct UnkTriggerPtrArray_b59 {
     u32 count;
 };
 
-inline inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>* out) {
+inline void UnkTriggerIdxIterAt_b59(u32 i, void** c, UnkTriggerOwnedIter_b56<0>* out) {
     UnkTriggerIdxIter_b59 it(i, c);
     UnkTriggerIdxIter_b59* o = reinterpret_cast<UnkTriggerIdxIter_b59*>(out);
     if (o != &it) {

@@ -333,7 +333,7 @@ static_assert(__builtin_offsetof(UnkMinimapOwner_p, entries) == 0xd643f0, "UnkMi
 // Erases the node of the hashed set at +0xd64210 that the key names, if there is one. The key is read
 // through its slot each time (the original reloads it after the bucket call) and the iterator lives in
 // storage of the caller (each caller keeps one per key).
-inline static inline void EraseNode(UnkMinimapOwner_p* self,
+static inline void EraseNode(UnkMinimapOwner_p* self,
                                                            UnkKeyObject_p* const* key_slot, void* slot) {
     char* set = reinterpret_cast<char*>(self->set);
     u32 buckets = *reinterpret_cast<u32*>(set + 8);
@@ -371,7 +371,7 @@ inline static inline void EraseNode(UnkMinimapOwner_p* self,
 }
 
 // The record whose key is the given one, or the end.
-inline static inline UnkEntry_p* FindEntry(UnkEntryList_p& list, u32 key) {
+static inline UnkEntry_p* FindEntry(UnkEntryList_p& list, u32 key) {
     u32 n = list.count;
     if (n != 0) {
         u32* k = list.keys;

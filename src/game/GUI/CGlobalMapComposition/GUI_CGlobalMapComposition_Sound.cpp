@@ -28,7 +28,7 @@ struct UnkGlobalMapComposition_b2b868 {
     void* field_0x5f0;
 };
 
-inline static inline UnkMapSoundHolder* Holder() {
+static inline UnkMapSoundHolder* Holder() {
     UnkSoundHolder* holder = g_unk_7101d47340;
     if (!holder) {
         holder = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));

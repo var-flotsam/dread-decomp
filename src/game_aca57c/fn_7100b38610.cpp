@@ -17,7 +17,7 @@ using base::global::CRntString;
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
-inline static inline void SetVtable(void* self, void** vtable) {
+static inline void SetVtable(void* self, void** vtable) {
     *reinterpret_cast<void***>(self) = vtable + 2;
 }
 

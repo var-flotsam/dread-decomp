@@ -59,7 +59,7 @@ using UnkPairVec_b0230 = base::global::CRntVector<UnkSetPair_b0230>;
 
 void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n);
 
-inline static inline void DestroyEntry_b0230(UnkSetPair_b0230* pair) {
+static inline void DestroyEntry_b0230(UnkSetPair_b0230* pair) {
     reinterpret_cast<UnkEntry_cu*>(pair)->~UnkEntry_cu();
 }
 void fn_710077ae90(UnkPairVec_b0230* self, u32 n);
@@ -182,7 +182,7 @@ static_assert(__builtin_offsetof(UnkCentralFsm_b0230, field_0xd4) == 0xd4, "layo
 static_assert(__builtin_offsetof(UnkCentralFsm_b0230, field_0x538) == 0x538, "layout");
 
 // Leaves the current state for the first listed state of kind 2.
-inline static inline void SwitchToKind2(UnkCentralFsm_b0230* self) {
+static inline void SwitchToKind2(UnkCentralFsm_b0230* self) {
     UnkStateNode_b0230* current = self->current;
     UnkStateMachine_b0230* machine = &self->machine;
     if (current->kind != 2) {
@@ -608,7 +608,7 @@ struct UnkCentralTracked_b0230 {
     UnkRefObject* tracked;  // 0x6f8
 };
 
-inline static inline void ResolveSource2_b0230(UnkSource_b0230* source) {
+static inline void ResolveSource2_b0230(UnkSource_b0230* source) {
     if (source->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(&source->items);

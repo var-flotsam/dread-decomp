@@ -162,7 +162,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
 }
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
-inline static inline void CopyId(CStrId* dst, const CStrId* src) {
+static inline void CopyId(CStrId* dst, const CStrId* src) {
     base::global::StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_string_pool->empty != data)
@@ -385,7 +385,7 @@ struct UnkSoundOwnerObject_b0038 {
 };
 static_assert(__builtin_offsetof(UnkSoundOwnerObject_b0038, table) == 0x80, "");
 
-inline static inline void Construct(UnkSoundOwnerObject_b0038* self) {
+static inline void Construct(UnkSoundOwnerObject_b0038* self) {
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac688 + 2;
     fn_7101028988(&self->objects, 0x40, 0xb);
@@ -541,7 +541,7 @@ struct UnkSoundPtrArray_b0038 {
     u32 count;
 };
 
-inline inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
+inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
                                                                     UnkSoundIter_b0038<0>* out) {
     UnkSoundIdxIter_b0038 it(i, c);
     UnkSoundIdxIter_b0038* o = reinterpret_cast<UnkSoundIdxIter_b0038*>(out);
@@ -566,7 +566,7 @@ void fn_710102b828(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
 // layouts are placeholders.
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-inline static inline void MoveAssign(UnkStrIdTwoStep* self,
+static inline void MoveAssign(UnkStrIdTwoStep* self,
                                      UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;

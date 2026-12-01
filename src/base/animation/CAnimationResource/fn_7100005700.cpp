@@ -16,7 +16,7 @@ struct UnkResourceStatics {
     u8 type[8];  // the class type, built by the class getter
 };
 
-inline inline void InitResource(UnkResourceStatics* s, const base::reflection::CClass* (*get_class)(), char* list,
+inline void InitResource(UnkResourceStatics* s, const base::reflection::CClass* (*get_class)(), char* list,
                                 const char* name, const char* ext, const char* source,
                                 void* registry, const char* category) {
     new (&s->sources) StrIdBase("sources", true);

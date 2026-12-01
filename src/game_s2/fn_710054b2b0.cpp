@@ -29,7 +29,7 @@ struct UnkSelf_54b2b0 {
 
 bool fn_7100573d54(void* sub, void* a1);
 
-inline static inline bool Check(UnkSelf_54b2b0* self, void* sub, void* a1) {
+static inline bool Check(UnkSelf_54b2b0* self, void* sub, void* a1) {
     if (!self->field_0x27720)
         return true;
     if (!self->field_0x14c14 || fn_710002fb70(self->timer_0x29350))

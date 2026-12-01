@@ -12,7 +12,7 @@ struct UnkPtrArray_71001fd540 {
     u32 count;
 };
 
-inline static inline UnkItem_71001fd540* Find(const UnkPtrArray_71001fd540* items, s32 id) {
+static inline UnkItem_71001fd540* Find(const UnkPtrArray_71001fd540* items, s32 id) {
     for (UnkItem_71001fd540 **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;

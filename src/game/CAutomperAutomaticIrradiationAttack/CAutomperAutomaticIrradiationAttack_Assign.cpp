@@ -11,7 +11,7 @@ struct CAutomperAutomaticIrradiationAttackValue : UnkLevel0 {
     u32 field_0x28[6];
 };
 
-inline inline CAutomperAutomaticIrradiationAttackValue* Assign(
+inline CAutomperAutomaticIrradiationAttackValue* Assign(
     CAutomperAutomaticIrradiationAttackValue* dst, const CAutomperAutomaticIrradiationAttackValue* src) {
     if (dst != src)
         *dst = *src;

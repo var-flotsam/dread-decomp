@@ -398,7 +398,7 @@ struct UnkActor_7100233230 {
     UnkSwapMap_7100233230 components;  // 0xa0
 };
 
-inline static inline UnkComponent_7100233230** FindSlot(UnkSwapMap_7100233230* self,
+static inline UnkComponent_7100233230** FindSlot(UnkSwapMap_7100233230* self,
                                                                           UnkComponent_7100233230* key) {
     for (u64 i = 0; i < self->count; ++i) {
         if (self->values[i] == key)

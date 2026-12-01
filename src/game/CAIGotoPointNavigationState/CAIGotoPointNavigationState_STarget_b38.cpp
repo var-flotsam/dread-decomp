@@ -24,7 +24,7 @@ struct UnkTargetHolder_b38 {
     UnkReflValue target;
 };
 
-inline static inline bool IsTarget(UnkReflValue* v) {
+static inline bool IsTarget(UnkReflValue* v) {
     const CType* type = reinterpret_cast<const CType*>(v->type);
     if (!type)
         return false;
@@ -32,7 +32,7 @@ inline static inline bool IsTarget(UnkReflValue* v) {
     return fn_710009d50c(type, reinterpret_cast<const CType*>(&g_unk_717270cde8));
 }
 
-inline static inline const UnkTarget* GetTarget(UnkReflValue* v) {
+static inline const UnkTarget* GetTarget(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
     return base::reflection::refl_ArgValue<UnkTarget>(v);

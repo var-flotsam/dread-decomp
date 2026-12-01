@@ -55,7 +55,7 @@ struct UnkCharClass_ovb0066 {
     void Init() { reinterpret_cast<void (*)(UnkCharClass_ovb0066*)>(vtable[3])(this); }
 };
 
-inline static inline void Construct(UnkCharClass_ovb0066* self) {
+static inline void Construct(UnkCharClass_ovb0066* self) {
     fn_7100254d6c(self);
     self->vtable = g_unk_7101cb57b8 + 2;
     self->refs = nullptr;

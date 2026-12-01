@@ -33,7 +33,7 @@ struct UnkNamedId_710002ddc0 {
 void fn_710002ddc0(UnkNamedId_710002ddc0* self) { self->~UnkNamedId_710002ddc0(); }
 
 // The id's release, without the reset.
-inline static inline void Release(base::UnkStrIdMember* id) {
+static inline void Release(base::UnkStrIdMember* id) {
     if (StringPool* pool = g_string_pool) {
         StringPoolEntry*& data = id->data;
         if (data && data != &pool->empty) {
@@ -121,7 +121,7 @@ struct UnkIdOwned_71001a98dc {
     void* owned;
 };
 
-inline static inline void Destroy(UnkIdOwned_71001a98dc* self) {
+static inline void Destroy(UnkIdOwned_71001a98dc* self) {
     self->vtable = unk_7101a1e4d8 + 0x10;
     if (self->owned) {
         GetDefaultAllocator()->Free(self->owned);

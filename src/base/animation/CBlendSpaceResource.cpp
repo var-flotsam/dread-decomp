@@ -173,7 +173,7 @@ struct UnkAnimIds {
 };
 
 // Keeps the resource the lookup found when it is an asset.
-inline static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
+static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
     // The resource, kept (counted) only when it is an asset.
     UnkAssetResRef kept{nullptr};
     if (UnkCountedResource* r = found.ptr) {

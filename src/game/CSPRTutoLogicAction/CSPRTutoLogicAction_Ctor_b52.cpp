@@ -55,7 +55,7 @@ struct UnkSPRTutoLogicAction_b52 {
 };
 static_assert(__builtin_offsetof(UnkSPRTutoLogicAction_b52, field_0xe8) == 0xe8, "layout");
 
-inline static inline void Construct_b52(UnkSPRTutoLogicAction_b52* self) {
+static inline void Construct_b52(UnkSPRTutoLogicAction_b52* self) {
     fn_7100a55aa4(reinterpret_cast<UnkChangeSetupLogicActionDef*>(self));
     self->vtable = g_unk_7101a8f458 + 0x10;
     self->first.Init();

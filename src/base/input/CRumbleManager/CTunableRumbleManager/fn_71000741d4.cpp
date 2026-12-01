@@ -31,7 +31,7 @@ struct UnkFileHashMap {
     UnkFileHashNode* head;
 };
 
-static inline inline UnkFileHashNode* Erase(UnkFileHashMap* m, const FileKey* key) {
+static inline UnkFileHashNode* Erase(UnkFileHashMap* m, const FileKey* key) {
     using Node = UnkFileHashNode;
     base::global::StringPoolEntry* k = key->data;
     const char* raw = reinterpret_cast<const char*>(k);

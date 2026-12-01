@@ -33,7 +33,7 @@ struct UnkSonarVec_ovb0085 {
     u32 pad;
 };
 
-inline static inline void InitEmptyId(base::UnkPooledString* id) {
+static inline void InitEmptyId(base::UnkPooledString* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

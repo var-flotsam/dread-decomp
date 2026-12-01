@@ -71,7 +71,7 @@ struct UnkFourIds : UnkIdMiddle {
           bWantsRecoil(other.bWantsRecoil) {}
 };
 
-inline static inline void Copy(UnkFourIds* self, const UnkFourIds* other) {
+static inline void Copy(UnkFourIds* self, const UnkFourIds* other) {
     new (self) UnkFourIds(*other);
     self->SetVtable(g_unk_7101aa6d08);
 }

@@ -25,7 +25,7 @@ struct UnkSubAreaManager_ovb0092 {
     UnkSubAreaEntry_ovb0092* current;  // 0x3f0
 };
 
-inline static inline UnkSubAreaManager_ovb0092* GetSubAreaManager() {
+static inline UnkSubAreaManager_ovb0092* GetSubAreaManager() {
     if (!reinterpret_cast<void*&>(g_unk_7101d47360)) {
         void* m = fn_71000839a0(0xae8, 0x3f);
         fn_7100ee1f34(m);
@@ -34,7 +34,7 @@ inline static inline UnkSubAreaManager_ovb0092* GetSubAreaManager() {
     return reinterpret_cast<UnkSubAreaManager_ovb0092*>(g_unk_7101d47360);
 }
 
-inline static inline UnkEnvironmentManager* GetEnvironmentManager() {
+static inline UnkEnvironmentManager* GetEnvironmentManager() {
     if (!g_unk_7101d47368) {
         void* m = fn_71000839a0(0x4c8, 0x3f);
         fn_7100d8ced8(m);

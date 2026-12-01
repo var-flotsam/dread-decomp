@@ -97,7 +97,7 @@ struct UnkRecordArray_710105d328 {
     u32 count;
 };
 
-inline static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* arg) {
+static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* arg) {
     UnkRecordArray_710105d328* a = reinterpret_cast<UnkRecordArray_710105d328*>(holder->owner);
     u32 index = (*arg)->Get<u32>();
     if (a->count > index) {
