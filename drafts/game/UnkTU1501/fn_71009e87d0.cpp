@@ -9,7 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 const base::reflection::CClass* fn_7100d24d58();  // CCharClassProjectDisplacementOnFloorTrack::refl_GetClass

@@ -115,7 +115,7 @@ inline UnkVariantNode_l1a7fcc** Bucket(const UnkPath_l1a7fcc& key) {
     UnkChainedMap& map = g_unk_7172a0c400;
     if (map.buckets.count == 0)
         return nullptr;
-    u32 hash = key.data->hash[0] ^ key.data->hash[1];
+    u32 hash = key.data->Hash();
     return reinterpret_cast<UnkVariantNode_l1a7fcc**>(&map.buckets.data[hash % map.buckets.capacity]);
 }
 

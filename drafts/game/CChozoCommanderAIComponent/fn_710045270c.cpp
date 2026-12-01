@@ -36,7 +36,6 @@ struct UnkAmiiboComposition_laf0d38;
 void fn_710045697c(UnkAmiiboComposition_laf0d38* self);
 void fn_7100456978();
 void fn_7100452268(void* self);
-extern u64 g_unk_71016496f0;
 extern CStrId g_unk_71726c9228;
 extern CStrId g_unk_71726c9230;
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726c9550;

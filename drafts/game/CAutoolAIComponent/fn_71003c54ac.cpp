@@ -87,8 +87,8 @@ inline void AutoolSetThruster_l3c54ac(UnkAutoolAI_l3c54ac* self, u32 which, u32 
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(second), mode == 1);
 }
 
-static inline u32 ThrusterMode(UnkTrackRecord* record) {
-    return reinterpret_cast<UnkAutoolThrusterTrack_l3c54ac*>(record)->mode;
+static inline u32 ThrusterMode(base::global::timeline::CTrack* track) {
+    return reinterpret_cast<UnkAutoolThrusterTrack_l3c54ac*>(track)->mode;
 }
 
 void fn_71003c54ac(UnkAutoolAI_l3c54ac* self) {

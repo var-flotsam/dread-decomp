@@ -119,7 +119,7 @@ static inline void AddRoom(CRntVector<CStrId>& rooms, const CStrId& name) {
             CStrId* src = rooms.data;
             CStrId* dst = p;
             for (u32 i = 0; i < rooms.count; ++i, ++dst, ++src) {
-                CStrId::MoveConstructReloading(dst, *src);
+                CStrId::MoveConstruct(dst, *src);
                 src->~CStrId();
             }
             rooms.allocator->Free(rooms.data);
@@ -136,7 +136,7 @@ static inline void EraseRoom(CRntVector<CStrId>& rooms, u32 index) {
     if (index < rooms.count) {
         rooms.data[index].~CStrId();
         for (u32 i = index; i < rooms.count - 1; ++i) {
-            CStrId::MoveConstructReloading(&rooms.data[i], rooms.data[i + 1]);
+            CStrId::MoveConstruct(&rooms.data[i], rooms.data[i + 1]);
             rooms.data[i + 1].~CStrId();
         }
         rooms.count = rooms.count - 1;

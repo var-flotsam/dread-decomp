@@ -41,7 +41,7 @@ using UnkFxListNode_l3b7db0 = UnkFxList_l3b7db0::Node;
 static inline UnkFxPoolMapNode_l3b7db0* FindPool(UnkChainedMap* map, const StringPoolEntry* key) {
     if (map->buckets.count == 0)
         return nullptr;
-    u32 bucket = (key->hash[0] ^ key->hash[1]) % map->buckets.capacity;
+    u32 bucket = (key->Hash()) % map->buckets.capacity;
     UnkFxPoolMapNode_l3b7db0** slot = reinterpret_cast<UnkFxPoolMapNode_l3b7db0**>(&map->buckets.data[bucket]);
     if (!slot)
         return nullptr;

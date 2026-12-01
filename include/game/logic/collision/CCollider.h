@@ -17,6 +17,11 @@ struct UnkObj_71007e44b8;
 struct UnkTriggerCollider_b0058;
 void fn_7100d36d30(UnkTriggerCollider_b0058* self, void* shape);
 void fn_7100d36624(UnkObj_71007e44b8* self);  // Constructor.
+struct UnkCollider188;
+// Moves `other` into the uninitialised `self` (game/logic/collision/UnkCollider188.h): the base part
+// (fn_7100d3678c), a node-by-node copy of the handler list and the used slots; the shape and its owner flag
+// are copied and then cleared again.
+void fn_7100d36688(UnkCollider188* self, UnkCollider188* other);
 extern char g_unk_7101aa85b0[];
 extern char g_unk_7101aa8660[];
 UnkMatrix44 fn_7100d36a2c(UnkShape* shape);

@@ -8,7 +8,10 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/CFXComponent.h"
+#include "game/CRobotAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkRobotAIComponent.h"
 #include "game/UnkTU134.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -17,7 +20,6 @@
 using base::global::CStrId;
 
 struct UnkSelf_71003c716c;
-void fn_7100662110(void* self);
 struct UnkObject;
 struct UnkComponent;
 struct UnkPart;
@@ -31,55 +33,47 @@ extern CStrId g_unk_71726be9b8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726be9c0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726be9c8 __attribute__((visibility("hidden")));
 
-struct UnkAutoolOwner_ovb0137 {
-    u8 pad_0x0[0x280];
-    UnkObject* effects;  // 0x280
-    u8 pad_0x288[0x18];
-    void* collision;  // 0x2a0
-};
-
-struct UnkAutoolAI_ovb0137 {
-    u8 pad_0x0[0x30];
-    UnkAutoolOwner_ovb0137* owner;  // 0x30
-};
+// A CRobotAIComponent: its owner's effects (+0x280) and collision container (+0x2a0) are what it switches.
+struct UnkAutoolAI_ovb0137 : UnkRobotAIComponent {};
 
 static inline void SwitchOff(UnkAutoolAI_ovb0137* self, u64 a, u64 b) {
-    UnkComponent* first = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->effects), a));
-    UnkComponent* second = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->effects), b));
+    UnkComponent* first = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->field_0x280), a));
+    UnkComponent* second = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->field_0x280), b));
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(first), false);
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(second), false);
 }
 
-// The base reset, then timeline kind 2 and three colliders set to 0x100, each with its two effects off.
-void fn_71003c60c0(UnkAutoolAI_ovb0137* self) {
+// The base reset (with `arg`), then timeline kind 2 and three colliders set to 0x100, each with its two
+// effects off.
+void fn_71003c60c0(UnkAutoolAI_ovb0137* self, void* arg) {
     u32 flags_c, flags_b, flags_a;
-    fn_7100662110(self);
+    fn_7100662110(self, arg);
     fn_71003c4e64(reinterpret_cast<UnkSelf_71003c716c*>(self), 2);
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return;
     flags_a = 0x100;
-    fn_7100863730(self->owner->collision, &g_unk_71726be9b8, &flags_a);
+    fn_7100863730(self->owner->field_0x2a0, &g_unk_71726be9b8, &flags_a);
     SwitchOff(self, 0xa08f6cbc1d98f726, 0xa8b007d46b53867d);
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return;
     flags_b = 0x100;
-    fn_7100863730(self->owner->collision, &g_unk_71726be9c0, &flags_b);
+    fn_7100863730(self->owner->field_0x2a0, &g_unk_71726be9c0, &flags_b);
     SwitchOff(self, 0x9fd0648f1eae4a1c, 0x97ef0fe768653b47);
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return;
     flags_c = 0x100;
-    fn_7100863730(self->owner->collision, &g_unk_71726be9c8, &flags_c);
+    fn_7100863730(self->owner->field_0x2a0, &g_unk_71726be9c8, &flags_c);
     SwitchOff(self, 0xc924614080498486, 0xd45cceb79172305e);
 }
 
-#define AUTOOL_SET_COLLIDER(name)                                       if (mode) {                                                             u32 flags = 0x100;                                                  fn_71008635a4(self->owner->collision, &(name), &flags);         } else {                                                                u32 flags = 0x100;                                                  fn_7100863730(self->owner->collision, &(name), &flags);         }
+#define AUTOOL_SET_COLLIDER(name)                                       if (mode) {                                                             u32 flags = 0x100;                                                  fn_71008635a4(self->owner->field_0x2a0, &(name), &flags);         } else {                                                                u32 flags = 0x100;                                                  fn_7100863730(self->owner->field_0x2a0, &(name), &flags);         }
 
-#define AUTOOL_SET_COLLIDER_B(name)                                     if (!mode) {                                                            u32 flags = 0x100;                                                  fn_7100863730(self->owner->collision, &(name), &flags);         } else {                                                                u32 flags = 0x100;                                                  fn_71008635a4(self->owner->collision, &(name), &flags);         }
+#define AUTOOL_SET_COLLIDER_B(name)                                     if (!mode) {                                                            u32 flags = 0x100;                                                  fn_7100863730(self->owner->field_0x2a0, &(name), &flags);         } else {                                                                u32 flags = 0x100;                                                  fn_71008635a4(self->owner->field_0x2a0, &(name), &flags);         }
 
 // Sets collider `which` (0-2) for `mode`, then switches its two effects: both off in mode 0, the
 // second on in mode 1, the first on in mode 2.
 void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode) {
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return;
     u64 b = ~0ull;
     u64 a = b;
@@ -102,8 +96,8 @@ void fn_71003c4fb0(UnkAutoolAI_ovb0137* self, u32 which, u32 mode) {
     default:
         break;
     }
-    UnkComponent* first = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->effects), a));
-    UnkComponent* second = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->effects), b));
+    UnkComponent* first = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->field_0x280), a));
+    UnkComponent* second = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(self->owner->field_0x280), b));
     switch (mode) {
     case 0:
         fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(first), false);

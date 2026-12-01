@@ -2022,7 +2022,7 @@ address,size,name,name_source,subsystem,status
 0x7100d362b4,528,game::logic::collision::CCollider::refl_AddFields,reflection,game,O
 0x7100d364c4,352,game::logic::collision::CCollider::refl_InitClass,reflection,game,O
 0x7100d36624,100,fn_7100d36624,unknown,ai/navmesh?,O
-0x7100d36688,260,fn_7100d36688,unknown,unknown,U
+0x7100d36688,260,fn_7100d36688,unknown,unknown,O
 0x7100d3678c,672,fn_7100d3678c,unknown,game/core?,O
 0x7100d36a2c,152,fn_7100d36a2c,unknown,unknown,O
 0x7100d36ac4,152,fn_7100d36ac4,unknown,unknown,O

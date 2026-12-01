@@ -988,7 +988,7 @@ address,size,name,name_source,subsystem,status
 0x71001259f4,52,fn_71001259f4,unknown,unknown,O
 0x7100125a28,20,fn_7100125a28,unknown,unknown,O
 0x7100125a3c,40,fn_7100125a3c,unknown,unknown,O
-0x7100125a64,184,fn_7100125a64,unknown,game?,U
+0x7100125a64,184,fn_7100125a64,unknown,game?,O
 0x7100125b1c,40,fn_7100125b1c,unknown,unknown,O
 0x7100125b44,44,fn_7100125b44,unknown,unknown,O
 0x7100125b70,244,fn_7100125b70,unknown,ai/navmesh?,O

@@ -268,7 +268,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
                 UnkAIReach reach = fn_7100977b90(self);
                 f32 half = reach.radius * 0.5f;
                 u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(source));
-                if (fn_7100ebfa7c(manager, reinterpret_cast<Vec2_ebfa7c*>(&segment),
+                if (fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment),
                                   reinterpret_cast<Result*>(&result), half, flags, -1.0f)) {
                     self->SetHit(&hit);
                     grounded = true;

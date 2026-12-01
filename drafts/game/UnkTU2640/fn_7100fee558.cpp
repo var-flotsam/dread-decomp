@@ -77,7 +77,7 @@ void fn_7100fee558(void* dst, const void* src) {
     InitEmptyStrId(&self->name);
     new (&self->map) UnkChainedMap();
     self->map.ResizeBuckets(11);
-    self->name.ReleaseAndTakeReloading(other->name);
+    self->name.ReleaseAndTake(other->name);
     for (auto* node = reinterpret_cast<UnkNamedMapNode_lfee558*>(other->map.tail); node; node = node->next)
         InsertCopy_lfee558(&self->map, node);
 }

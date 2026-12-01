@@ -94,7 +94,7 @@ bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state) {
     if (label.data == &g_string_pool->empty || !CRntString_Contains(&label.data->String(), "."))
         return false;
     ++label.data->reads;
-    auto* child = reinterpret_cast<UnkButtonChild_l1c06a4*>(fn_71011d9508(container, &label.data->text));
+    auto* child = reinterpret_cast<UnkButtonChild_l1c06a4*>(fn_71011d9508(container, &label.data->string.data));
     if (!child)
         return false;
     UnkGuiDisplayObject* list = child->list;
