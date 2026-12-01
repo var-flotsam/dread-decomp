@@ -195,11 +195,11 @@ void CShotManager_InitStatics() {
     g_unk_71729da448.field_0x2c = -1.0f;
     g_unk_71729da448.field_0x30 = true;
     InitEnum(&base::reflection::TypeObject<EWeaponType, UnkEnumType>::object, "EWeaponType", fn_7100ed0188, fn_7100ecfb5c, g_unk_71729ce4a0, &g_unk_71729ce4a8, fn_7100ed7904, &g_unk_71729ce4c8, fn_7100ed7910);
-    InitConversion(&g_unk_71729ce4e8, &base::reflection::TypeObject<EWeaponType, UnkEnumType>::object, TypeOf<fn_7100005178>, fn_7100ed791c);
-    InitConversion(&g_unk_71729ce508, TypeOf<fn_7100005178>, &base::reflection::TypeObject<EWeaponType, UnkEnumType>::object, fn_7100ed7928);
+    InitConversion(&g_unk_71729ce4e8, &base::reflection::TypeObject<EWeaponType, UnkEnumType>::object, TypeOf<base::reflection::ValueType<u32>>, fn_7100ed791c);
+    InitConversion(&g_unk_71729ce508, TypeOf<base::reflection::ValueType<u32>>, &base::reflection::TypeObject<EWeaponType, UnkEnumType>::object, fn_7100ed7928);
     InitEnum(&base::reflection::TypeObject<EWeaponState, UnkEnumType>::object, "EWeaponState", fn_7100ed0694, fn_7100ed0308, g_unk_71729ce640, &g_unk_71729ce648, fn_7100ed7934, &g_unk_71729ce668, fn_7100ed7940);
-    InitConversion(&g_unk_71729ce688, &base::reflection::TypeObject<EWeaponState, UnkEnumType>::object, TypeOf<fn_7100005178>, fn_7100ed794c);
-    InitConversion(&g_unk_71729ce6a8, TypeOf<fn_7100005178>, &base::reflection::TypeObject<EWeaponState, UnkEnumType>::object, fn_7100ed7958);
+    InitConversion(&g_unk_71729ce688, &base::reflection::TypeObject<EWeaponState, UnkEnumType>::object, TypeOf<base::reflection::ValueType<u32>>, fn_7100ed794c);
+    InitConversion(&g_unk_71729ce6a8, TypeOf<base::reflection::ValueType<u32>>, &base::reflection::TypeObject<EWeaponState, UnkEnumType>::object, fn_7100ed7958);
     fn_710009ec00(g_unk_71729ce6c8, fn_7100ed0814());
     fn_710009ec00(g_unk_71729ce6c9, fn_7100ed08f0());
     {

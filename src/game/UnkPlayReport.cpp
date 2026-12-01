@@ -156,7 +156,7 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
             if (CBlackboard::CSection* s = fn_71010472e0(profile, section)) {
                 if (!profile->field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_7100007f84();
+                    v.type = base::reflection::ValueType<CRntString>();
                     v.value = &value;
                     fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
                 }

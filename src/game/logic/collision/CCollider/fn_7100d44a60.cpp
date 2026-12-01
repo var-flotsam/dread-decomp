@@ -110,7 +110,7 @@ void CCollider_InitStatics() {
     InitHeaderIds(&g_unk_71727b2988.ids);
     fn_7100d361c0();
     fn_710009ec00(g_unk_71727b0448, g_unk_71727b2988.field_0x20);
-    InitNamedValue(&g_unk_71727b0450, "pShape", TypeOf<fn_7100009658>, fn_710010c424);
+    InitNamedValue(&g_unk_71727b0450, "pShape", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     fn_710009ec00(g_unk_71727b0460, fn_7100d37398());
     fn_710009ec00(g_unk_71727b0461, fn_7100d37474());
     fn_710009ec00(g_unk_71727b0462, fn_7100d37550());

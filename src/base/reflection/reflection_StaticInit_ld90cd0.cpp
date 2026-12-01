@@ -77,11 +77,11 @@ void fn_7100d90cd0() {
     fn_710009ec00(g_unk_71727b8908, &g_unk_71727b87d0);
     fn_710009ec00(g_unk_71727b8909, const_cast<base::reflection::CType*>(fn_7100ad62d4()));
 
-    new (&g_unk_71727b8910) UnkValue(CStrId("pVisualPresets", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_71727b8910) UnkValue(CStrId("pVisualPresets", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_71727b8910, &g_unk_7101a19000);
-    new (&g_unk_71727b8920) UnkValue(CStrId("pSoundPresets", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_71727b8920) UnkValue(CStrId("pSoundPresets", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_71727b8920, &g_unk_7101a19000);
-    new (&g_unk_71727b8930) UnkValue(CStrId("pMusicPresets", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_71727b8930) UnkValue(CStrId("pMusicPresets", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_71727b8930, &g_unk_7101a19000);
 
     InitValueList_d90cd0(&g_unk_71727b8940, g_unk_71727b8910);

@@ -257,7 +257,7 @@ void fn_71009bffdc(UnkNavMeshItem_l9bffdc* self, bool force) {
                 UnkSubId_7100fc4b34 key = PositionKey(self->actor->name);
                 CBlackboard::CSection* section = fn_71010472e0(blackboard, scenario);
                 if (section && !manager->field_0x968.field_0xe8) {
-                    v.type = fn_7100024504();
+                    v.type = base::reflection::ValueType<base::math::CVector2D>();
                     v.value = &pos;
                     fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&key.id), &v);
                 }

@@ -39,11 +39,11 @@ __attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType*
 
 UnkReflValue fn_7100ad4b54() {
     u32 value = g_unk_7172756b90;
-    return MakeValue(fn_7100014768(), &value);
+    return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
 UnkReflValue fn_7100ad4ba0() {
     u32 value = g_unk_7172756cbc;
-    return MakeValue(fn_7100005178(), &value);
+    return MakeValue(base::reflection::ValueType<u32>(), &value);
 }
 UnkReflValue fn_7100ad4bec() {
     u64 value = g_unk_7172756b98;
@@ -51,24 +51,24 @@ UnkReflValue fn_7100ad4bec() {
 }
 UnkReflValue fn_7100ad4c38() {
     u32 value = g_unk_7172756ba0;  // a float's bits, copied as a word
-    return MakeValue(fn_710000abbc(), &value);
+    return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
 UnkReflValue fn_7100b87488() {
     u32 value = 0;
-    return MakeValue(fn_7100014768(), &value);
+    return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
 
 UnkReflValue fn_7100d2c880(void* unused, UnkArgument<UnkStateObject>* argument) {
     bool value = argument->field_0x8->field_0x24 == 2;
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 // Flags of the argument's object (at 0xd63d6b, 0xd641c4 and 0xd641c5).
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
     bool value = argument->field_0x8[Offset];
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 UnkReflValue fn_7100eaa1c4(void* unused, UnkArgument<bool>* argument) { return GetFlag<0xd63d6b>(argument); }
@@ -77,12 +77,12 @@ UnkReflValue fn_7100eaa5f8(void* unused, UnkArgument<bool>* argument) { return G
 
 UnkReflValue fn_7100d6e0d4(void* unused, UnkArgument<UnkVectorSource>* argument) {
     UnkVector3 value = argument->field_0x8->vf_0x68();
-    return MakeValue(fn_71000246e4(), &value);
+    return MakeValue(base::reflection::ValueType<base::math::CVector3D>(), &value);
 }
 
 __attribute__((always_inline)) static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
     bool value = argument->field_0x8->vf_0x58();
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 UnkReflValue fn_7100d5ee80(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlag(argument); }
@@ -100,12 +100,12 @@ __attribute__((always_inline)) static inline R CallSlot(void* object) {
 template <u32 Slot>
 __attribute__((always_inline)) static inline UnkReflValue GetVirtualFlagAt(UnkArgument<UnkFlagSource>* argument) {
     bool value = CallSlot<bool, Slot>(argument->field_0x8);
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 UnkReflValue fn_71008ef0bc(void* unused, UnkArgument<UnkVectorSource>* argument) {
     UnkVector3 value = CallSlot<UnkVector3, 0x170>(argument->field_0x8);
-    return MakeValue(fn_71000246e4(), &value);
+    return MakeValue(base::reflection::ValueType<base::math::CVector3D>(), &value);
 }
 UnkReflValue fn_71008ef69c(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x1f0>(argument); }
 UnkReflValue fn_71008ef8cc(void* unused, UnkArgument<UnkFlagSource>* argument) { return GetVirtualFlagAt<0x220>(argument); }
@@ -172,7 +172,7 @@ UnkReflValue fn_7100adac2c() { return GetSingleton<UnkMgr_0xf18, &g_unk_71726bc5
 UnkReflValue fn_7100d690c4(void* unused, UnkArgument<UnkAngleSource>* argument) {
     UnkAngleSource* source = argument->field_0x8;
     f32 value = (source->field_0xcc + source->field_0xc8) * 180.0f / 3.141592653589793;
-    return MakeValue(fn_710000abbc(), &value);
+    return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
 // The same getters in the CEmmyAIComponent unit (unit 811 of tools/tu_map.py): flags, and floats
@@ -180,7 +180,7 @@ UnkReflValue fn_7100d690c4(void* unused, UnkArgument<UnkAngleSource>* argument) 
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue GetFloatWord(UnkArgument<bool>* argument) {
     u32 value = *reinterpret_cast<u32*>(argument->field_0x8 + Offset);
-    return MakeValue(fn_710000abbc(), &value);
+    return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
 UnkReflValue fn_7100565114(void* unused, UnkArgument<bool>* argument) { return GetFlag<0x14779>(argument); }
@@ -201,7 +201,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetChainedFloatWord(Un
     u8* p = *reinterpret_cast<u8**>(argument->field_0x8 + First);
     p = *reinterpret_cast<u8**>(p + Second);
     u32 value = *reinterpret_cast<u32*>(p + Offset);
-    return MakeValue(fn_710000abbc(), &value);
+    return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
 UnkReflValue fn_71007a088c(void* unused, UnkArgument<bool>* argument) { return GetChainedFloatWord<0x50, 0x128, 0x78>(argument); }
@@ -217,7 +217,7 @@ template <u32 Slot>
 __attribute__((always_inline)) static inline UnkReflValue CallSlotGetOne(UnkArgument<UnkFlagSource>* argument) {
     CallSlot<void, Slot>(argument->field_0x8);
     s32 value = 1;
-    return MakeValue(fn_7100014768(), &value);
+    return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
 
 void fn_7100f10bf4(void* part);
@@ -226,7 +226,7 @@ template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue CallPartGetOne(UnkArgument<bool>* argument) {
     fn_7100f10bf4(argument->field_0x8 + Offset);
     s32 value = 1;
-    return MakeValue(fn_7100014768(), &value);
+    return MakeValue(base::reflection::ValueType<s32>(), &value);
 }
 
 UnkReflValue fn_7100a05720(void* unused, UnkArgument<UnkFlagSource>* argument) { return CallSlotGetOne<0x1a8>(argument); }
@@ -244,5 +244,5 @@ struct UnkCountObject {
 
 UnkReflValue fn_71010dced0(void* unused, UnkArgument<UnkCountObject>* argument) {
     bool value = argument->field_0x8->field_0x710 != 0;
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }

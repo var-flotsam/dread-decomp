@@ -389,7 +389,7 @@ bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4*
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_7100024504();
+                v.type = base::reflection::ValueType<base::math::CVector2D>();
                 v.value = &end;
                 fn_7100332c80(s, &values[index].name, &v);
             }

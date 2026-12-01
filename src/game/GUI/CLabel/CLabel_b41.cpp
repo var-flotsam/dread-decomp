@@ -16,7 +16,7 @@ template <u32 Offset, CStrId (*Name)(u32)>
 static inline __attribute__((always_inline)) UnkReflValue GetValueName_b41a3(char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     CStrId name = Name(*reinterpret_cast<u32*>(target + Offset));
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

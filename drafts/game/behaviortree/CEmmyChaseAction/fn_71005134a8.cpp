@@ -104,7 +104,7 @@ void fn_71005134a8(UnkChaseAction_l5134a8* self) {
     CBlackboard* blackboard = &ai->blackboard;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_7100009658();
+            v.type = base::reflection::ValueType<CStrId>();
             v.value = &g_empty_str_id;
             fn_7100332c80(section, &g_unk_71726debd8, &v);
         }

@@ -23,11 +23,11 @@ extern char g_unk_717271ec39[];
 void CCharClassEventPropComponent_InitStatics() {
     InitHeaderIds(&g_unk_717271ec80.ids);
     InitId(&g_unk_717271ebb8, "EVENTPROP");
-    InitProperty(&g_unk_717271ebc0, g_unk_7101a72f00, g_unk_71726db788, "EventPending", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_717271ebc0, g_unk_7101a72f00, g_unk_71726db788, "EventPending", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71007dca34, fn_71007db81c);
-    InitProperty(&g_unk_717271ebe8, g_unk_7101a72f00, g_unk_71726db788, "EventLaunched", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_717271ebe8, g_unk_7101a72f00, g_unk_71726db788, "EventLaunched", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71007dca34, fn_71007db81c);
-    InitProperty(&g_unk_717271ec10, g_unk_7101a72f00, g_unk_71726db788, "EventFinished", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_717271ec10, g_unk_7101a72f00, g_unk_71726db788, "EventFinished", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71007dca34, fn_71007db81c);
     fn_71007db898();
     fn_710009ec00(g_unk_717271ec38, g_unk_717271ec80.field_0x28);

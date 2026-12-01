@@ -41,7 +41,7 @@ UnkReflValue fn_71009395b8(void*, char* obj, UnkReflValue* const* args) {
         base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(model, on);
     }
     one = 1;
-    const CType* type = fn_7100014768();
+    const CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -98,7 +98,7 @@ UnkReflValue fn_7100939440(void*, char* obj, UnkReflValue* const* args) {
     UnkMultiModel_A5_b67* self = *reinterpret_cast<UnkMultiModel_A5_b67**>(obj + 8);
     const CStrId* value = static_cast<const CStrId*>(ArgPtrNull_A5_b67(args[0]));
     bool done = Select_A5_b67(self, *value);
-    const CType* type = fn_710000d228();
+    const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

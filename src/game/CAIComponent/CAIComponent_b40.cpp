@@ -24,7 +24,7 @@ UnkReflValue fn_7101115b5c(void*, char* obj, UnkReflValue* const* args) {
     void* p1 = ArgPtr_b40a3(&a[1]);
     fn_710110a82c(target, p0, p1);
     s32 v = 0;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

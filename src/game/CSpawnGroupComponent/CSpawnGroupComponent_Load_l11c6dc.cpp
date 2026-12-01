@@ -117,74 +117,74 @@ void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
     CRntFile_ReadCString(file, &onEntityDamaged);
     CRntFile_ReadCString(file, &onAllEntitiesDead);
 
-    Set<fn_710000d228>(self, StringCrc64("bIsGenerator", 12), &isGenerator);
-    Set<fn_710000d228>(self, StringCrc64("bIsInfinite", 11), &isInfinite);
-    Set<fn_7100014768>(self, StringCrc64("iMaxToGenerate", 14), &maxToGenerate);
-    Set<fn_7100014768>(self, StringCrc64("iMaxSimultaneous", 16), &maxSimultaneous);
-    Set<fn_710000abbc>(self, StringCrc64("fGenerateEvery", 14), &generateEvery);
+    Set<base::reflection::ValueType<bool>>(self, StringCrc64("bIsGenerator", 12), &isGenerator);
+    Set<base::reflection::ValueType<bool>>(self, StringCrc64("bIsInfinite", 11), &isInfinite);
+    Set<base::reflection::ValueType<s32>>(self, StringCrc64("iMaxToGenerate", 14), &maxToGenerate);
+    Set<base::reflection::ValueType<s32>>(self, StringCrc64("iMaxSimultaneous", 16), &maxSimultaneous);
+    Set<base::reflection::ValueType<f32>>(self, StringCrc64("fGenerateEvery", 14), &generateEvery);
     {
         u64 key = StringCrc64("sOnBeforeGenerateEntity", 23);
         CRntString str(onBeforeGenerateEntity);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnEntityGenerated", 18);
         CRntString str(onEntityGenerated);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnEnable", 9);
         CRntString str(onEnable);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnDisable", 10);
         CRntString str(onDisable);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnMaxSimultaneous", 18);
         CRntString str(onMaxSimultaneous);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnMaxGenerated", 15);
         CRntString str(onMaxGenerated);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnEntityDead", 13);
         CRntString str(onEntityDead);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnEntityDamaged", 16);
         CRntString str(onEntityDamaged);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
     {
         u64 key = StringCrc64("sOnAllEntitiesDead", 18);
         CRntString str(onAllEntitiesDead);
-        Set<fn_7100007f84>(self, key, &str);
+        Set<base::reflection::ValueType<CRntString>>(self, key, &str);
     }
 
     // Values newer files add, read only while the file has more.
     if (file->position < file->size) {
         bool automanaged = false;
         CRntFile_Read(file, &automanaged, 1, 1);
-        Set<fn_710000d228>(self, StringCrc64("bAutomanaged", 12), &automanaged);
+        Set<base::reflection::ValueType<bool>>(self, StringCrc64("bAutomanaged", 12), &automanaged);
     }
     if (file->position < file->size) {
         bool autoenabled = false;
         CRntFile_Read(file, &autoenabled, 1, 1);
-        Set<fn_710000d228>(self, StringCrc64("bAutoenabled", 12), &autoenabled);
+        Set<base::reflection::ValueType<bool>>(self, StringCrc64("bAutoenabled", 12), &autoenabled);
     }
     const char* shapeId;
     if (file->position < file->size) {
         CRntFile_ReadCString(file, &shapeId);
         u64 key = StringCrc64("sLogicCollisionShapeID", 22);
         UnkFieldId_l11c6dc id(shapeId, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
 
     CVector3D areaOffset;
@@ -198,8 +198,8 @@ void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
     if (file->position < file->size) {
         CRntFile_Read(file, &areaOffset, 12, 1);
         CRntFile_Read(file, &areaSize, 12, 1);
-        Set<fn_71000246e4>(self, StringCrc64("vActiveAreaOffset", 17), &areaOffset);
-        Set<fn_71000246e4>(self, StringCrc64("vActiveAreaSize", 15), &areaSize);
+        Set<base::reflection::ValueType<CVector3D>>(self, StringCrc64("vActiveAreaOffset", 17), &areaOffset);
+        Set<base::reflection::ValueType<CVector3D>>(self, StringCrc64("vActiveAreaSize", 15), &areaSize);
     }
     // A flag older versions read and no longer use.
     if (file->position < file->size) {
@@ -211,23 +211,23 @@ void fn_710111c6dc(UnkSpawnGroupObject_l11c6dc* self, CRntFile* file) {
         f32 dropAmmoProb = 0.0f;
         CRntFile_Read(file, &dropAmmoProb, 4, 1);
         CRntFile_Read(file, &unused, 4, 1);
-        Set<fn_710000abbc>(self, StringCrc64("fDropAmmoProb", 13), &dropAmmoProb);
+        Set<base::reflection::ValueType<f32>>(self, StringCrc64("fDropAmmoProb", 13), &dropAmmoProb);
     }
     if (file->position < file->size) {
         s32 initToGenerate = 0;
         CRntFile_Read(file, &initToGenerate, 4, 1);
-        Set<fn_7100014768>(self, StringCrc64("iInitToGenerate", 15), &initToGenerate);
+        Set<base::reflection::ValueType<s32>>(self, StringCrc64("iInitToGenerate", 15), &initToGenerate);
     }
     if (file->position < file->size) {
         const char* arenaId;
         CRntFile_ReadCString(file, &arenaId);
         u64 key = StringCrc64("sArenaId", 8);
         UnkFieldId_l11c6dc id(arenaId, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (file->position < file->size) {
         bool checkActiveDrops = false;
         CRntFile_Read(file, &checkActiveDrops, 1, 1);
-        Set<fn_710000d228>(self, StringCrc64("bCheckActiveDrops", 17), &checkActiveDrops);
+        Set<base::reflection::ValueType<bool>>(self, StringCrc64("bCheckActiveDrops", 17), &checkActiveDrops);
     }
 }

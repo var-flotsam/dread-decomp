@@ -43,14 +43,14 @@ UnkTunableLine fn_710013a828(const UnkTunableReflValue* value) {
     switch (fn_7100024140(reinterpret_cast<const CType*>(value->type))) {
     case 'b':
         // a bool, tested as a byte
-        if (IsKindOf(value, fn_710000d228) && *DataOf<u8>(value) != 0)
+        if (IsKindOf(value, base::reflection::ValueType<bool>) && *DataOf<u8>(value) != 0)
             text = "true";
         else
             text = "false";
         break;
     case 'f': {
         f32 v = 0.0f;
-        if (IsKindOf(value, fn_710000abbc))
+        if (IsKindOf(value, base::reflection::ValueType<f32>))
             v = *DataOf<f32>(value);
         snprintf(buffer, sizeof(buffer), "%.5f", (f64)v);
         // Prints again with only as many decimals as are not trailing zeros (at least one).
@@ -66,7 +66,7 @@ UnkTunableLine fn_710013a828(const UnkTunableReflValue* value) {
     }
     case 'i': {
         s32 v = 0;
-        if (IsKindOf(value, fn_7100014768))
+        if (IsKindOf(value, base::reflection::ValueType<s32>))
             v = *DataOf<s32>(value);
         snprintf(buffer, sizeof(buffer), "%i", v);
         break;
@@ -80,7 +80,7 @@ UnkTunableLine fn_710013a828(const UnkTunableReflValue* value) {
     }
     case 'v': {
         base::math::CVector3D v = {0.0f, 0.0f, 0.0f};
-        if (IsKindOf(value, fn_71000246e4))
+        if (IsKindOf(value, base::reflection::ValueType<base::math::CVector3D>))
             v = *DataOf<base::math::CVector3D>(value);
         snprintf(buffer, sizeof(buffer), "V3D(%.3f,%.3f,%.3f)", (f64)v.x, (f64)v.y, (f64)v.z);
         break;

@@ -77,7 +77,7 @@ void CEmmyCaveAIComponent_ClearForceGrab2BlackboardFlag(UnkEmmyCaveAI_b49* self)
         UnkTypedValue v;
         bool value = false;
         if (!blackboard->field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(section, &name->name, &v);
         }

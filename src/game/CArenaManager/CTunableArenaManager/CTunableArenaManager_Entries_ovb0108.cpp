@@ -119,7 +119,7 @@ void fn_7100e14d74(UnkArenaEntry_ovb0108* self, UnkGameManagerSub_0x608* owner, 
         UnkStrIdTableValue* value = &table.values[index];
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &self->all_dead;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(value), &v);
             }

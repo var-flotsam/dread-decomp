@@ -179,7 +179,7 @@ void fn_7100331544(UnkShinesparkCool_b0045* self) {
     bool value = true;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!manager->field_0x968.field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
         }

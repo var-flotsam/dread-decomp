@@ -98,7 +98,7 @@ static inline bool Get(UnkTunableObject_l3a45a8* obj, u64 key, bool* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkTunableValue_l3a45a8 value = {fn_710000d228(), out};
+    UnkTunableValue_l3a45a8 value = {base::reflection::ValueType<bool>(), out};
     if (UnkTunableField_l3a45a8* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

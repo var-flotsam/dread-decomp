@@ -116,7 +116,7 @@ static inline void SetSectionBool_A5_b64(CBlackboard* blackboard, const CStrId& 
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = value;
             fn_7100332c80(s, name, &v);
         }
@@ -267,7 +267,7 @@ start:
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkPropertyName* name = &values[index].name;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, name, &v);
         }

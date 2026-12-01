@@ -901,6 +901,6 @@ void fn_7100f7b200() {
     fn_710009ec00(g_unk_71729e0a98, &g_unk_71729e0928);
     fn_710009ec00(g_unk_71729e0a99, fn_7100f426c8());
     fn_710009ec00(g_unk_71729e0a9a, fn_7100f427a4());
-    InitNamedValue(&g_unk_71729e0aa0, "sID", TypeOf<fn_7100009658>, fn_710010c424);
+    InitNamedValue(&g_unk_71729e0aa0, "sID", TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710010c424);
     InitFromNamedValue(&g_unk_71729e0ab0, g_unk_71729e0aa0, ConstructErasedValueVectorFromArray, fn_7100d8ce3c);
 }

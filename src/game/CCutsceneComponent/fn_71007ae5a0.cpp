@@ -69,7 +69,7 @@ void CCutsceneComponent_InitStatics() {
     __cxa_atexit(fn_710009891c, &reinterpret_cast<UnkEnumType&>(g_unk_7172719170), g_unk_7101a19000);
     fn_710009ec00(g_unk_71727192e0, &reinterpret_cast<UnkEnumType&>(g_unk_7172719170));
     fn_710009ec00(g_unk_71727192e1, fn_71007a217c());
-    InitConversion(&g_unk_71727192e8, TypeOf<fn_7100005178>, TypeOf<fn_7100009658>, reinterpret_cast<void (*)()>(&fn_71007ab7d8));
+    InitConversion(&g_unk_71727192e8, TypeOf<base::reflection::ValueType<u32>>, TypeOf<base::reflection::ValueType<base::global::CStrId>>, reinterpret_cast<void (*)()>(&fn_71007ab7d8));
     fn_71007a225c();
     fn_710009ec00(g_unk_7172719308, g_unk_7172719990.field_0x30);
     fn_71007a2c40();

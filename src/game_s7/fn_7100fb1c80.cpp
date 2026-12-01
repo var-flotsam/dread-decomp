@@ -90,8 +90,8 @@ void fn_7100fb1c80() {
     }();
     __cxa_atexit(fn_7100ee1548, g_unk_71729ee200, g_unk_7101a19000);
     InitEnum(&base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, "ESubAreaItem", fn_7100fae524, fn_7100fae138, g_unk_71729ee360, &g_unk_71729ee368, fn_7100faf7f0, &g_unk_71729ee388, fn_7100faf7fc);
-    InitConversion(&g_unk_71729ee3a8, &base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, TypeOf<fn_7100005178>, fn_7100faf808);
-    InitConversion(&g_unk_71729ee3c8, TypeOf<fn_7100005178>, &base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, fn_7100faf814);
+    InitConversion(&g_unk_71729ee3a8, &base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, TypeOf<base::reflection::ValueType<u32>>, fn_7100faf808);
+    InitConversion(&g_unk_71729ee3c8, TypeOf<base::reflection::ValueType<u32>>, &base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, fn_7100faf814);
     fn_710009ec00(g_unk_71729ee3e8, fn_7100fae6a4());
     fn_710009ec00(g_unk_71729ee3e9, fn_7100fae780());
     {

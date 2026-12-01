@@ -55,7 +55,7 @@ void CInfesterAIComponent_Update(UnkInfesterUpdAI_A3_b75* self, f32 dt) {
     pos[2] = z;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_71000246e4();
+            v.type = base::reflection::ValueType<base::math::CVector3D>();
             v.value = pos;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
         }

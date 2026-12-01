@@ -184,7 +184,7 @@ u32 fn_7100515904(UnkPatrolUpdate_l515904* self, f32 dt) {
         if (CBlackboard::CSection* s = fn_71010472e0(&ai->blackboard, g_unk_71726b7cb8)) {
             if (!ai->blackboard.field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_7100009658();
+                v.type = base::reflection::ValueType<CStrId>();
                 v.value = g_unk_71726ded60;
                 fn_7100332c80(s, &g_unk_71726debd8, &v);
             }
@@ -199,7 +199,7 @@ u32 fn_7100515904(UnkPatrolUpdate_l515904* self, f32 dt) {
         if (CBlackboard::CSection* s = fn_71010472e0(&ai->blackboard, g_unk_71726b7cb8)) {
             if (!ai->blackboard.field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &searching;
                 fn_7100332c80(s, &g_unk_71726df1a8, &v);
             }

@@ -75,8 +75,8 @@ extern void* g_unk_7101a8f830[];
 void CTriggerComponent_InitStatics() {
     InitHeaderIds(&g_unk_717274e4b8.ids);
     InitId(&g_unk_717274d6c0, "TRIGGER");
-    InitProperty(&g_unk_717274d6c8, g_unk_7101a8f780, g_unk_71726db788, "Enabled", TypeOf<fn_710000d228>(), fn_7100a63000, fn_7100a59a00);
-    InitProperty(&g_unk_717274d6f0, g_unk_7101a8f7d8, g_unk_71726db788, "ConditionDone", TypeOf<fn_710000d228>(), fn_7100a63000, fn_7100a59a78);
+    InitProperty(&g_unk_717274d6c8, g_unk_7101a8f780, g_unk_71726db788, "Enabled", TypeOf<base::reflection::ValueType<bool>>(), fn_7100a63000, fn_7100a59a00);
+    InitProperty(&g_unk_717274d6f0, g_unk_7101a8f7d8, g_unk_71726db788, "ConditionDone", TypeOf<base::reflection::ValueType<bool>>(), fn_7100a63000, fn_7100a59a78);
     InitClassId(&g_unk_717274e4b8.field_0x18, "TRIGGERS");
     InitClassId(&g_unk_717274e4b8.field_0x20, "ATTACHED_TRIGGERS");
     InitClassId(&g_unk_717274e4b8.field_0x28, "ATTACHED_TRIGGERS_CHECKPINT");

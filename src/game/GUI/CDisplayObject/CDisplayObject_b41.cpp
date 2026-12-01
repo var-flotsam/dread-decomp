@@ -12,7 +12,7 @@ using base::reflection::UnkReflValue;
 UnkReflValue fn_71011d62fc(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x18);
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<base::global::CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -30,7 +30,7 @@ UnkReflValue fn_71011d3cec(void*, char* obj) {
     const base::global::CStrId* source =
         frame ? reinterpret_cast<const base::global::CStrId*>(frame) : &base::global::CStrId::Empty();
     base::global::CStrId value = *source;
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<base::global::CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -49,7 +49,7 @@ UnkReflValue fn_71011d3e5c(void*, char* obj) {
     void* parent = *reinterpret_cast<void**>(target + 0x128);
     base::global::CStrId value =
         parent ? fn_71011dcc54(fn_71011dccfc(parent)) : base::global::CStrId(base::global::CStrId::Empty());
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<base::global::CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -11,7 +11,7 @@ using base::reflection::UnkReflValue;
 
 static inline UnkReflValue ReturnTrue() {
     bool value = true;
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -47,13 +47,13 @@ void InitStatics_TimelineLayerEnums() {
     fn_710009ec00(g_unk_7101d580a8, &base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d580b0.from = a;
         g_unk_7101d580b0.to = b;
         g_unk_7101d580b0.convert = fn_710006aa24;
         g_unk_7101d580b0.next = nullptr;
         fn_71000a16c4(&g_unk_7101d580b0);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d580d0.from = c;
         g_unk_7101d580d0.to = d;
@@ -69,13 +69,13 @@ void InitStatics_TimelineLayerEnums() {
     fn_710009ec00(g_unk_7101d581e0, &base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100005178>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
         g_unk_7101d581e8.from = a;
         g_unk_7101d581e8.to = b;
         g_unk_7101d581e8.convert = fn_710006aa3c;
         g_unk_7101d581e8.next = nullptr;
         fn_71000a16c4(&g_unk_7101d581e8);
-        void* c = TypeOf<fn_7100005178>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58208.from = c;
         g_unk_7101d58208.to = d;

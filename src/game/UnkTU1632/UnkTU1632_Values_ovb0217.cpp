@@ -83,7 +83,7 @@ struct UnkIdValueHolder_b0217 {
     UnkValue value;
 
     __attribute__((always_inline)) UnkIdValueHolder_b0217()
-        : value(CStrId(IdAt_b0217(0x1e08)), refl_TypeOf<fn_7100009658>) {
+        : value(CStrId(IdAt_b0217(0x1e08)), refl_TypeOf<base::reflection::ValueType<CStrId>>) {
         fn_7100000250(fn_710010c424, &value, g_unk_7101a19000);
     }
 };
@@ -154,11 +154,11 @@ __attribute__((noinline)) UnkReturnedValue_b0217 ParseValueFromBracketedNumberOr
     const char* data = text->data;
     if (data[0] == '[' && data[(s32)(text->length - 1)] == ']') {
         u32 number = strtol(data + 1, nullptr, 10);
-        return UnkReturnedValue_b0217(number, refl_TypeOf<fn_7100005178>);
+        return UnkReturnedValue_b0217(number, refl_TypeOf<base::reflection::ValueType<u32>>);
     }
     UnkStrIdSlot_b0217 slot;
     CStrId_ConstructFromRntString(&slot.id, *text, true);
-    return UnkReturnedValue_b0217(slot.id, refl_TypeOf<fn_7100009658>);
+    return UnkReturnedValue_b0217(slot.id, refl_TypeOf<base::reflection::ValueType<CStrId>>);
 }
 
 // A counted part of a string, on 0x100 bytes of inline storage.
@@ -229,7 +229,7 @@ struct UnkStringOut_b0217 {
 __attribute__((noinline)) UnkStringOut_b0217 fn_7100ad370c(UnkNoArg, UnkPathValue_b0217* value) {
     UnkStringOut_b0217 out;
     CRntString& result = out.str;
-    if (value->type == fn_7100005178()) {
+    if (value->type == base::reflection::ValueType<u32>()) {
         fn_710007e7d8(&result, g_unk_710164b8a8, true);
         {
             UnkString100 text = FormatValueAsString(reinterpret_cast<UnkFormatSource*>(value));

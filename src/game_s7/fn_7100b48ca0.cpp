@@ -83,7 +83,7 @@ void InitMapMenuControllerStatics() {
     g_unk_7172763d5c.field_0xfc = -1.0f;
     g_unk_7172763d5c.field_0x100 = -1.0f;
     g_unk_7172763d5c.field_0x104 = true;
-    InitPropertyEx(&g_unk_71727639d0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a9caf0, fn_71002ef5bc, "NavigationMenuOpen", TypeOf<fn_710000d228>(), fn_7100b481b8, fn_7100b37360);
+    InitPropertyEx(&g_unk_71727639d0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a9caf0, fn_71002ef5bc, "NavigationMenuOpen", TypeOf<base::reflection::ValueType<bool>>(), fn_7100b481b8, fn_7100b37360);
     fn_7100b37430();
     fn_710009ec00(g_unk_7172763a10, g_unk_7172763d5c.field_0x10c);
     InitEnum(&base::reflection::TypeObject<GUI::CMapMenuController::SState, UnkEnumType>::object, "GUI::CMapMenuController::SState", fn_7100b378f4, fn_7100b37688, g_unk_7172763b30, &g_unk_7172763b38, fn_7100b47ea0, &g_unk_7172763b58, fn_7100b47eac);
