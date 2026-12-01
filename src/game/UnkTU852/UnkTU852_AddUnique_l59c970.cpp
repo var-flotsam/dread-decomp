@@ -2,10 +2,10 @@
 // to it (the list's nodes come from its allocator and are appended at the tail).
 // Names and layouts are placeholders.
 #include "base/UnkLinkedList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkWeakRefNode_59c970 {
-    UnkWeakHandle* ref;
+    WeakHandle* ref;
     UnkWeakRefNode_59c970* next;
 };
 
@@ -18,9 +18,9 @@ struct UnkWeakRefOwner_59c970 {
 
 // A counted reference to a weak handle, held for the length of a scope.
 struct UnkHeldWeakRef_59c970 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldWeakRef_59c970(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHeldWeakRef_59c970(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -32,7 +32,7 @@ struct UnkHeldWeakRef_59c970 {
     }
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

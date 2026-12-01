@@ -40,7 +40,7 @@
 #include "game/UnkTU2761.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_bind.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -527,7 +527,7 @@ extern char g_unk_7101caf688[];
 // A counted reference to a display object's weak handle (0x10 bytes, vtable g_unk_7101caf688).
 struct UnkWeakRef_b0007 {
     char* vtable;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkWeakRef_b0007() : vtable(g_unk_7101caf688 + 0x10), handle(nullptr) {}
 };
 

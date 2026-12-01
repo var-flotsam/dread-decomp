@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -20,7 +20,7 @@ struct UnkCollisionTarget_l86493c {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkWeakHandle** vf_0x28();  // the weak handle slot
+    virtual WeakHandle** vf_0x28();  // the weak handle slot
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
@@ -45,13 +45,13 @@ struct UnkCollisionTargets_l86493c {
 };
 
 // Grows the handle list to hold `capacity` entries.
-void fn_7100864cec(base::global::CRntVector<UnkWeakHandle*>* self, u32 capacity);
+void fn_7100864cec(base::global::CRntVector<WeakHandle*>* self, u32 capacity);
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_l86493c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l86493c(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_l86493c(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -63,12 +63,12 @@ struct UnkHandleRef_l86493c {
 
 // A slot of the list: a counted reference to a weak handle.
 struct UnkHandleSlot_l86493c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -78,13 +78,13 @@ struct UnkHandleSlot_l86493c {
 };
 
 // The weak handle of `target`, created on first use.
-static inline UnkWeakHandle* WeakHandleOf(UnkCollisionTarget_l86493c* target) {
-    UnkWeakHandle** slot = target->vf_0x28();
+static inline WeakHandle* WeakHandleOf(UnkCollisionTarget_l86493c* target) {
+    WeakHandle** slot = target->vf_0x28();
     if (!slot)
         return nullptr;
-    UnkWeakHandle* handle = *slot;
+    WeakHandle* handle = *slot;
     if (!handle) {
-        handle = static_cast<UnkWeakHandle*>(fn_71000839a0(0x18, 0x3e));
+        handle = static_cast<WeakHandle*>(fn_71000839a0(0x18, 0x3e));
         handle->ref_count = 0;
         *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
         handle->target = reinterpret_cast<UnkWeakTarget*>(target);
@@ -93,7 +93,7 @@ static inline UnkWeakHandle* WeakHandleOf(UnkCollisionTarget_l86493c* target) {
     return handle;
 }
 
-static inline void AppendHandle(base::global::CRntVector<UnkWeakHandle*>& list, const UnkHandleRef_l86493c& value) {
+static inline void AppendHandle(base::global::CRntVector<WeakHandle*>& list, const UnkHandleRef_l86493c& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -110,7 +110,7 @@ static inline void AppendHandle(base::global::CRntVector<UnkWeakHandle*>& list, 
 
 void fn_710086493c(void* container, u32 mask, UnkAreaFXEntries_ovb0081* out) {
     UnkCollisionTargets_l86493c* self = static_cast<UnkCollisionTargets_l86493c*>(container);
-    base::global::CRntVector<UnkWeakHandle*>& list = *reinterpret_cast<base::global::CRntVector<UnkWeakHandle*>*>(out);
+    base::global::CRntVector<WeakHandle*>& list = *reinterpret_cast<base::global::CRntVector<WeakHandle*>*>(out);
     fn_7100864cec(&list, self->objects.count);
     for (u64 i = 0; i < self->objects.count; ++i) {
         UnkCollisionTarget_l86493c* object = self->objects.data[i];

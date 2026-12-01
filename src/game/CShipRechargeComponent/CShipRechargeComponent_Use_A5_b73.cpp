@@ -7,7 +7,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkScriptCaller;
@@ -37,7 +37,7 @@ struct UnkShipRecharge_A5_b73 {
     u8 pad_0x0[0x30];
     UnkShipRechargeOwner_A5_b73* owner;
     u8 pad_0x38[0xe8 - 0x38];
-    UnkWeakHandle* user;
+    WeakHandle* user;
     u8 pad_0xf0[0x100 - 0xf0];
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x1b0[0x53a - 0x1b0];

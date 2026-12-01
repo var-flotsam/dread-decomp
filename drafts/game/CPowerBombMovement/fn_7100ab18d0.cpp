@@ -9,14 +9,14 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 __attribute__((visibility("hidden"))) extern u8 g_unk_71727541a0[];  // the explosion event's key
 extern u64 g_unk_710164b848;                                         // the timeline id
 
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, UnkWeakHandle** out);
+void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 
 struct UnkPbVec_lab18d0 {
     f32 x;
@@ -47,7 +47,7 @@ struct UnkPbListener_lab18d0 {
     void** vtable;
     UnkPowerBomb_lab18d0* context;               // 0x8
     void (*callback)(UnkPowerBomb_lab18d0*);     // 0x10
-    UnkWeakHandle* link;                         // 0x18
+    WeakHandle* link;                         // 0x18
 };
 
 struct UnkPowerBomb_lab18d0 {

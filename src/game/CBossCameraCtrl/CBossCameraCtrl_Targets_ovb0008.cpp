@@ -25,7 +25,7 @@
 #include "game/UnkXformNode.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -41,7 +41,7 @@ struct UnkArg_fc;
 
 // A counted reference to a weak handle: the elements of the target list.
 struct UnkHandlePtr_ovb0008 {
-    UnkWeakHandle* p = nullptr;
+    WeakHandle* p = nullptr;
 };
 
 struct UnkBossCameraCtrl_ovb0008 {
@@ -70,7 +70,7 @@ struct UnkBossCameraCtrl_ovb0008 {
     bool Contains(UnkWeakTarget* target) {
         UnkHandlePtr_ovb0008* end = targets.data + targets.count;
         for (UnkHandlePtr_ovb0008* it = targets.data; it != end; ++it) {
-            UnkWeakHandle* h = it->p;
+            WeakHandle* h = it->p;
             if ((h ? h->target : nullptr) == target)
                 return true;
         }
@@ -101,8 +101,8 @@ bool CBossCameraCtrl_HasTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* t
 
 // A reference held for the duration of the add.
 struct UnkHandleRef_ovb0008 {
-    UnkWeakHandle* p;
-    UnkHandleRef_ovb0008(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkHandleRef_ovb0008(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -125,7 +125,7 @@ void CBossCameraCtrl_AddTarget(UnkBossCameraCtrl_ovb0008* self, UnkWeakTarget* t
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    UnkWeakHandle** slot = &v.data[v.count].p;
+    WeakHandle** slot = &v.data[v.count].p;
     *slot = nullptr;
     AssignRef(slot, ref.p);
     ++v.count;

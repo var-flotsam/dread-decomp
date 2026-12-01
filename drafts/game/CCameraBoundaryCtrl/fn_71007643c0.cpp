@@ -12,7 +12,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "game/CCameraBoundaryCtrl.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -35,7 +35,7 @@ struct UnkObject_l7643c0 {
     u8 pad_0x0[0x20];
     bool field_0x20;
     u8 pad_0x21[0xc38 - 0x21];
-    UnkWeakHandle* named;  // 0xc38
+    WeakHandle* named;  // 0xc38
 };
 
 struct UnkOwner_l7643c0 {
@@ -110,7 +110,7 @@ static inline UnkSubAreaManagerView_l7643c0* SubAreaManager() {
 static inline UnkNamed_l7643c0* NamedOf(UnkCtrl_l7643c0* self) {
     if (UnkOwner_l7643c0* owner = self->owner) {
         if (UnkObject_l7643c0* object = owner->object) {
-            if (UnkWeakHandle* named = object->named)
+            if (WeakHandle* named = object->named)
                 return reinterpret_cast<UnkNamed_l7643c0*>(named->target);
         }
     }

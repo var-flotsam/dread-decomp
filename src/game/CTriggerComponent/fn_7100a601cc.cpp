@@ -7,7 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -25,7 +25,7 @@ static_assert(__builtin_offsetof(UnkTriggerTarget_la601cc, listeners) == 0x318, 
 
 // A slot holding a target's weak handle (4-byte aligned in its array).
 struct __attribute__((packed, aligned(4))) UnkTriggerSlot_la601cc {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u8 pad_0x8[0x10];
 };
 static_assert(sizeof(UnkTriggerSlot_la601cc) == 0x18, "layout");

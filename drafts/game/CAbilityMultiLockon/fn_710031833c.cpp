@@ -9,7 +9,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -37,7 +37,7 @@ static inline ReflectedObject* LoadMarker(const CRntString& path) {
 
 struct UnkMultiLockon_l31833c {
     u8 pad_0x0[0x3a0];
-    UnkWeakHandle* slots[5];  // 0x3a0
+    WeakHandle* slots[5];  // 0x3a0
 };
 
 void fn_710031833c(UnkMultiLockon_l31833c* self) {

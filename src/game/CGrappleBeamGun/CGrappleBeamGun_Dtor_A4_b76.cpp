@@ -3,15 +3,15 @@
 // the members' own releases run and the base destructor (fn_710085733c) follows. Names and layouts are
 // placeholders.
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a77768[];
 
 struct UnkWeakRef_A4_b76 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     ~UnkWeakRef_A4_b76() {
-        if (UnkWeakHandle* p = handle) {
+        if (WeakHandle* p = handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -31,7 +31,7 @@ struct UnkGrappleBeamGun_A4_b76 : UnkGrappleBeamGunBase_A4_b76 {
 
 void fn_7100833448(UnkGrappleBeamGun_A4_b76* self) {
     self->vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a77768) + 0x10);
-    if (UnkWeakHandle* h = self->field_0x1880.handle) {
+    if (WeakHandle* h = self->field_0x1880.handle) {
         if (h->target) {
             fn_7100232c68(h->target);
             ResetRef(&self->field_0x1880.handle);

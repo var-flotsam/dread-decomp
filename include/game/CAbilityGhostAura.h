@@ -9,7 +9,7 @@
 struct UnkAccessTarget_la70e48;
 struct CGrappleBeamGun;
 struct UnkAuraGunOwner;
-struct UnkWeakHandle;
+struct WeakHandle;
 struct UnkWeakTarget;
 struct UnkAbility;
 struct UnkGhostAura_A2_b70;

@@ -1,33 +1,30 @@
-// base::core::CBaseObject's unit (unit 29 of tools/tu_map.py): runs fn_71000e7b5c over each of the
-// object's class's 0xb0-byte entries in its array at +0xe8, with the class and the object as the
-// context. The callers (constructors that finish with it) name the object UnkNode. Names are
-// placeholders.
+// base::core::CBaseObject's unit (unit 29 of tools/tu_map.py): slot 3 of the object's virtual table
+// (CBaseObject::ApplyDefaultValues), which constructors call directly right after construction. It runs
+// fn_71000e7b5c over each of the object's class's 0xb0-byte field entries (its array at +0xe8), with the
+// class and the object as the context: a field with a "DefaultValue" attribute is set from it, and a
+// field of a class type is entered (src/base/reflection/UnkReflFieldWalk.cpp). The name is inferred
+// from that. The callers name the object UnkNode.
 #include "base/UnkClassEntry.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTU85.h"
+#include "reflected/base/core/CBaseObject.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
 struct UnkNode;
 
-struct UnkBaseObjectView {
-    void** vtable;
-
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkBaseObjectView*)>(vtable[0])(this); }
-};
-
 struct UnkClassEntryContext {
     const CClass* cls;
     UnkNode* object;
 };
 
-void fn_7100023854(UnkNode* node) {
-    auto* self = reinterpret_cast<UnkBaseObjectView*>(node);
-    const CClass* cls = self->vf_0x0();
+void CBaseObject_ApplyDefaultValues(UnkNode* node) {
+    auto* self = reinterpret_cast<base::core::CBaseObject*>(node);
+    const CClass* cls = self->refl_GetDynamicClass();
     UnkClassEntryContext context;
-    context.cls = self->vf_0x0();
+    context.cls = self->refl_GetDynamicClass();
     context.object = node;
     const base::reflection::UntypedSmallDictionary& entries = cls->m_fields;
     if (entries.count != 0) {

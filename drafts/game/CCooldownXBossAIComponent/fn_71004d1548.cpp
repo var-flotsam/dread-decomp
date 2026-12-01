@@ -16,7 +16,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -41,7 +41,7 @@ struct UnkCoreXSource_A2_b73 {
 
 struct UnkCoreXQuery_A2_b73 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle** field_0x8;
+    WeakHandle** field_0x8;
     u32 field_0x10;
 };
 UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
@@ -153,7 +153,7 @@ struct UnkCooldownXStartAI_l4d1548 {
     bool field_0x15754;
     u8 pad_0x15755[0x1b];
     UnkCooldownXLink_l4d1548 link;  // 0x15770
-    UnkWeakHandle* handle;          // 0x15788
+    WeakHandle* handle;          // 0x15788
     u8 pad_0x15790[0x8c];
     s32 field_0x1581c;
     u8 pad_0x15820[0x15];
@@ -183,7 +183,7 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     self->field_0x15836 = false;
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(reinterpret_cast<UnkCoreXAI_A2_b73*>(self))) {
         if (query->field_0x10 == 1) {
-            if (UnkWeakHandle* handle = *query->field_0x8) {
+            if (WeakHandle* handle = *query->field_0x8) {
                 if (auto* source = reinterpret_cast<UnkCoreXSource_A2_b73*>(handle->target)) {
                     if (source->field_0x60)
                         (*reinterpret_cast<void (***)(UnkCoreXSource_A2_b73*)>(source))[0x98 / 8](source);
@@ -210,13 +210,13 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     if (owner->track) {
         fn_710117662c(static_cast<UnkActorTarget*>(owner->track), 4, 1, false, false, -1.0f);
         UnkCooldownXLink_l4d1548* link = &self->link;
-        UnkWeakHandle* old = self->handle;
+        WeakHandle* old = self->handle;
         link->delegate = UnkCooldownXDelegate_l4d1548{self, fn_71004d57d0};
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->track);
-        if (UnkWeakHandle* handle = old) {
+        if (WeakHandle* handle = old) {
             if (UnkWeakTarget* t = handle->target)
                 fn_710117b3f0(t, link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;

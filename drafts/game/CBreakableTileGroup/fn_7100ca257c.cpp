@@ -3,7 +3,7 @@
 // direction from the circle's centre and the side of the tile it is on); otherwise each tile hit once.
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include <math.h>

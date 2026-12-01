@@ -14,7 +14,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -67,7 +67,7 @@ struct UnkCutsceneComponent_l7aa1d0 {
     u8 pad_0x148[0x18];
     base::global::CRntVector<u8> flags;  // 0x160
     u8 pad_0x188[0x58];
-    UnkWeakHandle* player;  // 0x1e0
+    WeakHandle* player;  // 0x1e0
     u8 pad_0x1e8[0x18];
     void* records;  // 0x200
     u8 pad_0x208[0x8];

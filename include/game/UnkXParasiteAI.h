@@ -11,7 +11,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkActor.h"
 #include "game/UnkSlots.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The component's array of entries at +0x14740 (a base::global::CRntVector): counted weak handles, each to a holder
@@ -21,7 +21,7 @@ struct UnkXParasiteEntryHolder {
     UnkActor* actor;  // 0x18
 };
 
-static inline UnkXParasiteEntryHolder* Holder(UnkWeakHandle* entry) {
+static inline UnkXParasiteEntryHolder* Holder(WeakHandle* entry) {
     return reinterpret_cast<UnkXParasiteEntryHolder*>(entry->target);
 }
 
@@ -50,7 +50,7 @@ struct UnkXParasiteGrabbed {
     UnkXParasitePartnerLink* partner_link;  // 0x398
 };
 
-static inline UnkXParasiteGrabbed* Grabbed(UnkWeakHandle* link) {
+static inline UnkXParasiteGrabbed* Grabbed(WeakHandle* link) {
     return reinterpret_cast<UnkXParasiteGrabbed*>(link->target);
 }
 
@@ -138,14 +138,14 @@ struct UnkXParasiteAI {
     u32 field_0x14724;
     UnkXParasiteWeights weights;  // 0x14728
     u8 pad_0x1473c[4];
-    base::global::CRntVector<UnkWeakHandle*> entries;  // 0x14740
+    base::global::CRntVector<WeakHandle*> entries;  // 0x14740
     UnkXParasiteBindings bindings;            // 0x14768
-    UnkWeakHandle* link;  // 0x14790: the grabbed object's weak handle
-    UnkWeakHandle* field_0x14798;  // the prey's weak handle (fn_71006ea9a4)
+    WeakHandle* link;  // 0x14790: the grabbed object's weak handle
+    WeakHandle* field_0x14798;  // the prey's weak handle (fn_71006ea9a4)
     UnkRefObject* field_0x147a0;
     f32 field_0x147a8;
     u8 pad_0x147ac[4];
-    UnkWeakHandle* field_0x147b0;  // what fn_71006e808c locks on to: a found entry's handle
+    WeakHandle* field_0x147b0;  // what fn_71006e808c locks on to: a found entry's handle
     bool field_0x147b8;
     bool released;  // 0x147b9
     u8 pad_0x147ba[6];

@@ -5,7 +5,7 @@
 // branch, through a second function the linker folded into it. Names are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::UnkReflTypedPtr;
 
@@ -15,8 +15,8 @@ struct folded {
 };
 extern char g_unk_71729fe020[] __attribute__((visibility("hidden")));
 
-UnkReflTypedPtr fn_7101052000(UnkWeakHandle* const* handle) {
-    UnkWeakHandle* h = *handle;
+UnkReflTypedPtr fn_7101052000(WeakHandle* const* handle) {
+    WeakHandle* h = *handle;
     void* obj = h ? h->target : nullptr;
     UnkReflTypedPtr r;
     if (obj) {

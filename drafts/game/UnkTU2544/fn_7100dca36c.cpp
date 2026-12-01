@@ -17,7 +17,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -225,7 +225,7 @@ struct UnkRush_b0195 {
     s32 count_0xc74;
     u8 pad_0xc78[0xc80 - 0xc78];
     u8 link_0xc80[0x18];
-    UnkWeakHandle* handle_0xc98;
+    WeakHandle* handle_0xc98;
     u8 pad_0xca0[0xdf0 - 0xca0];
     f32 timer_0xdf0;
     bool flag_0xdf4;

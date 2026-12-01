@@ -16,7 +16,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU85.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::color::CColor4F;
@@ -76,7 +76,7 @@ struct UnkShockWaveDesc_l6077d4 {
     f32 field_0x134;
     bool field_0x138;
     u8 pad_0x139[0x4f];
-    UnkWeakHandle* owner;  // 0x188
+    WeakHandle* owner;  // 0x188
     u8 pad_0x190[0x20];
     CStrId field_0x1b0;
     u8 pad_0x1b8[0x10];
@@ -98,8 +98,8 @@ struct UnkShockerSplash_l6077d4 {
     u8 pad_0x0[0x30];
     UnkShockerActor_l6077d4* owner;  // 0x30
     u8 pad_0x38[0x5a0];
-    UnkWeakHandle* left;   // 0x5d8
-    UnkWeakHandle* right;  // 0x5e0
+    WeakHandle* left;   // 0x5d8
+    WeakHandle* right;  // 0x5e0
     f32 time;              // 0x5e8
     f32 duration;          // 0x5ec
 };
@@ -156,12 +156,12 @@ static inline void Get(UnkShockerTunable_l6077d4* obj, u64 key, f32* out) {
                       reinterpret_cast<UnkReflValueArg*>(&value));
 }
 
-static inline UnkShockerActor_l6077d4* ActorOf(UnkWeakHandle* handle) {
+static inline UnkShockerActor_l6077d4* ActorOf(WeakHandle* handle) {
     return handle ? static_cast<UnkShockerActor_l6077d4*>(handle->target) : nullptr;
 }
 
 // Where the actor `handle` points at stands (the handle must point at one).
-static inline UnkVec3f PositionOf(UnkWeakHandle* handle) {
+static inline UnkVec3f PositionOf(WeakHandle* handle) {
     return static_cast<UnkShockerActor_l6077d4*>(handle->target)->transform.GetTranslation();
 }
 
@@ -173,7 +173,7 @@ static inline UnkSwitchObject* BeamOf(UnkWorld* world, u64 hash) {
     return reinterpret_cast<UnkSwitchObject*>(part);
 }
 
-static inline UnkWeakHandle* Spawn(UnkShockWaveDesc_l6077d4* desc, UnkShockerActor_l6077d4* owner) {
+static inline WeakHandle* Spawn(UnkShockWaveDesc_l6077d4* desc, UnkShockerActor_l6077d4* owner) {
     UnkShockerActor_l6077d4* wave = fn_71009f51f8(reinterpret_cast<char*>(desc), owner);
     return wave ? GetWeakHandle(wave) : nullptr;
 }

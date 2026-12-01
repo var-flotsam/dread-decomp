@@ -12,7 +12,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "../../../game_s7/UnkGuiS7.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -40,7 +40,7 @@ struct UnkGuiButton_l1bfd28 : UnkGuiDisplayObject {
     bool tint_on_focus;  // 0x250
     bool fade_on_focus;  // 0x251
     u8 pad_0x252[0x270 - 0x252];
-    UnkWeakHandle* owner;           // 0x270
+    WeakHandle* owner;           // 0x270
     UnkGuiDisplayObject* sprite;    // 0x278
     UnkGuiDisplayObject* label;     // 0x280
     u8 pad_0x288[0x28c - 0x288];
@@ -73,7 +73,7 @@ void fn_71011bfd28(UnkRumbleTunableButton_ovb0085* button) {
     UnkGuiButton_l1bfd28* self = reinterpret_cast<UnkGuiButton_l1bfd28*>(button);
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
     if (!self->owner || !self->owner->target) {
-        UnkWeakHandle* handle = GetWeakHandle(fn_71011cef5c(self));
+        WeakHandle* handle = GetWeakHandle(fn_71011cef5c(self));
         AssignRef(&self->owner, handle);
     }
     if (!self->sprite) {

@@ -3,7 +3,7 @@
 // "explosion" collider; when neither takes it the flag at +0x868 is cleared. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -24,16 +24,16 @@ struct UnkLockOnMissileMovement_lab73c0 {
 
 // A counted reference to a weak handle, handed over by value.
 struct UnkWeakRef_lab73c0 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkWeakRef_lab73c0(UnkWeakHandle* p) : handle(nullptr) {
+    explicit UnkWeakRef_lab73c0(WeakHandle* p) : handle(nullptr) {
         if (p) {
             ++p->ref_count;
             handle = p;
         }
     }
     ~UnkWeakRef_lab73c0() {
-        UnkWeakHandle* p = handle;
+        WeakHandle* p = handle;
         if (p && --p->ref_count == 0)
             p->vf_0x10();
     }
@@ -51,7 +51,7 @@ static inline UnkWeakTarget* FindCollider(UnkLockOnMissileMovement_lab73c0* self
 }
 
 // The weak handle of `target`, or null.
-static inline UnkWeakHandle* HandleOf(UnkWeakTarget* target) {
+static inline WeakHandle* HandleOf(UnkWeakTarget* target) {
     return target ? GetWeakHandle(target) : nullptr;
 }
 

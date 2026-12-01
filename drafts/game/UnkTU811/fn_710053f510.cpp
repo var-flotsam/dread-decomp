@@ -15,7 +15,7 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "game/sound/UnkSoundHandle.h"
 #include "game_s2/UnkOwnedList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -149,7 +149,7 @@ static_assert(sizeof(UnkTutoSet_l53f510) == 0x108, "UnkTutoSet_l53f510 layout");
 struct UnkListener_l53f510 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* owner;  // 0x18
+    WeakHandle* owner;  // 0x18
 
     ~UnkListener_l53f510() {
         vtable = g_unk_7101a22d48 + 2;

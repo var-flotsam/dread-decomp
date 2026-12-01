@@ -8,7 +8,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2725.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -43,18 +43,18 @@ struct UnkIngameMenu_l186d7c {
     CRntString field_0x88;
     CRntString field_0xb8;
     u8 pad_0xe8[0x8];
-    UnkWeakHandle* field_0xf0;
-    UnkWeakHandle* field_0xf8;
-    UnkWeakHandle* field_0x100;
+    WeakHandle* field_0xf0;
+    WeakHandle* field_0xf8;
+    WeakHandle* field_0x100;
     u8 field_0x108[0xb0];
     UnkIngameCallback_l186d7c callback;  // 0x1b8
     base::global::CRntVector<void**> lists[3];  // 0x1d0
     u8 pad_0x248[0x10];
-    UnkWeakHandle* field_0x258;
+    WeakHandle* field_0x258;
 };
 static_assert(__builtin_offsetof(UnkIngameMenu_l186d7c, field_0x258) == 0x258, "layout");
 
-static inline void Release(UnkWeakHandle* handle) {
+static inline void Release(WeakHandle* handle) {
     if (handle && --handle->ref_count == 0)
         handle->vf_0x10();
 }

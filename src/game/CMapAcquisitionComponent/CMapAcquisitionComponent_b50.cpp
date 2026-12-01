@@ -3,7 +3,7 @@
 // virtual steps chosen by vf_0x188 (vf_0x298 when it holds, vf_0x2a8 otherwise). Always returns
 // false. Names and layouts are placeholders.
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMapAcquisition_b50a5;
@@ -12,7 +12,7 @@ void CMapAcquisitionComponent_AskSaveQuestion(UnkMapAcquisition_b50a5* self);
 struct UnkMapAcquisition_b50a5 {
     void** vtable;
     u8 unk_0x8[0xe0];
-    UnkWeakHandle* handle;  // 0xe8
+    WeakHandle* handle;  // 0xe8
     u8 unk_0xf0[0x449];
     bool flag;  // 0x539
 

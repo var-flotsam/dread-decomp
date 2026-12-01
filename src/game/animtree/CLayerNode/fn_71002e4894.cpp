@@ -31,5 +31,5 @@ void fn_71002e4894(UnkNode* self) {
     self->field_0x60 = 0;
     self->vtable = g_unk_7101a21d78 + 2;
     self->field_0x68 = 0;
-    fn_7100023854(self);
+    CBaseObject_ApplyDefaultValues(self);
 }

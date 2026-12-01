@@ -7,7 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkScaredOwner_b55 {
@@ -22,12 +22,12 @@ struct UnkScaredAction_b55 {
     u32 field_0x30;
     u8 pad_0x34[0x4];
     u8 field_0x38[0x18];
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
 };
 
 void fn_7100390034(UnkScaredAction_b55* self) {
     fn_7100394bd4(self);
-    if (UnkWeakHandle* handle = self->field_0x50) {
+    if (WeakHandle* handle = self->field_0x50) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x38);
         ResetRef(&self->field_0x50);

@@ -17,7 +17,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CInFuryPatrolAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -52,11 +52,11 @@ struct UnkPatrolActor_ovb0124 {
 struct UnkPatrolListener_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     ~UnkPatrolListener_ovb0124() {
         vtable = &g_unk_7101a22d48[2];
-        if (UnkWeakHandle* l = link) {
+        if (WeakHandle* l = link) {
             if (UnkWeakTarget* target = l->target) {
                 fn_710117b3f0(target, this);
                 l = link;
@@ -130,7 +130,7 @@ void CInFuryPatrolAction_ClearFlagsAndReleaseListener(UnkPatrolAction_ovb0124* s
             }
         }
     }
-    if (UnkWeakHandle* l = self->listener.link) {
+    if (WeakHandle* l = self->listener.link) {
         if (UnkWeakTarget* target = l->target) {
             fn_710117b3f0(target, &self->listener);
             l = self->listener.link;

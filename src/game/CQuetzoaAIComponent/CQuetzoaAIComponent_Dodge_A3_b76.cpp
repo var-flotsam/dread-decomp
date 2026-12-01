@@ -12,7 +12,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -50,7 +50,7 @@ struct UnkQuetzoaDodge_A3_b76 {
     f32 x, y, z;  // 0x14af4
 
     u8 link[0x18];  // 0x14b00
-    UnkWeakHandle* handle;  // 0x14b18
+    WeakHandle* handle;  // 0x14b18
 };
 
 struct UnkQuetzoaDodgeAI_A3_b76 {
@@ -69,7 +69,7 @@ bool fn_710064ba50(UnkQuetzoaDodgeAI_A3_b76* self, const u32* message) {
         return true;
     UnkQuetzoaDodge_A3_b76* dodge = &self->dodge;
     fn_7101105e14(self, 0.0f);
-    if (UnkWeakHandle* handle = dodge->handle) {
+    if (WeakHandle* handle = dodge->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, dodge->link);
         ResetRef(&dodge->handle);

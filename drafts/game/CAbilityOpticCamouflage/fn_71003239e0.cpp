@@ -2,14 +2,14 @@
 // state 6, moves the listener at +0x3a0 from the gun component it watched to the actor's current one
 // (+0x2a8), then clears the flag at +0x35c of the actor's +0x228 part. Names and layouts are placeholders.
 #include "game/CGunComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAbility_b60a2;
 struct UnkListener_b40;
 
 void fn_71002f9de8(UnkAbility_b60a2* self, void*);
-void fn_7100325184(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
 void fn_710083b0b4(void*, void*);
 
 struct UnkOpticState_l3239e0 {
@@ -48,7 +48,7 @@ struct UnkOpticOwner_l3239e0 {
 struct UnkOpticListener_l3239e0 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 struct UnkOpticAbility_l3239e0 {
@@ -77,7 +77,7 @@ void fn_71003239e0(UnkOpticAbility_l3239e0* self, void* other) {
     }
     if (state != 6)
         return;
-    if (UnkWeakHandle* handle = self->listener.link) {
+    if (WeakHandle* handle = self->listener.link) {
         if (handle->target)
             fn_710083b0bc(handle->target, reinterpret_cast<UnkListener_b40*>(&self->listener));
         ResetRef(&self->listener.link);

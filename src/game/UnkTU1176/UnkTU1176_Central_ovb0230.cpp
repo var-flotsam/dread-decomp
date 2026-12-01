@@ -37,7 +37,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -474,7 +474,7 @@ __attribute__((noinline)) void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarge
     self->state = 0;
     self->vtable = g_unk_7101a33fa0 + 2;
     self->handle = nullptr;
-    UnkWeakHandle* weak = GetWeakHandle(target);
+    WeakHandle* weak = GetWeakHandle(target);
     UnkRefObject* handle = nullptr;
     if (weak) {
         ++weak->ref_count;

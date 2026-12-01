@@ -5,7 +5,7 @@
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMagnetRef_ovb0082 {

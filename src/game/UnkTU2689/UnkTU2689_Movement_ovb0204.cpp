@@ -26,7 +26,7 @@
 #include "game/UnkTileQuery_A3_b64.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkChargeComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -178,14 +178,14 @@ bool fn_71010d9638(UnkHitOwner_b0204* self, UnkHit_b0204* hit, UnkTileQuery_A3_b
 
 struct UnkPlayerMovementC_b0204 {
     u8 pad_0x0[0x7e8];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void fn_71010d98bc(UnkPlayerMovementC_b0204* self, UnkWeakTarget* target) {
     if (target)
         AssignRef(&self->handle, fn_7100d78378(target));
     else
-        AssignRef(&self->handle, static_cast<UnkWeakHandle*>(nullptr));
+        AssignRef(&self->handle, static_cast<WeakHandle*>(nullptr));
 }
 
 struct UnkSceneLink_b0204 {
@@ -358,7 +358,7 @@ struct UnkMoveCopy_b0204 {
     u8 pad_0x7bb[0x29];
     u8 field_0x7e4;
     u8 pad_0x7e5[3];
-    UnkWeakHandle* field_0x7e8;
+    WeakHandle* field_0x7e8;
 };
 static_assert(__builtin_offsetof(UnkMoveCopy_b0204, field_0x7e8) == 0x7e8, "layout");
 static_assert(__builtin_offsetof(UnkMoveCopy_b0204, field_0x200) == 0x200, "layout");
