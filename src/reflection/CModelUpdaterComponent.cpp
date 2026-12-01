@@ -14,6 +14,7 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "base/global/StrIdInline.h"
 #include "reflected/CModelUpdaterComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CFilePathStrId; }

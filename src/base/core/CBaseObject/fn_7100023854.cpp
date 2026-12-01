@@ -5,6 +5,7 @@
 // field of a class type is entered (src/base/reflection/UnkReflFieldWalk.cpp). The name is inferred
 // from that. The callers name the object UnkNode.
 #include "base/UnkClassEntry.h"
+#include "base/UnkClassEntryContext.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTU85.h"
@@ -14,11 +15,6 @@
 using base::reflection::CClass;
 
 struct UnkNode;
-
-struct UnkClassEntryContext {
-    const CClass* cls;
-    UnkNode* object;
-};
 
 void CBaseObject_ApplyDefaultValues(UnkNode* node) {
     auto* self = reinterpret_cast<base::core::CBaseObject*>(node);

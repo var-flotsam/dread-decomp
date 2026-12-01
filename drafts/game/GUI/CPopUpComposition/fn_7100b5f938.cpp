@@ -5,6 +5,7 @@
 // are placeholders.
 #include "base/UnkDeferredSet.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"

@@ -4,6 +4,7 @@
 // (g_unk_71729daa38). Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 

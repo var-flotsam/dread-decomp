@@ -48,8 +48,8 @@ static inline CVector3D Translation(const UnkActor* owner) {
     return {owner->field_0x44, owner->field_0x54, owner->field_0x64};
 }
 
-static inline const base::reflection::CType* TypeOf(const CVector3D*) { return fn_71000246e4(); }
-static inline const base::reflection::CType* TypeOf(const bool*) { return fn_710000d228(); }
+static inline const base::reflection::CType* TypeOf(const CVector3D*) { return base::reflection::ValueType<CVector3D>(); }
+static inline const base::reflection::CType* TypeOf(const bool*) { return base::reflection::ValueType<bool>(); }
 
 // Stores `value` under `name` in the blackboard's section of the behaviour, unless the blackboard is locked.
 template <class T>

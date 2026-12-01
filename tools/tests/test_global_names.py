@@ -120,8 +120,12 @@ class Resolvers(WithMap):
     def test_equiv_test_address_of(self):
         ctx = equiv_test.Context.__new__(equiv_test.Context)
         ctx.by_name, ctx.port = {}, {}
+        ctx.by_alias = {"base::reflection::PrimitiveType<float>::Get": [0x7100000200]}
         self.assertEqual(ctx.address_of("_ZN4game9g_counterE", "game::g_counter"), 0x7101000010)
         self.assertIsNone(ctx.address_of("g_nothing", "g_nothing"))
+        # a type getter under the name its object defines it by (asmdiff.name_aliases)
+        self.assertEqual(ctx.address_of("_ZN4base10reflection13PrimitiveTypeIfE3GetEv",
+                                        "base::reflection::PrimitiveType<float>::Get()"), 0x7100000200)
 
     def test_data_map(self):
         self.assertEqual(data_map.parse_address("g_string_pool"), 0x7101d47108)

@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/global/StrIdInline.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;

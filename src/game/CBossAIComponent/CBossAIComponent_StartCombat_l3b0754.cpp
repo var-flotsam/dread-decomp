@@ -23,7 +23,8 @@ void CBossAIComponent_LockDoors(UnkBossDoorAI_ovb0102* self, bool locked);
 // The id's text, counting the read.
 static inline const char* const& TextOf(StringPoolEntry* const& id) {
     ++id->reads;
-    return id->text;
+    // The callee takes the entry's own pointer by reference (as `tag.data` below), not a converted copy.
+    return reinterpret_cast<const char* const&>(id->string.data);
 }
 
 // The id's whole string, counting the read.

@@ -46,7 +46,7 @@ struct UnkIdList_l457274 {
             if (CStrId* old = data) {
                 u64 j = 0;
                 for (u32 i = 0; i < count; ++i, ++j, ++old) {
-                    CStrId::MoveConstructReloading(&p[j], *old);
+                    CStrId::MoveConstruct(&p[j], *old);
                     old->Reset();
                 }
                 allocator->Free(data);

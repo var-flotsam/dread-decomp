@@ -4,6 +4,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU57.h"
 #include "types.h"

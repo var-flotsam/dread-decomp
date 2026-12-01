@@ -5,6 +5,7 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "base/global/StrIdInline.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;

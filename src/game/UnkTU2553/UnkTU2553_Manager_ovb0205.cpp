@@ -557,7 +557,7 @@ void fn_7100dffe04(UnkGameManager* manager, s32 value) {
     s32 stored = value;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
-            typed.type = fn_7100014768();
+            typed.type = base::reflection::ValueType<s32>();
             typed.value = &stored;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&name), &typed);
         }
@@ -587,7 +587,7 @@ void fn_7100e00f74(UnkGameManager* manager, bool value) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue typed;
-            typed.type = fn_710000d228();
+            typed.type = base::reflection::ValueType<bool>();
             typed.value = flag;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&name), &typed);
         }

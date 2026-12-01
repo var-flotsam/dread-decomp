@@ -425,7 +425,7 @@ UnkReflValue fn_71010dd0d4(UnkMovementMethod_b0204* self, UnkReflValue* const* a
         fn_710006c76c(target->member, &id);
     }
     s32 zero = 0;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

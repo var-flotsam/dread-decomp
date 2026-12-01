@@ -27,7 +27,7 @@ static inline __attribute__((always_inline)) bool IsLoaded_A3_b72(UnkCutsceneCom
 
 UnkReflValue CCutsceneComponent_InvokeHasCutsceneBeenPlayed(void*, char* obj) {
     bool value = IsLoaded_A3_b72(*reinterpret_cast<UnkCutsceneComponent_A3_b72**>(obj + 8));
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

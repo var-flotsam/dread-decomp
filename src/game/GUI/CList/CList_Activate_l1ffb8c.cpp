@@ -81,7 +81,7 @@ inline const CStrId& TableId(u32 index) {
 // An id's text, counting the read.
 inline const char* Text(const CStrId& id) {
     ++id.data->reads;
-    const char* text = id.data->text;
+    const char* text = id.data->string.data;
     return text ? text : g_empty_text;
 }
 

@@ -123,7 +123,7 @@ void fn_7100b6575c(UnkRumbleTunableButton_lb6575c* self) {
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &self->enabled;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
             }

@@ -8,7 +8,6 @@
 // definition (+0xe8), counted at its +0x110. Names and layouts are placeholders.
 #include <string.h>
 
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -404,6 +403,7 @@ void fn_710074e82c(UnkSwarmPairs2_ovb6* self, u32 n) {
 struct UnkShotWeakTarget;
 
 // The weak reference at index i, growing the array (with empty references) to reach it.
-UnkShotWeakRef* fn_7100748064(base::global::CRntVector<UnkShotWeakRef>* self, u32 i) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkShotWeakRef* fn_7100748064(base::global::CRntVector<UnkShotWeakRef>* self, u32 i) {
     return &self->GrowAt(i);
 }

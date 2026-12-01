@@ -7,6 +7,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
@@ -129,7 +130,7 @@ __attribute__((always_inline)) inline void SetF32_ovb0094(CBlackboard* blackboar
     f32 value = amount;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_710000abbc();
+            v.type = base::reflection::ValueType<f32>();
             v.value = &value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
         }

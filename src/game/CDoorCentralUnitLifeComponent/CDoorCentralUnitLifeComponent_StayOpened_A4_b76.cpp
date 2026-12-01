@@ -20,7 +20,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = value;
             fn_7100332c80(s, name, &v);
         }
@@ -72,7 +72,7 @@ void CDoorCentralUnitLifeComponent_SetStayOpened(UnkDoorCentral_A4_b76* self) {
         bool value = true;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &value;
                 fn_7100332c80(s, &name->name, &v);
             }

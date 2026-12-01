@@ -131,7 +131,7 @@ void fn_71005caa1c(UnkInfesterEnterAI_l5caa1c* self) {
     CVector3D pos = UnkTranslation(fn_7100d7c990(self->actor));
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
-            v.type = fn_71000246e4();
+            v.type = base::reflection::ValueType<CVector3D>();
             v.value = &pos;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
         }

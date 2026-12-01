@@ -31,7 +31,7 @@ void* fn_7100eb19d8(char* array, void* it) {
         new (&self->records[index])
             UnkIdEntryVec_leb19d8(static_cast<UnkIdEntryVec_leb19d8&&>(self->records[self->count - 1]));
         self->records[self->count - 1].Free();
-        base::global::CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        base::global::CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].~CStrId();
     }
     --self->count;

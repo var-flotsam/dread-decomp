@@ -16,7 +16,7 @@ static inline bool Contains(const CFilePathStrId& path, const CFilePathStrId& pa
         return false;
     const base::global::CRntString* str = &path.data->String();
     ++part.data->reads;
-    return CRntString_Contains(str, part.data->text ? part.data->text : g_empty_text);
+    return CRntString_Contains(str, part.data->string.data ? part.data->string.data : g_empty_text);
 }
 
 u32 CRes_GetKindFromPathExtension(void* self, const CFilePathStrId& path, u32 fallback) {

@@ -28,10 +28,10 @@ void CMapAcquisitionComponent_InitStatics() {
     new (&g_unk_7172750da0) CStrId("MAP", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172750da0, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_7172750da8, reinterpret_cast<void**>(g_unk_7101a92110), g_unk_71726db788,
-                            "Used", refl_TypeOf<fn_710000d228>(), fn_7100a88028, fn_7100a84880);
+                            "Used", refl_TypeOf<base::reflection::ValueType<bool>>(), fn_7100a88028, fn_7100a84880);
     InitPropertyEx(&g_unk_7172750dd0, g_unk_7101a45fe8, g_unk_71726db788,
                    reinterpret_cast<void**>(g_unk_7101a92168), fn_71002ef5bc, "Acquired",
-                   refl_TypeOf<fn_710000d228>(), reinterpret_cast<void (*)(UnkPropertyEx<>*)>(fn_7100a88028),
+                   refl_TypeOf<base::reflection::ValueType<bool>>(), reinterpret_cast<void (*)(UnkPropertyEx<>*)>(fn_7100a88028),
                    fn_7100a848f8);
     fn_7100a849c8();
     fn_710009ec00(&g_unk_7172750e10, &tu.type);

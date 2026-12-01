@@ -277,7 +277,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_7100014768();
+                v.type = base::reflection::ValueType<s32>();
                 v.value = &zero;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
             }

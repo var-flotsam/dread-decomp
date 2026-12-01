@@ -32,7 +32,7 @@ struct UnkIdArray78Entry_l002f24 {
     UnkElemArray<UnkElem78> items;  // 0x8
 
     UnkIdArray78Entry_l002f24& operator=(UnkIdArray78Entry_l002f24&& other) {
-        id.ReleaseAndTakeReloading(other.id);
+        id.ReleaseAndTake(other.id);
         MoveItems_l002f24(items, other.items);
         return *this;
     }
@@ -44,11 +44,11 @@ using UnkIdArray78Value_l002f24 = base::UnkIterValue<UnkIdArray78Entry_l002f24, 
 // Moves the pair `other` holds or refers to into the one `self` holds or refers to.
 UnkIdArray78Value_l002f24* fn_7101002f24(UnkIdArray78Value_l002f24* self, UnkIdArray78Value_l002f24* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkIdArray78Entry_l002f24&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkIdArray78Entry_l002f24&&>(*other->ref.element);
     }
     return self;

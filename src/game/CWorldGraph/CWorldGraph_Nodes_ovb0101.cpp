@@ -5,8 +5,6 @@
 // erasing nodes while telling the listeners (the 0xd0-byte values of the keyed map at +0x16a8), the
 // lookup by id that adds a node when there is none, and the destructor. Names and layouts are
 // placeholders.
-// The array's element accessor is inlined here (base/global/CRntVector.h).
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -74,7 +72,8 @@ void fn_7100acc92c(UnkWorldGraph_b0101* self, u32 index) {
 }
 
 // The node at `index`, growing the array to hold it.
-__attribute__((noinline)) void* fn_7100acc418(UnkWorldGraphArray* array, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) void* fn_7100acc418(UnkWorldGraphArray* array, u32 index) {
     return &reinterpret_cast<base::global::CRntVector<UnkWorldGraphNode_b0101>*>(array)->GrowAt(index);
 }
 

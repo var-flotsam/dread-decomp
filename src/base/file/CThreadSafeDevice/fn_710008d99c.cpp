@@ -24,7 +24,7 @@ namespace {
 // The path's text, counting the read (StrIdBase::Text, on a file-path id).
 inline const char* Chars(const CFilePathStrId& id) {
     ++id.data->reads;
-    return id.data->text ? id.data->text : g_empty_text;
+    return id.data->string.data ? id.data->string.data : g_empty_text;
 }
 
 using UnkString200_l08d99c = UnkBufferString<0x200, g_unk_7101a1a5a8>;

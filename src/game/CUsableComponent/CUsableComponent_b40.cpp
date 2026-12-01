@@ -34,7 +34,7 @@ UnkReflValue fn_7100aa41d0(void*, char* obj, UnkReflValue* const* args) {
             reinterpret_cast<void (*)(char*)>(vtable[0x2c8 / 8])(target);
     }
     s32 one = 1;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -76,7 +76,7 @@ static inline void* BillboardManager() {
     return p;
 }
 
-bool fn_710073043c(UnkBillboardClass_l73043c* self, CRntFile* file) {
+bool CCharClassBillboardComponent_ReadFromFile(UnkBillboardClass_l73043c* self, CRntFile* file) {
     bool result = fn_71011aced4(reinterpret_cast<UnkCollisionClassDef*>(self), file);
     if (result) {
         const char* name;

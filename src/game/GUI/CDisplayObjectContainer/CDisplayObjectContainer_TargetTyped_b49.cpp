@@ -10,8 +10,8 @@
 
 using base::reflection::UnkReflTypedPtr;
 
-// The folded second getter; a static member mangles as folded::fn_71011d7b84, like a namespace.
-struct folded {
+// The folded second getter; a static member mangles as folded_b49_2::fn_71011d7b84, like a namespace.
+struct folded_b49_2 {
     static const base::reflection::CClass* fn_71011d7b84();
 };
 
@@ -25,7 +25,7 @@ UnkReflTypedPtr fn_71011da640(WeakHandle* const* handle) {
         r.type = fn_710009dcd8(t, obj);
         r.ptr = obj;
     } else {
-        folded::fn_71011d7b84();
+        folded_b49_2::fn_71011d7b84();
         r.type = g_unk_7172a0f120;
         r.bits = 0;
     }

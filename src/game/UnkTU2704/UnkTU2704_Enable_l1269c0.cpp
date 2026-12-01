@@ -46,7 +46,7 @@ bool fn_71011269c0(CSpawnPointComponent* self) {
             UnkPropertyName* name = reinterpret_cast<UnkPropertyName*>(&self->field_0x290.values[index].id);
             value = true;
             if (!blackboard->field_0xe8) {
-                typed.type = fn_710000d228();
+                typed.type = base::reflection::ValueType<bool>();
                 typed.value = &value;
                 fn_7100332c80(section, name, &typed);
             }

@@ -130,7 +130,7 @@ void fn_7100adbc20() {
 
     g_unk_71727574f0 = {target->info->field_0x30, flagset->info->field_0x30, fn_7100ad51e0, nullptr};
     fn_71000a16c4(&g_unk_71727574f0);
-    InitConverterFrom(g_unk_7172757510, flagset, refl_TypeOf<fn_7100005178>, fn_7100ad5200);
+    InitConverterFrom(g_unk_7172757510, flagset, refl_TypeOf<base::reflection::ValueType<u32>>, fn_7100ad5200);
 
     g_unk_7172757538.field_0x0 = 0;
     g_unk_7172757538.fn = fn_7100adbbf4;

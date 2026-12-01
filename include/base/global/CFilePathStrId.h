@@ -45,26 +45,9 @@ public:
     static CFilePathStrId& Empty();
 
     CFilePathStrId(const char* str, bool flag);  // fn_71000166c8
-    // The same constructor defined inline, on this pool (as StrIdBase's; reflected default
-    // values inline it for the empty path, so only the pool check and the empty id remain).
-    __attribute__((always_inline)) CFilePathStrId(StrIdInline, const char* str, bool flag) {
-        data = nullptr;
-        if (!g_file_path_pool)
-            EnsureFilePathPool();
-        if (str) {
-            u64 length = __builtin_strlen(str);
-            if (length) {
-                u64 hash = StringCrc64(str, length);
-                data = StringPool_Find(g_file_path_pool, hash);
-                if (data)
-                    ++data->ref_count;
-                else
-                    data = StringPool_Insert(g_file_path_pool, hash, str, length, flag);
-            }
-        }
-        if (!data)
-            data = &g_file_path_pool->empty;
-    }
+    // The same constructor defined inline, on this pool (as StrIdBase's), in
+    // base/global/StrIdInline.h.
+    CFilePathStrId(StrIdInline, const char* str, bool flag);
     CFilePathStrId(const CFilePathStrId& other) : FilePathStrIdBase(other) {
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
@@ -133,7 +116,7 @@ public:
     bool operator==(const CFilePathStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
     u32 Hash() const {
-        return data->hash[0] ^ data->hash[1];
+        return data->Hash();
     }
 };
 

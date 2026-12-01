@@ -4,6 +4,7 @@
 #include "../../../lib/lua/lauxlib.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "types.h"
 
 // Needs the walker's keys at 0x28 to be a base::UnkStrIdVec (count, capacity, step) and a bool return;

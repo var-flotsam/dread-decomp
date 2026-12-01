@@ -55,7 +55,7 @@ static inline void StoreCount(UnkGameManager* manager, CBlackboard* blackboard, 
     const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!manager->field_0x968.field_0xe8) {
-            v.type = fn_7100014768();
+            v.type = base::reflection::ValueType<s32>();
             v.value = &value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&handle), &v);
         }

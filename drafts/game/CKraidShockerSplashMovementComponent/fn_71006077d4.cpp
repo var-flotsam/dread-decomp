@@ -150,7 +150,7 @@ static inline void Get(UnkShockerTunable_l6077d4* obj, u64 key, f32* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkShockerValue_l6077d4 value = {fn_710000abbc(), out};
+    UnkShockerValue_l6077d4 value = {base::reflection::ValueType<f32>(), out};
     if (UnkShockerField_l6077d4* field = cls->FindField(key))
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

@@ -77,7 +77,7 @@ static_assert(__builtin_offsetof(UnkCutscene_l06a57c, field_0x524) == 0x524, "la
 // The id's text, counting the read.
 static inline const char* ReadText(const CStrId& id) {
     ++id.data->reads;
-    return id.data->text;
+    return id.data->string.data;
 }
 
 static inline UnkCutsceneDirector_l06a57c* Director() {

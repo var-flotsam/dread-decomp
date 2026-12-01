@@ -61,8 +61,8 @@ void CDemolitionBlockLifeComponent_InitStatics() {
     new (&g_unk_7172730c90) CStrId("BLOCKLIFE", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172730c90, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_7172730c98, g_unk_7101a7e5d0, g_unk_71726db788, "Dead",
-                            refl_TypeOf<fn_710000d228>(), fn_71008c8de8, fn_71008c460c);
-    InitProperty(&g_unk_7172730cc0, g_unk_7101a7e5d0, g_unk_71726db788, "HuskRemoved", refl_TypeOf<fn_710000d228>(),
+                            refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71008c8de8, fn_71008c460c);
+    InitProperty(&g_unk_7172730cc0, g_unk_7101a7e5d0, g_unk_71726db788, "HuskRemoved", refl_TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71008c8de8, fn_71008c460c);
     new (&tu.destroyed) CStrId("destroyed", true);
     fn_7100000250(CStrId_Destroy, &tu.destroyed, &g_unk_7101a19000);

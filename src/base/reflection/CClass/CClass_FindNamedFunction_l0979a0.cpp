@@ -3,6 +3,7 @@
 // value is not a string id, or the class has no function by that name. Names and layouts are
 // placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -40,7 +41,7 @@ struct UnkAttrValue_l0979a0 {
     const void* Value() const { return (field_0x14 == 1 || TypeSize() > 8) ? field_0x0 : this; }
 
     // Whether the value is a string id, and the value as one.
-    bool IsStrId() const { return type && fn_710009d50c(type, fn_7100009658()); }
+    bool IsStrId() const { return type && fn_710009d50c(type, base::reflection::ValueType<CStrId>()); }
     const CStrId& AsStrId() const { return *static_cast<const CStrId*>(Value()); }
 };
 static_assert(sizeof(UnkAttrValue_l0979a0) == 0x18, "UnkAttrValue_l0979a0 layout");

@@ -4,6 +4,7 @@
 
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "types.h"
 
 using base::global::CStrId;

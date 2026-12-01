@@ -837,8 +837,16 @@ def keyed_getters() -> tuple[dict[int, tuple[str, str]], frozenset[str]]:
 def types_by_type(text: str, keyed: dict[int, tuple[str, str]], enums: frozenset[str] = frozenset()) -> str:
     """`text` with each call of a type-keyed getter (keyed_getters) written by its type: &PrimitiveType<T>::Get()
     or PointerType<T>::Get(). T's declarations and an explicit instantiation declaration go after the file's
-    includes, so that the call stays a call, as in the original; the getter's own declaration goes."""
-    used = {int(a, 16) for a in re.findall(r"\bfn_([0-9a-f]{10})\(\)", text)} & set(keyed)
+    includes, so that the call stays a call, as in the original; the getter's own declaration goes. A getter only
+    declared (the field macros already wrote its uses by name) loses its declaration and brings nothing."""
+    getter_decl = re.compile(r"(?:const )?(?:base::reflection::)?CType\* fn_([0-9a-f]{10})\(\);")
+    code = [line for line in text.split(chr(10)) if not getter_decl.fullmatch(line)]
+    used = {int(a, 16) for line in code for a in re.findall(r"\bfn_([0-9a-f]{10})\(\)", line)} & set(keyed)
+    named = {int(a, 16) for line in code for a in re.findall(r"\bfn_([0-9a-f]{10})\b", line)}
+    unused = [line for line in text.split(chr(10)) if (m := getter_decl.fullmatch(line))
+              and int(m.group(1), 16) in keyed and int(m.group(1), 16) not in named]
+    if unused:
+        text = chr(10).join(line for line in text.split(chr(10)) if line not in unused)
     if not used:
         return text
     first: list[str] = []
@@ -1217,6 +1225,24 @@ def with_registry_include(text: str) -> str:
     if "base::tunable::CTunableManager*" in text or "base::tunable::TunableManager()" in text:
         return with_include(text, '#include "base/tunable/CTunableManager.h"')
     return text
+
+
+STRID_INLINE_INCLUDE = '#include "base/global/StrIdInline.h"'
+# A line of code (not a comment) that builds a string id with its constructor inlined: the tag itself, or a class
+# macro of CClass.h or ReflectedClass.h that passes it (DREAD_..._INLINE_NAME).
+_STRID_INLINE_USE = re.compile(r"^(?![ \t]*//).*(?:\bStrIdInline\b|\b\w+_INLINE_NAME\s*\()", re.M)
+
+
+def with_strid_inline_include(text: str) -> str:
+    """`text` with base/global/StrIdInline.h, the always-inline definitions of the string-id constructors that
+    take base::global::StrIdInline, when it calls one; only those files include it (the attribute there steers
+    the code that calls them, and nothing else)."""
+    return with_include(text, STRID_INLINE_INCLUDE) if _STRID_INLINE_USE.search(text) else text
+
+
+def with_final_includes(text: str) -> str:
+    """`text` with the headers the final pass adds by what it uses: the tunable manager's and StrIdInline.h."""
+    return with_strid_inline_include(with_registry_include(text))
 
 
 # The declared-class form of a class block, as text (tools/dread/declared_class.py; tools/gen_classes.py
@@ -1742,8 +1768,8 @@ def main() -> int:
                     readable_names[key] = addr
 
     def checked_text(name: str) -> str:
-        # The include the final pass adds to a file that calls the tunable registry's helper.
-        return with_registry_include(text(*files[name], file_getters.get(name)))
+        # The includes the final pass adds (the tunable registry's helper, the inlined string-id constructors).
+        return with_final_includes(text(*files[name], file_getters.get(name)))
 
     def check_file(name: str) -> set[int]:
         src, obj = work / f"{name}.cpp", work / f"{name}.o"
@@ -1915,7 +1941,7 @@ def main() -> int:
 
     def builds(f: Path, text: str) -> bool:
         trial = f.with_name(f"{f.stem}.type_objects.cpp")
-        trial.write_text(with_registry_include(text), encoding="utf-8", newline=chr(10))
+        trial.write_text(with_final_includes(text), encoding="utf-8", newline=chr(10))
         try:
             return subprocess.run(buildcfg.cxx_command(trial, work / f"{f.stem}.o"), capture_output=True, text=True).returncode == 0
         finally:
@@ -1935,7 +1961,7 @@ def main() -> int:
     declared = declared_classes()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
-        new = with_registry_include(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys))))
+        new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys))))
         new = without_unused_declared_usings(with_declared_classes(new, *declared))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))

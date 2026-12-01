@@ -21,11 +21,11 @@ using UnkElem40ArrayIdValue_ld8945c = base::UnkIterValue<UnkElem40Array_ld8945c,
 UnkElem40ArrayIdValue_ld8945c* fn_7100d8945c(UnkElem40ArrayIdValue_ld8945c* self,
                                              UnkElem40ArrayIdValue_ld8945c* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkElem40Array_ld8945c&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkElem40Array_ld8945c&&>(*other->ref.element);
     }
     return self;

@@ -28,7 +28,7 @@ void CEmmyProtoAIComponent_InitStatics() {
     InitId(&g_unk_71726dd1e0.field_0x30, "EmmyProtoAIComponent");
     InitId(&g_unk_71726dd1e0.field_0x38, "EmmyProtoAIComponent");
     InitPropertyEx(&g_unk_71726dd158, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc,
-                  "EMMY_PROTO_GRAB_TUTO_LAUNCHED", TypeOf<fn_710000d228>(), fn_71004fd2cc, fn_71004fa3b8);
+                  "EMMY_PROTO_GRAB_TUTO_LAUNCHED", TypeOf<base::reflection::ValueType<bool>>(), fn_71004fd2cc, fn_71004fa3b8);
     fn_71004fa488();
     fn_710009ec00(g_unk_71726dd198, g_unk_71726dd1e0.field_0xd0);
 }

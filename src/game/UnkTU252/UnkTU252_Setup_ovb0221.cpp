@@ -3,7 +3,6 @@
 // list (+0xf0) when it has none, makes the slot's pass object (fn_71001bef34) when it has none or checks that the
 // existing one is big enough, flags the slot (and its entry in the list through fn_71001c04bc) and hands the pass's
 // source and word to the holder. Always answers false. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR
 #include "base/global/CRntVector.h"
 #include "game/UnkTU221.h"
 #include "game/UnkTU252.h"

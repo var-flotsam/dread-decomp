@@ -2,7 +2,6 @@
 // the vector to one (null) item first when it is empty (CRntVector::GrowAt(0)). fn_71001fcf54 calls
 // fn_7100202cf0, fn_71001fd330 calls fn_7100202d24 (unit 281). Names and argument types are
 // placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/reflection.h"
 #include "types.h"
@@ -12,10 +11,12 @@ struct UnkUnit280ItemA1;
 void fn_7100202cf0(UnkUnit280ItemA1* item, void* arg);
 struct UnkItem;
 
-void fn_71001fcf54(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_71001fcf54(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
     fn_7100202cf0(items->GrowAt(0), arg);
 }
 
-void fn_71001fd330(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_71001fd330(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
     fn_7100202d24(reinterpret_cast<UnkItem*>(items->GrowAt(0)), arg);
 }

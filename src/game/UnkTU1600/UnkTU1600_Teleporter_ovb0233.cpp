@@ -216,7 +216,7 @@ bool fn_7100a8e9b4(UnkTeleporterHandles_b0233* self, UnkTeleporterObject_b0233* 
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue typed;
-            typed.type = fn_710000d228();
+            typed.type = base::reflection::ValueType<bool>();
             typed.value = &value;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&qid.id), &typed);
         }

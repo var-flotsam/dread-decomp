@@ -3,7 +3,6 @@
 // (fn_7100e7a338), move assignment (fn_7100e7c018) and equality (fn_7100e7b980); the minimap cell's
 // neighbour flags (fn_7100e78060); and a run-length text of one row of the minimap grid, one symbol of
 // the character table per cell kind (fn_7100e7a110). Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2565.h"
@@ -156,7 +155,8 @@ struct UnkRowCell_b0238 {
     u8 unk_0x9[0x3f];
 };
 
-void fn_7100e7a110(UnkRowCell_b0238* cells, s32 row, CRntString* out) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_7100e7a110(UnkRowCell_b0238* cells, s32 row, CRntString* out) {
     s32 first = (s32)((u32)row * 0x28a);
     CRntString_Assign(out, &g_unk_7101d58d10);
     u8 previous = 0;

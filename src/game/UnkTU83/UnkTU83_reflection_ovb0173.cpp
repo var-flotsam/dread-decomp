@@ -1,7 +1,6 @@
 // Unit 83 (tools/tu_map.py; base::reflection): reflected collection slots of keyed arrays, string-id vectors
 // and string vectors: array equality, move and copy assignment, element erase, grow-and-set, Reserve, and the
 // Begin/End iterator values. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 #include <utility>
 
@@ -13,6 +12,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -165,13 +165,15 @@ __attribute__((flatten)) base::global::CRntVector<CRntString>* AssignRntStringVe
 
 // ---- Byte arrays: set the element at an index, growing the array first ----
 
-void fn_71000e1518(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_71000e1518(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
     u8 v = *value;
     self->GrowAt(*index) = v;
 }
 
 // An identical copy.
-void fn_71000e1660(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_71000e1660(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
     u8 v = *value;
     self->GrowAt(*index) = v;
 }

@@ -124,10 +124,10 @@ void InitAssetNameAndAssetIdStatics() {
     InitVector(AsUnk(g_unk_7101d4de98), "base::global::CRntVector<base::core::AssetName>", fn_7100019dcc);
     fn_710009ec00(g_unk_7101d4e008, g_unk_7101d4de98);
 
-    InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<fn_7100007f84>,
+    InitConverterFrom(g_unk_7101d4e010, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>,
                       reinterpret_cast<void (*)()>(AssignAssetIdFromString));
-    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<fn_7100009658>, fn_710001f1c8);
-    InitConverterTo(g_unk_7101d4e050, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<fn_7100007f84>, fn_710001ca14);
+    InitConverterFrom(g_unk_7101d4e030, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>, fn_710001f1c8);
+    InitConverterTo(g_unk_7101d4e050, AsUnk(&g_unk_7101d4dad8), refl_TypeOf<base::reflection::ValueType<base::global::CRntString>>, fn_710001ca14);
 
     new (&g_unk_7101d4e070) UnkResRegistry_l01f460();
     fn_7100000250(fn_7100004b94, &g_unk_7101d4e070, g_unk_7101a19000);

@@ -2,7 +2,6 @@
 // (g_unk_7101d47330) with its owned-reference list, tracked-object lists and callback list; the
 // vector reallocations of the reference lists; the cutscene-seen count read from the blackboard
 // sections; and the unit's static initialiser. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -115,7 +114,8 @@ struct UnkCallbackList_b0188 {
     base::global::CRntVector<UnkCallback_kr_ovb0188> callbacks;
 };
 
-__attribute__((noinline)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) __attribute__((noinline)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
     return &v->GrowAt(index);
 }
 
@@ -431,7 +431,7 @@ void fn_710119ab20() {
     g_unk_7172a0bcb8.field_0x20 = true;
     UnkPropertyEx<0x160>* property = reinterpret_cast<UnkPropertyEx<0x160>*>(&g_unk_7172a0bb10);
     InitPropertyExVtableFirst(property, g_unk_7101a889c8, g_unk_71726db788, g_unk_7101a8d830, fn_7100ae9cc8,
-                              "CutScenePlayed", refl_TypeOf<fn_7100005178>(), fn_71004fd2cc, fn_7100a24a50);
+                              "CutScenePlayed", refl_TypeOf<base::reflection::ValueType<u32>>(), fn_71004fd2cc, fn_7100a24a50);
     new (&g_unk_7172a0bc98) CStrId("PlayedCutscenes", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172a0bc98, &g_unk_7101a19000);
 }

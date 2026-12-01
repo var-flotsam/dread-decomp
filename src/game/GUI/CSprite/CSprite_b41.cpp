@@ -89,7 +89,7 @@ static inline __attribute__((always_inline)) UnkReflValue GetEnumName_b41a3(char
     char* target = *reinterpret_cast<char**>(obj + 8);
     s32 value = *reinterpret_cast<s32*>(target + Offset);
     CStrId name = value <= Last ? CStrId(Names[static_cast<u32>(value)], true) : CStrId(base::global::CStrId::Empty());
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -116,7 +116,7 @@ UnkReflValue fn_71011fa900(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     const CStrId* source = *reinterpret_cast<const CStrId**>(target + 0x1d8);
     CStrId name = source ? CStrId(*source) : CStrId("", true);
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -625,8 +625,8 @@ void fn_7100dcd070(UnkRush_b0195* self) {
     f32 t = (f32)self->field_0xa38;
     self->survival_time_0xc64 = t > 0.0f ? __builtin_floorf(t) : __builtin_ceilf(t);
     CBlackboard* data = fn_710120384c(GetOwner());
-    Store<fn_7100014768>(data, g_unk_71727bcac0, &self->survival_record_0xc60);
-    Store<fn_710000abbc>(data, g_unk_71727bcb00, &self->survival_time_0xc64);
+    Store<base::reflection::ValueType<s32>>(data, g_unk_71727bcac0, &self->survival_record_0xc60);
+    Store<base::reflection::ValueType<f32>>(data, g_unk_71727bcb00, &self->survival_time_0xc64);
     fn_7101203854(GetOwner());
 }
 
@@ -637,7 +637,7 @@ static inline void SetFlag_b0195(CBlackboard* data) {
     bool value = true;
     CBlackboard::CSection* section = fn_71010472e0(data, section_name);
     if (section && !data->field_0xe8) {
-        v.type = fn_710000d228();
+        v.type = base::reflection::ValueType<bool>();
         v.value = &value;
         fn_7100332c80(section, Name, &v);
     }

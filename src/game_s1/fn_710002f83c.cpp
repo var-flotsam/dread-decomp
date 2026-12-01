@@ -5,6 +5,7 @@
 // the list's allocator.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkIdListOwner.h"
 #include "game/UnkIdNodeList.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU63.h"
@@ -40,15 +41,6 @@ struct UnkIdNode {
     u8 unk_0x8[Gap];
     UnkIdNode* next;
 };
-
-template <void** Vtable, class Node, u32 Pad>
-struct UnkIdListOwner {
-    void** vtable;
-    UnkIdList<Node, Pad> list;
-
-    ~UnkIdListOwner() { vtable = &Vtable[2]; }
-};
-
 
 void fn_710002f83c(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode<g_string_pool, 8>, 0>& self) {
     self.~UnkIdListOwner();

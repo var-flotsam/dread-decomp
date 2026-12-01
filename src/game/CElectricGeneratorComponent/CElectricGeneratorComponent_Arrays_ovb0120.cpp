@@ -6,7 +6,6 @@
 // then places the owner's scenario object (fn_7100774014) relative to the player: the player's position
 // minus the owner's and the difference of their y angles (fn_710116c128). Names and layouts are
 // placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include <new>
 
 #include "base/UnkDestructors.h"
@@ -53,7 +52,8 @@ struct UnkGeneratorRecord_ovb0120 {
     ~UnkGeneratorRecord_ovb0120() { fn_7100faa3d8(reinterpret_cast<UnkSubAreaRecord_0x188*>(this)); }
 };
 
-UnkGeneratorRecord_ovb0120* fn_7100a7cd10(base::global::CRntVector<UnkGeneratorRecord_ovb0120>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkGeneratorRecord_ovb0120* fn_7100a7cd10(base::global::CRntVector<UnkGeneratorRecord_ovb0120>* self, u32 index) {
     return &self->GrowAt(index);
 }
 

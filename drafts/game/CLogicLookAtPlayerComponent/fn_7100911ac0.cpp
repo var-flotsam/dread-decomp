@@ -2,6 +2,7 @@
 // toward the player, or back toward the owner after a delay while the player is gone or cloaked, and aims it at
 // the bone the component names (a default one when it names none). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"

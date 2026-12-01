@@ -4,7 +4,6 @@
 // object and clears its activity flag. Also a request's flag setter (fn_7100fd63b0).
 #include <new>
 
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"

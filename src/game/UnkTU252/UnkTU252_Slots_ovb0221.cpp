@@ -4,7 +4,6 @@
 #include "game/UnkTU252.h"
 #include "types.h"
 
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 
 struct UnkSlotArray252;
@@ -21,6 +20,7 @@ struct UnkSlotElem252 {
     UnkSlotElem252(UnkSlotElem252&& other) { __builtin_memcpy(this, &other, sizeof(*this)); }
 };
 
-UnkSlot252* fn_71001c04bc(UnkSlotArray252* array, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkSlot252* fn_71001c04bc(UnkSlotArray252* array, u32 index) {
     return reinterpret_cast<UnkSlot252*>(&reinterpret_cast<base::global::CRntVector<UnkSlotElem252>*>(array)->GrowAt(index));
 }

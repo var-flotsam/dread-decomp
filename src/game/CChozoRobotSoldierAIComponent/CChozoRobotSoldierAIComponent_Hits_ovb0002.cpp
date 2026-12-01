@@ -2,7 +2,6 @@
 // (base/global/CRntVector.h, GrowAt) of a vector of navigation-mesh hits, the 12-byte records of
 // src/game/navmesh/CNavMesh.cpp (constructed by fn_7100287598, destroyed by fn_710028760c).
 // Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshHit.h"
@@ -11,6 +10,7 @@
 
 using base::math::CVector2D;
 
-UnkNavMeshHit* fn_710046fb88(base::global::CRntVector<UnkNavMeshHit>* hits, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkNavMeshHit* fn_710046fb88(base::global::CRntVector<UnkNavMeshHit>* hits, u32 index) {
     return &hits->GrowAt(index);
 }

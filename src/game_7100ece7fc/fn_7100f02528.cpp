@@ -40,25 +40,25 @@ struct UnkRefNode {
 };
 
 template <void** Vtable, class Node>
-struct UnkRefListOwner : base::UnkVtableList<Node> {
-    ~UnkRefListOwner() {
+struct UnkRefListOwner_7100f02528 : base::UnkVtableList<Node> {
+    ~UnkRefListOwner_7100f02528() {
         this->vtable = &Vtable[2];
         this->ClearDestroying();
     }
 };
 
-void fn_7100f02528(UnkRefListOwner<g_unk_7101caa208, UnkKeyRefNode>& self) {
+void fn_7100f02528(UnkRefListOwner_7100f02528<g_unk_7101caa208, UnkKeyRefNode>& self) {
     delete &self;
 }
 
-void fn_7100f025c0(UnkRefListOwner<g_unk_7101caa228, UnkRefNode>& self) {
+void fn_7100f025c0(UnkRefListOwner_7100f02528<g_unk_7101caa228, UnkRefNode>& self) {
     delete &self;
 }
 
-void fn_7100ef36ec(UnkRefListOwner<g_unk_7101caa208, UnkKeyRefNode>& self) {
-    self.~UnkRefListOwner();
+void fn_7100ef36ec(UnkRefListOwner_7100f02528<g_unk_7101caa208, UnkKeyRefNode>& self) {
+    self.~UnkRefListOwner_7100f02528();
 }
 
-void fn_7100ef364c(UnkRefListOwner<g_unk_7101caa228, UnkRefNode>& self) {
-    self.~UnkRefListOwner();
+void fn_7100ef364c(UnkRefListOwner_7100f02528<g_unk_7101caa228, UnkRefNode>& self) {
+    self.~UnkRefListOwner_7100f02528();
 }

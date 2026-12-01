@@ -29,7 +29,7 @@ UnkReflValue fn_71004166b8(void*, UnkObject_71004166b8* obj, UnkReflValue* const
     target->field_0x440 = *value;
     // The id's text, counting the read.
     ++value->data->reads;
-    const char* text = value->data->text ? value->data->text : g_empty_text;
+    const char* text = value->data->string.data ? value->data->string.data : g_empty_text;
     target->field_0x450 = fn_7100414070(text);
     return base::reflection::refl_EmptyValue();
 }

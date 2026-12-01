@@ -145,7 +145,7 @@ static inline void WriteDone(UnkTriggerComponent_la5ee80* self, UnkTriggerCondit
     const UnkSubId_7100fc4b34& id = fn_71003327a4(name, &condition->name);
     CBlackboard::CSection* section = fn_71010472e0(&manager->field_0x968, scenario);
     if (section && !manager->field_0x968.field_0xe8) {
-        UnkTypedValue value = {fn_710000d228(), &condition->done};
+        UnkTypedValue value = {base::reflection::ValueType<bool>(), &condition->done};
         fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkSubId_7100fc4b34*>(&id)), &value);
     }
 }

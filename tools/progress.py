@@ -218,7 +218,7 @@ def print_origin(o: dict, overall: dict) -> None:
               f"{v['m']['bytes'] / 1e6:.2f} MB | {share:.1f}% |")
 
 
-STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment")
+STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "inlining")
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
@@ -269,6 +269,31 @@ def source_of(rel: Path) -> Path:
     return ROOT / "src" / (rel.as_posix()[:-len(".o.diff.json")] + ".cpp")
 
 
+_ALIAS = re.compile(r"\b(\w+)\s*\([^;{}()]*\)\s*__attribute__\s*\(\(\s*alias\s*\(\s*\"([^\"]+)\"")
+
+
+def aliases(text: str) -> dict[str, str]:
+    """{alias: the symbol it stands for} of the `__attribute__((alias("...")))` declarations in a source: how a
+    source gives a constructor its address's name, which Clang 9's asm label does not (src/base/global/
+    CFilePathStrId.cpp)."""
+    return dict(_ALIAS.findall(text))
+
+
+def alias_names(text: str) -> dict[str, str]:
+    """{alias: the qualified name of the function it stands for} (aliases, demangled); empty when there are none
+    or llvm-cxxfilt is missing."""
+    found = aliases(text)
+    if not found:
+        return {}
+    import subprocess
+    import asmdiff
+    try:
+        names = asmdiff.demangle(list(found.values()))
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    return {a: names[t] for a, t in found.items() if t in names}
+
+
 def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] | None = None) -> dict[int, tuple[str, bool]]:
     """Each function's row of the completeness table (a key of QUALITIES), and whether its source has a
     steering form. tools/tu_status.py --quality adds these up per translation unit; quality_report, below,
@@ -290,10 +315,15 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
         src = source_of(rel)
         if not src.is_file():
             continue
-        flagged = {h.function.split("::")[-1] for h in fakematch.scan_text(src.relative_to(ROOT).as_posix(),
-                                                                         src.read_text(encoding="utf-8", errors="replace"))
+        text = src.read_text(encoding="utf-8", errors="replace")
+        flagged = {h.function.split("::")[-1] for h in fakematch.scan_text(src.relative_to(ROOT).as_posix(), text)
                    if h.kind in STEERING and h.function}
-        steered.update(e["address"] for e in mine if e.get("name", "").split("::")[-1] in flagged)
+        if not flagged:
+            continue
+        target = alias_names(text)   # a function the cache knows by an alias (fn_<addr>) the source sets
+        steered.update(e["address"] for e in mine
+                       if (e.get("name", "") if e.get("name", "") not in target else target[e["name"]]).split("::")[-1]
+                       in flagged)
     out: dict[int, tuple[str, bool]] = {}
     for a, r in by_addr.items():
         k = quality(r["status"], a in hand, a in steered, a in verified, a in FUNCTIONAL)

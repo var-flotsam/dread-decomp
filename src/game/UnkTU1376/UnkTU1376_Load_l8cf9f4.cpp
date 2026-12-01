@@ -80,12 +80,12 @@ void ReadDoorOpenAndShieldFieldsFromFile(UnkDoorObject_l8cf9f4* self, CRntFile* 
     CRntFile_Read(file, &areaLeft, 4, 1);
     CRntFile_Read(file, &areaRight, 4, 1);
 
-    Set<fn_710000d228>(self, StringCrc64("bStayOpen", 9), &stayOpen);
-    Set<fn_710000abbc>(self, StringCrc64("fMinTimeOpened", 14), &minTimeOpened);
-    Set<fn_710000abbc>(self, StringCrc64("fMaxDistanceOpened", 18), &maxDistanceOpened);
-    Set<fn_7100014768>(self, StringCrc64("iAreaLeft", 9), &areaLeft);
-    Set<fn_7100014768>(self, StringCrc64("iAreaRight", 10), &areaRight);
+    Set<base::reflection::ValueType<bool>>(self, StringCrc64("bStayOpen", 9), &stayOpen);
+    Set<base::reflection::ValueType<f32>>(self, StringCrc64("fMinTimeOpened", 14), &minTimeOpened);
+    Set<base::reflection::ValueType<f32>>(self, StringCrc64("fMaxDistanceOpened", 18), &maxDistanceOpened);
+    Set<base::reflection::ValueType<s32>>(self, StringCrc64("iAreaLeft", 9), &areaLeft);
+    Set<base::reflection::ValueType<s32>>(self, StringCrc64("iAreaRight", 10), &areaRight);
     u64 key = StringCrc64("sShieldEntity", 13);
     CStrId shield(shieldEntity, true);
-    Set<fn_7100009658>(self, key, &shield);
+    Set<base::reflection::ValueType<CStrId>>(self, key, &shield);
 }

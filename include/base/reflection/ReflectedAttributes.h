@@ -25,7 +25,6 @@
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/CTypedValue.h"
 #include "base/reflection/PrimitiveType.h"
-#include "base/reflection/UnkReflTypeOf.h"  // the value types' getters by address, for the sources that still name them so
 #include "types.h"
 
 namespace base::reflection {

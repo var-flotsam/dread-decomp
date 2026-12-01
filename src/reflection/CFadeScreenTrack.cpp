@@ -17,8 +17,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/ReflectedFields.h"
-namespace base::color { class CColor4B; }
-extern template const base::reflection::CType& base::reflection::PrimitiveType<base::color::CColor4B>::Get();
 namespace base::color { class CColor4B_SRGB; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::color::CColor4B_SRGB>::Get();
 
