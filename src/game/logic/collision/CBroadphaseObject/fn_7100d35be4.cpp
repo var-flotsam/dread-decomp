@@ -84,6 +84,9 @@ void fn_7100d35be4(Unk0_7100d35be4* self, u32 mask, UnkHandler_7100d35be4* handl
     if (self->busy)
         return;
     s32 index = self->IndexOf(handler, mask);
-    if (index >= 0)
-        self->Remove(self->Find(handler, mask));
+    if (index >= 0) {
+        Unk1_7100d35be4* node = self->Find(handler, mask);
+        if (node)
+            self->Remove(node);
+    }
 }
