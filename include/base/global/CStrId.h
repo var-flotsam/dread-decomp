@@ -66,10 +66,12 @@ static_assert(sizeof(StringPoolEntry) == 0x48, "StringPoolEntry layout");
 using UnkHashedString = StringPoolEntry;
 
 // The pool as an id sees it (its whole layout, 0xe8 bytes, is base/global/UnkStringPoolBody.h): the global it
-// is published in, then (from 0x10) the empty string every default id points at. The byte at 0x8, which the
-// constructor clears, is read by nothing matched or seen, so it is not declared here.
+// is published in, a byte, then (from 0x10) the empty string every default id points at.
 struct StringPool {
     StringPool** published_in;
+    // Cleared by the constructor (src/base/global/UnkStringPoolHolder.cpp); read by none of the pool's functions
+    // (insert, find, release, the destructor) or any other seen, so what it is for is not shown.
+    bool unk_0x8;
     StringPoolEntry empty;  // 0x10
 };
 static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");
@@ -336,4 +338,6 @@ inline base::global::CStrId::CStrId(const CRntString& str, bool flag) : StrIdBas
 // ids are copied from it and ids are compared with it. The name is inferred; the label is the
 // original's object, by address (other sources still name it so).
 extern base::global::CStrId g_empty_str_id asm("g_unk_7101d470e0");
+// The same object under its address name, for the sources that still use it.
+extern base::global::CStrId g_unk_7101d470e0;
 inline base::global::CStrId& base::global::CStrId::Empty() { return g_empty_str_id; }
