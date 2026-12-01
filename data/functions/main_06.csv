@@ -4034,7 +4034,7 @@ address,size,name,name_source,subsystem,status
 0x710069f604,124,fn_710069f604,unknown,game/ai?,O
 0x710069f680,168,fn_710069f680,unknown,game/ai?,O
 0x710069f728,516,fn_710069f728,unknown,game/ai?,U
-0x710069f92c,356,fn_710069f92c,unknown,game/ai?,U
+0x710069f92c,356,fn_710069f92c,unknown,game/ai?,O
 0x710069fa90,356,fn_710069fa90,unknown,game/ai?,U
 0x710069fbf4,564,fn_710069fbf4,unknown,game/ai?,U
 0x710069fe28,508,fn_710069fe28,unknown,game/ai?,U
@@ -4367,7 +4367,7 @@ address,size,name,name_source,subsystem,status
 0x71006b21a0,248,CShakernautAIComponent::refl_Construct,reflection,game/ai,O
 0x71006b2298,12,CShakernautAIComponent::refl_Destroy,reflection,game/ai,O
 0x71006b22a4,116,fn_71006b22a4,unknown,game/ai?,O
-0x71006b2318,340,fn_71006b2318,unknown,game/ai?,U
+0x71006b2318,340,fn_71006b2318,unknown,game/ai?,O
 0x71006b2470,680,fn_71006b2470,unknown,game/ai?,O
 0x71006b2718,4,CCharClassShelmitPlasmaRayAttack::refl_AddAttributes,reflection,game/characters,O
 0x71006b271c,244,CCharClassShelmitPlasmaRayAttack::refl_GetClass,reflection,game/characters,O
