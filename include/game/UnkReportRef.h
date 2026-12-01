@@ -1,7 +1,7 @@
 #pragma once
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkReportRef {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };

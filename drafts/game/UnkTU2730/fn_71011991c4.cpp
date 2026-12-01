@@ -5,17 +5,17 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct ReflectedObject;
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l1991c4 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 
     UnkHandleRef_l1991c4() : p(nullptr) {}
-    explicit UnkHandleRef_l1991c4(UnkWeakHandle* handle) : p(handle) {
+    explicit UnkHandleRef_l1991c4(WeakHandle* handle) : p(handle) {
         if (p)
             ++p->ref_count;
     }

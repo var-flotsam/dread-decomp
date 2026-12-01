@@ -12,7 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -60,7 +60,7 @@ struct UnkNailongThornsAttack_l60b9b8 {
     u8 pad_0x10[0x28 - 0x10];
     UnkThornsDesc_l60b9b8* desc;  // 0x28
     UnkThornsLink_l60b9b8 link;   // 0x30
-    UnkWeakHandle* handle;        // 0x48
+    WeakHandle* handle;        // 0x48
     u32 field_0x50;
     u32 pad_0x54;
     void* field_0x58;
@@ -127,10 +127,10 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
         link->context = self;
         link->callback = fn_710060dd9c;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(owner->field_0x220);
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;

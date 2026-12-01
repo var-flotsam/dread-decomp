@@ -3,7 +3,7 @@
 // fn_710067c3f8; fn_71006c8a28 also frees the object. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkRefSlot_b49a3.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a65cd8[];

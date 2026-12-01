@@ -90,5 +90,5 @@ void fn_7100d822c0(UnkCtorObject_ld822c0* self) {
     self->field_0x3c4 = UnkCtorPair_ld822c0();
     self->field_0x378 = 1;
     memset(self->block_0x1b8, 0, 0x158);
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

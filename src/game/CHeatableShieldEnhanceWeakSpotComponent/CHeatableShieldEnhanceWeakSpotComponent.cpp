@@ -24,5 +24,5 @@ void fn_71007d4f20(UnkHeatableShieldEnhanceWeakSpot* self) {
     self->field_0x3d[1] = 0;
     self->vtable = g_unk_7101a72500 + 2;
     self->field_0x48 = false;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

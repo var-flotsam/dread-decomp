@@ -11,7 +11,7 @@
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSmState_A5m_b64 {
@@ -137,7 +137,7 @@ struct UnkLauncher_A5_b64 {
     u8 pad_0x2b8[0x2f8 - 0x2b8];
     base::global::CStrId field_0x2f8;
     u8 pad_0x300[0x310 - 0x300];
-    UnkWeakHandle* target;
+    WeakHandle* target;
 };
 
 // The b59 "apply pending" (src/game/UnkStateMachineUpdate_b59.cpp) of the same machine.

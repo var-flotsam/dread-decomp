@@ -4,7 +4,7 @@
 // actor at +0x30; then fn_710083acc0. Names and layouts are placeholders.
 #include "game/CSamusGunComponent.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkActor;

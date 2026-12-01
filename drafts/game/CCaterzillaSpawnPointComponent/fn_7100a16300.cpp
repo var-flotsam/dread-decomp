@@ -6,7 +6,7 @@
 #include "game/CGameLink.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkTU2704.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct CActor;

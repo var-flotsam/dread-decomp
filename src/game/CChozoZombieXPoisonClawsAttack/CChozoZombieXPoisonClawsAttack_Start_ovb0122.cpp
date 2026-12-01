@@ -9,7 +9,7 @@
 #include "game/UnkTU1728.h"
 #include "game/UnkTimeline.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As src/game/CInfesterReloadAttack/CInfesterReloadAttack_Start_A3_b73.cpp declares them.
@@ -50,10 +50,10 @@ void CChozoZombieXPoisonClawsAttack_Start(UnkPoisonClawsStart_ovb0122* self) {
         link->context = self;
         link->callback = fn_710049f42c;
         UnkWeakTarget* track = Track_ovb0122(self->owner);
-        if (UnkWeakHandle* handle = self->handle.handle) {
+        if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
+            if (WeakHandle* p = self->handle.handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle.handle = nullptr;

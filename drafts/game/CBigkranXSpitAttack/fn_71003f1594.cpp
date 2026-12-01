@@ -16,7 +16,7 @@
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
@@ -98,7 +98,7 @@ struct UnkSpitLink_l3f1594 {
 // The callback's link and the weak handle of the object it is hooked to.
 struct UnkSpitHook_l3f1594 {
     UnkSpitLink_l3f1594 link;  // 0x0
-    UnkWeakHandle* handle;     // 0x18
+    WeakHandle* handle;     // 0x18
 };
 
 struct UnkSpitStart_l3f1594 {
@@ -150,14 +150,14 @@ void fn_71003f1594(UnkSpitStart_l3f1594* self) {
         animation = owner->animation;
         if (animation) {
             UnkSpitHook_l3f1594* hook = &self->hook;
-            UnkWeakHandle* handle = hook->handle;
+            WeakHandle* handle = hook->handle;
             UnkSpitLink_l3f1594* link = &hook->link;
             link->context = self;
             link->callback = fn_71003f4200;
             if (handle) {
                 if (UnkWeakTarget* target = handle->target)
                     fn_710117b3f0(target, link);
-                UnkWeakHandle* old = hook->handle;
+                WeakHandle* old = hook->handle;
                 if (old) {
                     if (--old->ref_count == 0)
                         old->vf_0x10();

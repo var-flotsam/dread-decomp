@@ -20,11 +20,11 @@ UnkXParasiteResult_b0252 XParasiteAI_FindFarthestEntry(UnkXParasiteAI* self) {
     result.ptr = nullptr;
     UnkActor* actor = fn_7100d7c990(self->owner);
     if (actor) {
-        UnkWeakHandle** it = self->entries.data;
-        UnkWeakHandle** end = self->entries.count + it;
+        WeakHandle** it = self->entries.data;
+        WeakHandle** end = self->entries.count + it;
         f32 best = -1.0f;
         for (; end != it; ++it) {
-            UnkWeakHandle* entry = *it;
+            WeakHandle* entry = *it;
             if (!entry || !entry->target || !Holder(entry)->actor)
                 continue;
             if (!fn_710112a3bc(Holder(entry)))

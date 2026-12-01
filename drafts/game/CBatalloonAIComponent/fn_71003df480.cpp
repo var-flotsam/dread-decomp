@@ -8,7 +8,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBatalloonAIComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CPointerType;
@@ -47,7 +47,7 @@ struct UnkResolvedValue {
 };
 
 struct UnkRef_c3 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
     __attribute__((always_inline)) UnkRef_c3& operator=(const UnkRef_c3& other) {
         if (this != &other)
@@ -122,7 +122,7 @@ UnkRef_c3 fn_71003df480(void* key) {
         fn_710009d50c(TypeOf(resolved.value), fn_7101123918());
         spawn_point = static_cast<UnkWeakTarget*>(DataOf(resolved.value));
     }
-    UnkWeakHandle* handle = GetWeakHandle(spawn_point);
+    WeakHandle* handle = GetWeakHandle(spawn_point);
     if (handle) {
         result.ptr = handle;
         if (++handle->ref_count == 0)

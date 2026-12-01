@@ -2,7 +2,7 @@
 // at +0x1194c from `other`, then (unless it is assigned to itself) makes the weak reference at +0x11968
 // refer to what the other one refers to.
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct __attribute__((packed)) UnkTail {
     u8 field_0x0;
@@ -19,7 +19,7 @@ struct UnkRecord_2ad4f4 {
     u8 pad_0x0[0x8];
     u8 field_0x8[0x11944];
     UnkTail field_0x1194c;
-    UnkWeakHandle* field_0x11968;
+    WeakHandle* field_0x11968;
 };
 
 void fn_71002ae2f0(void* self, const void* other);

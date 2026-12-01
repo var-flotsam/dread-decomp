@@ -1,7 +1,7 @@
 #pragma once
 
 #include "base/math/CVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkChargeEntry_ovb0016 {

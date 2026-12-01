@@ -3,7 +3,7 @@
 // fn_71007e64d0. Names and layouts are placeholders.
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkParent;
@@ -12,7 +12,7 @@ struct UnkSelf_fp41 {
     u8 pad_0x0[0x30];
     void* owner;
     u8 pad_0x38[0x8];
-    UnkWeakHandle* handle;  // 0x40
+    WeakHandle* handle;  // 0x40
 };
 
 void CFloatingPropActingComponent_PlayAnimation(UnkSelf_fp41* self);

@@ -9,7 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;

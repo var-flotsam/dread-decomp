@@ -12,7 +12,7 @@
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game/sound/CMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf;
@@ -43,7 +43,7 @@ struct UnkLazyRef_l6002e0 {
             }
             state = 2;
         }
-        UnkWeakHandle* weak = reinterpret_cast<UnkWeakHandle*>(handle.ptr);
+        WeakHandle* weak = reinterpret_cast<WeakHandle*>(handle.ptr);
         return weak ? weak->target : nullptr;
     }
 };

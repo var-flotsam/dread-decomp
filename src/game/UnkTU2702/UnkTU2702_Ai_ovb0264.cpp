@@ -30,7 +30,7 @@
 #include "game/UnkTimelineId.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassAnimSpeedTrack.h"
 #include "types.h"
 

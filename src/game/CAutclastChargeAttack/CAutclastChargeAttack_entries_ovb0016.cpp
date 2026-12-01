@@ -11,7 +11,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkChargeEntry_ovb0016.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;

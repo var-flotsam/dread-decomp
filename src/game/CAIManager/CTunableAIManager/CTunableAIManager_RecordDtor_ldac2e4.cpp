@@ -9,7 +9,7 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU39.h"
 #include "game/sound/UnkSoundHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);

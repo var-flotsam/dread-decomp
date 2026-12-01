@@ -6,7 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAIModePair_b49 {
@@ -33,7 +33,7 @@ struct UnkSwitchAIModes_b49 {
     UnkActorTarget* anim;
     u8 pad_0x90[0x8];
     u8 link[0x18];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void CSwitchBetweenAIModesAction_End(UnkSwitchAIModes_b49* self, u32 result) {
@@ -51,7 +51,7 @@ void CSwitchBetweenAIModesAction_End(UnkSwitchAIModes_b49* self, u32 result) {
         if (self->ai)
             self->ai->vf_0x618(self->modes.first, self->modes.second);
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target) {
             fn_710117b3f0(handle->target, self->link);
             if (!self->handle)

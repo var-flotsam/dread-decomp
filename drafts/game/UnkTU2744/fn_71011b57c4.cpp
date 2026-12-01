@@ -7,7 +7,7 @@
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -22,7 +22,7 @@ struct UnkGuiRootLists_b57c4 {
     u8 pad_0x71[0x7];
     CRntVector<UnkGuiDisplayObject*> field_0x78;
     CRntVector<UnkGuiDisplayObject*> field_0xa0;
-    CRntVector<UnkWeakHandle*> field_0xc8;  // the queued handles
+    CRntVector<WeakHandle*> field_0xc8;  // the queued handles
 };
 static_assert(__builtin_offsetof(UnkGuiRootLists_b57c4, field_0xc8) == 0xc8, "UnkGuiRootLists_b57c4 layout");
 
@@ -43,9 +43,9 @@ static_assert(__builtin_offsetof(UnkGuiObjectLinks_b57c4, field_0x187) == 0x187,
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_b57c4 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_b57c4(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_b57c4(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -57,12 +57,12 @@ struct UnkHandleRef_b57c4 {
 
 // A slot of the queue: a counted reference to a weak handle.
 struct UnkHandleSlot_b57c4 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -71,7 +71,7 @@ struct UnkHandleSlot_b57c4 {
     }
 };
 
-static inline void AppendHandle(CRntVector<UnkWeakHandle*>& list, const UnkHandleRef_b57c4& value) {
+static inline void AppendHandle(CRntVector<WeakHandle*>& list, const UnkHandleRef_b57c4& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)

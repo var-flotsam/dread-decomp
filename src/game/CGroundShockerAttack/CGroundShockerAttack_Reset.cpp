@@ -5,7 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
@@ -14,7 +14,7 @@ struct UnkGroundShockerListener {
     void* vtable;
     u64 field_0x8;
     u64 field_0x10;
-    UnkWeakHandle* owner;  // 0x18
+    WeakHandle* owner;  // 0x18
 };
 
 struct UnkGroundShockerAttack : UnkAttackBase {
@@ -35,7 +35,7 @@ void fn_71005a50ec(ReflectedObject* ai);
 void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
     fn_71003609b8(self);
     self->field_0x30 = 0;
-    if (UnkWeakHandle* owner = self->listener.owner) {
+    if (WeakHandle* owner = self->listener.owner) {
         if (owner->target) {
             fn_710117b3f0(owner->target, &self->listener);
             owner = self->listener.owner;

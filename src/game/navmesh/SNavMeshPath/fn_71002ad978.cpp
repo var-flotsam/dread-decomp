@@ -2,7 +2,7 @@
 // weak reference at +0x80): the lists are those at +0x1828, +0x18a8 and +0x1928 of the object at
 // +0x240 of the target.
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkLinkList;
 
@@ -25,7 +25,7 @@ struct UnkLinks {
     u8 pad_0x20[0x10];
     UnkLinkList* field_0x30;
     u8 pad_0x38[0x48];
-    UnkWeakHandle* field_0x80;
+    WeakHandle* field_0x80;
 };
 
 struct UnkRecord_2ad978 {
@@ -40,7 +40,7 @@ static inline void Unlink(UnkLinkList** slot) {
     }
 }
 
-static inline UnkLinkOwner_2ad978* OwnerOf(UnkWeakHandle* handle) {
+static inline UnkLinkOwner_2ad978* OwnerOf(WeakHandle* handle) {
     return static_cast<UnkLinkOwner_2ad978*>(handle->target);
 }
 
@@ -51,7 +51,7 @@ void fn_71002ad978(UnkRecord_2ad978* self, UnkWeakTarget* target) {
         Unlink(&links->field_0x18);
         Unlink(&links->field_0x30);
     }
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&links->field_0x80, handle);
     if (handle) {
         if (UnkLinkOwner_2ad978* owner = OwnerOf(handle)) {

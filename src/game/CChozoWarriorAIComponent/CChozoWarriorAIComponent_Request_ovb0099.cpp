@@ -9,7 +9,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU55.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassTweakShinesparkImpactActionTrack.h"
 #include "types.h"
 
@@ -85,7 +85,7 @@ struct UnkChozoWarriorTarget {
 struct UnkChozoWarriorTracked {
     bool active;
     u32 value;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 struct UnkChozoWarriorAIFull {
@@ -102,7 +102,7 @@ void CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(UnkChozoWarriorAIFull* 
     if (!animation)
         return;
     UnkChozoWarriorTracked& tracked = self->tracked;
-    if (UnkWeakHandle* handle = tracked.handle) {
+    if (WeakHandle* handle = tracked.handle) {
         if (UnkChozoWarriorTarget* target = reinterpret_cast<UnkChozoWarriorTarget*>(handle->target)) {
             if (target->field_0x208)
                 fn_71009e85f4(target->field_0x208, true);

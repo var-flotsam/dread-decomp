@@ -1,7 +1,7 @@
 // CCharacterMovement unit (tools/tu_map.py, the name from reflection): the base reset
 // (fn_71010d2f84), then drops the counted references in the list at +0x3f8 (count at +0x400) and
 // clears the list, the flag at +0x3aa and +0x3c0. Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMovementContact {

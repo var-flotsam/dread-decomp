@@ -52,7 +52,7 @@ struct UnkActor {
     UnkAttackComponent* field_0x278;  // the attack component (game/UnkAttackComponent.h)
     void* field_0x280;   // the effects and parts the actor shows (fn_7101152988, fn_7101152b90)
     u8 pad_0x288[0x8];
-    void* field_0x290;   // the target slot: its +0x40 is the UnkWeakHandle (game_s2/UnkWeakHandle.h) of the target
+    void* field_0x290;   // the target slot: its +0x40 is the WeakHandle (game_s2/WeakHandle.h) of the target
     void* field_0x298;
     UnkCollisionContainer* field_0x2a0;  // the collision container (game/UnkCollisionRecord.h)
     void* field_0x2a8;
