@@ -89,7 +89,7 @@ static inline void Resize(CRntVector<UnkTileOutline>& v, u32 n) {
 
 // The outline at `index`, growing the array to it when it may grow.
 static inline UnkTileOutline& At(CRntVector<UnkTileOutline>& v, u32 index) {
-    if (v.field_0x14 && v.count <= index) {
+    if (v.grow_on_access && v.count <= index) {
         u32 capacity = v.capacity;
         if (capacity <= index && v.step != 0)
             capacity = (index / v.step + 1) * v.step;
