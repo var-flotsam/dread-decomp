@@ -31,7 +31,7 @@ void fn_7100863e04(UnkCollisionContainer* self, UnkCollisionObject* object);
 base::global::CStrId* fn_7100864018(UnkCollisionContainer* self, void* object);
 UnkColliderNode* fn_71008625a0(UnkManager_7100863a8c* self, void* owner, const base::global::CStrId* name);
 void fn_7100860830(UnkCollisionFileReader* self, const char* path, base::global::CRntVector<UnkCollisionRecord>* out, bool a, void* b);
-base::reflection::UnkReflObject*& fn_7100862088(base::global::CRntVector<base::reflection::UnkReflObject*>* self, u32 index);
+base::reflection::ReflectedObject*& fn_7100862088(base::global::CRntVector<base::reflection::ReflectedObject*>* self, u32 index);
 void fn_7100861fc8(void* part, bool flag);
 void fn_7100861710(UnkCollisionContainer_b42* self, bool force);
 UnkPowerBombCollider_ovb0127* fn_710086420c(UnkPowerBombColliders_ovb0127*, u32);

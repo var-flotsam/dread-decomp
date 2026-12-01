@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 s32 fn_7100024140(const CType* type) {
     if (type == fn_710000d228())
@@ -36,7 +36,7 @@ s32 fn_7100024140(const CType* type) {
     if (type == fn_710000ffd0())
         return 'c';
 
-    const UnkReflObject* object = reinterpret_cast<const UnkReflObject*>(type);
+    const ReflectedObject* object = reinterpret_cast<const ReflectedObject*>(type);
     if (fn_710009d760(object, fn_710009921c()))
         return 'e';
     if (fn_710009d760(object, fn_710009a11c()))

@@ -5,5 +5,5 @@
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
 #include "types.h"
-bool fn_71004745a8(base::reflection::UnkReflObject* component, void* arg);
+bool fn_71004745a8(base::reflection::ReflectedObject* component, void* arg);
 extern void* g_unk_7101a38c68[];  // CChozoRobotSoldierAIComponent's vtable

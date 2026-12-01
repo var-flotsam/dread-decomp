@@ -1,6 +1,6 @@
 # Brief E: put the class-prefix check into the naming pipeline
 
-**Budget cap: $60.** Stop and report at the cap, whatever is unfinished.
+**Budget cap: $60.** Stop and report at the cap, whatever is unfinished. Deadline: 08:00 US Eastern (13:00 UTC) on 2026-11-30; stop then whatever the spend.
 
 Repository: var-flotsam/dread-decomp, start from `origin/main`. Read `CLAUDE.md` first and follow it: no game data in git, never `--no-verify`, never force-push, never `--admin`, no auto-merge. Load the `claude-api` skill before touching API code.
 

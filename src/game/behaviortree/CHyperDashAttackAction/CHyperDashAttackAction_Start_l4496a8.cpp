@@ -54,10 +54,10 @@ struct UnkHyperDashAttackAction_l4496a8 {
 
 namespace base {
 namespace reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }  // namespace reflection
 }  // namespace base
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 bool fn_7100449944(UnkHyperDashAttackAction_l4496a8* self, void* target);
 
 void CHyperDashAttackAction_Start(UnkHyperDashAttackAction_l4496a8* self) {
@@ -75,7 +75,7 @@ void CHyperDashAttackAction_Start(UnkHyperDashAttackAction_l4496a8* self) {
     if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
-    UnkReflObject* target = CHyperDashAttackAction_GetNamedOrCurrentAttack(reinterpret_cast<UnkHyperDashNode_ovb0095*>(self));
+    ReflectedObject* target = CHyperDashAttackAction_GetNamedOrCurrentAttack(reinterpret_cast<UnkHyperDashNode_ovb0095*>(self));
     self->field_0x70 = fn_7100449944(self, target);
     if (commander)
         commander->field_0x15ed0 = true;

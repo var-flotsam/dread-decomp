@@ -9,7 +9,7 @@
 
 struct UnkKraidAI_ovb0118;
 
-bool fn_71005ff8c0(base::reflection::UnkReflObject* ai);
+bool fn_71005ff8c0(base::reflection::ReflectedObject* ai);
 extern base::global::CStrId g_unk_71726f3778 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726f3788 __attribute__((visibility("hidden")));
 bool fn_71005fdb70(UnkKraidAI_ovb0118* ai);

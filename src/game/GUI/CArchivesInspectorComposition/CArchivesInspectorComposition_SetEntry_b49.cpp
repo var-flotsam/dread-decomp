@@ -24,7 +24,7 @@ using base::global::CStrId;
 
 extern CStrId g_unk_717275c5e0 __attribute__((visibility("hidden")));  // the composition's key
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkArchivesWatched {
     u8 pad_0x0[0x30];
@@ -58,8 +58,8 @@ void fn_7100af2b94(UnkArchivesInspector* self, const UnkGuiText& text, const CSt
     fn_71011cdc30(self->Object(), true);
     fn_71011cf2a4(self->Object(), true);
     fn_71011b6bbc(g_unk_717271e8f8, self->Object(), false);
-    if (UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310)) {
-        if (fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+    if (ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310)) {
+        if (fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
             fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(menu), false);
     }
     fn_71011f8bdc(self->sprite, image);
