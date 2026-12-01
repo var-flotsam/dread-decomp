@@ -2,7 +2,7 @@
 // handle, four strings, four string ids and plain values. Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -10,7 +10,7 @@ using base::global::CStrId;
 
 struct UnkRecord_df25a0 {
     u64 field_0x0;
-    UnkWeakHandle* owner;  // 0x8
+    WeakHandle* owner;  // 0x8
     bool field_0x10;
     CRntString field_0x18;
     CRntString field_0x48;

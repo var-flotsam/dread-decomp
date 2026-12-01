@@ -1,17 +1,11 @@
 // Copies of fn_71004d7d80 (src/game/CCooldownXBossFireBallMovementComponent/fn_71004d7d80.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100952a60.
 // Static initialiser of the unit of the reflected types.
 #include "../../game_s7/UnkStaticInitS7.h"
+#include "../../game_s7/UnkStatics_71004d7d80.h"
 #include "base/reflection/UnkClassGetters.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71004d7d80 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x8];
-    u8 field_0x30[8];
-};
 extern UnkStatics_71004d7d80 g_unk_7172739dd0 __attribute__((visibility("hidden")));
 extern char g_unk_7172739dc8[];
 

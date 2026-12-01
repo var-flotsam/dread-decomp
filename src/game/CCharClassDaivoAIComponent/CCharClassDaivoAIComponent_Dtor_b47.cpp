@@ -9,7 +9,6 @@
 
 struct UnkTag_71004dea0c;
 extern char g_unk_7101a40860[];  // the class's vtable
-extern void* g_unk_7101a64f60[];  // the base's vtable
 
 struct UnkStruct_7100416e80;
 void fn_71004dbc70(void* self);

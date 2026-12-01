@@ -14,7 +14,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -29,7 +29,7 @@ void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkW
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l830f78 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
     UnkHandleRef_l830f78() : ptr(nullptr) {}
     UnkHandleRef_l830f78(const UnkHandleRef_l830f78& other) : ptr(other.ptr) {
         if (ptr)
@@ -204,7 +204,7 @@ bool fn_7100830f78(UnkBombGun_l830f78* self) {
         movement->field_0x408 = self->Call<f32>(0x1a0);
         movement->field_0x40c = self->Call<f32>(0x1a8);
         UnkTargets_l830f78 targets = TargetsOf(self->owner);
-        if (UnkWeakHandle* handle = targets.target.ptr) {
+        if (WeakHandle* handle = targets.target.ptr) {
             UnkWeakTarget* target = handle->target;
             if (target && (reinterpret_cast<UnkTargetObject_l830f78*>(target)->Flags() & 0x8000))
                 CBombMovement_SetTargetAndCacheAngle(reinterpret_cast<UnkBombAimMovement_ovb0078*>(movement), target);

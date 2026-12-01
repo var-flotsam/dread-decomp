@@ -11,7 +11,7 @@
 #include "game/CInputComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkPlayer;
@@ -34,7 +34,7 @@ struct UnkTeleporterUsable_b57 {
     void* actor;
     u8 pad_0x38[0x568 - 0x38];
     u8 field_0x568[0x18];
-    UnkWeakHandle* field_0x580;
+    WeakHandle* field_0x580;
 };
 
 void fn_7100a9fa34(UnkTeleporterUsable_b57* self);
@@ -62,7 +62,7 @@ bool fn_7100a8eff8(UnkTeleporterUsable_b57* self, const s32* event) {
             if (UnkWeakTarget* target = fn_71007e4924(self->actor))
                 UnkSpitSend(target, PartHash_b57(0xb08), 0xf4061ff25a2163d6);
         }
-        if (UnkWeakHandle* handle = self->field_0x580) {
+        if (WeakHandle* handle = self->field_0x580) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, self->field_0x568);
             ResetRef(&self->field_0x580);

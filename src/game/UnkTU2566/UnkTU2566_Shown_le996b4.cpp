@@ -49,10 +49,9 @@ struct UnkMapMarkerIter_996b4 {
         ref.element = element;
     }
     ~UnkMapMarkerIter_996b4() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             fn_7100b47fb0(reinterpret_cast<UnkIdsArraysRecord*>(&value));
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

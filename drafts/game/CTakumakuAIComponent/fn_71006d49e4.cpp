@@ -14,7 +14,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

@@ -28,9 +28,6 @@ inline const UnkMask_SpitSend& UnkAll_SpitSend() {
     return s_value;
 }
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;  // reached through the GOT
-
 // Sends a request with mode 0 under the two ids.
 inline void UnkSpitSend(void* target, u64 hash, u64 kind) {
     base::reflection::UnkReflTypeIdArg mode;

@@ -5,3 +5,6 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_7101a35498[];
+
+struct UnkBurstStart_ovb0135;
+void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);

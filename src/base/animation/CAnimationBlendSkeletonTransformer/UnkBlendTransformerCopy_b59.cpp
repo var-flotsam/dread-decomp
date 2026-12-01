@@ -8,10 +8,9 @@
 #include <new>
 
 #include "base/animation/CAnimationBlendSkeletonTransformer.h"
+#include "base/animation/CAnimationSkeletonTransformer.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-extern char g_unk_7101a190e8[];
 
 struct UnkBlendMember_b59 {
     alignas(8) u8 data[0x38];

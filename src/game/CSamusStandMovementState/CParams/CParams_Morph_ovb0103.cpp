@@ -7,6 +7,7 @@
 #include "base/UnkMatrix44.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -72,7 +73,6 @@ struct UnkStandTarget_ovb0103 {
 bool fn_71009b49dc(UnkStandState_ovb0103* self);
 bool fn_71009b4b50(UnkStandState_ovb0103* self, bool* out);
 u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out);
-void fn_71009b170c(UnkStandState_ovb0103* self);
 void fn_71009b4688(UnkStandState_ovb0103* self, u32 kind);
 void fn_710099d8f4(UnkStandState_ovb0103* self);
 
@@ -124,8 +124,8 @@ void fn_71009b3bfc(UnkStandState_ovb0103* self, UnkStandTarget_ovb0103* target) 
     if (animation && fn_710117b348(animation, fn_7100c467d8())) {
         UnkTrackQuery query = {fn_7100c467d8(), nullptr, -1.0f};
         fn_710117b08c(self->owner->animation, &query);
-        f32 length = query.result->field_0x14 - query.result->field_0x10;
-        f32 t = fn_7101177ea0(self->owner->animation, 0xf4061ff25a2163d6) - query.result->field_0x10;
+        f32 length = query.result->end - query.result->start;
+        f32 t = fn_7101177ea0(self->owner->animation, 0xf4061ff25a2163d6) - query.result->start;
         f32 value = 0.0f;
         if (!(t <= 0.0f))
             value = t >= length ? length : t;

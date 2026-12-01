@@ -35,3 +35,8 @@ struct UnkThreeWords;
 // Copies another vector of three-word values into this one (src/game_s1/fn_71000cbcf0.cpp).
 UnkCopiedVector<UnkThreeWords>* fn_71000cbcf0(UnkCopiedVector<UnkThreeWords>* self,
                                               const UnkCopiedVector<UnkThreeWords>* other);
+
+namespace unk_static_init {
+struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
+}  // namespace unk_static_init
+extern unk_static_init::UnkEnumType g_unk_7101d60e78;  // The reward and archive flags' type.

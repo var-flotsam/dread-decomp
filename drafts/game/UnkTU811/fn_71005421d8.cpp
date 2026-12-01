@@ -15,7 +15,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTimelineCalls.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern "C" f32 sinf(f32);
@@ -55,7 +55,7 @@ struct UnkTrail_l5421d8 {
     u8 pad_0xb1[0xf];
     f32 field_0xc0;
     u8 pad_0xc4[0x3c];
-    UnkWeakHandle* handle;  // 0x100
+    WeakHandle* handle;  // 0x100
     void Update(f32 dt) { reinterpret_cast<void (*)(UnkTrail_l5421d8*, f32)>(vtable[0x18 / 8])(this, dt); }
 };
 
@@ -204,7 +204,7 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
         if (hidden != self->hidden ||
             (self->trail.handle && self->trail.handle->target && self->trail.handle->target != reinterpret_cast<UnkWeakTarget*>(target))) {
             if (target->field_0x2e8) {
-                UnkWeakHandle* handle = self->trail.handle;
+                WeakHandle* handle = self->trail.handle;
                 bool other = handle && handle->target && handle->target != reinterpret_cast<UnkWeakTarget*>(target);
                 void* grab = self->owner->field_0x260;
                 if (other || (grab && fn_710113d83c(grab)))
@@ -230,7 +230,7 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
     fn_71004f3aa0(&self->part_b, dt);
     fn_71007053a0(&self->part_c, dt);
     UnkActor* target = fn_7100d7c990(self->owner);
-    UnkWeakHandle* handle = self->trail.handle;
+    WeakHandle* handle = self->trail.handle;
     if (handle && handle->target && handle->target != reinterpret_cast<UnkWeakTarget*>(target)) {
         if (UnkActor* old = reinterpret_cast<UnkActor*>(handle->target)) {
             if (old->field_0x2e8)
@@ -240,5 +240,5 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
     if (target)
         AssignRef(&self->trail.handle, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(target)));
     else
-        AssignRef(&self->trail.handle, static_cast<UnkWeakHandle*>(nullptr));
+        AssignRef(&self->trail.handle, static_cast<WeakHandle*>(nullptr));
 }

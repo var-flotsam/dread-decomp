@@ -13,6 +13,7 @@
 
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "reflected/base/global/timeline/CTrack.h"
 #include "types.h"
 
 namespace base::reflection {
@@ -72,21 +73,22 @@ struct UnkTrackSet {
 static_assert(__builtin_offsetof(UnkTrackSet, field_0xc8) == 0xc8, "UnkTrackSet placeholder layout");
 static_assert(__builtin_offsetof(UnkTrackSet, field_0xf0) == 0xf0, "UnkTrackSet placeholder layout");
 
-// The record a track query resolves (what fn_7100c979a8 returns for a track's action): two floats
-// (a range) at +0x10 and +0x14 and a string id at +0x18. Only what the callers read is named.
-struct UnkTrackRecord {
-    u8 pad_0x0[0x10];
-    f32 field_0x10;
-    f32 field_0x14;
-    base::global::CStrId sources;
-};
-
-// What the track query fn_710117b08c is given: the class to look for, the resolved record it
-// stores (null when none) and the float of the track it last looked at.
+// What the track query fn_710117b08c is given: the class to look for, the track it found (null when
+// none; an object of the class looked for, so the caller casts it down to that class) and the float
+// of the track it last looked at.
 struct UnkTrackQuery {
     const base::reflection::CClass* cls;
-    UnkTrackRecord* result;
+    base::global::timeline::CTrack* result;
     f32 value;
+};
+
+// A track whose class tools/gen_classes.py does not declare yet, as far as the callers read it: the
+// sAction of CCharClassTweakActionBaseTrack and of CCharClassToStateTrack, the first member each adds
+// to CTrack (data/reflection_fields.csv). The callers query CCharClassFireActionTrack,
+// CCharClassShakernautInitAttackTrack and CCharClassTweakStealth(End)ActionTrack, based on those two.
+// Replaced by the class once its declaration is generated.
+struct UnkTrackRecord : base::global::timeline::CTrack {
+    base::global::CStrId sAction;
 };
 
 struct UnkAnimationComponent {

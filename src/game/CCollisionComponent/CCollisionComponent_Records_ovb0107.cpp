@@ -35,7 +35,7 @@
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
@@ -63,7 +63,7 @@ static inline void RefreshRecords(UnkCollisionContainer* self, s32 mode) {
             if ((*reinterpret_cast<UnkCollisionQuery_ovb0107**>(object))[0x58 / 8](object))
                 (*reinterpret_cast<UnkCollisionRefresh_ovb0107**>(self))[0x170 / 8](self, record, mode);
             else
-                *reinterpret_cast<u32*>(reinterpret_cast<char*>(record) + 0x1c) = 0;
+                record->field_0x1c = 0;
         }
     }
 }

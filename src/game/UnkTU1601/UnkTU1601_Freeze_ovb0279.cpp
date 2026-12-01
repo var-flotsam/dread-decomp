@@ -21,7 +21,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkThermalDevice_b0279.h"
 #include "game/UnkThermalLink_b0279.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -60,7 +60,7 @@ bool fn_7100a928ec(UnkThermalDevice_b0279* self, bool frozen) {
                 }
                 link->state = 2;
             }
-            UnkWeakHandle* h = link->handle.ptr;
+            WeakHandle* h = link->handle.ptr;
             UnkDoorState_b0279_ovb0279* door =
                 reinterpret_cast<UnkDoorState_b0279_ovb0279*>(fn_71002af860(h ? h->target : nullptr));
             if (!door)

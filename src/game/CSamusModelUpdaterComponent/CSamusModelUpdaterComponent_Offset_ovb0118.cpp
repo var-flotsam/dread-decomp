@@ -7,18 +7,11 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassApplyGhostDashModelOffsetTrack.h"
 #include "types.h"
 
 struct UnkAbility;
 UnkVec3f fn_7100313074(UnkAbility* ability, f32 amount);
-
-// The ghost-dash offset track's record: the time span (+0x10, +0x14) and the offset (+0x18).
-struct UnkGhostDashTrack_ovb0118 {
-    u8 pad_0x0[0x10];
-    f32 start;  // 0x10
-    f32 end;    // 0x14
-    f32 offset;  // 0x18
-};
 
 struct UnkSamusModelOffset_ovb0118 {
     u8 pad_0x0[0x5324];
@@ -44,13 +37,13 @@ void CSamusModelUpdaterComponent_GetModelOffset(UnkSamusModelUpdater_ovb0118* se
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(self->owner->animation, &query);
-        UnkGhostDashTrack_ovb0118* track = reinterpret_cast<UnkGhostDashTrack_ovb0118*>(query.result);
-        if (track && track->offset > 0.0f) {
+        auto* track = static_cast<CCharClassApplyGhostDashModelOffsetTrack*>(query.result);
+        if (track && track->fDistance > 0.0f) {
             if (UnkAbility* ability = fn_7100df554c(g_unk_7101d47310)) {
                 f32 t = fn_7101177f58(self->owner->animation, 0xf4061ff25a2163d6);
-                track = reinterpret_cast<UnkGhostDashTrack_ovb0118*>(query.result);
+                track = static_cast<CCharClassApplyGhostDashModelOffsetTrack*>(query.result);
                 f32 remaining = 1.0f - (t - track->start) / (track->end - track->start);
-                *offset = fn_7100313074(ability, track->offset * remaining);
+                *offset = fn_7100313074(ability, track->fDistance * remaining);
             }
         }
     }

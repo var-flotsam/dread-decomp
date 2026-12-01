@@ -8,7 +8,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU958.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkPoisonFlyDive : UnkAttackBase {
@@ -18,12 +18,12 @@ struct UnkPoisonFlyDive : UnkAttackBase {
     u32 field_0x5c;
     u8 pad_0x60[0x10];
     u8 field_0x70[0x18];
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
 };
 
 void CPoisonFlyDiveAttack_ClearStateAndReleaseHandle(UnkPoisonFlyDive* self) {
     fn_71003609b8(self);
-    if (UnkWeakHandle* handle = self->field_0x88) {
+    if (WeakHandle* handle = self->field_0x88) {
         if (UnkWeakTarget* target = handle->target)
             fn_71010cb2fc(target, self->field_0x70);
         ResetRef(&self->field_0x88);

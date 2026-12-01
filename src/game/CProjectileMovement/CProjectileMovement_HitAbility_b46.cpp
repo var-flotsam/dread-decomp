@@ -7,7 +7,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAbilitySpeedBooster.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CClass;
 
@@ -64,10 +64,10 @@ static inline bool InState6(UnkAbility* a) {
     return a && reinterpret_cast<UnkHitAbility_b46a3*>(a)->GetState() == 6;
 }
 
-bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, UnkWeakHandle** hit) {
+bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileMovement5_b46a3* self, WeakHandle** hit) {
     if (!self->link->check_abilities)
         return false;
-    UnkWeakHandle* handle = *hit;
+    WeakHandle* handle = *hit;
     if (!handle || !handle->target)
         return false;
     UnkHitComponent_b46a3* component = reinterpret_cast<UnkHitTarget_b46a3*>(handle->target)->component;

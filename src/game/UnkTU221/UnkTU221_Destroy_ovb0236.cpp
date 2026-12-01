@@ -21,11 +21,11 @@ void fn_710019adec(UnkTable_b0236a* self) {
         for (u32 i = 0; i < self->count; i++) {
             if (self->entries[i].data) {
                 fn_7100083c30(self->entries[i].data);
-                __builtin_memset(&self->entries[i].data, 0, 8);
+                self->entries[i].data = nullptr;
             }
             if (self->entries[i].obj) {
                 GetDefaultAllocator()->Free(self->entries[i].obj);
-                __builtin_memset(&self->entries[i].obj, 0, 8);
+                self->entries[i].obj = nullptr;
             }
         }
         if (self->entries)

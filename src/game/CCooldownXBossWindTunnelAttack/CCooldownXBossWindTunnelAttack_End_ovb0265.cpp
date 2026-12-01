@@ -12,6 +12,7 @@
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
+#include "game/CPlayerInfo.h"
 #include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -23,9 +24,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkWindTunnelEnd_ovb0265;
 struct UnkCooldownXBossAttack_b62a2;
-void fn_71004cbaa8(UnkWindTunnelEnd_ovb0265* self);
-void fn_71004cbc28(UnkWindTunnelEnd_ovb0265* self);
-void fn_7100f0e238(void* target, bool on);
 struct UnkCooldownAI_ovb0265;
 void fn_71004d432c(UnkCooldownAI_ovb0265* self, u32 on);
 void fn_71004d1fb0(UnkCooldownAI_ovb0265* self);
@@ -35,7 +33,6 @@ struct UnkWindTunnelFlag {
     f32 field_0x40;
 };
 struct UnkGlobal2;
-extern const base::global::CStrId g_unk_71726d8108 __attribute__((visibility("hidden")));
 
 struct UnkWeakTarget;
 

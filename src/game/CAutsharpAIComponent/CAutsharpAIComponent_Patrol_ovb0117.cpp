@@ -410,7 +410,6 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
 }
 
 bool fn_71003caa58(UnkAutsharpAI_b0117* self);
-bool fn_71003cb4f8(UnkAutsharpAI_b0117* self);
 void fn_71003cb250(UnkAutsharpAI_b0117* self);
 
 void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt) {
@@ -437,8 +436,6 @@ void fn_71003ca3e0(UnkAutsharpAI_b0117* self, f32 dt) {
     if (self->state != 2)
         self->state = 2;
 }
-
-void fn_71003cb864(UnkAutsharpAI_b0117* self);
 
 static inline bool Near_b0117(f32 a, f32 b) {
     return a - 0.1f <= b && b <= a + 0.1f;

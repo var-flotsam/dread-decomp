@@ -29,7 +29,6 @@ struct UnkElectricLinkRef_ovb0130 {
     void* target;  // 0x10
 };
 
-UnkElectricLight_ovb0130* fn_71007cfcb0(void* target);
 void fn_71008df190(UnkElectricLight_ovb0130* light, bool on);
 void fn_71008d5e74(UnkDoorLock* door, bool on);
 void fn_7100a9f764(UnkSmartObjectUserA* user, bool on);

@@ -13,8 +13,6 @@
 // src/game/CLightManager/fn_7100e0ccf8.cpp declare them.
 struct UnkClearedArray;
 
-extern void* g_unk_7101aa9140[];
-
 struct UnkLightsDefBase_b52 {
     void** vtable;
     u8 unk_0x8[0x50];

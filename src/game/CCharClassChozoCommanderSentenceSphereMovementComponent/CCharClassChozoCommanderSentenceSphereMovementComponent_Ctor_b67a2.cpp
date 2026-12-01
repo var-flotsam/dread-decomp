@@ -40,5 +40,5 @@ void fn_710045928c_b67a2(UnkSentenceSphereMovement_b67a2* self) {
     self->fMaxRadius = 200.0f;
     self->fTimeToReachMinRadius = 1.0f;
     self->fTimeToReachMaxRadius = 4.0f;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

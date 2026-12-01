@@ -1,14 +1,14 @@
 // CSamusGrappleMovementState's unit (tools/tu_map.py, unit 1461): switches the state machine at +0x188 to
 // state 1 ("none" 5) and drops the handle at +0xb18. Names and layouts are placeholders.
 #include "../../../src/game/UnkSmRequest_A5_b73.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkGrappleMovement_l99a51c {
     u8 pad_0x0[0x188];
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x238[0xb18 - 0x238];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 static_assert(__builtin_offsetof(UnkGrappleMovement_l99a51c, handle) == 0xb18, "layout");
 

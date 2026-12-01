@@ -4,7 +4,7 @@
 // placeholders.
 #include "game/CSamusHangMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSamusHangStateDtor_b49a4 {

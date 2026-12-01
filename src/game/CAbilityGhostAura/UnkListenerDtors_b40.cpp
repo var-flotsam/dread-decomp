@@ -8,7 +8,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGunComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLink_b40 {

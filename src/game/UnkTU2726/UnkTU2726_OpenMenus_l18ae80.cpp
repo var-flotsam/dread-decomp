@@ -9,7 +9,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s7/UnkPropBagS7.h"
 #include "types.h"
 
@@ -30,12 +30,12 @@ void fn_7100e02acc(UnkGameManager* manager, UnkGuiDisplayObject* object);
 struct UnkMenuOwner {
     u8 pad_0x0[0xe8];
     UnkWeakTarget* field_0xe8;        // the in-game menu root
-    UnkWeakHandle* field_0xf0;        // handle of the in-game menu root
-    UnkWeakHandle* field_0xf8;        // handle of the debug menu
+    WeakHandle* field_0xf0;        // handle of the in-game menu root
+    WeakHandle* field_0xf8;        // handle of the debug menu
 };
 static_assert(__builtin_offsetof(UnkMenuOwner, field_0xf8) == 0xf8, "UnkMenuOwner placeholder layout");
 
-static inline UnkGuiDisplayObject* Target(UnkWeakHandle* handle) {
+static inline UnkGuiDisplayObject* Target(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 
@@ -57,7 +57,7 @@ void fn_710118ae80(UnkMenuOwner* self) {
     UnkGuiHandle debug_menu =
         fn_71011b6030(root, CRntString("DebugIngameMenu"), CRntString("gui/scripts/msemenu_ingame.lua"), &bag);
     if (UnkGuiDisplayObject* object = debug_menu.Get()) {
-        UnkWeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
+        WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
         AssignRef(&self->field_0xf8, handle);
         fn_71011cde44(Target(handle), 2);
         fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0xf8));
@@ -66,7 +66,7 @@ void fn_710118ae80(UnkMenuOwner* self) {
     // Creates the in-game menu root and registers it with the GUI root under its name.
     UnkWeakTarget* menu_root = CreateIngameMenuRoot(g_unk_717271e8f8, CStrId("IngameMenuRoot", true), &bag);
     if (menu_root) {
-        UnkWeakHandle* handle = GetWeakHandle(menu_root);
+        WeakHandle* handle = GetWeakHandle(menu_root);
         AssignRef(&self->field_0xf0, handle);
         fn_71011cde44(Target(handle), 2);
         fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0xf0));

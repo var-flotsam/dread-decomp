@@ -11,7 +11,7 @@
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRefl_fn_7100a48b60;
@@ -119,7 +119,7 @@ void fn_7100a4c38c(UnkColliderTrigger_b0058* self) {
         [[fallthrough]];
     }
     case 2: {
-        UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(ref.handle.ptr);
+        WeakHandle* handle = reinterpret_cast<WeakHandle*>(ref.handle.ptr);
         if (!handle) {
             actor = nullptr;
             break;

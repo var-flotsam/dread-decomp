@@ -2,12 +2,12 @@
 // (+0xbf0) to `target` unless the handle it holds still points at something. Names and layouts
 // are placeholders.
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAIManagerTarget {
     u8 unk_0x0[0xbf0];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 void fn_7100daae64(UnkAIManagerTarget* self, UnkWeakTarget* target) {

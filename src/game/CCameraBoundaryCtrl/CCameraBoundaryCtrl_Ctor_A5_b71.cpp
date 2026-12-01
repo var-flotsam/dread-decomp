@@ -44,5 +44,5 @@ void fn_7100766ee8_A5_b71(UnkCameraBoundaryCtrl_A5_b71* self) {
     self->field_0x290 = 0;
     for (int i = 4; i >= 0; --i)
         self->field_0x268[i] = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern char g_unk_7101a8b8a0[];
@@ -17,8 +17,8 @@ struct UnkSonarPair {
     virtual void vf_0x20();
     virtual void vf_0x28();
     virtual void vf_0x30();
-    UnkWeakHandle* first;
-    UnkWeakHandle* second;
+    WeakHandle* first;
+    WeakHandle* second;
     u64 field_0x18;
 
     UnkSonarPair(const UnkSonarPair& other) {

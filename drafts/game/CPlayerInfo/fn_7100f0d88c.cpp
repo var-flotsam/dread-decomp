@@ -5,12 +5,12 @@
 
 #include <algorithm>
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #pragma pack(push, 4)
 struct UnkFlagEntry_ovb0071 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
     bool flag;
     bool field_0xd;
@@ -34,7 +34,7 @@ struct UnkPlayerInfoFlags_lf0d88c {
     UnkFlagList_lf0d88c flags;  // 0x90
 };
 
-static inline UnkWeakTarget* Target(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* Target(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
@@ -48,7 +48,7 @@ static inline void Assign(UnkFlagEntry_ovb0071* self, const UnkFlagEntry_ovb0071
 static inline void Resize(UnkFlagList_lf0d88c* self, u32 count) {
     if (count < self->count) {
         for (u32 i = count; i < self->count; ++i) {
-            UnkWeakHandle* handle = self->begin()[i].handle;
+            WeakHandle* handle = self->begin()[i].handle;
             if (handle && --handle->ref_count == 0)
                 handle->vf_0x10();
         }

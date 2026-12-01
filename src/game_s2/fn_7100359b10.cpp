@@ -1,12 +1,10 @@
 // Static initialiser of the unit of the EAimDirection.
 #include "../game_s7/UnkStaticInitS7.h"
+#include "../game_s7/UnkStatics_7100359b10.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100359b10 {
-    HeaderIds ids;
-};
 extern UnkStatics_7100359b10 g_unk_71726b1c38 __attribute__((visibility("hidden")));
 enum class EAimDirection : u32;
 template <> UnkEnumType base::reflection::TypeObject<EAimDirection, UnkEnumType>::object asm("g_unk_71726b1ad8");

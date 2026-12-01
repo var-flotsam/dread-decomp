@@ -67,7 +67,7 @@ static inline f32 Ramp(f32 min, f32 max, f32 amount) {
 
 void fn_71008923cc(UnkShootActivator_ovb0126* self, f32 amount) {
     if (self->sound.Playing()) {
-        __builtin_memset(&self->field_0x570, 0, 1);
+        self->field_0x570 = false;
         auto* tunable = reinterpret_cast<UnkShootTunable_ovb0126*>(&g_unk_717272c450);
         f32 pitch = Ramp(tunable->pitch_min, self->pitch_max, amount);
         f32 volume = Ramp(tunable->volume_min, self->volume_max, amount);

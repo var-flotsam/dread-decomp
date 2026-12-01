@@ -30,7 +30,8 @@
 #include "game/UnkTimelineId.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassAnimSpeedTrack.h"
 #include "types.h"
 
 // ---- e ----
@@ -264,10 +265,6 @@ struct UnkSpeedSelf_h {
     u8 pad_0x38[0x144c8 - 0x38];
     UnkSpeedMap_h map;
 };
-struct UnkSpeedRecord_h {
-    u8 pad_0x0[0x18];
-    f32 field_0x18;
-};
 
 f32 fn_71010ff140(UnkSpeedSelf_h* self) {
     UnkAnimationComponent* anim = self->owner->field_0x220;
@@ -301,7 +298,7 @@ f32 fn_71010ff140(UnkSpeedSelf_h* self) {
                     UnkTrackQuery q = {fn_7100ceb8ec(), nullptr, -1.0f};
                     fn_710117b08c(anim, &q);
                     if (q.result)
-                        speed *= reinterpret_cast<UnkSpeedRecord_h*>(q.result)->field_0x18;
+                        speed *= static_cast<CCharClassAnimSpeedTrack*>(q.result)->fSpeedMultiplier;
                 }
             }
         }

@@ -1,6 +1,7 @@
 // Copies of fn_71002db4a0 (src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7101050570.
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementConstIterator::value_type, base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>.
 #include "../../../game_s7/UnkStaticInitS7.h"
+#include "../../../game_s7/UnkStatics_71002db4a0.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
@@ -8,13 +9,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_71002db4a0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x10];
-    u8 field_0x28[8];
-    u8 pad_0x30[0x130];
-    u8 field_0x160[8];
-};
 extern UnkStatics_71002db4a0 g_unk_71729fda70 __attribute__((visibility("hidden")));
 extern char g_unk_71729fd230[];
 extern char g_unk_71729fd231[];

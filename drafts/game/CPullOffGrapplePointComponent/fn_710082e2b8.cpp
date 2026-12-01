@@ -15,12 +15,12 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-void fn_710082efe8(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_710082efe8(UnkWeakTarget* self, WeakHandle** out);
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
 
 struct UnkPullOffGrapplePoint_l82e2b8;
@@ -51,7 +51,7 @@ struct UnkPullOffListener_l82e2b8 {
     void** vtable;
     UnkPullOffGrapplePoint_l82e2b8* context;               // 0x8
     void (*callback)(UnkPullOffGrapplePoint_l82e2b8*);     // 0x10
-    UnkWeakHandle* link;                                   // 0x18
+    WeakHandle* link;                                   // 0x18
 };
 
 struct UnkPullOffOwner_l82e2b8 {
@@ -120,10 +120,10 @@ static inline bool Listen(UnkPullOffGrapplePoint_l82e2b8* self, UnkTimelineCompo
     UnkPullOffListener_l82e2b8* listener = &self->listener;
     listener->context = self;
     listener->callback = fn_710082ef40;
-    if (UnkWeakHandle* link = listener->link) {
+    if (WeakHandle* link = listener->link) {
         if (UnkWeakTarget* target = link->target)
             fn_7100a2d4d0(target, listener);
-        if (UnkWeakHandle* p = listener->link) {
+        if (WeakHandle* p = listener->link) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             listener->link = nullptr;

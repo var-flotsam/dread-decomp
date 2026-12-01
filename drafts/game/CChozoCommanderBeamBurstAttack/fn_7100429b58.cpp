@@ -5,7 +5,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRequest;
@@ -55,8 +55,8 @@ struct UnkHit_l429b58 {
 
 struct UnkBeamDamageRequest_l429b58 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* owner;   // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* owner;   // 0x10
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0x7];

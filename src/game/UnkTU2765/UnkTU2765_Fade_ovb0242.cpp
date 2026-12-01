@@ -5,7 +5,7 @@
 // (elapsed 0, duration -1). Names and layouts are placeholders.
 #include "game/UnkFadeColor_b0242.h"
 #include "game/UnkTU2746.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s7/UnkGuiS7.h"
 #include "types.h"
 
@@ -26,7 +26,7 @@ struct UnkFade_b0242 {
     f32 elapsed;   // 0x2c
     f32 duration;  // 0x30
     u8 pad_0x34[4];
-    UnkWeakHandle* handle;  // 0x38
+    WeakHandle* handle;  // 0x38
 };
 
 void fn_7101202d1c(UnkFade_b0242* self, UnkWeakTarget* owner) {
@@ -36,7 +36,7 @@ void fn_7101202d1c(UnkFade_b0242* self, UnkWeakTarget* owner) {
     __builtin_memset(self->to, 0, sizeof(self->to));
     self->elapsed = 0.0f;
     self->duration = -1.0f;
-    UnkWeakHandle* handle = GetWeakHandle(owner);
+    WeakHandle* handle = GetWeakHandle(owner);
     self->handle = nullptr;
     AssignRef(&self->handle, handle);
 }

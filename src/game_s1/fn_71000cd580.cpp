@@ -17,7 +17,7 @@
 #include "base/UnkCountedResource.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::UnkIterValue;
@@ -94,7 +94,7 @@ struct UnkCopiedReflValue {
     }
 };
 
-// A counted reference (UnkWeakHandle.h), copied as "null, then assign".
+// A counted reference (WeakHandle.h), copied as "null, then assign".
 struct UnkCopiedRef {
     UnkRefObject* ptr;
 

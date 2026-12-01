@@ -5,13 +5,13 @@
 // Names and layouts are placeholders.
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkProjectileMovement7_b46a3 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1f8];
-    UnkWeakHandle* target;  // 0x230
+    WeakHandle* target;  // 0x230
     u8 pad_0x238[0x248];
     f32 range;  // 0x480
     u8 pad_0x484[0x9c];
@@ -28,7 +28,7 @@ u32 fn_7100ac43ec(UnkProjectileMovement7_b46a3* self, f32 dt) {
     if (!reinterpret_cast<u8*>(owner)[0x1b5]) {
         f32 range = self->range;
         if (range >= 0.0f) {
-            UnkWeakHandle* h = self->target;
+            WeakHandle* h = self->target;
             bool far = true;
             if (h && h->target) {
                 UnkActor* t = reinterpret_cast<UnkActor*>(h->target);

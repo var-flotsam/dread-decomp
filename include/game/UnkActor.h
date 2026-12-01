@@ -45,14 +45,15 @@ struct UnkActor {
     void* field_0x228;   // what shape queries run against (fn_71011735e8)
     u8 pad_0x230[0x10];
     void* field_0x240;   // the AI component (its class is tested against the *AIComponent getters)
-    u8 pad_0x248[0x18];
+    u8 pad_0x248[0x10];
+    void* field_0x258;
     void* field_0x260;
     u8 pad_0x268[0x8];
     UnkInventory* field_0x270;
     UnkAttackComponent* field_0x278;  // the attack component (game/UnkAttackComponent.h)
     void* field_0x280;   // the effects and parts the actor shows (fn_7101152988, fn_7101152b90)
     u8 pad_0x288[0x8];
-    void* field_0x290;   // the target slot: its +0x40 is the UnkWeakHandle (game_s2/UnkWeakHandle.h) of the target
+    void* field_0x290;   // the target slot: its +0x40 is the WeakHandle (game_s2/WeakHandle.h) of the target
     void* field_0x298;
     UnkCollisionContainer* field_0x2a0;  // the collision container (game/UnkCollisionRecord.h)
     void* field_0x2a8;

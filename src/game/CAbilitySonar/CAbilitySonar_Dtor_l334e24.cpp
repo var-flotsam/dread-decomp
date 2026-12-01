@@ -9,7 +9,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU32.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a235c0[];  // CAbilitySonar's vtable

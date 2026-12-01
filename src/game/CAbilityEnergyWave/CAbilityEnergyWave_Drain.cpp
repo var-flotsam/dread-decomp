@@ -11,7 +11,7 @@ struct UnkTarget429 {
 };
 
 void fn_710030171c(CAbilityComponent* self, f32 amount) {
-    UnkWeakHandle* life = self->life;
+    WeakHandle* life = self->life;
     if (life == nullptr) {
         return;
     }

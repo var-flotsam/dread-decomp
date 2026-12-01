@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkChargeEntry_ovb0016.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -42,7 +42,7 @@ struct UnkAutclastChargeAttack_l3b7b54 {
     UnkWords12_l3b7b54 field_0x28;
     void** listener_vtable;  // 0x38
     UnkWords16_l3b7b54 field_0x40;
-    UnkWeakHandle* listener_ref;  // 0x50
+    WeakHandle* listener_ref;  // 0x50
     UnkHalves22_l3b7b54 field_0x58;
     u32 field_0x70;
     u32 field_0x74;

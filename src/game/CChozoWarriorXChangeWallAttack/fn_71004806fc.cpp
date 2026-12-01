@@ -8,7 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "types.h"
 #include "game/CAbilityGhostAura.h"
@@ -75,10 +75,10 @@ void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     link->context = self;
     link->callback = fn_7100481424;
     UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(owner + 0x220);
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

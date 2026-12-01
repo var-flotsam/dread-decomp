@@ -12,7 +12,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -75,7 +75,7 @@ struct UnkInfesterShockWave_l5cfa94 {
     f32 field_0x130;
     f32 field_0x134;
     u8 pad_0x138[0x50];
-    UnkWeakHandle* source;  // 0x188
+    WeakHandle* source;  // 0x188
     u8 field_0x190;
     u8 pad_0x191[0x1f];
     u8 name_raw[0x8];  // 0x1b0: a CStrId

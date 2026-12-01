@@ -8,7 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkManager_71726af468.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::UnkTunable;
@@ -99,8 +99,8 @@ struct UnkHecathonAI_l5a9a04 {
     bool field_0x147d2;
     bool field_0x147d3;
     u8 pad_0x147d4[0x4];
-    UnkWeakHandle* field_0x147d8;
-    UnkWeakHandle* field_0x147e0;
+    WeakHandle* field_0x147d8;
+    WeakHandle* field_0x147e0;
 };
 static_assert(__builtin_offsetof(UnkHecathonAI_l5a9a04, link_0x14720) == 0x14720, "layout");
 static_assert(__builtin_offsetof(UnkHecathonAI_l5a9a04, field_0x147c8) == 0x147c8, "layout");

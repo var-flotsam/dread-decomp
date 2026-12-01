@@ -81,8 +81,7 @@ __attribute__((noinline)) void fn_7100ca9380(UnkBTObserverEntry_ovb0055* self, U
     self->field_0x78 = other->field_0x78;
     for (void*** it = other->links.data, ***end = other->links.data + other->links.count; it != end; ++it) {
         void** slot = *it;
-        // Stored untyped: the original reloads the count afterwards.
-        __builtin_memcpy(slot, &self, sizeof(self));
+        *slot = self;
         self->links.PushBack(slot);
     }
     other->links.count = 0;

@@ -3,6 +3,7 @@
 // with the game's slow motion for the player) and copies its transform out. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
@@ -10,17 +11,13 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreJumpTrack.h"
 #include "types.h"
 
 struct UnkMorphBallMovement_01d8;
 struct UnkGroundPlayer_b52;
 struct UnkContact_ovb0048;
 
-// What the ignore-jump track's record holds: whether the track says to keep ignoring the jump.
-struct UnkIgnoreJumpRecord_l9e13b4 {
-    u8 pad_0x0[0x18];
-    bool ignore;
-};
 
 struct UnkOwner_l9e13b4 {
     u8 pad_0x0[0x220];
@@ -104,7 +101,6 @@ UnkVec3f fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_71009e1714(UnkSamusMovement_l9e13b4* self, f32 dt);
 bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* self);
 void fn_71009e244c(UnkSamusMovement_l9e13b4* self, f32 dt);
-void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);
 void fn_71010db628(UnkSamusMovement_l9e13b4* self, f32 dt);
 void fn_71009e2778(UnkSamusMovement_l9e13b4* self, UnkBody_l9e13b4* body);
 void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const UnkVec3f* side);
@@ -141,7 +137,7 @@ void fn_71009e13b4(UnkSamusMovement_l9e13b4* self, f32 dt) {
         UnkAnimationComponent* animation;
         if (self->owner && (animation = self->owner->animation) &&
             (fn_710117b08c(animation, &query), query.result)) {
-            self->jump.ignore_jump = reinterpret_cast<UnkIgnoreJumpRecord_l9e13b4*>(query.result)->ignore;
+            self->jump.ignore_jump = static_cast<CCharClassIgnoreJumpTrack*>(query.result)->bBufferInput;
         } else {
             bool react = fn_71009e9bb8(self);
             self->jump.ignore_jump = false;

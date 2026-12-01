@@ -10,7 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCoreXAI_A2_b73;
@@ -29,7 +29,7 @@ struct UnkCoreXSource_A2_b73 {
 
 struct UnkCoreXQuery_A2_b73 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle** field_0x8;
+    WeakHandle** field_0x8;
     u32 field_0x10;
 };
 UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
@@ -75,7 +75,7 @@ void fn_71004d99d4(UnkCoreXAI_A2_b73* self) {
     fn_71003aff64(self, 1, 0);
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(self)) {
         if (query->field_0x10 == 1) {
-            if (UnkWeakHandle* handle = *query->field_0x8) {
+            if (WeakHandle* handle = *query->field_0x8) {
                 if (auto* source = reinterpret_cast<UnkCoreXSource_A2_b73*>(handle->target)) {
                     if (source->field_0x60)
                         (*reinterpret_cast<void (***)(UnkCoreXSource_A2_b73*)>(source))[0x98 / 8](source);
@@ -110,10 +110,10 @@ void fn_71004d99d4(UnkCoreXAI_A2_b73* self) {
     UnkCoreXLink_A2_b73* link = &state->link;
     link->context = self;
     link->callback = fn_71004db7f8;
-    if (UnkWeakHandle* handle = state->handle.handle) {
+    if (WeakHandle* handle = state->handle.handle) {
         if (UnkWeakTarget* t = handle->target)
             fn_710117b3f0(t, link);
-        if (UnkWeakHandle* p = state->handle.handle) {
+        if (WeakHandle* p = state->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             state->handle.handle = nullptr;

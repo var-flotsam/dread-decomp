@@ -14,7 +14,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -87,15 +87,15 @@ inline f32 Clamp(const f32& v, const f32& lo, const f32& hi) {
     return v;
 }
 
-// The weak handle of `target`, created on first use (as GetWeakHandle, game_s2/UnkWeakHandle.h, with the
+// The weak handle of `target`, created on first use (as GetWeakHandle, game_s2/WeakHandle.h, with the
 // new handle's vtable set last).
-inline UnkWeakHandle* HandleOf(UnkWeakTarget* target) {
-    UnkWeakHandle** slot = target->vf_0x28();
+inline WeakHandle* HandleOf(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
     if (!slot)
         return nullptr;
-    UnkWeakHandle* handle = *slot;
+    WeakHandle* handle = *slot;
     if (!handle) {
-        handle = static_cast<UnkWeakHandle*>(fn_71000839a0(0x18, 0x3e));
+        handle = static_cast<WeakHandle*>(fn_71000839a0(0x18, 0x3e));
         handle->ref_count = 0;
         handle->target = target;
         *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
@@ -138,7 +138,7 @@ void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
         UnkWeakTarget* shard = reinterpret_cast<UnkWeakTarget*>(fn_710119438c(
             factory, text, &g_unk_71726c9df8, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
 
-        UnkWeakHandle* handle = HandleOf(shard);
+        WeakHandle* handle = HandleOf(shard);
         if (!handle)
             continue;
         ++handle->ref_count;

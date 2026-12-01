@@ -12,7 +12,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkUsableKeys.h"
 #include "game/CSamusInteractMovementState/CParams.h"
 #include "types.h"
@@ -85,7 +85,7 @@ struct UnkAp_la6e8a4 {
     u8 pad_0x0[0x30];
     UnkApOwner_la6e8a4* owner;  // 0x30
     u8 pad_0x38[0xe8 - 0x38];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x100 - 0xf0];
     UnkSmMachine_A5_b73 machine;  // 0x100
 };
@@ -97,7 +97,7 @@ bool fn_7100a6e8a4(UnkAp_la6e8a4* self, UnkApUser_la6e8a4* user, const char* con
     UnkApOwner_la6e8a4* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix;
-        __builtin_memset(&matrix, 0, sizeof(matrix));
+        matrix = {};
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;

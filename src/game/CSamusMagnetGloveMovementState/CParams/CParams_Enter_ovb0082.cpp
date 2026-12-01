@@ -86,7 +86,7 @@ void fn_71009ab200(UnkMagnetEnterState_ovb0082* self, u32 arg) {
     }
     const UnkAssignedSlot* from = reinterpret_cast<const UnkAssignedSlot*>(&self->field_0x1f0);
     self->movement->field_0x200 = self->source->field_0xc0 + 1.1920929e-07f;
-    self->field_0x1a8 = *reinterpret_cast<f32*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x2444);
+    self->field_0x1a8 = g_unk_7101d47310->field_0x2444;
     self->field_0x1ac = *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_717273c650) + 0x3c);
     fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(&self->field_0x1b0), from);
     self->field_0x1b8 = self->field_0x1e4;

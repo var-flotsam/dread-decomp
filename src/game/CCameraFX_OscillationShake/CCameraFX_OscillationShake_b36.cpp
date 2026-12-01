@@ -9,5 +9,5 @@
 
 void CCameraFX_OscillationShake::refl_Construct(void* obj) {
     CCameraFX_OscillationShake* self = new (obj) CCameraFX_OscillationShake();
-    self->vf_0x18();
+    self->ApplyDefaultValues();
 }
