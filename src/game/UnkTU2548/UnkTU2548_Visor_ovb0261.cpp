@@ -3,6 +3,7 @@
 // HUD's size and position values. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/math/CVector.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkRenderManager.h"

@@ -4,6 +4,7 @@
 #include "../../../lib/lua/lauxlib.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "../../../src/game_s7/UnkPropBagS7.h"

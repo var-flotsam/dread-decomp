@@ -6,7 +6,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StrIdInline;
 
 // Zeroed, then the diagonal set in reverse (the order the original stores).
 static inline void SetIdentity(UnkMatrix44* m) {

@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkBossAIComponent.h"

@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

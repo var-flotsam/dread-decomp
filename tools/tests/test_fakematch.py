@@ -56,6 +56,33 @@ class ScanTest(unittest.TestCase):
                                       (8, "inlining", "Helper"), (9, "inlining", "fn_7100000300"),
                                       (12, "inlining", "fn_7100000400")])
 
+    def test_tags_of_a_header_s_inlining_definitions(self):
+        header = ("struct Tag {};\nstruct Other {};\nstruct Id {\n    Id(Tag, const char* s);\n};\n"
+                  "// struct Commented {};\n"
+                  "__attribute__((always_inline)) inline Id::Id(Tag, const char* s) : p(s) {}\n"
+                  "__attribute__((always_inline)) void Use(Other o);\n"
+                  "inline void Plain(Other o) {}\n")
+        self.assertEqual(fakematch.inline_tags([header]), {"Tag"})
+
+    def test_building_a_tag_calls_the_header_s_inlining_definition(self):
+        src = ("using ns::Tag;\n"
+               "void fn_7100000100() {\n    Id a(Tag(), \"a\");\n}\n"
+               "void fn_7100000200(Tag t) {\n    Id b(ns::Tag{}, nullptr);\n}\n"
+               "void fn_7100000300() {\n    Id c(\"Tag()\");\n}\n")
+        hits = [(h.line, h.kind, h.function) for h in fakematch.scan_text("x.cpp", src, {"Tag"})]
+        self.assertEqual(hits, [(3, "inlining", "fn_7100000100"), (6, "inlining", "fn_7100000200")])
+
+    def test_a_tag_in_a_type_of_the_file_steers_the_functions_that_build_one(self):
+        src = ("struct Tip {\n    Id id;\n    Tip() : id(Tag(), nullptr) {}\n};\n"
+               "void fn_7100000100(TipList* list) {\n    Tip tip;\n    Add(list, tip);\n}\n"
+               "void fn_7100000200(Tip* tip, const Tip& other) {\n    *tip = other;\n}\n"
+               "void fn_7100000300(TipList* list) {\n    Grow(list);\n}\n")
+        hits = [(h.line, h.kind, h.function) for h in fakematch.scan_text("x.cpp", src, {"Tag"})]
+        self.assertEqual(hits, [(3, "inlining", "Tip::(member)"), (6, "inlining", "fn_7100000100")])
+
+    def test_the_string_id_tag_is_found_in_the_headers(self):
+        self.assertIn("StrIdInline", fakematch.header_tags())
+
     def test_an_inlining_attribute_steers_the_headline(self):
         import progress
         self.assertIn("inlining", progress.STEERING)

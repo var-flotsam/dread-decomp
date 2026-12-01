@@ -152,7 +152,9 @@ class Parse(unittest.TestCase):
         self.assertEqual(src.split("\n")[1:-1], [
             '    CVariable* field0 = AddReflectedField(cls, CStrId("speed", true), fn_7100005178(), 0x18, -1, -1);',
             f"    field0->attrs.Add<u32>(fn_{KEY:x}(), 0x7u);"])
-        self.assertEqual(decls, [f"const base::reflection::AttributeKey& fn_{KEY:x}();"])
+        # the field's value-type getter is declared too (no header declares it by address)
+        self.assertEqual(decls, ["const base::reflection::CType* fn_7100005178();",
+                                 f"const base::reflection::AttributeKey& fn_{KEY:x}();"])
 
     def test_field_named_by_collection_key(self):
         for addr, name in ((0x7101D5A450, "KeyFieldName"), (0x7101D5A458, "ElementFieldName"), (0x7101000010, None)):

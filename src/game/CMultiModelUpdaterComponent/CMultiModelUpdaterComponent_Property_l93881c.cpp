@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "types.h"
 

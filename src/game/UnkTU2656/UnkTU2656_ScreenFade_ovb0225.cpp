@@ -3,6 +3,7 @@
 // layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/UnkFadeTarget.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"

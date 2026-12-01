@@ -3,6 +3,7 @@
 // handler (fn_71010c4250). Names and layouts are placeholders.
 #include "../../game_s7/UnkPropS7.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkComponent.h"

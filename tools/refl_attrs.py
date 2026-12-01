@@ -73,6 +73,9 @@ NOT_KEYS = {GET_ATTRS, ADD_ATTR, ADD_FIELD, ADD_FUNCTION, CSTRID_CTOR, CSTRID_RE
             TUNABLE_REGISTRY_CTOR, CRNT_CTOR, CRNT_COPY, CRNT_DTOR, CFP_CTOR, HASH, RESIZE_PARAM_ATTRS,
             ENSURE_POOL, GUARD_ACQUIRE, POOL_LOOKUP, POOL_INSERT, LIST_CTOR}
 # Value type getter -> C++ type, as in ValueType (base/reflection/ReflectedAttributes.h).
+# VALUE_TYPES_DECLARED: no header declares these by address any more (UnkReflTypeOf.h is gone), so a function that
+# calls one declares it as it does any other type getter; tools/gen_reflection.py's types_by_type writes the call
+# by its type and drops the declaration.
 VALUE_TYPES = {0x7100005178: "u32", 0x7100014768: "s32", 0x71000081E8: "const char*", 0x7100009658: "base::global::CStrId",
                0x710000ABBC: "f32", 0x710000D228: "bool",
                0x7100024504: "base::math::CVector2D", 0x71000246E4: "base::math::CVector3D",
@@ -661,9 +664,8 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                 if stores or k >= n or evs[k].kind != "bl" or evs[k].target in NOT_KEYS:
                     return None
                 ret_getter = evs[k].target
-                if ret_getter not in VALUE_TYPES:
-                    ret = "base::reflection::CClass" if ret_getter in class_getters else "base::reflection::CType"
-                    decls.append(f"const {ret}* fn_{ret_getter:x}();")
+                ret = "base::reflection::CClass" if ret_getter in class_getters else "base::reflection::CType"
+                decls.append(f"const {ret}* fn_{ret_getter:x}();")   # a value type's too (VALUE_TYPES_DECLARED)
                 ret_expr = f"fn_{ret_getter:x}()"
                 k = take_values(k + 1)
             flags = [v[1][1] for v in stores if v[0] == "u16store"]
@@ -711,9 +713,8 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             type_getter = evs[j].target
             if type_getter in NOT_KEYS:
                 return None
-            if type_getter not in VALUE_TYPES:
-                ret = "base::reflection::CClass" if type_getter in class_getters else "base::reflection::CType"
-                decls.append(f"const {ret}* fn_{type_getter:x}();")
+            ret = "base::reflection::CClass" if type_getter in class_getters else "base::reflection::CType"
+            decls.append(f"const {ret}* fn_{type_getter:x}();")   # a value type's too (VALUE_TYPES_DECLARED)
             type_expr = f"fn_{type_getter:x}()"
             j, vals = next_bl(j + 1)
             if j >= n or vals or evs[j].target != ADD_FIELD:
@@ -940,9 +941,8 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
     decls: list[str] = []
 
     def getter_expr(t: int) -> str:
-        if t not in VALUE_TYPES:
-            kind = "base::reflection::CClass" if t in class_getters else "base::reflection::CType"
-            decls.append(f"const {kind}* fn_{t:x}();")
+        kind = "base::reflection::CClass" if t in class_getters else "base::reflection::CType"
+        decls.append(f"const {kind}* fn_{t:x}();")   # a value type's too (VALUE_TYPES_DECLARED)
         return f"fn_{t:x}()"
 
     def type_expr(fact: tuple | None) -> str | None:
@@ -1053,8 +1053,11 @@ def _compile(version: str, candidates: dict[int, tuple[list[str], str]], workdir
             if line not in seen:
                 seen.add(line)
                 decls.append(line)
-    # The global tunable manager's helper, which registrations call (base/tunable/CTunableManager.h).
-    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"'] + decls + [s for _, s in candidates.values()]
+    # The global tunable manager's helper, which registrations call (base/tunable/CTunableManager.h), and the
+    # string-id constructors defined inline (base/global/StrIdInline.h), which default values build: the
+    # generator includes each only in the files that use it (gen_reflection.with_final_includes).
+    text = PRELUDE + ['#include "base/tunable/CTunableManager.h"', '#include "base/global/StrIdInline.h"'] + decls \
+        + [s for _, s in candidates.values()]
     src.write_text("\n".join(text) + "\n", encoding="utf-8")
     r = subprocess.run(buildcfg.cxx_command(src, obj), capture_output=True, text=True)
     if r.returncode != 0:

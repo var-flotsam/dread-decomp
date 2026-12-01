@@ -7,6 +7,7 @@
 #include "base/UnkVtableList.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
 #include "game/UnkTU56.h"
 #include "types.h"

@@ -16,11 +16,8 @@ using base::reflection::ClassOf;
 using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
-#include "base/reflection/CPointerType.h"
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace game::logic::collision { class CShape; }
-extern template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::CShape*>::Get();
 
 // CLogicShapeComponent
 const base::reflection::CType* fn_7100913068();
