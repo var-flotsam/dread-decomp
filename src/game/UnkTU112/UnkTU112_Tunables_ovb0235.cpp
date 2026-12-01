@@ -113,7 +113,7 @@ UnkTunableLine fn_710013a828(const UnkTunableReflValue* value);  // the value as
 
 static inline __attribute__((always_inline)) UnkTunableLine EmptyLine() {
     UnkTunableLine line;
-    line = g_unk_7101d58d10;
+    line = g_empty_rnt_string;
     return line;
 }
 

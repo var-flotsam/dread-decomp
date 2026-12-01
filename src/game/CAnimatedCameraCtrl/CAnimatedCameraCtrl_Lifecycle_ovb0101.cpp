@@ -238,7 +238,7 @@ void fn_71010e8ff8(UnkAnimatedCameraEnd_b0101* self) {
     if (self->field_0x5a0.data != &g_string_pool->empty)
         fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(), false);
     if (self->script.data && *self->script.data) {
-        const char* args = g_unk_7101d58d10.data;
+        const char* args = g_empty_rnt_string.data;
         fn_7100000790(self->script.data, args ? args : g_empty_text);
     }
     if (self->on_end.fn) {

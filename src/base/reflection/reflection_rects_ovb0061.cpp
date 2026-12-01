@@ -218,14 +218,14 @@ struct UnkRectColor_ovb0061 {
     UnkRectColor_ovb0061(const UnkRectColor_ovb0061& o) : r(o.r), g(o.g), b(o.b), a(o.a) {}
 };
 
-// The name, a copy of g_unk_7101d58d10 (fn_710007ea60).
+// The name, a copy of g_empty_rnt_string (fn_710007ea60).
 struct UnkRectName_ovb0061 {
     union {
         base::global::CRntString str;
     };
     UnkRectName_ovb0061() {
         CRntString_CopyConstruct(reinterpret_cast<base::UnkNamedEntry*>(&str),
-                      reinterpret_cast<const base::UnkNamedEntry*>(&g_unk_7101d58d10));
+                      reinterpret_cast<const base::UnkNamedEntry*>(&g_empty_rnt_string));
     }
     UnkRectName_ovb0061(const UnkRectName_ovb0061& o) {
         CRntString_CopyConstruct(reinterpret_cast<base::UnkNamedEntry*>(&str), reinterpret_cast<const base::UnkNamedEntry*>(&o.str));
@@ -352,5 +352,5 @@ void fn_710020002c(UnkRectOwner_ovb0061* self, UnkRectView_ovb0061** view) {
         (*view)->Delete();
         *view = nullptr;
     }
-    CRntString_Assign(&self->name.str, &g_unk_7101d58d10);
+    CRntString_Assign(&self->name.str, &g_empty_rnt_string);
 }

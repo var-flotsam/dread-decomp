@@ -168,8 +168,8 @@ bool fn_7100fc4640(UnkSaveSystem_fc4640* self, const CRntString* path, UnkSaveSl
     }
     slot->valid = ok;
     if (ok) {
-        CRntString_Assign(&slot->field_0x60, &g_unk_7101d58d10);
-        CRntString_Assign(&slot->field_0x90, &g_unk_7101d58d10);
+        CRntString_Assign(&slot->field_0x60, &g_empty_rnt_string);
+        CRntString_Assign(&slot->field_0x90, &g_empty_rnt_string);
         UnkString100_fc4640 name;
         const base::global::CStrId& section = GameManagerIdTable().field_0x1148;
         const UnkQualifiedId& id = Qid(g_unk_7172758cb0);

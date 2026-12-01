@@ -232,7 +232,7 @@ void fn_71011f46a0(UnkGuiModel3D_ovb0109* self) {
             UnkModelUpdaterView_ovb0109* updater = self->entity->updater;
             updater->frame = state->frame;
             fn_7101171a08(reinterpret_cast<UnkModelUpdater_ovb0032*>(updater), &self->model_path,
-                          &g_unk_7101d58d10);
+                          &g_empty_rnt_string);
             fn_71002325f8(self->entity);
             fn_710023272c(self->entity);
         }

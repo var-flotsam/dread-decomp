@@ -51,7 +51,7 @@ void fn_7100a7b494(UnkShipRechargeDef* def) {
     fn_710007e6c4(&self->sCanNotUseID);
     fn_710007e6c4(&self->sUseSuccessMessage);
     for (CStrId& id : self->field_0xe8)
-        CStrId_ConstructFromRntString(&id, g_unk_7101d58d10, true);
+        CStrId_ConstructFromRntString(&id, g_empty_rnt_string, true);
     InitEmpty(&self->sUseReadyToSaveBackgroundAction);
     new (&self->sSaveSoundID) CFilePathStrId();
     new (&self->sStartLevelMusicID) CFilePathStrId();
