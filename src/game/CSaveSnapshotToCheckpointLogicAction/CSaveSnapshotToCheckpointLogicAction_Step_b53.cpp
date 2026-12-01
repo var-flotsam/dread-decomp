@@ -61,8 +61,9 @@ void CSaveSnapshotToCheckpointLogicAction_ForwardSnapshotCheckpointAndStartPoint
         self->state = 2;
     }
     const char* text = "";
-    if (base::UnkRefCounted* target = self->handle.ptr) {
-        auto* actor = *reinterpret_cast<UnkSnapshotActor_b53**>(reinterpret_cast<char*>(target) + 0x10);
+    if (UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(self->handle.ptr)) {
+        // The weak handle's target is the actor.
+        auto* actor = reinterpret_cast<UnkSnapshotActor_b53*>(handle->target);
         if (actor) {
             const char* t = Text(actor->name);
             text = t ? t : "";

@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 import name_batch as nb
+import name_prefix_check as npc
 
 
 class FakeTree:
@@ -283,6 +285,15 @@ class FakeBatches:
         return iter(self._results)
 
 
+def gate_ctx(files=None, wanted=(), callers=None, units=None):
+    """A made-up tools/name_prefix_check.py context: CFoo (0x10 bytes) and CBar (0x40), no virtual tables."""
+    cl = npc.load_classes([{"type": "CFoo", "kind": "class", "parent": "", "size": "0x10"},
+                           {"type": "CBar", "kind": "class", "parent": "", "size": "0x40"}])
+    units = units or {}
+    return npc.Context(cl, npc.subclass_counts(cl), npc.Tables([], {}), npc.Sources(files or {}, set(wanted)), {},
+                       lambda a: units.get(a), callers or {}, {})
+
+
 def fake_client(batches):
     return SimpleNamespace(messages=SimpleNamespace(batches=batches))
 
@@ -394,7 +405,7 @@ class FetchAndApply(StateDir):
             calls.append((addr, name, reason))
             return SimpleNamespace(returncode=0, stdout="", stderr="")
 
-        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner), 0)
+        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, gate=gate_ctx()), 0)
         first = info["items"][0]
         self.assertEqual(calls, [(first["address"], first["name"], first["evidence"])])
         report = (nb.STATE / "r1" / "apply.md").read_text(encoding="utf-8")
@@ -425,7 +436,7 @@ class FetchAndApply(StateDir):
 
         args = SimpleNamespace(run="r2", branch=None, proposals=str(nb.STATE / "p1" / "proposals.csv"),
                                dry_run=True, effort="high", cache_ttl="5m")
-        self.assertEqual(nb.cmd_build_review(args, tree_factory=factory, members=members), 0)
+        self.assertEqual(nb.cmd_build_review(args, tree_factory=factory, members=members, gate=gate_ctx()), 0)
         reqs = nb.read_jsonl(nb.STATE / "r2" / "requests.jsonl")
         self.assertEqual(len(reqs), 1)
         tail = reqs[0]["params"]["messages"][0]["content"][-1]["text"]
@@ -629,14 +640,14 @@ class Safety(StateDir):
             w.writeheader()
             w.writerow({**{c: "" for c in nb.VERDICT_COLUMNS}, "address": info["items"][0]["address"],
                         "name": "CFoo_Other", "verdict": "right", "evidence_true": "yes", "stated_evidence": "e"})
-        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}), 0)
+        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}, gate=gate_ctx()), 0)
         self.assertEqual(calls, [info["items"][1]["address"]])
         self.assertIn("approved by run `r0`", (nb.STATE / "r1" / "apply.md").read_text(encoding="utf-8"))
         # An edited verdicts.csv no longer matches results.jsonl: refused, nothing renamed.
         vpath = nb.STATE / "r1" / "verdicts.csv"
         vpath.write_text(vpath.read_text(encoding="utf-8").replace(",right,", ",wrong,", 1), encoding="utf-8")
         calls.clear()
-        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}), 1)
+        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}, gate=gate_ctx()), 1)
         self.assertEqual(calls, [])
 
     def test_qualified_lookup_does_not_take_another_class(self):
@@ -662,6 +673,217 @@ class Safety(StateDir):
                            factory=lambda **kw: self.fail("built"))
         self.assertIn("proxy.example", str(cm.exception))
         self.assertNotIn("fake-secret", str(cm.exception))
+
+
+# The class-prefix gate (Brief E): made-up sources whose placeholders give each evidence class.
+GATED = """\
+struct UnkView {
+    int a;  // 0x0
+    int b;  // 0x8
+};
+struct UnkList;
+
+void fn_7100000100(CFoo* self) { self->field_0x8 = 0; }
+void fn_7100000200(UnkList* list, int n) { (void)list; (void)n; }
+void fn_7100000300(UnkView* self) { self->field_0x8 = 1; }
+void fn_7100000400(UnkView* self) { self->field_0x4 = 2; }
+"""
+GATED_FILES = {"src/game/CFoo/CFoo.cpp": GATED}
+PLACEHOLDERS = ("fn_7100000100", "fn_7100000200", "fn_7100000300", "fn_7100000400")
+
+
+class PrefixGate(StateDir):
+    def ctx(self):
+        return gate_ctx(GATED_FILES, PLACEHOLDERS, callers={0x7100000300: [0x7100000900]},
+                        units={0x7100000900: (12, None, ["CBar"])})
+
+    def proposals(self, run, rows, second=False):
+        d = nb.STATE / run
+        d.mkdir(parents=True)
+        with (d / "proposals.csv").open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=nb.PROPOSAL_COLUMNS, lineterminator="\n")
+            w.writeheader()
+            for addr, name in rows:
+                w.writerow({"custom_id": f"prop-{addr[2:]}", "address": addr, "placeholder": f"fn_{addr[2:]}",
+                            "class": "CFoo", "rev": "r", "decision": "name", "name": name,
+                            "evidence": f"facts about {name} (reads iCount)", "reason": "r", "status": "ok",
+                            "unit": ""})
+        (d / "meta.json").write_text(json.dumps({"kind": "propose", "items": [],
+                                                 **({"second_of": "r0"} if second else {})}))
+        return d / "proposals.csv"
+
+    def build(self, run, proposals):
+        args = SimpleNamespace(run=run, branch=None, proposals=str(proposals), dry_run=True, effort="high",
+                               cache_ttl="5m", version=None)
+        return nb.cmd_build_review(args, tree_factory=lambda rev: FakeTree(GATED_FILES, rev), members=members,
+                                   gate=self.ctx())
+
+    ROWS = [("0x7100000100", "CFoo_ClearCount"),      # (b): typed CFoo*, reaches 0x9 of 0x10
+            ("0x7100000200", "CFoo_ReserveEntries"),  # (d) with container-verb: rejected
+            ("0x7100000300", "CFoo_SetFlag"),         # (d), view fits: evidence review
+            ("0x7100000400", "SetViewWord")]          # no class prefix: reviewed as before
+
+    def test_gate_of_each_class(self):
+        row = lambda ev, *flags: npc.Row(0x10, "CFoo_X", "CFoo", ev, list(flags))
+        self.assertEqual(nb.gate_of(None)[0], "none")
+        for ev in ("a", "b", "c", "ab"):
+            self.assertEqual(nb.gate_of(row(ev, "container-verb"))[0], "review")   # evidence outranks flags
+        self.assertEqual(nb.gate_of(row("d", "view-fits"))[0], "evidence")
+        self.assertEqual(nb.gate_of(row("d", "no-caller-in-unit(3)", "no-definition"))[0], "evidence")
+        for flag in ("container-verb", "container-ctor", "view-unsized", "exceeds-class-size(0x20>0x10)",
+                     "table-conflict:CBar", "typed-as:CBar", "more-tables-than-subclasses(3>1)", "ambiguous-class(2)"):
+            gate, why = nb.gate_of(row("d", "in-table", flag))
+            self.assertEqual(gate, "reject", flag)
+            self.assertIn(flag, why)
+
+    def test_proposals_are_classified_with_one_index_per_run(self):
+        built = []
+
+        def context(version, defined_as):
+            built.append((version, defined_as))
+            return self.ctx()
+
+        args = SimpleNamespace(run="r1", branch=None, proposals=str(self.proposals("p1", self.ROWS)), dry_run=True,
+                               effort="high", cache_ttl="5m", version="2.1.0")
+        with mock.patch.object(nb, "gate_context", context):
+            self.assertEqual(nb.cmd_build_review(args, tree_factory=lambda rev: FakeTree(GATED_FILES, rev),
+                                                 members=members), 0)
+        self.assertEqual(built, [("2.1.0", set(PLACEHOLDERS))])
+        meta = json.loads((nb.STATE / "r1" / "meta.json").read_text())
+        self.assertEqual({m["address"]: m["evidence_class"] for m in meta["items"]},
+                         {"0x7100000100": "b", "0x7100000300": "d", "0x7100000400": "none"})
+        self.assertEqual(meta["gate"], {"a": 0, "b": 1, "c": 0, "d": 2, "none": 1, "rejected": 1,
+                                        "evidence_review": 1, "second_offered": 1})
+
+    def test_a_proposal_without_version_is_refused(self):
+        args = SimpleNamespace(run="r1", branch=None, proposals=str(self.proposals("p1", self.ROWS)), dry_run=True,
+                               effort="high", cache_ttl="5m", version=None)
+        with self.assertRaises(SystemExit):
+            nb.cmd_build_review(args, tree_factory=lambda rev: FakeTree(GATED_FILES, rev), members=members)
+
+    def test_rejected_before_review_recorded_and_offered_a_second_proposal(self):
+        self.assertEqual(self.build("r1", self.proposals("p1", self.ROWS)), 0)
+        reqs = nb.read_jsonl(nb.STATE / "r1" / "requests.jsonl")
+        self.assertEqual(len(reqs), 3)
+        self.assertNotIn("rev-7100000200", [r["custom_id"] for r in reqs])
+        with (nb.STATE / "r1" / "gate.csv").open(newline="", encoding="utf-8") as fh:
+            gate = {r["address"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(gate["0x7100000200"]["gate"], "reject")
+        self.assertIn("container-verb", gate["0x7100000200"]["reason"])
+        self.assertIn("offered a second proposal", gate["0x7100000200"]["reason"])
+        self.assertEqual(gate["0x7100000300"]["gate"], "evidence")
+        meta = json.loads((nb.STATE / "r1" / "meta.json").read_text())
+        self.assertEqual(meta["second_run"], "r1-second")
+        self.assertEqual([r["address"] for r in meta["rejected"]], ["0x7100000200"])
+        second = nb.read_jsonl(nb.STATE / "r1-second" / "requests.jsonl")
+        self.assertEqual([r["custom_id"] for r in second], ["prop-7100000200"])
+        text = second[0]["params"]["messages"][0]["content"][-1]["text"]
+        self.assertIn("A first proposal, CFoo_ReserveEntries, was rejected before review", text)
+        self.assertIn("no class prefix", text)
+        self.assertIn("container's own operation", text)
+        self.assertIn("decline", text)
+        smeta = json.loads((nb.STATE / "r1-second" / "meta.json").read_text())
+        self.assertEqual((smeta["kind"], smeta["second_of"], smeta["first_run"]), ("propose", "r1", "p1"))
+
+    def test_a_second_proposal_goes_through_the_same_gate_and_gets_no_third(self):
+        rows = [("0x7100000200", "CFoo_ReserveSlots"), ("0x7100000400", "ReserveEntryList")]
+        self.assertEqual(self.build("r2", self.proposals("r1-second", rows, second=True)), 0)
+        meta = json.loads((nb.STATE / "r2" / "meta.json").read_text())
+        self.assertEqual(meta["gate"]["rejected"], 1)
+        self.assertEqual(meta["gate"]["second_offered"], 0)
+        self.assertNotIn("second_run", meta)
+        self.assertFalse((nb.STATE / "r2-second").exists())
+        self.assertEqual([m["address"] for m in meta["items"]], ["0x7100000400"])
+        self.assertTrue(meta["items"][0]["second"])
+        self.assertIn("not offered again", (nb.STATE / "r2" / "gate.csv").read_text(encoding="utf-8"))
+
+    def test_class_d_review_shows_the_evidence_and_asks_for_this(self):
+        self.build("r1", self.proposals("p1", self.ROWS))
+        reqs = {r["custom_id"]: r for r in nb.read_jsonl(nb.STATE / "r1" / "requests.jsonl")}
+        d = reqs["rev-7100000300"]["params"]
+        text = d["messages"][0]["content"][-1]["text"]
+        self.assertIn("Evidence check", text)
+        self.assertIn("CFoo's reflected size: 0x10 bytes", text)
+        self.assertIn("`UnkView *`; its view shows offsets up to 0x9", text)
+        self.assertIn("1 direct caller(s), in unit 12 (CBar)", text)
+        self.assertIn("flags: view-fits", text)
+        self.assertIn("say in `about_this`", text)
+        schema = d["output_config"]["format"]["schema"]
+        self.assertEqual(sorted(schema["properties"])[0], "about_this")   # first, even with the keys sorted
+        self.assertEqual(list(schema["properties"])[0], "about_this")
+        self.assertIn("about_this", schema["required"])
+        # Classes (a) to (c), and a name with no class prefix, are reviewed as before.
+        for cid in ("rev-7100000100", "rev-7100000400"):
+            p = reqs[cid]["params"]
+            self.assertNotIn("Evidence check", p["messages"][0]["content"][-1]["text"])
+            self.assertEqual(p["output_config"]["format"]["schema"], nb.REVIEW_SCHEMA)
+
+    def test_right_without_this_counts_as_vague(self):
+        self.build("r1", self.proposals("p1", self.ROWS))
+        nb.cmd_submit(SimpleNamespace(run="r1", budget=180.0), client=fake_client(FakeBatches()))
+        nb.cmd_fetch(SimpleNamespace(run="r1"), client=fake_client(FakeBatches([
+            succeeded("rev-7100000300", {"about_this": "  ", "verdict": "right", "evidence_true": True, "reason": "ok"}),
+            succeeded("rev-7100000100", {"verdict": "right", "evidence_true": True, "reason": "ok"}),
+            succeeded("rev-7100000400", {"verdict": "right", "evidence_true": True, "reason": "ok"}),
+        ])))
+        with (nb.STATE / "r1" / "verdicts.csv").open(newline="", encoding="utf-8") as fh:
+            rows = {r["address"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(rows["0x7100000300"]["verdict"], "vague")
+        self.assertIn("without saying what `this` is", rows["0x7100000300"]["reason"])
+        self.assertEqual(rows["0x7100000100"]["verdict"], "right")   # not class d: no statement needed
+        info = json.loads((nb.STATE / "r1" / "meta.json").read_text())
+        good = [succeeded("rev-7100000300", {"about_this": "a CFoo: callers pass their CFoo", "verdict": "right",
+                                             "evidence_true": True, "reason": "ok"})]
+        self.assertEqual(nb.rows_from_results(info, good, "review")[0][1]["verdict"], "right")
+
+    def test_apply_refuses_a_name_in_the_reject_set_whatever_the_verdict(self):
+        reqs, meta = nb.build_requests("review", [
+            {"address": "0x7100000100", "name": "CFoo_ClearCount", "lookup": "fn_7100000100", "class": "CFoo",
+             "evidence": "clears iCount", "rev": "r"},
+            {"address": "0x7100000200", "name": "CFoo_ReserveEntries", "lookup": "fn_7100000200", "class": "CFoo",
+             "evidence": "reserves iCount entries", "rev": "r", "second": True}],
+            lambda it: FakeTree(GATED_FILES), members)
+        nb.write_run("r1", "review", reqs, meta, {"ttl": "5m", "gate": {"a": 0, "b": 1, "c": 0, "d": 1, "none": 0,
+                                                                       "rejected": 0, "second_offered": 0}})
+        nb.cmd_submit(SimpleNamespace(run="r1", budget=180.0), client=fake_client(FakeBatches()))
+        nb.cmd_fetch(SimpleNamespace(run="r1"), client=fake_client(FakeBatches([
+            succeeded(m["custom_id"], {"verdict": "right", "evidence_true": True, "reason": "ok"}) for m in meta])))
+        calls = []
+
+        def runner(addr, name, reason):
+            calls.append(name)
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}, gate=self.ctx()), 0)
+        self.assertEqual(calls, ["CFoo_ClearCount"])
+        report = (nb.STATE / "r1" / "apply.md").read_text(encoding="utf-8")
+        self.assertIn("refused by the class-prefix gate at apply", report)
+        self.assertIn("`CFoo_ReserveEntries`: no evidence", report)
+        self.assertIn("Class-prefix gate: a 0, b 1, c 0, d 1, none 0", report)
+        applied = json.loads((nb.STATE / "r1" / "applied.json").read_text())
+        self.assertEqual(applied, {"landed": 1, "second_landed": 0, "refused_by_gate": 1})
+
+    def test_apply_without_version_is_refused(self):
+        self.make_run("r1", n=1)
+        info = json.loads((nb.STATE / "r1" / "meta.json").read_text())
+        nb.cmd_submit(SimpleNamespace(run="r1", budget=180.0), client=fake_client(FakeBatches()))
+        nb.cmd_fetch(SimpleNamespace(run="r1"), client=fake_client(FakeBatches([
+            succeeded(info["items"][0]["custom_id"], {"verdict": "right", "evidence_true": True, "reason": "r"})])))
+        with self.assertRaises(SystemExit):
+            nb.cmd_apply(SimpleNamespace(run="r1"), runner=lambda *a: self.fail("renamed"), named={})
+
+    def test_cost_and_summaries_count_classes_rejections_and_landed_seconds(self):
+        self.build("r1", self.proposals("p1", self.ROWS))
+        out = sys.stdout.getvalue()
+        self.assertIn("gate: a 0, b 1, c 0, d 2, none 1; rejected before review 1, evidence review 1, second "
+                      "proposals offered 1", out)
+        (nb.STATE / "r1" / "applied.json").write_text(json.dumps({"landed": 2, "second_landed": 1}))
+        nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "r1", "kind": "review", "batch_id": "b1"})
+        sys.stdout.seek(0)
+        sys.stdout.truncate()
+        nb.cmd_cost(SimpleNamespace())
+        self.assertIn("gate: a 0, b 1, c 0, d 2, none 1; rejected before review 1, second proposals offered 1, "
+                      "second proposals landed 1", sys.stdout.getvalue())
 
 
 if __name__ == "__main__":

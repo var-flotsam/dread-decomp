@@ -33,7 +33,7 @@ void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n) {
 static inline __attribute__((always_inline)) void AppendAll_cu(base::global::CRntVector<UnkEntry_cu>* self,
                                                                const base::global::CRntVector<UnkEntry_cu>* other) {
     for (const UnkEntry_cu *it = other->data, *end = other->data + other->count; it != end; ++it)
-        AppendCallbackSetPairVectorEntry(self, it);
+        fn_710077a700(self, it);
 }
 
 void fn_710077a51c(base::global::CRntVector<UnkEntry_cu>* self, const base::global::CRntVector<UnkEntry_cu>* other) {

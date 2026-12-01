@@ -208,7 +208,7 @@ public:
 
 // Their first parameter is an empty object (passed in x0 with nothing set).
 struct UnkMovieEmpty_b50 : UnkLeftoverReg {};
-u32 DequeueMovieDecoderOutputBuffers(UnkMovieEmpty_b50 tag, UnkMovieEventOwner_b50* owner);
+u32 fn_7100223014(UnkMovieEmpty_b50 tag, UnkMovieEventOwner_b50* owner);
 void fn_710021b9e4(UnkMovieEventOwner_b50* owner);
 void ApplyQueuedEventHolderLinkRequests(UnkMovieUnit327_b50* self);
 
@@ -230,7 +230,7 @@ void RunMovieDecoderEventHandlerThread(UnkMovieWorker_b50* thread) {
             break;
         case 1:
             if (!(owner->field_0x40 & 2))
-                DequeueMovieDecoderOutputBuffers(UnkMovieEmpty_b50(), owner);
+                fn_7100223014(UnkMovieEmpty_b50(), owner);
             break;
         case 2:
             fn_710021b9e4(owner);
@@ -273,7 +273,7 @@ s32 fn_7100222f14(UnkMovieEmpty_b50, UnkMovieEventOwner_b50* owner) {
 
 // Kind 1: takes the decoder's ready output buffers (the first and then `remaining` more), each
 // handed to the stream; 0x2000 counts as success.
-u32 DequeueMovieDecoderOutputBuffers(UnkMovieEmpty_b50, UnkMovieEventOwner_b50* owner) {
+u32 fn_7100223014(UnkMovieEmpty_b50, UnkMovieEventOwner_b50* owner) {
     s32 index = -1;
     s64 time = 0;
     u32 flags = 0;

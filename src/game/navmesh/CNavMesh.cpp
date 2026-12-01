@@ -973,7 +973,7 @@ struct UnkNavMeshItemPair;
 void fn_71002b2f68(UnkNavMeshItem* self, u64 field_0x0, const CStrId& id, s32 field_0x10, bool flag,
                    const UnkNavMeshItemEntries* entries, const UnkNavMeshItemPair* pair, u16 field_0x1ec,
                    u8 field_0x1ee);
-void ReadNavMeshItemCellIds(UnkNavMeshItem* self, base::global::CRntFile* file);  // reads the item's data
+void fn_71002b3524(UnkNavMeshItem* self, base::global::CRntFile* file);  // reads the item's data
 
 struct alignas(8) UnkNavLoadItem {
     u8 raw[0x208];
@@ -1106,7 +1106,7 @@ static_assert(sizeof(UnkNavLoadPathRecord) == 0x108, "UnkNavLoadPathRecord layou
 
 struct UnkWordObject;
 void fn_7100279bac(base::global::CRntVector<UnkWordObject>* self, u32 capacity, u32 flags);  // constructor
-void PushBackNavMeshRecordCopy(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value);
+void fn_7100279ca0(base::global::CRntVector<UnkWordObject>* self, const UnkWordObject* value);
 static inline base::global::CRntVector<UnkWordObject>* AsWordObjects(base::global::CRntVector<UnkNavLoadPathRecord>* v) {
     return reinterpret_cast<base::global::CRntVector<UnkWordObject>*>(v);
 }
@@ -1457,7 +1457,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     rec.data.field_0x2 = cell;
                     ReadRecordBody(&rec.data, f);
                     ReadRecordTail(&rec.data, f);
-                    PushBackNavMeshRecordCopy(AsWordObjects(SlotAt<base::global::CRntVector<UnkNavLoadPathRecord>>(cells, cell)),
+                    fn_7100279ca0(AsWordObjects(SlotAt<base::global::CRntVector<UnkNavLoadPathRecord>>(cells, cell)),
                                   reinterpret_cast<const UnkWordObject*>(&rec));
                 }
             }
@@ -1528,7 +1528,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                         rec.data.field_0x2 = cell;
                         ReadRecordBody(&rec.data, f);
                         ReadRecordTail(&rec.data, f);
-                        PushBackNavMeshRecordCopy(AsWordObjects(list), reinterpret_cast<const UnkWordObject*>(&rec));
+                        fn_7100279ca0(AsWordObjects(list), reinterpret_cast<const UnkWordObject*>(&rec));
                     }
                 }
             }
@@ -1573,7 +1573,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     m->items.EmplaceBack(static_cast<UnkNavLoadItem&&>(item.item));
                 }
                 UnkNavLoadItem* it = ItemAt(m, m->items.count - 1);
-                ReadNavMeshItemCellIds(it->Get(), &reader.file);
+                fn_71002b3524(it->Get(), &reader.file);
                 base::global::CRntVector<u16>* covered = it->Cells();
                 for (u16 *p = covered->data, *end = p + covered->count; p != end; ++p)
                     CellAt(m, *p)->item = it;

@@ -19,8 +19,13 @@ struct UnkEnergyWaveKey_b60a2;
 extern UnkEnergyWaveKey_b60a2 g_unk_7101648cf8;  // reached through the GOT
 CAbility* fn_7100300970(CAbilityComponent* self, const CStrId* id);
 
+struct UnkTunableView_b60a2 {
+    u8 pad_0x0[0x54];
+    f32 field_0x54;  // 0x54
+};
+
 void fn_71002fe318(CAbilityComponent* self) {
-    if (self->timer >= *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726af8b0) + 0x54)) {
+    if (self->timer >= reinterpret_cast<UnkTunableView_b60a2*>(&g_unk_71726af8b0)->field_0x54) {
         auto* timeline = static_cast<UnkTimelineComponent*>(self->Owner<UnkActor>()->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;

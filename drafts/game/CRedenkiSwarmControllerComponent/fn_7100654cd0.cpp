@@ -221,7 +221,7 @@ void fn_7100654cd0(UnkRedenkiController_l654cd0* self, UnkRedenkiGroup_l654cd0* 
         void* manager = g_unk_71726da048;
         if (!manager) {
             manager = fn_71000839a0(0xe0, 0x3f);
-            ConstructBillboardManager(manager);
+            fn_7100e1bca4(manager);
             g_unk_71726da048 = manager;
         }
         u64 key = billboard->field_0xd0->field_0x30;

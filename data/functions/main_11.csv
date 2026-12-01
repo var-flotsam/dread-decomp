@@ -361,7 +361,7 @@ address,size,name,name_source,subsystem,status
 0x71011162b4,60,fn_71011162b4,unknown,unknown,O
 0x71011162f0,60,fn_71011162f0,unknown,unknown,O
 0x710111632c,844,fn_710111632c,unknown,unknown,U
-0x7101116680,3452,InitELOSModeAndSFallBackPathStatics,inferred,engine/reflection?,O
+0x7101116680,3452,fn_7101116680,unknown,engine/reflection?,O
 0x71011173fc,120,fn_71011173fc,unknown,game/components?,O
 0x7101117474,4,CSpawnGroupComponent::refl_AddAttributes,reflection,game/components,O
 0x7101117478,244,CSpawnGroupComponent::refl_GetClass,reflection,game/components,O
@@ -1996,7 +1996,7 @@ address,size,name,name_source,subsystem,status
 0x7101185c74,340,fn_7101185c74,unknown,game?,O
 0x7101185dc8,12,fn_7101185dc8,unknown,game?,O
 0x7101185dd4,212,fn_7101185dd4,unknown,game?,O
-0x7101185ea8,220,CCreditsMode_DestroyAndDelete,inferred,game?,O
+0x7101185ea8,220,fn_7101185ea8,unknown,game?,O
 0x7101185f84,8,fn_7101185f84,unknown,game?,O
 0x7101185f8c,28,fn_7101185f8c,unknown,game?,O
 0x7101185fa8,36,fn_7101185fa8,unknown,game?,O
@@ -2060,7 +2060,7 @@ address,size,name,name_source,subsystem,status
 0x710118aabc,308,fn_710118aabc,unknown,game?,O
 0x710118abf0,656,fn_710118abf0,unknown,game?,U
 0x710118ae80,1284,fn_710118ae80,unknown,unknown,O
-0x710118b384,260,CallOnLuaLibrariesReloadedForScriptPath,inferred,unknown,O
+0x710118b384,260,fn_710118b384,unknown,unknown,O
 0x710118b488,1556,fn_710118b488,unknown,unknown,U
 0x710118ba9c,700,fn_710118ba9c,unknown,audio?,U
 0x710118bd58,504,fn_710118bd58,unknown,unknown,U
@@ -2561,7 +2561,7 @@ address,size,name,name_source,subsystem,status
 0x71011b659c,352,fn_71011b659c,unknown,unknown,O
 0x71011b66fc,352,fn_71011b66fc,unknown,unknown,O
 0x71011b685c,380,fn_71011b685c,unknown,script/bindings?,O
-0x71011b69d8,388,GetGuiCompositionHandleByName,inferred,gui?,O
+0x71011b69d8,388,fn_71011b69d8,unknown,gui?,O
 0x71011b6b5c,96,fn_71011b6b5c,unknown,unknown,O
 0x71011b6bbc,592,fn_71011b6bbc,unknown,gui?,O
 0x71011b6e0c,476,fn_71011b6e0c,unknown,unknown,U
@@ -2594,7 +2594,7 @@ address,size,name,name_source,subsystem,status
 0x71011b882c,244,CGUIManager_GetOrLoadCachedByPath,inferred,gui?,O
 0x71011b8920,12,fn_71011b8920,unknown,gui?,O
 0x71011b892c,176,fn_71011b892c,unknown,script/bindings?,O
-0x71011b89dc,164,CGUIManager_TryGetGlyphMetrics,inferred,gui?,O
+0x71011b89dc,164,fn_71011b89dc,unknown,gui?,O
 0x71011b8a80,352,fn_71011b8a80,unknown,unknown,O
 0x71011b8be0,304,fn_71011b8be0,unknown,script/bindings?,O
 0x71011b8d10,180,fn_71011b8d10,unknown,unknown,O
@@ -3907,7 +3907,7 @@ address,size,name,name_source,subsystem,status
 0x71011f5d80,272,fn_71011f5d80,unknown,gui?,O
 0x71011f5e90,36,fn_71011f5e90,unknown,gui?,O
 0x71011f5eb4,160,fn_71011f5eb4,unknown,gui?,O
-0x71011f5f54,60,SetStageItemEnabled,inferred,gui?,O
+0x71011f5f54,60,fn_71011f5f54,unknown,gui?,O
 0x71011f5f90,180,fn_71011f5f90,unknown,gui?,O
 0x71011f6044,376,fn_71011f6044,unknown,gui?,O
 0x71011f61bc,132,fn_71011f61bc,unknown,gui?,O

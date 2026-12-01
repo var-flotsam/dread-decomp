@@ -118,7 +118,7 @@ void fn_71004dadec(UnkCoreXAI_l4dadec* self, void* arg) {
                 mode.kind = 3;
                 fn_71006e9384(ai, &mode);
             }
-            XParasiteAI_SetCanBeAbsorbed(ai, false);
+            fn_71006ea3fc(ai, false);
             ai->field_0x14724 = 4;
             fn_71006eb484(reinterpret_cast<UnkSelf_71006eb484*>(ai), reinterpret_cast<UnkWeakTarget*>(self));
 
