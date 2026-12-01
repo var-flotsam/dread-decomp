@@ -376,7 +376,7 @@ void fn_7100314ac8(UnkGhostAuraBase_b0040* self) {
     At_b0040<f32>(self, 0x48c) = -1.0f;
     At_b0040<f32>(self, 0x490) = -1.0f;
     __builtin_memset(&At_b0040<u8>(self, 0x494), 0, 14);
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
 // ----

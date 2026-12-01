@@ -25,7 +25,7 @@
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -186,7 +186,7 @@ static_assert(__builtin_offsetof(UnkGrabInfo_ovb0057, field_0x80) == 0x80, "UnkG
 
 struct UnkGrabParams_ovb0057 {
     s32 state;
-    UnkWeakHandle* grabbed;  // 0x8
+    WeakHandle* grabbed;  // 0x8
     UnkGrabInfo_ovb0057 info;  // 0x10
     u64 field_0x98;
     u32 field_0xa0;
@@ -209,7 +209,7 @@ struct UnkGrabComponent_ovb0057 {
     u32 eLinkModeAsGrabber;
     UnkGrabLink_ovb0057* field_0xc8;
     UnkGrabLink_ovb0057* field_0xd0;
-    UnkWeakHandle* target;  // 0xd8
+    WeakHandle* target;  // 0xd8
     bool target_set;  // 0xe0
     UnkGrabParams_ovb0057 params;  // 0xe8: state 0xe8, grabbed 0xf0, info 0xf8
     u64 field_0x190;

@@ -15,7 +15,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -45,7 +45,7 @@ struct UnkBigFistChangeToCombatAction_l3e2f0c {
     ReflectedObject* ai;                     // 0x30
     UnkAnimationComponent* animation;      // 0x38
     UnkBigFistCombatLink_l3e2f0c link;     // 0x40
-    UnkWeakHandle* handle;                 // 0x58
+    WeakHandle* handle;                 // 0x58
     bool triggered;                        // 0x60
 };
 
@@ -115,7 +115,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
     link->context = self;
     link->callback = fn_71003e35a0;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* old = handle->target)
             fn_710117b3f0(old, link);
         ResetRef(&self->handle);

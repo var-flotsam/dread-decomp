@@ -15,6 +15,7 @@
 #include "game/UnkProfileSaveArg.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU83.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
@@ -22,7 +23,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 using unk_static_init::UnkEnumType;
 
-extern UnkEnumType g_unk_7101d60e78;      // the flags' type
 
 struct UnkChozoArchives_laf7ba8 {
     u8 pad_0x0[0x2b8];

@@ -4,7 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -12,13 +12,13 @@ using base::reflection::ReflectedObject;
 struct UnkKraidFierceSwipe : UnkAttackBase {
     u8 pad_0x20[0x18];
     u8 field_0x38[0x18];
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
 };
 
 void fn_71005f2020(UnkKraidFierceSwipe* self);
 
 void CKraidFierceSwipeAttack_Reset(UnkKraidFierceSwipe* self) {
-    if (UnkWeakHandle* handle = self->field_0x50) {
+    if (WeakHandle* handle = self->field_0x50) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x38);
         ResetRef(&self->field_0x50);

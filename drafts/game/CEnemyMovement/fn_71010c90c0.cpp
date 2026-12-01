@@ -7,7 +7,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 u32 fn_71010ce780(char* p0, char* p1);
@@ -31,7 +31,7 @@ struct UnkEnemyMovement_l0c90c0 {
     u8 field_0xf9;
     u8 pad_0xfa[0x1be8 - 0xfa];
     UnkEnemyMovementLink_l0c90c0 link;  // 0x1be8
-    UnkWeakHandle* handle;              // 0x1c00
+    WeakHandle* handle;              // 0x1c00
     u8 pad_0x1c08;
     u8 field_0x1c09;
 
@@ -48,10 +48,10 @@ void fn_71010c90c0(UnkEnemyMovement_l0c90c0* self) {
     if (UnkWeakTarget* track = self->owner->field_0x220) {
         self->link.owner = self;
         self->link.callback = fn_71010ce780;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, &self->link);
-            if (UnkWeakHandle* p = self->handle) {
+            if (WeakHandle* p = self->handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle = nullptr;

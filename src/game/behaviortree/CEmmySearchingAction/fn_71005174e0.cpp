@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyStateAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CClass;
 
@@ -31,7 +31,7 @@ struct UnkComponent_71005174e0 {
     u64 field_0x30;
     u64 field_0x38;
     u8 field_0x40[0x18];
-    UnkWeakHandle* field_0x58;
+    WeakHandle* field_0x58;
     u8 pad_0x60[4];
     u8 field_0x64;
     u8 pad_0x65[0x12a8c];
@@ -41,7 +41,7 @@ struct UnkComponent_71005174e0 {
 void fn_71005174e0(UnkComponent_71005174e0* self, u32 arg) {
     self->field_0x30 = ~0ull;
     self->field_0x38 = ~0ull;
-    if (UnkWeakHandle* handle = self->field_0x58) {
+    if (WeakHandle* handle = self->field_0x58) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x40);
         ResetRef(&self->field_0x58);

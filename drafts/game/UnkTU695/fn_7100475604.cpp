@@ -9,7 +9,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU362.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkNavPathOwner_l475604;
@@ -94,7 +94,7 @@ struct UnkActorSet_l475604 {
     u8 pad_0x20[0x58];
     UnkActor_l475604* target;     // 0x78
     f32 time;                     // 0x80
-    UnkWeakHandle* handle;        // 0x88
+    WeakHandle* handle;        // 0x88
 };
 static_assert(__builtin_offsetof(UnkActorSet_l475604, handle) == 0x88, "layout");
 

@@ -19,7 +19,7 @@
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "types.h"
 
@@ -81,7 +81,7 @@ struct UnkSlamUpdate_A2_b75 {
 
 // The x position's bit pattern: the original keeps both in integer registers.
 static inline u32 PosX(UnkActor* actor) {
-    return *reinterpret_cast<u32*>(reinterpret_cast<char*>(actor) + 0x44);
+    return __builtin_bit_cast(u32, actor->field_0x44);
 }
 
 static inline f32 AsF32(u32 bits) {
@@ -143,10 +143,10 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
         link->context = self;
         link->callback = fn_71004385ac;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-        if (UnkWeakHandle* handle = self->handle.handle) {
+        if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
+            if (WeakHandle* p = self->handle.handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle.handle = nullptr;

@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern const u64 g_unk_710164afa0;
@@ -37,7 +37,7 @@ struct UnkBeamBox_l8a733c {
     u8 link[0x8];                      // 0x3e8
     UnkBeamBox_l8a733c* link_owner;    // 0x3f0
     void (*link_callback)();           // 0x3f8
-    UnkWeakHandle* handle;             // 0x400
+    WeakHandle* handle;             // 0x400
     u8 pad_0x408[0x428 - 0x408];
     f32 progress;  // 0x428
     f32 timer;     // 0x42c
@@ -101,7 +101,7 @@ void fn_71008a733c(UnkBeamBox_l8a733c* self, f32 dt) {
             self->link_owner = self;
             self->link_callback = fn_71008ac55c;
             UnkWeakTarget* tracks = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-            if (UnkWeakHandle* handle = self->handle) {
+            if (WeakHandle* handle = self->handle) {
                 if (UnkWeakTarget* target = handle->target)
                     fn_710117b3f0(target, self->link);
                 ResetRef(&self->handle);

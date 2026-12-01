@@ -8,7 +8,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU357.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRequest;
@@ -34,8 +34,8 @@ struct UnkMeleeHit_l92fc8c {
 
 struct UnkMeleeDamageRequest_l92fc8c {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* target;  // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* target;  // 0x10
     u8 pad_0x18[0x48];
     u64 field_0x60;
     u32 field_0x68;

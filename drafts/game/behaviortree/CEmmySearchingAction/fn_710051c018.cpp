@@ -14,7 +14,7 @@
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkEmmySearchingAction_b0068;
@@ -69,11 +69,11 @@ struct UnkEmmyAnimLink_l51c018 {
     u8 pad_0x0[0x8];
     void* context;
     void (*callback)();
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 
     // Stops listening to the animation the handle points at, and drops the handle.
     void Detach() {
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, this);
             ResetRef(&handle);

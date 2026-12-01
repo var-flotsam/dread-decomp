@@ -1,5 +1,6 @@
 // Sets up an actor's components (two of them through a mask of all flags), then hands a list of
 // nineteen flag values to fn_71008724f8 under a fixed key. Layouts are placeholders.
+#include "game/CKraidAIComponent.h"
 #include "game/UnkFlagListS7.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
@@ -41,8 +42,6 @@ struct UnkStruct_7100600c98 {
     u8 pad_0x0[0x30];
     UnkActor* actor;
 };
-
-extern UnkFlagListKey g_unk_71726f37a0 __attribute__((visibility("hidden")));
 
 void fn_7100600c98(UnkStruct_7100600c98* self) {
     base::reflection::UnkReflTypeIdArg none;

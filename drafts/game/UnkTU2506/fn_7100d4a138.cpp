@@ -2,7 +2,7 @@
 // exchanged where the flags say so (each exchange sets the other triple's flag). Names and layouts are
 // placeholders.
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTakumakuSettings {
@@ -21,10 +21,10 @@ struct UnkTakumakuSettings {
 };
 
 struct UnkWeakRef {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     __attribute__((always_inline)) explicit UnkWeakRef(UnkWeakTarget* target) {
-        UnkWeakHandle* found = target ? GetWeakHandle(target) : nullptr;
+        WeakHandle* found = target ? GetWeakHandle(target) : nullptr;
         handle = nullptr;
         AssignRef(&handle, found);
     }

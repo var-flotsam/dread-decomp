@@ -315,7 +315,7 @@ static inline UnkManager_71726af468* Manager() {
 }
 
 static inline UnkManagerHandle_ovb0049* Handle(UnkManager_71726af468* m) {
-    return *reinterpret_cast<UnkManagerHandle_ovb0049**>(reinterpret_cast<char*>(m) + 0x2410);
+    return static_cast<UnkManagerHandle_ovb0049*>(m->field_0x2410);
 }
 
 bool fn_7101165e74(UnkPlayerLife_ovb0049* self) {

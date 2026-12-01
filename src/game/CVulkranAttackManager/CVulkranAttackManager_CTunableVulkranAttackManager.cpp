@@ -3,7 +3,7 @@
 // reference at +0x8 and free the object. Names and layouts are placeholders.
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkObject_71006de820 {
     void** vtable;

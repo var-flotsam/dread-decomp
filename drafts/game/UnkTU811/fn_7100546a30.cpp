@@ -8,14 +8,14 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern const UnkVec3 g_unk_7101649ed8 __attribute__((visibility("hidden")));  // a zero vector
 
 // A counted reference to a weak handle.
 struct UnkWeakRef_l546a30 {
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
 
     ~UnkWeakRef_l546a30() {
         if (handle && --handle->ref_count == 0)

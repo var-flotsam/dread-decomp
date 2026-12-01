@@ -8,7 +8,7 @@
 #include "game/UnkSphereList.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -22,13 +22,13 @@ struct UnkChozoSphereMovement_l450290 : ReflectedObject {
 struct UnkChozoCommanderAI_l450290 {
     u8 pad_0x0[0x15f08];
     u8 link0[0x18];          // 0x15f08
-    UnkWeakHandle* handle0;  // 0x15f20
+    WeakHandle* handle0;  // 0x15f20
     u8 link1[0x18];          // 0x15f28
-    UnkWeakHandle* handle1;  // 0x15f40
+    WeakHandle* handle1;  // 0x15f40
 };
 
-static inline void Unlink(UnkWeakHandle** slot, void* link) {
-    if (UnkWeakHandle* handle = *slot) {
+static inline void Unlink(WeakHandle** slot, void* link) {
+    if (WeakHandle* handle = *slot) {
         if (handle->target)
             fn_710117b3f0(handle->target, link);
         ResetRef(slot);

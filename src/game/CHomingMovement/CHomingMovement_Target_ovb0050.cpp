@@ -10,19 +10,19 @@
 #include "game/CProjectileMovement.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkHomingMovement_ovb0050 {
     u8 pad_0x0[0x5d8];
-    UnkWeakHandle* target;  // 0x5d8
+    WeakHandle* target;  // 0x5d8
     CStrId point;           // 0x5e0
 };
 
 void CHomingMovement_SetTarget(UnkHomingMovement_ovb0050* self, UnkWeakTarget* target, const CStrId& point) {
-    UnkWeakHandle* h = target ? fn_7100d78378(target) : nullptr;
+    WeakHandle* h = target ? fn_7100d78378(target) : nullptr;
     AssignRef(&self->target, h);
     self->point = point;
 }
@@ -36,7 +36,7 @@ struct UnkHomingMovement2_ovb0050 {
     u8 pad_0x90[0x540];
     f32 distance;  // 0x5d0
     u8 pad_0x5d4[4];
-    UnkWeakHandle* target;  // 0x5d8
+    WeakHandle* target;  // 0x5d8
     u8 pad_0x5e0[8];
     f32 offset[3];  // 0x5e8
 

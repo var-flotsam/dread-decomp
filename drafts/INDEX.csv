@@ -499,7 +499,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710033187c,716,drafts/game/CAbilityShinespark/fn_710033187c.cpp,operations,83.2,30,fable1,
 0x7100335858,648,drafts/game/CAbilitySonar/fn_7100335858.cpp,operations,49.7,81,lean-fam0a,fn_71003356ac call: original leaves x0 unloaded (its self param is unused; needs UnkNoArg in its definition);
 0x7100335b58,864,drafts/game/CAbilitySonar/fn_7100335b58.cpp,operations,86.6,29,lean-sib4,pulse loop: original iterates by byte count from the count field (end computed once); comparator stored after
-0x7100335eb8,624,drafts/game/CAbilitySonar/fn_7100335eb8.cpp,control flow,62.0,58,lean-r2kd,slot reload after refcount store needs the union-around-ref_count form (UnkWeakHandle.h); fn_7100336ca0 is def
+0x7100335eb8,624,drafts/game/CAbilitySonar/fn_7100335eb8.cpp,control flow,62.0,58,lean-r2kd,slot reload after refcount store needs the union-around-ref_count form (WeakHandle.h); fn_7100336ca0 is def
 0x7100336128,844,drafts/game/CAbilitySonar/fn_7100336128.cpp,operations,51.2,99,lean-r2kd,sound fade selection: original tests (!was && before != 0) || any as one cset chain and spills self; stack ord
 0x710033d340,936,drafts/game/CAbilitySpeedBooster/fn_710033d340.cpp,build fails,,,lean-r2ke,matches (scratch) once include/game/CAbility.h declares fn_71002fa068(UnkSmLockon_A1_b64* self; s32 reason); 7
 0x710033d6e8,1304,drafts/game/CAbilitySpeedBooster/fn_710033d6e8.cpp,calls,6.0,303,sib-cloud-1,35 calls vs 25 (inlined tail/class-check duplicated); loop/branch layout differs; opcodes 50% in order

@@ -10,7 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruTurnInDoorAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSabotoruOwner_ovb0118 {
@@ -120,7 +120,7 @@ struct UnkSabotoruRecord_ovb0118 {
     u32 field_0x30;
     u8 pad_0x34[0xc];
     u8 field_0x40[16];
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
     u64 field_0x58;
 };
 

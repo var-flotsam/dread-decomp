@@ -11,7 +11,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU53.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -78,7 +78,7 @@ struct UnkMorphBallLauncher_l887d0c {
     u8 pad_0x301[0x7];
     UnkLauncherSettings_l887d0c* settings;  // 0x308
     UnkLauncherBody_l887d0c* body;          // 0x310
-    UnkWeakHandle* target;                  // 0x318
+    WeakHandle* target;                  // 0x318
     f32 launch_timer;                       // 0x320
     f32 state_timer;                        // 0x324
     f32 blend_timer;                        // 0x328
@@ -124,7 +124,7 @@ void fn_7100887d0c(UnkMorphBallLauncher_l887d0c* self, f32 dt) {
         CVector3D pos = LaunchPoint(self->owner, self->body_start, t);
         self->body->movable->SetPosition(&pos, true);
         if (self->follow_target) {
-            UnkWeakHandle* target = self->target;
+            WeakHandle* target = self->target;
             if (target == nullptr || target->target == nullptr) {
                 ReflectedObject* nearest = CMorphBallLauncherComponent_FindNearestEntity(reinterpret_cast<UnkMorphBallLauncher_ovb0123*>(self));
                 const UnkLauncherXform_l887d0c* xform = reinterpret_cast<const UnkLauncherXform_l887d0c*>(nearest);

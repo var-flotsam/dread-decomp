@@ -23,7 +23,7 @@
 #include "game/UnkTimedEntry_ovb0071.h"
 #include "game/UnkTimedHead_ovb0071.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -64,7 +64,7 @@ struct UnkTileOutlines;
 
 #pragma pack(push, 4)
 struct UnkFlagEntry_ovb0071 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
     bool flag;
     bool field_0xd;
@@ -205,7 +205,7 @@ void fn_7100f0bc50(UnkPlayerInfo_ovb0071* self) {
     self->field_0x8c = false;
     self->field_0x8d = false;
     for (u64 i = 0; i < self->count; ++i) {
-        if (UnkWeakHandle* handle = self->entries[i].handle) {
+        if (WeakHandle* handle = self->entries[i].handle) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }

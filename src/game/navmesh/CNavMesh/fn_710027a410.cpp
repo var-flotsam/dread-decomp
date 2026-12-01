@@ -4,7 +4,6 @@
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
-struct Vec2_ebfa7c;
 using Mesh = UnkNavMesh;
 
 struct UnkNavMeshVertices {

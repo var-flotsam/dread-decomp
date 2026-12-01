@@ -9,7 +9,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU437.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CPointerType;
@@ -106,7 +106,7 @@ base::UnkRefPtrMember fn_7100353be8(void* self) {
         fn_710009d50c(TypeOf(resolved.value), fn_7100d70c20());
         entity = static_cast<UnkWeakTarget*>(DataOf(resolved.value));
     }
-    UnkWeakHandle* handle = GetWeakHandle(entity);
+    WeakHandle* handle = GetWeakHandle(entity);
     if (handle) {
         result.ptr = reinterpret_cast<base::UnkRefCounted*>(handle);
         if (++handle->ref_count == 0)

@@ -2,11 +2,11 @@
 // it, running fn_7100da9194 at once when the time is not positive; otherwise clears both.
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CCentralUnitAIComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkTimedRef {
     u8 unk_0x0[0x2410];
-    UnkWeakHandle* field_0x2410;
+    WeakHandle* field_0x2410;
     f32 field_0x2418;
 };
 

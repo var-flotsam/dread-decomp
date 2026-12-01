@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkWeakHandle;
+struct WeakHandle;
 
 extern void* g_unk_7101a6b780[];  // The second callback's vtable.
-void fn_71006f552c(void* source, UnkWeakHandle** slot);
+void fn_71006f552c(void* source, WeakHandle** slot);

@@ -11,7 +11,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU50.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -105,7 +105,7 @@ struct UnkEmmyAI_l5452b4 {
     bool notifyOnStop;         // 0x2a368
     u8 pad_0x2a369[0x2a428 - 0x2a369];
     u8 animLink[0x18];         // 0x2a428
-    UnkWeakHandle* animHandle;  // 0x2a440
+    WeakHandle* animHandle;  // 0x2a440
 
     void vf_0x7d0() { reinterpret_cast<void (*)(UnkEmmyAI_l5452b4*)>(vtable[0x7d0 / 8])(this); }
 };
@@ -117,10 +117,10 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l5452b4, animHandle) == 0x2a440, "Unk
 void fn_71005452b4(UnkEmmyAI_l5452b4* self) {
     fn_710002fa90(self->field_0x29418);
 
-    if (UnkWeakHandle* handle = self->animHandle) {
+    if (WeakHandle* handle = self->animHandle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->animLink);
-        if (UnkWeakHandle* p = self->animHandle) {
+        if (WeakHandle* p = self->animHandle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->animHandle = nullptr;

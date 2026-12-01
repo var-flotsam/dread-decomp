@@ -35,5 +35,5 @@ void fn_7100a8acb8(UnkSaveStationUsable_b49a4* self) {
     self->field_0x560 = true;
     self->field_0x564 = 1.0f;
     self->field_0x568 = false;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
