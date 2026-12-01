@@ -94,7 +94,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|class_members|class_methods|class_scope|reflection_fields|reflection_types)\.csv$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|class_members|class_methods|class_scope|reflection_fields|reflection_types)\.csv$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:
@@ -233,6 +233,16 @@ jobs:
             exit 1
           }
           exit $rc
+      # One name, one address (tools/name_check.py --strict, review of 2026-12-01, V1): the references check.py
+      # cannot resolve are compared with each other, so a name that points to two places in the original fails.
+      # Reads the objects the step above built; prints counts and names only.
+      - name: Unresolved names (tools/name_check.py --strict)
+        shell: powershell
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          & $py tools/name_check.py --version 2.1.0 --strict
+          exit $LASTEXITCODE
       - name: Committed statuses match (data/functions)
         shell: powershell
         run: |

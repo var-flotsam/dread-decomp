@@ -110,14 +110,16 @@ The pull request's description is its journal entry.
 ## Open decisions for the owner
 
 S1 of the 2026-12-01 review is done: fork pull request workflows need approval for all external contributors
-(`docs/maintaining.md`); the dedicated runner account is not adopted. Open: GitHub offers no merge queue on a
-repository owned by a user account, so merges stay one at a time under the strict rule unless the owner moves
-the repository to an organization. Decided on 2026-12-01: the user name in history stays (S5), a second runner
-is allowed but rarely on (F3); see
+(`docs/maintaining.md`); the dedicated runner account is not adopted. No merge queue: GitHub offers none on a
+repository owned by a user account, and the owner keeps the repository where it is and keeps the ruleset's
+admin bypass, so merges go one at a time and only when a pull request reports `CLEAN` (`CLAUDE.md`, "Pushing
+and merging"). Also decided on 2026-12-01: the user name in history stays (S5), a second runner is allowed but
+rarely on (F3), `CLAUDE.md` no longer carries the command list (`docs/commands.md` has it), and the project's
+settings turn off the claude.ai connectors and three plugins it does not use; see
 `docs/reviews/2026-12-01/followups.md`. Past decisions are in `docs/reference.md`, "Decisions made". Decided on 2026-11-23: the headline
 is matching and clean in form, hand-written or from a generated family that passed its sampled read, with
 names reported beside it as their own figure; inferred names count as named, as their own tier
 (`tools/progress.py` reports both so since #641). Since 2026-11-24 names and matching candidates
 also come through the Message Batches API (#665; the owner's go-ahead for matching is quoted in #689); model
 output there is only ever a candidate, kept on an independent review (names) or a local byte match (code). The rule freeze of 2026-11-14 ran until
-2026-11-28 and has ended; `CLAUDE.md` still carries its line.
+2026-11-28 and has ended.
