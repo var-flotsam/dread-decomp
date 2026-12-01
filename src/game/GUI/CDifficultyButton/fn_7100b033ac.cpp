@@ -18,6 +18,7 @@
 #include "game/UnkTU2656.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkVec_710048a194.h"
 #include "game/Uuid.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
@@ -31,11 +32,6 @@ namespace nn::util {
 Uuid GenerateUuid();
 s32 TSNPrintf(char* buffer, u64 size, const char* format, ...);
 }  // namespace nn::util
-
-struct UnkVec_710048a194 {
-    u64 xy;
-    u32 z;
-};
 
 extern CStrId g_unk_717275dd18 __attribute__((visibility("hidden")));
 

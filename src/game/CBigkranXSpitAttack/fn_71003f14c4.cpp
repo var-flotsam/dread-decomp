@@ -3,14 +3,10 @@
 // succeeds, clears +0xd0. The state at +0xe8 to +0xf4 (a float at +0xf4) is reset in every case.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor_71003b4718.h"
 #include "types.h"
 
 using base::reflection::CClass;
-
-struct UnkActor_71003b4718 {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkActor_71003b4718*)>(vtable[0])(this); }
-};
 
 struct UnkSelf {
     u8 pad_0x0[0x28];

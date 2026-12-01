@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU2729.h"
 #include "types.h"
@@ -24,30 +25,6 @@ struct UnkAssetNameData_ovb0113;
 void CCharClass_Construct(UnkCharClass_ovb0066* self);
 UnkTunableLine CGameManager_BuildRuntimeAssetPath(UnkAssetNameData_ovb0113** id);
 extern char g_unk_7101a20c58[];
-
-// A counted reference to a resource whose destructor reads the pointer once (as in
-// src/game/CSpawnPointComponent/CSpawnPointComponent_b52.cpp).
-struct UnkSpawnDefRef_b52 {
-    UnkCountedResource* ptr;
-
-    UnkSpawnDefRef_b52& operator=(const UnkSpawnDefRef_b52& other) {
-        UnkCountedResource* p = other.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            UnkCountedResource* old = ptr;
-            if (old && --old->ref_count == 0)
-                fn_710001737c(old);
-            ptr = p;
-        }
-        return *this;
-    }
-    ~UnkSpawnDefRef_b52() {
-        UnkCountedResource* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
 
 // The new character class, as far as this function uses it.
 struct UnkCharClass_le051b4 {

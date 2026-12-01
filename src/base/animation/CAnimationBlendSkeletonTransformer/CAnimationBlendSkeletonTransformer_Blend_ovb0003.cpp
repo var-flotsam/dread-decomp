@@ -15,6 +15,7 @@
 #include <new>
 #include "base/UnkKeyedEntry.h"
 
+#include "base/UnkKeyedTable_b48.h"
 #include "base/UnkMatrix44.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU54.h"
@@ -126,15 +127,6 @@ void fn_7100003344(UnkBlendOwner_ovb0003* self) {
     }
     self->entries.Clear();
 }
-
-struct UnkKeyedTable_b48 {
-    void* vtable;
-    UnkKeyedEntry* entries;  // 0x8
-    void** keys;             // 0x10
-    u32 count;               // 0x18
-    u8 pad_0x1c[0x14];
-    UnkKeyedEntry* cursor;   // 0x30
-};
 
 struct UnkU64Array_b47;
 

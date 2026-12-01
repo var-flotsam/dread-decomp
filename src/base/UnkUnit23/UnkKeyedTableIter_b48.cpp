@@ -2,16 +2,8 @@
 // keys +0x10, count +0x18, cursor +0x30), returning the next key and entry. Names and layouts are
 // placeholders.
 #include "base/UnkKeyedEntry.h"
+#include "base/UnkKeyedTable_b48.h"
 #include "types.h"
-
-struct UnkKeyedTable_b48 {
-    void* vtable;
-    UnkKeyedEntry* entries;  // 0x8
-    void** keys;             // 0x10
-    u32 count;               // 0x18
-    u8 pad_0x1c[0x14];
-    UnkKeyedEntry* cursor;   // 0x30
-};
 
 // The keys are pointer-sized handles (-1 when none): the original reloads the cursor after the
 // store through the key.

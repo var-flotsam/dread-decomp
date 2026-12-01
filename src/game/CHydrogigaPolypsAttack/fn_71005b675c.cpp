@@ -2,15 +2,9 @@
 // constructor (fn_71005b675c) and move constructor (fn_71005b68c0), both the implicit copy.
 #include "game/CAttack.h"
 #include "base/UnkCloneRecords.h"
+#include "game/CHydrogigaAttackLayout.h"
 
 #include <new>
-
-struct CHydrogigaAttack : CAttack {
-    ~CHydrogigaAttack() override;
-    base::UnkStrIdVec field_0x28;
-    u64 field_0x50;
-    u64 field_0x58;
-};
 
 struct CHydrogigaPolypsAttack : CHydrogigaAttack {
     ~CHydrogigaPolypsAttack() override;

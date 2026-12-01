@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkBumpTrack_b0141.h"
 #include "game/UnkIdSlot_b0141.h"
 #include "game/UnkIdToken_b0141.h"
 #include "game/UnkIdTokens_b0141.h"
@@ -16,12 +17,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkTunableTokens;
-
-struct UnkBumpTrack_b0141 {
-    u8 pad_0x0[0x18];
-    CStrId id;  // 0x18
-    base::UnkStrIdVec ids;  // 0x20
-};
 
 static inline void PushBackMove(base::UnkStrIdVec* v, CStrId& id) {
     u32 n = v->count;

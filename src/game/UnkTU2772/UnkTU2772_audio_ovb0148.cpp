@@ -2,6 +2,7 @@
 // pool's channel lists and a few small accessors on parameter blocks. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkAtkEntryIndex_b0148.h"
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -10,11 +11,6 @@ extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
 struct UnkAtkLock;
-
-struct UnkAtkListLink_b0148 {
-    UnkAtkListLink_b0148* prev;
-    UnkAtkListLink_b0148* next;
-};
 
 // ---- voice arrays and the pool singleton ----
 struct UnkAtkVoiceArr_b0148 {

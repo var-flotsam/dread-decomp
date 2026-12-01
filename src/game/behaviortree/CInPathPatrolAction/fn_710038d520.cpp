@@ -7,18 +7,12 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMessage.h"
+#include "game/UnkPayload.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 using UnkAttack = UnkAnimationComponent;
-
-struct UnkPayload {
-    u8 pad_0x0[0x10];
-    UnkPayload* field_0x10;
-    u8 pad_0x18[0x20];
-    CStrId field_0x38;
-};
 
 struct UnkOwner {
     u8 pad_0x0[0x220];
