@@ -24,7 +24,7 @@ struct UnkChozoWarriorAI_b66a2 {
     UnkChozoWarriorOwner_b66a2* owner;
 };
 
-f32 fn_710049b2fc(UnkChozoWarriorAI_b66a2* self) {
+f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkChozoWarriorAI_b66a2* self) {
     f32 base;
     fn_71010fc284(self, &base);
     UnkAIReach reach = fn_7100977b90(self->owner->tracked);
@@ -32,7 +32,7 @@ f32 fn_710049b2fc(UnkChozoWarriorAI_b66a2* self) {
     return base + offset;
 }
 
-f32 fn_710049b360(UnkChozoWarriorAI_b66a2* self) {
+f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkChozoWarriorAI_b66a2* self) {
     f32 base;
     CAIComponent_GetPathFirstLegStartX(self, &base);
     UnkAIReach reach = fn_7100977b90(self->owner->tracked);

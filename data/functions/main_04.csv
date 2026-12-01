@@ -1467,8 +1467,8 @@ address,size,name,name_source,subsystem,status
 0x71004482d0,352,fn_71004482d0,unknown,game/ai?,U
 0x7100448430,1132,fn_7100448430,unknown,game/ai?,U
 0x710044889c,28,fn_710044889c,unknown,game/ai?,O
-0x71004488b8,172,fn_71004488b8,unknown,game/ai?,O
-0x7100448964,180,fn_7100448964,unknown,game/ai?,O
+0x71004488b8,172,CChozoCommanderZeroLaserGroundedAttack_Destroy,inferred,game/ai?,O
+0x7100448964,180,CChozoCommanderZeroLaserGroundedAttack_DestroyAndDelete,inferred,game/ai?,O
 0x7100448a18,12,CChozoCommanderZeroLaserGroundedAttack::refl_Equals,reflection,game/ai,O
 0x7100448a24,8,CChozoCommanderZeroLaserGroundedAttack::refl_Hash,reflection,game/ai,O
 0x7100448a2c,28,CChozoCommanderZeroLaserGroundedAttack::refl_TypeOf,reflection,game/ai,O
@@ -1766,7 +1766,7 @@ address,size,name,name_source,subsystem,status
 0x710045aaf0,28,CChozoCommanderEnergyShardsSphereMovementComponent::refl_TypeOf,reflection,game/components,O
 0x710045ab0c,68,CChozoCommanderEnergyShardsSphereMovementComponent::refl_Construct,reflection,game/components,O
 0x710045ab50,12,CChozoCommanderEnergyShardsSphereMovementComponent::refl_Destroy,reflection,game/components,O
-0x710045ab60,404,fn_710045ab60,unknown,game/components?,O
+0x710045ab60,404,CChozoCommanderEnergyShardsSphereMovementComponent_InitStatics,inferred,game/components?,O
 0x710045acf4,4,CChozoCommanderSentenceSphereLifeComponent::refl_AddAttributes,reflection,game/components,O
 0x710045acf8,244,CChozoCommanderSentenceSphereLifeComponent::refl_GetClass,reflection,game/components,O
 0x710045adec,4,CChozoCommanderSentenceSphereLifeComponent::refl_AddFields,reflection,game/components,O
@@ -1801,7 +1801,7 @@ address,size,name,name_source,subsystem,status
 0x710045bc94,24,fn_710045bc94,unknown,game/components?,O
 0x710045bcac,92,fn_710045bcac,unknown,game/components?,O
 0x710045bd08,8,fn_710045bd08,unknown,game/components?,O
-0x710045bd10,300,fn_710045bd10,unknown,game/components?,O
+0x710045bd10,300,CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition,inferred,game/components?,O
 0x710045be3c,828,fn_710045be3c,unknown,game/components?,U
 0x710045c178,4,fn_710045c178,unknown,game/components?,O
 0x710045c17c,1024,fn_710045c17c,unknown,game/components?,U
@@ -1818,7 +1818,7 @@ address,size,name,name_source,subsystem,status
 0x710045ca84,28,CChozoCommanderSentenceSphereMovementComponent::refl_TypeOf,reflection,game/components,O
 0x710045caa0,72,CChozoCommanderSentenceSphereMovementComponent::refl_Construct,reflection,game/components,O
 0x710045cae8,12,CChozoCommanderSentenceSphereMovementComponent::refl_Destroy,reflection,game/components,O
-0x710045cb00,540,fn_710045cb00,unknown,game/components?,O
+0x710045cb00,540,CChozoCommanderSentenceSphereMovementComponent_InitStatics,inferred,game/components?,O
 0x710045cd1c,4,CChozoRobotSoldierCannonShotPattern::refl_AddAttributes,reflection,game,O
 0x710045cd20,240,CChozoRobotSoldierCannonShotPattern::refl_GetClass,reflection,game,O
 0x710045ce10,548,CChozoRobotSoldierCannonShotPattern::refl_AddFields,reflection,game,O
@@ -2198,7 +2198,7 @@ address,size,name,name_source,subsystem,status
 0x710046a190,56,fn_710046a190,unknown,game/ai?,O
 0x710046a1c8,96,fn_710046a1c8,unknown,game/ai?,O
 0x710046a228,364,fn_710046a228,unknown,game/ai?,O
-0x710046a394,296,fn_710046a394,unknown,game/ai?,O
+0x710046a394,296,CChozoRobotSoldierUppercutAttack_CanStart,inferred,game/ai?,O
 0x710046a4bc,84,fn_710046a4bc,unknown,game/ai?,O
 0x710046a510,224,fn_710046a510,unknown,game/ai?,m
 0x710046a5f0,4,fn_710046a5f0,unknown,game/ai?,O
@@ -2206,7 +2206,7 @@ address,size,name,name_source,subsystem,status
 0x710046aa0c,4,fn_710046aa0c,unknown,game/ai?,O
 0x710046aa10,344,fn_710046aa10,unknown,game/ai?,O
 0x710046ab68,416,fn_710046ab68,unknown,game/ai?,O
-0x710046ad08,300,fn_710046ad08,unknown,game/ai?,O
+0x710046ad08,300,CChozoRobotSoldierUppercutAttack_SendAttackUppercutInit,inferred,game/ai?,O
 0x710046ae34,28,fn_710046ae34,unknown,game/ai?,O
 0x710046ae50,36,fn_710046ae50,unknown,game/ai?,O
 0x710046ae74,12,CChozoRobotSoldierUppercutAttack::refl_Equals,reflection,game/ai,O
@@ -2572,7 +2572,7 @@ address,size,name,name_source,subsystem,status
 0x7100479470,8,fn_7100479470,unknown,game/components?,O
 0x7100479478,4,fn_7100479478,unknown,game/components?,O
 0x710047947c,4,fn_710047947c,unknown,game/components?,O
-0x7100479480,332,fn_7100479480,unknown,game/components?,O
+0x7100479480,332,CChozoRobotSoldierBeamMovementComponent_TriggerImpact,inferred,game/components?,O
 0x71004795cc,316,fn_71004795cc,unknown,game/components?,O
 0x7100479708,688,fn_7100479708,unknown,game/components?,O
 0x71004799b8,444,fn_71004799b8,unknown,game/components?,U
@@ -3389,7 +3389,7 @@ address,size,name,name_source,subsystem,status
 0x71004954d4,412,fn_71004954d4,unknown,game/ai?,O
 0x7100495670,4,fn_7100495670,unknown,game/ai?,O
 0x7100495674,204,fn_7100495674,unknown,game/ai?,O
-0x7100495740,524,fn_7100495740,unknown,game/ai?,O
+0x7100495740,524,CChozoWarriorGlaiveWalljumpAttack_CanStart,inferred,game/ai?,O
 0x710049594c,4,fn_710049594c,unknown,game/ai?,O
 0x7100495950,4,fn_7100495950,unknown,game/ai?,O
 0x7100495954,192,fn_7100495954,unknown,game/ai?,O
@@ -3469,7 +3469,7 @@ address,size,name,name_source,subsystem,status
 0x7100499a60,40,fn_7100499a60,unknown,game/ai?,O
 0x7100499a88,932,fn_7100499a88,unknown,game/ai?,U
 0x7100499e2c,332,fn_7100499e2c,unknown,game/ai?,O
-0x7100499f78,512,fn_7100499f78,unknown,game/ai?,O
+0x7100499f78,512,CChozoWarriorAIComponent_SignalShieldImpactAndPickAttack,inferred,game/ai?,O
 0x710049a178,468,fn_710049a178,unknown,game/ai?,O
 0x710049a34c,792,fn_710049a34c,unknown,game/ai?,U
 0x710049a664,1104,fn_710049a664,unknown,game/ai?,U
@@ -3482,8 +3482,8 @@ address,size,name,name_source,subsystem,status
 0x710049ae78,16,fn_710049ae78,unknown,game/ai?,O
 0x710049ae88,448,fn_710049ae88,unknown,game/ai?,O
 0x710049b048,692,fn_710049b048,unknown,game/ai?,U
-0x710049b2fc,100,fn_710049b2fc,unknown,game/ai?,O
-0x710049b360,100,fn_710049b360,unknown,game/ai?,O
+0x710049b2fc,100,CChozoWarriorAIComponent_GetOffsetPathEndX,inferred,game/ai?,O
+0x710049b360,100,CChozoWarriorAIComponent_GetOffsetPathStartX,inferred,game/ai?,O
 0x710049b3c4,8,fn_710049b3c4,unknown,game/ai?,O
 0x710049b3cc,52,fn_710049b3cc,unknown,game/ai?,O
 0x710049b400,12,fn_710049b400,unknown,game/ai?,O
@@ -3494,7 +3494,7 @@ address,size,name,name_source,subsystem,status
 0x710049c29c,88,fn_710049c29c,unknown,game/ai?,O
 0x710049c2f4,680,fn_710049c2f4,unknown,game/ai?,U
 0x710049c59c,1596,fn_710049c59c,unknown,game/ai?,U
-0x710049cbd8,232,fn_710049cbd8,unknown,game/ai?,O
+0x710049cbd8,232,CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack,inferred,game/ai?,O
 0x710049ccc0,816,fn_710049ccc0,unknown,game/ai?,U
 0x710049cff0,164,fn_710049cff0,unknown,game/ai?,O
 0x710049d094,252,fn_710049d094,unknown,game/ai?,O
@@ -3518,7 +3518,7 @@ address,size,name,name_source,subsystem,status
 0x710049d5f8,20,base::reflection::ValueOps<CChozoWarriorAIComponent::ETransformationType>::CopyAssign,reflection,engine/reflection,O
 0x710049d60c,20,base::reflection::ValueOps<CChozoWarriorAIComponent::ETransformationType>::MoveAssign,reflection,engine/reflection,O
 0x710049d620,12,fn_710049d620,unknown,unknown,O
-0x710049d630,1108,fn_710049d630,unknown,engine/reflection?,O
+0x710049d630,1108,CChozoWarriorAIComponent_InitStatics,inferred,engine/reflection?,O
 0x710049da84,4,CCharClassChozoZombieXPoisonClawsAttack::refl_AddAttributes,reflection,game/characters,O
 0x710049da88,244,CCharClassChozoZombieXPoisonClawsAttack::refl_GetClass,reflection,game/characters,O
 0x710049db7c,4,CCharClassChozoZombieXPoisonClawsAttack::refl_AddFields,reflection,game/characters,O
@@ -3543,8 +3543,8 @@ address,size,name,name_source,subsystem,status
 0x710049e518,96,fn_710049e518,unknown,game/ai?,O
 0x710049e578,308,fn_710049e578,unknown,game/ai?,O
 0x710049e6ac,12,fn_710049e6ac,unknown,game/ai?,O
-0x710049e6b8,284,fn_710049e6b8,unknown,game/ai?,O
-0x710049e7d4,156,fn_710049e7d4,unknown,game/ai?,O
+0x710049e6b8,284,CChozoZombieXPoisonClawsAttack_Start,inferred,game/ai?,O
+0x710049e7d4,156,CChozoZombieXPoisonClawsAttack_CanStart,inferred,game/ai?,O
 0x710049e870,548,fn_710049e870,unknown,game/ai?,O
 0x710049ea94,112,fn_710049ea94,unknown,game/ai?,O
 0x710049eb04,256,fn_710049eb04,unknown,game/ai?,O
@@ -3575,7 +3575,7 @@ address,size,name,name_source,subsystem,status
 0x710049f404,20,base::reflection::ValueOps<CChozoZombieXPoisonClawsAttack::EState>::CopyAssign,reflection,engine/reflection,O
 0x710049f418,20,base::reflection::ValueOps<CChozoZombieXPoisonClawsAttack::EState>::MoveAssign,reflection,engine/reflection,O
 0x710049f42c,8,fn_710049f42c,unknown,unknown,O
-0x710049f440,528,fn_710049f440,unknown,engine/reflection?,O
+0x710049f440,528,CChozoZombieXPoisonClawsAttack_InitStatics,inferred,engine/reflection?,O
 0x710049f650,4,CCharClassChozoZombieXAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x710049f654,244,CCharClassChozoZombieXAIComponent::refl_GetClass,reflection,game/characters,O
 0x710049f748,148,CCharClassChozoZombieXAIComponent::refl_AddFields,reflection,game/characters,O
@@ -4800,7 +4800,7 @@ address,size,name,name_source,subsystem,status
 0x71004c2514,388,CCooldownXBossLaserBiteAttack::refl_InitClass,reflection,game/ai,O
 0x71004c2698,84,fn_71004c2698,unknown,game/ai?,O
 0x71004c26ec,96,fn_71004c26ec,unknown,game/ai?,O
-0x71004c274c,200,fn_71004c274c,unknown,game/ai?,O
+0x71004c274c,200,CCooldownXBossLaserBiteAttack_Start,inferred,game/ai?,O
 0x71004c2814,468,fn_71004c2814,unknown,game/ai?,O
 0x71004c29e8,188,fn_71004c29e8,unknown,game/ai?,O
 0x71004c2aa4,4,fn_71004c2aa4,unknown,game/ai?,O
@@ -4864,7 +4864,7 @@ address,size,name,name_source,subsystem,status
 0x71004c6b44,1504,fn_71004c6b44,unknown,game/ai?,U
 0x71004c7124,512,fn_71004c7124,unknown,game/ai?,O
 0x71004c7324,1344,fn_71004c7324,unknown,game/ai?,U
-0x71004c7864,548,fn_71004c7864,unknown,game/ai?,O
+0x71004c7864,548,CCooldownXBossLavaDropsAttack_Reset,inferred,game/ai?,O
 0x71004c7a88,20,fn_71004c7a88,unknown,game/ai?,O
 0x71004c7a9c,4,fn_71004c7a9c,unknown,game/ai?,O
 0x71004c7aa0,260,fn_71004c7aa0,unknown,game/ai?,O
@@ -5221,8 +5221,8 @@ address,size,name,name_source,subsystem,status
 0x71004d94cc,244,CCoreXAIComponent::refl_GetClass,reflection,game/ai,O
 0x71004d95c0,4,CCoreXAIComponent::refl_AddFields,reflection,game/ai,O
 0x71004d95c4,356,CCoreXAIComponent::refl_InitClass,reflection,game/ai,O
-0x71004d9728,216,fn_71004d9728,unknown,game/ai?,O
-0x71004d9800,212,fn_71004d9800,unknown,game/ai?,O
+0x71004d9728,216,CCoreXAIComponent_Destroy,inferred,game/ai?,O
+0x71004d9800,212,CCoreXAIComponent_DestroyAndDelete,inferred,game/ai?,O
 0x71004d98d4,120,fn_71004d98d4,unknown,game/ai?,O
 0x71004d994c,136,fn_71004d994c,unknown,game/ai?,O
 0x71004d99d4,436,fn_71004d99d4,unknown,game/ai?,O
@@ -5837,7 +5837,7 @@ address,size,name,name_source,subsystem,status
 0x71004f1524,52,fn_71004f1524,unknown,game/ai?,O
 0x71004f1558,496,fn_71004f1558,unknown,game/ai?,O
 0x71004f1748,204,fn_71004f1748,unknown,game/ai?,O
-0x71004f1820,364,fn_71004f1820,unknown,game/ai?,O
+0x71004f1820,364,CEmmyCaveAIComponent_InitStatics,inferred,game/ai?,O
 0x71004f198c,4,CCharClassEmmyForestAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71004f1990,244,CCharClassEmmyForestAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004f1a84,4,CCharClassEmmyForestAIComponent::refl_AddFields,reflection,game/characters,O
@@ -5879,7 +5879,7 @@ address,size,name,name_source,subsystem,status
 0x71004f2c60,156,fn_71004f2c60,unknown,game/ai?,O
 0x71004f2cfc,4,fn_71004f2cfc,unknown,game/ai?,O
 0x71004f2d00,92,fn_71004f2d00,unknown,game/ai?,O
-0x71004f2d5c,472,fn_71004f2d5c,unknown,game/ai?,O
+0x71004f2d5c,472,CEmmyForestAIComponent_SendDefeatedMessageAndCallOnEmmyForestDead,inferred,game/ai?,O
 0x71004f2f34,28,fn_71004f2f34,unknown,game/ai?,O
 0x71004f2f50,88,fn_71004f2f50,unknown,game/ai?,O
 0x71004f2fa8,276,fn_71004f2fa8,unknown,game/ai?,O
@@ -5949,7 +5949,7 @@ address,size,name,name_source,subsystem,status
 0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,U
 0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,U
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
-0x71004f7a30,472,fn_71004f7a30,unknown,game/ai?,O
+0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O
 0x71004f7c08,156,fn_71004f7c08,unknown,game/ai?,O
 0x71004f7ca4,1180,fn_71004f7ca4,unknown,game/ai?,U
 0x71004f8140,28,fn_71004f8140,unknown,game/ai?,O
@@ -5999,7 +5999,7 @@ address,size,name,name_source,subsystem,status
 0x71004f92ac,36,fn_71004f92ac,unknown,game/ai?,O
 0x71004f92d0,120,fn_71004f92d0,unknown,game/ai?,O
 0x71004f9348,4,fn_71004f9348,unknown,game/ai?,O
-0x71004f934c,472,fn_71004f934c,unknown,game/ai?,O
+0x71004f934c,472,CEmmyMagmaAIComponent_SendDefeatedMessageAndCallOnEmmyMagmaDead,inferred,game/ai?,O
 0x71004f9524,28,fn_71004f9524,unknown,game/ai?,O
 0x71004f9540,132,fn_71004f9540,unknown,game/ai?,O
 0x71004f95c4,8,CEmmyMagmaAIComponent::refl_Equals,reflection,game/ai,O
@@ -6140,7 +6140,7 @@ address,size,name,name_source,subsystem,status
 0x71004ff6a0,40,fn_71004ff6a0,unknown,game/ai?,O
 0x71004ff6c8,640,CEmmySancAIComponent_UpdateZipLine004Behavior,inferred,game/ai?,O
 0x71004ff948,4,fn_71004ff948,unknown,game/ai?,O
-0x71004ff94c,472,fn_71004ff94c,unknown,game/ai?,O
+0x71004ff94c,472,CEmmySancAIComponent_SendDefeatedMessageAndCallOnEmmySancDead,inferred,game/ai?,O
 0x71004ffb24,124,fn_71004ffb24,unknown,game/ai?,O
 0x71004ffba0,124,fn_71004ffba0,unknown,game/ai?,O
 0x71004ffc1c,28,fn_71004ffc1c,unknown,game/ai?,O
