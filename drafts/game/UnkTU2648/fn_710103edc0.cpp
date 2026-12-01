@@ -61,7 +61,7 @@ static inline void CopyLower(char* dst, const char* src) {
 
 UnkPresetId_l03edc0 fn_710103edc0(const UnkPresetSource_l03edc0* self) {
     if (self->name.data == &g_string_pool->empty || self->path.data == &g_file_path_pool->empty)
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     char lower[0x200];
     const CRntString* text = Text(self->path);
     UnkPresetText_l03edc0 path;
@@ -70,7 +70,7 @@ UnkPresetId_l03edc0 fn_710103edc0(const UnkPresetSource_l03edc0* self) {
     static size_t s_prefix_length = strlen(prefix);
     s32 found = CRntString_Find(path.Str(), prefix, 0);
     if (found == 0)
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     u32 start = found + static_cast<u32>(s_prefix_length);
     UnkPresetText_l03edc0 rest;
     CRntString_AssignPrefix(rest.Str(), path.Str()->data + start, path.Str()->length - start);

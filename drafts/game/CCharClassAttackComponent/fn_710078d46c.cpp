@@ -29,6 +29,6 @@ struct UnkAttackTable_l78d46c {
 
 base::global::CStrId* fn_710078d46c(UnkAttackTable_l78d46c* self, const u64* key) {
     if (!self->Has(key))
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     return self->At(key);
 }

@@ -3,6 +3,8 @@
 // plain data.
 #include <new>
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
+#include "game/animtree/CLookAtPosControlDef.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 
@@ -14,9 +16,6 @@ static inline void CopyId(StringPoolEntry*& dst, StringPoolEntry* src) {
     if (&g_string_pool->empty != src)
         ++src->ref_count;
 }
-
-extern void* g_unk_7101a21af8[];
-extern void* g_unk_7101a21fc8[];
 
 struct UnkCopySelf {
     void** vtable;

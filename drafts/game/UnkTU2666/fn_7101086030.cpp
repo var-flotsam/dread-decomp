@@ -83,7 +83,7 @@ inline void SetNameOrClear(CStrId& id, UnkAIStateList_l086030::Entry* entry) {
     if (entry)
         SetName(id, entry->p);
     else
-        id = g_unk_7101d470e0;
+        id = g_empty_str_id;
 }
 
 s32 fn_7101086030(lua_State* L) {

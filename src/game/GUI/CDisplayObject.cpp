@@ -3,6 +3,7 @@
 // list, and telling the object once if any of them changed it. Names are placeholders.
 #include <new>
 
+#include "base/math/UnkScaleTolerance.h"
 #include "game/CGameObject.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
@@ -207,8 +208,6 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
 // ---- fn_71011cde64: placing the object ----
 
 #include "base/math/CVector.h"
-
-extern const f32 g_unk_7101647774;  // the tolerance the scale is compared to 1 with
 
 // The placement as the setter sees it: the two modes and the position, and the scale after them.
 struct UnkGuiPlacement {

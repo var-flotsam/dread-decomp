@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkHashedString;
+using base::global::StringPoolEntry;
 
 extern char g_unk_71726e5158[] __attribute__((visibility("hidden")));
 extern char g_unk_71726e5168[] __attribute__((visibility("hidden")));
@@ -27,7 +27,7 @@ struct UnkGobblerAI_l582680 {
 inline u64 RequestHash_l582680() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
     const CStrId& id = reinterpret_cast<const CStrId*>(&s_table)[0xc80 / sizeof(CStrId)];
-    return static_cast<const UnkHashedString*>(id.data)->Key();
+    return static_cast<const StringPoolEntry*>(id.data)->Key();
 }
 
 static inline void Send_l582680(void* animation, const void* desc, base::reflection::UnkReflTypeIdArg* mode,

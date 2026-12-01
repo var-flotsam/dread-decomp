@@ -177,7 +177,7 @@ void fn_7100a5f960(UnkTriggerComponent_la5f960* self, UnkTriggerActor_la5f960* a
     UnkTriggerRecord_la5f960* it = found.p;
 
     if (fn_7100df5c38(g_unk_7101d47310, actor))
-        self->player_name = g_unk_7101d470e0;
+        self->player_name = g_empty_str_id;
 
     self->Erase(it);
     self->vf_0x188(actor, nullptr);

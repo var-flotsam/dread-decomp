@@ -23,12 +23,12 @@ extern base::global::CStrId g_unk_716e554388 __attribute__((visibility("hidden")
 struct UnkRenderResPathId_71001b1a30 : base::global::UnkFilePathStrIdBase {
     explicit UnkRenderResPathId_71001b1a30(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkRenderResPathId_71001b1a30() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+        if (base::global::UnkStringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -55,7 +55,7 @@ Unk0_71001b1a30 fn_710001a39c(const UnkKey_l01a39c* key);
 Unk0_71001b1a30 fn_71001b1a30(const base::core::AssetName* key) {
     Unk0_71001b1a30 found = fn_710001a39c(reinterpret_cast<const UnkKey_l01a39c*>(key));
     ++key->path.data->reads;
-    if (key->path.data != &g_unk_7101d47200->empty && CRntString_Contains(&key->path.data->String(), "/nx/")) {
+    if (key->path.data != &g_file_path_pool->empty && CRntString_Contains(&key->path.data->String(), "/nx/")) {
         // A path under /nx/ is looked for one directory up.
         UnkTunableLine text("../nx/");
         UnkStringData* path = found.field_0x8;

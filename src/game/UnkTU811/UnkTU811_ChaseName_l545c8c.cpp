@@ -160,7 +160,7 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
             SetValue(&ai->blackboard, &g_unk_71726df1a8, &off);
             ReadName(&ai->blackboard, &name);
         } else {
-            SetValue(&ai->blackboard, &g_unk_71726debd8, &g_unk_7101d470e0);
+            SetValue(&ai->blackboard, &g_unk_71726debd8, &g_empty_str_id);
         }
     }
 
@@ -175,7 +175,7 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
             if (fn_71011782ec(anim, 0xf4061ff25a2163d6) ||
                 (!fn_710117b348(anim, fn_7100d2b3a8()) && !fn_710117b348(anim, fn_7100c35eb8()))) {
                 if (fn_7100546074(self, &name, chase))
-                    SetValue(&ai->blackboard, &g_unk_71726debd8, &g_unk_7101d470e0);
+                    SetValue(&ai->blackboard, &g_unk_71726debd8, &g_empty_str_id);
             }
         }
     }

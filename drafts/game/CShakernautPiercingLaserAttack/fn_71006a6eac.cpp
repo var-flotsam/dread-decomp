@@ -84,15 +84,15 @@ const CStrId* fn_71006a6eac(UnkShakernautAttack_l6a6eac* self) {
     UnkTrackQuery query = {fn_7100c4dd48(), nullptr, -1.0f};
     fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
     if (!query.result)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     CStrId name(query.result->sources);
     UnkStruct_7101176ea8* animations = static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220);
     if (!animations)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     s64 key = reinterpret_cast<UnkStrIdData_l6a6eac*>(name.data)->str.key;
     UnkTimeline* timeline = static_cast<UnkTimeline*>(fn_7101176d34(animations, reinterpret_cast<void*>(key)));
     if (!timeline)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
 
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);

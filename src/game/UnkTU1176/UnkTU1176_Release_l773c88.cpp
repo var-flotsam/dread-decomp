@@ -4,6 +4,7 @@
 // the state machine at +0x30 ("none" 8). Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/math/CVector4D.h"
+#include "base/math/UnkZeroVector4.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -15,8 +16,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-extern const base::math::CVector4D g_unk_71016477b4;
 
 struct UnkEmmyCharClass_l773c88 : ReflectedObject {
     u8 pad_0x8[0x610 - 0x8];

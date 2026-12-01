@@ -47,9 +47,6 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-extern char g_unk_7101648d28[];
-extern const u64 g_unk_7101648d18;
-
 bool fn_71003010e0(CAbilityComponent* self, const CStrId* id, bool notify, bool);
 
 // A pointer argument's value: null without a type.

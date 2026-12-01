@@ -25,7 +25,7 @@ struct Unk0_710079c890 {
     virtual void vf_0x48(void* p);
 };
 
-using UnkKey_710079c890 = base::UnkPooledStrId<g_unk_7101d47108>;
+using UnkKey_710079c890 = base::UnkPooledStrId<g_string_pool>;
 
 // The dictionary as this function reads it: two parallel arrays sharing a count and a capacity.
 struct UnkColMatDict_710079c890 {
@@ -54,7 +54,7 @@ void fn_710079c890(base::global::CRntSmallDictionary<base::UnkStrIdMember, u32>*
         UnkKey_710079c890* old = dict->field_0x8;
         for (u32 i = 0; i < dict->field_0x10; ++i) {
             keys[i].data = old[i].data;
-            old[i].data = &g_unk_7101d47108->empty;
+            old[i].data = &g_string_pool->empty;
             old[i].~UnkKey_710079c890();
         }
         dict->field_0x20->vf_0x48(dict->field_0x8);

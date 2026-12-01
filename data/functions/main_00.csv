@@ -1980,8 +1980,8 @@ address,size,name,name_source,subsystem,status
 0x71000801e4,448,StringPool_Insert,inferred,unknown,m
 0x71000803a4,340,StringPool_Release,inferred,unknown,m
 0x71000804f8,112,StringPool_Find,inferred,unknown,O
-0x7100080568,8,fn_7100080568,unknown,unknown,O
-0x7100080570,8,fn_7100080570,unknown,unknown,O
+0x7100080568,8,StringPool_Capacity,inferred,unknown,O
+0x7100080570,8,FilePathPool_Capacity,inferred,unknown,O
 0x7100080578,460,fn_7100080578,unknown,unknown,m
 0x7100080744,224,fn_7100080744,unknown,unknown,O
 0x7100080824,476,fn_7100080824,unknown,unknown,O

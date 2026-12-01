@@ -23,7 +23,6 @@ struct UnkRinkaControl_ruc;
 
 struct UnkEnergyWaveTargetComp_b49;
 struct UnkEnergyWaveFxComp_b49;
-extern char g_unk_7101648d28[];
 
 struct UnkEnergyWaveTargetOwner_b49 {
     u8 pad_0x0[0x1d8];

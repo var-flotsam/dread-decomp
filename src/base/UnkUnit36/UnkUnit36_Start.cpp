@@ -8,12 +8,12 @@
 
 #include "UnkUnit36_Nfp.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU36.h"
 #include "types.h"
 
 UnkUnit36Static* fn_710002cbec();
 void fn_710002cc7c(UnkUnit36Static* self);
 void fn_710002cf54(UnkUnit36Static* self, UnkUnit36Buffer* buffer);
-void fn_710002d3e0(UnkUnit36Object* self, nn::os::EventType* done);
 
 void fn_710002a600() {
     UnkUnit36Machine& machine = UnkUnit36GetMachine();

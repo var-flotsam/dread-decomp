@@ -36,7 +36,7 @@ struct UnkDropTunable_71007c4538 : UnkTunable {
 // The item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemBuiltQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& id = ItemQualifiedId(item);
-    if (id.id.data == &g_unk_7101d47108->empty)
+    if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(item), base::global::CStrId::Empty());
     return id;
 }

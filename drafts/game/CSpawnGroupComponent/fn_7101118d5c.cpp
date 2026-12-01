@@ -151,10 +151,10 @@ void fn_7101118d5c(char* p) {
     self->field_0x1b4 = 0;
     self->field_0x1b8 = false;
     self->field_0x1b9 = true;
-    new (&self->id_0x1c0) CStrId(g_unk_7101d470e0);
+    new (&self->id_0x1c0) CStrId(g_empty_str_id);
     for (UnkSpawnKey_l118d5c& key : self->keys)
         new (&key) UnkSpawnKey_l118d5c();
     self->field_0x3d8 = 0;
     new (&self->state) UnkSpawnState_l118d5c();
-    new (&self->id_0x418) CStrId(g_unk_7101d470e0);
+    new (&self->id_0x418) CStrId(g_empty_str_id);
 }

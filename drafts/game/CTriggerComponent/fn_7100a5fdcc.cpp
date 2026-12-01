@@ -171,7 +171,7 @@ void fn_7100a5fdcc(UnkTrigger_b50a5* trigger, UnkTriggerEntry_b50a5** __attribut
 
     UnkTriggerActor_la5fdcc* actor = (*it)->Actor();
     if (actor == Player())
-        self->player_name = g_unk_7101d470e0;
+        self->player_name = g_empty_str_id;
 
     *it = self->Erase(*it);
     self->vf_0x188(actor, &(*it)->info);

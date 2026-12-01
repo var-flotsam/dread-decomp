@@ -255,7 +255,7 @@ s32 fn_7101092ca0(lua_State* L) {
 static inline const UnkQualifiedId& GetQualifiedId_b0162(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 
@@ -268,7 +268,7 @@ static inline void SetFlag_b0162(UnkPropertyEx<>& property) {
     const CStrId& section_id = GameManagerIdTable().field_0x1148;
     UnkQualifiedId& qid = ItemQualifiedId(property);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(property), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(property), g_empty_str_id);
     bool value = true;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!manager->field_0x968.field_0xe8) {

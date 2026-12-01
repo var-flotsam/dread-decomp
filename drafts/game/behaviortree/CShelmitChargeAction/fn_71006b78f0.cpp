@@ -62,7 +62,7 @@ struct UnkShelmitChargeEvent_l6b78f0 {
     const base::global::CStrId& Id() const {
         if (ref && ref->holder)
             return ref->holder->id;
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     }
 };
 

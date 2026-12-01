@@ -12,8 +12,6 @@
 #include "game/media/UnkMedia324.h"
 #include "types.h"
 
-void fn_7100066698(nn::os::LightEventType* event);
-
 // As src/game/UnkUnit330/UnkUnit330Flush.cpp defines it.
 struct UnkUnit330Object;
 void fn_7100224e4c(UnkUnit330Object* self);

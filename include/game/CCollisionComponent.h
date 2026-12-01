@@ -37,3 +37,9 @@ void fn_7100861710(UnkCollisionContainer_b42* self, bool force);
 UnkPowerBombCollider_ovb0127* fn_710086420c(UnkPowerBombColliders_ovb0127*, u32);
 extern base::reflection::CType g_unk_7172728bf0 __attribute__((visibility("hidden")));
 UnkCollisionRecord* CCollisionComponent_FindRecordByObject(UnkCollisionContainer* self, const UnkCollisionObject* object);
+// Collects the entries of `self` whose key matches into `out` (src/game/CCollisionComponent/fn_71008651c8.cpp
+// lays both out).
+struct UnkStruct_71008651c8;
+struct UnkStruct_71008651c8_Entry;
+using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
+void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);

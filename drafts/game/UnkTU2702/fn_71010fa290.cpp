@@ -292,7 +292,7 @@ void fn_71010fa290(char* object) {
         } else if (!fn_71008640a4(reinterpret_cast<UnkCollisionContainer*>(collision), &g_unk_7172a06348)) {
             const CStrId& group = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x13e];
             UnkCollider_l0fa290* collider =
-                collision->vf_0x168(&g_unk_7172a06348, &g_unk_7172a06348, &g_unk_7101d470e0, &group, 0x10002000, true,
+                collision->vf_0x168(&g_unk_7172a06348, &g_unk_7172a06348, &g_empty_str_id, &group, 0x10002000, true,
                                     false, nullptr, 0xffffffff, nullptr, 0xffffffff, nullptr, 0xffffffff, false, false,
                                     true);
             if (collider) {

@@ -42,8 +42,6 @@ struct UnkStrBuffer_dfb758 {
 };
 
 struct lua_State;
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
-s32 fn_71010c0cd0(lua_State* L, s32 count, char* buf, u32 size, UnkPropBag* results);
 
 // The body of both copies (va_start needs the variadic function itself).
 #define UNK_CALL_SCRIPT(results, name, fmt)                                          \

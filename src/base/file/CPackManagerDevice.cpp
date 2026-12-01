@@ -18,6 +18,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/CEvent.h"
 #include "game/UnkIdTextData.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU63.h"
@@ -176,8 +177,6 @@ bool fn_7100089668(UnkFileDevice* self, const UnkPathRequestArgs& args) {
     return true;
 }
 
-// Waits on a light event (the engine's wrapper).
-void fn_710006669c(nn::os::LightEventType* event);
 // Serves the queued requests.
 bool fn_71000898c8(UnkFileDevice* self);
 

@@ -310,7 +310,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
     f32 reported = 0.0f;
     if (fn_71010fc778(self->ai, &reported) && reported < limit)
         limit = reported;
-    CStrId turn = g_unk_7101d470e0;
+    CStrId turn = g_empty_str_id;
     if (fn_71006d3e10(self->ai) > limit) {
         turn = fn_71006d3e04(self->ai);
         fn_71006d3e10(self->ai);

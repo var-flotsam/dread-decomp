@@ -33,8 +33,6 @@ struct UnkScriptCaller {
 // The global script state, reached through the GOT.
 struct lua_State;
 
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
-
 bool fn_7100305088(UnkScriptCaller* self, const char* name, const char* fmt, ...) {
     if (!name)
         return false;

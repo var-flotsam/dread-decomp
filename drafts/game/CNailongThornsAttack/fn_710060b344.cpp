@@ -167,11 +167,11 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
     auto* self = reinterpret_cast<UnkThornsAttack_l60b344*>(attack);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (self->owner->frozen && fn_71007f9f20(self->owner->frozen))
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
     bool aiming = self->owner->ai && self->owner->ai->aiming;
     bool paused = fn_7100df5740(g_unk_7101d47310);
     if (!aiming && paused)
-        return g_unk_7101d470e0;
+        return g_empty_str_id;
 
     void* body = fn_71010d7a6c(self->Target()->movement);
     UnkThornAI_l60b344* ai_object = self->owner->ai;
@@ -184,7 +184,7 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
     f32 dz = (aiming ? ai->aim.z : target->xform.m[2][3]) - owner->xform.m[2][3];
     f32 length = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
 
-    CStrId best = g_unk_7101d470e0;
+    CStrId best = g_empty_str_id;
     f32 best_dot = 0.0f;
     UnkThornNode_l60b344* nodes = ai->nodes;
     UnkThornNode_l60b344* end = nodes + ai->node_count;
@@ -240,5 +240,5 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
     }
     if (aiming)
         return best;
-    return g_unk_7101d470e0;
+    return g_empty_str_id;
 }

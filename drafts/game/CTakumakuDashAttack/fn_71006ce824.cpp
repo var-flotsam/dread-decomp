@@ -67,18 +67,18 @@ static inline bool IsA(ReflectedObject* obj) {
 
 const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* self) {
     if (!self->owner)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     UnkActor* target = fn_7100d7c990(self->owner);
     void* life = target ? reinterpret_cast<UnkTakumakuTargetActor_l6ce824*>(target)->life : nullptr;
     if (!self->owner)
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     ReflectedObject* ai_obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai_obj || !IsA<fn_71006d3ba8>(ai_obj))
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     UnkTakumakuAI_ovb0135* ai = reinterpret_cast<UnkTakumakuAI_ovb0135*>(ai_obj);
     ReflectedObject* cc_obj = ai->char_class;
     if (!cc_obj || !IsA<fn_71006d2174>(cc_obj))
-        return &g_unk_7101d470e0;
+        return &g_empty_str_id;
     UnkTakumakuCharClass_ovb0135* char_class = reinterpret_cast<UnkTakumakuCharClass_ovb0135*>(cc_obj);
     UnkTakumakuTarget_ovb0135* point = &ai->target;
     bool* set = &point->set;

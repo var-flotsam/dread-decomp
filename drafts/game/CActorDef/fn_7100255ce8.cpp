@@ -125,7 +125,7 @@ UnkCounted_71011934b0* fn_7100255ce8(const CStrId& name, UnkKey_71011934b0* cons
         CStrId id = name;
         const char* str;
         CRntFile_ReadCString(&file, &str);
-        if (id == g_unk_7101d470e0)
+        if (id == g_empty_str_id)
             id = CStrId(str, true);
         CRntFile_ReadCString(&file, &str);
         CStrId className(str, true);

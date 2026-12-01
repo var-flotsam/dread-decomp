@@ -76,7 +76,7 @@ void fn_71008071bc(UnkChozombieFX_l8071bc* self) {
         UnkRenderManager* render = g_unk_7101d47300;
         UnkModel*& model = self->entries.At(i).model;
         UnkModel* created = nullptr;
-        fn_71006cae2c(render->field_0x218, self->path, &created, &g_unk_7101d470e0);
+        fn_71006cae2c(render->field_0x218, self->path, &created, &g_empty_str_id);
         fn_7100219ae0(render, Node_l8071bc(created), 0);
         model = created;
         fn_71001436a0(self->entries.At(i).model, 0);

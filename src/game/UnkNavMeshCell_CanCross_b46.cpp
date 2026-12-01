@@ -7,9 +7,6 @@
 using Cell = UnkNavMeshCell;
 using Edge = UnkNavMeshEdge;
 
-// Signature as src/game/navmesh/CNavMesh/CNavMesh_SideBlocked.cpp declares it.
-bool fn_71002afcd8(Cell*, Edge*, u32);
-
 static inline __attribute__((always_inline)) UnkNavMeshEdge* FindEdge(UnkNavMeshCell* cell, const u8* index) {
     UnkNavMeshEdge* it = cell->edges;
     UnkNavMeshEdge* end = it + cell->edge_count;

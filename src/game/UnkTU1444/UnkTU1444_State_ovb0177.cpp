@@ -261,11 +261,6 @@ void fn_7100974798(UnkUnit1444_ovb0177* self, u32 mode) {
     fn_7100973cf4(self);
 }
 
-// As src/game/CCollisionComponent/fn_71008651c8.cpp declares the lookup of the colliders under a key.
-struct UnkStruct_71008651c8_Entry;
-struct UnkStruct_71008651c8;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
 struct UnkPlayerMovementSource;
 
 extern void* const g_unk_717273a790 __attribute__((visibility("hidden")));

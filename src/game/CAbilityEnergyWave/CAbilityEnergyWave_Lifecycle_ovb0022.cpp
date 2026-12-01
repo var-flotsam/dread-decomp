@@ -49,9 +49,6 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-extern char g_unk_7101648d28[];
-extern const u64 g_unk_7101648d18;
-
 bool fn_71002fdbc0(CAbilityComponent* self, bool);
 
 struct UnkEnergyWavePlayerWorld_ovb22 {
@@ -105,8 +102,6 @@ struct UnkEnergyWaveLinkOwner_ovb22 {
     u8 pad_0x0[0x1d8];
     void* comp;  // 0x1d8
 };
-
-
 
 // The input listener's component, as the destructor reaches it: the input component (+0x1d8) of the target's
 // actor.

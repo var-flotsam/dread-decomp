@@ -249,10 +249,10 @@ static inline bool Same(const CStrId& a, const CStrId& b) {
 // turn, 2 with the class's delay after the wind-up fn_71006d3e48, 3 with the class's two values after the
 // run fn_71006d3e70); on its start (kind 1) a turn starts the turn towards the target (fn_71006d0244).
 bool fn_71006d0494(UnkTakumakuDash_ovb0135* self, const UnkTakumakuMessage_ovb0135* message) {
-    const CStrId* id = &g_unk_7101d470e0;
+    const CStrId* id = &g_empty_str_id;
     if (message->source) {
         u8* p = message->source->field_0x10;
-        id = p ? reinterpret_cast<const CStrId*>(p + 0x38) : &g_unk_7101d470e0;
+        id = p ? reinterpret_cast<const CStrId*>(p + 0x38) : &g_empty_str_id;
     }
     if (!self->ai || id->data == &g_string_pool->empty)
         return true;

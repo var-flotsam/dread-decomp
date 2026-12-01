@@ -52,6 +52,8 @@ extern UnkNavMeshEdge g_unk_71726a4ae8;
 // with the read-only twin fn_71002afc34 (the same code).
 UnkNavMeshEdge* fn_71002afbe4(UnkNavMeshCell* cell, const u8* index);
 const UnkNavMeshEdge* fn_71002afc34(const UnkNavMeshCell* cell, const u8* index);
+// Whether `edge` of `cell` can be crossed under `flags` (the crossing test).
+bool fn_71002afcd8(UnkNavMeshCell* cell, UnkNavMeshEdge* edge, u32 flags);
 
 // The vertex ids at either end of a side (0xffff, 0xffff when there is no such side). Returned in
 // memory, as the callers' copy constructor makes it.

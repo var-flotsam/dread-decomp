@@ -34,5 +34,5 @@ void fn_71009472cc(UnkBallSoundOwner* self) {
         s_params.path = s_out02;
     else
         s_params.path = s_out01;
-    fn_7100d7c374(self->entity, &s_params, &g_unk_7101d470e0, false, true, true);
+    fn_7100d7c374(self->entity, &s_params, &g_empty_str_id, false, true, true);
 }

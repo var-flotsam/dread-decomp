@@ -254,7 +254,7 @@ void fn_7100548120(UnkEmmyAI_l548120* self) {
 
     UnkRenderManager* render = g_unk_7101d47300;
     UnkSceneObject* scene = nullptr;
-    fn_7100149930(render->field_0x218, nullptr, &scene, &g_unk_7101d470e0);
+    fn_7100149930(render->field_0x218, nullptr, &scene, &g_empty_str_id);
     fn_7100219ae0(render, Node_l548120(scene), 0);
     self->scene = scene;
     fn_7100148130(self->scene, 0, 4, 6, 0x1c);

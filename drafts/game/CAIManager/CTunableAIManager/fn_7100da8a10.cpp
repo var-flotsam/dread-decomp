@@ -102,7 +102,7 @@ bool fn_7100da8a10(UnkAIManagerParts_da8a10* self) {
                 UnkRenderManager* render = g_unk_7101d47300;
                 UnkSonarModel_ovb0085* model = nullptr;
                 fn_7100339900(render->field_0x218, reinterpret_cast<const CFilePathStrId*>(&path), &model,
-                              &g_unk_7101d470e0);
+                              &g_empty_str_id);
                 auto* overlay = reinterpret_cast<UnkOverlayModel*>(model);
                 fn_7100219ae0(render, overlay ? &overlay->node : nullptr, 0);
                 At(array, i).object = reinterpret_cast<UnkSwitchObject*>(model);

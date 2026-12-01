@@ -84,7 +84,7 @@ void fn_7100736b6c(UnkSwarmController_l736b6c* self) {
     self->field_0x60 = 0;
     self->field_0x64 = 0.01f;
     self->field_0x68 = 3;
-    new (&self->sIndividualLife) CStrId(g_unk_7101d470e0);
+    new (&self->sIndividualLife) CStrId(g_empty_str_id);
     self->bWantsMigration = false;
     self->field_0xd0 = 0;
     self->fMaxDistToMigrate = 200.0f;
@@ -96,7 +96,7 @@ void fn_7100736b6c(UnkSwarmController_l736b6c* self) {
     fn_710007e6c4(&self->sMoveSoundMediumGroup);
     fn_710007e6c4(&self->sMoveSoundLargeGroup);
     StringPoolEntry* empty_id = &g_string_pool->empty;
-    StringPoolEntry* default_id = g_unk_7101d470e0.data;
+    StringPoolEntry* default_id = g_empty_str_id.data;
     StringPoolEntry* default_path = g_unk_7101d470e8.data;
     StringPoolEntry* empty_path = &g_file_path_pool->empty;
     for (int i = 0; i < 6; ++i)

@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
 #include "game/animtree/CLookAtEntityControlDef.h"
 #include "types.h"
 
@@ -19,8 +20,6 @@ struct UnkNode_2e5f9c {
     u8 pad_0x18[0x28];
     StringPoolEntry* field_0x40;
 };
-
-extern void* g_unk_7101a21af8[];
 
 void fn_71002e5f9c(UnkNode_2e5f9c* self) {
     self->vtable = g_unk_7101a21718 + 2;

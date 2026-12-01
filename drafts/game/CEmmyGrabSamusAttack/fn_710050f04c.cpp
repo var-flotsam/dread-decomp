@@ -47,7 +47,7 @@ struct UnkGrabSoundParams_l50f04c {
     bool field_0x6e;
 
     UnkGrabSoundParams_l50f04c()
-        : field_0x0(0), field_0x4(0), field_0x8(0), field_0x10(0), id(g_unk_7101d470e0), path(g_unk_7101d470e8),
+        : field_0x0(0), field_0x4(0), field_0x8(0), field_0x10(0), id(g_empty_str_id), path(g_unk_7101d470e8),
           field_0x28(0), field_0x30(0.0f), field_0x34(-1.0f), field_0x38(1.0f), field_0x3c(500.0f),
           field_0x40(2000.0f), field_0x44(1.0f), field_0x48(0), field_0x4c(0), field_0x50(0.0f),
           field_0x54(-1.0f), field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f),
@@ -69,5 +69,5 @@ void fn_710050f04c(UnkEmmyGrabAttack_l50f04c* self) {
     auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     s_params.field_0x38 = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004fa488()) ? 2.5f : 3.5f;
     s_params.field_0x4c = 0;
-    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_params, &g_unk_7101d470e0, false, true, true);
+    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_params, &g_empty_str_id, false, true, true);
 }

@@ -12,7 +12,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkHashedString;
 using base::global::StringPoolEntry;
 
 
@@ -56,7 +55,7 @@ static_assert(__builtin_offsetof(UnkTextMap_l19d040, loaded) == 0x5d, "loaded");
 inline UnkTextNode_l19d040** Bucket_l19d040(UnkTextMap_l19d040* map, StringPoolEntry* const& key) {
     if (!map->count)
         return nullptr;
-    const UnkHashedString* hashed = static_cast<const UnkHashedString*>(key);
+    const StringPoolEntry* hashed = static_cast<const StringPoolEntry*>(key);
     u32 h = hashed->hash[0] ^ hashed->hash[1];
     u32 i = h % map->capacity;
     return map->buckets + i;

@@ -7,7 +7,9 @@
 #include "base/global/CStrId.h"
 #include "game/UnkPair.h"
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
 #include "game/animtree/CLookAtEntityControlDef.h"
+#include "game/animtree/CLookAtPosControlDef.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -18,9 +20,6 @@ __attribute__((always_inline)) static inline void CopyId(base::UnkPooledString& 
     if (&g_string_pool->empty != dst.data)
         ++dst.data->ref_count;
 }
-
-extern void* g_unk_7101a21af8[];
-extern void* g_unk_7101a21fc8[];
 
 struct UnkLevelA {
     void** vtable;

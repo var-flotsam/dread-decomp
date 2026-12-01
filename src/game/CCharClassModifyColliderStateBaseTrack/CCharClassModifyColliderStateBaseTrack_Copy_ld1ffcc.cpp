@@ -4,6 +4,7 @@
 
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
+#include "base/global/timeline/CTrack.h"
 #include "game/CCharClassModifyColliderStateBaseTrack.h"
 #include "types.h"
 
@@ -45,8 +46,6 @@ struct UnkModifyColliderStateBaseTrackCopy {
     u32 field_0x190;
 };
 static_assert(sizeof(UnkModifyColliderStateBaseTrackCopy) == 0x198, "UnkModifyColliderStateBaseTrackCopy layout");
-
-extern void* g_unk_7101a1a138[];  // the base track's vtable
 
 void fn_7100d1ffcc(UnkModifyColliderStateBaseTrackCopy* self, const UnkModifyColliderStateBaseTrackCopy* other) {
     self->vtable = g_unk_7101a1a138 + 2;

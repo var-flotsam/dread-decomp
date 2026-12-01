@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMaterialFXComponent.h"
@@ -117,11 +118,6 @@ struct UnkRumbleParams;
 // The block's sliding rumble file.
 extern base::global::CFilePathStrId g_unk_71727375f0 __attribute__((visibility("hidden")));
 
-// As src/game/CCollisionComponent/fn_71008651c8.cpp declares it.
-struct UnkStruct_71008651c8_Entry;
-struct UnkStruct_71008651c8;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
 extern void* const g_unk_71727375d0 __attribute__((visibility("hidden")));  // the block's colliders' key
 
 struct CMagnetSlidingBlockComponent;

@@ -105,7 +105,7 @@ void fn_710088fce4(void* self_) {
     self->callback = fn_7100896404;
     self->field_0x440 = 0;
     self->field_0x448 = 0;
-    new (&self->field_0x450) CStrId(g_unk_7101d470e0);
+    new (&self->field_0x450) CStrId(g_empty_str_id);
     new (&self->field_0x458) CFilePathStrId(g_unk_7101d470e8);
     self->field_0x460 = 0;
     self->field_0x468 = 0;

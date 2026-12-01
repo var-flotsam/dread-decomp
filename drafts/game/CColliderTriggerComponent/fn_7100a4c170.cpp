@@ -1,5 +1,5 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): whether the trigger's collider (+0x58) touches
-// the player's shape named `name` (the player's own shape for g_unk_7101d470e0, else the collision object of
+// the player's shape named `name` (the player's own shape for g_empty_str_id, else the collision object of
 // that name). When the two boxes overlap, the shapes are tested with the shape tester (created on first use)
 // and, on a hit, the contact point goes to `point` when given. Names and layouts are placeholders.
 #include "base/UnkMatrix44.h"
@@ -111,7 +111,7 @@ bool fn_7100a4c170(UnkColliderTrigger_la4c170* self, const CStrId* name, f32* po
     if (!player)
         return false;
     UnkTriggerShape_la4c170* other;
-    if (*name == g_unk_7101d470e0) {
+    if (*name == g_empty_str_id) {
         UnkTriggerPlayerBody_la4c170* body = player->body;
         if (fn_7100a5f3a8(self))
             other = body->vf_0x3a8();

@@ -91,7 +91,6 @@ struct UnkScriptRunner {
 };
 
 struct lua_State;
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
 
 // NON_MATCHING(minor): the hash vector's element-copy loop compares its index as 64-bit (32-bit in the
 // original) and one move is scheduled differently; same behaviour.

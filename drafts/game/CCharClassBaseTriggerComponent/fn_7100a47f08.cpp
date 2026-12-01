@@ -164,7 +164,7 @@ struct UnkTrigger_la47f08 {
     // The point the trigger reports for an entity it has no shape to test against.
     bool DefaultPoint(UnkPoint_la47f08* point) {
         return reinterpret_cast<bool (*)(UnkTrigger_la47f08*, const base::global::CStrId*, UnkPoint_la47f08*)>(
-            vtable[0x188 / 8])(this, &g_unk_7101d470e0, point);
+            vtable[0x188 / 8])(this, &g_empty_str_id, point);
     }
     // Whether the entity may trigger it.
     bool Accepts(UnkTriggerEntity_la47f08* entity) {

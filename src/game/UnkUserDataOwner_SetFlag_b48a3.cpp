@@ -4,9 +4,9 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/global/timeline/CEvent.h"
 #include "types.h"
 
-void fn_710006669c(nn::os::LightEventType*);
 
 struct UnkUserDataOwnerFlag_b48a3 {
     u8 pad_0x0[0x49];

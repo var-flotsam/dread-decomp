@@ -62,7 +62,7 @@ s32 fn_710108bb10(lua_State* L) {
     s_params.field_0x44 = d;
     s_params.field_0x6c = true;
     s_params.field_0x6d = true;
-    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(entity), &s_params, &g_unk_7101d470e0, flag,
+    fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(entity), &s_params, &g_empty_str_id, flag,
                   true, true);
     return 0;
 }

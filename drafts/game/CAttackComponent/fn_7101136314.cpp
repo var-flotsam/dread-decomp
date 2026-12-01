@@ -128,7 +128,7 @@ struct UnkAttackQuery_l136314 {
     s32 kind;
     f32 amount;
 
-    UnkAttackQuery_l136314() : id(g_unk_7101d470e0), kind(0x7fffffff), amount(-1.0f) {}
+    UnkAttackQuery_l136314() : id(g_empty_str_id), kind(0x7fffffff), amount(-1.0f) {}
 };
 
 struct UnkAttackComponent_l136314 {

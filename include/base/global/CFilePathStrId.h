@@ -11,15 +11,15 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-// The argument the file-path pool's holder is built with; the pool itself, g_file_path_pool, is
+// The file-path pool's size, buckets and nodes alike (44,000); the pool itself, g_file_path_pool, is
 // declared in base/global/CStrId.h.
-u32 fn_7100080570();
+u32 FilePathPool_Capacity();
 
 namespace base::global {
 
-// The file-path pool's counterpart of EnsureStringPool (the same holder type, another pool).
+// The file-path pool's counterpart of EnsureStringPool (the same storage type, another pool).
 inline void EnsureFilePathPool() {
-    static UnkStringPoolHolder s_holder(fn_7100080570(), &g_file_path_pool);
+    static StringPoolStorage s_holder(FilePathPool_Capacity(), &g_file_path_pool);
     StringPool_InitHeap();
 }
 

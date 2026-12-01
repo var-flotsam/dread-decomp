@@ -26,3 +26,10 @@ void fn_7100066af0(UnkLayoutText* self, const char32_t* text);
 u64* fn_7100066630(u64* out, const base::global::CRntString* str);  // The string's key (its CRC-64) into *out.
 bool fn_7100066744(void* thread, const char* name, void (*entry)(void*), u32 a, u32 b, void* arg);
 void fn_7100066854(void*, s32 ms);
+namespace nn::os {
+struct LightEventType;
+}
+void fn_7100066698(nn::os::LightEventType* event);  // Signals a light event (a call of nn::os::SignalLightEvent).
+void fn_710006669c(nn::os::LightEventType* event);  // Waits on a light event (the engine's wrapper).
+// The empty wide string in .rodata that this unit's wide-text functions fall back to and compare against.
+extern const wchar_t g_unk_7101647684[] __attribute__((visibility("hidden")));

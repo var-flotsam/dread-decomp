@@ -9,6 +9,7 @@
 
 #include <nn/os.h>
 
+#include "base/math/UnkZeroVector4.h"
 #include "base/reflection.h"
 #include "engine/UnkStartupCallback.h"
 #include "engine/UnkStartupFlags.h"
@@ -43,7 +44,6 @@ void fn_71000005d0(s32, char**) {
 #include <stdarg.h>
 
 struct lua_State;
-s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args);
 
 // Calls the script function `name` with the arguments `fmt` describes; whether it returned 1
 // (the same as fn_7100e01f08 in src/game/CGameManager.cpp).
@@ -327,7 +327,6 @@ void fn_71002192c8(UnkRenderManager* self, f32 dt);
 void fn_71002194a4(UnkRenderManager* self);
 void fn_71002194e8(UnkRenderManager* self);
 // Sets the pass parameter the hash names to a colour.
-extern const base::math::CVector4D g_unk_71016477b4;  // (0, 0, 0, 0)
 extern const base::math::CVector4D g_unk_71016477c4;  // (1, 1, 1, 1)
 
 // The game manager's per-frame steps (game/UnkGameManager.h).
@@ -496,7 +495,6 @@ void fn_7100000d40() {
     }
     fn_71000ebad0(g_unk_7101d472f8);
 }
-
 
 #include "base/UnkAtExit.h"
 

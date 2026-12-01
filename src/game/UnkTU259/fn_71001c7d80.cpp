@@ -18,7 +18,6 @@ namespace nn::oe {
 void LeaveExitRequestHandlingSection();
 }  // namespace nn::oe
 
-void fn_710006669c(nn::os::LightEventType* event);
 void fn_71001b3df0();
 void fn_71001b3e00();
 void fn_7100132890();

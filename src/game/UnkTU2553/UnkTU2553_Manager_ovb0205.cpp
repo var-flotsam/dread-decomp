@@ -28,6 +28,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 #include "game/CScenario.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkFileRequestArgs.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -595,7 +596,6 @@ void fn_7100e00f74(UnkGameManager* manager, bool value) {
 
 // ---- fn_7100de9ae4
 struct UnkUserDataOwner;
-bool fn_7100a68fb0(CBlackboard::CSection* section, const void* name, u32* out);
 
 static inline UnkUserDataOwner* GetOwner() {
     if (!g_unk_7101d47308) {
