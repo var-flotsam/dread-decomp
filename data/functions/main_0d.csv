@@ -1999,7 +1999,7 @@ address,size,name,name_source,subsystem,status
 0x7100d35af4,12,fn_7100d35af4,unknown,game?,O
 0x7100d35b00,20,fn_7100d35b00,unknown,game?,O
 0x7100d35b14,208,fn_7100d35b14,unknown,game?,U
-0x7100d35be4,280,fn_7100d35be4,unknown,game?,U
+0x7100d35be4,280,fn_7100d35be4,unknown,game?,O
 0x7100d35cfc,156,fn_7100d35cfc,unknown,game?,O
 0x7100d35d98,156,fn_7100d35d98,unknown,game?,O
 0x7100d35e34,156,fn_7100d35e34,unknown,game?,O
