@@ -5,6 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CInputComponent.h"
+#include "game/CKraidAIComponent.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -18,8 +19,6 @@ struct UnkPlayer;
 struct UnkInputComponent;
 
 using unk_flag_list::UnkFlagListKey;
-
-extern UnkFlagListKey g_unk_71726f37a0 __attribute__((visibility("hidden")));
 
 struct UnkKraidFinishId_l5fc728 {
     u8 pad_0x0[0x30];

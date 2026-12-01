@@ -7,13 +7,13 @@
 #include "base/UnkErasedVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
+#include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 #include <new>
 
-extern void* g_unk_7101a48248[];
 extern void* g_unk_7101a48270[];
 extern void* g_unk_7101a48298[];
 

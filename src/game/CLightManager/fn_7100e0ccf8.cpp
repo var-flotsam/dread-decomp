@@ -11,8 +11,6 @@
 
 struct UnkClearedArray;
 
-extern void* g_unk_7101aa9140[];
-
 struct UnkPathArrayObj : UnkBase_0x58 {
     base::UnkStrIdMemberOf<g_file_path_pool> path;
     UnkClearedArray array;

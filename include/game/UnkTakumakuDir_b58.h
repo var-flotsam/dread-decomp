@@ -5,3 +5,5 @@
 struct UnkTakumakuDir_b58 {
     f32 x, y, z;
 };
+
+extern const UnkTakumakuDir_b58 g_unk_710164a7a0 __attribute__((visibility("hidden")));
