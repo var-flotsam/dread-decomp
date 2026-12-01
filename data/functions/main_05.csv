@@ -3966,7 +3966,7 @@ address,size,name,name_source,subsystem,status
 0x71005d1cf4,400,CInfesterBallAIComponent_StartMovingToPoint,inferred,game/ai?,O
 0x71005d1e84,144,fn_71005d1e84,unknown,game/ai?,O
 0x71005d1f14,220,fn_71005d1f14,unknown,game/ai?,O
-0x71005d1ff0,464,fn_71005d1ff0,unknown,game/ai?,U
+0x71005d1ff0,464,fn_71005d1ff0,unknown,game/ai?,O
 0x71005d21c0,372,fn_71005d21c0,unknown,game/ai?,U
 0x71005d2334,228,fn_71005d2334,unknown,game/ai?,O
 0x71005d2418,172,fn_71005d2418,unknown,game/ai?,O
