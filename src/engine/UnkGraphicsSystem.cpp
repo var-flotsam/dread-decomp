@@ -587,8 +587,8 @@ void fn_71001d4320(UnkGraphicsSystem* self) {
 void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkGfxNamedVector* values =
-            static_cast<UnkGfxNamedVector*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkGfxNamedVector), 8, self->flags));
-        u64* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)capacity * sizeof(u64), 8, self->flags));
+            static_cast<UnkGfxNamedVector*>(self->allocator->Allocate((u64)capacity * sizeof(UnkGfxNamedVector), 8, self->flags));
+        u64* keys = static_cast<u64*>(self->allocator->Allocate((u64)capacity * sizeof(u64), 8, self->flags));
         if (self->values) {
             UnkGfxNamedVector* src = self->values;
             UnkGfxNamedVector* dst = values;
@@ -596,12 +596,12 @@ void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity) {
                 new (dst) UnkGfxNamedVector(static_cast<UnkGfxNamedVector&&>(*src));
                 src->~UnkGfxNamedVector();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (u64* old_keys = self->keys) {
             for (u32 i = 0; i < self->count; ++i)
                 keys[i] = old_keys[i];
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;
@@ -763,15 +763,15 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     modes.count = 0;
     modes.capacity = 0;
     modes.step = 0;
-    modes.field_0x14 = false;
+    modes.grow_on_access = false;
     modes.flags = 0x18;
     modes.allocator = GetDefaultAllocator();
     if (modes.capacity < 0x80) {
         UnkGfxDisplayMode* p = static_cast<UnkGfxDisplayMode*>(
-            modes.allocator->vf_0x40(0x80 * sizeof(UnkGfxDisplayMode), 8, modes.flags));
+            modes.allocator->Allocate(0x80 * sizeof(UnkGfxDisplayMode), 8, modes.flags));
         if (modes.data) {
             __builtin_memcpy(p, modes.data, (u64)modes.count * sizeof(UnkGfxDisplayMode));
-            modes.allocator->vf_0x48(modes.data);
+            modes.allocator->Free(modes.data);
         }
         modes.data = p;
         modes.capacity = 0x80;
@@ -782,7 +782,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     v88.count = 0;
     v88.capacity = 0;
     v88.step = 10;
-    v88.field_0x14 = true;
+    v88.grow_on_access = true;
     v88.flags = 0xf;
     v88.allocator = GetDefaultAllocator();
     base::global::CRntVector<u8>& vb0 = self->field_0xb0;
@@ -790,7 +790,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     vb0.count = 0;
     vb0.capacity = 0;
     vb0.step = 10;
-    vb0.field_0x14 = true;
+    vb0.grow_on_access = true;
     vb0.flags = 0x38;
     vb0.allocator = GetDefaultAllocator();
     fn_71000231f4(&vb0, 0x18);
@@ -823,12 +823,12 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     lists.count = 0;
     lists.capacity = 0;
     lists.step = 0;
-    lists.field_0x14 = false;
+    lists.grow_on_access = false;
     lists.flags = 0xf;
     lists.allocator = GetDefaultAllocator();
     if (lists.capacity < 8) {
         UnkGfxPairList* p =
-            static_cast<UnkGfxPairList*>(lists.allocator->vf_0x40(8 * sizeof(UnkGfxPairList), 8, lists.flags));
+            static_cast<UnkGfxPairList*>(lists.allocator->Allocate(8 * sizeof(UnkGfxPairList), 8, lists.flags));
         if (UnkGfxPairList* src = lists.data) {
             UnkGfxPairList* dst = p;
             for (u32 i = 0; i < lists.count; ++i, ++src, ++dst) {
@@ -837,7 +837,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
                 dst->field_0x88 = src->field_0x88;
                 src->count = 0;
             }
-            lists.allocator->vf_0x48(lists.data);
+            lists.allocator->Free(lists.data);
         }
         lists.data = p;
         lists.capacity = 8;
@@ -863,7 +863,7 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     words.count = 0;
     words.capacity = 0;
     words.step = 10;
-    words.field_0x14 = true;
+    words.grow_on_access = true;
     words.flags = 0xe;
     words.allocator = GetDefaultAllocator();
     self->field_0x317aaa8 = 0;
@@ -871,10 +871,10 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     if (words.count < 11) {
         u64* p;
         if (words.capacity < 11) {
-            p = static_cast<u64*>(words.allocator->vf_0x40(11 * sizeof(u64), 8, words.flags));
+            p = static_cast<u64*>(words.allocator->Allocate(11 * sizeof(u64), 8, words.flags));
             if (words.data) {
                 __builtin_memcpy(p, words.data, (u64)words.count * sizeof(u64));
-                words.allocator->vf_0x48(words.data);
+                words.allocator->Free(words.data);
             }
             words.capacity = 11;
             words.data = p;
@@ -1234,7 +1234,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
             bucket = &cameras.buckets.data[index];
         }
         auto* head = static_cast<UnkGfxCameraNode*>(*bucket);
-        auto* node = static_cast<UnkGfxCameraNode*>(cameras.alloc->vf_0x40(sizeof(UnkGfxCameraNode), 8, cameras.flags));
+        auto* node = static_cast<UnkGfxCameraNode*>(cameras.alloc->Allocate(sizeof(UnkGfxCameraNode), 8, cameras.flags));
         if (node) {
             node->key = camera;
             node->value = camera;
@@ -1261,7 +1261,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 
     // Indices for quads: 0, 1, 2, 0, 2, 3 for each four vertices.
     base::IAllocator* allocator = GetDefaultAllocator();
-    u16* indices = static_cast<u16*>(allocator->vf_0x40((u64)self->field_0x317af48 * sizeof(u16), 8, 8));
+    u16* indices = static_cast<u16*>(allocator->Allocate((u64)self->field_0x317af48 * sizeof(u16), 8, 8));
     u32 count = self->field_0x317af48;
     self->field_0x317af50 = indices;
     if (count >= 6) {

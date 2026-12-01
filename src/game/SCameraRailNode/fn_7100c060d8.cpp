@@ -41,7 +41,7 @@ __attribute__((always_inline)) static inline void ResetArrayVariant(char* self) 
                 v->data[i].~Record();
             Record* data = v->data;
             v->count = 0;
-            v->allocator->vf_0x48(data);
+            v->allocator->Free(data);
             v->capacity = 0;
         }
         v->state = 0;

@@ -14,7 +14,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // An animation resource: counted, with the mask of the states it is for.
 struct UnkAnimRes_l175df4 : UnkCountedResource {
@@ -77,9 +77,9 @@ struct ScopedAnimResDict : UnkAnimResDict_l175df4 {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -97,7 +97,7 @@ struct UnkAnimClass_l175df4 {
 
 struct UnkAnimOwner_l175df4 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
 };
 
 // As src/game/CAnimationComponent/CAnimationComponent_Tracks_ovb0009.cpp declares them.
@@ -137,7 +137,7 @@ void fn_71002d589c(char* p0, char* p1);
 
 struct UnkAnimComponent_l175df4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* anim_class;  // 0x10
+    ReflectedObject* anim_class;  // 0x10
     u8 pad_0x18[0x18];
     UnkAnimOwner_l175df4* owner;  // 0x30
     u8 pad_0x38[0x8];
@@ -148,8 +148,8 @@ struct UnkAnimComponent_l175df4 {
 static_assert(__builtin_offsetof(UnkAnimComponent_l175df4, enabled_mask) == 0x70, "");
 
 static inline UnkAnimCharClass_l175df4* CharClassOf(UnkAnimOwner_l175df4* owner) {
-    UnkReflObject* obj = owner->char_class;
-    return obj && fn_710009d50c(obj->vf_0x0(), fn_71011abbd4()) ? reinterpret_cast<UnkAnimCharClass_l175df4*>(obj)
+    ReflectedObject* obj = owner->char_class;
+    return obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()) ? reinterpret_cast<UnkAnimCharClass_l175df4*>(obj)
                                                                 : nullptr;
 }
 
@@ -181,9 +181,9 @@ bool fn_7101175df4(UnkAnimComponent_l175df4* self) {
             continue;
         PushBack(self->anims, anim);
     }
-    UnkReflObject* obj = self->anim_class;
+    ReflectedObject* obj = self->anim_class;
     UnkAnimClass_l175df4* anim_class =
-        obj && fn_710009d50c(obj->vf_0x0(), fn_71007105e4()) ? reinterpret_cast<UnkAnimClass_l175df4*>(obj) : nullptr;
+        obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71007105e4()) ? reinterpret_cast<UnkAnimClass_l175df4*>(obj) : nullptr;
     if (anim_class->path.data != &g_file_path_pool->empty) {
         if (!self->tracks.ptr)
             self->tracks = fn_7100db27a8(g_unk_7172758b18);

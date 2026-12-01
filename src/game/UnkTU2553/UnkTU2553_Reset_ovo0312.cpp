@@ -31,7 +31,7 @@ void fn_7100de7c70(char* self_) {
     self->pool_vtable = g_unk_7101a1a4c8 + 0x10;
     if (block) {
         fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self->pool_list));
-        self->pool_allocator->vf_0x48(block);
+        self->pool_allocator->Free(block);
         self->pool_allocator = nullptr;
     }
     fn_7100e05f58(self_);

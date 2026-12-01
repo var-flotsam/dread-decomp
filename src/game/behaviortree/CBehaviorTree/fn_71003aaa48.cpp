@@ -24,7 +24,7 @@ struct UnkBehaviorTree_l3aaa48 {
 
 void fn_71003aaa48(UnkBehaviorTree_l3aaa48* self) {
     void* owner = self->owner;
-    void* mem = self->pending.allocator->vf_0x40(sizeof(UnkPendingNode_l3aaa48), 8, self->pending.flags);
+    void* mem = self->pending.allocator->Allocate(sizeof(UnkPendingNode_l3aaa48), 8, self->pending.flags);
     if (mem)
         self->pending.PushFront(new (mem) UnkPendingNode_l3aaa48(owner, 1));
 }

@@ -66,7 +66,7 @@ void fn_710002fb80(void* list, f32 dt) {
             self->tail = nullptr;
         }
         node->id.Reset();
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
 done:

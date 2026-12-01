@@ -37,7 +37,7 @@ struct UnkHandlerList_ld3678c : base::UnkVtableList<UnkHandlerNode_ld3678c> {
         allocator = other.allocator;
         flags = other.flags;
         for (UnkHandlerNode_ld3678c* node = other.head; node; node = node->next) {
-            void* mem = allocator->vf_0x40(sizeof(UnkHandlerNode_ld3678c), 8, flags);
+            void* mem = allocator->Allocate(sizeof(UnkHandlerNode_ld3678c), 8, flags);
             if (mem)
                 PushBack(new (mem) UnkHandlerNode_ld3678c(node->entry));
         }

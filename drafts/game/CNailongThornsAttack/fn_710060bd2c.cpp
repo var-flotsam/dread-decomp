@@ -23,7 +23,7 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* self);
 void fn_7100621020(UnkNailongAI_b59a4* self);
 void fn_7100620ca4(UnkNailongColourAI_b67a4* self, f32 value);
 
-struct UnkNailongAI_l60bd2c : base::reflection::UnkReflObject {
+struct UnkNailongAI_l60bd2c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14699 - 0x8];
     bool field_0x14699;
     u8 pad_0x1469a[0x14850 - 0x1469a];
@@ -71,7 +71,7 @@ void fn_710060c1bc(UnkThornsAttack_l60bd2c* self, u32 state);
 // The owner's AI when it is a CNailongAIComponent.
 static inline UnkNailongAI_l60bd2c* NailongAi(UnkThornsAttack_l60bd2c* self) {
     auto* ai = static_cast<UnkNailongAI_l60bd2c*>(self->owner->field_0x240);
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_710061f464()) ? ai : nullptr;
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
 }
 
 static inline void SetProgress(UnkThornsAttack_l60bd2c* self, f32 progress) {

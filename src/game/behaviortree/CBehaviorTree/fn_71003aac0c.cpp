@@ -31,7 +31,7 @@ bool fn_71003aac0c(UnkInverterTarget_b66a2* self, UnkInverter_b66a2* key, s32 st
     if (!n)
         return false;
     self->pending.Remove(n);
-    void* mem = self->pending.allocator->vf_0x40(sizeof(UnkPendingNode_l3aac0c), 8, self->pending.flags);
+    void* mem = self->pending.allocator->Allocate(sizeof(UnkPendingNode_l3aac0c), 8, self->pending.flags);
     if (mem)
         self->pending.PushFront(new (mem) UnkPendingNode_l3aac0c(key, state));
     return true;

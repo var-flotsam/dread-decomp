@@ -355,7 +355,7 @@ struct UnkRefElem_b0188 {
 
 void fn_710119a874(base::global::CRntVector<UnkRefElem_b0188>* v, u32 n) {
     if (v->capacity < n) {
-        UnkRefElem_b0188* p = static_cast<UnkRefElem_b0188*>(v->allocator->vf_0x40((u64)n * sizeof(UnkRefElem_b0188), 8, v->flags));
+        UnkRefElem_b0188* p = static_cast<UnkRefElem_b0188*>(v->allocator->Allocate((u64)n * sizeof(UnkRefElem_b0188), 8, v->flags));
         if (v->data) {
             UnkRefElem_b0188* src = v->data;
             UnkRefElem_b0188* dst = p;
@@ -363,7 +363,7 @@ void fn_710119a874(base::global::CRntVector<UnkRefElem_b0188>* v, u32 n) {
                 new (dst) UnkRefElem_b0188(static_cast<UnkRefElem_b0188&&>(*src));
                 src->~UnkRefElem_b0188();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = n;
@@ -396,7 +396,7 @@ struct UnkRefPtr_b0188 {
 
 void fn_710119a9bc(base::global::CRntVector<UnkRefPtr_b0188>* v, u32 n) {
     if (v->capacity < n) {
-        UnkRefPtr_b0188* p = static_cast<UnkRefPtr_b0188*>(v->allocator->vf_0x40((u64)n * sizeof(UnkRefPtr_b0188), 8, v->flags));
+        UnkRefPtr_b0188* p = static_cast<UnkRefPtr_b0188*>(v->allocator->Allocate((u64)n * sizeof(UnkRefPtr_b0188), 8, v->flags));
         if (v->data) {
             UnkRefPtr_b0188* src = v->data;
             UnkRefPtr_b0188* dst = p;
@@ -404,7 +404,7 @@ void fn_710119a9bc(base::global::CRntVector<UnkRefPtr_b0188>* v, u32 n) {
                 new (dst) UnkRefPtr_b0188(static_cast<UnkRefPtr_b0188&&>(*src));
                 src->~UnkRefPtr_b0188();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = n;
@@ -481,7 +481,7 @@ struct UnkTrackedList_b0188 : base::UnkLinkedList<UnkTrackedNode_b0188> {
                     tail = nullptr;
                 }
                 node->~UnkTrackedNode_b0188();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return;
             }
         }

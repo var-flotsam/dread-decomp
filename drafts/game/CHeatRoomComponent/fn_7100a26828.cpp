@@ -78,7 +78,7 @@ static inline void PushName(CRntVector<CStrId>& rooms, const CStrId& name) {
         for (;;) {
         }
     if (rooms.capacity < new_capacity) {
-        CStrId* p = static_cast<CStrId*>(rooms.allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, rooms.flags));
+        CStrId* p = static_cast<CStrId*>(rooms.allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, rooms.flags));
         if (rooms.data) {
             CStrId* src = rooms.data;
             CStrId* dst = p;
@@ -86,7 +86,7 @@ static inline void PushName(CRntVector<CStrId>& rooms, const CStrId& name) {
                 CStrId::MoveConstructReloading(dst, *src);
                 src->~CStrId();
             }
-            rooms.allocator->vf_0x48(rooms.data);
+            rooms.allocator->Free(rooms.data);
         }
         rooms.data = p;
         rooms.capacity = new_capacity;

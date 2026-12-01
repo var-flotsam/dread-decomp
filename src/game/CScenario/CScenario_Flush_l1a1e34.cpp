@@ -15,7 +15,7 @@ struct UnkLayerEntry_l1a1e34 {
     u8 pad_0x0[0x60];
 };
 
-struct UnkActorDef_l1a1e34 : base::reflection::UnkReflObject {
+struct UnkActorDef_l1a1e34 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x58];
     u8 field_0x60;
     u8 pad_0x61[0x67];
@@ -55,7 +55,7 @@ struct UnkScenarioActor_l1a1e34 {
     virtual void vf_0xe0();
 
     u8 pad_0x8[0x20];
-    base::reflection::UnkReflObject* def;  // 0x28
+    base::reflection::ReflectedObject* def;  // 0x28
     u8 pad_0x30[0x98];
     UnkLayerEntry_l1a1e34* layer_entry;  // 0xc8
     u8 pad_0xd0[0xe5];
@@ -87,8 +87,8 @@ struct UnkScenario_l1a1e34 {
 static_assert(__builtin_offsetof(UnkScenario_l1a1e34, list_0x2a0) == 0x2a0, "UnkScenario_l1a1e34 layout");
 static_assert(__builtin_offsetof(UnkScenario_l1a1e34, field_0x3f0) == 0x3f0, "UnkScenario_l1a1e34 layout");
 
-static inline UnkActorDef_l1a1e34* AsActorDef(base::reflection::UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_7100254b14()) ? static_cast<UnkActorDef_l1a1e34*>(obj) : nullptr;
+static inline UnkActorDef_l1a1e34* AsActorDef(base::reflection::ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100254b14()) ? static_cast<UnkActorDef_l1a1e34*>(obj) : nullptr;
 }
 
 static inline bool IsInLayer(const UnkScenarioLayer_l1a1e34& layer, const UnkScenarioActor_l1a1e34* actor) {
@@ -107,7 +107,7 @@ static inline bool IsPlaced(UnkScenario_l1a1e34* self, UnkScenarioActor_l1a1e34*
 
 // Whether the actor's definition is an enabled CActorDef that is not hidden.
 static inline bool IsShownDef(UnkScenarioActor_l1a1e34* actor) {
-    return actor->def && fn_710009d50c(actor->def->vf_0x0(), fn_7100254b14()) &&
+    return actor->def && fn_710009d50c(actor->def->refl_GetDynamicClass(), fn_7100254b14()) &&
            AsActorDef(actor->def)->field_0xc8 && !AsActorDef(actor->def)->field_0x60;
 }
 
@@ -115,7 +115,7 @@ static inline bool IsShownDef(UnkScenarioActor_l1a1e34* actor) {
 static inline void FreeNodes(UnkScenarioList_l1a1e34& list) {
     for (UnkScenarioList_l1a1e34::Node* n = list.head; n;) {
         UnkScenarioList_l1a1e34::Node* next = n->next;
-        list.allocator->vf_0x48(n);
+        list.allocator->Free(n);
         n = next;
     }
     list.count = 0;

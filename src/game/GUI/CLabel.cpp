@@ -370,12 +370,6 @@ static_assert(__builtin_offsetof(UnkLabelLayout, lines) == 0x2c0, "UnkLabelLayou
 static_assert(__builtin_offsetof(UnkLabelLayout, fixed_advance) == 0x308, "UnkLabelLayout placeholder layout");
 static_assert(__builtin_offsetof(UnkLabelLayout, field_0x310) == 0x310, "UnkLabelLayout placeholder layout");
 
-// The derived state's width (UnkGuiObjectState's +0x14).
-struct UnkLabelStateWidth {
-    u8 unk_0x0[0x14];
-    f32 width;
-};
-
 // The font the root has for an id, and its name.
 CRntString fn_71011b8790(UnkGuiRoot* root, const CStrId* id);
 // A character's advance and height in a font.
@@ -458,7 +452,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
 
     f32 limit = self->max_width;
     if (!self->field_0x185) {
-        f32 width = reinterpret_cast<UnkLabelStateWidth*>(fn_71011cde14(display))->width;
+        f32 width = fn_71011cde14(display)->field_0x14.x;
         if (width < limit && width > 0.0f)
             limit = width;
     }
@@ -512,7 +506,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         run->field_0x34 = 0;
         run->field_0x38 = 0;
         run->glyphs.step = 10;
-        run->glyphs.field_0x14 = true;
+        run->glyphs.grow_on_access = true;
         run->glyphs.flags = 0xc;
         run->glyphs.allocator = GetDefaultAllocator();
         fn_71011f05d4(&run->glyphs, 10);

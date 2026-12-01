@@ -49,5 +49,5 @@ void fn_7100872908(UnkOwner_7100872908* self, void* value) {
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
 }

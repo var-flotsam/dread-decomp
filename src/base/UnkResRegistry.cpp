@@ -86,15 +86,15 @@ using UnkResDescArrays = base::global::CRntSmallDictionary<CStrId, UnkResDesc>;
 void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
     if (self->capacity < new_capacity) {
         UnkResDesc* descs =
-            static_cast<UnkResDesc*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkResDesc), 8, self->flags));
-        CStrId* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+            static_cast<UnkResDesc*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkResDesc), 8, self->flags));
+        CStrId* names = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
         if (UnkResDesc* old = self->values) {
             UnkResDesc* dst = descs;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
                 fn_71000ec89c(dst, old);
                 old->~UnkResDesc();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
@@ -107,7 +107,7 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
                 reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = descs;
         self->keys = names;

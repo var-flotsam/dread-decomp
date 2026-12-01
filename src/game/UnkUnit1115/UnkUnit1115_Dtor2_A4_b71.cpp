@@ -20,7 +20,7 @@ struct UnkU1115Vec_A4_b71 : base::global::CRntVector<T> {
             for (u64 i = 0; i < this->count; ++i)
                 this->data[i].~T();
             this->count = 0;
-            this->allocator->vf_0x48(this->data);
+            this->allocator->Free(this->data);
             this->capacity = 0;
         }
     }
@@ -57,9 +57,9 @@ struct UnkU1115PlainTable_A4_b71 {
         auto* t = reinterpret_cast<UnkU1115Table_A4_b71<u32>*>(self + Offset);
         t->count = 0;
         if (t->buckets)
-            t->allocator->vf_0x48(t->buckets);
+            t->allocator->Free(t->buckets);
         if (t->data)
-            t->allocator->vf_0x48(t->data);
+            t->allocator->Free(t->data);
     }
 };
 
@@ -72,9 +72,9 @@ struct UnkU1115RecordTable_A4_b71 {
                 t->data[i].v.Release();
         t->count = 0;
         if (t->buckets)
-            t->allocator->vf_0x48(t->buckets);
+            t->allocator->Free(t->buckets);
         if (t->data)
-            t->allocator->vf_0x48(t->data);
+            t->allocator->Free(t->data);
     }
 };
 

@@ -87,7 +87,7 @@ void fn_7100dab4cc(UnkMgr_ldab4cc* self, UnkTarget_ldab4cc* target) {
             node->item = nullptr;
         }
         node->holder.~UnkHolderRef_ldab4cc();
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
 }

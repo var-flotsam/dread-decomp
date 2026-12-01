@@ -131,17 +131,17 @@ struct UnkActor_b43a1 {
     u8 pad_0x0[0x1b8];
     UnkActorState_b43a1* field_0x1b8;
     u8 pad_0x1c0[0x80];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
-base::reflection::UnkReflObject* fn_7100475564(UnkNodeSet695_b43a1* self) {
-    base::reflection::UnkReflObject* found = nullptr;
+base::reflection::ReflectedObject* fn_7100475564(UnkNodeSet695_b43a1* self) {
+    base::reflection::ReflectedObject* found = nullptr;
     for (auto* n = self->Values()->head; n; n = n->next) {
         auto* actor = reinterpret_cast<UnkActor_b43a1*>(n->value);
         if (actor->field_0x1b8->field_0x70 == 2)
             continue;
-        base::reflection::UnkReflObject* c = actor->field_0x240;
-        found = c && fn_710009d50c(c->vf_0x0(), fn_71003ab524()) ? c : nullptr;
+        base::reflection::ReflectedObject* c = actor->field_0x240;
+        found = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71003ab524()) ? c : nullptr;
     }
     return found;
 }

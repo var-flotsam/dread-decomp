@@ -13,7 +13,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMorphBallMovement_laae780;
 void fn_710094bfe8(UnkMorphBallMovement_laae780* movement, const CVector3D* pos, const CVector2D* scale);
@@ -48,7 +48,7 @@ struct UnkPowerBombOwner_laae780 {
 
 struct UnkPowerBombActor_laae780 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
 };
 
 struct UnkPowerBombHit_laae780 {
@@ -91,8 +91,8 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
         self->vf_0x2c0(actor, arg2, arg3, info);
         return;
     }
-    UnkReflObject* movement = actor->movement;
-    if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_710093b204()))
+    ReflectedObject* movement = actor->movement;
+    if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204()))
         return;
 
     auto* game = reinterpret_cast<UnkPowerBombGame_laae780*>(g_unk_7101d47310);

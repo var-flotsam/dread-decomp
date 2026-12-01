@@ -17,17 +17,17 @@
 #include "game/UnkTypedValue.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInfesterOwner_ovb0130 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
     u8 pad_0x48[0x1f0 - 0x48];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x20];
     void* field_0x218;
     u8 pad_0x220[0x20];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkInfesterState_ovb0130 {
@@ -42,13 +42,13 @@ struct UnkInfesterAI_ovb0130 {
     UnkInfesterState_ovb0130* field_0x146c8;
 };
 
-bool fn_71005cbe00(UnkInfesterAI_ovb0130* self, bool right, UnkReflObject* movement);
+bool fn_71005cbe00(UnkInfesterAI_ovb0130* self, bool right, ReflectedObject* movement);
 
 bool fn_71005cbcb4(UnkInfesterAI_ovb0130* self) {
-    UnkReflObject* o = self->owner->ai;
+    ReflectedObject* o = self->owner->ai;
     if (!o)
         return false;
-    const CType* type = o->vf_0x0();
+    const CType* type = o->refl_GetDynamicClass();
     fn_71005ca678();
     bool is_ai = fn_710009d50c(type, &g_unk_71726ec448);
     if (self->field_0x146c8->field_0x518 != 0 || !is_ai)
@@ -59,8 +59,8 @@ bool fn_71005cbcb4(UnkInfesterAI_ovb0130* self) {
         reinterpret_cast<UnkInfesterOwner_ovb0130*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
     f32 tx = target->x;
     f32 ox = self->owner->x;
-    UnkReflObject* mv = self->owner->movement;
-    UnkReflObject* movement = mv && fn_710009d50c(mv->vf_0x0(), fn_71010c74e0()) ? mv : nullptr;
+    ReflectedObject* mv = self->owner->movement;
+    ReflectedObject* movement = mv && fn_710009d50c(mv->refl_GetDynamicClass(), fn_71010c74e0()) ? mv : nullptr;
     if (ox + 10.0f >= tx && ox - 10.0f <= tx) {
         if (fn_71005cbe00(self, false, movement))
             return true;

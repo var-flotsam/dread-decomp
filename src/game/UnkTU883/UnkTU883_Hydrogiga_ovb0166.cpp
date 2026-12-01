@@ -105,7 +105,7 @@ static inline void Erase(UnkHydrogigaList_b0166* list, UnkHydrogigaList_b0166::N
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;
@@ -223,8 +223,8 @@ void fn_71005c4630(UnkHydrogigaTable_b0166* self, u32 n) {
     if (self->capacity >= n)
         return;
     auto* v = static_cast<UnkHydrogigaEntry_b0166*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkHydrogigaEntry_b0166), 8, self->flags));
-    auto* k = static_cast<base::UnkStrIdMember*>(self->allocator->vf_0x40((u64)n * 8, 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkHydrogigaEntry_b0166), 8, self->flags));
+    auto* k = static_cast<base::UnkStrIdMember*>(self->allocator->Allocate((u64)n * 8, 8, self->flags));
     if (self->values) {
         UnkHydrogigaEntry_b0166* src = self->values;
         UnkHydrogigaEntry_b0166* dst = v;
@@ -248,7 +248,7 @@ void fn_71005c4630(UnkHydrogigaTable_b0166* self, u32 n) {
             reinterpret_cast<Slot*>(&src->field_0x50.data)->p = &g_string_pool->empty;
             fn_71005bdf1c(src);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         base::UnkStrIdMember* src = self->keys;
@@ -261,7 +261,7 @@ void fn_71005c4630(UnkHydrogigaTable_b0166* self, u32 n) {
             reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkStrIdMemberOf();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = v;
     self->keys = k;

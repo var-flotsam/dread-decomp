@@ -41,7 +41,7 @@ static inline UnkFxCache* GetCache() {
 
 // The entry at `index`, growing the paths to hold it (new entries get the empty path) when they may grow.
 static inline UnkFxEntry_l78f700& GrowAt(base::global::CRntVector<UnkFxEntry_l78f700>& v, u32 index) {
-    if (v.field_0x14 && v.count <= index) {
+    if (v.grow_on_access && v.count <= index) {
         u32 cap = v.capacity;
         if (cap <= index && v.step != 0)
             cap = v.GrownCapacity(index);

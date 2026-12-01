@@ -773,9 +773,9 @@ def call_and_cast_arg(orig: asmdiff.Original, addr: int, tag: str, insns: Insns)
     offs = [int(h.group(1), 16) for m, o in insns if m == "str" and (h := re.fullmatch(r"x8, \[x19, #(0x[0-9a-f]+|\d)\]", o))]
     if len(offs) != 1:
         return None
-    return "\n".join(cast_traits(tag, calls, "void", "char* s, base::reflection::UnkReflObject* a", "s, a") +
+    return "\n".join(cast_traits(tag, calls, "void", "char* s, base::reflection::ReflectedObject* a", "s, a") +
                      [f"template void base::reflection::refl_CallAndCastArg<{tag}, {offs[0]:#x}>("
-                      "char*, base::reflection::UnkReflObject*);"])
+                      "char*, base::reflection::ReflectedObject*);"])
 
 
 def call_and_cast_field(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> str | None:
@@ -2842,7 +2842,7 @@ KINDS = {
     "deferred_add": Kind(0x71002AEEBC, "base/UnkDeferredSet.h", lambda tag, _: (
         f"template void base::UnkDeferredSet<{tag}>::Add({tag}*);")),
     "set_dynamic_value": Kind(0x71002FA764, "base/reflection/UnkReflCast.h", lambda tag, _: (
-        f"template void base::reflection::refl_SetDynamicValue<{tag}>(char*, base::reflection::UnkReflObject*);")),
+        f"template void base::reflection::refl_SetDynamicValue<{tag}>(char*, base::reflection::ReflectedObject*);")),
     "strid_list_ctor": Kind(0x71004F112C, "base/UnkCloneHelpers.h", lambda tag, _: (
         f"template void base::refl_StrIdListCtor<{tag}>(char*);")),
     "iter_sync_vt": Kind(0x7100F4AF08, "base/UnkCloneHelpers.h", lambda tag, _: (

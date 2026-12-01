@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -46,7 +46,7 @@ struct UnkCannonBeam_l3fd9fc {
 struct UnkBeamMovement_l3fd9fc {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f dir;  // 0x40
 
@@ -58,7 +58,7 @@ struct UnkBeamMovement_l3fd9fc {
 
 struct UnkRefl_fn_71003fe0f8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003fe0f8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71003fe0f8>(void*);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726c3108;
 extern char g_unk_71016493c8[];
@@ -102,10 +102,10 @@ bool fn_71003fd9fc(UnkCannonAI_l3fd9fc* self) {
         base::reflection::refl_FindTyped<UnkRefl_fn_71003fe0f8>(beam));
     if (!movement)
         return false;
-    UnkReflObject* char_class = movement->char_class;
+    ReflectedObject* char_class = movement->char_class;
     if (!char_class)
         return false;
-    if (!fn_710009d50c(char_class->vf_0x0(), fn_7100400d04()))
+    if (!fn_710009d50c(char_class->refl_GetDynamicClass(), fn_7100400d04()))
         return false;
     movement->dir = dir;
     movement->vf_0x290(self->owner);

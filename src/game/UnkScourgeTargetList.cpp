@@ -11,7 +11,7 @@
 #include "types.h"
 
 // The candidate's CScourgeAIComponent: its rank at 0x1124.
-struct UnkScourgeAIComponent : base::reflection::UnkReflObject {
+struct UnkScourgeAIComponent : base::reflection::ReflectedObject {
     u8 unk_0x8[0x111c];
     f32 rank;
 };
@@ -57,7 +57,7 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
             ++handle->ref_count;
             if (handle->target) {
                 UnkScourgeAIComponent* ai = TargetOf(handle)->ai;
-                if (ai && fn_710009d50c(ai->vf_0x0(), fn_710069ef44()) && ai->rank > best) {
+                if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44()) && ai->rank > best) {
                     f32 rank = ai->rank;
                     AssignRef(&self->current, fn_7100d78378(handle->target));
                     best = rank;
@@ -73,7 +73,7 @@ void fn_71006a1ef0(UnkScourgeTargetList* self, f32 /*dt*/) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
     self->count = 0;

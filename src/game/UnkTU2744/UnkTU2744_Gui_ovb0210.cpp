@@ -38,7 +38,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using unk_prop_bag::UnkPropBag;
 
@@ -298,10 +298,10 @@ UnkGuiDisplayObject* fn_71011b63c4(UnkGuiRoot* root, UnkButtonTemplate_ovb0108* 
     UnkCopyContext_b0210 ctx;
     UnkOwnedObject_b0210 object;
     UnkCopyStack_b0210 stack;
-    auto* source = reinterpret_cast<UnkReflObject*>(def);
+    auto* source = reinterpret_cast<ReflectedObject*>(def);
     {
         UnkCopyRoot_b0210 copy_root = {
-            fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(source->vf_0x0())), source), source};
+            fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(source->refl_GetDynamicClass())), source), source};
         InitReflValueListWithRoot(reinterpret_cast<UnkWriteStack_b0026*>(&stack), reinterpret_cast<UnkWriteRoot_b0026*>(&copy_root),
                       2);
     }
@@ -327,7 +327,7 @@ UnkGuiDisplayObject* fn_71011b63c4(UnkGuiRoot* root, UnkButtonTemplate_ovb0108* 
         ctx.callbacks.words[4] = callbacks->words[4];
         ctx.callbacks.words[5] = callbacks->words[5];
         UnkReadEntry* end = &target.entries[target.count];
-        UnkReflObject* obj = target.count ? static_cast<UnkReflObject*>(end[-1].field_0x0->field_0x10) : nullptr;
+        ReflectedObject* obj = target.count ? static_cast<ReflectedObject*>(end[-1].field_0x0->field_0x10) : nullptr;
         fn_7100b09720(reinterpret_cast<UnkDisplayReader_ovb0108*>(&ctx), obj);
     }
     UnkGuiDisplayObject* result = object.Release();

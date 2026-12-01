@@ -51,7 +51,7 @@ static inline s32 IndexOf_ldebc28(UnkActorList_ldebc28& list, UnkRemovedValue_b6
 }
 
 static inline void PushBack_ldebc28(UnkActorList_ldebc28& list, UnkRemovedValue_b60* value) {
-    auto* node = static_cast<UnkActorNode_ldebc28*>(list.allocator->vf_0x40(sizeof(UnkActorNode_ldebc28), 8, list.flags));
+    auto* node = static_cast<UnkActorNode_ldebc28*>(list.allocator->Allocate(sizeof(UnkActorNode_ldebc28), 8, list.flags));
     if (!node)
         return;
     node->value = value;
@@ -100,8 +100,8 @@ void fn_7100debc28(UnkGameManager* manager, UnkRemovedValue_b60* value) {
     Remove_ldebc28(self->list_0x2770, value);
     if (!value)
         return;
-    auto* object = reinterpret_cast<base::reflection::UnkReflObject*>(value);
-    if (fn_710009d50c(object->vf_0x0(), fn_7100d70c20())) {
+    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(value);
+    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20())) {
         fn_71011a73bc(TeamManager_ldebc28(), value);
         fn_7100d7820c(reinterpret_cast<char*>(value), 1, 1, 1, 1);
     }

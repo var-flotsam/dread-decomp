@@ -15,14 +15,14 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkEmmyCharClass_l773c88 : UnkReflObject {
+struct UnkEmmyCharClass_l773c88 : ReflectedObject {
     u8 pad_0x8[0x610 - 0x8];
     bool field_0x610;
 };
 
-struct UnkEmmyAI_l773c88 : UnkReflObject {
+struct UnkEmmyAI_l773c88 : ReflectedObject {
     u8 pad_0x8[0x10 - 0x8];
     UnkEmmyCharClass_l773c88* char_class;
 };
@@ -34,7 +34,7 @@ struct UnkEmmy_l773c88 {
 
 struct UnkDoorEntry_l773c88 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkDoorEntries_l773c88 {
@@ -42,7 +42,7 @@ struct UnkDoorEntries_l773c88 {
     u32 count;
 };
 
-void fn_71007b6ca0(UnkReflObject* component);
+void fn_71007b6ca0(ReflectedObject* component);
 
 struct UnkCentralUnit_l773c88 {
     u8 pad_0x0[0x30];
@@ -64,9 +64,9 @@ void fn_7100773c88(UnkCentralUnit_l773c88* self, UnkEmmy_l773c88* emmy) {
     }
     if (emmy) {
         if (UnkEmmyAI_l773c88* ai = emmy->ai) {
-            if (fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
+            if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())) {
                 UnkEmmyCharClass_l773c88* char_class = ai->char_class;
-                if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_710051e010()) &&
+                if (char_class && fn_710009d50c(char_class->refl_GetDynamicClass(), fn_710051e010()) &&
                     char_class->field_0x610)
                     fn_710021a0b4(g_unk_7101d47300, &g_unk_710164aa90, &g_unk_71016477b4);
             }
@@ -77,10 +77,10 @@ void fn_7100773c88(UnkCentralUnit_l773c88* self, UnkEmmy_l773c88* emmy) {
         UnkDoorEntry_l773c88* entry = doors->data[i];
         if (!entry)
             continue;
-        UnkReflObject* component = entry->component;
+        ReflectedObject* component = entry->component;
         if (!component)
             continue;
-        if (!fn_710009d50c(component->vf_0x0(), fn_71007b55e4()))
+        if (!fn_710009d50c(component->refl_GetDynamicClass(), fn_71007b55e4()))
             continue;
         fn_71007b6ca0(component);
     }

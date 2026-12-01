@@ -23,11 +23,11 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-using base::reflection::UnkReflObject;
-using base::reflection::UnkReflObjectB;
+using base::reflection::ReflectedObject;
+using base::reflection::ReflectedObjectDestructorFirst;
 using base::reflection::UnkReflValue;
 
 // The functions of a held type (only the destroy slot is named).
@@ -60,7 +60,7 @@ struct UnkReaderContext_l0f17c8 {
     u8 pad_0x28[0x58];
     CVariable* field;        // 0x80
     CFunction* function;  // 0x88
-    UnkReflObjectB* call;       // 0x90
+    ReflectedObjectDestructorFirst* call;       // 0x90
     bool field_0x98;
 };
 static_assert(__builtin_offsetof(UnkReaderContext_l0f17c8, field_0x98) == 0x98, "context layout");
@@ -131,7 +131,7 @@ struct UnkAttrSet_l0f17c8 {
     const void** keys;
     u32 count;
 
-    const UnkReflValue* Find(const UnkReflAttrKey& key) const {
+    const UnkReflValue* Find(const AttributeKey& key) const {
         for (u32 i = 0; i < count; ++i)
             if (keys[i] == key.name.data)
                 return &values[i];
@@ -170,13 +170,13 @@ inline void AppendArg_l0f17c8(CRntVector<T>& args, T&& value) {
     T* data = args.data;
     if (n >= args.capacity) {
         u32 capacity = args.GrownCapacity(n);
-        T* grown = static_cast<T*>(args.allocator->vf_0x40((u64)capacity * sizeof(T), 8, args.flags));
+        T* grown = static_cast<T*>(args.allocator->Allocate((u64)capacity * sizeof(T), 8, args.flags));
         if (data) {
             for (u32 i = 0; i < n; ++i) {
                 new (&grown[i]) T(static_cast<T&&>(data[i]));
                 data[i].~T();
             }
-            args.allocator->vf_0x48(data);
+            args.allocator->Free(data);
         }
         args.data = data = grown;
         args.capacity = capacity;
@@ -188,7 +188,7 @@ inline void AppendArg_l0f17c8(CRntVector<T>& args, T&& value) {
 struct UnkReflFunctionEx_7100095bdc;
 void fn_7100095684(UnkReflFunctionEx_7100095bdc* self, void* owner, const UnkReflValue* value, void* x3);
 void* fn_71000978e4(char* cls, const CStrId* name);
-CFunction* fn_71000979a0(CClass* self, CVariable* field, const UnkReflAttrKey& key);
+CFunction* fn_71000979a0(CClass* self, CVariable* field, const AttributeKey& key);
 
 bool fn_71000f17c8(UnkTypedRefWriter* self) {
     auto* top = static_cast<UnkReaderContext_l0f17c8*>(self->entries()[self->count - 1].context);
@@ -205,7 +205,7 @@ bool fn_71000f17c8(UnkTypedRefWriter* self) {
 
     const CType* type = reinterpret_cast<const CType*>(parent->value.type);
     CClass* cls = nullptr;
-    if (type && fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_7100096100()))
+    if (type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100()))
         cls = static_cast<CClass*>(const_cast<CType*>(type));
 
     top->function = fn_71000979a0(cls, parent->field, base::reflection::attr::CreateElement());
@@ -229,8 +229,8 @@ bool fn_71000f17c8(UnkTypedRefWriter* self) {
                 UnkOwnedValue_l0f17c8 target(parent->value, true);
                 auto* call = static_cast<UnkReflFunctionEx_7100095bdc*>(operator new(0x128));
                 fn_7100095684(call, owner, &target, &args);
-                UnkReflObjectB* old = top->call;
-                top->call = reinterpret_cast<UnkReflObjectB*>(call);
+                ReflectedObjectDestructorFirst* old = top->call;
+                top->call = reinterpret_cast<ReflectedObjectDestructorFirst*>(call);
                 if (old)
                     delete old;
             }

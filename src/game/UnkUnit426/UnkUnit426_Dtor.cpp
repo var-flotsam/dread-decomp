@@ -39,14 +39,14 @@ void fn_71002f650c(UnkUnit426Object* self) {
     }
     fn_71002f7930(&self->member);
     if (self->member.buffer_a)
-        self->allocator->vf_0x48(self->member.buffer_a);
+        self->allocator->Free(self->member.buffer_a);
     if (self->member.buffer_b)
-        self->allocator->vf_0x48(self->member.buffer_b);
+        self->allocator->Free(self->member.buffer_b);
     self->vtable2 = reinterpret_cast<char*>(g_unk_7101a22398) + 0x10;
     fn_71002f6ac0(&self->buffer);
     if (self->buffer) {
         self->field_0x18 = 0;
-        self->allocator2->vf_0x48(self->buffer);
+        self->allocator2->Free(self->buffer);
         self->field_0x1c = 0;
     }
 }

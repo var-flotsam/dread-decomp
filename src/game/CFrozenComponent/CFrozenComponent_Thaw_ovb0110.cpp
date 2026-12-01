@@ -30,12 +30,12 @@ void fn_7101177a70(void* handle, u64 key);
 // The animation's tree nodes by name (parallel key and value arrays).
 struct UnkFrozenNodeMap_ov110 {
     u8 pad_0x0[0x78];
-    base::reflection::UnkReflObject** values;  // 0x78
+    base::reflection::ReflectedObject** values;  // 0x78
     StringPoolEntry** keys;                      // 0x80
     u32 count;                                 // 0x88
 };
 
-static inline base::reflection::UnkReflObject** Find_ov110(UnkFrozenNodeMap_ov110* map, StringPoolEntry* const& key) {
+static inline base::reflection::ReflectedObject** Find_ov110(UnkFrozenNodeMap_ov110* map, StringPoolEntry* const& key) {
     for (u32 i = 0; i < map->count; ++i)
         if (map->keys[i] == key)
             return &map->values[i];
@@ -141,11 +141,11 @@ void CFrozenComponent_SetBlendLayerNodeWeight(CFrozenComponent2* component, f32 
             UnkAnimationComponent* animation = self->owner->animation;
             if (animation) {
                 UnkFrozenNodeMap_ov110* map = reinterpret_cast<UnkFrozenNodeMap_ov110*>(animation->field_0x40);
-                base::reflection::UnkReflObject** it = Find_ov110(map, blend.data);
+                base::reflection::ReflectedObject** it = Find_ov110(map, blend.data);
                 if (it != &map->values[map->count]) {
-                    base::reflection::UnkReflObject* node = *it;
-                    if (node && fn_710009d50c(node->vf_0x0(), fn_71002df4ec()) &&
-                        fn_710009d50c(node->vf_0x0(), fn_71002e43a4()))
+                    base::reflection::ReflectedObject* node = *it;
+                    if (node && fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec()) &&
+                        fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4()))
                         fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), weight);
                 }
             }
@@ -210,7 +210,7 @@ template <class T>
 static inline __attribute__((always_inline)) void Free_ov110(base::global::CRntVector<T>* v) {
     if (v->data) {
         v->count = 0;
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
         v->capacity = 0;
     }
 }

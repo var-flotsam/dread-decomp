@@ -112,7 +112,7 @@ struct UnkFollowPathParams_l3bfe50 {
         vtable = g_unk_7101a264d0 + 0x10;
         if (points.data) {
             points.count = 0;
-            points.allocator->vf_0x48(points.data);
+            points.allocator->Free(points.data);
             points.capacity = 0;
         }
     }

@@ -28,7 +28,7 @@ struct UnkList_710086fb24 {
 static inline void FreeValues(UnkList_710086fb24<Unk3_710086fb24>& list) {
     for (Unk3_710086fb24* n = list.field_0x10; n;) {
         Unk3_710086fb24* next = n->field_0x8;
-        list.field_0x20->vf_0x48(n);
+        list.field_0x20->Free(n);
         n = next;
     }
     list.field_0x8 = 0;

@@ -49,9 +49,9 @@ static inline void DestroyDictionary(base::global::CRntSmallDictionary<CStrId, V
     }
     dict->count = 0;
     if (dict->keys)
-        dict->allocator->vf_0x48(dict->keys);
+        dict->allocator->Free(dict->keys);
     if (dict->values)
-        dict->allocator->vf_0x48(dict->values);
+        dict->allocator->Free(dict->values);
 }
 
 // Releases a path id, leaving it the pool's empty id.

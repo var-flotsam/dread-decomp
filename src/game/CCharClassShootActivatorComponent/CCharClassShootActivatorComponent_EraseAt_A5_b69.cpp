@@ -22,7 +22,7 @@ struct UnkCallbackListBase_A5_b69 {
             for (u64 i = 0; i < callables.count; ++i)
                 callables.data[i].~UnkCallable();
             callables.count = 0;
-            callables.allocator->vf_0x48(callables.data);
+            callables.allocator->Free(callables.data);
             callables.capacity = 0;
         }
     }

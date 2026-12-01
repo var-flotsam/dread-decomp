@@ -199,7 +199,7 @@ void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(self), other->capacity);

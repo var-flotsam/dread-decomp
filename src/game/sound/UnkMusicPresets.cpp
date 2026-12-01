@@ -139,7 +139,7 @@ struct UnkPresetMap {
                 char* next = *reinterpret_cast<char**>(node + Next);
                 DestroyValue(node + 8);
                 reinterpret_cast<UnkPresetKey*>(node)->~UnkPresetKey();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 node = next;
             }
             __builtin_memset(buckets.data, 0, buckets.capacity * u64(8));

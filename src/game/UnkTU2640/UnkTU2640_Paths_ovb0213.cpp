@@ -144,7 +144,7 @@ struct UnkPathGroup_b0213 {
         entries.count = o.entries.count;
         entries.capacity = o.entries.capacity;
         entries.step = o.entries.step;
-        entries.field_0x14 = o.entries.field_0x14;
+        entries.grow_on_access = o.entries.grow_on_access;
         entries.flags = o.entries.flags;
         entries.allocator = o.entries.allocator;
         // An untyped clear: the destructor of the moved-from group reads the array pointer again.
@@ -154,7 +154,7 @@ struct UnkPathGroup_b0213 {
         ids.count = o.ids.count;
         ids.capacity = o.ids.capacity;
         ids.step = o.ids.step;
-        ids.field_0x14 = o.ids.field_0x14;
+        ids.grow_on_access = o.ids.grow_on_access;
         ids.flags = o.ids.flags;
         ids.allocator = o.ids.allocator;
         __builtin_memset(&o.ids, 0, 16);
@@ -167,16 +167,16 @@ struct UnkPathGroup_b0213 {
         ids.data = nullptr;
         __builtin_memset(&ids.count, 0, 8);  // count and capacity
         ids.step = o.ids.step;
-        ids.field_0x14 = o.ids.field_0x14;
+        ids.grow_on_access = o.ids.grow_on_access;
         ids.flags = o.ids.flags;
         ids.allocator = o.ids.allocator;
         u32 capacity = o.ids.capacity;
         u64* p = nullptr;
         if (capacity) {
-            p = static_cast<u64*>(ids.allocator->vf_0x40((u64)capacity * sizeof(u64), 8, ids.flags));
+            p = static_cast<u64*>(ids.allocator->Allocate((u64)capacity * sizeof(u64), 8, ids.flags));
             if (ids.data) {
                 __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                ids.allocator->vf_0x48(ids.data);
+                ids.allocator->Free(ids.data);
             }
             ids.data = p;
             ids.capacity = capacity;
@@ -196,10 +196,10 @@ struct UnkPathGroup_b0213 {
             u32 n = other.ids.capacity;
             u64* p;
             if (ids.capacity < n) {
-                p = static_cast<u64*>(ids.allocator->vf_0x40((u64)n * sizeof(u64), 8, ids.flags));
+                p = static_cast<u64*>(ids.allocator->Allocate((u64)n * sizeof(u64), 8, ids.flags));
                 if (ids.data) {
                     __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                    ids.allocator->vf_0x48(ids.data);
+                    ids.allocator->Free(ids.data);
                 }
                 ids.data = p;
                 ids.capacity = n;
@@ -233,7 +233,7 @@ __attribute__((noinline)) void fn_710100147c(UnkElemArray<UnkElem78>* array, u32
     auto* self = reinterpret_cast<base::global::CRntVector<UnkPathGroup_b0213>*>(array);
     if (self->capacity < n) {
         auto* p = static_cast<UnkPathGroup_b0213*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkPathGroup_b0213), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkPathGroup_b0213), 8, self->flags));
         if (self->data) {
             UnkPathGroup_b0213* src = self->data;
             UnkPathGroup_b0213* dst = p;
@@ -241,7 +241,7 @@ __attribute__((noinline)) void fn_710100147c(UnkElemArray<UnkElem78>* array, u32
                 new (dst) UnkPathGroup_b0213(static_cast<UnkPathGroup_b0213&&>(*src));
                 src->~UnkPathGroup_b0213();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;
@@ -351,7 +351,7 @@ struct UnkNodeMap_b0213 {
             for (char* n = head; n;) {
                 char* next = *reinterpret_cast<char**>(n + 0x38);
                 fn_7101005d8c(n);
-                allocator->vf_0x48(n);
+                allocator->Free(n);
                 n = next;
             }
             __builtin_memset(buckets.data, 0, (u64)buckets.capacity * 8);
@@ -428,7 +428,7 @@ void fn_7100ffaa88(void* array) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkPathGroup_b0213();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }
@@ -468,7 +468,7 @@ UnkIdArrayNode_b0213* fn_7101005e44(UnkIdArrayMap_b0213* self, const CStrId* key
         slot = &self->buckets[i];
     }
     UnkIdArrayNode_b0213* chain = *slot;
-    auto* n = static_cast<UnkIdArrayNode_b0213*>(self->allocator->vf_0x40(0x50, 8, self->flags));
+    auto* n = static_cast<UnkIdArrayNode_b0213*>(self->allocator->Allocate(0x50, 8, self->flags));
     if (n) {
         new (&n->key) CStrId(*key);
         new (&n->value.id) CStrId(value->id);
@@ -534,7 +534,7 @@ __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b021
     self->buckets.count = 0;
     self->buckets.capacity = 0;
     self->buckets.step = 10;
-    self->buckets.field_0x14 = true;
+    self->buckets.grow_on_access = true;
     self->buckets.flags = 0xe;
     self->buckets.allocator = GetDefaultAllocator();
     self->tail = nullptr;
@@ -543,10 +543,10 @@ __attribute__((always_inline)) static inline void ConstructEmpty(UnkIdMapOf_b021
     if (self->buckets.count < n) {
         if (self->buckets.capacity < n) {
             auto** p = static_cast<Node**>(
-                self->buckets.allocator->vf_0x40((u64)n * sizeof(void*), 8, self->buckets.flags));
+                self->buckets.allocator->Allocate((u64)n * sizeof(void*), 8, self->buckets.flags));
             if (self->buckets.data) {
                 __builtin_memcpy(p, self->buckets.data, (u64)self->buckets.count * sizeof(void*));
-                self->buckets.allocator->vf_0x48(self->buckets.data);
+                self->buckets.allocator->Free(self->buckets.data);
             }
             self->buckets.capacity = n;
             self->buckets.data = p;

@@ -29,7 +29,7 @@ __attribute__((always_inline)) inline void UnkFileCacheSetSetUp(UnkFileCacheSet*
             a = GetDefaultAllocator();
         self->nodes.parent = a;
         u64 size = (u64)nodes * NodeSize;
-        void* block = a->vf_0x40(size, 8, flags);
+        void* block = a->Allocate(size, 8, flags);
         fn_710008378c(&self->nodes.blocks, block, size, NodeSize);
     }
     // The pool's address, formed as an integer: the original recomputes it here rather than
@@ -40,13 +40,13 @@ __attribute__((always_inline)) inline void UnkFileCacheSetSetUp(UnkFileCacheSet*
     if (count < buckets) {
         if (v.capacity < buckets) {
             UnkFileCacheSetNode** p = static_cast<UnkFileCacheSetNode**>(
-                v.allocator->vf_0x40((u64)buckets * sizeof(UnkFileCacheSetNode*), 8, v.flags));
+                v.allocator->Allocate((u64)buckets * sizeof(UnkFileCacheSetNode*), 8, v.flags));
             if (UnkFileCacheSetNode** old = v.data) {
                 // Copied bytewise: the original reloads the count after each element.
                 UnkFileCacheSetNode** dst = p;
                 for (u32 i = 0; i < v.count; ++i, ++dst, ++old)
                     __builtin_memcpy(dst, old, sizeof(*dst));
-                v.allocator->vf_0x48(v.data);
+                v.allocator->Free(v.data);
             }
             count = v.count;
             v.data = p;

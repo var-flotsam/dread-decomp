@@ -168,7 +168,7 @@ UnkHolder_b0181* fn_7101068b1c(base::global::CRntVector<UnkHolder_b0181>* self, 
             goto hang;
         if (n < new_capacity) {
             UnkHolder_b0181* p = static_cast<UnkHolder_b0181*>(
-                self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkHolder_b0181), 8, self->flags));
+                self->allocator->Allocate((u64)new_capacity * sizeof(UnkHolder_b0181), 8, self->flags));
             if (self->data) {
                 UnkHolder_b0181* src = self->data;
                 UnkHolder_b0181* dst = p;
@@ -176,7 +176,7 @@ UnkHolder_b0181* fn_7101068b1c(base::global::CRntVector<UnkHolder_b0181>* self, 
                     new (dst) UnkHolder_b0181(static_cast<UnkHolder_b0181&&>(*src));
                     src->~UnkHolder_b0181();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = p;
@@ -229,7 +229,7 @@ UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* 
             goto hang;
         if (n < new_capacity) {
             UnkNodeEntry_b0181* p = static_cast<UnkNodeEntry_b0181*>(
-                self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkNodeEntry_b0181), 8, self->flags));
+                self->allocator->Allocate((u64)new_capacity * sizeof(UnkNodeEntry_b0181), 8, self->flags));
             if (self->data) {
                 UnkNodeEntry_b0181* src = self->data;
                 UnkNodeEntry_b0181* dst = p;
@@ -237,7 +237,7 @@ UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* 
                     new (dst) UnkNodeEntry_b0181(static_cast<UnkNodeEntry_b0181&&>(*src));
                     src->~UnkNodeEntry_b0181();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = p;

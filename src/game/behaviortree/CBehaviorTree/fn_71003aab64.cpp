@@ -24,7 +24,7 @@ struct UnkSelectorTree_A2_b68 {
 bool fn_71003aab64(UnkSelectorTree_A2_b68* self, UnkSelectorNode_A2_b68* key) {
     if (!key)
         return false;
-    void* mem = self->pending.allocator->vf_0x40(sizeof(UnkPendingNode_l3aab64), 8, self->pending.flags);
+    void* mem = self->pending.allocator->Allocate(sizeof(UnkPendingNode_l3aab64), 8, self->pending.flags);
     if (mem)
         self->pending.PushFront(new (mem) UnkPendingNode_l3aab64(key, 1));
     return true;

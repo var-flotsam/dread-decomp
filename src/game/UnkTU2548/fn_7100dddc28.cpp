@@ -43,7 +43,7 @@ using UnkHolders_ldddc28 = base::global::CRntVector<UnkHolder_ldddc28>;
 // Allocates new_capacity holders and moves the holders over, freeing the old array.
 static inline UnkHolder_ldddc28* MoveTo(UnkHolders_ldddc28* v, u32 new_capacity) {
     UnkHolder_ldddc28* p = static_cast<UnkHolder_ldddc28*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkHolder_ldddc28), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkHolder_ldddc28), 8, v->flags));
     if (v->data) {
         UnkHolder_ldddc28* src = v->data;
         UnkHolder_ldddc28* dst = p;
@@ -51,7 +51,7 @@ static inline UnkHolder_ldddc28* MoveTo(UnkHolders_ldddc28* v, u32 new_capacity)
             new (dst) UnkHolder_ldddc28(*src);
             src->~UnkHolder_ldddc28();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }
@@ -64,7 +64,7 @@ static inline void Reallocate(UnkHolders_ldddc28* v, u32 new_capacity) {
 
 UnkCutsceneHolder* fn_7100dddc28(void* alloc, u32 index) {
     UnkHolders_ldddc28* v = static_cast<UnkHolders_ldddc28*>(alloc);
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = (index / v->step + 1) * v->step;

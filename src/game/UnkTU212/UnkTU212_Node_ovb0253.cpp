@@ -61,7 +61,7 @@ void fn_7100194ba4(UnkNode_b0253* self, UnkNode_b0253* other) {
     self->list.count = other->list.count;
     self->list.capacity = other->list.capacity;
     self->list.step = other->list.step;
-    self->list.field_0x14 = other->list.field_0x14;
+    self->list.grow_on_access = other->list.grow_on_access;
     self->list.flags = other->list.flags;
     self->list.allocator = other->list.allocator;
     __builtin_memset(&other->list, 0, 0x10);

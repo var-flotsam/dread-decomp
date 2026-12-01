@@ -83,10 +83,10 @@ struct CRntDictionary {
         if (buckets.count < n) {
             if (buckets.capacity < n) {
                 TNode** p =
-                    static_cast<TNode**>(buckets.allocator->vf_0x40((u64)n * sizeof(TNode*), 8, buckets.flags));
+                    static_cast<TNode**>(buckets.allocator->Allocate((u64)n * sizeof(TNode*), 8, buckets.flags));
                 if (buckets.data) {
                     __builtin_memcpy(p, buckets.data, (u64)buckets.count * sizeof(TNode*));
-                    buckets.allocator->vf_0x48(buckets.data);
+                    buckets.allocator->Free(buckets.data);
                 }
                 buckets.capacity = n;
                 buckets.data = p;
@@ -113,7 +113,7 @@ struct CRntDictionary {
         for (TNode* node = first; node;) {
             TNode* next = node->next;
             node->~TNode();
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         __builtin_memset(buckets.data, 0, (u64)buckets.capacity * sizeof(TNode*));
@@ -184,7 +184,7 @@ private:
     template <class Value>
     TNode* Link(TNode** bucket, const K& key, Value&& value) {
         TNode* old = *bucket;
-        auto* node = static_cast<TNode*>(allocator->vf_0x40(sizeof(TNode), 8, flags));
+        auto* node = static_cast<TNode*>(allocator->Allocate(sizeof(TNode), 8, flags));
         if (node)
             new (node) TNode{key, static_cast<Value&&>(value), nullptr, nullptr, nullptr};
         node->bucket_next = old;

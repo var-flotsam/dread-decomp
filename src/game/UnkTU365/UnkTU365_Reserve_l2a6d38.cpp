@@ -20,15 +20,15 @@ void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity) {
     if (self->capacity >= new_capacity)
         return;
     UnkCountedRef_l2a6d38* refs = static_cast<UnkCountedRef_l2a6d38*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkCountedRef_l2a6d38), 8, self->flags));
-    CStrId* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkCountedRef_l2a6d38), 8, self->flags));
+    CStrId* names = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
     if (UnkCountedRef_l2a6d38* old = self->values) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j) {
             new (&refs[j]) UnkCountedRef_l2a6d38(static_cast<UnkCountedRef_l2a6d38&&>(old[j]));
             old[j].~UnkCountedRef_l2a6d38();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -36,7 +36,7 @@ void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity) {
             CStrId::MoveConstructReloading(&names[j], *old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = refs;
     self->keys = names;

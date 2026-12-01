@@ -93,7 +93,7 @@ struct UnkAttackNodeList_ovb0115 : base::UnkVtableList<void> {
         void* n = head;
         while (n) {
             void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;
@@ -142,14 +142,14 @@ bool CScourgeTongueSlashAttack_CheckWithFlatDistanceToTarget(UnkScourgeSlash_b01
     return fn_710069a7e4(self, &query, ai->field_0x1140, check, a, b);
 }
 
-struct UnkScourgeCharClass_ovb0115 : base::reflection::UnkReflObject {
+struct UnkScourgeCharClass_ovb0115 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x65c];
     f32 field_0x664;
 };
 
 struct UnkScourgeAI_b58a4;
 
-struct UnkScourgeAI_ovb0115 : base::reflection::UnkReflObject {
+struct UnkScourgeAI_ovb0115 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x8];
     UnkScourgeCharClass_ovb0115* char_class;  // 0x10
     u8 pad_0x18[0x14748 - 0x18];
@@ -162,10 +162,10 @@ bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, 
 
 void fn_710069afac(UnkScourgeSlash_b0115* self, bool aim) {
     UnkScourgeAI_ovb0115* ai = static_cast<UnkScourgeAI_ovb0115*>(self->actor->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710069ef44()))
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44()))
         return;
     UnkScourgeCharClass_ovb0115* cc = ai->char_class;
-    if (!cc || !fn_710009d50c(cc->vf_0x0(), fn_710069de24()))
+    if (!cc || !fn_710009d50c(cc->refl_GetDynamicClass(), fn_710069de24()))
         return;
     f32 angle = self->angle;
     f32 distance = self->distance;

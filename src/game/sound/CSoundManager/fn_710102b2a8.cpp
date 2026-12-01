@@ -46,7 +46,7 @@ using UnkSoundOwnedArray_l02b2a8 = base::global::CRntVector<UnkSoundOwnedPtr_l02
 // Allocates new_capacity entries, moves the entries over and frees the old array.
 static inline void Reallocate(UnkSoundOwnedArray_l02b2a8* v, u32 new_capacity) {
     UnkSoundOwnedPtr_l02b2a8* p = static_cast<UnkSoundOwnedPtr_l02b2a8*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkSoundOwnedPtr_l02b2a8), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkSoundOwnedPtr_l02b2a8), 8, v->flags));
     if (v->data) {
         UnkSoundOwnedPtr_l02b2a8* src = v->data;
         UnkSoundOwnedPtr_l02b2a8* dst = p;
@@ -54,7 +54,7 @@ static inline void Reallocate(UnkSoundOwnedArray_l02b2a8* v, u32 new_capacity) {
             new (dst) UnkSoundOwnedPtr_l02b2a8(static_cast<UnkSoundOwnedPtr_l02b2a8&&>(*src));
             src->~UnkSoundOwnedPtr_l02b2a8();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = new_capacity;
@@ -63,7 +63,7 @@ static inline void Reallocate(UnkSoundOwnedArray_l02b2a8* v, u32 new_capacity) {
 void fn_710102b2a8(UnkSoundOwnedArray_l02b2a8* v, const u32* index, UnkSoundOwnedPtr_l02b2a8* value) {
     u32 i = *index;
     // Past the end: grow to the next multiple of the step, then to exactly i + 1 empty entries.
-    if (v->field_0x14 && v->count <= i) {
+    if (v->grow_on_access && v->count <= i) {
         u32 cap = v->capacity;
         if (cap <= i && v->step != 0) {
             u32 grown = (i / v->step + 1) * v->step;

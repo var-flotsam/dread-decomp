@@ -45,7 +45,7 @@ static inline __attribute__((always_inline)) void Collect_A3_b70(UnkCollectOwner
     UnkCollectNode_A3_b70** ends = &list->head;
     for (UnkCollectNode_A3_b70* node = ends[0]; node;) {
         UnkCollectNode_A3_b70* next = node->next;
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         node = next;
     }
     asm("" : "+r"(ends));
@@ -56,7 +56,7 @@ static inline __attribute__((always_inline)) void Collect_A3_b70(UnkCollectOwner
     Query(self->source, flag, mode, &items);
     for (void **it = items.data, **end = items.data + items.count; it != end; ++it) {
         void* item = *it;
-        auto* node = static_cast<UnkCollectNode_A3_b70*>(list->allocator->vf_0x40(0x28, 8, list->tag));
+        auto* node = static_cast<UnkCollectNode_A3_b70*>(list->allocator->Allocate(0x28, 8, list->tag));
         if (node)
             new (node) UnkCollectNode_A3_b70(vtable);
         if (list->count == 0) {

@@ -70,7 +70,7 @@ UnkStringPoolHolder::UnkStringPoolHolder(u32 a, StringPool** pool) {
     // The empty string's node, under the key -1.
     ++state->set.version;
     UnkPoolNode* node =
-        static_cast<UnkPoolNode*>(state->set.node_allocator->vf_0x40(0x58, 8, state->set.node_flags));
+        static_cast<UnkPoolNode*>(state->set.node_allocator->Allocate(0x58, 8, state->set.node_flags));
     if (node) {
         node->key = -1;
         // Both read before either is stored, as the original does.
@@ -109,7 +109,7 @@ UnkStringPoolHolder::~UnkStringPoolHolder() {
             while (node) {
                 UnkPoolNode* next = node->next;
                 CRntString_Destroy(&node->data.buffer);
-                s.set.node_allocator->vf_0x48(node);
+                s.set.node_allocator->Free(node);
                 ++s.set.version;
                 node = next;
             }
@@ -134,7 +134,7 @@ void fn_7100080578(UnkPoolSetWithNodes* set, u32 buckets, u32 nodes) {
     void* old_memory = set->nodes.blocks.buffer;
     if (old_memory) {
         fn_71000837f4(&set->nodes.blocks);
-        set->nodes.parent->vf_0x48(old_memory);
+        set->nodes.parent->Free(old_memory);
         set->nodes.parent = nullptr;
     }
     // The pool's address is formed afresh at each use rather than kept in a register.
@@ -142,7 +142,7 @@ void fn_7100080578(UnkPoolSetWithNodes* set, u32 buckets, u32 nodes) {
         if (!node_allocator)
             node_allocator = GetDefaultAllocator();
         set->nodes.parent = node_allocator;
-        void* memory = node_allocator->vf_0x40((u64)nodes * sizeof(UnkPoolNode), 8, flags);
+        void* memory = node_allocator->Allocate((u64)nodes * sizeof(UnkPoolNode), 8, flags);
         asm("" : "+r"(set));
         fn_710008378c(&set->nodes.blocks, memory, (u64)nodes * sizeof(UnkPoolNode), sizeof(UnkPoolNode));
     }
@@ -151,7 +151,7 @@ void fn_7100080578(UnkPoolSetWithNodes* set, u32 buckets, u32 nodes) {
     u32 count = v.count;
     if (count < buckets) {
         if (v.capacity < buckets) {
-            UnkPoolNode** grown = static_cast<UnkPoolNode**>(v.allocator->vf_0x40((u64)buckets << 3, 8, v.flags));
+            UnkPoolNode** grown = static_cast<UnkPoolNode**>(v.allocator->Allocate((u64)buckets << 3, 8, v.flags));
             UnkPoolNode** old = v.data;
             if (old) {
                 // Bitwise copies: the original reloads the count after each store.
@@ -162,7 +162,7 @@ void fn_7100080578(UnkPoolSetWithNodes* set, u32 buckets, u32 nodes) {
                         ++i;
                     } while (i < v.count);
                 }
-                v.allocator->vf_0x48(v.data);
+                v.allocator->Free(v.data);
             }
             count = v.count;
             v.data = grown;

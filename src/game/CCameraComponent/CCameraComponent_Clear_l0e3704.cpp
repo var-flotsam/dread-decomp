@@ -68,7 +68,7 @@ void CCameraComponent_RemoveAllQueuedCameras(void* object) {
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
 }

@@ -81,7 +81,7 @@ void fn_71011a9980(UnkQueueOwner* owner) {
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
 }

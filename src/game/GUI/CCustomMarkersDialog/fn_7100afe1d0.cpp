@@ -55,14 +55,14 @@ struct UnkRefPtrArray {
 static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
-    UnkRefPtr* data = (UnkRefPtr*)self->allocator->vf_0x40((u64)capacity * sizeof(UnkRefPtr),
+    UnkRefPtr* data = (UnkRefPtr*)self->allocator->Allocate((u64)capacity * sizeof(UnkRefPtr),
                                                           alignof(UnkRefPtr), self->flags);
     if (UnkRefPtr* old = self->data) {
         for (u64 i = 0; (u32)i < self->count; ++i) {
             new (&data[i]) UnkRefPtr(old[i]);
             old[i].~UnkRefPtr();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = data;
     self->capacity = capacity;
@@ -90,7 +90,7 @@ static inline void Free(UnkRefPtrArray* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkRefPtr();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

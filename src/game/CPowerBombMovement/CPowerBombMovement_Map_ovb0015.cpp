@@ -83,7 +83,7 @@ struct UnkPbMap_ovb0015 {
                     if (--o->ref_count == 0)
                         o->Release();
                 }
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 node = next;
             }
             __builtin_memset(buckets.data, 0, buckets.capacity * u64(8));

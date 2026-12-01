@@ -33,7 +33,7 @@ struct UnkFXIdList_l14debc {
         for (UnkIdNode_0x18* n = head; n;) {
             UnkIdNode_0x18* next = n->next;
             n->id.~UnkStrIdTwoStep();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         vtable = &g_unk_7101cb38a8[2];
@@ -94,9 +94,9 @@ void fn_710114debc(UnkFXComponent_l14debc* self) {
     UnkFXValueArrays_l14debc* values = &self->values;
     fn_7101157c08(reinterpret_cast<UnkFXIdValuesArrays*>(values));
     if (values->ids)
-        values->allocator->vf_0x48(values->ids);
+        values->allocator->Free(values->ids);
     if (values->records)
-        values->allocator->vf_0x48(values->records);
+        values->allocator->Free(values->records);
     fn_710114e4d8(&self->keyed_ids);
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

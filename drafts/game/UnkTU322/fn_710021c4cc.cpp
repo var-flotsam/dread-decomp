@@ -43,8 +43,8 @@ static_assert(__builtin_offsetof(UnkTextureHolder_l21c4cc, field_0x40) == 0x40, 
 static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
     if (!res)
         return nullptr;
-    const base::reflection::UnkReflObject* obj = reinterpret_cast<const base::reflection::UnkReflObject*>(res);
-    return fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? res : nullptr;
+    const base::reflection::ReflectedObject* obj = reinterpret_cast<const base::reflection::ReflectedObject*>(res);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? res : nullptr;
 }
 
 // The registry key of the texture at path.

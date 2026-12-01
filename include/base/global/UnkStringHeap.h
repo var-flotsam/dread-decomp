@@ -33,11 +33,11 @@ struct UnkStringBlockClass {
     // Set up by fn_7100083c48 (from fn_7100083f74, with 16 << class bytes per block).
     // Inlined in the heap's clear (fn_7100083d90).
     void Free() {
-        GetDefaultAllocator()->vf_0x48(memory);
+        GetDefaultAllocator()->Free(memory);
         memory = nullptr;
-        GetDefaultAllocator()->vf_0x48(headers);
+        GetDefaultAllocator()->Free(headers);
         headers = nullptr;
-        GetDefaultAllocator()->vf_0x48(blocks);
+        GetDefaultAllocator()->Free(blocks);
         blocks = nullptr;
         free_count = 0;
         block_size = 0;

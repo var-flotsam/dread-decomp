@@ -45,14 +45,14 @@ using UnkElems_lc0a480 = base::global::CRntVector<UnkElem50>;
 
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 static inline UnkElem50* MoveTo(UnkElems_lc0a480* v, u32 new_capacity) {
-    UnkElem50* p = static_cast<UnkElem50*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkElem50), 8, v->flags));
+    UnkElem50* p = static_cast<UnkElem50*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkElem50), 8, v->flags));
     if (UnkElem50* src = v->data) {
         UnkElem50* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
             new (dst) UnkElem50(static_cast<UnkElem50&&>(*src));
             src->~UnkElem50();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

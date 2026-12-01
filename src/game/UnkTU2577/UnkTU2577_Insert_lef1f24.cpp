@@ -10,7 +10,7 @@ struct UnkNamedIds;
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkOwnedEntry_b190* MoveTo(base::global::CRntVector<UnkOwnedEntry_b190>* v, u32 new_capacity) {
     UnkOwnedEntry_b190* p = static_cast<UnkOwnedEntry_b190*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkOwnedEntry_b190), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkOwnedEntry_b190), 8, v->flags));
     if (v->data) {
         UnkOwnedEntry_b190* src = v->data;
         UnkOwnedEntry_b190* dst = p;
@@ -18,7 +18,7 @@ static inline UnkOwnedEntry_b190* MoveTo(base::global::CRntVector<UnkOwnedEntry_
             new (dst) UnkOwnedEntry_b190(static_cast<UnkOwnedEntry_b190&&>(*src));
             src->~UnkOwnedEntry_b190();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

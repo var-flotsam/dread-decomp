@@ -32,9 +32,9 @@ void fn_7100eadac4(UnkKeyed118Array_b45a3* self) { Clear(self); }
 void fn_7100eadfb0(UnkKeyed118Array_b45a3* self) {
     Clear(self);
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
 }
 
 using UnkKeyed118Iter_b45a3 = UnkTempIterValue<UnkRecord118_b45a3, u32>;

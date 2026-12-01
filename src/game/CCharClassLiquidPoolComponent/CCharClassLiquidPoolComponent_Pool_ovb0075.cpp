@@ -201,13 +201,13 @@ void fn_7100904f7c(UnkLiquidValueArray_ovb0075* self) {
     if (self->count == self->capacity)
         return;
     auto* values = static_cast<UnkLiquidValue_ovb0075*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkLiquidValue_ovb0075), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkLiquidValue_ovb0075), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkLiquidValue_ovb0075* src = self->values) {
         UnkLiquidValue_ovb0075* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
             new (dst) UnkLiquidValue_ovb0075(*src);
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -215,7 +215,7 @@ void fn_7100904f7c(UnkLiquidValueArray_ovb0075* self) {
             new (&keys[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -355,7 +355,7 @@ void CCharClassLiquidPoolComponent_Destroy(UnkLiquidPoolDtor_ovb0075* self) {
 }
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSteamJetComponent;
 struct UnkSteamJetArg;
@@ -388,7 +388,7 @@ struct UnkCharClassLiquidPool_ovb0075 {
 
 struct UnkLiquidPoolInit_ovb0075 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0xc20 - 0x22];
@@ -407,8 +407,8 @@ static inline const CClass* LiquidPoolClass() {
 
 bool fn_7100900610(UnkLiquidPoolInit_ovb0075* self, UnkSteamJetArg* arg) {
     bool result = fn_7100a46e00(reinterpret_cast<UnkSteamJetComponent*>(self), arg);
-    UnkReflObject* obj = self->field_0x10;
-    self->char_class = obj && fn_710009d50c(obj->vf_0x0(), LiquidPoolClass())
+    ReflectedObject* obj = self->field_0x10;
+    self->char_class = obj && fn_710009d50c(obj->refl_GetDynamicClass(), LiquidPoolClass())
                            ? reinterpret_cast<UnkCharClassLiquidPool_ovb0075*>(obj)
                            : nullptr;
     if (self->field_0x21) {

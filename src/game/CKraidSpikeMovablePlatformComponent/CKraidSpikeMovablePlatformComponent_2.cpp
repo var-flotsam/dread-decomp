@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkRequest;
 struct UnkStruct_71008c0c74;
@@ -94,7 +94,7 @@ struct UnkSpikeGrabObject {
 
 struct UnkSpikeGrabLink {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkSpikeGrabRecord {
@@ -137,8 +137,8 @@ static inline bool GrabsPlatform(UnkSpikePlayer* player, UnkKraidSpikePlatform* 
     if (UnkSpikeMovement* movement = player->field_0x208)
         if (UnkSpikeGrabRecord* grab = movement->grab)
             if (UnkSpikeGrabLink* link = grab->link)
-                if (UnkReflObject* obj = link->object)
-                    if (fn_710009d50c(obj->vf_0x0(), fn_710085fc44()) &&
+                if (ReflectedObject* obj = link->object)
+                    if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_710085fc44()) &&
                         reinterpret_cast<UnkSpikeGrabObject*>(obj)->entity == self->entity)
                         return true;
     return false;

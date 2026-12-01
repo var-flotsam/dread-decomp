@@ -51,7 +51,7 @@ struct UnkGuiOrderedList {
 
     UnkGuiOrderedNode* NewNode(UnkWeakHandle* handle) {
         UnkGuiOrderedNode* node =
-            static_cast<UnkGuiOrderedNode*>(allocator->vf_0x40(sizeof(UnkGuiOrderedNode), 8, tag));
+            static_cast<UnkGuiOrderedNode*>(allocator->Allocate(sizeof(UnkGuiOrderedNode), 8, tag));
         if (node) {
             node->handle = nullptr;
             AssignRef(&node->handle, handle);

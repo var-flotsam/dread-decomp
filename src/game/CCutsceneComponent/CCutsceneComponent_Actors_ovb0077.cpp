@@ -74,10 +74,10 @@ struct UnkByteArray_ovb0077 {
             u32 n = o.capacity;
             u8* p;
             if (capacity < n) {
-                p = static_cast<u8*>(allocator->vf_0x40(n, 8, flags));
+                p = static_cast<u8*>(allocator->Allocate(n, 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, count);
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = n;
@@ -150,7 +150,7 @@ using Entry = UnkCutsceneEntryRef_ovb0077;
 
 // base::global::CRntVector's MoveTo for these entries (copied by fn_71007abba4, then destroyed).
 __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
-    Entry* p = static_cast<Entry*>(self->allocator->vf_0x40((u64)capacity * sizeof(Entry), 8, self->flags));
+    Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;
         Entry* dst = p;
@@ -160,7 +160,7 @@ __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVec
             old->~Entry();
             ++dst;
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }
@@ -195,7 +195,7 @@ void fn_71007ac4ac(base::global::CRntVector<Entry>* self, const base::global::CR
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     if (u32 n = other->capacity) {
@@ -252,13 +252,13 @@ base::global::CRntVector<Entry>* fn_71007ac6c8(base::global::CRntVector<Entry>* 
     return self;
 }
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkElem_0x88;
 
 struct UnkStruct_71002334fc;
 
-struct UnkCutsceneActorObject_ovb0077 : UnkReflObject {
+struct UnkCutsceneActorObject_ovb0077 : ReflectedObject {
     u8 pad_0x8[0x28];
     base::global::CStrId name;  // 0x30
     u8 pad_0x38[0x17b];
@@ -328,7 +328,7 @@ struct UnkCutsceneRecord_ovb0077 {
         bool enabled;
     } * object;  // 0x10
     u8 pad_0x18[0x8];
-    UnkReflObject* key;  // 0x20
+    ReflectedObject* key;  // 0x20
     u8 pad_0x28[0x8];
 };
 
@@ -407,7 +407,7 @@ void fn_71007a95f8(UnkCutsceneComponent_ovb0077* self, u32 index, bool flag, boo
     if (!actor)
         return;
     fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(actor), f);
-    UnkReflObject* entity = fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()) ? actor : nullptr;
+    ReflectedObject* entity = fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()) ? actor : nullptr;
     if (alt)
         fn_71011991c4(g_unk_7101d47330, entity);
     else
@@ -421,7 +421,7 @@ void CCutsceneComponent_ResetActorsAndReleaseRecords(UnkCutsceneComponent_ovb007
     if (self->has_main_actor) {
         if (UnkCutsceneActorObject_ovb0077* actor = Target(self->main_actor)) {
             fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(actor), false);
-            UnkReflObject* entity = fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()) ? actor : nullptr;
+            ReflectedObject* entity = fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()) ? actor : nullptr;
             fn_7101198450(g_unk_7101d47330, entity);
         }
     }
@@ -508,10 +508,10 @@ bool fn_71007aa610(UnkCutsceneComponent_ovb0077* self) {
 static inline void Resize(base::global::CRntVector<u8>* v, u32 n) {
     if (v->count < n) {
         if (v->capacity < n) {
-            u8* p = static_cast<u8*>(v->allocator->vf_0x40(n, 8, v->flags));
+            u8* p = static_cast<u8*>(v->allocator->Allocate(n, 8, v->flags));
             if (v->data) {
                 __builtin_memcpy(p, v->data, v->count);
-                v->allocator->vf_0x48(v->data);
+                v->allocator->Free(v->data);
             }
             v->data = p;
             v->capacity = n;

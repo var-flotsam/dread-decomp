@@ -86,7 +86,7 @@ struct UnkNavActor_l9bffdc {
 
 struct UnkNavOwner_l9bffdc {
     u8 pad_0x0[0x1b8];
-    base::reflection::UnkReflObject* life;  // 0x1b8
+    base::reflection::ReflectedObject* life;  // 0x1b8
 };
 
 struct UnkNavMeshItem_l9bffdc {
@@ -141,9 +141,9 @@ static void FreeNodeMap(UnkNavNodeMap_l9bffdc& map) {
     }
     map.count = 0;
     if (map.keys)
-        map.allocator->vf_0x48(map.keys);
+        map.allocator->Free(map.keys);
     if (map.values)
-        map.allocator->vf_0x48(map.values);
+        map.allocator->Free(map.values);
 }
 
 // The section's properties, looked up by name.
@@ -168,8 +168,8 @@ static inline const CType* NodeMapType() {
 // Whether the owner's life component is of the class `getter` returns.
 template <const base::reflection::CClass* (*getter)()>
 static inline bool OwnerLifeIs(UnkNavMeshItem_l9bffdc* self) {
-    base::reflection::UnkReflObject* life = self->owner->life;
-    return life && fn_710009d50c(life->vf_0x0(), getter());
+    base::reflection::ReflectedObject* life = self->owner->life;
+    return life && fn_710009d50c(life->refl_GetDynamicClass(), getter());
 }
 
 static inline const UnkQualifiedId& NodesQualifiedId() {

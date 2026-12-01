@@ -26,10 +26,10 @@ void fn_71002b6850(UnkHolder_2b6850* self, const UnkSource_2b6850* source) {
     }
     u32* p;
     if (v.capacity < n) {
-        p = static_cast<u32*>(v.allocator->vf_0x40((u64)n * sizeof(u32), 8, v.flags));
+        p = static_cast<u32*>(v.allocator->Allocate((u64)n * sizeof(u32), 8, v.flags));
         if (v.data) {
             __builtin_memcpy(p, v.data, (u64)v.count * sizeof(u32));
-            v.allocator->vf_0x48(v.data);
+            v.allocator->Free(v.data);
         }
         count = v.count;
         v.data = p;

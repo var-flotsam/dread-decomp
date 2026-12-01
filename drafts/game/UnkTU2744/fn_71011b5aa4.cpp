@@ -17,7 +17,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // What a class descriptor gives: the object's size and its in-place constructor.
 struct UnkGuiTypeView {
@@ -63,13 +63,13 @@ UnkGuiCreatedObject* fn_71011b5aa4(UnkGuiObjectFactory* self, const CStrId* name
     UnkVersionRegistry* registry = g_unk_7101d4c8d0;
     u64 id;
     fn_7100066630(&id, &full_name);
-    UnkReflObject* found = reinterpret_cast<UnkReflObject*>(fn_71000a5118(registry, &id));
+    ReflectedObject* found = reinterpret_cast<ReflectedObject*>(fn_71000a5118(registry, &id));
     UnkGuiCreatedObject* object = nullptr;
-    if (found && fn_710009d50c(found->vf_0x0(), fn_7100096100())) {
+    if (found && fn_710009d50c(found->refl_GetDynamicClass(), fn_7100096100())) {
         const CType* type = reinterpret_cast<const CType*>(found);
         const UnkGuiTypeView* view = reinterpret_cast<const UnkGuiTypeView*>(found);
         if (fn_710009d50c(type, fn_71011c3868()) && view->construct) {
-            void* p = GetDefaultAllocator()->vf_0x40(view->size, 8, 0xc);
+            void* p = GetDefaultAllocator()->Allocate(view->size, 8, 0xc);
             if (p) {
                 view->construct(p);
                 object = static_cast<UnkGuiCreatedObject*>(p);

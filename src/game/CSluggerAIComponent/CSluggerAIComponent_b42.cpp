@@ -55,12 +55,12 @@ struct UnkBucketTable_b42a2 {
         if (buckets.count < n) {
             if (buckets.capacity < n) {
                 UnkBucket_b42a2** p = static_cast<UnkBucket_b42a2**>(
-                    buckets.allocator->vf_0x40((u64)n * sizeof(UnkBucket_b42a2*), 8, buckets.flags));
+                    buckets.allocator->Allocate((u64)n * sizeof(UnkBucket_b42a2*), 8, buckets.flags));
                 if (UnkBucket_b42a2** old = buckets.data) {
                     u64 j = 0;
                     for (u32 i = 0; i < buckets.count; ++i, ++j)
                         memcpy(&p[j], &old[j], sizeof(UnkBucket_b42a2*));
-                    buckets.allocator->vf_0x48(buckets.data);
+                    buckets.allocator->Free(buckets.data);
                 }
                 buckets.capacity = n;
                 buckets.data = p;

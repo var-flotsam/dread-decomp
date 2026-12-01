@@ -16,7 +16,7 @@
 using base::global::CStrId;
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 
 struct CSubAreaManager;
@@ -25,7 +25,7 @@ struct UnkSubAreaMgr_lee2aa0;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
-base::reflection::UnkReflObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
+base::reflection::ReflectedObject* fn_7100d786c0(void* entity);  // its "CAMERA" component
 UnkSubAreaEntry_lee2aa0* fn_7100ee2aa0(UnkSubAreaMgr_lee2aa0* self, const CStrId* id);
 UnkRecB_b189* fn_7100ee2d84(UnkObjMgrB_b189* manager, const CStrId* id);
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
@@ -117,7 +117,7 @@ void fn_7100eed550(UnkSubAreaMgr_ed550* self, UnkSubArea* area, const UnkMask& m
     void* camera = MainCamera();
     if (!camera)
         return;
-    base::reflection::UnkReflObject* component = fn_7100d786c0(camera);
+    base::reflection::ReflectedObject* component = fn_7100d786c0(camera);
     if (!component)
         return;
     UnkCameraCtrl* ctrl = fn_71010e2080(component);

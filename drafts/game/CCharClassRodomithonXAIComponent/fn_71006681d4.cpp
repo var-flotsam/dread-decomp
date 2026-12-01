@@ -14,10 +14,10 @@ using UnkEntries_l6681d4 = base::global::CRntVector<UnkEntry_l6681d4>;
 // Allocates new_capacity entries and copies the entries over, freeing the old array.
 static inline UnkEntry_l6681d4* MoveTo(UnkEntries_l6681d4* v, u32 new_capacity) {
     UnkEntry_l6681d4* p = static_cast<UnkEntry_l6681d4*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry_l6681d4), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_l6681d4), 8, v->flags));
     if (v->data) {
         __builtin_memcpy(p, v->data, (u64)v->count * sizeof(UnkEntry_l6681d4));
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

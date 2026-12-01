@@ -19,7 +19,7 @@ struct UnkUnit1674Node {
 // A singly linked list with its nodes from `allocator` with `flags` (as base/CDeviceQueue.h's list).
 struct UnkUnit1674List : base::UnkVtableList<UnkUnit1674Node> {
     void PushFront(UnkUnit1674Item* const& item) {
-        auto* node = static_cast<UnkUnit1674Node*>(allocator->vf_0x40(sizeof(UnkUnit1674Node), 8, flags));
+        auto* node = static_cast<UnkUnit1674Node*>(allocator->Allocate(sizeof(UnkUnit1674Node), 8, flags));
         if (!node)
             return;
         node->item = item;

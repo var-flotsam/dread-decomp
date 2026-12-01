@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBombAimMovement_ovb0078;
 struct UnkWeakTarget;
@@ -26,7 +26,7 @@ void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkW
 
 struct UnkRefl_fn_710084b690;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710084b690>(void*);
 
 extern const u64 g_unk_710164acf8;
@@ -40,7 +40,7 @@ struct UnkCounted_l84b2ac {
     void** vtable;
     s32 refs;  // 0x8
     u8 pad_0xc[0x4];
-    UnkReflObject* target;  // 0x10
+    ReflectedObject* target;  // 0x10
 
     void Release() { reinterpret_cast<void (*)(UnkCounted_l84b2ac*)>(vtable[0x10 / 8])(this); }
 };
@@ -118,7 +118,7 @@ static_assert(__builtin_offsetof(UnkLineBombMovement_l84b2ac, field_0x40c) == 0x
 
 void fn_7100ac7db4(UnkLineBombMovement_l84b2ac* self, const char* name, bool flag);
 
-struct UnkLineBombEntity_l84b2ac : UnkReflObject {
+struct UnkLineBombEntity_l84b2ac : ReflectedObject {
     void vf_0xd0(UnkBombLink_l84b2ac* link, bool flag) {
         reinterpret_cast<void (*)(UnkLineBombEntity_l84b2ac*, UnkBombLink_l84b2ac*, bool)>(
             (*reinterpret_cast<void***>(this))[0xd0 / 8])(this, link, flag);
@@ -129,7 +129,7 @@ struct UnkLineBombEntity_l84b2ac : UnkReflObject {
     }
 };
 
-struct UnkBossAI_l84b2ac : UnkReflObject {
+struct UnkBossAI_l84b2ac : ReflectedObject {
     void vf_0x7c0(UnkLineBombEntity_l84b2ac* bomb) {
         reinterpret_cast<void (*)(UnkBossAI_l84b2ac*, UnkLineBombEntity_l84b2ac*)>(
             (*reinterpret_cast<void***>(this))[0x7c0 / 8])(this, bomb);
@@ -146,8 +146,8 @@ struct UnkBossHolder_l84b2ac {
     UnkBossActor_l84b2ac* actor;  // 0x10
 };
 
-static inline u32 TargetFlags(UnkReflObject* target) {
-    return reinterpret_cast<u32 (*)(UnkReflObject*)>((*reinterpret_cast<void***>(target))[0x58 / 8])(target);
+static inline u32 TargetFlags(ReflectedObject* target) {
+    return reinterpret_cast<u32 (*)(ReflectedObject*)>((*reinterpret_cast<void***>(target))[0x58 / 8])(target);
 }
 
 // Has the actordef factory load the definition the id names.
@@ -175,7 +175,7 @@ bool fn_710084b2ac(UnkLineBombGun_l84b2ac* self) {
         entity = LoadDef(factory, *reinterpret_cast<CStrId*>(reinterpret_cast<char*>(query.result) + 0x18));
     else
         entity = LoadDef(factory, *reinterpret_cast<CStrId*>(reinterpret_cast<char*>(&GameManagerIdTable()) + 0x1638));
-    if (!entity || !fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()))
+    if (!entity || !fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()))
         return false;
     UnkLineBombMovement_l84b2ac* movement = reinterpret_cast<UnkLineBombMovement_l84b2ac*>(
         base::reflection::refl_FindTyped<UnkRefl_fn_710084b690>(entity));
@@ -197,7 +197,7 @@ bool fn_710084b2ac(UnkLineBombGun_l84b2ac* self) {
     UnkLineBombTargets_l84b2ac* targets = self->owner->targets;
     UnkTargetPair_l84b2ac pair = targets ? targets->pair : UnkTargetPair_l84b2ac();
     if (pair.first.ptr) {
-        UnkReflObject* target = pair.first.ptr->target;
+        ReflectedObject* target = pair.first.ptr->target;
         if (target && (TargetFlags(target) & 0x8000))
             CBombMovement_SetTargetAndCacheAngle(reinterpret_cast<UnkBombAimMovement_ovb0078*>(movement),
                           reinterpret_cast<UnkWeakTarget*>(target));
@@ -212,7 +212,7 @@ bool fn_710084b2ac(UnkLineBombGun_l84b2ac* self) {
     if (UnkBossHolder_l84b2ac* holder = *reinterpret_cast<UnkBossHolder_l84b2ac**>(manager + 0x100)) {
         if (UnkBossActor_l84b2ac* actor = holder->actor) {
             if (UnkBossAI_l84b2ac* ai = actor->ai) {
-                if (fn_710009d50c(ai->vf_0x0(), fn_71003ab524()))
+                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003ab524()))
                     ai->vf_0x7c0(entity);
             }
         }

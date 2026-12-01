@@ -21,7 +21,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMlogMessage_b42a1;
 
@@ -37,10 +37,10 @@ struct UnkMlogMessage_l588ba8 {
 // A projectile in the weapon movement list: its movement and what that movement is attached to.
 struct UnkBombEntry_l588ba8 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
 };
 
-struct UnkBombMovement_l588ba8 : UnkReflObject {
+struct UnkBombMovement_l588ba8 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* field_0x30;
 };
@@ -57,7 +57,7 @@ struct UnkBombList_l588ba8 {
 struct UnkCoreActor_l588ba8 {
     void** vtable;
     u8 pad_0x8[0x238];
-    UnkReflObject* aiComponent;  // 0x240
+    ReflectedObject* aiComponent;  // 0x240
     u8 pad_0x248[0x58];
     UnkStruct_7100861148* collision;  // 0x2a0
 
@@ -93,7 +93,7 @@ static inline UnkCoreActor_l588ba8* PickActor(UnkObj_7101129240* object, bool pr
 
 struct UnkBigFistAI_b59;
 void fn_71003e5ef8(UnkBigFistAI_b59* self, void* arg);
-void fn_71004db440(UnkReflObject* component, UnkActor* owner);
+void fn_71004db440(ReflectedObject* component, UnkActor* owner);
 
 static inline UnkCoreTarget_l588ba8* CoreTarget(UnkGoliathX_l588ba8* self) {
     return static_cast<UnkCoreTarget_l588ba8*>(self->core.ptr);
@@ -109,8 +109,8 @@ void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
     for (UnkBombEntry_l588ba8* entry : *bombs) {
         if (!entry)
             continue;
-        UnkReflObject* movement = entry->movement;
-        if (movement && fn_710009d50c(movement->vf_0x0(), fn_7100589df4()))
+        ReflectedObject* movement = entry->movement;
+        if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100589df4()))
             fn_7100232c68(static_cast<UnkBombMovement_l588ba8*>(movement)->field_0x30);
     }
 
@@ -130,8 +130,8 @@ void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
                 UnkActor* owner = self->owner;
                 UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
                 actor->SetPosition(&pos, true);
-                if (UnkReflObject* component = actor->aiComponent) {
-                    if (fn_710009d50c(component->vf_0x0(), fn_71004d94cc()))
+                if (ReflectedObject* component = actor->aiComponent) {
+                    if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71004d94cc()))
                         fn_71004db440(component, self->owner);
                 }
                 if (actor->collision)

@@ -14,7 +14,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBreakableTile;
 struct UnkSamusGunComponent;
@@ -29,7 +29,7 @@ struct UnkSamusSettings_l9e6fdc {
 
 struct UnkContactLink_l9e6fdc {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;
+    ReflectedObject* object;
 };
 
 struct UnkContactSource_l9e6fdc {
@@ -83,7 +83,7 @@ struct UnkMoveOutput_l9e6fdc {
 };
 
 struct UnkTileBreaker_l9e6fdc;
-void fn_7100301f50(UnkTileBreaker_l9e6fdc* breaker, UnkQueryObj* tile, UnkReflObject* group, bool flag);
+void fn_7100301f50(UnkTileBreaker_l9e6fdc* breaker, UnkQueryObj* tile, ReflectedObject* group, bool flag);
 
 struct UnkOwner_l9e6fdc {
     u8 pad_0x0[0x54];
@@ -91,7 +91,7 @@ struct UnkOwner_l9e6fdc {
     u8 pad_0x58[0x220 - 0x58];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x2a8 - 0x228];
-    UnkReflObject* gun;  // 0x2a8
+    ReflectedObject* gun;  // 0x2a8
     u8 pad_0x2b0[0x2e0 - 0x2b0];
     UnkTileBreaker_l9e6fdc* breaker;  // 0x2e0
 };
@@ -154,8 +154,8 @@ void fn_71009e6fdc(UnkSamusMovement_l9e6fdc* self, UnkContacts_l9e6fdc* contacts
                    UnkMoveOutput_l9e6fdc* out) {
     fn_71010dbd54(self, contacts, in, out);
     for (UnkContact_l9e6fdc *c = contacts->data, *end = c + contacts->count; c != end; ++c) {
-        UnkReflObject* group = c->source->link->object;
-        if (!group || !fn_710009d50c(group->vf_0x0(), fn_7100ca0484()))
+        ReflectedObject* group = c->source->link->object;
+        if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
             continue;
         UnkQueryObj* query = fn_7100ca2048(group, c->at, 1);
         if (!query)
@@ -163,8 +163,8 @@ void fn_71009e6fdc(UnkSamusMovement_l9e6fdc* self, UnkContacts_l9e6fdc* contacts
         UnkTile_l9e6fdc* tile = reinterpret_cast<UnkTile_l9e6fdc*>(query);
 
         // The gun gets the first try at a tile not yet broken.
-        UnkReflObject* gun = self->owner->gun;
-        bool is_gun = gun && fn_710009d50c(gun->vf_0x0(), fn_7100857564());
+        ReflectedObject* gun = self->owner->gun;
+        bool is_gun = gun && fn_710009d50c(gun->refl_GetDynamicClass(), fn_7100857564());
         if (is_gun && tile->kind != 2)
             fn_710085aab0(reinterpret_cast<UnkSamusGunComponent*>(gun), group, reinterpret_cast<char*>(c));
         if (tile->kind == 2 || fn_7100c9e960(query) != 7)

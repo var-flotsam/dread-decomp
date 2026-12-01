@@ -54,8 +54,8 @@ void fn_71009380dc(UnkMultiModelUpdater_l9380dc* self) {
     self->name.Reset();
     models.Clear();
     if (models.keys)
-        models.allocator->vf_0x48(models.keys);
+        models.allocator->Free(models.keys);
     if (models.values)
-        models.allocator->vf_0x48(models.values);
+        models.allocator->Free(models.values);
     fn_7101170f9c(reinterpret_cast<UnkModelUpdater_l170f9c*>(self));
 }

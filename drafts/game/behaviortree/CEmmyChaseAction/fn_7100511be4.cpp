@@ -22,7 +22,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEmmyChaseAction_l511be4;
 struct UnkPatrolBase_ovb0118;
@@ -46,7 +46,7 @@ void fn_710051408c(UnkEmmyChaseAction_l511be4* self);
 extern CStrId g_unk_71726dec08 __attribute__((visibility("hidden")));
 
 // The EMMY's AI component (CEmmyAIComponent).
-struct UnkEmmyAI_l511be4 : UnkReflObject {
+struct UnkEmmyAI_l511be4 : ReflectedObject {
     u8 pad_0x8[0x1260 - 0x8];
     CBlackboard blackboard;  // 0x1260
 };
@@ -79,7 +79,7 @@ struct UnkEmmyDoorTunable_l511be4 {
 
 struct UnkDoor_l511be4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* fx;  // 0x10
+    ReflectedObject* fx;  // 0x10
 };
 
 struct UnkDoorList_l511be4 {
@@ -89,7 +89,7 @@ struct UnkDoorList_l511be4 {
 
 struct UnkChaseOwner_l511be4 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];
     UnkWeakTarget* animation;  // 0x220
     u8 pad_0x228[0x240 - 0x228];
@@ -151,7 +151,7 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     fn_710051dae0(reinterpret_cast<UnkPatrolBase_ovb0118*>(self));
     UnkEmmyAI_l511be4* ai = self->owner->ai;
     if (ai)
-        ai = fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? ai : nullptr;
+        ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
 
     self->field_0x80 = false;
     self->field_0x5c = 0.0f;
@@ -192,8 +192,8 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
             UnkDoor_l511be4* door = doors->items[i];
             if (!door)
                 continue;
-            UnkReflObject* fx = door->fx;
-            if (fx && fn_710009d50c(fx->vf_0x0(), fn_71007b55e4()))
+            ReflectedObject* fx = door->fx;
+            if (fx && fn_710009d50c(fx->refl_GetDynamicClass(), fn_71007b55e4()))
                 CDoorEmmyFXComponent_SetEmmyChaseKey(reinterpret_cast<UnkDoorEmmyFX_b50*>(fx), true);
         }
     }
@@ -211,9 +211,9 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
         fn_710117b3e8(self->animation ? self->animation->target : nullptr, listener);
     }
 
-    UnkReflObject* movement = self->owner->movement;
+    ReflectedObject* movement = self->owner->movement;
     if (movement)
-        movement = fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+        movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     self->movement_callback = {self, fn_710051408c};
     // Faithful to the original: the callback is stored without checking that the cast succeeded.
     reinterpret_cast<UnkEmmyMovement_l511be4*>(movement)->callback = self->movement_callback;

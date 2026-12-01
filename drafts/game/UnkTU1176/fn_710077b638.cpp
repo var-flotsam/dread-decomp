@@ -123,7 +123,7 @@ void fn_710077a700(base::global::CRntVector<UnkEntry_cu>* vec, const UnkEntry_cu
     UnkSetPair_b0230* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkSetPair_b0230*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkSetPair_b0230), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkSetPair_b0230), 8, self->flags));
         if (self->data) {
             UnkSetPair_b0230* src = self->data;
             UnkSetPair_b0230* dst = p;
@@ -131,7 +131,7 @@ void fn_710077a700(base::global::CRntVector<UnkEntry_cu>* vec, const UnkEntry_cu
                 new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                 DestroyEntry_b0230(src);
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;
@@ -154,13 +154,13 @@ void fn_710077ae90(UnkPairVec_b0230* self, u32 n) {
 // The entry at `index`; an index past the end first grows the array (to the next multiple of the step) and
 // default-constructs the entries up to it.
 UnkSetPair_b0230* fn_710077ad70(UnkPairVec_b0230* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = (index / self->step + 1) * self->step;
             if (cap < grown) {
                 UnkSetPair_b0230* p = static_cast<UnkSetPair_b0230*>(
-                    self->allocator->vf_0x40((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
+                    self->allocator->Allocate((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
                 if (self->data) {
                     UnkSetPair_b0230* src = self->data;
                     UnkSetPair_b0230* dst = p;
@@ -168,7 +168,7 @@ UnkSetPair_b0230* fn_710077ad70(UnkPairVec_b0230* self, u32 index) {
                         new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                         DestroyEntry_b0230(src);
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = p;
                 self->capacity = grown;
@@ -293,7 +293,7 @@ struct UnkItems_b0230 {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkCallable_b0230();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -458,7 +458,7 @@ void fn_7100ee1f34(void*);
 
 struct UnkCentralLinkEntity_b0230 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkCentralLinkNode_b0230 {
@@ -476,11 +476,11 @@ struct UnkCentralRegistered_b0230 {
 };
 
 // The linked entity's Emmy AI component, if it has one.
-static inline base::reflection::UnkReflObject* LinkedEmmyAI_b0230(UnkCentralRegistered_b0230* self) {
+static inline base::reflection::ReflectedObject* LinkedEmmyAI_b0230(UnkCentralRegistered_b0230* self) {
     if (UnkCentralLinkNode_b0230* link = self->link) {
         if (UnkCentralLinkEntity_b0230* entity = link->entity) {
-            if (base::reflection::UnkReflObject* ai = entity->ai) {
-                if (fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+            if (base::reflection::ReflectedObject* ai = entity->ai) {
+                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
                     return ai;
             }
         }
@@ -508,10 +508,10 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
     fn_71004f3cf0(set, slot);
     u32 mode = self->mode;
     if (mode - 2 < 2 || mode == 0) {
-        if (base::reflection::UnkReflObject* ai = LinkedEmmyAI_b0230(self))
+        if (base::reflection::ReflectedObject* ai = LinkedEmmyAI_b0230(self))
             fn_7100541e34(reinterpret_cast<char*>(ai), true);
     } else if (mode == 1) {
-        if (base::reflection::UnkReflObject* ai = LinkedEmmyAI_b0230(self)) {
+        if (base::reflection::ReflectedObject* ai = LinkedEmmyAI_b0230(self)) {
             fn_7100541e34(reinterpret_cast<char*>(ai), false);
             fn_7100541690(reinterpret_cast<char*>(ai), true);
         }
@@ -623,7 +623,7 @@ void fn_710077a96c(UnkPairVec_b0230* self, const UnkSetPair_b0230* value, u32 in
         u32 grown = (n / self->step + 1) * self->step;
         if (cap < grown) {
             UnkSetPair_b0230* p = static_cast<UnkSetPair_b0230*>(
-                self->allocator->vf_0x40((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
+                self->allocator->Allocate((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
             if (self->data) {
                 UnkSetPair_b0230* src = self->data;
                 UnkSetPair_b0230* dst = p;
@@ -631,7 +631,7 @@ void fn_710077a96c(UnkPairVec_b0230* self, const UnkSetPair_b0230* value, u32 in
                     new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                     DestroyEntry_b0230(src);
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = p;

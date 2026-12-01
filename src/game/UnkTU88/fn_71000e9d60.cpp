@@ -16,7 +16,7 @@ void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
     self->buckets.data = nullptr;
     self->buckets.count = 0;
     self->buckets.capacity = 0;
-    self->buckets.field_0x14 = true;
+    self->buckets.grow_on_access = true;
     self->buckets.flags = flags;
     if (!allocator)
         allocator = GetDefaultAllocator();
@@ -34,14 +34,14 @@ void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
     if (c < n) {
         UnkResBucket_b257j** p;
         if (self->buckets.capacity < n) {
-            p = static_cast<UnkResBucket_b257j**>(self->buckets.allocator->vf_0x40((u64)n * 8, 8, self->buckets.flags));
+            p = static_cast<UnkResBucket_b257j**>(self->buckets.allocator->Allocate((u64)n * 8, 8, self->buckets.flags));
             if (self->buckets.data) {
                 // The buckets are moved over one by one.
                 UnkResBucket_b257j** src = self->buckets.data;
                 UnkResBucket_b257j** dst = p;
                 for (u32 i = 0; i < self->buckets.count; ++i, ++dst, ++src)
                     *dst = *src;
-                self->buckets.allocator->vf_0x48(self->buckets.data);
+                self->buckets.allocator->Free(self->buckets.data);
             }
             c = self->buckets.count;
             self->buckets.data = p;

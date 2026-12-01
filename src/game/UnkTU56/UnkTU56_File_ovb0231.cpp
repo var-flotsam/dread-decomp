@@ -58,7 +58,7 @@ static inline void* AllocateBlock(CRntFile* file, s64 size) {
         if (!allocator)
             return nullptr;
     }
-    return allocator->vf_0x40(size, file->alloc_align, file->alloc_flags);
+    return allocator->Allocate(size, file->alloc_align, file->alloc_flags);
 }
 
 void fn_710007beac(CRntFile* self, const CRntFile* other, u32 flags, base::IAllocator* allocator) {

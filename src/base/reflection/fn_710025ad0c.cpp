@@ -37,9 +37,9 @@ struct UnkKeyedArray_710025ad0c {
     __attribute__((always_inline)) ~UnkKeyedArray_710025ad0c() {
         Clear();
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -81,7 +81,7 @@ struct UnkNodeMap_710025ad0c {
         Clear();
         if (buckets) {
             field_0x18 = 0;
-            allocator->vf_0x48(buckets);
+            allocator->Free(buckets);
             bucket_count = 0;
         }
     }

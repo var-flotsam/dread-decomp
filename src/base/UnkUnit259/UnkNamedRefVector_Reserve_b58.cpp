@@ -71,7 +71,7 @@ __attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>*
     using T = UnkNamedRef_b58<Pool>;
     auto* self = reinterpret_cast<base::global::CRntVector<T>*>(vector);
     if (self->capacity < capacity) {
-        auto* p = static_cast<T*>(self->allocator->vf_0x40((u64)capacity * sizeof(T), 8, self->flags));
+        auto* p = static_cast<T*>(self->allocator->Allocate((u64)capacity * sizeof(T), 8, self->flags));
         if (self->data) {
             T* src = self->data;
             T* dst = p;
@@ -79,7 +79,7 @@ __attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>*
                 new (dst) T(static_cast<T&&>(*src));
                 src->~T();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

@@ -50,7 +50,7 @@ struct UnkSizeCache_l085688 {
 
     void Insert(u64 key, u32 size) {
         ++set.version;
-        void* raw = set.node_allocator->vf_0x40(sizeof(UnkSizeNode_l085688), 8, set.node_flags);
+        void* raw = set.node_allocator->Allocate(sizeof(UnkSizeNode_l085688), 8, set.node_flags);
         UnkSizeNode_l085688* node = raw ? new (raw) UnkSizeNode_l085688(key, size) : nullptr;
         u32 bucket = set.buckets.count ? u32(key) % set.buckets.capacity : u32(-1);
         u32 first = set.first_bucket;

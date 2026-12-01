@@ -17,7 +17,7 @@ void fn_710085c338(base::global::CRntVector<UnkGunShot_ovb0070>* shots, u32 n);
 
 struct UnkRefl_fn_710031cd8c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
 struct UnkWeaponHitCollision_lac7bec;

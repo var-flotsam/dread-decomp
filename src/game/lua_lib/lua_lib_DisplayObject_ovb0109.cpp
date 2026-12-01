@@ -123,7 +123,7 @@ struct UnkLuaArgs_ovb0109 : UnkHashStream_0x38 {
             for (u32 i = 0; i < values.count; ++i)
                 fn_71000a1c60(&values.data[i]);
             values.count = 0;
-            values.allocator->vf_0x48(values.data);
+            values.allocator->Free(values.data);
             values.capacity = 0;
         }
         fn_710007c0e4(this);

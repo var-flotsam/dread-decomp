@@ -36,9 +36,9 @@ struct UnkOwnedStrIdTable : UnkStrIdTable {
     ~UnkOwnedStrIdTable() {
         fn_71004f11f8(this);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 static_assert(sizeof(UnkOwnedStrIdTable) == 0x28, "UnkOwnedStrIdTable layout");

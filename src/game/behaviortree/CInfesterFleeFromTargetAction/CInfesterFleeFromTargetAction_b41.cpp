@@ -10,22 +10,22 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_0x68;
 
 struct UnkOwner_if41 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkSelf_if41 {
     u8 pad_0x0[0x18];
     UnkOwner_if41* owner;
     u8 pad_0x20[0x10];
-    UnkReflObject* ai;          // 0x30
+    ReflectedObject* ai;          // 0x30
     UnkNavigation* navigation;  // 0x38
     u8 pad_0x40[0x19];
     u8 field_0x59;
@@ -43,8 +43,8 @@ void fn_71005c8160(UnkSelf_if41* self, u32 arg);
 
 void fn_71005c804c(UnkSelf_if41* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71005ca678())) {
+    ReflectedObject* ai = self->owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ca678())) {
         self->ai = nullptr;
         return;
     }
@@ -59,8 +59,8 @@ void fn_71005c804c(UnkSelf_if41* self) {
     self->field_0x5a = 0;
     self->done = 0;
     self->field_0x68 = 0;
-    UnkReflObject* movement = self->owner->movement;
-    if (movement && !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movement = self->owner->movement;
+    if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     if (fn_71010cc3a4(movement) == 4) {
         self->done = 1;

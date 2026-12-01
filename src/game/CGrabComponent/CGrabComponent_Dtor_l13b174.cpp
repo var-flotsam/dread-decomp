@@ -54,7 +54,7 @@ static inline void Erase(UnkGrabList_ovb0057* list, UnkGrabNode_l13b174* node) {
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

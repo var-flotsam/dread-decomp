@@ -31,7 +31,7 @@ struct UnkNavResRef_b64a2 {
 void fn_71002a790c(base::global::CRntVector<UnkNavResRef_b64a2>* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkNavResRef_b64a2*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkNavResRef_b64a2), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkNavResRef_b64a2), 8, self->flags));
         if (self->data) {
             UnkNavResRef_b64a2* src = self->data;
             UnkNavResRef_b64a2* dst = p;
@@ -39,7 +39,7 @@ void fn_71002a790c(base::global::CRntVector<UnkNavResRef_b64a2>* self, u32 capac
                 new (dst) UnkNavResRef_b64a2(static_cast<UnkNavResRef_b64a2&&>(*src));
                 src->~UnkNavResRef_b64a2();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

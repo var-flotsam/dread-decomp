@@ -79,9 +79,9 @@ struct UnkPerceptionMap_ovb0126 {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -89,8 +89,8 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
     if (self->capacity >= n)
         return;
     u64 size = (u64)n * 8;
-    auto* new_values = static_cast<UnkPerceiverPtr_ovb0126*>(self->allocator->vf_0x40(size, 8, self->flags));
-    auto* new_keys = static_cast<UnkPerceptionStrId_ovb0126*>(self->allocator->vf_0x40(size, 8, self->flags));
+    auto* new_values = static_cast<UnkPerceiverPtr_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
+    auto* new_keys = static_cast<UnkPerceptionStrId_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
     if (UnkPerceiverPtr_ovb0126* old = self->values) {
         // A 64-bit index for the new array beside the 32-bit counter: the end test compares 32 bits.
         u64 j = 0;
@@ -100,7 +100,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
             new_values[j].ptr = p;
             old->Reset();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkPerceptionStrId_ovb0126* old = self->keys) {
         u64 j = 0;
@@ -109,7 +109,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
             old->data = &g_string_pool->empty;
             old->Release();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = new_values;
     self->keys = new_keys;
@@ -134,7 +134,7 @@ struct UnkCharClassPerception_ovb0126 {
 struct UnkPerceptionComponent_ovb0126 {
     char* vtable;
     u8 pad_0x8[0x8];
-    base::reflection::UnkReflObject* owner;  // 0x10
+    base::reflection::ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x28];
     UnkCharClassPerception_ovb0126* char_class;  // 0x40
     UnkPerceptionMap_ovb0126 map;  // 0x48
@@ -142,9 +142,9 @@ struct UnkPerceptionComponent_ovb0126 {
 
 bool CPerceptionComponent_CreatePerceiversFromCharClass(UnkPerceptionComponent_ovb0126* self, void* arg) {
     bool r = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    base::reflection::UnkReflObject* o = self->owner;
+    base::reflection::ReflectedObject* o = self->owner;
     auto* cls = reinterpret_cast<UnkCharClassPerception_ovb0126*>(
-        o && fn_710009d50c(o->vf_0x0(), fn_71009c77f0()) ? o : nullptr);
+        o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71009c77f0()) ? o : nullptr);
     self->char_class = cls;
     for (UnkPerceptionEntry_ovb0126 **it = cls->entries, **end = it + cls->count; it != end; ++it) {
         UnkPerceptionEntry_ovb0126* entry = *it;

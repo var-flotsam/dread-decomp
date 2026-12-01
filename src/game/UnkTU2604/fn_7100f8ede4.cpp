@@ -46,7 +46,7 @@ UnkStrIdToIdNode* fn_7100f8ede4(UnkStrIdToIdMap* self, const CStrId* key) {
     }
     n->value.~CStrId();
     n->key.~CStrId();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return result;
 }

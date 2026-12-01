@@ -30,7 +30,7 @@
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStateObject;
 struct UnkKraidGrab_b57a4;
@@ -87,7 +87,7 @@ struct UnkGrabRequestSet_ovb0057 {
     UnkGrabRequest_ovb0057* first;
 };
 
-struct UnkGrabCharClass_ovb0057 : UnkReflObject {
+struct UnkGrabCharClass_ovb0057 : ReflectedObject {
     u8 pad_0x8[0x90];
     u64 field_0x98;
 };
@@ -114,9 +114,9 @@ struct UnkGrabNotified_ovb0057 {
     void vf_0x180() { reinterpret_cast<void (*)(UnkGrabNotified_ovb0057*)>(vtable[0x180 / 8])(this); }
 };
 
-struct UnkGrabActor_ovb0057 : UnkReflObject {
+struct UnkGrabActor_ovb0057 : ReflectedObject {
     u8 pad_0x8[0x20];
-    UnkReflObject* character;  // 0x28
+    ReflectedObject* character;  // 0x28
     u8 pad_0x30[0x188];
     UnkGrabState_ovb0057* field_0x1b8;
     u8 pad_0x1c0[0x60];
@@ -270,7 +270,7 @@ static inline void Erase(UnkGrabList_ovb0057* list, UnkGrabList_ovb0057::Node* p
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;
@@ -311,9 +311,9 @@ static inline bool CanBeGrabbed(UnkGrabActor_ovb0057* other) {
 // Whether `req` applies to `other`'s character class and the owner's listener and fn_710113d4f4
 // accept it.
 static inline bool Accepts(UnkGrabComponent_ovb0057* self, UnkGrabRequest_ovb0057& req, UnkGrabActor_ovb0057* other) {
-    UnkReflObject* character = other->character;
+    ReflectedObject* character = other->character;
     UnkGrabCharClass_ovb0057* cls = static_cast<UnkGrabCharClass_ovb0057*>(
-        fn_710009d50c(character->vf_0x0(), fn_71011abbd4()) ? character : nullptr);
+        fn_710009d50c(character->refl_GetDynamicClass(), fn_71011abbd4()) ? character : nullptr);
     bool same = req.id == cls->field_0x98 && !req.field_0x29;
     if (!same)
         return false;
@@ -467,7 +467,7 @@ void fn_710113bf5c(UnkGrabComponent_ovb0057* self, bool flag) {
         UnkGrabActor_ovb0057* e = n->entity;
         if (!e)
             continue;
-        if (!fn_710009d50c(e->vf_0x0(), fn_7100d70c20()))
+        if (!fn_710009d50c(e->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         if (e->field_0x228 && !fn_710024fbc8(e->field_0x228))
             continue;

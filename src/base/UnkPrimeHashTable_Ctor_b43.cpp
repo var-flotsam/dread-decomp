@@ -59,10 +59,10 @@ struct UnkPrimeHashTable_b43a3 {
             UnkPrimeBucket_b43a3** p;
             if (capacity < n) {
                 p = static_cast<UnkPrimeBucket_b43a3**>(
-                    allocator->vf_0x40((u64)n * sizeof(UnkPrimeBucket_b43a3*), 8, flags));
+                    allocator->Allocate((u64)n * sizeof(UnkPrimeBucket_b43a3*), 8, flags));
                 if (data) {
                     memcpy(p, data, (u64)count * sizeof(UnkPrimeBucket_b43a3*));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 c = count;
                 data = p;

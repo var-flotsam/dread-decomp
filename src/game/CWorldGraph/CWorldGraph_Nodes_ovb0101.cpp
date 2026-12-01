@@ -210,9 +210,9 @@ void fn_7100acc01c(UnkWorldGraphDtor_b0101* self) {
     }
     map->count = 0;
     if (map->keys)
-        map->allocator->vf_0x48(map->keys);
+        map->allocator->Free(map->keys);
     if (map->values)
-        map->allocator->vf_0x48(map->values);
+        map->allocator->Free(map->values);
     self->field_0x1324 = 0;
     DestroyFixed(self->fixed_0x6a0);
     self->field_0x37c = 0;

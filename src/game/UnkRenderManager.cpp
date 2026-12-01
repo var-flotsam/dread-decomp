@@ -198,7 +198,7 @@ UnkPendingList::Node* Erase(UnkPendingList* list, UnkPendingList::Node* node) {
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(node);
+            list->allocator->Free(node);
             return it;
         }
         prev = cur;

@@ -27,13 +27,13 @@ void fn_710058beec(UnkBombVector_b49* self, const UnkBombValue_b49* values, u64 
     self->allocator = allocator;
     u32 n = (u32)count;
     if (self->capacity < n) {
-        auto* p = static_cast<UnkBombValue_b49*>(allocator->vf_0x40((u64)n * sizeof(UnkBombValue_b49), 8, self->flags));
+        auto* p = static_cast<UnkBombValue_b49*>(allocator->Allocate((u64)n * sizeof(UnkBombValue_b49), 8, self->flags));
         if (self->data) {
             UnkBombValue_b49* src = self->data;
             UnkBombValue_b49* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
                 new (dst) UnkBombValue_b49(*src);
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

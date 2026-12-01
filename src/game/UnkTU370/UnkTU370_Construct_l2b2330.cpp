@@ -39,12 +39,12 @@ struct UnkPrimeTable_2b2330 {
         if (c < n) {
             if (capacity < n) {
                 UnkPrimeBucket_2b2330** p = static_cast<UnkPrimeBucket_2b2330**>(
-                    allocator->vf_0x40((u64)n * sizeof(UnkPrimeBucket_2b2330*), 8, flags));
+                    allocator->Allocate((u64)n * sizeof(UnkPrimeBucket_2b2330*), 8, flags));
                 if (UnkPrimeBucket_2b2330** old = data) {
                     UnkPrimeBucket_2b2330** dst = p;
                     for (u32 i = 0; i < count; ++i, ++dst, ++old)
                         __builtin_memcpy(dst, old, sizeof(*dst));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 c = count;
                 data = p;

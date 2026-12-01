@@ -48,7 +48,7 @@ struct UnkClearVector_A4_b75 {
     __attribute__((always_inline)) void Destroy() {
         if (data) {
             Clear();
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

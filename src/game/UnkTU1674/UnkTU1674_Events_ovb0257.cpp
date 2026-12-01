@@ -78,7 +78,7 @@ void fn_7100b1e0d0(UnkMap_b257f* self) {
         }
         for (UnkNode_b257f* it = list->head; it;) {
             UnkNode_b257f* next = it->next;
-            list->allocator->vf_0x48(it);
+            list->allocator->Free(it);
             it = next;
         }
         list->count = 0;
@@ -145,7 +145,7 @@ void DispatchEventToHandlersForKey(UnkMap_b257f* self, UnkEvent_b257f* event) {
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(it);
+        list->allocator->Free(it);
         it = next;
     }
 }

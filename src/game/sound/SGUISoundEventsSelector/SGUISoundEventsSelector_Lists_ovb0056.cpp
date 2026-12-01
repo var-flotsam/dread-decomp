@@ -45,9 +45,9 @@ static inline void Destroy_ovb56(UnkSoundList_ovb56* self) {
     }
     self->count = 0;
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->entries)
-        self->allocator->vf_0x48(self->entries);
+        self->allocator->Free(self->entries);
 }
 
 void fn_7100fcb0f8(UnkSoundList_ovb56* self) {

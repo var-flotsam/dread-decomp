@@ -60,7 +60,7 @@ struct UnkKraidGrabber_b57a4 {
     void* field_0x260;
 };
 
-struct UnkKraidGrabHolder_b57a4 : base::reflection::UnkReflObject {
+struct UnkKraidGrabHolder_b57a4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x68];
     UnkKraidGrab_b57a4* field_0x70;
 };
@@ -81,7 +81,7 @@ struct UnkKraidAI2_b57a4 {
 
 void fn_71005fcc40(UnkKraidAI2_b57a4* self) {
     UnkKraidGrabHolder_b57a4* holder = self->owner->field_0x260->field_0x10;
-    UnkKraidGrabHolder_b57a4* cast = fn_710009d50c(holder->vf_0x0(), fn_7100790104()) ? holder : nullptr;
+    UnkKraidGrabHolder_b57a4* cast = fn_710009d50c(holder->refl_GetDynamicClass(), fn_7100790104()) ? holder : nullptr;
     UnkKraidGrab_b57a4* grab = cast->field_0x70;
     if (grab) {
         grab->field_0x30 = 1;

@@ -75,7 +75,7 @@ using UnkLinkList_lec0ec4 = base::UnkLinkedList<UnkLinkNode_lec0ec4>;
 
 // Appends a new node (nothing when the allocator has no memory).
 static inline void AddNode(UnkLinkList_lec0ec4* list) {
-    void* memory = list->allocator->vf_0x40(sizeof(UnkLinkNode_lec0ec4), 8, list->flags);
+    void* memory = list->allocator->Allocate(sizeof(UnkLinkNode_lec0ec4), 8, list->flags);
     if (memory)
         list->PushBack(new (memory) UnkLinkNode_lec0ec4);
 }

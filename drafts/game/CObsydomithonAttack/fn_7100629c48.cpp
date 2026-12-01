@@ -26,7 +26,7 @@ extern CStrId g_unk_71726f8e10 __attribute__((visibility("hidden")));
 struct UnkObsydomithonAttack;
 f32 fn_7100629368(UnkObsydomithonAttack* self);
 
-bool fn_7101110964(base::reflection::UnkReflObject* ai, const CStrId* action, const u64* track,
+bool fn_7101110964(base::reflection::ReflectedObject* ai, const CStrId* action, const u64* track,
                    const base::reflection::UnkReflTypeIdArg* mode, f32 blend, f32 start);
 
 // CCharClassObsydomithonAttack's tunable: the two stage times.
@@ -57,7 +57,7 @@ struct UnkObsydomithonCheck_l629c48 {
     u32 vf_0x58() { return reinterpret_cast<u32 (*)(UnkObsydomithonCheck_l629c48*)>(vtable[0x58 / 8])(this); }
 };
 
-struct UnkObsydomithonAI_l629c48 : base::reflection::UnkReflObject {
+struct UnkObsydomithonAI_l629c48 : base::reflection::ReflectedObject {
     void vf_0x668() {
         reinterpret_cast<void (*)(UnkObsydomithonAI_l629c48*)>((*reinterpret_cast<void***>(this))[0x668 / 8])(this);
     }
@@ -170,7 +170,7 @@ void fn_7100629c48(UnkObsydomithonAttack_l629c48* self, f32 dt) {
     }
 
     UnkObsydomithonAI_l629c48* current = self->owner->ai;
-    if (current && fn_710009d50c(current->vf_0x0(), fn_710062c51c())) {
+    if (current && fn_710009d50c(current->refl_GetDynamicClass(), fn_710062c51c())) {
         if (UnkObsydomithonCheck_l629c48* check = current->check) {
             bool was = self->check_passing;
             bool passing = check->vf_0x58() != 0;

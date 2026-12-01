@@ -27,7 +27,7 @@ struct UnkMovedArray {
     // Grows the array, moving the elements over (fn_7100e52b58 for array pairs).
     __attribute__((always_inline)) void Reserve(u32 new_capacity) {
         if (capacity < new_capacity) {
-            T* p = static_cast<T*>(allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, flags));
+            T* p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
             if (data) {
                 T* src = data;
                 T* dst = p;
@@ -35,7 +35,7 @@ struct UnkMovedArray {
                     new (dst) T(static_cast<T&&>(*src));
                     src->~T();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = new_capacity;
@@ -86,7 +86,7 @@ struct UnkFreedVector {
     ~UnkFreedVector() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -132,9 +132,9 @@ struct UnkSecondPtrArray {
                 data[i].~T();
         count = 0;
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (data)
-            allocator->vf_0x48(data);
+            allocator->Free(data);
     }
 };
 

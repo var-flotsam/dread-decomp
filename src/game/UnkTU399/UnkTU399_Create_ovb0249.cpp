@@ -20,7 +20,7 @@ struct UnkNode_b0249 {
     virtual void vf_0x20();
     virtual void vf_0x28();
     virtual void vf_0x30();
-    virtual void vf_0x38(base::reflection::UnkReflObjectB* def, void* owner);
+    virtual void vf_0x38(base::reflection::ReflectedObjectDestructorFirst* def, void* owner);
 };
 
 struct UnkClassView_b0249 {
@@ -35,12 +35,12 @@ struct UnkNodeOwner_b0249 {
     base::global::CRntVector<UnkNode_b0249*> nodes;  // 0xa0
 };
 
-UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::UnkReflObjectB* def) {
-    UnkClassView_b0249* cls = reinterpret_cast<UnkClassView_b0249*>(const_cast<base::reflection::CClass*>(def->vf_0x18()));
+UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::ReflectedObjectDestructorFirst* def) {
+    UnkClassView_b0249* cls = reinterpret_cast<UnkClassView_b0249*>(const_cast<base::reflection::CClass*>(def->refl_GetDynamicClass()));
     UnkNode_b0249* node = nullptr;
     if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(cls), fn_71002d5cf0()) &&
         cls->construct) {
-        node = static_cast<UnkNode_b0249*>(GetDefaultAllocator()->vf_0x40(cls->size, 8, 0x40));
+        node = static_cast<UnkNode_b0249*>(GetDefaultAllocator()->Allocate(cls->size, 8, 0x40));
         if (node)
             cls->construct(node);
     }

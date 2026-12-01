@@ -21,7 +21,7 @@ struct UnkUnusedArg_b49 : UnkLeftoverReg {};
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPoolOwner_b0231;
 UnkPowerUpLifeEntry_b52* fn_710119e5b8(UnkUnusedArg_b49, UnkPoolOwner_b0231* owner);
-base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
+base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 void fn_710119dff8(UnkSubAreaGuiCache* self, UnkCountedResource* def, bool flag);
 
 namespace {
@@ -111,7 +111,7 @@ struct UnkGuiCache_l19dff8 {
         UnkGuiNode_l19dff8** bucket = BucketFor(key);
         UnkGuiNode_l19dff8* next = *bucket;
         UnkGuiNode_l19dff8* node =
-            static_cast<UnkGuiNode_l19dff8*>(allocator->vf_0x40(sizeof(UnkGuiNode_l19dff8), 8, flags));
+            static_cast<UnkGuiNode_l19dff8*>(allocator->Allocate(sizeof(UnkGuiNode_l19dff8), 8, flags));
         if (node)
             new (node) UnkGuiNode_l19dff8(key, static_cast<UnkGuiEntry_l19dff8&&>(entry));
         node->chain_next = next;
@@ -164,7 +164,7 @@ void fn_710119dff8(UnkSubAreaGuiCache* cache, UnkCountedResource* resource, bool
         for (CStrId* it = def->children, *end = it + def->child_count; it != end; ++it) {
             if (self->Contains(it))
                 continue;
-            if (base::reflection::UnkReflObject* child = fn_7101193ee0(g_unk_71726a0220, it))
+            if (base::reflection::ReflectedObject* child = fn_7101193ee0(g_unk_71726a0220, it))
                 fn_710119dff8(cache, reinterpret_cast<UnkCountedResource*>(child), true);
         }
     }

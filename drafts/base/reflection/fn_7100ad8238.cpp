@@ -16,7 +16,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -147,7 +147,7 @@ struct UnkSizedType_ad8238 {
 };
 
 static inline bool IsClass(const CType* type) {
-    return fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_7100096100());
+    return fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100());
 }
 
 static inline UnkHeldReflValue ValueOf(const UnkTypedRef* ref) {

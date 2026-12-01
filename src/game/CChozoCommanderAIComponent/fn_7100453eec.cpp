@@ -117,7 +117,7 @@ void fn_7100453eec(UnkRecord_453eec* self) {
         return;
     for (UnkNode_453eec* node = self->field_0x1178; node;) {
         UnkNode_453eec* next = node->field_0x18;
-        self->field_0x1190->vf_0x48(node);
+        self->field_0x1190->Free(node);
         node = next;
     }
     self->field_0x1170 = 0;

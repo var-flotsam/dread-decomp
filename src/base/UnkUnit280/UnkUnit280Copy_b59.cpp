@@ -55,7 +55,7 @@ struct UnkUnit280Record_b59 {
         u32 cap = o.capacity;
         if (cap != 0) {
             UnkUnit280Entry_b59* p =
-                static_cast<UnkUnit280Entry_b59*>(allocator->vf_0x40((u64)cap * sizeof(UnkUnit280Entry_b59), 8, flags));
+                static_cast<UnkUnit280Entry_b59*>(allocator->Allocate((u64)cap * sizeof(UnkUnit280Entry_b59), 8, flags));
             if (data) {
                 UnkUnit280Entry_b59* src = data;
                 UnkUnit280Entry_b59* dst = p;
@@ -63,7 +63,7 @@ struct UnkUnit280Record_b59 {
                     asm("" : "+r"(dst));
                     new (dst) UnkUnit280Entry_b59(static_cast<UnkUnit280Entry_b59&&>(*src));
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = cap;
@@ -101,10 +101,10 @@ struct UnkUnit280Array_b59 {
         u32 cap = o.capacity;
         u64* p;
         if (capacity < cap) {
-            p = static_cast<u64*>(allocator->vf_0x40((u64)cap * sizeof(u64), 8, flags));
+            p = static_cast<u64*>(allocator->Allocate((u64)cap * sizeof(u64), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = cap;

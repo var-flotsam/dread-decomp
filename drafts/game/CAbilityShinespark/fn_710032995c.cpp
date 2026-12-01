@@ -20,11 +20,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAccessTarget_la70e48;
 struct UnkCoolShinesparkMask_ovb0137;
-void fn_710032a3b4(UnkReflObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
+void fn_710032a3b4(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
 
 extern CStrId g_unk_71726b09a8 __attribute__((visibility("hidden")));
 extern const u8 g_unk_7101648f08[] __attribute__((visibility("hidden")));
@@ -167,7 +167,7 @@ struct UnkModelHolder_l32995c {
 
 struct UnkModelActor_l32995c {
     u8 pad_0x0[0x228];
-    UnkReflObject* model_updater;  // 0x228
+    ReflectedObject* model_updater;  // 0x228
 };
 
 struct UnkModelManager_l32995c {
@@ -175,8 +175,8 @@ struct UnkModelManager_l32995c {
     UnkModelHolder_l32995c* holder;  // 0x29a0
 };
 
-static inline void ResetModelColour(UnkReflObject* comp) {
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_7100939af4()))
+static inline void ResetModelColour(ReflectedObject* comp) {
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         fn_710093adc0(comp, g_unk_7101648f08, g_unk_7101648f18, 0.2f);
 }
 
@@ -231,7 +231,7 @@ void fn_710032995c(UnkShinesparkSelf_l32995c* self) {
         mask_a.bits = base::reflection::refl_GetEnumZero<0x71726b0940>();
         UnkCoolShinesparkMask_ovb0137 mask_b;
         mask_b.bits = base::reflection::refl_GetEnumZero<0x71726b0950>();
-        fn_710032a3b4(reinterpret_cast<UnkReflObject*>(self), &mask_a, &mask_b, true);
+        fn_710032a3b4(reinterpret_cast<ReflectedObject*>(self), &mask_a, &mask_b, true);
         self->field_0x410 = 0;
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.2f);
         self->field_0x441 = false;

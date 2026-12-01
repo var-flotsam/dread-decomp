@@ -60,19 +60,19 @@ using UnkPickPool_ovb0094 = base::global::CRntSmallDictionary<u64, UnkPickEntry_
 void fn_71009d4a10(UnkPickPool_ovb0094* self, u32 n) {
     if (self->capacity < n) {
         auto* entries = static_cast<UnkPickEntry_ovb0094*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkPickEntry_ovb0094), 8, self->flags));
-        auto* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)n * sizeof(u64), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkPickEntry_ovb0094), 8, self->flags));
+        auto* keys = static_cast<u64*>(self->allocator->Allocate((u64)n * sizeof(u64), 8, self->flags));
         if (UnkPickEntry_ovb0094* old = self->values) {
             UnkPickEntry_ovb0094* dst = entries;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 new (dst) UnkPickEntry_ovb0094(*old);
                 old->~UnkPickEntry_ovb0094();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             __builtin_memcpy(keys, self->keys, (u64)self->count * sizeof(u64));
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = entries;
         self->keys = keys;
@@ -290,13 +290,13 @@ void CPickableItemComponent_MarkUnveiled(UnkPickPicked_ovb0094* self) {
 }
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 struct UnkTileQuery_A3_b64;
 
 struct UnkPickTiles_ovb0094 {
     u8 unk_0x0[0x90];
-    base::reflection::UnkReflObject** groups;  // 0x90
+    base::reflection::ReflectedObject** groups;  // 0x90
     u8 unk_0x98[0x8];
     u32 group_count;  // 0xa0
 };
@@ -351,7 +351,7 @@ void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
     CVector3D point = {x, y, z};
     UnkGameManagerSub_0x1af8* tiles = g_unk_7101d47310->field_0x1af8;
     UnkPickTiles_ovb0094* list = reinterpret_cast<UnkPickTiles_ovb0094*>(tiles);
-    for (base::reflection::UnkReflObject **it = list->groups, **end = it + list->group_count; it != end; ++it) {
+    for (base::reflection::ReflectedObject **it = list->groups, **end = it + list->group_count; it != end; ++it) {
         if (UnkTileQuery_A3_b64* hit = fn_7100ca1ecc(*it, &point, nullptr, false)) {
             self->tile = reinterpret_cast<UnkPickTile_ovb0094*>(hit);
             // Stored as a plain byte: the original reloads the tile afterwards.

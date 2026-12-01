@@ -60,7 +60,7 @@ void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self) {
     self->list_vtable = reinterpret_cast<void**>(g_unk_7101aa8660 + 0x10);
     for (UnkColliderListNode_ovb0034* n = self->head; n;) {
         UnkColliderListNode_ovb0034* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
@@ -97,7 +97,7 @@ void fn_7100d418c8(UnkColliderMap_ovb0034* self) {
         UnkColliderMapNode_ovb0034* next = node->next;
         node->value.~UnkRefPtrMember();
         node->key.~UnkStrIdMemberOf();
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
     memset(self->buckets, 0, self->bucket_capacity * u64(8));
@@ -119,13 +119,13 @@ UnkPtrArrays_ovb0034* fn_7100d44054(UnkPtrArrays_ovb0034* self, const UnkPtrArra
     u32 n = other->capacity;
     if (self->capacity < n) {
         auto* p = static_cast<UnkPtrArray_ovb0034*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkPtrArray_ovb0034), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkPtrArray_ovb0034), 8, self->flags));
         if (self->data) {
             UnkPtrArray_ovb0034* src = self->data;
             UnkPtrArray_ovb0034* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst)
                 new (dst) UnkPtrArray_ovb0034(static_cast<UnkPtrArray_ovb0034&&>(*src));
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

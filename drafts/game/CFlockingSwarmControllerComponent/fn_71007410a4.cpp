@@ -29,7 +29,7 @@ static inline void Reserve(UnkSwarmGroups_l7410a4* groups, u32 n) {
 
 UnkGroup_fs* fn_71007410a4(UnkArray_fs* array, u32 index) {
     auto* groups = reinterpret_cast<UnkSwarmGroups_l7410a4*>(array);
-    if (groups->field_0x14 && groups->count <= index) {
+    if (groups->grow_on_access && groups->count <= index) {
         u32 cap = groups->capacity;
         if (cap <= index && groups->step != 0)
             cap = (index / groups->step + 1) * groups->step;

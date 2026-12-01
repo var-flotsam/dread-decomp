@@ -192,7 +192,7 @@ UnkSweepNode_b49* fn_710119d7e4(UnkSweepList_b49* list, UnkSweepNode_b49* node_)
         next = nullptr;
     }
     fn_710119e83c(found);
-    self->allocator->vf_0x48(found);
+    self->allocator->Free(found);
     self->field_0xc--;
     return reinterpret_cast<UnkSweepNode_b49*>(next);
 }
@@ -203,7 +203,7 @@ void fn_710119e83c(UnkGuiNode_b0231* node) {
         for (u32 i = 0; i < node->slot_count; ++i)
             node->slots[i].id.Reset();
         node->slot_count = 0;
-        node->slot_allocator->vf_0x48(node->slots);
+        node->slot_allocator->Free(node->slots);
         node->slot_capacity = 0;
     }
     node->entry_id.Reset();

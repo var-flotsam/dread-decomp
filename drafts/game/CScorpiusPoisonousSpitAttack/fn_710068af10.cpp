@@ -19,7 +19,7 @@
 #include <math.h>
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -43,7 +43,7 @@ struct UnkActorPosition {
 
 struct UnkRefl_fn_710068b1ec;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710068b1ec>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710068b1ec>(void*);
 
 struct UnkSpitName_l68af10 {
     u8 unk_0x0[0x10];
@@ -55,7 +55,7 @@ struct alignas(8) UnkSpitDefType_l68af10 {
     u32 id;
 };
 
-struct UnkSpitCharClass_l68af10 : UnkReflObject {
+struct UnkSpitCharClass_l68af10 : ReflectedObject {
     u8 pad_0x8[0xcc];
     f32 field_0xd4;
 };
@@ -120,7 +120,7 @@ void fn_710068af10(UnkSpitAttack_l68af10* self) {
     if (!movement)
         return;
     UnkSpitCharClass_l68af10* charClass = movement->char_class;
-    if (!charClass || !fn_710009d50c(charClass->vf_0x0(), fn_7100698988()))
+    if (!charClass || !fn_710009d50c(charClass->refl_GetDynamicClass(), fn_7100698988()))
         return;
     movement->direction = direction;
     movement->vf_0x290(self->owner);

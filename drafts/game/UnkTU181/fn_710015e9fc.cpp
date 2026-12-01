@@ -48,18 +48,18 @@ struct UnkSamplerCache {
 
     void Grow(u32 new_capacity) {
         UnkSamplerDesc* new_values = static_cast<UnkSamplerDesc*>(
-            allocator->vf_0x40((u64)new_capacity * sizeof(UnkSamplerDesc), 8, flags));
-        u64* new_keys = static_cast<u64*>(allocator->vf_0x40((u64)new_capacity << 3, 8, flags));
+            allocator->Allocate((u64)new_capacity * sizeof(UnkSamplerDesc), 8, flags));
+        u64* new_keys = static_cast<u64*>(allocator->Allocate((u64)new_capacity << 3, 8, flags));
         if (values) {
             UnkSamplerDesc* dst = new_values;
             UnkSamplerDesc* src = values;
             for (u32 n = count; n != 0; n--)
                 *dst++ = *src++;
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         if (keys) {
             __builtin_memcpy(new_keys, keys, (u64)count << 3);
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         values = new_values;
         keys = new_keys;

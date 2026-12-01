@@ -14,7 +14,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern void* g_unk_7101a95690[];
 
@@ -36,14 +36,14 @@ static inline void ReleaseRef_lab0fdc(UnkRefObject* p) {
 }
 
 // A breakable tile group as this unit reads it: its id at +0x10.
-struct UnkPbTileGroup_lab0fdc : UnkReflObject {
+struct UnkPbTileGroup_lab0fdc : ReflectedObject {
     u8 pad_0x8[0x8];
     u32 id;  // 0x10
 };
 
 struct UnkPbHitShape_lab0fdc {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkPbHitEntry_lab0fdc : UnkRefObject {
@@ -180,7 +180,7 @@ struct UnkPowerBombMovement_lab0fdc {
         UnkPbTileNode_lab0fdc** bucket = Bucket(id);
         UnkPbTileNode_lab0fdc* first = *bucket;
         UnkPbTileNode_lab0fdc* node =
-            new (allocator->vf_0x40(sizeof(UnkPbTileNode_lab0fdc), 8, allocFlags)) UnkPbTileNode_lab0fdc(id, handle);
+            new (allocator->Allocate(sizeof(UnkPbTileNode_lab0fdc), 8, allocFlags)) UnkPbTileNode_lab0fdc(id, handle);
         node->chain = first;
         *bucket = node;
         if (!head) {
@@ -213,8 +213,8 @@ void fn_7100ab0fdc(UnkPowerBombMovement_lab0fdc* self, f32 size) {
     if (!hit)
         return;
     for (UnkPbHitRecord_lab0fdc *it = hits.items(), *end = it + hits.count; it != end; ++it) {
-        UnkReflObject* object = it->first->shape->object;
-        if (!object || !fn_710009d50c(object->vf_0x0(), fn_7100ca0484()))
+        ReflectedObject* object = it->first->shape->object;
+        if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484()))
             continue;
         u32 id = static_cast<UnkPbTileGroup_lab0fdc*>(object)->id;
         if (self->Find(id))

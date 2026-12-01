@@ -29,7 +29,7 @@ inline UnkBuffer::UnkBuffer(u64 size, IAllocator* allocator, s32 align, u32 flag
     if (size) {
         if (!allocator)
             this->allocator = allocator = GetDefaultAllocator();
-        data = allocator->vf_0x40(size, align, flags);
+        data = allocator->Allocate(size, align, flags);
     }
 }
 

@@ -43,7 +43,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkIdPair;
 
@@ -84,15 +84,15 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
     if (self->count == self->capacity)
         return;
     auto* records = static_cast<UnkSoundIdResource_b0038*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
-    auto* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkSoundIdResource_b0038* src = self->values) {
         UnkSoundIdResource_b0038* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkSoundIdResource_b0038(*src);
             fn_7100026f70(reinterpret_cast<UnkIdPair*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -100,7 +100,7 @@ void fn_710102a344(UnkSoundIdTable_b0038* self) {
             new (&ids[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;
@@ -138,15 +138,15 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* records = static_cast<UnkSoundIdResource_b0038*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
-    auto* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkSoundIdResource_b0038), 8, self->flags));
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (UnkSoundIdResource_b0038* src = self->values) {
         UnkSoundIdResource_b0038* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkSoundIdResource_b0038(*src);
             fn_7100026f70(reinterpret_cast<UnkIdPair*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -154,7 +154,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
             new (&ids[j]) UnkSoundKeyId_b0038(static_cast<UnkSoundKeyId_b0038&&>(*reinterpret_cast<UnkSoundKeyId_b0038*>(old)));
             reinterpret_cast<UnkSoundKeyId_b0038*>(old)->~UnkSoundKeyId_b0038();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;
@@ -325,9 +325,9 @@ void fn_710102796c(UnkSoundOwned_b0038* self) {
     }
     t->count = 0;
     if (t->keys)
-        t->allocator->vf_0x48(t->keys);
+        t->allocator->Free(t->keys);
     if (t->values)
-        t->allocator->vf_0x48(t->values);
+        t->allocator->Free(t->values);
     UnkSoundOwnerBase_b0038* p = self->owner;
     self->owner = nullptr;
     if (p)
@@ -660,7 +660,7 @@ void* fn_7101025f4c(void* self, void* source, u32 flags) {
     fn_710101fb24();
     const CClass* desc = &g_unk_71729f9c40;
     if (fn_710009d50c(desc, fn_7100016894()) && desc->m_construct) {
-        void* obj = GetDefaultAllocator()->vf_0x40(desc->m_size, 8, flags);
+        void* obj = GetDefaultAllocator()->Allocate(desc->m_size, 8, flags);
         if (obj)
             reinterpret_cast<void (*)(void*)>(desc->m_construct)(obj);
         return obj;
@@ -676,8 +676,8 @@ void fn_7101025628(UnkDropTarget* self, UnkAudioPreset_b0038* preset, f32 blend,
 void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, f32 start) {
     if (ids->id.data == &g_string_pool->empty || ids->path.data == &g_file_path_pool->empty)
         return;
-    auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
-    UnkReflObject* preset = obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr;
+    auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+    ReflectedObject* preset = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr;
     fn_7101025628(self, reinterpret_cast<UnkAudioPreset_b0038*>(preset), blend, start);
 }
 
@@ -701,9 +701,9 @@ struct UnkSoundRequest_b0038 {
 UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
     if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
-        auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+        auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
         preset = reinterpret_cast<UnkAudioPreset_b0038*>(
-            obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr);
+            obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr);
     }
     if (fn_710102423c(self, preset) && request->key == preset->key &&
         (request->path != &g_file_path_pool->empty || !(preset->field_0x5a8 > 0.0f))) {
@@ -724,7 +724,7 @@ UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, c
 extern UnkParseCallbacks g_unk_71729f9bb0 __attribute__((visibility("hidden")));
 
 // A reflected resource and its path.
-struct UnkSoundResource_b0038 : UnkReflObject {
+struct UnkSoundResource_b0038 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -760,7 +760,7 @@ bool fn_7101022d54(UnkSoundResource_b0038* self, const UnkSoundLoadRequest_b0038
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

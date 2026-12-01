@@ -9,7 +9,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKiCounterAI_ovb0136 {
     u8 pad_0x0[0x15ed0];
@@ -39,8 +39,8 @@ static inline f32 Sign(f32 v) {
 }
 
 bool fn_710042eea8(UnkKiCounter_ovb0136* self, UnkVec3f* out) {
-    UnkReflObject* obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_710044e708()))
+    ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;
     if (reinterpret_cast<UnkKiCounterAI_ovb0136*>(obj)->field_0x15ed0)
         return false;

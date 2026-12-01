@@ -39,7 +39,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Reading a reflected resource from the file its path names ----
 
@@ -49,7 +49,7 @@ using base::reflection::UnkReflObject;
 extern UnkParseCallbacks g_unk_71727c8d90 __attribute__((visibility("hidden")));
 
 // A reflected resource and its path.
-struct UnkMinimapResource_b0234 : UnkReflObject {
+struct UnkMinimapResource_b0234 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -85,7 +85,7 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;
@@ -343,15 +343,15 @@ void fn_7100e6f940(void* array, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkIdsString40_b0234*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkIdsString40_b0234), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkIdsString40_b0234), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (UnkIdsString40_b0234* src = self->values) {
         UnkIdsString40_b0234* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkIdsString40_b0234(static_cast<UnkIdsString40_b0234&&>(*src));
             fn_7100e6c960(reinterpret_cast<char*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -359,7 +359,7 @@ void fn_7100e6f940(void* array, u32 capacity) {
             new (&keys[j]) UnkKeyId_b0234(static_cast<UnkKeyId_b0234&&>(*reinterpret_cast<UnkKeyId_b0234*>(old)));
             reinterpret_cast<UnkKeyId_b0234*>(old)->~UnkKeyId_b0234();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -544,9 +544,9 @@ __attribute__((flatten)) void fn_7100e6bb90(UnkMinimapDef_b0234* self) {
     UnkKeyedArrayRaw_b0234* b = &self->field_0xd0;
     fn_7100e71cc4(b);
     if (b->keys)
-        b->allocator->vf_0x48(b->keys);
+        b->allocator->Free(b->keys);
     if (b->values)
-        b->allocator->vf_0x48(b->values);
+        b->allocator->Free(b->values);
     UnkKeyedArrayRaw_b0234* a = &self->field_0xa8;
     if (a->keys && a->count) {
         for (u32 i = 0; i < a->count; ++i)
@@ -558,9 +558,9 @@ __attribute__((flatten)) void fn_7100e6bb90(UnkMinimapDef_b0234* self) {
     }
     a->count = 0;
     if (a->keys)
-        a->allocator->vf_0x48(a->keys);
+        a->allocator->Free(a->keys);
     if (a->values)
-        a->allocator->vf_0x48(a->values);
+        a->allocator->Free(a->values);
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(&self->field_0x90));
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(&self->field_0x78));
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(&self->field_0x60));

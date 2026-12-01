@@ -15,6 +15,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkPoint_ovb0229.h"
+#include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec2_ovb0229.h"
@@ -40,7 +41,7 @@ void fn_71002aa29c(UnkObjectRecords_ovb0229* self, const UnkObjectRecords_ovb022
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -121,46 +122,6 @@ void fn_71002a6248(base::global::CRntVector<UnkNavRecord_ovb0229>* self, u32 ind
 }
 
 // ---- The sorted point insert ----
-
-// inserts a point into a sorted set of three
-// parallel singly linked lists (points, their keys along a direction, and ids), unless a point with the same
-// key (within a thousandth) is already there. The key is the point's offset from an origin projected on a
-// direction. Inserting before a larger key goes through each list's out-of-line insert; past the last one the
-// three values are pushed back inline. Names and layouts are placeholders.
-// A singly linked list of 4- or 8-byte values (count at +8, head and tail at +0x10/+0x18, nodes of
-// {value, next} from an allocator at +0x20 with flags at +0x28); base::UnkSList's layout.
-template <class T>
-struct UnkSortedList_ovb0229 {
-    struct Node {
-        T value;
-        Node* next;
-    };
-    u64 field_0x0;
-    union {
-        u32 count;
-    };
-    Node* head;
-    Node* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-
-    __attribute__((always_inline)) void PushBack(const T& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
-        if (!n)
-            return;
-        new (&n->value) T(v);
-        n->next = nullptr;
-        if (count == 0) {
-            head = tail = n;
-            count = 1;
-        } else {
-            tail->next = n;
-            n->next = nullptr;
-            tail = n;
-            ++count;
-        }
-    }
-};
 
 using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
 using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
@@ -291,7 +252,7 @@ struct UnkList28_ovb0229 {
     base::IAllocator* allocator;  // 0x28
 
     void PushBackCopy(const UnkNode28_ovb0229& value) {
-        auto* node = static_cast<UnkNode28_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode28_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode28_ovb0229*>(allocator->Allocate(sizeof(UnkNode28_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode28_ovb0229(value);
@@ -328,7 +289,7 @@ struct UnkNode38_ovb0229 {
 
 struct UnkList38_ovb0229 : base::UnkVtableList<UnkNode38_ovb0229> {
     void PushBackCopy(const UnkNode38_ovb0229& value) {
-        auto* node = static_cast<UnkNode38_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode38_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode38_ovb0229*>(allocator->Allocate(sizeof(UnkNode38_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode38_ovb0229(value);
@@ -354,7 +315,7 @@ struct UnkNode10_ovb0229 {
 
 struct UnkList10_ovb0229 : base::UnkVtableList<UnkNode10_ovb0229> {
     void PushBackCopy(const UnkNode10_ovb0229& value) {
-        auto* node = static_cast<UnkNode10_ovb0229*>(allocator->vf_0x40(sizeof(UnkNode10_ovb0229), 8, flags));
+        auto* node = static_cast<UnkNode10_ovb0229*>(allocator->Allocate(sizeof(UnkNode10_ovb0229), 8, flags));
         if (!node)
             return;
         new (node) UnkNode10_ovb0229(value);

@@ -54,7 +54,7 @@ void fn_7100fd3f70(UnkMusicManager* self) {
         for (u64 i = 0; i < self->slots.count; ++i)
             DestroySlot(self->slots.data[i]);
         self->slots.count = 0;
-        self->slots.allocator->vf_0x48(self->slots.data);
+        self->slots.allocator->Free(self->slots.data);
         self->slots.capacity = 0;
     }
     self->entries.Free();

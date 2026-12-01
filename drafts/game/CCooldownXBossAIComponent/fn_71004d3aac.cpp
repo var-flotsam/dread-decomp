@@ -49,7 +49,7 @@ struct UnkCooldownXBossTunable_l4d3aac {
     f32 phase3_second;  // 0x4c
 };
 
-struct UnkCooldownXLavaDrops_l4d3aac : base::reflection::UnkReflObject {
+struct UnkCooldownXLavaDrops_l4d3aac : base::reflection::ReflectedObject {
     u8 pad_0x8[0x168];
     s32 count;  // 0x170
 };
@@ -136,7 +136,7 @@ void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac
         return;
 
     UnkCooldownXLavaDrops_l4d3aac* attack = self->attack;
-    UnkCooldownXLavaDrops_l4d3aac* lava = fn_710009d50c(attack->vf_0x0(), fn_71004add20()) ? attack : nullptr;
+    UnkCooldownXLavaDrops_l4d3aac* lava = fn_710009d50c(attack->refl_GetDynamicClass(), fn_71004add20()) ? attack : nullptr;
     s32 count = lava->count;
     s32 limit = reinterpret_cast<const UnkCooldownXIndexTunable_l4d3aac&>(g_unk_71726d37b8).index;
     if (limit >= 0 && limit < count)

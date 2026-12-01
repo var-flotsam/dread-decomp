@@ -20,7 +20,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMatrix44Words {
     u32 m[16];
@@ -110,8 +110,8 @@ void fn_710042ac8c(UnkShardsAttack_42ac8c* self) {
     AssignRef(&self->shard, GetWeakHandle(actor));
 
     // The owner's AI, when it is a commander's.
-    UnkReflObject* commander = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (commander && !fn_710009d50c(commander->vf_0x0(), fn_710044e708()))
+    ReflectedObject* commander = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (commander && !fn_710009d50c(commander->refl_GetDynamicClass(), fn_710044e708()))
         commander = nullptr;
     if (!self->shard || !commander || !self->shard->target)
         return;

@@ -29,7 +29,7 @@ struct UnkActorPolyArray_b49a1 {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkActorPolyElem_b49a1();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

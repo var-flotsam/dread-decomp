@@ -115,9 +115,9 @@ struct UnkCooldownXRecords_l4cfc28 : base::global::CRntSmallDictionary<CStrId, U
     ~UnkCooldownXRecords_l4cfc28() {
         Clear();
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

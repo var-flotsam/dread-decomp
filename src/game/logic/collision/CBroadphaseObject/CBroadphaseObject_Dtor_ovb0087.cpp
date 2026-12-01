@@ -43,7 +43,7 @@ void fn_7100d35944(UnkBroadphaseHandlerOwner* self) {
     self->vtable_0xf0 = g_unk_7101aa8590 + 0x10;
     for (UnkBroadphaseHandlerNode* node = self->head; node;) {
         UnkBroadphaseHandlerNode* next = node->next;
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
     self->count = 0;

@@ -116,7 +116,7 @@ void fn_7100b1a74c(UnkWordStringVector* self, const UnkWordStringVector* other) 
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -142,7 +142,7 @@ UnkWordStringVector* fn_7100b1a98c(UnkWordStringVector* self, const UnkWordStrin
 // destroyed.
 __attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = static_cast<UnkWordMovedString*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
     if (self->data) {
         UnkWordMovedString* src = self->data;
         UnkWordMovedString* dst = p;
@@ -150,7 +150,7 @@ __attribute__((always_inline)) static inline UnkWordMovedString* MoveTo(UnkWordS
             new (dst) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*src));
             src->~UnkWordMovedString();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }
@@ -192,7 +192,7 @@ void fn_7100b1b39c(UnkWordStringVector* self, const UnkWordMovedString* value, u
 // (base::global::CRntVector::GrowAt.)
 // NON_MATCHING(minor): the default-construction loop's counter and offset swap registers.
 UnkWordMovedString* fn_7100b1a568(UnkWordStringVector* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = self->GrownCapacity(index);

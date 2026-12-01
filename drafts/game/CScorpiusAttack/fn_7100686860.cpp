@@ -7,9 +7,9 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkScorpiusAI_l686860 : UnkReflObject {
+struct UnkScorpiusAI_l686860 : ReflectedObject {
     void vf_0x5e0(f32* a, f32* b) {
         reinterpret_cast<void (*)(UnkScorpiusAI_l686860*, f32*, f32*)>((*reinterpret_cast<void***>(this))[0x5e0 / 8])(this, a, b);
     }
@@ -29,14 +29,14 @@ struct UnkScorpiusAttack_l686860 {
 };
 
 template <class T>
-static inline T* Cast(UnkReflObject* object, const base::reflection::CClass* (*getter)()) {
+static inline T* Cast(ReflectedObject* object, const base::reflection::CClass* (*getter)()) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), getter()) ? static_cast<T*>(object) : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), getter()) ? static_cast<T*>(object) : nullptr;
 }
 
 bool fn_7100686860(UnkScorpiusAttack_l686860* self) {
-    auto* ai = Cast<UnkScorpiusAI_l686860>(static_cast<UnkReflObject*>(self->actor->field_0x240), fn_7100690c74);
+    auto* ai = Cast<UnkScorpiusAI_l686860>(static_cast<ReflectedObject*>(self->actor->field_0x240), fn_7100690c74);
     f32 limit[2];
     __builtin_memset(limit, 0, 8);
     ai->vf_0x5e0(&limit[1], &limit[0]);

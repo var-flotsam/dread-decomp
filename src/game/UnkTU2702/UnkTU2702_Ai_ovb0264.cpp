@@ -523,7 +523,7 @@ struct UnkLocal_w {
         vtable = reinterpret_cast<void**>(g_unk_7101a21540 + 0x10);
         for (UnkLocalNode_w* n = head; n;) {
             UnkLocalNode_w* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

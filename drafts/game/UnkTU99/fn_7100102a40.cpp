@@ -82,7 +82,7 @@ struct UnkSndMap_l102a40 {
     void Add(const K& key) {
         Node** bucket = used ? static_cast<u32>(key) % bucket_count + buckets : nullptr;
         Node* old_head = *bucket;
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (n) {
             n->key = key;
             n->value = nullptr;

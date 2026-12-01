@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Passed by value but in memory, so its copy constructor is user-provided.
 struct UnkColor_710050f26c {
@@ -32,7 +32,7 @@ struct UnkAIState_710050f26c {
     s32 state;
 };
 
-struct UnkCharClass_710050f26c : UnkReflObject {
+struct UnkCharClass_710050f26c : ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -60,7 +60,7 @@ struct UnkCharClass_710050f26c : UnkReflObject {
     virtual UnkAIState_710050f26c* vf_0xd8();
 };
 
-struct UnkAIComponent_710050f26c : UnkReflObject {
+struct UnkAIComponent_710050f26c : ReflectedObject {
     u8 unk_0x8[8];
     UnkCharClass_710050f26c* char_class;  // 0x10
 };
@@ -95,10 +95,10 @@ void fn_710050f26c(UnkStruct_710050f26c* self, f32 time, const UnkColorIn_710050
     fn_7100149490(self->field_0x6f0, false);
 
     UnkAIComponent_710050f26c* ai = self->actor->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
     UnkCharClass_710050f26c* cc = ai->char_class;
-    if (!cc || !fn_710009d50c(cc->vf_0x0(), fn_710051e010()))
+    if (!cc || !fn_710009d50c(cc->refl_GetDynamicClass(), fn_710051e010()))
         return;
     if (cc->vf_0xd8()->state != 1)
         return;

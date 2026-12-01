@@ -103,7 +103,7 @@ struct UnkCollider_l550f34 {
     UnkBoundsShape_l550f34* shape;  // 0x158
 };
 
-struct UnkCollisionComp_l550f34 : base::reflection::UnkReflObject {
+struct UnkCollisionComp_l550f34 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
 };
@@ -188,7 +188,7 @@ template <class T>
 inline T* Cast(T* object, const base::reflection::CClass* (*get_class)()) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), get_class()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), get_class()) ? object : nullptr;
 }
 
 static inline f32 Dot(const CVector3D& a, f32 x, f32 y, f32 z) {

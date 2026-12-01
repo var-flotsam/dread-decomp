@@ -51,7 +51,7 @@ struct UnkSpawnLinkBase_l119fec {
                 }
             }
             callbacks.count = 0;
-            callbacks.allocator->vf_0x48(callbacks.data);
+            callbacks.allocator->Free(callbacks.data);
             callbacks.capacity = 0;
         }
     }

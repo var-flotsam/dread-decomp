@@ -29,7 +29,7 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Pool lists of render items
 
@@ -75,7 +75,7 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
         for (Node* n = this->head; n;) {
             Node* next = n->next;
             n->Release();
-            this->allocator->vf_0x48(n);
+            this->allocator->Free(n);
             n = next;
         }
     }
@@ -195,7 +195,7 @@ void fn_7100daa178(UnkPointMap_b0025* self) {
                 for (u64 j = 0; j < points->count; ++j)
                     points->data[j].~UnkNamedPoint_b0025();
                 points->count = 0;
-                points->allocator->vf_0x48(points->data);
+                points->allocator->Free(points->data);
                 points->capacity = 0;
             }
         }
@@ -249,7 +249,7 @@ static inline s32 IndexOf(UnkNavOwner_b0025* self, void* item) {
 // Registers `item` (once) and hands it to the members that track items.
 void fn_7100da9e88(UnkNavOwner_b0025* self, void* item) {
     if (IndexOf(self, item) < 0) {
-        auto* link = static_cast<UnkItemLink_b0025*>(self->allocator->vf_0x40(0x10, 8, self->flags));
+        auto* link = static_cast<UnkItemLink_b0025*>(self->allocator->Allocate(0x10, 8, self->flags));
         if (link) {
             link->item = item;
             link->next = nullptr;
@@ -375,7 +375,7 @@ bool fn_710112baa0(void* actor);
 
 struct UnkListedEntry_b0025 {
     u8 unk_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkEmmyCheckActor_b0025 {
@@ -395,8 +395,8 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor) {
         auto* entry = reinterpret_cast<UnkListedEntry_b0025*>(*it);
         if (!entry)
             continue;
-        UnkReflObject* component = entry->component;
-        if (!component || !fn_710009d50c(component->vf_0x0(), fn_710053b934()))
+        ReflectedObject* component = entry->component;
+        if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
             continue;
         bool flag = reinterpret_cast<u8*>(component)[0x27720];
         if (flag && !fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(component)))

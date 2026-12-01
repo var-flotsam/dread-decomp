@@ -171,7 +171,7 @@ struct UnkProbePoint2D_ovb0198u : CVector2D {
     explicit UnkProbePoint2D_ovb0198u(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-struct UnkHitComponent_ovb0198u : base::reflection::UnkReflObject {
+struct UnkHitComponent_ovb0198u : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* named;  // 0x30
 };
@@ -226,7 +226,7 @@ bool fn_71003523bc(UnkAimFilterSelf_ovb0198u* self, const CVector3D* a, const CV
         return false;
     UnkHitComponent_ovb0198u* component = entity->component;
     void* named = nullptr;
-    if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         named = component->named;
     return named == *self->target;
 }

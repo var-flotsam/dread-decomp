@@ -218,7 +218,7 @@ __attribute__((noinline)) void fn_7100e1d264(UnkMap_b218<UnkBillboardNode_b218>*
         node->item = nullptr;
     }
     node->count = 0;
-    map->allocator->vf_0x48(node);
+    map->allocator->Free(node);
 }
 
 // Updates the elements of every enabled billboard and marks its render item.
@@ -289,7 +289,7 @@ __attribute__((noinline)) UnkRecordNode_b218* fn_7100e1d790(UnkMap_b218<UnkRecor
         bucket = map->buckets + index;
     }
     UnkRecordNode_b218* old = *bucket;
-    UnkRecordNode_b218* n = static_cast<UnkRecordNode_b218*>(map->allocator->vf_0x40(sizeof(UnkRecordNode_b218), 8, map->flags));
+    UnkRecordNode_b218* n = static_cast<UnkRecordNode_b218*>(map->allocator->Allocate(sizeof(UnkRecordNode_b218), 8, map->flags));
     if (n) {
         new (&n->key) CStrId(*key);
         const UnkRecord_b218* src = list->items;
@@ -376,7 +376,7 @@ UnkDropNode_b218* fn_7100e1ceb8(UnkMap_b218<UnkDropNode_b218>* map, u64* hash) {
         r = n->Next();
     }
     fn_7100e1d328(n);
-    map->allocator->vf_0x48(n);
+    map->allocator->Free(n);
     --map->count;
     return r;
 }
@@ -393,7 +393,7 @@ UnkRecordNode_b218* fn_7100e1d0b0(UnkMap_b218<UnkRecordNode_b218>* map, u64* has
     }
     fn_7100e1d414(&n->list, 0);
     n->key.Reset();
-    map->allocator->vf_0x48(n);
+    map->allocator->Free(n);
     --map->count;
     return r;
 }

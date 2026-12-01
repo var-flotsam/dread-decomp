@@ -64,7 +64,7 @@ void fn_7101005fcc(UnkMap_b0213* self, const CStrId* key, UnkMapValue_b0213* val
         slot = &self->buckets[i];
     }
     UnkMapNode_b0213* chain = *slot;
-    auto* n = static_cast<UnkMapNode_b0213*>(self->allocator->vf_0x40(0x50, 8, self->flags));
+    auto* n = static_cast<UnkMapNode_b0213*>(self->allocator->Allocate(0x50, 8, self->flags));
     if (n) {
         new (&n->key) CStrId(*key);
         new (&n->value) UnkMapValue_b0213(static_cast<UnkMapValue_b0213&&>(*value));

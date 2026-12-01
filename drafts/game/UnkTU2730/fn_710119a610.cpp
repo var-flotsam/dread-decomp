@@ -130,7 +130,7 @@ const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* pat
         UnkNameId_l19a610 id(*str.Str());
         UnkStruct_71003327a4_Value value(reinterpret_cast<UnkStruct_71003327a4*>(owner), str.Str());
         ++map.version;
-        node = static_cast<UnkSubIdNode_l19a610*>(map.node_allocator->vf_0x40(sizeof(UnkSubIdNode_l19a610), 8, map.node_flags));
+        node = static_cast<UnkSubIdNode_l19a610*>(map.node_allocator->Allocate(sizeof(UnkSubIdNode_l19a610), 8, map.node_flags));
         if (node) {
             new (&node->key) CStrId(reinterpret_cast<const CStrId&>(id));
             new (&node->value.id) CStrId(value.field_0x0);

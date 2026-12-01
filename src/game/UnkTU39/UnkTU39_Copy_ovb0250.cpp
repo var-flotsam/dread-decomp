@@ -38,7 +38,7 @@ void fn_710002f588(void* dst, const void* src) {
     self->allocator = other->allocator;
     self->tag = other->tag;
     for (const UnkKeyNode_b0250* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250), 8, self->tag);
         if (!mem)
             continue;
         UnkKeyNode_b0250* node = new (mem) UnkKeyNode_b0250(n);

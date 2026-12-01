@@ -39,7 +39,7 @@ struct UnkResDescPaths : UnkResPathVec {
             for (u32 i = 0; i < count; ++i)
                 data[i].~CFilePathStrId();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

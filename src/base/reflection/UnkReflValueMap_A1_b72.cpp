@@ -74,7 +74,7 @@ UnkReflValueNode_A1b72* fn_71000d6de0(UnkReflValueMap_A1b72* self, const CStrId*
     }
     fn_71000a1c60(&n->value);
     reinterpret_cast<base::UnkStrIdMember*>(&n->key)->~UnkStrIdMemberOf();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

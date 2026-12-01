@@ -157,9 +157,9 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
     if (self->capacity >= n)
         return;
     UnkAutoolRefSlot_ovb0137* refs =
-        static_cast<UnkAutoolRefSlot_ovb0137*>(self->allocator->vf_0x40((u64)n * 8, 8, self->flags));
+        static_cast<UnkAutoolRefSlot_ovb0137*>(self->allocator->Allocate((u64)n * 8, 8, self->flags));
     UnkVec3f* points =
-        static_cast<UnkVec3f*>(self->allocator->vf_0x40((u64)n * 12, 8, self->flags));
+        static_cast<UnkVec3f*>(self->allocator->Allocate((u64)n * 12, 8, self->flags));
     if (UnkAutoolRefSlot_ovb0137* old = self->values) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j) {
@@ -167,7 +167,7 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
             refs[j].Assign(old[j].ptr);
             old[j].Release();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkVec3f* src = self->keys) {
         UnkVec3f* dst = points;
@@ -176,7 +176,7 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
             ++src;
             ++dst;
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = refs;
     self->keys = points;

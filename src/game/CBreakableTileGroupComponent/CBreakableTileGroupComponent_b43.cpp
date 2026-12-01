@@ -31,7 +31,7 @@ static inline void Grow_b43a2(base::global::CRntVector<UnkTileRecordElem_b43a2>*
 void fn_710075e39c(base::global::CRntVector<UnkTileRecordElem_b43a2>* self, const u32* index,
                    UnkTileRecordElem_b43a2* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i)
+    if (self->grow_on_access && self->count <= i)
         Grow_b43a2(self, i);
     fn_7100758388(reinterpret_cast<UnkTileRecord_bt*>(&self->data[i]), reinterpret_cast<UnkTileRecord_bt*>(value));
 }

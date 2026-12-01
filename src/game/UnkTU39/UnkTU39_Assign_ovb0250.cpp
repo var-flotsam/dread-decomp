@@ -34,7 +34,7 @@ void* fn_710002f90c(void* dst, const void* src) {
         UnkKeyNode_b0250* next = node->next;
         for (;;) {
             node->id.Reset();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             if (!next)
                 break;
             node = next;
@@ -49,7 +49,7 @@ void* fn_710002f90c(void* dst, const void* src) {
         fn_71000303c0(&self->on_change, &arg);
     }
     for (const UnkKeyNode_b0250* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250), 8, self->tag);
         if (!mem)
             continue;
         UnkKeyNode_b0250* copy = new (mem) UnkKeyNode_b0250(n);

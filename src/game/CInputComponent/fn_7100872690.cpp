@@ -30,7 +30,7 @@ struct UnkInputValueList_l872690 {
         vtable = g_unk_7101a46040 + 2;
         for (Node* n = head; n;) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;
@@ -39,7 +39,7 @@ struct UnkInputValueList_l872690 {
     }
 
     void PushBack(const u32& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (!n)
             return;
         n->value = v;

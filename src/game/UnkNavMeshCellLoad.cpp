@@ -53,7 +53,7 @@ static inline UnkNavEdgeVector* Edges(UnkNavMeshCell* cell) {
 
 // The record at `index`, growing a growable table to cover it first.
 static inline UnkNavEdgeRecord& EdgeAt(UnkNavEdgeVector* v, u32 index) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         if (v->capacity <= index && v->step != 0)
             v->Reserve(v->GrownCapacity(index));
         fn_71002b0e78(v, index + 1);

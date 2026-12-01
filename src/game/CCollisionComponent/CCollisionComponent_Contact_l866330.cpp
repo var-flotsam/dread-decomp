@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCollider_l866330 {
     virtual void vf_0x0();
@@ -26,7 +26,7 @@ struct UnkCollider_l866330 {
     virtual void vf_0x50();
     virtual u32 vf_0x58();
     u8 unk_0x8[0x8];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkColliderRef_l866330 {
@@ -88,19 +88,19 @@ struct UnkCollisionFilters_l866330 {
     u32 listCount;  // 0xe8
 };
 
-static inline bool IsCollisionComponent(UnkReflObject* component) {
-    const CType* type = component->vf_0x0();
+static inline bool IsCollisionComponent(ReflectedObject* component) {
+    const CType* type = component->refl_GetDynamicClass();
     fn_710085fc44();
     return fn_710009d50c(type, &g_unk_7172728bf0);
 }
 
-static inline UnkAnimationComponent* Animation(UnkReflObject* component) {
+static inline UnkAnimationComponent* Animation(ReflectedObject* component) {
     return reinterpret_cast<UnkCollisionComponentView_l866330*>(component)->owner->animation;
 }
 
 // Whether `self`'s actor ignores `other` by its collision-mask track.
 static inline bool Ignores(UnkCollider_l866330* self, UnkCollider_l866330* other) {
-    UnkReflObject* component = self->component;
+    ReflectedObject* component = self->component;
     if (!component || !IsCollisionComponent(component))
         return false;
     UnkAnimationComponent* animation = Animation(component);

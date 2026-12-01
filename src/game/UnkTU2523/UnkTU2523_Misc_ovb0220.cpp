@@ -29,7 +29,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // ---- Insertion at an index of two singly linked lists (the shape of fn_710023fedc,
 // src/game/CActor/CActor_SListInsertAt_A1_b74.cpp) ----
@@ -121,7 +121,7 @@ void fn_7100d89f0c(UnkOwner_b0220* owner, UnkListHolder_b0220* holder) {
         return;
     holder->items.Free();
     holder->id.Reset();
-    owner->allocator->vf_0x48(holder);
+    owner->allocator->Free(holder);
 }
 
 // ---- The entity's step: counts down the timer at +0x3ac, then the state at +0x30c ----

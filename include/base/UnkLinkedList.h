@@ -29,7 +29,7 @@ struct UnkLinkedList {
     void Clear() {
         for (Node* n = head; n;) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;
@@ -43,7 +43,7 @@ struct UnkLinkedList {
         for (Node* n = head; n;) {
             Node* next = n->next;
             n->~Node();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;
@@ -109,7 +109,7 @@ struct UnkLinkedList {
                     tail = nullptr;
                 }
                 node->~Node();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return;
             }
             prev = cur;

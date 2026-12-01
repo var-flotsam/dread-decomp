@@ -77,13 +77,13 @@ struct UnkScenarioTimers_ovb0097 {
     UnkScenarioTimer_ovb0097& Resize(u32 n) {
         if (capacity < n) {
             auto* p = static_cast<UnkScenarioTimer_ovb0097*>(
-                allocator->vf_0x40((u64)n * sizeof(UnkScenarioTimer_ovb0097), 8, flags));
+                allocator->Allocate((u64)n * sizeof(UnkScenarioTimer_ovb0097), 8, flags));
             if (data) {
                 UnkScenarioTimer_ovb0097* src = data;
                 UnkScenarioTimer_ovb0097* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++src)
                     new (dst) UnkScenarioTimer_ovb0097(*src);
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

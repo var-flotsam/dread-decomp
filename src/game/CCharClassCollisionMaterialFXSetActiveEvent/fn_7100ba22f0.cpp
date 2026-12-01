@@ -121,10 +121,10 @@ struct UnkU64Array {
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
         if (capacity < n) {
-            u64* p = static_cast<u64*>(allocator->vf_0x40((u64)n * sizeof(u64), 8, flags));
+            u64* p = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

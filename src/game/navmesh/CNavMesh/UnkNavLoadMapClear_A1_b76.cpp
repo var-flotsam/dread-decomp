@@ -27,9 +27,9 @@ struct UnkCellRecordMap {
     __attribute__((always_inline)) ~UnkCellRecordMap() {
         reinterpret_cast<base::UnkKeyedVecArray<UnkClone_fn_710027ead8>*>(this)->Clear();
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 static_assert(sizeof(UnkCellRecordMap) == 0x28, "UnkCellRecordMap layout");

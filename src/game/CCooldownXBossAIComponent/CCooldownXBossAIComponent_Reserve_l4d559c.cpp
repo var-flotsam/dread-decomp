@@ -64,8 +64,8 @@ using UnkCooldownXRecords_l4d559c = base::global::CRntSmallDictionary<CStrId, Un
 void fn_71004d559c(UnkCooldownXRecords_l4d559c* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkCooldownXRecord_l4d559c* values = static_cast<UnkCooldownXRecord_l4d559c*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkCooldownXRecord_l4d559c), 8, self->flags));
-        CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkCooldownXRecord_l4d559c), 8, self->flags));
+        CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkCooldownXRecord_l4d559c* src = self->values;
             UnkCooldownXRecord_l4d559c* dst = values;
@@ -73,7 +73,7 @@ void fn_71004d559c(UnkCooldownXRecords_l4d559c* self, u32 capacity) {
                 new (dst) UnkCooldownXRecord_l4d559c(static_cast<UnkCooldownXRecord_l4d559c&&>(*src));
                 fn_71004d0b00(reinterpret_cast<UnkCooldownXRecord_ovb0088*>(src));
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = keys;
@@ -81,7 +81,7 @@ void fn_71004d559c(UnkCooldownXRecords_l4d559c* self, u32 capacity) {
                 CStrId::MoveConstructReloading(dst, *old);
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

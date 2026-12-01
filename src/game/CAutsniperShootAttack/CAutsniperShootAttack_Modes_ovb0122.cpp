@@ -16,7 +16,7 @@
 #include "types.h"
 #include "game/UnkSoundRef.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CHeatableShieldComponent/CHeatableShieldEntry_Reset_A5_b71.cpp spells the handle.
 // As src/game/CEntity_2.cpp, src/game/CShipRechargeComponent/CShipRechargeComponent_StopSound_b49a4.cpp,
@@ -51,12 +51,12 @@ struct UnkAutsniperOwner_ovb0122 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
-    UnkReflObject* movement;  // 0x1f0, a CEnemyMovement
+    ReflectedObject* movement;  // 0x1f0, a CEnemyMovement
     u8 pad_0x1f8[0x20];
     UnkAutsniperMovement_ovb0122* field_0x218;
     void* anim;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240, a CAutsniperAIComponent
+    ReflectedObject* ai;  // 0x240, a CAutsniperAIComponent
 };
 static_assert(__builtin_offsetof(UnkAutsniperOwner_ovb0122, ai) == 0x240, "layout");
 
@@ -95,22 +95,22 @@ void fn_71003d415c(UnkAutsniperShootAttack_ovb0122* self);
 void fn_71003d3f20(UnkAutsniperShootAttack_ovb0122* self, f32 dt);
 void fn_71003d7060(UnkAutsniperShootAttack_ovb0122* self);
 
-static inline bool CallVf448_ovb0122(UnkReflObject* ai, void* out) {
-    using Fn = bool (*)(UnkReflObject*, u32, const base::math::CVector2D*, const base::math::CVector2D*, u32, u32,
+static inline bool CallVf448_ovb0122(ReflectedObject* ai, void* out) {
+    using Fn = bool (*)(ReflectedObject*, u32, const base::math::CVector2D*, const base::math::CVector2D*, u32, u32,
                         void*, void*);
     return (*reinterpret_cast<Fn**>(ai))[0x448 / 8](ai, 1, &g_unk_7101647780, &g_unk_7101647780, 3, 7, nullptr, out);
 }
 
-static inline void CallVf668_ovb0122(UnkReflObject* ai) {
-    using Fn = void (*)(UnkReflObject*);
+static inline void CallVf668_ovb0122(ReflectedObject* ai) {
+    using Fn = void (*)(ReflectedObject*);
     (*reinterpret_cast<Fn**>(ai))[0x668 / 8](ai);
 }
 
 // Locks the shot (mode 2) while the owner's movement is a CEnemyMovement in state 4 and the attack is
 // in state 4; otherwise switches to mode 1 (fn_71003d5aac).
 void fn_71003d57dc(UnkAutsniperShootAttack_ovb0122* self) {
-    UnkReflObject* movement = self->owner->movement;
-    if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 4) {
+    ReflectedObject* movement = self->owner->movement;
+    if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 4) {
         fn_71003d5aac(self, 1);
         return;
     }
@@ -173,8 +173,8 @@ void CAutsniperShootAttack_UpdateBlockeableWarningTimers(UnkAutsniperShootAttack
         if (self->state == 4)
             return;
         self->state = 4;
-        UnkReflObject* ai = self->owner->ai;
-        u8* found = fn_710009d50c(ai->vf_0x0(), fn_71003da2e0()) ? reinterpret_cast<u8*>(ai) : nullptr;
+        ReflectedObject* ai = self->owner->ai;
+        u8* found = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()) ? reinterpret_cast<u8*>(ai) : nullptr;
         found[0x27248] = 1;
         fn_71003d7060(self);
     }

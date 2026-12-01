@@ -59,7 +59,7 @@ struct UnkAreaRefs_ovb0124 {
                 }
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -92,9 +92,9 @@ struct UnkAreaMapOwned_ovb0124 {
     ~UnkAreaMapOwned_ovb0124() {
         fn_71007e9580(&map);
         if (map.keys)
-            map.allocator->vf_0x48(map.keys);
+            map.allocator->Free(map.keys);
         if (map.values)
-            map.allocator->vf_0x48(map.values);
+            map.allocator->Free(map.values);
     }
 };
 static_assert(sizeof(UnkAreaMapOwned_ovb0124) == 0x28, "layout");
@@ -234,13 +234,13 @@ void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb01
 }
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_717271fde8[2] __attribute__((visibility("hidden")));
 
 struct UnkAreaHit_ovb0124 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkAreaHitRef_ovb0124 {
@@ -275,9 +275,9 @@ void CForcedMovementAreaComponent_FlushPendingHitsAndTickTimer(UnkForcedAreaUpda
     if (self->ref_count) {
         for (UnkRefObject** it = self->refs; it != self->refs + self->ref_count; ++it) {
             UnkAreaHit_ovb0124* hit = reinterpret_cast<UnkAreaHitRef_ovb0124*>(*it)->hit;
-            UnkReflObject* component = hit->component;
+            ReflectedObject* component = hit->component;
             auto* collision = reinterpret_cast<UnkAreaCollision_ovb0124*>(
-                fn_710009d50c(component->vf_0x0(), fn_710085fc44()) ? component : nullptr);
+                fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) ? component : nullptr);
             fn_71007e9ba4(self, hit, collision->field_0x30);
         }
         for (u64 i = 0; i < self->ref_count; ++i) {

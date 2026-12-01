@@ -310,7 +310,7 @@ static inline void CopyConstruct(CPackManagerDevice* dst, const CPackManagerDevi
     v.count = 0;
     v.capacity = 0;
     v.step = o.step;
-    v.field_0x14 = o.field_0x14;
+    v.grow_on_access = o.grow_on_access;
     v.flags = o.flags;
     v.allocator = o.allocator;
     v.Reserve(o.capacity);

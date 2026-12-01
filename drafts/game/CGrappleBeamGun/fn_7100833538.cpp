@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -54,7 +54,7 @@ struct UnkGrappleBeamGun_l833538 {
 
 struct UnkRefl_fn_7100833f4c;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100833f4c>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100833f4c>(void*);
 
 static inline char* IdTable() {
     return reinterpret_cast<char*>(&base::reflection::refl_GetSingleton());
@@ -69,7 +69,7 @@ void fn_7100833538(UnkGrappleBeamGun_l833538* self) {
     }
     ResetRef(&self->movement);
 
-    UnkReflObject* entry;
+    ReflectedObject* entry;
     {
         UnkGrappleDefType_l833538 type;
         UnkActorDefFactory* factory = g_unk_71726a0220;
@@ -79,12 +79,12 @@ void fn_7100833538(UnkGrappleBeamGun_l833538* self) {
         ++name->use_count;
         const char* text = reinterpret_cast<UnkGrappleName_l833538*>(id->data)->text;
         type.id = type_id;
-        entry = reinterpret_cast<UnkReflObject*>(
+        entry = reinterpret_cast<ReflectedObject*>(
             fn_710119438c(factory, text, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
     }
     if (!entry)
         return;
-    if (!fn_710009d50c(entry->vf_0x0(), fn_7100d70c20()))
+    if (!fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100d70c20()))
         return;
 
     UnkWeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry));

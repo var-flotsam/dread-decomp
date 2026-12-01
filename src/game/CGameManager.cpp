@@ -329,7 +329,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
         for (UnkListedPath* n = head; n;) {
             UnkListedPath* next = n->next;
             n->id.~UnkPathIdTwoStep();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -701,14 +701,14 @@ struct UnkStrVector {
           allocator(GetDefaultAllocator()) {}
     void Reserve(u32 n) {
         if (capacity < n) {
-            CRntString* p = static_cast<CRntString*>(allocator->vf_0x40((u64)n * sizeof(CRntString), 8, flags));
+            CRntString* p = static_cast<CRntString*>(allocator->Allocate((u64)n * sizeof(CRntString), 8, flags));
             if (CRntString* old = data) {
                 CRntString* to = p;
                 for (u32 i = 0; i < count; ++i, ++to, ++old) {
                     CRntString_MoveConstruct(to, old);
                     CRntString_Destroy(old);
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -719,7 +719,7 @@ struct UnkStrVector {
             for (u32 i = 0; i < count; ++i)
                 CRntString_Destroy(&data[i]);
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -1239,8 +1239,8 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
 // fn_7100d70c20 gives; else null.
 UnkWeakTarget* fn_7100debbc8(UnkGameManager* self, const u64* id, const u32* flags) {
     alignas(8) u32 copy = *flags;
-    auto* object = static_cast<base::reflection::UnkReflObject*>(fn_7100deba8c(self, id, &copy));
-    if (object && !fn_710009d50c(object->vf_0x0(), fn_7100d70c20()))
+    auto* object = static_cast<base::reflection::ReflectedObject*>(fn_7100deba8c(self, id, &copy));
+    if (object && !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
         object = nullptr;
     return reinterpret_cast<UnkWeakTarget*>(object);
 }

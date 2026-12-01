@@ -71,7 +71,7 @@ struct UnkShakernautPlayer_ovb0037 {
 
 struct UnkShakernautOwner_ovb0037 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x30];
     UnkShakernautPlayer_ovb0037* player;  // 0x278
 };
@@ -82,8 +82,8 @@ struct UnkShakernautLaserAttack_ovb0037 {
 };
 
 void CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing(UnkShakernautLaserAttack_ovb0037* self) {
-    base::reflection::UnkReflObject* ai = self->owner->ai;
-    char* cast = ai && fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
+    base::reflection::ReflectedObject* ai = self->owner->ai;
+    char* cast = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<char*>(ai) : nullptr;
     self->owner->player->vf_0x178();
     const CVector2D* facing = reinterpret_cast<const CVector2D*>(cast + 0x14810);
     const CStrId* id;

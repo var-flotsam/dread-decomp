@@ -23,7 +23,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -126,15 +126,15 @@ void fn_71004dc204(UnkDaivoSpitAttack_l4dc204* self) {
     const char* path = name->text;
     UnkSpitDefType_l4dc204 type;
     type.id = g_unk_7172a0ba4c;
-    auto* spawned = reinterpret_cast<UnkReflObject*>(fn_710119438c(
+    auto* spawned = reinterpret_cast<ReflectedObject*>(fn_710119438c(
         factory, path, &g_unk_71726d93f8, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
-    if (!spawned || !fn_710009d50c(spawned->vf_0x0(), fn_7100d70c20())) {
+    if (!spawned || !fn_710009d50c(spawned->refl_GetDynamicClass(), fn_7100d70c20())) {
         self->done = true;
         return;
     }
     self->done = true;
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71004dec74()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004dec74()))
         ai = nullptr;
     auto* spit = reinterpret_cast<UnkSpit_l4dc204*>(spawned);
     auto* controller = reinterpret_cast<UnkSpitController_l4dc204*>(fn_71004dc4b4(spit));

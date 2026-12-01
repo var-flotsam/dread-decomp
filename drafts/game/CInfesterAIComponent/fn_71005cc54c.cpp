@@ -20,7 +20,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // From src/game/navmesh/CNavMesh.cpp (the same definition).
 struct UnkNavMeshHits {
@@ -88,7 +88,7 @@ Vec2* CNavMesh_GetVertex(Mesh* mesh, u16 index);
 // The next side along the mesh from side `side` of `cell`, in the given direction.
 bool fn_710027c460(UnkNavMesh* mesh, u16 cell, u8 side, bool forward, const CVector2D* extents, u32 flags,
                    u16* out_cell, u8* out_side);
-u32 fn_7100413fd0(UnkReflObject* ai);
+u32 fn_7100413fd0(ReflectedObject* ai);
 
 static inline UnkNavMeshManager* UnkNavManager() {
     if (!g_unk_71726a4510) {
@@ -105,7 +105,7 @@ static inline const CVector2D& Vertex(UnkNavMesh* mesh, u16 index) {
 
 struct UnkInfesterAISlot_l5cc54c {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // +0x10
+    ReflectedObject* component;  // +0x10
 };
 
 struct UnkInfesterOwner_l5cc54c {
@@ -166,8 +166,8 @@ bool fn_71005cc54c(UnkInfesterSelf_l5cc54c* self, bool forward, const CVector2D*
             if (step >= budget)
                 return true;
 
-            UnkReflObject* o = self->owner->ai->component;
-            UnkReflObject* ai = o && fn_710009d50c(o->vf_0x0(), fn_7100408b2c()) ? o : nullptr;
+            ReflectedObject* o = self->owner->ai->component;
+            ReflectedObject* ai = o && fn_710009d50c(o->refl_GetDynamicClass(), fn_7100408b2c()) ? o : nullptr;
             u32 flags = fn_7100413fd0(ai);
             CVector2D extents = {100.0f, 100.0f};
             u8 next_side;

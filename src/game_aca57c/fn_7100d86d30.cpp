@@ -30,11 +30,11 @@ static inline void Release(CStrId* id) {
 void ShrinkStrIdPointerDictionaryToFit(UnkStrIdTable* self) {
     if (self->count == self->capacity)
         return;
-    void** values = static_cast<void**>(self->allocator->vf_0x40((u64)self->count * sizeof(void*), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+    void** values = static_cast<void**>(self->allocator->Allocate((u64)self->count * sizeof(void*), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (self->values) {
         __builtin_memcpy(values, self->values, (u64)self->count * sizeof(void*));
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         CStrId* dst = ids;
@@ -42,7 +42,7 @@ void ShrinkStrIdPointerDictionaryToFit(UnkStrIdTable* self) {
             new (dst) CStrId(*old);
             Release(old);
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = ids;

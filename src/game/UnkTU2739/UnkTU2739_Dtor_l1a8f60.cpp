@@ -41,7 +41,7 @@ struct UnkPooledList_l1a8f60 {
     void FreeNodes() {
         for (UnkListNode_l1a8f60* e = head; e;) {
             UnkListNode_l1a8f60* next = e->next;
-            allocator->vf_0x48(e);
+            allocator->Free(e);
             e = next;
         }
     }
@@ -58,7 +58,7 @@ struct UnkPooledList_l1a8f60 {
         pool_vtable = g_unk_7101a1a4c8 + 0x10;
         if (void* buffer = pool.buffer) {
             fn_71000837f4(&pool);
-            pool_allocator->vf_0x48(buffer);
+            pool_allocator->Free(buffer);
             pool_allocator = nullptr;
         }
         vtable = BaseVtable + 0x10;

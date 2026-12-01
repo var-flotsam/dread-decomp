@@ -35,7 +35,7 @@ void fn_7100eaf85c(base::global::CRntVector<UnkIdWordPair>* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkIdWordPair();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

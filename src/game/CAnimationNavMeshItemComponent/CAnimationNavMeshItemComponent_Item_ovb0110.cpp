@@ -108,7 +108,7 @@ void fn_71009b8014(UnkNavMeshItemDtor_ov110* self) {
         for (u64 i = 0; i < self->entries.count; ++i)
             self->entries.data[i].Destroy();
         self->entries.count = 0;
-        self->entries.allocator->vf_0x48(self->entries.data);
+        self->entries.allocator->Free(self->entries.data);
         self->entries.capacity = 0;
     }
     self->sources.~UnkOwnedList();

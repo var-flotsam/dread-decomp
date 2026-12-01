@@ -66,7 +66,7 @@ inline void UnkList_ld476e4::Remove(UnkNode_ld476e4* node) {
         head = nullptr;
         tail = nullptr;
     }
-    allocator->vf_0x48(node);
+    allocator->Free(node);
 }
 
 void fn_7100d476e4(UnkManager_7100863a8c* manager, void* obj) {

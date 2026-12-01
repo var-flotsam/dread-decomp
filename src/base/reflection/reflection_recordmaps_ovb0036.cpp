@@ -65,10 +65,10 @@ struct UnkResizedVector_ovb0036 : CRntVector<T> {
             if (this->capacity >= n) {
                 p = this->data;
             } else {
-                p = static_cast<T*>(this->allocator->vf_0x40((u64)n * sizeof(T), 8, this->flags));
+                p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
                 if (this->data) {
                     __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                    this->allocator->vf_0x48(this->data);
+                    this->allocator->Free(this->data);
                 }
                 this->capacity = n;
                 this->data = p;
@@ -210,9 +210,9 @@ void fn_7100260164(UnkIdVirtualRecordMap* map) {
     UnkRecordMap_ovb0036* self = reinterpret_cast<UnkRecordMap_ovb0036*>(map);
     if (self->count != self->capacity) {
         UnkMapRecord_ovb0036* values = static_cast<UnkMapRecord_ovb0036*>(
-            self->allocator->vf_0x40((u64)self->count * sizeof(UnkMapRecord_ovb0036), 8, self->flags));
+            self->allocator->Allocate((u64)self->count * sizeof(UnkMapRecord_ovb0036), 8, self->flags));
         UnkMapKey_ovb0036* keys = static_cast<UnkMapKey_ovb0036*>(
-            self->allocator->vf_0x40((u64)self->count * sizeof(UnkMapKey_ovb0036), 8, self->flags));
+            self->allocator->Allocate((u64)self->count * sizeof(UnkMapKey_ovb0036), 8, self->flags));
         if (self->values) {
             UnkMapRecord_ovb0036* src = self->values;
             UnkMapRecord_ovb0036* dst = values;
@@ -222,7 +222,7 @@ void fn_7100260164(UnkIdVirtualRecordMap* map) {
                 old->~UnkMapRecord_ovb0036();
                 ++dst;
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             UnkMapKey_ovb0036* src = self->keys;
@@ -235,7 +235,7 @@ void fn_7100260164(UnkIdVirtualRecordMap* map) {
                     ++data->ref_count;
                 src->~UnkMapKey_ovb0036();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;
@@ -369,7 +369,7 @@ base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, Stri
     }
     UnkKeyNode_ovb0036* old = *slot;
     UnkKeyNode_ovb0036* node =
-        static_cast<UnkKeyNode_ovb0036*>(map->allocator->vf_0x40(sizeof(UnkKeyNode_ovb0036), 8, map->flags));
+        static_cast<UnkKeyNode_ovb0036*>(map->allocator->Allocate(sizeof(UnkKeyNode_ovb0036), 8, map->flags));
     if (node) {
         StringPoolEntry* data = *key;
         node->key = data;
@@ -379,7 +379,7 @@ base::global::CRntVector<u64>* fn_710025c1a4(UnkKeyNodeOwner_ovb0036* self, Stri
         node->value.count = 0;
         node->value.capacity = 0;
         node->value.step = 10;
-        node->value.field_0x14 = true;
+        node->value.grow_on_access = true;
         node->value.flags = 0xf;
         node->value.allocator = allocator;
         node->prev = nullptr;

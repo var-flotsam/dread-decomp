@@ -96,11 +96,11 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkAltActionRect_ovb0115* rects = static_cast<UnkAltActionRect_ovb0115*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkAltActionRect_ovb0115), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkAltActionRect_ovb0115), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (self->values) {
         __builtin_memcpy(rects, self->values, (u64)self->count * sizeof(UnkAltActionRect_ovb0115));
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* src = self->keys) {
         u64 j = 0;
@@ -120,7 +120,7 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
                 src->data = &pool->empty;
             }
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = rects;
     self->keys = ids;

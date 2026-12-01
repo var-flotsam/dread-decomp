@@ -35,13 +35,13 @@ static_assert(sizeof(UnkSonarPair) == 0x20, "UnkSonarPair layout");
 void fn_7100a102e8(base::global::CRntVector<UnkSonarPair>* pairs, u32 n) {
     if (pairs->capacity >= n)
         return;
-    auto* p = static_cast<UnkSonarPair*>(pairs->allocator->vf_0x40((u64)n * sizeof(UnkSonarPair), 8, pairs->flags));
+    auto* p = static_cast<UnkSonarPair*>(pairs->allocator->Allocate((u64)n * sizeof(UnkSonarPair), 8, pairs->flags));
     if (UnkSonarPair* src = pairs->data) {
         for (u32 i = 0; i < pairs->count; ++i) {
             new (&p[i]) UnkSonarPair(src[i]);
             src[i].vf_0x30();
         }
-        pairs->allocator->vf_0x48(pairs->data);
+        pairs->allocator->Free(pairs->data);
     }
     pairs->data = p;
     pairs->capacity = n;

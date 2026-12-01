@@ -53,14 +53,14 @@ UnkNewComponent* fn_710024f71c(UnkNamedOwner* self) {
     UnkNewComponent* result = nullptr;
     UnkVersionRegistry* registry = g_unk_7101d4c8d0;
     u64 id = reinterpret_cast<UnkNameData*>(name)->hash;
-    auto* entry = reinterpret_cast<base::reflection::UnkReflObject*>(fn_71000a5118(registry, &id));
-    if (entry && fn_710009d50c(entry->vf_0x0(), fn_7100096100())) {
+    auto* entry = reinterpret_cast<base::reflection::ReflectedObject*>(fn_71000a5118(registry, &id));
+    if (entry && fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100096100())) {
         auto* type = reinterpret_cast<const base::reflection::CType*>(entry);
         fn_710024e3c8();
         auto* view = reinterpret_cast<const UnkCompTypeView*>(entry);
         if (fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_717269fef8)) &&
             view->construct) {
-            void* p = GetDefaultAllocator()->vf_0x40(view->size, 8, 5);
+            void* p = GetDefaultAllocator()->Allocate(view->size, 8, 5);
             if (p) {
                 view->construct(p);
                 result = static_cast<UnkNewComponent*>(p);

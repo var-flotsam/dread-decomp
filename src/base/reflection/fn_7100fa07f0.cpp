@@ -22,7 +22,7 @@ using UnkOwnedGroup_fa07f0 = std::unique_ptr<UnkNamedIds, UnkGroupDelete_fa07f0>
 void fn_7100fa07f0(base::global::CRntVector<UnkOwnedGroup_fa07f0>* self, const u32* index,
                    UnkOwnedGroup_fa07f0* value) {
     u32 i = *index;
-    if (self->field_0x14 && self->count <= i) {
+    if (self->grow_on_access && self->count <= i) {
         // First to the next multiple of the step, then to exactly i + 1 entries.
         u32 cap = self->capacity;
         if (cap <= i && self->step != 0) {

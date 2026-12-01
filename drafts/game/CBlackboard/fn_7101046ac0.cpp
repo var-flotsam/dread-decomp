@@ -29,9 +29,9 @@ struct UnkEntryProperties_l046ac0 {
     ~UnkEntryProperties_l046ac0() {
         fn_71000d99d0(reinterpret_cast<UnkIdTable<UnkReleasedStrId>*>(&arrays));
         if (arrays.ids)
-            arrays.allocator->vf_0x48(arrays.ids);
+            arrays.allocator->Free(arrays.ids);
         if (arrays.values)
-            arrays.allocator->vf_0x48(arrays.values);
+            arrays.allocator->Free(arrays.values);
     }
 };
 
@@ -93,7 +93,7 @@ void fn_7101046ac0(CBlackboard* blackboard) {
         while (node) {
             UnkBlackboardNode_l046ac0* next = node->next;
             node->key.Reset();
-            map.allocator->vf_0x48(node);
+            map.allocator->Free(node);
             node = next;
         }
         memset(map.buckets.data, 0, map.buckets.capacity * u64(8));

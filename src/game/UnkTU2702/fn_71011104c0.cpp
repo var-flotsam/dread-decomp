@@ -67,7 +67,7 @@ void fn_71011104c0(UnkPathAI_ovb0146* self, UnkIdKindKey* key, f32* p) {
         if (head && head->key.id != 0xffff && head->key.kind != 0xff)
             SetEnd(head, p);
         UnkPathNode_ovb0146* n = static_cast<UnkPathNode_ovb0146*>(
-            self->list.body.allocator->vf_0x40(sizeof(UnkPathNode_ovb0146), 8, self->list.body.flags));
+            self->list.body.allocator->Allocate(sizeof(UnkPathNode_ovb0146), 8, self->list.body.flags));
         if (n) {
             n->key = node.key;
             n->start[0] = node.start[0];

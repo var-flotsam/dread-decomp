@@ -64,7 +64,7 @@ static inline void EraseNode(UnkList_b0253& list, UnkList_b0253::Node* node) {
             list.head = nullptr;
             list.tail = nullptr;
         }
-        list.allocator->vf_0x48(node);
+        list.allocator->Free(node);
         return;
     }
 }
@@ -106,7 +106,7 @@ u32 fn_71011a5ac0(UnkScheduler_b0253* self, u32 a, u32 b, f32 time, void* x, voi
 static inline void FreeNodes(UnkList_b0253& list) {
     for (UnkList_b0253::Node* n = list.head; n;) {
         UnkList_b0253::Node* next = n->next;
-        list.allocator->vf_0x48(n);
+        list.allocator->Free(n);
         n = next;
     }
     list.count = 0;

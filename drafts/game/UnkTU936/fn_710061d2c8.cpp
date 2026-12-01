@@ -34,7 +34,7 @@ using UnkEntries_l61d2c8 = base::global::CRntVector<UnkEntry_l61d2c8>;
 
 // Copies the entries into a new array of `n` and frees the old one.
 static inline void Reallocate(UnkEntries_l61d2c8* self, u32 n) {
-    auto* p = static_cast<UnkEntry_l61d2c8*>(self->allocator->vf_0x40((u64)n * sizeof(UnkEntry_l61d2c8), 8, self->flags));
+    auto* p = static_cast<UnkEntry_l61d2c8*>(self->allocator->Allocate((u64)n * sizeof(UnkEntry_l61d2c8), 8, self->flags));
     if (self->data) {
         UnkEntry_l61d2c8* src = self->data;
         UnkEntry_l61d2c8* dst = p;
@@ -42,14 +42,14 @@ static inline void Reallocate(UnkEntries_l61d2c8* self, u32 n) {
             new (dst) UnkEntry_l61d2c8(*src);
             src->~UnkEntry_l61d2c8();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;
 }
 
 UnkEntry_l61d2c8* fn_710061d2c8(UnkEntries_l61d2c8* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 entries.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

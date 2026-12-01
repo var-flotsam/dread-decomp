@@ -300,7 +300,7 @@ __attribute__((noinline)) void fn_7100719444(UnkAudioVector_ovb0015<UnkAudioLink
     if (self->capacity >= n)
         return;
     UnkAudioLink_ovb0015* p = static_cast<UnkAudioLink_ovb0015*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkAudioLink_ovb0015), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkAudioLink_ovb0015), 8, self->flags));
     if (UnkAudioLink_ovb0015* src = self->data) {
         UnkAudioLink_ovb0015* dst = p;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
@@ -308,7 +308,7 @@ __attribute__((noinline)) void fn_7100719444(UnkAudioVector_ovb0015<UnkAudioLink
                           reinterpret_cast<UnkAudioLinkCopy_ovb0015*>(src));
             src->Release();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;
@@ -358,7 +358,7 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
     UnkAudioVector_ovb0015<UnkAudioSound_ovb0015>& v = self->sounds;
     if (v.capacity < 0x80) {
         UnkAudioSound_ovb0015* p = static_cast<UnkAudioSound_ovb0015*>(
-            v.allocator->vf_0x40(0x80 * sizeof(UnkAudioSound_ovb0015), 8, v.flags));
+            v.allocator->Allocate(0x80 * sizeof(UnkAudioSound_ovb0015), 8, v.flags));
         if (UnkAudioSound_ovb0015* src = v.data) {
             UnkAudioSound_ovb0015* dst = p;
             for (u32 i = 0; i < v.count; ++i, ++dst, ++src) {
@@ -366,7 +366,7 @@ void fn_7100718c80(UnkAudioComponent_ovb0015* self) {
                               reinterpret_cast<UnkStruct_710071faf4*>(src));
                 fn_710071f878(src);
             }
-            v.allocator->vf_0x48(v.data);
+            v.allocator->Free(v.data);
         }
         v.data = p;
         v.capacity = 0x80;

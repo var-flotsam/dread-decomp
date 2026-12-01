@@ -59,7 +59,7 @@ static inline void CopyBlackboards(UnkScenarioLoadEntry* e, UnkPtrList* blackboa
     e->blackboards.Clear();
     for (const UnkRequestListNode* n = reinterpret_cast<const UnkRequestList*>(blackboards)->head; n; n = n->next) {
         auto* node = static_cast<UnkRequestListNode*>(
-            e->blackboards.allocator->vf_0x40(sizeof(UnkRequestListNode), 8, e->blackboards.flags));
+            e->blackboards.allocator->Allocate(sizeof(UnkRequestListNode), 8, e->blackboards.flags));
         if (!node)
             continue;
         node->value = n->value;

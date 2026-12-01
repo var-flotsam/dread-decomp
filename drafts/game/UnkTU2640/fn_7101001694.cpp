@@ -42,16 +42,16 @@ struct UnkTU2640Group {
         ids.data = nullptr;
         __builtin_memset(&ids.count, 0, 8);  // count and capacity
         ids.step = o.ids.step;
-        ids.field_0x14 = o.ids.field_0x14;
+        ids.grow_on_access = o.ids.grow_on_access;
         ids.flags = o.ids.flags;
         ids.allocator = o.ids.allocator;
         u32 capacity = o.ids.capacity;
         u64* p = nullptr;
         if (capacity) {
-            p = static_cast<u64*>(ids.allocator->vf_0x40((u64)capacity * sizeof(u64), 8, ids.flags));
+            p = static_cast<u64*>(ids.allocator->Allocate((u64)capacity * sizeof(u64), 8, ids.flags));
             if (ids.data) {
                 __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                ids.allocator->vf_0x48(ids.data);
+                ids.allocator->Free(ids.data);
             }
             ids.data = p;
             ids.capacity = capacity;

@@ -26,14 +26,14 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" float sqrtf(float);
 
 
 struct UnkMovementOwner_ovb0048 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;  // 0x28
+    ReflectedObject* char_class;  // 0x28
     u8 pad_0x30[0x1f0];
     UnkAnimationComponent* animation;  // 0x220
 };
@@ -62,14 +62,14 @@ struct UnkMovement_ovb0048 {
 };
 static_assert(__builtin_offsetof(UnkMovement_ovb0048, field_0x208) == 0x208, "layout");
 
-static inline bool IsCharClass(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_71011abbd4());
+static inline bool IsCharClass(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4());
 }
 
 bool fn_71010d0d1c(UnkMovement_ovb0048* self) {
     if (!self->field_0x104)
         return false;
-    UnkReflObject* cc = self->owner->char_class;
+    ReflectedObject* cc = self->owner->char_class;
     if (!cc || !IsCharClass(cc))
         return true;
     UnkAnimationComponent* animation = self->owner->animation;
@@ -82,7 +82,7 @@ bool fn_71010d0da8(UnkMovement_ovb0048* self) {
     UnkMovementOwner_ovb0048* owner = self->owner;
     if (!owner->animation)
         return false;
-    UnkReflObject* cc = owner->char_class;
+    ReflectedObject* cc = owner->char_class;
     if (!cc)
         return false;
     if (!IsCharClass(cc))

@@ -25,7 +25,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];
@@ -33,7 +33,7 @@ struct UnkMatrix44_7100078c9c {
 
 struct UnkRefl_fn_710032df00;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710032df00>(void*);
 
 extern const u64 g_unk_7101648e98;  // reached through the GOT
@@ -63,7 +63,7 @@ struct UnkHitRef_l33003c {
 
 struct UnkHitTarget_l33003c {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkHitHandle_l33003c : UnkRefObject {
@@ -136,7 +136,7 @@ struct UnkDamageRequest_l33003c {
 };
 static_assert(sizeof(UnkDamageRequest_l33003c) == 0x100, "request layout");
 
-struct UnkLife_l33003c : UnkReflObject {
+struct UnkLife_l33003c : ReflectedObject {
     u8 pad_0x8[0xa0];
     u8 table[0x8];  // 0xa8
 };
@@ -149,7 +149,7 @@ struct UnkDamageReceiverVtbl_l33003c {
 struct UnkDamageReceiver_l33003c {
     UnkDamageReceiverVtbl_l33003c* vtbl;
     u8 pad_0x8[0x8];
-    UnkReflObject* life;  // 0x10
+    ReflectedObject* life;  // 0x10
     u8 pad_0x18[0x3c];
     f32 damage;  // 0x54
 };
@@ -200,7 +200,7 @@ struct UnkActor_l33003c {
 };
 static_assert(__builtin_offsetof(UnkActor_l33003c, collision) == 0x2a0, "layout");
 
-struct UnkHitComponent_l33003c : UnkReflObject {
+struct UnkHitComponent_l33003c : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkActor_l33003c* actor;  // 0x30
 };
@@ -219,8 +219,8 @@ struct UnkShinespark_l33003c {
     f32 offset_z;
 };
 
-static inline bool IsKindOf_l33003c(UnkReflObject* object, const base::reflection::CClass* cls) {
-    return fn_710009d50c(object->vf_0x0(), cls);
+static inline bool IsKindOf_l33003c(ReflectedObject* object, const base::reflection::CClass* cls) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), cls);
 }
 
 static inline void* Target_l33003c(UnkWeakHandle* handle) {
@@ -265,7 +265,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
             UnkHitHandle_l33003c* handle = hit->object.ptr;
             if (!handle || !handle->target)
                 continue;
-            UnkReflObject* component = handle->target->component;
+            ReflectedObject* component = handle->target->component;
             if (!component || !IsKindOf_l33003c(component, fn_710085fc44()))
                 continue;
             UnkActor_l33003c* victim = static_cast<UnkHitComponent_l33003c*>(component)->actor;
@@ -312,7 +312,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
             if (!receiver)
                 continue;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), receiver->damage);
-            UnkReflObject* life = receiver->life;
+            ReflectedObject* life = receiver->life;
             if (life && IsKindOf_l33003c(life, fn_71008b3b04())) {
                 f32 factor = CDamageSourceFactor_GetFactorForDamageFlags(
                     reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(static_cast<UnkLife_l33003c*>(life)->table),
@@ -320,7 +320,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
                 if (!(factor >= 1.0f))
                     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), 1.0f / factor * request.field_0xf8 + 0.001f);
             } else if (UnkWeakTarget* swarm = fn_7100286ad4(Target_l33003c(request.victim))) {
-                UnkReflObject* controller = reinterpret_cast<UnkHitTarget_l33003c*>(swarm)->component;
+                ReflectedObject* controller = reinterpret_cast<UnkHitTarget_l33003c*>(swarm)->component;
                 if (controller && IsKindOf_l33003c(controller, fn_7100733464()))
                     fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                                   fn_71007376d8(reinterpret_cast<UnkSwarm_l33003c*>(controller)));

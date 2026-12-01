@@ -7,7 +7,7 @@
 #include "types.h"
 #include "game/UnkComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 
 struct UnkCharClassBoneToConstant_bc {
@@ -20,7 +20,7 @@ struct UnkCharClassBoneToConstant_bc {
 
 struct UnkBoneToConstant_bc {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;
+    ReflectedObject* object;
     u8 pad_0x18[0x30];
     u64 field_0x48;
     u64 field_0x50;
@@ -31,8 +31,8 @@ struct UnkBoneToConstant_bc {
 u32 CBoneToConstantComponent_InitFromCharClassDef(UnkBoneToConstant_bc* self, void* arg) {
     // Read as a word here (the original keeps bit 0 of it), as a flag by the other callers.
     u32 result = reinterpret_cast<u32 (*)(UnkBaseComponent*, void*)>(fn_71010c41bc)(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->object;
-    UnkReflObject* cast = object && fn_710009d50c(object->vf_0x0(), fn_7100804e24()) ? object : nullptr;
+    ReflectedObject* object = self->object;
+    ReflectedObject* cast = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100804e24()) ? object : nullptr;
     self->object = cast;
     UnkCharClassBoneToConstant_bc* c = reinterpret_cast<UnkCharClassBoneToConstant_bc*>(cast);
     self->field_0x50 = c->field_0x60;

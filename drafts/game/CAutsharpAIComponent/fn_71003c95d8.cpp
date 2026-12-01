@@ -11,20 +11,20 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBombExplodeMovement_ovb0078;
 struct UnkBombTargetActor_ovb0078;
 void fn_7100aaa7d8(UnkBombExplodeMovement_ovb0078* self, UnkBombTargetActor_ovb0078* actor, bool hit);
 
-struct UnkAutsharpBombMovement_l3c95d8 : UnkReflObject {
+struct UnkAutsharpBombMovement_l3c95d8 : ReflectedObject {
     u8 pad_0x8[0x1d0];
     CVector3D position;  // 0x1d8
     u8 pad_0x1e4[0x24];
     CVector3D velocity;  // 0x208
 };
 
-struct UnkAutsharpActor_l3c95d8 : UnkReflObject {
+struct UnkAutsharpActor_l3c95d8 : ReflectedObject {
     u8 pad_0x8[0x3c];
     f32 x;  // 0x44
     u8 pad_0x48[0xc];
@@ -50,7 +50,7 @@ static inline void PlanePos(CVector2D* out, const UnkAutsharpActor_l3c95d8* a) {
 // The object if it is of the class, else null.
 template <class T>
 inline T* Cast(T* o, const base::reflection::CClass* klass) {
-    if (o && fn_710009d50c(o->vf_0x0(), klass))
+    if (o && fn_710009d50c(o->refl_GetDynamicClass(), klass))
         return o;
     return nullptr;
 }
@@ -98,7 +98,7 @@ void fn_71003c95d8(UnkAutsharpAI_l3c95d8* self) {
         UnkAutsharpActor_l3c95d8* e = (*it)->target->entity;
         UnkAutsharpActor_l3c95d8* entity = Cast(e, fn_7100d70c20());
         UnkAutsharpBombMovement_l3c95d8* movement = entity->movement;
-        if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_7100aa9174()))
+        if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100aa9174()))
             continue;
         CVector2D there;
         PlanePos(&there, entity);

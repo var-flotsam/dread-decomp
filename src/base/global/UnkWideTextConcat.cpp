@@ -24,7 +24,7 @@ struct UnkWideTextCat {
 
     void Allocate(u32 length) {
         base::IAllocator* a = GetDefaultAllocator();
-        chars = static_cast<wchar_t*>(a->vf_0x40((u64)(length + 1) * 4, 8, 0x11));
+        chars = static_cast<wchar_t*>(a->Allocate((u64)(length + 1) * 4, 8, 0x11));
         wcscpy(chars, g_unk_7101647684);
         count = wcslen(chars);
     }
@@ -62,7 +62,7 @@ static inline void Destroy(UnkWideTextCat* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101a1a0d0 + 0x10);
     if (self->chars) {
         if (self->chars != g_unk_7101647684)
-            self->GetAllocator()->vf_0x48(self->chars);
+            self->GetAllocator()->Free(self->chars);
         self->chars = nullptr;
         self->count = 0;
     }

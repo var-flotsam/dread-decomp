@@ -29,7 +29,7 @@ void fn_710019b91c(UnkKeyedRecordArray_b45a1* self) {
             fn_710019506c(reinterpret_cast<UnkObject_710019506c*>(&self->values[i]));
     self->count = 0;
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     if (self->values)
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
 }

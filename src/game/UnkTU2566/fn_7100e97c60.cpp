@@ -47,9 +47,9 @@ struct UnkMinimapRecords {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (data)
-            allocator->vf_0x48(data);
+            allocator->Free(data);
     }
 };
 
@@ -86,9 +86,9 @@ void fn_7100e97c60(void* self_, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkMinimapRecordCell* cells = static_cast<UnkMinimapRecordCell*>(
-        self->allocator->vf_0x40(static_cast<u64>(capacity) * sizeof(UnkMinimapRecordCell), 8, self->field_0x1c));
+        self->allocator->Allocate(static_cast<u64>(capacity) * sizeof(UnkMinimapRecordCell), 8, self->field_0x1c));
     UnkMovableId* ids = static_cast<UnkMovableId*>(
-        self->allocator->vf_0x40(static_cast<u64>(capacity) * sizeof(UnkMovableId), 8, self->field_0x1c));
+        self->allocator->Allocate(static_cast<u64>(capacity) * sizeof(UnkMovableId), 8, self->field_0x1c));
     if (self->cells) {
         UnkMinimapRecordCell* src = self->cells;
         UnkMinimapRecordCell* dst = cells;
@@ -96,7 +96,7 @@ void fn_7100e97c60(void* self_, u32 capacity) {
             new (dst) UnkMinimapRecordCell(static_cast<UnkMinimapRecordCell&&>(*src));
             src->~UnkMinimapRecordCell();
         }
-        self->allocator->vf_0x48(self->cells);
+        self->allocator->Free(self->cells);
     }
     if (self->ids) {
         UnkMovableId* src = self->ids;
@@ -105,7 +105,7 @@ void fn_7100e97c60(void* self_, u32 capacity) {
             new (dst) UnkMovableId(static_cast<UnkMovableId&&>(*src));
             src->~UnkMovableId();
         }
-        self->allocator->vf_0x48(self->ids);
+        self->allocator->Free(self->ids);
     }
     self->cells = cells;
     self->ids = ids;

@@ -36,7 +36,7 @@ struct UnkStrList_b6f {
         for (UnkStrNode_b6f* node = head; node;) {
             UnkStrNode_b6f* next = node->next;
             CRntString_Destroy(&node->str);
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
         count = 0;
@@ -55,20 +55,20 @@ struct UnkStrList_b6f {
             from = own;
         if (void* block = pool_blocks.buffer) {
             fn_71000837f4(&pool_blocks);
-            pool_parent->vf_0x48(block);
+            pool_parent->Free(block);
             pool_parent = nullptr;
         }
         if (!from)
             from = GetDefaultAllocator();
         pool_parent = from;
         u64 size = (u64)nodes * sizeof(UnkStrNode_b6f);
-        void* buffer = from->vf_0x40(size, 8, block_flags);
+        void* buffer = from->Allocate(size, 8, block_flags);
         fn_710008378c(&pool_blocks, buffer, size, sizeof(UnkStrNode_b6f));
         allocator = reinterpret_cast<IAllocator*>(&pool_vtable);
     }
 
     UnkStrNode_b6f* PushBack() {
-        UnkStrNode_b6f* node = static_cast<UnkStrNode_b6f*>(allocator->vf_0x40(sizeof(UnkStrNode_b6f), 8, flags));
+        UnkStrNode_b6f* node = static_cast<UnkStrNode_b6f*>(allocator->Allocate(sizeof(UnkStrNode_b6f), 8, flags));
         if (node) {
             fn_710007e6c4(node);
             node->next = nullptr;

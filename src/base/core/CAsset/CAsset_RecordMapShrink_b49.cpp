@@ -52,9 +52,9 @@ using UnkIdMap = base::global::CRntSmallDictionary<UnkAssetStrId, V>;
 void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
     if (self->count != self->capacity) {
         UnkRecord80* values = static_cast<UnkRecord80*>(
-            self->allocator->vf_0x40((u64)self->count * sizeof(UnkRecord80), 8, self->flags));
+            self->allocator->Allocate((u64)self->count * sizeof(UnkRecord80), 8, self->flags));
         UnkAssetStrId* keys = static_cast<UnkAssetStrId*>(
-            self->allocator->vf_0x40((u64)self->count * sizeof(UnkAssetStrId), 8, self->flags));
+            self->allocator->Allocate((u64)self->count * sizeof(UnkAssetStrId), 8, self->flags));
         if (self->values) {
             UnkRecord80* src = self->values;
             UnkRecord80* dst = values;
@@ -62,7 +62,7 @@ void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
                 new (dst) UnkRecord80(static_cast<UnkRecord80&&>(*src));
                 fn_7100017ce8(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             // A 64-bit index for the new array beside the 32-bit counter: the end test compares
@@ -77,7 +77,7 @@ void fn_710001871c(UnkIdMap<UnkRecord80>* self) {
                     ++data->ref_count;
                 src->~UnkAssetStrId();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

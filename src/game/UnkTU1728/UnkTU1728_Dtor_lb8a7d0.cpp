@@ -44,9 +44,9 @@ struct UnkTimelineParts_lb8a7d0 : CRntSmallDictionary<u64, UnkTimelinePart_lb8a7
     void Free() {
         Clear();
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

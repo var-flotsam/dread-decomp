@@ -30,8 +30,8 @@ void fn_7100e60df4(void* array, u32 new_capacity) {
     if (self->capacity >= new_capacity)
         return;
     UnkIdPairRecord_le60df4* records = static_cast<UnkIdPairRecord_le60df4*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkIdPairRecord_le60df4), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkIdPairRecord_le60df4), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
     if (UnkIdPairRecord_le60df4* old = self->values) {
         UnkIdPairRecord_le60df4* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
@@ -46,7 +46,7 @@ void fn_7100e60df4(void* array, u32 new_capacity) {
             old->pair.~UnkFreedVectorPair();
             old->id.Reset();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         CStrId* dst = ids;
@@ -54,7 +54,7 @@ void fn_7100e60df4(void* array, u32 new_capacity) {
             CStrId::MoveConstructReloading(dst, *old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;

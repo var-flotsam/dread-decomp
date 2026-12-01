@@ -90,14 +90,14 @@ using UnkRumbleEntries_l9dbeec = base::global::CRntVector<UnkRumbleEntry_l9dbeec
 void fn_71009dbeec(UnkRumbleEntries_l9dbeec* self, u32 n) {
     if (self->capacity < n) {
         UnkRumbleEntry_l9dbeec* p = static_cast<UnkRumbleEntry_l9dbeec*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkRumbleEntry_l9dbeec), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkRumbleEntry_l9dbeec), 8, self->flags));
         if (UnkRumbleEntry_l9dbeec* src = self->data) {
             UnkRumbleEntry_l9dbeec* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
                 new (dst) UnkRumbleEntry_l9dbeec(static_cast<UnkRumbleEntry_l9dbeec&&>(*src));
                 src->~UnkRumbleEntry_l9dbeec();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

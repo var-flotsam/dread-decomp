@@ -42,7 +42,7 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -58,10 +58,10 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
             }
         u64* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<u64*>(allocator->vf_0x40((u64)new_capacity * sizeof(u64), 8, flags));
+            p = static_cast<u64*>(allocator->Allocate((u64)new_capacity * sizeof(u64), 8, flags));
             if (data) {
                 memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;
@@ -93,7 +93,7 @@ void fn_710109cfb0(u64 value) {
 bool fn_710109cba0(const char* str) {
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 6;
-    u64* data = static_cast<u64*>(allocator->vf_0x40(0x190 * sizeof(u64), 8, flags));
+    u64* data = static_cast<u64*>(allocator->Allocate(0x190 * sizeof(u64), 8, flags));
     u32 top = g_unk_7172a025a0.count;
     UnkLuaScratch& scratch = g_unk_7172a025a0.entries[top];
     scratch.data = data;

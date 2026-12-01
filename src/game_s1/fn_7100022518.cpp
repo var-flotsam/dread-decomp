@@ -32,7 +32,7 @@ static inline void DeleteSetHolder(UnkSetHolder_7100022518* self) {
     Clear(&self->data);
     if (self->data) {
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     operator delete(self);
 }

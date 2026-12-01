@@ -29,10 +29,10 @@ struct UnkInnerVec_col {
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
         if (n != 0) {
-            void* p = allocator->vf_0x40((u64)n * 8, 8, flags);
+            void* p = allocator->Allocate((u64)n * 8, 8, flags);
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * 8);
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -56,7 +56,7 @@ void fn_7100d43d50(UnkOuterVec_col* self, const UnkOuterVec_col* other) {
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);

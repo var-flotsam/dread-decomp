@@ -145,7 +145,7 @@ struct UnkEntryVector {
     __attribute__((always_inline)) void Reserve(u32 n) {
         if (capacity >= n)
             return;
-        UnkEntry* p = static_cast<UnkEntry*>(allocator->vf_0x40((u64)n * sizeof(UnkEntry), 8, flags));
+        UnkEntry* p = static_cast<UnkEntry*>(allocator->Allocate((u64)n * sizeof(UnkEntry), 8, flags));
         if (data) {
             UnkMovedEntry* src = reinterpret_cast<UnkMovedEntry*>(data);
             UnkMovedEntry* dst = reinterpret_cast<UnkMovedEntry*>(p);
@@ -153,7 +153,7 @@ struct UnkEntryVector {
                 new (dst) UnkMovedEntry(static_cast<UnkMovedEntry&&>(*src));
                 src->~UnkMovedEntry();
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

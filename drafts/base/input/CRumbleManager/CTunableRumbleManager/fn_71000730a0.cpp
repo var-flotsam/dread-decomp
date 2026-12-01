@@ -26,7 +26,7 @@ inline void ReservePool(UnkSetupStrList* list, u32 count) {
     u32 flags = NodeFlags(list);
     if (void* block = list->field_0x40.buffer) {
         fn_71000837f4(&list->field_0x40);
-        list->field_0x38->vf_0x48(block);
+        list->field_0x38->Free(block);
         list->field_0x38 = nullptr;
     }
     if (count) {
@@ -34,7 +34,7 @@ inline void ReservePool(UnkSetupStrList* list, u32 count) {
             allocator = GetDefaultAllocator();
         list->field_0x38 = allocator;
         u64 size = (u64)count * sizeof(UnkStrNode_l0730a0);
-        void* buffer = allocator->vf_0x40(size, 8, flags);
+        void* buffer = allocator->Allocate(size, 8, flags);
         fn_710008378c(&list->field_0x40, buffer, size, sizeof(UnkStrNode_l0730a0));
     }
     list->field_0x20 = reinterpret_cast<base::IAllocator*>(&list->field_0x30);
@@ -73,7 +73,7 @@ void fn_71000730a0(const char* str, const char* separators, UnkSetupStrList* out
                 return;
             end = str + rest;
         }
-        auto* node = static_cast<UnkStrNode_l0730a0*>(out->field_0x20->vf_0x40(sizeof(UnkStrNode_l0730a0), 8, NodeFlags(out)));
+        auto* node = static_cast<UnkStrNode_l0730a0*>(out->field_0x20->Allocate(sizeof(UnkStrNode_l0730a0), 8, NodeFlags(out)));
         if (node) {
             fn_710007e6c4(node);
             node->next = nullptr;

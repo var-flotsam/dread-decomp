@@ -47,7 +47,7 @@ struct UnkMbl_Entry {
 
 struct UnkMbl_Obj {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
     u8 pad_0x18[0x30];
     UnkMbl_Entry e0;
     u8 pad_0x5c[0x1c];
@@ -74,9 +74,9 @@ static inline __attribute__((always_inline)) void Add(char* self, UnkMbl_Entry* 
 bool fn_71008866b8(char* self, void* arg) {
     fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
     auto at = [&](u32 off) { return self + off; };
-    auto* link = *reinterpret_cast<base::reflection::UnkReflObject**>(at(0x10));
-    base::reflection::UnkReflObject* cast = nullptr;
-    if (link && fn_710009d50c(link->vf_0x0(), fn_71008849e4()))
+    auto* link = *reinterpret_cast<base::reflection::ReflectedObject**>(at(0x10));
+    base::reflection::ReflectedObject* cast = nullptr;
+    if (link && fn_710009d50c(link->refl_GetDynamicClass(), fn_71008849e4()))
         cast = link;
     *reinterpret_cast<void**>(at(0x308)) = cast;
     auto cb = [&](u32 off, void (*fn)()) {

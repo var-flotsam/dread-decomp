@@ -26,7 +26,7 @@ static inline CRntVector<u8>& DecodeTable_u71() {
             s.table.capacity = 0;
             s.table.data = nullptr;
             s.table.step = 10;
-            s.table.field_0x14 = true;
+            s.table.grow_on_access = true;
             s.table.flags = 0xf;
             s.table.allocator = GetDefaultAllocator();
             fn_7100000250(fn_7100094798, &s.table, g_unk_7101a19000);

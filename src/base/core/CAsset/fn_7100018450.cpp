@@ -9,7 +9,7 @@ using base::global::StringPool;
 void fn_7100018450(UnkResPathVec* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* ids = static_cast<CFilePathStrId*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(CFilePathStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(CFilePathStrId), 8, self->flags));
         if (CFilePathStrId* old = self->data) {
             // A 64-bit index for the new array beside the 32-bit counter: the end test compares
             // 32 bits.
@@ -29,7 +29,7 @@ void fn_7100018450(UnkResPathVec* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = ids;
         self->capacity = capacity;

@@ -61,7 +61,7 @@ struct UnkMusicSlotList_lfde040 {
 
     // Appends a copy of `node`; nothing when the allocation fails.
     void PushBack(const UnkMusicEntry_lfde040& entry) {
-        void* mem = allocator->vf_0x40(sizeof(UnkMusicNode_lfde040), 8, flags);
+        void* mem = allocator->Allocate(sizeof(UnkMusicNode_lfde040), 8, flags);
         if (!mem)
             return;
         UnkMusicNode_lfde040* n = new (mem) UnkMusicNode_lfde040(entry);
@@ -100,7 +100,7 @@ static_assert(sizeof(UnkMusicSlotList_lfde040) == sizeof(UnkMusicSlot_0x38), "Un
 void fn_7100fde040(base::global::CRntVector<UnkMusicSlot_0x38>* v, u32 n) {
     if (v->capacity < n) {
         UnkMusicSlotList_lfde040* p = static_cast<UnkMusicSlotList_lfde040*>(
-            v->allocator->vf_0x40((u64)n * sizeof(UnkMusicSlotList_lfde040), 8, v->flags));
+            v->allocator->Allocate((u64)n * sizeof(UnkMusicSlotList_lfde040), 8, v->flags));
         if (v->data) {
             UnkMusicSlotList_lfde040* src = reinterpret_cast<UnkMusicSlotList_lfde040*>(v->data);
             UnkMusicSlotList_lfde040* dst = p;
@@ -108,7 +108,7 @@ void fn_7100fde040(base::global::CRntVector<UnkMusicSlot_0x38>* v, u32 n) {
                 new (dst) UnkMusicSlotList_lfde040(*src);
                 src->Destroy();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = reinterpret_cast<UnkMusicSlot_0x38*>(p);
         v->capacity = n;

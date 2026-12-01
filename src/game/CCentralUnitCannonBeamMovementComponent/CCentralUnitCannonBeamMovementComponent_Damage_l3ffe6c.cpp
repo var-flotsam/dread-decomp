@@ -12,10 +12,10 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The cannon AI component, as far as its no-damage flag goes.
-struct UnkCannonAI_l3ffe6c : UnkReflObject {
+struct UnkCannonAI_l3ffe6c : ReflectedObject {
     u8 pad_0x8[0x146c8];
     bool no_damage;  // 0x146d0
 };
@@ -23,7 +23,7 @@ static_assert(__builtin_offsetof(UnkCannonAI_l3ffe6c, no_damage) == 0x146d0, "la
 
 struct UnkCannonOwner_l3ffe6c {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkCannonOwnerRef_l3ffe6c {
@@ -54,8 +54,8 @@ struct UnkCannonDamageTunable_l3ffe6c {
     f32 damage_sanc;    // 0x8c
 };
 
-static inline bool IsCannonAI(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_71003fafa0());
+static inline bool IsCannonAI(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71003fafa0());
 }
 
 void CCentralUnitCannonBeamMovementComponent_SetBeamDamage(UnkCannonBeamMovement_l3ffe6c* self, UnkCannonDamageRequest_l3ffe6c* request) {
@@ -97,7 +97,7 @@ void CCentralUnitCannonBeamMovementComponent_SetBeamDamage(UnkCannonBeamMovement
     }
     }
     if (self->owner_ref && self->owner_ref->owner) {
-        if (UnkReflObject* ai = self->owner_ref->owner->ai) {
+        if (ReflectedObject* ai = self->owner_ref->owner->ai) {
             if (IsCannonAI(ai) && static_cast<UnkCannonAI_l3ffe6c*>(ai)->no_damage)
                 fn_71008c1538(damage, 0.0f);
         }

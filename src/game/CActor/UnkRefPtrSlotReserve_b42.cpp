@@ -44,7 +44,7 @@ struct RefSlotArray_b42a1 {
     __attribute__((always_inline)) void Reserve(u32 n) {
         if (capacity < n) {
             RefSlot_b42a1* p =
-                static_cast<RefSlot_b42a1*>(allocator->vf_0x40((u64)n * sizeof(RefSlot_b42a1), 8, flags));
+                static_cast<RefSlot_b42a1*>(allocator->Allocate((u64)n * sizeof(RefSlot_b42a1), 8, flags));
             if (RefSlot_b42a1* old = data) {
                 u64 j = 0;
                 for (u32 i = 0; i < count; ++i, ++j) {
@@ -52,7 +52,7 @@ struct RefSlotArray_b42a1 {
                     p[j].Assign(old[j].ptr);
                     old[j].Release();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

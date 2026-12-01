@@ -53,7 +53,7 @@ struct UnkTokens_l0fc570 {
         for (UnkToken_l0fc570* node = body.head; node;) {
             UnkToken_l0fc570* next = node->next;
             node->~UnkToken_l0fc570();
-            body.allocator->vf_0x48(node);
+            body.allocator->Free(node);
             node = next;
         }
         body.count = 0;
@@ -69,7 +69,7 @@ struct UnkTokens_l0fc570 {
         u32 pool_flags = body.flags;
         if (void* buffer = pool_blocks.buffer) {
             fn_71000837f4(&pool_blocks);
-            pool_parent->vf_0x48(buffer);
+            pool_parent->Free(buffer);
             pool_parent = nullptr;
         }
         if (n) {
@@ -77,14 +77,14 @@ struct UnkTokens_l0fc570 {
                 parent = GetDefaultAllocator();
             pool_parent = parent;
             u64 size = n * sizeof(UnkToken_l0fc570);
-            fn_710008378c(&pool_blocks, parent->vf_0x40(size, 8, pool_flags), size, sizeof(UnkToken_l0fc570));
+            fn_710008378c(&pool_blocks, parent->Allocate(size, 8, pool_flags), size, sizeof(UnkToken_l0fc570));
         }
         body.allocator = reinterpret_cast<base::IAllocator*>(&pool_vtable);
     }
 
     UnkToken_l0fc570* Append() {
         UnkToken_l0fc570* node =
-            new (body.allocator->vf_0x40(sizeof(UnkToken_l0fc570), 8, body.flags)) UnkToken_l0fc570;
+            new (body.allocator->Allocate(sizeof(UnkToken_l0fc570), 8, body.flags)) UnkToken_l0fc570;
         body.PushBack(node);
         return node;
     }

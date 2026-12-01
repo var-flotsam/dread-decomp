@@ -93,7 +93,7 @@ static bool Unlink(UnkTU2553Manager* self, UnkTU2553Node* node, UnkTU2553Node*& 
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     after = next;
     return true;
 }

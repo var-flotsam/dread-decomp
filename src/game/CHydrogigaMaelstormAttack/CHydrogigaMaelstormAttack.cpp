@@ -5,9 +5,9 @@
 #include "base/reflection/UnkClassGetters.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-void CHydrogigaMaelstormAttack_InitAndAddTentacleIds(UnkHydrogigaAttack* self, UnkReflObject* arg) {
+void CHydrogigaMaelstormAttack_InitAndAddTentacleIds(UnkHydrogigaAttack* self, ReflectedObject* arg) {
     InitHydrogigaAttack<fn_71005ad6a4>(self, arg);
     PushMove(&self->field_0x28, CStrId("L01_Tentacle", true));
     PushMove(&self->field_0x28, CStrId("L02_Tentacle", true));

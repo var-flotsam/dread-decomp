@@ -85,5 +85,5 @@ void fn_71011ff97c(UnkStruct_71011ff97c* self, bool quiet) {
     if (!target)
         return;
     UnkGuiObjectState* s = fn_71011cde14(target);
-    fn_71011cca3c(target, s->field_0x18 * s->field_0x20 * (f32)self->selected);
+    fn_71011cca3c(target, s->field_0x14.y * s->field_0x1c.y * (f32)self->selected);
 }

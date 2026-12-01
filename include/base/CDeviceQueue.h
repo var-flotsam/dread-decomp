@@ -54,7 +54,7 @@ struct UnkDeviceList : UnkLinkedList<UnkDeviceNode> {
     virtual void vf_0x8();
 
     void PushBack(UnkDevice* const& device) {
-        auto* node = static_cast<UnkDeviceNode*>(allocator->vf_0x40(sizeof(UnkDeviceNode), 8, flags));
+        auto* node = static_cast<UnkDeviceNode*>(allocator->Allocate(sizeof(UnkDeviceNode), 8, flags));
         if (!node)
             return;
         node->device = device;

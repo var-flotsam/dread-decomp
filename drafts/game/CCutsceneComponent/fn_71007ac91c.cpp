@@ -16,7 +16,7 @@ using UnkCutsceneEntries_l7ac91c = base::global::CRntVector<UnkCutsceneEntry_A5_
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkCutsceneEntry_A5_b68* MoveTo(UnkCutsceneEntries_l7ac91c* v, u32 new_capacity) {
     UnkCutsceneEntry_A5_b68* p = static_cast<UnkCutsceneEntry_A5_b68*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkCutsceneEntry_A5_b68), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkCutsceneEntry_A5_b68), 8, v->flags));
     if (UnkCutsceneEntry_A5_b68* src = v->data) {
         UnkCutsceneEntry_A5_b68* dst = p;
         for (u32 i = 0; i < v->count; ++i) {
@@ -25,7 +25,7 @@ static inline UnkCutsceneEntry_A5_b68* MoveTo(UnkCutsceneEntries_l7ac91c* v, u32
             ++src;
             ++dst;
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

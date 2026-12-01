@@ -37,8 +37,8 @@ void fn_7100c8dde4(UnkIdPairArrays_lc8dde4* self) {
     if (self->count == self->capacity)
         return;
     UnkIdPairRecord_lc8dde4* records = static_cast<UnkIdPairRecord_lc8dde4*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkIdPairRecord_lc8dde4), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkIdPairRecord_lc8dde4), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkIdPairRecord_lc8dde4* old = self->records) {
         UnkIdPairRecord_lc8dde4* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
@@ -46,7 +46,7 @@ void fn_7100c8dde4(UnkIdPairArrays_lc8dde4* self) {
             old->second.Reset();
             old->first.Reset();
         }
-        self->allocator->vf_0x48(self->records);
+        self->allocator->Free(self->records);
     }
     if (CStrId* old = self->ids) {
         CStrId* dst = ids;
@@ -54,7 +54,7 @@ void fn_7100c8dde4(UnkIdPairArrays_lc8dde4* self) {
             new (dst) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->ids);
+        self->allocator->Free(self->ids);
     }
     self->records = records;
     self->ids = ids;

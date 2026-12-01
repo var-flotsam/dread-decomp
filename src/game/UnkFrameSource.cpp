@@ -33,10 +33,10 @@ struct UnkFrameVector : base::global::CRntVector<T> {
             if constexpr (__is_trivially_copyable(T)) {
                 T* p;
                 if (this->capacity < n) {
-                    p = static_cast<T*>(this->allocator->vf_0x40((u64)n * sizeof(T), 8, this->flags));
+                    p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
                     if (this->data) {
                         __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                        this->allocator->vf_0x48(this->data);
+                        this->allocator->Free(this->data);
                     }
                     this->data = p;
                     this->capacity = n;
@@ -46,13 +46,13 @@ struct UnkFrameVector : base::global::CRntVector<T> {
                 __builtin_memset(&p[this->count], 0, (u64)(n - this->count) * sizeof(T));
             } else {
                 if (this->capacity < n) {
-                    T* p = static_cast<T*>(this->allocator->vf_0x40((u64)n * sizeof(T), 8, this->flags));
+                    T* p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
                     if (this->data) {
                         T* src = this->data;
                         T* dst = p;
                         for (u32 i = 0; i < this->count; ++i, ++dst, ++src)
                             new (dst) T(*src);
-                        this->allocator->vf_0x48(this->data);
+                        this->allocator->Free(this->data);
                     }
                     this->data = p;
                     this->capacity = n;

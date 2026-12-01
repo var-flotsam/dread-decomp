@@ -44,7 +44,7 @@ void fn_71001cdba4(UnkOwner_71001cdba4* self, UnkEntry_71001cdba4* entry) {
         }
     if (old_capacity < new_capacity) {
         UnkEntry_71001cdba4* p = static_cast<UnkEntry_71001cdba4*>(
-            v.allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry_71001cdba4), 8, v.flags));
+            v.allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_71001cdba4), 8, v.flags));
         if (v.data) {
             UnkEntry_71001cdba4* src = v.data;
             UnkEntry_71001cdba4* dst = p;
@@ -52,7 +52,7 @@ void fn_71001cdba4(UnkOwner_71001cdba4* self, UnkEntry_71001cdba4* entry) {
                 new (dst) UnkEntry_71001cdba4(*src);
                 src->~UnkEntry_71001cdba4();
             }
-            v.allocator->vf_0x48(v.data);
+            v.allocator->Free(v.data);
         }
         v.data = p;
         v.capacity = new_capacity;

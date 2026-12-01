@@ -84,19 +84,19 @@ void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkRecord118_b49*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkRecord118_b49), 8, self->flags));
-    auto* keys = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkRecord118_b49), 8, self->flags));
+    auto* keys = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
     if (UnkRecord118_b49* src = self->values) {
         UnkRecord118_b49* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) UnkRecord118_b49(static_cast<UnkRecord118_b49&&>(*src));
             fn_7100ea7034(reinterpret_cast<UnkRecord118*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         memcpy(keys, self->keys, (u64)self->count * sizeof(u32));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

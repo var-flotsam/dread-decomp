@@ -35,21 +35,21 @@ struct UnkIdList_l457274 {
             for (u64 i = 0; i < count; ++i)
                 data[i].Reset();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
 
     void Reserve(u32 n) {
         if (capacity < n) {
-            CStrId* p = static_cast<CStrId*>(allocator->vf_0x40((u64)n * sizeof(CStrId), 8, flags));
+            CStrId* p = static_cast<CStrId*>(allocator->Allocate((u64)n * sizeof(CStrId), 8, flags));
             if (CStrId* old = data) {
                 u64 j = 0;
                 for (u32 i = 0; i < count; ++i, ++j, ++old) {
                     CStrId::MoveConstructReloading(&p[j], *old);
                     old->Reset();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

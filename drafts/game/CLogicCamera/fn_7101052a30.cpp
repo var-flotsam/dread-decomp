@@ -41,7 +41,7 @@ inline void* ValueData(UnkReflValue& value) {
 }
 
 inline bool IsPointerType(const char* type) {
-    return fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_710009bedc());
+    return fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_710009bedc());
 }
 
 // `object` if its type is a CLogicCamera, else null.

@@ -64,7 +64,7 @@ struct UnkCaterzillaLinksCopy_l3f78cc {
             for (u32 i = 0; i < count; ++i)
                 data[i].~UnkEntry_b41a1();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

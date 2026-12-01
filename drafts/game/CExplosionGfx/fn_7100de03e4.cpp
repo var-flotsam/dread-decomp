@@ -95,7 +95,7 @@ void fn_7100de03e4(UnkExplosionGfx_de03e4* self) {
     self->field_0x8.y = 1.0f;
     self->field_0x8.z = 1.0f;
     for (int i = 0; i < 3; ++i)
-        SetColor(self->colors[i], g_unk_71016477a8);
+        SetColor(self->colors[i], g_vector3d_one);
     for (int i = 0; i < 10; ++i)
         self->entry_ptrs[i] = &self->entries[i];
 }

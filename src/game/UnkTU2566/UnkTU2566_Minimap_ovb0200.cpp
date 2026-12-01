@@ -47,11 +47,11 @@ struct UnkIdSlot_b0200 {
     u64 value = 0;
 };
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
     auto* self = static_cast<base::global::CRntVector<UnkIdSlot_b0200>*>(array);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0)
             cap = self->GrownCapacity(index);
@@ -320,7 +320,7 @@ struct UnkUsableInfo_b0200 {
     u8 pad_0x0[0x30];
 };
 
-struct UnkUsable_b0200 : base::reflection::UnkReflObject {
+struct UnkUsable_b0200 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x10];
     UnkUsableInfo_b0200* info;  // 0x18
     u8 pad_0x20[0xc0];
@@ -330,8 +330,8 @@ struct UnkUsable_b0200 : base::reflection::UnkReflObject {
 struct UnkSelf_b0200;
 void fn_7100e9af80(UnkSelf_b0200* self, UnkUsableInfo_b0200* info);
 
-u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::UnkReflObject* object) {
-    if (object && fn_710009d50c(object->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(fn_7100a9bcec()))) {
+u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::ReflectedObject* object) {
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(fn_7100a9bcec()))) {
         UnkUsable_b0200* usable = static_cast<UnkUsable_b0200*>(object);
         UnkTypedValue v;
         UnkGameManager* manager = g_unk_7101d47310;
@@ -624,9 +624,9 @@ void fn_7100eb3648(UnkGroupTable_b0200* self) {
             }
             g->count = 0;
             if (g->keys)
-                g->allocator->vf_0x48(g->keys);
+                g->allocator->Free(g->keys);
             if (g->entries)
-                g->allocator->vf_0x48(g->entries);
+                g->allocator->Free(g->entries);
             if (i + 1 < self->count)
                 groups = self->groups;
         }

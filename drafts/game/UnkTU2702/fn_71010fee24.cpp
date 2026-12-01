@@ -82,7 +82,7 @@ struct UnkLengthMap_l0fee24 {
     void Insert(u32 key, f32 value) {
         UnkLengthNode_l0fee24** bucket = Bucket(key);
         UnkLengthNode_l0fee24* first = *bucket;
-        void* mem = allocator->vf_0x40(sizeof(UnkLengthNode_l0fee24), 8, alloc_flags);
+        void* mem = allocator->Allocate(sizeof(UnkLengthNode_l0fee24), 8, alloc_flags);
         UnkLengthNode_l0fee24* node = new (mem) UnkLengthNode_l0fee24(key, value);
         node->chain = first;
         *bucket = node;

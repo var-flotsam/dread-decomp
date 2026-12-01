@@ -20,14 +20,14 @@ static inline void CopyPoint(UnkPathPointEntry* dst, const UnkPathPointEntry* sr
 // Allocates new_capacity points and moves the points over, freeing the old array.
 static inline UnkPathPointEntry* MoveTo(UnkPathPointEntryArray* v, u32 new_capacity) {
     UnkPathPointEntry* p = static_cast<UnkPathPointEntry*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkPathPointEntry), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkPathPointEntry), 8, v->flags));
     if (UnkPathPointEntry* src = v->data) {
         UnkPathPointEntry* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src) {
             CopyPoint(dst, src);
             src->Destroy();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

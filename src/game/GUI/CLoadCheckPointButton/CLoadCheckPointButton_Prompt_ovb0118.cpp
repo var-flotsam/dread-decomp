@@ -71,9 +71,9 @@ void fn_7100dff93c(UnkGameManager* manager);
 void fn_7100b33d28(UnkLoadCheckPointButton_ovb0118* self) {
     UnkGameManager* manager = g_unk_7101d47310;
     if (UnkIngameMenu* found = fn_7100deac84(manager)) {
-        base::reflection::UnkReflObject* object = reinterpret_cast<base::reflection::UnkReflObject*>(found);
+        base::reflection::ReflectedObject* object = reinterpret_cast<base::reflection::ReflectedObject*>(found);
         UnkLoadCheckPointMenu_ovb0118* menu =
-            fn_710009d50c(object->vf_0x0(), fn_7100b2c064()) ? reinterpret_cast<UnkLoadCheckPointMenu_ovb0118*>(object)
+            fn_710009d50c(object->refl_GetDynamicClass(), fn_7100b2c064()) ? reinterpret_cast<UnkLoadCheckPointMenu_ovb0118*>(object)
                                                             : nullptr;
         menu->busy = true;
         UnkGuiEvent event;

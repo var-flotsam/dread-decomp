@@ -16,12 +16,12 @@ using UnkEntries16_l2cbf98 = base::global::CRntVector<UnkEntry16_l2cbf98>;
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkEntry16_l2cbf98* MoveTo(UnkEntries16_l2cbf98* v, u32 new_capacity) {
     UnkEntry16_l2cbf98* p = static_cast<UnkEntry16_l2cbf98*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry16_l2cbf98), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry16_l2cbf98), 8, v->flags));
     if (UnkEntry16_l2cbf98* src = v->data) {
         UnkEntry16_l2cbf98* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
             new (dst) UnkEntry16_l2cbf98(static_cast<UnkEntry16_l2cbf98&&>(*src));
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }
