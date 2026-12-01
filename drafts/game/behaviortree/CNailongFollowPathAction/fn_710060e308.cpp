@@ -12,11 +12,11 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_7101a264a8[];
 
-struct UnkNailongCharClass_l60e308 : UnkReflObject {
+struct UnkNailongCharClass_l60e308 : ReflectedObject {
     u8 pad_0x8[0x734];
     u32 field_0x73c;
     u32 field_0x740;
@@ -33,9 +33,9 @@ struct UnkNailongCharClass_l60e308 : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkNailongCharClass_l60e308, field_0x768) == 0x768, "layout");
 
-struct UnkNailongAI_l60e308 : UnkReflObject {
+struct UnkNailongAI_l60e308 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
     u8 pad_0x18[0x1338];
     u8 part[0x68];  // 0x1350, what fn_71002a76a4 takes
     u32 field_0x13b8;
@@ -229,19 +229,19 @@ static inline UnkNailongAI_l60e308* OwnerAI(UnkNailongFollowPathAction_l60e308* 
 
 // The AI's char class, checked each time it is read.
 static inline UnkNailongCharClass_l60e308* CharClass(UnkNailongAI_l60e308* ai) {
-    UnkReflObject* object = ai->charclass;
+    ReflectedObject* object = ai->charclass;
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), fn_7100614184()) ? static_cast<UnkNailongCharClass_l60e308*>(object)
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100614184()) ? static_cast<UnkNailongCharClass_l60e308*>(object)
                                                              : nullptr;
 }
 
 void fn_710060e308(UnkNailongFollowPathAction_l60e308* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->actor->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->actor->field_0x240);
     if (!object)
         return;
-    bool is_nailong = fn_710009d50c(object->vf_0x0(), fn_710061f464());
+    bool is_nailong = fn_710009d50c(object->refl_GetDynamicClass(), fn_710061f464());
     UnkNailongAI_l60e308* ai = is_nailong ? static_cast<UnkNailongAI_l60e308*>(object) : nullptr;
     if (!is_nailong)
         return;

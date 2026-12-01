@@ -5,6 +5,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
@@ -37,7 +38,6 @@ extern UnkConverter g_unk_717273c628;
 void fn_71009af32c() __attribute__((visibility("hidden")));
 void fn_71009af338() __attribute__((visibility("hidden")));
 extern char g_unk_717273c648;
-extern UnkTunable g_unk_717273c650;
 extern char g_unk_7101a87688[];
 
 // The registration helpers see a type through the placeholder layout (UnkReflType).

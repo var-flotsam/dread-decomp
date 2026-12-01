@@ -13,7 +13,7 @@
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkNavComponent;
 struct UnkNavGroupInfo;
@@ -62,7 +62,7 @@ struct UnkAIActor_lda9990 {
     u8 pad_0x68[0x150];
     UnkAIState_lda9990* state;  // 0x1b8
     u8 pad_0x1c0[0x80];
-    UnkReflObject* component;  // 0x240
+    ReflectedObject* component;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkAIActor_lda9990, state) == 0x1b8, "UnkAIActor_lda9990 layout");
 static_assert(__builtin_offsetof(UnkAIActor_lda9990, component) == 0x240, "UnkAIActor_lda9990 layout");
@@ -99,8 +99,8 @@ struct UnkEmmyTunable_lda9990 {
 };
 
 template <const base::reflection::CClass* (*GetClass)()>
-static inline bool IsKindOf(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), GetClass());
+static inline bool IsKindOf(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
 void fn_7100da9990(UnkAIManager_da92b0* self_, bool visible_only, bool skip_special, bool check_nav) {
@@ -117,7 +117,7 @@ void fn_7100da9990(UnkAIManager_da92b0* self_, bool visible_only, bool skip_spec
             if (IsKindOf<fn_71004030f4>(actor->component))
                 continue;
         }
-        UnkReflObject* component = actor->component;
+        ReflectedObject* component = actor->component;
         UnkAIState_lda9990* state = actor->state;
         if (!component || !state)
             continue;

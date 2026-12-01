@@ -96,8 +96,8 @@ static inline bool NameHas(StringPoolEntry* const& name, const char* str) {
 }
 
 static inline bool IsDoorLife(UnkItemLife_l8e0f30* self) {
-    auto* obj = reinterpret_cast<base::reflection::UnkReflObject*>(self);
-    return fn_710009d50c(obj->vf_0x0(), fn_71008cb078());
+    auto* obj = reinterpret_cast<base::reflection::ReflectedObject*>(self);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71008cb078());
 }
 
 void fn_71008e0f30(UnkItemLife_l8e0f30* self) {

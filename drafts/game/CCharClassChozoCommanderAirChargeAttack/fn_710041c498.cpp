@@ -30,8 +30,8 @@ struct UnkAirChargeAttack_l41c498 {
 f32 fn_710041c498(UnkAirChargeAttack_l41c498* self, UnkActor* actor) {
     f32 range = self->range;
     if (actor) {
-        auto* component = static_cast<base::reflection::UnkReflObject*>(actor->field_0x240);
-        if (component && fn_710009d50c(component->vf_0x0(), fn_710044e708())) {
+        auto* component = static_cast<base::reflection::ReflectedObject*>(actor->field_0x240);
+        if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708())) {
             void* tracked = actor->field_0x1f8;
             if (tracked) {
                 f32* heights = reinterpret_cast<UnkAirChargeCommander_l41c498*>(component)->field_0x15d1c;

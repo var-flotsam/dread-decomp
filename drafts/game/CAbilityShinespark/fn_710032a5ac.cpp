@@ -81,7 +81,7 @@ struct UnkBody_l32a5ac {
 
 struct UnkColliderLink_l32a5ac {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;  // 0x10
+    base::reflection::ReflectedObject* object;  // 0x10
 };
 
 struct UnkCollider_l32a5ac {
@@ -144,8 +144,8 @@ void fn_710032ad30(UnkAbilityShinespark_l32a5ac* self, UnkContact_l32a5ac* conta
                    bool along_y, bool along_x, const UnkVec3_l32a5ac* point, const UnkBox_l32a5ac* box,
                    UnkContactPoint_l32a5ac* hit);
 
-static inline bool IsTileGroup(base::reflection::UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), fn_7100ca0484());
+static inline bool IsTileGroup(base::reflection::ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484());
 }
 
 void fn_710032a5ac(UnkAbilityShinespark_l32a5ac* self, UnkContactPoint_l32a5ac* hit, void* unused_a,
@@ -177,11 +177,11 @@ void fn_710032a5ac(UnkAbilityShinespark_l32a5ac* self, UnkContactPoint_l32a5ac* 
 
     bool slow = Length(contact->velocity) < 50.0f;
     if (!slow && static_cast<UnkShinesparkOwner_l32a5ac*>(self->component->field_0x30)->field_0x1f8) {
-        base::reflection::UnkReflObject* object = hit->collider->link->object;
+        base::reflection::ReflectedObject* object = hit->collider->link->object;
         if ((!object || !IsTileGroup(object)) && contact->count != 0) {
             UnkContactPoint_l32a5ac* end = contact->points + contact->count;
             for (UnkContactPoint_l32a5ac* p = contact->points; p != end; ++p) {
-                base::reflection::UnkReflObject* other = p->collider->link->object;
+                base::reflection::ReflectedObject* other = p->collider->link->object;
                 if (!other || !IsTileGroup(other))
                     continue;
                 UnkQueryObj* tile = fn_7100ca2048(other, &p->pos, 1);

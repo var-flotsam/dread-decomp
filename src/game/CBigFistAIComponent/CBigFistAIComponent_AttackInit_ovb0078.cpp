@@ -24,7 +24,7 @@ extern "C" void __cxa_guard_release(u64* guard);
 struct UnkStruct_710117af10;
 struct UnkCls_710117af10;
 
-struct UnkBigFistAttack2_ovb0078 : base::reflection::UnkReflObject {
+struct UnkBigFistAttack2_ovb0078 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x50];
     bool field_0x58;
 };
@@ -58,7 +58,7 @@ extern UnkGuardedId_ovb0078 g_unk_71726c1108 __attribute__((visibility("hidden")
 void CBigFistAIComponent_FlagAttackWhileInAttackInit(UnkBigFistAI2_ovb0078* self, void* arg0, void* arg1) {
     fn_71011088ec(self, arg0, arg1);
     UnkBigFistAttack2_ovb0078* attack = self->owner->field_0x278->field_0x1a0;
-    if (!attack || !fn_710009d50c(attack->vf_0x0(), fn_71003e05e0())) {
+    if (!attack || !fn_710009d50c(attack->refl_GetDynamicClass(), fn_71003e05e0())) {
         self->field_0x14a28 = true;
         return;
     }

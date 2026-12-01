@@ -12,7 +12,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLinkOwner_ain;
 struct UnkListener_ain;
@@ -21,7 +21,7 @@ void fn_71006f5630(void* source, UnkWeakHandle** slot);
 
 struct UnkNavOwner_b0129 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x60];
     void* field_0x258;
 };
@@ -44,9 +44,9 @@ static inline UnkWeakHandle** Slot(UnkNavLinks_b0129* self, u32 offset) {
 // its object at +0x258 now point at.
 bool CAINavigationComponent_RelinkOwnerListeners(UnkNavLinks_b0129* self) {
     void* link0 = self->link0;
-    UnkReflObject* movement = self->owner->movement;
+    ReflectedObject* movement = self->owner->movement;
     if (movement)
-        movement = fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+        movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     if (UnkWeakHandle* handle = self->handle0) {
         if (handle->target) {
             fn_71010cb2fc(handle->target, link0);

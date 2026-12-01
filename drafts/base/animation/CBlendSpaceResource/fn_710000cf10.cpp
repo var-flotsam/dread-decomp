@@ -57,7 +57,7 @@ static inline void ReadEntry(UnkReflValue* out, UnkValueEntry* e) {
 }
 
 // NON_MATCHING(minor): two argument-register moves (x20/x21) at the top are in the other order
-UnkReflValue fn_710000cf10(void* holder, const base::reflection::UnkReflAttrKey& attr_key, bool use_parent) {
+UnkReflValue fn_710000cf10(void* holder, const base::reflection::AttributeKey& attr_key, bool use_parent) {
     const u64* key = (const u64*)&attr_key;
     UnkBlendSpaceHolder* self = (UnkBlendSpaceHolder*)holder;
     UnkReflValue result;

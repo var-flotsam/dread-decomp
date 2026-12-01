@@ -23,18 +23,11 @@ struct UnkCondition523 {
 };
 
 u32 fn_710039f628(UnkCondition523* self) {
-    if (self->owner == nullptr) {
-        return 0;
+    if (self->owner != nullptr) {
+        self->inner = self->owner->inner;
+        if (self->inner != nullptr && self->inner->field_0x3e && !self->inner->field_0x14674) {
+            return 1;
+        }
     }
-    UnkInner523* inner = self->owner->inner;
-    self->inner = inner;
-    if (inner == nullptr || !inner->field_0x3e) {
-        return 0;
-    }
-    if (inner->field_0x14674) {
-        return 0;
-    }
-    u32 yes = 1;
-    asm("" : "+r"(yes));
-    return yes;
+    return 0;
 }

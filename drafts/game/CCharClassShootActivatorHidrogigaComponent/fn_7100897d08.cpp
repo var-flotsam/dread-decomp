@@ -17,7 +17,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern u64 g_unk_710164af00;
 
@@ -27,7 +27,7 @@ struct UnkHydrogigaPhase_l897d08 {
     s32 state;
 };
 
-struct UnkHydrogigaAI_l897d08 : UnkReflObject {
+struct UnkHydrogigaAI_l897d08 : ReflectedObject {
     u8 pad_0x8[0x14cb0];
     UnkHydrogigaPhase_l897d08* phase;  // 0x14cb8
 };
@@ -35,7 +35,7 @@ static_assert(__builtin_offsetof(UnkHydrogigaAI_l897d08, phase) == 0x14cb8, "lay
 
 struct UnkBossActor_l897d08 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkBossHolder_l897d08 {
@@ -160,8 +160,8 @@ bool fn_7100897d08(UnkHidrogigaActivator_l897d08* self, UnkShot_l897d08* shot) {
     f32 max_charge = self->max_charge;
     if (UnkBossHolder_l897d08* holder = *reinterpret_cast<UnkBossHolder_l897d08**>(Manager_l897d08() + 0x100)) {
         if (UnkBossActor_l897d08* actor = holder->actor) {
-            if (UnkReflObject* ai = actor->ai) {
-                if (fn_710009d50c(ai->vf_0x0(), fn_71005ba098())) {
+            if (ReflectedObject* ai = actor->ai) {
+                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ba098())) {
                     UnkHydrogigaPhase_l897d08* phase = static_cast<UnkHydrogigaAI_l897d08*>(ai)->phase;
                     if (!phase || phase->state != 2)
                         max_charge *= 0.99f;

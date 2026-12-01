@@ -405,7 +405,7 @@ struct UnkManager;
 
 struct UnkCentralLinkEntity_b0230 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkCentralLinkNode_b0230 {
@@ -423,11 +423,11 @@ struct UnkCentralRegistered_b0230 {
 };
 
 // The linked entity's Emmy AI component, if it has one.
-static inline base::reflection::UnkReflObject* LinkedEmmyAI_b0230(UnkCentralRegistered_b0230* self) {
+static inline base::reflection::ReflectedObject* LinkedEmmyAI_b0230(UnkCentralRegistered_b0230* self) {
     if (UnkCentralLinkNode_b0230* link = self->link) {
         if (UnkCentralLinkEntity_b0230* entity = link->entity) {
-            if (base::reflection::UnkReflObject* ai = entity->ai) {
-                if (fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+            if (base::reflection::ReflectedObject* ai = entity->ai) {
+                if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
                     return ai;
             }
         }
@@ -455,10 +455,10 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
     fn_71004f3cf0(set, slot);
     u32 mode = self->mode;
     if (mode - 2 < 2 || mode == 0) {
-        if (base::reflection::UnkReflObject* ai = LinkedEmmyAI_b0230(self))
+        if (base::reflection::ReflectedObject* ai = LinkedEmmyAI_b0230(self))
             fn_7100541e34(reinterpret_cast<char*>(ai), true);
     } else if (mode == 1) {
-        if (base::reflection::UnkReflObject* ai = LinkedEmmyAI_b0230(self)) {
+        if (base::reflection::ReflectedObject* ai = LinkedEmmyAI_b0230(self)) {
             fn_7100541e34(reinterpret_cast<char*>(ai), false);
             fn_7100541690(reinterpret_cast<char*>(ai), true);
         }

@@ -23,7 +23,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkTunable;
 using unk_flag_list::UnkFlagListKey;
 
@@ -44,7 +44,7 @@ void fn_710116a168(void* target, void* key);
 
 struct UnkFanBombEntry_ovb0122 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
 };
 
 struct UnkFanBombList_ovb0122 {
@@ -92,11 +92,11 @@ struct UnkKraidBombMovement_l5fdb80 {
 
 struct UnkKraidNodeMap_l5fdb80 {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     u64* keys;               // 0x80
     u32 count;               // 0x88
 
-    UnkReflObject** Find(const u64& key) {
+    ReflectedObject** Find(const u64& key) {
         for (u64 i = 0; i != count; ++i) {
             if (keys[i] == key)
                 return &values[i];
@@ -190,11 +190,11 @@ static_assert(__builtin_offsetof(UnkKraidAI_l5fdb80, damageTimer) == 0x14a10, "l
 // The layer node under g_unk_71726f3798 in the tree, when it is a CLayerNode.
 static inline UnkLayerNode* FindLayer_l5fdb80(UnkKraidTree_l5fdb80* tree) {
     UnkKraidNodeMap_l5fdb80* map = tree->map;
-    UnkReflObject** it = map->Find(g_unk_71726f3798);
-    UnkReflObject* layer = nullptr;
+    ReflectedObject** it = map->Find(g_unk_71726f3798);
+    ReflectedObject* layer = nullptr;
     if (it != map->values + map->count) {
-        if (UnkReflObject* node = *it)
-            layer = fn_710009d50c(node->vf_0x0(), fn_71002e43a4()) ? node : nullptr;
+        if (ReflectedObject* node = *it)
+            layer = fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4()) ? node : nullptr;
     }
     return reinterpret_cast<UnkLayerNode*>(layer);
 }

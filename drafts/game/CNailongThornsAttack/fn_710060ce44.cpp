@@ -24,7 +24,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayerMovementCache;
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
@@ -105,7 +105,7 @@ static inline void FlatToVec3(UnkVec3f* out, const CVector2D& v) {
     out->z = 0.0f;
 }
 
-struct UnkThornAI_l60ce44 : UnkReflObject {
+struct UnkThornAI_l60ce44 : ReflectedObject {
     u8 pad_0x8[0x14868];
     UnkThornNode_l60ce44* nodes;  // 0x14870
     u32 node_count;               // 0x14878
@@ -121,7 +121,7 @@ struct UnkThornsActor_l60ce44 {
     u8 pad_0x94[0x194];
     void* model;  // 0x228
     u8 pad_0x230[0x10];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x130];
     u32 collision_mask;  // 0x378
 };
@@ -158,7 +158,7 @@ struct UnkThornCollider_l60ce44 {
 struct UnkThornMovement_l60ce44 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f dir;  // 0x40
     u8 pad_0x4c[0x590];
@@ -213,8 +213,8 @@ static inline bool Differs(f32 a, f32 b) {
 }
 
 void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
-    UnkReflObject* ai_object = self->owner->ai;
-    UnkThornAI_l60ce44* ai = fn_710009d50c(ai_object->vf_0x0(), fn_710061f464())
+    ReflectedObject* ai_object = self->owner->ai;
+    UnkThornAI_l60ce44* ai = fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464())
                                  ? static_cast<UnkThornAI_l60ce44*>(ai_object)
                                  : nullptr;
     UnkThornNode_l60ce44* end = ai->nodes + ai->node_count;
@@ -249,7 +249,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
 
         UnkThornMovement_l60ce44* movement = fn_710060d778(thorn);
         if (!movement || !movement->char_class ||
-            !fn_710009d50c(movement->char_class->vf_0x0(), fn_71006227bc()))
+            !fn_710009d50c(movement->char_class->refl_GetDynamicClass(), fn_71006227bc()))
             continue;
         movement->field_0x5dc = ai->mode;
         movement->dir = dir;

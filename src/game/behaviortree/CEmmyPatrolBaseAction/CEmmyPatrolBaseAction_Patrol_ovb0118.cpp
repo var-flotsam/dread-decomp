@@ -74,7 +74,7 @@ struct UnkPatrolCallback_ovb0118 {
     void (*fn)(UnkPatrolBase_ovb0118*);
 };
 
-struct UnkEmmyAI_ovb0118 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_ovb0118 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146c8];
     UnkEmmyPatrol_ovb0118 patrol;  // 0x146d0
     u8 pad_0x14748[0x18];
@@ -130,7 +130,7 @@ void fn_7100516474(UnkPatrolBase_ovb0118* self);
 
 static inline UnkEmmyAI_ovb0118* EmmyAI(UnkPatrolBase_ovb0118* self) {
     UnkEmmyAI_ovb0118* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return ai;
     return nullptr;
 }

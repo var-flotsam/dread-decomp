@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 // As src/game/CQuetzoaAIComponent/CQuetzoaAIComponent_Dodge_A3_b76.cpp declares them.
@@ -60,7 +60,7 @@ struct UnkQuetzoaOwner_l646760 {
     u8 pad_0x0[0x38];
     UnkXform xform;  // 0x38
     u8 pad_0x9c[0x240 - 0x38 - sizeof(UnkXform)];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
 };
@@ -167,10 +167,10 @@ void fn_7100646760(UnkQuetzoaFollowInPath_l646760* self) {
     f32 forward = self->owner->xform.GetMatrix().m[2];
     self->facing = static_cast<f32>((forward > 0.0f) - (forward < 0.0f));
 
-    UnkReflObject* o = self->owner->ai;
+    ReflectedObject* o = self->owner->ai;
     if (!o)
         return;
-    auto* ai = reinterpret_cast<UnkQuetzoaAI_l646760*>(fn_710009d50c(o->vf_0x0(), fn_7100649630()) ? o : nullptr);
+    auto* ai = reinterpret_cast<UnkQuetzoaAI_l646760*>(fn_710009d50c(o->refl_GetDynamicClass(), fn_7100649630()) ? o : nullptr);
     if (!ai)
         return;
     void* navigation = self->owner->navigation;

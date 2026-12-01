@@ -36,7 +36,7 @@ struct UnkEmmyGoal_l515904 {
     u32 field_0x8;
 };
 
-struct UnkEmmyAI_l515904 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l515904 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1258];
     CBlackboard blackboard;  // 0x1260
     u8 pad_after_blackboard[0x14b48 - 0x1260 - sizeof(CBlackboard)];
@@ -104,7 +104,7 @@ void fn_7100552d78(UnkEmmyAI_l515904* ai, const UnkEmmyGoal_l515904* goal);
 
 static inline UnkEmmyAI_l515904* EmmyAI(UnkPatrolUpdate_l515904* self) {
     UnkEmmyAI_l515904* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return ai;
     return nullptr;
 }

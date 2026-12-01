@@ -201,8 +201,8 @@ struct UnkBox;
 // ---- reflection casts ----
 
 template <const base::reflection::CClass* (*GetClass)()>
-static inline base::reflection::UnkReflObject* CastTo_b0117(base::reflection::UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), GetClass()) ? obj : nullptr;
+static inline base::reflection::ReflectedObject* CastTo_b0117(base::reflection::ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), GetClass()) ? obj : nullptr;
 }
 
 // The ratio-scaled speed: the speed times the ratio clamped to [0, 1], blended against zero.
@@ -217,7 +217,7 @@ static inline f32 ScaledSpeed_b0117(f32 speed, f32 t) {
 
 struct UnkAutsharpSpawnSlot_b0117 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 // ---- the effect parameter blocks ----
@@ -388,7 +388,7 @@ void fn_71003c9eac(UnkAutsharpAI_b0117* self, bool flag) {
 struct UnkAutsharpAI_b61a2;
 void fn_71003ca540(UnkAutsharpAI_b61a2* self, bool on);
 void fn_71003ca6e4(UnkAutsharpAI_b0117* self, f32 dt, f32 speed);
-void fn_7100a145a8(base::reflection::UnkReflObject* spawn_point);
+void fn_7100a145a8(base::reflection::ReflectedObject* spawn_point);
 
 void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     f32 speed = self->tuning->GetSpeed(self->owner) * self->field_0x1472c;
@@ -401,7 +401,7 @@ void fn_71003c9fd8(UnkAutsharpAI_b0117* self, f32 dt) {
     if (self->state != 2)
         self->state = 2;
     fn_71003c9eac(self, true);
-    base::reflection::UnkReflObject* spawn = nullptr;
+    base::reflection::ReflectedObject* spawn = nullptr;
     auto* slot = static_cast<UnkAutsharpSpawnSlot_b0117*>(self->owner->field_0x398);
     if (slot && slot->field_0x10)
         spawn = CastTo_b0117<fn_7100a13bd0>(slot->field_0x10);

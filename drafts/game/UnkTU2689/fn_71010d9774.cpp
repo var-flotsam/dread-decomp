@@ -40,7 +40,7 @@ struct UnkSmartObjectUserB;
 UnkSmartObjectUserB* fn_7100a81ed0(UnkSmartObjectActor* actor);
 
 struct UnkCollisionObj_b0204 {
-    base::reflection::UnkReflObject base;
+    base::reflection::ReflectedObject base;
     u8 pad_0x8[0x28];
     void* field_0x30;
 };
@@ -58,13 +58,13 @@ struct UnkRefHolder_b0204 {
 
 struct UnkHolderArg_b0204 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 bool fn_71010d9774(UnkRefHolder_b0204* self, UnkHolderArg_b0204* arg, bool flag) {
     if (arg) {
-        base::reflection::UnkReflObject* c = arg->field_0x10;
-        if (c && fn_710009d50c(c->vf_0x0(), fn_710085fc44())) {
+        base::reflection::ReflectedObject* c = arg->field_0x10;
+        if (c && fn_710009d50c(c->refl_GetDynamicClass(), fn_710085fc44())) {
             UnkUserB_b0204* user = reinterpret_cast<UnkUserB_b0204*>(fn_7100a81ed0(reinterpret_cast<UnkSmartObjectActor*>(reinterpret_cast<UnkCollisionObj_b0204*>(c)->field_0x30)));
             if (user) {
                 if (user->field_0x30)

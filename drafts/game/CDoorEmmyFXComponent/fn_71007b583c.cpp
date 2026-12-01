@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkDoorEmmyFX;
 
@@ -54,7 +54,7 @@ struct UnkShakePart_b583c {
 
 struct UnkDoorEmmyEntry_b583c {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkDoorEmmyFX_b583c {
@@ -110,10 +110,10 @@ static inline void ResetOthers() {
         UnkDoorEmmyEntry_b583c* entry = static_cast<UnkDoorEmmyEntry_b583c*>(*it);
         if (!entry)
             continue;
-        UnkReflObject* object = entry->component;
+        ReflectedObject* object = entry->component;
         if (!object)
             continue;
-        const CType* type = object->vf_0x0();
+        const CType* type = object->refl_GetDynamicClass();
         fn_71007b55e4();
         if (!fn_710009d50c(type, &g_unk_717271a6f8) || fn_710024fbc8(object))
             continue;

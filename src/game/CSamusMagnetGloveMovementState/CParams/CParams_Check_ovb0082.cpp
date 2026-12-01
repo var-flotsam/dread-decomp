@@ -4,6 +4,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
@@ -11,7 +12,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern UnkTunable g_unk_717273c650;
 struct UnkAirMoveState_B71a6;
 struct UnkAirWords_B71a6;
 struct UnkAirRequest_B71a6;

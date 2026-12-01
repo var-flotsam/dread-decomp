@@ -19,7 +19,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int rand();
 
@@ -281,9 +281,9 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     }
 
     s32 r = rand();
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkGoliathXAI_l584ab8* goliath =
-        ai && fn_710009d50c(ai->vf_0x0(), fn_7100587ee4()) ? reinterpret_cast<UnkGoliathXAI_l584ab8*>(ai) : nullptr;
+        ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100587ee4()) ? reinterpret_cast<UnkGoliathXAI_l584ab8*>(ai) : nullptr;
     UnkAIReach reach = fn_7100977b90(fn_7100d7c990(self->owner)->field_0x1f8);
     (void)reach;
     if (!goliath)

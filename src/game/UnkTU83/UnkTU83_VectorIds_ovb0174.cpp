@@ -650,7 +650,7 @@ void fn_71000a4598(UnkVersionRegistry* self_) {
 // ---- registry set-up (fn_71000a497c) ----
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrs;
+using base::reflection::Attributes;
 using base::reflection::UnkReflValue;
 
 struct UnkVersionRegistry;
@@ -687,7 +687,7 @@ struct UnkRegisteredType_b0174 {
     virtual void vf_0x20();
 };
 
-// Values and their keys' names side by side, as src/base/reflection/UnkReflAttrs.cpp has it.
+// Values and their keys' names side by side, as src/base/reflection/Attributes.cpp has it.
 struct UnkReflAttrsMap_b0174 {
     UnkReflValue* values;
     CStrId* keys;

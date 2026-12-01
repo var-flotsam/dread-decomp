@@ -10,7 +10,7 @@
 struct UnkContainer_71011da0c0;
 
 struct UnkChildNode_71011da0c0 {
-    base::reflection::UnkReflObject* value;
+    base::reflection::ReflectedObject* value;
     UnkChildNode_71011da0c0* next;
 };
 
@@ -24,10 +24,10 @@ struct UnkContainer_71011da0c0 {
 void fn_71011da0c0(UnkContainer_71011da0c0* self, bool flag) {
     self->flag_0x18a = flag;
     for (UnkChildNode_71011da0c0* n = self->head; n; n = n->next) {
-        base::reflection::UnkReflObject* c = n->value;
+        base::reflection::ReflectedObject* c = n->value;
         if (!c)
             continue;
-        const base::reflection::CType* t = c->vf_0x0();
+        const base::reflection::CType* t = c->refl_GetDynamicClass();
         fn_71011d7b84();
         if (fn_710009d50c(t, reinterpret_cast<const base::reflection::CType*>(g_unk_7172a0f120)))
             fn_71011da0c0(reinterpret_cast<UnkContainer_71011da0c0*>(c), flag);

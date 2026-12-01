@@ -21,7 +21,7 @@ struct UnkUnusedArg_b49 : UnkLeftoverReg {};
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPoolOwner_b0231;
 UnkPowerUpLifeEntry_b52* fn_710119e5b8(UnkUnusedArg_b49, UnkPoolOwner_b0231* owner);
-base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
+base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 void fn_710119dff8(UnkSubAreaGuiCache* self, UnkCountedResource* def, bool flag);
 
 namespace {
@@ -164,7 +164,7 @@ void fn_710119dff8(UnkSubAreaGuiCache* cache, UnkCountedResource* resource, bool
         for (CStrId* it = def->children, *end = it + def->child_count; it != end; ++it) {
             if (self->Contains(it))
                 continue;
-            if (base::reflection::UnkReflObject* child = fn_7101193ee0(g_unk_71726a0220, it))
+            if (base::reflection::ReflectedObject* child = fn_7101193ee0(g_unk_71726a0220, it))
                 fn_710119dff8(cache, reinterpret_cast<UnkCountedResource*>(child), true);
         }
     }

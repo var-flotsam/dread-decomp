@@ -21,7 +21,7 @@ struct UnkTileQuery_A3_b67 {
 
 struct UnkTileHitLink1_A3_b67 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
 struct UnkTileHitLink0_A3_b67 {
     u8 pad_0x0[0x10];
@@ -48,8 +48,8 @@ struct UnkEmmyAttackComponent_A3_b67 {
 bool fn_7101137df8(UnkEmmyAttackComponent_A3_b67* self, UnkTileHit_A3_b67* hit);
 
 bool fn_710056ace0(UnkEmmyAttackComponent_A3_b67* self, UnkTileHit_A3_b67* hit) {
-    base::reflection::UnkReflObject* group = hit->link->link->object;
-    if (!group || !fn_710009d50c(group->vf_0x0(), fn_7100ca0484()))
+    base::reflection::ReflectedObject* group = hit->link->link->object;
+    if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return fn_7101137df8(self, hit);
     void* part = self->owner->field_0x260;
     if (part && !fn_710113d83c(part)) {

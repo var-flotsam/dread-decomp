@@ -14,7 +14,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 f32 fn_7100da9260(UnkManager_71726af468* self);
 struct UnkWarriorXAI_ovb0092;
@@ -44,7 +44,7 @@ struct UnkWarriorXPlayer_ovb0092 {
         reinterpret_cast<void (*)(UnkWarriorXPlayer_ovb0092*)>((*reinterpret_cast<void***>(this))[0x178 / 8])(this);
     }
     u8 pad_0x8[0x198];
-    UnkReflObject* attack;  // 0x1a0
+    ReflectedObject* attack;  // 0x1a0
 };
 
 struct UnkWarriorXOwner_ovb0092 {
@@ -65,8 +65,8 @@ void fn_710048f3c4(UnkWarriorXAI_ovb0092* self) {
     if (fn_7100da9260(Manager_ovb0092()) != 0.0f) {
         UnkWarriorXPlayer_ovb0092* player = self->owner->player;
         bool grabbing = false;
-        if (UnkReflObject* attack = player->attack)
-            grabbing = fn_710009d50c(attack->vf_0x0(), fn_7100486188());
+        if (ReflectedObject* attack = player->attack)
+            grabbing = fn_710009d50c(attack->refl_GetDynamicClass(), fn_7100486188());
         if (player && !grabbing) {
             fn_710048ecbc(reinterpret_cast<UnkSelf_710048ecbc*>(self));
             self->owner->player->vf_0x178();

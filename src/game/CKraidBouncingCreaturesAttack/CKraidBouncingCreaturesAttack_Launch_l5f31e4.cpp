@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -73,7 +73,7 @@ struct UnkKraidCreature_l5f31e4 {
 struct UnkKraidCreatureMovement_l5f31e4 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x40 - 0x18];
     UnkVec3f direction;  // +0x40
     u8 pad_0x4c[0x7c - 0x4c];
@@ -154,7 +154,7 @@ void CKraidBouncingCreaturesAttack_LaunchNextPatternCreature(UnkKraidBouncingAtt
         creature->SetAngle(&g_unk_710164a150, true);
         UnkKraidCreatureMovement_l5f31e4* movement = fn_71005f34a8(creature);
         if (movement && movement->field_0x10 &&
-            fn_710009d50c(movement->field_0x10->vf_0x0(), fn_7100602884())) {
+            fn_710009d50c(movement->field_0x10->refl_GetDynamicClass(), fn_7100602884())) {
             movement->field_0x570 = false;
             movement->field_0x7c = launch->field_0xc;
             movement->speed = 3700.0f;

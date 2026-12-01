@@ -1,8 +1,9 @@
 // Unit 2647 (sound::CAudioPreset): builds a preset as a copy of another: the asset base is copied, the
-// members get their defaults, then the other's values are assigned over them. Names and layouts are
-// placeholders.
+// members get their defaults, then the other's values are assigned over them; and the default
+// constructor (fn_7101041d34). Names and layouts are placeholders.
 #include <new>
 
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2647.h"
@@ -110,4 +111,15 @@ void fn_7101036fb8(void* value, const void* arg) {
     to.field_0x5c7 = from.field_0x5c7;
     to.field_0x5c8 = from.field_0x5c8;
     to.field_0x5c9 = from.field_0x5c9;
+}
+
+// Builds a preset with its defaults; `arg` is not read.
+void fn_7101041d34(void* value, const void* arg) {
+    auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
+    fn_7100016ad8(self);
+    self->vtable = g_unk_7101cac748 + 0x10;
+    new (&self->id_a) CStrId(PresetIds_l036fb8().field_0x14e0);
+    new (&self->id_b) CStrId(base::global::CStrId::Empty());
+    fn_7101036a9c(reinterpret_cast<UnkPathIdTable_710103c4e8*>(self->items));
+    new (&self->settings) UnkPresetSettings_l036fb8;
 }

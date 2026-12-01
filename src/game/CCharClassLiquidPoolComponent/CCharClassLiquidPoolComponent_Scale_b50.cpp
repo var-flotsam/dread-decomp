@@ -8,7 +8,7 @@
 
 struct UnkStruct_7100233684;
 namespace base::reflection {
-class UnkReflObject;
+class ReflectedObject;
 }
 
 struct UnkLiquidModel {

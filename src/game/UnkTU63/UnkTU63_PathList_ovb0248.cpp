@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkFilePathList_b0248.h"
 #include "game/UnkListedPath_b0248.h"
 #include "game/UnkRegistryHandler_b0248.h"
 #include "game/UnkRegistryNode_b0248.h"
@@ -26,26 +27,6 @@ union UnkPairSlot_b0248 {
     UnkStrIdPathPair pair;
     UnkPairSlot_b0248() {}
     ~UnkPairSlot_b0248() {}
-};
-
-struct UnkFilePathList_b0248 : base::UnkVtableList<UnkListedPath_b0248> {
-    UnkFilePathList_b0248() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_b0248() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath_b0248* n = head; n;) {
-            UnkListedPath_b0248* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
-            n = next;
-        }
-    }
 };
 
 // A node of a list of id and path pairs.

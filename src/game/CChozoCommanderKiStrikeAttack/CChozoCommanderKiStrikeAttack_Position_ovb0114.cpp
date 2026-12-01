@@ -9,7 +9,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKiStrikeAI3_ovb0114 {
     u8 pad_0x0[0x15ed0];
@@ -45,8 +45,8 @@ static inline f32 Sign(f32 v) {
 // (fn_71010fc778) while that is under the definition's minimum; otherwise at the target's x side
 // distance (from fn_71010fc39c's x), when that reaches the minimum. False when there is none.
 bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114* self, UnkVec3f* out) {
-    UnkReflObject* obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_710044e708()))
+    ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;
     if (reinterpret_cast<UnkKiStrikeAI3_ovb0114*>(obj)->field_0x15ed0)
         return false;

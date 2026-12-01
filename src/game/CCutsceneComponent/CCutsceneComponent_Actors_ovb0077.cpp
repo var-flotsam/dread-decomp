@@ -252,13 +252,13 @@ base::global::CRntVector<Entry>* fn_71007ac6c8(base::global::CRntVector<Entry>* 
     return self;
 }
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkElem_0x88;
 
 struct UnkStruct_71002334fc;
 
-struct UnkCutsceneActorObject_ovb0077 : UnkReflObject {
+struct UnkCutsceneActorObject_ovb0077 : ReflectedObject {
     u8 pad_0x8[0x28];
     base::global::CStrId name;  // 0x30
     u8 pad_0x38[0x17b];
@@ -328,7 +328,7 @@ struct UnkCutsceneRecord_ovb0077 {
         bool enabled;
     } * object;  // 0x10
     u8 pad_0x18[0x8];
-    UnkReflObject* key;  // 0x20
+    ReflectedObject* key;  // 0x20
     u8 pad_0x28[0x8];
 };
 
@@ -407,7 +407,7 @@ void fn_71007a95f8(UnkCutsceneComponent_ovb0077* self, u32 index, bool flag, boo
     if (!actor)
         return;
     fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(actor), f);
-    UnkReflObject* entity = fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()) ? actor : nullptr;
+    ReflectedObject* entity = fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()) ? actor : nullptr;
     if (alt)
         fn_71011991c4(g_unk_7101d47330, entity);
     else
@@ -421,7 +421,7 @@ void CCutsceneComponent_ResetActorsAndReleaseRecords(UnkCutsceneComponent_ovb007
     if (self->has_main_actor) {
         if (UnkCutsceneActorObject_ovb0077* actor = Target(self->main_actor)) {
             fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(actor), false);
-            UnkReflObject* entity = fn_710009d50c(actor->vf_0x0(), fn_7100d70c20()) ? actor : nullptr;
+            ReflectedObject* entity = fn_710009d50c(actor->refl_GetDynamicClass(), fn_7100d70c20()) ? actor : nullptr;
             fn_7101198450(g_unk_7101d47330, entity);
         }
     }

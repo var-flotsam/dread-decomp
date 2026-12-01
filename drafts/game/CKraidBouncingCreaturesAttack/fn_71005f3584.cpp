@@ -11,9 +11,9 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_71005fd848(UnkReflObject* kraid);
+bool fn_71005fd848(ReflectedObject* kraid);
 
 struct UnkKraidBouncingList_l5f3584 {
     u8 pad_0x0[0x8];
@@ -30,7 +30,7 @@ struct UnkKraidBouncingOwner_l5f3584 {
     u8 pad_0x0[0x220];
     void* animation;  // 0x220
     u8 pad_0x228[0x240 - 0x228];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkKraidBouncingSet_l5f3584 {
@@ -81,8 +81,8 @@ start:
         return true;
     void* animation = self->owner->animation;
     if (self->slot != self->set->lists[self->index].count) {
-        UnkReflObject* ai = self->owner->ai;
-        UnkReflObject* kraid = ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ? ai : nullptr;
+        ReflectedObject* ai = self->owner->ai;
+        ReflectedObject* kraid = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr;
         if (!fn_71005fd848(kraid)) {
             UnkKraidBouncingList_l5f3584* list = &self->set->lists[self->index];
             auto* entry = static_cast<UnkKraidBouncingEntry_l5f3584*>(

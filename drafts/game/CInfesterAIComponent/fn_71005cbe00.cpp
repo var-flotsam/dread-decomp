@@ -22,7 +22,7 @@
 
 using base::global::CStrId;
 using base::math::CVector2D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayerMovementCache;
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
@@ -34,9 +34,9 @@ Vec2* CNavMesh_GetVertex(Mesh* mesh, u16 index);
 // The next side along the mesh from side `side` of `cell`, in the given direction.
 bool fn_710027c460(UnkNavMesh* mesh, u16 cell, u8 side, bool forward, const CVector2D* extents, u32 flags,
                    u16* out_cell, u8* out_side);
-u32 fn_7100413fd0(UnkReflObject* ai);
+u32 fn_7100413fd0(ReflectedObject* ai);
 
-base::reflection::UnkReflObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
+base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 struct UnkActorDefEntry345;
 struct UnkActorDef345;
 UnkActorDefEntry345* fn_7100255334(const UnkActorDef345* self, const u64* id);
@@ -134,7 +134,7 @@ struct UnkInfesterBallAI_l5cbe00 {
 
 struct UnkInfesterAISlot_l5cbe00 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // +0x10
+    ReflectedObject* component;  // +0x10
 };
 
 struct UnkInfesterOwner_l5cbe00 {
@@ -161,8 +161,8 @@ bool fn_71005cbe00(UnkInfesterSelf_l5cbe00* self, u32 direction, UnkInfesterMove
     if (!body)
         return false;
 
-    UnkReflObject* o = self->owner->ai->component;
-    UnkReflObject* char_ai = o && fn_710009d50c(o->vf_0x0(), fn_7100408b2c()) ? o : nullptr;
+    ReflectedObject* o = self->owner->ai->component;
+    ReflectedObject* char_ai = o && fn_710009d50c(o->refl_GetDynamicClass(), fn_7100408b2c()) ? o : nullptr;
     u32 flags = fn_7100413fd0(char_ai);
     UnkNavMesh* mesh = UnkNavManager()->navmesh;
     u16 cell = *movement->Cell();
@@ -173,13 +173,13 @@ bool fn_71005cbe00(UnkInfesterSelf_l5cbe00* self, u32 direction, UnkInfesterMove
     f32 px = state->pos.x;
     f32 py = state->pos.y;
 
-    UnkReflObject* found = fn_7101193ee0(g_unk_71726a0220, &g_unk_71726ec438);
-    UnkReflObject* char_class = found && fn_710009d50c(found->vf_0x0(), fn_71011abbd4()) ? found : nullptr;
-    UnkReflObject* comp = reinterpret_cast<UnkReflObject*>(
+    ReflectedObject* found = fn_7101193ee0(g_unk_71726a0220, &g_unk_71726ec438);
+    ReflectedObject* char_class = found && fn_710009d50c(found->refl_GetDynamicClass(), fn_71011abbd4()) ? found : nullptr;
+    ReflectedObject* comp = reinterpret_cast<ReflectedObject*>(
         fn_7100255334(reinterpret_cast<const UnkActorDef345*>(char_class), &g_unk_71726ec440));
     if (!comp)
         return false;
-    if (!fn_710009d50c(comp->vf_0x0(), fn_71005cd300()))
+    if (!fn_710009d50c(comp->refl_GetDynamicClass(), fn_71005cd300()))
         return false;
     UnkInfesterBallAI_l5cbe00* ball = reinterpret_cast<UnkInfesterBallAI_l5cbe00*>(comp);
 

@@ -15,11 +15,11 @@ extern "C" int rand();
 // Within 0.001 of b.
 #define UNK_NEAR(a, b) ((a) - 0.001f <= (b) && (a) + 0.001f >= (b))
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkRinkaOwner_ovb0267 {
     u8 pad_0x0[0x240];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkRinkaShoot_ovb0267 {
@@ -54,8 +54,8 @@ u32 CRinkaRandomShootAction_PickRandomRinkaTypeForSpawnPoint(UnkRinkaShoot_ovb02
                 return 5;
         }
     }
-    UnkReflObject* comp = self->field_0x18->field_0x240;
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_71004030f4()))
+    ReflectedObject* comp = self->field_0x18->field_0x240;
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_71004030f4()))
         fn_7100405d58(reinterpret_cast<UnkAIComponent*>(comp), self->iSpawnPointIndex, pick);
     return 5;
 }

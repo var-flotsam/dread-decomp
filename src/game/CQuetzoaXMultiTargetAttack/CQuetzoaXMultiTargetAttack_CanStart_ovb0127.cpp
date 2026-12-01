@@ -10,7 +10,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The attack's name id (its data pointer first).
 extern u64 g_unk_71726fa880 __attribute__((visibility("hidden")));  // the default name's data
@@ -74,10 +74,10 @@ static inline bool SameName(const u64& a, const u64& b) {
 
 bool CQuetzoaXMultiTargetAttack_CanStart(CAttack* self, UnkQuetzoaXContext_ovb0127* ctx, u32 mode) {
     bool ok = fn_7100360b84(self, ctx, mode);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
     if (!ai)
         return false;
-    if (!(ok & fn_710009d50c(ai->vf_0x0(), fn_710063efe4())))
+    if (!(ok & fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4())))
         return false;
     if (Lock(reinterpret_cast<UnkQuetzoaXAI_ovb0127*>(ai)->target))
         return false;

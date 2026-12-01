@@ -5,6 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkColliderShapeHolder_b46a3;
+struct UnkColliderShape_b46a3;
+// Gives the shape to the collider, which owns it when `owned` (src/game/logic/collision/CCollider/CCollider_SetShape_b46.cpp).
+void CCollider_SetShape(UnkColliderShapeHolder_b46a3* self, UnkColliderShape_b46a3* shape, bool owned);
 struct UnkPtrArray_ovb0034;
 struct UnkPtrArrays_ovb0034;
 struct UnkMatrix44;

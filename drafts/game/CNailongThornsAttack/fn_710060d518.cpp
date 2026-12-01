@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkShootAttack_b56a3;
 struct UnkNailongAI_b59a4;
@@ -25,7 +25,7 @@ struct UnkNailongAI_l60d518 {
 
 struct UnkThornsActor_l60d518 {
     u8 pad_0x0[0x240];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkThornsOwner_l60d518 {
@@ -47,8 +47,8 @@ struct UnkThornsAttack_l60d518 {
 void fn_710060c1bc(UnkThornsAttack_l60d518* self, u32 state);
 
 static inline UnkNailongAI_l60d518* GetAI(UnkThornsAttack_l60d518* self) {
-    UnkReflObject* component = self->actor->field_0x240;
-    if (component && fn_710009d50c(component->vf_0x0(), fn_710061f464()))
+    ReflectedObject* component = self->actor->field_0x240;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710061f464()))
         return reinterpret_cast<UnkNailongAI_l60d518*>(component);
     return nullptr;
 }

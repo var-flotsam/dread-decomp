@@ -6,7 +6,7 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 char* fn_7100acb144(char* p0);
 char* fn_7100acb148(char* p0);
@@ -24,9 +24,9 @@ struct __attribute__((packed)) UnkWeightListenerList_lac9280 {
 
 struct UnkWeightActivable_lac9280 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;
+    ReflectedObject* object;
     u8 pad_0x18[0x30];
-    UnkReflObject* field_0x48;
+    ReflectedObject* field_0x48;
     UnkWeightListener_lac9280 listener_a;  // 0x50
     u8 pad_0x6c[0x80 - 0x6c];
     void* field_0x80;
@@ -62,8 +62,8 @@ static inline void AddListener(UnkWeightActivable_lac9280* self, UnkWeightListen
 
 bool fn_7100ac9280(UnkWeightActivable_lac9280* self, void* arg) {
     fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* object = self->object;
-    self->field_0x48 = object && fn_710009d50c(object->vf_0x0(), fn_7100ac88e0()) ? object : nullptr;
+    ReflectedObject* object = self->object;
+    self->field_0x48 = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ac88e0()) ? object : nullptr;
     self->field_0x138 = self;
     self->field_0xf0 = self;
     self->field_0xf8 = fn_7100acb148;

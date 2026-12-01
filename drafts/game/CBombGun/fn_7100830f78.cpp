@@ -18,7 +18,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBombAimMovement_ovb0078;
 struct UnkActor;

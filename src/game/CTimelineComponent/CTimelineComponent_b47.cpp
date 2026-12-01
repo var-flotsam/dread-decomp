@@ -6,7 +6,7 @@
 #include "types.h"
 #include "game/UnkComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 
 struct UnkTimelineDefLink {
@@ -14,7 +14,7 @@ struct UnkTimelineDefLink {
     u64 field_0x30;
 };
 
-struct UnkCharClassTimeline : UnkReflObject {
+struct UnkCharClassTimeline : ReflectedObject {
     u8 pad_0x8[0x58 - 8];
     u32 eNextPolicy;
     u8 pad_0x5c[4];
@@ -40,7 +40,7 @@ struct UnkTimelineComponentB47 {
 bool fn_7100a2babc(UnkTimelineComponentB47* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
     UnkCharClassTimeline* object = self->object;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_7100796bc4())) {
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100796bc4())) {
         self->def = object;
         self->field_0x50 = object->field_0x60->field_0x30;
         self->field_0x48 = object->eNextPolicy;

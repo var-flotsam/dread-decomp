@@ -33,11 +33,11 @@ static inline __attribute__((always_inline)) void Register_sc(char* self, u32 of
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 u32 CScorpiusAIComponent_RegisterAttacksFromCharClass(char* self, void* arg) {
     u32 result = fn_71003ac8f4(reinterpret_cast<UnkBossAIComponent*>(self), arg);
-    base::reflection::UnkReflObject* object = *reinterpret_cast<base::reflection::UnkReflObject**>(self + 0x10);
-    base::reflection::UnkReflObject* component = nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_710068f63c()))
+    base::reflection::ReflectedObject* object = *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x10);
+    base::reflection::ReflectedObject* component = nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710068f63c()))
         component = object;
-    *reinterpret_cast<base::reflection::UnkReflObject**>(self + 0x149a0) = component;
+    *reinterpret_cast<base::reflection::ReflectedObject**>(self + 0x149a0) = component;
     Register_sc(self, 0x149a8, fn_710068c850, 0x628);
     Register_sc(self, 0x149e0, fn_710068b828, 0x720);
     Register_sc(self, 0x14a28, fn_710068ada0, 0x820);

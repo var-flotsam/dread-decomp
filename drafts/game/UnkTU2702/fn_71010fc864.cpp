@@ -142,7 +142,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
                 return false;
             if (!handle->target)
                 return false;
-            base::reflection::UnkReflObject* found =
+            base::reflection::ReflectedObject* found =
                 base::reflection::refl_FindTyped<UnkRefl_fn_7100385cd8>(handle->target);
             if (!found)
                 return false;

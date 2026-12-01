@@ -84,7 +84,7 @@ struct UnkPatrolOwner_l38bca4 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
     u8 pad_0x68[0x1f0 - 0x68];
-    base::reflection::UnkReflObject* movement;  // 0x1f0
+    base::reflection::ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x20];
     UnkPatrolBody_l38bca4* body;  // 0x218
     u8 pad_0x220[0x78];
@@ -196,8 +196,8 @@ u32 fn_710038bca4(UnkPatrol_l38bca4* self, f32 dt) {
                                    reinterpret_cast<UnkBigFistLimit_ovb0050*>(min),
                                    reinterpret_cast<UnkBigFistLimit_ovb0050*>(max)))
                     goto check;
-                base::reflection::UnkReflObject* movement = self->owner->movement;
-                if (movement && !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+                base::reflection::ReflectedObject* movement = self->owner->movement;
+                if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
                     movement = nullptr;
                 if (fn_71010cc3a4(movement) != 1)
                     goto check;

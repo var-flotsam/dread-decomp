@@ -16,7 +16,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTakumakuDir_b58 {
     f32 x, y, z;
@@ -106,7 +106,7 @@ struct UnkTakumakuInit_l6cea10 {
     void** vtable;
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
-    UnkReflObject* ai;  // 0x30
+    ReflectedObject* ai;  // 0x30
     s32 state;          // 0x38
     s32 next;           // 0x3c
     UnkTakumakuLink_l6cea10 link;  // 0x40
@@ -127,10 +127,10 @@ struct UnkTakumakuInit_l6cea10 {
 };
 
 // The object when it is a CTakumakuAIComponent.
-static inline UnkReflObject* AsTakumakuAI(UnkReflObject* object) {
+static inline ReflectedObject* AsTakumakuAI(ReflectedObject* object) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), fn_71006d3ba8()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_71006d3ba8()) ? object : nullptr;
 }
 
 // The direction pointing the other way.
@@ -141,7 +141,7 @@ static inline UnkTakumakuDir_b58 Mirrored(const UnkTakumakuDir_b58& d) {
 
 void fn_71006cea10(UnkTakumakuInit_l6cea10* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    self->ai = self->owner ? AsTakumakuAI(static_cast<UnkReflObject*>(self->owner->field_0x240)) : nullptr;
+    self->ai = self->owner ? AsTakumakuAI(static_cast<ReflectedObject*>(self->owner->field_0x240)) : nullptr;
     UnkActor* owner = self->owner;
     void* animation = owner ? owner->field_0x220 : nullptr;
     void* navigation = owner ? owner->field_0x298 : nullptr;

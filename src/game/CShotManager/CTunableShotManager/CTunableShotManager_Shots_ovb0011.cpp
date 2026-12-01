@@ -77,7 +77,6 @@ struct UnkActor;
 struct UnkEntityWithSound;
 struct UnkDropTarget;
 
-UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, f32 start);
 
 // The player's sound calls (src/game/CEntity_2.cpp) and the drop manager's, as called here: with a

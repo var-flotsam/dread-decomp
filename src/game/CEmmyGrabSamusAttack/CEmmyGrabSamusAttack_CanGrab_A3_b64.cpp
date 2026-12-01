@@ -44,8 +44,8 @@ bool fn_71005061d4(UnkGrabCanAttack_A3_b64* self) {
     UnkActor* target = fn_7100d7c990(self->actor);
     if (!target)
         return true;
-    base::reflection::UnkReflObject* ai = static_cast<base::reflection::UnkReflObject*>(self->actor->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->actor->field_0x240);
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return true;
     char* emmy = reinterpret_cast<char*>(ai);
     bool track;

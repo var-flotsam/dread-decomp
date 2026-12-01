@@ -18,7 +18,7 @@
 #include "../../../src/game_s7/UnkPropBagS7.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern const u64 g_unk_710164a660;
 extern __attribute__((visibility("hidden"))) const u8 g_unk_710164a674[];
@@ -176,8 +176,8 @@ void fn_71006a7ee4(UnkShakernautLaser_l6a7ee4* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     fn_710117364c(self->owner->field_0x228, &g_unk_710164a660,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(&self->aim));
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    UnkShakernautAI_l6a7ee4* ai = object && fn_710009d50c(object->vf_0x0(), fn_71006ad0a4())
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    UnkShakernautAI_l6a7ee4* ai = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71006ad0a4())
                                       ? reinterpret_cast<UnkShakernautAI_l6a7ee4*>(object)
                                       : nullptr;
     UnkShakernautLaserState_ovb0037* state = reinterpret_cast<UnkShakernautLaserState_ovb0037*>(self);

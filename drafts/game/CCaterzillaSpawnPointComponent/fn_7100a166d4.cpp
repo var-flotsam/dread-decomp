@@ -13,7 +13,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAutsharpSpawn_la141e8;
 bool fn_710112a558(UnkAutsharpSpawn_la141e8* self);
@@ -21,7 +21,7 @@ bool fn_710112a558(UnkAutsharpSpawn_la141e8* self);
 // The resolved link's weak handle: the entity it holds at +0x10.
 struct UnkCaterzillaLinkHandle_la166d4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* entity;  // 0x10
+    ReflectedObject* entity;  // 0x10
 };
 
 struct UnkCaterzillaSpawn_la166d4 {
@@ -45,7 +45,7 @@ static_assert(__builtin_offsetof(UnkCaterzillaSpawn_la166d4, field_0x3cc) == 0x3
 static_assert(__builtin_offsetof(UnkCaterzillaSpawn_la166d4, links) == 0x438, "layout");
 
 // Resolves the link once (while its state is 1) and returns the entity it holds, or null.
-inline UnkReflObject* CaterzillaLinkEntity_la166d4(UnkCallbackSet_7101a20950& link) {
+inline ReflectedObject* CaterzillaLinkEntity_la166d4(UnkCallbackSet_7101a20950& link) {
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
@@ -77,8 +77,8 @@ bool fn_7100a166d4(UnkCaterzillaSpawn_la166d4* self) {
     result = false;
     for (UnkCallbackSet_7101a20950 *it = self->links.data, *end = it + self->links.count; it != end; ++it) {
         UnkCallbackSet_7101a20950 link(*it);
-        UnkReflObject* entity = CaterzillaLinkEntity_la166d4(link);
-        if (entity && fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()) &&
+        ReflectedObject* entity = CaterzillaLinkEntity_la166d4(link);
+        if (entity && fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()) &&
             fn_7100d7bea0(reinterpret_cast<UnkActor*>(entity), 0)) {
             result = true;
             break;

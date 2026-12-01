@@ -7,6 +7,7 @@
 #include "../CFulmiteBellyMineAIComponent/UnkCentralShapeTest_A3_b70.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/CInfesterBallAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -118,8 +119,6 @@ void fn_71005cffd0(UnkInfesterBallAI_ovb0128* self) {
     roll.velocity[0] = x;
 }
 
-// Sends the event with the given hash (in this unit).
-void fn_71005d1be4(UnkInfesterBallAI_ovb0128* self, u64 hash);
 
 struct UnkInfesterPoint_ovb0128 {
     u8 pad_0x0[0x14];

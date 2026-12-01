@@ -19,7 +19,7 @@
 #include <new>
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEntity;
 struct UnkPlayer;
@@ -43,7 +43,7 @@ struct UnkDropNode_ovb0267 {
 
 struct UnkDropRecord_ovb0267 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 
 struct UnkDropAi_ovb0267 {
@@ -72,7 +72,7 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
             UnkDropNode_ovb0267* node = reinterpret_cast<UnkDropNode_ovb0267*>(record->field_0x10);
             if (node) {
                 UnkEntity* shape = static_cast<UnkEntity*>(event->actor->field_0x228);
-                bool isDrop = fn_710009d50c(reinterpret_cast<UnkReflObject*>(node)->vf_0x0(), fn_71007be344());
+                bool isDrop = fn_710009d50c(reinterpret_cast<ReflectedObject*>(node)->refl_GetDynamicClass(), fn_71007be344());
                 if (shape && isDrop && node->field_0xe8 != &g_string_pool->empty) {
                     UnkMatrix44 m = {};
                     m.m[15] = 1.0f;

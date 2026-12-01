@@ -2,6 +2,9 @@
 
 #include "game/CAttack.h"
 
+// CChozoCommanderAttack's vtable: its subclasses' constructors store it between CAttack's and their own.
+extern void* g_unk_7101a35248[];
+
 struct CChozoCommanderAttack : CAttack {
     ~CChozoCommanderAttack() override;
     u64 field_0x28;

@@ -135,7 +135,7 @@ UnkGunWeapon_l83b0c4* fn_710083b0c4(UnkGunComponent_l83b0c4* self, const char* n
     }
     if (!entry)
         return nullptr;
-    if (!fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(entry)->vf_0x0(), fn_7100096100()))
+    if (!fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(entry)->refl_GetDynamicClass(), fn_7100096100()))
         return nullptr;
     if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(entry), fn_71008570a4()))
         return nullptr;

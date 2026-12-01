@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::math::CVector4D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 
 struct UnkSlotOwner_b0231 {
@@ -86,7 +86,7 @@ struct UnkSource_b0231 {
 struct UnkUpdater_b0231 {
     void** vtable;
     u8 unk_0x8[0x70];
-    UnkReflObject* field_0x78;
+    ReflectedObject* field_0x78;
     u8 field_0x80[0x8];  // the start of an embedded UnkSphere
     f32 field_0x88;
     u8 unk_0x8c[0xc];
@@ -116,10 +116,10 @@ static inline UnkSource_710020c780* Part(UnkSource_b0231* source) {
 // Last, the alpha of the part's first slot is kept at +0x114.
 void fn_71002076d4(UnkUpdater_b0231* self) {
     UnkSource_b0231* source = self->field_0x108;
-    UnkReflObject* obj = self->field_0x78;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* obj = self->field_0x78;
+    ReflectedObject* cast = nullptr;
     if (obj)
-        cast = fn_710009d50c(obj->vf_0x0(), fn_71001b122c()) ? obj : nullptr;
+        cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     fn_71001c09c4(Part(source), cast);
     UnkSource_b0231* s = self->field_0x108;
     self->field_0x88 = s->field_0x28;

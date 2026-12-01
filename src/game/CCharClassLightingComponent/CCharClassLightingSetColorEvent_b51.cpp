@@ -29,7 +29,7 @@ void fn_7100bbd750(UnkLightingSetColorEvent_b51* self, void** target) {
     UnkUnit2186Object* lighting = *target ? fn_71008d5d2c(*target) : nullptr;
     if (!lighting)
         return;
-    u64 id = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(self->light) + 0x30);
+    u64 id = self->light->Key();
     u64 rg = self->color.rg;
     u32 b = self->color.b;
     u32 a = self->color.a;

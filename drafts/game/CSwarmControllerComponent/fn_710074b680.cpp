@@ -12,7 +12,7 @@
 #include "game/UnkTU2560.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Returned through x8, so the original's result type is not trivially copyable.
 struct UnkVec3Result {
@@ -84,7 +84,7 @@ static_assert(sizeof(UnkSwarmGroup_l74b680) == 0x148, "layout");
 
 struct UnkSwarmGroups_l74b680 {
     u8 pad_0x0[0x10];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x38];
     UnkSwarmGroup_l74b680* groups;  // 0x50
     u8 pad_0x58[0xb8];
@@ -219,9 +219,9 @@ void fn_710074b680(UnkSwarmController_l74b680* self, UnkSwarmUnit_l74b680* membe
     self->left_positions.z += pos.z;
 
     UnkSwarmGroups_l74b680* groups = self->Groups();
-    UnkReflObject* owner = groups ? groups->owner : nullptr;
+    ReflectedObject* owner = groups ? groups->owner : nullptr;
     auto* billboard = reinterpret_cast<UnkSwarmBillboard_l74b680*>(
-        owner && fn_710009d50c(owner->vf_0x0(), fn_710072be34()) ? owner : nullptr);
+        owner && fn_710009d50c(owner->refl_GetDynamicClass(), fn_710072be34()) ? owner : nullptr);
     void* manager = g_unk_71726da048;
     if (!manager) {
         manager = fn_71000839a0(0xe0, 0x3f);

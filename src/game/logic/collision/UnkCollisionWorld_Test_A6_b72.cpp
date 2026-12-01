@@ -6,14 +6,14 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-static inline u32 Layers_A6_b72(UnkReflObject* obj) {
+static inline u32 Layers_A6_b72(ReflectedObject* obj) {
     void** vtable = *reinterpret_cast<void***>(obj);
-    return reinterpret_cast<u32 (*)(UnkReflObject*)>(vtable[0x58 / 8])(obj);
+    return reinterpret_cast<u32 (*)(ReflectedObject*)>(vtable[0x58 / 8])(obj);
 }
 
-bool fn_7100d57f44(UnkReflObject* a, UnkReflObject* b, void* c, u32 d) {
+bool fn_7100d57f44(ReflectedObject* a, ReflectedObject* b, void* c, u32 d) {
     if (!a || !b)
         return false;
     u32 la = Layers_A6_b72(a);

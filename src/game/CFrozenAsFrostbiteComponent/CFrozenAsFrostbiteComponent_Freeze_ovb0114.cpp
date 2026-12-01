@@ -29,7 +29,7 @@ extern const base::math::CVector4D g_unk_710164ab98 __attribute__((visibility("h
 struct UnkSlotOwner_b0025;
 void fn_7100da8f00(UnkSlotOwner_b0025* self, UnkSwitchObject* object);
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFrostbiteDefHolder_ovb0114 {
     u8 pad_0x0[0x30];
@@ -58,7 +58,7 @@ struct UnkFrostbiteSlotsOwner_ovb0114 {
 
 struct __attribute__((packed, aligned(4))) UnkFrozenAsFrostbite_ovb0114 {
     u8 pad_0x0[0x10];
-    UnkReflObject* charClass;  // 0x10
+    ReflectedObject* charClass;  // 0x10
     u8 pad_0x18[0x18];
     UnkActor* actor;  // 0x30
     u8 pad_0x38[0xc];
@@ -121,9 +121,9 @@ void CFrozenAsFrostbiteComponent_ResetFrostbiteAndReleaseIceObjects(UnkFrozenAsF
 bool CFrozenAsFrostbiteComponent_InitFromCharClass(UnkFrozenAsFrostbite_ovb0114* self, void* arg) {
     if (!CFrozenComponent_CacheCharClassAndRegisterStates(self, arg))
         return false;
-    UnkReflObject* object = self->charClass;
+    ReflectedObject* object = self->charClass;
     self->def = reinterpret_cast<UnkFrostbiteDef_ovb0114*>(
-        object && fn_710009d50c(object->vf_0x0(), fn_71007f0258()) ? object : nullptr);
+        object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71007f0258()) ? object : nullptr);
     u32 n = self->def->partCount;
     base::global::CRntVector<UnkSwitchObject*>& objects = self->objects;
     if (n && objects.capacity < n) {

@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern char g_unk_717273cc20[] __attribute__((visibility("hidden")));  // CSamusMovementState::CParams's class
@@ -36,13 +36,12 @@ struct UnkSamusParamsHolder_b0105 {
 
 // Stores `obj` with its dynamic type in the value at +0x18 and caches it at +0x150 when it is a
 // CSamusMovementState::CParams.
-void fn_71009b0adc(UnkSamusParamsHolder_b0105* self, UnkReflObject* obj) {
+void fn_71009b0adc(UnkSamusParamsHolder_b0105* self, ReflectedObject* obj) {
     UnkReflValue* v = &self->value;
-    const CType* t = obj->vf_0x0();
+    const CType* t = obj->refl_GetDynamicClass();
     const CType* cur = reinterpret_cast<const CType*>(v->type);
     if (cur && v->field_0x14 == 0 &&
-        (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
-                  : fn_710009d52c(t, cur))) {
+        (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(v, t, obj);
     } else {
         fn_71000a1c60(v);
@@ -105,17 +104,17 @@ void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
 
 struct UnkSamusEmmyOwner_b0105 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
-struct UnkSamusCollision_b0105 : UnkReflObject {
+struct UnkSamusCollision_b0105 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkSamusEmmyOwner_b0105* owner;  // 0x30
 };
 
 struct UnkSamusContactNode_b0105 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkSamusContactLink_b0105 {
@@ -150,14 +149,14 @@ void fn_71009b2d38(UnkSamusMovementCheck_b0105* self, UnkSamusContact_b0105* con
         return;
     if (!contact->link || !contact->link->node)
         return;
-    UnkReflObject* object = contact->link->node->object;
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* object = contact->link->node->object;
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()))
         return;
     UnkSamusEmmyOwner_b0105* owner = static_cast<UnkSamusCollision_b0105*>(object)->owner;
     if (!owner)
         return;
-    UnkReflObject* ai = owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    ReflectedObject* ai = owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
     fn_7100552f10(reinterpret_cast<UnkEmmyAIStagger_b57a3*>(ai));
 }

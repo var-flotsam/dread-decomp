@@ -16,18 +16,21 @@ struct UnkTimedList {
 // Removes `node` and returns the one after it.
 UnkTimedNode* fn_710086f718(UnkTimedList* self, UnkTimedNode* node);
 
+// Counts one node's timer down; returns the node to continue with.
+static inline UnkTimedNode* UpdateTimedNode(UnkTimedList* self, UnkTimedNode* node, f32 dt) {
+    if (node->timer >= 0.0f) {
+        node->timer -= dt;
+        if (node->timer <= 0.0f) {
+            return fn_710086f718(self, node);
+        }
+    }
+    return node->next;
+}
+
 // Counts the active nodes' timers down by `dt`, removing each one that runs out.
 void fn_710086f6a8(UnkTimedList* self, f32 dt) {
     UnkTimedNode* node = self->head;
     while (node) {
-        if (node->timer >= 0.0f) {
-            node->timer -= dt;
-            if (node->timer <= 0.0f) {
-                node = fn_710086f718(self, node);
-                asm("" : "+r"(node));
-                continue;
-            }
-        }
-        node = node->next;
+        node = UpdateTimedNode(self, node, dt);
     }
 }

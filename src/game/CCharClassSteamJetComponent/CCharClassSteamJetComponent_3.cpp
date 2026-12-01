@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkRequest;
 struct UnkSteamJetArg;
@@ -24,7 +24,7 @@ struct UnkCharClassSteamJet {
 
 struct UnkSteamJetComponent {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0xac0 - 0x22];
@@ -48,8 +48,8 @@ static inline const CClass* SteamJetClass() {
 
 bool CCharClassSteamJetComponent_CacheCharClassAndApplyDefaults(UnkSteamJetComponent* self, UnkSteamJetArg* arg) {
     bool result = fn_7100a46e00(self, arg);
-    UnkReflObject* obj = self->field_0x10;
-    self->field_0xc78 = obj && fn_710009d50c(obj->vf_0x0(), SteamJetClass())
+    ReflectedObject* obj = self->field_0x10;
+    self->field_0xc78 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), SteamJetClass())
                             ? reinterpret_cast<UnkCharClassSteamJet*>(obj)
                             : nullptr;
     if (self->field_0x21) {

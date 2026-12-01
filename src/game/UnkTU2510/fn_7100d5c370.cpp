@@ -8,7 +8,7 @@
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -45,7 +45,7 @@ UnkFlags UnkSubTree::Query(UnkFlags flags, const UnkMtx44* xf, u32 arg2, UnkShap
         if (!Overlaps(other, bounds))
             continue;
         InitSkip();
-        result.bits |= fn_7100d57d68(shape, const_cast<UnkMtx44*>(xf), reinterpret_cast<UnkReflObject*>(other),
+        result.bits |= fn_7100d57d68(shape, const_cast<UnkMtx44*>(xf), reinterpret_cast<ReflectedObject*>(other),
                                      const_cast<UnkBox*>(bounds), mask, arg, arg2).bits;
     }
     return result;

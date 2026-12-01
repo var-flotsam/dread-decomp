@@ -51,3 +51,5 @@ void fn_7100ee4704(CSubAreaManager* self, const UnkPoppedRequest* request, bool 
 void fn_7100ef1e1c(UnkNamedIds* self);
 const base::reflection::CType* fn_7100ef0e00();
 void fn_7100ee62bc(CSubAreaManager* self, UnkSubArea* area);
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_7100ee6884(CSubAreaManager* self);

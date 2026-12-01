@@ -48,6 +48,11 @@ struct UnkSpeedBooster_A2_b69 {
     }
 };
 
+struct UnkTunableView_710033f6fc {
+    u8 pad_0x0[0x2c];
+    f32 field_0x2c;  // 0x2c
+};
+
 void CAbilitySpeedBooster_TryActivate(UnkSpeedBooster_A2_b69* self) {
     if (self->State() == 6)
         return;
@@ -55,7 +60,7 @@ void CAbilitySpeedBooster_TryActivate(UnkSpeedBooster_A2_b69* self) {
     if (actor && actor->character_class) {
         f32 threshold = self->thresholds.count != 0
                             ? fn_7100030dec(&self->thresholds)
-                            : *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_71726b0fc0) + 0x2c);
+                            : reinterpret_cast<UnkTunableView_710033f6fc&>(g_unk_71726b0fc0).field_0x2c;
         if (!(self->charge >= threshold))
             return;
     }

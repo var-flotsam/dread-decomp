@@ -1,9 +1,9 @@
 // CKraidAcidBlobsAttack unit (tools/tu_map.py): copy constructors of layered attack classes (three
 // vtables stored in turn, each layer's fields copied), shaped like fn_71003e14c0
 // (src/game/CBigFistAttack/fn_71003e14c0.cpp). Names and layouts are placeholders.
+#include "game/CAttack.h"
 #include "types.h"
 
-extern void* g_unk_7101a24060[];
 extern void* g_unk_7101a53b28[];
 extern void* g_unk_7101a53a30[];
 

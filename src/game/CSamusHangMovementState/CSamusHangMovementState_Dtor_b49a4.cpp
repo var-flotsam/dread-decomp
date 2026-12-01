@@ -3,11 +3,9 @@
 // (fn_71009b0800). The same body is inlined in fn_71009dfa80 (src/game_hi). Names and layouts are
 // placeholders.
 #include "game/CSamusHangMovementState/CParams.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
-
-void fn_71009a1f40(void* p);
-void fn_71009b0800(void*);
 
 struct UnkSamusHangStateDtor_b49a4 {
     void* vtable;

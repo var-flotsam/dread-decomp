@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_710058f630();
@@ -33,7 +33,7 @@ struct UnkGoliathOwner_A3_b73 {
     u8 pad_0x0[0x220];
     UnkWeakTarget* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkGoliathTrackLink_A3_b73 {

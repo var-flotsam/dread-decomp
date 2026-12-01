@@ -37,6 +37,12 @@ static inline const UnkQualifiedId& ItemId_b46a2(UnkPropertyEx<>& item) {
     return qid;
 }
 
+// The part of the drop tunable this check reads.
+struct UnkDropTunable_b46a2 {
+    u8 pad_0x0[0x40];
+    f32 field_0x40;  // 0x40
+};
+
 void fn_71007c46b4(UnkDrop_b46a2* self, UnkDropActor_b46a2* actor, UnkInventory* inventory) {
     UnkDropLife_b46a2* life = actor->life;
     if (!life)
@@ -49,5 +55,5 @@ void fn_71007c46b4(UnkDrop_b46a2* self, UnkDropActor_b46a2* actor, UnkInventory*
         return;
     f32* weights = self->weights;
     f32 total = weights[1] + weights[0] + weights[2];
-    self->weights[3] = total / (1.0f - *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_717271b668) + 0x40)) - total;
+    self->weights[3] = total / (1.0f - reinterpret_cast<const UnkDropTunable_b46a2&>(g_unk_717271b668).field_0x40) - total;
 }

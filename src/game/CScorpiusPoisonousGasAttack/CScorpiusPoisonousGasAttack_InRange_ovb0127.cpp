@@ -11,7 +11,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkScorpiusAI_ovb0127 {
     u8 pad_0x0[0x68];
@@ -28,10 +28,10 @@ struct UnkScorpiusTunable_ovb0127 {
 extern UnkScorpiusTunable_ovb0127 g_unk_7172702030;
 
 static inline UnkScorpiusAI_ovb0127* ScorpiusAI(UnkActor* actor) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(actor->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(actor->field_0x240);
     if (!ai)
         return nullptr;
-    return fn_710009d50c(ai->vf_0x0(), fn_7100690c74()) ? reinterpret_cast<UnkScorpiusAI_ovb0127*>(ai) : nullptr;
+    return fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100690c74()) ? reinterpret_cast<UnkScorpiusAI_ovb0127*>(ai) : nullptr;
 }
 
 bool fn_7100689c0c(CAttack* self) {

@@ -31,7 +31,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkTypedRef;
 
@@ -119,7 +119,7 @@ s32 RetrievePlaythrough(lua_State* L) {
         new (&slot.handle) UnkResourceHandle(fn_71002f7048(manager, ids.ids));
         UnkCountedResource* picked = slot.handle.ptr;
         if (picked) {
-            if (!fn_710009d50c(reinterpret_cast<UnkReflObject*>(picked)->vf_0x0(), fn_71002e970c()))
+            if (!fn_710009d50c(reinterpret_cast<ReflectedObject*>(picked)->refl_GetDynamicClass(), fn_71002e970c()))
                 picked = nullptr;
         }
         if (held != picked) {

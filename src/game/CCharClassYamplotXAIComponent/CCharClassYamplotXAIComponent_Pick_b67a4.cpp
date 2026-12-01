@@ -25,13 +25,13 @@ struct UnkYamplotActor_b67a4 {
     u8 pad_0x0[0x218];
     UnkYamplotData_b67a4* data;  // 0x218
     u8 pad_0x220[0x240 - 0x220];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 const UnkYamplotPick_b67a4* CCharClassYamplotXAIComponent_PickPushOnairId(void* self, UnkYamplotActor_b67a4* actor, void* a, void* b) {
     UnkYamplotData_b67a4* data = actor->data;
-    base::reflection::UnkReflObject* ai = actor->ai;
-    UnkYamplotAIState_b67a4* cast = ai && fn_710009d50c(ai->vf_0x0(), fn_71006ef064())
+    base::reflection::ReflectedObject* ai = actor->ai;
+    UnkYamplotAIState_b67a4* cast = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ef064())
                                         ? reinterpret_cast<UnkYamplotAIState_b67a4*>(ai)
                                         : nullptr;
     if (data->field_0xf9 && !cast->field_0x14761)
