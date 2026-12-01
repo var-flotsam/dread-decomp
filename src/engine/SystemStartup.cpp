@@ -10,6 +10,7 @@
 // Results are taken as s32, which is how they come back in w0.
 
 #include "base/global/CRntVector.h"
+#include "base/math/UnkScaleTolerance.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkTU110.h"
@@ -327,9 +328,6 @@ bool fn_710012deb0(const UnkCircle2D* circle, const UnkVec2Result* delta, const 
     }
     return false;
 }
-
-// The 2D tests' tolerance (0.001).
-extern const f32 g_unk_7101647774;
 
 // An oriented box: its centre, its two unit axes and its full size along them.
 struct UnkOrientedBox2D {

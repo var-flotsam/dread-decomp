@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CReserveTankInfo.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
@@ -52,8 +53,6 @@ static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_7100fc4b34& def, const CStrI
 }
 
 // Typed reads of a section's value (refl_GetKeyedValue copies).
-bool fn_7100a68fb0(CBlackboard::CSection* section, const void* name, u32* out);
-
 struct UnkString_7100fc4b34 {
     u8 unk_0x0[0x30];
 };

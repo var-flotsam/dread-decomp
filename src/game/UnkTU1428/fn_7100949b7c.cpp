@@ -3,6 +3,7 @@
 // the reversed stored normal (up when nothing applies). Names and layouts are placeholders.
 
 #include "base/math/CVector.h"
+#include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActor.h"
 #include "game/UnkVec3fOps.h"
@@ -12,8 +13,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-extern const f32 g_unk_7101647774;
 
 struct UnkMorphBallSegment_l949b7c {
     CVector2D start;

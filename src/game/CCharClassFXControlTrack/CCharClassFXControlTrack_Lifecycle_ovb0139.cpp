@@ -12,8 +12,6 @@
 
 using base::global::CStrId;
 
-extern void* g_unk_7101a1a138[];  // the base's vtable
-
 struct UnkFXControlTrack_ovb0139 {
     void** vtable;
     u8 pad_0x8[0x10];

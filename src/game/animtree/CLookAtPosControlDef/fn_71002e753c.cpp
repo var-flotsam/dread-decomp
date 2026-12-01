@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkPair.h"
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
+#include "game/animtree/CLookAtPosControlDef.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -19,9 +21,6 @@ struct UnkNode_2e753c {
     UnkPair field_0x20;
     UnkPair field_0x30;
 };
-
-extern void* g_unk_7101a21af8[];
-extern void* g_unk_7101a21fc8[];
 
 void fn_71002e753c(UnkNode_2e753c* self) {
     self->field_0x30 = UnkPair{0, 0};

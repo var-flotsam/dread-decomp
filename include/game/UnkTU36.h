@@ -13,5 +13,10 @@ extern UnkStateMachine_710002c1b0 g_unk_7101a19948;
 UnkUnit36Static* fn_710002cc34();
 u32 fn_710002d320(UnkUnit36Static* self);
 void fn_710002ccfc(UnkUnit36Static* self, void* slot);
+namespace nn::os {
+struct EventType;
+}
+struct UnkUnit36Object;
+void fn_710002d3e0(UnkUnit36Object* self, nn::os::EventType* done);  // src/base/UnkUnit36.cpp
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");

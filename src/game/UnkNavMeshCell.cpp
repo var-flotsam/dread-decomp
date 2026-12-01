@@ -1,6 +1,7 @@
 // A navigation-mesh cell (include/game/UnkNavMeshCell.h), translation unit 367 of
 // data/tu_map.csv. The edge lookups and a side's segment (fn_71002afea8).
 #include "game/UnkNavMeshCell.h"
+#include "game/navmesh/CNavMesh.h"
 
 // The first edge record tagged with side `*index`. Naming the record matters: without it Clang
 // increments the pointer after the comparison instead of in the load.
@@ -52,7 +53,6 @@ UnkNavMeshSidePair fn_71002afe60(UnkNavMeshCell* cell, u8* index) {
 struct UnkNavMesh;
 struct Vec2_ebfa7c;
 using Mesh = UnkNavMesh;
-Vec2_ebfa7c* CNavMesh_GetVertex(Mesh* mesh, u16 index);  // the mesh's vertex (src/game/navmesh/CNavMesh/fn_710027a410.cpp)
 
 // The cell as the side lookup reads it: the vertex ids, their count and the mesh.
 struct UnkNavMeshCellSides {

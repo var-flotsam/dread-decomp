@@ -30,6 +30,7 @@ void fn_7100eeaa48(CSubAreaManager* self, const base::global::CStrId& prev_a, co
 void fn_7100ee6ae4(CSubAreaManager* self);          // takes the player as the follow actor
 void fn_7100ee4d34(CSubAreaManager* self, f32 dt);  // steps the sub-area change by its state
 void fn_7100eeaed0(CSubAreaManager* self);          // enters the current sub-area
+void CSubAreaManager_Reset(CSubAreaManager* self);
 void fn_7100ee1548(void* self);  // An array's destructor (its callers register it).
 void fn_7100ee8044(CSubAreaManager* self, void* prev, void* cur, UnkIdSet* set);
 bool fn_7100eef674(void*);

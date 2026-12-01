@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "base/global/timeline/CTrack.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassCooldownXBossDamageShapesTrack.h"
 #include "game/CCharClassFXControlTrack.h"
@@ -22,7 +23,6 @@
 
 using base::global::CStrId;
 
-extern void* g_unk_7101a1a138[];
 extern void* g_unk_7101aa8110[];
 extern void* g_unk_7101aa6cd8[];
 extern void* g_unk_7101aa6d08[];
@@ -327,7 +327,6 @@ void fn_7100c44cb4(UnkRootIdFlag<g_unk_7101aa41a8>* self) {
     fn_7100c44688();
     new (self) UnkRootIdFlag<g_unk_7101aa41a8>(&g_unk_717278a718);
 }
-
 
 extern UnkClass g_unk_71727abcd8 __attribute__((visibility("hidden")));
 

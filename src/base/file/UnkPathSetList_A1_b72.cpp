@@ -18,7 +18,6 @@ using base::global::CFilePathStrId;
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
 using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
-UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 
 struct UnkPathSetNode_A1b72 {
     base::global::StringPoolEntry* key;

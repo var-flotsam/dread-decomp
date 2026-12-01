@@ -49,9 +49,6 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-extern char g_unk_7101648d28[];
-extern const u64 g_unk_7101648d18;
-
 void fn_7100301600(void* self, u64 hash, bool on, UnkObject* world);
 
 void fn_71003053c4(CAbilityEnergyWave* self);
@@ -73,7 +70,6 @@ struct UnkEnergyWaveWorldLink_ovb22 {
     u8 pad_0x0[0x10];
     UnkEnergyWaveWorldHolder_ovb22* holder;  // 0x10
 };
-
 
 void fn_7100305b00(CAbilityEnergyWave* self, UnkEnergyWaveGun* gun);
 

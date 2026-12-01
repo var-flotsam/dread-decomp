@@ -48,7 +48,6 @@ void ClearSystemEvent(SystemEventType* event);
 void DestroySystemEvent(SystemEventType* event);
 }
 
-void fn_710002d3e0(UnkUnit36Object* self, nn::os::EventType* done);
 void fn_710002cc44();
 
 extern "C" int memcmp(const void*, const void*, unsigned long);

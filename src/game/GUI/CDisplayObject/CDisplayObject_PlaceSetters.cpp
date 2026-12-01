@@ -3,10 +3,9 @@
 // fn_71011cc65c and its neighbours in src/game/GUI/CDisplayObject.cpp. Each takes the float picked from
 // the argument's holder (inline, or behind a pointer for 9 or more entries or kind 1); a NaN is ignored.
 // Each returns an empty result of kind 2. Names and layouts are placeholders.
+#include "base/math/UnkScaleTolerance.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
-
-extern const f32 g_unk_7101647774;  // the tolerance the scale is compared to 1 with
 
 struct UnkValueSet_gdp {
     u8 unk_0x0[0x18];

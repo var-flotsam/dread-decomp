@@ -10,6 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CBombMovement.h"
+#include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
@@ -160,12 +161,6 @@ void fn_7100ab0944(UnkPbMovement_ovb0015* self) {
 }
 
 // ---- Another movement's reset ----
-
-// As src/game/CCollisionComponent/fn_71008651c8.cpp declares it.
-struct UnkStruct_71008651c8_Entry;
-struct UnkStruct_71008651c8;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
 
 extern void* const g_unk_7172753e28 __attribute__((visibility("hidden")));            // the colliders' key
 extern base::global::CStrId g_unk_7172753e30 __attribute__((visibility("hidden")));  // the one kept on

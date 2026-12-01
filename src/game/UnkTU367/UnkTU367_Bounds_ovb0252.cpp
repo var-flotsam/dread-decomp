@@ -2,12 +2,12 @@
 // vertices, empty (maximum and minimum floats) for a cell without vertices or mesh. Names and layouts are
 // placeholders.
 #include "game/UnkNavMeshCell.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 struct UnkNavMesh;
 struct Vec2_ebfa7c;
 using Mesh = UnkNavMesh;
-Vec2_ebfa7c* CNavMesh_GetVertex(Mesh* mesh, u16 index);
 
 struct UnkNavMeshBounds_b0252 {
     f32 min_x, min_y, max_x, max_y;

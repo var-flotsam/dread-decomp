@@ -62,6 +62,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU56.h"
+#include "game/UnkTU67.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkStrPair.h"
@@ -266,7 +267,6 @@ static_assert(__builtin_offsetof(CSubAreaManager, field_0x9c0) == 0x9c0, "CSubAr
 static_assert(__builtin_offsetof(CSubAreaManager, field_0x3f0) == 0x3f0, "CSubAreaManager placeholder layout");
 static_assert(__builtin_offsetof(CSubAreaManager, field_0xae1) == 0xae1, "CSubAreaManager placeholder layout");
 
-void CSubAreaManager_Reset(CSubAreaManager* self);
 void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path);
 void fn_7100ee2768(CSubAreaManager* self);
 void fn_7100ee400c(CSubAreaManager* self);
@@ -324,7 +324,6 @@ static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? are
 
 // The camera holder fn_7100defcec gives and its current camera controller (game/UnkCameraCtrl.h).
 void fn_7100723120(void* holder);
-
 
 void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& prev_b, const CStrId& cur_a,
                    const CStrId& cur_b);
@@ -453,8 +452,6 @@ struct UnkManager_7100863a8c;
 
 // The file device singleton and the sound manager (src/game/CGameManager.cpp).
 struct UnkSoundMgr;
-// The file-path id array's element accessor (CRntVector::GrowAt, out of line).
-UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* self, u32 index);
 
 void fn_7100ee48ec(CSubAreaManager* self);
 void fn_710109d0c0();
