@@ -126,7 +126,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
         self->field_0x1c8 = 1;
         self->field_0x786 = false;
         self->field_0x1d8 = 0;
-        *reinterpret_cast<f32*>(reinterpret_cast<char*>(&g_unk_7172790a08) + 0x80) = 1.0f;
+        g_unk_7172790a08.field_0x80 = 1.0f;
         UnkCarpetStartRef_b62a2* ref = *reinterpret_cast<UnkCarpetStartRef_b62a2**>(
             fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(reinterpret_cast<u8*>(ai) + 0x156d0)));
         if (ref) {
