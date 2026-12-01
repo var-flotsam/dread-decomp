@@ -9,6 +9,22 @@ A second mode asks for names for a class's unnamed matched functions; its propos
 in a separate batch that sees only the name and the evidence line. Only names judged `right` with their
 evidence judged true are applied, each through tools/rename.py.
 
+The class-prefix gate (Brief E). Before review requests are built from a propose run, every proposed name is
+classified by tools/name_prefix_check.py (its source index built once per run) by the evidence that the
+function is the prefix class's method: (a) virtual-table neighbours, (b) the first parameter typed as the class,
+(c) registered under it in reflection, (d) none. Then:
+  - (d) with a risk flag (REJECT_FLAGS) is rejected before review: recorded in the run's gate.csv with the
+    reason, and offered one second proposal (a propose run <run>-second, built here, submitted like any other)
+    that asks for a name without the class prefix, the container's own operation, or a decline. A second
+    proposal goes through the same gate when its own review is built, and is not offered a third.
+  - any other (d) is reviewed with the evidence shown: the class's reflected size, the extent of the first
+    parameter's view, the units of the direct callers and the flags; the reviewer must say what `this` is
+    before its verdict, and a `right` without that statement counts as vague.
+  - (a) to (c), and a name with no known class prefix, are reviewed as before.
+`apply` classifies every name again on the tree it renames and refuses one in the reject set, whatever
+verdicts.csv says. `cost` and the build and apply summaries count, per run, the proposals in each class, those
+rejected before review, and the second proposals that landed.
+
 State lives in build/name_batch/<run>/ (untracked): requests.jsonl, meta.json, batch.json, results.jsonl, and
 verdicts.csv (a review run) or proposals.csv (a propose run). build/name_batch/ledger.csv gets one row per
 fetched run: its tokens by kind, whether cache reads happened, and dollars at the batch rate. `submit` refuses
@@ -22,13 +38,13 @@ imported only by the commands that call the API.
 
 Usage:
   python tools/name_batch.py build-review --run R --branch origin/claude/<b> [--dry-run]   # one request per name the branch adds
-  python tools/name_batch.py build-review --run R --proposals build/name_batch/P/proposals.csv [--dry-run]
+  python tools/name_batch.py build-review --run R --proposals build/name_batch/P/proposals.csv --version 2.1.0 [--dry-run]
   python tools/name_batch.py build-propose --run P --classes FILE [--rev origin/main] [--dry-run]   # FILE: one class directory per line
   python tools/name_batch.py build-propose --run P --pool 1|2|3 [--limit 350] [--dry-run]   # a wider pool (see --help)
   python tools/name_batch.py submit --run R [--budget 180]   # create the batch (refuses past the budget)
   python tools/name_batch.py status --run R                  # processing status and request counts
   python tools/name_batch.py fetch --run R                   # results, verdicts.csv or proposals.csv, a ledger row
-  python tools/name_batch.py apply --run R                   # on a clean origin/main: rename the `right` names; apply.md for the PR
+  python tools/name_batch.py apply --run R --version 2.1.0   # on a clean origin/main: rename the `right` names; apply.md for the PR
   python tools/name_batch.py cost                            # the ledger and its total
   python tools/name_batch.py reconcile                       # account batches the ledger does not record
 Building without --dry-run also counts each request's input tokens with the API's free token counter.
@@ -116,6 +132,11 @@ VERDICTS = ("right", "vague", "wrong")
 # Role words the fixed verbs replace (Construct, Destroy, DestroyAndDelete, InitStatics): a name using one is
 # held back by apply even when judged right.
 NOT_FIXED_VERB = re.compile(r"(Ctor|Dtor|Constructor|Destructor|Deleting|StaticInit|UnitStatics)(?![a-z])")
+# Class (d) with one of these flags of tools/name_prefix_check.py is rejected before review and at apply: about
+# 70% of such names failed a blind reading (Brief E), against 1 in 107 for classes (a) to (c).
+REJECT_FLAGS = frozenset({"container-verb", "container-ctor", "view-unsized", "exceeds-class-size", "table-conflict",
+                          "typed-as", "more-tables-than-subclasses", "ambiguous-class"})
+GATE_CLASSES = ("a", "b", "c", "d", "none")
 
 NAMING = """\
 How names work in this project:
@@ -191,6 +212,19 @@ REVIEW_SCHEMA = {
     "required": ["verdict", "evidence_true", "reason"],
     "additionalProperties": False,
 }
+# The review of a class (d) name: `about_this` comes first, so the reviewer says what the object is before judging.
+# (Its name sorts first too: requests.jsonl is written with sorted keys, and the answer follows the schema's order.)
+EVIDENCE_REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "about_this": {"type": "string"},
+        "verdict": {"type": "string", "enum": list(VERDICTS)},
+        "evidence_true": {"type": "boolean"},
+        "reason": {"type": "string"},
+    },
+    "required": ["about_this", "verdict", "evidence_true", "reason"],
+    "additionalProperties": False,
+}
 PROPOSE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -204,7 +238,8 @@ PROPOSE_SCHEMA = {
 }
 
 VERDICT_COLUMNS = ["custom_id", "address", "name", "class", "verdict", "evidence_true", "reason", "stated_evidence",
-                   "status"]
+                   "status", "this"]
+GATE_COLUMNS = ["address", "name", "placeholder", "class", "evidence", "flags", "gate", "reason"]
 PROPOSAL_COLUMNS = ["custom_id", "address", "placeholder", "class", "rev", "decision", "name", "evidence", "reason",
                     "status", "unit"]
 
@@ -659,9 +694,14 @@ def build_requests(kind: str, items: list[dict], tree_for, members_for, ttl: str
             shared_block["cache_control"] = cache_control(ttl)
         for it, ctx in ctxs:
             parts = []
+            evidence_review = kind == "review" and it.get("gate") == "evidence"
             if kind == "review":
                 parts.append(f"Function at {it['address']}, in the sources as {it['lookup']}.\n"
                              f"Proposed name: {it['name']}\nStated evidence: {it['evidence']}\n")
+                if evidence_review:
+                    parts.append(evidence_text(it))
+            elif it.get("second_of"):
+                parts.append(second_text(it))
             elif unit:
                 parts.append(f"Function at {it['address']}, in the sources as {it['lookup']}, in unit {unit}, which "
                              "has no class name.\nPropose a name of the form <VerbPhrase>, with no class prefix, "
@@ -683,19 +723,22 @@ def build_requests(kind: str, items: list[dict], tree_for, members_for, ttl: str
                              "virtual slot or generated code).\n")
             if ctx["notes"]:
                 parts.append("Left out of this request: " + " ".join(ctx["notes"]) + "\n")
-            parts.append("Answer in the JSON form required." if kind == "review" else
+            parts.append(("Answer in the JSON form required, `about_this` first." if evidence_review else
+                          "Answer in the JSON form required.") if kind == "review" else
                          "Answer in the JSON form required; decline rather than guess.")
             cid = f"{'rev' if kind == 'review' else 'prop'}-{int(it['address'], 16):x}"
             params = {
                 "model": MODEL,
                 "max_tokens": max_tokens,
                 "thinking": THINKING,
-                "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+                "output_config": {"effort": effort, "format": {"type": "json_schema", "schema":
+                                  EVIDENCE_REVIEW_SCHEMA if evidence_review else schema}},
                 "system": system,
                 "messages": [{"role": "user", "content": [shared_block, {"type": "text", "text": "\n".join(parts)}]}],
             }
             requests.append({"custom_id": cid, "params": params})
-            entry = {k: it[k] for k in ("address", "name", "class", "unit", "lookup", "evidence", "rev") if k in it}
+            entry = {k: it[k] for k in ("address", "name", "class", "unit", "lookup", "evidence", "rev", "gate",
+                                        "evidence_class", "flags", "second", "second_of") if k in it}
             entry.update({"custom_id": cid, "def_path": ctx["def_path"], "callers": len(ctx["callers"]),
                           "has_caller": ctx.get("has_caller", True), "notes": ctx["notes"],
                           "member_names": member_names(members) if members else []})
@@ -704,6 +747,48 @@ def build_requests(kind: str, items: list[dict], tree_for, members_for, ttl: str
     if len(set(ids)) != len(ids) or not all(CUSTOM_ID.match(i) for i in ids):
         raise SystemExit("name_batch: custom ids are not unique or not of the allowed form")
     return requests, meta
+
+
+def evidence_text(it: dict) -> str:
+    """The class (d) block of a review request: the facts that decide whether the function is the class's
+    method, and the demand to say what `this` is first."""
+    f = it.get("facts") or {}
+    size = f"0x{f['class_size']:x} bytes" if f.get("class_size") is not None else "not known (not reflected)"
+    if not f.get("defined"):
+        param = "the definition was not found in the hand-written sources"
+    elif not f.get("param_type"):
+        param = "the function takes no parameter"
+    else:
+        ext = (f"its view shows offsets up to 0x{f['extent']:x} (a lower bound)" if f.get("extent") is not None
+               else "its view shows no offsets")
+        param = f"`{f['param_type']}{' *' if f.get('pointer') else ''}`; {ext}"
+    callers = (f"{f['callers']} direct caller(s), in " + ", ".join(f["caller_units"])) if f.get("callers") else \
+        "no direct caller in the call graph"
+    flags = ", ".join(it.get("flags") or []) or "none"
+    return (f"Evidence check: nothing shows that this function is a method of {it['class']} (no virtual table, "
+            f"first parameter or reflection registration ties it to the class). Weigh these facts:\n"
+            f"- {it['class']}'s reflected size: {size}\n"
+            f"- first parameter: {param}\n"
+            f"- callers: {callers}\n"
+            f"- flags: {flags}\n"
+            f"Before the verdict, say in `about_this` what the function's object (`this`) is: the class or structure its first "
+            f"parameter points to, judged from the offsets it reaches and what its callers pass, or that it has "
+            f"none. If that object is not a {it['class']}, the prefix claims something the code does not show "
+            f"and the name is wrong. A verdict of right with `about_this` left empty counts as vague.\n")
+
+
+def second_text(it: dict) -> str:
+    """The instruction of a second proposal, after the first was rejected for its class prefix."""
+    first = it["second_of"]
+    return (f"Function at {it['address']}, in the sources as {it['lookup']}.\n"
+            f"A first proposal, {first['name']}, was rejected before review: it names the function as a method of "
+            f"{first['class']}, but nothing in the binary shows that it is one (flags: "
+            f"{', '.join(first['flags']) or 'none'}). This request overrides the name form given above.\n"
+            f"Propose a name with no class prefix that describes the function on its own, or, when it is an "
+            f"operation of a container (a vector, array, list, map or dictionary: reserve, shrink, truncate, push "
+            f"back, clear, construct, destroy), a name for the container's own operation; or decline when no name "
+            f"is supported. Do not use {first['class']} or another class as a prefix unless the code shows the "
+            f"function's object is that class.\n")
 
 
 def request_chars(params: dict) -> tuple[int, int]:
@@ -802,7 +887,98 @@ def names_added(branch: str) -> list[dict]:
             if a not in old or old[a]["name"] != r["name"]]
 
 
-def cmd_build_review(args, tree_factory=Tree, members=reflected_members, client=None) -> int:
+# ---------------------------------------------------------------------------------------------------- the prefix gate
+
+
+def gate_context(version: str | None, defined_as: set[str]):
+    """tools/name_prefix_check.py's context, built once for a run: its source index finds the definitions of
+    `defined_as`, the names the functions carry in the sources now."""
+    if not version:
+        raise SystemExit("name_batch: the class-prefix gate needs --version (the call graph and virtual tables)")
+    import name_prefix_check
+    return name_prefix_check.build_context(version, defined_as)
+
+
+def gate_of(row) -> tuple[str, str]:
+    """(gate, reason) of one classification: `none` (no known class prefix: reviewed as before), `review`
+    (evidence a, b or c), `evidence` (d: reviewed with the evidence shown), `reject` (d with a flag in
+    REJECT_FLAGS)."""
+    if row is None:
+        return "none", ""
+    if row.evidence != "d":
+        return "review", ""
+    import name_prefix_check
+    risky = [f for f in row.flags if name_prefix_check.flag_kind(f) in REJECT_FLAGS]
+    if risky:
+        return "reject", (f"no evidence that the function is a method of {row.cls} (class d) and "
+                          f"{', '.join(risky)}")
+    return "evidence", ""
+
+
+def classify_items(items: list[dict], ctx) -> None:
+    """Classify each item's name in place: evidence_class, flags, gate, gate_reason and, for class (d), facts."""
+    import name_prefix_check
+    for it in items:
+        addr = int(it["address"], 16)
+        row = name_prefix_check.classify(addr, it["name"], ctx, defined_as=it["lookup"])
+        it["evidence_class"] = row.evidence if row else "none"
+        it["flags"] = list(row.flags) if row else []
+        it["gate"], it["gate_reason"] = gate_of(row)
+        if row is not None and row.evidence == "d":
+            it["facts"] = name_prefix_check.facts(addr, row.cls, ctx, it["lookup"])
+
+
+def gate_counts(items: list[dict]) -> dict:
+    """Per evidence class (first letter, or none), how many names; how many were rejected before review, sent
+    to the evidence review, and offered a second proposal."""
+    out = {k: 0 for k in GATE_CLASSES}
+    for it in items:
+        ec = it.get("evidence_class") or "none"
+        out["none" if ec == "none" else ec[0]] += 1
+    out["rejected"] = sum(1 for it in items if it.get("gate") == "reject")
+    out["evidence_review"] = sum(1 for it in items if it.get("gate") == "evidence")
+    out["second_offered"] = sum(1 for it in items if it.get("gate") == "reject" and not it.get("second"))
+    return out
+
+
+def write_gate(run: str, items: list[dict]) -> Path:
+    d = run_dir(run)
+    d.mkdir(parents=True, exist_ok=True)
+    path = d / "gate.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=GATE_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        for it in items:
+            reason = it.get("gate_reason", "")
+            if it.get("gate") == "reject":
+                reason += ("; a second proposal, already: not offered again" if it.get("second")
+                           else "; offered a second proposal")
+            w.writerow({"address": it["address"], "name": it["name"], "placeholder": it["lookup"],
+                        "class": it["class"], "evidence": it.get("evidence_class", ""),
+                        "flags": ",".join(it.get("flags") or []), "gate": it.get("gate", ""), "reason": reason})
+    return path
+
+
+def second_items(rejected: list[dict]) -> list[dict]:
+    """Propose items for the rejected names that were first proposals, each carrying what the first said."""
+    out = []
+    for it in rejected:
+        if it.get("second"):
+            continue
+        out.append({"address": it["address"], "name": it["lookup"], "lookup": it["lookup"], "class": it["class"],
+                    "unit": it.get("unit", ""), "rev": it["rev"],
+                    "second_of": {"name": it["name"], "class": it["class"], "flags": it.get("flags") or []}})
+    return out
+
+
+def print_gate(run: str, counts: dict) -> None:
+    print(f"  gate: " + ", ".join(f"{k} {counts.get(k, 0)}" for k in GATE_CLASSES)
+          + f"; rejected before review {counts.get('rejected', 0)}, evidence review "
+            f"{counts.get('evidence_review', 0)}, second proposals offered {counts.get('second_offered', 0)}; "
+            f"{run_dir(run) / 'gate.csv'}")
+
+
+def cmd_build_review(args, tree_factory=Tree, members=reflected_members, client=None, gate=None) -> int:
     items = []
     extra = {"ttl": args.cache_ttl, "effort": args.effort}
     if args.branch:
@@ -821,6 +997,10 @@ def cmd_build_review(args, tree_factory=Tree, members=reflected_members, client=
                               "rev": r["rev"]})
         extra["proposals"] = str(args.proposals)
         extra["from_run"] = Path(args.proposals).resolve().parent.name
+        source_meta = Path(args.proposals).resolve().parent / "meta.json"
+        second = bool(source_meta.exists() and json.loads(source_meta.read_text(encoding="utf-8")).get("second_of"))
+        for it in items:
+            it["second"] = second
     if not items:
         print("name_batch: no names to review")
         return 1
@@ -829,10 +1009,37 @@ def cmd_build_review(args, tree_factory=Tree, members=reflected_members, client=
     def tree_for(it):
         return trees.setdefault(it["rev"], tree_factory(it["rev"]))
 
+    rejected = []
+    if args.proposals:
+        # The class-prefix gate, once per run: classify every proposal before any review request is built.
+        ctx = gate if gate is not None else gate_context(getattr(args, "version", None),
+                                                         {it["lookup"] for it in items})
+        classify_items(items, ctx)
+        counts = gate_counts(items)
+        rejected = [it for it in items if it["gate"] == "reject"]
+        items = [it for it in items if it["gate"] != "reject"]
+        extra["gate"] = counts
+        extra["rejected"] = [{k: it.get(k) for k in ("address", "name", "lookup", "class", "evidence_class", "flags",
+                                                       "gate_reason", "second")} for it in rejected]
+        write_gate(args.run, items + rejected)
     requests, meta = build_requests("review", items, tree_for, members, args.cache_ttl, args.effort,
                                     getattr(args, "max_tokens", MAX_TOKENS))
+    seconds = second_items(rejected)
+    if seconds:
+        extra["second_run"] = f"{args.run}-second"
     info = write_run(args.run, "review", requests, meta, extra, client, args.dry_run)
     print_summary(args.run, info)
+    if "gate" in extra:
+        print_gate(args.run, extra["gate"])
+    if seconds:
+        reqs2, meta2 = build_requests("propose", seconds, tree_for, members, args.cache_ttl, args.effort,
+                                      getattr(args, "max_tokens", MAX_TOKENS))
+        info2 = write_run(extra["second_run"], "propose", reqs2, meta2,
+                          {"ttl": args.cache_ttl, "effort": args.effort, "rev": seconds[0]["rev"],
+                           "second_of": args.run, "first_run": extra.get("from_run", "")}, client, args.dry_run)
+        print(f"  second proposals for the {len(seconds)} rejected name(s): run {extra['second_run']} "
+              "(submit, fetch and build-review it like any propose run)")
+        print_summary(extra["second_run"], info2)
     return 0
 
 
@@ -1206,6 +1413,8 @@ def parse_result(result: dict, schema_kind: str) -> tuple[dict | None, str]:
     if schema_kind == "review":
         if data.get("verdict") not in VERDICTS or not isinstance(data.get("evidence_true"), bool):
             return None, "no verdict: answer outside the schema"
+        if "about_this" in data and not isinstance(data["about_this"], str):
+            return None, "no verdict: answer outside the schema"
     elif data.get("decision") not in ("name", "decline"):
         return None, "no verdict: answer outside the schema"
     return data, "ok"
@@ -1315,11 +1524,15 @@ def rows_from_results(info: dict, raw: list[dict], kind: str):
                 cost += dollars(u)
         good += data is not None
         if kind == "review":
+            verdict, reason = (data["verdict"], data["reason"]) if data else ("", "")
+            this = (data.get("about_this") or "").strip() if data else ""
+            if m.get("gate") == "evidence" and verdict == "right" and not this:
+                verdict, reason = "vague", "right without saying what `this` is, counted as vague. " + reason
             rows.append({"custom_id": m["custom_id"], "address": m["address"], "name": m["name"], "class": m["class"],
-                         "verdict": data["verdict"] if data else "", "evidence_true":
+                         "verdict": verdict, "evidence_true":
                          ("yes" if data["evidence_true"] else "no") if data else "",
-                         "reason": data["reason"] if data else "", "stated_evidence": m.get("evidence", ""),
-                         "status": status})
+                         "reason": reason, "stated_evidence": m.get("evidence", ""),
+                         "status": status, "this": this})
         else:
             rows.append({"custom_id": m["custom_id"], "address": m["address"], "placeholder": m["lookup"],
                          "class": m["class"], "rev": m["rev"], "decision": data["decision"] if data else "",
@@ -1376,7 +1589,23 @@ def approved_elsewhere(run: str) -> dict[str, str]:
     return out
 
 
-def cmd_apply(args, runner=None, named=None) -> int:
+def apply_gate(rows: list[dict], ctx, named: dict[str, str]) -> tuple[list[dict], list[tuple[dict, str]]]:
+    """(kept, refused): classify each name again on the tree being renamed, under the name its function carries
+    there now, and refuse one in the reject set whatever its verdict says."""
+    import name_prefix_check
+    kept, refused = [], []
+    for r in rows:
+        addr = int(r["address"], 16)
+        row = name_prefix_check.classify(addr, r["name"], ctx, defined_as=named.get(r["address"], f"fn_{addr:x}"))
+        gate, why = gate_of(row)
+        if gate == "reject":
+            refused.append((r, why))
+        else:
+            kept.append(r)
+    return kept, refused
+
+
+def cmd_apply(args, runner=None, named=None, gate=None) -> int:
     d = run_dir(args.run)
     vpath = d / "verdicts.csv"
     if not vpath.exists():
@@ -1421,6 +1650,13 @@ def cmd_apply(args, runner=None, named=None) -> int:
                                               by_id.get(r["custom_id"], {}).get("has_caller", True),
                                               by_id.get(r["custom_id"], {}).get("member_names", []))]
     applied = [r for r in applied if r not in loose]
+    # The class-prefix gate again, on the tree being renamed: a hand-edited verdicts file cannot pass it.
+    gated = []
+    if applied:
+        ctx = gate if gate is not None else gate_context(getattr(args, "version", None),
+                                                         {named.get(r["address"], "fn_" + r["address"][2:].lower())
+                                                          for r in applied})
+        applied, gated = apply_gate(applied, ctx, named)
     landed, failed = [], []
     for r in applied:
         res = runner(r["address"], r["name"], r["stated_evidence"])
@@ -1448,19 +1684,54 @@ def cmd_apply(args, runner=None, named=None) -> int:
         lines += ["", "Judged right, but held back: a behavioural name for a function nothing under src/ calls, "
                   "with evidence that cites no string and no reflected member name:", ""]
         lines += [f"- `{r['address']}` `{r['name']}`: {r['stated_evidence']}" for r in loose]
+    if gated:
+        lines += ["", "Judged right, but refused by the class-prefix gate at apply (tools/name_prefix_check.py):", ""]
+        lines += [f"- `{r['address']}` `{r['name']}`: {why}" for r, why in gated]
     if failed:
         lines += ["", "Judged right, but tools/rename.py refused:", ""]
         lines += [f"- `{r['address']}` `{r['name']}`: {msg.splitlines()[-1] if msg else 'failed'}" for r, msg in failed]
     per = f"${spend / len(landed):.2f}" if landed else "n/a"
+    second_landed = sum(1 for r, _ in landed if by_id.get(r["custom_id"], {}).get("second"))
+    counts = info.get("gate")
+    if counts:
+        lines += ["", "Class-prefix gate: " + gate_line(counts, second_landed) + "."]
     lines += ["", f"Cost: ${spend:.2f} at the batch rate (ledger), {per} per landed name."]
     (d / "apply.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (d / "applied.json").write_text(json.dumps({"landed": len(landed), "second_landed": second_landed,
+                                                "refused_by_gate": len(gated)}, indent=1), encoding="utf-8")
     print(f"{args.run}: applied {len(landed)}, rejected {len(rejected)}, no verdict {len(none)}"
           + (f", held for their verbs {len(held)}" if held else "")
           + (f", held as named elsewhere {len(taken)}" if taken else "")
           + (f", held as unanchored {len(loose)}" if loose else "")
+          + (f", refused by the prefix gate {len(gated)}" if gated else "")
           + (f", rename failed {len(failed)}" if failed else "") + f"; {d / 'apply.md'}")
     print(f"  cost per landed name: {per} (${spend:.2f} in all). Nothing was committed or pushed.")
     return 0
+
+
+def gate_line(counts: dict, second_landed: int | None = None) -> str:
+    """One line of a run's gate counts: proposals per evidence class, rejected before review, second proposals."""
+    line = (", ".join(f"{k} {counts.get(k, 0)}" for k in GATE_CLASSES)
+            + f"; rejected before review {counts.get('rejected', 0)}"
+            + f", second proposals offered {counts.get('second_offered', 0)}")
+    if second_landed is not None:
+        line += f", second proposals landed {second_landed}"
+    return line
+
+
+def run_gate(run: str) -> str:
+    """The gate line of a review run, from its meta.json and, once applied, applied.json; empty without a gate."""
+    d = STATE / run
+    try:
+        counts = json.loads((d / "meta.json").read_text(encoding="utf-8")).get("gate")
+    except (OSError, ValueError):
+        return ""
+    if not counts:
+        return ""
+    landed = None
+    if (d / "applied.json").exists():
+        landed = json.loads((d / "applied.json").read_text(encoding="utf-8")).get("second_landed", 0)
+    return gate_line(counts, landed)
 
 
 def cmd_cost(args) -> int:
@@ -1471,6 +1742,9 @@ def cmd_cost(args) -> int:
         print(f"{r['run']:24} {r['kind']:8} {r['requests']:>5} req  in {int(r['input_tokens']):>10,}  "
               f"write {int(r['cache_write_tokens']):>10,}  read {int(r['cache_read_tokens']):>10,}  "
               f"out {int(r['output_tokens']):>9,}  cache reads {r['cache_reads_happened']:3}  ${float(r['dollars']):.2f}")
+        gate = run_gate(r["run"])
+        if gate:
+            print(f"{'':24} gate: {gate}")
     spent, pending = committed_spend()
     print(f"total ${spent:.2f}; submitted and not fetched (worst case) ${pending:.2f}; "
           f"budget default ${DEFAULT_BUDGET:.0f}")
@@ -1493,6 +1767,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("build-review")
     build_opts(p)
+    p.add_argument("--version", help="with --proposals: the game version whose call graph and virtual tables the "
+                                     "class-prefix gate reads (required there)")
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--branch")
     src.add_argument("--proposals")
@@ -1508,8 +1784,11 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("submit")
     p.add_argument("--run", required=True)
     p.add_argument("--budget", type=float, default=DEFAULT_BUDGET)
-    for name in ("status", "fetch", "apply"):
+    for name in ("status", "fetch"):
         sub.add_parser(name).add_argument("--run", required=True)
+    p = sub.add_parser("apply")
+    p.add_argument("--run", required=True)
+    p.add_argument("--version", required=True, help="the game version the class-prefix gate reads at apply")
     sub.add_parser("cost")
     sub.add_parser("reconcile", help="the account's batches that the ledger does not record, with their usage")
     args = ap.parse_args(argv)
