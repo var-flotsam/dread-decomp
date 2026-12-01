@@ -3,6 +3,7 @@
 // The same code for 14 maps; fn_7100b48944 (src/game_aca57c/fn_7100eb1824.cpp) is another copy.
 #include <new>
 
+#include "base/UnkReleasedStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
@@ -10,32 +11,6 @@
 #include "types.h"
 
 using namespace base::global;
-
-// A string id whose destructor decrements and tests in two steps (the original reloads the id
-// after the decrement).
-struct UnkReleasedStrId {
-    StringPoolEntry* data;
-
-    // The pointer is stored bytewise (char alias info), so the destructor of the moved-from id
-    // reloads the pool.
-    UnkReleasedStrId(UnkReleasedStrId&& other) {
-        StringPoolEntry* d = other.data;
-        data = d;
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkReleasedStrId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 template <class V>
 struct UnkIdMap {
@@ -77,9 +52,7 @@ __attribute__((always_inline)) static inline void Reserve(UnkIdMap<V>* self, u32
     }
 }
 
-
 inline void DestroyList(UnkOwnedList* list) { list->~UnkOwnedList(); }
-
 
 void fn_71001358e0(UnkOwnedListMap* self, u32 capacity) {
     Reserve<UnkOwnedList, DestroyList>(reinterpret_cast<UnkIdMap<UnkOwnedList>*>(self), capacity);
