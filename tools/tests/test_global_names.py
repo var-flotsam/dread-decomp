@@ -197,6 +197,9 @@ class Tool(unittest.TestCase):
             mock.patch.object(rename, "ROOT", self.root),
             mock.patch.object(rename, "tracked_files", lambda: sorted(self.files)),
             mock.patch.object(rename, "tools_mentioning", lambda ident: []),
+            mock.patch.object(rename, "compiler_ready", lambda: False),   # no real compiler in a test
+            mock.patch("baseline.includers", lambda h: {p for p in self.files if p.endswith(".cpp")
+                                                         and f'"{Path(h).name}"' in self.files[p]}),
             mock.patch.object(rename_global.functions, "rows", lambda: [{"name": "Text"}, {"name": "Count"}]),
             mock.patch.object(global_names, "read", lambda path=None: read(self.map)),
             mock.patch.object(global_names, "write", lambda rows, path=None: write(rows, self.map)),
@@ -259,9 +262,15 @@ class Tool(unittest.TestCase):
         self.assertIn("name_source", err)
 
     def test_dry_run_changes_nothing(self):
-        code, out, _ = self.run_tool(rename_global.rename_global, 0x7101d47108, "g_pool", "x", True)
+        code, out, _ = self.run_tool(rename_global.rename_global, 0x7101000030, "game::g_counter", "x", True)
         self.assertEqual(code, 0)
         self.assertIn("dry run", out)
+        self.assertTrue(self.unchanged())
+        # From the label's readable g_string_pool: the scoped rewrite; by the text alone, the use stays undecided.
+        code, out, err = self.run_tool(rename_global.rename_global, 0x7101d47108, "g_pool", "x", True, "inferred",
+                                       False, True)
+        self.assertEqual(code, 0, err + out)
+        self.assertIn("UNDECIDED src/a.cpp:7:", out)
         self.assertTrue(self.unchanged())
 
     def test_revert_is_the_inverse_of_a_placeholder_rename(self):
