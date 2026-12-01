@@ -83,11 +83,15 @@ THINKING = {"type": "adaptive"}
 PRICE = {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00, "cache_write_1h": 8.00}
 # Other models a batch may name (tools/match_batch.py), from the same reference: each request is estimated and
 # each result billed at its own model's rates. Claude Fable 5.2: input 8, output 40, cache reads 0.20, cache
-# writes 1.25x and 2x input.
+# writes 1.25x and 2x input. Claude Sonnet 5.5 (the lean kit's workers, priced by tools/batch/lean/usage.py; the
+# Claude API skill's model table and shared/prompt-caching.md, read 2026-12-01): input 2, output 10, cache reads
+# 0.10 (0.05x), cache writes 1.25x and 2x input.
 PRICES = {
     MODEL: PRICE,
     "claude-fable-5-2": {"input": 8.00, "output": 40.00, "cache_read": 0.20, "cache_write_5m": 10.00,
                          "cache_write_1h": 16.00},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50,
+                          "cache_write_1h": 4.00},
 }
 BATCH_DISCOUNT = 0.5
 

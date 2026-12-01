@@ -121,16 +121,78 @@ class AliasVariants(unittest.TestCase):
     def test_pointer_arguments_made_equal_or_overlapping(self):
         import pcode_emu
         p, q = pcode_emu.ARENA + 0x1000, pcode_emu.ARENA + 0x9000
-        out = equiv_test.alias_variants({0: p, 1: q, 2: 5}, [0, 1, 2], [], {})
-        self.assertEqual([o[("r", 1)] - p for o in out], list(equiv_test.ALIAS_OFFSETS))
-        self.assertTrue(all(("r", 2) not in o for o in out))  # (not a pointer)
+        out = equiv_test.alias_variants({0: p, 1: q, 2: 5}, [0, 1, 2], [], {}, (0, 16, -16))
+        self.assertEqual([o[("r", 1)] - p for _, o in out], [0, 16, -16])
+        self.assertTrue(all(("r", 2) not in o and o[equiv_test.ALIAS] for _, o in out))  # (5: not a pointer)
 
     def test_a_pointer_word_made_a_pointer_argument(self):
         import pcode_emu
         p, w = pcode_emu.ARENA + 0x1000, pcode_emu.ARENA + 0x5000
-        out = equiv_test.alias_variants({0: p}, [0], [(0x7100100000, w), (0x7100100008, 3)], {("r", 5): 1})
-        self.assertEqual([o[("m", 0x7100100000)] for o in out], [p, p + 8])
-        self.assertTrue(all(o[("r", 5)] == 1 for o in out))  # (what the input already set stays)
+        out = equiv_test.alias_variants({0: p}, [0], [(0x7100100000, w), (0x7100100008, 3)], {("r", 5): 1}, (0, 8))
+        self.assertEqual([o[("m", 0x7100100000)] for _, o in out], [p, p + 8])
+        self.assertTrue(all(o[("r", 5)] == 1 for _, o in out))  # (what the input already set stays)
+
+    def test_two_pointer_words_made_equal(self):
+        # (review of #830, B3: this->a and this->b were never made the same)
+        import pcode_emu
+        a, b = pcode_emu.ARENA + 0x5000, pcode_emu.ARENA + 0x7000
+        out = equiv_test.alias_variants({}, [], [(0x7100100000, a), (0x7100100008, b)], {}, (0,))
+        self.assertEqual(out, [(("mm", 0, 1, 0), {equiv_test.ALIAS: 1, ("m", 0x7100100008): a})])
+
+    def test_only_pairs_where_one_object_was_written(self):
+        import pcode_emu
+        p, q, r = (pcode_emu.ARENA + k * 0x100000 for k in (1, 2, 3))
+        touched = ({p + 16}, {p + 16, q})   # (stored p+16; loaded q; r's object not touched)
+        out = equiv_test.alias_variants({0: p, 1: q, 2: r}, [0, 1, 2], [], {}, (0,), touched)
+        self.assertEqual([key for key, _ in out], [("rr", 0, 1, 0)])
+
+    def test_offsets_from_the_functions_own_displacements(self):
+        # str x2, [x0, #16]; ldr x0, [x1]; ldr w8, [x1, #4]; stp x2, x3, [x0, #32]; ldr x9, [sp, #8]
+        code = words(0xF9000802, 0xF9400020, 0xB9400428, 0xA9020C02, 0xF94007E9)
+        offs = equiv_test.alias_offsets(code)
+        for d in (0, 16, -16, 12, 32, 40, 36, -40):
+            self.assertIn(d, offs)
+        self.assertEqual(offs[0], 0)
+        # (the sp-based ldr at #8 adds nothing: with only it and a store at 0 through x0, 0 alone)
+        self.assertEqual(equiv_test.alias_offsets(words(0xF9000002, 0xF94007E9)), [0])
+        self.assertEqual(equiv_test.alias_offsets(words(0xF9400020, 0xB9400428)), [0])  # (loads only: nothing)
+
+    def test_hardened_inputs_try_each_shape_once_and_report_a_cut(self):
+        import pcode_emu
+        p, q = pcode_emu.ARENA + 0x100000, pcode_emu.ARENA + 0x200000
+        bases = [(s, {}, {0: p + s, 1: q + s}, [], None) for s in range(3)]
+        todo, pointers, shapes, tried = equiv_test.hardened_inputs([(0, {}), (1, {})], bases, (0, 8, -8), True)
+        self.assertEqual((pointers, shapes, tried), (2, 3, 3))
+        aliased = [o for _, o in todo if equiv_test.ALIAS in o and pcode_emu.CLOBBER not in o]
+        self.assertEqual(sorted(o[("r", 1)] - (p + s) for (s, o) in [(s, o) for s, o in todo if o in aliased]),
+                         [-8, 0, 8])
+        self.assertEqual(len([o for _, o in todo if pcode_emu.CLOBBER in o]), 2 + 3)
+        _, _, shapes, tried = equiv_test.hardened_inputs([], bases, (0, 8, -8), False, limit=2)
+        self.assertEqual((shapes, tried), (3, 2))
+
+
+class AliasCoverage(unittest.TestCase):
+    """A tested pass of a function with two or more pointers needs every alias shape tried and one compared."""
+    CODE = words(0xD503201F, 0xD65F03C0)   # nop; ret
+    A = 0x1000
+
+    def runs(self, *ovrs):
+        return [(n, o, _Agreed({0x1000, 0x1004})) for n, o in enumerate(ovrs)]
+
+    def test_an_alias_input_must_be_compared(self):
+        plain = self.runs({}, {}, {}, {})
+        v, d = equiv_test.coverage_verdict(self.CODE, self.A, plain, "", (2, 3, 3))
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("alias", d)
+        self.assertEqual(equiv_test.coverage_verdict(self.CODE, self.A, plain + self.runs({equiv_test.ALIAS: 1}),
+                                                     "", (2, 3, 3))[0], "pass")
+        self.assertEqual(equiv_test.coverage_verdict(self.CODE, self.A, plain, "", (1, 0, 0))[0], "pass")
+
+    def test_shapes_cut_at_the_limit_are_no_pass(self):
+        runs = self.runs({}, {}, {}, {equiv_test.ALIAS: 1})
+        v, d = equiv_test.coverage_verdict(self.CODE, self.A, runs, "", (3, 200, 96))
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("200 ways", d)
 
 
 class Coverage(unittest.TestCase):
