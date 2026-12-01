@@ -27,7 +27,6 @@ public:
     f32 fVolume;  // 0x30
     f32 fPitch;  // 0x34
     bool bApplyModifier;  // 0x38
-    u8 pad_0x39[0x7];
 };
 static_assert(sizeof(ICharClassPlayAudioPresetEvent) == 0x40, "ICharClassPlayAudioPresetEvent size");
 #pragma GCC diagnostic push

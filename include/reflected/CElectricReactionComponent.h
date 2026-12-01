@@ -26,6 +26,5 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CElectricReactionComponent() override;
-    u8 pad_0x3d[0x3];
 };
 static_assert(sizeof(CElectricReactionComponent) == 0x40, "CElectricReactionComponent size");

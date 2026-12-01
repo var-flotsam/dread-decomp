@@ -40,7 +40,8 @@ Padding: a gap that the next member's alignment explains (and a leaf class's tai
 the compiler, so the implicit copy of a class copies its members, not its padding. A base class's trailing
 gap ends where the first member of a derived class starts when that is before the end of the base (the
 derived class reuses the base's tail padding, as the Itanium C++ ABI lays out a derived class whose base is
-not a POD).
+not a POD), unless every derived class's first member starts where its alignment puts it anyway (a derived
+class with no members passes the question to its own): that gap is left to the compiler too.
 
 A root class's virtual table is declared as the reflection sources call it: the class getter in slot 0
 and the destructor after it (base/reflection/ReflectedClass.h, ClassOf and Destroy). The getter has no
@@ -119,6 +120,8 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # A pointer to a type the class only refers to: declared ahead of the class (the "header" is the forward
     # declaration), not included. CGameObject's weak handle (game_s2/WeakHandle.h defines it).
     "WeakHandle*": ("WeakHandle*", 8, 8, "struct WeakHandle;"),
+    # A reflected class with no header of its own yet (CComponent's owner, kept when it is an entity).
+    "CEntity*": ("CEntity*", 8, 8, "class CEntity;"),
     # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
     "void*": ("void*", 8, 8, None),
     # A counted reference (count at +8, deleted through its vtable; base/UnkDestructors.h defines the type).
@@ -287,6 +290,30 @@ def data_size(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO
     return min([size, *[s for s in starts if s < size]])
 
 
+def children_aligned_after(name: str, at: int, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> bool:
+    """Whether every class derived from `name` starts its own members where the compiler puts them anyway when
+    `name`'s members end at `at` (the first one's alignment explains the gap): then the base's trailing gap
+    needs no padding member. A derived class with no members of its own and the base's size passes the
+    question on to its own derived classes (it ends where its base does); one larger than its base keeps the
+    padding (its own padding array, declared at the base's size, would start at `at` instead), and so does
+    one whose first member's type is not spelled here."""
+    kids = children(types).get(name, [])
+    if not kids:
+        return False
+    for k in kids:
+        own = members(k, fields, extra)
+        if not own:
+            if int(types[k]["size"] or "0", 16) != int(types[name]["size"], 16):
+                return False
+            if children(types).get(k) and not children_aligned_after(k, at, types, fields, extra):
+                return False
+            continue
+        t = member_type(own[0].type)
+        if t is None or own[0].offset != align_up(at, t[2]):
+            return False
+    return True
+
+
 def virtual_slots(name: str, types: dict[str, dict], extra: Extra) -> int:
     """How many virtual table slots class `name` has: its root's three and every `virtual` row on the way."""
     rows = [r for b in chain(name, types) for r in extra.methods.get(b, []) if r["kind"].startswith("virtual")]
@@ -349,7 +376,8 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
         align = max(align, malign)
     if at > end:
         raise LayoutError(f"{name}: members end at {at:#x}, past {end:#x}")
-    if end > at and not (leaf and end == size == align_up(at, align)):
+    if end > at and not (leaf and end == size == align_up(at, align)) \
+            and not (align_up(at, align) == size and children_aligned_after(name, at, types, fields, extra)):
         body.append(f"    u8 pad_{at:#x}[{end - at:#x}];")
         at = end
     if align_up(at, align) != size:

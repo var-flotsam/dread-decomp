@@ -60,7 +60,7 @@ tools/gen_class_getters.py, tools/port_sweep.py   class-getter header generator;
 port/                            the PC port layer: CMake project, runtime stubs (M0; see docs/PORT_PLAN.md)
 lib/lua/, lib/dlmalloc/, lib/libcxx/   vendored upstream code with READMEs; lib/nnsdk, lib/musl submodules
 data/                            functions/ CSVs, reflection_types.csv, reflection_fields.csv, tu_map.csv, tu_status.csv, data_map.csv, library_symbols.csv, hashes, pins
-docs/                            this page, PORT_PLAN.md, JOURNAL.md (older part: JOURNAL_through_2026-11-22.md), recon.md, compiler.md, references.md, maintaining.md
+docs/                            this page, PORT_PLAN.md, JOURNAL.md (older parts: JOURNAL_through_2026-11-22.md, JOURNAL_through_2026-11-24.md), recon.md, compiler.md, references.md, maintaining.md
 ```
 
 ## Rebuilding everything from scratch (Windows)
@@ -255,7 +255,10 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   tables and lookup tables outside the constant pool, wide strings, and conditional branches. So a callee
   declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
   (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
-  `data/functions/` resolves to that function. The unchecked count is a ratchet since 2026-12-01
+  `data/functions/` resolves to that function. A class's vtable resolves when `data/vtable_addresses.csv`
+  records it: `tools/gen_vtable_addresses.py` derives it from the original's targets at every reference,
+  only when all agree, from three source files or more, on a table no other class name reaches (rerun it
+  with `--write` after `check.py` when vtable references change). The unchecked count is a ratchet since 2026-12-01
   (`data/reloc_ceiling.csv`, per hand-written function and kind, generated sources as one total): a rise
   prints `UNCHECKED <addr> <name> <kind> <n> > ceiling <c>: <use> <target>, ...` and fails `check.py`;
   give each named target a name that resolves to its address. `check.py --update` only lowers the ceiling;
