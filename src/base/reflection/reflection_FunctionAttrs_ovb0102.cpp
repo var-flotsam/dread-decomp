@@ -65,7 +65,7 @@ struct UnkReflFunctionParams_ovb0102 {
 // The container at `index`, growing the array to index + 1 containers first when it may grow.
 __attribute__((flatten)) static inline UnkReflParamAttrs_ovb0102& ParamAttrsAt(
     base::global::CRntVector<UnkReflParamAttrs_ovb0102>* v, u32 index) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0) {
             u32 grown = v->GrownCapacity(index);

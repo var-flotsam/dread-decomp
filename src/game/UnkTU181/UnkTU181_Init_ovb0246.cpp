@@ -87,7 +87,7 @@ void fn_710015ef10() {
     s.entries.capacity = 0;
     s.entries.step = 10;
     g_unk_716e2a76b0 = reinterpret_cast<UnkGfxHeap*>(heap);
-    s.entries.field_0x14 = true;
+    s.entries.grow_on_access = true;
     s.entries.flags = 0x18;
     s.entries.allocator = GetDefaultAllocator();
     fn_7100000250(fn_7100094798, &s.entries, g_unk_7101a19000);

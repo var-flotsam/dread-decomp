@@ -49,7 +49,7 @@ static inline void Reallocate(UnkEntries_l61d2c8* self, u32 n) {
 }
 
 UnkEntry_l61d2c8* fn_710061d2c8(UnkEntries_l61d2c8* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 entries.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

@@ -98,7 +98,7 @@ static inline void Resize(UnkGunGroups_l83b0c4& groups, u32 n) {
 
 // The group at `index`, growing the groups to it first when they may grow.
 static inline UnkGunWeaponGroup_l83b0c4& GroupAt(UnkGunGroups_l83b0c4& groups, u32 index) {
-    if (groups.field_0x14 && groups.count <= index) {
+    if (groups.grow_on_access && groups.count <= index) {
         u32 cap = groups.capacity;
         if (cap <= index && groups.step != 0) {
             u32 grown = (index / groups.step + 1) * groups.step;

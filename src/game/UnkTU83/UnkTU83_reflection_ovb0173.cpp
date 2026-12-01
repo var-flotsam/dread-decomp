@@ -75,7 +75,7 @@ static inline void SwapVec(base::global::CRntVector<CRntString>& a, base::global
     std::swap(a.count, b.count);
     std::swap(a.capacity, b.capacity);
     std::swap(a.step, b.step);
-    std::swap(a.field_0x14, b.field_0x14);
+    std::swap(a.grow_on_access, b.grow_on_access);
     std::swap(a.flags, b.flags);
     std::swap(a.allocator, b.allocator);
 }

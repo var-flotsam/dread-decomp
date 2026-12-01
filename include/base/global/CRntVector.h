@@ -68,7 +68,9 @@ struct CRntVector {
     u32 count = 0;
     u32 capacity = 0;
     u32 step = 10;  // capacity grows to the next multiple of this
-    bool field_0x14 = true;
+    // Whether GrowAt grows the array to an index past its end; the name is inferred from GrowAt
+    // (fn_71000305d8, fn_71002b9ed8), the only code that reads it.
+    bool grow_on_access = true;
     u32 flags = 0x3e;  // passed to the allocator
     IAllocator* allocator = GetDefaultAllocator();
 
@@ -84,7 +86,7 @@ struct CRntVector {
     // Takes over other's array, leaving it empty (fn_710001e28c for base::core::AssetName).
     CRntVector(CRntVector&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
+          grow_on_access(other.grow_on_access), flags(other.flags), allocator(other.allocator) {
         other.data = nullptr;
         other.count = 0;
         other.capacity = 0;
@@ -232,7 +234,7 @@ struct CRntVector {
             allocator = other.allocator;
             flags = other.flags;
             step = other.step;
-            field_0x14 = other.field_0x14;
+            grow_on_access = other.grow_on_access;
             count = other.count;
             capacity = other.capacity;
             data = other.data;
@@ -274,12 +276,12 @@ struct CRntVector {
         }
     }
 
-    // The element at `index`. When field_0x14 is set, an index past the end first grows the
+    // The element at `index`. When grow_on_access is set, an index past the end first grows the
     // array to the next multiple of the step and then to exactly index + 1 elements,
     // value-initialising the new ones (fn_71000305d8, fn_71002b9ed8 and their copies). The
     // capacity stays in a register between the two steps.
     UNK_VECTOR_GROW_AT_ATTR T& GrowAt(u32 index) {
-        if (field_0x14 && count <= index) {
+        if (grow_on_access && count <= index) {
             u32 cap = capacity;
             if (cap <= index && step != 0) {
                 u32 grown = (index / step + 1) * step;
@@ -465,7 +467,7 @@ static_assert(sizeof(CRntVector<void*>) == 0x28, "CRntVector layout");
 
 template <class T>
 CRntVector<T>::CRntVector(const CRntVector& other)
-    : step(other.step), field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
+    : step(other.step), grow_on_access(other.grow_on_access), flags(other.flags), allocator(other.allocator) {
     Reserve(other.capacity);
     if constexpr (kTrivial) {
         __builtin_memcpy(data, other.data, (u64)other.count * sizeof(T));

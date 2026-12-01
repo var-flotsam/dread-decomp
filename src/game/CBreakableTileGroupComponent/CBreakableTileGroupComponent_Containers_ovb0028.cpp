@@ -209,7 +209,7 @@ static inline void MoveVector(UnkTileElemVector_ovb0028* dst, UnkTileElemVector_
     dst->count = src->count;
     dst->capacity = src->capacity;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     src->data = nullptr;
@@ -222,7 +222,7 @@ static inline void CopyConstructVector(UnkTileElemVector_ovb0028* dst, const Unk
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);

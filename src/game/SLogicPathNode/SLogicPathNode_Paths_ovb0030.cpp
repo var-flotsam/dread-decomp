@@ -220,7 +220,7 @@ ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
     fn_710106146c(reinterpret_cast<UnkInsertTarget*>(&node->points), reinterpret_cast<const UnkArgObj*>(&point), index);
     node->dirty = true;
     base::global::CRntVector<UnkPathPointV>* v = &node->points;
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         if (v->capacity <= index && v->step != 0) {
             u32 grown = v->GrownCapacity(index);
             v->Reserve(grown);

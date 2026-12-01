@@ -27,7 +27,7 @@ struct UnkNavRecord_l28d970 {
 static_assert(sizeof(UnkNavRecord_l28d970) == 0x30, "layout");
 
 UnkNavRecord_l28d970* fn_710028d970(base::global::CRntVector<UnkNavRecord_l28d970>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

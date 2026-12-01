@@ -17,7 +17,7 @@ struct UnkSwarmRecord_l74b1ec {
 };
 
 UnkSwarmRecord_l74b1ec* fn_710074b1ec(base::global::CRntVector<UnkSwarmRecord_l74b1ec>* self, u32 index) {
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

@@ -119,7 +119,7 @@ void fn_710010d9fc(base::global::CRntVector<E>* tree, base::global::CRntVector<E
     u32 n = last - first;
     u32 word;
     if (n < 2) {
-        if (boxes->field_0x14 && boxes->count <= first) {
+        if (boxes->grow_on_access && boxes->count <= first) {
             if (boxes->capacity <= first && boxes->step != 0) {
                 u32 c = boxes->GrownCapacity(first);
                 if (boxes->capacity < c) {

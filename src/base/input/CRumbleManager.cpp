@@ -48,7 +48,7 @@ void fn_71000733e4(UnkRumbleManager* self) {
     m->buckets.count = 0;
     m->buckets.capacity = 0;
     m->buckets.step = 10;
-    m->buckets.field_0x14 = true;
+    m->buckets.grow_on_access = true;
     m->buckets.flags = 0xe;
     base::IAllocator* a = GetDefaultAllocator();
     m->last = nullptr;

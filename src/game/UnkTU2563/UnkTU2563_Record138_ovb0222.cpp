@@ -21,7 +21,7 @@ using UnkRecord138_ovb0222 = CMinimapData::SMovingMagnetSurfaceData;
 
 void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u32* indexp, const UnkRecord138_ovb0222* item) {
     u32 index = *indexp;
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {
             u32 grown = self->GrownCapacity(index);

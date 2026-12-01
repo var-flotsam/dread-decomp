@@ -16,7 +16,7 @@ __attribute__((flatten)) void fn_71000cbae4(UnkPart48* self_, const UnkPart48* o
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
@@ -37,7 +37,7 @@ __attribute__((flatten)) void fn_710011d8b4(UnkPart0* self_, const UnkPart0* oth
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);

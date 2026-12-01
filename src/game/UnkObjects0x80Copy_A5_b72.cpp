@@ -26,7 +26,7 @@ void fn_7100ad20a8(UnkObjects0x80_A5_b72* self, const UnkObjects0x80_A5_b72* oth
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);

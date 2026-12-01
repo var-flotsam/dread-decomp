@@ -63,7 +63,7 @@ static inline void Reallocate(UnkSoundOwnedArray_l02b2a8* v, u32 new_capacity) {
 void fn_710102b2a8(UnkSoundOwnedArray_l02b2a8* v, const u32* index, UnkSoundOwnedPtr_l02b2a8* value) {
     u32 i = *index;
     // Past the end: grow to the next multiple of the step, then to exactly i + 1 empty entries.
-    if (v->field_0x14 && v->count <= i) {
+    if (v->grow_on_access && v->count <= i) {
         u32 cap = v->capacity;
         if (cap <= i && v->step != 0) {
             u32 grown = (i / v->step + 1) * v->step;

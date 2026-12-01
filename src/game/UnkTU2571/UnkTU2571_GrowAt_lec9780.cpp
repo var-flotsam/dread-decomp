@@ -69,7 +69,7 @@ struct UnkMusicEntry_b0166;
 
 UnkMusicEntry_b0166* fn_7100ec9780(UnkMusicList_b0166* list, u32 index) {
     auto* self = reinterpret_cast<UnkTU2571Entries_ec9780*>(list);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         // First to the next multiple of the step, then to exactly index + 1 records.
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0) {

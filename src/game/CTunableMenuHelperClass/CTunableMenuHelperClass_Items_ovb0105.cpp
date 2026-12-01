@@ -56,7 +56,7 @@ inline UnkTunableMenuItem_b0105::UnkTunableMenuItem_b0105(UnkTunableMenuItem_b01
     children.count = o.children.count;
     children.capacity = o.children.capacity;
     children.step = o.children.step;
-    children.field_0x14 = o.children.field_0x14;
+    children.grow_on_access = o.children.grow_on_access;
     children.flags = o.children.flags;
     children.allocator = o.children.allocator;
     o.children.data = nullptr;
