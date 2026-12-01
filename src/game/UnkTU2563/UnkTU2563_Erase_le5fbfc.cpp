@@ -55,7 +55,7 @@ UnkTripleArrayRecord_le5fbfc* fn_7100e5fbfc(char* array, void* it) {
         new (&self->records[index]) UnkTripleArrayRecord_le5fbfc(
             static_cast<UnkTripleArrayRecord_le5fbfc&&>(self->records[self->count - 1]));
         self->records[self->count - 1].~UnkTripleArrayRecord_le5fbfc();
-        CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].Reset();
     }
     --self->count;

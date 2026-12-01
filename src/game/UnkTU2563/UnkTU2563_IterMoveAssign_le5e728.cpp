@@ -46,11 +46,11 @@ typedef base::UnkIterValue<UnkTripleArrayRecord_le5e728, CStrId> UnkTripleArrayI
 UnkTripleArrayIdIterValue_le5e728* fn_7100e5e728(UnkTripleArrayIdIterValue_le5e728* self,
                                                  UnkTripleArrayIdIterValue_le5e728* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkTripleArrayRecord_le5e728&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkTripleArrayRecord_le5e728&&>(*other->ref.element);
     }
     return self;

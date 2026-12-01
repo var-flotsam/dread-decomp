@@ -33,7 +33,7 @@ void* fn_7100133780(char* array, void* it) {
         new (&self->records[index])
             UnkTunableRecordVec_l133780(static_cast<UnkTunableRecordVec_l133780&&>(self->records[self->count - 1]));
         self->records[self->count - 1].Free();
-        base::global::CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        base::global::CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].~CStrId();
     }
     --self->count;

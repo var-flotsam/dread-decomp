@@ -16,11 +16,11 @@ typedef base::UnkIterValue<UnkArrayPairRecord_le53cac, CStrId> UnkArrayPairIdIte
 UnkArrayPairIdIterValue_le558f8* fn_7100e558f8(UnkArrayPairIdIterValue_le558f8* self,
                                                UnkArrayPairIdIterValue_le558f8* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkArrayPairRecord_le53cac&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkArrayPairRecord_le53cac&&>(*other->ref.element);
     }
     return self;

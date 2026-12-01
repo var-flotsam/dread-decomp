@@ -27,7 +27,7 @@ void* fn_7100e5dec4(char* array, void* it) {
         new (&self->records[index])
             UnkStrIdMemberVec_le5dec4(static_cast<UnkStrIdMemberVec_le5dec4&&>(self->records[self->count - 1]));
         self->records[self->count - 1].Free();
-        base::global::CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        base::global::CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].~CStrId();
     }
     --self->count;

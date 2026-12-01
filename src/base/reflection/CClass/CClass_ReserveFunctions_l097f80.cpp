@@ -123,7 +123,7 @@ void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>* self, u32 capacity) {
     if (CStrId* old = self->keys) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            CStrId::MoveConstructReloading(&keys[j], *old);
+            CStrId::MoveConstruct(&keys[j], *old);
             old->Reset();
         }
         self->allocator->Free(self->keys);

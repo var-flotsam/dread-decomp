@@ -32,7 +32,7 @@ void fn_7100e56814(void* array, u32 new_capacity) {
         if (CStrId* old = self->keys) {
             CStrId* dst = ids;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                CStrId::MoveConstructReloading(dst, *old);
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->keys);

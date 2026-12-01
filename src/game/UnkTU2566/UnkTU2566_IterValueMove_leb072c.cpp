@@ -19,11 +19,11 @@ using UnkIdEntryVecValue_leb072c = base::UnkIterValue<UnkIdEntryVec_leb072c, CSt
 // Moves the pair `other` holds or refers to into the one `self` holds or refers to.
 UnkIdEntryVecValue_leb072c* fn_7100eb072c(UnkIdEntryVecValue_leb072c* self, UnkIdEntryVecValue_leb072c* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkIdEntryVec_leb072c&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkIdEntryVec_leb072c&&>(*other->ref.element);
     }
     return self;

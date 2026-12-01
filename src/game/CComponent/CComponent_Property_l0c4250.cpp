@@ -49,7 +49,7 @@ u32 fn_71010c4250(UnkBaseComponent* self, UnkComponentProp* prop) {
             ReflectedObject* obj = Owner(self)->object;
             UnkCharClass_c4250* cls = static_cast<UnkCharClass_c4250*>(IsCharClass(obj) ? obj : nullptr);
             ++cls->name->reads;
-            const char* text = cls->name->text;
+            const char* text = cls->name->string.data;
             if (!text)
                 text = "";
             memcpy(buf, text, strlen(text) + 1);

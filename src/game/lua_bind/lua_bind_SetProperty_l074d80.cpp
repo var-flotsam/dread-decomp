@@ -23,7 +23,7 @@ UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
 
 // The length of an id's text (the id's string is a CRntString from its text on).
 static inline u32 TextLength(const CStrId& id) {
-    return reinterpret_cast<const base::global::CRntString*>(&id.data->text)->length;
+    return id.data->string.length;
 }
 
 // Stores `value` under `name` in the section `section` names, unless the blackboard is locked.
