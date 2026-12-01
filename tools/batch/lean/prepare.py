@@ -144,7 +144,7 @@ def main():
             refs = index.nearest(x, e["size"], a.refs)
             e["refs"] = [{"addr": f"{r['addr']:x}", "kind": r["kind"], "lined": r["lined"], "named": r["named"]}
                          for r in refs]
-            txt += ["", *similar.render(refs, lambda t: funcs[t][1] if t in funcs else f"g_unk_{t:x}", unit_of,
+            txt += ["", *similar.render(refs, lambda t: funcs[t][1] if t in funcs else context.global_label(t), unit_of,
                                         e["unit"], lambda ra, rs: binary.disasm(ra, rs, funcs)[0])]
         (OUT / "ctx" / f"{e['addr']}.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
     if draft_src:

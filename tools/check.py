@@ -21,7 +21,8 @@ Relocation targets: a function whose bytes match is O only if every relocation i
 carries names the original's target too (asmdiff.check_relocs). A relocation's symbol
 resolves to an original address when it is defined in the same object (through the
 mapping above), when its demangled name is `fn_<addr>` or `g_unk_<addr>` (the older
-`unk_<addr>` too; in any namespace: callee::, folded::, noret::), when it is a constructor or
+`unk_<addr>` too; in any namespace: callee::, folded::, noret::) or a global's name in
+data/global_names.csv (tools/rename_global.py), when it is a constructor or
 destructor whose declaration names its address (Clang 9 ignores an asm label on one;
 tools/dread/asm_labels.py reads the declaration), or when that name is unique in data/functions/;
 the address plus the addend must equal what the original encodes
@@ -290,7 +291,8 @@ def target_resolver(by_name: dict[str, list[int]], full_names: dict[str, str], d
     """Map a relocation's symbol to the original address it stands for, or None.
 
     asmdiff.target_resolver (in order: a function this object defines, the address its diff used;
-    a demangled `fn_<addr>`/`g_unk_<addr>` name, asmdiff.TARGET_RE) with a name unique in
+    a demangled `fn_<addr>`/`g_unk_<addr>` name, asmdiff.TARGET_RE, or a global's name in
+    data/global_names.csv, asmdiff.name_address) with a name unique in
     data/functions/ as the last resort.
     """
     def unique(name: str) -> int | None:
