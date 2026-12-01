@@ -1,6 +1,5 @@
 // Unit 275: the element accessor of a growable array of 16-byte elements that are copied word by
 // word and start out zeroed (base/global/CRntVector.h, GrowAt). Names are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -21,4 +20,5 @@ struct UnkWords_ovb0262r {
     }
 };
 
-UnkWords_ovb0262r* fn_71001f7f78(base::global::CRntVector<UnkWords_ovb0262r>* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkWords_ovb0262r* fn_71001f7f78(base::global::CRntVector<UnkWords_ovb0262r>* self, u32 index) { return &self->GrowAt(index); }

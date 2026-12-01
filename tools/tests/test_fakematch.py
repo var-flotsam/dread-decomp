@@ -45,6 +45,21 @@ class ScanTest(unittest.TestCase):
                "        __builtin_memcpy(&a, &v, 4);\n    }\n};\n")
         self.assertEqual(kinds(src), [(4, "untyped-store", "UnkQuery::(member)")])
 
+    def test_inlining_attributes(self):
+        src = ("__attribute__((flatten)) u32* fn_7100000100(Vec* v, u32 i) {\n    return &v->GrowAt(i);\n}\n"
+               "// the original's copy\n__attribute__((noinline))\nvoid fn_7100000200() {\n}\n"
+               "static inline __attribute__((always_inline)) void Helper() {}\n"
+               "[[gnu::flatten]] void fn_7100000300() {}\n"
+               "__attribute__((aligned(8))) u8 g_buf[8];\n"
+               "// one line\n__attribute__((flatten)) u32* fn_7100000400(Vec* v, u32 i) { return &v->GrowAt(i); }\n")
+        self.assertEqual(kinds(src), [(1, "inlining", "fn_7100000100"), (5, "inlining", "fn_7100000200"),
+                                      (8, "inlining", "Helper"), (9, "inlining", "fn_7100000300"),
+                                      (12, "inlining", "fn_7100000400")])
+
+    def test_an_inlining_attribute_steers_the_headline(self):
+        import progress
+        self.assertIn("inlining", progress.STEERING)
+
     def test_attribute_before_the_name(self):
         src = ("__attribute__((visibility(\"hidden\"))) void fn_7100000100(void* p) {\n"
                "    *(u8*)((u8*)p + 3) = 0;\n}\n")

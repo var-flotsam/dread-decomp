@@ -1,7 +1,6 @@
 // CCharClassRodotukAIComponent's unit (tools/tu_map.py): more helpers of its reflected array of
 // 0x30-byte trivially copyable entries (base/global/CRntVector.h, base/UnkCollectionIter.h): the iterator
 // value's move assignment and grow-to-index. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -20,4 +19,5 @@ void* fn_7100670b98(void* dst, const void* src) {
                  *static_cast<UnkRodotukIterValue_ovb0072*>(const_cast<void*>(src))));
 }
 
-UnkRodotukEntry_ovb0072* fn_7100671638(UnkRodotukVector_ovb0072* self, u32 index) { return &self->GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkRodotukEntry_ovb0072* fn_7100671638(UnkRodotukVector_ovb0072* self, u32 index) { return &self->GrowAt(index); }

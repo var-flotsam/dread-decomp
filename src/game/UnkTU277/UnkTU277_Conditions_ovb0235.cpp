@@ -3,7 +3,6 @@
 // that holds them). fn_71001f9d74 removes the first condition equal to a key, shifting the later ones
 // down; fn_71001fa4e4 copy-constructs the array (flags, step and allocator taken over, the capacity
 // reserved, each condition appended). Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "types.h"
 

@@ -1,8 +1,6 @@
 // CTunableMusicManager (tools/tu_map.py unit 2637). fn_7100fdcf2c: marks slot `slot` active or not and, when
 // that changes it and the slot's request has paths, passes the change to the sound manager with `time`.
 // Names and layouts are placeholders.
-// This unit has the vector's element accessor inlined (as src/game/sound/CMusicManager.cpp does).
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkTU23.h"
@@ -44,7 +42,8 @@ struct UnkRequestArray_lfdcf2c {
 void fn_7100108ab0(UnkSoundMgr* mgr, u64 handle, bool flag, f32 value);
 
 // The header declares `active` as u32; the original treats it as a bool (it masks bit 0 at each use).
-void fn_7100fdcf2c(void* manager, u32 slot, bool active, f32 time) {
+// GrowAt inlined (flatten), as the original has it here.
+__attribute__((flatten)) void fn_7100fdcf2c(void* manager, u32 slot, bool active, f32 time) {
     UnkMusicManager* self = static_cast<UnkMusicManager*>(manager);
     if (slot >= self->slot_count)
         return;

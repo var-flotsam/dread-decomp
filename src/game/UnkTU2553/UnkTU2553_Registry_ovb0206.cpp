@@ -1,5 +1,3 @@
-// The step callback array's element accessor is inlined (base/global/CRntVector.h).
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 
 // CGameManager::CTunableGameManager's unit (tools/tu_map.py unit 2553): the game manager's registries, load and start-up
 // steps (batch b0206). Each function is introduced by a comment. Names and layouts are placeholders.
@@ -511,7 +509,8 @@ struct UnkStepCallbacks {
     base::global::CRntVector<UnkStepCallback> callbacks;
 };
 
-UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, u32 index) { return &self->callbacks.GrowAt(index); }
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, u32 index) { return &self->callbacks.GrowAt(index); }
 
 // ---- fn_7100dfbba8 ----
 // CGameManager::CTunableGameManager's unit: the percentage of the tanks picked up
