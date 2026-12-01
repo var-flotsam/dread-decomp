@@ -81,7 +81,7 @@ struct UnkSlamUpdate_A2_b75 {
 
 // The x position's bit pattern: the original keeps both in integer registers.
 static inline u32 PosX(UnkActor* actor) {
-    return *reinterpret_cast<u32*>(reinterpret_cast<char*>(actor) + 0x44);
+    return __builtin_bit_cast(u32, actor->field_0x44);
 }
 
 static inline f32 AsF32(u32 bits) {
