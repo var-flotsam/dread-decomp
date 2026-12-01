@@ -35,7 +35,8 @@ symbols, once the function's own symbol is spelled as its placeholder (tools/obj
 nothing is written. An occurrence no compile reached (a draft or port file that does not build with the project
 flags, a header no source includes) stays undecided: it is listed and the command stops, unless `--by-hand`
 says the person will edit those, or `--no-compile` was asked for (text rule only; then every undecided
-occurrence is listed). A dry run compiles too (it writes the files and restores them).
+occurrence is listed). A dry run compiles too (it writes the files and restores them). tools/rename_global.py
+uses the same rewrite for a global's readable spellings, with a variable's text rule (`entity` VARIABLE).
 
 Gates (CLAUDE.md, "Conventions"): a rename changes no code. After one, `python tools/check.py --version <ver>
 --update` reports no REGRESSION (one is reported for an `O` function no source defines any more: a name check.py
@@ -59,6 +60,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import os
+import posixpath
 import re
 import subprocess
 import sys
@@ -182,6 +184,14 @@ def enclosing_scopes(stripped: str, offset: int) -> list[str]:
 # --- Which occurrences of a readable name are the function's (review finding T1) -----------------------------
 
 OWN, OTHER, UNSURE = "own", "other", "undecided"
+# What is being renamed: a function (tools/rename.py) or a variable, a global of the original
+# (tools/rename_global.py). The text rule differs (a variable's declaration is a declarator without a parameter
+# list, and a variable is an operand: `a * g_x` is an expression); the compiler and object steps are the same.
+FUNCTION, VARIABLE = "function", "variable"
+# Alternative spellings of operators: after a name, they make it an operand, not a type.
+OPERATOR_WORDS = frozenset("and or not and_eq or_eq not_eq bitand bitor xor xor_eq compl".split())
+# Words that may follow a variable's declarator: not a sign that the name is a type.
+NOT_TYPE_FOLLOWERS = frozenset("asm __asm__ __attribute__ alignas".split())
 # Words after which a name is an expression, not a declarator.
 EXPR_WORDS = frozenset("""return case else new delete throw sizeof alignof typeid decltype noexcept do goto and or
 not co_return co_yield co_await operator if while for switch""".split())
@@ -281,8 +291,9 @@ def scope_kind(texts: dict[str, str], scope: str) -> str:
     return found.pop() if len(found) == 1 else "unknown"
 
 
-def classify(text: str, path: str, ident: str, scope: str, kind: str) -> list[Use]:
-    """Every occurrence of `ident` in the file's code, with what the text says it is."""
+def classify(text: str, path: str, ident: str, scope: str, kind: str, entity: str = FUNCTION) -> list[Use]:
+    """Every occurrence of `ident` in the file's code, with what the text says it is (`entity`: FUNCTION or
+    VARIABLE, what the name being renamed is)."""
     s = comparable(text)
     target = scope.split("::") if scope else []
     fs = frames(s)
@@ -293,7 +304,7 @@ def classify(text: str, path: str, ident: str, scope: str, kind: str) -> list[Us
     for is_code, piece in code_spans(text):
         if is_code:
             for m in pat.finditer(piece):
-                found.append(classify_one(s, fs, pos + m.start(), ident, target, kind, using))
+                found.append(classify_one(s, fs, pos + m.start(), ident, target, kind, using, entity))
         pos += len(piece)
     # A file that declares another entity of the same name may mean it by any unqualified use.
     shadowed = any(v == OTHER and shadow for _, _, v, _, shadow in found)
@@ -307,7 +318,7 @@ def classify(text: str, path: str, ident: str, scope: str, kind: str) -> list[Us
 
 
 def classify_one(s: str, fs: list, o: int, ident: str, target: list[str], kind: str,
-                 using: bool) -> tuple[int, int, str, str, bool]:
+                 using: bool, entity: str = FUNCTION) -> tuple[int, int, str, str, bool]:
     """(start, qualifier start, verdict, why, declares another entity) for the occurrence at `o`."""
     if s[o:o + len(ident)] != ident:
         return o, o, UNSURE, "in a preprocessor line (a macro)", False
@@ -330,6 +341,12 @@ def classify_one(s: str, fs: list, o: int, ident: str, target: list[str], kind: 
     prev = re.search(r"([A-Za-z_]\w*)$", before)
     if prev and prev.group(1) in TYPE_WORDS:
         return o, qual_start, OTHER, f"names a type ({prev.group(1)})", True
+    if entity == VARIABLE:
+        found = classify_variable(s, o, ident, qual_start, before, after, written, leading_global, scope, in_body,
+                                  target, kind)
+        if found:
+            return (o, qual_start, *found)
+        return classify_use(o, qual_start, target, kind, using, leading_global, written, scope, bodies)
     if after.startswith("<") and not after.startswith(("<<", "<=")):
         return o, qual_start, OTHER, "a template", True
     if before.endswith((".", "->")) and not qualified:
@@ -350,6 +367,13 @@ def classify_one(s: str, fs: list, o: int, ident: str, target: list[str], kind: 
             what = "the definition" if body_follows(s, o + len(ident)) else "the declaration"
             return o, qual_start, OWN, what, False
         return o, qual_start, OTHER, f"declares a function of scope {'::'.join(declared) or '(global)'}", True
+    return classify_use(o, qual_start, target, kind, using, leading_global, written, scope, bodies)
+
+
+def classify_use(o: int, qual_start: int, target: list[str], kind: str, using: bool, leading_global: bool,
+                 written: list[str], scope: list[str], bodies: list[list[str]]) -> tuple[int, int, str, str, bool]:
+    """An occurrence that declares nothing: decided by its qualifier and where it is."""
+    qualified = leading_global or bool(written)
     if qualified:
         if leading_global:
             candidates = [written]
@@ -369,6 +393,70 @@ def classify_one(s: str, fs: list, o: int, ident: str, target: list[str], kind: 
         if scope[:len(target)] != target and not using:
             return o, qual_start, OTHER, f"unqualified, outside namespace {'::'.join(target)}", False
     return o, qual_start, UNSURE, "an unqualified use", False
+
+
+def classify_variable(s: str, o: int, ident: str, qual_start: int, before: str, after: str, written: list[str],
+                      leading_global: bool, scope: list[str], in_body: bool, target: list[str],
+                      kind: str) -> tuple[str, str, bool] | None:
+    """(verdict, why, declares another entity) when the text decides what a variable's name is here, or None for
+    an occurrence that declares nothing (classify_use decides it).
+
+    A global's spelling may also be a local, a parameter, a member or a type. A declarator is told from an
+    operand by the token before it: a type's last word (`T g_x`) can only declare; `*`, `&` and `>` can also be
+    operators (`a * g_x`, `a > g_x`), so they declare only at namespace or class scope outside an initializer, and
+    are undecided inside a body or parentheses (the compiler decides)."""
+    qualified = leading_global or bool(written)
+    if before.endswith((".", "->")) and not qualified:
+        if kind == "namespace":
+            return OTHER, "a member of an object (the global is not a member)", False
+        return UNSURE, "a member access (the object's type decides)", False
+    follower = re.match(r"[A-Za-z_]\w*", after)
+    if follower and follower.group(0) not in OPERATOR_WORDS | NOT_TYPE_FOLLOWERS:
+        return OTHER, "used as a type", True
+    if after.startswith("<") and not after.startswith(("<<", "<=")):
+        return UNSURE, "a template, or a comparison", False
+    head_start = max(s.rfind(c, 0, qual_start) for c in ";{}") + 1
+    head = s[head_start:qual_start]
+    flat = " ".join(head.replace("::", " ").replace("->", " ").split())
+    flat = re.sub(r"\b(?:public|private|protected)\s*:", "", flat)
+    in_parens = head.count("(") > head.count(")")
+    in_template = bool(re.match(r"template\s*<", flat)) and flat.count("<") > flat.count(">")
+    bare = flat
+    while True:   # template arguments left out: their commas are not operators
+        shorter = re.sub(r"<[^<>;={}]*>", " ", bare)
+        if shorter == bare:
+            break
+        bare = shorter
+    prev = re.search(r"([A-Za-z_]\w*)$", before)
+    strong = bool(prev) and prev.group(1) not in EXPR_WORDS | OPERATOR_WORDS
+    # `*`, `&` or `>` after a type's last word or a template's `>` (a unary `&g_x` or `*g_x` is an operand).
+    typed = before.rstrip("*& \t\n") if before.endswith(("*", "&")) else before
+    last = re.search(r"([A-Za-z_]\w*)$", typed)
+    weak = (before.endswith(("*", "&", ">")) and not before.endswith("->")
+            and ((typed.endswith(">") and not typed.endswith("->"))
+                 or (bool(last) and last.group(1) not in EXPR_WORDS | OPERATOR_WORDS)))
+    pointer = re.search(r"([A-Za-z_]\w*|[>*&])\s*\(\s*\*$", before)   # T (*g_x)(...): a function pointer
+    if pointer and after.startswith(")") and pointer.group(1) not in EXPR_WORDS:
+        strong, weak = True, False
+    expression = bool(re.search(r"[=+\-/%|^!?:~,<>]", bare)) or bool(set(bare.split()) & EXPR_WORDS)
+    if not (strong or weak) or (weak and expression):
+        return None
+    if in_template:
+        return OTHER, "a template parameter", True
+    if in_parens:
+        if strong:
+            return OTHER, "declares a parameter (or a variable in a condition)", True
+        return UNSURE, "a parameter, or an operand in parentheses", False
+    if in_body:
+        if re.match(r"extern\b", flat):
+            return UNSURE, "a block-scope extern declaration", False
+        if strong:
+            return OTHER, "declares a local variable", True
+        return UNSURE, "a local declaration, or an operand", False
+    declared = written if leading_global else scope + written
+    if declared == target:
+        return OWN, "the declaration", False
+    return OTHER, f"declares a variable or member of scope {'::'.join(declared) or '(global)'}", True
 
 
 def body_follows(s: str, end: int) -> bool:
@@ -419,11 +507,12 @@ def compiler_ready() -> bool:
 
 
 def repo_path(p: str) -> str:
+    """A diagnostic's file as a repository path: `src/a/../b.h` (an include by a relative path) is `src/b.h`."""
     p = p.replace("\\", "/")
     root = str(ROOT).replace("\\", "/")
     if p.lower().startswith(root.lower() + "/"):
         p = p[len(root) + 1:]
-    return p[2:] if p.startswith("./") else p
+    return posixpath.normpath(p) if p else p
 
 
 def syntax_check(paths: list[str]) -> dict[str, tuple[bool, list[list[tuple[str, int, int, str]]]]]:
@@ -465,20 +554,64 @@ def object_records(paths: list[str], tag: str) -> dict[str, dict]:
     return objsame.build_all(paths, ROOT / "build" / "rename" / tag, os.cpu_count() or 4)
 
 
-def symbol_renamer(rows: list[dict]):
-    """Spell every mangled name in a record string that names one of `rows` as its placeholder."""
+def symbol_renamer(rows: list[dict], entity: str = FUNCTION):
+    """Spell every symbol in a record string that names one of `rows` as its placeholder: a function's mangled
+    name (names.SymbolNormaliser), or a global's plain or nested name (global_names.GlobalNames.normalise)."""
+    if entity == VARIABLE:
+        from dread import global_names
+        mapped = global_names.GlobalNames(rows)
+
+        def spell(s: str) -> str:
+            # A global's address as a template argument is its mangled name inside another symbol's:
+            # `L_Z13g_string_poolE` (or `_ZN...E` in a namespace).
+            out, pos = [], 0
+            for start, end, qualified in mangled_names(s):
+                a = mapped.address(qualified)
+                if a is not None and start >= pos:
+                    ph = global_names.placeholder(a)
+                    out += [s[pos:start], f"_Z{len(ph)}{ph}"]
+                    pos = end
+            s = "".join(out) + s[pos:]
+            return re.sub(r"[A-Za-z_$][\w$]*", lambda m: mapped.normalise(m.group(0)), s)
+        return spell
     norm = names.SymbolNormaliser(rows)
     return lambda s: re.sub(r"_Z[\w.$]*", lambda m: norm(m.group(0)), s)
 
 
+def mangled_names(s: str):
+    """(start, end, qualified name) of every `_Z<len><name>` and `_ZN<len><name>...E` in `s`, nested or not."""
+    i = s.find("_Z")
+    while i >= 0:
+        j = i + 2
+        nested = s.startswith("N", j)
+        j += nested
+        parts = []
+        while j < len(s) and s[j].isdigit():
+            k = j
+            while k < len(s) and s[k].isdigit():
+                k += 1
+            n = int(s[j:k])
+            if n == 0 or k + n > len(s):
+                break
+            parts.append(s[k:k + n])
+            j = k + n
+            if not nested:
+                break
+        if parts and not nested:
+            yield i, j, parts[0]
+        elif parts and s.startswith("E", j):
+            yield i, j + 1, "::".join(parts)
+        i = s.find("_Z", i + 2)
+
+
 def object_differences(before: dict[str, dict], after: dict[str, dict], before_rows: list[dict],
-                       after_rows: list[dict]) -> list[str]:
-    """Each source whose objects differ in anything but the function's own name, with what differs."""
+                       after_rows: list[dict], entity: str = FUNCTION) -> list[str]:
+    """Each source whose objects differ in anything but the renamed entity's own name, with what differs."""
     import objsame
     out = []
     for p in sorted(before):
-        a = objsame.normalised(before[p], symbol_renamer(before_rows))
-        b = objsame.normalised(after[p], symbol_renamer(after_rows))
+        a = objsame.normalised(before[p], symbol_renamer(before_rows, entity))
+        b = objsame.normalised(after[p], symbol_renamer(after_rows, entity))
         if a != b:
             out.append(f"{p}: {'; '.join(objsame.differences(a, b)) or 'objects differ'}")
     return out
@@ -562,12 +695,13 @@ def settle(texts: dict[str, str], uses: dict[str, list[Use]], old: str, new: str
 
 
 def scoped_rewrite(texts: dict[str, str], old_full: str, new_full: str, address: int, *, use_compiler: bool,
-                   by_hand: bool, log=print) -> tuple[dict[str, str] | None, int]:
-    """Rewrite the function's own occurrences of `old_full`'s last component as `new_full`'s. Returns (changed
-    files' new texts, uses rewritten), or (None, 0) when it stops: the reason has been printed."""
+                   by_hand: bool, log=print, entity: str = FUNCTION) -> tuple[dict[str, str] | None, int]:
+    """Rewrite the function's (or, with `entity` VARIABLE, the global's) own occurrences of `old_full`'s last
+    component as `new_full`'s. `texts` are the files to look in, as on disk. Returns (changed files' new texts,
+    uses rewritten), or (None, 0) when it stops: the reason has been printed."""
     scope, old = names.split(old_full)
     new = names.split(new_full)[1]
-    if scope.split("::")[-1] == old:
+    if entity == FUNCTION and scope.split("::")[-1] == old:
         log(f"rename: {old_full} is a constructor: its name is its class's, which no rewrite of the code may "
             "change; do it by hand")
         return None, 0
@@ -577,7 +711,8 @@ def scoped_rewrite(texts: dict[str, str], old_full: str, new_full: str, address:
             f"{' and more' if len(literals) > 5 else ''}; literals are left alone (an asm label naming the function "
             "is renamed by hand)")
     kind = scope_kind(texts, scope)
-    uses = {p: us for p, t in texts.items() if word(old).search(t) for us in [classify(t, p, old, scope, kind)] if us}
+    uses = {p: us for p, t in texts.items() if word(old).search(t)
+            for us in [classify(t, p, old, scope, kind, entity)] if us}
     reached, clean, unplaced = set(), [], []
     if use_compiler:
         if not compiler_ready():
@@ -609,21 +744,22 @@ def scoped_rewrite(texts: dict[str, str], old_full: str, new_full: str, address:
             changed[p] = text
             total += n
             log(f"{p}: {n}")
-    log(f"{len(kept)} occurrences of {old} kept (not the function), {len(open_)} undecided")
+    log(f"{len(kept)} occurrences of {old} kept (not the {'function' if entity == FUNCTION else 'global'}), "
+        f"{len(open_)} undecided")
     if use_compiler and clean and changed:
         rows = [{"address": f"{address:#x}", "name": n} for n in (old_full, new_full)]
-        problems = verify_objects(clean, changed, texts, rows[:1], rows[1:])
+        problems = verify_objects(clean, changed, texts, rows[:1], rows[1:], entity)
         for p in problems:
             log(f"CHANGED {p}")
         if problems:
-            log("rename: the objects differ in more than the function's own name: nothing written; rename by hand")
+            log(f"rename: the objects differ in more than the {entity}'s own name: nothing written; rename by hand")
             return None, 0
-        log(f"objects: {len(clean)} sources compile to the same objects, apart from the function's own name")
+        log(f"objects: {len(clean)} sources compile to the same objects, apart from the {entity}'s own name")
     return changed, total
 
 
 def verify_objects(paths: list[str], changed: dict[str, str], texts: dict[str, str], before_rows: list[dict],
-                   after_rows: list[dict]) -> list[str]:
+                   after_rows: list[dict], entity: str = FUNCTION) -> list[str]:
     """Compile `paths` before and after the rewrite (written, then restored) and compare (tools/objsame.py)."""
     before = object_records(paths, "before")
     try:
@@ -633,7 +769,7 @@ def verify_objects(paths: list[str], changed: dict[str, str], texts: dict[str, s
     finally:
         for p in changed:
             write(p, texts[p])
-    return object_differences(before, after, before_rows, after_rows)
+    return object_differences(before, after, before_rows, after_rows, entity)
 
 
 def where_of(text: str, path: str, u: Use) -> str:

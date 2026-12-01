@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
+from tools.tests.test_rename import stand_in_compiler
 import asmdiff
 import check
 import data_map
@@ -193,8 +194,12 @@ class Tool(unittest.TestCase):
         read, write = global_names.read, global_names.write
         patches = [
             mock.patch.object(rename_global, "ROOT", self.root),
+            mock.patch.object(rename, "ROOT", self.root),
             mock.patch.object(rename, "tracked_files", lambda: sorted(self.files)),
             mock.patch.object(rename, "tools_mentioning", lambda ident: []),
+            mock.patch.object(rename, "compiler_ready", lambda: False),   # no real compiler in a test
+            mock.patch("baseline.includers", lambda h: {p for p in self.files if p.endswith(".cpp")
+                                                         and f'"{Path(h).name}"' in self.files[p]}),
             mock.patch.object(rename_global.functions, "rows", lambda: [{"name": "Text"}, {"name": "Count"}]),
             mock.patch.object(global_names, "read", lambda path=None: read(self.map)),
             mock.patch.object(global_names, "write", lambda rows, path=None: write(rows, self.map)),
@@ -257,20 +262,34 @@ class Tool(unittest.TestCase):
         self.assertIn("name_source", err)
 
     def test_dry_run_changes_nothing(self):
-        code, out, _ = self.run_tool(rename_global.rename_global, 0x7101d47108, "g_pool", "x", True)
+        code, out, _ = self.run_tool(rename_global.rename_global, 0x7101000030, "game::g_counter", "x", True)
         self.assertEqual(code, 0)
         self.assertIn("dry run", out)
         self.assertTrue(self.unchanged())
+        # From the label's readable g_string_pool: the scoped rewrite; by the text alone, the use stays undecided.
+        code, out, err = self.run_tool(rename_global.rename_global, 0x7101d47108, "g_pool", "x", True, "inferred",
+                                       False, True)
+        self.assertEqual(code, 0, err + out)
+        self.assertIn("UNDECIDED src/a.cpp:7:", out)
+        self.assertTrue(self.unchanged())
 
     def test_revert_is_the_inverse_of_a_placeholder_rename(self):
-        self.files["include/pool.h"] = HEADER.replace("namespace game {\nextern int g_unk_7101000030;\n}\n", "")
-        self.files["src/a.cpp"] = "int Count() { return game_count(g_unk_7101000050); }\n"
+        # A readable name is reverted by the scoped rewrite (tools/tests/test_rename_global.py): the compiler,
+        # stood in for here, finds the unqualified use (marked /*fn*/).
+        self.files["include/pool.h"] = HEADER.replace("namespace game {\nextern int g_unk_7101000030;\n}\n",
+                                                      "extern int g_unk_7101000050/*fn*/;\n")
+        self.files["src/a.cpp"] = '#include "pool.h"\nint Count() { return game_count(g_unk_7101000050/*fn*/); }\n'
         for p, t in self.files.items():
             (self.root / p).write_text(t, encoding="utf-8", newline="")
         self.assertEqual(self.run_tool(rename_global.rename_global, 0x7101000050, "g_total", "x", False)[0], 0)
-        self.assertEqual(self.text("src/a.cpp"), "int Count() { return game_count(g_total); }\n")
-        code, out, err = self.run_tool(rename_global.revert, 0x7101000050, "wrong", False)
-        self.assertEqual(code, 0, err)
+        self.assertIn("return game_count(g_total/*fn*/);", self.text("src/a.cpp"))
+        compiler = stand_in_compiler(self.root, "g_total", "g_unk_7101000050")
+        with mock.patch.object(rename, "compiler_ready", lambda: True), \
+                mock.patch.object(rename, "syntax_check", compiler), \
+                mock.patch.object(rename, "verify_objects", lambda *a: []), \
+                mock.patch("baseline.includers", lambda h: {"src/a.cpp"}):
+            code, out, err = self.run_tool(rename_global.revert, 0x7101000050, "wrong", False)
+        self.assertEqual(code, 0, err + out)
         self.assertIn("reason: wrong", out)
         self.assertTrue(self.unchanged())
 

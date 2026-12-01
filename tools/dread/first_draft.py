@@ -349,60 +349,12 @@ class BinaryListing:
 # ---------------------------------------------------------------------------------------------------- reading screen
 # Forms a compile-kept candidate used to hide an offset cast that tools/fakematch.py's pattern does not see
 # (an earlier pilot kept all four): the screen of tools/match_batch.py refuses a candidate with more of them
-# than the text it replaces. Each takes code with comments and strings masked out.
+# than the text it replaces. Each takes code with comments and strings masked out. They are defined once, in
+# tools/dread/forms.py, which tools/fakematch.py reads for the form metric too.
 
-BYTE_TYPE = r"(?:const\s+)?(?:u8|s8|char|signed\s+char|unsigned\s+char|uint8_t|int8_t|std::byte|byte)"
-NUMBER = r"(?:0[xX][0-9a-fA-F]+|\d+)[uUlL]*"
-OPERAND = r"\(?\s*[A-Za-z_][\w.\->\[\]]*\s*\)?"
-# a cast to a pointer to anything but bytes ((char*)p + 0x10 is tools/fakematch.py's offset cast, counted there)
-NOT_BYTE = rf"(?!{BYTE_TYPE}\s*\*)"
-CAST_TO_PTR = (rf"(?:\(\s*{NOT_BYTE}(?:const\s+)?[A-Za-z_][\w:]*(?:\s*const)?\s*\*+\s*(?:const\s*)?\)"
-               rf"|(?:reinterpret|static)_cast\s*<\s*{NOT_BYTE}[^<>;]*\*\s*>)")
-# ((u8*)p)[0x10], reinterpret_cast<u8*>(p)[0x10]: a byte array standing in for a member
-BYTE_INDEX = re.compile(rf"(?:\(\s*{BYTE_TYPE}\s*\*\s*\)|(?:reinterpret|static)_cast\s*<\s*{BYTE_TYPE}\s*\*\s*>)"
-                        rf"\s*{OPERAND}\s*\)?\s*\[\s*{NUMBER}\s*\]")
-# ((u32*)p)[4], (u32*)p + 4, reinterpret_cast<f32*>(p)[2]: indexing or arithmetic on a cast to a typed pointer,
-# standing in for a member
-TYPED_OFFSET = re.compile(rf"{CAST_TO_PTR}\s*{OPERAND}\s*\)?\s*(?:\[\s*{NUMBER}\s*\]|[+-]\s*{NUMBER}\b)")
-BYTE_LOCAL = re.compile(rf"\b{BYTE_TYPE}\s*\*\s*(?:const\s+)?([A-Za-z_]\w*)\s*=")
-
-
-def byte_local_offsets(code: str) -> int:
-    """Uses of a byte-pointer local with a constant offset: `u8* b = (u8*)p; *(u32*)(b + 0x10)` or `b[0x10]`,
-    an offset cast in two steps."""
-    n = 0
-    for name in set(BYTE_LOCAL.findall(code)):
-        n += len(re.findall(rf"(?<![\w.>]){re.escape(name)}\s*(?:[+-]\s*{NUMBER}\b|\[\s*{NUMBER}\s*\])", code))
-    return n
-
-
-# reinterpret_cast<void (*)(T*, f32)>(vtable[0x168 / 8])(this, v), ((void (*)(T*))self->vtable[45])(self): a
-# virtual call written as a call through an entry of a pointer table, the slot's offset standing in for a
-# virtual function's declaration
-TABLE_CALL = re.compile(r"(?:_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(|\(\s*[\w:\s*&]+\(\s*\*\s*\)\s*\([^;{}]*?\)\s*\))"
-                        r"\s*\(?\s*[A-Za-z_][\w.\->]*\s*\[")
-
-
-# `void (**vtable)(T*);` and `ref->vtable[2](ref)`: the same with the table typed, so that no cast is needed
-TYPED_TABLE = re.compile(r"\(\s*\*\s*\*\s*(?:const\s+)?[A-Za-z_]\w*\s*\)\s*\(")
-# reinterpret_cast<u8*>(p) + 0x1b00, (char*)p + 0x10 not dereferenced on the spot (tools/fakematch.py's offset
-# cast is the dereferenced form): the address of a member worked out from a byte pointer. A global plus 0x10
-# is not counted: `(char*)g_unk_<vtable> + 0x10` is how the tree writes a vtable's address point.
-BYTE_ARITH = re.compile(rf"(?:\(\s*{BYTE_TYPE}\s*\*\s*\)|(?:reinterpret|static)_cast\s*<\s*{BYTE_TYPE}\s*\*\s*>)"
-                        rf"\s*(?!\(?\s*&?\s*g_unk_\w+\s*\)?\s*\+\s*(?:0x10|16)\b){OPERAND}\s*\)?\s*[+-]\s*{NUMBER}\b")
-# reinterpret_cast<CVector4D* (*)(CVector4D*)>(&fn_710007b518)(&v): a function called as if it were declared
-# with another signature
-RETYPED_CALL = re.compile(r"_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(\s*&?\s*fn_[0-9a-f]+\s*\)")
-
-
-def offset_forms(code: str) -> dict[str, int]:
-    """How many of each hidden offset form a (masked) text has."""
-    return {"an offset through a byte array": len(BYTE_INDEX.findall(code)),
-            "an offset through pointer arithmetic": len(TYPED_OFFSET.findall(code)),
-            "an offset through a byte-pointer local": byte_local_offsets(code),
-            "an offset through byte-pointer arithmetic": len(BYTE_ARITH.findall(code)),
-            "a virtual call through an indexed table": len(TABLE_CALL.findall(code)) + len(TYPED_TABLE.findall(code)),
-            "a function called through a cast to another signature": len(RETYPED_CALL.findall(code))}
+from dread.forms import (BYTE_ARITH, BYTE_INDEX, BYTE_LOCAL, BYTE_TYPE, CAST_TO_PTR, NOT_BYTE, NUMBER,  # noqa: E402,F401
+                         OPERAND, RETYPED_CALL, TABLE_CALL, TYPED_OFFSET, TYPED_TABLE, byte_local_offsets,
+                         offset_forms)
 
 
 NEW_STRUCT = re.compile(r"\b(struct|class|union)\s+([A-Za-z_]\w*)\s*(?::[^;{()]*)?\{")
