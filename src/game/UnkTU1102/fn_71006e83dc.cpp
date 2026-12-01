@@ -28,7 +28,6 @@
 
 using base::global::CStrId;
 
-UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 u64 fn_710110f224(char* p0);
 u64 fn_710110f230(char* p0);
 void fn_71006e8a18(UnkXParasiteAI* self);
