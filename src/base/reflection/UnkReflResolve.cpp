@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkTU80.h"
 #include <stdint.h>
 
 #include "types.h"
@@ -24,7 +25,6 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 // The object a pointer value points to, with its dynamic type.
-UnkReflTypedPtr fn_710009c460(const UnkReflTypedPtr& pointer);
 // The value a typed reference holds, as a reflected value.
 
 UnkResolvedValue fn_7100ad8120(const UnkTypedRef* collection, void* a, u32 b);

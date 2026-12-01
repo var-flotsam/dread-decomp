@@ -13,7 +13,6 @@
 using base::global::CRntString;
 
 using UnkSetupStrList = UnkStrList30;
-void fn_71000730a0(const char* str, const char* separators, UnkSetupStrList* out);
 
 // The list the rules text is split into, kept between calls (a guarded static, destroyed by
 // fn_71000732d4).

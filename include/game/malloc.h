@@ -17,7 +17,10 @@ struct UnkSegment2D;
 struct UnkVec2Result;
 struct UnkCircle2D;
 struct UnkContactPoint;
+namespace nn { namespace mem { class StandardAllocator; } }
 struct UnkStatsObject;
+template <u32 N>
+struct UnkContactBuffer;
 void fn_7100131f48(UnkStatsObject* self);
 bool fn_710012f260(const UnkCircle2D* a, void* x5, const void* b, UnkContactPoint* out);
 void fn_7100132aa0(bool on);
@@ -39,6 +42,8 @@ bool fn_7100126018(const UnkSegment2D* seg, const base::math::CVector2D* point, 
 bool fn_710012dbd0(const UnkBox2D* a, void* x5, const void* b, UnkContactPoint* out);
 // The squared distance from `p` to the segment, with the closest point (and where along it).
 f32 fn_71001262e0(const UnkSegment2D_71001262e0* seg, const base::math::CVector2D* p, base::math::CVector2D* closest, f32* t);
-template <u32 N>
-struct UnkContactBuffer;
+// Shape pair tests that write their contacts to a buffer (the last two: a box against a circle, a circle against a circle).
 bool fn_710012b330(const UnkBox2D* a, const void* b, UnkContactBuffer<4>* out, bool flag);
+bool fn_7100126bf0(const void* b, const UnkCircle2D* a, UnkContactBuffer<8>* out, bool flag);
+bool fn_7100127720(const UnkCircle2D* a, const UnkCircle2D& b, UnkContactBuffer<2>* out, bool flag);
+extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hidden")));  // The SDK heap.

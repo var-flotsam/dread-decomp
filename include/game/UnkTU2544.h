@@ -18,3 +18,6 @@ extern UnkPropertyName g_unk_71727bd2a0;
 extern const base::global::CStrId g_unk_71727bdb80 __attribute__((visibility("hidden")));
 extern base::global::StrIdBase g_unk_71727bd278;
 extern base::global::StrIdBase g_unk_71727bd290;
+template <u32 MemberSize>
+struct UnkPropertyEx;  // game/UnkTUProperty.h (MemberSize defaults to 0x18)
+extern UnkPropertyEx<0x18> g_unk_71727bcac0;  // The "SurvivalRushRecord" property.

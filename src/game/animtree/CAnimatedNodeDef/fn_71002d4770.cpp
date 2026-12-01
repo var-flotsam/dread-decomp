@@ -2,6 +2,7 @@
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/animtree/CAnimatedNodeDef.h"
 
 using namespace unk_static_init;
 
@@ -14,7 +15,6 @@ extern UnkStatics_71002d4770 g_unk_71726a9100 __attribute__((visibility("hidden"
 extern char g_unk_71726a8f98[];
 namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : u32; }
 template <> UnkEnumType base::reflection::TypeObject<animtree::CAnimatedNodeDef::EAnimNodeType, UnkEnumType>::object asm("g_unk_71726a8fa0");
-void fn_71002d3b70(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71002d3a24();
 extern char g_unk_71726a90b8[];
 extern UnkConversion g_unk_71726a90c0;

@@ -82,7 +82,6 @@ void FinalizeGraphics();
 }  // namespace nv
 
 // The SDK heap (constructed by the unit's initialiser fn_7100132b80) and what it manages.
-extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hidden")));
 extern u8 g_unk_7108b70000[];  // the heap's 32 MB
 extern u8 g_unk_710ab71000[];  // the graphics driver's 8 MB
 extern u64 g_unk_710b371018;   // the RomFS cache's size
@@ -791,9 +790,8 @@ struct UnkShape8Geometry;
 template <u32 N>
 struct UnkContactBuffer;
 
-// The shape tests the passes use (declared as src/game/UnkCollisionContacts.cpp does): a box
-// against a circle, against a segment.
-bool fn_7100126bf0(const void* b, const UnkCircle2D* a, UnkContactBuffer<8>* out, bool flag);
+// The shape tests the passes use (declared as src/game/UnkCollisionContacts.cpp does; a box against
+// a circle is in game/malloc.h): a box against a segment.
 bool fn_7100128510(const UnkBox2D* a, const void* b, UnkContactBuffer<2>* out, bool flag);
 // Whether the point lies inside the capsule.
 bool fn_710010f774(const UnkCapsule2D* capsule, const CVector2D* point);
@@ -942,9 +940,8 @@ bool fn_7100129ff0(const UnkBox2D* box, const UnkShape8Geometry* shape, UnkConta
     return out->count != 0;
 }
 
-// A circle against two circles, against a segment (declared as src/game/UnkCollisionContacts.cpp
-// does), and whether a circle lies inside a capsule (within `tolerance`).
-bool fn_7100127720(const UnkCircle2D* a, const UnkCircle2D& b, UnkContactBuffer<2>* out, bool flag);
+// A circle against a segment (declared as src/game/UnkCollisionContacts.cpp does; against two circles
+// is in game/malloc.h), and whether a circle lies inside a capsule (within `tolerance`).
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
 bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);
 

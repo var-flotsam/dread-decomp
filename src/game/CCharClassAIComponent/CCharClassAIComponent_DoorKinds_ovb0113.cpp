@@ -41,7 +41,6 @@ static inline void InitStrList_ovb0113(UnkStrList30* list) {
 }
 
 using UnkSetupStrList = UnkStrList30;
-void fn_71000730a0(const char* str, const char* separators, UnkSetupStrList* out);
 
 static inline s32 DoorPartKind(const CRntString* part) {
     if (CRntString_EqualsCString(part, "OneWayDoor"))

@@ -4,9 +4,8 @@
 // placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderHypersparkAttack.h"
 #include "types.h"
-
-extern void* g_unk_7101a358f8[];
 
 struct UnkHypersparkListener_b46a1 {
     void** vtable;
