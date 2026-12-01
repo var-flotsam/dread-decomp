@@ -29,7 +29,6 @@ public:
     ~CCharClassMovablePlatformComponent() override;
     base::global::CStrId sMovableColliderId;  // 0x68
     bool bDisableOnActivatedOnLoadScenario;  // 0x70
-    u8 pad_0x71[0x3];
 };
 static_assert(sizeof(CCharClassMovablePlatformComponent) == 0x78, "CCharClassMovablePlatformComponent size");
 #pragma GCC diagnostic push

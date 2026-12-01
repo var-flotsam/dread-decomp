@@ -35,7 +35,6 @@ public:
     base::global::CStrId sAttRangeFunction;  // 0x48
     f32 field_0x50;  // 0x50: the time the shake has run; over fTime, where on its curve it is
     bool field_0x54;  // 0x54: set once the shake has stopped
-    u8 pad_0x55[0x3];
 };
 static_assert(sizeof(CCameraFX_Shake) == 0x58, "CCameraFX_Shake size");
 #pragma GCC diagnostic push

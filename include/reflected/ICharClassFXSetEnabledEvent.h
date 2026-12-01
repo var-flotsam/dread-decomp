@@ -27,7 +27,6 @@ public:
     base::global::CStrId sName;  // 0x10
     bool bEnable;  // 0x18
     bool bReset;  // 0x19
-    u8 pad_0x1a[0x6];
 };
 static_assert(sizeof(ICharClassFXSetEnabledEvent) == 0x20, "ICharClassFXSetEnabledEvent size");
 #pragma GCC diagnostic push
