@@ -14,5 +14,5 @@ struct UnkFilePathList_71000839a0;
 bool fn_710008c3bc(void* base_object, const base::global::CFilePathStrId& path, UnkFilePathList_71000839a0* out);
 u32* fn_710008c504(base::global::CRntVector<u32>* self, u32 index);  // The set's index array element accessor, out of line.
 // The file-path id at `index` of `list`, growing the list to fit (src/game/UnkTU67/UnkTU67_EnsureSlot_l08c174.cpp).
-base::UnkStrIdMemberOf<g_file_path_pool>* fn_710008c174(base::global::CRntVector<base::UnkStrIdMemberOf<g_file_path_pool>>* list,
-                                                        u32 index);
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
+UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>* list, u32 index);
