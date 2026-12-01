@@ -40,7 +40,7 @@ void fn_7100ddb6f8(UnkUnit2547* self, void* arg) {
     }
 }
 
-UnkCentralUnit* GetFirstCentralUnitListObject(UnkUnit2547* self) {
+UnkCentralUnit* fn_7100ddb768(UnkUnit2547* self) {
     UnkCentralUnitList* list = fn_7100772c98();
     for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {
         if (*it && (*it)->object)
@@ -49,7 +49,7 @@ UnkCentralUnit* GetFirstCentralUnitListObject(UnkUnit2547* self) {
     return nullptr;
 }
 
-void BroadcastSubAreaChangeToCentralUnits(UnkUnit2547* self, void* a, void* b, void* c, void* d, bool e) {
+void fn_7100ddb7bc(UnkUnit2547* self, void* a, void* b, void* c, void* d, bool e) {
     UnkCentralUnitList* list = fn_7100772c98();
     for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {
         if (*it && (*it)->object)
@@ -134,7 +134,7 @@ static inline void SendToTargets(f32 value) {
     }
 }
 
-void SetStateAndSendValueToCentralUnitTargets(UnkUnit2547* self, u32 state, f32 value) {
+void fn_7100ddbabc(UnkUnit2547* self, u32 state, f32 value) {
     self->state = state;
     SendToTargets(value);
 }

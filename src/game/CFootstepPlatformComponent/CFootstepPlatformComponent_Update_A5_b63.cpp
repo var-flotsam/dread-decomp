@@ -59,13 +59,16 @@ __attribute__((always_inline)) static inline void Resolve_A5_b63(UnkFootstepPlat
     }
 }
 
-void fn_71007e7c08(UnkFootstepPlatform_A5_b63* self) {
+static inline UnkActor* Target_A5_b63(UnkFootstepPlatform_A5_b63* self) {
     Resolve_A5_b63(self);
     auto* c = static_cast<UnkCountedFootstep_A5_b63*>(self->handle.ptr);
-    if (!c || !c->field_0x10)
+    return c ? c->field_0x10 : nullptr;
+}
+
+void fn_71007e7c08(UnkFootstepPlatform_A5_b63* self) {
+    if (!Target_A5_b63(self))
         return;
-    asm("" ::: "memory");  // the original reloads the object after the test
-    if (UnkDoorLock* lock = fn_71002af860(reinterpret_cast<UnkWeakTarget*>(c->field_0x10))) {
+    if (UnkDoorLock* lock = fn_71002af860(reinterpret_cast<UnkWeakTarget*>(Target_A5_b63(self)))) {
         OpenDoorUnlessOpen(lock);
         auto* timeline =
             reinterpret_cast<UnkTimelineComponent*>(fn_71003c6c3c(reinterpret_cast<UnkEvacPart_b61*>(self->owner)));

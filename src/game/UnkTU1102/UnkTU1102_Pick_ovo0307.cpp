@@ -82,9 +82,9 @@ u32 XParasiteAI_PickWeightedChoice(UnkXParasiteAI* self) {
     return 0;
 }
 
-void XParasiteAI_SetEffectActive(UnkXParasiteAI* self, bool on);
+void fn_71006e8208(UnkXParasiteAI* self, bool on);
 
-void SetXParasiteEffectAndBindingSlots(UnkXParasiteAI* self, bool on) {
+void fn_71006e75e8(UnkXParasiteAI* self, bool on) {
     if (UnkXParasiteHolder* holder = ModelHolder(self->owner)) {
         if (holder->shape->field_0x11c)
             *reinterpret_cast<char*>(&holder->shape->field_0x114) = !on;
@@ -103,5 +103,5 @@ void SetXParasiteEffectAndBindingSlots(UnkXParasiteAI* self, bool on) {
             }
         }
     }
-    XParasiteAI_SetEffectActive(self, on);
+    fn_71006e8208(self, on);
 }

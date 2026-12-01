@@ -78,7 +78,7 @@ static inline bool IsSmartLinkFile(const CFilePathStrId& path) {
 
 bool CDynamicSmartLinkGroup_LoadFromFileAndResolveLinks(UnkSmartLinkGroup_l265e24* self) {
     {
-        UnkPathPairTemp_b45a1 s = MakePathPairFromRegistryCallback(self->field_0x8);
+        UnkPathPairTemp_b45a1 s = fn_710001ab24(self->field_0x8);
         self->path = *reinterpret_cast<const CFilePathStrId*>(&s.path);
     }
     UnkFileReader reader;

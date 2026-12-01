@@ -64,16 +64,14 @@ void fn_710096b5a4(UnkUnit1442Update* self) {
     fn_710096b720(self);
     fn_710096b8fc(reinterpret_cast<char*>(self));
     UnkTarget_b5a4* target = self->target;
-    u8 checked = target->field_0xf9;
-    UnkAI_b5a4* ai = self->owner->ai;
-    if (!checked) {
-        u32 count = ai->count;
-        bool open = ai->field_0x94 == 0;
+    if (!target->field_0xf9) {
+        UnkAI_b5a4* state = self->owner->ai;
+        u32 count = state->count;
+        bool open = state->field_0x94 == 0;
         if (count != ((count != 0) & open))
             return;
     }
-    // keeps the null test of the AI from being folded into the unchecked reads above
-    asm("" : "+r"(ai));
+    UnkAI_b5a4* ai = self->owner->ai;
     if (ai) {
         if (ai->vf_0x6f8())
             return;

@@ -252,7 +252,7 @@ void fn_710071e668(UnkAudio_l71e668* self, UnkSoundEntry_l71e668* entry, f32 dt)
             if (value != 0 && level == 16000) {
                 UnkSound_l71e668* s = reinterpret_cast<UnkSound_l71e668*>(entry->handle.ref->object);
                 if (s->level > fn_710010aaa0(value))
-                    SetSoundLevelOverTime(reinterpret_cast<UnkInterp_7100105f94*>(GetSound_l71e668(&entry->handle)), value, 0.2f);
+                    fn_7100105f94(reinterpret_cast<UnkInterp_7100105f94*>(GetSound_l71e668(&entry->handle)), value, 0.2f);
             }
             return;
         }

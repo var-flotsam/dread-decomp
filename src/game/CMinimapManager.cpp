@@ -584,7 +584,7 @@ void fn_7100e8f6bc(UnkMinimapOwner* self) {
     UnkMinimapVec2 scale(width / fn_7100132fc0(), height / fn_7100132fc0());
     scale.x *= self->field_0xb4;
     scale.y *= self->field_0xb4;
-    SetNode2DScale(reinterpret_cast<UnkStruct_710020a5a0*>(self->viewport->node),
+    fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(self->viewport->node),
                   reinterpret_cast<const base::math::CVector2D*>(&scale));
     {
         UnkMinimapVec2 screen_pos = self->screen_pos;
@@ -757,7 +757,7 @@ void fn_7100e9d1f8(UnkMinimapOwner* self, s32 kind) {
 
 #include "base/UnkBlockFreeList.h"
 
-void CMinimapManager_SetUpPooledSet(void* self, u32 a, u32 b);         // sets up the pooled set at 0xd64210
+void fn_7100eb2cc0(void* self, u32 a, u32 b);         // sets up the pooled set at 0xd64210
 
 // The vtables (GOT 0x7101cd03a8, 0x7101d298c8, 0x7101cd05f8, 0x7101cd05f0).
 
@@ -1101,7 +1101,7 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     fn_710008377c(&set.pool_blocks);
     set.pool_field_0x38 = 0;
     set.pool_field_0x3c = false;
-    CMinimapManager_SetUpPooledSet(&set, 0x7d, 500);
+    fn_7100eb2cc0(&set, 0x7d, 500);
 
     self->field_0xd642a0 = 0;
     new (&self->field_0xd642a8) UnkMinimapBuffer;

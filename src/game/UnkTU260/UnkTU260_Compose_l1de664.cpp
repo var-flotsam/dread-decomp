@@ -72,7 +72,7 @@ void fn_71001de664(UnkRenderPass_1de664* self, bool first_extra, bool second_ext
         fn_71001d6a0c(self->target);
     if (second_extra)
         fn_71001d6ad0(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cdd70(self->target);
 
     fn_710015c3f0(self->slot_0x460);
@@ -99,7 +99,7 @@ void fn_71001de664(UnkRenderPass_1de664* self, bool first_extra, bool second_ext
         fn_71001d6a0c(self->target);
     if (second_extra)
         fn_71001d6ad0(self->target);
-    PopPairListStackAndReapplyTop(self->target);
+    fn_71001cdd18(self->target);
     fn_71001cdd70(self->target);
     fn_71001cde48(self->target);
 }
