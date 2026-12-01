@@ -17,7 +17,7 @@ extern void* g_unk_7101a438b8[];
 void fn_71004f0038(void* p);
 extern char g_unk_71726db770[];
 
-void fn_71004f1820() {
+void CEmmyCaveAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726db7c0.ids);
     InitId(&g_unk_71726db740, "EMMY_CAVE");
     InitProperty(&g_unk_71726db748, g_unk_7101a438b8, g_unk_71726db788, "ForceGrab2", TypeOf<fn_710000d228>(),
