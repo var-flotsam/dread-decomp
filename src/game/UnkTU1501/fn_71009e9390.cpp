@@ -66,5 +66,6 @@ void fn_71009e9390(UnkSamusMovement_e9390* self, UnkSamusMovementOwner_e9390* ot
     self->field_0x5398 = false;
     self->push_time = 0.0f;
     self->push_direction = 0.0f;
-    __builtin_memset(self->field_0x2cdc, 0, sizeof(self->field_0x2cdc));
+    for (u32& word : self->field_0x2cdc)
+        word = 0;
 }
