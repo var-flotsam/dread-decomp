@@ -632,6 +632,12 @@ class Machine:
         # of one input; `epoch` is the number of the last such call (clobber_memory)
         self.clobber = CLOBBER in self.overrides
         self.epoch = 0
+        # Under CLOBBER, the stack objects whose address escaped (passed to a call, or stored outside the stack):
+        # start -> (the call that first took it, its argument; or 0 and the word it was stored to). Every later
+        # call writes them again (review of #830: a local passed to one call and read before or after a second
+        # passed, since only the arguments of each call were written).
+        self.escaped_stack: dict[int, tuple[int, int]] = {}
+        self.stored_bytes: set[int] = set()  # every byte outside the stack the function stored (equiv_test's alias pairs)
         for (kind, k), v in self.overrides.items():
             if kind == "m":
                 self.mem_ovr.setdefault(k // PAGE, []).append((k % PAGE, v))
@@ -850,6 +856,26 @@ class Machine:
             self.before.pop(x, None)
             self.putback.pop(x, None)
 
+    def clobber_escaped(self, n: int, passed: dict[int, int]) -> None:
+        """Call n (CLOBBER): every stack object whose address escaped earlier and that this call is not passed
+        (`passed`: start -> argument key; those the out-parameters above filled) takes new values, as far as its
+        object reaches (stackref's extent, never over the frame record), keyed by where it first escaped and the
+        call, not by its place in the frame (the two runs lay their frames out alike or not); then this call's
+        own stack arguments join the escaped."""
+        for p, (n0, k0) in sorted(self.escaped_stack.items()):
+            if p in passed:
+                continue
+            ref = self.stackref(p)
+            if not isinstance(ref, tuple):
+                continue
+            for j in range(0, max(ref[2], 8), 8):
+                if p + j >= ENTRY_SP or any(p + j - 7 <= r <= p + j + 7 for r in self.frame_record):
+                    break
+                self.store(p + j, 8, self.word(mix(self.seed, n, n0, k0, j, 0xE5C)))
+                self.out_at.update((p + j + i, p) for i in range(8))
+        for p, k in passed.items():
+            self.escaped_stack.setdefault(p, (n, k))
+
     def word(self, h: int) -> int:
         """A memory word for hash h under this seed's profile; every DICT_PROFILE-th seed takes
         two words in five from the function's own constants (paths behind `if (kind == 0x2c)`)."""
@@ -915,6 +941,11 @@ class Machine:
             self.junk_mem.difference_update(range(a, a + size))
         if not track:
             return
+        if size == 8 and self.clobber and not STACK_LO <= a < STACK_TOP \
+                and STACK_LO <= v & 0xFFFFFFFFFFFFFFFF < ENTRY_SP:
+            self.escaped_stack.setdefault(v & 0xFFFFFFFFFFFFFFFF, (0, a))  # (a local's address stored away)
+        if not STACK_LO <= a < STACK_TOP:  # (a bare Machine, made without __init__, starts the set here)
+            self.__dict__.setdefault("stored_bytes", set()).update(range(a, a + size))
         if STACK_LO <= a < ENTRY_SP:
             self.stack_written.update(range(a, a + size))
             if size == 8 and v & 0xFFFFFFFFFFFFFFFF == SENTINEL:
@@ -1255,6 +1286,9 @@ class Machine:
                             self.ct_mem[p + j + i] = t
                     if len(self.out_words) < 64:
                         self.out_words.append(((n, k, j), v))
+        if self.clobber and rec is None:
+            self.clobber_escaped(n, {raw[k]: k for k, v in args
+                                     if k in chosen and isinstance(v, tuple) and v[0] == "stack" and k in extent})
         if self.count_track and self.ct_vn:  # (the registers the callee leaves garbage, and x0/v0)
             for key in [key for key in self.ct_vn if key[0] == 2 and (X0 <= key[1] < X0 + 8 * 19 or Q0 <= key[1]
                                                                      or NG <= key[1] <= OV)]:
