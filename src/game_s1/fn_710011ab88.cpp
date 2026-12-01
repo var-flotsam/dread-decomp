@@ -4,13 +4,9 @@
 // rebinds the pair. The in-place array (followed by 0x20 more bytes) frees its storage.
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkFreedVectorRecord.h"
 #include "game/UnkValuePairRef.h"
 #include "types.h"
-
-struct UnkFreedVectorRecord {
-    UnkFreedVector<u32> array;
-    u64 unk_0x28[4];
-};
 
 struct UnkBoundValueArray_11ab88 {
     u32 value;
