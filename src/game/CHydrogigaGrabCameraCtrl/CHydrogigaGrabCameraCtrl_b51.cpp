@@ -28,8 +28,9 @@ void fn_710086eb44(UnkGrabCameraCtrl* self) {
     }
     if (self->timer > 0.0f) {
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
-        // The timer and the word after it, cleared as one doubleword.
-        *reinterpret_cast<u64*>(reinterpret_cast<char*>(self) + 0x1ec) = 0;
+        // The timer and the value after it are cleared together.
+        self->timer = 0.0f;
+        self->field_0x1f0 = 0.0f;
         self->field_0x1f8 = base::global::CStrId::Empty();
     }
 }

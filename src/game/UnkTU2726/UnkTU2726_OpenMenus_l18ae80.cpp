@@ -39,6 +39,15 @@ static inline UnkGuiDisplayObject* Target(UnkWeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 
+static inline UnkWeakTarget* CreateIngameMenuRoot(UnkGuiRoot* root, const CStrId& name, UnkPropBag* bag) {
+    UnkWeakTarget* object = static_cast<UnkWeakTarget*>(fn_71000839a0(0x498, 0xc));
+    fn_7100b2e54c(reinterpret_cast<UnkMenuStates*>(object));
+    if (object)
+        object->vf_0x18();
+    fn_710118fd30(root, object, name, bag);
+    return object;
+}
+
 void fn_710118ae80(UnkMenuOwner* self) {
     UnkPropBag bag;
     fn_710050f4ac(&bag, CStrId("Enabled", true), true);
@@ -54,17 +63,8 @@ void fn_710118ae80(UnkMenuOwner* self) {
         fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0xf8));
     }
 
-    UnkGuiRoot* root2 = g_unk_717271e8f8;
-    UnkWeakTarget* menu_root;
-    {
-        CStrId name("IngameMenuRoot", true);
-        menu_root = static_cast<UnkWeakTarget*>(fn_71000839a0(0x498, 0xc));
-        fn_7100b2e54c(reinterpret_cast<UnkMenuStates*>(menu_root));
-        if (menu_root)
-            menu_root->vf_0x18();
-        fn_710118fd30(root2, menu_root, name, &bag);
-        asm("" : "+r"(menu_root));
-    }
+    // Creates the in-game menu root and registers it with the GUI root under its name.
+    UnkWeakTarget* menu_root = CreateIngameMenuRoot(g_unk_717271e8f8, CStrId("IngameMenuRoot", true), &bag);
     if (menu_root) {
         UnkWeakHandle* handle = GetWeakHandle(menu_root);
         AssignRef(&self->field_0xf0, handle);

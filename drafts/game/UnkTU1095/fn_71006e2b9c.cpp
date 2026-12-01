@@ -140,6 +140,6 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
     }
     UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71006e5f28()))
-        XParasiteAI_FleeFromTarget(reinterpret_cast<UnkXParasiteAI*>(ai));
+        fn_71006e892c(reinterpret_cast<UnkXParasiteAI*>(ai));
     return false;
 }

@@ -70,7 +70,7 @@ static inline void* BillboardManager() {
     void* p = g_unk_71726da048;
     if (!p) {
         p = fn_71000839a0(0xe0, 0x3f);
-        ConstructBillboardManager(p);
+        fn_7100e1bca4(p);
         g_unk_71726da048 = p;
     }
     return p;

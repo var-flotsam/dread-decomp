@@ -157,10 +157,10 @@ using base::file::UnkFileDevice;
 // Adds a device to the registry under the name it reports (src/game_s1/fn_71000875d0.cpp).
 struct UnkNamedObjectMap;
 struct UnkNamedObject;
-void InsertObjectIntoStrIdMapByItsId(UnkNamedObjectMap* self, UnkNamedObject* object);
+void fn_71000875d0(UnkNamedObjectMap* self, UnkNamedObject* object);
 
 static inline void AddDevice(UnkRegistry_0x70* devices, void* device) {
-    InsertObjectIntoStrIdMapByItsId(reinterpret_cast<UnkNamedObjectMap*>(devices), static_cast<UnkNamedObject*>(device));
+    fn_71000875d0(reinterpret_cast<UnkNamedObjectMap*>(devices), static_cast<UnkNamedObject*>(device));
 }
 
 // The device constructors (plain functions; callers pass the storage): a host file-system device

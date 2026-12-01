@@ -188,7 +188,7 @@ using base::math::CVector3D;
 using base::reflection::UnkReflObject;
 
 struct UnkMinimapRec_b0223;
-UnkMinimapRec_b0223* GetOrInsertDefaultRecord60ByU64Key(void* self, const u64* key);
+UnkMinimapRec_b0223* fn_7100e44f58(void* self, const u64* key);
 
 struct UnkPlaceOwner_b0223 {
     u8 unk_0x0[0x30];
@@ -273,7 +273,7 @@ static inline __attribute__((always_inline)) void ForEachPlace(UnkRoom_b0223* se
             continue;
         UnkWithShape<ShapeOff>* comp = static_cast<UnkWithShape<ShapeOff>*>(target);
         UnkBoundsRec_b0223* rec = reinterpret_cast<UnkBoundsRec_b0223*>(
-            GetOrInsertDefaultRecord60ByU64Key(reinterpret_cast<char*>(self) + RoomOff, &comp->owner->id));
+            fn_7100e44f58(reinterpret_cast<char*>(self) + RoomOff, &comp->owner->id));
         UnkShape_b0223* shape;
         if constexpr (ViaTracker)
             shape = reinterpret_cast<UnkTracker_b0223*>(fn_710028aca8(comp->owner))->shape;
@@ -669,7 +669,7 @@ static inline s32 Parse(UnkFileReader* reader, UnkReadTarget* target) {
 bool fn_7100e3e5c8(UnkMinimapFile_b0223* self, const UnkMinimapLoadRequest_b0223* request) {
     UnkFileReader reader;
     {
-        UnkPathPairTemp_b45a1 s = MakePathPairFromRegistryCallback(self->path);
+        UnkPathPairTemp_b45a1 s = fn_710001ab24(self->path);
         fn_710007be8c(&reader.file, 0x16, nullptr);
         reader.field_0x38 = 3;
         reader.field_0x3c = 2;

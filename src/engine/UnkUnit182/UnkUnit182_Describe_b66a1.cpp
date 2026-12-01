@@ -10,7 +10,7 @@ void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c,
 void CreateRowStridedTextureRecord(UnkRenderTargetSlot* out, u32 width, u32 height);
 void fn_7100160260(UnkRenderTargetSlot* out, u32 format, u32 width, u32 a, void* b, void* b2, u32 d);
 
-void FillRenderTargetSlotByFormat(UnkRenderTargetSlot* out, u32 format, u32 width, u32 height, u32 a, void* b, void* c, u32 d,
+void fn_710015f810(UnkRenderTargetSlot* out, u32 format, u32 width, u32 height, u32 a, void* b, void* c, u32 d,
                    u32 e) {
     switch (format) {
     case 2:

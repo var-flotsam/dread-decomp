@@ -82,17 +82,33 @@ static inline f32 PosX_A2_b75(UnkActor* actor) {
     return actor->field_0x44;
 }
 
+// Unregisters the link from the track it is hooked to and drops the handle.
+static inline void UnhookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkBeamBurstLink_A2_b75* link) {
+    if (UnkWeakHandle* handle = self->handle.handle) {
+        if (UnkWeakTarget* target = handle->target)
+            fn_710117b3f0(target, link);
+        if (UnkWeakHandle* p = self->handle.handle) {
+            if (--p->ref_count == 0)
+                p->vf_0x10();
+            self->handle.handle = nullptr;
+        }
+    }
+}
+
+// Takes the track's weak handle and registers the link with it.
+static inline void HookTrack_A2_b75(UnkBeamBurstFire_A2_b75* self, UnkWeakTarget* track, UnkBeamBurstLink_A2_b75* link) {
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
+}
+
 void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
     void* anim = self->owner->field_0x220;
     if (!anim)
         return;
-    // Declared past a goto (no lifetime markers), so each keeps its own slot.
-    goto start;
     base::reflection::UnkReflTypeIdArg mode;
     UnkTrackQuery query;
     base::reflection::UnkReflTypeIdArg mask;
     UnkBeamBurstQuery_A2_b75 params;
-start:
     u64 hash = 0xa6de296d57c32a98;
     query.cls = fn_7100c11094();
     query.result = nullptr;
@@ -103,20 +119,18 @@ start:
         bool r = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(anim), 5);
         bool flip = (r && d < 0.0f) || ((d > 0.0f) & !r);
         u32 kind = *reinterpret_cast<u32*>(reinterpret_cast<char*>(query.result) + 0x18);
-        const u64* left;
-        const u64* right;
+        const u64* left = nullptr;
+        const u64* right = nullptr;
         if (kind == 1) {
             left = &g_unk_7101649440;
             right = &g_unk_7101649448;
         } else if (kind == 0) {
             left = &g_unk_7101649430;
             right = &g_unk_7101649438;
-        } else {
-            goto send;
         }
-        hash = *(flip ? right : left);
+        if (left)
+            hash = *(flip ? right : left);
     }
-send:
     mode.id = 0;
     mask.id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
@@ -124,20 +138,9 @@ send:
     link->context = self;
     link->callback = fn_710042a7e0;
     UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (UnkWeakHandle* handle = self->handle.handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-            self->handle.handle = nullptr;
-        }
-    }
-    if (track) {
-        asm("" : "+r"(self));
-        fn_7100316018(track, &self->handle);
-        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
-    }
+    UnhookTrack_A2_b75(self, link);
+    if (track)
+        HookTrack_A2_b75(self, track, link);
     self->field_0xa8 = false;
     UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     if (world && self->component &&

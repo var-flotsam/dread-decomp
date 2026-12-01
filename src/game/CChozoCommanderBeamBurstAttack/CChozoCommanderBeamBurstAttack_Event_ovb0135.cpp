@@ -171,6 +171,11 @@ struct UnkBurstStart_ovb0135 {
 
 void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);
 
+struct UnkTunableView_7100428af4 {
+    u8 pad_0x0[0x2c];
+    f32 field_0x2c;  // 0x2c
+};
+
 // Starts the burst: sends the owner's animation the burst request (mode 0), sets its state (+0x58) to 1,
 // hands the owner's navigation (+0x298) a parameter block and starts the aim (fn_7100426de4) over the
 // tunable's time (+0x2c).
@@ -186,7 +191,7 @@ void fn_7100428af4(UnkBurstStart_ovb0135* self) {
     self->field_0x14 = false;
     UnkBurstParams_ovb0135 params;
     fn_71006f4b0c(self->owner->navigation, &params, 0);
-    f32 time = *reinterpret_cast<const f32*>(reinterpret_cast<const u8*>(&g_unk_71726c56e8) + 0x2c);
+    f32 time = reinterpret_cast<const UnkTunableView_7100428af4*>(&g_unk_71726c56e8)->field_0x2c;
     fn_7100426de4(self, 0, 1.0f, time, time);
     self->field_0x6c = 0;
 }
