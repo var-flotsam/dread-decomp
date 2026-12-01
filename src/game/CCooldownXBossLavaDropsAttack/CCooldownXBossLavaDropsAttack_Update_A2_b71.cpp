@@ -66,10 +66,10 @@ void fn_71004c8428(UnkLavaDropsAttack_A2_b71* self, f32 dt) {
     UnkActor* actor = fn_7100d7c990(self->owner);
     if (!actor)
         return;
-    void* movement = *reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0x200);
+    UnkPlayerMovementCache* movement = actor->field_0x200;
     if (!movement)
         return;
-    void* body = fn_71010d7a6c(static_cast<UnkPlayerMovementCache*>(movement));
+    void* body = fn_71010d7a6c(movement);
     if (!body)
         return;
     UnkLavaDropsShape_A2_b71 shape(self->shape_source, self->tunables->size);

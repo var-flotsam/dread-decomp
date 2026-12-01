@@ -44,7 +44,7 @@ static inline __attribute__((always_inline)) bool IsAbove(UnkTakumakuAI_A3_b76* 
     if (!cls || !target)
         return false;
     f32 y = target->field_0x54;
-    UnkPlayerMovementCache* cache = *reinterpret_cast<UnkPlayerMovementCache**>(reinterpret_cast<char*>(target) + 0x200);
+    UnkPlayerMovementCache* cache = target->field_0x200;
     if (cache) {
         if (auto* b = static_cast<UnkTakumakuBounds_A3_b76*>(fn_71010d7aac(cache))) {
             if (b->dirty)

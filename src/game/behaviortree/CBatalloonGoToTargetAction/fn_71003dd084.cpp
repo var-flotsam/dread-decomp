@@ -3,8 +3,8 @@
 // value at +0xac of the second pointer and the 12 bytes at +0x40 of the owner's record at +0x1f0 into the
 // object at +0x14678. Then hands a default parameter block to fn_71006f4b0c. Always returns state 7.
 #include "game/UnkAIComponent.h"
-#include "game/UnkCopy.h"
 #include "game/UnkKind.h"
+#include "game/UnkSource.h"
 #include "game_s2/UnkParams.h"
 
 struct UnkEntry {
@@ -21,12 +21,6 @@ struct UnkRecord_3dd084 {
     UnkEntry* field_0x0;
     u8 pad_0x8[8];
     UnkValue_3dd084* field_0x10;
-};
-
-struct UnkSource {
-    u8 pad_0x0[0x40];
-    u64 field_0x40;
-    u32 field_0x48;
 };
 
 struct UnkOwner_71003dd084 {
@@ -49,12 +43,11 @@ u32 fn_71003dd084(UnkComponent_71003dd084* self) {
         UnkRecord_3dd084* record = static_cast<UnkRecord_3dd084*>(target->field_0xb0);
         if (record->field_0x0 && record->field_0x0->field_0x10 && record->field_0x0->field_0x10->field_0x10 == 2 &&
             record->field_0x10) {
-            UnkCopy* dst = reinterpret_cast<UnkCopy*>(reinterpret_cast<char*>(object) + 0x14678);
-            dst->field_0x0 = record->field_0x10->field_0xac;
+            object->field_0x14678.field_0x0 = record->field_0x10->field_0xac;
             u64 low = source->field_0x40;
             u32 high = source->field_0x48;
-            dst->field_0x4 = low;
-            dst->field_0xc = high;
+            object->field_0x14678.field_0x4 = low;
+            object->field_0x14678.field_0xc = high;
         }
     }
     if (target) {

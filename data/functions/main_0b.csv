@@ -2163,7 +2163,7 @@ address,size,name,name_source,subsystem,status
 0x7100b73298,444,fn_7100b73298,unknown,gui?,U
 0x7100b73454,380,fn_7100b73454,unknown,gui?,O
 0x7100b735d0,84,fn_7100b735d0,unknown,gui?,O
-0x7100b73624,300,fn_7100b73624,unknown,gui?,U
+0x7100b73624,300,fn_7100b73624,unknown,gui?,O
 0x7100b73750,2104,fn_7100b73750,unknown,gui?,U
 0x7100b73f88,112,fn_7100b73f88,unknown,gui?,O
 0x7100b73ff8,128,fn_7100b73ff8,unknown,gui?,O
