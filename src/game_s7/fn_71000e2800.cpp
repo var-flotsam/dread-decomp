@@ -509,7 +509,6 @@ void fn_71000ba2b0(void* obj, const CStrId& name, void* base, void* a, void (*fa
 extern char g_unk_7101d60e70[];
 extern char g_unk_7101d60e71[];
 UnkEnumType* fn_71000ba434();
-extern UnkEnumType g_unk_7101d60e78;
 void fn_71000ba510(void* obj, const CStrId& name, void* a, void* b);
 extern char g_unk_7101d60fe8[];
 extern char g_unk_7101d60ff0[];

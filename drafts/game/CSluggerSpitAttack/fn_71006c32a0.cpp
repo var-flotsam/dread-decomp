@@ -10,7 +10,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -102,7 +102,7 @@ static inline const CStrId* ProjectileId(UnkSpitAttack_l6c32a0* self) {
 }
 
 bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const UnkSpitDirection_l6c32a0* direction,
-                   UnkWeakHandle** out, f32 speed, f32 height) {
+                   WeakHandle** out, f32 speed, f32 height) {
     CStrId id(*ProjectileId(self));
     ReflectedObject* spawned = nullptr;
     if (id.data != &g_string_pool->empty) {

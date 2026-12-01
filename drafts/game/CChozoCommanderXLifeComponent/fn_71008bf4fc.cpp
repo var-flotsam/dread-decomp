@@ -13,7 +13,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -26,11 +26,11 @@ struct UnkCommanderXListener_l8bf4fc {
     void** vtable;
     void* object;          // 0x8
     void (*callback)();    // 0x10
-    UnkWeakHandle* link;   // 0x18
+    WeakHandle* link;   // 0x18
 
     // Drops the link, unregistering from its target first.
     void Unlisten() {
-        if (UnkWeakHandle* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
             if (UnkWeakTarget* target = l->target) {
                 fn_710117b3f0(target, this);

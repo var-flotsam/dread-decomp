@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/CCharacterMovement.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCharacterMovementOwner_ovb0021;
@@ -13,16 +13,16 @@ struct UnkEnemyMovement_l0c91dc {
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x8e8[0x1be8 - 0x8e8];
     u8 link[0x18];  // 0x1be8
-    UnkWeakHandle* handle;  // 0x1c00
+    WeakHandle* handle;  // 0x1c00
 };
 static_assert(__builtin_offsetof(UnkEnemyMovement_l0c91dc, handle) == 0x1c00, "layout");
 
 void fn_71010c91dc(UnkEnemyMovement_l0c91dc* self) {
     fn_710097973c(reinterpret_cast<UnkCharacterMovementOwner_ovb0021*>(self));
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
-        if (UnkWeakHandle* p = self->handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle = nullptr;

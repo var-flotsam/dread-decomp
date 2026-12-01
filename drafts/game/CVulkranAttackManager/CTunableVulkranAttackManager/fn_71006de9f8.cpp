@@ -6,14 +6,14 @@
 #include "base/UnkLinkedList.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHandleNode_l6de9f8 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkHandleNode_l6de9f8* next;
 
-    explicit UnkHandleNode_l6de9f8(UnkWeakHandle* h) : handle(nullptr) {
+    explicit UnkHandleNode_l6de9f8(WeakHandle* h) : handle(nullptr) {
         AssignRef(&handle, h);
         next = nullptr;
     }
@@ -21,9 +21,9 @@ struct UnkHandleNode_l6de9f8 {
 
 // A counted reference held while it is in use.
 struct UnkHandleRef_l6de9f8 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 
-    explicit UnkHandleRef_l6de9f8(UnkWeakHandle* handle) : p(handle) {
+    explicit UnkHandleRef_l6de9f8(WeakHandle* handle) : p(handle) {
         if (p)
             ++p->ref_count;
     }
@@ -35,7 +35,7 @@ struct UnkHandleRef_l6de9f8 {
     }
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
@@ -62,7 +62,7 @@ static_assert(sizeof(UnkHandleList_l6de9f8) == 0x30, "layout");
 
 struct UnkVulkranAttackers_l6de9f8 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* current;          // 0x8
+    WeakHandle* current;          // 0x8
     f32 cooldown;                    // 0x10
     u8 pad_0x14[4];
     UnkHandleList_l6de9f8 attackers;  // 0x18
@@ -116,7 +116,7 @@ bool fn_71006de9f8(UnkVulkranAttackers_l6de9f8* self, UnkActor* attacker) {
             AssignRef(&self->current, fn_7100d78378(AsTarget(attacker)));
     }
 
-    UnkWeakHandle* current = self->current;
+    WeakHandle* current = self->current;
     if (!current)
         return false;
     UnkWeakTarget* target = current->target;

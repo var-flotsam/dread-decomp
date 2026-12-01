@@ -4,7 +4,7 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 class UnkActor_7100233910;
@@ -24,13 +24,13 @@ static_assert(__builtin_offsetof(UnkLockonTarget_l31ce68, field_0x2e8) == 0x2e8,
 
 struct UnkMultiLockon_l31ce68 {
     u8 pad_0x0[0x3a0];
-    UnkWeakHandle* slots[5];  // 0x3a0
+    WeakHandle* slots[5];  // 0x3a0
 };
 
 // A counted reference to a slot's handle (the slots are always filled).
 struct UnkSlotRef_l31ce68 {
-    UnkWeakHandle* p;
-    UnkSlotRef_l31ce68(UnkWeakHandle* h) : p(h) { ++p->ref_count; }
+    WeakHandle* p;
+    UnkSlotRef_l31ce68(WeakHandle* h) : p(h) { ++p->ref_count; }
     ~UnkSlotRef_l31ce68() {
         if (--p->ref_count == 0)
             p->vf_0x10();

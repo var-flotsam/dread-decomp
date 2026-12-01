@@ -11,7 +11,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include <new>
@@ -39,7 +39,7 @@ struct UnkVec3_l85ab64 {
 
 struct UnkHitRequest_l85ab64 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x50];
     void* collider;  // 0x60
     s32 field_0x68;
@@ -128,12 +128,12 @@ struct UnkGun_l85ab64 {
 
 // One listed hit: whom it reached, an unset cell and when.
 struct UnkShotRecord_l85ab64 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     s32 cell_x;
     s32 cell_y;
     f32 time;
 
-    UnkShotRecord_l85ab64(UnkWeakHandle* target, f32 now) : handle(nullptr) {
+    UnkShotRecord_l85ab64(WeakHandle* target, f32 now) : handle(nullptr) {
         AssignRef(&handle, target);
         cell_x = (s32)0x80000000;
         cell_y = (s32)0x80000000;
@@ -162,9 +162,9 @@ static_assert(__builtin_offsetof(UnkSamusGun_l85ab64, records) == 0x348, "layout
 
 // A counted reference held for a scope.
 struct UnkHandleRef_l85ab64 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l85ab64(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHandleRef_l85ab64(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -197,16 +197,16 @@ static inline bool IsCharged(UnkSamusGun_l85ab64* self) {
     return self->charging && self->charge >= self->charge_needed;
 }
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
 // Whether this hit on the actor was listed less than 0.2 time units ago (always, when not holding).
-static inline bool IsRepeat(UnkSamusGun_l85ab64* self, const UnkShotRecord_l85ab64& record, UnkWeakHandle* handle,
+static inline bool IsRepeat(UnkSamusGun_l85ab64* self, const UnkShotRecord_l85ab64& record, WeakHandle* handle,
                             f32 now) {
     return TargetOf(record.handle) == TargetOf(handle) && record.cell_x == (s32)0x80000000 &&
            record.cell_y == (s32)0x80000000 && (!self->holding || now - record.time < 0.2f);
 }
 
-static inline void AddRecord(UnkSamusGun_l85ab64* self, UnkWeakHandle* handle, f32 now) {
+static inline void AddRecord(UnkSamusGun_l85ab64* self, WeakHandle* handle, f32 now) {
     base::global::CRntVector<UnkShotRecord_l85ab64>& records = self->records;
     u32 n = records.count;
     u32 capacity = records.capacity;

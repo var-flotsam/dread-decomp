@@ -14,7 +14,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -43,7 +43,7 @@ struct UnkTrackLink_l10e82c {
     void* node;            // 0x0
     void* context;         // 0x8
     void (*callback)();    // 0x10
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 };
 
 struct UnkSource_l10e82c {
@@ -146,14 +146,14 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
             if (CAnimationComponent_SendActionToTrack(animation, 0x3951592af38cb532ull, 0xf4061ff25a2163d6ull, &value, &g_unk_710164b968,
                               &g_unk_7172769740, &send_mask)) {
                 UnkTrackLink_l10e82c* link = &self->link;
-                UnkWeakHandle* handle = link->handle;
+                WeakHandle* handle = link->handle;
                 link->context = self;
                 link->callback = fn_71004db7f8;
                 UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
                 if (handle) {
                     if (UnkWeakTarget* t = handle->target)
                         fn_710117b3f0(t, link);
-                    if (UnkWeakHandle* p = link->handle) {
+                    if (WeakHandle* p = link->handle) {
                         if (--p->ref_count == 0)
                             p->vf_0x10();
                         link->handle = nullptr;

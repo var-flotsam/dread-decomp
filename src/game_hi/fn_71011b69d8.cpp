@@ -8,7 +8,7 @@
 #include "game/UnkGuiHandle.h"
 #include "game/UnkRefSource_71011b69d8.h"
 #include "game/UnkTag_71011b69d8.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkStrPair.h"

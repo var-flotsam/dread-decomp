@@ -477,8 +477,6 @@ struct UnkGuiOwned_ovb0182 {
     virtual ~UnkGuiOwned_ovb0182();
 };
 
-struct UnkGuiEntryIter;
-bool fn_71011cd5dc(UnkGuiDisplayObject* self, const UnkGuiEntryIter* __attribute__((noescape)));
 
 struct UnkGuiEntry_ovb0182 {
     u8 data[0x18];

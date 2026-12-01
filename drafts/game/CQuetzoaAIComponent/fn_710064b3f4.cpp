@@ -18,7 +18,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -43,7 +43,7 @@ struct UnkDodge_l64b3f4 {
     f32 far_reach;   // 0x8
     u8 pad_0xc[0xc];
     UnkDodgeLink_l64b3f4 link;  // 0x18
-    UnkWeakHandle* handle;      // 0x30
+    WeakHandle* handle;      // 0x30
 };
 
 struct UnkQuetzoaAI_l64b3f4 {
@@ -99,7 +99,7 @@ static inline void Hook(UnkQuetzoaAI_l64b3f4* self) {
     dodge->link.owner = self;
     dodge->link.callback = &fn_710064bea0;
     UnkWeakTarget* target = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (UnkWeakHandle* handle = dodge->handle) {
+    if (WeakHandle* handle = dodge->handle) {
         if (UnkWeakTarget* held = handle->target) {
             fn_710117b3f0(held, &dodge->link);
             handle = dodge->handle;

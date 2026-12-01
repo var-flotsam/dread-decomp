@@ -28,7 +28,7 @@
 #include "game/UnkVec3Bits.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/CNavMesh.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include <new>
@@ -41,7 +41,7 @@ struct UnkMovement_71010d0e38;
 // ----
 // A weak reference with a countdown (16 bytes): the list at CCharacterMovement's +0x3f8.
 struct UnkTimedRef_ovb0021 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     f32 time;
 
     // The handle is cleared through memset: the original reloads the list's array after it.
@@ -50,9 +50,9 @@ struct UnkTimedRef_ovb0021 {
         time = -1.0f;
     }
     UnkTimedRef_ovb0021(const UnkTimedRef_ovb0021& other) : handle(nullptr) {
-        if (UnkWeakHandle* p = other.handle) {
+        if (WeakHandle* p = other.handle) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -61,7 +61,7 @@ struct UnkTimedRef_ovb0021 {
         time = other.time;
     }
     ~UnkTimedRef_ovb0021() {
-        if (UnkWeakHandle* p = handle) {
+        if (WeakHandle* p = handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -320,7 +320,6 @@ void fn_71009765d8(UnkHeldMovement_ovb0021* self) {
 
 // ----
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 
 struct UnkTrackTime_ovb0021 {
     u64 key;
@@ -542,7 +541,7 @@ struct UnkCharacterMovementFull_ovb0021 {
     u8 unk_0x240[0x38];
     UnkRefObject* field_0x278;
     u8 unk_0x280[0x118];
-    UnkWeakHandle* target;  // 0x398
+    WeakHandle* target;  // 0x398
     u8 unk_0x3a0[0x10];
     UnkMoveTracker_ovb0021 tracker;  // 0x3b0
     u8 unk_0x3b8[0x40];

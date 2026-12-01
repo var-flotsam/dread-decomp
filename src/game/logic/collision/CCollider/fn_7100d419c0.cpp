@@ -5,20 +5,10 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    // A union member, so the count's updates may alias the node's fields (the original reloads
-    // the old value after the increment).
-    union {
-        s32 ref_count;
-    };
-};
 
 struct UnkRefPtr {
     UnkRefObject* ptr = nullptr;

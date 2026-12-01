@@ -14,7 +14,7 @@
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -55,7 +55,7 @@ struct UnkWalljumpStart_A2_b73 {
 
 // Takes `link` off the object the attack's handle refers to, then drops the handle.
 static inline void WalljumpDetachLink(UnkWalljumpStart_A2_b73* self, UnkWalljumpLink_A2_b73* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->handle.handle);

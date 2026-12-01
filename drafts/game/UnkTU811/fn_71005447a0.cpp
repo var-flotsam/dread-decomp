@@ -7,7 +7,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRecord;
@@ -55,7 +55,7 @@ struct UnkAnimListener_l5447a0 {
     u8 link[0x8];
     void* owner;            // 0x8
     void (*callback)();     // 0x10
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 };
 
 struct UnkFlagHolder_l5447a0 {
@@ -203,7 +203,7 @@ void fn_71005447a0(UnkEmmyAI_l5447a0* self) {
         UnkAnimListener_l5447a0* listener = &self->animListener;
         listener->owner = self;
         listener->callback = fn_71005663c4;
-        if (UnkWeakHandle* handle = listener->handle) {
+        if (WeakHandle* handle = listener->handle) {
             if (handle->target)
                 fn_710117b3f0(handle->target, listener);
             ResetRef(&listener->handle);

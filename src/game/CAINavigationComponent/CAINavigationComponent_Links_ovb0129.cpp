@@ -9,7 +9,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -17,7 +17,7 @@ using base::reflection::ReflectedObject;
 struct UnkLinkOwner_ain;
 struct UnkListener_ain;
 void fn_7101137c7c(void* target, void* link);
-void fn_71006f5630(void* source, UnkWeakHandle** slot);
+void fn_71006f5630(void* source, WeakHandle** slot);
 
 struct UnkNavOwner_b0129 {
     u8 pad_0x0[0x1f0];
@@ -31,13 +31,13 @@ struct UnkNavLinks_b0129 {
     UnkNavOwner_b0129* owner;  // 0x30
     u8 pad_0x38[0x30];
     u8 link0[0x18];          // 0x68
-    UnkWeakHandle* handle0;  // 0x80
+    WeakHandle* handle0;  // 0x80
     u8 link1[0x18];          // 0x88
-    UnkWeakHandle* handle1;  // 0xa0
+    WeakHandle* handle1;  // 0xa0
 };
 
-static inline UnkWeakHandle** Slot(UnkNavLinks_b0129* self, u32 offset) {
-    return reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<u8*>(self) + offset);
+static inline WeakHandle** Slot(UnkNavLinks_b0129* self, u32 offset) {
+    return reinterpret_cast<WeakHandle**>(reinterpret_cast<u8*>(self) + offset);
 }
 
 // Registers the two listeners again with what the owner's enemy movement (+0x1f0, when it is one) and
@@ -47,7 +47,7 @@ bool CAINavigationComponent_RelinkOwnerListeners(UnkNavLinks_b0129* self) {
     ReflectedObject* movement = self->owner->movement;
     if (movement)
         movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
-    if (UnkWeakHandle* handle = self->handle0) {
+    if (WeakHandle* handle = self->handle0) {
         if (handle->target) {
             fn_71010cb2fc(handle->target, link0);
             if (!self->handle0)
@@ -62,7 +62,7 @@ fetch0:
     }
     UnkNavOwner_b0129* owner = self->owner;
     void* link1 = self->link1;
-    UnkWeakHandle* handle = self->handle1;
+    WeakHandle* handle = self->handle1;
     void* source = owner->field_0x258;
     if (handle) {
         if (handle->target) {

@@ -4,7 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CActorComponent.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 f32 fn_710110587c(void* component, f32 value);
@@ -16,7 +16,7 @@ struct UnkTeamActor_l1a6d50 {
 
 // A weak handle to an actor with a value, kept in the lists below.
 struct UnkTeamEntry_l1a6d50 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     f32 value;
 
     UnkTeamEntry_l1a6d50(UnkWeakTarget* target, f32 v) : handle(nullptr), value(v) {
@@ -33,7 +33,7 @@ struct UnkTeamEntry_l1a6d50 {
 
 // A node of either list: the member's handle and value first, the next node at +0x10.
 struct UnkTeamNode_l1a6d50 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     f32 value;
     UnkTeamNode_l1a6d50* next;
 };
@@ -73,7 +73,7 @@ void CTeamManager_RebuildSortedList(UnkTeamManager* object) {
     UnkTeamRanked_l1a6d50& entries = self->sorted;
     for (UnkTeamNode_l1a6d50* node = entries.head; node;) {
         UnkTeamNode_l1a6d50* next = node->next;
-        if (UnkWeakHandle* handle = node->handle) {
+        if (WeakHandle* handle = node->handle) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }

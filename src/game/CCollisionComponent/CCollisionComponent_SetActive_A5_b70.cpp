@@ -21,7 +21,7 @@ void fn_7100861fc8(UnkCollisionContainer* self, bool on) {
             if ((*reinterpret_cast<UnkCollisionQuery_A5_b70**>(object))[0x58 / 8](object))
                 (*reinterpret_cast<UnkCollisionRefresh_A5_b70**>(self))[0x170 / 8](self, record, 0);
             else
-                *reinterpret_cast<u32*>(reinterpret_cast<char*>(record) + 0x1c) = 0;
+                record->field_0x1c = 0;
         }
     }
 }
@@ -37,7 +37,7 @@ void fn_7100866668(UnkCollisionContainer* self) {
                 if ((*reinterpret_cast<UnkCollisionQuery_A5_b70**>(object))[0x58 / 8](object))
                     (*reinterpret_cast<UnkCollisionRefresh_A5_b70**>(self))[0x170 / 8](self, record, 1);
                 else
-                    *reinterpret_cast<u32*>(reinterpret_cast<char*>(record) + 0x1c) = 0;
+                    record->field_0x1c = 0;
             }
         }
     }

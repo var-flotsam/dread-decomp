@@ -7,11 +7,11 @@
 #include "game/UnkAudioPresetPair_b0192_l037664.h"
 #include "game/UnkPathIdList_b0192.h"
 #include "game/UnkTU23.h"
+#include "game/UnkTU2647.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 
-extern u32 g_unk_710164c2d4[16];
 
 bool fn_7101037ab4(UnkAudioPresetBank_b0192* self) {
     for (u32 index : g_unk_710164c2d4) {

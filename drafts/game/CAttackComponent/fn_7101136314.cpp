@@ -8,7 +8,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -90,8 +90,8 @@ struct UnkAttackConfig_l136314 {
 // The damage request (fn_71008c0c74 builds it, fn_71008c1558 tears it down).
 struct UnkAttackRequest_l136314 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
-    UnkWeakHandle* target;  // 0x10
+    WeakHandle* source;  // 0x8
+    WeakHandle* target;  // 0x10
     bool field_0x18;
     u8 pad_0x19[0x3];
     s32 mode;  // 0x1c

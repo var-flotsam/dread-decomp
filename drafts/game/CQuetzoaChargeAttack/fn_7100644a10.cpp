@@ -13,7 +13,7 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The request the check is asked about.
@@ -30,7 +30,7 @@ struct UnkChargeTargetObject_l644a10 {
 
 // The part of the Quetzoa AI component the charge reads (at +0x14a20 of it).
 struct UnkQuetzoaChargeState_l644a10 {
-    UnkWeakHandle* handle;  // 0x0
+    WeakHandle* handle;  // 0x0
     u8 pad_0x8[0x1a0];
     bool field_0x1a8;
     u8 pad_0x1a9[3];
@@ -114,7 +114,7 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
         return false;
 
     UnkQuetzoaChargeState_l644a10* charge = &ai->charge;
-    if (UnkWeakHandle* handle = charge->handle) {
+    if (WeakHandle* handle = charge->handle) {
         ++handle->ref_count;
         UnkWeakTarget* held = handle->target;
         if (--handle->ref_count == 0)

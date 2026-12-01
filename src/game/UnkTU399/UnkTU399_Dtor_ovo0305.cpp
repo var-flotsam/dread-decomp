@@ -50,7 +50,7 @@ void fn_71002d52f0(UnkTreeOwner_b0249* self) {
         if (*p) {
             (*p)->Delete();
             // the store may alias the table's fields, which are read again
-            __builtin_memset(p, 0, sizeof(*p));
+            *p = {};
         }
     }
     if (map->count && map->ids) {

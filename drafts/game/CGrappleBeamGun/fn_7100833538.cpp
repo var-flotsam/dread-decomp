@@ -10,7 +10,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -48,8 +48,8 @@ struct UnkGrappleBeamGun_l833538 {
     u8 pad_0x0[0x18];
     void* field_0x18;
     u8 pad_0x20[0x1880 - 0x20];
-    UnkWeakHandle* entity;    // 0x1880
-    UnkWeakHandle* movement;  // 0x1888
+    WeakHandle* entity;    // 0x1880
+    WeakHandle* movement;  // 0x1888
 };
 
 struct UnkRefl_fn_7100833f4c;
@@ -61,7 +61,7 @@ static inline char* IdTable() {
 }
 
 void fn_7100833538(UnkGrappleBeamGun_l833538* self) {
-    if (UnkWeakHandle* old = self->entity) {
+    if (WeakHandle* old = self->entity) {
         if (old->target) {
             fn_7100232c68(old->target);
             ResetRef(&self->entity);
@@ -87,7 +87,7 @@ void fn_7100833538(UnkGrappleBeamGun_l833538* self) {
     if (!fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100d70c20()))
         return;
 
-    UnkWeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry));
+    WeakHandle* handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry));
     AssignRef(&self->entity, handle);
     if (!handle || !handle->target)
         return;

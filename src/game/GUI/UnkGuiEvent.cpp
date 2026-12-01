@@ -4,12 +4,12 @@
 
 #include "../../game_s7/UnkPropBagS7.h"
 #include "game/UnkGuiEvent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using unk_prop_bag::UnkPropBag;
 
 struct UnkGuiEventView {
-    UnkWeakHandle* handle;      // the display object's weak handle
+    WeakHandle* handle;      // the display object's weak handle
     s32 kind;                   // 0x8
     u8 unk_0xc[0x4];
     UnkPropBag* bag;  // 0x10
@@ -24,11 +24,11 @@ struct UnkGuiEventView {
 // and the bag (not owned).
 void fn_710120235c(UnkGuiEvent* self, UnkGuiDisplayObject* object, const s32* kind, unk_prop_bag::UnkPropBag* bag) {
     UnkGuiEventView* view = reinterpret_cast<UnkGuiEventView*>(self);
-    UnkWeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
+    WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
     view->handle = nullptr;
     if (handle) {
         ++handle->ref_count;
-        if (UnkWeakHandle* old = view->handle) {
+        if (WeakHandle* old = view->handle) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }
@@ -52,7 +52,7 @@ void fn_7101202488(UnkGuiEvent* self) {
             view->bag = nullptr;
         }
     }
-    if (UnkWeakHandle* handle = view->handle) {
+    if (WeakHandle* handle = view->handle) {
         if (--handle->ref_count == 0)
             handle->vf_0x10();
     }

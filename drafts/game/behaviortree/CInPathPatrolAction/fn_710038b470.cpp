@@ -7,7 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern "C" int rand();
@@ -36,11 +36,11 @@ struct UnkInPathPatrolListener_l38b470 {
     void** vtable;
     void* object;
     void* callback;
-    UnkWeakHandle* watched;
+    WeakHandle* watched;
 
     // Stops watching what it watched and watches `target` instead.
     void Watch(UnkWeakTarget* target) {
-        if (UnkWeakHandle* handle = watched) {
+        if (WeakHandle* handle = watched) {
             if (UnkWeakTarget* old = handle->target)
                 fn_710117b3f0(old, this);
             ResetRef(&watched);
@@ -135,7 +135,7 @@ void fn_710038b470(UnkInPathPatrol_l38b470* self) {
         PickWait(self);
     self->listener.object = self;
     self->listener.callback = reinterpret_cast<void*>(fn_710038d520);
-    if (UnkWeakHandle* handle = self->listener.watched) {
+    if (WeakHandle* handle = self->listener.watched) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, &self->listener);
         ResetRef(&self->listener.watched);

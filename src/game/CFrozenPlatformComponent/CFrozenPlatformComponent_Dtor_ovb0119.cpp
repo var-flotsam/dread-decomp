@@ -9,7 +9,7 @@
 #include "game/CFrozenPlatformComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A type-erased callback: storage and the manager that destroys it.

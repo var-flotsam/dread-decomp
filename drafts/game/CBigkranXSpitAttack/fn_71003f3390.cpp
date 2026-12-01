@@ -13,7 +13,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -90,7 +90,7 @@ static inline const CStrId* SpitName(UnkActor* owner) {
 }
 
 bool fn_71003f3390(UnkBigkranXSpitAttack_3f3390* self, const UnkVec3f* position, const UnkVec3f* target,
-                   UnkWeakHandle** spit, f32 distance, f32 field_0x108) {
+                   WeakHandle** spit, f32 distance, f32 field_0x108) {
     CStrId name(*SpitName(self->owner));
     UnkSpitEntity_3f3390* entity = nullptr;
     UnkSpitMovement_3f3390* movement = nullptr;

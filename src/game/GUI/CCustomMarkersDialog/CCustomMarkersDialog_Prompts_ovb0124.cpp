@@ -14,7 +14,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU32.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

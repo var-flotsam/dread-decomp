@@ -9,10 +9,9 @@
 #include <memory>
 #include <new>
 
+#include "base/animation/CAnimationSkeletonTransformer.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-extern char g_unk_7101a190e8[];
 
 struct UnkSkeletonTransformerMember_b49a1 {
     alignas(8) u8 data[0x38];

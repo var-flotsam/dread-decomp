@@ -1,10 +1,10 @@
 // CPlayerInfo unit: appends an entry (a counted reference to the target's weak handle, a value and a
 // zeroed flag word) to the 16-byte entry list at +0x94 (count at +0x90). Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTargetEntry_lf0d640 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
     u16 flags;
 };
@@ -17,8 +17,8 @@ struct __attribute__((packed)) UnkTargetList_lf0d640 {
 
 // Holds a counted reference to the handle while it is used.
 struct UnkHeldHandle_lf0d640 {
-    UnkWeakHandle* handle;
-    explicit UnkHeldHandle_lf0d640(UnkWeakHandle* h) : handle(h) {
+    WeakHandle* handle;
+    explicit UnkHeldHandle_lf0d640(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }

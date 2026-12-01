@@ -7,3 +7,4 @@
 
 struct UnkSlamAttack_A2_b72;
 void CChozoCommanderLandingSlamAttack_EnterStage1(UnkSlamAttack_A2_b72* self);
+extern void* g_unk_7101a35e48[];

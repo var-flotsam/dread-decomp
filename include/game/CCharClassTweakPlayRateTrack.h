@@ -11,5 +11,6 @@ struct UnkGlobal2 {
     u32 field_0x40;
     u8 pad_0x44[0x38];
     f32 field_0x7c;
+    f32 field_0x80;
 };
 extern UnkGlobal2 g_unk_7172790a08;

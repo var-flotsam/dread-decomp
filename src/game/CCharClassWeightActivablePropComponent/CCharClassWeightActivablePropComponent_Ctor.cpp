@@ -19,5 +19,5 @@ void fn_7100ac8ca0(UnkWeightActivablePropComponent* self) {
     self->vtable = g_unk_7101a97168 + 2;
     self->bDeleteOnOpenAnimationFinished = true;
     self->field_0x18 = 0xc1c;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

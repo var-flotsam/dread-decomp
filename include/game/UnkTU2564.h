@@ -31,7 +31,10 @@ extern base::global::StrIdBase g_unk_71727c8020;
 extern base::global::StrIdBase g_unk_71727c8028;
 extern base::global::CStrId g_unk_71727c8058;
 extern base::global::CStrId g_unk_71727c8110;
+extern base::global::CStrId g_unk_71727c8198;  // "DoorPresenceL"
 extern base::global::CStrId g_unk_71727c81a0;
+extern base::global::CStrId g_unk_71727c81a8;  // "DoorShutter"
+extern base::global::CStrId g_unk_71727c83b0;  // "PropFootstepPlatform"
 extern base::global::CStrId g_unk_71727c8358;
 extern base::global::CStrId g_unk_71727c8360;
 extern base::global::CStrId g_unk_71727c8368;

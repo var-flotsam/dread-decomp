@@ -3,16 +3,16 @@
 // Names and layouts are placeholders.
 #include <algorithm>
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
 // A counted reference to a weak handle, held for the duration of a lookup.
 struct UnkWeakRef_ld47e48 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkWeakRef_ld47e48(UnkWeakHandle* h) : handle(h) {
+    explicit UnkWeakRef_ld47e48(WeakHandle* h) : handle(h) {
         if (h)
             ++h->ref_count;
     }
@@ -28,13 +28,13 @@ struct UnkWeakRef_ld47e48 {
 #pragma pack(push, 4)
 struct UnkWeakGroup_ld47e48 {
     u32 count;
-    UnkWeakHandle* items[128];
+    WeakHandle* items[128];
 };
 #pragma pack(pop)
 
 struct UnkWeakGroupMap_ld47e48 {
     UnkWeakGroup_ld47e48* groups;
-    UnkWeakHandle** keys;
+    WeakHandle** keys;
     u32 count;
 
     UnkWeakGroup_ld47e48* End() const { return &groups[count]; }
@@ -58,7 +58,7 @@ bool fn_7100d47e48(UnkGroupOwner_ld47e48* self, UnkWeakTarget* owner, UnkWeakTar
         return false;
     UnkWeakGroup_ld47e48* group = self->map.Find(key);
     UnkWeakRef_ld47e48 wanted(GetWeakHandle(target));
-    UnkWeakHandle** begin = group->items;
-    UnkWeakHandle** end = group->items + group->count;
-    return std::find_if(begin, end, [&wanted](UnkWeakHandle* h) { return TargetOf(h) == wanted.Target(); }) != end;
+    WeakHandle** begin = group->items;
+    WeakHandle** end = group->items + group->count;
+    return std::find_if(begin, end, [&wanted](WeakHandle* h) { return TargetOf(h) == wanted.Target(); }) != end;
 }

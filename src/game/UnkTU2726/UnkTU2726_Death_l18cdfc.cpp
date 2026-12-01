@@ -20,7 +20,7 @@
 #include "game/UnkTU56.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -45,7 +45,7 @@ struct UnkPlayer_l18cdfc {
 
 struct UnkGameManagerView_l18cdfc {
     u8 pad_0x0[0x29a0];
-    UnkWeakHandle* player;  // 0x29a0
+    WeakHandle* player;  // 0x29a0
 };
 
 // A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
