@@ -5,13 +5,10 @@
 #include "game/UnkEntry_0x3c.h"
 #include "game/UnkInner_0x18.h"
 #include "game/UnkOwner_0x18.h"
+#include "game/UnkReflObj.h"
 #include "types.h"
 
 using base::reflection::CClass;
-
-struct UnkReflObj {
-    virtual const CClass* vf_0x0();
-};
 
 namespace CBreakableTileGroup {
 const CClass* refl_GetClass();

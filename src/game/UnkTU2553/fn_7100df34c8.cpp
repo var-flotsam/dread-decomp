@@ -7,6 +7,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMorphVec3.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "types.h"
@@ -17,15 +18,6 @@ struct UnkCollisionHit;
 struct UnkMorphMovement;
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71727bee20;
-
-struct UnkMorphVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkMorphVec3() {}
-    UnkMorphVec3(const UnkMorphVec3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 UnkMorphVec3 fn_7100943118(UnkMorphMovement* self, bool flag);
 

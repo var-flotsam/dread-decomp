@@ -2,19 +2,10 @@
 // the object): find the node and its predecessor, then hand the iterator to the map's erase.
 // Each map type has its own bucket getter and erase.
 #include "base/global/UnkBucketSet.h"
+#include "game/UnkHashIter.h"
 #include "game/UnkHashKeyObj.h"
 #include "game/UnkHashNode.h"
 #include "types.h"
-
-using UnkHashMap = base::global::UnkBucketSet<UnkHashNode>;
-
-struct UnkHashIter {
-    UnkHashNode* node;
-    UnkHashNode* prev;
-    UnkHashMap* map;
-    s32 bucket;
-    u32 stamp;
-};
 
 static inline UnkHashIter MakeIter(UnkHashNode* node, UnkHashNode* prev, UnkHashMap* map, s32 bucket) {
     UnkHashIter it;

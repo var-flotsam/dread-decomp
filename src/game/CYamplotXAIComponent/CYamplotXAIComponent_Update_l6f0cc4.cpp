@@ -11,27 +11,13 @@
 #include "game/UnkTU1444.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU376.h"
+#include "game/UnkYamplotId_l6f1ed8.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_717270c498;
-
-// A copied string id whose destructor does not test for a null id.
-struct UnkYamplotId_l6f1ed8 {
-    StringPoolEntry* data;
-    UnkYamplotId_l6f1ed8(const UnkYamplotId_l6f1ed8& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkYamplotId_l6f1ed8() {
-        if (StringPool* pool = g_string_pool) {
-            if (data != &pool->empty && --data->ref_count == 0)
-                StringPool_Release(pool, data);
-        }
-    }
-};
 
 struct UnkStringEntry_l6f0cc4 {
     u8 pad_0x0[0x30];

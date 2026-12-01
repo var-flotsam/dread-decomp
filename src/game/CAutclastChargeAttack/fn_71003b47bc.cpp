@@ -9,26 +9,16 @@
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorPosition.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkVec2f_A5.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkVec2f_A5 {
-    f32 x, y;
-    UnkVec2f_A5(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2f_A5(const UnkVec2f_A5& o) : x(o.x), y(o.y) {}
-};
-
 struct UnkEnemyMovement_A5;
 UnkVec2f_A5 fn_71010c9a1c(UnkEnemyMovement_A5* self);
-
-// A position returned in memory (x8): 16 bytes, not trivially copyable.
-struct UnkActorPosition {
-    f32 x, y, z, w;
-    UnkActorPosition(const UnkActorPosition& other);
-};
 
 bool fn_71003b49b8(CAttack* self);
 bool fn_71003b4c7c(CAttack* self);

@@ -1,10 +1,6 @@
+#include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
-
-struct UnkAtkListLink_b0148 {
-    UnkAtkListLink_b0148* prev;
-    UnkAtkListLink_b0148* next;
-};
 
 struct UnkAtkEmitter_b0147 {
     u8 pad_0x0[0x278];
