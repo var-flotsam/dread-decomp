@@ -16,6 +16,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkStrIdHandle.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
@@ -24,11 +25,6 @@
 using base::global::CRntVector;
 using base::global::CStrId;
 
-
-struct UnkStrIdHandle {
-    CStrId id;
-    void* field_0x8;
-};
 
 struct UnkPickableItem_l9d3128 {
     u8 pad_0x0[0x1a0];

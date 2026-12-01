@@ -87,6 +87,8 @@ struct UnkDrawState2_b0247 {
 struct UnkRenderEntry_b0247 {
     u8 pad_0x0[0x8];
     UnkRenderCmd_b0247* cmd;  // 0x8
+    u8 pad_0x10[0x20];
+    const UnkMatrix44* field_0x30;
 };
 
 struct UnkGfx258_b0247 {

@@ -15,7 +15,6 @@
 #include "game/msapi/material/SAlpha.h"
 #include "types.h"
 
-
 struct UnkRenderItem_b0247 {
     u8 pad_0x0[0x18];
     u32 field_0x18;
@@ -110,33 +109,9 @@ struct UnkGfx258_b0247 {
     u8 field_0x318366b;
 };
 
-
 static inline void BindItem(UnkGfx258_b0247* self, UnkRenderItem_b0247* item, bool flag) {
     fn_71001d010c(reinterpret_cast<UnkGfx_l1d010c*>(self), reinterpret_cast<UnkDrawItem_l1d010c*>(item), flag);
 }
-
-
-
-
-
-
-
-
-
-
-struct UnkSubmitGroup_b0247 {
-    u8 pad_0x0[0x34];
-    u32 count;  // 0x34
-    u8* elements;  // 0x38
-};
-
-struct UnkSubmitList_b0247 {
-    u8 pad_0x0[0x8];
-    UnkRenderItem_b0247* item;  // 0x8
-    u8 pad_0x10[0x8];
-    u32 count;  // 0x18
-};
-
 
 struct UnkBoundItem_b0247 {
     void* ptr;
