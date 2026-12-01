@@ -46,11 +46,11 @@ struct UnkWidePoolList_b44a3 : UnkWidePoolListBase_b44a3 {
 };
 static_assert(sizeof(UnkWidePoolList_b44a3) == 0x78, "UnkWidePoolList_b44a3 placeholder layout");
 
-__attribute__((flatten)) void fn_71010f9660(UnkWidePoolList_b44a3* self) {
+void fn_71010f9660(UnkWidePoolList_b44a3* self) {
     self->~UnkWidePoolList_b44a3();
 }
 
-__attribute__((flatten)) void fn_7101115cb4(UnkWidePoolList_b44a3* self) {
+void fn_7101115cb4(UnkWidePoolList_b44a3* self) {
     self->~UnkWidePoolList_b44a3();
     __builtin_operator_delete(self);
 }

@@ -35,7 +35,7 @@ void fn_7100494c30(void* entry, u8* source);
 void fn_7100495474(void* entry, u8* source);
 void fn_710049418c(void* entry, u8* source);
 
-__attribute__((always_inline)) static inline void Register(UnkSelf_498a38* self, u8* entry) {
+inline static inline void Register(UnkSelf_498a38* self, u8* entry) {
     // Addressed by hand: an array member would be materialised ahead of the first store.
     char* list = reinterpret_cast<char*>(self) + 0x161c;
     u32 index = self->field_0x1618;

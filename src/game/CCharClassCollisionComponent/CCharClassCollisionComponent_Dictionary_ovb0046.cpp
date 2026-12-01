@@ -19,11 +19,11 @@
 
 using base::UnkStrIdMember;
 
-__attribute__((flatten)) void fn_710079bb14(void* dst, const void* src) {
+void fn_710079bb14(void* dst, const void* src) {
     base::refl_IterValueMove<u32, UnkMovedStrId>(dst, src);
 }
 
-__attribute__((flatten)) void fn_710079c034(void* dst, const void* src) {
+void fn_710079c034(void* dst, const void* src) {
     base::refl_IterValueMove<u32, UnkMovedStrId>(dst, src);
 }
 

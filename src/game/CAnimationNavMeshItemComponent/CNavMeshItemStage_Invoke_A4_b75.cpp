@@ -26,7 +26,7 @@ struct UnkStageDesc_A4_b75 {
 ReflectedObject* fn_71009c0e24(void* owner, u64 id);
 
 template <const base::reflection::CClass* (*GetClass)()>
-static inline __attribute__((always_inline)) UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {
+static inline UnkReflValue InvokeStage(char* obj, UnkReflValue* const* values) {
     UnkReflValue* args = *values;
     void* owner = *reinterpret_cast<void**>(obj + 8);
     UnkStageDesc_A4_b75* const* desc =

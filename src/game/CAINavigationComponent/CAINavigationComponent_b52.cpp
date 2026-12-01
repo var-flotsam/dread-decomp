@@ -48,7 +48,7 @@ struct UnkLinkOwner_ain;
 struct UnkListener_ain;
 
 template <int Which>
-static inline __attribute__((always_inline)) void Detach_b52(UnkNavCallback_b52* self, void** vtable) {
+static inline void Detach_b52(UnkNavCallback_b52* self, void** vtable) {
     self->vtable = vtable;
     UnkNavLink_b52* link = self->link;
     if (!link)

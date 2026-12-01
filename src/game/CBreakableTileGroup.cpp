@@ -687,7 +687,7 @@ void fn_7100ca1180(UnkTileGroup* group) {
 void fn_7100c9f904(UnkQueryObj* tile);
 
 template <void (*Update)(UnkQueryObj*)>
-__attribute__((always_inline)) static inline void UpdateTiles(UnkTileGroup* self) {
+static inline void UpdateTiles(UnkTileGroup* self) {
     for (s64 i = 0; i < (s32)self->field_0x40; ++i)
         Update(&self->field_0x48[i]);
 }

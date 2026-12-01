@@ -12,8 +12,8 @@ struct UnkCutsceneEntry_A5_b68 {
     u8 pad_0x8[0x80];
 };
 
-static inline __attribute__((always_inline)) void EraseAt_A5_b68(base::global::CRntVector<UnkCutsceneEntry_A5_b68>* self,
-                                                                 u32 index) {
+static inline void EraseAt_A5_b68(base::global::CRntVector<UnkCutsceneEntry_A5_b68>* self,
+                                  u32 index) {
     if (index >= self->count)
         return;
     self->data[index].~UnkCutsceneEntry_A5_b68();

@@ -39,7 +39,7 @@ struct UnkGrabAttack_b64a2 {
 };
 
 template <void (*Timing)(UnkEffect*, u32, f32), u32 Shift>
-static inline __attribute__((always_inline)) void Restart(UnkGrabAttack_b64a2<Shift>* self) {
+static inline void Restart(UnkGrabAttack_b64a2<Shift>* self) {
     UnkEffect* effect = reinterpret_cast<UnkEffect*>(self);
     if (self->field_0x13d) {
         f32 time = fn_7101177ea0(self->field_0x8->field_0x220, 0xf4061ff25a2163d6);

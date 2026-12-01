@@ -83,7 +83,7 @@ struct UnkAccessPointSource_ovb0085 {
         base::UnkRefHandle handle_slot;  // the same pointer, as fn_710031d208 takes it
     };
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a33fa0 + 2;
         handle.~UnkRefPtrMember();
         vtable = g_unk_7101a20998 + 2;
@@ -124,7 +124,7 @@ struct UnkAccessPointCommander_ovb0085 {
     f32 field_0xa1c;
 
     // The handle, resolved from the source once (state 1 becomes 2), as fn_7100a6ab44 does.
-    __attribute__((always_inline)) void Resolve() {
+    void Resolve() {
         if (source.state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(&source.items);

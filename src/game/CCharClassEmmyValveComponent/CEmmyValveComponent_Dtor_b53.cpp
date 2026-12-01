@@ -29,7 +29,7 @@ struct UnkValveRecord_b53 {
 };
 
 // fn_71007b4578's body, inlined into the deleting destructor.
-static inline __attribute__((always_inline)) void DestroyValveRecord_b53(UnkValveRecord_b53* self) {
+static inline void DestroyValveRecord_b53(UnkValveRecord_b53* self) {
     self->field_0x10.~UnkOwnedStrIdTable();
     if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->field_0x8;
@@ -48,7 +48,7 @@ struct UnkEmmyValveHolderTag_b53;
 using UnkEmmyValveHolder_b53 = base::UnkValueHolder<UnkEmmyValveHolderTag_b53>;
 
 // As base::refl_ValueHolderDtor.
-static inline __attribute__((always_inline)) void DestroyHolder_b53(UnkEmmyValveHolder_b53* self) {
+static inline void DestroyHolder_b53(UnkEmmyValveHolder_b53* self) {
     for (int i = 3; i >= 0; --i)
         self->pairs[i].~UnkClearedPair();
     self->vtable = g_unk_7101a70788 + 0x10;
@@ -74,7 +74,7 @@ struct UnkEmmyValveComponent_b53 {
 };
 
 template <bool Inline>
-static inline __attribute__((always_inline)) void DestroyEmmyValve_b53(UnkEmmyValveComponent_b53* self) {
+static inline void DestroyEmmyValve_b53(UnkEmmyValveComponent_b53* self) {
     self->vtable = g_unk_7101a70560 + 0x10;
     if (Inline)
         DestroyValveRecord_b53(reinterpret_cast<UnkValveRecord_b53*>(self->field_0x258));

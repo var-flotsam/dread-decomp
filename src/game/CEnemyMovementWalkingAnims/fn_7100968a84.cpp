@@ -27,7 +27,7 @@ struct UnkIdRecord {
     UnkIdRecord(const UnkIdRecord& other) = default;
 };
 
-static inline __attribute__((always_inline)) void CopyRecord(UnkIdRecord* self, const UnkIdRecord* other) {
+static inline void CopyRecord(UnkIdRecord* self, const UnkIdRecord* other) {
     new (self) UnkIdRecord(*other);
 }
 
