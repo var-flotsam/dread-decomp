@@ -4,12 +4,12 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTargetComponent_l181cd8 {
     u8 pad_0x0[0x40];
-    UnkWeakHandle* player;  // 0x40
+    WeakHandle* player;  // 0x40
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.

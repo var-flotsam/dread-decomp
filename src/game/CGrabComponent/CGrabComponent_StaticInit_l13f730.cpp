@@ -2,6 +2,7 @@
 // CGrabComponent::ELinkMode enum and the registry of grabbing components (an empty list).
 // Names and layouts are placeholders.
 #include "../../game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "base/UnkSList.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
@@ -9,13 +10,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_710113f730 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x18];
-    u8 field_0x40[8];
-};
 extern char g_unk_7172a08f50[];
 namespace CGrabComponent { enum class ELinkMode : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CGrabComponent::ELinkMode, UnkEnumType>::object asm("g_unk_7172a08f58");

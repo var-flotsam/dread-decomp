@@ -4,7 +4,7 @@
 // last). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiRoot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 namespace {
@@ -18,9 +18,9 @@ static_assert(__builtin_offsetof(UnkGuiOrderedObject, priority) == 0x138, "UnkGu
 
 // A counted reference held for the duration of the call.
 struct UnkHeldHandle {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldHandle(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHeldHandle(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -33,7 +33,7 @@ struct UnkHeldHandle {
 };
 
 struct UnkGuiOrderedNode {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkGuiOrderedNode* next;
     UnkGuiOrderedNode* prev;
 
@@ -49,7 +49,7 @@ struct UnkGuiOrderedList {
     u8 pad_0x1c[4];
     base::IAllocator* allocator;
 
-    UnkGuiOrderedNode* NewNode(UnkWeakHandle* handle) {
+    UnkGuiOrderedNode* NewNode(WeakHandle* handle) {
         UnkGuiOrderedNode* node =
             static_cast<UnkGuiOrderedNode*>(allocator->Allocate(sizeof(UnkGuiOrderedNode), 8, tag));
         if (node) {
@@ -61,7 +61,7 @@ struct UnkGuiOrderedList {
         return node;
     }
 
-    void PushBack(UnkWeakHandle* handle) {
+    void PushBack(WeakHandle* handle) {
         UnkGuiOrderedNode* node = NewNode(handle);
         if (!node)
             return;
@@ -78,7 +78,7 @@ struct UnkGuiOrderedList {
         }
     }
 
-    void InsertBefore(UnkGuiOrderedNode* at, UnkWeakHandle* handle) {
+    void InsertBefore(UnkGuiOrderedNode* at, WeakHandle* handle) {
         UnkGuiOrderedNode* node = NewNode(handle);
         if (!node)
             return;

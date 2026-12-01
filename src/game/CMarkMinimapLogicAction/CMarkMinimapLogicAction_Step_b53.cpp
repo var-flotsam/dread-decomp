@@ -9,7 +9,7 @@
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;

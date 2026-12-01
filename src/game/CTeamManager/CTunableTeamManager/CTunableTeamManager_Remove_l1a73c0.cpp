@@ -2,17 +2,17 @@
 // member list, dropping its reference and freeing its node. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
 // A counted reference to a weak handle.
 struct UnkTeamRef_l1a73c0 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    explicit UnkTeamRef_l1a73c0(UnkWeakHandle* p) : ptr(nullptr) { AssignRef(&ptr, p); }
+    explicit UnkTeamRef_l1a73c0(WeakHandle* p) : ptr(nullptr) { AssignRef(&ptr, p); }
     ~UnkTeamRef_l1a73c0() {
-        if (UnkWeakHandle* p = ptr) {
+        if (WeakHandle* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }

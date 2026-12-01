@@ -14,7 +14,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -23,7 +23,7 @@ extern UnkPropertyEx<> g_unk_71727592f8;
 extern u8 g_unk_717274ec10[];  // A UnkProperty.
 
 struct UnkRef_la6e354 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
     ~UnkRef_la6e354() {
         if (ptr && --ptr->ref_count == 0)
             ptr->vf_0x10();
@@ -141,7 +141,7 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
             }
             link->state = 2;
         }
-        UnkWeakHandle* h = link->handle.ptr;
+        WeakHandle* h = link->handle.ptr;
         UnkDoorLock* door = fn_71002af860(reinterpret_cast<UnkWeakTarget*>(h ? h->target : nullptr));
         if (!door || !fn_71008d1e10(door))
             continue;

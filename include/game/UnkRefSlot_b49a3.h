@@ -1,6 +1,6 @@
 #pragma once
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 // A counted reference whose destructor keeps the pointer in a register (UnkRefPtr reloads it).
 struct UnkRefSlot_b49a3 {

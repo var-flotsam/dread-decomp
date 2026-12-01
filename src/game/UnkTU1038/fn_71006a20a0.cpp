@@ -3,7 +3,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2523.h"
 #include "base/reflection/CClass.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct Unk0_71006a20a0 {
     virtual void vf_0x0();
@@ -37,7 +37,7 @@ struct Unk2_71006a20a0 {
 };
 
 // Takes a counted reference to a weak handle.
-static inline UnkRefPtr MakeRef(UnkWeakHandle* handle) {
+static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     UnkRefPtr ref;
     ref.field_0x0 = nullptr;
     if (handle) {

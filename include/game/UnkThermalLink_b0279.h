@@ -1,11 +1,11 @@
 #pragma once
 
 // UnkThermalLink_b0279: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRef {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
     ~UnkRef() {
         if (ptr && --ptr->ref_count == 0)
             ptr->vf_0x10();

@@ -27,7 +27,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkSpitAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -214,7 +214,7 @@ struct UnkGooplotJumpCopy_ovb0123 {
     u8 pad_0x34[4];
     void** listener_vtable;  // 0x38
     u8 listener[0x10];       // 0x40
-    UnkWeakHandle* owner;    // 0x50
+    WeakHandle* owner;    // 0x50
     u64 field_0x58;
     bool field_0x60;
     u8 pad_0x61[3];

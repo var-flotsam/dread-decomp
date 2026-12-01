@@ -5,7 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -28,8 +28,8 @@ struct UnkTU2573Actor {
 
 // A counted reference held for the length of a scope.
 struct UnkTU2573HandleRef {
-    UnkWeakHandle* p;
-    UnkTU2573HandleRef(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkTU2573HandleRef(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -50,7 +50,7 @@ struct UnkTU2573TargetInfo {
 };
 
 struct UnkTU2573TargetEntry {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkTU2573TargetInfo info;
 
     UnkTU2573TargetEntry(const UnkTU2573HandleRef& h, const UnkTU2573TargetInfo& i) : handle(nullptr) {

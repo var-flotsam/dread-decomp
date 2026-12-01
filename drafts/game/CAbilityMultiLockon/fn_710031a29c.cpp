@@ -7,7 +7,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMultiLockon_ovb0092;
@@ -41,7 +41,7 @@ struct UnkLockedRef_l31a29c {
 
 struct UnkMultiLockon_l31a29c {
     u8 pad_0x0[0x3a0];
-    UnkWeakHandle* slots[5];  // 0x3a0
+    WeakHandle* slots[5];  // 0x3a0
     UnkLockedRef_l31a29c** locked;  // 0x3c8
     u32 locked_count;         // 0x3d0
     u8 pad_0x3d4[0x22c];
@@ -64,7 +64,7 @@ void fn_710031a29c(UnkMultiLockon_l31a29c* self, bool forced) {
         fn_710031a460(self, pair->field_0x18, !forced);
     if (!forced) {
         for (u32 i = 0; i < 5; ++i) {
-            UnkWeakHandle* slot = self->slots[i];
+            WeakHandle* slot = self->slots[i];
             if (slot && slot->target)
                 fn_710031965c(reinterpret_cast<UnkMultiLockon_ovb0092*>(self),
                               reinterpret_cast<UnkStruct_71002334fc*>(slot->target));

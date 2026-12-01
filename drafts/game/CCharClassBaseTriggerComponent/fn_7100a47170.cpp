@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,7 +21,7 @@ struct UnkTriggerInfo_la47170 {
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_la47170 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkHandleRef_la47170(const UnkHandleRef_la47170& other) : handle(nullptr) {
         AssignRef(&handle, other.handle);

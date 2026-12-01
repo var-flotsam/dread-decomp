@@ -3,7 +3,7 @@
 // +0x14a40) up to it, dropping any earlier handle first. Names and layouts are placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 u32 fn_71003fe80c(char* p0, char* p1);
@@ -22,11 +22,11 @@ struct UnkCannonCallback_l3fbe0c {
 struct UnkCannonTrackLink_l3fbe0c {
     u8 pad_0x0[0x8];
     UnkCannonCallback_l3fbe0c callback;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     void Attach(void* context, u32 (*fn)(char*, char*), UnkWeakTarget* track) {
         callback = UnkCannonCallback_l3fbe0c{context, fn};
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, this);
             ResetRef(&handle);

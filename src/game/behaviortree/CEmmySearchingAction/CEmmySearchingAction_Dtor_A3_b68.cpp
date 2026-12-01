@@ -8,7 +8,7 @@
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As src/game/navmesh/SNavMeshPath/fn_71002ad0dc.cpp defines it.

@@ -8,7 +8,7 @@
 #include "game/UnkTU53.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCharClassDamageTrigger_b0119;

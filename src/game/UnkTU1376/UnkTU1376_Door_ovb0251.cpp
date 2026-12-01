@@ -45,7 +45,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 

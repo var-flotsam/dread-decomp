@@ -1,7 +1,7 @@
 // Copy assignment of a record: copies its plain fields from `other`, then (unless it is assigned to
 // itself) makes the weak reference at +0x88 refer to what the other one refers to. Near copy of
 // fn_71004caf24 (src/game/CCooldownXBossStrongWhipAttack/fn_71004caf24.cpp).
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 
 struct UnkWords_71006338dc {
@@ -40,7 +40,7 @@ struct UnkRecord_71006338dc {
     u32 field_0x68;
     u8 pad_0x6c[0xc];
     UnkWords_71006338dc field_0x78;
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
 };
 
 

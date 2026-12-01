@@ -7,7 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -34,15 +34,15 @@ struct UnkCollision_l7eb998 : ReflectedObject {
 };
 
 // The weak handle of a collider's target is what the lists hold: the colliders' targets.
-static inline u64 OwnerOf(UnkWeakHandle* handle) {
+static inline u64 OwnerOf(WeakHandle* handle) {
     return reinterpret_cast<UnkCollider_l7eb998*>(handle->target)->owner;
 }
 
 // A counted reference to a weak handle, held while it is looked at or appended.
 struct UnkHandleRef_l7eb998 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l7eb998(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_l7eb998(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -54,9 +54,9 @@ struct UnkHandleRef_l7eb998 {
 
 // A counted reference to a handle of the area's list (which holds no nulls), held while it is looked at.
 struct UnkHeldHandle_l7eb998 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldHandle_l7eb998(UnkWeakHandle* p) : handle(p) { ++handle->ref_count; }
+    explicit UnkHeldHandle_l7eb998(WeakHandle* p) : handle(p) { ++handle->ref_count; }
     ~UnkHeldHandle_l7eb998() {
         if (--handle->ref_count == 0)
             handle->vf_0x10();
@@ -65,12 +65,12 @@ struct UnkHeldHandle_l7eb998 {
 
 // A slot of the area's list: a counted reference to a weak handle.
 struct UnkHandleSlot_l7eb998 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -79,7 +79,7 @@ struct UnkHandleSlot_l7eb998 {
     }
 };
 
-using UnkHandleList_l7eb998 = base::global::CRntVector<UnkWeakHandle*>;
+using UnkHandleList_l7eb998 = base::global::CRntVector<WeakHandle*>;
 
 void fn_71007ed3a4(UnkHandleList_l7eb998* list, u32 capacity);
 
@@ -123,12 +123,12 @@ void fn_71007eb998(UnkForcedMovementArea_A5_b65* self, UnkAreaCollider_A5_b65* a
     if (entry == self->entries + self->count)
         return;
 
-    UnkWeakHandle** end = entry->data + entry->count;
-    UnkWeakHandle** listed = std::find_if(entry->data, end, [collider](UnkWeakHandle* handle) {
+    WeakHandle** end = entry->data + entry->count;
+    WeakHandle** listed = std::find_if(entry->data, end, [collider](WeakHandle* handle) {
         return collider->owner == OwnerOf(handle);
     });
 
-    for (UnkWeakHandle** it = self->inside.data, **inside_end = it + self->inside.count; it != inside_end; ++it) {
+    for (WeakHandle** it = self->inside.data, **inside_end = it + self->inside.count; it != inside_end; ++it) {
         UnkHeldHandle_l7eb998 held(*it);
         if (OwnerOf(held.handle) == collider->owner)
             return;

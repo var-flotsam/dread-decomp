@@ -12,7 +12,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU315.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -48,12 +48,12 @@ struct UnkCentralUnit_l773c88 {
     u8 pad_0x0[0x30];
     UnkSmMachine_A5_b73 machine;
     u8 pad_0xe0[0x6d8 - 0xe0];
-    UnkWeakHandle* emmy;
+    WeakHandle* emmy;
 };
 static_assert(__builtin_offsetof(UnkCentralUnit_l773c88, emmy) == 0x6d8, "layout");
 
 void fn_7100773c88(UnkCentralUnit_l773c88* self, UnkEmmy_l773c88* emmy) {
-    if (UnkWeakHandle* handle = self->emmy) {
+    if (WeakHandle* handle = self->emmy) {
         if (handle->target) {
             if (handle->target != reinterpret_cast<UnkWeakTarget*>(emmy))
                 return;

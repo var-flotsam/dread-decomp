@@ -19,7 +19,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU39.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRefl_fn_7100a48b60;
@@ -149,7 +149,7 @@ void fn_7100a46e9c(UnkBaseTrigger* self) {
         [[fallthrough]];
     }
     case 2: {
-        UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(ref.handle.ptr);
+        WeakHandle* handle = reinterpret_cast<WeakHandle*>(ref.handle.ptr);
         if (!handle) {
             actor = nullptr;
             break;
@@ -237,7 +237,7 @@ bool fn_7100a47e00(UnkBaseTriggerBounds* self, const UnkTriggerPoint* point) {
 // A weak reference and three words after it (the same record as CTriggerComponent's, in
 // src/game/CTriggerComponent/CTriggerComponent_WeakRecord_ovb0067.cpp).
 struct UnkBaseTriggerWeakRecord {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;

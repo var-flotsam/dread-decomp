@@ -8,7 +8,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkWeakRefAt.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -26,8 +26,8 @@ struct UnkCameraBoundaryNamed {
 
 struct UnkCameraBoundaryObject {
     u8 pad_0x0[0xc30];
-    UnkWeakHandle* ref_0xc30;
-    UnkWeakHandle* ref_0xc38;
+    WeakHandle* ref_0xc30;
+    WeakHandle* ref_0xc38;
 };
 
 struct UnkCameraBoundaryOwner {
@@ -53,7 +53,7 @@ void fn_7100766934(UnkCameraBoundaryCtrl* self) {
     UnkCameraBoundaryObject* object = self->owner->object;
     if (!object->ref_0xc30 || !object->ref_0xc30->target)
         return;
-    UnkWeakHandle* named = object->ref_0xc38;
+    WeakHandle* named = object->ref_0xc38;
     CStrId name(named && named->target
                     ? reinterpret_cast<UnkCameraBoundaryNamed*>(named->target)->name
                     : base::global::CStrId::Empty());

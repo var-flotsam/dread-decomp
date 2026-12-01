@@ -1,5 +1,5 @@
 // Unit 2617 (tools/tu_map.py, "lua_lib"): game objects as the Lua scripts see them, full userdata with the
-// "__GameObjectType" metatable holding the object's weak handle (game_s2/UnkWeakHandle.h). fn_7100fbc4e0
+// "__GameObjectType" metatable holding the object's weak handle (game_s2/WeakHandle.h). fn_7100fbc4e0
 // pushes one, fn_7100fbcbf0 is its __eq and fn_7100fbc640 a method closure that calls the reflected
 // member named by its upvalue (fn_7100fbe7b0). fn_71010a4740 is the userdata test, as
 // src/game/lua_lib/lua_lib_typed_ovb0016.cpp declares it. Names and layouts are placeholders.
@@ -9,7 +9,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/UnkTU2676.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -45,7 +45,7 @@ int fn_7100fbcbf0(lua_State* L) {
 int fn_7100fbc4e0(lua_State* L, UnkWeakTarget* object) {
     if (!object)
         return 0;
-    UnkWeakHandle** ud = static_cast<UnkWeakHandle**>(lua_newuserdata(L, sizeof(UnkWeakHandle*)));
+    WeakHandle** ud = static_cast<WeakHandle**>(lua_newuserdata(L, sizeof(WeakHandle*)));
     *ud = nullptr;
     lua_getfield(L, LUA_REGISTRYINDEX, "__GameObjectType");
     lua_setmetatable(L, -2);
@@ -67,7 +67,7 @@ int fn_7100fbc640(lua_State* L) {
     const char* str = luaL_checkstring(L, lua_upvalueindex(1));
     if (lua_type(L, 1) != LUA_TUSERDATA)
         return 0;
-    UnkWeakHandle** ud = static_cast<UnkWeakHandle**>(fn_71010a4740(L, 1, "__GameObjectType"));
+    WeakHandle** ud = static_cast<WeakHandle**>(fn_71010a4740(L, 1, "__GameObjectType"));
     if (!ud) {
         luaL_typerror(L, 1, "__GameObjectType");
         return 0;

@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkProjectileMovementDef {
     u8 pad_0x0[0x108];
@@ -20,8 +20,8 @@ struct UnkProjectileMovement_lac3604 {
     u8 pad_0x0[0x30];
     UnkProjectileMovementOwner* owner;
     u8 pad_0x38[0x4a8 - 0x38];
-    UnkWeakHandle* collider;  // 0x4a8
-    UnkWeakHandle* other_collider;  // 0x4b0
+    WeakHandle* collider;  // 0x4a8
+    WeakHandle* other_collider;  // 0x4b0
     u8 pad_0x4b8[0x5c8 - 0x4b8];
     UnkProjectileMovementDef* def;  // 0x5c8
 };

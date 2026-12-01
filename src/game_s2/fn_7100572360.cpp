@@ -1,12 +1,10 @@
 // Static initialiser of the unit of the EEmmyAlertLevel, EGrabEmmySamusQTEMode.
 #include "../game_s7/UnkStaticInitS7.h"
+#include "../game_s7/UnkStatics_7100572360.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100572360 {
-    HeaderIds ids;
-};
 extern UnkStatics_7100572360 g_unk_71726e3390 __attribute__((visibility("hidden")));
 enum class EEmmyAlertLevel : u32;
 template <> UnkEnumType base::reflection::TypeObject<EEmmyAlertLevel, UnkEnumType>::object asm("g_unk_71726e30d0");

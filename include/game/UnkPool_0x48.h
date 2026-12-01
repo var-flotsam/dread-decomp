@@ -2,7 +2,17 @@
 
 #include "types.h"
 
-struct UnkStruct_0x48;
+// A 0x48-byte pool slot: an array of 12-byte entries, then bytes no source names yet.
+struct UnkStruct_0xc {
+    u32 field_0x0;
+    u32 field_0x4;
+    u32 field_0x8;
+};
+
+struct UnkStruct_0x48 {
+    UnkStruct_0xc* entries;
+    u8 pad_0x8[0x40];
+};
 
 struct UnkPool_0x48 {
     UnkStruct_0x48* slots;

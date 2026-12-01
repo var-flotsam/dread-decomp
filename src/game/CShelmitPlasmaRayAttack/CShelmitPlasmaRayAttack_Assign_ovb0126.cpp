@@ -3,7 +3,7 @@
 // weak handle of whatever the other's owner refers to, created if needed), four more words and thirteen
 // u32s copied one by one. Names and layouts are placeholders.
 #include "game/CAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The listener (vtable 0x7101a22d48) as its assignment sees it.
@@ -11,7 +11,7 @@ struct UnkPlasmaRayListener_ovb0126 {
     void* vtable;
     u64 field_0x8;
     u64 field_0x10;
-    UnkWeakHandle* owner;
+    WeakHandle* owner;
 
     __attribute__((always_inline)) UnkPlasmaRayListener_ovb0126& operator=(const UnkPlasmaRayListener_ovb0126& other) {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);

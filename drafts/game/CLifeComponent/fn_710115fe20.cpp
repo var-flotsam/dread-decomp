@@ -5,7 +5,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkSpawnedActor_ovb0065;
 
@@ -13,12 +13,12 @@ struct UnkLifeOwner_l15fe20 {
     u8 pad_0x0[0x30];
     UnkSpawnedActor_ovb0065* owner;  // 0x30
     u8 pad_0x38[0x10];
-    UnkWeakHandle* handle;  // 0x48
+    WeakHandle* handle;  // 0x48
 };
 
 // NON_MATCHING(minor): the GOT load of the camera kind and the load of the key swap places (two instructions)
 void* fn_710115fe20(UnkLifeOwner_l15fe20* self) {
-    UnkWeakHandle* handle = self->handle;
+    WeakHandle* handle = self->handle;
     if (!handle || !handle->target) {
         handle = nullptr;
         const base::global::CStrId* id = fn_7100d7ba84(self->owner);

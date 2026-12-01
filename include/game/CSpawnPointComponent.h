@@ -15,7 +15,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameLink.h"
 #include "game/UnkComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct CActor;
@@ -77,14 +77,14 @@ struct CSpawnPointComponent : UnkBaseComponent {
     u32 field_0x334;
     bool field_0x338;
     u8 pad_0x339[0x340 - 0x339];
-    UnkWeakHandle* field_0x340;  // fn_7101127c24's last target's weak handle
-    UnkWeakHandle* field_0x348;  // fn_7101127c24's first target's weak handle
+    WeakHandle* field_0x340;  // fn_7101127c24's last target's weak handle
+    WeakHandle* field_0x348;  // fn_7101127c24's first target's weak handle
     bool field_0x350;  // whether the owner is on the Emmy zone's shape (set by fn_7101126c34)
     bool bUseDynamicSpawnPosition;  // 0x351
     u8 pad_0x352[0x2];
     EDynamicSpawnPositionMode eDynamicSpawnPositionMode;          // 0x354
     base::global::CRntVector<CGameLink<CActor>> tDynamicSpawnPositions;    // 0x358
-    UnkWeakHandle* field_0x380;  // the weak handle of the object found by fn_710112c4d8
+    WeakHandle* field_0x380;  // the weak handle of the object found by fn_710112c4d8
     u8 pad_0x388[0x390 - 0x388];
     base::global::CRntVector<CSpawnerActorBlueprint> voActorBlueprint;     // 0x390
 

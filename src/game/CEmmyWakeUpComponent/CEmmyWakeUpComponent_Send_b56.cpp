@@ -9,7 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventPropComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkEmmyWakeUpOwner_b56 {
@@ -35,10 +35,10 @@ static inline bool SendWalk_b56(void* target, u64 hash) {
 
 // Unhooks `link` from the target of the weak handle at +0xd8 and drops the handle.
 static inline void UnhookLink_b56(UnkEmmyWakeUp_b56* self, void* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;
