@@ -58,7 +58,7 @@ static inline bool IsNear(f32 a, f32 b) {
 }
 
 static inline bool IsUnitScale(const CVector3D& scale) {
-    const CVector3D& one = g_unk_71016477a8;
+    const CVector3D& one = g_vector3d_one;
     return IsNear(scale.x, one.x) && IsNear(scale.y, one.y) && IsNear(scale.z, one.z);
 }
 
