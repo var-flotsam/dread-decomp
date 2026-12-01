@@ -27,10 +27,10 @@ struct UnkVisitResult_b0040 {
 };
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
-using base::reflection::UnkReflObject;
-UnkColliderResult fn_7100d58ee4(UnkReflObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
+using base::reflection::ReflectedObject;
+UnkColliderResult fn_7100d58ee4(ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
 
 static inline void InitSkip() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
@@ -106,7 +106,7 @@ UnkColliderResult fn_7100d5c6dc(UnkLeafSet_d5c6dc* set, const UnkColliderResult*
                 if (collider->field_0x48 >= box->minX && collider->field_0x40 <= box->maxX &&
                     collider->field_0x4c >= box->minY && collider->field_0x44 <= box->maxY) {
                     InitSkip();
-                    UnkColliderResult sub = fn_7100d58ee4(reinterpret_cast<UnkReflObject*>(collider), a, box, mask, c, d);
+                    UnkColliderResult sub = fn_7100d58ee4(reinterpret_cast<ReflectedObject*>(collider), a, box, mask, c, d);
                     result.bits |= sub.bits;
                 }
             }

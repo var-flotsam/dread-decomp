@@ -27,7 +27,7 @@ static inline const base::math::CVector2D& Pt(const UnkPathPoint_l0fc554* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);
 }
 
-bool fn_71010fc554(base::reflection::UnkReflObject* component, f32* out) {
+bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out) {
     UnkPathSelf_l0fc554* self = reinterpret_cast<UnkPathSelf_l0fc554*>(component);
     u32 count = self->count;
     bool open = self->closed == 0;

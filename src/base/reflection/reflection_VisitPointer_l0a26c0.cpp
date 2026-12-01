@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkTypedRef;
 
@@ -43,8 +43,8 @@ struct UnkReflVisitor_l0a26c0 {
 static inline UnkPointerType_l0a26c0* AsPointerType(const CType* type) {
     if (!type)
         return nullptr;
-    const UnkReflObject* o = reinterpret_cast<const UnkReflObject*>(type);
-    return fn_710009d50c(o->vf_0x0(), fn_710009bedc())
+    const ReflectedObject* o = reinterpret_cast<const ReflectedObject*>(type);
+    return fn_710009d50c(o->refl_GetDynamicClass(), fn_710009bedc())
                ? reinterpret_cast<UnkPointerType_l0a26c0*>(const_cast<CType*>(type))
                : nullptr;
 }

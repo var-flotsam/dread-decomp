@@ -19,14 +19,14 @@
 
 using base::UnkDeferredCallback;
 using base::UnkDeferredSet;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkDesc_SpitSend;
 extern UnkDesc_SpitSend g_unk_710164b958;  // reached through the GOT
 
 struct UnkSamusGunOwner_l859e2c {
     u8 pad_0x0[0x220];
-    UnkReflObject* animation;  // 0x220
+    ReflectedObject* animation;  // 0x220
     u8 pad_0x228[0x48];
     UnkInventory* inventory;  // 0x270
 };
@@ -42,7 +42,7 @@ struct UnkSamusGun_l859e2c {
 static_assert(__builtin_offsetof(UnkSamusGun_l859e2c, field_0x384) == 0x384, "layout");
 
 // The autofocus aim camera controller: its flag at +0x240.
-struct UnkAutofocusCtrl_l859e2c : UnkReflObject {
+struct UnkAutofocusCtrl_l859e2c : ReflectedObject {
     u8 pad_0x8[0x238];
     bool field_0x240;
 };
@@ -65,8 +65,8 @@ static inline bool AutofocusFree(UnkInventory* inventory) {
     void* camera = fn_7100defcec(g_unk_7101d47310);
     if (!camera)
         return false;
-    UnkReflObject* ctrl = fn_71010e37f4(camera);
-    if (!ctrl || !fn_710009d50c(ctrl->vf_0x0(), fn_7100720464()))
+    ReflectedObject* ctrl = fn_71010e37f4(camera);
+    if (!ctrl || !fn_710009d50c(ctrl->refl_GetDynamicClass(), fn_7100720464()))
         return false;
     return !static_cast<UnkAutofocusCtrl_l859e2c*>(ctrl)->field_0x240;
 }
@@ -77,8 +77,8 @@ void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool aiming) {
     using base::reflection::UnkReflTypeIdTag;
     bool arg = true;
     fn_71000303c0(&self->field_0x198, &arg);
-    UnkReflObject* animation = self->owner->animation;
-    if (!animation || !fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+    ReflectedObject* animation = self->owner->animation;
+    if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
     u64 hash;
     if (!aiming)

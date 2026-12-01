@@ -18,10 +18,10 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
-using base::reflection::UnkReflValueRef;
+using base::reflection::TypedValueRef;
 
 // A typed pointer that starts out null (returned in memory).
 struct UnkReflResult_ovb0106 {
@@ -50,7 +50,7 @@ struct UnkReflAccessor_ovb0106 {
 // Calls the accessor on `obj` (which must be of the accessor's own type) with `arg`, converted to
 // the argument type when it differs and can be; the result typed, or null.
 UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkReflTarget_ovb0106* obj,
-                                    const UnkReflValueRef* arg) {
+                                    const TypedValueRef* arg) {
     UnkReflResult_ovb0106 r;
     if (!self->fn || obj->type != self)
         return r;
@@ -135,10 +135,10 @@ UnkResolvedValue fn_7100ad8120(const UnkTypedRef* collection, void* a, u32 b) {
     UnkReflPathArg_ovb0106* arg = &path->data[b];
     // Declared before the key (the original's stack order).
     alignas(8) u8 storage[sizeof(UnkReflResult_ovb0106)];
-    UnkReflValueRef key = {arg->type, arg};
+    TypedValueRef key = {arg->type, arg};
     const CType* type = collection->type;
     const CType* c =
-        type && fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_71000986d0()) ? type : nullptr;
+        type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_71000986d0()) ? type : nullptr;
     UnkReflResult_ovb0106& element = *new (storage) UnkReflResult_ovb0106(
         fn_7100ada848(reinterpret_cast<UnkReflAccessor_ovb0106*>(const_cast<CType*>(c)),
                       reinterpret_cast<const UnkReflTarget_ovb0106*>(collection), &key));

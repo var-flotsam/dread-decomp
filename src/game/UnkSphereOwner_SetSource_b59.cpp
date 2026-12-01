@@ -11,13 +11,13 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKeyOwner;
 struct UnkSphereSource;
 struct UnkSource_710020c780;  // the owner, as src/game_71001e2acc/fn_710020c780.cpp names it
 
-UnkSphereSource* fn_71001bd7bc(void* registry, void* key, UnkReflObject* obj, u32 kind);
+UnkSphereSource* fn_71001bd7bc(void* registry, void* key, ReflectedObject* obj, u32 kind);
 bool fn_710019fd88(UnkSphereSource* self);
 
 struct UnkSphereOwner_b59 {
@@ -30,7 +30,7 @@ struct UnkSphereOwner_b59 {
 };
 static_assert(__builtin_offsetof(UnkSphereOwner_b59, source) == 0x78, "UnkSphereOwner_b59 placeholder layout");
 
-void fn_71001bdc9c(UnkSource_710020c780* owner, UnkReflObject* obj) {
+void fn_71001bdc9c(UnkSource_710020c780* owner, ReflectedObject* obj) {
     UnkSphereOwner_b59* self = reinterpret_cast<UnkSphereOwner_b59*>(owner);
     UnkVec3f center;
     f32 radius;

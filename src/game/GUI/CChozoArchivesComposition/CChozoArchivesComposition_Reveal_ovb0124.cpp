@@ -21,7 +21,7 @@
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 struct UnkGallery_A5_b75;
 struct UnkGuiEvent_b49;
 void fn_7100af8450(UnkGallery_A5_b75* self, UnkGuiEvent_b49* event);
@@ -35,7 +35,7 @@ struct UnkArchivesMenuPart_ovb0124 {
 struct UnkArchivesMainMenu_ovb0124 {
     u8 pad_0x0[0x528];
     u8 part[8];  // 0x528: an UnkArchivesMenuPart_ovb0124
-    UnkReflObject* rewards;            // 0x530
+    ReflectedObject* rewards;            // 0x530
 };
 
 struct UnkArchivesRewards_ovb0124 {
@@ -53,14 +53,14 @@ void fn_7100af77dc(UnkArchivesComposition_ovb0124* self, UnkGuiEvent_b49* event)
     fn_7100af8450(reinterpret_cast<UnkGallery_A5_b75*>(self), event);
     if (self->field_0x288 != 0)
         return;
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
     if (menu)
-        menu = fn_710009d50c(menu->vf_0x0(), fn_7100b34230()) ? menu : nullptr;
+        menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
     UnkArchivesMainMenu_ovb0124* m = reinterpret_cast<UnkArchivesMainMenu_ovb0124*>(menu);
     reinterpret_cast<UnkArchivesMenuPart_ovb0124*>(m->part)->vf_0x10();
-    UnkReflObject* rewards = m->rewards;
+    ReflectedObject* rewards = m->rewards;
     auto* r = reinterpret_cast<UnkArchivesRewards_ovb0124*>(
-        fn_710009d50c(rewards->vf_0x0(), fn_7100af7fb4()) ? rewards : nullptr);
+        fn_710009d50c(rewards->refl_GetDynamicClass(), fn_7100af7fb4()) ? rewards : nullptr);
     if (r->count != 0) {
         fn_7100b35704(menu, 0xb, true);
         f32 one = 1.0f;

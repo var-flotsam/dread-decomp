@@ -71,8 +71,8 @@ static bool HyperBeamReady(UnkMagnetGun_l9aadf4* gun) {
     UnkGunComponent* component = reinterpret_cast<UnkGunComponent*>(gun);
     if (!(*fn_71008407fc(component) == GameManagerIdTable().field_0x1848))
         return false;
-    base::reflection::UnkReflObject* beam = fn_71008407d8(component);
-    if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
+    base::reflection::ReflectedObject* beam = fn_71008407d8(component);
+    if (beam && !fn_710009d50c(beam->refl_GetDynamicClass(), fn_71008424e8()))
         beam = nullptr;
     return fn_7100845fac(beam);
 }

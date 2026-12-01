@@ -610,6 +610,7 @@ Add the descriptions of merged pull requests to docs/JOURNAL.md.
 python tools/journal_sync.py                    # add the entries, move the marker
 python tools/journal_sync.py --dry-run          # print the entries, change nothing
 python tools/journal_sync.py --ref origin/main  # read merges up to REF (default origin/main)
+python tools/journal_sync.py --limit 20000      # bytes of a description kept in the journal
 ```
 
 ### `tools/gen_commands.py`

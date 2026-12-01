@@ -7,8 +7,8 @@
 
 struct UnkStruct_7100861148_Collider;
 struct UnkTracker_71008618cc;
-struct UnkReflObject;
-void fn_7100d5a304(UnkTracker_71008618cc* self, UnkReflObject* group);
+struct ReflectedObject;
+void fn_7100d5a304(UnkTracker_71008618cc* self, ReflectedObject* group);
 
 struct UnkColliderGroupFlags {
     u8 unk_0x0[0x28];
@@ -26,7 +26,7 @@ void fn_7100d45a84(UnkColliderGroupFlags* self, bool value) {
     if (owner && self->tracked) {
         fn_7100d5ac50(owner, (UnkStruct_7100861148_Collider*)self);
         self->flag = value;
-        fn_7100d5a304((UnkTracker_71008618cc*)owner, (UnkReflObject*)self);
+        fn_7100d5a304((UnkTracker_71008618cc*)owner, (ReflectedObject*)self);
         return;
     }
     self->flag = value;

@@ -10,7 +10,7 @@
 struct UnkLavaDropsShape_A2_b71;
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
 struct UnkColliderResult;
 struct UnkScenarioSub;
@@ -39,11 +39,11 @@ extern void* g_unk_7101aa8898[];
 // The collision world's dispatchers (src/game/logic/collision/UnkCollisionWorld.cpp): each tests a single
 // collider directly, or each enabled collider of a group whose layers match. A shape placed by a transform
 // against an object; two objects; the first object swept by `delta` against the second.
-UnkColliderResult fn_7100d57d68(void* a, void* b, base::reflection::UnkReflObject* obj, void* c, u32 layers, void* d,
+UnkColliderResult fn_7100d57d68(void* a, void* b, base::reflection::ReflectedObject* obj, void* c, u32 layers, void* d,
                                 u32 e);
-UnkColliderResult fn_7100d5761c(base::reflection::UnkReflObject* objA, base::reflection::UnkReflObject* objB,
+UnkColliderResult fn_7100d5761c(base::reflection::ReflectedObject* objA, base::reflection::ReflectedObject* objB,
                                 u32 layersA, u32 layersB, void* c, u32 d);
-UnkColliderResult fn_7100d5823c(base::reflection::UnkReflObject* objA, base::reflection::UnkReflObject* objB,
+UnkColliderResult fn_7100d5823c(base::reflection::ReflectedObject* objA, base::reflection::ReflectedObject* objB,
                                 const base::math::CVector2D* delta, u32 layersA, u32 layersB, void* c, bool ownMotion);
 bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self, void* body, void* other, void* out, u32 flags);
 // Queries the tree for what `shape` touches under `mask` (src/game_hi/fn_7100d5bfbc.cpp).
