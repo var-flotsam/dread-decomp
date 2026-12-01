@@ -75,12 +75,12 @@ struct UnkCooldownXDefType_l4d048c {
     u32 id;
 };
 
-struct UnkCooldownXWeakPoint_l4d048c : base::reflection::UnkReflObject {
+struct UnkCooldownXWeakPoint_l4d048c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x278];
     u64 hash;  // 0x280
 };
 
-struct UnkCooldownXSpawned_l4d048c : base::reflection::UnkReflObject {
+struct UnkCooldownXSpawned_l4d048c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1b0];
     UnkCooldownXWeakPoint_l4d048c* life;  // 0x1b8
 };
@@ -125,7 +125,7 @@ void fn_71004d048c(UnkCooldownXAI_l4d048c* self) {
         auto* spawned = reinterpret_cast<UnkCooldownXSpawned_l4d048c*>(
             fn_710119438c(factory, reinterpret_cast<const char*>(&name->String()), &g_unk_71726d8710,
                           reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
-        if (!spawned || !fn_710009d50c(spawned->vf_0x0(), fn_7100d70c20()))
+        if (!spawned || !fn_710009d50c(spawned->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         UnkCooldownXPart_l4d048c part;
         for (u32 i = 0; i < 6; ++i)
@@ -134,7 +134,7 @@ void fn_71004d048c(UnkCooldownXAI_l4d048c* self) {
         part.active = true;
         Add(&self->parts, part);
         UnkCooldownXWeakPoint_l4d048c* life = spawned->life;
-        if (life && fn_710009d50c(life->vf_0x0(), fn_71004d65b4()))
+        if (life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71004d65b4()))
             life->hash = g_unk_71726d86d8.slots[6][slot].data->Key();
     }
     fn_71004d0cf4(self, false, false);

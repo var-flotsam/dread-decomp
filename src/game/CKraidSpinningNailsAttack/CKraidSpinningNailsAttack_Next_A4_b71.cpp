@@ -48,16 +48,17 @@ struct UnkKraidNailsAttack_A4_b71 {
 void CKraidSpinningNailsAttack_TakeNextPatternNailsDef(UnkKraidNailsAttack_A4_b71* self) {
     UnkKraidComp_A4_b71* obj = self->owner->ai;
     UnkKraidComp_A4_b71* kraid =
-        fn_710009d50c(reinterpret_cast<const CClass* (*)(UnkKraidComp_A4_b71*)>(obj->vtable[0])(obj), fn_71005fac74())
-            ? obj
-            : nullptr;
+        fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(obj)->vf_0x0(), fn_71005fac74()) ? obj : nullptr;
     UnkKraidNailDef_A4_b71* def = self->def;
     base::global::CRntVector<UnkKraidNailElem_A4_b71>& g = (kraid->phase != 0 ? def->groups1 : def->groups0)[self->group];
     u32 n = g.count;
     u32 limit = kraid->field_0x1170 == 0 ? (n < 2 ? n : 2) : n;
     if (self->next < limit) {
-        asm("" : "+r"(def));
-        self->entry = (kraid->phase == 0 ? def->groups0 : def->groups1)[self->group].GrowAt(self->next).ptr;
+        // Each phase has its own group array.
+        if (kraid->phase == 0)
+            self->entry = def->groups0[self->group].GrowAt(self->next).ptr;
+        else
+            self->entry = def->groups1[self->group].GrowAt(self->next).ptr;
         ++self->next;
     } else {
         self->entry = nullptr;

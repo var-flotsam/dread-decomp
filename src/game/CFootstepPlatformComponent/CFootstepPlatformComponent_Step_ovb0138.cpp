@@ -16,7 +16,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayer;
 struct UnkAbility;
@@ -48,8 +48,8 @@ struct UnkStepShinesparkState_ovb0138 {
     s32 state;
 };
 
-struct UnkStepShinespark_ovb0138 : UnkReflObject {
-    u8 pad[0x6b0 - sizeof(UnkReflObject)];
+struct UnkStepShinespark_ovb0138 : ReflectedObject {
+    u8 pad[0x6b0 - sizeof(ReflectedObject)];
     UnkStepShinesparkState_ovb0138* charge;
 };
 
@@ -79,11 +79,11 @@ static inline UnkStepPlayer_ovb0138* Player() {
     return reinterpret_cast<UnkStepPlayer_ovb0138*>(fn_7100dec788(g_unk_7101d47310));
 }
 
-static inline UnkReflObject* PlayerAbility(u64 (*id)()) {
+static inline ReflectedObject* PlayerAbility(u64 (*id)()) {
     if (!Player()->abilities)
         return nullptr;
     UnkAbilitySet* abilities = Player()->abilities;
-    return reinterpret_cast<UnkReflObject*>(fn_71003012f8(abilities, id()));
+    return reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, id()));
 }
 
 // The mode of the given kind (as fn_71007e8744 in CFootstepPlatformComponent.cpp finds it).
@@ -104,13 +104,13 @@ static inline UnkStepMode_ovb0138* FindMode(UnkStepMovement_ovb0138* movement, u
 }
 
 u32 fn_71007e81a0(UnkFootstepPlatform_ovb0138* self, UnkStepEvent_ovb0138* event) {
-    UnkReflObject* aura = PlayerAbility(fn_7100308c74);
-    if (aura && fn_710009d50c(aura->vf_0x0(), fn_7100306914())) {
+    ReflectedObject* aura = PlayerAbility(fn_7100308c74);
+    if (aura && fn_710009d50c(aura->refl_GetDynamicClass(), fn_7100306914())) {
         if (fn_7100309568(reinterpret_cast<UnkAbility*>(aura)) - 3 < 4)
             return 0;
     }
-    UnkReflObject* spark = PlayerAbility(fn_7100327d14);
-    if (spark && fn_710009d50c(spark->vf_0x0(), fn_71003255a4())) {
+    ReflectedObject* spark = PlayerAbility(fn_7100327d14);
+    if (spark && fn_710009d50c(spark->refl_GetDynamicClass(), fn_71003255a4())) {
         UnkStepShinesparkState_ovb0138* charge = static_cast<UnkStepShinespark_ovb0138*>(spark)->charge;
         if (charge && charge->state == 4)
             return 0;

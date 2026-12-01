@@ -19,7 +19,7 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Whether magma balls may be spawned.
 extern bool g_unk_7101cb1dc8;
@@ -55,9 +55,9 @@ static_assert(__builtin_offsetof(UnkVulkranAI_l6ddafc, params) == 0x146c8, "layo
 
 void fn_71006dddac(UnkVulkranAI_l6ddafc* self);
 
-struct UnkMagmaBallMovement_l6ddafc : UnkReflObject {
+struct UnkMagmaBallMovement_l6ddafc : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f dir;  // 0x40
     u8 pad_0x4c[0x30];
@@ -78,9 +78,9 @@ struct UnkMagmaBallMovement_l6ddafc : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkMagmaBallMovement_l6ddafc, field_0x570) == 0x570, "layout");
 
-struct UnkMagmaBallActor_l6ddafc : UnkReflObject {
+struct UnkMagmaBallActor_l6ddafc : ReflectedObject {
     u8 pad_0x8[0x1e8];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
 
     // vtable slot 0xd0: places the actor at `pos`.
     void SetPosition(const UnkVec3f* pos, bool flag) {
@@ -103,8 +103,8 @@ static inline const char* PathOf(CStrId* id) {
 
 // Whether `obj` is of the class `Getter` describes, or derives from it.
 template <const CClass* (*Getter)()>
-static inline bool IsKindOf(const UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), Getter());
+static inline bool IsKindOf(const ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), Getter());
 }
 
 bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0x108,
@@ -124,11 +124,11 @@ bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0
         return false;
     }
 
-    UnkReflObject* movement = actor->movement;
+    ReflectedObject* movement = actor->movement;
     *out_ball = movement && IsKindOf<fn_71006df3d4>(movement)
                     ? static_cast<UnkMagmaBallMovement_l6ddafc*>(movement)
                     : nullptr;
-    UnkReflObject* char_class = *out_ball ? (*out_ball)->char_class : nullptr;
+    ReflectedObject* char_class = *out_ball ? (*out_ball)->char_class : nullptr;
     if (!char_class || !IsKindOf<fn_71006defd8>(char_class) || !*out_ball) {
         fn_7100232c68(actor);
         *out_ball = nullptr;

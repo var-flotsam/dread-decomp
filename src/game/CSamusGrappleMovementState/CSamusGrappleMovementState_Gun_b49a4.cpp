@@ -25,12 +25,12 @@ struct UnkGrappleState_b49a4 {
     UnkGrappleMovement_b49a4* field_0x8;
 };
 
-base::reflection::UnkReflObject* fn_710099afa0(UnkGrappleState_b49a4* self) {
+base::reflection::ReflectedObject* fn_710099afa0(UnkGrappleState_b49a4* self) {
     UnkComponent_710035131c* c = self->field_0x8->field_0x8->field_0x30->field_0x2a8;
     if (c == nullptr)
         return nullptr;
-    auto* obj = static_cast<base::reflection::UnkReflObject*>(fn_710083cd30(c));
+    auto* obj = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(c));
     if (obj == nullptr)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), fn_7100832034()) ? obj : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100832034()) ? obj : nullptr;
 }

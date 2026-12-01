@@ -28,9 +28,9 @@ struct UnkKiGrab_b59 {
 
 void fn_71004331d0(UnkKiGrab_b59* self, f32 dt) {
     self->timer += dt;
-    auto* component = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
+    auto* component = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     auto* commander = reinterpret_cast<UnkKiGrabCommander_b59*>(
-        component && fn_710009d50c(component->vf_0x0(), fn_710044e708()) ? component : nullptr);
+        component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr);
     UnkActor* actor = fn_7100d7c990(self->owner);
     if (!actor)
         return;

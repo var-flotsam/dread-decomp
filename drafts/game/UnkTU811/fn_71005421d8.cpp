@@ -101,7 +101,7 @@ struct UnkBlockB_l5421d8 {
     UnkTick_l5421d8 tick2;  // 0xe0
 };
 
-struct UnkEmmyAI_l5421d8 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_l5421d8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14780 - 0x38];
@@ -178,7 +178,7 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
     fn_7100543148(self, dt);
     if (g_unk_7101d47328->field_0x2c - self->trail.field_0xc0 > 0.05f && self->trail.field_0xb0) {
         self->trail.field_0xb0 = false;
-        const base::reflection::CType* type = self->vf_0x0();
+        const base::reflection::CType* type = self->refl_GetDynamicClass();
         if (!fn_710009d50c(type, fn_71004fa488()))
             fn_7100552324(reinterpret_cast<UnkEmmyRelaxAI_b59*>(self));
     }

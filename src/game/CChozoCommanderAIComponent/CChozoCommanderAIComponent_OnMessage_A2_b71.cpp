@@ -48,6 +48,11 @@ struct UnkCommanderAI_A2_b71 {
 
 void fn_71004546e0(UnkCommanderAI_A2_b71* self);
 
+struct UnkTunables_71004550f0 {
+    u8 pad_0x0[0xac];
+    f32 field_0xac;  // 0xac
+};
+
 bool fn_71004550f0(UnkCommanderAI_A2_b71* self, UnkCommanderMessage_A2_b71* message) {
     switch (message->id) {
     case 0x2a:
@@ -60,7 +65,7 @@ bool fn_71004550f0(UnkCommanderAI_A2_b71* self, UnkCommanderMessage_A2_b71* mess
             UnkCommanderRequest_A2_b71 request;
             request.raw[0x21] = 1;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                          *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0xac));
+                          reinterpret_cast<const UnkTunables_71004550f0&>(g_unk_7172716160).field_0xac);
             request.Id() = g_unk_71726c9500;
             static_cast<UnkCommanderTarget_A2_b71*>(actor->field_0x1b8)->vf_0x188(&request);
         }

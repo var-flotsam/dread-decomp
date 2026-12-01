@@ -8,7 +8,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEmmyAttackComponent_A3_b64;
 struct UnkTileHit_A3_b64;
@@ -29,14 +29,14 @@ struct UnkDredhedTarget_l4e8374 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkDredhedCollision_l4e8374 : UnkReflObject {
+struct UnkDredhedCollision_l4e8374 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkDredhedTarget_l4e8374* owner;  // 0x30
 };
 
 struct UnkDredhedCollider_l4e8374 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkDredhedHitInfo_l4e8374 {
@@ -61,8 +61,8 @@ static inline u8 Base(UnkDredhedAttack_l4e8374* self, UnkDredhedHit_l4e8374* hit
 }
 
 u8 fn_71004e8374(UnkDredhedAttack_l4e8374* self, UnkDredhedHit_l4e8374* hit) {
-    UnkReflObject* component = hit->info->collider->component;
-    if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44())) {
+    ReflectedObject* component = hit->info->collider->component;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
         UnkDredhedTarget_l4e8374* target = static_cast<UnkDredhedCollision_l4e8374*>(component)->owner;
         UnkAnimationComponent* animation = target->animation;
         UnkAnimationComponent* own = self->owner->animation;

@@ -9,15 +9,15 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAreaFX_b50 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x3dc];
     bool field_0x3f4;
     u8 pad_0x3f5[0x3];
-    UnkReflObject* field_0x3f8;
+    ReflectedObject* field_0x3f8;
     bool field_0x400;
     u8 pad_0x401[0x7];
     CStrId field_0x408;
@@ -28,8 +28,8 @@ struct UnkAreaFX_b50 {
 bool fn_71007fe39c(UnkAreaFX_b50* self, void* arg) {
     if (!CFrozenComponent_CacheCharClassAndRegisterStates(self, arg))
         return false;
-    UnkReflObject* object = self->field_0x10;
-    self->field_0x3f8 = object && fn_710009d50c(object->vf_0x0(), fn_71007fbc5c()) ? object : nullptr;
+    ReflectedObject* object = self->field_0x10;
+    self->field_0x3f8 = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71007fbc5c()) ? object : nullptr;
     self->field_0x400 = false;
     self->field_0x408 = base::global::CStrId::Empty();
     self->field_0x410 = -1.0f;

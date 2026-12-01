@@ -9,7 +9,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct CGrabComponent;
 
@@ -74,7 +74,7 @@ static_assert(sizeof(UnkGrabHit_l13cf3c) == 0x28, "");
 void fn_7100d4c198(void* collider, UnkGrabQuery_l13cf3c* query, const UnkGrabProbe_l13cf3c* probe,
                    UnkGrabHit_l13cf3c* hit, void* extra);
 
-struct UnkGrabMovement_l13cf3c : UnkReflObject {
+struct UnkGrabMovement_l13cf3c : ReflectedObject {
     u8 pad_0x8[0x3a8];
     u8 collider[0x18];  // 0x3b0
     u32 layer;          // 0x3c8
@@ -83,15 +83,15 @@ static_assert(__builtin_offsetof(UnkGrabMovement_l13cf3c, layer) == 0x3c8, "");
 
 struct UnkGrabTarget_l13cf3c {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x28];
     UnkAnimationComponent* animation;  // 0x220
 };
 
 void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, UnkXform* out, UnkGrabTarget_l13cf3c* target, const UnkXform* from,
                    const UnkVec3f* a, const UnkVec3f* b, f32 radius) {
-    UnkReflObject* object = target->movement;
-    auto* movement = object && fn_710009d50c(object->vf_0x0(), fn_7100975b3c())
+    ReflectedObject* object = target->movement;
+    auto* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100975b3c())
                          ? static_cast<UnkGrabMovement_l13cf3c*>(object)
                          : nullptr;
     UnkAnimationComponent* animation = target->animation;

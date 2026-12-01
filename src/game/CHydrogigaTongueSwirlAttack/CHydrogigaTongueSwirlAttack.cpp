@@ -4,9 +4,9 @@
 #include "base/reflection/UnkClassGetters.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-void CHydrogigaTongueSwirlAttack_InitFromCharClass(UnkHydrogigaAttack* self, UnkReflObject* arg) {
+void CHydrogigaTongueSwirlAttack_InitFromCharClass(UnkHydrogigaAttack* self, ReflectedObject* arg) {
     InitHydrogigaAttack<fn_71005b2544>(self, arg);
     PushMove(&self->field_0x28, CStrId("C01_Tentacle", true));
 }

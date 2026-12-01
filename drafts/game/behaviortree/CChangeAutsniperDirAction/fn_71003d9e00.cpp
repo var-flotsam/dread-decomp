@@ -16,7 +16,7 @@
 
 using base::math::CVector3D;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
@@ -38,9 +38,9 @@ static_assert(__builtin_offsetof(UnkAutsniperMovement_l3d9e00, field_0xa0c) == 0
 
 struct UnkAutsniperOwner_l3d9e00 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x50];
     void* navigation;  // 0x298
 };
@@ -112,8 +112,8 @@ static_assert(__builtin_offsetof(UnkTurnParams_l3d9e00, value) == 0x70, "layout"
 
 // Whether the object is of the class the getter describes (its own class read first).
 template <const base::reflection::CClass* (*GetClass)()>
-static inline bool IsA(UnkReflObject* object) {
-    const CType* type = object->vf_0x0();
+static inline bool IsA(ReflectedObject* object) {
+    const CType* type = object->refl_GetDynamicClass();
     return fn_710009d50c(type, GetClass());
 }
 
@@ -149,10 +149,10 @@ static inline CVector3D Direction(const UnkAutsniperMovement_l3d9e00* movement) 
 
 void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     if (!ai || !IsA<fn_71003da2e0>(ai))
         return;
-    UnkReflObject* object = self->owner->movement;
+    ReflectedObject* object = self->owner->movement;
     if (object && !IsA<fn_71010c74e0>(object))
         object = nullptr;
     if (fn_71010cc3a4(object) != 1)

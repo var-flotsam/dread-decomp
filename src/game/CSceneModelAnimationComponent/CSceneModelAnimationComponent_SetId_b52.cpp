@@ -7,21 +7,21 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-void fn_71009f2608(UnkReflObject* self, const CStrId* id);
+void fn_71009f2608(ReflectedObject* self, const CStrId* id);
 
 struct UnkSceneModelAnimation_b52 {
     u8 pad_0x0[0x10];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x28];
     CStrId id;  // 0x40
 };
 
 void fn_71009f33d8(UnkSceneModelAnimation_b52* self, const CStrId* id) {
     self->id = *id;
-    if (UnkReflObject* owner = self->owner) {
-        if (fn_710009d50c(owner->vf_0x0(), fn_71009f1b24()))
+    if (ReflectedObject* owner = self->owner) {
+        if (fn_710009d50c(owner->refl_GetDynamicClass(), fn_71009f1b24()))
             fn_71009f2608(owner, id);
     }
 }

@@ -4,6 +4,7 @@
 // the owner's array at +0x88, and a copy of that id is appended to `out`. False when there is no
 // such set. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "base/UnkFilePathList_71000839a0.h"
 #include "base/UnkListedPath.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -14,26 +15,6 @@
 
 using base::UnkStrIdMemberOf;
 using base::global::CFilePathStrId;
-
-struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
-    UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkFilePathList_71000839a0() {
-        vtable = &g_unk_7101a1b030[2];
-        for (UnkListedPath* n = head; n;) {
-            UnkListedPath* next = n->next;
-            n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
-            n = next;
-        }
-    }
-};
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
 using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;

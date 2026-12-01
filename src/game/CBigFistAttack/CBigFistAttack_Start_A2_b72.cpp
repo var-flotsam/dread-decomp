@@ -13,7 +13,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71003e181c();
@@ -35,7 +35,7 @@ struct UnkBigFistStart_A2_b72 {
     bool field_0x58;
 };
 
-static inline UnkReflObject* Ai_A2_b72(char* owner) { return *reinterpret_cast<UnkReflObject**>(owner + 0x240); }
+static inline ReflectedObject* Ai_A2_b72(char* owner) { return *reinterpret_cast<ReflectedObject**>(owner + 0x240); }
 
 struct UnkBigFistAI_A2_b72 {
     u8 pad_0x0[0x14a28];
@@ -65,8 +65,8 @@ void fn_71003e0aac(UnkBigFistStart_A2_b72* self) {
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     bool fired = false;
-    UnkReflObject* ai = Ai_A2_b72(self->owner);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003e70dc())) {
+    ReflectedObject* ai = Ai_A2_b72(self->owner);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003e70dc())) {
         UnkBigFistAI_A2_b72* big_fist = reinterpret_cast<UnkBigFistAI_A2_b72*>(ai);
         if (big_fist->field_0x14a28) {
             fn_7101178010(*reinterpret_cast<void**>(self->owner + 0x220), 0xf4061ff25a2163d6ull, false, 30.0f);

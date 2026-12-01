@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPresetAI_l3667b0 {
     u8 pad_0x0[0x1780];
@@ -29,7 +29,7 @@ struct UnkPresetOwner_l3667b0 {
 
 struct UnkPresetAttackSlot_l3667b0 {
     u8 pad_0x0[0x20];
-    UnkReflObject* attack;  // 0x20
+    ReflectedObject* attack;  // 0x20
 };
 
 struct UnkPresetRecord_l3667b0 {
@@ -67,14 +67,14 @@ static inline UnkPresetAI_l3667b0* Ai(UnkPresetContext_l3667b0* ctx) {
 }
 
 // The attack as a CCharClassAttack, or null when it is not one.
-static inline UnkReflObject* AsCharClassAttack(UnkReflObject* attack) {
+static inline ReflectedObject* AsCharClassAttack(ReflectedObject* attack) {
     if (!attack)
         return nullptr;
-    return fn_710009d50c(attack->vf_0x0(), fn_7100362e04()) ? attack : nullptr;
+    return fn_710009d50c(attack->refl_GetDynamicClass(), fn_7100362e04()) ? attack : nullptr;
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_71003667b0(UnkAttackPreset_l3667b0* self, UnkPresetContext_l3667b0* ctx, UnkReflObject* attack) {
+bool fn_71003667b0(UnkAttackPreset_l3667b0* self, UnkPresetContext_l3667b0* ctx, ReflectedObject* attack) {
     bool enabled = ctx->field_0x1a || self->bEnabled;
     UnkPresetAI_l3667b0* ai = Ai(ctx);
     if (!enabled)

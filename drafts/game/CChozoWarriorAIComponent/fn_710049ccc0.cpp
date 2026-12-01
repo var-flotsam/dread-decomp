@@ -29,7 +29,7 @@ struct UnkChozoWarriorOwner_l49ccc0 {
     u8 pad_0x68[0x220 - 0x68];
     void* field_0x220;
     u8 pad_0x228[0x240 - 0x228];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkChozoWarriorWalljump_l49ccc0 {
@@ -52,11 +52,11 @@ struct UnkChozoWarriorMovement_l49ccc0 {
 
 void fn_710049ccc0(UnkChozoWarriorAI_l49ccc0* self, UnkChozoWarriorMovement_l49ccc0* move) {
     UnkChozoWarriorOwner_l49ccc0* owner = self->owner;
-    base::reflection::UnkReflObject* ai = owner->field_0x240;
+    base::reflection::ReflectedObject* ai = owner->field_0x240;
     if (!ai)
         return;
     auto* anim = static_cast<UnkAnimationComponent*>(owner->field_0x220);
-    bool isWarrior = fn_710009d50c(ai->vf_0x0(), WarriorClass());
+    bool isWarrior = fn_710009d50c(ai->refl_GetDynamicClass(), WarriorClass());
     if (!anim || !isWarrior)
         return;
     CVector3D vel = move->velocity;

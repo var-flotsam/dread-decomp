@@ -12,7 +12,7 @@
 #include <algorithm>
 #include <new>
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -29,14 +29,14 @@ static inline UnkVisitResult_b0040 Skip_lab1de4() {
 
 void* fn_7100ab1fa8(void* body);
 
-struct UnkPbCollision_lab1de4 : UnkReflObject {
+struct UnkPbCollision_lab1de4 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* body;  // 0x30
 };
 
 struct UnkPbHolder_lab1de4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkPbOwner_lab1de4 {
@@ -68,16 +68,16 @@ struct alignas(8) UnkPbFixedList_lab1de4 {
 struct UnkPbHitList_lab1de4 {
     void* vtable;
     UnkPbFixedList_lab1de4<UnkPbHit_lab1de4, 128> hits;           // 0x8
-    UnkPbFixedList_lab1de4<UnkReflObject*, 128> components;  // 0x2410
+    UnkPbFixedList_lab1de4<ReflectedObject*, 128> components;  // 0x2410
 };
 static_assert(__builtin_offsetof(UnkPbHitList_lab1de4, components) == 0x2410, "list");
 
-static inline bool IsCollision(UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), fn_710085fc44());
+static inline bool IsCollision(ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44());
 }
 
 UnkVisitResult_b0040 fn_7100ab1de4(UnkPbHitList_lab1de4* self, const UnkPbHit_lab1de4& hit) {
-    UnkReflObject* object = nullptr;
+    ReflectedObject* object = nullptr;
     bool tracked = false;
     if (hit.owner && hit.owner->holder) {
         object = hit.owner->holder->object;
@@ -89,7 +89,7 @@ UnkVisitResult_b0040 fn_7100ab1de4(UnkPbHitList_lab1de4* self, const UnkPbHit_la
     if (!tracked && std::find(self->components.begin(), self->components.end(), object) != self->components.end())
         return Skip_lab1de4();
 
-    UnkReflObject* component = hit.owner->holder->object;
+    ReflectedObject* component = hit.owner->holder->object;
     if (component && IsCollision(component)) {
         self->components.begin()[self->components.count] = hit.owner->holder->object;
         ++self->components.count;

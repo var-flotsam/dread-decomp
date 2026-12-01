@@ -31,7 +31,7 @@ struct UnkMagmaRainOwner_b59 {
     u8 pad_0x0[0x220];
     void* field_0x220;
     u8 pad_0x228[0x18];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkMagmaRain_b59 {
@@ -47,8 +47,8 @@ struct UnkMagmaRain_b59 {
 };
 
 static inline void SetAIState_b59(UnkMagmaRainOwner_b59* owner, u32 state) {
-    if (base::reflection::UnkReflObject* ai = owner->field_0x240) {
-        if (fn_710009d50c(ai->vf_0x0(), fn_71003f4454()))
+    if (base::reflection::ReflectedObject* ai = owner->field_0x240) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003f4454()))
             fn_71003f4f0c(reinterpret_cast<UnkMagmaRainAI_b49*>(ai), state);
     }
 }

@@ -7,14 +7,14 @@
 #include "game/CTriggerLogicAction.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTutoExitAction_b47;
 struct UnkAbilitySet;
 struct UnkAbility;
 struct UnkCoolShinesparkMask_ovb0137;
-void fn_71003312a8(UnkReflObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, void* arg, bool flag);
-void fn_710032a3b4(UnkReflObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
+void fn_71003312a8(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, void* arg, bool flag);
+void fn_710032a3b4(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137* allowed_a, const UnkCoolShinesparkMask_ovb0137* allowed_b, bool flag);
 
 // A flag set as the ability takes it: the bits, 8-byte aligned.
 struct alignas(8) UnkCoolShinesparkMask_ovb0137 {
@@ -51,8 +51,8 @@ void CAllowCoolShinesparkLogicAction_ApplyAllowedMasksToPlayerAbility(UnkCoolShi
     UnkAbilitySet* abilities = player->abilities;
     if (!abilities)
         return;
-    UnkReflObject* ability = reinterpret_cast<UnkReflObject*>(fn_71003012f8(abilities, fn_7100327d14()));
-    if (!ability || !fn_710009d50c(ability->vf_0x0(), fn_71003255a4()))
+    ReflectedObject* ability = reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, fn_7100327d14()));
+    if (!ability || !fn_710009d50c(ability->refl_GetDynamicClass(), fn_71003255a4()))
         return;
     UnkCoolShinesparkMask_ovb0137 mask_a;
     mask_a.bits = 0;

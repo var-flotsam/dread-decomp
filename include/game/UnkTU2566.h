@@ -6,7 +6,10 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
+#include "base/global/CRntVector.h"
 
+// Removes the id from the vector of hidden icon kinds (src/game/UnkTU2566/UnkTU2566_RemoveId_le9565c.cpp).
+void fn_7100e9565c(base::global::CRntVector<base::global::CStrId>* self, const base::global::CStrId* id);
 struct UnkMapNamedDef_b49;
 struct UnkMinimapStatics;
 struct UnkNamedDef_b43a3;

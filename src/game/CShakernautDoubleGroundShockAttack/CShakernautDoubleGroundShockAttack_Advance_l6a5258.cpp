@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_71727057f0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71727057f8 __attribute__((visibility("hidden")));
@@ -21,7 +21,7 @@ extern CStrId g_unk_7172705830 __attribute__((visibility("hidden")));
 
 struct UnkShakernautOwner_l6a5258 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkShakernautShockAttack_l6a5258 {
@@ -33,7 +33,7 @@ struct UnkShakernautShockAttack_l6a5258 {
 };
 
 struct UnkShakernautShockAttack_ovb0020;
-void fn_71006b1228(UnkReflObject* ai, bool flag);
+void fn_71006b1228(ReflectedObject* ai, bool flag);
 void fn_71006a45e8(UnkShakernautShockAttack_l6a5258* self, u32 state);
 
 // Plays a copy of the animation id (the copy is the caller's argument).
@@ -74,8 +74,8 @@ void fn_71006a5258(UnkShakernautShockAttack_l6a5258* self) {
         break;
     case 7:
     case 8: {
-        UnkReflObject* ai = self->owner->ai;
-        if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()))
+        ReflectedObject* ai = self->owner->ai;
+        if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()))
             ai = nullptr;
         if (self->state == 7) {
             fn_71006b1228(ai, true);

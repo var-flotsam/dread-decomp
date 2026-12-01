@@ -31,7 +31,7 @@ extern u64 g_unk_710164a538;
 extern u64 g_unk_710164a540;
 void fn_710069408c(UnkScorpiusAI_b59a4* self);
 
-struct UnkScorpiusCharClass_l68d3b8 : base::reflection::UnkReflObject {
+struct UnkScorpiusCharClass_l68d3b8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x590 - 0x8];
     f32 field_0x590;
     u8 pad_0x594[4];
@@ -40,7 +40,7 @@ struct UnkScorpiusCharClass_l68d3b8 : base::reflection::UnkReflObject {
     f32 field_0x5a4;
 };
 
-struct UnkScorpiusAI_l68d3b8 : base::reflection::UnkReflObject {
+struct UnkScorpiusAI_l68d3b8 : base::reflection::ReflectedObject {
     u8 pad_0x8[8];
     UnkScorpiusCharClass_l68d3b8* charClass;  // 0x10
 };
@@ -115,10 +115,10 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
     UnkScorpiusCharClass_l68d3b8* charClass = nullptr;
     bool ready = false;
     if (ai) {
-        if (!fn_710009d50c(ai->vf_0x0(), fn_7100690c74())) {
+        if (!fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100690c74())) {
             ai = nullptr;
         } else if ((charClass = ai->charClass)) {
-            if (!fn_710009d50c(charClass->vf_0x0(), fn_710068f63c())) {
+            if (!fn_710009d50c(charClass->refl_GetDynamicClass(), fn_710068f63c())) {
                 charClass = nullptr;
             } else {
                 tunable->field_0xac = 1.0f;

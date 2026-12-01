@@ -16,7 +16,7 @@
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-using base::reflection::UnkReflValueRef;
+using base::reflection::TypedValueRef;
 
 using UnkString200 = UnkBufferString<0x200, g_unk_7101a1a5a8>;
 
@@ -38,7 +38,7 @@ struct UnkTypeInfo_b0202 {
     u64 field_0x18;  // 0x18
 };
 
-void fn_71000ed480(UnkWriter_b0202* self, const UnkReflValueRef* ref) {
+void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref) {
     if (fn_710009d50c(ref->type, static_cast<const CType*>(fn_710000ffd0()))) {
         const UnkBlob_b0202* blob = static_cast<const UnkBlob_b0202*>(ref->value);
         if (blob) {

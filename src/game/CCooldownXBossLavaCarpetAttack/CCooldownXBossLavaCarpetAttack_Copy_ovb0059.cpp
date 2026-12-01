@@ -8,6 +8,7 @@
 // 20 plain bytes), and adding the outline from one point to another (each flattened to its x and y, at
 // z 0) to the outline set at +0xa0 (fn_71004c51e4; the outline's layout is CBreakableTileGroup's, in
 // src/game/CBreakableTileGroup.cpp). Names and layouts are placeholders.
+#include "game/CAttack.h"
 #include "game/CCooldownXBossAttack.h"
 #include <new>
 
@@ -18,7 +19,6 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "../../game_5821e4/CAttackDtor.h"
 #include "types.h"
-
 
 struct UnkLavaCarpetAttack_ovb0059 {
     void** vtable;
@@ -46,9 +46,6 @@ void CCooldownXBossLavaCarpetAttack_DestroyAndDelete(UnkLavaCarpetAttack_ovb0059
     self->Destroy();
     operator delete(self);
 }
-
-extern void* g_unk_7101a24060[];  // the first base's vtable
-extern void* g_unk_7101a3e3a8[];  // the second base's vtable
 
 struct UnkLavaVec3_ovb0059 {
     u32 x, y, z;

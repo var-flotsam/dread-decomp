@@ -355,7 +355,7 @@ void CCharClassLiquidPoolComponent_Destroy(UnkLiquidPoolDtor_ovb0075* self) {
 }
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSteamJetComponent;
 struct UnkSteamJetArg;
@@ -388,7 +388,7 @@ struct UnkCharClassLiquidPool_ovb0075 {
 
 struct UnkLiquidPoolInit_ovb0075 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0xc20 - 0x22];
@@ -407,8 +407,8 @@ static inline const CClass* LiquidPoolClass() {
 
 bool fn_7100900610(UnkLiquidPoolInit_ovb0075* self, UnkSteamJetArg* arg) {
     bool result = fn_7100a46e00(reinterpret_cast<UnkSteamJetComponent*>(self), arg);
-    UnkReflObject* obj = self->field_0x10;
-    self->char_class = obj && fn_710009d50c(obj->vf_0x0(), LiquidPoolClass())
+    ReflectedObject* obj = self->field_0x10;
+    self->char_class = obj && fn_710009d50c(obj->refl_GetDynamicClass(), LiquidPoolClass())
                            ? reinterpret_cast<UnkCharClassLiquidPool_ovb0075*>(obj)
                            : nullptr;
     if (self->field_0x21) {

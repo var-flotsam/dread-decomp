@@ -29,7 +29,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHyperBeamSoundHandle {
     void* ref;
@@ -69,7 +69,7 @@ struct UnkMissileOwner_l84ec4c {
     u8 pad_0x68[0x1f0 - 0x68];
     UnkMissileTune_l84ec4c* tune;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkReflObject* animation;  // 0x220
+    ReflectedObject* animation;  // 0x220
     void* field_0x228;
     u8 pad_0x230[0x260 - 0x230];
     void* grab;  // 0x260
@@ -89,8 +89,8 @@ struct UnkMissileSound_l84ec4c {
     }* timeline;
 };
 
-struct UnkMissileAnim_l84ec4c : UnkReflObject {
-    u8 pad[0x530 - sizeof(UnkReflObject)];
+struct UnkMissileAnim_l84ec4c : ReflectedObject {
+    u8 pad[0x530 - sizeof(ReflectedObject)];
     u32 field_0x530;
 };
 
@@ -194,7 +194,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
         fn_710119438c(factory, name->text, &self->name, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
     if (!entity)
         return false;
-    if (!fn_710009d50c(reinterpret_cast<UnkReflObject*>(entity)->vf_0x0(), fn_7100d70c20()))
+    if (!fn_710009d50c(reinterpret_cast<ReflectedObject*>(entity)->refl_GetDynamicClass(), fn_7100d70c20()))
         return false;
     UnkMissileOwner_l84ec4c* owner = self->owner;
     CVector3D position;
@@ -211,8 +211,8 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
     dir.y = 0.0f;
     dir.z = 0.0f;
     u32 anim_id = 0;
-    if (UnkReflObject* animation = self->owner->animation) {
-        if (fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+    if (ReflectedObject* animation = self->owner->animation) {
+        if (fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
             anim_id = static_cast<UnkMissileAnim_l84ec4c*>(animation)->field_0x530;
         fn_710034f54c(self->owner->field_0x2b0, anim_id, reinterpret_cast<UnkBeamVec_ovb0138*>(&dir));
     }

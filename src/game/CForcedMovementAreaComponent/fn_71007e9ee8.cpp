@@ -20,7 +20,7 @@
 #include "game/CCentralUnitAIComponent.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCentralUnitDoor_b46a2;
 
@@ -41,7 +41,7 @@ struct UnkTouchCollision_l7e9ee8 {
 
 struct UnkTouchHit_l7e9ee8 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkTouchHitRef_l7e9ee8 {
@@ -153,9 +153,9 @@ static inline bool IsNearVec_l7e9ee8(const CVector3D& v, const CVector3D& o, f32
 }
 
 bool fn_71007e9ee8(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchArg_l7e9ee8* arg) {
-    UnkReflObject* component = arg->ref->hit->component;
+    ReflectedObject* component = arg->ref->hit->component;
     auto* collision = reinterpret_cast<UnkTouchCollision_l7e9ee8*>(
-        fn_710009d50c(component->vf_0x0(), fn_710085fc44()) ? component : nullptr);
+        fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) ? component : nullptr);
     UnkTouchPos_l7e9ee8* toucher = collision->owner;
 
     if (fn_71004056fc(self->owner)) {

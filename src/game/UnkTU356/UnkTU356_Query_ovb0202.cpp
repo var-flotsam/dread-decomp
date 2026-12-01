@@ -77,15 +77,23 @@ void fn_7100281290(UnkNavQueryState_b0202* self);
 bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMeshPathIds* path);
 void SNavMeshPath_AddUniqueId(UnkNavMeshPathIds* self, s16 id);
 
+struct UnkNavQueryView_71002811b4 {
+    u8 pad_0x0[0x78];
+    s16 field_0x78;  // 0x78
+    u8 pad_0x7a[0xa];
+    base::math::CVector2D field_0x84;  // 0x84
+};
+
 bool fn_71002811b4(UnkNavQueryState_b0202* self, void* unused, UnkNavMeshPathIds* path) {
     fn_7100281290(self);
     while (fn_71002814e8(self)) {
     }
+    UnkNavQueryView_71002811b4* query = reinterpret_cast<UnkNavQueryView_71002811b4*>(self->query);
     UnkNavPathNode* node;
     if (self->status == 3) {
         node = self->open_count ? *reinterpret_cast<UnkNavPathNode**>(&self->open_storage[0]) : nullptr;
     } else if (self->status == 4) {
-        if (*reinterpret_cast<s16*>(self->query + 0x78) != -1)
+        if (query->field_0x78 != -1)
             return false;
         node = nullptr;
     } else {
@@ -93,8 +101,7 @@ bool fn_71002811b4(UnkNavQueryState_b0202* self, void* unused, UnkNavMeshPathIds
     }
     if (!fn_7100281a24(self, node, path))
         return false;
-    u16 cell = CNavMesh_FindCellIndexAtPoint(reinterpret_cast<UnkNavMesh*>(self->mesh),
-                             reinterpret_cast<base::math::CVector2D*>(reinterpret_cast<u8*>(self) + 0x5dca4), 1);
+    u16 cell = CNavMesh_FindCellIndexAtPoint(reinterpret_cast<UnkNavMesh*>(self->mesh), &query->field_0x84, 1);
     if ((u16)~cell != 0)
         SNavMeshPath_AddUniqueId(path, cell);
     return true;

@@ -9,9 +9,9 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_71004df920(UnkReflObject* ai);
+bool fn_71004df920(ReflectedObject* ai);
 
 static inline f32 Sign(f32 v) {
     return static_cast<f32>((0.0f < v) - (v < 0.0f));
@@ -19,8 +19,8 @@ static inline f32 Sign(f32 v) {
 
 bool fn_71004dc0d8(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71004dec74()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004dec74()))
         ai = nullptr;
     UnkActor* target = fn_7100d7c990(self->field_0x8);
     if (ok && target) {

@@ -19,7 +19,7 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBossAI_l3ae15c;
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
@@ -45,7 +45,7 @@ inline u32 UnkCoreXDefaultMask() {
 // A component slot: the reflected component at +0x10.
 struct UnkCoreXSlot_l4da0a0 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 // The registered movements fn_7100aba0a8 lists.
@@ -131,12 +131,12 @@ struct UnkCoreXAI_l4da0a0 {
 };
 static_assert(__builtin_offsetof(UnkCoreXAI_l4da0a0, steer) == 0x149a0, "layout");
 
-static inline bool IsEnemyLife(UnkReflObject* obj) {
-    return obj && fn_710009d50c(obj->vf_0x0(), fn_71008b3b04());
+static inline bool IsEnemyLife(ReflectedObject* obj) {
+    return obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71008b3b04());
 }
 
-static inline bool IsLockOnMissile(UnkReflObject* obj) {
-    return obj && fn_710009d50c(obj->vf_0x0(), fn_7100ab5d80());
+static inline bool IsLockOnMissile(ReflectedObject* obj) {
+    return obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100ab5d80());
 }
 
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) {

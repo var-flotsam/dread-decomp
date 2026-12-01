@@ -68,7 +68,7 @@ struct UnkSaveStationEntity_ovb0118 {
 
 struct UnkSaveStation_ovb0118 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* char_class;  // 0x10
+    base::reflection::ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x18];
     UnkSaveStationEntity_ovb0118* entity;  // 0x30
     u8 pad_0x38[0xb0];
@@ -86,9 +86,9 @@ void fn_7100a8a068(UnkSaveStation_ovb0118* self) {
         self->sound = g_unk_7108b6c460;
     }
     UnkWorld* world = self->entity->world;
-    base::reflection::UnkReflObject* object = self->char_class;
+    base::reflection::ReflectedObject* object = self->char_class;
     UnkSaveStationClass_ovb0118* char_class =
-        fn_710009d50c(object->vf_0x0(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass_ovb0118*>(object)
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass_ovb0118*>(object)
                                                         : nullptr;
     fn_710114fe8c(world, char_class->effect->id, 0, 0);
     if (!self->user || !self->user->target)
@@ -134,7 +134,7 @@ struct UnkSaveStationClass2_ovb0118 {
 struct UnkSaveStation2_ovb0118 {
     void** vtable;
     u8 pad_0x8[0x8];
-    base::reflection::UnkReflObject* char_class;  // 0x10
+    base::reflection::ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0xd0];
     UnkWeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x464];
@@ -164,9 +164,9 @@ static inline void* MusicManager() {
 
 void CSaveStationUsableComponent_TickStartLevelMusicWait(UnkSaveStation2_ovb0118* self, f32 dt) {
     self->time += dt;
-    base::reflection::UnkReflObject* object = self->char_class;
+    base::reflection::ReflectedObject* object = self->char_class;
     UnkSaveStationClass2_ovb0118* char_class =
-        object && fn_710009d50c(object->vf_0x0(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass2_ovb0118*>(object)
+        object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass2_ovb0118*>(object)
                                                                   : nullptr;
     void* music = MusicManager();
     // Counted through an aliasing type: the original reloads the name after it.

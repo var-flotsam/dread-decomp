@@ -11,15 +11,15 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-bool fn_71010fc554(base::reflection::UnkReflObject* component, f32* out);
-bool fn_71010fc5fc(base::reflection::UnkReflObject* component, f32* out);
+bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
+bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 // As src/game/CChozoWarriorAIComponent/fn_710049cbd8.cpp defines it.
 struct UnkSelf;
 bool fn_710049cbd8(UnkSelf* self);
 
-struct UnkDeflectorWarriorAI : UnkReflObject {
+struct UnkDeflectorWarriorAI : ReflectedObject {
     u8 pad_0x8[0x14991];
     bool field_0x14999;
 };
@@ -75,8 +75,8 @@ static inline bool CanDeflect(UnkDeflectorAttack* self, UnkDeflectorWarriorAI* a
 
 bool fn_71004943b0(UnkDeflectorAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100493b00(static_cast<void*>(self), arg, mode);
-    UnkReflObject* component = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (component && fn_710009d50c(component->vf_0x0(), fn_7100497f2c())) {
+    ReflectedObject* component = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_7100497f2c())) {
         if (!ok)
             return false;
         return CanDeflect(self, static_cast<UnkDeflectorWarriorAI*>(component));

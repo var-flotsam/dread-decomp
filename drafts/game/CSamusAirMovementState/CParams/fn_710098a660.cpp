@@ -13,7 +13,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMove_b152;
 bool fn_71009e69c4(UnkMove_b152* self);
@@ -81,14 +81,14 @@ struct UnkEnterCollider_l98a660 {
 };
 
 // A CCollisionComponent, as far as this function reads it.
-struct UnkEnterCollision_l98a660 : UnkReflObject {
+struct UnkEnterCollision_l98a660 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkEnterCollider_l98a660* collider;  // 0x30
 };
 
 struct UnkEnterLink_l98a660 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkEnterLinks_l98a660 {
@@ -177,8 +177,8 @@ bool fn_710098a660(UnkEnterState_l98a660* self, UnkEnterPose_l98a660* pose) {
     UnkEnterMovement_l98a660* movement = self->movement;
     UnkVec3f position = movement->position;
     if (movement->links && movement->links->link) {
-        UnkReflObject* component = movement->links->link->component;
-        if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44())) {
+        ReflectedObject* component = movement->links->link->component;
+        if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
             UnkEnterCollider_l98a660* collider = static_cast<UnkEnterCollision_l98a660*>(component)->collider;
             if (collider && collider->shape) {
                 UnkEnterShape_l98a660* shape = collider->shape;

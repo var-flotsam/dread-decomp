@@ -47,8 +47,8 @@ UnkRefPtr fn_710023b580(void* member) {
     result.field_0x0 = nullptr;
     UnkWeakTarget* object = nullptr;
     if (value.type) {
-        const UnkReflObject* type = reinterpret_cast<const UnkReflObject*>(value.type);
-        bool is_pointer = fn_710009d50c(type->vf_0x0(), fn_710009bedc());
+        const ReflectedObject* type = reinterpret_cast<const ReflectedObject*>(value.type);
+        bool is_pointer = fn_710009d50c(type->refl_GetDynamicClass(), fn_710009bedc());
         if (!is_pointer) {
             fn_7100227448();
             fn_710009d50c(reinterpret_cast<const CType*>(value.type), reinterpret_cast<const CType*>(g_unk_717269f450));
@@ -63,7 +63,7 @@ UnkRefPtr fn_710023b580(void* member) {
                             : (value.field_0x14 != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
                                                                                                   : value.field_0x0;
             char* pointer_type = nullptr;
-            if (fn_710009d50c(reinterpret_cast<const UnkReflObject*>(t)->vf_0x0(), fn_710009bedc()))
+            if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(t)->refl_GetDynamicClass(), fn_710009bedc()))
                 pointer_type = t;
             UnkPointeeFn read = *reinterpret_cast<UnkPointeeFn*>(pointer_type + 0xf0);
             UnkReflTypedPtr pointee;

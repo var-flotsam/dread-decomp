@@ -8,13 +8,13 @@
 #include "base/UnkCloneRecords.h"
 #include "base/reflection/UnkReflCast.h"
 
-void fn_71005b2bf8(char* s, base::reflection::UnkReflObject* a);
+void fn_71005b2bf8(char* s, base::reflection::ReflectedObject* a);
 
 struct UnkHydrogigaAttack {
     u8 pad_0x0[0x28];
     base::UnkStrIdVec field_0x28;
     u8 pad_0x50[0x10];
-    base::reflection::UnkReflObject* field_0x60;
+    base::reflection::ReflectedObject* field_0x60;
 };
 
 static inline __attribute__((always_inline)) void PushMove(base::UnkStrIdVec* ids, base::global::CStrId&& v) {
@@ -33,8 +33,8 @@ static inline __attribute__((always_inline)) void PushMove(base::UnkStrIdVec* id
 
 template <const base::reflection::CClass* (*Class)()>
 static inline __attribute__((always_inline)) void InitHydrogigaAttack(UnkHydrogigaAttack* self,
-                                                                      base::reflection::UnkReflObject* arg) {
+                                                                      base::reflection::ReflectedObject* arg) {
     fn_71005b2bf8(reinterpret_cast<char*>(self), arg);
     if (arg)
-        self->field_0x60 = fn_710009d50c(arg->vf_0x0(), Class()) ? arg : nullptr;
+        self->field_0x60 = fn_710009d50c(arg->refl_GetDynamicClass(), Class()) ? arg : nullptr;
 }

@@ -21,10 +21,10 @@ struct UnkKraidAcidBlobsAttack {
     u32 index;
 };
 
-void fn_71005f1fb4(char* s, base::reflection::UnkReflObject* a);
+void fn_71005f1fb4(char* s, base::reflection::ReflectedObject* a);
 
 void CKraidAcidBlobsAttack_SetCharClassAndPickLaunchPattern(UnkKraidAcidBlobsAttack* self, UnkKraidAcidBlobsDef* def) {
-    fn_71005f1fb4(reinterpret_cast<char*>(self), reinterpret_cast<base::reflection::UnkReflObject*>(def));
+    fn_71005f1fb4(reinterpret_cast<char*>(self), reinterpret_cast<base::reflection::ReflectedObject*>(def));
     if (!def)
         return;
     UnkKraidAcidBlobsDef* cast = fn_710009d50c(def->vf_0x0(), fn_71005d6288()) ? def : nullptr;

@@ -65,7 +65,7 @@ struct UnkTunable;
 
 struct UnkShinesparkFxHolder_b55 {
     u8 pad_0x0[0x228];
-    base::reflection::UnkReflObject* comp;
+    base::reflection::ReflectedObject* comp;
 };
 
 struct UnkShinesparkFxLink_b55 {
@@ -94,8 +94,8 @@ struct UnkShinespark2_b55 {
     u32 field_0x750;
 };
 
-static inline void Fade_b55sh(base::reflection::UnkReflObject* comp) {
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_7100939af4()))
+static inline void Fade_b55sh(base::reflection::ReflectedObject* comp) {
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         fn_710093adc0(comp, &g_unk_7101648ed8, &g_unk_7101648ef8, 0.2f);
 }
 

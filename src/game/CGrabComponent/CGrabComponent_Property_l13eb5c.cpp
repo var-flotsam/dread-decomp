@@ -11,10 +11,10 @@
 using namespace unk_prop;
 using base::global::CStrId;
 using base::global::StrIdInline;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A character class object: its name at +0x98.
-struct UnkGrabCharClass_b3eb5c : UnkReflObject {
+struct UnkGrabCharClass_b3eb5c : ReflectedObject {
     u8 unk_0x8[0x90];
     CStrId name;
 };
@@ -23,7 +23,7 @@ static_assert(__builtin_offsetof(UnkGrabCharClass_b3eb5c, name) == 0x98, "UnkGra
 // The held object's owner: the object at +0x28.
 struct UnkGrabOwner_b3eb5c {
     u8 unk_0x0[0x28];
-    UnkReflObject* object;
+    ReflectedObject* object;
 };
 
 struct UnkGrabHeld_b3eb5c {
@@ -37,8 +37,8 @@ struct UnkGrabComponent_b3eb5c : UnkBaseComponent {
 };
 static_assert(__builtin_offsetof(UnkGrabComponent_b3eb5c, field_0xd0) == 0xd0, "UnkGrabComponent_b3eb5c layout");
 
-static inline bool IsCharClass(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), fn_71011abbd4());
+static inline bool IsCharClass(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4());
 }
 
 u32 CGrabComponent_GetGrabbedCharClassNameProp(UnkGrabComponent_b3eb5c* self, UnkComponentProp* prop) {
@@ -48,7 +48,7 @@ u32 CGrabComponent_GetGrabbedCharClassNameProp(UnkGrabComponent_b3eb5c* self, Un
     UnkGrabOwner_b3eb5c* owner = self->field_0xd0 ? self->field_0xd0->owner : nullptr;
     CStrId name(StrIdInline(), nullptr, false);
     if (owner && owner->object && IsCharClass(owner->object)) {
-        UnkReflObject* obj = owner->object;
+        ReflectedObject* obj = owner->object;
         name = static_cast<UnkGrabCharClass_b3eb5c*>(IsCharClass(obj) ? obj : nullptr)->name;
     }
     CRntFile_WriteFormat(p->stream, "s", name.Text());

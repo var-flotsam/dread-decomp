@@ -9,7 +9,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFollowPathPoint_l5a1f48 {
     f32 x, y, z;
@@ -69,7 +69,7 @@ struct UnkFollowPathOwner_l5a1f48 {
     u8 pad_0x0[0x1f0];
     UnkFollowPathMovement_l5a1f48* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x50];
     UnkFollowPathPart_l5a1f48* part;  // 0x298
 };
@@ -81,9 +81,9 @@ struct UnkFollowPathAction_l5a1f48 {
 
 void fn_71005a1f48(UnkFollowPathAction_l5a1f48* self) {
     fn_7100394bd4(self);
-    UnkReflObject* obj = self->owner->ai;
-    bool ground_shocker = obj && fn_710009d50c(obj->vf_0x0(), fn_71005a2224());
-    UnkReflObject* ai = ground_shocker ? obj : nullptr;
+    ReflectedObject* obj = self->owner->ai;
+    bool ground_shocker = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71005a2224());
+    ReflectedObject* ai = ground_shocker ? obj : nullptr;
     UnkFollowPathPart_l5a1f48* part = self->owner->part;
     if (ai && part) {
         if (UnkFollowPathMovement_l5a1f48* movement = self->owner->movement) {

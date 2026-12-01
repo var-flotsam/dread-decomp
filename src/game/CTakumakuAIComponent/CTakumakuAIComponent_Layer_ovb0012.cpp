@@ -23,14 +23,14 @@
 // ---- fn_71006d6038: the layer weight ----
 extern __attribute__((visibility("hidden"))) u64 g_unk_7172709b50;
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAutsniperAIComponent/CAutsniperAIComponent_LayerLookup_b55.cpp declares it.
 struct UnkLayerNode;
 
 struct UnkTakumakuNodeMap_b0012 {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     u64* keys;               // 0x80
     u32 count;               // 0x88
 };
@@ -50,7 +50,7 @@ struct UnkTakumakuLayer_b0012 {
     UnkTakumakuOwner_b0012* owner;  // 0x30
 };
 
-static inline UnkReflObject** Find(UnkTakumakuNodeMap_b0012* map, const u64& key) {
+static inline ReflectedObject** Find(UnkTakumakuNodeMap_b0012* map, const u64& key) {
     for (u64 i = 0; i != map->count; ++i) {
         if (map->keys[i] == key)
             return &map->values[i];
@@ -68,15 +68,15 @@ void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value) {
     if (!tree)
         return;
     UnkTakumakuNodeMap_b0012* map = tree->map;
-    UnkReflObject** it = Find(map, g_unk_7172709b50);
+    ReflectedObject** it = Find(map, g_unk_7172709b50);
     if (it == map->values + map->count)
         return;
-    UnkReflObject* node = *it;
+    ReflectedObject* node = *it;
     if (!node)
         return;
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002df4ec()))
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec()))
         return;
-    if (!fn_710009d50c(node->vf_0x0(), fn_71002e43a4()))
+    if (!fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4()))
         return;
     fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), value);
 }

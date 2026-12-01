@@ -22,7 +22,7 @@ struct UnkEntry399;
 struct UnkNodeOwner_b0249;
 struct UnkNode_b0249;
 namespace base::reflection {
-struct UnkReflObjectB;
+struct ReflectedObjectDestructorFirst;
 }
 
 extern void* g_unk_7101a21948[];
@@ -153,7 +153,7 @@ bool CAnimTreeDef_GetNextNode(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_NextControl(UnkAnimTreeDefPtrs401* self, void** out);
 bool CAnimTreeDef_GetNextLink(UnkAnimTreeDef401* self, UnkEntry401** out);
 UnkAnimNode_l2d4920* fn_71002d4f58(UnkAnimTree_l2d4920* self, void* node);
-UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::UnkReflObjectB* def);
+UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::ReflectedObjectDestructorFirst* def);
 void fn_71002dfa18(UnkAnimNode399* self, UnkEntry399* entry);
 void fn_71002d51d8(UnkAnimNode399* self, const u64& key);
 
@@ -229,7 +229,7 @@ void fn_71002d4920(UnkAnimTree_l2d4920* self, UnkAnimTreeDef_l2d4920* const& def
 
     d->walks.others.Begin();
     while (CAnimTreeDef_NextControl(walks, &item))
-        fn_71002d5070(reinterpret_cast<UnkNodeOwner_b0249*>(self), static_cast<base::reflection::UnkReflObjectB*>(item));
+        fn_71002d5070(reinterpret_cast<UnkNodeOwner_b0249*>(self), static_cast<base::reflection::ReflectedObjectDestructorFirst*>(item));
     d->walks.others.End();
 
     d->walks.links.Begin();

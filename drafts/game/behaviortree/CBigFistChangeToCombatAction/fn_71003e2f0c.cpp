@@ -20,14 +20,14 @@
 
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBigFistChangeToCombatAction;
 struct UnkBigFistEvent;
 bool fn_71003e35a0(UnkBigFistChangeToCombatAction* self, const UnkBigFistEvent* ev);
 
 // Plays an animation on the AI by id and kind; false when it could not start.
-bool fn_7101110964(UnkReflObject* ai, CStrId* anim, const u64* kind, const u32* flags, f32 blend, f32 start);
+bool fn_7101110964(ReflectedObject* ai, CStrId* anim, const u64* kind, const u32* flags, f32 blend, f32 start);
 
 // The turn animations: forward-left/right and the like, by entry (0 to 5).
 extern CStrId g_unk_71726c09a8[6] __attribute__((visibility("hidden")));
@@ -42,7 +42,7 @@ struct UnkBigFistChangeToCombatAction_l3e2f0c {
     u8 pad_0x0[0x18];
     UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
-    UnkReflObject* ai;                     // 0x30
+    ReflectedObject* ai;                     // 0x30
     UnkAnimationComponent* animation;      // 0x38
     UnkBigFistCombatLink_l3e2f0c link;     // 0x40
     UnkWeakHandle* handle;                 // 0x58
@@ -63,11 +63,11 @@ static inline UnkVec3f Pos_l3e2f0c(const UnkActor* actor) {
 }
 
 template <const CClass* (*GetClass)()>
-static inline UnkReflObject* AiAs_l3e2f0c(UnkActor* owner) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(owner->field_0x240);
+static inline ReflectedObject* AiAs_l3e2f0c(UnkActor* owner) {
+    ReflectedObject* ai = static_cast<ReflectedObject*>(owner->field_0x240);
     if (!ai)
         return nullptr;
-    return fn_710009d50c(ai->vf_0x0(), GetClass()) ? ai : nullptr;
+    return fn_710009d50c(ai->refl_GetDynamicClass(), GetClass()) ? ai : nullptr;
 }
 
 u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
@@ -94,8 +94,8 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
     if (fn_710117b348(self->animation, fn_7100c219b8())) {
         anim = ahead > 0.0f ? g_unk_71726c09a8[5] : g_unk_71726c09a8[4];
     } else {
-        UnkReflObject* goliath = AiAs_l3e2f0c<fn_71005908ac>(self->owner);
-        UnkReflObject* goliath_x = AiAs_l3e2f0c<fn_7100587ee4>(self->owner);
+        ReflectedObject* goliath = AiAs_l3e2f0c<fn_71005908ac>(self->owner);
+        ReflectedObject* goliath_x = AiAs_l3e2f0c<fn_7100587ee4>(self->owner);
         if (goliath || goliath_x)
             anim = ahead > 0.0f ? g_unk_71726c09a8[1] : g_unk_71726c09a8[0];
         else if (ahead > 0.0f)
@@ -105,7 +105,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
             anim = g_unk_71726c09a8[0];
     }
 
-    UnkReflObject* ai = self->ai;
+    ReflectedObject* ai = self->ai;
     u64 kind = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x10c0 / 8].data->Key();
     u32 flags = 0;
     if (!fn_7101110964(ai, &anim, &kind, &flags, -1.0f, 0.0f))

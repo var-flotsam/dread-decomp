@@ -12,7 +12,7 @@ struct UnkTileQuery_A3_b64;
 
 struct UnkWideBeamHitLink1_ovb0088 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
 struct UnkWideBeamHitLink0_ovb0088 {
     u8 pad_0x0[0x10];
@@ -31,8 +31,8 @@ static_assert(__builtin_offsetof(UnkWideBeamHit_ovb0088, flags) == 0x3c, "layout
 bool fn_7100869734(void* self, UnkWideBeamHit_ovb0088* hit) {
     if (!hit->link || !hit->link->link)
         return false;
-    base::reflection::UnkReflObject* group = hit->link->link->object;
-    if (!group || !fn_710009d50c(group->vf_0x0(), fn_7100ca0484()))
+    base::reflection::ReflectedObject* group = hit->link->link->object;
+    if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return false;
     UnkTileQuery_A3_b64* tile;
     if (hit->flags & 0x20)

@@ -15,7 +15,7 @@
 
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -96,8 +96,8 @@ struct UnkObjectVisitor_l0a23f0 {
 };
 
 static inline const CClass* ClassOf(const UnkReflTypedPtr* obj) {
-    auto* object = reinterpret_cast<UnkReflObject*>(obj->type);
-    return object && fn_710009d50c(object->vf_0x0(), fn_7100096100()) ? reinterpret_cast<const CClass*>(object)
+    auto* object = reinterpret_cast<ReflectedObject*>(obj->type);
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100096100()) ? reinterpret_cast<const CClass*>(object)
                                                                       : nullptr;
 }
 

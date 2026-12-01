@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
@@ -118,7 +118,7 @@ struct alignas(16) UnkGotoParams_3d5450 {
 };
 static_assert(__builtin_offsetof(UnkGotoParams_3d5450, field_0x88) == 0x88, "UnkGotoParams_3d5450 layout");
 
-struct UnkAutsniperAI_3d5450 : UnkReflObject {
+struct UnkAutsniperAI_3d5450 : ReflectedObject {
     u8 pad_0x8[0x27240];
     bool field_0x27248;
 };
@@ -132,9 +132,9 @@ struct UnkOwner_3d5450 {
     u8 pad_0x58[0xc];
     f32 z;
     u8 pad_0x68[0x188];
-    UnkReflObject* movement;  // 0x1f0, a CEnemyMovement
+    ReflectedObject* movement;  // 0x1f0, a CEnemyMovement
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x50];
     void* navigation;  // 0x298
 };
@@ -162,8 +162,8 @@ void fn_71003d5450(UnkSelf* self_, const UnkVec3* v, u32 a2) {
     UnkPoint_3d5450* target = reinterpret_cast<UnkPoint_3d5450*>(const_cast<UnkVec3*>(v));
     bool to_limit = a2 & 1;  // a bool in the original
 
-    UnkReflObject* movement = self->owner->movement;
-    if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 1)
+    ReflectedObject* movement = self->owner->movement;
+    if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) || fn_71010cc3a4(movement) != 1)
         return;
 
     if (to_limit) {
@@ -180,8 +180,8 @@ void fn_71003d5450(UnkSelf* self_, const UnkVec3* v, u32 a2) {
                 limit = self->use_max ? min : max;
             *target = limit;
         }
-        UnkReflObject* ai = self->owner->ai;
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003da2e0()))
+        ReflectedObject* ai = self->owner->ai;
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003da2e0()))
             static_cast<UnkAutsniperAI_3d5450*>(ai)->field_0x27248 = false;
     }
 

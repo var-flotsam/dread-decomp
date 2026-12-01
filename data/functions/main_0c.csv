@@ -4882,7 +4882,7 @@ address,size,name,name_source,subsystem,status
 0x7100ca07a8,204,fn_7100ca07a8,unknown,game?,O
 0x7100ca0874,60,fn_7100ca0874,unknown,game?,O
 0x7100ca08b0,8,fn_7100ca08b0,unknown,game?,O
-0x7100ca08b8,460,fn_7100ca08b8,unknown,game?,U
+0x7100ca08b8,460,fn_7100ca08b8,unknown,game?,O
 0x7100ca0a84,104,fn_7100ca0a84,unknown,game?,O
 0x7100ca0aec,88,fn_7100ca0aec,unknown,game?,O
 0x7100ca0b44,252,fn_7100ca0b44,unknown,game?,O

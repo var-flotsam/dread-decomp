@@ -11,13 +11,13 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKraidAI_ovb0118;
 struct UnkScorpiusAI_b69a4;
 bool fn_71005fdb70(UnkKraidAI_ovb0118* ai);
 
-struct UnkKraidAI_l5f6920 : UnkReflObject {
+struct UnkKraidAI_l5f6920 : ReflectedObject {
     u8 pad_0x8[0x1138];
     u32 mode;  // 0x1140
     u8 pad_0x1144[0x14ad8 - 0x1144];
@@ -54,7 +54,7 @@ bool fn_71005f6920(UnkKraidNailsAttack_l5f6920* self, UnkKraidAttackContext_l5f6
     if (!fn_71005f2014(base, ctx, b))
         return false;
     auto* ai = static_cast<UnkKraidAI_l5f6920*>(self->owner->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) || !fn_7100d7c990(self->owner) || ai->mode != 1)
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) || !fn_7100d7c990(self->owner) || ai->mode != 1)
         return true;
     if (!fn_71005f20e4(base) || !fn_71005fdb70(reinterpret_cast<UnkKraidAI_ovb0118*>(ai)) || fn_71005ff8c0(ai))
         return false;

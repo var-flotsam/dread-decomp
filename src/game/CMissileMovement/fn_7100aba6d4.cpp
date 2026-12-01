@@ -16,14 +16,14 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 u32 fn_71001c14fc(char* self, const void* name);
 UnkMatrix44 fn_71000793c0(const UnkVec3f& translation, const UnkVec3f& angle);
 
 struct UnkMissileSoundObject_laba6d4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkMissileModelData_laba6d4 {
@@ -74,8 +74,8 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
         static_cast<UnkMissileSoundObject_laba6d4*>(fn_7100ed77a0(g_unk_71726af0b0));
     if (!object)
         return false;
-    UnkReflObject* component = object->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* component = object->component;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     UnkCollisionRecord* record = CCollisionComponent_FindRecordByObject(reinterpret_cast<UnkCollisionContainer*>(component),
                                                reinterpret_cast<UnkCollisionObject*>(object));

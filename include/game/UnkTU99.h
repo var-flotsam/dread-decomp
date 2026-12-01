@@ -3,6 +3,7 @@
 // UnkTU99: functions and globals of this translation unit that other files use (tools/tu_map.py unit 99,
 // 0x71000f43c0-0x71001043e4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/snd/UnkSoundSystemATK.h"
 #include "types.h"
 
 struct UnkInterp_7100105f94;
@@ -30,3 +31,5 @@ extern const s32 g_unk_7101647aa8[] __attribute__((visibility("hidden")));
 extern UnkAtkHeap g_unk_7108b690a8;
 void fn_71000fd1d4(void* member, const u32* mask, f32 fade);
 void fn_71000fea74(void* member, u32 mask, f32 fade);
+// Defined in this unit and called from other units' files (placeholder name).
+void fn_71000fbce0(base::snd::UnkSoundSystemATK* self, bool on, const s32* mask);

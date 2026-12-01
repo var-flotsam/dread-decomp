@@ -15,7 +15,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkTunable;
 
 // As src/reflection/CCharClassGroundShockerAttack.cpp declares it.
@@ -27,10 +27,10 @@ extern char g_unk_71726e8050[] __attribute__((visibility("hidden")));
 
 struct UnkGroundShockerComponent;
 void fn_71005a5110(UnkGroundShockerComponent* self, f32 value);
-void fn_71005a50ec(UnkReflObject* ai);
-void fn_71005a4bd8(UnkReflObject* ai, f32 value);
-bool fn_71005a4c84(UnkReflObject* ai, const char* name, f32* distance, CVector3D* point);
-void fn_7101110964(UnkReflObject* ai, const char* name, const u64* key, const u32* flags, f32 a, f32 b);
+void fn_71005a50ec(ReflectedObject* ai);
+void fn_71005a4bd8(ReflectedObject* ai, f32 value);
+bool fn_71005a4c84(ReflectedObject* ai, const char* name, f32* distance, CVector3D* point);
+void fn_7101110964(ReflectedObject* ai, const char* name, const u64* key, const u32* flags, f32 a, f32 b);
 
 struct UnkGroundShockerTunable_l5a0c78 {
     u8 pad_0x0[0x34];
@@ -39,7 +39,7 @@ struct UnkGroundShockerTunable_l5a0c78 {
 
 struct UnkGroundShockerOwner_l5a0c78 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkGroundShockerAttack_l5a0c78 {
@@ -62,8 +62,8 @@ static inline u64 ShockKey() {
 
 void fn_71005a0c78(UnkGroundShockerAttack_l5a0c78* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
-    UnkReflObject* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71005a4004())) {
+    ReflectedObject* ai = self->owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004())) {
         fn_71005a0f00(self, false);
         return;
     }

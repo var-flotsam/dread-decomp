@@ -16,7 +16,7 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
@@ -91,7 +91,7 @@ struct UnkFlyingCharClass_l37efb8 {
 
 struct UnkFlyingAI_l37efb8 {
     u8 pad_0x0[0x1610];
-    UnkReflObject* char_class;  // 0x1610
+    ReflectedObject* char_class;  // 0x1610
 };
 
 struct UnkFlyingChaseTargetAction_l37efb8 {
@@ -118,8 +118,8 @@ static inline UnkXform& XformOf(UnkActor* actor) {
 static inline UnkFlyingCharClass_l37efb8* CharClassOf(UnkFlyingAI_l37efb8* ai) {
     if (!ai)
         return nullptr;
-    UnkReflObject* obj = ai->char_class;
-    if (obj && fn_710009d50c(obj->vf_0x0(), fn_7100408b2c()))
+    ReflectedObject* obj = ai->char_class;
+    if (obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100408b2c()))
         return reinterpret_cast<UnkFlyingCharClass_l37efb8*>(obj);
     return nullptr;
 }

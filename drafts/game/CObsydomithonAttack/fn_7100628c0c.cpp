@@ -101,7 +101,7 @@ struct UnkOffsetList_l628c0c {
     UnkOffset_l628c0c* end() { return &items[count]; }
 };
 
-struct UnkObsydomithonAI_l628c0c : base::reflection::UnkReflObject {
+struct UnkObsydomithonAI_l628c0c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x14768 - 0x8];
     f32 width;                      // 0x14768
     f32 height;                     // 0x1476c
@@ -163,7 +163,7 @@ static inline CVector3D Position_l628c0c(const UnkActor* actor) {
 bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     bool base = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
     auto* ai = static_cast<UnkObsydomithonAI_l628c0c*>(self->owner->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710062c51c()))
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c()))
         ai = nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
     bool result = target != nullptr;

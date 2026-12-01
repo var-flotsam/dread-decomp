@@ -32,7 +32,7 @@ struct UnkShakernautRange_ovb0136 {
     }
 };
 
-struct UnkShakernautAI_ovb0136 : base::reflection::UnkReflObject {
+struct UnkShakernautAI_ovb0136 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1138];
     u32 field_0x1140;
     u8 pad_0x1144[4];
@@ -85,7 +85,7 @@ void CShakernautChaseTargetAction_StartAndSetChaseRange(UnkShakernautChase_ovb01
     if (!self->owner)
         return;
     UnkShakernautAI_ovb0136* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()))
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()))
         return;
     ai->field_0x148a1 = true;
     UnkShakernautOwner_ovb0136* owner = self->owner;

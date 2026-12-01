@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CType g_unk_717272c1a8 __attribute__((visibility("hidden")));  // the class's type
 
@@ -20,10 +20,10 @@ struct UnkMushroomCharClass {
     u32 field_0xa8;
 };
 
-static inline UnkMushroomCharClass* AsMushroom(UnkReflObject* obj) {
+static inline UnkMushroomCharClass* AsMushroom(ReflectedObject* obj) {
     if (__builtin_expect(obj == nullptr, 0))
         return nullptr;
-    const CType* type = obj->vf_0x0();
+    const CType* type = obj->refl_GetDynamicClass();
     fn_710088a0bc();
     return fn_710009d50c(type, &g_unk_717272c1a8) ? reinterpret_cast<UnkMushroomCharClass*>(obj) : nullptr;
 }
@@ -31,7 +31,7 @@ static inline UnkMushroomCharClass* AsMushroom(UnkReflObject* obj) {
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 bool fn_710088a88c(char* self, void* arg) {
     bool ok = fn_710115fbe4(self, arg);
-    UnkMushroomCharClass* cls = AsMushroom(*reinterpret_cast<UnkReflObject**>(self + 0x10));
+    UnkMushroomCharClass* cls = AsMushroom(*reinterpret_cast<ReflectedObject**>(self + 0x10));
     asm("" : "+r"(cls));  // the original tests the stored class again instead of threading the jumps
     *reinterpret_cast<UnkMushroomCharClass**>(self + 0x520) = cls;
     if (cls && *reinterpret_cast<bool*>(self + 0x21)) {

@@ -91,7 +91,7 @@ UnkBatalloonGroup_l3dd8b0* fn_71003ddd20(void* target);
 __attribute__((visibility("hidden"))) extern char g_unk_71726c0118[];
 
 static inline bool IsBatalloonAI(UnkBatalloonAI_l3dd8b0* ai) {
-    const CType* type = reinterpret_cast<base::reflection::UnkReflObject*>(ai)->vf_0x0();
+    const CType* type = reinterpret_cast<base::reflection::ReflectedObject*>(ai)->refl_GetDynamicClass();
     fn_71003dd3e4();
     return fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_71726c0118));
 }

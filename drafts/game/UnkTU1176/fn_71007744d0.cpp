@@ -76,7 +76,7 @@ struct UnkEntry_l7744d0 {
     u8 pad_0x1b5[3];
     UnkEntryOwner_l7744d0* owner;  // 0x1b8
     u8 pad_0x1c0[0x80];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 
     void SetPosition(const UnkVec3f* v, bool flag) {
         reinterpret_cast<void (*)(UnkEntry_l7744d0*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, v, flag);
@@ -198,9 +198,9 @@ void fn_71007744d0(UnkCentralUnit_l7744d0* self, s32 mode) {
     }
     *slot = reinterpret_cast<UnkLinkList*>(owner->list);
     fn_71002af070(reinterpret_cast<UnkLinkList*>(owner->list), slot);
-    if (base::reflection::UnkReflObject* ai = entry->ai) {
-        if (fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
-            reinterpret_cast<void (*)(base::reflection::UnkReflObject*, UnkCentralUnit_l7744d0*)>(
+    if (base::reflection::ReflectedObject* ai = entry->ai) {
+        if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
+            reinterpret_cast<void (*)(base::reflection::ReflectedObject*, UnkCentralUnit_l7744d0*)>(
                 (*reinterpret_cast<void***>(ai))[0x810 / 8])(ai, self);
     }
     if (self->tracked && self->tracked->object) {

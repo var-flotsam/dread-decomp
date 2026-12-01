@@ -110,8 +110,8 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rec
                       UnkPowerUpLifeType_b52{type}, nullptr);
     UnkWeakHandle* handle = nullptr;
     if (entry) {
-        base::reflection::UnkReflObject* object = reinterpret_cast<base::reflection::UnkReflObject*>(entry);
-        if (fn_710009d50c(object->vf_0x0(), fn_7100d70c20()))
+        base::reflection::ReflectedObject* object = reinterpret_cast<base::reflection::ReflectedObject*>(entry);
+        if (fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
             handle = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry));
     }
     AssignRef(&self->effect, handle);

@@ -113,7 +113,7 @@ struct UnkEmmyOwner_ovb0259 {
     u8 pad_0x78[0x218 - 0x78];
     UnkEmmyTarget_ovb0259* target;  // 0x218
     u8 pad_0x220[0x240 - 0x220];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 struct UnkEmmyMovement_ovb0259 {
@@ -139,8 +139,8 @@ void* fn_710052d718(UnkEmmyMovement_ovb0259* self, UnkEmmyOwner_ovb0259* owner) 
         UnkNavMeshCell* cell = target->vf_0x2d0();
         if (cell && fn_71002b005c(cell))
             return Entry(self, 0x390);
-        base::reflection::UnkReflObject* ai = owner->ai;
-        if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) &&
+        base::reflection::ReflectedObject* ai = owner->ai;
+        if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) &&
             (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(ai)) ||
              fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(ai)))) {
             switch (fn_71010cc38c(target)) {

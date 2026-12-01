@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -43,7 +43,7 @@ struct UnkKraidAttackNode_ovb0118 {
     UnkKraidAttackNode_ovb0118* next;  // 0x18
 };
 
-struct UnkKraidAI_ovb0118 : UnkReflObject {
+struct UnkKraidAI_ovb0118 : ReflectedObject {
     u8 unk_0x8[0x1168];
     s32 attack_count;  // 0x1170
     u8 unk_0x1174[0x4];
@@ -66,7 +66,7 @@ struct UnkKraidSpikesAttack_ovb0118 {
     s32 spawned;  // 0x38: how many spikes were spawned
 };
 
-void fn_71005f535c(UnkKraidSpikesAttack_ovb0118* self, UnkReflObject* spike);
+void fn_71005f535c(UnkKraidSpikesAttack_ovb0118* self, ReflectedObject* spike);
 
 // Raises the id's use count and has the actordef factory load the definition it names. A macro
 // rather than an inline function: the three loads must stay separate until after inlining.
@@ -77,13 +77,13 @@ void fn_71005f535c(UnkKraidSpikesAttack_ovb0118* self, UnkReflObject* spike);
         UnkKraidName_ovb0118* name = reinterpret_cast<UnkKraidName_ovb0118*>((ID).data);          \
         ++name->use_count;                                                                        \
         (TYPE).id = type_id;                                                                      \
-        spike = reinterpret_cast<UnkReflObject*>(fn_710119438c(                                   \
+        spike = reinterpret_cast<ReflectedObject*>(fn_710119438c(                                 \
             factory, name->text, &(ID), reinterpret_cast<const UnkPowerUpLifeType_b52&>(TYPE),    \
             nullptr));                                                                            \
     } while (0)
 
 void fn_71005f5250(UnkKraidSpikesAttack_ovb0118* self) {
-    UnkReflObject* spike;
+    ReflectedObject* spike;
     switch (self->spawned) {
     // The type ids are declared inside the switch: a case label jumping past them leaves them
     // without lifetime markers, so each keeps its own stack slot.
@@ -110,7 +110,7 @@ bool fn_71005f513c(UnkKraidSpikesAttack_ovb0118* self, void* a, void* b) {
     if (!fn_71005f2014(base, a, b) || fn_71005f2024(base) || fn_71005f2084(base) || fn_71005f20e4(base))
         return false;
     UnkKraidAI_ovb0118* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71005fac74()))
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
         return true;
     if (ai->busy || fn_71005ff8c0(ai) || !fn_71005fdb70(ai) || ai->attack_count == 0)
         return false;

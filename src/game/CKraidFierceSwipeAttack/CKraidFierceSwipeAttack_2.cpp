@@ -7,7 +7,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKraidFierceSwipe : UnkAttackBase {
     u8 pad_0x20[0x18];
@@ -24,7 +24,7 @@ void fn_71005f4444(UnkKraidFierceSwipe* self) {
         ResetRef(&self->field_0x50);
     }
     fn_71005f2020(self);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    char* kraid = reinterpret_cast<char*>(fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ? ai : nullptr);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    char* kraid = reinterpret_cast<char*>(fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? ai : nullptr);
     kraid[0x149e1] = true;
 }
