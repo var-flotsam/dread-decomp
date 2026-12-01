@@ -91,10 +91,10 @@ void fn_71001b1478(UnkResPathVec* self, const CFilePathStrId* ids, u64 count, u3
             for (;;) {
             }
         fn_7100018450(self, c);
-        // Copied bitwise, then the reference taken: count is reloaded after the store.
+        // Stored, then the reference taken: count is reloaded after the store.
         CFilePathStrId* slot = &self->data[self->count];
         base::global::StringPoolEntry* value = id.data;
-        __builtin_memcpy(slot, &value, sizeof(value));
+        slot->data = value;
         if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++self->count;

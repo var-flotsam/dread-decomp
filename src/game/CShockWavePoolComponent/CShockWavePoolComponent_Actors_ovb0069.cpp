@@ -50,8 +50,7 @@ struct UnkPoolList_ovb0069 : base::UnkVtableList<UnkPoolNode_ovb0069> {
             return;
         }
         tail->next = node;
-        // An untyped store: the original reloads the count after it.
-        __builtin_memset(&node->next, 0, sizeof(node->next));
+        node->next = nullptr;
         u32 n = count + 1;
         tail = node;
         count = n;

@@ -130,7 +130,7 @@ static inline UnkNavMeshManager* GetRegistry() {
 void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* unused, UnkNavCellCallback_b0202* callback) {
     fn_7100281290(self);
     u8* query = self->query;
-    if (*(reinterpret_cast<u8*>(self) + 0x5dca0))
+    if (self->query[0x80])
         ResetSearchQueryResult(reinterpret_cast<UnkNavQueryResult_b46a1*>(query));
     while (fn_71002814e8(self)) {
         if (!self->open_count)

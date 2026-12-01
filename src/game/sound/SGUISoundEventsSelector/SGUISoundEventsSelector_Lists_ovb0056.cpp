@@ -270,7 +270,7 @@ struct UnkStringUse_ovb56 {
 // The id's string (a CRntString at +0x10 of the string data), with its use count raised.
 static inline const CRntString* UseStr_ovb56(StringPoolEntry* const& data) {
     ++reinterpret_cast<UnkStringUse_ovb56*>(data)->use_count;
-    return reinterpret_cast<const CRntString*>(reinterpret_cast<char*>(data) + 0x10);
+    return &data->string;
 }
 
 struct UnkSelectorEvent_ovb56 {

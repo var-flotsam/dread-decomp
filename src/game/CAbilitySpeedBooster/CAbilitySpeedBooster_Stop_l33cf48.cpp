@@ -22,7 +22,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkActorTarget;
 struct UnkV4_b47;
-extern UnkDesc_SpitSend g_unk_710164b958;
 
 struct UnkBoostState_l33cf48 {
     virtual void vf_0x0();

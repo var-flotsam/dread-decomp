@@ -3,6 +3,7 @@
 // up axis) before it is handed to the movement. Names and layouts are placeholders.
 #include "base/UnkMatrix44.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -15,7 +16,6 @@ struct UnkFlagged;
 template <u32 Offset>
 struct UnkWeakRefAt;
 
-void SetWeakRefAt0ToObjectHandle(UnkWeakRefAt<0>* self, UnkWeakTarget* other);
 
 struct UnkGroundRef_ovb0146 {
     UnkRefObject* ptr;
