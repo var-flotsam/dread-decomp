@@ -8,9 +8,11 @@
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSelf_710048a194.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkVec_710048a194.h"
 #include "types.h"
 
 struct UnkPlayerObject {
@@ -32,19 +34,6 @@ struct UnkPlayer {
 struct UnkOwner {
     u8 pad_0x0[0x220];
     UnkAttack* field_0x220;
-};
-
-struct UnkSelf_710048a194 {
-    u8 pad_0x0[0x133];
-    u8 field_0x133;
-    u8 pad_0x134[4];
-    f32 field_0x138;
-    f32 field_0x13c;
-};
-
-struct UnkVec_710048a194 {
-    u64 xy;
-    u32 z;
 };
 
 extern const u64 g_unk_7101649988 __attribute__((visibility("hidden")));

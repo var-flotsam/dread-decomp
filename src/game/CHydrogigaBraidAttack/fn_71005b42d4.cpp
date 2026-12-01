@@ -3,15 +3,9 @@
 // branch to it.
 #include "game/CAttack.h"
 #include "base/UnkCloneRecords.h"
+#include "game/CHydrogigaAttackLayout.h"
 
 #include <new>
-
-struct CHydrogigaAttack : CAttack {
-    ~CHydrogigaAttack() override;
-    base::UnkStrIdVec field_0x28;
-    u64 field_0x50;
-    u64 field_0x58;
-};
 
 struct CHydrogigaBraidAttack : CHydrogigaAttack {
     ~CHydrogigaBraidAttack() override;
