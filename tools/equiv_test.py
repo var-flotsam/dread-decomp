@@ -118,8 +118,9 @@ def digest(code: bytes, relocs=None) -> str:
     alone are not enough: the relocated fields are still zero there, so the same bytes can call another
     function or read another global. `relocs` maps an offset to an object with type, symbol, addend,
     section and data (asmdiff.ObjReloc); a string or constant counts by its content, not its place. A symbol
-    that names a function of data/names.csv counts as its placeholder would (dread.names.normalise_symbol): a
-    rename changes no code, so it leaves the digest of every caller as it was."""
+    that names a function of data/names.csv, or a global of data/global_names.csv, counts as its placeholder
+    would (dread.names.normalise_symbol): a rename changes no code, so it leaves the digest of every caller as
+    it was."""
     from dread.names import normalise_symbol
     h = hashlib.sha256(code)
     for off, r in sorted((relocs or {}).items()):
@@ -696,9 +697,9 @@ class Context:
         """The original address a symbol name stands for, or None."""
         import asmdiff
         bare = asmdiff.strip_params(demangled)
-        m = asmdiff.TARGET_RE.match(bare)
-        if m:
-            return int(m.group(1), 16)
+        hit = asmdiff.name_address(bare)  # fn_/g_unk_<addr>, or a global data/global_names.csv names
+        if hit is not None:
+            return hit
         if len(self.by_name.get(bare, ())) == 1:
             return self.by_name[bare][0]
         return self.port.get(mangled)

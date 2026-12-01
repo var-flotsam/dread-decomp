@@ -70,9 +70,9 @@ void fn_7100572a68(UnkEmmyBehavior_b0258p* self) {
             comp->CallD8();
     }
     f32 scale = self->wide ? self->field_0x68 : self->field_0x58;
-    f32 tx = scale * g_unk_71016477a8.x;
-    f32 ty = scale * g_unk_71016477a8.y;
-    f32 tz = scale * g_unk_71016477a8.z;
+    f32 tx = scale * g_vector3d_one.x;
+    f32 ty = scale * g_vector3d_one.y;
+    f32 tz = scale * g_vector3d_one.z;
     UnkVec3f v;
     v.x = tx * 0.02f;
     v.y = ty * 0.02f;
