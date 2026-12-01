@@ -1,6 +1,9 @@
 """tools/fakematch.py on small inline sources (no game data)."""
 
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.tests import _path  # noqa: F401
 import fakematch
@@ -358,6 +361,41 @@ class UnsetInOriginal(unittest.TestCase):
     def test_no_declaration_line(self):
         self.assertFalse(fakematch.unset_in_original(self.LINES, None))
         self.assertFalse(fakematch.unset_in_original(self.LINES, 99))
+
+
+class ChangedFiles(unittest.TestCase):
+    """--base lists what the branch adds under src/, a file moved there from drafts/ included (PR #807)."""
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false",
+                               *args], cwd=self.root, capture_output=True, text=True, check=True).stdout
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        self.git("init", "-q")
+        (self.root / "drafts").mkdir()
+        (self.root / "src" / "game").mkdir(parents=True)
+        (self.root / "drafts" / "Moved.cpp").write_text("void f(u64 n) {\n    asm(\"\" : \"+r\"(n));\n}\n")
+        (self.root / "src" / "game" / "Kept.cpp").write_text("void g() {}\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "base")
+        self.git("tag", "base")
+        self.old, fakematch.ROOT = fakematch.ROOT, self.root
+
+    def tearDown(self):
+        fakematch.ROOT = self.old
+        self.tmp.cleanup()
+
+    def test_a_draft_moved_into_src_counts_as_added(self):
+        self.git("mv", "drafts/Moved.cpp", "src/game/Moved.cpp")
+        self.git("commit", "-qm", "promote")
+        self.assertEqual(fakematch.changed_files("base"), [self.root / "src" / "game" / "Moved.cpp"])
+
+    def test_a_file_moved_out_of_src_is_not_listed(self):
+        self.git("mv", "src/game/Kept.cpp", "drafts/Kept.cpp")
+        self.git("commit", "-qm", "demote")
+        self.assertEqual(fakematch.changed_files("base"), [])
 
 
 if __name__ == "__main__":
