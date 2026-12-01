@@ -4398,7 +4398,7 @@ address,size,name,name_source,subsystem,status
 0x71008d75d0,1208,fn_71008d75d0,unknown,game/components?,U
 0x71008d7a88,588,fn_71008d7a88,unknown,game/components?,U
 0x71008d7cd4,1212,fn_71008d7cd4,unknown,game/components?,U
-0x71008d8190,1792,fn_71008d8190,unknown,game/components?,U
+0x71008d8190,1792,fn_71008d8190,unknown,game/components?,O
 0x71008d8890,288,CDoorLifeComponent_SetControlledByUsable,inferred,game/components?,O
 0x71008d89b0,220,fn_71008d89b0,unknown,game/components?,O
 0x71008d8a8c,2988,fn_71008d8a8c,unknown,game/components?,U

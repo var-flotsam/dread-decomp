@@ -453,6 +453,255 @@ class IrFunction(unittest.TestCase):
         self.assertIsNone(equiv_test.ir_program("; ModuleID = 'x'\n"))
 
 
+def adrp(rd, pages):
+    return 0x90000000 | ((pages & 3) << 29) | ((pages >> 2) << 5) | rd
+
+
+def ldr(rt, rn, off):
+    return 0xF9400000 | ((off // 8) << 10) | (rn << 5) | rt
+
+
+def add(rd, rn, imm):
+    return 0x91000000 | (imm << 10) | (rn << 5) | rd
+
+
+def ldarb(rt, rn):
+    return 0x08DFFC00 | (rn << 5) | rt
+
+
+def mov(rd, rm):
+    return 0xAA0003E0 | (rm << 16) | rd
+
+
+BL = 0x94000010
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class OriginalTargets(unittest.TestCase):
+    """The addresses a made-up original forms, in order: a guard through a GOT slot and tested with ldarb, a
+    static formed directly, and the guard formed again for __cxa_guard_acquire."""
+    A = 0x7100000000
+    PAGE = A + 0x1000
+    SLOTS = {PAGE + 0xB20: 0x7172000358, PAGE + 0xB30: 0x7172000400}   # GOT slot -> what it holds
+
+    def code(self):
+        return words(adrp(8, 1), ldr(8, 8, 0xB20), ldarb(8, 8),           # the guard's check
+                     adrp(9, 1), add(9, 9, 0x350), mov(0, 9), BL,         # a static's address, a call
+                     adrp(0, 1), ldr(0, 0, 0xB20), BL,                     # the guard again (x0)
+                     adrp(1, 1), ldr(1, 1, 0xB30))                         # an object through its slot
+
+    def test_targets_through_the_got_direct_and_acquire_loaded(self):
+        got = equiv_test.original_targets(self.code(), self.A, self.SLOTS.get)
+        self.assertEqual(got, [(0x7172000358, True, True), (self.PAGE + 0x350, False, False),
+                               (0x7172000400, True, False)])
+
+    def test_a_load_from_a_slot_the_image_does_not_relocate_is_a_plain_load(self):
+        got = equiv_test.original_targets(words(adrp(8, 1), ldr(8, 8, 0xB28)), self.A, self.SLOTS.get)
+        self.assertEqual(got, [(self.PAGE + 0xB28, False, False)])
+
+    def test_a_call_forgets_what_the_caller_saved_registers_held(self):
+        # x8 holds the guard's address, then a call: an ldarb through x8 after it tests something else
+        code = words(adrp(8, 1), ldr(8, 8, 0xB20), BL, ldarb(9, 8))
+        self.assertEqual(equiv_test.original_targets(code, self.A, self.SLOTS.get), [(0x7172000358, True, False)])
+
+
+class PairStatics(unittest.TestCase):
+    """Our unnamed statics paired with the original's addresses (equiv_test.pair_statics)."""
+    GUARD, OBJ, DTOR = "_ZGVZ3foovE1s", "_ZZ3foovE1s", "_ZN3BarD1Ev"
+    NAMED = {"g_unk_7101d00000": 0x7101D00000, "__dso_handle": 0x7101A19000}
+
+    @staticmethod
+    def writable(t):
+        return 0x7101C00000 <= t < 0x7180000000
+
+    def pair(self, ours, theirs, function=lambda t: False):
+        return equiv_test.pair_statics(ours, theirs, self.NAMED.get, self.writable, function)
+
+    def test_a_guard_and_its_object_through_the_got(self):
+        ours = [(self.GUARD, 0, True), (self.OBJ, 0, True), ("__dso_handle", 0, False)]
+        theirs = [(0x7172000358, True, True), (0x7172000400, True, False), (0x7101A19000, False, False)]
+        self.assertEqual(self.pair(ours, theirs), {self.GUARD: 0x7172000358, self.OBJ: 0x7172000400})
+
+    def test_a_named_global_is_set_aside_before_pairing(self):
+        ours = [("g_unk_7101d00000", 0, True), (self.OBJ, 8, True)]
+        theirs = [(0x7101D00000, True, False), (0x7172000408, True, False)]
+        self.assertEqual(self.pair(ours, theirs), {self.OBJ: 0x7172000400})   # (the addend comes off)
+
+    def test_counts_that_differ_pair_nothing(self):
+        ours = [(self.OBJ, 0, False)]
+        theirs = [(0x7172000400, False, False), (0x7172000500, False, False)]
+        self.assertEqual(self.pair(ours, theirs), {})
+
+    def test_two_addends_must_agree_on_one_address(self):
+        ours = [(self.OBJ, 0, False), (self.OBJ, 0x10, False)]
+        self.assertEqual(self.pair(ours, [(0x7172000400, False, False), (0x7172000410, False, False)]),
+                         {self.OBJ: 0x7172000400})
+        self.assertEqual(self.pair(ours, [(0x7172000400, False, False), (0x7172000420, False, False)]), {})
+
+    def test_a_guard_pairs_only_with_an_acquire_loaded_address(self):
+        ours = [(self.GUARD, 0, True)]
+        self.assertEqual(self.pair(ours, [(0x7172000358, True, False)]), {})
+
+    def test_a_destructor_through_the_got_pairs_with_a_function(self):
+        ours = [(self.GUARD, 0, True), (self.DTOR, 0, True)]
+        theirs = [(0x7172000358, True, True), (0x7100123450, True, False)]
+        self.assertEqual(self.pair(ours, theirs), {self.GUARD: 0x7172000358})   # (not a function start)
+        self.assertEqual(self.pair(ours, theirs, lambda t: t == 0x7100123450),
+                         {self.GUARD: 0x7172000358, self.DTOR: 0x7100123450})
+
+
+class GuardRegions(unittest.TestCase):
+    """A static belongs to the guard whose acquire and release calls its initialisation sits between."""
+    G1, O1, G2, O2 = "_ZGVZ1avE1s", "_ZZ1avE1s", "_ZGVZ1bvE1s", "_ZZ1bvE1s"
+
+    def regions(self, events):
+        return equiv_test.guard_regions(events, "acq", "rel", lambda k: equiv_test.is_guard(k[0]))
+
+    def ours(self):
+        f = lambda s: ("form", (s, 0, True))   # noqa: E731
+        return [f(self.G1), f(self.G2), f(self.G1), ("call", "acq"), f(self.O1), ("call", "ctor"), f(self.G1),
+                ("call", "rel"), f(self.G2), ("call", "acq"), f(self.O2), f(self.G2), ("call", "rel")]
+
+    def test_each_guard_s_initialisation(self):
+        self.assertEqual(self.regions(self.ours()), {(self.G1, 0, True): {(self.O1, 0, True), (self.G1, 0, True)},
+                                                     (self.G2, 0, True): {(self.O2, 0, True), (self.G2, 0, True)}})
+
+    def test_statics_paired_crosswise_pair_nothing(self):
+        ours = [(self.G1, 0, True), (self.G2, 0, True), (self.O1, 0, True), (self.O2, 0, True)]
+        theirs = [(0x7172000100, True, True), (0x7172000200, True, True), (0x7172000110, True, False),
+                  (0x7172000210, True, False)]
+        writable = lambda t: True   # noqa: E731
+        right = {(0x7172000100, True): {(0x7172000110, True)}, (0x7172000200, True): {(0x7172000210, True)}}
+        mine = self.regions(self.ours())
+        got = equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, right))
+        self.assertEqual(got, {self.G1: 0x7172000100, self.G2: 0x7172000200, self.O1: 0x7172000110,
+                               self.O2: 0x7172000210})
+        crossed = {(0x7172000100, True): {(0x7172000210, True)}, (0x7172000200, True): {(0x7172000110, True)}}
+        self.assertEqual(equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, crossed)), {})
+
+
+class _Rel:
+    def __init__(self, type, symbol, addend=0):
+        self.type, self.symbol, self.addend = type, symbol, addend
+
+
+class ObjectTargets(unittest.TestCase):
+    def test_first_use_order_without_branches_and_calls(self):
+        relocs = {0x10: _Rel(311, "_ZGVZ3foovE1s"), 0x14: _Rel(312, "_ZGVZ3foovE1s"), 0x18: _Rel(283, "__cxa_guard_acquire"),
+                  0x1c: _Rel(275, "_ZZ3foovE1s", 8), 0x20: _Rel(277, "_ZZ3foovE1s", 8), 0x30: _Rel(311, "_ZGVZ3foovE1s")}
+        self.assertEqual(equiv_test.object_targets(relocs),
+                         [("_ZGVZ3foovE1s", 0, True), ("_ZZ3foovE1s", 8, False)])
+        self.assertEqual(equiv_test.object_events(relocs),
+                         [("form", ("_ZGVZ3foovE1s", 0, True)), ("call", "__cxa_guard_acquire"),
+                          ("form", ("_ZZ3foovE1s", 8, False)), ("form", ("_ZGVZ3foovE1s", 0, True))])
+        self.assertTrue(equiv_test.is_guard("_ZGVZ3foovE1s"))
+        self.assertTrue(equiv_test.is_static("_ZZ3foovE1s"))
+        self.assertFalse(equiv_test.is_static("_ZN3BarD1Ev"))
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class TargetedInputs(unittest.TestCase):
+    """Inputs aimed at a compare: the word or call result holding one side set to the other, or just past."""
+
+    def test_float_neighbours_step_one_ulp_either_way(self):
+        import pcode_emu
+        one = pcode_emu.f_to(1.0, 4)
+        self.assertEqual(equiv_test.neighbours(one, 4, True), [one, one + 1, one - 1])
+        self.assertEqual(equiv_test.neighbours(5, 4, False), [5, 6, 4])
+        self.assertEqual(equiv_test.neighbours(0, 4, False), [0, 1, 0xFFFFFFFF])
+
+    def test_a_float_in_the_high_half_of_a_word_is_set_alone(self):
+        import pcode_emu
+        x, y = pcode_emu.f_to(2.5, 4), pcode_emu.f_to(7.0, 4)
+        word = 0x11223344 | (x << 32)                      # an unrelated field, then the compared float
+        out = equiv_test.placed_variants([(x, y, 4, True)], [0x100], {0x100: word}.get)
+        self.assertEqual(out[0], (0x100, 0x11223344 | (y << 32)))
+        self.assertEqual([v >> 32 for _, v in out], equiv_test.neighbours(y, 4, True))
+        self.assertTrue(all(v & 0xFFFFFFFF == 0x11223344 for _, v in out))
+
+    def test_an_integer_side_already_equal_gives_only_its_neighbours(self):
+        out = equiv_test.placed_variants([(5, 5, 4, False)], [0x100], {0x100: 5}.get)
+        self.assertEqual(out, [(0x100, 6), (0x100, 4)])
+
+    def test_bounded(self):
+        out = equiv_test.placed_variants([(1, 9, 4, False)], [8 * i for i in range(100)], lambda w: 1, limit=10)
+        self.assertEqual(len(out), 10)
+
+    def test_a_call_result_compared_is_set_through_its_override(self):
+        import pcode_emu
+        f2 = pcode_emu.f_to(2.5, 4)            # the second call's f32 result (n + 0.5)
+        zero = pcode_emu.f_to(0.0, 4)
+        out = equiv_test.result_variants([(f2, zero, 4, True)], [0x55, 0x66], [pcode_emu.f_to(1.5, 4), f2])
+        self.assertEqual(out[0], (("f", 2), zero))
+        self.assertIn((("f", 2), 1), out)      # (the smallest float above 0.0: b.ls's other way)
+        out = equiv_test.result_variants([(0x66, 0x80, 4, False)], [0x55, 0x66], [])
+        self.assertEqual(out, [(("c", 2), 0x80), (("c", 2), 0x81), (("c", 2), 0x7F)])
+        # an out-parameter word the callee filled, compared with a pointer the function made (p == &pool->empty)
+        out = equiv_test.result_variants([(0x5000AB, 0x7100C010, 8, False)], [], [], [((1, 0, 8), 0x5000AB)])
+        self.assertEqual(out[0], (("o", (1, 0, 8)), 0x7100C010))
+
+    def test_compares_outside_the_function_are_left_out(self):
+        base = type("R", (), {"compares": [(0x104, 1, 2), (0x904, 3, 4)], "fcompares": [(0x108, 5, 6, 4)]})
+        self.assertEqual(equiv_test.compared(base, lambda pc: 0x100 <= pc < 0x200),
+                         [(1, 2, 4, False), (5, 6, 4, True)])
+
+    def test_the_compares_of_a_branch_still_one_way_come_first_and_once(self):
+        base = type("R", (), {"compares": [(0x104, 1, 2), (0x104, 1, 2)], "fcompares": [(0x108, 5, 6, 4)]})
+        self.assertEqual(equiv_test.compared(base, lambda pc: True, {0x108}), [(5, 6, 4, True), (1, 2, 4, False)])
+
+    def test_the_compares_that_feed_each_branch(self):
+        # cmp w8, #5; b.hi; fcmp s0, s1; fccmp s1, s3, #8, ls; b.lt; cbz x0
+        code = words(CMP_W8_5, B_HI, 0x1E212000, 0x1E239428, 0x5400000B, 0xB4000040)
+        self.assertEqual(equiv_test.feeding(code, 0x100), {0x104: [0x100], 0x110: [0x108, 0x10C], 0x114: []})
+
+
+@unittest.skipIf(port_lift is None, "pyelftools or capstone is not installed")
+class MachineInputs(unittest.TestCase):
+    """The emulator's new inputs: a call's f32 result, a callee's write, and the words loaded again after a
+    call (pcode_emu.Machine); fcmp_regs on made-up instruction words."""
+    W = 0x7200000000
+
+    def machine(self, overrides=None):
+        import types
+        import pcode_emu
+        db = {"ops": {}, "userops": {}, "opcodes": {}}
+        image = types.SimpleNamespace(end=pcode_emu.BASE, bss_end=pcode_emu.BASE, text=(pcode_emu.BASE,) * 2, data=b"")
+        facts = types.SimpleNamespace(args=frozenset({0}), wide=frozenset({0}), stack_slots=0)
+        m = pcode_emu.Machine(db, image, 2, lambda a: False, lambda a: 0, None, lambda t: None, lambda t: facts, {},
+                              overrides=overrides or {}, track=True)
+        m.setup()
+        return m
+
+    def test_a_call_s_f32_result(self):
+        import pcode_emu
+        m = self.machine()
+        m.call(0x7100001000)
+        self.assertEqual(m.reg(pcode_emu.Q0, 4), pcode_emu.f_to(1.5, 4))
+        m = self.machine({("f", 1): pcode_emu.f_to(-1.0, 4)})
+        m.call(0x7100001000)
+        self.assertEqual(m.reg(pcode_emu.Q0, 4), pcode_emu.f_to(-1.0, 4))
+
+    def test_a_callee_s_write_and_the_word_loaded_again(self):
+        m = self.machine({("w", (2, self.W)): 0x1234})
+        before = m.load(self.W, 8)
+        m.call(0x7100001000)
+        self.assertEqual(m.load(self.W, 8), before)           # call 1 leaves it
+        m.call(0x7100001000)
+        self.assertEqual(m.load(self.W, 8), 0x1234)           # call 2 writes it
+        self.assertEqual(m.reloads, [(1, self.W, 0), (2, self.W, 0)])
+        self.assertEqual(m.read_words, [self.W])              # (an input once, as before)
+
+    def test_fcmp_forms(self):
+        import pcode_emu
+        self.assertEqual(pcode_emu.fcmp_regs(0x1E212000), (0, 1, 4))        # fcmp s0, s1
+        self.assertEqual(pcode_emu.fcmp_regs(0x1E202008), (0, None, 4))     # fcmp s0, #0.0
+        self.assertEqual(pcode_emu.fcmp_regs(0x1E202018), (0, None, 4))     # fcmpe s0, #0.0
+        self.assertEqual(pcode_emu.fcmp_regs(0x1E612000), (0, 1, 8))        # fcmp d0, d1
+        self.assertEqual(pcode_emu.fcmp_regs(0x1E239428), (1, 3, 4))        # fccmp s1, s3, #8, ls
+        self.assertIsNone(pcode_emu.fcmp_regs(0x1E212800))                  # fadd s0, s0, s1
+        self.assertIsNone(pcode_emu.fcmp_regs(0x6B01001F))                  # cmp w0, w1
+
+
 class PartingWords(unittest.TestCase):
     """Where a mutant's run and the original's read different words (equiv_test.parting_words)."""
 

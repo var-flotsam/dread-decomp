@@ -11,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClassCantFireTrack.h"
 #include "types.h"
 
 // As in src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp.
@@ -46,11 +47,6 @@ struct UnkFireComponent_b57 {
     u32 field_0x58;
 };
 
-struct UnkCantFireRecord_b57 {
-    u8 pad_0x0[0x20];
-    base::global::CStrId id;
-    bool bBufferInputActionSynchronized;
-};
 
 void fn_7100305818(void* object, UnkFireMessage_b57* message, s32* kind);
 
@@ -68,8 +64,8 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void
         UnkTrackQuery query = {fn_7100cf0d38(), nullptr, -1.0f};
         fn_710117b08c(self->owner->field_0x220, &query);
         if (query.result) {
-            auto* record = reinterpret_cast<UnkCantFireRecord_b57*>(query.result);
-            u64 hash = record->id.data->Key();
+            auto* record = static_cast<CCharClassCantFireTrack*>(query.result);
+            u64 hash = record->sBufferInputAction.data->Key();
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             UnkDesc_SpitSend* desc = record->bBufferInputActionSynchronized ? reinterpret_cast<UnkDesc_SpitSend*>(&g_unk_7172769758) : &g_unk_7172769740;

@@ -3,6 +3,8 @@
 // CBossAIComponent: functions and globals of this translation unit that other files use (tools/tu_map.py unit 549,
 // 0x71003ab520-0x71003b11d0). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CRntVector.h"
+#include "game/UnkRecord_7101147868.h"
 #include "types.h"
 
 struct UnkQuetzoaAI_l64a058;
@@ -40,3 +42,4 @@ void fn_71003ad174(UnkCameraOwner* owner, u32 arg);
 void fn_71003aff64(UnkCoreXAI_A2_b73* self, u32 a, u32 b);
 void fn_71003ac9ec(UnkQuetzoaAI_l64a058* self);
 extern void* g_unk_7101a29438[];
+void fn_71003af880(base::global::CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);

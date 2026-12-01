@@ -3,6 +3,7 @@
 // pointers from +0xc). Each non-null entry is held (count at +8) while its object at +0x10 is
 // tested with fn_710110c83c; a hit adds `delta` to the float at +0x120. Dropping the last hold
 // calls the entry's slot 0x10. Names and layouts are placeholders.
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 namespace {
@@ -18,7 +19,6 @@ struct UnkHeldEntry_A6b73 {
 }  // namespace
 
 void fn_7100dada0c(char* self);
-bool fn_710110c83c(void* object);
 
 void fn_7100dad940(char* self, float delta) {
     fn_7100dada0c(self);

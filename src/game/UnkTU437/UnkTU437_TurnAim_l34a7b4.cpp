@@ -7,6 +7,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU54.h"
+#include "reflected/CCharClassForceAnalogInputAngTrack.h"
 #include "types.h"
 
 struct UnkAimUpdate_b49;
@@ -40,14 +41,6 @@ struct UnkAimTunable_l34a7b4 {
 struct UnkAimState_l34a7b4 {
     u8 pad_0x0[0x10];
     s32 kind;  // 0x10
-};
-
-// The record a CCharClassForceAnalogInputAngTrack query resolves to.
-struct UnkForcedAngle_l34a7b4 {
-    u8 pad_0x0[0x18];
-    bool apply;      // 0x18
-    f32 angle;       // 0x1c
-    bool only_idle;  // 0x20
 };
 
 struct UnkAimComponent_l34a7b4 {
@@ -117,10 +110,10 @@ void fn_710034a7b4(UnkAimUpdate_b49* aim_update, f32 value) {
     f32 target = self->target_angle;
     UnkTrackQuery query = {fn_7100c1c778(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
-    auto* forced = reinterpret_cast<UnkForcedAngle_l34a7b4*>(query.result);
-    if (forced && (value >= 0.0f || !forced->only_idle)) {
-        target = forced->angle;
-        if (forced->apply)
+    auto* forced = static_cast<CCharClassForceAnalogInputAngTrack*>(query.result);
+    if (forced && (value >= 0.0f || !forced->bIgnoreOnFire)) {
+        target = forced->fAngle;
+        if (forced->bForce)
             self->angle = target;
     }
 

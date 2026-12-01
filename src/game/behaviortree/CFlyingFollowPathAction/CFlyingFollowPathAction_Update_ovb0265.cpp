@@ -124,14 +124,11 @@ u32 fn_7100387460(UnkFlyingFollow* self, f32 dt) {
     if (!record->entry || !record->entry->field_0x10)
         return 6;
     UnkFlyingPathKind* kind = record->entry->field_0x10;
-    if (kind->kind == 2 && record->field_0x10) {
-    } else {
+    if (kind->kind != 2 || !record->field_0x10) {
         // the original reads the kind again
         asm("" : "+r"(kind));
-        if (kind->kind == 4 && record->field_0x20) {
-        } else {
+        if (kind->kind != 4 || !record->field_0x20)
             return 6;
-        }
     }
     return self->field_0x50 ? 2 : 6;
 }

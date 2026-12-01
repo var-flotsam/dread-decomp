@@ -4,7 +4,7 @@ address,size,name,name_source,subsystem,status
 0x71001002c0,220,fn_71001002c0,unknown,engine/base?,O
 0x710010039c,336,fn_710010039c,unknown,unknown,O
 0x71001004ec,316,fn_71001004ec,unknown,unknown,O
-0x7100100628,268,fn_7100100628,unknown,unknown,U
+0x7100100628,268,fn_7100100628,unknown,unknown,O
 0x7100100734,208,fn_7100100734,unknown,unknown,O
 0x7100100804,792,fn_7100100804,unknown,engine/base?,U
 0x7100100b1c,676,fn_7100100b1c,unknown,engine/base?,m

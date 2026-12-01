@@ -340,10 +340,11 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
     Clean in form is measured, for hand-written code, by what a tool can see: the function's source is not in a
     generated directory and has none of the forms that are there to steer the compiler (tools/fakematch.py's
     offset casts, `volatile`, empty blocks, barriers, inlining attributes and unions that wrap a member, attributed
-    to the function they sit in, or for a union in a type of the file, the functions that reach it); generated code
-    is clean in form once its family's sampled read passed (names_report). It cannot
+    to the function they sit in, or for a union in a type of the file, the functions that reach it, and for a form
+    in an inline function of the file or of a header beside it under src/, the functions of the file that call
+    it); generated code is clean in form once its family's sampled read passed (names_report). It cannot
     see a wrong comment, a meaningless name, a struct private to one file or a form inside a shared inline
-    helper: reading does (tools/sample_review.py). Needs check.py's diff cache for where each function is
+    helper under include/: reading does (tools/sample_review.py). Needs check.py's diff cache for where each function is
     defined."""
     by_addr = {int(r["address"], 16): r for r in rows}
     out = {k: {"functions": 0, "bytes": 0} for k in QUALITIES}
