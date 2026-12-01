@@ -36,7 +36,7 @@ u32 fn_7100551b18(UnkEmmyAI_l551b18* self, const CStrId& id) {
             owner = self->owner;
         }
         void* grab = owner->field_0x260;
-        u32 result = 0;
+        u32 result = (u32)(u64)grab;
         if (grab) {
             if (!fn_710113d83c(grab))
                 return 0;
