@@ -550,6 +550,7 @@ python tools/permute.py --version 2.1.0 FILE.cpp [...]      # every registers-on
 python tools/permute.py --version 2.1.0 FILE.cpp:ADDR       # one function
 python tools/permute.py --version 2.1.0 --minor             # every NON_MATCHING(minor) file under src/
 python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/INDEX.csv
+python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts/INDEX.csv rows of these files
 ```
 
 ### `tools/drafts.py`

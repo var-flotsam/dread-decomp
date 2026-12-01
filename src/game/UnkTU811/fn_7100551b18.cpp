@@ -46,7 +46,8 @@ u32 fn_7100551b18(UnkEmmyAI_l551b18* self, const CStrId& id) {
         return result;
     }
     if (id == base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x12e]) {
-        if (!flags[1])
+        bool checkOther = flags[1];
+        if (!checkOther)
             return 0;
         UnkAnimationComponent* anim = self->owner->field_0x220;
         if (anim && fn_710117b348(anim, fn_7100cee4b8()))
