@@ -412,7 +412,7 @@ void fn_710075d748(base::reflection::CFunction* fn);
 
 // CreateNewTile's parameter types (uIdx, eTileType, then the rest from fn_710075d748).
 void fn_710075d430(base::reflection::CFunction* fn) {
-    fn->params.PushBack(fn_7100005178());
+    fn->params.PushBack(base::reflection::ValueType<u32>());
     fn->params.PushBack(&base::reflection::TypeObject<EBreakableTileType>::object);
     fn_710075d748(fn);
 }

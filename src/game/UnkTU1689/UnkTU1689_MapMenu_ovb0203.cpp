@@ -737,7 +737,7 @@ void fn_7100b46744(UnkMapMenuController_ovb0203* self, f32 dt) {
             UnkSubId_7100fc4b34 id = SubId_ovb0203(g_unk_717273e258, g_unk_7172763d88);
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
                 if (!blackboard->field_0xe8) {
-                    typed.type = fn_7100024504();
+                    typed.type = base::reflection::ValueType<base::math::CVector2D>();
                     typed.value = &value;
                     fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&id.id), &typed);
                 }
@@ -791,7 +791,7 @@ void fn_7100b42ff0(void* obj, u32 a, u32 b) {
             UnkSubId_7100fc4b34 id = SubId_ovb0203(g_unk_717273e258, g_unk_7172763d88);
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
                 if (!blackboard->field_0xe8) {
-                    typed.type = fn_7100024504();
+                    typed.type = base::reflection::ValueType<base::math::CVector2D>();
                     typed.value = &value;
                     fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&id.id), &typed);
                 }

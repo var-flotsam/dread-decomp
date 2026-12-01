@@ -30,7 +30,7 @@ UnkReflValue fn_71010dcf24(void*, char* obj, UnkReflValue* const* args) {
     void** vtable = *reinterpret_cast<void***>(target);
     reinterpret_cast<void (*)(char*, bool)>(vtable[0x348 / 8])(target, value);
     s32 zero = 0;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -59,7 +59,7 @@ UnkReflValue fn_71010dcfd0(void*, char* obj, UnkReflValue* const* args) {
         fn_710006c598(target + 0x708, &id, &v);
     }
     s32 zero = 0;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

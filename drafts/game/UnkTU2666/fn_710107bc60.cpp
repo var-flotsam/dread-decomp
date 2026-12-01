@@ -39,7 +39,7 @@ s32 fn_710107bc60(lua_State* L) {
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
                 if (!manager->field_0x968.field_0xe8) {
                     UnkTypedValue v;
-                    v.type = fn_710000abbc();
+                    v.type = base::reflection::ValueType<f32>();
                     v.value = &value;
                     fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&key), &v);
                 }

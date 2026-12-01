@@ -47,15 +47,15 @@ void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref) {
             return;
         }
     }
-    if (!fn_710009d52c(ref->type, fn_7100007f84())) {
+    if (!fn_710009d52c(ref->type, base::reflection::ValueType<base::global::CRntString>())) {
         CRntFile_Write(self->file, ref->value, reinterpret_cast<const UnkTypeInfo_b0202*>(ref->type)->field_0x18);
         return;
     }
-    UnkReflValue value = fn_71000a1774(ref, fn_7100007f84());
+    UnkReflValue value = fn_71000a1774(ref, base::reflection::ValueType<base::global::CRntString>());
     UnkValueGuard_b0202 guard = {&value};
     UnkString200 text;
     const CType* value_type = reinterpret_cast<const CType*>(value.type);
-    if (value_type && fn_710009d50c(value_type, fn_7100007f84())) {
+    if (value_type && fn_710009d50c(value_type, base::reflection::ValueType<base::global::CRntString>())) {
         const base::global::CRntString* src = nullptr;
         if (value.type)
             src = value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8

@@ -33,7 +33,7 @@ using base::reflection::UnkReflValue;
 UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x148);
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

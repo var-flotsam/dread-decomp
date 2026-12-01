@@ -120,5 +120,5 @@ void CDifficultyButton_MarkMainMenuSlotAndStoreNewUuid(UnkDifficultyButton* self
                         uuid.data[0], uuid.data[1], uuid.data[2], uuid.data[3], uuid.data[4], uuid.data[5],
                         uuid.data[6], uuid.data[7], uuid.data[8], uuid.data[9], uuid.data[10], uuid.data[11],
                         uuid.data[12], uuid.data[13], uuid.data[14], uuid.data[15]);
-    SetValue(blackboard, TableId(0x1148), DefId(g_unk_71727594b8), fn_7100007f84, CRntString(id));
+    SetValue(blackboard, TableId(0x1148), DefId(g_unk_71727594b8), base::reflection::ValueType<CRntString>, CRntString(id));
 }

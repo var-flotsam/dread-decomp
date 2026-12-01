@@ -41,13 +41,13 @@ void RegisterEEditorModeDataFlowEnum() {
     fn_7100000250(CEnumType_Destroy, &reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object), &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d55120, &reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object));
     void* a = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object).desc_0x8->field_0x30;
-    void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7101d55128.from = a;
     g_unk_7101d55128.to = b;
     g_unk_7101d55128.convert = fn_710002d7ac;
     g_unk_7101d55128.next = nullptr;
     fn_71000a16c4(&g_unk_7101d55128);
-    void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     void* d = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object).desc_0x8->field_0x30;
     g_unk_7101d55148.from = c;
     g_unk_7101d55148.to = d;

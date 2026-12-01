@@ -15,10 +15,10 @@ using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 // Plain bytes copied as one block.
 template <u32 N, u32 Align>
-struct alignas(Align) UnkBlock {
+struct alignas(Align) UnkBlock_7100eac4c8 {
     u8 bytes[N];
 
-    __attribute__((always_inline)) UnkBlock(const UnkBlock& other) { __builtin_memcpy(bytes, other.bytes, N); }
+    __attribute__((always_inline)) UnkBlock_7100eac4c8(const UnkBlock_7100eac4c8& other) { __builtin_memcpy(bytes, other.bytes, N); }
 };
 
 struct UnkObject30 {
@@ -39,14 +39,14 @@ struct UnkIdsObjectString {
     Id field_0x8;
     Id field_0x10;
     Id field_0x18;
-    UnkBlock<4, 4> field_0x20[7];
-    UnkBlock<0x14, 8> field_0x40;
+    UnkBlock_7100eac4c8<4, 4> field_0x20[7];
+    UnkBlock_7100eac4c8<0x14, 8> field_0x40;
     UnkObject30 field_0x58;
-    UnkBlock<4, 4> field_0x88;
-    UnkBlock<0xc, 8> field_0x90;
+    UnkBlock_7100eac4c8<4, 4> field_0x88;
+    UnkBlock_7100eac4c8<0xc, 8> field_0x90;
     UnkString20 field_0xa0;
-    UnkBlock<4, 4> field_0x108;
-    UnkBlock<6, 8> field_0x110;
+    UnkBlock_7100eac4c8<4, 4> field_0x108;
+    UnkBlock_7100eac4c8<6, 8> field_0x110;
 };
 using UnkCopiedRecord = UnkIdsObjectString<base::global::CStrId>;
 using UnkMovedRecord = UnkIdsObjectString<UnkMovedStrId>;

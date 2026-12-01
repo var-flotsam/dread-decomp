@@ -145,7 +145,7 @@ UnkEnumNames fn_710009b050(const UnkEnumType* type) {
             const CStrId& key = *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + 0x1958);
             const UnkAttrValue* it = attrs.Find(key);
             UnkAttrValue value = it != attrs.values + attrs.count ? *it : UnkAttrValue();
-            if (value.type && fn_710009d50c(value.type, fn_7100009658()))
+            if (value.type && fn_710009d50c(value.type, base::reflection::ValueType<CStrId>()))
                 name.id = *static_cast<const CStrId*>(value.Value());
         }
         PushBack(&names, UnkEnumName{name.id, type->values[i]});

@@ -15,7 +15,7 @@ bool fn_71000e6ce0(UnkVersionEntry* self, u16* major, u16* minor) {
     UnkReflValue v = CType_GetAttributeValue(self, base::reflection::attr::Version());
     bool ok = false;
     const base::reflection::CType* type = reinterpret_cast<const base::reflection::CType*>(v.type);
-    if (type && fn_710009d50c(type, fn_7100005178())) {
+    if (type && fn_710009d50c(type, base::reflection::ValueType<u32>())) {
         u32 version = *base::reflection::refl_ArgValue<u32>(&v);
         if (major)
             *major = version >> 16;

@@ -20,7 +20,7 @@ extern char g_unk_717271a068[];
 void CDemolitionBlockComponent_InitStatics() {
     InitHeaderIds(&g_unk_717271a0b0.ids);
     InitId(&g_unk_717271a038, "DEMOLITIONBLOCK");
-    InitProperty(&g_unk_717271a040, g_unk_7101a70508, g_unk_71726db788, "Used", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_717271a040, g_unk_7101a70508, g_unk_71726db788, "Used", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71007b16c0, fn_71007afa60);
     fn_71007afadc();
     fn_710009ec00(g_unk_717271a068, g_unk_717271a0b0.field_0x20);

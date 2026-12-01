@@ -91,7 +91,7 @@ bool fn_710064ba50(UnkQuetzoaDodgeAI_A3_b76* self, const u32* message) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
         }

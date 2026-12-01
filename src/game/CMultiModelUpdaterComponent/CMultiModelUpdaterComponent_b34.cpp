@@ -37,7 +37,7 @@ struct CMultiModelUpdaterComponent {
     UnkModelRegistry* registry;  // 0xa0
 };
 
-void fn_71007937f0(CMultiModelUpdaterComponent* self) {
+void CCharClassMultiModelUpdaterComponent_Destroy(CMultiModelUpdaterComponent* self) {
     self->vtable = g_unk_7101a6f6b8 + 2;
     UnkModelTable* table = &self->table;
     fn_71000db40c(reinterpret_cast<UnkIdTable<UnkFilePathReleasedStrId>*>(table));

@@ -177,7 +177,7 @@ static inline UnkReflTypedPtr Target(UnkTunableFieldHandle* field, const UnkType
 UnkResolvedValue fn_7100ad8238(const UnkTypedRef* object, void* a, u32 b) {
     const UnkReflPath_ad8238* path = static_cast<const UnkReflPath_ad8238*>(a);
     UnkAnyValue_ad8238 step = path->steps[b];
-    CStrId name = *step.As<CStrId, fn_7100009658>();
+    CStrId name = *step.As<CStrId, base::reflection::ValueType<CStrId>>();
     const CType* type = object->type;
     UnkClassFields_ad8238* cls = type && IsClass(type) ? (UnkClassFields_ad8238*)type : nullptr;
     UnkClassField_ad8238* field = FindField(cls, name.data->Key());

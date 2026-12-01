@@ -18,7 +18,7 @@ extern UnkPropertyName g_unk_717270b8c0 __attribute__((visibility("hidden")));  
 
 struct UnkVector3_b55;
 
-void fn_71006eb628(UnkXParasiteAI* self, UnkVector3_b55* position) {
+void CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(UnkXParasiteAI* self, UnkVector3_b55* position) {
     CBlackboard* blackboard = &self->blackboard;
     bool* locked = &blackboard->field_0xe8;
     self->field_0x146f0 = 0;
@@ -27,14 +27,14 @@ void fn_71006eb628(UnkXParasiteAI* self, UnkVector3_b55* position) {
     bool flag = true;
     if (CBlackboard::CSection* section = fn_71010472e0(&self->blackboard, g_unk_71726b7cb8)) {
         if (!*locked) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &flag;
             fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&g_unk_717270b8e0), &v);
         }
     }
     if (CBlackboard::CSection* section = fn_71010472e0(&self->blackboard, g_unk_71726b7cb8)) {
         if (!*locked) {
-            v.type = fn_71000246e4();
+            v.type = base::reflection::ValueType<base::math::CVector3D>();
             v.value = position;
             fn_7100332c80(section, &g_unk_717270b8c0, &v);
         }

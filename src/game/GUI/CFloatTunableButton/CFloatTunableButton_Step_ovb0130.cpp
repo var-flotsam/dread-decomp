@@ -85,7 +85,7 @@ void CFloatTunableButton_StepTunableValue(UnkFloatTunableButton_ovb0130* self, s
         if (self->field) {
             UnkTypedPtr_ovb0130 obj = {object->vf_0x0(), object};
             UnkReflField* field = self->field;
-            UnkTypedPtr_ovb0130 value = {fn_710000abbc(), &self->value};
+            UnkTypedPtr_ovb0130 value = {base::reflection::ValueType<f32>(), &self->value};
             SetReflectedFieldValue(field, reinterpret_cast<const UnkReflFieldObject*>(&obj),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         }

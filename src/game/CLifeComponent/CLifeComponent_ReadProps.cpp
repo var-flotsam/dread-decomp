@@ -44,7 +44,7 @@ static inline __attribute__((always_inline)) void* PickArg_lcr(UnkValueSource_lc
 
 static inline __attribute__((always_inline)) UnkReflValue ReturnOne_lcr(s32& one) {
     one = 1;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;
