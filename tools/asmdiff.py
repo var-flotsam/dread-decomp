@@ -29,14 +29,14 @@ As a library: diff_object(obj_path, original, strict=False) -> list[FunctionResu
               check_relocs(result, original, resolve) -> RelocReport
 With strict=True (what the generators use) a function whose bytes match is also checked for
 its relocation targets: its symbols are demangled with llvm-cxxfilt (one call per object,
-object_resolver) and resolved through fn_/g_unk_<addr> names in any namespace or through the
-functions the object itself defines; a wrong target lands in FunctionResult.reloc_mismatches
+object_resolver) and resolved through fn_/g_unk_<addr> names in any namespace, the globals
+data/global_names.csv names (tools/dread/global_names.py) or the functions the object itself defines; a wrong target lands in FunctionResult.reloc_mismatches
 and makes `matching` False (bytes_match stays True). Without strict the caller runs
 check_relocs itself, as check.py does with its data/functions/ names as a further source.
 The command line resolves symbols as check.py does (demangled fn_/g_unk_ names, unique
 data/functions/ names) and prints a RELOC line under each matching function with a wrong target;
 without check.py's tools (the toolchain modules) it demangles on its own, and without
-llvm-cxxfilt it says so on stderr and resolves plain fn_/g_unk_ symbol names only.
+llvm-cxxfilt it says so on stderr and resolves plain fn_/g_unk_ symbol names (and named globals) only.
 
 Disassembly printed with -v is for discussion only. Never write it into
 tracked files.
@@ -61,6 +61,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "recon"))
 import hostenv  # noqa: E402
 from image import BASE, R_AARCH64_RELATIVE, Image  # noqa: E402
+from dread import global_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME_RE = re.compile(r"fn_([0-9a-fA-F]{10})")
@@ -68,6 +69,15 @@ NAME_RE = re.compile(r"fn_([0-9a-fA-F]{10})")
 # noret::, base::), as opposed to one that merely mentions an address (Unk_fn_<addr>::...).
 # unk_<addr> is the older spelling of g_unk_<addr>.
 TARGET_RE = re.compile(r"^(?:\w+::)*(?:fn|g_unk|unk)_([0-9a-f]{10})$")
+
+
+def name_address(name: str) -> int | None:
+    """The original address a name spells by itself: fn_/g_unk_/unk_<addr> in any namespace (TARGET_RE), or a
+    global data/global_names.csv names (tools/dread/global_names.py). `name` is demangled, parameters left out."""
+    m = TARGET_RE.match(name)
+    return int(m.group(1), 16) if m else global_names.address(name)
+
+
 QUALIFIERS = re.compile(r"(\s*(const|volatile|&&|&))+$")
 
 # relocation type -> bits of the instruction that are *kept* when comparing
@@ -354,16 +364,17 @@ def target_resolver(full_names: dict[str, str], defined: dict[str, int], fallbac
     In order: a function the object itself defines (`defined`: symbol -> the address its diff
     used, so a call into the same object checks against that function), the symbol's demangled
     name (`full_names`, else the symbol itself) with its parameter list stripped when it is
-    fn_<addr>/g_unk_<addr>/unk_<addr> in any namespace (TARGET_RE), then fallback(name) on that
-    stripped name (check.py: a name unique in data/functions/).
+    fn_<addr>/g_unk_<addr>/unk_<addr> in any namespace (TARGET_RE) or a global data/global_names.csv
+    names (name_address), then fallback(name) on that stripped name (check.py: a name unique in
+    data/functions/).
     """
     def resolve(sym: str) -> int | None:
         if sym in defined:
             return defined[sym]
         name = strip_params(full_names.get(sym, sym))
-        m = TARGET_RE.match(name)
-        if m:
-            return int(m.group(1), 16)
+        hit = name_address(name)
+        if hit is not None:
+            return hit
         return fallback(name) if fallback else None
     return resolve
 
@@ -446,10 +457,10 @@ def name_aliases(name: str) -> list[str]:
 
 
 def default_resolve(symbol: str) -> int | None:
-    """fn_<addr> / g_unk_<addr> / unk_<addr> symbols (plain C names) -> address, without llvm-cxxfilt;
-    object_resolver and check.py's resolver also demangle."""
-    m = TARGET_RE.match(symbol)
-    return int(m.group(1), 16) if m else None
+    """fn_<addr> / g_unk_<addr> / unk_<addr> symbols and the globals data/global_names.csv names at global
+    scope (plain C names) -> address, without llvm-cxxfilt; object_resolver and check.py's resolver also
+    demangle."""
+    return name_address(symbol)
 
 
 def check_relocs(res: FunctionResult, original: Original, resolve=default_resolve) -> RelocReport:

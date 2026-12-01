@@ -67,8 +67,9 @@ Usage:
                                                     # called or in a type's name (CI runs this on pull
                                                     # requests); growth of identical extra copies (multi-file
                                                     # symbols, extra copies) only warns, unless --strict
-<ref>'s files are read with today's names for the functions data/names.csv has named, renamed or taken back
-since (tools/rename.py), so a rename or a revert by itself adds and removes nothing.
+<ref>'s files are read with today's names for the functions data/names.csv and the globals
+data/global_names.csv have named, renamed or taken back since (tools/rename.py, tools/rename_global.py), so a
+rename or a revert by itself adds and removes nothing.
 
 Standard library and git only, no game data, so CI can run it. <ref>'s files are read with one
 `git cat-file --batch` over `git ls-tree -r --name-only <ref>` (the same bytes `git show
@@ -97,11 +98,13 @@ SUFFIXES = (".cpp", ".cc", ".cxx", ".h", ".hpp")
 
 
 def symbol_pattern() -> re.Pattern:
-    """The names this tool tracks: fn_/g_unk_ placeholders, and the free functions data/names.csv has given a
-    name (tools/rename.py), so a renamed function keeps its one declaration under the same ratchet."""
+    """The names this tool tracks: fn_/g_unk_ placeholders, the free functions data/names.csv has given a
+    name (tools/rename.py) and the globals data/global_names.csv names (tools/rename_global.py), so a renamed
+    function or global keeps its one declaration under the same ratchet."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from dread import names
-    chosen = sorted({n for r in names.read() for q, n in [names.split(r["name"])] if not q})
+    from dread import global_names, names
+    chosen = sorted({n for r in names.read() for q, n in [names.split(r["name"])] if not q}
+                    | {names.split(r["name"])[1] for r in global_names.read()})
     return re.compile("|".join([r"(?:fn|g_unk)_[0-9a-f]{10}"] + [rf"\b{re.escape(n)}\b" for n in chosen]))
 
 
@@ -540,10 +543,23 @@ def as_renamed(files: dict[str, str], renames: dict[str, str]) -> dict[str, str]
     return {p: pattern.sub(lambda m: renames[m.group(0)], t) for p, t in files.items()}
 
 
-def base_names(ref: str) -> list[dict]:
-    """The rows of data/names.csv at a git ref (none when the ref has no such file)."""
+def global_renames_since(base_rows: list[dict], cur_rows: list[dict]) -> dict[str, str]:
+    """renames_since for the globals data/global_names.csv names (their placeholder is g_unk_<addr>)."""
+    from dread import global_names, names
+
+    def idents(rows: list[dict]) -> dict[int, str]:
+        return {int(r["address"], 16): names.split(r["name"])[1] for r in rows}
+
+    was, now = idents(base_rows), idents(cur_rows)
+    return {old: new for a in sorted(set(was) | set(now))
+            for old, new in [(was.get(a, global_names.placeholder(a)), now.get(a, global_names.placeholder(a)))]
+            if old != new}
+
+
+def base_names(ref: str, path: str = "data/names.csv") -> list[dict]:
+    """The rows of data/names.csv (or another map, `path`) at a git ref (none when the ref has no such file)."""
     try:
-        text = git("show", f"{ref}:data/names.csv").decode("utf-8")
+        text = git("show", f"{ref}:{path}").decode("utf-8")
     except subprocess.CalledProcessError:
         return []
     return list(csv.DictReader(io.StringIO(text, newline="")))
@@ -834,8 +850,10 @@ def main() -> int:
         cur_types = definition_type_differences(cur_files, cur)
         base_files = tree_files(args.base) if args.base else None
         if args.base:
-            from dread import names
-            base_files = as_renamed(base_files, renames_since(base_names(args.base), names.read()))
+            from dread import global_names, names
+            base_files = as_renamed(base_files, {
+                **renames_since(base_names(args.base), names.read()),
+                **global_renames_since(base_names(args.base, "data/global_names.csv"), global_names.read())})
         base = Report(base_files) if args.base else None
         base_defs = definition_mismatches(base_files, base) if args.base else {}
         base_types = definition_type_differences(base_files, base) if args.base else {}

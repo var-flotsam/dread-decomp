@@ -150,7 +150,7 @@ Recover which translation unit each address of main's .data and .bss belongs to,
 
 ```sh
 python tools/data_map.py --version 2.1.0        # scan the original, write data/data_map.csv, print the evidence
-python tools/data_map.py --address 7101a1e1b8   # the unit of a data address (reads data/ only)
+python tools/data_map.py --address 7101a1e1b8   # the unit of a data address (reads data/ only); also
 ```
 
 ### `tools/callgraph.py`
@@ -444,6 +444,19 @@ python tools/rename.py 0x7100219588 ... --dry-run    # what would change, nothin
 python tools/rename.py --revert 0x7100219588 --reason "the code does not support the name" [--dry-run]
 python tools/rename.py --check                       # the map is valid, applied and complete; exit 1 if not
 python tools/rename.py --list                        # the map
+```
+
+### `tools/rename_global.py`
+
+Give a global a readable name: the global name map (data/global_names.csv) and every hand-written use.
+
+```sh
+python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "(1, 1, 1) in .rodata, copied as a scale"
+python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "..." --dry-run   # nothing written
+python tools/rename_global.py ADDR NAME --source string --reason "..."  # named by a string the code uses
+python tools/rename_global.py --revert 0x71016477a8 --reason "the code does not support the name" [--dry-run]
+python tools/rename_global.py --check                # the map is valid and applied; exit 1 if not
+python tools/rename_global.py --list                 # the map
 ```
 
 ### `tools/name_batch.py`

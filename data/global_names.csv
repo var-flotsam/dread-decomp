@@ -1,0 +1,2 @@
+address,name,name_source,reason
+0x71016477a8,g_vector3d_one,inferred,"three floats (1, 1, 1) in .rodata just after the zero vectors; the default scale several units copy"

@@ -1254,9 +1254,9 @@ def main() -> int:
     mangled = {d: m for m, d in demangled.items()}
 
     def resolve(name: str) -> int | None:
-        m = asmdiff.TARGET_RE.match(asmdiff.strip_params(name))
-        if m:
-            return int(m.group(1), 16)
+        hit = asmdiff.name_address(asmdiff.strip_params(name))
+        if hit is not None:
+            return hit
         if name.split("(")[0] in import_by_name:
             return import_by_name[name.split("(")[0]]
         return data_imports.get(mangled.get(name, name))
