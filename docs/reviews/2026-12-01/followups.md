@@ -51,9 +51,9 @@ when the list is empty.
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise. Several near-miss
   pull requests stalled on this on 2026-12-01 because their brief said to skip `check.py`.
 - **Parked, unpushed work** in two worktrees (verify before use; notes in `build/reflread/RESUME.md`):
-  - `C:/Users/michaelsoft/repos/dread-wt-reflread-e`, branch `claude/refl-component-members`: `CComponent`'s
+  - `%USERPROFILE%/repos/dread-wt-reflread-e`, branch `claude/refl-component-members`: `CComponent`'s
     owner, last update time and debug flag. Frees nothing alone; the next blocker is `CActorComponent`'s pad.
-  - `C:/Users/michaelsoft/repos/dread-wt-reflread-f`, branch `claude/refl-filter-members`: `CFilter`'s name,
+  - `%USERPROFILE%/repos/dread-wt-reflread-f`, branch `claude/refl-filter-members`: `CFilter`'s name,
     and a `gen_classes.py` rule that stops padding a base's trailing gap when every derived class's first
     member lands there by alignment (17 pads removed, one blocking 95 functions). Needs `gen_reflection`,
     `verify.py` and the census.
