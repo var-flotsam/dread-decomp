@@ -8,7 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CGameObject.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCameraCtrl_ovb0049;

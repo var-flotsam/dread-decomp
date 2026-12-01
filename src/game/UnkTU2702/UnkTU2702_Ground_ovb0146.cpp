@@ -3,7 +3,7 @@
 // up axis) before it is handed to the movement. Names and layouts are placeholders.
 #include "base/UnkMatrix44.h"
 #include "game/CCharacterMovement.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 

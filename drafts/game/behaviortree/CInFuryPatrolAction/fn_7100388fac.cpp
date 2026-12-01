@@ -18,7 +18,7 @@
 #include "game/UnkTU1728.h"
 #include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -86,7 +86,7 @@ struct UnkPatrolListener_l388fac {
     void** vtable;
     UnkPatrolAction_l388fac* owner;  // 0x8
     void (*callback)(UnkPatrolAction_l388fac*);  // 0x10
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 struct UnkPatrolAction_l388fac {
@@ -191,7 +191,7 @@ void fn_7100388fac(UnkPatrolAction_l388fac* self) {
 
     self->listener.owner = self;
     self->listener.callback = fn_710038a260;
-    if (UnkWeakHandle* l = self->listener.link) {
+    if (WeakHandle* l = self->listener.link) {
         if (UnkWeakTarget* target = l->target) {
             fn_710117b3f0(target, &self->listener);
             l = self->listener.link;

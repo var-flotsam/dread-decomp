@@ -12,7 +12,7 @@
 #include "game/UnkGunBeam_ovb0070.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkDesc_SpitSend;

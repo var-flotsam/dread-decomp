@@ -43,7 +43,7 @@ bool fn_71006eb590(UnkXParasiteAI* self) {
 // +0x2c0 is copied to +0x2bc, the object's component at +0x240 is told (vtable slot 0x410), the link is
 // dropped and the flag at +0x147b9 set; without one, fn_71006e892c runs instead.
 void fn_71006ea160(UnkXParasiteAI* self) {
-    UnkWeakHandle* link = self->link;
+    WeakHandle* link = self->link;
     if (!link || !link->target) {
         fn_71006e892c(self);
         return;
@@ -57,7 +57,7 @@ void fn_71006ea160(UnkXParasiteAI* self) {
     }
     if (object->listener)
         object->listener->Notify(self);
-    if (UnkWeakHandle* l = self->link) {
+    if (WeakHandle* l = self->link) {
         if (--l->ref_count == 0)
             l->vf_0x10();
         self->link = nullptr;

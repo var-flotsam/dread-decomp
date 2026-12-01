@@ -12,7 +12,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,7 +31,7 @@ struct UnkMovement2_ovb0048;
 UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self);
 
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_710082efe8(UnkWeakTarget* self, WeakHandle** out);
 
 struct UnkUsable_laa0810;
 void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, CStrId* animation_id);
@@ -130,7 +130,7 @@ struct UnkUsableListener_laa030c {
     void** vtable;
     UnkUsable_laa030c* context;            // 0x8
     void (*callback)(UnkUsable_laa030c*);  // 0x10
-    UnkWeakHandle* link;                   // 0x18
+    WeakHandle* link;                   // 0x18
 };
 
 struct UnkUsable_laa030c {
@@ -202,10 +202,10 @@ void fn_7100aa030c(UnkUsable_laa030c* self) {
         UnkUsableListener_laa030c* listener = &self->listener;
         listener->context = self;
         listener->callback = fn_7100aa4780;
-        if (UnkWeakHandle* link = self->listener.link) {
+        if (WeakHandle* link = self->listener.link) {
             if (UnkWeakTarget* target = link->target)
                 fn_7100a2d4d0(target, listener);
-            if (UnkWeakHandle* p = self->listener.link) {
+            if (WeakHandle* p = self->listener.link) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->listener.link = nullptr;

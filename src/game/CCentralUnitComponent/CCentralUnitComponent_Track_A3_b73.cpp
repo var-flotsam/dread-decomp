@@ -7,7 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU437.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using UnkRef = base::UnkRefPtrMember;
@@ -44,10 +44,10 @@ u32 fn_7100773b74(UnkCentralUnitTrack_A3_b73* self, void* other) {
                 char* obj = static_cast<char*>(target->field_0x10);
                 if (UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(obj + 0x220)) {
                     void* link = self->link;
-                    if (UnkWeakHandle* handle = self->handle.handle) {
+                    if (WeakHandle* handle = self->handle.handle) {
                         if (UnkWeakTarget* t = handle->target)
                             fn_710117b3f0(t, link);
-                        if (UnkWeakHandle* p = self->handle.handle) {
+                        if (WeakHandle* p = self->handle.handle) {
                             if (--p->ref_count == 0)
                                 p->vf_0x10();
                             self->handle.handle = nullptr;

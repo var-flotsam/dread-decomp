@@ -4,7 +4,7 @@
 // handle is replaced by a fresh one and the state becomes 2. When no entry is found the result is
 // the default value.
 #include "base/UnkRefHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The handle an entry refers to (base::UnkRefCounted's layout); its target, the entry's owner, is at +0x10.

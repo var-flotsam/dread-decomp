@@ -19,7 +19,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRecord_54715c;

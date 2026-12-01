@@ -1,7 +1,7 @@
 // Unit 1519: helpers of an object that follows a target (placeholders for names and layouts): the
 // detach of its effect and the constructor holding weak handles of two targets.
 #include "game/UnkTU132.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkFollowOwner_b0151 {
@@ -32,16 +32,16 @@ extern char g_unk_7101a8b8a0[];
 
 struct UnkFollowPair_b0151 {
     void* vtable;
-    UnkWeakHandle* first;  // 0x8
-    UnkWeakHandle* second;  // 0x10
+    WeakHandle* first;  // 0x8
+    WeakHandle* second;  // 0x10
     u64 field_0x18;
 };
 
 // Takes a counted reference into an empty slot.
-static inline void SetRef_b0151(UnkWeakHandle** slot, UnkWeakHandle* p) {
+static inline void SetRef_b0151(WeakHandle** slot, WeakHandle* p) {
     if (p) {
         ++p->ref_count;
-        if (UnkWeakHandle* old = *slot) {
+        if (WeakHandle* old = *slot) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }
@@ -52,11 +52,11 @@ static inline void SetRef_b0151(UnkWeakHandle** slot, UnkWeakHandle* p) {
 // Holds the weak handles of two targets (and a word).
 void fn_7100a0ed5c(UnkFollowPair_b0151* self, UnkWeakTarget* first, UnkWeakTarget* second, u64 value) {
     self->vtable = g_unk_7101a8b8a0 + 0x10;
-    UnkWeakHandle* handle = GetWeakHandle(first);
-    self->first = {};
+    WeakHandle* handle = GetWeakHandle(first);
+    __builtin_memset(&self->first, 0, sizeof(self->first));
     SetRef_b0151(&self->first, handle);
     handle = GetWeakHandle(second);
-    self->second = {};
+    __builtin_memset(&self->second, 0, sizeof(self->second));
     SetRef_b0151(&self->second, handle);
     self->field_0x18 = value;
 }

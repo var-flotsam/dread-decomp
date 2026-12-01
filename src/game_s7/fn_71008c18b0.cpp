@@ -1,13 +1,11 @@
 // Copies of fn_7100572360 (src/game_s2/fn_7100572360.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71008c18b0, fn_7100217bb0.
 // Static initialiser of the unit of the EEmmyAlertLevel, EGrabEmmySamusQTEMode.
 #include "../game_s7/UnkStaticInitS7.h"
+#include "UnkStatics_7100572360.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100572360 {
-    HeaderIds ids;
-};
 extern UnkStatics_7100572360 g_unk_71727306e0 __attribute__((visibility("hidden")));
 extern UnkStatics_7100572360 g_unk_716e599400 __attribute__((visibility("hidden")));
 enum class EDamageType : u32;

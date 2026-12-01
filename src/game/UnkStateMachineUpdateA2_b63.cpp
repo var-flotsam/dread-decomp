@@ -16,7 +16,7 @@
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkManager_71726af468.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -440,14 +440,14 @@ template <u32 Offset>
 struct UnkSmLinked_A2_b63 {
     u8 pad_0x0[Offset - 0x40];
     u8 link_a[0x18];
-    UnkWeakHandle* handle_a;
+    WeakHandle* handle_a;
     u8 link_b[0x18];
-    UnkWeakHandle* handle_b;
+    WeakHandle* handle_b;
     UnkSmMachine_A2_b63 machine;
 };
 
-static inline void Unlink_A2_b63(UnkWeakHandle** slot, void* link) {
-    if (UnkWeakHandle* handle = *slot) {
+static inline void Unlink_A2_b63(WeakHandle** slot, void* link) {
+    if (WeakHandle* handle = *slot) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(slot);

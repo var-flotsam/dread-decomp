@@ -19,7 +19,7 @@
 #include "game/UnkTU99.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkMask.h"
 #include "base/UnkVtableList.h"
@@ -63,8 +63,8 @@ struct UnkCreditsMode_ovb0070 {
     u8 pad_0x80[0x10];
     base::UnkVtableList<UnkCreditsNode_ovb0070> lines;  // 0x90, the list of lines
     u8 pad_0xc0[0x9b0];
-    UnkWeakHandle* field_0xa70;
-    UnkWeakHandle* field_0xa78;
+    WeakHandle* field_0xa70;
+    WeakHandle* field_0xa78;
 };
 static_assert(__builtin_offsetof(UnkCreditsMode_ovb0070, field_0xa70) == 0xa70, "layout");
 

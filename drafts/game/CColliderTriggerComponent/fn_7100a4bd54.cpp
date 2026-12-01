@@ -14,7 +14,7 @@
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCollisionObject;

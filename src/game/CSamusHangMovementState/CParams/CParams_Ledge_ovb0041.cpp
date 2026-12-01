@@ -5,7 +5,7 @@
 // values at the start of the hang (+0x1c8) and at the last grab (+0x1d4, taken when the grab at +0x2b0 ends),
 // latching a flag per axis once the input leaves its start value. Names and layouts are placeholders.
 #include "base/UnkSList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHangListenersTag_ovb0041;

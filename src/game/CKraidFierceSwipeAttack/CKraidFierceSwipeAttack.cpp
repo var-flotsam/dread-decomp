@@ -1,7 +1,7 @@
 // CKraidFierceSwipeAttack (reflection: size 0x58): its move assignment (fn_71005f4bb8). It copies the plain
 // words first and tests for self-assignment only before sharing the listener owner's weak handle.
 // Near copy of fn_71006338dc (src/game/CPoisonFlyDiveAttack/CPoisonFlyDiveAttack.cpp).
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkBlock32_71005f4bb8 {
     u64 field_0x0;
@@ -22,7 +22,7 @@ struct CKraidFierceSwipeAttack_View {
     u64 field_0x30;
     void** listener_vtable;
     UnkWords_71005f4bb8 field_0x40;
-    UnkWeakHandle* field_0x50;
+    WeakHandle* field_0x50;
 };
 
 CKraidFierceSwipeAttack_View* fn_71005f4bb8(CKraidFierceSwipeAttack_View* self, const CKraidFierceSwipeAttack_View* other) {

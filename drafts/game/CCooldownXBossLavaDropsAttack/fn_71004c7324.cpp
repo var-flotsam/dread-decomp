@@ -10,7 +10,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -26,7 +26,7 @@ struct UnkLavaDrop_l4c7324 {
     u8 pad_0x8[0x8];
     StringPoolEntry* name;  // 0x10
     u8 pad_0x18[0x18];
-    UnkWeakHandle* handle;  // 0x30
+    WeakHandle* handle;  // 0x30
     bool pending;  // 0x38
     u8 pad_0x39[0x7];
 };

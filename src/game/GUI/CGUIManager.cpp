@@ -25,7 +25,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTag_71011b69d8.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "UnkClone.h"
 
@@ -44,10 +44,10 @@ extern const base::global::CStrId g_unk_7172a0d0d0 __attribute__((visibility("hi
 // fn_71011bc0b0), the objects added since the last update (+0xa0) and references to objects to
 // report to fn_71011b57c4 afterwards (+0xc8).
 struct UnkWeakRef_71011b51c4 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
     ~UnkWeakRef_71011b51c4() {
-        if (UnkWeakHandle* p = ptr) {
+        if (WeakHandle* p = ptr) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -172,18 +172,18 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
 
 // The two weak references the root keeps: the focused object (+0x230) and the container the
 // focus is kept inside (+0x238).
-static inline UnkWeakHandle*& FocusRef(UnkGuiRoot* root) {
-    return *reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<char*>(root) + 0x230);
+static inline WeakHandle*& FocusRef(UnkGuiRoot* root) {
+    return *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x230);
 }
-static inline UnkWeakHandle* ScopeRef(UnkGuiRoot* root) {
-    return *reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<char*>(root) + 0x238);
+static inline WeakHandle* ScopeRef(UnkGuiRoot* root) {
+    return *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x238);
 }
-static inline UnkGuiDisplayObject* TargetOf(UnkWeakHandle* h) {
+static inline UnkGuiDisplayObject* TargetOf(WeakHandle* h) {
     return reinterpret_cast<UnkGuiDisplayObject*>(h->target);
 }
 
 void fn_71011b6bbc(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool value) {
-    UnkWeakHandle* cur = FocusRef(root);
+    WeakHandle* cur = FocusRef(root);
     if ((cur ? TargetOf(cur) : nullptr) == object)
         return;
     if (cur && TargetOf(cur)) {
@@ -193,9 +193,9 @@ void fn_71011b6bbc(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool value) {
         fn_71011b6e0c(root, &ev);
         fn_7101202488(&ev);
     }
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (object && fn_71011cde14(object)->field_0x3e && object->field_0x181) {
-        UnkWeakHandle* scope = ScopeRef(root);
+        WeakHandle* scope = ScopeRef(root);
         UnkGuiDisplayObject* container = scope ? TargetOf(scope) : nullptr;
         if (container && container != object) {
             if (!fn_710009d50c(container->GetClass(), fn_71011d7b84()))
@@ -220,8 +220,8 @@ assign:
 // Points the weak reference at +0x260 at `object`. When `notify` is set the old object is told it
 // lost it (event 0x1a) and the new one that it got it (event 0x19, unless the flag at +0x258 is set).
 void fn_71011b732c(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool notify) {
-    UnkWeakHandle*& ref = *reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<char*>(root) + 0x260);
-    UnkWeakHandle* cur = ref;
+    WeakHandle*& ref = *reinterpret_cast<WeakHandle**>(reinterpret_cast<char*>(root) + 0x260);
+    WeakHandle* cur = ref;
     if ((cur ? TargetOf(cur) : nullptr) == object)
         return;
     if (notify && cur && TargetOf(cur)) {
@@ -231,7 +231,7 @@ void fn_71011b732c(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool notify) {
         fn_71011b6e0c(root, &ev);
         fn_7101202488(&ev);
     }
-    UnkWeakHandle* handle = object ? GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object)) : nullptr;
+    WeakHandle* handle = object ? GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object)) : nullptr;
     AssignRef(&ref, handle);
     if (notify && handle && TargetOf(handle) && !*(reinterpret_cast<bool*>(root) + 0x258)) {
         s32 kind = 0x19;

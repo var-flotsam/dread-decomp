@@ -9,7 +9,7 @@
 #include "game/CSabotoruTurnInDoorAttack.h"
 #include "game/UnkAttack.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
@@ -39,12 +39,12 @@ struct UnkSabotoruAttack_A3_b73 {
 
 // Takes `link` off the class the attack's handle still refers to, and drops the handle.
 static inline void UnhookTrackLink_A3_b73(UnkSabotoruAttack_A3_b73* self, UnkSabotoruTrackLink_A3_b73* link) {
-    UnkWeakHandle* handle = self->handle.handle;
+    WeakHandle* handle = self->handle.handle;
     if (!handle)
         return;
     if (UnkWeakTarget* target = handle->target)
         fn_710117b3f0(target, link);
-    if (UnkWeakHandle* p = self->handle.handle) {
+    if (WeakHandle* p = self->handle.handle) {
         if (--p->ref_count == 0)
             p->vf_0x10();
         self->handle.handle = nullptr;

@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CRinkaUnitComponent.h"
 #include "game/UnkComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRinkaPair_b68a4 {

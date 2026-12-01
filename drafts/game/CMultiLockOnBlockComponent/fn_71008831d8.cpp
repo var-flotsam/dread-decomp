@@ -9,7 +9,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLockOnTarget_A5_b68 {
@@ -19,7 +19,7 @@ struct UnkLockOnTarget_A5_b68 {
 
 UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, UnkWeakHandle** out);
+void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 u32 fn_7100883d84(char* p0, char* p1);
 
 struct UnkClone_fn_710082d0ac;
@@ -57,7 +57,7 @@ struct UnkMultiLockOnListener_l8831d8 {
     void** vtable;
     void* context;                    // 0x8
     u32 (*callback)(char*, char*);    // 0x10
-    UnkWeakHandle* link;              // 0x18
+    WeakHandle* link;              // 0x18
 };
 
 struct UnkMultiLockOnBlock_l8831d8 {
@@ -116,10 +116,10 @@ void fn_71008831d8(UnkMultiLockOnBlock_l8831d8* self, f32 dt) {
         UnkMultiLockOnListener_l8831d8* listener = &self->listener;
         listener->context = self;
         listener->callback = fn_7100883d84;
-        if (UnkWeakHandle* link = listener->link) {
+        if (WeakHandle* link = listener->link) {
             if (UnkWeakTarget* target = link->target)
                 fn_7100a2d4d0(target, listener);
-            if (UnkWeakHandle* p = listener->link) {
+            if (WeakHandle* p = listener->link) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 listener->link = nullptr;

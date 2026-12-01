@@ -35,7 +35,7 @@
 #include "game/UnkTU432.h"
 #include "game/UnkTU604.h"
 #include "game/UnkTUProperty.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -670,7 +670,7 @@ struct UnkSlotArray;
 struct UnkTag_710031da18;
 
 struct UnkSpawnHandlePtr_ovb0065 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 };
 
 struct UnkSpawnGroupList_ovb0065 {
@@ -682,8 +682,8 @@ void fn_710111aeb8(UnkSpawnGroupList_ovb0065* self);
 
 // A reference held for the duration of the add.
 struct UnkSpawnHandleRef_ovb0065 {
-    UnkWeakHandle* p;
-    UnkSpawnHandleRef_ovb0065(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkSpawnHandleRef_ovb0065(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -705,17 +705,18 @@ void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    UnkWeakHandle** slot = &v.data[v.count].p;
-    *slot = {};
-    UnkWeakHandle* p = ref.p;
+    // The slot is written bitwise: the original reloads the count after the writes.
+    WeakHandle** slot = &v.data[v.count].p;
+    __builtin_memset(slot, 0, sizeof(*slot));
+    WeakHandle* p = ref.p;
     if (*slot != p) {
         if (p)
             ++p->ref_count;
-        if (UnkWeakHandle* old = *slot) {
+        if (WeakHandle* old = *slot) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }
-        *slot = p;
+        __builtin_memcpy(slot, &p, sizeof(p));
     }
     ++v.count;
 }
@@ -803,7 +804,7 @@ void fn_710111b31c(UnkSpawnGroupTrigger_ovb0065* self, UnkCollectList_ovb0065* l
             list->count = 1;
         } else {
             list->tail->next = node;
-            node->next = nullptr;
+            __builtin_memset(&node->next, 0, sizeof(node->next));
             list->tail = node;
             ++list->count;
         }

@@ -5,7 +5,7 @@
 #include "game/CDroppableComponent.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 extern void* g_unk_7101a86478[];
 extern void* g_unk_7101a85cd8[];

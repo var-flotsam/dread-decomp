@@ -1,16 +1,12 @@
 // Copies of fn_71002d4770 (src/game/animtree/CAnimatedNodeDef/fn_71002d4770.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100a7dd80, fn_71009b6e00, fn_71009c68e0.
 // Static initialiser of the unit of the animtree::CAnimatedNodeDef::EAnimNodeType.
 #include "../../game_s7/UnkStaticInitS7.h"
+#include "../../game_s7/UnkStatics_71002d4770.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71002d4770 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_71002d4770 g_unk_7172750198 __attribute__((visibility("hidden")));
 extern UnkStatics_71002d4770 g_unk_717273f0b8 __attribute__((visibility("hidden")));
 extern UnkStatics_71002d4770 g_unk_717273d180 __attribute__((visibility("hidden")));

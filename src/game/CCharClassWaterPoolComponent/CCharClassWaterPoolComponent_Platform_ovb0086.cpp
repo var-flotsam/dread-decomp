@@ -16,7 +16,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkWaterPoolPlatform_b0086.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A callback set element as the iterator's cached value holds it (the UnkCallbackSetElem of
@@ -114,7 +114,7 @@ struct UnkWaterPoolComponent_b0086 {
     u8 pad_0x8[0x28];
     void* field_0x30;
     u8 pad_0x38[0xc88 - 0x38];
-    UnkWeakHandle* platform;  // 0xc88
+    WeakHandle* platform;  // 0xc88
 };
 
 void fn_7100909368(UnkWaterPoolComponent_b0086* self) {

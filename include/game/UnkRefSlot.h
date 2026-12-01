@@ -1,6 +1,6 @@
 #pragma once
 
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 // A counted reference whose slot is released in place.
 struct UnkRefSlot {

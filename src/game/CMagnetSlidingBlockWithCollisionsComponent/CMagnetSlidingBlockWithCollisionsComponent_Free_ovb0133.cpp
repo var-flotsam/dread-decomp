@@ -13,7 +13,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -119,7 +119,7 @@ struct UnkSlidingWithCollisions_ovb0133 {
     u8 pad_0x0[0x30];
     UnkSlideOwner_ovb0133* owner;
     u8 pad_0x38[0x4f0 - 0x38];
-    UnkWeakHandle* collision_object;  // 0x4f0
+    WeakHandle* collision_object;  // 0x4f0
 };
 
 bool fn_71009225b8(UnkSlidingWithCollisions_ovb0133* self, f32 t) {

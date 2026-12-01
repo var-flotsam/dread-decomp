@@ -3,7 +3,7 @@
 #include "base/UnkRefHandle.h"
 #include "game/UnkTU365.h"
 #include "game/malloc.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMagnetSegment_l9a8a34 {

@@ -15,7 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSmState_A2_b65 {
@@ -362,7 +362,7 @@ struct UnkGoToRepair_A2_b65 {
     u8 pad_0x0[0x2d0];
     UnkSmMachine_A2_b65 machine;
     u8 link[0x18];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     s64 field_0x3a0;
     s64 field_0x3a8;
 };
@@ -371,7 +371,7 @@ void fn_71003c0be0(UnkGoToRepair_A2_b65* self) {
     fn_7100394bd4(self);
     self->field_0x3a8 = -1;
     self->field_0x3a0 = -1;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->link);
         ResetRef(&self->handle);
@@ -383,7 +383,7 @@ void fn_71003c0be0(UnkGoToRepair_A2_b65* self) {
 bool fn_71003c15c8(UnkGoToRepair_A2_b65* self, const s32* message) {
     if (*message != 1)
         return true;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->link);
         ResetRef(&self->handle);

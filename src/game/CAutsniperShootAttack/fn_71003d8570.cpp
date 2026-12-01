@@ -2,7 +2,7 @@
 // refer to what the other one refers to (unless it is assigned to itself), copies the rest, assigns the
 // sub-record at +0xd0 (fn_71002ad420) and copies the flag byte at +0x12b58.
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkRecord_3d8570 {
     u8 pad_0x0[0x8];
@@ -10,7 +10,7 @@ struct UnkRecord_3d8570 {
     u64 field_0x28;
     u8 pad_0x30[0x8];
     u8 field_0x38[16];
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     u64 field_0x50;
     u32 field_0x58;
     u32 field_0x5c;

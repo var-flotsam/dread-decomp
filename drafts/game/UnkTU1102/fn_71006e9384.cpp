@@ -12,7 +12,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -31,7 +31,7 @@ extern u8 g_unk_717270b8b8[] __attribute__((visibility("hidden")));
 extern u8 g_unk_717270b8f0[] __attribute__((visibility("hidden")));
 
 // The weak handle of the partner of what `link` leads to, or null.
-static inline UnkWeakHandle* PartnerHandle(UnkWeakHandle* link) {
+static inline WeakHandle* PartnerHandle(WeakHandle* link) {
     if (!link || !link->target)
         return nullptr;
     UnkXParasitePartnerLink* partner_link = Grabbed(link)->partner_link;
@@ -91,16 +91,16 @@ void fn_71006e9384(UnkXParasiteAI* self, const UnkXParasiteMode_A3_b75* mode) {
         fn_71006e9fcc(self, nullptr);
         if (self->link && self->link->target && Grabbed(self->link)->partner_link &&
             Grabbed(self->link)->partner_link->partner) {
-            UnkWeakHandle* handle =
+            WeakHandle* handle =
                 GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(Grabbed(self->link)->partner_link->partner));
             AssignRef(&self->field_0x147b0, handle);
         }
         SetProperty(&self->blackboard, g_unk_717270b8f0, true);
     }
     if (self->state == 5) {
-        UnkWeakHandle* other = static_cast<UnkWeakHandle*>(self->field_0x147a0);
+        WeakHandle* other = static_cast<WeakHandle*>(self->field_0x147a0);
         if (other && other->target && Grabbed(other)->partner_link && Grabbed(other)->partner_link->partner) {
-            UnkWeakHandle* handle =
+            WeakHandle* handle =
                 GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(Grabbed(other)->partner_link->partner));
             AssignRef(&self->field_0x147b0, handle);
         }

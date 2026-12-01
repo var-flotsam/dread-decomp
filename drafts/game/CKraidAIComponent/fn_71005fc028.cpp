@@ -18,7 +18,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/animtree/CLayerNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -49,7 +49,7 @@ struct UnkKraidLink_l5fc028 {
     u32 pad_0x34;
     base::UnkRefHandle handle;
 
-    UnkWeakHandle* Handle() {
+    WeakHandle* Handle() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
@@ -57,7 +57,7 @@ struct UnkKraidLink_l5fc028 {
             }
             state = 2;
         }
-        return reinterpret_cast<UnkWeakHandle*>(handle.ptr);
+        return reinterpret_cast<WeakHandle*>(handle.ptr);
     }
 };
 static_assert(sizeof(UnkKraidLink_l5fc028) == 0x40, "layout");
@@ -93,7 +93,7 @@ struct UnkKraidCorners_l5fc028 {
 static inline void Refresh(UnkKraidLink_l5fc028* link, UnkKraidCorners_l5fc028* out) {
     if (link->state == 0)
         return;
-    UnkWeakHandle* handle = link->Handle();
+    WeakHandle* handle = link->Handle();
     UnkKraidTracker_l5fc028* tracker =
         reinterpret_cast<UnkKraidTracker_l5fc028*>(fn_710028aca8(handle ? handle->target : nullptr));
     if (!tracker)
@@ -194,7 +194,7 @@ struct UnkKraidListener_l5fc028 {
     u8 pad_0x0[8];
     UnkKraidAI_l5fc028* owner;  // 0x8
     void (*callback)();         // 0x10
-    UnkWeakHandle* target;      // 0x18
+    WeakHandle* target;      // 0x18
 };
 
 // The part of the component from +0x14ce0: the first corners, the second link and corners, and the listener.
@@ -304,7 +304,7 @@ void fn_71005fc028(UnkKraidAI_l5fc028* self) {
         UnkKraidListener_l5fc028* listener = &area->listener;
         listener->owner = self;
         listener->callback = fn_7100602158;
-        if (UnkWeakHandle* old = listener->target) {
+        if (WeakHandle* old = listener->target) {
             if (old->target)
                 fn_710117b3f0(old->target, listener);
             ResetRef(&listener->target);
