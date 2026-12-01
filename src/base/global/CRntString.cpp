@@ -317,7 +317,7 @@ static inline bool IsTrimSpace(u8 c) {
 
 // The string's clear (fn_710007ed40) and destructor (fn_710007ecd4) share one body; a temporary
 // is destroyed with both, inlined one after the other.
-__attribute__((always_inline)) static inline void ClearTemporary(UnkTrimString& s) {
+inline static inline void ClearTemporary(UnkTrimString& s) {
     if (!s.borrowed) {
         if (!s.data)
             return;
@@ -330,7 +330,7 @@ __attribute__((always_inline)) static inline void ClearTemporary(UnkTrimString& 
 }
 
 // Assigns `count` characters of `str` to `self` through a temporary on inline storage.
-__attribute__((always_inline)) static inline void AssignShort(CRntString* self, const char* str, u32 count) {
+inline static inline void AssignShort(CRntString* self, const char* str, u32 count) {
     UnkTrimStringInline tmp;
     tmp.str.allocator = reinterpret_cast<base::IAllocator*>(&tmp.allocator_vtable);
     tmp.str.owns_allocator = false;
@@ -350,7 +350,7 @@ __attribute__((always_inline)) static inline void AssignShort(CRntString* self, 
 // The same through a temporary on the default allocator. The original knows that only
 // fn_710007e7f8 writes this temporary (defined in the same unit there, it doesn't keep the
 // pointer), so the text is read once and the second clear folds away.
-__attribute__((always_inline)) static inline void AssignLong(CRntString* self, const char* str, u32 count) {
+inline static inline void AssignLong(CRntString* self, const char* str, u32 count) {
     UnkTrimString tmp;
     tmp.owns_allocator = false;
     tmp.borrowed = false;

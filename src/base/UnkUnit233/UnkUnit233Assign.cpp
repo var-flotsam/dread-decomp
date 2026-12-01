@@ -12,7 +12,7 @@ struct UnkUnit233Value {
     } field_0x0;
     u8 field_0x18[0x28];
 
-    __attribute__((always_inline)) UnkUnit233Value& operator=(const UnkUnit233Value& other) {
+    UnkUnit233Value& operator=(const UnkUnit233Value& other) {
         if (this != &other) {
             field_0x0 = other.field_0x0;
             fn_71001abd04(field_0x18, other.field_0x18);

@@ -22,7 +22,7 @@ struct UnkResult_0x18_cem {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T* PickArg_cem(UnkValueSource_cem* src) {
+static inline T* PickArg_cem(UnkValueSource_cem* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);
@@ -34,7 +34,7 @@ struct UnkOwner_cem {
 };
 
 // Only the radians are stored here (no degrees copy).
-static inline __attribute__((always_inline)) void SetRadians_cem(f32* out, f32 degrees) {
+static inline void SetRadians_cem(f32* out, f32 degrees) {
     *out = static_cast<f32>(static_cast<double>(degrees) * 3.141592653589793 / 180.0);
 }
 

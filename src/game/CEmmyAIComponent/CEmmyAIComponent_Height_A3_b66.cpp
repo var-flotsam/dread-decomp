@@ -57,7 +57,7 @@ struct UnkEmmyBox_A3_b66 {
     CVector2D b;
 };
 
-__attribute__((always_inline)) static inline UnkEmmyBox_A3_b66 Project_A3_b66(UnkEmmyShape_A3_b66* shape) {
+inline static inline UnkEmmyBox_A3_b66 Project_A3_b66(UnkEmmyShape_A3_b66* shape) {
     UnkEmmyBox_A3_b66 box;
     UnkEmmySegment_A3_b66 seg = shape->vf_0x28(shape->field_0x8);
     fn_710007b430(&box.a, &seg.p0);

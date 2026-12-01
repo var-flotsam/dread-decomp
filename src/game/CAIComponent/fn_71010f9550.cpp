@@ -7,7 +7,7 @@ extern void* g_unk_7101cb25f8[];  // derived part's vtable
 extern char unk_7101cb2618[];     // base part's vtable (src/game_s1/fn_7100219134.cpp)
 
 template <u32 Next>
-__attribute__((always_inline)) inline void UnkDestroyEmptyNode(UnkListNode<Next>* node) {
+inline void UnkDestroyEmptyNode(UnkListNode<Next>* node) {
     fn_71002874dc(node);
 }
 

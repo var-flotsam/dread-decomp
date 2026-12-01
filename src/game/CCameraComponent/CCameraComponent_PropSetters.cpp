@@ -68,7 +68,7 @@ struct UnkCameraComponentOwner_ccc {
     UnkCameraComponent_ccc* target;
 };
 
-static inline __attribute__((always_inline)) const CVector3D* PickArg_ccc(UnkValueSource_ccc* src) {
+static inline const CVector3D* PickArg_ccc(UnkValueSource_ccc* src) {
     if (!src->set)
         return nullptr;
     if (src->kind == 1 || src->set->count >= 9)
@@ -76,7 +76,7 @@ static inline __attribute__((always_inline)) const CVector3D* PickArg_ccc(UnkVal
     return reinterpret_cast<const CVector3D*>(src);
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_ccc Done_ccc() {
+static inline UnkResult_0x18_ccc Done_ccc() {
     UnkResult_0x18_ccc result = {};
     result.kind_and_flag = 0x100000002;
     return result;

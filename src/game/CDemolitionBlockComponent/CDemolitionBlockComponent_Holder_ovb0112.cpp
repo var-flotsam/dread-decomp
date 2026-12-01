@@ -24,7 +24,7 @@ struct UnkDemolitionHolderBase_ovb0112 {
 struct UnkDemolitionHolder_ovb0112 : UnkDemolitionHolderBase_ovb0112 {
     base::UnkRefHandle handle;  // 0x38
 
-    __attribute__((always_inline)) UnkDemolitionHolder_ovb0112(UnkDemolitionHolder_ovb0112& other) {
+    inline UnkDemolitionHolder_ovb0112(UnkDemolitionHolder_ovb0112& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);

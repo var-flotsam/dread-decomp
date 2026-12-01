@@ -41,7 +41,7 @@ static inline UnkSetStatus Done() {
 }
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkSetStatus SetStrId(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
+static inline UnkSetStatus SetStrId(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
     char* owner = holder->owner;
     const CStrId* value = (*arg)->Get<CStrId>();
     owner[0x5f] = true;
@@ -50,7 +50,7 @@ __attribute__((always_inline)) static inline UnkSetStatus SetStrId(UnkValueHolde
 }
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkSetStatus SetVector(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
+static inline UnkSetStatus SetVector(UnkValueHolder* holder, UnkValueArg_d9c2b8* const* arg) {
     char* owner = holder->owner;
     const CVector4D* value = (*arg)->Get<CVector4D>();
     owner[0x5f] = true;

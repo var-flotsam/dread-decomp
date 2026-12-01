@@ -26,7 +26,7 @@ struct UnkReleasedStrIdArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkReleasedStrIdArray() {
+    ~UnkReleasedStrIdArray() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkReleasedStrId();
@@ -95,7 +95,7 @@ void fn_7100e4a1d0(UnkIdsRecord60* self) { self->~UnkIdsRecord60(); }
 // Move-assignment: copies the words, releases and takes over each id (leaving the pool's empty
 // string), and unless assigning to itself, releases the ids in the array and takes over the
 // other's array (the old storage is not freed).
-__attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrIdArray* self,
+inline static inline void MoveAssign(UnkReleasedStrIdArray* self,
                                                             UnkReleasedStrIdArray* other) {
     if (self != other) {
         for (u64 i = 0; i < self->count; ++i)
@@ -114,7 +114,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrIdArr
     }
 }
 
-__attribute__((always_inline)) static inline void MoveId(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+inline static inline void MoveId(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;

@@ -57,7 +57,7 @@ struct UnkSpeedBoosterHolder_ovb0088 {
     UnkClearedPair_ovb0088 pairs[3];
     u8 pad_0x60[0x10];
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (int i = 2; i >= 0; --i)
             pairs[i].~UnkClearedPair_ovb0088();
         vtable = g_unk_7101a239c8 + 0x10;
@@ -74,7 +74,7 @@ struct UnkAbilityHolder_ovb0088 {
     base::reflection::UnkReflValue value;
     UnkClearedPair_ovb0088 pairs[4];
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (int i = 3; i >= 0; --i)
             pairs[i].~UnkClearedPair_ovb0088();
         vtable = reinterpret_cast<char*>(&g_unk_7101a225f8[2]);
@@ -122,7 +122,7 @@ static_assert(__builtin_offsetof(UnkSpeedBooster_ovb0088, slot) == 0x5a8, "layou
 
 static_assert(__builtin_offsetof(UnkSpeedBooster_ovb0088, member) == 0x3a8, "layout");
 
-static inline __attribute__((always_inline)) void DestroySpeedBooster(UnkSpeedBooster_ovb0088* self) {
+static inline void DestroySpeedBooster(UnkSpeedBooster_ovb0088* self) {
     self->vtable = g_unk_7101a23798 + 0x10;
     fn_7100030a50(reinterpret_cast<UnkMoveSlot_0xb0*>(self->slot));
     self->holders[2].Destroy();

@@ -30,7 +30,7 @@ __attribute__((flatten)) void fn_71000cbae4(UnkPart48* self_, const UnkPart48* o
 // An identical copy in unit 108 (0x7100110c54-0x71001239b0), whose callers name the array UnkPart0
 // (src/game_aca57c/fn_7100e509a4.cpp).
 struct UnkPart0;
-__attribute__((flatten)) void fn_710011d8b4(UnkPart0* self_, const UnkPart0* other_) {
+void fn_710011d8b4(UnkPart0* self_, const UnkPart0* other_) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkVec3f>*>(self_);
     auto* other = reinterpret_cast<const base::global::CRntVector<UnkVec3f>*>(other_);
     self->data = nullptr;

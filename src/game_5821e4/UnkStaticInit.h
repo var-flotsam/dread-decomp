@@ -24,7 +24,7 @@ namespace unk_static_init {
 using base::global::CStrId;
 using base::global::StrIdBase;
 
-__attribute__((always_inline)) inline void InitHeaderIds(HeaderIds* ids) {
+inline inline void InitHeaderIds(HeaderIds* ids) {
     ids->field_0x0 = 6;
     new (&ids->field_0x8) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x8, g_unk_7101a19000);
@@ -33,7 +33,7 @@ __attribute__((always_inline)) inline void InitHeaderIds(HeaderIds* ids) {
 }
 
 // A string id built from a class name through fn_7100de8f78.
-__attribute__((always_inline)) inline void InitClassId(StrIdBase* id, const char* name) {
+inline inline void InitClassId(StrIdBase* id, const char* name) {
     {
         CStrId n(name, true);
         new (id) CStrId(fn_7100de8f78(n));
@@ -42,7 +42,7 @@ __attribute__((always_inline)) inline void InitClassId(StrIdBase* id, const char
 }
 
 // A file path id built from a string.
-__attribute__((always_inline)) inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
+inline inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
     fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
 }
@@ -68,7 +68,7 @@ struct UnkStrIdTmp : StrIdBase {
 void fn_710058a070(void* self, const StrIdBase* ids, u32 count);
 
 // A string id built directly from a string.
-__attribute__((always_inline)) inline void InitId(StrIdBase* id, const char* str) {
+inline inline void InitId(StrIdBase* id, const char* str) {
     new (id) StrIdBase(str, true);
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }
@@ -92,7 +92,7 @@ using UnkConversion = ::UnkConverter;
 // A reflected type's getter (base/reflection/ReflectedAttributes.h declares the plain types'), as
 // the helpers see the type object: through the placeholder layout above.
 template <const base::reflection::CType* (*Getter)()>
-__attribute__((always_inline)) inline UnkEnumType* TypeOf() {
+inline UnkEnumType* TypeOf() {
     return reinterpret_cast<UnkEnumType*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
@@ -104,10 +104,10 @@ __attribute__((always_inline)) inline UnkEnumType* TypeOf() {
 namespace unk_static_init {
 
 template <class Ctor, class Factory>
-__attribute__((always_inline)) inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
-                                                    Factory factory, char* list, UnkConversion* to_int,
-                                                    void (*to_int_fn)(), UnkConversion* from_int,
-                                                    void (*from_int_fn)()) {
+inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
+                     Factory factory, char* list, UnkConversion* to_int,
+                     void (*to_int_fn)(), UnkConversion* from_int,
+                     void (*from_int_fn)()) {
     {
         CStrId n(name, true);
         ctor(type, n, factory, nullptr);
@@ -125,10 +125,10 @@ __attribute__((always_inline)) inline void InitEnum(UnkEnumType* type, const cha
 // The same for a reflected type built without a factory (a flag set), with its own destructor
 // and conversions to and from another type (int_type).
 template <class Ctor>
-__attribute__((always_inline)) inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
-                                                       void (*dtor)(void*), char* list, UnkEnumType* (*int_type)(),
-                                                       UnkConversion* to_int, void (*to_int_fn)(),
-                                                       UnkConversion* from_int, void (*from_int_fn)()) {
+inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
+                        void (*dtor)(void*), char* list, UnkEnumType* (*int_type)(),
+                        UnkConversion* to_int, void (*to_int_fn)(),
+                        UnkConversion* from_int, void (*from_int_fn)()) {
     {
         CStrId n(name, true);
         ctor(type, n, nullptr);
@@ -144,8 +144,8 @@ __attribute__((always_inline)) inline void InitFlagSet(UnkEnumType* type, const 
 }
 
 // A conversion between two reflected types, registered on its own.
-__attribute__((always_inline)) inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
-                                                          UnkEnumType* (*to_type)(), void (*fn)()) {
+inline inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
+                                  UnkEnumType* (*to_type)(), void (*fn)()) {
     void* from = from_type()->field_0x8->field_0x30;
     *c = {from, to_type()->field_0x8->field_0x30, fn, 0};
     fn_71000a16c4(c);

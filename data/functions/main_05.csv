@@ -3530,7 +3530,7 @@ address,size,name,name_source,subsystem,status
 0x71005ba18c,384,CHydrogigaAIComponent::refl_AddFields,reflection,game/ai,O
 0x71005ba30c,356,CHydrogigaAIComponent::refl_InitClass,reflection,game/ai,O
 0x71005ba470,1476,fn_71005ba470,unknown,game/ai?,U
-0x71005baa34,2760,fn_71005baa34,unknown,game/ai?,U
+0x71005baa34,2760,fn_71005baa34,unknown,game/ai?,O
 0x71005bb4fc,28,fn_71005bb4fc,unknown,game/ai?,O
 0x71005bb518,44,fn_71005bb518,unknown,game/ai?,O
 0x71005bb544,36,fn_71005bb544,unknown,game/ai?,O

@@ -20,8 +20,8 @@ struct UnkColorOwner247 {
 };
 
 template <u32 Colors, u32 Targets>
-__attribute__((always_inline)) inline void SetStateColor(UnkColorOwner247* self, u32 index,
-                                                         const base::color::CColor4F* color) {
+inline void SetStateColor(UnkColorOwner247* self, u32 index,
+                          const base::color::CColor4F* color) {
     char* state = self->state;
     base::math::UnkVector4D v = fn_7100030878(color);
     Assign(reinterpret_cast<CVector4D*>(state + Colors)[index], v);

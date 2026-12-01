@@ -16,7 +16,7 @@ struct UnkRecordList_b218;
 // A dictionary that starts with 11 empty buckets.
 template <class K, class V>
 struct UnkDictionary11 : CRntDictionary<K, V> {
-    __attribute__((always_inline)) UnkDictionary11() : CRntDictionary<K, V>(0xe) { this->ResizeBuckets(11); }
+    inline UnkDictionary11() : CRntDictionary<K, V>(0xe) { this->ResizeBuckets(11); }
 };
 
 struct UnkMapSet {

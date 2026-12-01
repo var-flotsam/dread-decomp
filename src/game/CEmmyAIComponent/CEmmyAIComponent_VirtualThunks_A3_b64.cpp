@@ -8,7 +8,7 @@ struct UnkVirtualThunkObj_A3_b64 {
 };
 
 template <u32 Slot, class... Args>
-static inline __attribute__((always_inline)) void CallSlot_A3_b64(UnkVirtualThunkObj_A3_b64* self, Args... args) {
+static inline void CallSlot_A3_b64(UnkVirtualThunkObj_A3_b64* self, Args... args) {
     typedef void (*Fn)(UnkVirtualThunkObj_A3_b64*, Args...);
     reinterpret_cast<Fn>(self->vtable[Slot / 8])(self, args...);
 }

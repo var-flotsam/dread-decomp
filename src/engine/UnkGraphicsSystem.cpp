@@ -489,7 +489,7 @@ bool fn_71001cec80(UnkGraphicsSystem* self, const u64* key, CVector4D* out) { re
 
 // The display size closest to 16:9 (its index in `index`), stopping at the first one larger than
 // 1280x720 once one was seen; false when there is none.
-static inline __attribute__((always_inline)) bool FindDisplaySize(const u32* sizes, u32 n, s32* index) {
+static inline bool FindDisplaySize(const u32* sizes, u32 n, s32* index) {
     bool found = false;
     f32 best = 3.4028235e+38f;
     for (u32 i = 0; i < n; ++i) {
