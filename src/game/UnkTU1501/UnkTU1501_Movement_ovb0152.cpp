@@ -133,7 +133,6 @@ struct UnkHitInfo_b152 {
 // The request that fn_710098ae04 takes (as src/game/CSamusGroundMovementState/CParams/CParams_Default_ovb0138.cpp):
 // the reflected params base holding an unset track request, then a derived part.
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 extern void* g_unk_7101a86900[];
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
