@@ -20,6 +20,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
+#include "game/UnkBoundValueArray.h"
 #include "game/UnkIdPolyRecord.h"
 #include "game/UnkIdValues2.h"
 #include "game/UnkIdsValue.h"
@@ -135,12 +136,6 @@ UnkU32ValueStringPair* fn_7100b1acf8(UnkU32ValueStringPair* self, UnkU32ValueStr
 
 // A value and an optional external array, with a pair referring to both: assignment copies the
 // value and the array pointer and rebinds the pair. The in-place array frees its storage.
-
-struct UnkBoundValueArray {
-    u32 value;
-    UnkFreedVector<u32>* array;
-    UnkValuePairRef<u32, UnkFreedVector<u32>> pair;
-};
 
 static inline UnkBoundValueArray* Assign(UnkBoundValueArray* self, const UnkBoundValueArray* other) {
     if (self != other) {
