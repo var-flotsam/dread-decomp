@@ -9,7 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 u16* fn_71000d1d24(void* vec, u32 index);
 void fn_710027daa4(void* mesh, const void* arg, bool first);
@@ -86,7 +86,7 @@ struct UnkDtorLink_b0246 {
 
 struct UnkDtorEntry_b0246 {
     CStrId key;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
 };
 
@@ -131,7 +131,7 @@ void fn_71002b3328(UnkNavMeshItem* item) {
     self->callback_object = nullptr;
     self->callback = nullptr;
     for (u64 i = 0; i < self->count; i++) {
-        UnkWeakHandle* h = self->entries[i].handle;
+        WeakHandle* h = self->entries[i].handle;
         if (h && --h->ref_count == 0)
             h->vf_0x10();
         self->entries[i].key.Reset();

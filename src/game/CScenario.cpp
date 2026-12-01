@@ -370,7 +370,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
 #include <new>
 
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 // The scenario's array of weak references to its collision objects (+0x828; base::global::CRntVector's
 // layout, Reserve out of line as in src/game/logic/collision/CCollider/fn_7100d407c0.cpp).
@@ -424,7 +424,7 @@ void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
     for (u64 i = 0; i < records.count; ++i) {
         auto* object = reinterpret_cast<UnkWeakTarget*>(records.data[i].field_0x28);
         UnkRefPtr ref;
-        UnkWeakHandle* handle = GetWeakHandle(object);
+        WeakHandle* handle = GetWeakHandle(object);
         if (handle)
             ++handle->ref_count;
         ref.field_0x0 = handle;

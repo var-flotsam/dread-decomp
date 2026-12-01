@@ -4,17 +4,17 @@
 #include "game/UnkHandleList.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkVulkranAttackTargets_l6de940 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* field_0x8;
+    WeakHandle* field_0x8;
     u8 pad_0x10[8];
     UnkHandleList field_0x18;
 };
 
-static inline UnkRefPtr UnkVulkranMakeRef_l6de940(UnkWeakHandle* handle) {
+static inline UnkRefPtr UnkVulkranMakeRef_l6de940(WeakHandle* handle) {
     UnkRefPtr ref;
     ref.field_0x0 = nullptr;
     if (handle) {
@@ -27,7 +27,7 @@ static inline UnkRefPtr UnkVulkranMakeRef_l6de940(UnkWeakHandle* handle) {
 void fn_71006de940(UnkVulkranAttackTargets_l6de940* self, UnkWeakTarget* target) {
     if (!target)
         return;
-    UnkWeakHandle* held = self->field_0x8;
+    WeakHandle* held = self->field_0x8;
     if (held) {
         // keeps the second null test of the handle, as the original does
         asm("" : "+r"(held));

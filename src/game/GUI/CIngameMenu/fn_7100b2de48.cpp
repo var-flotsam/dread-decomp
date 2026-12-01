@@ -780,7 +780,7 @@ bool fn_7100b44a3c(UnkMapMenuController* menu);
 void fn_7100b2e978(UnkStateOwner* self, const UnkInputEvent* event) {
     if (event->handled)
         return;
-    UnkWeakHandle* popup_ref = g_unk_717271e8f8->field_0x230;
+    WeakHandle* popup_ref = g_unk_717271e8f8->field_0x230;
     UnkObject_b2de48* popup = popup_ref ? reinterpret_cast<UnkObject_b2de48*>(popup_ref->target) : nullptr;
     if (popup && fn_710009d50c(popup->Type(), fn_7100b5e368()))
         return;

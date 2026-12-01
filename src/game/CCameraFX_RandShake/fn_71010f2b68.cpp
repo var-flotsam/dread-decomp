@@ -9,5 +9,5 @@
 
 void CCameraFX_RandShake::refl_Construct(void* obj) {
     CCameraFX_RandShake* self = new (obj) CCameraFX_RandShake();
-    self->vf_0x18();
+    self->ApplyDefaultValues();
 }

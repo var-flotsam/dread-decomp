@@ -36,7 +36,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -352,7 +352,7 @@ UnkRefPtr fn_71011b685c(void* self, const char* const* path, CRntString* name, v
     UnkScriptManager_ovb0085* manager = ScriptManager();
     u32 loaded = fn_710109dd6c(manager, &key, reinterpret_cast<UnkUnit2669Str*>(name), false, false);
     UnkWeakTarget* target = fn_71011b5f5c(loaded, path, name, arg);
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     UnkRefPtr out;
     out.field_0x0 = nullptr;
     if (handle) {

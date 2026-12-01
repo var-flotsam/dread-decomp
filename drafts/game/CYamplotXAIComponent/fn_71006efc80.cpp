@@ -7,7 +7,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern char g_unk_7101a21540[];  // the node list's vtable

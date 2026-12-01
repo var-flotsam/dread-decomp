@@ -2,7 +2,7 @@
 // aim slots, takes every lock-on mark off the render manager and empties the mark list.
 // Names and layouts are placeholders.
 #include "game/UnkRenderManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMultiLockon_ovb0092;
@@ -17,7 +17,7 @@ struct UnkLockonEntry_l31d33c {
 
 struct UnkMultiLockon_l31d33c {
     u8 pad_0x0[0x3a0];
-    UnkWeakHandle* slots[5];  // 0x3a0
+    WeakHandle* slots[5];  // 0x3a0
     u8 pad_0x3c8[0x338];
     UnkLockonEntry_l31d33c* marks;  // 0x700
     u32 mark_count;                 // 0x708
@@ -28,8 +28,8 @@ static_assert(__builtin_offsetof(UnkMultiLockon_l31d33c, field_0x728) == 0x728, 
 
 // Holds a counted reference to a slot's handle for the length of the release.
 struct UnkSlotRef_l31d33c {
-    UnkWeakHandle* p;
-    UnkSlotRef_l31d33c(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkSlotRef_l31d33c(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }

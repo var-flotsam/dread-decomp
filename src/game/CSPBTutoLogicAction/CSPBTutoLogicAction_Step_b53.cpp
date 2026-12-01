@@ -10,7 +10,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100a55ac0(void* self, void* arg);

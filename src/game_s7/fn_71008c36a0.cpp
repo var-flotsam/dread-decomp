@@ -1,13 +1,11 @@
 // Copies of fn_7100359b10 (src/game_s2/fn_7100359b10.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_71008c36a0, fn_710021c330, fn_71009547c0, fn_7100982ae0.
 // Static initialiser of the unit of the EAimDirection.
 #include "../game_s7/UnkStaticInitS7.h"
+#include "UnkStatics_7100359b10.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100359b10 {
-    HeaderIds ids;
-};
 extern UnkStatics_7100359b10 g_unk_717273afa8 __attribute__((visibility("hidden")));
 extern UnkStatics_7100359b10 g_unk_717273a268 __attribute__((visibility("hidden")));
 extern UnkStatics_7100359b10 g_unk_71727309b8 __attribute__((visibility("hidden")));

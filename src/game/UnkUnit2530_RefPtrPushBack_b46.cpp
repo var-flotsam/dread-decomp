@@ -4,7 +4,7 @@
 // fn_7100da2900 make room, then stores the reference in a cleared slot and counts it. Names are
 // placeholders.
 #include "base/global/CRntVectorReloading.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The original reloads the count after the slot stores (base/global/CRntVectorReloading.h).

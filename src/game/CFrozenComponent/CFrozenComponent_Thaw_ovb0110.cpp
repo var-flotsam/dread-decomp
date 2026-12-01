@@ -13,7 +13,7 @@
 #include "game/UnkComponent.h"
 #include "game/animtree/CLayerNode.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

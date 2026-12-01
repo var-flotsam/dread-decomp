@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -26,11 +26,11 @@ struct UnkHitActor_lac79d8 {
 };
 
 struct UnkHitInfo_lac79d8 {
-    UnkWeakHandle* source;
+    WeakHandle* source;
 };
 
 struct UnkHitEntry_lac79d8 {
-    UnkWeakHandle* actor;
+    WeakHandle* actor;
     s32 part;
     s32 state;
     u64 field_0x10;
@@ -46,7 +46,7 @@ struct UnkWeaponMovement_lac79d8 {
 
 // A counted reference to an actor's weak handle.
 struct UnkWeakRef_lac79d8 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     explicit UnkWeakRef_lac79d8(UnkWeakTarget* target) : handle(target ? fn_7100d78378(target) : nullptr) {
         if (handle)

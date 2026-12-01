@@ -5,7 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
@@ -50,7 +50,7 @@ struct UnkReaperAttack_l4c99a4 {
     UnkReaperOwner_l4c99a4* owner;
     u8 pad_0x10[0x60];
     u8 field_0x70[0x18];
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
 };
 
 bool fn_71004c99a4(UnkReaperAttack_l4c99a4* self, UnkReaperEvent_l4c99a4* event) {
@@ -84,7 +84,7 @@ start:
                 CAnimationComponent_SendActionToTrack(cls, 0x58dd22244357edc7, 0xf4061ff25a2163d6, &wait_mode, &g_unk_710164b958,
                               &g_unk_7172769740, &wait_mask);
             }
-            if (UnkWeakHandle* handle = self->field_0x88) {
+            if (WeakHandle* handle = self->field_0x88) {
                 if (handle->target)
                     fn_710117b3f0(handle->target, self->field_0x70);
                 ResetRef(&self->field_0x88);

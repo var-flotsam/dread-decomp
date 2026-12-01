@@ -5,7 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using namespace base::reflection;
@@ -56,7 +56,7 @@ UnkRefPtr fn_7101052a30(void* member) {
     UnkReflReadResult read = fn_7100ad7cc0(member);
     UnkReflValue& value = read.value;
     UnkReadGuard_l052a30 guard = {&value};
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (value.type) {
         UnkWeakTarget* camera;
         bool is_pointer = IsPointerType(value.type);

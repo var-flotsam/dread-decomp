@@ -5,7 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As in src/game/CCollisionComponent/fn_71008651c8.cpp.
@@ -74,7 +74,7 @@ struct UnkSonarTarget_la0f964 {
     u8 pad_0x0[0x30];
     UnkSonarOwner_la0f964* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkWeakHandle* block;            // 0x40
+    WeakHandle* block;            // 0x40
     UnkSonarTargets_la0f964 targets;  // 0x48
 };
 static_assert(__builtin_offsetof(UnkSonarTarget_la0f964, targets) == 0x48, "layout");

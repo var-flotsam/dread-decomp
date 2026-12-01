@@ -72,7 +72,7 @@ void fn_710080f8d4(UnkScorpiusFX_ovb0008* self) {
     for (u64& v : self->field_0x48)
         v = 0;
     self->gas.count = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
 static inline void ReleaseGas(UnkScorpiusFX_ovb0008* self) {

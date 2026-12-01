@@ -15,7 +15,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkUsableKeys.h"
 #include "types.h"
 
@@ -50,7 +50,7 @@ struct UnkMapAcquisitionClass_la8756c {
 struct UnkMapAcquisition_la8756c {
     void** vtable;
     u8 pad_0x8[0xe0];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x7f8 - 0xf0];
     UnkMapAcquisitionClass_la8756c* char_class;  // 0x7f8
     f32 field_0x800;

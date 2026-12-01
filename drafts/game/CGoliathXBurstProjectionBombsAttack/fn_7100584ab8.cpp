@@ -15,7 +15,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -101,7 +101,7 @@ struct UnkBombsData_l584ab8 {
 };
 
 struct UnkBombList_l584ab8 {
-    UnkWeakHandle** data;  // 0x38
+    WeakHandle** data;  // 0x38
     u32 count;             // 0x40
     u32 capacity;          // 0x44
     u32 step;              // 0x48
@@ -161,9 +161,9 @@ static inline const UnkMatrix44* Transform(UnkActor* actor) {
 
 // A counted reference to a weak handle.
 struct UnkBombRef_l584ab8 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkBombRef_l584ab8(UnkWeakHandle* h) : handle(h) {
+    explicit UnkBombRef_l584ab8(WeakHandle* h) : handle(h) {
         if (h)
             ++h->ref_count;
     }
@@ -173,7 +173,7 @@ struct UnkBombRef_l584ab8 {
                 handle->vf_0x10();
         }
     }
-    UnkBombRef_l584ab8& operator=(UnkWeakHandle* h) {
+    UnkBombRef_l584ab8& operator=(WeakHandle* h) {
         AssignRef(&handle, h);
         return *this;
     }
@@ -185,7 +185,7 @@ static inline UnkPowerUpLifeEntry_b52* LoadDef(UnkActorDefFactory* factory, cons
 }
 
 // Loads the bomb's actor definition and returns the new bomb's weak handle.
-static inline UnkWeakHandle* SpawnBomb() {
+static inline WeakHandle* SpawnBomb() {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     CStrId* id = &g_unk_71726e55b0;
     ++reinterpret_cast<UnkBombName_l584ab8*>(id->data)->use_count;
@@ -194,7 +194,7 @@ static inline UnkWeakHandle* SpawnBomb() {
     return GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(entry));
 }
 
-static inline void PushBack(UnkBombList_l584ab8* list, UnkWeakHandle* handle) {
+static inline void PushBack(UnkBombList_l584ab8* list, WeakHandle* handle) {
     u32 n = list->count;
     u32 capacity = list->capacity;
     if (capacity <= n && list->step != 0)
@@ -203,14 +203,14 @@ static inline void PushBack(UnkBombList_l584ab8* list, UnkWeakHandle* handle) {
         for (;;) {
         }
     fn_7100241b30(reinterpret_cast<UnkSlotArray<UnkTag_7100241b30>*>(list), capacity);
-    UnkWeakHandle** slot = &list->data[list->count];
+    WeakHandle** slot = &list->data[list->count];
     *slot = nullptr;
     AssignRef(slot, handle);
     ++list->count;
 }
 
 // Adds a spawned bomb to the list and puts it at `pos`; returns its movement, or null.
-static inline UnkBombMovement_l584ab8* Launch(UnkBombsAttack_l584ab8* self, UnkWeakHandle* handle,
+static inline UnkBombMovement_l584ab8* Launch(UnkBombsAttack_l584ab8* self, WeakHandle* handle,
                                               const UnkVec3f* pos) {
     PushBack(&self->bombs, handle);
     UnkActor* bomb = reinterpret_cast<UnkActor*>(handle->target);
@@ -221,7 +221,7 @@ static inline UnkBombMovement_l584ab8* Launch(UnkBombsAttack_l584ab8* self, UnkW
 void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     if (self->bombs.count != 0) {
         --self->field_0x68;
-        for (UnkWeakHandle **it = self->bombs.data, **end = it + self->bombs.count; it != end; ++it) {
+        for (WeakHandle **it = self->bombs.data, **end = it + self->bombs.count; it != end; ++it) {
             UnkBombRef_l584ab8 ref(*it);
             if (!ref.handle)
                 continue;

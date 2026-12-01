@@ -5,7 +5,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using namespace base::reflection;
 
@@ -78,7 +78,7 @@ UnkRefPtr fn_710023b580(void* member) {
             fn_710009d50c(reinterpret_cast<const CType*>(refined), reinterpret_cast<const CType*>(g_unk_717269f450));
             object = static_cast<UnkWeakTarget*>(pointee.ptr);
         }
-        if (UnkWeakHandle* handle = GetWeakHandle(object)) {
+        if (WeakHandle* handle = GetWeakHandle(object)) {
             result.field_0x0 = handle;
             if (++handle->ref_count == 0)
                 handle->vf_0x10();

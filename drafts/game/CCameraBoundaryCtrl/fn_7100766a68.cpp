@@ -17,7 +17,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +28,7 @@ using base::math::CVector3D;
 template <u32 Offset>
 struct UnkWeakRefAt {
     u8 pad_0x0[Offset];
-    UnkWeakHandle* ref;
+    WeakHandle* ref;
 };
 void fn_71010e6038(UnkWeakRefAt<0xc30>* self, UnkWeakTarget* other);
 void fn_71010e6158(UnkWeakRefAt<0xc38>* self, UnkWeakTarget* other);
@@ -83,7 +83,7 @@ u32 fn_7100eeb11c(UnkSubAreaManager_l766a68* self, const CStrId* from, const CSt
 
 struct UnkBoundaryObject_l766a68 {
     u8 pad_0x0[0xc38];
-    UnkWeakHandle* area;  // 0xc38
+    WeakHandle* area;  // 0xc38
 };
 
 struct UnkBoundaryOwner_l766a68 {
@@ -98,8 +98,8 @@ struct UnkCameraBoundaryCtrl_l766a68 {
 
 struct UnkBoundaryGrab_l766a68 {
     u8 pad_0x0[0xc8];
-    UnkWeakHandle* field_0xc8;
-    UnkWeakHandle* field_0xd0;
+    WeakHandle* field_0xc8;
+    WeakHandle* field_0xd0;
 };
 
 struct UnkBoundaryPlayer_l766a68 {
@@ -128,7 +128,7 @@ static inline UnkSubAreaManager_l766a68* SubAreaManager() {
     return static_cast<UnkSubAreaManager_l766a68*>(manager);
 }
 
-static inline UnkBoundaryArea_l766a68* AreaOf(UnkWeakHandle* ref) {
+static inline UnkBoundaryArea_l766a68* AreaOf(WeakHandle* ref) {
     return ref ? reinterpret_cast<UnkBoundaryArea_l766a68*>(ref->target) : nullptr;
 }
 

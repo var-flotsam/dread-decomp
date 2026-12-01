@@ -8,7 +8,7 @@
 #include "game/UnkCounted.h"
 #include "game/UnkSwitchObject.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkOwner_4468a8 {

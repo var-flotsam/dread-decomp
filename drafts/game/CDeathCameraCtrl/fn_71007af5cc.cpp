@@ -10,7 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -73,7 +73,7 @@ struct UnkDeathCamera_l7af5cc {
     UnkVec3f pos;  // 0x68
     UnkVec3f dir;  // 0x74
     u8 pad_0x80[0xb0 - 0x80];
-    UnkWeakHandle* target;               // 0xb0
+    WeakHandle* target;               // 0xb0
     UnkDeathCamTuningRef_l7af5cc* tuning;  // 0xb8
 };
 
@@ -112,7 +112,7 @@ void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
         self->pos = fn_7100206154(&arg->node);
     }
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
-    UnkWeakHandle* handle = GetWeakHandle(static_cast<UnkWeakTarget*>(fn_7100defcec(manager)));
+    WeakHandle* handle = GetWeakHandle(static_cast<UnkWeakTarget*>(fn_7100defcec(manager)));
     AssignRef(&self->target, handle);
     fn_71010e217c(reinterpret_cast<char*>(handle ? handle->target : nullptr));
 }

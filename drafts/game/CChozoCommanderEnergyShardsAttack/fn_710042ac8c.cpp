@@ -16,7 +16,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -69,7 +69,7 @@ struct UnkShardsAttack_42ac8c {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x40];
     UnkShardsTuning_42ac8c* tuning;  // 0x50
-    UnkWeakHandle* shard;  // 0x58: the spawned shard actor
+    WeakHandle* shard;  // 0x58: the spawned shard actor
 };
 
 // The spawn's type argument.

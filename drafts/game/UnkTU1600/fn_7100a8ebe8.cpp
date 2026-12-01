@@ -19,7 +19,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2557.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -65,7 +65,7 @@ struct UnkTeleporterShow_la8ebe8 {
     CStrId field_0x558;  // 0x558
     CStrId field_0x560;  // 0x560
     UnkTeleporterLink_la8ebe8 link;  // 0x568
-    UnkWeakHandle* handle;  // 0x580
+    WeakHandle* handle;  // 0x580
 
     // Takes the weak handle of `track` and links the listener to its target.
     void Track(UnkWeakTarget* track) {
@@ -106,7 +106,7 @@ void fn_7100a8ebe8(UnkTeleporterShow_la8ebe8* self, bool show) {
         if (p->input)
             fn_7100872460(p->input, false, false, g_unk_71727519c0);
         if (UnkWeakTarget* track = fn_71007e4924(player)) {
-            UnkWeakHandle* handle = self->handle;
+            WeakHandle* handle = self->handle;
             UnkTeleporterLink_la8ebe8* link = &self->link;
             link->context = self;
             link->callback = fn_7100a8f8f4;

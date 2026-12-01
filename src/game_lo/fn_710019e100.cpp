@@ -2,29 +2,11 @@
 // the bucket capacity) and appends it to the array at +0x90. Returns whether the key was there.
 #include "base/global/CRntVector.h"
 #include "engine/UnkKeyNode.h"
+#include "game/UnkKeySet.h"
+#include "game/UnkRntVector.h"
 #include "game/UnkTU225.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
-
-// base::global::CRntVector (the name comes from its assertion and reflected type names).
-template <class T>
-struct UnkRntVector {
-    T* data;
-    u32 size;
-    u32 capacity;
-
-    // operator[]; the caller takes the element's address and null-checks it.
-    T* At(u32 i) {
-        if (!(i < size))
-            __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
-        return &data[i];
-    }
-};
-
-struct UnkKeySet {
-    u8 field_0x0[0x10];
-    UnkRntVector<UnkKeyNode*> buckets;  // +0x10
-};
 
 struct UnkKeyOwner {
     u8 field_0x0[0x8];
