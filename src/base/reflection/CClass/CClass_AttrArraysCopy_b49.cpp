@@ -34,13 +34,13 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     for (u64 i = 0; i < self->count; ++i) {
         UnkReflValue* dst = &static_cast<UnkReflValue*>(self->values)[i];
         const UnkReflValue* src = &static_cast<const UnkReflValue*>(other->values)[i];
-        dst->field_0x0 = nullptr;
+        dst->data = nullptr;
         dst->type = nullptr;
         dst->kind = src->kind;
         const char* type = src->type;
         const void* value = nullptr;
         if (type)
-            value = (src->field_0x14 == 1 || AttrTypeSize(type) > 8) ? src->field_0x0 : src;
+            value = (src->by_reference == 1 || AttrTypeSize(type) > 8) ? src->data : src;
         fn_71000a18d4(dst, reinterpret_cast<const CType*>(type), value, 0);
     }
     self->count = other->count;

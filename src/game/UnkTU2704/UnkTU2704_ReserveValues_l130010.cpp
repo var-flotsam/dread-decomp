@@ -42,8 +42,8 @@ void fn_7101130010(UnkReflValueArray* self, u32 capacity) {
                     void* payload = nullptr;
                     if (src->type) {
                         payload = src;
-                        if (src->field_0x14 == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
-                            payload = src->field_0x0;
+                        if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
+                            payload = src->data;
                     }
                     if (released) {
                         fn_7100232124(static_cast<UnkBoundObj*>(payload));

@@ -32,7 +32,7 @@ s32 fn_71010e655c(void*, void* stream, UnkReflValue* out) {
         const CStrId* value = &controller->id;
         const CType* t = fn_7100009658();
         const CType* cur = reinterpret_cast<const CType*>(out->type);
-        if (cur && out->field_0x14 == 0 &&
+        if (cur && out->by_reference == 0 &&
             (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                       : fn_710009d52c(t, cur))) {
             fn_71000a1cc8(out, t, value);

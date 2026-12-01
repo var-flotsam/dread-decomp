@@ -428,7 +428,7 @@ UnkReflValue fn_71010dd0d4(UnkMovementMethod_b0204* self, UnkReflValue* const* a
     const base::reflection::CType* type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &zero, false);
     return r;

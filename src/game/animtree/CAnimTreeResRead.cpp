@@ -59,7 +59,7 @@ bool fn_71002e0090(UnkAnimTreeRes* self) {
     {
         const base::reflection::CType* type = self->vf_0x0();
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, self, true);

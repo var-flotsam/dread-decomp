@@ -69,8 +69,8 @@ inline UnkReflValue* FindAttrValue(UnkPropertyArrays* self, const CStrId* key) {
 inline const void* AttrValueData(const UnkReflValue* v, const CType* type) {
     if (!type)
         return nullptr;
-    if (v->field_0x14 == 1 || type->m_size >= 9)
-        return v->field_0x0;
+    if (v->by_reference == 1 || type->m_size >= 9)
+        return v->data;
     return v;
 }
 
@@ -88,7 +88,7 @@ void fn_71000937a8(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
             fn_7100093dd0(self, self->step + self->count);
         new (&self->ids[self->count]) CStrId(*key);
         UnkReflValue* copy = &static_cast<UnkReflValue*>(self->values)[self->count];
-        copy->field_0x0 = nullptr;
+        copy->data = nullptr;
         copy->type = nullptr;
         copy->kind = value->kind;
         const CType* type = reinterpret_cast<const CType*>(value->type);

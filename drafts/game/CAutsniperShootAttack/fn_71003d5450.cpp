@@ -106,7 +106,7 @@ struct alignas(16) UnkGotoParams_3d5450 {
     void SetTarget(const UnkPointTarget_3d5450& target) {
         const CType* type = fn_7100701c54();
         const CType* current = reinterpret_cast<const CType*>(value.type);
-        if (current && value.field_0x14 == 0 &&
+        if (current && value.by_reference == 0 &&
             (current == type ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(type) + 0x48) != nullptr
                              : fn_710009d52c(type, current))) {
             fn_71000a1cc8(&value, type, &target);

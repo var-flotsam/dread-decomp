@@ -24,7 +24,7 @@ static inline const CType* ParamsClass() {
 static inline void* ValueObject(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    return v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8 ? v->field_0x0 : v;
+    return v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8 ? v->data : v;
 }
 
 struct UnkSamusParamsHolder_b0105 {
@@ -40,7 +40,7 @@ void fn_71009b0adc(UnkSamusParamsHolder_b0105* self, ReflectedObject* obj) {
     UnkReflValue* v = &self->value;
     const CType* t = obj->refl_GetDynamicClass();
     const CType* cur = reinterpret_cast<const CType*>(v->type);
-    if (cur && v->field_0x14 == 0 &&
+    if (cur && v->by_reference == 0 &&
         (cur == t ? t->m_copyAssign != nullptr : fn_710009d52c(t, cur))) {
         fn_71000a1cc8(v, t, obj);
     } else {

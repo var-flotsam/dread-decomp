@@ -17,8 +17,8 @@ static inline const void* ValueData(const UnkReflValue* v) {
     const CType* type = reinterpret_cast<const CType*>(v->type);
     if (!type)
         return nullptr;
-    if (v->field_0x14 == 1 || type->m_size > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || type->m_size > 8)
+        return v->data;
     return v;
 }
 
@@ -41,7 +41,7 @@ static inline bool IsKindOf(const CType* type, const CType* current) {
 // Whether `self` can take a value of `type` stored at `data` without being rebuilt.
 static inline bool CanAssignInPlace(const UnkReflValue* self, const CType* type, const void* data) {
     const CType* cur = reinterpret_cast<const CType*>(self->type);
-    if (!cur || !data || self->field_0x14 != 0)
+    if (!cur || !data || self->by_reference != 0)
         return false;
     if (cur == type)
         return type->m_copyAssign != nullptr;

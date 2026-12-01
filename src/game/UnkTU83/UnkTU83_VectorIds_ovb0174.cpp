@@ -221,13 +221,13 @@ struct UnkReflValueElem_b0174 {
     UnkReflValueElem_b0174(UnkReflValueElem_b0174&& other) { fn_71000a179c(&value, &other.value); }
     // fn_71000a179c's body, inlined: the kind, then the value rebuilt from the other's type and storage.
     UnkReflValueElem_b0174(const UnkReflValueElem_b0174& other) {
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = other.value.kind;
         const void* src = nullptr;
         if (other.value.type) {
-            if (other.value.field_0x14 == 1 || *reinterpret_cast<const u64*>(other.value.type + 0x18) >= 9)
-                src = other.value.field_0x0;
+            if (other.value.by_reference == 1 || *reinterpret_cast<const u64*>(other.value.type + 0x18) >= 9)
+                src = other.value.data;
             else
                 src = &other.value;
         }
@@ -311,13 +311,13 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
         for (u64 i = 0; i < self->count; ++i) {
             UnkReflValue* dst = &static_cast<UnkReflValue*>(self->values)[i];
             const UnkReflValue* src = &static_cast<const UnkReflValue*>(other->values)[i];
-            dst->field_0x0 = nullptr;
+            dst->data = nullptr;
             dst->type = nullptr;
             dst->kind = src->kind;
             const void* p = nullptr;
             if (src->type) {
-                if (src->field_0x14 == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) >= 9)
-                    p = src->field_0x0;
+                if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) >= 9)
+                    p = src->data;
                 else
                     p = src;
             }

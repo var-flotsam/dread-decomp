@@ -12,8 +12,8 @@ using base::reflection::UnkReflValue;
 void* fn_7100124170(void* self, u32 value, bool flag);
 
 static inline __attribute__((always_inline)) void* ArgPtr_b61(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -24,7 +24,7 @@ UnkReflValue fn_710012580c(void*, char* obj, UnkReflValue* const* args) {
     bool flag = *static_cast<const bool*>(ArgPtr_b61(&a[1]));
     void* result = fn_7100124170(self, value, flag);
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, &g_unk_7108b6d8f0, result, true);

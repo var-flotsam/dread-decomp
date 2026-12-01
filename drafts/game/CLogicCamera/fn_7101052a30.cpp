@@ -35,8 +35,8 @@ inline void* ValueData(UnkReflValue& value) {
     const char* type = value.type;
     if (!type)
         return nullptr;
-    if (value.field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) >= 9)
-        return value.field_0x0;
+    if (value.by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) >= 9)
+        return value.data;
     return &value;
 }
 

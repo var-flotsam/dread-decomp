@@ -42,8 +42,8 @@ static inline __attribute__((always_inline)) void DestroyPayload(UnkReflValue* v
         void* payload = nullptr;
         if (v->type) {
             payload = v;
-            if (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-                payload = v->field_0x0;
+            if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+                payload = v->data;
         }
         if (released) {
             fn_7100232124(static_cast<UnkBoundObj*>(payload));

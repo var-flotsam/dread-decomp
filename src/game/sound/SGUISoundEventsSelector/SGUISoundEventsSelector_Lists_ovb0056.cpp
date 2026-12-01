@@ -314,7 +314,7 @@ UnkReflValue fn_7100fcbb3c(UnkSelectorHolder_ovb56* self) {
     const base::reflection::CType* type = reinterpret_cast<const base::reflection::CType*>(fn_710009ffd4());
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, str, false);
     CRntString_Clear(str);

@@ -121,7 +121,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
     static const CType* Type(const UnkReflValue& v) { return reinterpret_cast<const CType*>(v.type); }
     // Where the value's data is: inline when it fits in 8 bytes, else through field_0x0.
     static const void* Address(const UnkReflValue& v) {
-        return (v.field_0x14 == 1 || Type(v)->m_size > 8) ? v.field_0x0 : &v;
+        return (v.by_reference == 1 || Type(v)->m_size > 8) ? v.data : &v;
     }
 };
 

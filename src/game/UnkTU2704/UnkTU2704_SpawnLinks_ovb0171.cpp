@@ -238,7 +238,7 @@ struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
             bool live = fn_7100deabe4(g_unk_7101d47310);
             void* held = nullptr;
             if (type)
-                held = field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? field_0x0 : this;
+                held = by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? data : this;
             if (live) {
                 fn_7100232124(static_cast<UnkBoundObj*>(held));
             } else if (held) {

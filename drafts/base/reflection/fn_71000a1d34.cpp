@@ -20,8 +20,8 @@ static inline void AssignInPlace(UnkReflValue* value, const CType* type, void* o
     void* p;
     if (!vt)
         p = nullptr;
-    else if (value->field_0x14 == 1 || reinterpret_cast<const CType*>(vt)->m_size > 8)
-        p = value->field_0x0;
+    else if (value->by_reference == 1 || reinterpret_cast<const CType*>(vt)->m_size > 8)
+        p = value->data;
     else
         p = value;
     dst.ptr = p;
@@ -33,10 +33,10 @@ static inline void AssignInPlace(UnkReflValue* value, const CType* type, void* o
 // Destroys the value's object if it owns one and leaves the value empty.
 static inline void Reset(UnkReflValue* value) {
     if (auto* old = reinterpret_cast<const CType*>(value->type)) {
-        if (value->field_0x14 == 0) {
+        if (value->by_reference == 0) {
             if (old->m_size > 8) {
-                old->m_destroy(value->field_0x0);
-                GetDefaultAllocator()->Free(value->field_0x0);
+                old->m_destroy(value->data);
+                GetDefaultAllocator()->Free(value->data);
             } else {
                 old->m_destroy(value);
             }
@@ -49,7 +49,7 @@ static inline void Reset(UnkReflValue* value) {
 static inline void InitCopy(UnkReflValue* out, const CType* type, const void* object) {
     if (!type)
         return;
-    out->field_0x14 = 0;
+    out->by_reference = 0;
     if (!type->m_copyConstruct)
         return;
     // Stored as a plain pointer: the original reloads the copy function after this store.
@@ -57,7 +57,7 @@ static inline void InitCopy(UnkReflValue* out, const CType* type, const void* ob
     u64 size = type->m_size;
     if (size > 8) {
         void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
-        out->field_0x0 = block;
+        out->data = block;
         if (!block)
             return;
         type->m_copyConstruct(block, object);
@@ -69,7 +69,7 @@ static inline void InitCopy(UnkReflValue* out, const CType* type, const void* ob
 // Whether the value holds, by copy, a type the object can be assigned to in place.
 static inline bool CanAssignInPlace(const UnkReflValue* value, const UnkTypedRef* ref) {
     auto* cur = reinterpret_cast<const CType*>(value->type);
-    return cur && ref->ptr && value->field_0x14 == 0 &&
+    return cur && ref->ptr && value->by_reference == 0 &&
            (cur == ref->type ? cur->m_copyAssign != nullptr : fn_710009d52c(ref->type, cur));
 }
 

@@ -27,7 +27,7 @@ using base::reflection::UnkReflValue;
 
 __attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType* type, const void* value) {
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, type, value, 0);
@@ -121,7 +121,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetDef(UnkArgument<Unk
     void* def = argument->field_0x8->Get();
     GetClass();
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, Descriptor, def, 1);

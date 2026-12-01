@@ -10,8 +10,8 @@ UnkReflValue fn_710094ffe4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     const f32* in;
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        in = reinterpret_cast<const f32*>(arg->field_0x0);
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        in = reinterpret_cast<const f32*>(arg->data);
     else
         in = reinterpret_cast<const f32*>(arg);
     f32 v = *in;
@@ -21,9 +21,9 @@ UnkReflValue fn_710094ffe4(void*, char* obj, UnkReflValue* const* args) {
         out = lo;
     *reinterpret_cast<f32*>(target + 0x5c) = out;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

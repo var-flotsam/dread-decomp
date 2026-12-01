@@ -26,8 +26,8 @@ struct UnkProjected_b61 : CVector2D {
 };
 
 static inline __attribute__((always_inline)) void* ArgPtr_b61(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -48,7 +48,7 @@ UnkReflValue fn_710011df5c(void*, char* obj, UnkReflValue* const* args) {
     self->field_0x2d = true;
     void* entry = fn_7100118950(self, index);
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, &g_unk_7108b6da30, entry, true);

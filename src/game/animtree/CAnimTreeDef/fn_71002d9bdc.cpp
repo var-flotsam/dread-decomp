@@ -26,7 +26,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetLinkDef(UnkArgument
     void* def = argument->field_0x8->Get();
     fn_71002d7ab4();
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &g_unk_71726a9e80, def, 1);

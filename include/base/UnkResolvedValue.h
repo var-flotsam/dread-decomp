@@ -12,10 +12,10 @@ struct UnkResolvedValue {
     u64 field_0x18;
     UnkResolvedPair field_0x20;
     UnkResolvedValue() {
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         field_0x18 = 0;
         field_0x20.a = 0;
         field_0x20.b = 0;

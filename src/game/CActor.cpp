@@ -54,14 +54,14 @@ UnkRefPtr fn_710023b580(void* member) {
             fn_710009d50c(reinterpret_cast<const CType*>(value.type), reinterpret_cast<const CType*>(g_unk_717269f450));
             char* t = const_cast<char*>(value.type);
             void* addr = !t ? nullptr
-                            : (value.field_0x14 != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
-                                                                                                  : value.field_0x0;
+                            : (value.by_reference != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
+                                                                                                  : value.data;
             object = static_cast<UnkWeakTarget*>(addr);
         } else {
             char* t = const_cast<char*>(value.type);
             void* addr = !t ? nullptr
-                            : (value.field_0x14 != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
-                                                                                                  : value.field_0x0;
+                            : (value.by_reference != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
+                                                                                                  : value.data;
             char* pointer_type = nullptr;
             if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(t)->refl_GetDynamicClass(), fn_710009bedc()))
                 pointer_type = t;
