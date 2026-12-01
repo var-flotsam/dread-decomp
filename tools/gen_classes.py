@@ -291,15 +291,18 @@ def data_size(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO
 def children_aligned_after(name: str, at: int, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> bool:
     """Whether every class derived from `name` starts its own members where the compiler puts them anyway when
     `name`'s members end at `at` (the first one's alignment explains the gap): then the base's trailing gap
-    needs no padding member. A derived class with no members of its own passes the question on to its own
-    derived classes (it ends where its base does); one whose first member's type is not spelled here keeps
-    the padding."""
+    needs no padding member. A derived class with no members of its own and the base's size passes the
+    question on to its own derived classes (it ends where its base does); one larger than its base keeps the
+    padding (its own padding array, declared at the base's size, would start at `at` instead), and so does
+    one whose first member's type is not spelled here."""
     kids = children(types).get(name, [])
     if not kids:
         return False
     for k in kids:
         own = members(k, fields, extra)
         if not own:
+            if int(types[k]["size"] or "0", 16) != int(types[name]["size"], 16):
+                return False
             if children(types).get(k) and not children_aligned_after(k, at, types, fields, extra):
                 return False
             continue

@@ -87,6 +87,10 @@ class ClassLines(unittest.TestCase):
             "CBase", deeper, {**fields, "CGrand": [(0x14, "fMin", "float")]})[0]))
         self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines(
             "CBase", deeper, {**fields, "CGrand": [(0x14, "bOn", "bool")]})[0])
+        # A class with no members that is larger than its base declares its own padding at the base's size,
+        # which would start at 0x11 without the base's: it stays.
+        larger = {**types, "CEmpty": {**types["CEmpty"], "size": "0x20"}}
+        self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines("CBase", larger, fields)[0])
 
     def test_include_path(self):
         self.assertEqual(gc.include_of("base::core::CRoot"), "reflected/base/core/CRoot.h")

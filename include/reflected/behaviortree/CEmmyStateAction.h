@@ -24,6 +24,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CEmmyStateAction() override;
+    u8 pad_0x2c[0x4];
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CEmmyStateAction) == 0x30, "behaviortree::CEmmyStateAction size");
