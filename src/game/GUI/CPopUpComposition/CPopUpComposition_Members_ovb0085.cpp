@@ -220,10 +220,10 @@ void fn_7100b5e5c0(UnkPopUpComposition_ovb0085* self) {
     self->on_accept.field_0x8 = nullptr;
     self->on_accept.field_0x0 = nullptr;
     new (&self->ids_0x370.id) CStrId(base::global::CStrId::Empty());
-    new (&self->ids_0x370.path) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->ids_0x370.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x380 = 0;
     new (&self->ids_0x388.id) CStrId(base::global::CStrId::Empty());
-    new (&self->ids_0x388.path) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->ids_0x388.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x398 = 0;
     self->field_0x3a0 = false;
     self->field_0x3a1 = false;

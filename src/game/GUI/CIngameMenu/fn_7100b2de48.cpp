@@ -672,7 +672,7 @@ struct UnkIdPair {
         CStrId id = base::global::CStrId::Empty();
     };
     union {
-        CFilePathStrId path = g_unk_7101d470e8;
+        CFilePathStrId path = g_empty_file_path_id;
     };
     u64 field_0x10 = 0;
 

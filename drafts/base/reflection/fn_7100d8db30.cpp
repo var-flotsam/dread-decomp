@@ -119,7 +119,7 @@ inline const UnkMask& UnkEnvChannelsAll_d8db30() {
 // Stops the current sound (fading it out); with none, the sound kind 5.
 static inline void StopCurrent(UnkEnvSound_d8db30* current) {
     if (current) {
-        if (current->path.data == g_unk_7101d470e8.data)
+        if (current->path.data == g_empty_file_path_id.data)
             return;
         fn_7100108abc(reinterpret_cast<UnkMgr*>(g_unk_7101d4d820), reinterpret_cast<UnkHandle*>(&current->path),
                       current->fade_time, 0.0f);

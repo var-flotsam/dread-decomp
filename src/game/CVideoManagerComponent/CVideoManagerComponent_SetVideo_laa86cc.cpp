@@ -48,7 +48,7 @@ static inline const CRntString& IdString(const Id& id) {
 void fn_7100aa86cc(UnkVideoManager_laa86cc* self, const CFilePathStrId& path) {
     if (path.data == &g_file_path_pool->empty) {
         self->video = base::global::CStrId::Empty();
-        self->path = g_unk_7101d470e8;
+        self->path = g_empty_file_path_id;
         return;
     }
     ++path.data->reads;

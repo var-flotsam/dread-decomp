@@ -89,7 +89,7 @@ void fn_71003054c0(UnkEnergyWave_l3054c0* self) {
     fn_710114fe8c(world, HashOf("specialburst_rocketballcenter"), charging, charging && centerOff);
 
     if (charging && !self->rumble.IsValid()) {
-        base::global::CFilePathStrId path = g_unk_7101d470e8;
+        base::global::CFilePathStrId path = g_empty_file_path_id;
         static base::global::CFilePathStrId s_chargedLoop("weapons/chargedloop_ice.nvib", true);
         path = s_chargedLoop;
     }

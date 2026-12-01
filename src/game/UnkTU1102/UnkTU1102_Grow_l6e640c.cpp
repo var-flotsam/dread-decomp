@@ -24,7 +24,7 @@ struct UnkBindingIds_e640c {
 
 struct UnkColorBinding_e640c {
     UnkBindingIds_e640c ids;
-    CFilePathStrId effect = CFilePathStrId(g_unk_7101d470e8);
+    CFilePathStrId effect = CFilePathStrId(g_empty_file_path_id);
     CColor4F first{1.0f, 1.0f, 1.0f, 1.0f};
     CColor4F second{1.0f, 1.0f, 1.0f, 1.0f};
 

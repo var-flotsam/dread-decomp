@@ -78,7 +78,7 @@ inline void ReleaseAndTake(Id* id, Other&& other) {
 bool fn_710008d99c(const CFilePathStrId* path, CStrId* id, CFilePathStrId* file) {
     if (path->data == &g_file_path_pool->empty) {
         *id = g_unk_7101d592c8;
-        *file = g_unk_7101d470e8;
+        *file = g_empty_file_path_id;
         return true;
     }
     const char* colon = strchr(Chars(*path), ':');

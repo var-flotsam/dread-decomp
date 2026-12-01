@@ -152,7 +152,7 @@ bool fn_7100626914(UnkAcidBall_l626914* self, UnkActor* other, void* a2, void* a
             rotation.x = 0.0f;
             rotation.y = 0.0f;
             rotation.z = atan2f(dy, dx);
-            self->vtbl->vf_0x338(self, &self->hit.values, &rotation, &g_unk_710164a30c, &g_unk_7101d470e8);
+            self->vtbl->vf_0x338(self, &self->hit.values, &rotation, &g_unk_710164a30c, &g_empty_file_path_id);
             if (!self->settings->field_0xed)
                 self->vtbl->vf_0x2a8(self, other, info);
             return false;

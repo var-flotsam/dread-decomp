@@ -279,7 +279,7 @@ bool fn_7101067698(UnkCutscene_l067698* self, const CFilePathStrId* path) {
                 if (!self->field_0x523) {
                     if (!fn_7100deac04(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310)) {
                         ++name.data->reads;
-                        fn_71010c0e70(name.data->text, g_unk_7101d58d10.data, 0);
+                        fn_71010c0e70(name.data->text, g_empty_rnt_string.data, 0);
                     }
                 }
             }

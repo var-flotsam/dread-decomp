@@ -248,7 +248,7 @@ void fn_7101160f9c(UnkLifeDamaged_ovb0000* self, UnkDamageInfo_ovb0000* info, bo
         UnkScriptCaller* script = self->actor->script;
         const char* function;
         if (script && (function = self->on_damaged) && function[0]) {
-            const CRntString* name = &g_unk_7101d58d10;
+            const CRntString* name = &g_empty_rnt_string;
             if (info->source && info->source->target) {
                 UnkDamageSourceTarget_ovb0000* target = info->source->target;
                 ++target->named->use_count;

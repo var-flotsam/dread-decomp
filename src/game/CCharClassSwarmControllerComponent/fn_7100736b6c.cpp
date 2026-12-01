@@ -97,7 +97,7 @@ void fn_7100736b6c(UnkSwarmController_l736b6c* self) {
     fn_710007e6c4(&self->sMoveSoundLargeGroup);
     StringPoolEntry* empty_id = &g_string_pool->empty;
     StringPoolEntry* default_id = g_empty_str_id.data;
-    StringPoolEntry* default_path = g_unk_7101d470e8.data;
+    StringPoolEntry* default_path = g_empty_file_path_id.data;
     StringPoolEntry* empty_path = &g_file_path_pool->empty;
     for (int i = 0; i < 6; ++i)
         self->paths[i].Init(default_id, empty_id, default_path, empty_path);

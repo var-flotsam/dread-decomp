@@ -115,7 +115,7 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const CRntString* scenario, con
     CRntString_Assign(&e->scenario, scenario);
     CRntString_Assign(&e->name, name);
     CopyBlackboards(e, blackboards);
-    CRntString_Assign(&e->c, &g_unk_7101d58d10);
+    CRntString_Assign(&e->c, &g_empty_rnt_string);
     CRntString_Assign(&e->project, project);
     CRntString_Assign(&e->s2, s2);
     CRntString_Assign(&e->s3, s3);
@@ -124,10 +124,10 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const CRntString* scenario, con
     CRntString_Assign(&second->scenario, scenario2);
     CRntString_Assign(&second->name, name2);
     second->blackboards.Clear();
-    CRntString_Assign(&second->c, &g_unk_7101d58d10);
-    CRntString_Assign(&second->project, &g_unk_7101d58d10);
-    CRntString_Assign(&second->s2, &g_unk_7101d58d10);
-    CRntString_Assign(&second->s3, &g_unk_7101d58d10);
+    CRntString_Assign(&second->c, &g_empty_rnt_string);
+    CRntString_Assign(&second->project, &g_empty_rnt_string);
+    CRntString_Assign(&second->s2, &g_empty_rnt_string);
+    CRntString_Assign(&second->s3, &g_empty_rnt_string);
 
     self->pending = true;
 }

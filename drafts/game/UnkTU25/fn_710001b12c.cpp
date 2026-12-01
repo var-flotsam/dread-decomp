@@ -163,7 +163,7 @@ inline bool FileExists(const UnkPair_l01b12c& pair) {
 }
 
 UnkPair_l01b12c fn_710001b12c(UnkTable_l01b12c* self, const UnkKey_l01b12c* key, const CFilePathStrId* dir) {
-    UnkPair_l01b12c result(key->id, g_unk_7101d470e8);
+    UnkPair_l01b12c result(key->id, g_empty_file_path_id);
     UnkEntry_l01b12c* e = self->Find(key->id);
     if (e == &self->values[self->count])
         return result;

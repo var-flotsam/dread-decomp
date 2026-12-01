@@ -313,7 +313,7 @@ bool fn_710119e4ec(UnkSubAreaGuiCache* cache, const CStrId* id, bool flag) {
     if (!manager->field_0x608 || manager->field_0x1aa8)
         return false;
     using Load = UnkDefHandle_b0231 (*)(UnkActorDefFactory*, const CStrId*, const base::global::CFilePathStrId*);
-    UnkDefHandle_b0231 def = reinterpret_cast<Load>(fn_71011938bc)(g_unk_71726a0220, id, &g_unk_7101d470e8);
+    UnkDefHandle_b0231 def = reinterpret_cast<Load>(fn_71011938bc)(g_unk_71726a0220, id, &g_empty_file_path_id);
     if (!def.ptr)
         return false;
     fn_710119dff8(cache, def.ptr, flag);

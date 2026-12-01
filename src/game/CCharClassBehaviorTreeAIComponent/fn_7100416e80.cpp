@@ -12,7 +12,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 void fn_7100db3f24(UnkPathRegistry* self, CFilePathStrId* id);
-// The registry and the vtable come from UnkPathRegistry.h, the shared id g_unk_7101d470e8 from
+// The registry and the vtable come from UnkPathRegistry.h, the shared id g_empty_file_path_id from
 // CFilePathStrId.h; all three are reached through the GOT.
 
 struct UnkStruct_7100416e80 {
@@ -39,8 +39,8 @@ void fn_7100416e80(UnkStruct_7100416e80* self) {
         // Copy-assignment from the shared id, inlined (CFilePathStrId has none yet): retain the
         // new id, release the old one, as CStrId's on the other pool.
         StringPoolEntry*& data = self->sBehaviorTreePath.data;
-        if (data != g_unk_7101d470e8.data) {
-            StringPoolEntry* d = g_unk_7101d470e8.data;
+        if (data != g_empty_file_path_id.data) {
+            StringPoolEntry* d = g_empty_file_path_id.data;
             StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;

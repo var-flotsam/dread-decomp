@@ -101,7 +101,7 @@ extern char g_unk_7108b6b910[] __attribute__((visibility("hidden")));
 CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     fn_7100132cd0();
     if (g_unk_7108b6ab60 == 1)
-        return g_unk_7101d470e8;
+        return g_empty_file_path_id;
     char* name = reinterpret_cast<char*>(id.data);
     if (id.data == &g_file_path_pool->empty)
         return id;
@@ -873,7 +873,7 @@ bool fn_71000f7800(UnkSoundSystemATK* self) {
             UnkSoundRegistryEntry entry{g_unk_7108b6ad30,
                                         nullptr,
                                         base::global::CStrId::Empty(),
-                                        g_unk_7101d470e8,
+                                        g_empty_file_path_id,
                                         base::global::CFilePathStrId(base::global::StrIdInline(), nullptr, true),
                                         nullptr,
                                         reinterpret_cast<void (*)()>(fn_71000204c4),

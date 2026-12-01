@@ -18,7 +18,7 @@ struct AssetName {
     UnkPooledStrId<g_file_path_pool> path;
 
     // A new name is a copy of the global empty ids.
-    AssetName() : id(base::global::CStrId::Empty().data), path(g_unk_7101d470e8.data) {}
+    AssetName() : id(base::global::CStrId::Empty().data), path(g_empty_file_path_id.data) {}
 
     // Both ids compare equal (fn_710001e1d0).
     bool operator==(const AssetName& other) const { return id == other.id && path == other.path; }

@@ -37,7 +37,7 @@ struct UnkSlotEntry_l1a8d38 {
                 fn_710001737c(resource);
             resource = nullptr;
         }
-        path = reinterpret_cast<const FilePathMember&>(g_unk_7101d470e8);
+        path = reinterpret_cast<const FilePathMember&>(g_empty_file_path_id);
     }
 };
 static_assert(sizeof(UnkSlotEntry_l1a8d38) == 0x88, "layout");
@@ -82,7 +82,7 @@ void fn_71001a8d38(void* target, u32 index, void* value, u32 flag) {
     if (!entry)
         return;
     entry->field_0x78 = v->field_0x0;
-    entry->path = reinterpret_cast<const FilePathMember&>(g_unk_7101d470e8);
+    entry->path = reinterpret_cast<const FilePathMember&>(g_empty_file_path_id);
     entry->field_0x60 = v->field_0xc;
     entry->field_0x64 = v->field_0x10;
     entry->field_0x68 = v->field_0x14;
