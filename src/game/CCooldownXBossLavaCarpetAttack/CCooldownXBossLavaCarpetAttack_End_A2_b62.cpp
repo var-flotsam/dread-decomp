@@ -22,7 +22,9 @@ using base::reflection::CClass;
 struct UnkCooldownXBossAttack_b62a2;
 struct UnkLaserBite_b59;
 // Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49;
+struct UnkZiplineLink_b49 {
+    u8 pad_0x0[0x40];
+};
 struct UnkZiplineLinkTarget_b49;
 struct UnkCarpetAI_b62a2;
 void fn_71004d4a28(UnkCarpetAI_b62a2* ai);
@@ -30,6 +32,8 @@ void fn_710116a170(void* self, void* item);
 
 struct UnkCarpetAI_b62a2 {
     virtual const CClass* vf_0x0();
+    u8 pad_0x8[0x156c8];
+    UnkZiplineLink_b49 field_0x156d0;
 };
 
 struct UnkCarpetEntity_b62a2 {
@@ -90,7 +94,7 @@ void fn_71004c4fac(UnkLavaCarpet_b62a2* self) {
     auto* ai = static_cast<UnkCarpetAI_b62a2*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
         UnkCarpetRef_b62a2* ref = reinterpret_cast<UnkCarpetHandle_b62a2*>(
-            fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(reinterpret_cast<u8*>(ai) + 0x156d0)))->ref;
+            fn_71003b0c4c(&ai->field_0x156d0))->ref;
         if (ref) {
             if (UnkCarpetEntity_b62a2* entity = ref->entity) {
                 base::reflection::UnkReflTypeIdArg mask;
