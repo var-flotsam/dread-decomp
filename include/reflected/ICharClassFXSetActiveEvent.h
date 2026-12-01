@@ -28,7 +28,6 @@ public:
     bool bActive;  // 0x18
     bool bDisableOnEmpty;  // 0x19
     bool bDeleteOnEmpty;  // 0x1a
-    u8 pad_0x1b[0x5];
 };
 static_assert(sizeof(ICharClassFXSetActiveEvent) == 0x20, "ICharClassFXSetActiveEvent size");
 #pragma GCC diagnostic push

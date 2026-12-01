@@ -23,6 +23,5 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassSoundBaseEvent() override;
-    u8 pad_0xc[0x4];
 };
 static_assert(sizeof(CCharClassSoundBaseEvent) == 0x10, "CCharClassSoundBaseEvent size");

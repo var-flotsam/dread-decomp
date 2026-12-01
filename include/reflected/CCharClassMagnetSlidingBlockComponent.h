@@ -29,7 +29,6 @@ public:
     f32 fMinMovementPercentToForceContinueMovingOnStopHang;  // 0x58
     bool bFreezeOnFinish;  // 0x5c
     bool bActiveRailCameraOnFinish;  // 0x5d
-    u8 pad_0x5e[0x2];
 };
 static_assert(sizeof(CCharClassMagnetSlidingBlockComponent) == 0x60, "CCharClassMagnetSlidingBlockComponent size");
 #pragma GCC diagnostic push

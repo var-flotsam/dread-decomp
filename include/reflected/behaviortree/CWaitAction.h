@@ -36,7 +36,6 @@ public:
     bool bWaitTick;  // 0x50
     u8 pad_0x51[0x1];
     bool bShouldHaveLOS;  // 0x52
-    u8 pad_0x53[0x1];
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CWaitAction) == 0x58, "behaviortree::CWaitAction size");

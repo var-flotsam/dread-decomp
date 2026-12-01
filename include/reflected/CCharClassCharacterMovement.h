@@ -28,7 +28,6 @@ public:
     ~CCharClassCharacterMovement() override;
     f32 fMaxYCollisionNormalToBeFloor;  // 0x64
     bool bStopOnWallMovementCollision;  // 0x68
-    u8 pad_0x69[0x3];
 };
 static_assert(sizeof(CCharClassCharacterMovement) == 0x70, "CCharClassCharacterMovement size");
 #pragma GCC diagnostic push
