@@ -21,3 +21,8 @@ extern base::global::StrIdBase g_unk_71727bd290;
 template <u32 MemberSize>
 struct UnkPropertyEx;  // game/UnkTUProperty.h (MemberSize defaults to 0x18)
 extern UnkPropertyEx<0x18> g_unk_71727bcac0;  // The "SurvivalRushRecord" property.
+extern UnkPropertyEx<0x18> g_unk_71727bcb00;
+namespace unk_static_init {
+struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
+}
+extern unk_static_init::UnkEnumType g_unk_71727bcb40;
