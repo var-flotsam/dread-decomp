@@ -56,3 +56,4 @@ void fn_7100da6cc4(UnkReflType* self, const base::global::CStrId& name, void (*i
 extern void* g_unk_7101aa9328[];
 void fn_7100dae8a4(UnkDoorKeyOwner_dae8a4* self, bool add, base::global::CStrId* key);
 bool fn_7100da9018(UnkTimedRef* self, UnkWeakTarget* target, f32 time);
+f32 fn_7100da9260(UnkManager_71726af468* self);

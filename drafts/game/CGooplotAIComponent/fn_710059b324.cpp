@@ -1,0 +1,179 @@
+// CGooplotAIComponent's unit (tools/tu_map.py unit 851): ends the AI's move. Writes the heading against
+// the owner's facing into the animation's bag; when the move is active, counts down the hits, restores the
+// saved angles and position on the owner, sends the animation its request and the movement its effect,
+// then either finishes (fn_710059aa2c) or clears the active flags. Names and layouts are placeholders.
+#include "../../game_s2/UnkSpitSend.h"
+#include "../../game_s7/UnkPropBagS7.h"
+#include "game/CEnemyMovement.h"
+#include "game/CGooplotAIComponent.h"
+#include "game/CModelUpdaterComponent.h"
+#include "game/CMovementComponent.h"
+#include "game/UnkEffectParams_b0117.h"
+#include "game/UnkTU54.h"
+#include "game/UnkXformNode.h"
+#include "game/behaviortree/CSetAnimDependsOnDirAction.h"
+#include "types.h"
+
+struct UnkFlagTarget;
+extern char g_unk_710164a040[];
+extern char g_unk_710164a048[];
+__attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_71726e7738;  // the bag key
+
+char* fn_71011729a8(char* p0);
+struct UnkGooplotAI_A3_b66;
+void fn_7100599ec4(UnkGooplotAI_A3_b66* self);
+bool fn_710059ad88();
+
+struct UnkGooplotAnim_l59b324 {
+    u8 pad_0x0[0x80];
+    unk_prop_bag::UnkPropBag bag;  // 0x80
+};
+
+struct UnkGooplotNode_l59b324 {
+    void** vtable;
+    u8 pad_0x8[0xf1];
+    bool dirty;  // 0xf9
+
+    void vf_0x260() { reinterpret_cast<void (*)(UnkGooplotNode_l59b324*)>(vtable[0x260 / 8])(this); }
+};
+
+struct UnkGooplotOwner_l59b324 {
+    void** vtable;
+    u8 pad_0x8[0x30];
+    UnkXform xform;  // 0x38
+    u8 pad_0x94[0x1f0 - 0x94];
+    UnkGooplotNode_l59b324* node;  // 0x1f0
+    u8 pad_0x1f8[0x218 - 0x1f8];
+    void* movement;  // 0x218
+    UnkGooplotAnim_l59b324* animation;  // 0x220
+    char* model_updater;  // 0x228
+    u8 pad_0x230[0x3b0 - 0x230];
+    bool translation_changed;  // 0x3b0
+    u8 pad_0x3b1[0xf];
+    bool angle_changed;  // 0x3c0
+
+    void OnXformChanged(UnkXform* x, const u32& what) {
+        reinterpret_cast<void (*)(UnkGooplotOwner_l59b324*, UnkXform*, const u32&)>(vtable[0x118 / 8])(this, x, what);
+    }
+};
+static_assert(__builtin_offsetof(UnkGooplotOwner_l59b324, angle_changed) == 0x3c0, "");
+
+struct UnkGooplotLimit_l59b324 {
+    u8 pad_0x0[0x6f0];
+    s32 value;  // 0x6f0
+};
+
+struct UnkGooplotAI_l59b324 {
+    void** vtable;
+    u8 pad_0x8[0x28];
+    UnkGooplotOwner_l59b324* owner;  // 0x30
+    u8 pad_0x38[0x146c8 - 0x38];
+    bool active;  // 0x146c8
+    u8 pad_0x146c9[3];
+    u8 target[0xc];  // 0x146cc
+    bool field_0x146d8;
+    u8 pad_0x146d9[0x147f0 - 0x146d9];
+    UnkGooplotLimit_l59b324* limit;  // 0x147f0
+    s32 count;  // 0x147f8
+    u8 pad_0x147fc[0x14870 - 0x147fc];
+    bool field_0x14870;
+    bool field_0x14871;
+    bool field_0x14872;
+    bool field_0x14873;
+    UnkVec3f angle;  // 0x14874
+    UnkVec3f pos;  // 0x14880
+
+    void vf_0x3d8() { reinterpret_cast<void (*)(UnkGooplotAI_l59b324*)>(vtable[0x3d8 / 8])(this); }
+};
+static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, count) == 0x147f8, "");
+static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, pos) == 0x14880, "");
+
+void fn_710059b324(UnkGooplotAI_l59b324* self) {
+    UnkGooplotOwner_l59b324* owner = self->owner;
+    UnkGooplotAnim_l59b324* animation = owner->animation;
+    f32 facing = owner->xform.GetAngle().x;
+    f32 heading = fn_710007a1d0(fn_710007a1d0(facing + 3.14159265f) - self->angle.x);
+    unk_prop_bag::fn_710033187c(&self->owner->animation->bag, g_unk_71726e7738, heading);
+
+    void* movement = self->owner->movement;
+    if (self->active) {
+        bool finished = false;
+        if (self->field_0x14871 && self->field_0x14872) {
+            self->count--;
+            self->field_0x14872 = false;
+            fn_7100599ec4(reinterpret_cast<UnkGooplotAI_A3_b66*>(self));
+            if (self->count <= 0 && self->limit->value == 0) {
+                if (fn_710059ad88())
+                    self->field_0x146d8 = true;
+                else
+                    finished = true;
+            }
+        }
+        self->field_0x14871 = true;
+
+        owner = self->owner;
+        if (char* updater = owner->model_updater) {
+            fn_7101172780(reinterpret_cast<UnkFlagTarget*>(updater), g_unk_710164a040);
+            fn_7101172764(reinterpret_cast<UnkFlagTarget*>(updater), g_unk_710164a048);
+            owner = self->owner;
+        }
+        owner->xform.SetAngle(self->angle);
+        owner->OnXformChanged(&owner->xform, 2);
+        owner->angle_changed = true;
+
+        owner = self->owner;
+        owner->xform.SetTranslation(self->pos);
+        owner->OnXformChanged(&owner->xform, 1);
+        owner->translation_changed = true;
+
+        // The animation request's arguments, one pair for each of the two requests.
+        base::reflection::UnkReflTypeIdArg mode_a, mask_a, mode_b, mask_b;
+        if (!finished) {
+            if (self->field_0x14870) {
+                mode_a.id = 0;
+                mask_a.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(animation, 0xf01ae707797ad5a8ull, 0xf4061ff25a2163d6ull, &mode_a,
+                                                      &g_unk_710164b958, &g_unk_7172769740, &mask_a);
+            } else {
+                mode_b.id = 0;
+                mask_b.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(animation, 0x57283d1470fff249ull, 0xf4061ff25a2163d6ull, &mode_b,
+                                                      &g_unk_710164b958, &g_unk_7172769740, &mask_b);
+            }
+        }
+        self->vf_0x3d8();
+
+        UnkEffectParams_b0117 effect;
+        effect.field_0xc = 0;
+        effect.field_0x14 = 0;
+        __builtin_memset(effect.field_0x18, 0, 13);
+        __builtin_memset(effect.field_0x28, 0, 13);
+        effect.vtable = g_unk_7101a24db8 + 2;
+        effect.field_0x3d = 0;
+        effect.field_0x41 = 0;
+        effect.field_0x52 = 0;
+        __builtin_memset(effect.field_0x44, 0, 13);
+        effect.field_0x38 = 1;
+        effect.field_0x3e = 1;
+        effect.field_0x3f = 1;
+        fn_71010c7e6c(static_cast<UnkEffectSink*>(movement), &effect, 1);
+
+        UnkGooplotNode_l59b324* node = self->owner->node;
+        if (node->dirty) {
+            node->dirty = false;
+            node->vf_0x260();
+        }
+        if (finished) {
+            fn_710059aa2c(reinterpret_cast<UnkGooplotAI_b55*>(self));
+            return;
+        }
+    } else {
+        fn_71010d08d4(static_cast<UnkMovement_71010d08d4*>(movement),
+                      reinterpret_cast<const UnkMovementVec_71010d08d4*>(self->target), true);
+    }
+
+    if (char* updater = self->owner->model_updater)
+        fn_71011729a8(updater);
+    self->active = false;
+    self->field_0x14873 = false;
+}

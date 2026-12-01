@@ -1413,7 +1413,7 @@ address,size,name,name_source,subsystem,status
 0x7100443c18,124,fn_7100443c18,unknown,game/ai?,O
 0x7100443c94,200,fn_7100443c94,unknown,game/ai?,O
 0x7100443d5c,336,fn_7100443d5c,unknown,game/ai?,O
-0x7100443eac,1228,fn_7100443eac,unknown,game/ai?,U
+0x7100443eac,1228,fn_7100443eac,unknown,game/ai?,O
 0x7100444378,404,fn_7100444378,unknown,game/ai?,U
 0x710044450c,456,fn_710044450c,unknown,game/ai?,U
 0x71004446d4,100,fn_71004446d4,unknown,game/ai?,O
@@ -1578,7 +1578,7 @@ address,size,name,name_source,subsystem,status
 0x710044fff8,140,fn_710044fff8,unknown,game/ai?,O
 0x7100450084,524,fn_7100450084,unknown,game/ai?,U
 0x7100450290,428,fn_7100450290,unknown,game/ai?,O
-0x710045043c,1300,fn_710045043c,unknown,game/ai?,U
+0x710045043c,1300,fn_710045043c,unknown,game/ai?,O
 0x7100450950,724,fn_7100450950,unknown,game/ai?,O
 0x7100450c24,4,fn_7100450c24,unknown,game/ai?,O
 0x7100450c28,712,fn_7100450c28,unknown,game/ai?,O
@@ -4985,7 +4985,7 @@ address,size,name,name_source,subsystem,status
 0x71004cb4d0,36,fn_71004cb4d0,unknown,game/ai?,O
 0x71004cb4f4,96,fn_71004cb4f4,unknown,game/ai?,O
 0x71004cb554,300,CCooldownXBossWindTunnelAttack_ResetAndPickEntryIndex,inferred,game/ai?,O
-0x71004cb680,1064,fn_71004cb680,unknown,game/ai?,U
+0x71004cb680,1064,fn_71004cb680,unknown,game/ai?,O
 0x71004cbaa8,384,fn_71004cbaa8,unknown,game/ai?,O
 0x71004cbc28,252,fn_71004cbc28,unknown,game/ai?,O
 0x71004cbd24,756,fn_71004cbd24,unknown,game/ai?,U

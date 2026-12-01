@@ -21,6 +21,7 @@
 #include "game/UnkGuiEvent.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkMissionLogTarget_ovb0079.h"
+#include "game/UnkTU57.h"
 #include "types.h"
 
 using base::UnkRefPtrMember;
@@ -91,7 +92,6 @@ void fn_7100b59f20(UnkMissionLogEvent_ovb0079* self) {
 }
 
 struct UnkMissionLogName_ovb0079;
-void fn_710007f688(UnkMissionLogName_ovb0079* self, u32 value);
 
 struct UnkMissionLogButton_ovb0079 {
     u8 unk_0x0[0x130];

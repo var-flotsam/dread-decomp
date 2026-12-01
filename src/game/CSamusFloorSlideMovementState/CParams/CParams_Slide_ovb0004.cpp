@@ -42,6 +42,7 @@
 #include "game/UnkTrackOptional.h"
 #include "game/UnkTrackTiming.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassFloorSlideAirMorphBallTransitionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -510,7 +511,8 @@ bool fn_71009954ec(UnkSlideState_ovb0004* self, UnkTrackTransition* out) {
         }
     }
     if (self->movement->field_0xf9 && air.result) {
-        s64 hash = reinterpret_cast<UnkStrIdHash_ovb0004*>(air.result->sources.data)->hash;
+        s64 hash = reinterpret_cast<UnkStrIdHash_ovb0004*>(
+                       static_cast<CCharClassFloorSlideAirMorphBallTransitionTrack*>(air.result)->sAction.data)->hash;
         out->state = hash == -1 ? 0xc3bac003d160a7f4 : hash;
     } else if (IsMorphing_ovb0004(self)) {
         out->state = 0x48dddc8e555ed5fe;

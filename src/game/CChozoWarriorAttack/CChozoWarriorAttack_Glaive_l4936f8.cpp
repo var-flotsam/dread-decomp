@@ -16,6 +16,7 @@
 #include "game/UnkTilePoint.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
+#include "reflected/CCharClassChozoWarriorEnableGlaiveTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,12 +29,6 @@ static_assert(sizeof(UnkTileOutline) == 0x48, "UnkTileOutline placeholder layout
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726d0890;  // the glaive collider's name
 extern char g_unk_7101649998[];                                         // the hand's node key
-
-// The glaive track's record: the glaive's length at +0x18.
-struct UnkGlaiveTrack_l4936f8 {
-    u8 pad_0x0[0x18];
-    f32 length;
-};
 
 // The collider's shape: slot 0x18 answers its kind (16 for a polygon collection).
 struct UnkGlaiveShape_l4936f8 {
@@ -123,7 +118,7 @@ void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936
     m.m[0] = 1.0f;
     fn_71011735e8(model, g_unk_7101649998, &m, 0);
     UnkVec3f hand(m.m[3], m.m[7], m.m[11]);
-    UnkVec3f tip = TipOf(m, reinterpret_cast<UnkGlaiveTrack_l4936f8*>(query.result)->length);
+    UnkVec3f tip = TipOf(m, static_cast<CCharClassChozoWarriorEnableGlaiveTrack*>(query.result)->fTipOffset);
 
     if (!collider) {
         self->last_tip = tip;

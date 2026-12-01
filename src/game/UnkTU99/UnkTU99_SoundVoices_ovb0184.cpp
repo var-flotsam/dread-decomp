@@ -1,7 +1,7 @@
 // Unit 99 (the sound system's, reflected as base::snd::CSoundSystemATK::CTunableSoundSystemATK): the
 // setters that apply a value to every voice of one of the sound system's two voice lists whose group
-// bit is in a mask (fn_71000fea74 and its siblings), the effect-slot setters (fn_7100100734,
-// fn_71000fb9f4), a value fading towards a target (fn_71000f5260) and the frame-time
+// bit is in a mask (fn_71000fea74 and its siblings), the effect-slot setters (fn_7100100628,
+// fn_7100100734, fn_71000fb9f4), a value fading towards a target (fn_71000f5260) and the frame-time
 // accumulator (fn_71000f6770). Names and layouts are placeholders.
 #include <nn/os.h>
 #include <nn/util.h>
@@ -143,6 +143,43 @@ void fn_71000fe894(UnkSystem_b0184* self, u32 mask, bool flag, f32 value) {
 extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
 void fn_7101209ce0(void* effect, f32 value);
 void fn_7101209ce8(void* effect, s32 index, f32 value);
+
+static inline f32 Clamp(f32 value, f32 lo, f32 hi) {
+    return value <= lo ? lo : (value >= hi ? hi : value);
+}
+
+// Sets the effect of sound `id` by kind: 1 and 7 set the first value to `b` clamped to [-1, 0], 2-5 and
+// 8-12 set index kind - 1 or kind - 7 to `a` clamped to [0, 1]; kind 0 clears both.
+void fn_7100100628(void* self, u32 id, u32 kind, f32 a, f32 b) {
+    nn::os::GetCurrentThread();
+    void* effect = fn_710120806c(g_unk_7108b6b600, id + 0x4000000);
+    switch (kind) {
+    case 0:
+        fn_7101209ce0(effect, 0.0f);
+        fn_7101209ce8(effect, -1, 0.0f);
+        break;
+    case 1:
+    case 7:
+        fn_7101209ce0(effect, Clamp(b, -1.0f, 0.0f));
+        fn_7101209ce8(effect, -1, 0.0f);
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        fn_7101209ce0(effect, 0.0f);
+        fn_7101209ce8(effect, kind - 1, Clamp(a, 0.0f, 1.0f));
+        break;
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+        fn_7101209ce0(effect, 0.0f);
+        fn_7101209ce8(effect, kind - 7, Clamp(a, 0.0f, 1.0f));
+        break;
+    }
+}
 
 // Resets the effect of sound `id`: kind 0 also clears the index, 1 and 7 only the first value, 2-5 and
 // 8-12 set the index to kind - 1 or kind - 7; nothing for the others.

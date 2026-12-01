@@ -13,6 +13,7 @@
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
+#include "reflected/CCharClassToSmartLinkTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -121,7 +122,7 @@ void fn_710097176c(UnkState_l97176c* self) {
         query.value = -1.0f;
         fn_710117b08c(self->owner->animation, &query);
         if (query.result)
-            name = &query.result->sources;
+            name = &static_cast<CCharClassToSmartLinkTrack*>(query.result)->sAction;
     }
     if (name && name->data != &g_string_pool->empty) {
         base::reflection::UnkReflTypeIdArg mask;

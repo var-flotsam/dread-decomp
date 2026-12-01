@@ -46,6 +46,7 @@ struct UnkGuiObjectMap_71011bd7b8 {
     Unk1_71011bd7b8* field_0x40;  // 0x40
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const base::global::CFilePathStrId& path,
                                      UnkTaggedWidgetObject** out, UnkWidgetArg* arg) {
     UnkTaggedWidgetObject* result = nullptr;
