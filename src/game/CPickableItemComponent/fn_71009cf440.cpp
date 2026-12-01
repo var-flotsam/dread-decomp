@@ -5,29 +5,12 @@
 #include "base/global/CRntString.h"
 #include "game/CPickableItemComponent.h"
 #include "game/UnkAllocator.h"
+#include "game/UnkStrIdField.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// A string id member; its release decrements and tests the count in two steps.
-struct UnkStrIdField {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkTree_9cf440;
 

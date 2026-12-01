@@ -1,25 +1,20 @@
 #pragma once
 
-// A reflected value returned by a property read: built by fn_71000a18d4 from a type
-// descriptor and a pointer to the value (tools/gen_clones.py, kind "field_value"). The layout
-// beyond the three fields set here is unknown; names are placeholders.
+// A reflected value returned by a property read: base::reflection::CTypedValue (base/reflection/CTypedValue.h),
+// and the helpers over it, by address.
 
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/CTypedValue.h"
 #include "types.h"
 
 namespace base::reflection {
 
 class CType;
 
-// An argument's value is stored inline when it fits in 8 bytes, else through field_0x0.
-struct UnkReflValue {
-    void* field_0x0;
-    const char* type;  // the value's CType (its size is at +0x18)
-    u32 kind;
-    u32 field_0x14;  // 1: stored through field_0x0
-};
+// The older name of CTypedValue, which these sources still use.
+using UnkReflValue = CTypedValue;
 
 }  // namespace base::reflection
 

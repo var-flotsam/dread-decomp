@@ -144,10 +144,14 @@ class Emit(unittest.TestCase):
         self.assertIsNone(gs.emit("key", self.ADDR, {"calls": [], "name": "A", "type": 1}, set(), {}))
 
     def test_key_flags(self):
-        f = {"calls": [], "name": "A", "type": 0x7100000080, "u32": 1, "u16": 0x101}
+        f = {"calls": [], "name": "A", "type": 0x7100000080, "u32": 1, "u16": 0x100}
         out = gs.emit("key_flags_b", self.ADDR, f, set(), {})
-        self.assertIn("    static constexpr u16 field_0x14 = 0x101;", out)
-        self.assertIn("refl_GetAttrKeyFlags<", out[-1])
+        self.assertIn("    static constexpr u32 targets = 0x1;", out)
+        self.assertIn("refl_GetHashedAttrKey<", out[-1])
+
+    def test_key_flags_other_than_hashed_is_left(self):
+        f = {"calls": [], "name": "A", "type": 0x7100000080, "u32": 1, "u16": 0x101}
+        self.assertIsNone(gs.emit("key_flags_b", self.ADDR, f, set(), {}))
 
     def test_plain_strid(self):
         out = gs.emit("strid", self.ADDR, {"calls": [], "name": "ABILITY"}, set(), {})
