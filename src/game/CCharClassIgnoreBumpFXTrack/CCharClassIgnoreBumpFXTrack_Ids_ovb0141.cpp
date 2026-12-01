@@ -51,13 +51,9 @@ void fn_7100c27628(UnkBumpTrack_b0141* self, const CStrId* src) {
     fn_710008377c(&tokens.pool_blocks);
     tokens.field_0x68 = 0;
     tokens.field_0x6c = false;
-    // A store through char: the original reads the id's data pointer again after it.
-    char* text = reinterpret_cast<char*>(src->data);
-    u32 uses;
-    __builtin_memcpy(&uses, text + 0x44, 4);
-    ++uses;
-    __builtin_memcpy(text + 0x44, &uses, 4);
-    fn_71000fc570(*reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(src->data) + 0x10), ",", reinterpret_cast<UnkTunableTokens*>(&tokens));
+    // The id's text is read with its read count, as StrIdBase::Text does, but with no empty-text fallback.
+    ++src->data->reads;
+    fn_71000fc570(src->data->text, ",", reinterpret_cast<UnkTunableTokens*>(&tokens));
     for (UnkIdToken_b0141* t = tokens.head; t; t = t->next) {
         UnkIdSlot_b0141 slot;
         CStrId_ConstructFromRntString(&slot.id, *reinterpret_cast<const CRntString*>(t), true);

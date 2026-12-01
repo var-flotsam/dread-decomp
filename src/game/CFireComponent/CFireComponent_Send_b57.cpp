@@ -69,7 +69,7 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void
         fn_710117b08c(self->owner->field_0x220, &query);
         if (query.result) {
             auto* record = reinterpret_cast<UnkCantFireRecord_b57*>(query.result);
-            u64 hash = *reinterpret_cast<u64*>(reinterpret_cast<char*>(record->id.data) + 0x30);
+            u64 hash = record->id.data->Key();
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
             UnkDesc_SpitSend* desc = record->bBufferInputActionSynchronized ? reinterpret_cast<UnkDesc_SpitSend*>(&g_unk_7172769758) : &g_unk_7172769740;

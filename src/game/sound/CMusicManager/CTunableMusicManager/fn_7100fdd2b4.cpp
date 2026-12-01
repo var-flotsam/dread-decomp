@@ -68,7 +68,8 @@ void fn_7100fdd2b4(UnkStruct_0xd0_fdd2b4* self, u64* id, f32 time) {
         if (e.field_0x30 == 0)
             continue;
         UnkHandle_7100fdd2b4* h = e.field_0x28;
-        if (h->field_0x0 == (UnkStrBody_0x38*)((char*)g_file_path_pool + 0x10))
+        // Skip the empty path.
+        if (h->field_0x0 == reinterpret_cast<UnkStrBody_0x38*>(&g_file_path_pool->empty))
             continue;
         if (h->field_0x0->field_0x30 != *id)
             continue;
