@@ -82,10 +82,9 @@ void fn_71006d5e54(UnkTakumakuAI_b56a3* self) {
     UnkTakumakuTunable_b56a3* tunable = tp->tunable;
     if (!tunable)
         return;
-    asm volatile("" : "+r"(tunable));
+    f32 t = tunable->field_0x61c;
     if (!target)
         return;
-    f32 t = tunable->field_0x61c;
     if (!(t > 0.001f))
         return;
     if (!fn_710117ae38(target, 0x33cb81bf00f5b762, false))

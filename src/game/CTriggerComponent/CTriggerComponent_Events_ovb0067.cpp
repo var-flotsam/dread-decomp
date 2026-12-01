@@ -157,6 +157,11 @@ static inline void RemoveLast(UnkTriggerComponent_ovb0067* self) {
     fn_7100a5fdcc(reinterpret_cast<UnkTrigger_b50a5*>(self), reinterpret_cast<UnkTriggerEntry_b50a5**>(&e));
 }
 
+struct UnkScriptCallerView_7100a5f210 {
+    u8 pad_0x0[0x98];
+    const char* field_0x98;  // 0x98
+};
+
 void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
     while (self->count != 0)
         RemoveLast(self);
@@ -166,7 +171,7 @@ void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
         if (!script)
             return;
         if (self->bCallEntityLuaCallback) {
-            const char* script_name = *reinterpret_cast<const char**>(reinterpret_cast<u8*>(script) + 0x98);
+            const char* script_name = reinterpret_cast<UnkScriptCallerView_7100a5f210*>(script)->field_0x98;
             if (script_name && *script_name)
                 fn_7100305088(script, "OnDisable", g_empty_text);
         }

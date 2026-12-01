@@ -267,11 +267,17 @@ struct UnkCapture_aadc {
     u8* found;
 };
 
+struct UnkEntity_710096aadc {
+    u8 pad_0x0[0x38];
+    UnkXform field_0x38;  // 0x38
+};
+
 void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
     UnkContext_aadc* context = capture->context;
     if (!*capture->found) {
         UnkHit_aadc hit;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(reinterpret_cast<u8*>(context->entity) + 0x38));
+        UnkEntity_710096aadc* entity = reinterpret_cast<UnkEntity_710096aadc*>(context->entity);
+        const UnkMatrix44& m = entity->field_0x38.GetMatrix();
         UnkVec3f dir(-m.m[1], -m.m[5], -m.m[9]);
         UnkVec3f pos = fn_7100d7c7a0(context->entity);
         if (context->movement) {
