@@ -70,7 +70,7 @@ void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity) {
         }
         if (self->keys) {
             UnkPathId_l018244* old = reinterpret_cast<UnkPathId_l018244*>(self->keys);
-            for (u64 i = 0; i < self->count; ++i, ++old) {
+            for (u32 i = 0, j = 0; j < self->count; ++i, ++j, ++old) {
                 new (&keys[i]) UnkPathId_l018244(static_cast<UnkPathId_l018244&&>(*old));
                 old->~UnkPathId_l018244();
             }

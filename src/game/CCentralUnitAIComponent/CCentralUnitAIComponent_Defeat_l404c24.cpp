@@ -127,8 +127,12 @@ struct UnkReportBoard_l404c24 {
     CRntVector<UnkRecord_7101147868> records{0xf};
     bool flag_0x28 = true;
 };
-void fn_7100ec4454(UnkSettings_b0158* self, bool flag, CStrId a, CStrId b,
-                   CRntVector<UnkRecord_7101147868>* records);
+// Declared with the definition's exact types (src/game/UnkTU2569/fn_7100ec4454.cpp); the board and the
+// records are passed as those.
+struct UnkReporter_lec4454;
+struct UnkReportEntry_lec4454;
+bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
+                   CRntVector<UnkReportEntry_lec4454>* extra);
 
 void fn_71004053b8(UnkCentralUnitAI_l404c24* self);
 
@@ -227,7 +231,9 @@ send:
                 fn_71003af880(&records, UnkRecord_7101147868(g_unk_71726c4108, kind));
                 fn_7101148b6c(inventory, &records);
                 CInventoryComponent_AppendSamusInventoryRecord(inventory, &records);
-                fn_7100ec4454(Board(), true, g_unk_71726c40f8, g_unk_71726c4100, &records);
+                fn_7100ec4454(reinterpret_cast<UnkReporter_lec4454*>(Board()), true, g_unk_71726c40f8,
+                              g_unk_71726c4100,
+                              reinterpret_cast<CRntVector<UnkReportEntry_lec4454>*>(&records));
                 records.Free();
             }
         }

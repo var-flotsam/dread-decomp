@@ -17,7 +17,6 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
-s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);
 s32 fn_7100ac6ed0(void* actor, void* info);
 
 struct UnkHitActor_lac79d8 {
@@ -82,7 +81,9 @@ bool fn_7100ac79d8(void* self_, void* actor_, void* info_) {
     }
 
     for (UnkHitEntry_lac79d8* hit = self->hits; hit != self->hits + self->hit_count; ++hit) {
-        if (hit->Actor() != ref.Get())
+        UnkWeakTarget* a = hit->Actor();
+        UnkWeakTarget* r = ref.Get();
+        if (r != a)
             continue;
         if (part == hit->part || part == (hit->part < 0 ? -hit->part : hit->part)) {
             if (hit->state == kNoPart)
