@@ -4,7 +4,7 @@ Hand-written functions that do not match yet. They were written by the agent run
 2026-11-11 and until now lived only in gitignored `build/` folders of four worktrees. They are kept here so
 the work is not lost and so the tools that will judge and finish them have something to run on.
 
-Nothing here is built by `tools/check.py`, the port or CI, and nothing here counts as progress. A draft
+Nothing here is built by `tools/check.py` or the port, and nothing here counts as progress. A draft
 moves to `src/` when it matches, or when it is verified equivalent (`CLAUDE.md`, "Purpose and completion"). Since
 2026-11-13 (owner) this is also where a new function goes that does neither; since 2026-11-17 the
 port is on hold, so "the port needs it" keeps nothing in `src/` either.
@@ -27,6 +27,21 @@ python tools/trymatch.py --version 2.1.0 drafts/game/CAttackComponent/fn_7101136
 
 `promote` moves a draft only when every function in its file matches or passes `tools/equiv_test.py`, and
 its declarations fit the tree; otherwise the draft stays and its row's note says why.
+
+## When a draft stops building
+
+A header move or rename in `src/` and `include/` that does not reach `drafts/` breaks drafts silently (#615,
+#828). Three things keep that in view:
+
+- `python tools/drafts.py build-check [--base origin/main]` compiles every draft (syntax only, no dump) and
+  lists the ones that do not build with their first error; with `--base`, the ones the branch breaks and
+  repairs. The hosted `compile` job runs it on every pull request and puts "this pull request breaks N
+  drafts" in the job summary. A report, not a gate.
+- The rewriting tools take drafts along: `tools/rename.py` and `tools/rename_global.py` rewrite them;
+  `tools/hub_migrate.py` and `tools/struct_migrate.py` give a draft the edit `src/` got and keep it where the
+  draft compiles to the same code; `tools/gen_class_getters.py` keeps a getter a draft still calls.
+- A draft the summary lists is repaired the way #828 did it: the callee by address and the member by offset
+  stay the same, only the spelling follows the tree.
 
 ## What is here (graded 2026-11-11)
 

@@ -94,6 +94,11 @@ PURE_MATH = frozenset(f + sfx for f in ("sqrt", "sin", "cos", "tan", "asin", "ac
                                         "log", "log2", "log10", "pow", "fmod", "floor", "ceil", "round", "trunc",
                                         "fabs", "hypot", "sinh", "cosh", "tanh", "nextafter") for sfx in ("", "f"))
 MODELED = frozenset({"memcpy", "memmove", "memset", "memcmp", "strlen", "strcmp"})
+# The input key that makes callees change memory (Machine.clobber): tools/equiv_test.py's rounds
+CLOBBER = ("k", "callees write")
+# A stack pointer argument's object reaches to the next save slot or the frame record (or the entry sp), not
+# WINDOW bytes only (stackref; tools/equiv_test.py sets it: a whole stack object is compared)
+WHOLE_OBJECTS = False
 NOOP_USEROPS = frozenset({"DataMemoryBarrier", "DataSynchronizationBarrier", "InstructionSynchronizationBarrier",
                           "Hint_Prefetch", "SpeculationBarrier", "Yield", "SendEvent", "SendEventLocally",
                           "WaitForEvent", "ClearExclusiveLocal", "LOAcquire", "LORelease"})
@@ -200,6 +205,10 @@ class ImageMemory:
         self.text = (BASE + img.text[0], BASE + img.text[1])
         self.end = BASE + len(self.data)
         self.bss_end = BASE + img.rwdata[1]
+        # (Machine.clobber: the writable data a callee may change, less the words a relocation fills, GOT
+        # slots and pointers to code or vtables, which no code writes)
+        self.rw = (BASE + img.rwdata[0], BASE + img.rwdata[1])
+        self.fixed = frozenset((BASE + off) & ~7 for off in img.relocs)
 
 
 RECOMP_MAIN = 0x8005000  # where the Dread recomp places the module (tools/recomp_trace.py)
@@ -590,6 +599,8 @@ class Machine:
     junk_at: int | None = None
     junk_why: str | None = None
     sreads: set | None = None  # (__init__; the arguments read as s<n>, Machine.call)
+    clobber = False  # (__init__: CLOBBER in the input; a bare Machine's callees write nothing)
+    epoch = 0
     entry_v: dict = {}  # (setup; never written in place)
     vtag: dict = {}  # (setup; a bare Machine tracks no argument copies)
     vwide: set = frozenset()
@@ -616,6 +627,11 @@ class Machine:
         # ("w", (n, address of an 8-byte word)) -> the word as the n-th call leaves it: a callee's write to
         # memory the function reads again after it (Machine.call); ("f", n) -> the n-th call's f32 result
         self.callee_writes: dict[int, list[tuple[int, int]]] = {}
+        # CLOBBER: every call that is not modelled nor replayed leaves new values in all the memory a callee
+        # could reach (all but the stack, the code, read-only data and relocated words), the same in both runs
+        # of one input; `epoch` is the number of the last such call (clobber_memory)
+        self.clobber = CLOBBER in self.overrides
+        self.epoch = 0
         for (kind, k), v in self.overrides.items():
             if kind == "m":
                 self.mem_ovr.setdefault(k // PAGE, []).append((k % PAGE, v))
@@ -749,6 +765,13 @@ class Machine:
         if p is not None:
             return p
         a = n * PAGE
+        if self.epoch and self.clobbered_page(n):
+            # (after a call that changed memory: what that callee left, as clobber_memory)
+            p = bytearray(PAGE)
+            for k in range(0, PAGE, 8):
+                struct.pack_into("<Q", p, k, self.clobber_word(a + k))
+            self.pages[n] = p
+            return p
         if self.lift is not None and n in self.lift.mem:
             p = bytearray(self.lift.mem[n])
         elif self.snap is not None and n in self.snap.pages and not STACK_LO <= a < STACK_TOP:
@@ -765,8 +788,67 @@ class Machine:
         for off, v in self.mem_ovr.get(n, ()):
             if not (self.lift is not None and n in self.lift.mem) and not STACK_LO <= a < ENTRY_SP:
                 struct.pack_into("<Q", p, off, v & 0xFFFFFFFFFFFFFFFF)
+        if self.epoch:
+            for w in self.clobbered_words(n):  # (writable data first touched after such a call)
+                struct.pack_into("<Q", p, w - a, self.clobber_word(w))
         self.pages[n] = p
         return p
+
+    # -- callees that change memory (CLOBBER) ---------------------------------------------------------------
+    # A callee may write any memory reachable from its arguments and from globals. The emulator does not run
+    # callees; without this it assumed they write nothing, so a load moved across a call read the same value on
+    # either side of it and a reordering passed (review of 2026-12-01, V2). With CLOBBER in the input, each call
+    # leaves new values, a function of the seed, the address and the call's number, in all memory but the
+    # stack (a callee's writes there go through its arguments: the out-parameters), the code and read-only data,
+    # the object's own data and relocated words: both runs of one input see the same new values, and a version
+    # that reads a word before the call where the other reads it after sees different ones.
+
+    def clobbered_page(self, n: int) -> bool:
+        """Whether a callee may change every word of page n (not the stack, the image, the object's own data)."""
+        a = n * PAGE
+        if a < NULL_PAGE or STACK_LO <= a < STACK_TOP or self.image.text[0] <= a < self.image.bss_end:
+            return False
+        if self.lift is not None and n in self.lift.mem:
+            return False
+        return not (self.own[0] < a + PAGE and a < self.own[1])
+
+    def clobbered_words(self, n: int) -> list[int]:
+        """The words of an image page a callee may change: writable data not filled by a relocation."""
+        a = n * PAGE
+        lo, hi = getattr(self.image, "rw", (0, 0))
+        if not (lo < a + PAGE and a < hi) or (self.own[0] < a + PAGE and a < self.own[1]):
+            return []
+        fixed = getattr(self.image, "fixed", frozenset())
+        return [w for w in range(max(a, lo + (-lo % 8)), min(a + PAGE, hi) - 7, 8) if w not in fixed]
+
+    def clobber_word(self, w: int) -> int:
+        return self.word(mix(self.seed, w, 0xC10B, self.epoch)) & 0xFFFFFFFFFFFFFFFF
+
+    def clobber_memory(self, n: int) -> None:
+        """Call n changed memory: every page a callee may change entirely is dropped (page() makes it again from
+        the new epoch), the writable data words of the image's pages are rewritten in place, and a byte the
+        function wrote there takes the callee's value (as a recorded call's writes: not the function's own, though
+        they replace the bytes it wrote)."""
+        self.epoch = n
+        changed: set[int] = set()
+        for pn in list(self.pages):
+            if self.clobbered_page(pn):
+                del self.pages[pn]
+                changed.update(x for x in self.dirty if x // PAGE == pn)
+            else:
+                words = self.clobbered_words(pn)
+                if words:
+                    p = self.pages[pn]
+                    for w in words:
+                        struct.pack_into("<Q", p, w - pn * PAGE, self.clobber_word(w))
+                    ws = set(words)
+                    changed.update(x for x in self.dirty if x // PAGE == pn and (x & ~7) in ws)
+        for x in changed:
+            b = self.page(x // PAGE)[x % PAGE]
+            self.dirty[x] = b
+            self._touched.add(x)
+            self.before.pop(x, None)
+            self.putback.pop(x, None)
 
     def word(self, h: int) -> int:
         """A memory word for hash h under this seed's profile; every DICT_PROFILE-th seed takes
@@ -1188,6 +1270,8 @@ class Machine:
         for k in range(NG, OV + 1):
             self.regs[k] = 0
         self.junk_clobber()
+        if self.clobber and rec is None:
+            self.clobber_memory(n)
         # (a mutation may set it)
         ret = self.overrides.get(("c", n), rec.x[0] if rec is not None else self.word(mix(n, 11, self.seed)))
         self.regs[X0:X0 + 8] = (ret & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")
@@ -1258,11 +1342,14 @@ class Machine:
         save slot or frame record word: same_arg compares past a taken address both runs took at
         the same offset (a field's address, &s.name, passed before the whole object)."""
         if STACK_LO <= v < ENTRY_SP:
-            hard = min([t for t in self.frame_record | self.saves if t > v] + [v + WINDOW])
+            # (WHOLE_OBJECTS: to the next save slot or the frame record, else the entry sp, however far)
+            reach = ENTRY_SP if WHOLE_OBJECTS else v + WINDOW
+            hard = min([t for t in self.frame_record | self.saves if t > v] + [reach])
             end = min([t for t in self.taken if t > v] + [hard])
+            span = max(hard, v + WINDOW) - v if WHOLE_OBJECTS else WINDOW
             return ("stack", tuple(self.load(v + j, 1) if v + j in self.stack_written else None
-                                   for j in range(WINDOW) if v + j < ENTRY_SP), end - v,
-                    frozenset(t - v for t in self.taken if v < t < v + WINDOW), hard - v)
+                                   for j in range(span) if v + j < ENTRY_SP), end - v,
+                    frozenset(t - v for t in self.taken if v < t < v + span), hard - v)
         return v
 
     def math(self, name: str) -> None:

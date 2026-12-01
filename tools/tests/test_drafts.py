@@ -260,5 +260,102 @@ u32 CLookup::Find(UnkA* self,
         self.assertEqual(drafts.candidate_names(0x710015ddc0, "CLookup::Find"), ["fn_710015ddc0", "CLookup::Find"])
 
 
+try:
+    import buildcfg
+    import fetch_toolchains
+    HAVE_COMPILER = fetch_toolchains.clang_path(buildcfg.COMPILER).is_file()
+except Exception:  # pragma: no cover
+    HAVE_COMPILER = False
+
+
+class BuildCheck(unittest.TestCase):
+    """build-check's text side: the first error, the dependency list, what a branch did to each draft, the
+    summary. The compile itself is the last test, skipped without the project compiler."""
+
+    def test_the_first_error_with_the_tree_taken_off_its_path(self):
+        root = Path(tempfile.gettempdir()) / "tree"
+        err = ("In file included from drafts/game/X/fn_7100000100.cpp:3:\n"
+               f"{root.as_posix()}/include/game/UnkX.h:4:7: error: redefinition of 'UnkX'\n"
+               "drafts/game/X/fn_7100000100.cpp:9:3: error: use of undeclared identifier 'y'\n2 errors generated.\n")
+        self.assertEqual(drafts.first_error(err, [root]), "include/game/UnkX.h:4:7: error: redefinition of 'UnkX'")
+        self.assertEqual(drafts.first_error("", [root]), "no output")
+
+    def test_a_windows_path_reads_the_same(self):
+        self.assertEqual(drafts.plain_paths(r"C:\w\t\include\a.h:1:2: error: x", [Path("C:/w/t")]),
+                         "include/a.h:1:2: error: x")
+        self.assertEqual(drafts.plain_paths("fatal error: no input", [Path("/t")]), "fatal error: no input")
+
+    def test_the_dependency_list_keeps_the_tree_s_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outside = Path(tmp).parent / "libcxx" / "include" / "new"
+            spaced = str(root / "include" / "with space.h").replace(" ", "\\ ")
+            text = (f"draft: drafts/game/X/fn_7100000100.cpp \\\n  {root / 'include' / 'a.h'} \\\n"
+                    f"  drafts/game/X/../../../src/game_s2/UnkS.h {outside} \\\n  {spaced}\n")
+            got = drafts.parse_deps(text, root)
+        key = drafts.path_key
+        self.assertEqual(got, {key("drafts/game/X/fn_7100000100.cpp"), key("include/a.h"),
+                               key("src/game_s2/UnkS.h"), key("include/with space.h")})
+
+    def test_what_a_branch_did_to_each_draft(self):
+        base = {"a": None, "b": "error", "c": "error", "d": None}
+        head = {"a": "error: x", "b": None, "c": "error", "d": None, "e": "error: new"}
+        self.assertEqual(drafts.compare(base, head),
+                         {"breaks": ["a"], "repairs": ["b"], "still": ["c"], "new": ["e"]})
+
+    def test_only_a_draft_that_fails_or_reads_a_changed_file_is_compiled_at_the_base(self):
+        deps = {"d/a.cpp": {"d/a.cpp", "include/x.h"}, "d/b.cpp": {"d/b.cpp", "include/y.h"},
+                "d/c.cpp": {"d/c.cpp", "include/z.h"}}
+        changed, deleted = {"include/x.h"}, {"z.h"}
+        self.assertTrue(drafts.needs_base("d/a.cpp", None, deps, changed, deleted))     # reads a changed header
+        self.assertFalse(drafts.needs_base("d/b.cpp", None, deps, changed, deleted))    # nothing it reads changed
+        self.assertTrue(drafts.needs_base("d/b.cpp", "error", deps, changed, deleted))  # fails here
+        self.assertTrue(drafts.needs_base("d/c.cpp", None, deps, changed, deleted))     # a deleted name it reads
+        self.assertTrue(drafts.needs_base("d/new.cpp", None, deps, changed, deleted))   # no list for it
+
+    def test_the_changed_paths_come_from_git(self):
+        out = {("diff", "--name-status", "--no-renames", "-z", "abc"): "M\0include/X.h\0D\0src/game_s2/Old.h\0",
+               ("ls-files", "--others", "--exclude-standard", "-z"): "include/New.h\0"}
+        saved = drafts.git
+        drafts.git = lambda *a: out[a]
+        try:
+            changed, deleted = drafts.changed_since("abc")
+        finally:
+            drafts.git = saved
+        key = drafts.path_key
+        self.assertEqual(changed, {key("include/X.h"), key("src/game_s2/Old.h"), key("include/New.h")})
+        self.assertEqual(deleted, {key("Old.h")})
+
+    def test_the_summary_leads_with_what_the_branch_breaks(self):
+        head = {"d/a.cpp": "d/a.cpp:1:1: error: `x` gone", "d/b.cpp": None}
+        result = {"head": head, "base": {"d/a.cpp": None, "d/b.cpp": "error"}, "base_commit": "0123456789abcdef",
+                  "changes": drafts.compare({"d/a.cpp": None, "d/b.cpp": "error"}, head)}
+        md = drafts.summary_markdown(result)
+        self.assertIn("**This pull request breaks 1 draft**", md)
+        self.assertIn("It repairs 1;", md)
+        self.assertIn("- `d/a.cpp`: `d/a.cpp:1:1: error: 'x' gone`", md)   # no backtick inside a code span
+        plain = drafts.summary_markdown({"head": head})
+        self.assertIn("1 of 2 drafts build; **1 do not**", plain)
+
+    @unittest.skipUnless(HAVE_COMPILER, "needs the project compiler")
+    def test_a_draft_that_a_header_change_breaks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "include").mkdir()
+            (root / "drafts" / "game" / "X").mkdir(parents=True)
+            header = root / "include" / "UnkBuildCheck.h"
+            header.write_text("#pragma once\nstruct UnkBuildCheck { int a; };\n", encoding="utf-8")
+            (root / "drafts" / "game" / "X" / "fn_7100000100.cpp").write_text(
+                '#include "UnkBuildCheck.h"\nint fn_7100000100(UnkBuildCheck* p) { return p->a; }\n', encoding="utf-8")
+            files = drafts.draft_sources(root)
+            self.assertEqual(files, ["drafts/game/X/fn_7100000100.cpp"])
+            deps: dict = {}
+            self.assertEqual(drafts.build_errors(root, files, 1, deps), {files[0]: None})
+            self.assertIn(drafts.path_key("include/UnkBuildCheck.h"), deps[files[0]])
+            header.write_text("#pragma once\nstruct UnkBuildCheck { int b; };\n", encoding="utf-8")
+            error = drafts.build_errors(root, files, 1)[files[0]]
+        self.assertEqual(error, "drafts/game/X/fn_7100000100.cpp:2:49: error: no member named 'a' in 'UnkBuildCheck'")
+
+
 if __name__ == "__main__":
     unittest.main()

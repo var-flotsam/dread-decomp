@@ -125,8 +125,12 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(self.kind([LDR_W0, RET], [LDR_W0_4, RET]), "operations")  # field offset
 
     def test_registers_and_order(self):
+        # the same instructions in the same order with other registers, or in another order: two kinds
         self.assertEqual(self.kind([ADD_W0, RET], [ADD_W1, RET]), "registers")
-        self.assertEqual(self.kind([ADD_W0, LDR_W0, RET], [LDR_W0, ADD_W0, RET]), "registers")
+        self.assertEqual(self.kind([ADD_W0, LDR_W0, RET], [LDR_W0, ADD_W0, RET]), "order")
+        self.assertEqual(self.kind([ADD_W0, LDR_W0, RET], [LDR_W0, ADD_W1, RET]), "order")
+        self.assertTrue(all(asmdiff.same_instructions(k) for k in ("registers (x)", "order (y)")))
+        self.assertFalse(asmdiff.same_instructions("operations (1 vs 2)"))
 
     def test_page_offsets_are_relocations(self):
         # adrp x8; add x8, x8, #lo12: our object has 0 where the original has the address's low bits.

@@ -98,7 +98,7 @@ class MadeUpCallee(unittest.TestCase):
         rep = self.report()
         unchecked = Counter({(FN, k): n for k, n in rep.unchecked.items()})
         unresolved_of = {FN: [f"{use} MadeUpFn" for _, use in rep.unresolved]}
-        args = argparse.Namespace(update=update, raise_reloc_ceiling=raise_scopes)
+        args = argparse.Namespace(update=update, raise_reloc_ceiling=raise_scopes, version="2.1.0")
         out = io.StringIO()
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "reloc_ceiling.csv"
@@ -113,6 +113,8 @@ class MadeUpCallee(unittest.TestCase):
         self.assertEqual(rises, [(FN, "unresolved", 1, 0)])
         self.assertIn("UNCHECKED  0x7100001000  fn_7100001000  unresolved 1 > ceiling 0: call MadeUpFn", out)
         self.assertIn("name that resolves to its address", out)
+        # The exact command that allows this one function, for a target that cannot carry an address.
+        self.assertIn("  python tools/check.py --version 2.1.0 --update --raise-reloc-ceiling 0x7100001000\n", out)
         self.assertEqual(written, {})  # --update did not raise it
 
     def test_equal_passes_and_fall_is_written(self):

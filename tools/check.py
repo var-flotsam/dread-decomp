@@ -24,7 +24,9 @@ mapping above), when its demangled name is `fn_<addr>` or `g_unk_<addr>` (the ol
 `unk_<addr>` too; in any namespace: callee::, folded::, noret::) or a global's name in
 data/global_names.csv (tools/rename_global.py), when it is a constructor or
 destructor whose declaration names its address (Clang 9 ignores an asm label on one;
-tools/dread/asm_labels.py reads the declaration), or when that name is unique in data/functions/;
+tools/dread/asm_labels.py reads the declaration), when that name is unique in data/functions/, when it is a
+C runtime symbol the compiler names (__cxa_atexit, __dso_handle: tools/dread/runtime_symbols.py), or when the
+last component of a qualified name is by itself a name unique in data/functions/;
 the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
 compared by name through the original's PLT stub or GOT slot. The content of a string
@@ -103,7 +105,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import asm_labels, functions, reloc_ceiling, runlock  # noqa: E402
+from dread import asm_labels, functions, reloc_ceiling, runlock, runtime_symbols  # noqa: E402
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -297,13 +299,38 @@ def target_resolver(by_name: dict[str, list[int]], full_names: dict[str, str], d
 
     asmdiff.target_resolver (in order: a function this object defines, the address its diff used;
     a demangled `fn_<addr>`/`g_unk_<addr>` name, asmdiff.TARGET_RE, or a global's name in
-    data/global_names.csv, asmdiff.name_address) with a name unique in
-    data/functions/ as the last resort.
+    data/global_names.csv, asmdiff.name_address) with these as the last resort: a name unique in
+    data/functions/; a C runtime symbol the compiler names (__cxa_atexit, __dso_handle:
+    tools/dread/runtime_symbols.py); and a qualified name whose last component is, by itself, a name
+    unique in data/functions/ (a function data/names.csv names at global scope that a source declares
+    as a member, `UnkMenuStateMachine::CIngameMenu_EnterIconsHudState`). Each is then compared with
+    the original's target, so a wrong resolution fails as a RELOC mismatch, never passes.
     """
     def unique(name: str) -> int | None:
         hits = by_name.get(name, [])
-        return hits[0] if len(hits) == 1 else None
+        if hits:
+            return hits[0] if len(hits) == 1 else None
+        hit = runtime_symbols.address(name)
+        if hit is not None:
+            return hit
+        tail = last_component(name)
+        if tail is not None:
+            hits = by_name.get(tail, [])
+            return hits[0] if len(hits) == 1 else None
+        return None
     return asmdiff.target_resolver(full_names, defined, unique)
+
+
+def last_component(name: str) -> str | None:
+    """The identifier after a qualified name's last `::` outside template arguments, or None when the name
+    is not qualified or that part is not a plain identifier (an operator, a destructor, a template)."""
+    depth = 0
+    for i in range(len(name) - 1, 0, -1):
+        depth += {">": 1, "<": -1}.get(name[i], 0)
+        if depth == 0 and name[i - 1:i + 1] == "::":
+            tail = name[i + 1:]
+            return tail if re.fullmatch(r"[A-Za-z_]\w*", tail) else None
+    return None
 
 
 def sources() -> list[Path]:
@@ -618,8 +645,10 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
               "name that resolves to its address: fn_<addr>/g_unk_<addr>, a function name unique in data/functions/ "
               "(tools/rename.py), a global in data/global_names.csv (tools/rename_global.py), or a declaration "
               "under include/ that names its address. A target that cannot carry an address (a function-local "
-              "static, its guard) is allowed only by `check.py --update --raise-reloc-ceiling <address>`, with "
-              "the reason in the pull request")
+              "static, its guard) is allowed only by raising that one function's ceiling, with the reason in the "
+              "pull request:")
+        for scope in sorted({s for s, _k, _n, _c in rises if s != reloc_ceiling.GENERATED}, key=lambda s: int(s, 16)):
+            print(f"  python tools/check.py --version {args.version} --update --raise-reloc-ceiling {scope}")
     lower = reloc_ceiling.falls(current, ceiling)
     if lower:
         print(f"{len(lower)} ceilings of data/reloc_ceiling.csv are above their counts: `check.py --update` lowers "
