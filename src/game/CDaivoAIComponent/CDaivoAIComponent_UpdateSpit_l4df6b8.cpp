@@ -32,7 +32,7 @@ struct UnkDaivoAIComponent_4df6b8 {
     UnkDaivoSpitState spit;  // 0x14880
 };
 
-void fn_71004df6b8(f32 dt, UnkDaivoAIComponent_4df6b8* self) {
+void CDaivoAIComponent_UpdateSpitAttackCooldown(f32 dt, UnkDaivoAIComponent_4df6b8* self) {
     UnkDaivoSpitState& spit = self->spit;
     bool hasTarget = spit.target && spit.target->field_0x10;
     if (hasTarget) {

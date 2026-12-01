@@ -41,7 +41,7 @@ struct UnkDropterActorView_ovb0132 {
     UnkCollisionContainer* collision;  // +0x2a0
 };
 
-void fn_71004e997c(UnkDropterDive_ovb0132* self) {
+void CDropterDiveAttack_StartAndRecordDirectionToTarget(UnkDropterDive_ovb0132* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     CStrId name("Chest001", true);
     UnkActor* target = fn_7100d7c990(self->owner);

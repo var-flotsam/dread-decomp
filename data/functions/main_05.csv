@@ -2048,7 +2048,7 @@ address,size,name,name_source,subsystem,status
 0x71005800cc,388,CGobblerBiteAttack::refl_InitClass,reflection,game/ai,O
 0x7100580250,56,fn_7100580250,unknown,game/ai?,O
 0x7100580288,96,fn_7100580288,unknown,game/ai?,O
-0x71005802e8,84,fn_71005802e8,unknown,game/ai?,O
+0x71005802e8,84,CGobblerBiteAttack_CanStart,inferred,game/ai?,O
 0x710058033c,512,fn_710058033c,unknown,game/ai?,U
 0x710058053c,12,fn_710058053c,unknown,game/ai?,O
 0x7100580548,12,fn_7100580548,unknown,game/ai?,O

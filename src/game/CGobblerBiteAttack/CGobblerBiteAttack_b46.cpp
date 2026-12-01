@@ -15,7 +15,7 @@ struct UnkGobblerBiteAttack_b46a1 {
 struct UnkSelf;
 bool fn_710058033c(UnkGobblerBiteAttack_b46a1* self);
 
-bool fn_71005802e8(UnkGobblerBiteAttack_b46a1* self, UnkGobblerArg_b46a1* a, u32 b) {
+bool CGobblerBiteAttack_CanStart(UnkGobblerBiteAttack_b46a1* self, UnkGobblerArg_b46a1* a, u32 b) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), a, b);
     UnkActor* target = fn_7100d7c990(self->owner);
     if (ok && target && fn_710058033c(self))
