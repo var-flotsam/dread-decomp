@@ -145,28 +145,24 @@ void fn_71005735b8(UnkAim_b0258y* self, f32 dt) {
     fn_7100573218(self);
     u64 key = 0xe864f8533b15425aull;
     UnkEntity* world = static_cast<UnkEntity*>(self->holder->actor->field_0x228);
-    if (world) {
-        UnkMatrix44 m;
-        if (fn_71011735e8(world, &key, &m, 0)) {
-            UnkVec3f scale = fn_7100076cec(reinterpret_cast<UnkXform*>(&m));
-            if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)
-                fn_71000774fc(reinterpret_cast<UnkXform*>(&m));
-            CVector2D flat;
-            CVector3D pos;
-            pos.x = m.m[3];
-            pos.y = m.m[7];
-            pos.z = m.m[11];
-            fn_710007b430(&flat, &pos);
-            __builtin_memcpy(&self->pos_x, &flat.x, 4);
-            __builtin_memcpy(&self->pos_y, &flat.y, 4);
-            pos.x = m.m[0];
-            pos.y = m.m[4];
-            pos.z = m.m[8];
-            fn_710007b444(self->dir, reinterpret_cast<const UnkVec3*>(&pos));
-        }
+    UnkMatrix44 m;
+    if (world && fn_71011735e8(world, &key, &m, 0)) {
+        UnkVec3f scale = fn_7100076cec(reinterpret_cast<UnkXform*>(&m));
+        if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)
+            fn_71000774fc(reinterpret_cast<UnkXform*>(&m));
+        CVector2D flat;
+        CVector3D pos;
+        pos.x = m.m[3];
+        pos.y = m.m[7];
+        pos.z = m.m[11];
+        fn_710007b430(&flat, &pos);
+        __builtin_memcpy(&self->pos_x, &flat.x, 4);
+        __builtin_memcpy(&self->pos_y, &flat.y, 4);
+        pos.x = m.m[0];
+        pos.y = m.m[4];
+        pos.z = m.m[8];
+        fn_710007b444(self->dir, reinterpret_cast<const UnkVec3*>(&pos));
     }
-    // keeps the holder reload after the shape query on both paths
-    asm volatile("" ::: "memory");
     bool seen = false;
     if (self->holder->field_0x14c35)
         seen = fn_7100573734(self, self->seen);

@@ -118,15 +118,11 @@ void fn_710110603c(UnkAIOwner_e* self) {
         else
             s->timer.f = g;
     } else {
-        f32 h = ctx->field_0x48c.f;
-        f32 h2 = h * 0.5f;
-        if (!(t > h2)) {
+        f32 h2 = ctx->field_0x48c.f * 0.5f;
+        if (t > h2)
+            s->timer.u = ctx->field_0x48c.u;
+        else
             s->timer.f = h2;
-            return;
-        }
-        // keeps the two stores as separate branches (no select)
-        asm volatile("" ::: "memory");
-        s->timer.f = h;
     }
 }
 
