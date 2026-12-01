@@ -3,6 +3,8 @@
 // UnkTU365: functions and globals of this translation unit that other files use (tools/tu_map.py unit 365,
 // 0x7100288e2c-0x71002ac2f4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "game/UnkPoint_ovb0229.h"
+#include "game/UnkSortedList_ovb0229.h"
 #include "types.h"
 
 struct UnkManager_7100863a8c;
@@ -24,3 +26,9 @@ extern void* g_unk_7101a20fa8[];
 extern char g_unk_7101a20f48[];
 extern char g_unk_7101a20f68[];
 extern char g_unk_7101a20f88[];
+
+using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
+void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* point, UnkPoints_ovb0229::Node* node_pos);
+
+using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
+void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Node* pos);

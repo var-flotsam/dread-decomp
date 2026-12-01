@@ -6,3 +6,6 @@
 #include "types.h"
 void fn_71005dbdd4(void* self);
 void fn_71005dbe04(void* self);  // Derived classes call it as their base's destructor.
+namespace base { namespace reflection { struct UnkTunable; } }
+// Kraid's tunables object; its users read it through their own views of the fields.
+extern base::reflection::UnkTunable g_unk_71726f3440;

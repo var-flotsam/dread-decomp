@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/UnkAtExit.h"
+#include "game/malloc.h"
 #include "types.h"
 
 namespace nn::mem {
@@ -13,7 +14,6 @@ public:
 };
 }  // namespace nn::mem
 
-extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hidden")));
 void fn_71001322a0(void* self);
 extern u32 g_unk_7101a1be18;
 extern u32 g_unk_7101a1be1c;

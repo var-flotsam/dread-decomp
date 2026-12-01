@@ -40,7 +40,6 @@ struct UnkStruct_7100416e80;
 
 void fn_71006b2dc0(void* self);
 
-extern void* g_unk_7101a64f60[];
 extern void* g_unk_7101a9a200[];
 
 template <u32 NameAt, u32 IdAt, class Name>

@@ -78,8 +78,7 @@ void fn_71004c8428(UnkLavaDropsAttack_A2_b71* self, f32 dt) {
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                       *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x1a4));
         request.Id() = g_unk_71726d7cc8;
-        auto* receiver =
-            *reinterpret_cast<UnkLavaDropsReceiver_A2_b71**>(reinterpret_cast<char*>(self->owner) + 0x258);
+        auto* receiver = static_cast<UnkLavaDropsReceiver_A2_b71*>(self->owner->field_0x258);
         receiver->vf_0x190(actor, &request, nullptr, nullptr);
     }
 }

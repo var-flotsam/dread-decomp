@@ -195,7 +195,6 @@ void fn_7100f1380c(UnkFlagOwner_A6_b64* self, f32 dt) {
 #include "game/UnkTimelineComponent.h"
 
 struct UnkManager;
-extern const u64 g_unk_710164b648[];
 extern const u64 g_unk_710164b650[];
 
 struct UnkUsableOwner_A6_b64 {

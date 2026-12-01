@@ -45,7 +45,8 @@ struct UnkActor {
     void* field_0x228;   // what shape queries run against (fn_71011735e8)
     u8 pad_0x230[0x10];
     void* field_0x240;   // the AI component (its class is tested against the *AIComponent getters)
-    u8 pad_0x248[0x18];
+    u8 pad_0x248[0x10];
+    void* field_0x258;
     void* field_0x260;
     u8 pad_0x268[0x8];
     UnkInventory* field_0x270;

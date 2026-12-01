@@ -356,7 +356,6 @@ void fn_710032f810(UnkSmShinespark_A1_b64* self, f32 dt) {
 // base state 6, a timeline key by the owner's flag; then by its own state, state 3 is requested once the
 // owner's mover stops, or the next step runs while it still moves.
 struct UnkUnit435Self;
-extern const u64 g_unk_7101648ff8;
 extern const u64 g_unk_7101649000;
 
 struct UnkSmFlagged_A1_b64 {

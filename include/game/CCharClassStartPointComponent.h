@@ -12,3 +12,9 @@ struct UnkGeneratorTarget_ovb0120;
 void fn_710116c5dc(void* target, void* object);
 bool fn_710116c128(UnkGeneratorTarget_ovb0120* self, const UnkVec3f* offset, const UnkVec3f* angle, bool flag);
 extern UnkPropertyEx<> g_unk_7172a0a5e8;
+
+namespace unk_static_init {
+struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
+}  // namespace unk_static_init
+// The start points' reflected enum type object.
+extern unk_static_init::UnkEnumType g_unk_7172a0a4a8;

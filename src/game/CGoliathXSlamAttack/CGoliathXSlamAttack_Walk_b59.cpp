@@ -16,12 +16,11 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
+#include "game/CAttack.h"
 
 using base::global::CStrId;
 
 struct UnkGoliathAI_b58a3;
-struct UnkGoliathXSlamAttack_b58a3;
-CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* self, UnkActor* owner);
 
 struct UnkGoliathAI_b59a3 {
     void** vtable;

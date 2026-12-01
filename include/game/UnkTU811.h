@@ -69,3 +69,4 @@ struct UnkEmmyAI_l541974;  // the E.M.M.I. AI component as its stop reads it
 void fn_7100541974(UnkEmmyAI_l541974* self);  // stops the AI; derived E.M.M.I.s call it first
 void fn_7100541e64(UnkHandleAI_b0193* self);
 base::math::UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
+extern void* g_unk_7101a49310[];

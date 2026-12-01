@@ -22,3 +22,5 @@ void fn_7100ca0c40(UnkTileGroup* self, u32 tile, UnkVec3f* pos);
 void fn_7100ca0c78(UnkTileGroup* self, u32 tile, UnkVec3f* pos, UnkVec3f* scale);
 void fn_7100ca1180(UnkTileGroup* group);
 UnkEntryInfo* fn_7100ca1ea8(void* entry, u8 sub);
+// A zero vector in .rodata (the rotation of a tile's render object).
+extern const UnkVec3f g_unk_710164ba64 __attribute__((visibility("hidden")));
