@@ -122,7 +122,7 @@ void fn_71002916e8(UnkNavGenerator_ovb0229* self, u8* region_, u8* part, const C
             const UnkTilePoint* points = source->points.data;
             UnkSegment2D edge(Pos(points[i]), Pos(i == source->points.count - 1 ? points[0] : points[i + 1]));
             UnkTilePoint point = {edge.end.x, edge.end.y, 0.0f};
-            fn_7100118b94(&outline, reinterpret_cast<UnkVec3*>(&point));
+            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
         }
         fn_7100119f98(&outline, true);
         fn_7100d62e04(shape, &outline);

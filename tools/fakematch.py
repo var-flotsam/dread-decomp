@@ -808,8 +808,11 @@ def hand_written(paths: list[Path]) -> list[Path]:
 
 
 def changed_files(base: str) -> list[Path]:
-    r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD"], cwd=ROOT,
-                       capture_output=True, text=True, check=True)
+    """The sources under src/ the branch adds or changes since `base`. Renames off: a file moved from drafts/
+    into src/ is an addition, so the forms it carries count as the branch's (with rename detection on, the
+    move is an R and --diff-filter=AM dropped it)."""
+    r = subprocess.run(["git", "diff", "--no-renames", "--name-only", "--diff-filter=AM", f"{base}...HEAD"],
+                       cwd=ROOT, capture_output=True, text=True, check=True)
     return [ROOT / p for p in r.stdout.split() if p.startswith("src/") and (ROOT / p).is_file()]
 
 

@@ -223,7 +223,7 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
             }
         }
         if (track) {
-            fn_7100316018(track, &self->handle);
+            fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(&self->handle));
             fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
         }
     }

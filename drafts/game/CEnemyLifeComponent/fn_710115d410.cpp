@@ -1,7 +1,7 @@
 // CEnemyLifeComponent unit (tools/tu_map.py unit 2714): fn_710115d410 plays an enemy's death effects: a model
 // effect turned along the hit's direction, an effect on the owner's FX component, then (unless frozen or the AI
 // takes over) the death timeline ids. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

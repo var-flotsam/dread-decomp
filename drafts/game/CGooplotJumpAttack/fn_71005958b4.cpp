@@ -179,7 +179,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     UnkProbeSegment_l5958b4 segment(UnkProbePoint_l5958b4(from.x, from.y),
                                     UnkProbePoint_l5958b4(self->dir.x * 60.0f + from.x,
                                                           self->dir.y * 60.0f + from.y));
-    if (!fn_7100ebfa7c(manager, reinterpret_cast<Vec2*>(&segment), reinterpret_cast<Result*>(&result), width,
+    if (!fn_7100ebfa7c(manager, reinterpret_cast<Vec2_ebfa7c*>(&segment), reinterpret_cast<Result*>(&result), width,
                        flags, -1.0f)) {
         owner = self->owner;
         UnkVec3f pos = owner->xform.GetTranslation();

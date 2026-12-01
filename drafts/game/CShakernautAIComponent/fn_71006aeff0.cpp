@@ -16,6 +16,7 @@
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CCharClassIgnoreAttackTrack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -226,7 +227,7 @@ void fn_71006aeff0(UnkShakernautAI_l6aeff0* self, bool flag) {
             return;
     } else {
         UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-        if (fn_710117b348(anim, fn_7100d05b88())) {
+        if (fn_710117b348(anim, CCharClassIgnoreAttackTrack::refl_GetClass())) {
             if (self->turn_pending)
                 self->check_pending = false;
             return;

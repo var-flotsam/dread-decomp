@@ -13,6 +13,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassAbortAttackOnSubareaChangeTrack.h"
+#include "reflected/CCharClassKeepAttackOnSubareaChangeTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -90,17 +92,17 @@ u32 fn_7101111dc8(UnkNailongAI_b46a2* ai, UnkNailongMsg_b46a2* message) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return 0;
-    UnkTrackQuery keep = {fn_7100c37d18(), nullptr, -1.0f};
+    UnkTrackQuery keep = {CCharClassKeepAttackOnSubareaChangeTrack::refl_GetClass(), nullptr, -1.0f};
     fn_710117b08c(animation, &keep);
-    if (keep.result && fn_710117b348(animation, fn_7100c37d18()))
+    if (keep.result && fn_710117b348(animation, CCharClassKeepAttackOnSubareaChangeTrack::refl_GetClass()))
         return 0;
     UnkActor_1111dc8* owner = self->owner;
     UnkVec3_1111dc8 d = owner->Pos() - player->Pos();
     f32 limit = reinterpret_cast<const UnkAITunable_1111dc8*>(&g_unk_71727bc558)->distance;
     if (!(d.SquaredLength() > limit * limit)) {
-        UnkTrackQuery query = {fn_7100bef064(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassAbortAttackOnSubareaChangeTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
-        if (query.result && !fn_710117b348(animation, fn_7100bef064()))
+        if (query.result && !fn_710117b348(animation, CCharClassAbortAttackOnSubareaChangeTrack::refl_GetClass()))
             return 0;
     }
     self->owner->attack->Stop();

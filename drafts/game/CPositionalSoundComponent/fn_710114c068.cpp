@@ -118,7 +118,7 @@ inline void Start_l14c068(UnkPositionalUpdate_l14c068* self, bool first) {
     UnkSoundHandle* handle = &self->handles[first ? 0 : 1];
     *handle = fn_710114c618(self, &id.id, first);
     if (UnkSound* sound = GetSound_l14c068(handle))
-        fn_7100106024(reinterpret_cast<UnkSoundObject_b50*>(sound), self->field_0x40);
+        fn_7100106024(reinterpret_cast<UnkSound*>(sound), self->field_0x40);
 }
 
 void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {

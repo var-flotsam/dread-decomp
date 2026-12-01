@@ -12,6 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreRotateWhenMovingTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -83,9 +84,9 @@ UnkVec3f fn_71010cd7ec(UnkEnemyMovement_l0cd7ec* self, const UnkVec3f* current, 
     if (fn_71007ea32c(self->owner) && !fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)))
         return fn_71010d2cf4(self, current, dt);
 
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkMatrix44&>(self->angles));
+    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(self->angles));
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-    if (self->char_class->turn_track && animation && !fn_710117b348(animation, fn_7100d11fa8()))
+    if (self->char_class->turn_track && animation && !fn_710117b348(animation, CCharClassIgnoreRotateWhenMovingTrack::refl_GetClass()))
         return self->angles;
 
     UnkVec3f forward = reinterpret_cast<const UnkVec3f&>(self->direction);

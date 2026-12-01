@@ -2,7 +2,7 @@
 // the ground base, it takes over the slide's value, resizes the crouch collision, keeps the owner's position
 // and, while an allow-crouch-reposition track plays, nudges Samus away from a close ledge. Names and layouts
 // are placeholders.
-#include "../../../game_s2/UnkSpitSend.h"
+#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CSamusGroundMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"

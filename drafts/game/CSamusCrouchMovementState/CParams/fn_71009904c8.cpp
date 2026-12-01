@@ -4,6 +4,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassProcessCrouchRepositionTrack.h"
 #include "types.h"
 
 struct UnkRepositionActor {
@@ -51,11 +52,11 @@ void fn_71009904c8(UnkRepositionState* self, UnkRepositionOutput* out) {
     if (self->field_0x1a8 == 0.0f)
         return;
     UnkAnimationComponent* animation = self->field_0x30->field_0x220;
-    if (animation && fn_710117b348(animation, fn_7100c462c4())) {
-        UnkTrackQuery query = {fn_7100c462c4(), nullptr, -1.0f};
+    if (animation && fn_710117b348(animation, CCharClassProcessCrouchRepositionTrack::refl_GetClass())) {
+        UnkTrackQuery query = {CCharClassProcessCrouchRepositionTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(self->field_0x30->field_0x220, &query);
-        f32 length = query.result->field_0x14 - query.result->field_0x10;
-        f32 progress = fn_7101177ea0(self->field_0x30->field_0x220, 0xf4061ff25a2163d6) - query.result->field_0x10;
+        f32 length = query.result->end - query.result->start;
+        f32 progress = fn_7101177ea0(self->field_0x30->field_0x220, 0xf4061ff25a2163d6) - query.result->start;
         f32 ratio = Clamp(progress, 0.0f, length) / length;
         const UnkMatrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
         f32 dirX = m.m[2];

@@ -1,7 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py): the attack's update. After the base update, steps the
 // carpet's phase (+0x1c8) on the owner's animation, writes the result into the animation's values, runs down the
 // timers of the active carpet segments and hands on to fn_71004c493c. Names and layouts are placeholders.
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/UnkPropBagS7.h"
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

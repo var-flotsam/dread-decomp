@@ -20,6 +20,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassCommanderGroundStageChangeTrack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -212,7 +213,7 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
             fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), limit < hit->damage ? limit : hit->damage);
             hit->handled = true;
             UnkAnimationComponent* animation = self->owner->animation;
-            if (animation && fn_710117b348(animation, fn_7100bf8dc8()) && top - hit->damage < bottom - low) {
+            if (animation && fn_710117b348(animation, CCharClassCommanderGroundStageChangeTrack::refl_GetClass()) && top - hit->damage < bottom - low) {
                 u64 request = fn_710117ae38(animation, 0x46b21f327512700c, false) ? 0x344e6b8e8781639b
                                                                                    : 0xb1908e0ac25fa340;
                 base::reflection::UnkReflTypeIdArg mode;

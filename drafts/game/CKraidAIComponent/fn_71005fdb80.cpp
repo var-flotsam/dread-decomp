@@ -19,6 +19,8 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/animtree/CLayerNode.h"
+#include "reflected/CCharClassIgnoreKraidBellyBombAnimationTrack.h"
+#include "reflected/CCharClassKraidBellyDamageTrack.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -234,7 +236,7 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
         UnkKraidBombTimer_l5fdb80* it = self->bombs.data;
         while (it != self->bombs.data + self->bombs.count) {
             it->time -= dt;
-            if (!(it->time < 0.0f) || fn_710117b348(anim, fn_7100c30db8())) {
+            if (!(it->time < 0.0f) || fn_710117b348(anim, CCharClassIgnoreKraidBellyBombAnimationTrack::refl_GetClass())) {
                 ++it;
                 continue;
             }
@@ -267,7 +269,7 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
         }
     }
 
-    if (!fn_710117b348(anim, fn_7100c38738()))
+    if (!fn_710117b348(anim, CCharClassKraidBellyDamageTrack::refl_GetClass()))
         return;
     if (self->damageTimer > 0.0f) {
         self->damageTimer -= dt;

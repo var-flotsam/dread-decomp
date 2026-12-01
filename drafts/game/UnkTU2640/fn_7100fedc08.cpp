@@ -13,7 +13,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkElem78 {
+struct UnkElem78_lfedc08 {
     u8 unk_0x0[0x78];
 };
 
@@ -55,7 +55,7 @@ struct UnkRecordId_lfedc08 {
 // A string id and an array of elements.
 struct UnkIdArray78Record_lfedc08 {
     UnkRecordId_lfedc08 id;
-    UnkElemArray<UnkElem78> items;  // 0x8
+    UnkElemArray<UnkElem78_lfedc08> items;  // 0x8
 
     UnkIdArray78Record_lfedc08() = default;
     UnkIdArray78Record_lfedc08(UnkIdArray78Record_lfedc08&& other)

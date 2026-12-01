@@ -11,6 +11,7 @@
 #include "game/CGunComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CCharClassIgnoreGrappleSelectionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -103,7 +104,7 @@ static inline void SelectGrapple_l83ce68(UnkGunComponent_l83ce68* self, const CS
         return;
     self->state = 2;
     if (self->field_0x17c < 0.01f && alt->IsReady()) {
-        fn_710083f32c(reinterpret_cast<UnkSamusGunComponent*>(self), &grapple, true, true, false);
+        fn_710083f32c(reinterpret_cast<UnkSamusGunComponent_b50*>(self), &grapple, true, true, false);
         return;
     }
     self->id = grapple;
@@ -116,7 +117,7 @@ static inline void RestoreGrapple_l83ce68(UnkGunComponent_l83ce68* self, const C
         return;
     if (!(self->id == grapple)) {
         if (self->previous.count != 0 && alt->id == grapple && alt->IsReady())
-            fn_710083ad6c(reinterpret_cast<UnkSamusGunComponent*>(self));
+            fn_710083ad6c(reinterpret_cast<UnkSamusGunComponent_b50*>(self));
         return;
     }
     self->id = g_empty_str_id;
@@ -126,7 +127,7 @@ void fn_710083ce68(UnkGunComponent_l83ce68* self, bool select) {
     if (fn_7100df5b00(g_unk_7101d47310))
         return;
     if (UnkAnimationComponent* animation = self->actor->animation)
-        if (fn_710117b348(animation, fn_7100c2eae8()))
+        if (fn_710117b348(animation, CCharClassIgnoreGrappleSelectionTrack::refl_GetClass()))
             return;
 
     UnkGrappleGun_l83ce68* gun = reinterpret_cast<UnkGrappleGun_l83ce68*>(

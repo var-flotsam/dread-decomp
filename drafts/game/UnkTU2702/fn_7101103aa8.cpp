@@ -14,6 +14,8 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
+#include "reflected/CCharClassIgnoreAITrack.h"
+#include "reflected/CCharClassIgnoreSuspendTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -215,7 +217,7 @@ void fn_7101103aa8(UnkEmmyCaveAIStart_b49* object, f32 dt) {
     if (!fn_710024fbc8(self) || !self->tunable)
         return;
 
-    bool suspended = HasTrack(self->owner, fn_7100c363c8);
+    bool suspended = HasTrack(self->owner, CCharClassIgnoreSuspendTrack::refl_GetClass);
     if (!suspended && self->field_0x11e0 && self->owner->field_0x308 >= 2) {
         void* model = self->owner->model;
         if (model ? fn_7101173964(model) : !fn_7100d7bea0(reinterpret_cast<UnkActor*>(self->owner), 1))
@@ -286,7 +288,7 @@ void fn_7101103aa8(UnkEmmyCaveAIStart_b49* object, f32 dt) {
         self->vf_0x3d8();
     bool was_ignored = self->ignored;
     self->ignored = false;
-    self->ignored = HasTrack(self->owner, fn_7100d05168);
+    self->ignored = HasTrack(self->owner, CCharClassIgnoreAITrack::refl_GetClass);
     if (self->field_0x1248) {
         self->field_0x124c -= dt;
         self->ignored = true;

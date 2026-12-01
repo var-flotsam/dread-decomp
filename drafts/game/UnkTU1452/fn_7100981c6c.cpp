@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1450.h"
+#include "reflected/CCharClassGrapplePointComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -143,7 +144,7 @@ void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
     if (!source || !source->point)
         return;
     UnkGrapplePoint_l981c6c* point = source->point;
-    if (!fn_710009d50c(point->vf_0x0(), fn_71008163f4()))
+    if (!fn_710009d50c(point->vf_0x0(), CCharClassGrapplePointComponent::refl_GetClass()))
         return;
     if (CStrId(point->name).data == &g_string_pool->empty) {
         u64 id = PartHash_l981c6c(0x1258);

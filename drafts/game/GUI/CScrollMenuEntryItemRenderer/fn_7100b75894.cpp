@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "reflected/GUI/CMenuEntryDataSet.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -115,7 +116,7 @@ void fn_7100b75894(UnkScrollMenuEntryItemRenderer_lb75894* self, UnkScrollMenuDa
         return;
     }
     UnkScrollMenuData_lb75894* set =
-        fn_710009d50c(data->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(fn_7101201d00())) ? data
+        fn_710009d50c(data->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(GUI::CMenuEntryDataSet::refl_GetClass())) ? data
                                                                                                         : nullptr;
     CRntString label = set->Label(index);
     UnkScrollMenuEntry_lb75894* entry =

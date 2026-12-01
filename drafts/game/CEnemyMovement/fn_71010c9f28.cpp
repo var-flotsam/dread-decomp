@@ -7,6 +7,7 @@
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMovementComponent.h"
+#include "reflected/CCharClassIgnoreStoppedTrack.h"
 #include "types.h"
 
 struct UnkMovementStateMachine_i;
@@ -232,7 +233,7 @@ void fn_71010c9f28(UnkEnemyMovement_l0c9f28* self, f32 dt) {
         Notify(self, 3);
         break;
     case 6:
-        if (!fn_710117b348(self->owner->animation, fn_7100d13e08()))
+        if (!fn_710117b348(self->owner->animation, CCharClassIgnoreStoppedTrack::refl_GetClass()))
             Notify(self, 6);
         break;
     }

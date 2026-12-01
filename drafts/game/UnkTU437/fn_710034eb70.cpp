@@ -10,6 +10,7 @@
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkStateMachineFind.h"
+#include "reflected/CCharClassOverrideAnalogAimInvalidAnglesTrack.h"
 #include "types.h"
 
 struct UnkAimState_l34eb70 {
@@ -216,7 +217,7 @@ void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
     self->held.Clear();
 
     UnkTrackQuery query;
-    query.cls = fn_7100c42738();
+    query.cls = CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     if (UnkAnimationComponent* animation = self->owner->animation) {

@@ -6,11 +6,11 @@
 #include "types.h"
 
 // A counted reference to a weak handle.
-struct UnkWeakRef {
+struct UnkWeakRef_l1b77e8 {
     WeakHandle* handle;
 
     UnkWeakTarget* Get() const { return handle ? handle->target : nullptr; }
-    bool operator==(const UnkWeakRef& other) const {
+    bool operator==(const UnkWeakRef_l1b77e8& other) const {
         UnkWeakTarget* target = Get();
         return other.Get() == target;
     }
@@ -23,7 +23,7 @@ struct UnkWeakRef {
 };
 
 struct UnkWeakRefNode {
-    UnkWeakRef value;
+    UnkWeakRef_l1b77e8 value;
     UnkWeakRefNode* next;
     UnkWeakRefNode* prev;
 };
@@ -39,7 +39,7 @@ struct UnkWeakRefList {
 };
 static_assert(__builtin_offsetof(UnkWeakRefList, allocator) == 0x28, "UnkWeakRefList placeholder layout");
 
-void fn_71011b77e8(UnkWeakRefList* self, const UnkWeakRef* key) {
+void fn_71011b77e8(UnkWeakRefList* self, const UnkWeakRef_l1b77e8* key) {
     UnkWeakRefNode* head = self->head;
     if (head && head->value == *key) {
         self->head = head->next;

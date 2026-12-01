@@ -8,6 +8,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassAllowInterpolationTurnTrack.h"
+#include "reflected/CCharClassIgnoreRotateWhenMovingTrack.h"
 #include "types.h"
 
 struct UnkEnemyMovement_b45a2;
@@ -56,9 +58,9 @@ void fn_71009b62bc(UnkSideEnemyMovement_l9b62bc* self, UnkAngles_l9b62bc* angles
         return;
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (anim) {
-        if (fn_710117b348(anim, fn_7100bfc078()))
+        if (fn_710117b348(anim, CCharClassAllowInterpolationTurnTrack::refl_GetClass()))
             return;
-        if (self->tuning->turns && !fn_710117b348(anim, fn_7100d11fa8())) {
+        if (self->tuning->turns && !fn_710117b348(anim, CCharClassIgnoreRotateWhenMovingTrack::refl_GetClass())) {
             f32 speed = CCharClassEnemyMovement_GetAngularSpeed(reinterpret_cast<UnkEnemyMovement_b45a2*>(self->tuning), self->owner);
             f32 move = speed * dt;
             f32 step = move * Sign(self->facing);

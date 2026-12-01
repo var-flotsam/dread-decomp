@@ -306,7 +306,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             white.x = 1.0f;
             white.y = 1.0f;
             white.z = 1.0f;
-            fn_7101053850(g_unk_7101d47310->field_0x1040, reinterpret_cast<UnkVec*>(&white), 1, 0.2f, 1.0f);
+            fn_7101053850(g_unk_7101d47310->field_0x1040, reinterpret_cast<UnkVec_710048a194*>(&white), 1, 0.2f, 1.0f);
         }
         if (self->field_0x2b0) {
             UnkColorValue_l188c2c white(1.0f, 1.0f, 1.0f, 1.0f);

@@ -85,8 +85,8 @@ void fn_7100158130() {
     fn_7100000250(CStrId_Destroy, &s.binaries, g_unk_7101a19000);
     new (&s.sources) CStrId("sources", true);
     fn_7100000250(CStrId_Destroy, &s.sources, g_unk_7101a19000);
-    fn_71001537c0(&g_unk_716e29bcd0[0]);
-    fn_71001537c0(&g_unk_716e29bcd0[1]);
+    fn_71001537c0(reinterpret_cast<UnkPool_1587f0*>(&g_unk_716e29bcd0[0]));
+    fn_71001537c0(reinterpret_cast<UnkPool_1587f0*>(&g_unk_716e29bcd0[1]));
     fn_7100000250(fn_71001580c0, nullptr, g_unk_7101a19000);
     // Cleared one by one in the original, not in a loop.
 #pragma clang loop unroll(full)

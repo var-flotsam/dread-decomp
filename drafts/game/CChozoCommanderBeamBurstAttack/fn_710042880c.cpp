@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 extern "C" int rand();
@@ -125,7 +126,7 @@ struct UnkBurstParams_l42880c {
     // Stores the point in the reflected target: in place when it already holds a compatible type.
     void SetTarget(const UnkPointTarget_l42880c& point) {
         has_target = true;
-        const CType* t = fn_7100701c54();
+        const CType* t = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
         UnkReflValue* v = &target;
         const CType* cur = reinterpret_cast<const CType*>(v->type);
         if (cur && v->by_reference == 0 &&

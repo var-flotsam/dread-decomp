@@ -164,7 +164,7 @@ void fn_7101181094(UnkAreaSound_l181094* self, void* arg, const base::math::CVec
             self->handles[2] = fn_71001080b0(g_unk_7101d4d820, reinterpret_cast<const UnkSoundRequest_b50*>(&s_sound));
         }
         if (UnkSound* sound = GetSound_l181094(&self->handles[2]))
-            fn_7100106024(reinterpret_cast<UnkSoundObject_b50*>(sound), &self->listener);
+            fn_7100106024(reinterpret_cast<UnkSound*>(sound), &self->listener);
     }
 
     if (UnkSound* sound = GetSound_l181094(&self->handles[1])) {

@@ -14,6 +14,7 @@
 #include "game/UnkTU252.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CCharClassNoApplyPushActionTrack.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -184,7 +185,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         if (block->dying_hit) {
             UnkAnimationComponent* animation = owner->animation;
             UnkTrackQuery query;
-            query.cls = fn_7100c40e38();
+            query.cls = CCharClassNoApplyPushActionTrack::refl_GetClass();
             query.result = nullptr;
             query.value = -1.0f;
             fn_710117b08c(animation, &query);
