@@ -9,11 +9,18 @@ struct UnkActor991 {
     void* component;  // 0x2f8
 };
 
+static inline bool CheckActorComponent(UnkActor991* actor) {
+    if (actor == nullptr)
+        return false;
+    void* component = actor->component;
+    if (component == nullptr)
+        return false;
+    return fn_710092b6f8(component);
+}
+
 u32 fn_710066fbc0(void* self, void* arg, UnkActor991* actor) {
-    if (actor != nullptr && actor->component != nullptr) {
-        return fn_710092b6f8(actor->component) ? 5u : 4u;
-    }
-    u32 none = 4;
-    asm("" : "+r"(none));
-    return none;
+    u32 state = 4;
+    if (CheckActorComponent(actor))
+        state = 5;
+    return state;
 }

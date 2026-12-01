@@ -22,6 +22,8 @@ struct UnkZiplineLinkTarget_b49;
 struct UnkZiplineLink_b49;
 UnkZiplineLinkTarget_b49** fn_71003b0c4c(UnkZiplineLink_b49*);
 void fn_71003ace0c(UnkNode_710046f678*);
+struct UnkBossAI_l3ac064;
+void fn_71003ac064(UnkBossAI_l3ac064* self);  // The constructor; derived classes call it as their base's.
 struct UnkBossAI_l3ac388;
 void fn_71003ac388(UnkBossAI_l3ac388* self);  // The destructor; derived classes call it as their base's.
 void fn_71003ad414(void* self);  // An empty base step (a lone return) that derived classes call first.

@@ -39,7 +39,9 @@ void fn_7100066cac(void* self, const void* other) {
     UnkWideView view(*src);
     if (view.chars != nullptr || view.count != 0) {
         base::IAllocator* allocator = GetDefaultAllocator();
-        text->chars = static_cast<wchar_t*>(allocator->vf_0x40((u64)(view.count + 1) * 4, 8, 0x11));
+        // Room for the characters and the terminator.
+        u32 capacity = view.count + 1;
+        text->chars = static_cast<wchar_t*>(allocator->vf_0x40(capacity * sizeof(wchar_t), 8, 0x11));
         wcscpy(text->chars, view.CStr());
         text->count = wcslen(text->chars);
     }

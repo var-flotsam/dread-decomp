@@ -3958,7 +3958,7 @@ address,size,name,name_source,subsystem,status
 0x71005d09a8,324,CInfesterBallAIComponent_IsPointAheadInShape,inferred,game/ai?,O
 0x71005d0aec,1372,fn_71005d0aec,unknown,game/ai?,U
 0x71005d1048,436,fn_71005d1048,unknown,game/ai?,U
-0x71005d11fc,508,fn_71005d11fc,unknown,game/ai?,U
+0x71005d11fc,508,fn_71005d11fc,unknown,game/ai?,O
 0x71005d13f8,704,fn_71005d13f8,unknown,game/ai?,U
 0x71005d16b8,248,fn_71005d16b8,unknown,game/ai?,O
 0x71005d17b0,1076,fn_71005d17b0,unknown,game/ai?,U
@@ -5382,7 +5382,7 @@ address,size,name,name_source,subsystem,status
 0x71005fcea4,248,fn_71005fcea4,unknown,game/ai?,U
 0x71005fcf9c,236,fn_71005fcf9c,unknown,game/ai?,O
 0x71005fd088,172,fn_71005fd088,unknown,game/ai?,O
-0x71005fd134,292,fn_71005fd134,unknown,game/ai?,U
+0x71005fd134,292,fn_71005fd134,unknown,game/ai?,O
 0x71005fd258,64,fn_71005fd258,unknown,game/ai?,O
 0x71005fd298,820,fn_71005fd298,unknown,game/ai?,U
 0x71005fd5cc,636,fn_71005fd5cc,unknown,game/ai?,O

@@ -58,6 +58,16 @@ struct UnkSancShapeComp_A3_b71 {
     base::UnkRefHandle holder;
 };
 
+struct UnkSancTunable_A3_b71 {
+    u8 pad_0x0[0x22c];
+    u32 field_0x22c;  // 0x22c
+};
+
+struct UnkSancShapeSource_A3_b71 {
+    u8 pad_0x0[0x30];
+    UnkSancShape_A3_b71* field_0x30;  // 0x30
+};
+
 void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_A3_b71* self, void*, u32* out) {
     if (self->state == 1) {
         {
@@ -69,10 +79,10 @@ void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_
     auto* holder = static_cast<UnkSancShapeHolder_A3_b71*>(self->holder.ptr);
     if (!holder || !holder->actor)
         return;
-    char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(__atomic_load_n(&holder->actor, __ATOMIC_RELAXED)));
+    auto* comp = reinterpret_cast<UnkSancShapeSource_A3_b71*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(__atomic_load_n(&holder->actor, __ATOMIC_RELAXED)));
     if (!comp)
         return;
-    UnkSancShape_A3_b71* shape = *reinterpret_cast<UnkSancShape_A3_b71**>(comp + 0x30);
+    UnkSancShape_A3_b71* shape = comp->field_0x30;
     if (!shape)
         return;
     base::math::CVector2D pos;
@@ -87,5 +97,5 @@ void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_
         fn_710007b430(&pos, &v);
     }
     if (!shape->vf_0x50(&pos))
-        *out = *reinterpret_cast<u32*>(reinterpret_cast<char*>(&g_unk_71726dd3f0) + 0x22c);
+        *out = reinterpret_cast<const UnkSancTunable_A3_b71*>(&g_unk_71726dd3f0)->field_0x22c;
 }

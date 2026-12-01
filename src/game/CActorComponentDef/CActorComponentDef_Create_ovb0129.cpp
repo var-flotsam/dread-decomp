@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CActorComponentDef.h"
 #include "game/UnkComponentDef_b0129.h"
 #include "game/UnkHashData_b0129.h"
 #include "game/UnkKeyId_b0129.h"
@@ -71,9 +72,6 @@ bool fn_710025435c(ReflectedObject* self, base::global::CRntFile* file) {
     return ok;
 }
 
-// The definition class registered for a class (by its type id), not decompiled here.
-struct UnkRegClass_b0129;
-UnkRegClass_b0129* fn_7100253834(const UnkKeyId_b0129* id);
 
 // The registered definition class's type (fn_7100254534 inlined: the class getter, then its type).
 extern char g_unk_71726a00e8[] __attribute__((visibility("hidden")));

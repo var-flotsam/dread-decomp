@@ -12,7 +12,9 @@ struct UnkSamusSettings {
     u8 pad_0x2c[0x8];
     u32 field_0x34;
     u32 field_0x38;
-    u8 pad_0x3c[0x34];
+    u8 pad_0x3c[0x2c];
+    f32 field_0x68;  // a rate per second (fn_71009e801c advances a timer by it)
+    u8 pad_0x6c[0x4];
     f32 field_0x70;
     f32 field_0x74;
     bool field_0x78;

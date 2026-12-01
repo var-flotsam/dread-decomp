@@ -10,11 +10,16 @@
 // Declared as src/game/CCharClassRobotAIComponent/CCharClassRobotAIComponent_State.cpp defines it.
 struct UnkActor621;
 
+static inline bool IsInClassTrack(UnkActor* actor) {
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(actor->field_0x220);
+    if (cls == nullptr)
+        return false;
+    return fn_710117b348(cls, fn_7100ce9338());
+}
+
 u32 fn_71006ace64(void* self, UnkActor* arg, UnkActor621* actor) {
     u32 state = fn_710041b180(self, arg, actor);
-    if (UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(arg->field_0x220))
-        return fn_710117b348(cls, fn_7100ce9338()) ? 2 : state;
-    // Kept apart from the other return, as in the original.
-    asm("" : "+r"(state));
+    if (IsInClassTrack(arg))
+        return 2;
     return state;
 }

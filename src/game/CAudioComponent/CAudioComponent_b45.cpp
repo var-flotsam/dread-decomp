@@ -29,8 +29,9 @@ void fn_710071f5ac(UnkAudioComponent_b45a2* self) {
     d.field_0x4 = s.field_0x4;
     d.field_0x8 = s.field_0x8;
     d.field_0x10 = s.field_0x10;
-    const UnkPair_b45a2* from = &s.field_0x14;
-    asm("" : "+r"(from));  // the original addresses the unaligned pair on its own
-    d.field_0x14 = *from;
+    f32 x = s.field_0x14.x;
+    f32 y = s.field_0x14.y;
+    d.field_0x14.x = x;
+    d.field_0x14.y = y;
     d.field_0x1c = s.field_0x1c;
 }

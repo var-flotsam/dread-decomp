@@ -89,8 +89,8 @@ void fn_710050eca0(UnkGrabAttack_A3_b68* self) {
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
     StringPoolEntry* data = id.data;
-    auto* entry = static_cast<UnkAnimEntry_A3_b68*>(
-        fn_7101176d34(anim, *reinterpret_cast<void**>(reinterpret_cast<char*>(data) + 0x30)));
+    // The entry for the id's hash.
+    auto* entry = static_cast<UnkAnimEntry_A3_b68*>(fn_7101176d34(anim, reinterpret_cast<void*>(data->Key())));
     if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {

@@ -23,6 +23,11 @@ struct UnkRequest;
 struct UnkKraidBouncingCreaturesMovement2;
 struct UnkKraidCreatureArg;
 
+struct UnkTunable_71006c79b4 {
+    u8 pad_0x0[0x360];
+    f32 field_0x360;  // 0x360
+};
+
 // Runs the base step, keeps the object at +0x10 cast to its class at +0x5d0 and sets up the request
 // at +0x248 with the tunable's value at +0x360.
 bool fn_71006c79b4(UnkSluggerAcidBallMovement* self, UnkKraidCreatureArg* arg) {
@@ -30,6 +35,6 @@ bool fn_71006c79b4(UnkSluggerAcidBallMovement* self, UnkKraidCreatureArg* arg) {
     ReflectedObject* obj = self->field_0x10;
     self->field_0x5d0 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_71006c71b4()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
-                  *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172716160) + 0x360));
+                  reinterpret_cast<const UnkTunable_71006c79b4*>(&g_unk_7172716160)->field_0x360);
     return result;
 }

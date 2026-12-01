@@ -7,6 +7,10 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkFXList_l1579c8;
+void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity);  // Grows the list to `capacity` (fn_71011579c8.cpp).
+extern void* g_unk_7101cb38a8[];  // A vtable of the unit's string-id lists (fn_7101157b48.cpp).
+
 struct UnkFXComponent_b0052;
 struct UnkPart;
 struct UnkFxObject_ovb0041;

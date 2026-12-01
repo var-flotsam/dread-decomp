@@ -60,7 +60,7 @@ REFERENCES = {
     "send_type_id": 0x71003D3CF8,  # refl_SendTypeId
     "singleton_part": 0x71003B27B4,  # refl_GetSingletonPart
     "find_hidden": 0x71004EEA08,  # refl_FindTypedHidden
-    "key_flags": 0x710000D120,  # refl_GetAttrKeyFlags
+    "key_flags": 0x710000D120,  # refl_GetHashedAttrKey
     "key_flags_b": 0x710000BF80,
     "key_flags_c": 0x7100005070,
     "key_global": 0x710008FF80,  # refl_GetAttrKey with a global value type
@@ -272,13 +272,13 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
                        f"    static bool is_a(const CClass* c, const CClass* b) {{ return fn_{isa:x}(c, b); }}", "};",
                        f"template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<{tag}>(void*);"]
     if kind.startswith("key_flags"):
-        if "u32" not in f or "u16" not in f or not (ty := key_type(f, decls)):
+        # The u16 at +0x14 is AttributeKey's two flags; the keys set only `hashed` (0x100).
+        if "u32" not in f or f.get("u16") != 0x100 or not (ty := key_type(f, decls)):
             return None
         return head + [f"    static const CType* type() {{ return {ty}; }}",
-                       f"    static constexpr u32 targets = {f['u32']:#x};",
-                       f"    static constexpr u16 field_0x14 = {f['u16']:#x};", "};",
+                       f"    static constexpr u32 targets = {f['u32']:#x};", "};",
                        f"template const base::reflection::AttributeKey& "
-                       f"base::reflection::refl_GetAttrKeyFlags<{tag}>();"]
+                       f"base::reflection::refl_GetHashedAttrKey<{tag}>();"]
     if kind in ("key", "key_one", "key_global"):
         if "u32" not in f or not (ty := key_type(f, decls)):
             return None
