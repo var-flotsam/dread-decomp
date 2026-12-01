@@ -16,52 +16,121 @@ def words(*ws):
     return b"".join(w.to_bytes(4, "little") for w in ws)
 
 
-class ReturnType(unittest.TestCase):
-    def test_the_definition_s_return_type_without_attributes_and_storage(self):
-        text = ("void fn_7100000100(int) {\n}\n"
-                "__attribute__((noinline)) static inline const UnkFoo* fn_7100000200(UnkBar* self) {\n}\n"
-                "u32 UnkBar::fn_7100000300() {\n}\n"
-                "UnkVec3 fn_7100000400(const UnkBar& b) {\n}\n")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000100), "void")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000200), "UnkFoo*")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000300), "u32")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000400), "UnkVec3")
-        self.assertIsNone(equiv_test.return_type(text, 0x7100000500))
+class IrSignature(unittest.TestCase):
+    """The result's shape and the argument registers from the compiler's IR, whatever the source calls the type
+    (review V2: an enum result was not compared at all when it came from a table of type names)."""
+    LL = ("define dso_local void @fn_7100000100(i32 %0) local_unnamed_addr #0 {\n}\n"
+          "define hidden %class.UnkFoo* @_ZN6UnkBar13fn_7100000200Ev(%class.UnkBar* nocapture readonly %0) #1 {\n}\n"
+          "define dso_local i32 @_Z13fn_7100000300v() #0 {\n}\n"  # an enum class: i32, compared
+          "define dso_local zeroext i1 @fn_7100000400(%class.A* %0, float %1, double %2) #0 {\n}\n"
+          "define dso_local [3 x float] @fn_7100000500(%class.A* dereferenceable(8) %0) #0 {\n}\n"
+          "define dso_local [2 x i64] @fn_7100000600(i64 %0, [2 x i64] %1) #0 {\n}\n"
+          "define dso_local void @fn_7100000700(%struct.Big* noalias sret %0, i8* %1) #0 {\n}\n"
+          "define dso_local <4 x float> @fn_7100000800() #0 {\n}\n"
+          "define dso_local { float, float } @fn_7100000900(...) #0 {\n}\n"
+          "define dso_local signext i16 @fn_7100000a00(i128 %0, i32 %1, i128 %2) #0 {\n}\n")
 
-    def test_a_declaration_or_a_call_is_not_the_definition(self):
-        text = ("bool fn_7100000600(UnkA* a);  // returns nothing useful\n"
-                "void user() {\n    if (fn_7100000600(nullptr)) return;\n}\n"
-                "// u64 fn_7100000600(UnkA* a) {\n"
-                "u8\nfn_7100000600(UnkA* a,\n                  u32 n) {\n    return n;\n}\n"
-                "s32 UnkA::fn_7100000700() const {\n    return 0;\n}\n")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000600), "u8")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000700), "s32")
-        self.assertIsNone(equiv_test.return_type("void fn_7100000800();\n", 0x7100000800))
+    def sig(self, name):
+        return equiv_test.ir_signature(self.LL, name)
 
-    def test_a_template_member_found_by_its_name(self):
-        text = ("template <class T>\nstruct CVec {\n    CVec(const CVec& other) : m_n(other.m_n) {\n    }\n"
-                "    bool operator==(const CVec& other) const;\n    int m_n;\n};\n"
-                "template <class T>\nbool CVec<T>::operator==(const CVec& other) const {\n    return true;\n}\n"
-                "template <class T>\nvoid ns::CVec<T>::Reserve(int n) {\n}\n"
-                "void user() {\n    CVec<int>(other);\n}\n")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000900, "ns::CVec<int>::CVec"), "void")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000a00, "ns::CVec<int>::operator=="), "bool")
-        self.assertEqual(equiv_test.return_type(text, 0x7100000b00, "ns::CVec<int>::Reserve"), "void")
-        self.assertIsNone(equiv_test.return_type(text, 0x7100000c00, "ns::CVec<int>::Missing"))
+    def test_results(self):
+        self.assertEqual(self.sig("fn_7100000100")[0], None)
+        self.assertEqual(self.sig("_ZN6UnkBar13fn_7100000200Ev")[0], "x64")
+        self.assertEqual(self.sig("_Z13fn_7100000300v")[0], "x32")
+        self.assertEqual(self.sig("fn_7100000400")[0], "x8")
+        self.assertEqual(self.sig("fn_7100000500")[0], "f32*3")
+        self.assertEqual(self.sig("fn_7100000600")[0], "x64*2")
+        self.assertEqual(self.sig("fn_7100000700")[0], None)  # (in memory: its bytes are compared as writes)
+        self.assertEqual(self.sig("fn_7100000800")[0], equiv_test.UNKNOWN)  # (a 128-bit vector: not compared here)
+        self.assertEqual(self.sig("fn_7100000900")[0], "f32*2")
+        self.assertEqual(self.sig("fn_7100000a00")[0], "x16")
+        self.assertIsNone(self.sig("fn_7100000b00"))
 
-    def test_what_is_compared_as_the_result(self):
-        self.assertIsNone(equiv_test.result_kind("void"))
-        self.assertIsNone(equiv_test.result_kind(None))
-        self.assertEqual(equiv_test.result_kind("bool"), "x8")
-        self.assertEqual(equiv_test.result_kind("s32"), "x32")
-        self.assertEqual(equiv_test.result_kind("f32"), "f32")
-        self.assertEqual(equiv_test.result_kind("UnkFoo*"), "x64")
-        self.assertEqual(equiv_test.result_kind("const CStrId&"), "x64")
-        # a small class comes back in registers when the original's callers read it so
-        self.assertEqual(equiv_test.result_kind("UnkVec3", ("s", 3)), "f32*3")
-        self.assertEqual(equiv_test.result_kind("UnkPair", ("x", 2)), "x64*2")
-        # otherwise it is returned in memory, and its bytes are compared as writes
-        self.assertIsNone(equiv_test.result_kind("UnkBig"))
+    def test_a_named_aggregate_of_floats(self):
+        ll = ("%struct.Q = type { %struct.V, float }\n%struct.V = type { [3 x float] }\n"
+              "%struct.P = type { i32, i32 }\n"
+              "define %struct.Q @_Z1fPK1Q(%struct.Q* nocapture readonly, %struct.V) #0 {\n}\n"
+              "define %struct.P @_Z1gv() #0 {\n}\n")
+        self.assertEqual(equiv_test.ir_signature(ll, "_Z1fPK1Q"),
+                         ("f32*4", frozenset({("x", 0), ("v", 0), ("v", 1), ("v", 2)})))
+        self.assertEqual(equiv_test.ir_signature(ll, "_Z1gv")[0], equiv_test.UNKNOWN)
+
+    def test_a_constructor_alias(self):
+        ll = ("@_ZN1AC1Ev = unnamed_addr alias void (%struct.A*), void (%struct.A*)* @_ZN1AC2Ev\n"
+              "define void @_ZN1AC2Ev(%struct.A*) unnamed_addr #0 align 2 {\n}\n")
+        self.assertEqual(equiv_test.ir_signature(ll, "_ZN1AC1Ev"), (None, frozenset({("x", 0)})))
+
+    def test_arguments(self):
+        x, v = (lambda n: ("x", n)), (lambda n: ("v", n))
+        self.assertEqual(self.sig("fn_7100000100")[1], {x(0)})
+        self.assertEqual(self.sig("fn_7100000400")[1], {x(0), v(0), v(1)})
+        self.assertEqual(self.sig("fn_7100000600")[1], {x(0), x(1), x(2)})
+        self.assertEqual(self.sig("fn_7100000700")[1], {x(8), x(0)})
+        self.assertIsNone(self.sig("fn_7100000900")[1])  # (variadic: every register may hold an argument)
+        self.assertEqual(self.sig("fn_7100000a00")[1], {x(0), x(1), x(2), x(4), x(5)})  # (an i128 starts even)
+
+    def test_result_registers(self):
+        self.assertEqual(equiv_test.result_registers(None), [])
+        self.assertEqual(equiv_test.result_registers("x32"), [("x", 0)])
+        self.assertEqual(equiv_test.result_registers("x64*2"), [("x", 0), ("x", 1)])
+        self.assertEqual(equiv_test.result_registers("f32*3"), [("v", 0), ("v", 1), ("v", 2)])
+
+
+class _Agreed:
+    def __init__(self, visited, outcomes=(), calls=0):
+        self.visited, self.outcomes, self.calls = set(visited), set(outcomes), calls
+
+
+class CoverageFromComparedInputs(unittest.TestCase):
+    """Coverage counts only inputs whose comparison reached a verdict (review V2: a skipped input counted)."""
+    CODE = words(0xB4000040, 0xD503201F, 0xD65F03C0)   # cbz x0, +8; nop; ret
+    A = 0x1000
+
+    def agreed(self, *runs):
+        import pcode_emu
+        return [(n, {pcode_emu.CLOBBER: 1} if clob else {}, r) for n, (r, clob) in enumerate(runs)]
+
+    def test_full_coverage_over_compared_inputs(self):
+        both = [(_Agreed({0x1000, 0x1004, 0x1008}, {(0x1000, False)}), False),
+                (_Agreed({0x1000, 0x1008}, {(0x1000, True)}), False)] * 2
+        self.assertEqual(equiv_test.coverage_verdict(self.CODE, self.A, self.agreed(*both))[0], "pass")
+
+    def test_an_input_not_compared_covers_nothing(self):
+        # only the inputs that agreed are given: the branch's other way, reached on a skipped input, is missing
+        one = [(_Agreed({0x1000, 0x1004, 0x1008}, {(0x1000, False)}), False)] * 4
+        v, d = equiv_test.coverage_verdict(self.CODE, self.A, self.agreed(*one))
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("one way", d)
+
+    def test_a_minimum_of_compared_inputs(self):
+        both = [(_Agreed({0x1000, 0x1004, 0x1008}, {(0x1000, False), (0x1000, True)}), False)]
+        v, d = equiv_test.coverage_verdict(self.CODE, self.A, self.agreed(*both))
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("inputs compared", d)
+
+    def test_a_function_that_calls_needs_a_round_where_callees_wrote(self):
+        r = _Agreed({0x1000, 0x1004, 0x1008}, {(0x1000, False), (0x1000, True)}, calls=1)
+        v, d = equiv_test.coverage_verdict(self.CODE, self.A, self.agreed(*[(r, False)] * 4))
+        self.assertEqual(v, "inconclusive")
+        self.assertIn("callees wrote", d)
+        self.assertEqual(equiv_test.coverage_verdict(self.CODE, self.A, self.agreed(*[(r, False)] * 3, (r, True)))[0],
+                         "pass")
+
+
+class AliasVariants(unittest.TestCase):
+    def test_pointer_arguments_made_equal_or_overlapping(self):
+        import pcode_emu
+        p, q = pcode_emu.ARENA + 0x1000, pcode_emu.ARENA + 0x9000
+        out = equiv_test.alias_variants({0: p, 1: q, 2: 5}, [0, 1, 2], [], {})
+        self.assertEqual([o[("r", 1)] - p for o in out], list(equiv_test.ALIAS_OFFSETS))
+        self.assertTrue(all(("r", 2) not in o for o in out))  # (not a pointer)
+
+    def test_a_pointer_word_made_a_pointer_argument(self):
+        import pcode_emu
+        p, w = pcode_emu.ARENA + 0x1000, pcode_emu.ARENA + 0x5000
+        out = equiv_test.alias_variants({0: p}, [0], [(0x7100100000, w), (0x7100100008, 3)], {("r", 5): 1})
+        self.assertEqual([o[("m", 0x7100100000)] for o in out], [p, p + 8])
+        self.assertTrue(all(o[("r", 5)] == 1 for o in out))  # (what the input already set stays)
 
 
 class Coverage(unittest.TestCase):

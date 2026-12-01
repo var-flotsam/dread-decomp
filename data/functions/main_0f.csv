@@ -3834,7 +3834,7 @@ address,size,name,name_source,subsystem,status
 0x7100f90b14,48,CEnvironmentSoundData::SSound::refl_MoveConstruct,reflection,game,O
 0x7100f90b44,104,CEnvironmentSoundData::SSound::refl_Destroy,reflection,game,O
 0x7100f90bac,164,CEnvironmentSoundData::SSound::refl_CopyAssign,reflection,game,O
-0x7100f90c50,164,CEnvironmentSoundData::SSound::refl_MoveAssign,reflection,game,m
+0x7100f90c50,164,CEnvironmentSoundData::SSound::refl_MoveAssign,reflection,game,U
 0x7100f90cf4,12,CEnvironmentSoundData::refl_Equals,reflection,game,O
 0x7100f90d00,8,CEnvironmentSoundData::refl_Hash,reflection,game,O
 0x7100f90d08,12,CEnvironmentSoundData::refl_TypeOf,reflection,game,O

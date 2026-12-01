@@ -478,6 +478,7 @@ python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "(1, 1, 1) in
 python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "..." --dry-run   # nothing written
 python tools/rename_global.py ADDR NAME --source string --reason "..."  # named by a string the code uses
 python tools/rename_global.py --revert 0x71016477a8 --reason "the code does not support the name" [--dry-run]
+python tools/rename_global.py --revert ADDR --reason "..." --by-hand   # leave undecided occurrences to you
 python tools/rename_global.py --check                # the map is valid and applied; exit 1 if not
 python tools/rename_global.py --list                 # the map
 ```
@@ -538,6 +539,7 @@ The machine test for tier 2: is a hand-written function that does not match equi
 ```sh
 python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
 python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
+python tools/equiv_test.py --version 2.1.0 --rejudge --write  # the `pass` and `behaves` rows again, under today's rules
 python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
 python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
 python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
@@ -575,6 +577,7 @@ python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT
 python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
 python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
 python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
+python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 ```
 
 ### `tools/fakematch.py`

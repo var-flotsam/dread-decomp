@@ -48,6 +48,9 @@ another file compiling (a file with its own type of that name in a namespace it 
 of a plan run every forward declaration a header gained since HEAD that nothing in the header uses
 is removed again, and so is every include it gained whose types the header does not mention (printed
 as DROPPED).
+Drafts (drafts/, built by nothing else) go along: before the run, what each draft that names a symbol compiles
+to is recorded; after it, a draft that declares a symbol one header under include/ now declares gets the same
+edit, kept only where it then compiles to the same code; a draft the run breaks is listed (LEFT ... BROKEN).
 Exit 0 when every file migrated; 1 when some were restored; 2 when a symbol has no usable header.
 Nothing is committed; `git diff --stat` shows the result. Standard library only, plus the project tools.
 """
@@ -648,6 +651,43 @@ def migrate_plan(plan: list[tuple[str, str, str | None]], version: str, dry_run:
     return worst
 
 
+def draft_edit(text: str, path: str, headers: dict[str, str]) -> str | None:
+    """A draft's edit, the rule src/ got: its own declarations of the symbols (symbol -> the one header under
+    include/ that declares it now) go, and the headers come in; None when it declares none of them."""
+    decls = [d for d in decl_check.scan(text, path) if d.name in headers]
+    if not decls:
+        return None
+    for d in sorted(decls, key=lambda d: d.start, reverse=True):
+        text = remove_statement(text, d.start, d.end)
+    for header in sorted({headers[d.name] for d in decls}):
+        if not has_include(text, header):
+            text = add_include(text, include_spelling(header))
+    return text
+
+
+def with_drafts(symbols: list[str], version: str, dry_run: bool, run) -> int:
+    """Run a migration and take drafts/ along (built by nothing else, so an edit src/ gets and they do not
+    breaks them silently): what each draft that names a symbol compiles to is recorded first; afterwards a draft
+    that declares a symbol that one header under include/ now declares gets src/'s edit, kept only where it
+    compiles to the same code (carry() of tools/drafts.py). A draft the migration breaks is listed."""
+    import drafts
+    names = [] if dry_run else drafts.drafts_naming(symbols)
+    if names:
+        drafts.init(version)
+    before = drafts.snapshot(names)
+    worst = run()
+    if not before:
+        return worst
+    report = decl_check.Report(decl_check.tree_files(None))
+    headers = {}
+    for s in symbols:
+        found = [p for p in report.paths.get(s, []) if p.startswith("include/")]
+        if len(found) == 1:
+            headers[s] = found[0]
+    drafts.print_carried(*drafts.carry(before, lambda path, text: draft_edit(text, path, headers)))
+    return worst
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("symbols", nargs="*", help="fn_<addr> / g_unk_<addr>")
@@ -668,9 +708,10 @@ def main() -> int:
     if args.plan:
         if args.symbols or args.header or args.declaration or args.header_redeclared:
             ap.error("--plan takes no symbols, --header, --declaration or --header-redeclared")
-        return migrate_plan(read_plan(args.plan), args.version, args.dry_run, args.jobs,
-                            args.generated_sample, "hub_migrate-plan-" + Path(args.plan).stem,
-                            not args.no_retry, read_needs(args.plan))
+        plan = read_plan(args.plan)
+        return with_drafts([s for s, _, _ in plan], args.version, args.dry_run, lambda: migrate_plan(
+            plan, args.version, args.dry_run, args.jobs, args.generated_sample,
+            "hub_migrate-plan-" + Path(args.plan).stem, not args.no_retry, read_needs(args.plan)))
     symbols = list(args.symbols)
     if args.header_redeclared:
         report = decl_check.Report(decl_check.tree_files(None))
@@ -682,7 +723,8 @@ def main() -> int:
         ap.error("give symbols or --header-redeclared")
     if (args.header or args.declaration) and len(symbols) != 1:
         ap.error("--header/--declaration apply to one symbol")
-    return migrate(symbols, args.version, args.header, args.declaration, args.dry_run, args.jobs)
+    return with_drafts(symbols, args.version, args.dry_run, lambda: migrate(
+        symbols, args.version, args.header, args.declaration, args.dry_run, args.jobs))
 
 
 if __name__ == "__main__":

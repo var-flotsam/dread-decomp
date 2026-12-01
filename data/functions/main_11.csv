@@ -1,6 +1,6 @@
 address,size,name,name_source,subsystem,status
 0x71011000e0,368,fn_71011000e0,unknown,unknown,O
-0x7101100250,188,fn_7101100250,unknown,unknown,M
+0x7101100250,188,fn_7101100250,unknown,unknown,U
 0x710110030c,396,fn_710110030c,unknown,game/components?,O
 0x7101100498,172,fn_7101100498,unknown,game/components?,U
 0x7101100544,868,fn_7101100544,unknown,unknown,U
