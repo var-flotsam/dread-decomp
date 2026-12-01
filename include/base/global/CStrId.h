@@ -66,9 +66,11 @@ static_assert(sizeof(StringPoolEntry) == 0x48, "StringPoolEntry layout");
 // is published in, a byte, then (from 0x10) the empty string every default id points at.
 struct StringPool {
     StringPool** published_in;
-    // Cleared by the constructor (src/base/global/StringPoolStorage.cpp); read by none of the pool's functions
-    // (insert, find, release, the destructor) or any other seen, so what it is for is not shown.
-    bool unk_0x8;
+    // A byte the constructor clears and nothing reads; the name says just that (inferred). Its one access in
+    // the binary is the constructor's store (fn_710007fe68, at 0x710007fe94): the pool's own functions (insert,
+    // find, release, the destructor) do not touch it, and no load through either pool pointer's GOT slot
+    // (8,868 of them) is followed by a byte read at +8.
+    bool unused_flag;
     StringPoolEntry empty;  // 0x10
 };
 static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");
