@@ -129,13 +129,13 @@ bool fn_710013caac(UnkTunableRegistry* self, const UnkStrPair_0x10* path) {
                 UnkTunableLine name(line.Data() + start, close - start);
                 CRntString_Trim(name.Str());
                 s32 bar = CRntString_FindChar(name.Str(), '|', 0);
-                UnkTunableLine prefix(g_unk_710162e2ed);
+                UnkTunableLine prefix(g_empty_text);
                 if (bar >= 0) {
                     u32 n = bar + 1;
                     prefix = UnkTunableLine(name.Data(), n);
                     name = UnkTunableLine(name.Data() + n, name.Length() - n);
                 }
-                tunable = FindTunable(self, prefix, g_unk_710162e2ed, name, bar >= 0);
+                tunable = FindTunable(self, prefix, g_empty_text, name, bar >= 0);
                 if (!tunable)
                     tunable = FindTunable(self, prefix, "CTunable", name, bar >= 0);
                 if (!tunable)

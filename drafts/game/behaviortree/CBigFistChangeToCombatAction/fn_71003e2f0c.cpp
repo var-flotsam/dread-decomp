@@ -86,7 +86,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
         !fn_710117b348(self->animation, fn_7100c219b8()))
         return 5;
 
-    CStrId anim(g_unk_710162e2ed, true);
+    CStrId anim(g_empty_text, true);
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkVec3f offset = Pos_l3e2f0c(target) - Pos_l3e2f0c(self->owner);
     f32 ahead = Dot(offset, Facing_l3e2f0c(Transform_l3e2f0c(self->owner)));

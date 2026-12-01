@@ -11,8 +11,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPool;
 using base::reflection::CEnumType;
 using base::reflection::CType;
 using base::reflection::UnkReflObject;
@@ -32,16 +32,16 @@ struct UnkEnumValueRef {
 void fn_710009996c(const CEnumType* self, const UnkEnumValueRef* out, const CStrId* name);
 
 // The string argument at `index` as an id, replacing `out`'s (as fn_7100fbfd20 reads it).
-static inline bool ReadStrId(lua_State* L, int index, UnkStrIdBase* out) {
+static inline bool ReadStrId(lua_State* L, int index, StrIdBase* out) {
     if (!lua_isstring(L, index))
         return false;
-    UnkStrIdBase id(luaL_checkstring(L, index), true);
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    StrIdBase id(luaL_checkstring(L, index), true);
+    if (StringPool* pool = g_string_pool) {
         if (out->data && out->data != &pool->empty) {
             --out->data->ref_count;
             if (out->data->ref_count == 0) {
                 StringPool_Release(pool, out->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         out->data = &pool->empty;

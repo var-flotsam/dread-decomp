@@ -7,7 +7,7 @@
 #include "game/UnkPathIds_0x40.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 void fn_7100edb488(UnkPathIds_0x40* self) {
     new (self) UnkPathIds_0x40;

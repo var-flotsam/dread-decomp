@@ -12,7 +12,7 @@
 #include "game/UnkIdVecEntry.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 void fn_7100a74f04(UnkIdVecEntry* self, UnkIdVecEntry* other) {
     new (self) UnkIdVecEntry(static_cast<UnkIdVecEntry&&>(*other));

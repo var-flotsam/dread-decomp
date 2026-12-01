@@ -31,10 +31,10 @@ void fn_710021e5d8();
 namespace media::CMoviePlayer {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("Start", &base::reflection::TypeObject<media::EMovieStatus>::object, 0, fn_710021e50c);
-    DREAD_REFLECTED_FUNCTION_OF("Stop", &base::reflection::TypeObject<void>::object, 0, fn_710021e558);
-    DREAD_REFLECTED_FUNCTION_OF("Pause", &base::reflection::TypeObject<media::EMovieStatus>::object, 0, fn_710021e58c);
-    DREAD_REFLECTED_FUNCTION_OF("Resume", &base::reflection::TypeObject<media::EMovieStatus>::object, 0, fn_710021e5d8);
+    DREAD_REFLECTED_FUNCTION_OF("Start", &base::reflection::TypeObject<media::EMovieStatus>::object, ByValue, fn_710021e50c);
+    DREAD_REFLECTED_FUNCTION_OF("Stop", &base::reflection::TypeObject<void>::object, ByValue, fn_710021e558);
+    DREAD_REFLECTED_FUNCTION_OF("Pause", &base::reflection::TypeObject<media::EMovieStatus>::object, ByValue, fn_710021e58c);
+    DREAD_REFLECTED_FUNCTION_OF("Resume", &base::reflection::TypeObject<media::EMovieStatus>::object, ByValue, fn_710021e5d8);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

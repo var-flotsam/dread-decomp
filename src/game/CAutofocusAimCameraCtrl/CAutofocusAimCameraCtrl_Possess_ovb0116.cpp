@@ -167,7 +167,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
     const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_unk_717270f910);
     SetStateAndSendValueToCentralUnitTargets(Registry_afc(), 1, tunable->field_0x48);
     NotifyEmmys_afc(true);
-    fn_7100000790("CurrentScenario.OnAimCameraPossess", g_unk_710162e2ed);
+    fn_7100000790("CurrentScenario.OnAimCameraPossess", g_empty_text);
 }
 
 void CAutofocusAimCameraCtrl_OnUnPossess(UnkAutofocusCtrl_afc* self) {

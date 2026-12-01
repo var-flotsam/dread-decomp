@@ -86,7 +86,7 @@ static inline void Release(UnkCountedResource*& slot) {
     }
 }
 
-using UnkPathId_ovb0098 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathId_ovb0098 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The stage's vtable (reached through the GOT).
 extern char unk_7101a1e328[];

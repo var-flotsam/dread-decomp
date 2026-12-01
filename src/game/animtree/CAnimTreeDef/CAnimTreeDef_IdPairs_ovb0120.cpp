@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkIdPair10Array;
 void fn_71002db388(UnkIdPair10Array* self, u32 n);  // truncate
@@ -21,8 +21,8 @@ void fn_71002db388(UnkIdPair10Array* self, u32 n);  // truncate
 struct UnkAnimTreeIdPairs_b49a1;
 
 struct UnkIdPairRaw_ovb0120 {
-    UnkStringData* first;
-    UnkStringData* second;
+    StringPoolEntry* first;
+    StringPoolEntry* second;
 };
 
 struct UnkIdPairArray_ovb0120 {
@@ -45,13 +45,13 @@ struct UnkIdPairArray_ovb0120 {
             }
         Reserve(c);
         UnkIdPairRaw_ovb0120* slot = &data[count];
-        UnkStringData* a = v.first;
+        StringPoolEntry* a = v.first;
         slot->first = a;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (empty != a)
             ++a->ref_count;
-        UnkStringData** second = &slot->second;
-        UnkStringData* b = v.second;
+        StringPoolEntry** second = &slot->second;
+        StringPoolEntry* b = v.second;
         *second = b;
         if (empty != b)
             ++b->ref_count;

@@ -22,7 +22,7 @@ struct UnkStartDarknessEvent {
 };
 
 void CCharClassStartDarknessEvent_PassDarknessToCentralUnitComponents(UnkStartDarknessEvent* self) {
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     UnkCentralUnitList* list = fn_7100772c98();
     for (UnkCentralUnitEntry** it = list->data, **end = list->data + list->count; it != end; ++it) {

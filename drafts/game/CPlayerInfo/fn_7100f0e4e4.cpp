@@ -12,8 +12,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkTimedMap_ovb0071;
 void fn_7100f0f7b4(UnkTimedMap_ovb0071* self, u32 capacity);
@@ -46,16 +46,16 @@ struct UnkPlayerProps_lf0e4e4 {
     void Clear() {
         if (ids && count) {
             for (u64 i = 0; i < count; ++i) {
-                UnkStringPool* pool = g_unk_7101d47108;
+                StringPool* pool = g_string_pool;
                 if (!pool)
                     continue;
                 CStrId* list = ids;
-                UnkStringData* data = list[i].data;
+                StringPoolEntry* data = list[i].data;
                 if (data && data != &pool->empty) {
                     --data->ref_count;
                     if (list[i].data->ref_count == 0) {
                         StringPool_Release(pool, list[i].data);
-                        pool = g_unk_7101d47108;
+                        pool = g_string_pool;
                     }
                 }
                 list[i].data = &pool->empty;

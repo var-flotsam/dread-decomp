@@ -74,7 +74,7 @@ struct UnkSpawnActorName_l11a458 {
 
     const char* Get() {
         ++uses;
-        return name ? name : g_unk_710162e2ed;
+        return name ? name : g_empty_text;
     }
 };
 struct UnkSpawnActor_l11a458 {

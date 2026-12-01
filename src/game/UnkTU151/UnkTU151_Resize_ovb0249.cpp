@@ -81,7 +81,7 @@ void fn_710014ce5c(UnkEntryHolder_b0249* self, u32 kind, const base::global::CSt
         UnkIdData_b0249* data = reinterpret_cast<UnkIdData_b0249*>(e->id.data);
         ++data->reads;
         data = reinterpret_cast<UnkIdData_b0249*>(e->id.data);
-        FindUniformLocationByName(state, kind, location, data->text ? data->text : g_unk_710162e2ed);
+        FindUniformLocationByName(state, kind, location, data->text ? data->text : g_empty_text);
     } else {
         *location = 0;
     }

@@ -20,7 +20,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 struct UnkAcidBlobsPattern_b45a2;
@@ -116,7 +116,7 @@ inline UnkAcidBlobsEntry_l5f131c* EntryAt(UnkAcidBlobsDef_l5f131c* def, u32 row,
 
 inline UnkActor* SpawnBlob(CStrId& id, UnkAcidBlobType_l5f131c& type) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkStringData* name = id.data;
+    StringPoolEntry* name = id.data;
     ++name->reads;
     type.id = g_unk_7172a0ba48;
     return reinterpret_cast<UnkActor*>(fn_710119438c(factory, reinterpret_cast<const char*>(&name->String()), &id,

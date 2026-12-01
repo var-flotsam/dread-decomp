@@ -71,7 +71,7 @@ struct UnkIdList_l457274 {
 
 struct UnkMsg_l457274 {
     u32 field_0x0;
-    base::UnkPooledStrId<g_unk_7101d47108> id;  // 0x8
+    base::UnkPooledStrId<g_string_pool> id;  // 0x8
     UnkIdList_l457274 ids;                      // 0x10
 };
 static_assert(sizeof(UnkMsg_l457274) == 0x38, "UnkMsg_l457274 layout");

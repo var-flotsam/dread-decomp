@@ -70,7 +70,7 @@ static_assert(__builtin_offsetof(UnkUsable_b0101, values) == 0x4d0, "UnkUsable_b
 // Stores true under `property` in the usable's section, when it has one.
 static inline void StoreTrue(UnkUsable_b0101* self, u8* property) {
     CStrId section_id = self->SectionId();
-    if (section_id.data != &g_unk_7101d47108->empty) {
+    if (section_id.data != &g_string_pool->empty) {
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard* blackboard = &manager->field_0x968;
         bool value;
@@ -103,7 +103,7 @@ void fn_7100aa01a4(UnkUsable_b0101* self) {
 // set, true otherwise.
 void fn_7100a9f7f0(UnkUsable_b0101* self) {
     CStrId section_id = self->SectionId();
-    if (section_id.data != &g_unk_7101d47108->empty) {
+    if (section_id.data != &g_string_pool->empty) {
         UnkGameManager* manager = g_unk_7101d47310;
         CBlackboard* blackboard = &manager->field_0x968;
         bool value;
@@ -168,7 +168,7 @@ struct UnkUsableDialog_b0101 {
 };
 
 static inline const char* Text(const CRntString& s) {
-    return s.data ? s.data : g_unk_710162e2ed;
+    return s.data ? s.data : g_empty_text;
 }
 
 // Keeps a weak handle to `user` and shows the choice dialog, or the "can not use" one.
@@ -214,7 +214,7 @@ struct UnkUsableUser_b0101 {
 
 static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

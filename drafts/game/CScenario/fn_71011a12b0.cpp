@@ -69,7 +69,7 @@ using UnkScenarioPoolList_l1a12b0 = base::UnkPoolList<UnkTag_l1a12b0, 8, 0x10>;
 
 // UnkListedPath as src/base/file/CPackManagerDevice.cpp defines it.
 struct UnkListedPath {
-    UnkStrIdMemberOf<g_unk_7101d47200> id;
+    UnkStrIdMemberOf<g_file_path_pool> id;
     UnkListedPath* next;
 };
 

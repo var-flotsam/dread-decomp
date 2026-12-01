@@ -25,7 +25,7 @@ using base::IAllocator;
 using base::global::CRntVector;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // The record's list of file-path ids (base/UnkResPathVec.h): its copy reserves the source's
 // capacity (fn_7100018450) and appends the ids one by one.
@@ -44,9 +44,9 @@ __attribute__((always_inline)) inline UnkResPathVec::UnkResPathVec(const UnkResP
         fn_7100018450(this, new_capacity);
         // Copied bitwise, then the reference taken: count is reloaded after the store.
         CFilePathStrId* slot = &data[count];
-        base::global::UnkStringData* value = p->data;
+        base::global::StringPoolEntry* value = p->data;
         __builtin_memcpy(slot, &value, sizeof(value));
-        if (&g_unk_7101d47200->empty != value)
+        if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++count;
     }
@@ -101,10 +101,10 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 // The moved-from id is cleared through a union, so its pool is reloaded.
                 union Slot {
-                    base::global::UnkStringData* p;
+                    base::global::StringPoolEntry* p;
                 };
                 dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_unk_7101d47108->empty;
+                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
             self->allocator->vf_0x48(self->keys);
@@ -217,7 +217,7 @@ UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u8 flag, voi
             result.ptr = res;
         } else {
             UnkResDesc* desc = FindDesc(self, key);
-            if (desc->name.data != &g_unk_7101d47108->empty && desc->field_0x18.data != &g_unk_7101d47200->empty) {
+            if (desc->name.data != &g_string_pool->empty && desc->field_0x18.data != &g_file_path_pool->empty) {
                 desc = &self->descs.values[FindDescIndex(self, key)];
                 if (desc->name.data != key->type.data || desc->field_0x18.data != key->path.data) {
                     // The other key's resource, copied into the result and released as the temporary.

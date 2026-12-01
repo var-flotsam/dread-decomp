@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkFxScale_ovb0103 {
     f32 x, y, z;
@@ -25,38 +25,38 @@ struct UnkFxDesc_ovb0103;
 
 // A file-path id (CFilePathStrId's pool) released in two steps, as base::UnkStrIdMemberOf.
 struct UnkFxPath_ovb0103 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkFxPath_ovb0103() {
         data = nullptr;
-        if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        if (!g_file_path_pool)
+            base::global::EnsureFilePathPool();
+        data = &g_file_path_pool->empty;
     }
-    UnkFxPath_ovb0103(UnkFxPath_ovb0103&& other) : data(other.data) { other.data = &g_unk_7101d47200->empty; }
+    UnkFxPath_ovb0103(UnkFxPath_ovb0103&& other) : data(other.data) { other.data = &g_file_path_pool->empty; }
     UnkFxPath_ovb0103& operator=(UnkFxPath_ovb0103&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
     ~UnkFxPath_ovb0103() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

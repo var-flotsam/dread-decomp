@@ -19,7 +19,7 @@ struct UnkMissionLogStr {
 
     UnkMissionLogStr(UnkMissionLogStr&& other) {
         field_0x0 = other.field_0x0;
-        other.field_0x0 = reinterpret_cast<char*>(g_unk_7101d47108) + 0x10;
+        other.field_0x0 = reinterpret_cast<char*>(g_string_pool) + 0x10;
         field_0x8 = other.field_0x8;
         field_0x10 = other.field_0x10;
         field_0x14 = other.field_0x14;

@@ -29,8 +29,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkInventory;
 struct UnkStruct_71008c0c74;
@@ -161,7 +161,7 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
     fn_7101158c18(self);
     self->vtable = g_unk_7101cb3f98 + 0x10;
     fn_710002f4e4(self->timer_0x248);
-    new (&self->id_0x300) CStrId(g_unk_710162e2ed, true);
+    new (&self->id_0x300) CStrId(g_empty_text, true);
     self->field_0x320 = 0.0f;
     self->field_0x308 = 0.3f;
     self->field_0x30c = 100.0f;
@@ -170,9 +170,9 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
     // cleared in between.
     self->id_0x328.data = nullptr;
     __builtin_memset(&self->field_0x310, 0, 0xd);
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    self->id_0x328.data = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    self->id_0x328.data = &g_file_path_pool->empty;
     self->field_0x330 = false;
     self->field_0x334 = 0.0f;
     self->field_0x338 = 0;
@@ -193,8 +193,8 @@ void fn_71011647b0(UnkPlayerLife_ovb0049* self) {
 
 // Releases a string id in two steps (the count is reloaded after the decrement) and leaves the
 // pool's empty id.
-static inline void ReleaseId(UnkStringData** data, UnkStringPool** pools) {
-    if (UnkStringPool* pool = *pools) {
+static inline void ReleaseId(StringPoolEntry** data, StringPool** pools) {
+    if (StringPool* pool = *pools) {
         if (*data && *data != &pool->empty) {
             --(*data)->ref_count;
             if ((*data)->ref_count == 0) {
@@ -210,8 +210,8 @@ void fn_7101164904(UnkPlayerLife_ovb0049* self) {
     self->vtable = g_unk_7101cb3f98 + 0x10;
     fn_710002f67c(self->timer_0x468);
     fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(self->message_0x350));
-    ReleaseId(&self->id_0x328.data, &g_unk_7101d47200);
-    ReleaseId(&self->id_0x300.data, &g_unk_7101d47108);
+    ReleaseId(&self->id_0x328.data, &g_file_path_pool);
+    ReleaseId(&self->id_0x300.data, &g_string_pool);
     fn_710002f67c(self->timer_0x248);
     fn_7101158c4c(reinterpret_cast<UnkEnemyLifeDtor_ovb0043*>(self));
 }
@@ -344,7 +344,7 @@ void fn_7101167de4(UnkPlayerLife_ovb0049* self, bool on) {
 
 static inline const UnkQualifiedId& ItemId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

@@ -21,9 +21,9 @@ UnkStrIdRecord_lfa4b64* fn_7100fa4b64(UnkStrIdRecord_lfa4b64* self, const UnkStr
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 struct UnkObject_lfa4eb8 {

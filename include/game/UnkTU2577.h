@@ -44,7 +44,7 @@ void fn_7100eee1f8(void* manager, base::global::CStrId* subArea, const base::glo
 void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkCamMask_b0101 mask, bool flag);
 void fn_7100eee61c(void* manager, base::global::CStrId* a, base::global::CStrId* b, bool flag, bool other);
 void fn_7100eeeda4(void* manager, const base::global::CStrId* setup, bool enable, const u32* mask);
-extern base::global::UnkStrIdBase g_unk_71729daa38[/* 9; unsized: x86-64 would assume 16-byte alignment */];
+extern base::global::StrIdBase g_unk_71729daa38[/* 9; unsized: x86-64 would assume 16-byte alignment */];
 UnkNamedObjectPtr_b190* fn_7100eee97c(base::global::CRntVector<UnkNamedObjectPtr_b190>* v, u32 index);
 void fn_7100ee4550(CSubAreaManager* self, const UnkPoppedRequest* request, bool a, bool b);
 void fn_7100ee4704(CSubAreaManager* self, const UnkPoppedRequest* request, bool a, bool b);

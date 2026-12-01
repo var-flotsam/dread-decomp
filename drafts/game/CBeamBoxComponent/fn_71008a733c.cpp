@@ -50,7 +50,7 @@ struct UnkBeamBox_l8a733c {
     UnkVec3_l8a733c from;  // 0x448
     UnkVec3_l8a733c to;    // 0x454
     u8 pad_0x460[0x478 - 0x460];
-    base::global::UnkStrIdBase track;  // 0x478
+    base::global::StrIdBase track;  // 0x478
 };
 static_assert(__builtin_offsetof(UnkBeamBox_l8a733c, track) == 0x478, "layout");
 
@@ -93,7 +93,7 @@ void fn_71008a733c(UnkBeamBox_l8a733c* self, f32 dt) {
     if (!self->started) {
         UnkBeamBoxOwner_l8a733c* owner = self->owner;
         UnkWeakTarget* holder;
-        if (self->track.data != &g_unk_7101d47108->empty &&
+        if (self->track.data != &g_string_pool->empty &&
             (holder = static_cast<UnkWeakTarget*>(owner->field_0x220))) {
             UnkSpitSend(holder, self->track.data->Key(), 0xf4061ff25a2163d6);
             self->started = true;

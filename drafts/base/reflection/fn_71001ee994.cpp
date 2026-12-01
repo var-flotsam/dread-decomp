@@ -105,7 +105,7 @@ struct UnkRegObject_l1ee994 {
 void fn_71001ee994(UnkRegistry_l1ee994* self, UnkRegObject_l1ee994* obj) {
     ++obj->name->use_count;
     const char* text = obj->name->text;
-    text = text ? text : g_unk_710162e2ed;
+    text = text ? text : g_empty_text;
     u64 hash = StringCrc64(text, __builtin_strlen(text));
     if (!self->all.Contains(hash))
         self->all.Add(hash, obj);

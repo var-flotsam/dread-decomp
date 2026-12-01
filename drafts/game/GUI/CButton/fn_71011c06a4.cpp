@@ -10,8 +10,8 @@
 #include "game/UnkGuiDisplayObject.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkButtonContainerRef_l1c06a4 {
     u8 pad_0x0[0x10];
@@ -38,16 +38,16 @@ struct UnkButtonChild_l1c06a4 {
 
 // A string id held for the length of the call: empty at first, then a reference to a label.
 struct UnkLabelId_l1c06a4 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkLabelId_l1c06a4() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkLabelId_l1c06a4() {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool && data != &pool->empty) {
             if (--data->ref_count == 0)
                 StringPool_Release(pool, data);
@@ -91,7 +91,7 @@ bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state) {
     if (!container || !IsKindOf<fn_71011d7b84>(container))
         return false;
     ++label.data->reads;
-    if (label.data == &g_unk_7101d47108->empty || !CRntString_Contains(&label.data->String(), "."))
+    if (label.data == &g_string_pool->empty || !CRntString_Contains(&label.data->String(), "."))
         return false;
     ++label.data->reads;
     auto* child = reinterpret_cast<UnkButtonChild_l1c06a4*>(fn_71011d9508(container, &label.data->text));

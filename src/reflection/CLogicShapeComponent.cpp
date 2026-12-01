@@ -37,7 +37,7 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.AddTyped<s64, &fn_71009155a8>(base::reflection::attr::DefaultValue(), 0);
     field0->attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterShapeDeserialization", true));
     DREAD_REFLECTED_FIELD(bool, "bWantsToGenerateNavMeshEdges", 0x38, (DefaultValue, false));
-    DREAD_REFLECTED_FUNCTION_OF("AfterShapeDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_71009158dc);
+    DREAD_REFLECTED_FUNCTION_OF("AfterShapeDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_71009158dc);
     DREAD_REFLECTED_FUNCTION("IsActorInside")
         fn_7100913144(fn, "IsActorInside");
 }

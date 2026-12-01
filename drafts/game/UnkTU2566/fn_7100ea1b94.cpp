@@ -47,7 +47,7 @@ static inline u8* Search(UnkEntryTable_ea1b94* t) {
 
 u8* fn_7100ea1b94(UnkOwner_ea1b94* self, u64* type) {
     u64 t = *type;
-    u64 empty = reinterpret_cast<u64>(&g_unk_7101d47108->empty);
+    u64 empty = reinterpret_cast<u64>(&g_string_pool->empty);
     if ((t == g_unk_71727c81a8) | (t == g_unk_71727c8198) | (t == empty))
         return nullptr;
     UnkEntryTable_ea1b94* table = self->table;

@@ -162,7 +162,7 @@ static inline void RequestMovement_la9ad48(UnkTrainMovement_la9ad48* movement, U
 bool fn_7100a9ad48(UnkTrain_la9ad48* self, UnkTrainUser_la9ad48* user, const char* const* level) {
     if (!user)
         return false;
-    fn_7100000790("Scenario.OnLevelChangeUse", "s", *level ? *level : g_unk_710162e2ed);
+    fn_7100000790("Scenario.OnLevelChangeUse", "s", *level ? *level : g_empty_text);
     AssignRef(&self->user, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(user)));
     if (self->phase == 1) {
         {

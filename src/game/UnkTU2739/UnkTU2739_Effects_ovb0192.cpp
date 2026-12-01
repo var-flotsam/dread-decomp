@@ -38,7 +38,7 @@ void fn_7100140bbc(UnkTaggedObject116_ovb0168* self, const CStrId* name);
 void fn_7100140e4c(UnkSwitchObject116* self, bool enable);
 void fn_71011ab1d0(char* self);
 
-using UnkRumbleFileKey_b0192 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkRumbleFileKey_b0192 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The destructor of the map of keyed objects by path: marks the pool, releases every node's key and
 // frees the node, then frees the pool's block (as the rumble manager's file map does).
@@ -119,7 +119,7 @@ __attribute__((noinline)) UnkSceneNode* fn_71011ab2c0(UnkRenderPool* pool, CFile
     fn_7100140bbc(reinterpret_cast<UnkTaggedObject116_ovb0168*>(model), id);
     UnkSceneNode* result = nullptr;
     if (model) {
-        if (path->data != &g_unk_7101d47200->empty &&
+        if (path->data != &g_file_path_pool->empty &&
             !fn_71011ab410(reinterpret_cast<UnkResHolder*>(model), *path)) {
             model->vf_0x8();
             return nullptr;
@@ -243,7 +243,7 @@ struct UnkPoolValue_a9390 {
 };
 
 struct UnkPoolNode_a9390 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> key;  // 0x0
+    base::UnkStrIdMemberOf<g_file_path_pool> key;  // 0x0
     UnkPoolValue_a9390* value;    // 0x8
     UnkPoolNode_a9390* next;      // 0x10
 };

@@ -70,7 +70,7 @@ struct UnkRawArray_ovb0229 {
 };
 
 struct UnkNavRecord_ovb0229 {
-    base::global::UnkStringData* id;  // 0x0, a CStrId
+    base::global::StringPoolEntry* id;  // 0x0, a CStrId
     u16 field_0x8;
     u8 field_0xa;
     UnkRawArray_ovb0229 first;  // 0x10
@@ -79,7 +79,7 @@ struct UnkNavRecord_ovb0229 {
     // Moves the other's contents in; its id becomes the empty one and its arrays empty.
     UnkNavRecord_ovb0229(UnkNavRecord_ovb0229&& other) {
         id = other.id;
-        other.id = &g_unk_7101d47108->empty;
+        other.id = &g_string_pool->empty;
         field_0xa = other.field_0xa;
         field_0x8 = other.field_0x8;
         __builtin_memcpy(&first, &other.first, 16);

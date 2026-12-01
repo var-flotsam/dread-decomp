@@ -25,7 +25,7 @@ static inline const CStrId& IdTableKey(u32 offset) {
 // The property's qualified id (game/UnkGameBlackboard.h), built on first use.
 static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
     return qid;
 }

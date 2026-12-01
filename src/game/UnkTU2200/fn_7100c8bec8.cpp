@@ -29,7 +29,7 @@ using UnkCutSceneRecordArrays_lc8bec8 = base::global::CRntSmallDictionary<CStrId
 // Takes the string `from` holds into an id slot that holds none yet, leaving `from` empty.
 static inline void MoveInto(CStrId* slot, CStrId& from) {
     slot->data = from.data;
-    from.data = &g_unk_7101d47108->empty;
+    from.data = &g_string_pool->empty;
 }
 
 void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity) {

@@ -107,7 +107,7 @@ void fn_71007b046c(UnkDemolitionBlock_l7b046c* self) {
         self->field_0xb9 = !self->used;
         if (self->used) {
             {
-                CStrId unused(base::global::UnkStrIdInline(), nullptr, false);
+                CStrId unused(base::global::StrIdInline(), nullptr, false);
                 fn_71007b0948(self);
             }
             if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner))) {

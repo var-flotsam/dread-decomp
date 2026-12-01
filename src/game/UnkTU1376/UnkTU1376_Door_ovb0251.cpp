@@ -479,7 +479,7 @@ struct UnkDoorNotify_b0251 {
 
 bool fn_71008d564c(UnkDoorLock* door, u32 value, const CStrId* id) {
     UnkDoorNotify_b0251* self = reinterpret_cast<UnkDoorNotify_b0251*>(door);
-    if (id->data != &g_unk_7101d47108->empty)
+    if (id->data != &g_string_pool->empty)
         fn_710002ffb4(&self->field_0xa18, const_cast<CStrId*>(id));
     if (fn_710002fb70(&self->field_0xa18))
         return false;

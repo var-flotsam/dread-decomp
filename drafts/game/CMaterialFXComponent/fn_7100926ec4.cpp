@@ -88,7 +88,7 @@ void fn_7100926ec4(UnkMaterialFXComponent_l926ec4* self, const UnkMaterialFXRequ
         reinterpret_cast<UnkMaterialFXPart_l926ec4*>(fn_7101152b90(world, request->part.data->Key()));
     if (!part)
         return;
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         u32 index = -1;
         if (part->vtable->FindIndex(part, id.data->Key(), &index))
             RemoveFirst(self, request->part, index, slot, kind);

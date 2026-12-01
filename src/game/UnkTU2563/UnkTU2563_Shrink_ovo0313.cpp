@@ -13,20 +13,20 @@ using namespace base::global;
 // A string id whose destructor decrements and tests in two steps (the original reloads the id after the
 // decrement). Its pointer is stored bytewise, so the destructor of the moved-from id reloads the pool.
 struct UnkMinimapId_o0313 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMinimapId_o0313(UnkMinimapId_o0313&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkMinimapId_o0313() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

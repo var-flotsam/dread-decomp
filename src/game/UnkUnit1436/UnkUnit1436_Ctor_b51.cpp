@@ -13,15 +13,15 @@ struct UnkUnit1436 {
     void** vtable;
     u8 pad_0x8[0x38];
     u64 field_0x40;
-    base::global::UnkStringData* field_0x48;
-    base::global::UnkStringData* field_0x50;
+    base::global::StringPoolEntry* field_0x48;
+    base::global::StringPoolEntry* field_0x50;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_1436(base::global::UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_1436(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_710095520c(UnkUnit1436* self, void* arg) {

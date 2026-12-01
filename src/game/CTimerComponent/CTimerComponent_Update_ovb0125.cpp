@@ -34,7 +34,7 @@ void fn_7101182668(UnkTimerComponent_ovb0125* self, f32 dt) {
             void* target = self->owner->field_0x1e0;
             do {
                 if (target && self->name && *self->name)
-                    fn_71009cde54(target, self->name, g_unk_710162e2ed);
+                    fn_71009cde54(target, self->name, g_empty_text);
                 if (self->once) {
                     if (self->running)
                         self->running = false;

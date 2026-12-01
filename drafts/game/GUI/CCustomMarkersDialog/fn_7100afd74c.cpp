@@ -120,7 +120,7 @@ void fn_7100afd74c(UnkCustomMarkersDialog* self) {
     }
 
     CStrId id(menu->field_0x4a8);
-    if (id.data != &g_unk_7101d47108->empty && self->field_0x294 == -1) {
+    if (id.data != &g_string_pool->empty && self->field_0x294 == -1) {
         bool isNone = id == GameManagerIdTable().field_0x1f00;
         UnkMarkerItem* item;
         {

@@ -31,7 +31,7 @@ struct UnkTargetCollider_l81bb50 : UnkReflObject {
     void* owner;  // 0x30
 };
 
-// The pooled string of an id (a CRntString at +0x10), counting the read as UnkStrIdBase::Text does.
+// The pooled string of an id (a CRntString at +0x10), counting the read as StrIdBase::Text does.
 static inline const base::UnkNamedEntry* Key_l81bb50(const base::global::CStrId& id) {
     ++id.data->reads;
     return reinterpret_cast<const base::UnkNamedEntry*>(&id.data->text);

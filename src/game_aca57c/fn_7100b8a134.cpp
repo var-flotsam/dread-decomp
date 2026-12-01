@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::IAllocator;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // Two parallel arrays; a move leaves the capacity behind.
 struct UnkMovedPairArray {

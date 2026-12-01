@@ -7,22 +7,22 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a61d18[];
 
 struct UnkScourgeComputeAttackPosition_ovb0138 : UnkBehaviorTreeNodeBase {
-    UnkStringData* ids[3];  // 0x30
+    StringPoolEntry* ids[3];  // 0x30
     u64 field_0x48;
     u32 field_0x50;
 };
 static_assert(__builtin_offsetof(UnkScourgeComputeAttackPosition_ovb0138, ids) == 0x30, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_710069d668(UnkScourgeComputeAttackPosition_ovb0138* self) {

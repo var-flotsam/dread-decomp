@@ -21,7 +21,7 @@ struct UnkSetupEvent_A5_b74 {
 
 template <void (*Apply)(void*, const base::global::CStrId*, bool, bool)>
 static inline __attribute__((always_inline)) void SetupEventApply_A5_b74(UnkSetupEvent_A5_b74* self) {
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     void* manager = g_unk_7101d47360;
     if (!manager) {

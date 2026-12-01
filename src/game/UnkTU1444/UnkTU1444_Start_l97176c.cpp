@@ -47,7 +47,7 @@ struct UnkOwner_l97176c {
 // The stored object's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it).
 struct UnkPayload_l97176c {
     u8 pad_0x0[0x38];
-    base::global::UnkStringData* name;  // 0x38
+    base::global::StringPoolEntry* name;  // 0x38
     u8 pad_0x40[0xc0];
 
     UnkPayload_l97176c() { fn_71002b57bc(Object()); }
@@ -103,7 +103,7 @@ void fn_710097176c(UnkState_l97176c* self) {
     UnkTrackQuery query;
     if (self->hasStored)
         fn_71002b5c90(payload.Object(), &self->stored);
-    if (!self->hasStored || payload.name == &g_unk_7101d47108->empty) {
+    if (!self->hasStored || payload.name == &g_string_pool->empty) {
         self->state.field_0x200 = true;
         self->state.field_0x201 = true;
         self->state.done = true;
@@ -115,7 +115,7 @@ void fn_710097176c(UnkState_l97176c* self) {
         if (UnkAI_l97176c* now = self->owner->ai)
             name = &now->TrackName();
     }
-    if (!name || name->data == &g_unk_7101d47108->empty) {
+    if (!name || name->data == &g_string_pool->empty) {
         query.cls = fn_7100d29808();
         query.result = nullptr;
         query.value = -1.0f;
@@ -123,7 +123,7 @@ void fn_710097176c(UnkState_l97176c* self) {
         if (query.result)
             name = &query.result->sources;
     }
-    if (name && name->data != &g_unk_7101d47108->empty) {
+    if (name && name->data != &g_string_pool->empty) {
         base::reflection::UnkReflTypeIdArg mask;
         SendHash_l97176c(self->owner->animation, name->data->Key(), &mask);
     }

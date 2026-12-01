@@ -12,8 +12,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkRefObject_a9e6bc {
     virtual void vf_0x0();
@@ -58,7 +58,7 @@ struct UnkStateObject_a9e6bc : UnkBaseComponent {
     u8 unk_0x124[0x8c];
     UnkState_a9e6bc states[7];
     u8 unk_0x4c0[0x8];
-    UnkStringData* field_0x4c8;  // CStrId
+    StringPoolEntry* field_0x4c8;  // CStrId
     UnkOwnedStrIdTable field_0x4d0;
     u8 unk_0x4f8[0x18];
     UnkRefObject_a9e6bc* field_0x510;
@@ -93,13 +93,13 @@ void fn_7100a9e6bc(UnkStateObject_a9e6bc* self) {
     Release(self->field_0x530);
     Release(self->field_0x510);
     self->field_0x4d0.~UnkOwnedStrIdTable();
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->field_0x4c8;
+    if (StringPool* pool = g_string_pool) {
+        StringPoolEntry** id = &self->field_0x4c8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

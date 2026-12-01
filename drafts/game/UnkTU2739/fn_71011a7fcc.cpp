@@ -21,9 +21,9 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CRntVector;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkPathEntry_l1aaaf0;
 using UnkPathEntryVector_l1aaaf0 = base::global::CRntVector<UnkPathEntry_l1aaaf0>;
@@ -36,22 +36,22 @@ extern const char* const g_unk_7101cb5738[16] __attribute__((visibility("hidden"
 using UnkString_l1a7fcc = UnkBufferString<0x100, g_unk_7101a194b8>;
 
 // A file path whose move leaves the source empty.
-struct UnkPath_l1a7fcc : UnkFilePathStrIdBase {
+struct UnkPath_l1a7fcc : FilePathStrIdBase {
     explicit UnkPath_l1a7fcc(const CRntString& str) { fn_710001a270(this, str, true); }
-    UnkPath_l1a7fcc(const UnkPath_l1a7fcc& other) : UnkFilePathStrIdBase(other) {
-        if (&g_unk_7101d47200->empty != data)
+    UnkPath_l1a7fcc(const UnkPath_l1a7fcc& other) : FilePathStrIdBase(other) {
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
-    UnkPath_l1a7fcc(UnkPath_l1a7fcc&& other) : UnkFilePathStrIdBase(other) {
-        other.data = &g_unk_7101d47200->empty;
+    UnkPath_l1a7fcc(UnkPath_l1a7fcc&& other) : FilePathStrIdBase(other) {
+        other.data = &g_file_path_pool->empty;
     }
     ~UnkPath_l1a7fcc() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -106,8 +106,8 @@ static_assert(sizeof(UnkVariantNode_l1a7fcc) == 0x48, "node layout");
 // The id and path pair the file registry is asked with: built by fn_710008d2ec, destroyed by
 // fn_710008d8e8.
 struct UnkFileKey_l1a7fcc {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
 };
 
 // The bucket of a path, or none while the map has no buckets.
@@ -120,7 +120,7 @@ inline UnkVariantNode_l1a7fcc** Bucket(const UnkPath_l1a7fcc& key) {
 }
 
 // The string of an id, counting the read.
-inline const CRntString& IdString(const UnkFilePathStrIdBase& id) {
+inline const CRntString& IdString(const FilePathStrIdBase& id) {
     ++id.data->reads;
     return id.data->String();
 }
@@ -128,7 +128,7 @@ inline const CRntString& IdString(const UnkFilePathStrIdBase& id) {
 inline const char* VariantName(u32 index) {
     if (index < 16)
         return g_unk_7101cb5738[index];
-    return g_unk_710162e2ed;
+    return g_empty_text;
 }
 
 // Copies `src` to `dst` in lower case.
@@ -199,7 +199,7 @@ UnkVariantList_l1a7fcc* fn_71011a7fcc(const UnkPath_l1a7fcc* key) {
                     {
                         UnkFileKey_l1a7fcc file;
                         fn_710008d2ec(reinterpret_cast<UnkStrPair_0x10*>(&file),
-                                      static_cast<const CFilePathStrId*>(static_cast<const UnkFilePathStrIdBase*>(&variant)));
+                                      static_cast<const CFilePathStrId*>(static_cast<const FilePathStrIdBase*>(&variant)));
                         found = fn_7100087850(registry, reinterpret_cast<const UnkStrPair_0x10*>(&file));
                         fn_710008d8e8(reinterpret_cast<UnkStrIdPathPair*>(&file));
                     }

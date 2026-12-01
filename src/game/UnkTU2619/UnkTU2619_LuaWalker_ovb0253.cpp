@@ -69,7 +69,7 @@ bool fn_7100fc1f4c(UnkLuaWalker_b0253* self) {
 }
 
 bool fn_7100fc18bc(UnkLuaWalker_b0253* self, s32 level, const CStrId& key) {
-    if (key.data == &g_unk_7101d47108->empty) {
+    if (key.data == &g_string_pool->empty) {
         s32 previous = self->level;
         self->level = level;
         if (previous >= level) {

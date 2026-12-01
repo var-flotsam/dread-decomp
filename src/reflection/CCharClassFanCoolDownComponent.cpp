@@ -48,9 +48,9 @@ void fn_7100880ed8();
 void fn_7100880f0c();
 void CFanCoolDownComponent::refl_AddAttributes(CClass*) {}
 void CFanCoolDownComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("StartFan", &base::reflection::TypeObject<void>::object, 0, fn_7100880ea4);
-    DREAD_REFLECTED_FUNCTION_OF("BlockFan", &base::reflection::TypeObject<void>::object, 0, fn_7100880ed8);
-    DREAD_REFLECTED_FUNCTION_OF("StopFan", &base::reflection::TypeObject<void>::object, 0, fn_7100880f0c);
+    DREAD_REFLECTED_FUNCTION_OF("StartFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880ea4);
+    DREAD_REFLECTED_FUNCTION_OF("BlockFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880ed8);
+    DREAD_REFLECTED_FUNCTION_OF("StopFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880f0c);
 }
 bool CFanCoolDownComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CFanCoolDownComponent::refl_Hash() { return -1; }

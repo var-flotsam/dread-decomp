@@ -61,7 +61,7 @@ void CPowerDescriptionButton_ApplyPowerDescription(UnkPowerDescriptionButton_b62
         fn_71011ec424(self->name_label, self->name);
     if (HasText(self->text) && self->text_label)
         fn_71011ec424(self->text_label, self->text);
-    if (self->power.data != &g_unk_7101d47108->empty && self->power_object) {
+    if (self->power.data != &g_string_pool->empty && self->power_object) {
         fn_71011f9778(self->power_object, g_unk_71727656e8);
         // The music the composition plays for the power.
         UnkPowerDescCompositionMusic* music = reinterpret_cast<UnkPowerDescCompositionMusic*>(composition);

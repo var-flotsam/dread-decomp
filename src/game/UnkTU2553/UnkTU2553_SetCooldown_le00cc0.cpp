@@ -31,7 +31,7 @@ static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown) == 0x2441
 
 static inline const UnkQualifiedId& DefId_le00cc0(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }

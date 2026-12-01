@@ -421,7 +421,7 @@ void fn_710111bc50(UnkSpawnGroupNotify_ovb0065* self);
 // The text of an actor's id (the use count of its string is incremented first).
 static inline const char* IdText(UnkSpawnActor_ovb0065* actor) {
     const char* text = base::reflection::refl_RntStringOf(actor->id).data;
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 void fn_710111bb74(UnkSpawnGroupNotify_ovb0065* self, const char* event, UnkSpawnActor_ovb0065* spawned) {
@@ -630,7 +630,7 @@ static inline void DecrementToZero(s32& value) {
 bool fn_710111c56c(UnkSpawnGroupCounters_ovb0065* self, UnkSpawnedActor_ovb0065* actor) {
     if (self->field_0x194 >= 1 && actor->field_0x1b8 && actor->field_0x1b8->state != 2) {
         const CStrId* name = fn_7100d7ba84(actor);
-        if (name->data != &g_unk_7101d47108->empty) {
+        if (name->data != &g_string_pool->empty) {
             UnkGameManager* manager = g_unk_7101d47310;
             u64 id;
             alignas(8) u32 flags;

@@ -25,7 +25,7 @@ void fn_710051d568();
 // The movement's pending target: its animation id at +0x38 and whether it is to be played (+0x4c).
 struct UnkEmmyTarget_l51c018 {
     u8 pad_0x0[0x38];
-    base::global::UnkStringData* name;  // 0x38
+    base::global::StringPoolEntry* name;  // 0x38
     u8 pad_0x40[0xc];
     bool play;  // 0x4c
     u8 pad_0x4d[0xb3];

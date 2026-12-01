@@ -7,7 +7,7 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
@@ -16,7 +16,7 @@ struct UnkNode_3b3028 : UnkBehaviorTreeNodeBase {
     u32 field_0x34;
     u8 pad_0x38[8];
     u64 field_0x40;
-    UnkStringData* field_0x48;
+    StringPoolEntry* field_0x48;
     u8 field_0x50[1];
 };
 
@@ -26,12 +26,12 @@ void fn_71003b3028(UnkNode_3b3028* self) {
     self->field_0x2c = 0;
     self->field_0x34 = 0;
     self->field_0x40 = 0;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x40 = (u64)&g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x40 = (u64)&g_string_pool->empty;
     self->field_0x48 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x48 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x48 = &g_string_pool->empty;
     fn_71002acfe4(self->field_0x50);
 }

@@ -35,7 +35,7 @@ struct UnkTutoId_ovb0125 {
 
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_unk_710162e2ed;
+        return data->text ? data->text : g_empty_text;
     }
 };
 

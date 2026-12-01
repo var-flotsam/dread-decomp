@@ -50,7 +50,7 @@ static inline UnkModelManager* Manager() {
 // Takes the whole item from the inventory.
 static inline void Clear(UnkInventory* inventory, UnkPropertyEx<>& item) {
     UnkQualifiedId& id = ItemQualifiedId(item);
-    if (id.id.data == &g_unk_7101d47108->empty)
+    if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(item), base::global::CStrId::Empty());
     fn_71011406b4(inventory, id, 0, true, true, true, 0.0f);
 }

@@ -40,7 +40,7 @@ void fn_71010f1e24(UnkMotionShake_l0f1e24* self, void* camera, CVector3D* pos, c
                    void* arg5, f32 dt) {
     if (!self->paused) {
         f32 strength = 1.0f;
-        if (self->curve.data != &g_unk_7101d47108->empty)
+        if (self->curve.data != &g_string_pool->empty)
             strength = fn_7100076020(Saturate(self->time / self->duration), self->curve.Text());
         f32 scale = fn_71010f3f20(reinterpret_cast<UnkCameraShake_ovb0108*>(self),
                                   reinterpret_cast<const UnkShakePos_ovb0108*>(pos), strength);

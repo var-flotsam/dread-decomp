@@ -61,7 +61,7 @@ static_assert(__builtin_offsetof(UnkBumpAI_l1009f0, data) == 0x1610, "layout");
 
 // Whether the track's list holds `id` (never the empty id).
 static inline bool Lists_l1009f0(const UnkTrackIds_l1009f0* track, const CStrId& id) {
-    if (&g_unk_7101d47108->empty == id.data)
+    if (&g_string_pool->empty == id.data)
         return false;
     for (u32 i = 0; i < track->ids.count; ++i)
         if (track->ids.data[i] == id)
@@ -71,7 +71,7 @@ static inline bool Lists_l1009f0(const UnkTrackIds_l1009f0* track, const CStrId&
 
 // The same test written over the list's elements (the modify-damage track's).
 static inline bool Holds_l1009f0(const UnkTrackIds_l1009f0* track, const CStrId& id) {
-    if (id.data == &g_unk_7101d47108->empty || track->ids.count == 0)
+    if (id.data == &g_string_pool->empty || track->ids.count == 0)
         return false;
     const CStrId* begin = track->ids.data;
     const CStrId* end = begin + track->ids.count;

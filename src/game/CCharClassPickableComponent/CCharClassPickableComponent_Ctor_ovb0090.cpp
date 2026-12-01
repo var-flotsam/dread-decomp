@@ -32,8 +32,8 @@ struct UnkPickableDef_ovb0090 {
 void fn_71009cc968(UnkPickableDef_ovb0090* self) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = g_unk_7101a89160 + 2;
-    new (&self->sOnPickFX) CFilePathStrId(g_unk_710162e2ed, true);
-    new (&self->sOnPickCaption) CStrId(g_unk_710162e2ed, true);
+    new (&self->sOnPickFX) CFilePathStrId(g_empty_text, true);
+    new (&self->sOnPickCaption) CStrId(g_empty_text, true);
     new (&self->sOnPickEnergyFragment1Caption) CStrId("Energy Fragment acquired.", true);
     new (&self->sOnPickEnergyFragment2Caption) CStrId("Energy Fragment acquired.", true);
     new (&self->sOnPickEnergyFragment3Caption) CStrId("Energy Fragment acquired.", true);

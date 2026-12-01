@@ -24,7 +24,7 @@ void fn_7100a1d23c(UnkSlidleSend_b56* self) {
     UnkAnimationComponent* target = self->owner->field_0x220;
     if (target) {
         const u64 kind = 0xf4061ff25a2163d6;
-        base::global::UnkStringData* id = fn_7101177ae8(target, kind)->data;
+        base::global::StringPoolEntry* id = fn_7101177ae8(target, kind)->data;
         u64 current = id->Key();
         u64 hash = current == 0xcfae220bec701cde ? 0x880458e24797e3ea : 0xcfae220bec701cde;
         asm volatile("" : "+r"(hash));

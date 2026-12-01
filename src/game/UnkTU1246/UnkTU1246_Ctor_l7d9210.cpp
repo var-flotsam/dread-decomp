@@ -27,9 +27,9 @@ static_assert(__builtin_offsetof(UnkCountDownTunable_l7d9210, field_0xa0) == 0xa
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_71007d9210(UnkCountDownTunable_l7d9210* self) {

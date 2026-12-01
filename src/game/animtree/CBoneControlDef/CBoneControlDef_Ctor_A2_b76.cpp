@@ -10,14 +10,14 @@
 #include "game/animtree/CAnimatedNodeDef.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a21af8[];
 
 struct UnkBoneControlDef_A2_b76 {
     char* vtable;
     CStrId name;          // 0x8
-    UnkStringData* bone;  // 0x10
+    StringPoolEntry* bone;  // 0x10
     u64 field_0x18;
     u64 field_0x20;
 };
@@ -29,7 +29,7 @@ void fn_71002e1ad4_A2_b76(UnkBoneControlDef_A2_b76* self) {
     new (&self->name) CStrId(base::global::CStrId::Empty());
     self->vtable = reinterpret_cast<char*>(g_unk_7101a21af8) + 0x10;
     self->bone = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->bone = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->bone = &g_string_pool->empty;
 }

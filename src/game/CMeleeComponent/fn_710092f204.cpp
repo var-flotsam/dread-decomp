@@ -15,7 +15,7 @@ using base::global::CStrId;
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if ((u64)qid.id.data == (u64)g_unk_7101d47108 + 0x10)
+    if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

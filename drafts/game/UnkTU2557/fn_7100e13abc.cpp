@@ -80,7 +80,7 @@ void* fn_7100e13abc(UnkPoolMap_b0247* pool, const CFilePathStrId* path, UnkTexOb
     void* node = nullptr;
     if (object) {
         fn_71001c3438(object->field_0x120);
-        if (path->data != &g_unk_7101d47200->empty &&
+        if (path->data != &g_file_path_pool->empty &&
             !fn_7100e13c10(reinterpret_cast<UnkResHolder2*>(object), *path)) {
             fn_7100147b5c(reinterpret_cast<UnkTaggedObject*>(object));
             ::operator delete(object);

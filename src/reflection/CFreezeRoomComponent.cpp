@@ -24,7 +24,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CFreezeRoomConfig", "oFreezeConfig", 0xbe4);
     DREAD_REFLECTED_FIELD_OF("CFreezeRoomCoolConfig", "oCoolConfig", 0xc00);
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sEnterZoneSound", 0xc20, (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "levels/lava_pain_01.wav", true)));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sEnterZoneSound", 0xc20, (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "levels/lava_pain_01.wav", true)));
     DREAD_REFLECTED_FIELD(CStrId, "sVisualPresetOverride", 0xc38, (DefaultValue, CStrId("ICEZONE", true)));
 }
 bool refl_Equals(const void*, const void*) { return false; }

@@ -5,7 +5,7 @@
 #include "game/CCharClassUsableComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkSaveStationUsable_ovb0130 {
     void** vtable;

@@ -24,27 +24,27 @@ template <> base::reflection::CType base::reflection::TypeObject<EDifficultyMode
 struct UnkStatics_le06590 {
     HeaderIds ids;
     u8 pad_0x18[0x20];
-    UnkStrIdBase samus;                  // 0x38
-    UnkStrIdBase samus_zero_low;         // 0x40
-    UnkStrIdBase samus_deadsuit;         // 0x48
+    StrIdBase samus;                  // 0x38
+    StrIdBase samus_zero_low;         // 0x40
+    StrIdBase samus_deadsuit;         // 0x48
     UnkFilePathStrIdBase deadsuit_class;  // 0x50
     UnkFilePathStrIdBase common_pack;    // 0x58
     UnkFilePathStrIdBase power_pack;     // 0x60
     UnkFilePathStrIdBase varia_pack;     // 0x68
     UnkFilePathStrIdBase gravity_pack;   // 0x70
     UnkFilePathStrIdBase hyper_pack;     // 0x78
-    UnkStrIdBase ghost_aura;             // 0x80
-    UnkStrIdBase not_supported;          // 0x88
-    UnkStrIdBase magnetic;               // 0x90
+    StrIdBase ghost_aura;             // 0x80
+    StrIdBase not_supported;          // 0x88
+    StrIdBase magnetic;               // 0x90
     u8 pad_0x98[0x8];
-    UnkStrIdBase easy_completed;         // 0xa0
-    UnkStrIdBase normal_completed;       // 0xa8
-    UnkStrIdBase hard_completed;         // 0xb0
-    UnkStrIdBase expert_completed;       // 0xb8
-    UnkStrIdBase show_easy_popup;        // 0xc0
-    UnkStrIdBase show_boss_rush_popup;   // 0xc8
-    UnkStrIdBase show_dread_rush_popup;  // 0xd0
-    UnkStrIdBase user_data;              // 0xd8
+    StrIdBase easy_completed;         // 0xa0
+    StrIdBase normal_completed;       // 0xa8
+    StrIdBase hard_completed;         // 0xb0
+    StrIdBase expert_completed;       // 0xb8
+    StrIdBase show_easy_popup;        // 0xc0
+    StrIdBase show_boss_rush_popup;   // 0xc8
+    StrIdBase show_dread_rush_popup;  // 0xd0
+    StrIdBase user_data;              // 0xd8
     u8 pad_0xe0[0x60];
     f32 field_0x140;
     f32 field_0x144;

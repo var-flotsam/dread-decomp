@@ -10,8 +10,8 @@
 #include "game/UnkTU2563.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
@@ -53,9 +53,9 @@ static_assert(sizeof(UnkIdsRecord60) == 0x60, "UnkIdsRecord60 layout");
 void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
     for (u32 i = 0; i < 10; ++i)
         self->field_0x0[i] = other->field_0x0[i];
-    UnkStringData* data = other->id_0x28.data;
+    StringPoolEntry* data = other->id_0x28.data;
     self->id_0x28.data = data;
-    UnkStringData* empty = &g_unk_7101d47108->empty;
+    StringPoolEntry* empty = &g_string_pool->empty;
     if (empty != data)
         ++data->ref_count;
     data = other->id_0x30.data;
@@ -82,9 +82,9 @@ void fn_7100e4fd1c(UnkIdsRecord60* self, const UnkIdsRecord60* other) {
         ids->Reserve(new_capacity);
         // A bitwise copy of the id (the original reloads the count after it), then the reference.
         UnkReleasedStrId* slot = &ids->data[ids->count];
-        UnkStringData* d = it->data;
+        StringPoolEntry* d = it->data;
         __builtin_memcpy(slot, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
         ++ids->count;
     }
@@ -117,7 +117,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrIdArr
 __attribute__((always_inline)) static inline void MoveId(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 UnkIdsRecord60* fn_7100e4fff8(UnkIdsRecord60* self, UnkIdsRecord60* other) {

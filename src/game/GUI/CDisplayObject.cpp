@@ -133,7 +133,7 @@ struct UnkGuiDisplayObjectInit {
     u8 pad_0x104[0x1c];
     u64 field_0x120;
     u64 field_0x128;
-    base::global::UnkStringData* field_0x130;  // an empty string id
+    base::global::StringPoolEntry* field_0x130;  // an empty string id
     u8 pad_0x138[0x4];
     u32 field_0x13c;
     u8 pad_0x140[0x4];
@@ -188,10 +188,10 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
     self->field_0x130 = nullptr;
     self->field_0x120 = 0;
     self->field_0x128 = 0;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
     self->field_0x13c = 0;
-    self->field_0x130 = &g_unk_7101d47108->empty;
+    self->field_0x130 = &g_string_pool->empty;
     self->field_0x144 = -1;
     self->field_0x148 = 0;
     fn_710007e6c4(self->name);

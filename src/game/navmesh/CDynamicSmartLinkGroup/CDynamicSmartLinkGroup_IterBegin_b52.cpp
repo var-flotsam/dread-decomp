@@ -21,7 +21,7 @@ struct UnkSmartLinkIterRef_b52 {
 };
 
 struct UnkSmartLinkIterEntry_b52 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> field_0x0;
+    base::UnkStrIdMemberOf<g_file_path_pool> field_0x0;
     UnkSmartLinkIterRef_b52 field_0x8;
 };
 static_assert(sizeof(UnkSmartLinkIterEntry_b52) == 0x10, "UnkSmartLinkIterEntry_b52 layout");

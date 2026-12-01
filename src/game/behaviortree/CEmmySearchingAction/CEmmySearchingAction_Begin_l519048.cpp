@@ -27,7 +27,7 @@ struct UnkEmmyMovementListener_l519048 {
 // The movement's current target: its name is the string id at +0x38.
 struct UnkEmmyTarget_l519048 {
     u8 pad_0x0[0x38];
-    base::global::UnkStringData* name;  // 0x38
+    base::global::StringPoolEntry* name;  // 0x38
     u8 pad_0x40[0xc0];
 
     UnkEmmyTarget_l519048() { fn_71002b57bc(Object()); }

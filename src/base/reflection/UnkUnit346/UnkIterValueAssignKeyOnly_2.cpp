@@ -12,13 +12,13 @@
 namespace {
 }  // namespace
 
-// A file-path id's copy assignment, as CStrId's on g_unk_7101d47200 (outside an anonymous
+// A file-path id's copy assignment, as CStrId's on g_file_path_pool (outside an anonymous
 // namespace: there it is inlined with the loads in the other order).
-struct UnkFilePathIterKey : base::global::UnkFilePathStrIdBase {
+struct UnkFilePathIterKey : base::global::FilePathStrIdBase {
     UnkFilePathIterKey& operator=(const UnkFilePathIterKey& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

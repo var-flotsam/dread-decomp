@@ -31,10 +31,10 @@ void fn_71011709b4(CFunction* fn, const char* name);
 void fn_7101174a28();
 void CModelUpdaterComponent::refl_AddAttributes(CClass*) {}
 void CModelUpdaterComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), 0x101, fn_7101174534);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7101174534);
     DREAD_REFLECTED_FUNCTION("_m_sDefaultModelPath_SetterFunction")
         fn_71011704b4(fn, "_m_sDefaultModelPath_SetterFunction");
-    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sDefaultModelPath", (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "", true)));
+    DREAD_REFLECTED_PROPERTY(base::global::CFilePathStrId, "sDefaultModelPath", (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "", true)));
     DREAD_REFLECTED_FUNCTION("SetMeshVisible") {
         fn_7101170630(fn, "SetMeshVisible");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set mesh visible"));
@@ -62,7 +62,7 @@ void CModelUpdaterComponent::refl_AddFields(CClass* cls) {
     }
     DREAD_REFLECTED_FUNCTION("GetNodePosition")
         fn_71011709b4(fn, "GetNodePosition");
-    DREAD_REFLECTED_FUNCTION_OF("ForceUpdate", &base::reflection::TypeObject<void>::object, 0, fn_7101174a28);
+    DREAD_REFLECTED_FUNCTION_OF("ForceUpdate", &base::reflection::TypeObject<void>::object, ByValue, fn_7101174a28);
 }
 bool CModelUpdaterComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CModelUpdaterComponent::refl_Hash() { return -1; }

@@ -25,7 +25,7 @@ void fn_71004590e4(CFunction* fn, const char* name);
 namespace CCharClassChozoCommanderSentenceSphereMovementComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_fRotationSpeedDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100459370);
+    DREAD_REFLECTED_FUNCTION_OF("_m_fRotationSpeedDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100459370);
     DREAD_REFLECTED_FUNCTION("_m_fRotationSpeedDeg_SetterFunction")
         fn_71004590e4(fn, "_m_fRotationSpeedDeg_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRotationSpeedDeg", (DefaultValue, 90.0f));

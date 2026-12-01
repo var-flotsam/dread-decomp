@@ -45,7 +45,7 @@ struct UnkEnemyLife_l15bef0 {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_unk_7101d47108->empty == id.data;
+    return &g_string_pool->empty == id.data;
 }
 
 static inline void Send(void* animation, u64 hash, u32 mode_id, base::reflection::UnkReflTypeIdArg* mode,

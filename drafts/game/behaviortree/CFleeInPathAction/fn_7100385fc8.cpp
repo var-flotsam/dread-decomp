@@ -124,7 +124,7 @@ u32 fn_7100385fc8(UnkFleeInPathAction_l385fc8* self) {
                 params.pad_0x3a = 1;
                 params.field_0x3b = 1;
                 fn_71006f4b0c(navigation, &params, 1);
-                if (self->send_name && self->name.data != &g_unk_7101d47108->empty) {
+                if (self->send_name && self->name.data != &g_string_pool->empty) {
                     if (UnkFleeOwner_l385fc8* owner = self->owner) {
                         if (void* animation = owner->animation)
                             base::reflection::refl_EmitU32(animation, self->name.data->Key(), 0xf4061ff25a2163d6, 1,

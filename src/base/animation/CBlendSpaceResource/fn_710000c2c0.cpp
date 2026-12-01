@@ -8,8 +8,8 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A reference-counted resource (base/UnkCountedResource.h), dropped when the pointer dies.
 struct UnkCountedPtr {

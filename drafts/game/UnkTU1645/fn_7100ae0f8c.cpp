@@ -15,20 +15,20 @@ using namespace base::global;
 
 // As src/game/UnkTU1645/UnkTU1645_Reserve_ovb0261.cpp defines them (the map's Reserve takes them).
 struct UnkReleasedId_b0261 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedId_b0261(UnkReleasedId_b0261&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         __builtin_memcpy(&data, &d, sizeof(d));
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkReleasedId_b0261() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -77,9 +77,9 @@ inline u32 PropertyHash(UnkPropertyHead* p) {
 // Copies an id into new storage, retaining its string; the pointer is stored bytewise, as the map's
 // moves store it.
 inline void CopyIdInto(void* slot, const CStrId& id) {
-    UnkStringData* data = id.data;
+    StringPoolEntry* data = id.data;
     __builtin_memcpy(slot, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 

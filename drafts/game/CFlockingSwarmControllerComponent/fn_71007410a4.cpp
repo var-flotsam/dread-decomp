@@ -9,7 +9,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkRedenkiNamedList_ovb0084;
 void fn_710065b430(base::global::CRntVector<UnkRedenkiNamedList_ovb0084>* self, u32 n);

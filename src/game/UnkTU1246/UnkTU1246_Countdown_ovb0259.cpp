@@ -165,7 +165,7 @@ void fn_71007da730(UnkCountDown_ovb0259* self) {
         CRntString_AppendCString(&text, "0");
     fn_710007f634(&text, seconds);
     const char* chars = text.data;
-    fn_71011ec424(label, CRntString(chars ? chars : g_unk_710162e2ed));
+    fn_71011ec424(label, CRntString(chars ? chars : g_empty_text));
     fn_71011cd5a0(label);
     CRntString_Destroy(&text);
 }

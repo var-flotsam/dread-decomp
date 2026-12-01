@@ -21,9 +21,9 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
-using base::global::UnkStringData;
+using base::global::StrIdBase;
+using base::global::StringPool;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflValue;
 using unk_prop_bag::UnkPropBag;
 

@@ -25,7 +25,7 @@ void fn_7100fcf9cc();
 
 template <void (*Callback)()>
 static inline void PlayMusic_b55(UnkMusicRequest_b55* self, u32 id) {
-    if (g_unk_7101d47310->field_0x2238.data != &g_unk_7101d47108->empty) {
+    if (g_unk_7101d47310->field_0x2238.data != &g_string_pool->empty) {
         if (self->field_0x30 && fn_7100fd1ad8(self, 0))
             return;
         fn_7100fd147c(self, id, self->field_0x10, Callback);

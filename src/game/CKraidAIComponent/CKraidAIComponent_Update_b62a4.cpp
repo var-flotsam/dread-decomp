@@ -18,7 +18,8 @@
 struct UnkHelper;
 
 struct UnkKraidUpdateAI_b62a4;
-void fn_71005fe518(UnkKraidUpdateAI_b62a4* self);
+struct UnkKraidAI_71005fe518;  // the component as src/game/CKraidAIComponent/fn_71005fe518.cpp reads it
+void fn_71005fe518(UnkKraidAI_71005fe518* self);
 
 struct UnkKraidUpdateId_b62a4 {
     u64 hash;
@@ -68,7 +69,7 @@ void CKraidAIComponent_UpdateBellyUncoverAndRelaxAction(UnkKraidUpdateAI_b62a4* 
     if (b->active && b->time >= b->tunables->threshold) {
         UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (fn_710117b348(cls, fn_7100c39668())) {
-            fn_71005fe518(self);
+            fn_71005fe518(reinterpret_cast<UnkKraidAI_71005fe518*>(self));
             UnkActor* target = fn_7100d7c990(self->owner);
             if (!target)
                 goto clear;

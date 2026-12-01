@@ -39,7 +39,7 @@ bool CCharClassBillboardComponent_FillPoolFromPaths(UnkBillboardComponent_l72f84
             UnkBillboardResource_l72f844* resource = nullptr;
             fn_710072fb50(UnkNoArg(), &resource, &self->path);
             self->resources.PushBack(resource);
-            if (self->second_path.data != &g_unk_7101d47200->empty) {
+            if (self->second_path.data != &g_file_path_pool->empty) {
                 fn_710072fb50(UnkNoArg(), &resource, &self->second_path);
                 self->resources.PushBack(resource);
             }

@@ -95,7 +95,7 @@ bool fn_7100a4add0(UnkDamageTriggerComponent_dtc* self, UnkSteamJetArg* arg) {
                     ? reinterpret_cast<UnkCharClassDamageTrigger_dtc*>(obj)
                     : nullptr;
     if (self->enabled) {
-        if (self->def->amount_id.data != &g_unk_7101d47108->empty)
+        if (self->def->amount_id.data != &g_string_pool->empty)
             self->base_amount.value = fn_7100789f5c(&self->def->amount_id);
         else
             self->base_amount = self->def->amount;

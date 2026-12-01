@@ -106,8 +106,8 @@ void* fn_7100ec0dc4(UnkNavMeshManager* self, const CStrId* key) {
             group = fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100264814()) ? obj : nullptr;
         UnkNavGroupName_a0dc4** holder = fn_7100266264(group);
         ++(*holder)->uses;
-        base::global::UnkStringData* data;
-        base::global::UnkStringData* wanted;
+        base::global::StringPoolEntry* data;
+        base::global::StringPoolEntry* wanted;
         {
             UnkBuiltId_a0dc4 built((*holder)->name);
             data = built.id.data;
@@ -199,10 +199,10 @@ void fn_7100ec3068(UnkNavPairArray_a3068* self, u32 n) {
         base::UnkStrIdMember* dst = k;
         for (u32 i = 0; i < a->count; ++i, ++src, ++dst) {
             union Slot {
-                base::global::UnkStringData* p;
+                base::global::StringPoolEntry* p;
             };
             dst->data = src->data;
-            reinterpret_cast<Slot*>(&src->data)->p = &g_unk_7101d47108->empty;
+            reinterpret_cast<Slot*>(&src->data)->p = &g_string_pool->empty;
             src->~UnkIdMember_a3068();
         }
         a->allocator->vf_0x48(a->keys);

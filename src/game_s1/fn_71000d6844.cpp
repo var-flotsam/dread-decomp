@@ -12,20 +12,20 @@
 #include "game/UnkMapHead.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose release decrements and tests the count in two steps.
 struct UnkMapKey_0d6844 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     ~UnkMapKey_0d6844() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

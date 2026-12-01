@@ -97,7 +97,7 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
             fn_71006f4b0c(self->navigation, &params, 1);
 
             UnkIdleAnimName_l38dffc name(&self->anim);
-            if (self->anim_property.data != &g_unk_7101d47108->empty)
+            if (self->anim_property.data != &g_string_pool->empty)
                 CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
                               reinterpret_cast<UnkInlineString_A2_b72*>(&name));
             const char* str = name.Str()->data;
@@ -125,7 +125,7 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
 
     if (self->play_anim) {
         UnkIdleAnimName_l38dffc name(&self->anim);
-        if (self->anim_property.data != &g_unk_7101d47108->empty)
+        if (self->anim_property.data != &g_string_pool->empty)
             CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
                           reinterpret_cast<UnkInlineString_A2_b72*>(&name));
         u32 status = 5;

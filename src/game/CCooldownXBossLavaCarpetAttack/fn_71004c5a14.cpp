@@ -1,6 +1,7 @@
 // Copy assignment of a record: copies its plain fields from `other`, makes the weak reference at +0x88
 // refer to what the other one refers to (unless it is assigned to itself), copies more fields, assigns
 // the sub-records at +0xa0 (fn_7100d62ca8) and +0x1d8 (fn_71004c5c2c) and copies 11 bytes at +0x77c.
+#include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/UnkWeakHandle.h"
 
 struct UnkRecord_4c5a14 {
@@ -32,7 +33,6 @@ struct UnkRecord_4c5a14 {
     u8 field_0x77c[11];
 };
 
-void fn_7100d62ca8(void* self, const void* other);
 void fn_71004c5c2c(void* self, const void* other);
 
 // NON_MATCHING(minor): the 24-byte copy at +0x1c0 and the 11-byte copy at +0x77c load and store in a different order

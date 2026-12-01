@@ -28,7 +28,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sDirtMaterialConstantId", 0x2a700, (DefaultValue, "vDirtColor"), (Description, "Dirt effect constant id"));
     DREAD_REFLECTED_FUNCTION("StandStillFor")
         fn_71004fa958(fn, "StandStillFor");
-    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, 0, fn_71004fd4d8);
+    DREAD_REFLECTED_FUNCTION_OF("OnPresentationCutsceneEnd", &base::reflection::TypeObject<void>::object, ByValue, fn_71004fd4d8);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

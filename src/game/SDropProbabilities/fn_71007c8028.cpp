@@ -8,14 +8,14 @@
 #include <utility>
 
 struct UnkStrIdField_71007c8028 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkStrIdField_71007c8028(const UnkStrIdField_71007c8028& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     UnkStrIdField_71007c8028(UnkStrIdField_71007c8028&& other) : data(other.data) {
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
 };
 

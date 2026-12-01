@@ -19,25 +19,25 @@ extern char g_unk_7101a707e0[];
 
 void fn_71007b4578(void* member);
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkValveRecord_b53 {
     u64 field_0x0;
-    UnkStringData* field_0x8;  // CStrId
+    StringPoolEntry* field_0x8;  // CStrId
     UnkOwnedStrIdTable field_0x10;
 };
 
 // fn_71007b4578's body, inlined into the deleting destructor.
 static inline __attribute__((always_inline)) void DestroyValveRecord_b53(UnkValveRecord_b53* self) {
     self->field_0x10.~UnkOwnedStrIdTable();
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->field_0x8;
+    if (StringPool* pool = g_string_pool) {
+        StringPoolEntry** id = &self->field_0x8;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

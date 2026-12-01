@@ -80,10 +80,10 @@ void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
                 // The moved-from id is cleared through a union, so its pool is reloaded.
                 union Slot {
-                    base::global::UnkStringData* p;
+                    base::global::StringPoolEntry* p;
                 };
                 dst->data = old->data;
-                reinterpret_cast<Slot*>(&old->data)->p = &g_unk_7101d47108->empty;
+                reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
             self->allocator->vf_0x48(self->names);
@@ -257,14 +257,14 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 CRntString_Trim(line.Str());
                 s32 bar = CRntString_FindChar(line.Str(), '|', 0);
                 UnkTunableLine prefix;
-                CRntString_AssignCString(prefix.Str(), g_unk_710162e2ed);
+                CRntString_AssignCString(prefix.Str(), g_empty_text);
                 if (bar >= 0) {
                     u32 n = bar + 1;
                     prefix = Mid(line.Data(), n);
                     line = Mid(line.Data() + n, line.Length() - n);
                 }
                 bool qualified = bar >= 0;
-                tunable = FindTunable(self, prefix, g_unk_710162e2ed, line, qualified);
+                tunable = FindTunable(self, prefix, g_empty_text, line, qualified);
                 if (!tunable)
                     tunable = FindTunable(self, prefix, "CTunable", line, qualified);
                 if (!tunable)
@@ -420,9 +420,9 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
             }
             case 'v': {
                 {
-                    UnkTunableLine a = ReplaceAllSubstrings(value.Str(), "(", g_unk_710162e2ed);
-                    UnkTunableLine b = ReplaceAllSubstrings(a.Str(), ")", g_unk_710162e2ed);
-                    UnkTunableLine c = ReplaceAllSubstrings(b.Str(), "VEC3", g_unk_710162e2ed);
+                    UnkTunableLine a = ReplaceAllSubstrings(value.Str(), "(", g_empty_text);
+                    UnkTunableLine b = ReplaceAllSubstrings(a.Str(), ")", g_empty_text);
+                    UnkTunableLine c = ReplaceAllSubstrings(b.Str(), "VEC3", g_empty_text);
                     value = c;
                 }
                 UnkTunableTokens tokens;
@@ -471,7 +471,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 fn_710007c610(&reader.file, fn_710007c1a4(&reader.file));
                 for (UnkTunableLine *p = lines.data, *end = lines.data + lines.count; p != end; ++p)
                     CRntFile_WriteElements(&reader.file, p->CStr(), p->Length(), 1);
-                CRntFile_WriteElements(&reader.file, g_unk_710162e2ed, 1, 1);
+                CRntFile_WriteElements(&reader.file, g_empty_text, 1, 1);
                 fn_710007c388(&reader.file, &g_unk_710b372708);
                 fn_710007c144(&reader.file);
             }

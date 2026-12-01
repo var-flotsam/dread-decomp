@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 // A tip. Its implicit copy copies the id, then the other fields as one block.
 struct UnkTip {
@@ -19,7 +19,7 @@ struct UnkTip {
     u32 mask_b;
     f32 field_0x14;
 
-    UnkTip() : id(UnkStrIdInline(), nullptr, false) {}
+    UnkTip() : id(StrIdInline(), nullptr, false) {}
 };
 static_assert(sizeof(UnkTip) == 0x18, "UnkTip placeholder layout");
 

@@ -6,7 +6,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHashedStr_71011b9bc4 {
     u8 pad_0x0[0x30];
@@ -17,7 +17,7 @@ struct UnkHashedStr_71011b9bc4 {
 struct UnkObject_71011b9bc4;
 
 struct UnkNode_71011b9bc4 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     UnkObject_71011b9bc4* value;
     u8 pad_0x10[0x10];
     UnkNode_71011b9bc4* next;  // +0x20
@@ -29,11 +29,11 @@ struct UnkMap_71011b9bc4 {
     u32 count;                     // +0x18
     u32 bucket_count;              // +0x1c
 
-    u32 Bucket(UnkStringData* key) const {
+    u32 Bucket(StringPoolEntry* key) const {
         const UnkHashedStr_71011b9bc4* h = reinterpret_cast<const UnkHashedStr_71011b9bc4*>(key);
         return (h->hash_lo ^ h->hash_hi) % bucket_count;
     }
-    bool Contains(UnkStringData* key) const {
+    bool Contains(StringPoolEntry* key) const {
         if (!count)
             return false;
         u32 b = Bucket(key);
@@ -45,7 +45,7 @@ struct UnkMap_71011b9bc4 {
                 return true;
         return false;
     }
-    UnkObject_71011b9bc4* At(UnkStringData* key) const {
+    UnkObject_71011b9bc4* At(StringPoolEntry* key) const {
         u32 b = Bucket(key);
         UnkNode_71011b9bc4* n = buckets[b];
         while (n->key != key)

@@ -14,8 +14,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 static inline const CStrId& TableId(u32 offset) {
     return *reinterpret_cast<const CStrId*>(reinterpret_cast<u8*>(&GameManagerIdTable()) + offset);
@@ -68,18 +68,18 @@ struct UnkLegendEntryItemRenderer_lb33578 {
 
 // A string id built from a string's text, out of line (fn_7100000850), released as ~CStrId does.
 struct UnkLegendImageId_lb33578 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkLegendImageId_lb33578(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkLegendImageId_lb33578() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

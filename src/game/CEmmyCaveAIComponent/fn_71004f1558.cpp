@@ -8,31 +8,31 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 // A string id whose destructor decrements and tests in two steps.
 struct UnkId_71004f1558 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkId_71004f1558(const UnkId_71004f1558& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     // Moves bitwise: the original reloads the array count after the copy, which a typed
     // pointer store wouldn't force.
     UnkId_71004f1558(UnkId_71004f1558&& other) {
         __builtin_memcpy(this, &other, sizeof(*this));
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkId_71004f1558() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

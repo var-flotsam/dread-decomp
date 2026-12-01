@@ -5,7 +5,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkTU2604Elem {
     UnkMovedStrId id;

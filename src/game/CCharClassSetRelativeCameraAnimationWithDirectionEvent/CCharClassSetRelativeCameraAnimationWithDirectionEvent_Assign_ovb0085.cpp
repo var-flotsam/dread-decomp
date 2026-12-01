@@ -8,8 +8,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The base event's constructor, as
 // src/game/CCharClassSetRelativeCameraAnimationBaseEvent/CCharClassSetRelativeCameraAnimationBaseEvent_b43.cpp
@@ -23,8 +23,8 @@ extern char g_unk_7101aa1c90[];
 struct UnkDirectionPath_ovb0085 : CFilePathStrId {
     UnkDirectionPath_ovb0085& operator=(const UnkDirectionPath_ovb0085& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

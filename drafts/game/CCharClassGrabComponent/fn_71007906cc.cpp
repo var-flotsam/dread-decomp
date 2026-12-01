@@ -82,7 +82,7 @@ struct UnkGrabInfo_l7906cc {
 
     UnkGrabInfo_l7906cc()
         : kind(1), field_0x8("", true), field_0x10("", true),
-          field_0x18(base::global::UnkStrIdInline(), nullptr, true) {
+          field_0x18(base::global::StrIdInline(), nullptr, true) {
         flags.enabled = false;
         flags.field_0x4 = 0;
         flags.field_0x8 = false;

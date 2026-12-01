@@ -12,12 +12,12 @@
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
 // for the release call (as CStrId's copy assignment, on the file-path pool).
 struct UnkSmartLinkGroupPathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkSmartLinkGroupPathId& operator=(const UnkSmartLinkGroupPathId& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -30,21 +30,21 @@ struct UnkSmartLinkGroupPathId {
         return *this;
     }
     // Moved in: the old id is released (decremented and tested in two steps) and the source gets
-    // the empty id of the pool loaded again (as UnkStrIdBase::MoveFrom).
+    // the empty id of the pool loaded again (as StrIdBase::MoveFrom).
     UnkSmartLinkGroupPathId& operator=(UnkSmartLinkGroupPathId&& other) {
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
 };

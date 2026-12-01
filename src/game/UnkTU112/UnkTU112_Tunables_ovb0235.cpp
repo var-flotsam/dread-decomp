@@ -97,7 +97,7 @@ UnkTunableGroup_A1b71* AppendEmptyTunableGroupWithId(UnkTunableGroupArrays_A1b71
     // The key is copied as raw bytes, then retained: the original reloads the count after the copy.
     CStrId* k = &self->keys[n];
     __builtin_memcpy(k, key, sizeof(*k));
-    if (&g_unk_7101d47108->empty != k->data)
+    if (&g_string_pool->empty != k->data)
         ++k->data->ref_count;
     new (&self->values[self->count]) UnkNewTunableGroup();
     u32 count = ++self->count;

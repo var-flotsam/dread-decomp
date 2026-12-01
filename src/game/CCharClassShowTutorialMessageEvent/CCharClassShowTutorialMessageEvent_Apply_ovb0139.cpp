@@ -38,9 +38,9 @@ struct UnkShowTutorialEvent_ovb0139 {
 void CCharClassShowTutorialMessageEvent_ShowTextAndLogMissionTuto(UnkShowTutorialEvent_ovb0139* self) {
     UnkGameManager* manager = g_unk_7101d47310;
     UnkTutorialHolder_ovb0139* holder = static_cast<UnkTutorialHolder_ovb0139*>(manager->field_0x2270);
-    if (holder && holder->composition && self->tutorial.data != &g_unk_7101d47108->empty)
+    if (holder && holder->composition && self->tutorial.data != &g_string_pool->empty)
         fn_7100b88f10(holder->composition, &self->tutorial);
-    if (self->message.data == &g_unk_7101d47108->empty)
+    if (self->message.data == &g_string_pool->empty)
         return;
     UnkMlogMessage_ovb0139 message(2, CStrId(self->message));
     fn_7100456b7c(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x2128,

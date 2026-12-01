@@ -141,10 +141,10 @@ void fn_7100aa675c(UnkWaterPlatform2_b0105* self) {
     self->field_0x5bc = 0.0f;
     self->used = true;
     fn_7100aa0034(self);
-    Ease(&self->curve, self->level, 0.5f, 1.0f, base::global::CRntString(g_unk_710162e2ed));
+    Ease(&self->curve, self->level, 0.5f, 1.0f, base::global::CRntString(g_empty_text));
     fn_7100aa6a2c(self, 1.0f);
     if (UnkScriptCaller* script = self->owner->script)
-        fn_7100305088(script, "OnUseCompleted", g_unk_710162e2ed);
+        fn_7100305088(script, "OnUseCompleted", g_empty_text);
     u64 hash = StringCrc64("GUIDE_LGT_00", 12);
     UnkRenderManager* render = g_unk_7101d47300;
     base::math::CVector4D colour;

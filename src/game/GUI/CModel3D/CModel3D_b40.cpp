@@ -31,7 +31,7 @@ UnkReflValue fn_71011f51d4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     auto* target = *reinterpret_cast<UnkModel3D_b40a3**>(obj + 8);
     const CStrId* value = static_cast<const CStrId*>(ArgPtr_b40a3(arg));
-    if (value->data != &g_unk_7101d47108->empty && target->model.data != value->data) {
+    if (value->data != &g_string_pool->empty && target->model.data != value->data) {
         target->field_0x198 = 0;
         target->model = *value;
         reinterpret_cast<void (*)(UnkModel3D_b40a3*)>(target->vtable[0x88 / 8])(target);

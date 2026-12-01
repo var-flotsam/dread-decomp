@@ -36,7 +36,7 @@ struct UnkIdNode_lf8e8f8 {
     static void Construct(UnkIdNode_lf8e8f8* n, const CStrId& key, UnkIdValue_lf8e8f8& value) {
         new (&n->key) CStrId(key);
         n->value.id.data = value.id.data;
-        value.id.data = &g_unk_7101d47108->empty;
+        value.id.data = &g_string_pool->empty;
         n->value.data = value.data;
         n->prev = nullptr;
         n->next = nullptr;

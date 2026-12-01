@@ -33,7 +33,7 @@ struct UnkFootstepPlatform_fp {
 void CFootstepPlatformComponent_InvokeCallbackOnOpened(UnkFootstepPlatform_fp* self) {
     fn_71010c4230(reinterpret_cast<UnkHandleOwner_71010c4230*>(self));
     UnkStringEntry_fp* name = self->function;
-    if (name == reinterpret_cast<UnkStringEntry_fp*>(&g_unk_7101d47108->empty))
+    if (name == reinterpret_cast<UnkStringEntry_fp*>(&g_string_pool->empty))
         return;
     lua_State* L = g_unk_7172a01d18;
     ++name->uses;

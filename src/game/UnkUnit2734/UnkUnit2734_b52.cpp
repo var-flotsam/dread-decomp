@@ -29,7 +29,7 @@ struct UnkGuiDef_b52 {
 };
 
 struct UnkGuiNode_b52 {
-    base::global::UnkStringData* key;
+    base::global::StringPoolEntry* key;
     u8 entry[0x10];  // 0x8
     u32 field_0x18;
     u8 pad_0x1c[0x24];
@@ -47,7 +47,7 @@ struct UnkGuiCacheView_b52 {
     u8 pad_0x20[0x20];
     UnkGuiNode_b52* head;  // 0x40
 
-    UnkGuiNode_b52** BucketFor(base::global::UnkStringData* key) {
+    UnkGuiNode_b52** BucketFor(base::global::StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
         const u32* hash = key->hash;
@@ -97,7 +97,7 @@ struct UnkGuiActorSlot_b52 {
 };
 
 struct UnkGuiSlotNode_b52 {
-    base::global::UnkStringData* key;
+    base::global::StringPoolEntry* key;
     u8 pad_0x8[0x8];
     UnkGuiActorSlot_b52* slots;  // 0x10
     u32 slot_count;              // 0x18

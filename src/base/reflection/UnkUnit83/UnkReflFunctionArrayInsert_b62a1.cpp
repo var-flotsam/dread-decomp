@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace refl_function_insert_b62a1 {
 
@@ -95,9 +95,9 @@ void fn_71000dd958(UnkKeyedArray<UnkReflFunctionData>* self, const CStrId* name,
     if (self->count == self->capacity)
         fn_7100097f80(self, self->step + self->count);
     CStrId* key = &self->keys[self->count];
-    UnkStringData* data = name->data;
+    StringPoolEntry* data = name->data;
     __builtin_memcpy(key, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
     new (&self->data[self->count]) UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(*value));
     ++self->count;

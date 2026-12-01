@@ -140,7 +140,7 @@ void fn_7100df2acc(UnkGameManager* manager) {
                                            const CRntString&, UnkNoArg, u32, const CRntString&, const CStrId&, u32,
                                            void*, f32)>(fn_7100df28d0);
     start(manager, self->field_0x2a28, self->field_0x2a58, self->field_0x2a88, UnkNoArg(), self->field_0x2ae4,
-          CRntString(g_unk_710162e2ed), base::global::CStrId::Empty(), 0,
+          CRntString(g_empty_text), base::global::CStrId::Empty(), 0,
           nullptr, 0.0f);
 }
 
@@ -411,12 +411,12 @@ static_assert(__builtin_offsetof(UnkTgmIdSetOwner_b205, set.head) == 0x2a08, "la
 
 // CStrId::Reset on the file-path pool.
 static inline void ResetPath(base::global::CFilePathStrId& id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id.data && id.data != &pool->empty) {
             --id.data->ref_count;
             if (id.data->ref_count == 0) {
                 StringPool_Release(pool, id.data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id.data = &pool->empty;
@@ -531,7 +531,7 @@ struct UnkTgmBlackboards_b205 {
 
 static inline UnkQualifiedId& Qid_b205(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -677,12 +677,12 @@ void fn_7100dee270(UnkGameManager* manager) {
         if (self->field_0x29b8 && self->field_0x29b8->player)
             fn_7100d7afa8(self->field_0x29b8->player, &self->field_0x438, &wanted);
         self->field_0x5c8 = false;
-        CRntString_AssignCString(&self->field_0x5d0, g_unk_710162e2ed);
+        CRntString_AssignCString(&self->field_0x5d0, g_empty_text);
         self->field_0x498 = found;
         found->vf_0x28(&self->field_0x438);
     } else {
         self->field_0x5c8 = false;
-        CRntString_AssignCString(&self->field_0x5d0, g_unk_710162e2ed);
+        CRntString_AssignCString(&self->field_0x5d0, g_empty_text);
     }
 }
 
@@ -777,7 +777,7 @@ static inline const CRntString& IdText(const Id& id) {
     ++reinterpret_cast<UnkIdTextData*>(id.data)->reads;
     return reinterpret_cast<UnkIdTextData*>(id.data)->str;
 }
-static inline const char* CStr(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* CStr(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 struct UnkTgmPlayers_b205 {
     u8 pad_0x0[0x2282];

@@ -18,7 +18,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkStrIdHandle {
     CStrId id;
@@ -88,7 +88,7 @@ struct UnkPickableGame_l9d0e28 {
     UnkPickableGuiHolder_l9d0e28* holder;  // 0x2258
 };
 
-static inline bool IsEmpty(const CStrId& id) { return id.data == &g_unk_7101d47108->empty; }
+static inline bool IsEmpty(const CStrId& id) { return id.data == &g_string_pool->empty; }
 
 // The id's string, counting the read.
 static inline const CRntString& StringOf(const CStrId& id) {
@@ -107,7 +107,7 @@ static inline bool Contains(CStrId id, const char* part) {
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemId_l9d0e28(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -133,11 +133,11 @@ void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
         if (tank && player->inventory) {
             UnkInventory* inventory = player->inventory;
             UnkTunableLine line(StringOf(self->name));
-            line = ReplaceAllSubstrings(line.Str(), "_MAX", g_unk_710162e2ed);
-            line = ReplaceAllSubstrings(line.Str(), "_CURRENT", g_unk_710162e2ed);
+            line = ReplaceAllSubstrings(line.Str(), "_MAX", g_empty_text);
+            line = ReplaceAllSubstrings(line.Str(), "_CURRENT", g_empty_text);
             // The id the name gives, built in place and destroyed by hand.
             alignas(CStrId) char storage[sizeof(CStrId)];
-            CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(storage), *line.Str(), true);
+            CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(storage), *line.Str(), true);
             CStrId& id = *reinterpret_cast<CStrId*>(storage);
             if (!fn_7100ae09a4(g_unk_71726ad550, id)) {
                 id = self->itemId;

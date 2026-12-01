@@ -46,7 +46,7 @@ void fn_71011bbb24(UnkGuiLayerSlotArrays* self, u32 capacity) {
         CStrId* dst = keys;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             dst->data = src->data;
-            src->data = &g_unk_7101d47108->empty;
+            src->data = &g_string_pool->empty;
             src->Reset();
         }
         self->allocator->vf_0x48(self->keys);

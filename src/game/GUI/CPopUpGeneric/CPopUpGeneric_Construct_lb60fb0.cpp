@@ -11,21 +11,21 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100b61e50();
 void fn_7100b61e34();
 
 // A string id copied from a global id, its count incremented unless it is the pool's empty string.
 struct UnkPopUpId_lb60fb0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    UnkPopUpId_lb60fb0(const base::global::UnkStrIdBase& other, UnkStringPool* const& pool) : data(other.data) {
+    UnkPopUpId_lb60fb0(const base::global::StrIdBase& other, StringPool* const& pool) : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
     }
-    UnkPopUpId_lb60fb0(const base::global::UnkFilePathStrIdBase& other, UnkStringPool* const& pool)
+    UnkPopUpId_lb60fb0(const base::global::FilePathStrIdBase& other, StringPool* const& pool)
         : data(other.data) {
         if (&pool->empty != data)
             ++data->ref_count;
@@ -39,7 +39,7 @@ struct UnkPopUpRecord_lb60fb0 {
     u64 field_0x10;
 
     UnkPopUpRecord_lb60fb0()
-        : name(base::global::CStrId::Empty(), g_unk_7101d47108), path(g_unk_7101d470e8, g_unk_7101d47200), field_0x10(0) {}
+        : name(base::global::CStrId::Empty(), g_string_pool), path(g_unk_7101d470e8, g_file_path_pool), field_0x10(0) {}
 };
 
 // Three vectors (allocation flags 0xf) and a flag.

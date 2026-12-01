@@ -21,15 +21,15 @@ struct UnkMapFadeTimes {
 
 struct __attribute__((packed, aligned(4))) UnkStatics_7100b2bc80 {
     HeaderIds4 ids;
-    UnkStrIdBase field_0x14;
-    UnkStrIdBase field_0x1c;
-    UnkStrIdBase field_0x24;
-    UnkStrIdBase field_0x2c;
-    UnkStrIdBase field_0x34;
-    UnkStrIdBase field_0x3c;
-    UnkStrIdBase field_0x44;
-    UnkStrIdBase field_0x4c;
-    UnkStrIdBase field_0x54;
+    StrIdBase field_0x14;
+    StrIdBase field_0x1c;
+    StrIdBase field_0x24;
+    StrIdBase field_0x2c;
+    StrIdBase field_0x34;
+    StrIdBase field_0x3c;
+    StrIdBase field_0x44;
+    StrIdBase field_0x4c;
+    StrIdBase field_0x54;
     u8 pad_0x5c[0xf0];
     f32 field_0x14c;
     f32 field_0x150;
@@ -53,13 +53,13 @@ struct UnkGlobalMapTransport_lb2aa4c {
 static_assert(__builtin_offsetof(UnkGlobalMapTransport_lb2aa4c, label) == 0x708, "layout");
 
 // A label of the unit's statics, as the id it is.
-static inline const CStrId& Label(const UnkStrIdBase& id) { return static_cast<const CStrId&>(id); }
+static inline const CStrId& Label(const StrIdBase& id) { return static_cast<const CStrId&>(id); }
 
 void fn_7100b2aa4c(UnkGlobalMapTransport_lb2aa4c* self, const CStrId& area, const CStrId& target) {
     self->area = area;
     self->target = target;
     // The target scenario's transport label; none for an unknown scenario.
-    base::global::UnkStringData* scenario = self->target.data;
+    base::global::StringPoolEntry* scenario = self->target.data;
     if (g_unk_71727c8000.data == scenario)
         self->label = Label(g_unk_7172762d04.field_0x14);  // aqua
     else if (g_unk_71727c7fe8.data == scenario)

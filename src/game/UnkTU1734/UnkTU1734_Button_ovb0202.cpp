@@ -28,16 +28,16 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 using UnkButtonName_ovb0108 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 // A string id built from a string (fn_7100000850).
 struct UnkButtonId_ovb0108 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkButtonId_ovb0108(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkButtonId_ovb0108() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

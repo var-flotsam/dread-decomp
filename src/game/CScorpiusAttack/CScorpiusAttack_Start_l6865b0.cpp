@@ -63,7 +63,7 @@ void fn_71006865b0(UnkPrickAttack_b67a4* attack) {
     if (!self->config->field_0xec)
         return;
     const CStrId* id = self->vf_0xb0();
-    if (id->data == &g_unk_7101d47108->empty)
+    if (id->data == &g_string_pool->empty)
         return;
     u64 tail;
     {

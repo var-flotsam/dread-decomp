@@ -49,9 +49,9 @@ void fn_7100da2fb0(UnkLockRoomLogicAction* self) {
     self->callbacks.owner = nullptr;
     self->callbacks.vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
     self->id.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->id.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->id.data = &g_string_pool->empty;
     new (&self->field_0x58) base::global::CRntVector<void*>(0xf);
     new (&self->field_0x80) base::global::CRntVector<void*>(0xf);
     new (&self->field_0xa8) base::global::CRntVector<void*>(0xf);

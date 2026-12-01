@@ -107,7 +107,7 @@ static inline bool FromSide(const UnkDoorHit_l8d65d0* hit) {
 static inline bool HasChargeBeam() {
     UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275a518);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_717275a518), base::global::CStrId::Empty());
     return fn_71011428bc(inventory, qid);
 }

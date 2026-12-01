@@ -254,7 +254,7 @@ bool fn_71006d0494(UnkTakumakuDash_ovb0135* self, const UnkTakumakuMessage_ovb01
         u8* p = message->source->field_0x10;
         id = p ? reinterpret_cast<const CStrId*>(p + 0x38) : &g_unk_7101d470e0;
     }
-    if (!self->ai || id->data == &g_unk_7101d47108->empty)
+    if (!self->ai || id->data == &g_string_pool->empty)
         return true;
     switch (message->kind) {
     case 3: {

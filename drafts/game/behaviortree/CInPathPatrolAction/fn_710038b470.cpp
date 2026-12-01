@@ -107,7 +107,7 @@ void fn_710038b470(UnkInPathPatrol_l38b470* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->wait = -1.0f;
     self->timer = -1.0f;
-    self->has_anim = self->anim.data != &g_unk_7101d47108->empty;
+    self->has_anim = self->anim.data != &g_string_pool->empty;
     UnkInPathPatrolOwner_l38b470* owner = self->owner;
     if (!(self->ai = owner->ai))
         return;

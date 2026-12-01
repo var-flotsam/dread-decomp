@@ -115,7 +115,7 @@ void fn_7100984e54(Unk_l984e54* self, UnkSwingInfo_l984e54* info, f32 value, s32
             UnkTrackQuery query = {fn_7100d001f8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
             UnkTrackRecord_l984e54* record = reinterpret_cast<UnkTrackRecord_l984e54*>(query.result);
-            if (record && record->name.data != &g_unk_7101d47108->empty) {
+            if (record && record->name.data != &g_string_pool->empty) {
                 track_mode.id = 1;
                 track_mask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(animation, record->name.data->Key(), 0xf4061ff25a2163d6, &track_mode, &g_unk_710164b958,

@@ -33,7 +33,7 @@ struct UnkEmmyDef_b55 {
     CStrId field_0x608;
     u16 field_0x610;
     u8 pad_0x612[6];
-    base::global::UnkStrIdBase field_0x618;
+    base::global::StrIdBase field_0x618;
 };
 
 void fn_710051eaa0(UnkEmmyDef_b55* self) {
@@ -45,9 +45,9 @@ void fn_710051eaa0(UnkEmmyDef_b55* self) {
     self->field_0x610 = 0x101;
     // An empty id: the string-id constructor with no string, inlined (the null data is known).
     self->field_0x618.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x618.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x618.data = &g_string_pool->empty;
     self->field_0x160 |= 0xe;
     self->field_0x164 |= 0x1e;
     self->field_0x3a0 = 0x100;

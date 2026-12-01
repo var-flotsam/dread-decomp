@@ -117,7 +117,7 @@ void fn_71006f4668(UnkAINavigation_l6f4668* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
     if (!self->enabled)
         return;
-    if (self->point.data != &g_unk_7101d47108->empty)
+    if (self->point.data != &g_string_pool->empty)
         self->elapsed += dt;
     self->was_held = self->held;
     self->held = false;
@@ -135,7 +135,7 @@ void fn_71006f4668(UnkAINavigation_l6f4668* self, f32 dt) {
             if (query.result) {
                 self->held = true;
                 const CStrId& point = query.result->sources;
-                if (point.data != &g_unk_7101d47108->empty && point.data != self->point.data) {
+                if (point.data != &g_string_pool->empty && point.data != self->point.data) {
                     self->point = point;
                     void* model = self->owner->field_0x228;
                     u64 key = self->point.data->Key();
@@ -159,7 +159,7 @@ held:
         speed.x = 0.0f;
         speed.y = 0.0f;
         speed.z = 0.0f;
-        if (self->point.data != &g_unk_7101d47108->empty) {
+        if (self->point.data != &g_string_pool->empty) {
             UnkNavVec_l6f4668 now = {0.0f, 0.0f, 0.0f};
             void* model = self->owner->field_0x228;
             u64 key = self->point.data->Key();

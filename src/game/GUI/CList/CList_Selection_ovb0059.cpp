@@ -257,7 +257,7 @@ void CList_SelectPendingOrFirstAndNotifySelected(UnkList_ovb0059* self) {
     fn_71011d9ab4(reinterpret_cast<UnkGuiButtonFocus_ovb0000*>(self));
     if (!self->bDebugBehaviour)
         fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a10df0);
-    if (self->selected_name.data != &g_unk_7101d47108->empty) {
+    if (self->selected_name.data != &g_string_pool->empty) {
         self->SelectById(self->selected_name);
         self->selected_name = base::global::CStrId::Empty();
     }

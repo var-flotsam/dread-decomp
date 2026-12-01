@@ -388,7 +388,7 @@ struct UnkPresetName_eb64 {
 
 struct UnkMorphBallSub_eb64 {
     u8 pad_0x0[0xc0];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> field_0xc0;
+    base::UnkStrIdMemberOf<g_file_path_pool> field_0xc0;
 };
 
 struct UnkMorphBallEffect_eb64 {
@@ -433,7 +433,7 @@ void fn_710093eb64(UnkMorphBall_eb64* self) {
     }
     self->vf_0x2b0(self->vf_0x2a8());
     UnkMorphBallSub_eb64* sub = self->field_0x2280;
-    if (sub && sub->field_0xc0.data != &g_unk_7101d47200->empty) {
+    if (sub && sub->field_0xc0.data != &g_file_path_pool->empty) {
         UnkStrIdPathResource* preset = &self->preset;
         UnkPresetName_eb64* name = reinterpret_cast<UnkPresetName_eb64*>(sub->field_0xc0.data);
         ++name->use_count;

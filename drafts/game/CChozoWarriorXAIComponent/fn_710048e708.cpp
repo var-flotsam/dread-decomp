@@ -66,7 +66,7 @@ void fn_710048e708(void* self, void* arg) {
         UnkMissionLog* log = CIngameMenu_GetOrCreateMissionMenu(reinterpret_cast<UnkStateOwner*>(fn_7100deac84(g_unk_7101d47310)));
         if (log && !fn_7100b59b18(log, CStrId("#MLOG_DEFEAT_BOSS_CWXE_SHIP", true))) {
             if (auto* scenario = reinterpret_cast<UnkScenario_l48e708*>(g_unk_7101d47310->field_0x608)) {
-                CStrId text(base::global::UnkStrIdInline(), nullptr, false);
+                CStrId text(base::global::StrIdInline(), nullptr, false);
                 CStrId name = scenario->name;
                 if (NameIs_l48e708(name, CRntString("s060_quarantine")))
                     text = CStrId("#MLOG_DEFEAT_BOSS_CWX_QUARANTINE", true);

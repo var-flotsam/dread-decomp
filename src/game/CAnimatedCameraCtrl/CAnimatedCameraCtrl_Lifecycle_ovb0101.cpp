@@ -158,13 +158,13 @@ struct UnkCamRef_b0101 {
 };
 
 // A file-path id released in two steps (the count reloaded after the decrement, as CStrId::Reset).
-static inline void ResetFilePath(base::global::UnkFilePathStrIdBase* id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+static inline void ResetFilePath(base::global::FilePathStrIdBase* id) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id->data = &pool->empty;
@@ -183,7 +183,7 @@ struct UnkAnimatedCameraEnd_b0101 {
     bool field_0x2a0;
     u8 pad_0x2a1[0x7];
     UnkItemBase_71011a91c4* field_0x2a8;
-    base::global::UnkFilePathStrIdBase field_0x2b0;
+    base::global::FilePathStrIdBase field_0x2b0;
     CStrId field_0x2b8;
     u8 pad_0x2c0[0x20];
     base::global::CRntString field_0x2e0;
@@ -218,7 +218,7 @@ void fn_71010e917c(UnkAnimatedCameraEnd_b0101* self) {
             fn_71002199d8(g_unk_7101d47300, self->field_0x2a8, 0);
         self->field_0x2a8 = nullptr;
     }
-    if (self->field_0x5a0.data != &g_unk_7101d47108->empty)
+    if (self->field_0x5a0.data != &g_string_pool->empty)
         fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(), false);
     self->field_0x598 = false;
     self->field_0x599 = false;
@@ -235,11 +235,11 @@ void fn_71010e8ff8(UnkAnimatedCameraEnd_b0101* self) {
     if (self->field_0x599)
         return;
     self->state = 2;
-    if (self->field_0x5a0.data != &g_unk_7101d47108->empty)
+    if (self->field_0x5a0.data != &g_string_pool->empty)
         fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(), false);
     if (self->script.data && *self->script.data) {
         const char* args = g_unk_7101d58d10.data;
-        fn_7100000790(self->script.data, args ? args : g_unk_710162e2ed);
+        fn_7100000790(self->script.data, args ? args : g_empty_text);
     }
     if (self->on_end.fn) {
         self->on_end.fn(self->on_end.arg);
@@ -344,7 +344,7 @@ void CAnimatedCameraCtrl_InitFromArgNodeAndDef(UnkAnimatedCameraStart_b0101* sel
         __builtin_memset(self->field_0x584, 0, 0x10);
         self->field_0x260 = 0.01f;
         self->field_0x658 = false;
-        if (self->field_0x510.data != &g_unk_7101d47108->empty)
+        if (self->field_0x510.data != &g_string_pool->empty)
             self->field_0x510 = base::global::CStrId::Empty();
     }
     self->field_0x4e0 = fn_7100206154(&arg->node);

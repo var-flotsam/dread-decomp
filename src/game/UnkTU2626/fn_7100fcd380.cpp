@@ -50,7 +50,7 @@ struct UnkInlineString_lfcd380 {
 
 // A file-path id built from a string; returned in memory.
 struct UnkPathId_lfcd380 {
-    base::global::UnkFilePathStrIdBase id;
+    base::global::FilePathStrIdBase id;
     explicit UnkPathId_lfcd380(const CRntString& str) { fn_710001a270(&id, str, true); }
     UnkPathId_lfcd380(const UnkPathId_lfcd380& other);
 };

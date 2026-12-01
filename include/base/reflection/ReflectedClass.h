@@ -112,7 +112,7 @@ inline void DestroyDestructorFirst(void* obj) {
     }                                                                                                   \
     DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(#T, true), nullptr)
 
-// Variants with the name's constructor inlined (a few base library types, see UnkStrIdInline).
+// Variants with the name's constructor inlined (a few base library types, see StrIdInline).
 #define DREAD_REFLECTED_CLASS_INLINE_NAME(T, PARENT)                                                    \
     namespace PARENT {                                                                                  \
     const base::reflection::CClass* refl_GetClass();                                                    \
@@ -120,13 +120,13 @@ inline void DestroyDestructorFirst(void* obj) {
     namespace T {                                                                                       \
     const base::reflection::CClass* refl_GetClass();                                                    \
     }                                                                                                   \
-    DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::UnkStrIdInline{}, #T, true),           \
+    DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::StrIdInline{}, #T, true),           \
                             PARENT::refl_GetClass())
 #define DREAD_REFLECTED_ROOT_CLASS_INLINE_NAME(T)                                                       \
     namespace T {                                                                                       \
     const base::reflection::CClass* refl_GetClass();                                                    \
     }                                                                                                   \
-    DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::UnkStrIdInline{}, #T, true), nullptr)
+    DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::StrIdInline{}, #T, true), nullptr)
 
 // Only the descriptor constructor (T::refl_InitClass), for a class whose getter isn't generated. T may
 // be a template instance with commas in its arguments.

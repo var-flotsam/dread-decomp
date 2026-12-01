@@ -104,8 +104,8 @@ void fn_71000733e4(UnkRumbleManager* self) {
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The rumble files' resource type.
 extern const UnkResType g_unk_7101d676d8;
@@ -128,19 +128,19 @@ struct UnkRumbleRes : base::reflection::ReflectedObject {
 };
 
 // A file-path id that starts empty (making the pool first if needed), assigned as CStrId is.
-struct UnkRumblePath : base::global::UnkFilePathStrIdBase {
+struct UnkRumblePath : base::global::FilePathStrIdBase {
     UnkRumblePath() {
         data = nullptr;
-        if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        if (!g_file_path_pool)
+            base::global::EnsureFilePathPool();
+        data = &g_file_path_pool->empty;
     }
     ~UnkRumblePath() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -148,8 +148,8 @@ struct UnkRumblePath : base::global::UnkFilePathStrIdBase {
     }
     UnkRumblePath& operator=(const UnkRumblePath& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -203,7 +203,7 @@ UnkRumbleFile* fn_710007454c(UnkRumbleManager* self, const void* name) {
     UnkRumbleFile* file = nullptr;
     UnkResKey key(g_unk_7101d676d8.name, *path.Id());
     UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
-    if (found.type.data != &g_unk_7101d47108->empty && found.path.data != &g_unk_7101d47200->empty) {
+    if (found.type.data != &g_string_pool->empty && found.path.data != &g_file_path_pool->empty) {
         UnkResRef res = fn_71000ead80(g_unk_7101d472f8, &found, 1, nullptr);
         if (res.ptr) {
             UnkRumbleRes* r = reinterpret_cast<UnkRumbleRes*>(res.ptr);

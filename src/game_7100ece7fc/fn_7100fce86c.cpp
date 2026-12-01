@@ -22,7 +22,7 @@ static inline UnkMgr_0xf18* GetMgr() {
 
 static inline void Callback() {
     UnkMgr_0xf18* mgr = GetMgr();
-    if (g_unk_7101d47310->field_0x2238.data != &g_unk_7101d47108->empty)
+    if (g_unk_7101d47310->field_0x2238.data != &g_string_pool->empty)
         return;
     s32 state = mgr->field_0x38c;
     if (state == 0x7fffffff) {

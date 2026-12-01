@@ -7,11 +7,11 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
-template <UnkStringPool*& Pool>
+using base::global::StringPool;
+template <StringPool*& Pool>
 using UnkIdsByKey = base::UnkKeyedArray<struct UnkIdsByKeyTag, u64, base::UnkStrIdMemberOf<Pool>>;
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void CopySet(UnkIdsByKey<Pool>* self, const u64* key,
                                                           const base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
@@ -19,12 +19,12 @@ __attribute__((always_inline)) static inline void CopySet(UnkIdsByKey<Pool>* sel
         *p = *value;
 }
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void MoveSet(UnkIdsByKey<Pool>* self, const u64* key,
                                                           base::UnkStrIdMemberOf<Pool>* value) {
     base::UnkStrIdMemberOf<Pool>* p = self->Find(*key);
     if (p != self->End()) {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (p->data && p->data != &pool->empty) {
                 --p->data->ref_count;
                 if (p->data->ref_count == 0) {
@@ -39,20 +39,20 @@ __attribute__((always_inline)) static inline void MoveSet(UnkIdsByKey<Pool>* sel
     }
 }
 
-void fn_71000d9310(UnkIdsByKey<g_unk_7101d47108>* self, const u64* key, const base::UnkStrIdMember* value) {
+void fn_71000d9310(UnkIdsByKey<g_string_pool>* self, const u64* key, const base::UnkStrIdMember* value) {
     CopySet(self, key, value);
 }
-void fn_71000d93f4(UnkIdsByKey<g_unk_7101d47108>* self, const u64* key, base::UnkStrIdMember* value) {
+void fn_71000d93f4(UnkIdsByKey<g_string_pool>* self, const u64* key, base::UnkStrIdMember* value) {
     MoveSet(self, key, value);
 }
 
 // File-path ids (CFilePathStrId's pool).
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 
-void fn_71000dad44(UnkIdsByKey<g_unk_7101d47200>* self, const u64* key, const UnkPathIdMember* value) {
+void fn_71000dad44(UnkIdsByKey<g_file_path_pool>* self, const u64* key, const UnkPathIdMember* value) {
     CopySet(self, key, value);
 }
-void fn_71000dae28(UnkIdsByKey<g_unk_7101d47200>* self, const u64* key, UnkPathIdMember* value) {
+void fn_71000dae28(UnkIdsByKey<g_file_path_pool>* self, const u64* key, UnkPathIdMember* value) {
     MoveSet(self, key, value);
 }
 

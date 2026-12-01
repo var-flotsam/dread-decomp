@@ -45,7 +45,7 @@ void fn_7100378d84(UnkSelf_378d84* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->done = 0;
     UnkIdData_378d84* id = self->id;
-    if ((u64)id == (u64)&g_unk_7101d47108->empty)
+    if ((u64)id == (u64)&g_string_pool->empty)
         return;
     UnkOwnerObjects* owner = self->owner;
     if (!owner || !owner->field_0x280)

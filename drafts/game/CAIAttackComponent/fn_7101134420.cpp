@@ -48,7 +48,7 @@ struct UnkAIAttackComponent_l134420 {
 
     // Starts the attack by its id; the empty id starts it without one.
     bool StartWith(UnkAIAttackEntry_l134420* entry, const CStrId& id, bool flag, u32 arg3, f32 arg5) {
-        if (id.data != &g_unk_7101d47108->empty) {
+        if (id.data != &g_string_pool->empty) {
             if (!vf_0x168(&id, flag, false, arg3, arg5))
                 return false;
             field_0x1a0 = entry;

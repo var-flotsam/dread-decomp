@@ -5,28 +5,28 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A key as the erase moves it (the b75 navmesh reserve's UnkKeyId): the moved-from id is cleared
 // through a union, then released in two steps.
 union UnkSwapKeySlotA1 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkSwapKeyA1 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkSwapKeyA1(UnkSwapKeyA1&& other) : data(other.data) {
-        reinterpret_cast<UnkSwapKeySlotA1*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkSwapKeySlotA1*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkSwapKeyA1() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

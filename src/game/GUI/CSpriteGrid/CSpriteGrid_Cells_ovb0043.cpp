@@ -17,8 +17,8 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkString_7100fc4b34;
 
@@ -86,8 +86,8 @@ void fn_71011fcc54(UnkSpriteGridReset_ovb0043* self) {
     CFilePathStrId* path = &self->path;
     const CFilePathStrId* value = &g_unk_7101d470e8;
     if (path->data != value->data) {
-        UnkStringData* d = value->data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = value->data;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {

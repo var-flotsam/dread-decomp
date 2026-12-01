@@ -28,9 +28,9 @@ extern UnkConversion g_unk_71726fa2a0;
 void fn_71006387b8() __attribute__((visibility("hidden")));
 void fn_71006387c4() __attribute__((visibility("hidden")));
 extern char g_unk_71726fa2c0[];
-extern UnkStrIdBase g_unk_71726fa2c8;
-extern UnkStrIdBase g_unk_71726fa2d0;
-extern UnkStrIdBase g_unk_71726fa2d8;
+extern StrIdBase g_unk_71726fa2c8;
+extern StrIdBase g_unk_71726fa2d0;
+extern StrIdBase g_unk_71726fa2d8;
 
 void CCharClassPoisonFlyAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fa2e0.ids);

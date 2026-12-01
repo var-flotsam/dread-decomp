@@ -17,9 +17,9 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkFilePathStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::FilePathStrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CClass;
 
 __attribute__((visibility("hidden"))) extern CRntString g_unk_71726ad748;
@@ -62,7 +62,7 @@ inline const CRntString* CountedString(const CStrId& id) {
 
 // The string's text, or the empty text.
 inline const char* CStr(const CRntString* str) {
-    return str->data ? str->data : g_unk_710162e2ed;
+    return str->data ? str->data : g_empty_text;
 }
 
 // Copies `src` into `dst` with A-Z turned into a-z.
@@ -82,18 +82,18 @@ inline void CopyLower_l2ec304(char* dst, const char* src) {
 
 // A file-path id built from a string.
 struct UnkPathId_l2ec304 {
-    UnkFilePathStrIdBase id;
+    FilePathStrIdBase id;
     explicit UnkPathId_l2ec304(const CRntString& str) { fn_710001a270(&id, str, true); }
 };
 
 // Releases `dst`'s id and takes `src`'s; `src` gets the empty id of the pool loaded first.
-inline void TakePathId(CFilePathStrId& dst, UnkFilePathStrIdBase&& src) {
-    UnkStringPool* pool = g_unk_7101d47200;
+inline void TakePathId(CFilePathStrId& dst, FilePathStrIdBase&& src) {
+    StringPool* pool = g_file_path_pool;
     if (pool) {
-        UnkStringData* data = dst.data;
+        StringPoolEntry* data = dst.data;
         if (data && data != &pool->empty && --data->ref_count == 0) {
             StringPool_Release(pool, data);
-            pool = g_unk_7101d47200;
+            pool = g_file_path_pool;
         }
     }
     dst.data = src.data;

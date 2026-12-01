@@ -86,7 +86,7 @@ void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
     }
     self->field_0x4b8 = false;
     if (UnkScriptCaller* script = self->owner->script)
-        fn_7100305088(script, "OnExplosion", g_unk_710162e2ed);
+        fn_7100305088(script, "OnExplosion", g_empty_text);
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b848, false);
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
         UnkPbListener_lab18d0* listener = &self->listener;

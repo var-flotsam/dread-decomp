@@ -60,7 +60,7 @@ void fn_710086ea48(UnkGrabCamera_ovb0112* self, UnkGrabArg_ovb0112* arg) {
     self->pos = pos;
     self->start_pos = pos;
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
-    if (self->camera.data != &g_unk_7101d47108->empty)
+    if (self->camera.data != &g_string_pool->empty)
         fn_7100e038b0(g_unk_7101d47310, &self->camera, reinterpret_cast<UnkVec*>(self->field_0x1e0), 0);
     if (self->timer > 0.0f) {
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);

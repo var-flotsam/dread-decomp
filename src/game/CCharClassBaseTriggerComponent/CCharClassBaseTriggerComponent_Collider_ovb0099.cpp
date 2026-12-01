@@ -359,7 +359,7 @@ void fn_7100a49318(UnkBaseTriggerCtorFlat* self) {
     self->field_0xa0 = 0;
     self->field_0xa8 = 0;
     self->field_0x3ac = 0;
-    new (&self->field_0x9b0) base::global::CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x9b0) base::global::CStrId(g_empty_text, true);
     self->field_0x9b8 = 0;
     self->field_0x9bc = false;
     self->field_0x9bd = false;
@@ -398,7 +398,7 @@ void fn_7100a46a68(UnkBaseTriggerCtor* self) {
     self->field_0xa0 = 0;
     self->field_0xa8 = 0;
     self->field_0x3ac = 0;
-    new (&self->field_0x9b0) base::global::CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x9b0) base::global::CStrId(g_empty_text, true);
     self->field_0x9b8 = 0;
     self->field_0x9bc = false;
     self->field_0x9bd = false;

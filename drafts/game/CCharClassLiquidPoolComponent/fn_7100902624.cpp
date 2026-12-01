@@ -114,7 +114,7 @@ static inline UnkVec3f Negated(const UnkVec3f& v) {
 }
 
 static inline bool IsSet(const CFilePathStrId& id) {
-    return &g_unk_7101d47200->empty != id.data;
+    return &g_file_path_pool->empty != id.data;
 }
 
 // The navigation tags.

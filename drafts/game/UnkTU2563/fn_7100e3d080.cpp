@@ -133,7 +133,7 @@ void fn_7100e3d080(UnkObject_le3d080* self, UnkLayout_le3d080* out) {
     else if (type.data == g_unk_71727c7218.data)
         ONE_PART(g_unk_71727c81a8)
 
-    if (out->field_0x30.data != &g_unk_7101d47108->empty) {
+    if (out->field_0x30.data != &g_string_pool->empty) {
         bool wide = out->field_0x28.data == g_unk_71727c8198.data;
         f32 x = out->field_0x0;
         f32 y = out->field_0x4;

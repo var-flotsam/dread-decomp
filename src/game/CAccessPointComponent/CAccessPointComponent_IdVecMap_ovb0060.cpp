@@ -23,7 +23,7 @@ struct UnkHashView_ovb0060 {
 };
 
 struct UnkIdVectorNode_ovb0060 {
-    base::global::UnkStringData* key;
+    base::global::StringPoolEntry* key;
     UnkIdVector_ovb0060 value;  // 0x8
     UnkIdVectorNode_ovb0060* next;   // 0x30
     UnkIdVectorNode_ovb0060* prev;   // 0x38

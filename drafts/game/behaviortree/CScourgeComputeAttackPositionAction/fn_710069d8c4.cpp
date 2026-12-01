@@ -61,7 +61,7 @@ static inline bool Near(const CVector3D& a, const CVector3D& b) {
 }
 
 static inline void SetIfNamed(UnkScourgeAttackPos_l69d8c4* self, base::global::CStrId& key, bool value) {
-    if (key.data != &g_unk_7101d47108->empty)
+    if (key.data != &g_string_pool->empty)
         fn_7100395474(reinterpret_cast<UnkSelf*>(self), &key, value);
 }
 
@@ -122,7 +122,7 @@ s32 fn_710069d8c4(UnkScourgeAttackPos_l69d8c4* self) {
     }
     SetIfNamed(self, self->moved_key, result);
     SetIfNamed(self, self->mode_key, mode);
-    if (self->position_key.data != &g_unk_7101d47108->empty)
+    if (self->position_key.data != &g_string_pool->empty)
         fn_7100395600(reinterpret_cast<UnkSelf*>(self), &self->position_key, &pos);
     return 2;
 }

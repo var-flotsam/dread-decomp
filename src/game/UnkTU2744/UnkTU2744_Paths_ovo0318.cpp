@@ -60,9 +60,9 @@ UnkWeakTarget* fn_71011b5f5c(u32 unused, const char* const* path, const base::gl
     if (fn_71010c0bb0(g_unk_7172a01d18, func.data)) {
         s32 nargs;
         if (arg)
-            nargs = fn_71010c0b40(g_unk_7172a01d18, "st", *path ? *path : g_unk_710162e2ed, arg);
+            nargs = fn_71010c0b40(g_unk_7172a01d18, "st", *path ? *path : g_empty_text, arg);
         else
-            nargs = fn_71010c0b40(g_unk_7172a01d18, "s", *path ? *path : g_unk_710162e2ed);
+            nargs = fn_71010c0b40(g_unk_7172a01d18, "s", *path ? *path : g_empty_text);
         char error[0x100];
         fn_71010757f0(g_unk_7172a01d18, nargs, error, 0x100, &result);
     }

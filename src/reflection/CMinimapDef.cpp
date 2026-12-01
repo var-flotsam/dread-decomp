@@ -35,8 +35,8 @@ void refl_AddFields(CClass* cls) {
     CVariable* field2 = AddReflectedField(cls, CStrId("oOverlayMatLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x90, -1, -1);
     DREAD_REFLECTED_FIELD_OF("CMinimapDef::TMapIconDefs", "mapIconDefs", 0xa8, (AfterElementDeserialization, "AfterIconDefDeserialize"));
     DREAD_REFLECTED_FIELD_OF("CMinimapDef::TMapLabelDefs", "mapLabelDefs", 0xd0, (AfterElementDeserialization, "AfterLabelDefDeserialize"));
-    DREAD_REFLECTED_FUNCTION_OF("AfterIconDefDeserialize", &base::reflection::TypeObject<void>::object, 0, fn_7100e6e81c);
-    DREAD_REFLECTED_FUNCTION_OF("AfterLabelDefDeserialize", &base::reflection::TypeObject<void>::object, 0, fn_7100e6e850);
+    DREAD_REFLECTED_FUNCTION_OF("AfterIconDefDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_7100e6e81c);
+    DREAD_REFLECTED_FUNCTION_OF("AfterLabelDefDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_7100e6e850);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

@@ -21,8 +21,8 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 using base::color::CColor4F;
 using base::math::CVector3D;
@@ -56,18 +56,18 @@ static inline UnkRumbleManager* RumbleManager() {
     return g_unk_7101d47348;
 }
 
-// A file-path id (pool g_unk_7101d47200).
+// A file-path id (pool g_file_path_pool).
 struct UnkMagnetPathId_b0086 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkMagnetPathId_b0086(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+    explicit UnkMagnetPathId_b0086(const base::global::FilePathStrIdBase& other) : data(other.data) {
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
-    UnkMagnetPathId_b0086& operator=(const base::global::UnkFilePathStrIdBase& other) {
+    UnkMagnetPathId_b0086& operator=(const base::global::FilePathStrIdBase& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -79,11 +79,11 @@ struct UnkMagnetPathId_b0086 {
         return *this;
     }
     ~UnkMagnetPathId_b0086() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
