@@ -422,6 +422,11 @@ class WorkerDefinition(unittest.TestCase):
         self.assertGreater(int(front["maxTurns"]), 0)
         self.assertIn("tools/batch/lean/worker.md", text)
 
+    def test_an_attempt_is_one_message_written_with_the_file_tools(self):
+        text = " ".join((KIT / "worker.md").read_text(encoding="utf-8").split())
+        self.assertIn("One attempt is one message: write or revise the file with the Write or Edit tool", text)
+        self.assertIn("Never write files through the shell", text)
+
     def test_the_coordinator_starts_lean_workers(self):
         text = (KIT / "COORDINATOR.md").read_text(encoding="utf-8")
         self.assertIn("subagent_type lean-worker", text)

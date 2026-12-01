@@ -19,6 +19,9 @@ Keep your context small. It is the main cost of this run.
   tools/trymatch.py -v directly, check.py, verify.py, decl_check.py without --symbol, permute.py,
   equiv_test.py, gen_*.py, Ghidra, port builds or git commands (git grep is fine).
 - Don't re-read files you wrote; don't print files.
+- One attempt is one message: write or revise the file with the Write or Edit tool and put the try.py
+  command in the same message, after it (they run in that order). Every message re-reads your whole
+  context, so an attempt split over two messages costs twice. Never write files through the shell.
 
 ## Steps
 
