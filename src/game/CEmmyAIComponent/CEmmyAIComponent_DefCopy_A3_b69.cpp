@@ -14,7 +14,6 @@
 
 #include <new>
 
-extern void* g_unk_7101a48270[];
 extern void* g_unk_7101a48298[];
 
 void fn_7100246a94(void*, const void*);  // copy of a 0x28-byte array

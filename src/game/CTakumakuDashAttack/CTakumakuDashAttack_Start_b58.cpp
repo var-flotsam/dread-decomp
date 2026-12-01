@@ -16,7 +16,6 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-extern const UnkTakumakuDir_b58 g_unk_710164a7ac __attribute__((visibility("hidden")));
 
 struct UnkTakumakuQuery_b58 {
     void** vtable;
