@@ -29,7 +29,7 @@ struct UnkWaterPlatformUsable_A5_b69 {
 };
 
 template <void (*Notify)(void*, void*)>
-static inline __attribute__((always_inline)) void NotifyAll(UnkWaterPlatformUsable_A5_b69* self) {
+static inline void NotifyAll(UnkWaterPlatformUsable_A5_b69* self) {
     UnkEmmyRegistry_A5_b69* registry = reinterpret_cast<UnkEmmyRegistry_A5_b69*>(g_unk_71726af0a8);
     u64 bytes = (u64)registry->count * sizeof(void*);
     asm("" : "+r"(bytes));

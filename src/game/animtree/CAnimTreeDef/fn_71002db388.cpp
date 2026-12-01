@@ -18,7 +18,7 @@ struct UnkIdPair10Array {
     u32 count;
 };
 
-__attribute__((always_inline)) static inline void Truncate(UnkIdPair10Array* self, u32 n) {
+static inline void Truncate(UnkIdPair10Array* self, u32 n) {
     for (u64 i = n; i < self->count; ++i)
         self->data[i].~UnkIdPair10();
     self->count = n;

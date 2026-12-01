@@ -35,7 +35,7 @@ struct UnkGrapplePoint_b49 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) const CStrId* Find(const UnkProperty& property) {
+    const CStrId* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

@@ -598,7 +598,7 @@ struct UnkTree_c96c {
 };
 #pragma pack(pop)
 
-__attribute__((flatten)) void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id, u32 mask) {
+void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id, u32 mask) {
     UnkTreeSub_c96c* base = reinterpret_cast<UnkTreeSub_c96c*>(self->subs);
     u32 n = self->subCount;
     UnkTreeSub_c96c* sub = base + n;

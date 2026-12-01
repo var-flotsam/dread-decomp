@@ -28,7 +28,7 @@ struct UnkPlanktonFX_b53 {
 void fn_710080ed3c(UnkPlanktonFX_b53* self) {
     fn_71009f1910(reinterpret_cast<UnkBreakableTileGroup_b46a2*>(self));
     self->vtable = reinterpret_cast<void**>(g_unk_7101a74d08 + 0x10);
-    new (&self->path_0x48) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->path_0x48) CFilePathStrId(g_empty_file_path_id);
     self->field_0x50 = 0;
     self->intensity = 0.0f;
     new (&self->list_0x1298) base::global::CRntVector<u64>(0xf);

@@ -1,7 +1,7 @@
 // CCharClassLiquidPoolComponent's unit (tools/tu_map.py): a reflected setter for the file-path id at +0xc18
 // (copy-assigned from the argument, as CStrId's assignment on the file-path pool); when the owner (+0x30) has the
 // object at +0x228 and the id is not empty, it bumps the counter at +0x44 of the id's data and passes the data's
-// string (+0x10) and g_unk_7101d58d10 to that object (fn_7101174314). Answers the empty status {0, 0, 2, 1}. Names
+// string (+0x10) and g_empty_rnt_string to that object (fn_7101174314). Answers the empty status {0, 0, 2, 1}. Names
 // are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CFilePathStrId.h"
@@ -55,7 +55,7 @@ struct UnkLiquidPool_A5_b67 {
     UnkPathId_A5_b67 path;  // 0xc18
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b67(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
     if (!arg->type) {
         void* null = nullptr;
         asm("" : "+r"(null));
@@ -74,7 +74,7 @@ UnkReflValue fn_710090396c(void*, char* obj, UnkReflValue* const* args) {
         if (void* object = self->owner->object) {
             if (value->data != &g_file_path_pool->empty) {
                 ++reinterpret_cast<UnkPathData_A5_b67*>(value->data)->count;
-                CModelUpdaterComponent_ReleaseModelAndApplyPath(object, reinterpret_cast<UnkPathData_A5_b67*>(value->data)->path, &g_unk_7101d58d10);
+                CModelUpdaterComponent_ReleaseModelAndApplyPath(object, reinterpret_cast<UnkPathData_A5_b67*>(value->data)->path, &g_empty_rnt_string);
             }
         }
     }

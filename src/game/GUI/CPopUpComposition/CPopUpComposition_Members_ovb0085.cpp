@@ -73,12 +73,12 @@ struct UnkPopUpListener_ovb0085 {
     void* target;
     void (*callback)();
 
-    __attribute__((always_inline)) void Init(void* owner, void (*f)()) {
+    void Init(void* owner, void (*f)()) {
         set = nullptr;
         target = owner;
         callback = f;
     }
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         if (set) {
             fn_71004f3ea4(set, this);
             set = nullptr;
@@ -99,7 +99,7 @@ struct UnkPopUpLists_ovb0085 {
     base::global::CRntVector<UnkPopUpEntry_ovb0085*> list_0x50 = base::global::CRntVector<UnkPopUpEntry_ovb0085*>(0xf);
 
     // The first list's entries forget their owner; then all three are emptied and freed.
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         UnkPopUpEntry_ovb0085** end = list_0x0.data + list_0x0.count;
         for (UnkPopUpEntry_ovb0085** p = list_0x0.data; p != end; ++p)
             (*p)->owner = nullptr;
@@ -220,10 +220,10 @@ void fn_7100b5e5c0(UnkPopUpComposition_ovb0085* self) {
     self->on_accept.field_0x8 = nullptr;
     self->on_accept.field_0x0 = nullptr;
     new (&self->ids_0x370.id) CStrId(base::global::CStrId::Empty());
-    new (&self->ids_0x370.path) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->ids_0x370.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x380 = 0;
     new (&self->ids_0x388.id) CStrId(base::global::CStrId::Empty());
-    new (&self->ids_0x388.path) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->ids_0x388.path) CFilePathStrId(g_empty_file_path_id);
     self->field_0x398 = 0;
     self->field_0x3a0 = false;
     self->field_0x3a1 = false;

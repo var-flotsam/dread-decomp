@@ -13,6 +13,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "reflected/CCharClassOverrideMeleeCameraFXPresetTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -109,12 +110,12 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     ctrl->field_0x308 = 1800.0f;
     CVector3D dir = Forward(fn_710002614c(&self->owner->transform));
     UnkTrackQuery query;
-    query.cls = fn_7100d233f8();
+    query.cls = CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
     if (UnkAnimationComponent* animation = self->owner->animation)
         fn_710117b08c(animation, &query);
-    ctrl->preset = query.result ? query.result->sources : s_counter;
+    ctrl->preset = query.result ? static_cast<CCharClassOverrideMeleeCameraFXPresetTrack*>(query.result)->sCameraFXPreset : s_counter;
     ctrl->dir = dir;
     ctrl->field_0x2d4 = 0.5f;
     ctrl->field_0x2d8 = 0.01f;

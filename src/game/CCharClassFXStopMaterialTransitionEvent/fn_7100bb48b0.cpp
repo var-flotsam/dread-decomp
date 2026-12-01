@@ -13,7 +13,7 @@ struct UnkStrIdPairValue {
     CStrId field_0x18;
     T field_0x20;
 
-    __attribute__((always_inline)) UnkStrIdPairValue& operator=(const UnkStrIdPairValue& other) {
+    inline UnkStrIdPairValue& operator=(const UnkStrIdPairValue& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             field_0x10 = other.field_0x10;

@@ -21,7 +21,7 @@ struct UnkBufferArray_7100221938 {
     UnkMovieBuffer_7100221938* data;
     u32 count;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (u64 i = 0; i < count; ++i)
             fn_7101239ab0(&data[i]);
         count = 0;
@@ -34,7 +34,7 @@ struct UnkStreamTail_7100221534 {
     bool field_0x9;
     bool field_0xa;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         field_0x0 = 0;
         field_0x8 = false;
         field_0x9 = false;

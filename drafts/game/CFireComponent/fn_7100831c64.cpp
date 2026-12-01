@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassScheduleFireTrack.h"
 #include "types.h"
 
 struct UnkBaseComponent;
@@ -71,7 +72,7 @@ void fn_7100831c64(UnkFire_l831c64* self, f32 dt) {
     self->time += dt;
     if (self->request) {
         UnkAnimationComponent* animation = self->owner->animation;
-        if (!animation || !fn_710117b348(animation, fn_7100c49e48())) {
+        if (!animation || !fn_710117b348(animation, CCharClassScheduleFireTrack::refl_GetClass())) {
             if (self->request->ready || self->IsMissile() || self->kind == 1) {
                 self->NotifyMissile();
                 fn_7100831aa0(reinterpret_cast<UnkFireComponent_b57*>(self),

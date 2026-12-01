@@ -13,7 +13,7 @@ struct UnkRecord60Move_A6_b76 {
     u32 field_0x58;
     u32 field_0x5c;
 
-    __attribute__((always_inline)) UnkRecord60Move_A6_b76& operator=(UnkRecord60Move_A6_b76&& o) {
+    UnkRecord60Move_A6_b76& operator=(UnkRecord60Move_A6_b76&& o) {
         field_0x0 = static_cast<base::global::CRntVector<u64>&&>(o.field_0x0);
         field_0x28 = static_cast<base::global::CRntVector<u16>&&>(o.field_0x28);
         field_0x50 = o.field_0x50;
@@ -39,7 +39,7 @@ struct UnkRecord60FlatMap_A6_b76 {
     }
 };
 
-static inline __attribute__((always_inline)) void MoveSet_A6_b76(UnkRecord60FlatMap_A6_b76* self, const u64* key,
+static inline void MoveSet_A6_b76(UnkRecord60FlatMap_A6_b76* self, const u64* key,
                                                                   UnkRecord60Move_A6_b76* value) {
     UnkRecord60Move_A6_b76* dst = self->Find(key);
     if (dst != self->End())

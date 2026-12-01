@@ -113,10 +113,10 @@ using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 struct UnkMinimapName {
     u8 unk_0x0[0x30];
 
-    __attribute__((always_inline)) UnkMinimapName() {
+    UnkMinimapName() {
         CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), g_empty_text);
     }
-    __attribute__((always_inline)) ~UnkMinimapName() {
+    ~UnkMinimapName() {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this));
     }
 };
@@ -149,7 +149,7 @@ struct UnkMinimapModifiers {
     const UnkMinimapModifier* begin() const { return reinterpret_cast<const UnkMinimapModifier*>(storage); }
     const UnkMinimapModifier* end() const { return begin() + count; }
 
-    __attribute__((always_inline)) f32 Product(f32 value) const {
+    f32 Product(f32 value) const {
         for (const UnkMinimapModifier& it : *this)
             value *= it.factor;
         return value;
@@ -257,13 +257,13 @@ struct UnkMinimapViewport {
     u8 unk_0x114[0x64];
     UnkMinimapView* view;
 
-    __attribute__((always_inline)) void SetViewSize(const base::math::CVector2D& size) {
+    void SetViewSize(const base::math::CVector2D& size) {
         UnkMinimapView* v = view;
         v->size = size;
         fn_71001c36c0(v, &v->pos, &v->size);
         dirty = true;
     }
-    __attribute__((always_inline)) void SetViewPos(const base::math::CVector2D& pos) {
+    void SetViewPos(const base::math::CVector2D& pos) {
         UnkMinimapView* v = view;
         v->pos = pos;
         fn_71001c36c0(v, &v->pos, &v->size);
@@ -322,7 +322,7 @@ struct UnkMinimapOwner {
     f32 scale;
     f32 alt_scale;
 
-    __attribute__((always_inline)) const f32* Scale(const UnkMinimapIconDef* icon) const {
+    const f32* Scale(const UnkMinimapIconDef* icon) const {
         return icon->alt_scale ? &alt_scale : &scale;
     }
 };
@@ -675,7 +675,7 @@ void fn_7100ea4504(UnkMinimapOwner* self) {
 
 // Removes a kind from the hidden ones (`count` ids at `data`) and refreshes the map when it was
 // there.
-__attribute__((always_inline)) inline void UnkMinimapShowKind(UnkMinimapOwner* self,
+inline void UnkMinimapShowKind(UnkMinimapOwner* self,
                                                              base::global::CRntVector<base::global::CStrId>* kinds,
                                                              base::global::CStrId* data, u32 count,
                                                              const base::global::CStrId& kind) {

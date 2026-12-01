@@ -88,7 +88,7 @@ static inline void AddPoint(UnkTileOutline* outline, const CVector2D& p) {
     point.x = p.x;
     point.y = p.y;
     point.z = 0.0f;
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3*>(&point));
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 bool fn_71002a45cc(UnkOwner_2a45cc* self, UnkEdgeLinks_2a45cc* links, UnkTileOutline* outline,

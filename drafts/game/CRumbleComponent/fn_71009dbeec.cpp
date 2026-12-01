@@ -55,7 +55,7 @@ struct UnkRumbleTarget_l9dbeec {
 struct UnkRumbleEntry_l9dbeec {
     UnkRumbleTarget_l9dbeec* target = nullptr;  // the rumble's handle, current while target->id == id
     s64 id = -1;
-    UnkRumbleStrId_l9dbeec<g_file_path_pool> path{g_unk_7101d470e8.data};  // 0x10
+    UnkRumbleStrId_l9dbeec<g_file_path_pool> path{g_empty_file_path_id.data};  // 0x10
     u64 field_0x18 = 0;
     s32 field_0x20 = 0x7fffffff;
     UnkRumbleOffset_l9dbeec field_0x24{g_unk_710164779c};

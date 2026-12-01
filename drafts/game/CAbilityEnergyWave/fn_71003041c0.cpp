@@ -19,6 +19,7 @@
 #include "game/UnkTU50.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/sound/UnkSoundHandle.h"
+#include "reflected/CCharClassMaintainSPRTrack.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -99,7 +100,7 @@ struct UnkSprRumbleDesc_l3041c0 {
     bool field_0x41;
 
     UnkSprRumbleDesc_l3041c0()
-        : path(g_unk_7101d470e8), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
           field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
 };
@@ -165,7 +166,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
     if (running) {
         UnkAnimationComponent* animation = owner->animation;
         if ((animation && fn_710117ae38(animation, 0x2376ca3f9e17e420, false)) || !sprMode ||
-            (gunEnabled && !fn_710117b348(self->Owner()->animation, fn_7100c3ce68()))) {
+            (gunEnabled && !fn_710117b348(self->Owner()->animation, CCharClassMaintainSPRTrack::refl_GetClass()))) {
             if (self->charge != 0.0f) {
                 self->charge = 0.0f;
                 self->NotifyCharge();

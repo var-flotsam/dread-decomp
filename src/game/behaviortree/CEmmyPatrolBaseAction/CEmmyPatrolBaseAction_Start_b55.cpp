@@ -21,7 +21,7 @@ struct UnkNodeList_b55 {
     UnkNodeAllocator_b55* allocator;
 
     // `ends` is &head, passed in so a caller can pin its address.
-    __attribute__((always_inline)) void Clear(Node** ends) {
+    void Clear(Node** ends) {
         for (Node* node = ends[0]; node;) {
             Node* next = node->next;
             allocator->Free(node);
@@ -31,7 +31,7 @@ struct UnkNodeList_b55 {
         ends[0] = nullptr;
         ends[1] = nullptr;
     }
-    __attribute__((always_inline)) void Clear() { Clear(&head); }
+    void Clear() { Clear(&head); }
 };
 
 struct UnkPatrolNode_b55 {

@@ -12,7 +12,7 @@ struct UnkIdArrayObject_b55 {
     base::UnkStrIdMember id;
     base::global::CRntVector<u8> items;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         items.Free();
         id.~UnkStrIdMemberOf();
     }
@@ -29,7 +29,7 @@ struct UnkListVariant_b55 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.Destroy();
@@ -41,7 +41,7 @@ struct UnkListVariant_b55 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:

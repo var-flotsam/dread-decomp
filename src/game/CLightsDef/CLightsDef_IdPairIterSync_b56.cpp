@@ -24,12 +24,12 @@ struct UnkIdPairIdxIter_b56 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void DestroyObject() {
+    void DestroyObject() {
         object.second.~UnkStrIdMemberOf();
         object.first.~UnkStrIdMemberOf();
     }
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             DestroyObject();
@@ -41,7 +41,7 @@ struct UnkIdPairIdxIter_b56 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -57,7 +57,7 @@ struct UnkIdPairIdxIter_b56 {
         pair.second = second;
     }
 
-    __attribute__((always_inline)) void Sync() {
+    void Sync() {
         u8* c = current;
         if (c)
             SetPair(this, c);

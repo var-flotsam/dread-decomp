@@ -126,7 +126,7 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, CVector3D* pos, CVector3D* vel, 
 
         CVector3D delta = next - *pos;
         if (!self->field_0x608 && IsNear(LengthSq(delta), 0.0f)) {
-            self->vtable->vf_0x338(self, &next, g_unk_7101647790, g_unk_710164b870, g_unk_7101d470e8);
+            self->vtable->vf_0x338(self, &next, g_unk_7101647790, g_unk_710164b870, g_empty_file_path_id);
             return;
         }
 

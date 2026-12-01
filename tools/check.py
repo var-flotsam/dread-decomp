@@ -33,6 +33,11 @@ lookup table) must equal the original's at the address its instructions encode. 
 section-relative references (jump tables, wide strings), conditional branches and symbols
 that do not resolve are counted as unchecked, never as a mismatch, except a call to a constructor
 or destructor that the object does not define and whose address nothing names (kind `special`).
+The unchecked count is a ratchet (data/reloc_ceiling.csv, tools/dread/reloc_ceiling.py): per hand-written
+function and kind, and for all generated sources together per kind, it may not rise above its ceiling. A rise
+prints `UNCHECKED  <addr>  <name>  <kind> <n> > ceiling <c>: <use> <target>, ...` and fails the run: give each
+target a name that resolves to its address. --update lowers a ceiling when its count falls and never raises one;
+--raise-reloc-ceiling <addr> does, for a target that cannot carry an address, with the reason in review.
 Each mismatch prints one
 line, `RELOC  <addr>  <symbol> -> original <target>  +<offset>  <kind>  <source>`, and
 the function is demoted from O to W (m/M when annotated), so a RELOC line on a
@@ -75,7 +80,7 @@ for in words. Other differences of the sets are for `python tools/ref_check.py` 
 
 Usage:
   python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
-  python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/
+  python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv
   python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
   python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
   python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -98,7 +103,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import asm_labels, functions, runlock  # noqa: E402
+from dread import asm_labels, functions, reloc_ceiling, runlock  # noqa: E402
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -419,14 +424,18 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     for res in diffs:
         e = {"symbol": res.symbol, "name": names.get(res.symbol, res.symbol), "address": res.address,
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "mismatches": [], "reloc_lines": []}
+             "unresolved": [], "mismatches": [], "reloc_lines": []}
         if res.matching and not no_reloc:
             rep = asmdiff.check_relocs(res, original, targets)
             special = special_mismatches(res, original, targets, full_names, source, defined)
             if special:
                 rep.unchecked["unresolved"] -= len(special)
                 rep.mismatches.extend(special)
+                for m in special:  # now a mismatch, no longer unresolved
+                    rep.unresolved.remove(next(u for u in rep.unresolved if u[0] == m.symbol))
             e["checked"], e["unchecked"] = dict(rep.checked), dict(rep.unchecked)
+            # What each unresolved relocation names, for the ratchet's message (tools/dread/reloc_ceiling.py).
+            e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
             e["mismatches"] = [dataclasses.asdict(m) for m in rep.mismatches]
             e["reloc_lines"] = [reloc_line(f"{res.address:#x}", m, full_names, src) for m in rep.mismatches]
         out.append(e)
@@ -523,13 +532,13 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     """[(address, why)] for the `pass` and `behaves` rows of data/equivalence.csv that no longer describe the
     tree, and for the functions marked NON_MATCHING(functional) (`functional`, addresses) without a current
     `behaves` row. `statuses` maps an address to its status in src/, `where` to the (object, symbol) pairs
-    defining it; `digest_of(object, symbol)` returns equiv_test.digest of that function (the objects are read
-    by default)."""
-    objects: dict[Path, dict[str, str]] = {}
+    defining it; `digest_of(object, symbol)` returns equiv_test.digests of that function, its digest in each
+    format a row may have been written in (the objects are read by default)."""
+    objects: dict[Path, dict[str, tuple[str, str]]] = {}
 
-    def read(obj: Path, symbol: str) -> str | None:
+    def read(obj: Path, symbol: str) -> tuple[str, str] | None:
         if obj not in objects:
-            objects[obj] = {f.symbol: equiv_test.digest(f.code, f.relocs) for f in asmdiff.read_object(obj)}
+            objects[obj] = {f.symbol: equiv_test.digests(f.code, f.relocs) for f in asmdiff.read_object(obj)}
         return objects[obj].get(symbol)
 
     digest_of = digest_of or read
@@ -563,6 +572,77 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     return out
 
 
+def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
+                      args: argparse.Namespace, failed: bool) -> list[tuple[str, str, int, int]]:
+    """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
+    counts, one `UNCHECKED` line per scope and kind above its ceiling, and with --update write the lowered ceiling
+    (raised only for --raise-reloc-ceiling's scopes). Returns the rises that fail the run."""
+    committed = reloc_ceiling.read()
+    current = dict(unchecked)
+    raise_scopes = set(args.raise_reloc_ceiling or ())
+    ceiling = committed
+    if args.update and not failed:
+        ceiling = reloc_ceiling.lowered(current, committed, raise_scopes)
+        if ceiling != committed:
+            reloc_ceiling.write(ceiling)
+    elif args.update:
+        print("unchecked relocations: a source failed to compile, so data/reloc_ceiling.csv is left as it was")
+
+    def total(counts: dict, generated: bool) -> Counter:
+        c = Counter()
+        for (scope, kind), n in counts.items():
+            if (scope == reloc_ceiling.GENERATED) == generated:
+                c[kind] += n
+        return c
+
+    def kinds(c: Counter) -> str:
+        return f"{sum(c.values())} (" + (", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1]))
+                                         or "none") + ")"
+    print(f"unchecked relocations: hand-written {kinds(total(current, False))}, generated {kinds(total(current, True))}; "
+          f"ceiling (data/reloc_ceiling.csv): hand-written {sum(total(ceiling, False).values())}, "
+          f"generated {sum(total(ceiling, True).values())}")
+    rises = reloc_ceiling.rises(current, ceiling)
+    for scope, kind, n, limit in rises:
+        if scope == reloc_ceiling.GENERATED:
+            print(f"UNCHECKED  generated  {kind} {n} > ceiling {limit}: a generator now emits references check.py "
+                  "cannot compare (fix the generator)")
+            continue
+        what = ""
+        if kind == "unresolved":
+            targets = unresolved_of.get(scope, [])
+            what = ": " + ", ".join(targets[:8]) + (f" and {len(targets) - 8} more" if len(targets) > 8 else "")
+        print(f"UNCHECKED  {scope}  {results.get(scope, (None, '?'))[1]}  {kind} {n} > ceiling {limit}{what}")
+    if rises:
+        print(f"{len(rises)} counts of unchecked relocations rose above data/reloc_ceiling.csv: those targets are "
+              "never compared with the original's, so a wrong callee or global there would pass. Give each target a "
+              "name that resolves to its address: fn_<addr>/g_unk_<addr>, a function name unique in data/functions/ "
+              "(tools/rename.py), a global in data/global_names.csv (tools/rename_global.py), or a declaration "
+              "under include/ that names its address. A target that cannot carry an address (a function-local "
+              "static, its guard) is allowed only by `check.py --update --raise-reloc-ceiling <address>`, with "
+              "the reason in the pull request")
+    lower = reloc_ceiling.falls(current, ceiling)
+    if lower:
+        print(f"{len(lower)} ceilings of data/reloc_ceiling.csv are above their counts: `check.py --update` lowers "
+              "them; commit the file")
+    elif args.update and ceiling != committed:
+        print("data/reloc_ceiling.csv written")
+    return rises
+
+
+def raise_scopes(text: str) -> list[str]:
+    """--raise-reloc-ceiling's value: comma-separated function addresses, `generated` or `all`."""
+    out = []
+    for s in filter(None, (s.strip() for s in text.split(","))):
+        if s in ("all", reloc_ceiling.GENERATED):
+            out.append(s)
+            continue
+        try:
+            out.append(f"{int(s, 16):#x}")
+        except ValueError:
+            raise argparse.ArgumentTypeError(f"{s!r} is not a function address, `generated` or `all`")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", help="dump version to diff against (required unless --compile-only)")
@@ -575,9 +655,15 @@ def main() -> int:
                     help="rebuild and rediff every source, ignoring (and refreshing) the caches")
     ap.add_argument("--wait", type=float, default=30, metavar="MINUTES",
                     help="how long to wait for another run that holds build/check/<version>/ (default 30)")
+    ap.add_argument("--raise-reloc-ceiling", type=raise_scopes, metavar="SCOPE[,SCOPE...]",
+                    help="with --update: set these scopes' rows of data/reloc_ceiling.csv to their counts even when "
+                         "that raises them (function addresses, `generated`, or `all`); only for a target that "
+                         "cannot carry an address, with the reason in the pull request")
     args = ap.parse_args()
     if not args.compile_only and not args.version:
         ap.error("--version is required unless --compile-only")
+    if args.raise_reloc_ceiling and not args.update:
+        ap.error("--raise-reloc-ceiling needs --update")
     try:
         with runlock.RunLock(cache_dir(args.version or "compile-only"), "check.py", wait=max(0.0, args.wait) * 60,
                              worktree=ROOT):
@@ -603,6 +689,8 @@ def run(args: argparse.Namespace) -> int:
     report_only_addrs: set[str] = set()  # addresses whose mismatches are in REPORT_ONLY directories
     demoted: set[str] = set()  # addresses a mismatch demoted
     report = asmdiff.RelocReport()
+    unchecked: Counter = Counter()  # (scope, kind) -> unchecked relocations (tools/dread/reloc_ceiling.py)
+    unresolved_of: dict[str, list[str]] = {}  # hand-written function's address -> `use name` of each unresolved one
     srcs = sources()
     objects = compile_all(args.version, srcs, args.jobs, cache)
     failed = any(o is None for o in objects)
@@ -617,6 +705,7 @@ def run(args: argparse.Namespace) -> int:
         marked = annotations(src, functional=True) if "functional)" in src.read_text(encoding="utf-8") else {}
         texts = minor_notes(src) if "m" in notes.values() else {}
         report_only = src.relative_to(ROOT / "src").parts[0] in REPORT_ONLY
+        generated = src.relative_to(ROOT / "src").parts[0] in asm_labels.GENERATED
         for e in entries[src]:
             short = e["name"].split("::")[-1]
             status = "O" if e["matching"] else notes.get(short, "W")
@@ -624,6 +713,11 @@ def run(args: argparse.Namespace) -> int:
             if e["matching"] and not args.no_reloc:
                 report.merge(asmdiff.RelocReport(Counter(e["checked"]), Counter(e["unchecked"]),
                                                  [asmdiff.RelocMismatch(**m) for m in e["mismatches"]]))
+                scope = reloc_ceiling.scope_of(e["address"], generated)
+                for kind, n in e["unchecked"].items():
+                    unchecked[(scope, kind)] += n
+                if not generated and e.get("unresolved"):
+                    unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in e["unresolved"])
                 if e["mismatches"]:
                     if report_only:
                         report_only_addrs.add(addr)
@@ -668,6 +762,7 @@ def run(args: argparse.Namespace) -> int:
               f"{len(report.mismatches)} mismatched in {len(reloc_lines)} functions"
               f" ({len(report_only_addrs - demoted)} in generated or sample files, reported only), "
               f"{sum(report.unchecked.values())} unchecked ({kinds(report.unchecked)})")
+    rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
     # The Phase 3 identification samples overlap other sources by design and are not counted.
     samples = [ROOT / "src" / d for d in ("compiler_id", "flag_id", "atk_id")]
@@ -711,7 +806,7 @@ def run(args: argparse.Namespace) -> int:
             if changed:
                 functions.write(name, frows)
         print("statuses written to data/functions/")
-    return 1 if failed or regressions or duplicates or stale or refs else 0
+    return 1 if failed or regressions or duplicates or stale or refs or rises else 0
 
 
 if __name__ == "__main__":

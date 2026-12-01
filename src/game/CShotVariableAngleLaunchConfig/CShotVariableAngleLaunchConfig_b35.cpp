@@ -17,7 +17,7 @@ struct UnkVariableAngleLaunchConfig {
     UnkPair16_b35 field_0x28;
 };
 
-static inline __attribute__((always_inline)) UnkVariableAngleLaunchConfig* CopyConfig(
+static inline UnkVariableAngleLaunchConfig* CopyConfig(
     UnkVariableAngleLaunchConfig* self, const UnkVariableAngleLaunchConfig* other) {
     self->vtable = &g_unk_7101a8ad08[2];
     self->base_0x8 = other->base_0x8;

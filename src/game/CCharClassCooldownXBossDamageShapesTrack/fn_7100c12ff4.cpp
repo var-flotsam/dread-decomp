@@ -30,8 +30,8 @@ struct UnkStrIdRecord : UnkStrIdVecRecord {
 };
 
 template <void** Vtable>
-__attribute__((always_inline)) static inline void CopyConstruct(UnkStrIdVecRecord* self,
-                                                                const UnkStrIdVecRecord* other) {
+static inline void CopyConstruct(UnkStrIdVecRecord* self,
+                                 const UnkStrIdVecRecord* other) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a1a138) + 0x10;
     __builtin_memcpy(&self->field_0x8, &other->field_0x8, 0x10);
     self->vtable = reinterpret_cast<char*>(Vtable + 2);

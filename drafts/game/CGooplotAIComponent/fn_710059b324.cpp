@@ -2,8 +2,8 @@
 // the owner's facing into the animation's bag; when the move is active, counts down the hits, restores the
 // saved angles and position on the owner, sends the animation its request and the movement its effect,
 // then either finishes (fn_710059aa2c) or clears the active flags. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../../src/game_s7/UnkPropBagS7.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGooplotAIComponent.h"
 #include "game/CModelUpdaterComponent.h"

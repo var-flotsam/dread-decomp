@@ -16,6 +16,9 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassFleeTrack.h"
+#include "reflected/CCharClassIgnoreCombatTrack.h"
+#include "reflected/CCharClassPatrolTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -73,7 +76,7 @@ static inline ReflectedObject* AiAs_l3e2f0c(UnkActor* owner) {
 u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
     if (self->triggered)
         return 5;
-    if (fn_710117b348(self->animation, fn_7100c2a3d8()) || fn_71010cab0c(self->owner->field_0x218))
+    if (fn_710117b348(self->animation, CCharClassIgnoreCombatTrack::refl_GetClass()) || fn_71010cab0c(self->owner->field_0x218))
         return 2;
 
     fn_7101178e08(reinterpret_cast<UnkActorTarget*>(self->animation), 0xc, false, false, -1.0f);
@@ -82,7 +85,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
 
     if (fn_710117b348(self->animation, fn_7100c1181c()))
         return 5;
-    if (!fn_710117b348(self->animation, fn_7100c19f48()) && !fn_710117b348(self->animation, fn_7100c4d378()) &&
+    if (!fn_710117b348(self->animation, CCharClassFleeTrack::refl_GetClass()) && !fn_710117b348(self->animation, CCharClassPatrolTrack::refl_GetClass()) &&
         !fn_710117b348(self->animation, fn_7100c219b8()))
         return 5;
 
@@ -121,7 +124,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
         ResetRef(&self->handle);
     }
     if (track) {
-        fn_7100316018(track, &self->handle);
+        fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(&self->handle));
         fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
     }
     fn_710111094c(self->ai, 1);

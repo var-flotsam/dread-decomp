@@ -12,6 +12,7 @@
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -185,7 +186,7 @@ void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
     point.pos.x = to.x;
     point.pos.y = to.y;
     point.pos.z = to.z;
-    SetValue(&params.value, fn_7100701c54(), &point);
+    SetValue(&params.value, CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &point);
     params.field_0x18 = 1.0f;
     params.field_0x1c = true;
     CVector3D facing = Direction(movement);

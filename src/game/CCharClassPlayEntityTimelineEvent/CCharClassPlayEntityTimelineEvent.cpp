@@ -25,7 +25,7 @@ struct UnkTwoIdsEvent {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void CopyTwoIds(UnkTwoIdsEvent* self, const UnkTwoIdsEvent* other) {
+static inline void CopyTwoIds(UnkTwoIdsEvent* self, const UnkTwoIdsEvent* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = Vtable + 0x10;
     for (u32 i = 0; i < 2; ++i)
@@ -57,7 +57,7 @@ struct UnkFadeInEvent {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void CopyFadeIn(UnkFadeInEvent* self, const UnkFadeInEvent* other) {
+static inline void CopyFadeIn(UnkFadeInEvent* self, const UnkFadeInEvent* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = g_unk_7101aa06b8 + 0x10;
     __builtin_memcpy(self->data, other->data, sizeof(self->data));
@@ -78,7 +78,7 @@ struct UnkIdBytesEvent {
     u8 data[0x1c];
 };
 
-__attribute__((always_inline)) static inline void CopyIdBytes(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) {
+static inline void CopyIdBytes(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = g_unk_7101aa6108 + 0x10;
     new (&self->id) CStrId(other->id);

@@ -17,7 +17,7 @@
 namespace base {
 
 // The empty id of a pool, which a default id copies: base::global::CStrId::Empty() for the string pool,
-// g_unk_7101d470e8 for the file-path pool.
+// g_empty_file_path_id for the file-path pool.
 template <global::StringPool*& Pool>
 struct UnkEmptyStrIdOf;
 template <>
@@ -26,7 +26,7 @@ struct UnkEmptyStrIdOf<g_string_pool> {
 };
 template <>
 struct UnkEmptyStrIdOf<g_file_path_pool> {
-    static global::StringPoolEntry* Data() { return g_unk_7101d470e8.data; }
+    static global::StringPoolEntry* Data() { return g_empty_file_path_id.data; }
 };
 
 // A string id released in two steps (the original reloads the id and the count after the

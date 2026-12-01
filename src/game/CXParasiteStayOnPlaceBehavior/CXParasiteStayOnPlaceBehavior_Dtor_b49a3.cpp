@@ -20,12 +20,12 @@ struct UnkXParasiteStayOnPlaceBehavior_b49a3 {
     u8 pad_0x8[0x18];
     UnkCallbackSet_b49a3 set;  // 0x20
 
-    __attribute__((always_inline)) ~UnkXParasiteStayOnPlaceBehavior_b49a3();
+    ~UnkXParasiteStayOnPlaceBehavior_b49a3();
 };
 
 // A delete expression lets the compiler drop the last store into the freed object (the capacity), as
 // the original's deleting destructor does.
-__attribute__((always_inline)) inline UnkXParasiteStayOnPlaceBehavior_b49a3::~UnkXParasiteStayOnPlaceBehavior_b49a3() {
+inline UnkXParasiteStayOnPlaceBehavior_b49a3::~UnkXParasiteStayOnPlaceBehavior_b49a3() {
     UnkXParasiteStayOnPlaceBehavior_b49a3* self = this;
     self->vtable = reinterpret_cast<void**>(g_unk_7101a71848 + 0x10);
     UnkCallbackSet_b49a3* set = &self->set;

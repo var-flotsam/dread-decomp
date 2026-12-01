@@ -27,7 +27,7 @@ struct UnkReleasedArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) ~UnkReleasedArray() {
+    ~UnkReleasedArray() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~T();
@@ -45,11 +45,11 @@ struct UnkIdListHolder {
     UnkStrIdTwoStep id;
     UnkReleasedArray<UnkStrIdTwoStep> ids;
 
-    __attribute__((always_inline)) ~UnkIdListHolder() { vtable = Vtable + 2; }
+    inline ~UnkIdListHolder() { vtable = Vtable + 2; }
 };
 
 template <void** Vtable>
-__attribute__((always_inline)) static inline void Destroy(UnkIdListHolder<Vtable>* self) {
+static inline void Destroy(UnkIdListHolder<Vtable>* self) {
     self->~UnkIdListHolder();
     fn_710006b5dc(self);
 }
@@ -92,7 +92,7 @@ struct UnkIdListIdHolder {
 };
 
 template <void** Vtable>
-__attribute__((always_inline)) static inline void Destroy(UnkIdListIdHolder<Vtable>* self) {
+static inline void Destroy(UnkIdListIdHolder<Vtable>* self) {
     self->~UnkIdListIdHolder();
     fn_710006b5dc(self);
 }

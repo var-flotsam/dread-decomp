@@ -25,14 +25,14 @@ template <u32 N>
 struct UnkBlock118 {
     u8 data[N];
 
-    __attribute__((always_inline)) UnkBlock118(const UnkBlock118& other) { __builtin_memcpy(this, &other, N); }
+    UnkBlock118(const UnkBlock118& other) { __builtin_memcpy(this, &other, N); }
 };
 
 // A string moved by its move constructor (fn_710007eab4).
 struct UnkMovedString118 {
     u8 data[0x30];
 
-    __attribute__((always_inline)) UnkMovedString118(UnkMovedString118&& other) {
+    UnkMovedString118(UnkMovedString118&& other) {
         CRntString_MoveConstruct(reinterpret_cast<CRntString*>(this), reinterpret_cast<CRntString*>(&other));
     }
 };
@@ -41,7 +41,7 @@ struct UnkMovedString118 {
 struct UnkPad118 {
     u32 data;
 
-    __attribute__((always_inline)) UnkPad118(UnkPad118&&) {}
+    UnkPad118(UnkPad118&&) {}
 };
 
 using UnkString20_118 = UnkBufferString<0x20, g_unk_7101a1b5a0>;

@@ -10,7 +10,7 @@
 struct UnkRumbleEntry_ovb0083 {
     UnkRumbleTarget_ovb0083* target = nullptr;  // the rumble's handle, current while target->id == id
     s64 id = -1;
-    UnkRumbleStrId_ovb0083<g_file_path_pool> path{g_unk_7101d470e8.data};  // 0x10
+    UnkRumbleStrId_ovb0083<g_file_path_pool> path{g_empty_file_path_id.data};  // 0x10
     u64 field_0x18 = 0;
     s32 field_0x20 = 0x7fffffff;
     UnkVec3f field_0x24 = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);

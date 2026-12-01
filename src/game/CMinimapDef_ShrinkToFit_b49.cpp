@@ -26,7 +26,7 @@ using UnkString40_b49 = UnkBufferString<0x40, g_unk_7101a1b678>;
 struct UnkWord_b49 {
     u32 value;
 
-    __attribute__((always_inline)) UnkWord_b49(const UnkWord_b49& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_b49(const UnkWord_b49& other) { __builtin_memcpy(this, &other, 4); }
 };
 
 // Copied as a 0x14-byte block.
@@ -35,7 +35,7 @@ struct UnkWords5_b49 {
     u64 field_0x8;
     u32 field_0x10;
 
-    __attribute__((always_inline)) UnkWords5_b49(const UnkWords5_b49& other) { __builtin_memcpy(this, &other, 0x14); }
+    UnkWords5_b49(const UnkWords5_b49& other) { __builtin_memcpy(this, &other, 0x14); }
 };
 
 struct UnkIdsString40_b49 {
@@ -69,7 +69,7 @@ using UnkKeyedArray = base::global::CRntSmallDictionary<CStrId, T>;
 
 // Moves the records into arrays of exactly `count` entries; Destroy runs on each moved-from record.
 template <class T, void (*Destroy)(T*)>
-__attribute__((always_inline)) static inline void ShrinkToFit(UnkKeyedArray<T>* self) {
+static inline void ShrinkToFit(UnkKeyedArray<T>* self) {
     if (self->count == self->capacity)
         return;
     T* values = static_cast<T*>(self->allocator->Allocate((u64)self->count * sizeof(T), 8, self->flags));
@@ -104,7 +104,7 @@ void fn_7100e71e04(UnkKeyedArray<UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, 
 // The 0xc8-byte record's default constructor (fn_7100e6dfbc): the three ids empty, the string built
 // on its storage, the words at +0xa8 and +0xac and the four at +0xb4 cleared; +0x8, +0xb0 and +0xc4
 // are left as they are.
-__attribute__((always_inline)) static inline void InitEmptyId(UnkMovedStrId* id) {
+static inline void InitEmptyId(UnkMovedStrId* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

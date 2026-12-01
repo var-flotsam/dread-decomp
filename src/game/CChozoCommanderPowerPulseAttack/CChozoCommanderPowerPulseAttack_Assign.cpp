@@ -20,7 +20,7 @@ struct CChozoCommanderPowerPulseAttackValue : UnkLevel3 {
     u16 field_0x58[15];
 };
 
-__attribute__((always_inline)) inline CChozoCommanderPowerPulseAttackValue* Assign(
+inline CChozoCommanderPowerPulseAttackValue* Assign(
     CChozoCommanderPowerPulseAttackValue* dst, const CChozoCommanderPowerPulseAttackValue* src) {
     if (dst != src)
         *dst = *src;

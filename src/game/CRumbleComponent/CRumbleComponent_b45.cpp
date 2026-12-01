@@ -30,8 +30,8 @@ struct UnkRumbleList_b45a2 {
     u32 count;
 };
 
-static inline __attribute__((always_inline)) void UnkRumbleMark_b45a2(UnkRumbleList_b45a2* list,
-                                                                      void* object) {
+static inline void UnkRumbleMark_b45a2(UnkRumbleList_b45a2* list,
+                                       void* object) {
     if (!object)
         return;
     for (UnkRumbleEntry_b45a2 *it = list->data, *end = it + list->count; it != end; ++it) {

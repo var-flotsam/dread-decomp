@@ -29,8 +29,8 @@ struct UnkSteamJetEffects_A4_b75 {
 };
 
 // Places, starts and switches off a new effect.
-static inline __attribute__((always_inline)) void PlaceSteamJetEffect(UnkSteamJetEffects_A4_b75* self, char* effect,
-                                                                      char* UnkSteamJetEffects_A4_b75::*field) {
+static inline void PlaceSteamJetEffect(UnkSteamJetEffects_A4_b75* self, char* effect,
+                                       char* UnkSteamJetEffects_A4_b75::*field) {
     fn_710115217c(self->object, effect, 0, 1, &base::global::CStrId::Empty(),
                   base::math::CVector3D(g_unk_7101647790),
                   base::math::CVector3D(g_unk_710164779c), nullptr);
@@ -39,7 +39,7 @@ static inline __attribute__((always_inline)) void PlaceSteamJetEffect(UnkSteamJe
 }
 
 template <char* UnkSteamJetEffects_A4_b75::*Effect, base::global::CStrId UnkSteamJetDesc_A4_b75::*Path, bool TestField>
-static inline __attribute__((always_inline)) void CreateSteamJetEffect(UnkSteamJetEffects_A4_b75* self) {
+static inline void CreateSteamJetEffect(UnkSteamJetEffects_A4_b75* self) {
     if (!self->object)
         return;
     if (char* old = self->*Effect) {

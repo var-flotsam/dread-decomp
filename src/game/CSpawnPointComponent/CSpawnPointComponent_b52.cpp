@@ -19,6 +19,6 @@ void fn_710112b96c(UnkSpawnDefHolder_b52* self) {
     if (self->type.data == &g_string_pool->empty)
         return;
     fn_71000839c0(true);
-    self->def = fn_71011938bc(g_unk_71726a0220, &self->type, &g_unk_7101d470e8);
+    self->def = fn_71011938bc(g_unk_71726a0220, &self->type, &g_empty_file_path_id);
     fn_7100083a10();
 }

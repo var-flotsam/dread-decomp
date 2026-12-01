@@ -1,5 +1,6 @@
 // CAINavigationComponent: forwards an event to the active navigation state and switches state.
 // Names and layouts are placeholders.
+#include "reflected/CCharClassIgnoreGotoSideNavigationStateTrack.h"
 #include "types.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
@@ -77,7 +78,7 @@ struct UnkNavigationComponent {
 void fn_71006f4b0c(UnkNavigationComponent* self, UnkNavEvent* ev, bool flag) {
     if (ev->kind == 6) {
         UnkAnimationComponent* anim = self->owner->animation;
-        if (anim && fn_710117b348(anim, fn_7100c2e0c8()))
+        if (anim && fn_710117b348(anim, CCharClassIgnoreGotoSideNavigationStateTrack::refl_GetClass()))
             return;
     }
     // keeps the event kind loaded again after the ignore check, as the original does

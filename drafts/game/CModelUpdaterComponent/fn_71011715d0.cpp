@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBufferStringPool.h"
+#include "reflected/CCharClassComponent.h"
 #include "types.h"
 
 using base::global::CRntFile;
@@ -93,7 +94,7 @@ static inline void ReadString_l1715d0(UnkPropBag* bag, const CStrId& id, UnkMode
 
 bool fn_71011715d0(UnkModelUpdater_l1715d0* self) {
     UnkCharClassComponent_l1715d0* component = self->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_71011aca94()))
+    if (!component || !fn_710009d50c(component->vf_0x0(), CCharClassComponent::refl_GetClass()))
         return true;
 
     bool loaded = true;

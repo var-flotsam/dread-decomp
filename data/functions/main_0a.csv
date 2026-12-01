@@ -297,7 +297,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0e074,276,fn_7100a0e074,unknown,game/components?,O
 0x7100a0e188,72,fn_7100a0e188,unknown,game/components?,O
 0x7100a0e1d0,320,fn_7100a0e1d0,unknown,game/components?,U
-0x7100a0e310,612,fn_7100a0e310,unknown,game/components?,U
+0x7100a0e310,612,fn_7100a0e310,unknown,game/components?,O
 0x7100a0e574,28,fn_7100a0e574,unknown,game/components?,O
 0x7100a0e590,132,fn_7100a0e590,unknown,game/components?,O
 0x7100a0e614,8,CBreakableTileGroupSonarTargetComponent::refl_Equals,reflection,game/components,O
@@ -606,7 +606,7 @@ address,size,name,name_source,subsystem,status
 0x7100a180e4,3256,fn_7100a180e4,unknown,game/components?,U
 0x7100a18d9c,128,fn_7100a18d9c,unknown,game/components?,O
 0x7100a18e1c,124,fn_7100a18e1c,unknown,game/components?,O
-0x7100a18e98,340,fn_7100a18e98,unknown,game/components?,U
+0x7100a18e98,340,fn_7100a18e98,unknown,game/components?,O
 0x7100a18fec,28,fn_7100a18fec,unknown,game/components?,O
 0x7100a19008,132,fn_7100a19008,unknown,game/components?,O
 0x7100a1908c,8,CChozoZombieXSpawnPointComponent::refl_Equals,reflection,game/components,O
@@ -819,7 +819,7 @@ address,size,name,name_source,subsystem,status
 0x7100a214c4,8,fn_7100a214c4,unknown,game?,O
 0x7100a214cc,8,fn_7100a214cc,unknown,game?,O
 0x7100a214d4,40,fn_7100a214d4,unknown,game?,O
-0x7100a214fc,324,fn_7100a214fc,unknown,game?,U
+0x7100a214fc,324,fn_7100a214fc,unknown,game?,O
 0x7100a21640,304,fn_7100a21640,unknown,game?,O
 0x7100a21770,104,CSynchronizedBlockCameraCtrl_UpdateCountdown,inferred,game?,O
 0x7100a217d8,28,fn_7100a217d8,unknown,game?,O
@@ -4690,7 +4690,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac77c4,436,fn_7100ac77c4,unknown,game?,U
 0x7100ac7978,28,fn_7100ac7978,unknown,game?,O
 0x7100ac7994,68,fn_7100ac7994,unknown,game?,O
-0x7100ac79d8,532,fn_7100ac79d8,unknown,game?,U
+0x7100ac79d8,532,fn_7100ac79d8,unknown,game?,O
 0x7100ac7bec,456,fn_7100ac7bec,unknown,game?,U
 0x7100ac7db4,4,fn_7100ac7db4,unknown,game?,O
 0x7100ac7db8,336,fn_7100ac7db8,unknown,game?,U

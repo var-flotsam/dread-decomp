@@ -12,7 +12,7 @@ void* fn_71002634f8(char* self, void* a, void* b);
 struct UnkEnumType;
 UnkEnumType* fn_71002295ac();  // the signature src/game_s7/fn_710024cc40.cpp declares
 
-static inline __attribute__((always_inline)) void* ArgPtr_b41a1(UnkReflValue* arg) {
+static inline void* ArgPtr_b41a1(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

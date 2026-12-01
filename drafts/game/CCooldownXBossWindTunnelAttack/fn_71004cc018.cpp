@@ -6,6 +6,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CCharClassIgnoreGaleTrack.h"
 #include "types.h"
 
 void fn_7100f0e4dc(void* target, bool on);
@@ -131,7 +132,7 @@ void fn_71004cc018(UnkWindTunnel_l4cc018* self, f32 dt) {
     f32 high = self->field_0x70 == 0 ? 3000.0f : outer;
     f32 strength = self->field_0x70 == 0 ? 3000.0f : inner;
 
-    bool ignoring = target->field_0x220 && fn_710117b348(target->field_0x220, fn_7100c2d5d8());
+    bool ignoring = target->field_0x220 && fn_710117b348(target->field_0x220, CCharClassIgnoreGaleTrack::refl_GetClass());
     bool held = target->field_0x220 && fn_710117ae38(target->field_0x220, 0xc906c3bd30e0562f, false);
 
     UnkActor* owner = self->owner;

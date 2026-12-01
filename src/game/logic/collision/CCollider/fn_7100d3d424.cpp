@@ -120,7 +120,7 @@ void fn_7100e9b5d0(UnkIdArrayOwner* self) { self->ids.Clear(); }
 void fn_7100eaf4e0(UnkClearedArray<UnkIdValues>* self) { self->Clear(); }
 
 // Releases the old id, then takes the other's (leaving it empty).
-__attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;
@@ -273,7 +273,7 @@ UnkSecondPtrArray<UnkFreedVectorPair>* fn_7100e54838(UnkSecondPtrArray<UnkFreedV
 // PushBack.
 
 // The array's Reserve: moves the pairs into a new array.
-__attribute__((noinline)) void fn_7100e52b58(UnkPairArray* self, u32 capacity) {
+void fn_7100e52b58(UnkPairArray* self, u32 capacity) {
     self->Reserve(capacity);
 }
 
@@ -392,8 +392,8 @@ using UnkPairArrayValue = UnkSecondPtrArray<UnkFreedVectorPair>;
 using UnkIdPairArrayMap = UnkIdMap<UnkPairArrayValue>;
 void fn_7100e5493c(UnkPairArrayValue* self, const UnkPairArrayValue* other);
 
-__attribute__((noinline)) void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
-__attribute__((noinline)) void fn_7100e588d0(UnkIdPairArrayMap* self);
+void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
+void fn_7100e588d0(UnkIdPairArrayMap* self);
 
 // NON_MATCHING(minor): in the key loop the original steps the old key with its own pointer;
 // ours addresses it from the shared index.
@@ -410,7 +410,7 @@ UnkIdPairArrayMap* fn_7100e5870c(UnkIdPairArrayMap* self, const UnkIdPairArrayMa
 static_assert(sizeof(UnkRecord60) == 0x60, "UnkRecord60 layout");
 using UnkIdRecordMap = UnkIdMap<UnkRecord60>;
 void fn_7100e5a114(UnkIdRecordMap* self);              // frees the storage
-__attribute__((noinline)) void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);
+void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);
 
 void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity) { Reserve<UnkRecord60, fn_7100e4a1d0>(self, capacity); }
 

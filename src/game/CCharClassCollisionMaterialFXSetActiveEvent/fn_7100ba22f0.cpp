@@ -25,7 +25,7 @@ struct UnkIdBytesRecord {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void CopyRecord(UnkIdBytesRecord* self, const UnkIdBytesRecord* other) {
+static inline void CopyRecord(UnkIdBytesRecord* self, const UnkIdBytesRecord* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = unk_7101aa0988 + 0x10;
     new (&self->id) CStrId(other->id);
@@ -48,7 +48,7 @@ struct UnkIdsRecord {
 };
 
 template <char* Vtable, u32 N, u32 Bytes>
-__attribute__((always_inline)) static inline void CopyIds(UnkIdsRecord<N, Bytes>* self, const UnkIdsRecord<N, Bytes>* other) {
+static inline void CopyIds(UnkIdsRecord<N, Bytes>* self, const UnkIdsRecord<N, Bytes>* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = Vtable + 0x10;
     for (u32 i = 0; i < N; ++i)
@@ -91,7 +91,7 @@ struct UnkPathIdsRecord {
     CStrId id2;
 };
 
-__attribute__((always_inline)) static inline void CopyPathIds(UnkPathIdsRecord* self, const UnkPathIdsRecord* other) {
+static inline void CopyPathIds(UnkPathIdsRecord* self, const UnkPathIdsRecord* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = unk_7101aa5d48 + 0x10;
     new (&self->path) CFilePathStrId(other->path);
@@ -116,7 +116,7 @@ struct UnkU64Array {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkU64Array(const UnkU64Array& other)
+    UnkU64Array(const UnkU64Array& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
@@ -141,7 +141,7 @@ struct UnkArrayRecord {
     u8 data[0x10];
 };
 
-__attribute__((always_inline)) static inline void CopyArrayRecord(UnkArrayRecord* self, const UnkArrayRecord* other) {
+static inline void CopyArrayRecord(UnkArrayRecord* self, const UnkArrayRecord* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = unk_7101aa1a68 + 0x10;
     new (&self->values) UnkU64Array(other->values);
@@ -161,7 +161,7 @@ struct UnkBytesIdsRecord {
     CStrId ids[8];
 };
 
-__attribute__((always_inline)) static inline void CopyBytesIds(UnkBytesIdsRecord* self, const UnkBytesIdsRecord* other) {
+static inline void CopyBytesIds(UnkBytesIdsRecord* self, const UnkBytesIdsRecord* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = unk_7101aa16a8 + 0x10;
     __builtin_memcpy(self->data, other->data, sizeof(self->data));

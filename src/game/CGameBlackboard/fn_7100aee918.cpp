@@ -88,7 +88,7 @@ struct UnkIdBlockRecord_aee918 {
 };
 
 // Releases the old id, then takes the other's (leaving it empty).
-__attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
+static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;
@@ -218,8 +218,8 @@ static inline UnkIdMap<V>* Assign(UnkIdMap<V>* self, const UnkIdMap<V>* other) {
 using UnkPairArrayValue = UnkSecondPtrArray<UnkFreedVectorPair>;
 using UnkIdPairArrayMap = UnkIdMap<UnkPairArrayValue>;
 
-__attribute__((noinline)) void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
-__attribute__((noinline)) void fn_7100e588d0(UnkIdPairArrayMap* self);
+void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
+void fn_7100e588d0(UnkIdPairArrayMap* self);
 
 // NON_MATCHING(minor): in the key loop the original steps the old key with its own pointer;
 // ours addresses it from the shared index.
@@ -246,7 +246,7 @@ struct UnkRecord60_aee918 {
     base::IAllocator* allocator;
 
     // Takes over the ids (leaving the pool's empty string) and the array (leaving it empty).
-    __attribute__((always_inline)) UnkRecord60_aee918(UnkRecord60_aee918&& other) {
+    UnkRecord60_aee918(UnkRecord60_aee918&& other) {
         for (u32 i = 0; i < 10; ++i)
             field_0x0[i] = other.field_0x0[i];
         id_0x28 = other.id_0x28;
@@ -269,4 +269,4 @@ struct UnkRecord60_aee918 {
 static_assert(sizeof(UnkRecord60_aee918) == 0x60, "UnkRecord60_aee918 layout");
 using UnkIdRecordMap = UnkIdMap<UnkRecord60_aee918>;
 void fn_7100e5a114(UnkIdRecordMap* self);              // frees the storage
-__attribute__((noinline)) void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);
+void fn_7100e59d18(UnkIdRecordMap* self, u32 capacity);

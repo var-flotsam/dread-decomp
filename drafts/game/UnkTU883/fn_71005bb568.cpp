@@ -135,7 +135,7 @@ u32 fn_71005bb568(UnkHydrogigaAI_l5bb568* self, void* arg) {
                 self->registration = nullptr;
             }
             self->registration = reinterpret_cast<u8*>(sub_areas) + 0xa60;
-            fn_71005c41bc(self->registration, reinterpret_cast<UnkCallback*>(&self->registration));
+            fn_71005c41bc(self->registration, reinterpret_cast<UnkCallback_ac3184*>(&self->registration));
         }
     }
     return result & 1;

@@ -13,7 +13,7 @@ struct UnkCannonShotComponent_b52 : UnkBaseComponent {
     UnkOwnedList list;  // 0xf0
 };
 
-__attribute__((always_inline)) static inline void Destroy_b52(UnkCannonShotComponent_b52* self) {
+static inline void Destroy_b52(UnkCannonShotComponent_b52* self) {
     self->vtable = g_unk_7101a38100 + 2;
     self->list.~UnkOwnedList();
     fn_7100364430(self);

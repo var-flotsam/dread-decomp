@@ -18,7 +18,7 @@ struct UnkViewBox_b0247 {
     u32 pad_0x3c;
 };
 
-__attribute__((always_inline)) static inline void Quantise(UnkViewBox_b0247* self) {
+static inline void Quantise(UnkViewBox_b0247* self) {
     UnkPoolBox* box = &self->box;
     *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
     UnkVec3f min = box->GetMin();

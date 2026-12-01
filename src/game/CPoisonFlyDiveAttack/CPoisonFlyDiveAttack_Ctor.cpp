@@ -29,7 +29,7 @@ struct UnkPoisonFlyDiveAttack {
     u64 field_0x88;
 };
 
-__attribute__((always_inline)) static inline void Construct(UnkPoisonFlyDiveAttack* self) {
+static inline void Construct(UnkPoisonFlyDiveAttack* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a57f68 + 2;
     self->field_0x28 = 0;

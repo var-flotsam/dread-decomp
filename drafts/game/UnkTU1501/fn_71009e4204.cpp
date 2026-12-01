@@ -10,6 +10,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassNonSnappedRotationIsValidTrack.h"
 #include "types.h"
 
 struct UnkAnimMaskHolder_b47a3;
@@ -96,7 +97,7 @@ void fn_71009e4204(UnkSamusMovement_l9e4204* self) {
     UnkVec3f angle = self->xform.GetAngle();
     if (Near(angle.y, -kHalfPi) || Near(angle.y, kHalfPi))
         return;
-    if (fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c412fc()))
+    if (fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), CCharClassNonSnappedRotationIsValidTrack::refl_GetClass()))
         return;
 
     angle.y = Sign(angle.y) * kHalfPi;

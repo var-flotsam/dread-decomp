@@ -7,7 +7,7 @@
 #include "game/UnkTU441.h"
 #include "types.h"
 
-static inline __attribute__((always_inline)) void ReleasePair(UnkRenderItemPair_b64a2* self) {
+static inline void ReleasePair(UnkRenderItemPair_b64a2* self) {
     if (self->second && self->first) {
         --g_unk_71726b21d4;
         fn_71002199d8(g_unk_7101d47300, self->second, 0);

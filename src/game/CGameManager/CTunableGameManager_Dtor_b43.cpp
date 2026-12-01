@@ -22,7 +22,7 @@ struct UnkRecordTable_b43a3 {
     u64 field_0x28;
 
     // Frees the arrays, the values first.
-    __attribute__((always_inline)) void Free() {
+    void Free() {
         if (values)
             allocator->Free(values);
         if (keys)

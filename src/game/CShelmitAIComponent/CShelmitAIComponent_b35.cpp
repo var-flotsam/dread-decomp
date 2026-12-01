@@ -26,7 +26,7 @@ struct UnkShelmitAI_b35 {
 };
 
 template <f32 UnkShelmitSource::*Field>
-static inline __attribute__((always_inline)) void Sample(UnkShelmitAI_b35* self, f32 dt) {
+static inline void Sample(UnkShelmitAI_b35* self, f32 dt) {
     UnkShelmitTracker* t = &self->tracker;
     if (t->source == nullptr)
         return;

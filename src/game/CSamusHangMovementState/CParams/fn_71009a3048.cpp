@@ -42,7 +42,7 @@ struct UnkRecord_0xa0 : UnkRecordBase {
     UnkSub_0x14 field_0x84;
     void* field_0x98;
 
-    __attribute__((always_inline)) UnkRecord_0xa0& operator=(const UnkRecord_0xa0& other) {
+    UnkRecord_0xa0& operator=(const UnkRecord_0xa0& other) {
         if (this != &other) {
             UnkRecordBase::operator=(other);
             field_0x2c = other.field_0x2c;

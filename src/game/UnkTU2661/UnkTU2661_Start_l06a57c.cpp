@@ -91,7 +91,7 @@ void fn_710106a57c(UnkCutscene_l06a57c* self) {
     if (self->script.data != &g_string_pool->empty) {
         CStrId script = self->script;
         if (!self->field_0x523 && !fn_7100deac04(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310))
-            fn_71010c0e70(ReadText(script), g_unk_7101d58d10.data, 0);
+            fn_71010c0e70(ReadText(script), g_empty_rnt_string.data, 0);
     }
     if (self->def->field_0x1f8 || Director()->field_0xb14)
         self->field_0x524 = false;

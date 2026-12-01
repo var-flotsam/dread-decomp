@@ -36,12 +36,9 @@ struct FilePathStrIdBase {
     StringPoolEntry* data;
 };
 
-// Tag for CFilePathStrId's second copy constructor: a matching device, not a type with a meaning.
-struct UnkCopyByPointer {};
-
 class CFilePathStrId : public FilePathStrIdBase {
 public:
-    // The global empty file-path id (g_unk_7101d470e8, below): default paths are copied from it.
+    // The global empty file-path id (g_empty_file_path_id, below): default paths are copied from it.
     static CFilePathStrId& Empty();
 
     CFilePathStrId(const char* str, bool flag);  // fn_71000166c8
@@ -52,12 +49,10 @@ public:
         if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
-    // The same copy, reading the other id's pointer instead of copying its base whole: the form the
-    // sound description's default path has (game/sound/UnkSoundDesc.h; fn_7100552af0 shows it).
-    CFilePathStrId(UnkCopyByPointer, const CFilePathStrId& other) : FilePathStrIdBase{other.data} {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
+    // The same copy in another form, which a tag picks. Each tag and its definition are in a header of their
+    // own that only the code using it includes (game/sound/SoundPathCopyTag.h).
+    template <class Tag>
+    CFilePathStrId(Tag, const CFilePathStrId& other);
     // As CStrId's (StrIdBase::MoveFrom), on this pool (CEnvironmentData's move, fn_7100f44fd8).
     CFilePathStrId& operator=(CFilePathStrId&& other) {
         StringPool* pool = g_file_path_pool;
@@ -129,7 +124,7 @@ void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CR
 
 // The global empty file-path id that default values copy (built by unit 1's static initialiser,
 // fn_7100001480, src/base/global/UnkEmptyFilePathStrId.cpp).
-extern base::global::CFilePathStrId g_unk_7101d470e8;
-inline base::global::CFilePathStrId& base::global::CFilePathStrId::Empty() { return g_unk_7101d470e8; }
+extern base::global::CFilePathStrId g_empty_file_path_id;
+inline base::global::CFilePathStrId& base::global::CFilePathStrId::Empty() { return g_empty_file_path_id; }
 // A file-path id's destructor, as the static initialisers register it with __cxa_atexit.
 void fn_7100000c7c(void* id);

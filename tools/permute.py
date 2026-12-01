@@ -5,13 +5,30 @@ A function whose only difference from the original is register choice or instruc
 `KIND registers`) is often one statement or one operand away from matching. This tries that for free: it
 changes one thing in the function's body, compiles with the project compiler, counts the instructions that
 differ from the original, keeps a change that does not make it worse, and stops at a byte match whose
-relocations name the original's targets. The changes it tries:
+relocations name the original's targets. It first tries every text one change away from the start, since a
+near-match is most often one instruction off (a cmp's operands, b.hs against b.hi, msub against madd, the order
+of two tests or of a switch's blocks), and then climbs at random for the rest of its tries. The changes:
 
   swap      two adjacent statements
   move      a statement two or three lines up or down in its block
   split     `T x = e;` into `T x;` and `x = e;`, and the reverse (merge)
-  commute   the operands of + * & | ^ == !=
+  commute   the operands of + * & | ^ == != (any operand: a call, a group, a member chain)
   compare   `a < b` as `b > a` (and <=, >, >=)
+  bound     `x < 5` as `x <= 4`, `x > 4` as `x >= 5` (an integer constant moved by one)
+  negate    `!x` as `x == 0` or `x ^ 1`, and back
+  mulsub    `a - b * c` as `a + b * -c`, and back
+  tests     the two tests of an && or || that call nothing, exchanged
+  retype    a local's type among bool, u8, u32, s32, u64, s64
+  compound  `x |= e` as `x = x | e` or `x = e | x`, and back
+  stmts     two adjacent statements, one of them over several lines (an if with its body, a loop)
+  arms      two arms of an if/else-if chain on distinct values, or two case groups of a switch, exchanged
+  switch    an if/else-if chain on the values of one thing as a switch, and back
+  invert    `if (c) {A} else {B}` as `if (!c) {B} else {A}`
+  temp      a local used once put in its place, or a call or member read given a local of its own
+  (tools/dread/rewrites.py has all but the first four; its tests are tools/tests/test_rewrites.py.) The
+  changes are made in the function's body and in the bodies of the file's `inline` helpers it calls, since
+  the difference may be in one the compiler inlined; --write writes a draft whose helper changed whole, and
+  leaves a file under src/ alone (other functions may use the helper) with the match in build/permute/.
   scope     (--scopes) two to eight statements, one a declaration, in a block of their own `{ ... }`, so
             their locals end there and a later local may reuse their stack slot; unscope removes a bare
             block's braces; hoist moves a declaration without an initialiser out of its block, so its local
@@ -30,7 +47,9 @@ swapped. Look at it before keeping it all the same.
 
 It is not a general permuter and is not meant to grow into one. On 2026-11-12 it matched 27 of 248
 registers-only functions (11%; docs/JOURNAL.md), all of them one to three lines from the original, in about an
-hour of CPU and no model tokens. Use it before another model attempt on a near-match, not instead of one.
+hour of CPU and no model tokens. Use it before another model attempt on a near-match, not instead of one. A
+near-match of another KIND (conditions, operations) is worth a try too when it is a draft one instruction off:
+name it as FILE:ADDR.
 
 A function the file does not define under fn_<addr> is looked for under its data/functions/ name (a class
 template's member), first in the file and then in the include/ headers it includes. A body in a header is
@@ -43,6 +62,7 @@ Usage:
   python tools/permute.py --version 2.1.0 FILE.cpp:ADDR       # one function
   python tools/permute.py --version 2.1.0 --minor             # every NON_MATCHING(minor) file under src/
   python tools/permute.py --version 2.1.0 --drafts            # the `registers or order` rows of drafts/INDEX.csv
+  python tools/permute.py --version 2.1.0 --drafts FILE.cpp   # only the drafts/INDEX.csv rows of these files
   ... --iterations N   # tries per function (default 1500, about a tenth of a second each)
   ... --jobs N         # functions in parallel (default 8)
   ... --write          # put each match into its file: the body, without its NON_MATCHING note; a row of
@@ -70,18 +90,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from dread import rewrites  # noqa: E402
+
 OUT = ROOT / "build" / "permute"
 STMT = re.compile(r"^\s+[^\s/{}#][^{}]*;\s*(//.*)?$")
 DECL_INIT = re.compile(r"^(\s+)((?:const\s+)?[A-Za-z_][\w:<>]*(?:\s*[\*&])*\s+\**&?)([A-Za-z_]\w*)\s*=\s*(.+);\s*$")
 DECL_BARE = re.compile(r"^(\s+)([A-Za-z_][\w:<>]*(?:\s*\*)*\s+\**)([A-Za-z_]\w*);\s*$")
-OPERAND = r"[A-Za-z_][\w]*(?:(?:->|\.)\w+|\[\w+\])*|\d+[uUlLfF.]*"
-COMMUTE = re.compile(rf"({OPERAND}) (\+|\*|&|\||\^|==|!=) ({OPERAND})(?![\w(\[.])")
-COMPARE = re.compile(rf"({OPERAND}) (<=|>=|<|>) ({OPERAND})(?![\w(\[.<>])")
-FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
 NOT_MOVED = ("return", "break", "continue", "goto", "case", "default", "else", "delete", "throw", "using", "typedef",
              "for", "if", "while", "do", "switch")
-KINDS = ("swap", "swap", "move", "split", "merge", "commute", "commute", "compare")
+KINDS = ("swap", "swap", "move", "split", "merge", "commute", "commute", "compare", "bound", "negate", "mulsub",
+         "tests", "retype", "compound", "stmts", "stmts", "arms", "switch", "invert", "temp")
 SCOPE_KINDS = KINDS + ("scope", "unscope", "hoist", "hoist")  # --scopes
+RANDOM_ONLY = ("scope", "unscope", "hoist")
+# the order of the first pass: one-token changes first, then statements, then the ones that add lines
+FIRST_PASS = ("commute", "compare", "compound", "bound", "negate", "tests", "mulsub", "retype", "swap", "stmts", "arms",
+              "invert", "switch", "split", "merge", "move", "temp")
 
 
 # --- the text side (no compiler: tools/tests/test_permute.py) ----------------------------------------
@@ -152,49 +175,50 @@ def simple(line: str) -> bool:
 def mutate(lines: list[str], lo: int, hi: int, rnd: random.Random, kind: str | None = None,
            kinds: tuple[str, ...] = KINDS) -> list[str] | None:
     """A copy of `lines` with one change inside lines[lo..hi], or None when the picked change has no place."""
-    out = list(lines)
     kind = kind or rnd.choice(kinds)
-    if kind in ("scope", "unscope", "hoist"):
-        return {"scope": _scope, "unscope": _unscope, "hoist": _hoist}[kind](out, lo, hi, rnd)
-    cand = [i for i in range(lo, hi + 1) if simple(out[i])]
-    if not cand:
-        return None
-    if kind == "swap":
-        pairs = [i for i in cand if i + 1 <= hi and simple(out[i + 1]) and indent(out[i]) == indent(out[i + 1])]
-        if not pairs:
-            return None
-        i = rnd.choice(pairs)
-        out[i], out[i + 1] = out[i + 1], out[i]
-    elif kind == "move":
-        i = rnd.choice(cand)
-        j = i + rnd.choice((-3, -2, 2, 3))
-        if not lo <= j <= hi or not all(simple(out[k]) and indent(out[k]) == indent(out[i])
-                                        for k in range(min(i, j), max(i, j) + 1)):
-            return None
-        out.insert(j, out.pop(i))
-    elif kind == "split":
-        ds = [(i, m) for i in cand for m in [DECL_INIT.match(out[i])]
-              if m and "const " not in out[i] and "&" not in m.group(2)]
-        if not ds:
-            return None
-        i, m = rnd.choice(ds)
-        out[i:i + 1] = [f"{m.group(1)}{m.group(2)}{m.group(3)};", f"{m.group(1)}{m.group(3)} = {m.group(4)};"]
-    elif kind == "merge":
-        ms = [(i, m) for i in cand for m in [DECL_BARE.match(out[i])]
-              if m and i + 1 <= hi and re.match(rf"^\s+{m.group(3)} = .+;\s*$", out[i + 1])]
-        if not ms:
-            return None
-        i, m = rnd.choice(ms)
-        out[i:i + 2] = [f"{m.group(1)}{m.group(2)}{out[i + 1].strip()}"]
-    else:
-        pat = COMMUTE if kind == "commute" else COMPARE
-        hits = [(i, m) for i in range(lo, hi + 1) for m in pat.finditer(out[i]) if "//" not in out[i][:m.start()]]
-        if not hits:
-            return None
-        i, m = rnd.choice(hits)
-        op = m.group(2) if kind == "commute" else FLIP[m.group(2)]
-        out[i] = out[i][:m.start()] + f"{m.group(3)} {op} {m.group(1)}" + out[i][m.end():]
+    if kind in RANDOM_ONLY:
+        return {"scope": _scope, "unscope": _unscope, "hoist": _hoist}[kind](list(lines), lo, hi, rnd)
+    cands = candidates(lines, lo, hi, kind)
+    return rnd.choice(cands) if cands else None
+
+
+def candidates(lines: list[str], lo: int, hi: int, kind: str) -> list[list[str]]:
+    """Every text that one change of this kind inside lines[lo..hi] makes."""
+    if kind in rewrites.ALL:
+        return rewrites.ALL[kind](lines, lo, hi)
+    cand = [i for i in range(lo, hi + 1) if simple(lines[i])]
+    out = []
+    for i in cand:
+        new = list(lines)
+        if kind == "swap":
+            if i + 1 <= hi and simple(lines[i + 1]) and indent(lines[i]) == indent(lines[i + 1]):
+                new[i], new[i + 1] = new[i + 1], new[i]
+                out.append(new)
+        elif kind == "move":
+            for j in (i - 3, i - 2, i + 2, i + 3):
+                if lo <= j <= hi and all(simple(lines[k]) and indent(lines[k]) == indent(lines[i])
+                                         for k in range(min(i, j), max(i, j) + 1)):
+                    moved = list(lines)
+                    moved.insert(j, moved.pop(i))
+                    out.append(moved)
+        elif kind == "split":
+            m = DECL_INIT.match(lines[i])
+            if m and "const " not in lines[i] and "&" not in m.group(2):
+                new[i:i + 1] = [f"{m.group(1)}{m.group(2)}{m.group(3)};", f"{m.group(1)}{m.group(3)} = {m.group(4)};"]
+                out.append(new)
+        elif kind == "merge":
+            m = DECL_BARE.match(lines[i])
+            if m and i + 1 <= hi and re.match(rf"^\s+{m.group(3)} = .+;\s*$", lines[i + 1]):
+                new[i:i + 2] = [f"{m.group(1)}{m.group(2)}{lines[i + 1].strip()}"]
+                out.append(new)
     return out
+
+
+def neighbours(lines: list[str], spans: list[tuple[int, int]], kinds: tuple[str, ...]):
+    """Every text one change away from `lines` within the spans, the cheapest kinds of change first."""
+    for kind in [k for k in FIRST_PASS if k in kinds]:
+        for lo, hi in spans:
+            yield from candidates(lines, lo, hi, kind)
 
 
 def _scope(out: list[str], lo: int, hi: int, rnd: random.Random) -> list[str] | None:
@@ -257,29 +281,60 @@ def _hoist(out: list[str], lo: int, hi: int, rnd: random.Random) -> list[str] | 
 
 
 def search(lines: list[str], addr: str, cost, iterations: int, rnd: random.Random,
-           name: str | None = None, kinds: tuple[str, ...] = KINDS) -> dict:
-    """Hill climbing over mutate(). `cost(lines)` returns (number, matched) or (None, False) for text that does
-    not build. Returns {start, best, matched, tries, built, lines} (lines: the match, else the best seen)."""
-    span = body_span(lines, addr, name)
+           name: str | None = None, kinds: tuple[str, ...] = KINDS, regions=None) -> dict:
+    """Every text one change from the start, then hill climbing over mutate(), `iterations` tries in all.
+    `cost(lines)` returns (number, matched) or (None, False) for text that does not build; `regions(lines)`
+    the spans a change may touch, the function's body first (default: the body alone). Returns {start, best,
+    matched, tries, built, lines} (lines: the match, else the best seen)."""
+    if regions is None:
+        def regions(ls):
+            span = body_span(ls, addr, name)
+            return [span] if span else []
     start, matched = cost(lines)
     row = {"start": start, "best": start, "matched": matched, "tries": 0, "built": 0, "lines": lines}
-    if span is None or start is None or matched:
-        row["note"] = "no body found" if span is None else "does not build" if start is None else "already matches"
+    if not regions(lines) or start is None or matched:
+        row["note"] = ("no body found" if not regions(lines) else "does not build" if start is None
+                       else "already matches")
         return row
-    lo, hi = span
-    cur, cur_cost = lines, start
+    known: dict[tuple, tuple] = {tuple(lines): (start, matched)}
+
+    def tried(new: list[str]) -> tuple[int | None, bool, bool]:
+        """(cost, matched, new to the search)"""
+        key = tuple(new)
+        if key in known:
+            return (*known[key], False)
+        known[key] = cost(new)
+        if known[key][0] is not None:
+            row["built"] += 1
+        return (*known[key], True)
     best, best_cost = lines, start
-    for n in range(1, iterations + 1):
+    n = 0
+    for new in neighbours(lines, regions(lines), kinds):
+        if n >= iterations:
+            break
+        c, ok, fresh = tried(new)
+        if not fresh:
+            continue
+        n += 1
         row["tries"] = n
+        if ok:
+            row.update(matched=True, best=0, lines=new)
+            return row
+        if c is not None and c < best_cost:
+            best, best_cost = new, c
+    cur, cur_cost = best, best_cost
+    while n < iterations:
+        n += 1
+        row["tries"] = n
+        spans = regions(cur)
+        lo, hi = spans[0] if len(spans) == 1 or rnd.random() < 0.6 else rnd.choice(spans[1:])
         new = mutate(cur, lo, hi, rnd, kinds=kinds)
         if new is None:
             continue
-        c, ok = cost(new)
+        c, ok, _ = tried(new)
         if c is None:
             continue
-        row["built"] += 1
         if c <= cur_cost:
-            hi += len(new) - len(cur)
             cur, cur_cost = new, c
             if c < best_cost:
                 best, best_cost = new, c
@@ -288,7 +343,6 @@ def search(lines: list[str], addr: str, cost, iterations: int, rnd: random.Rando
             return row
         if n % 60 == 0 and cur_cost > best_cost:
             cur, cur_cost = best, best_cost
-            hi = body_span(cur, addr)[1]
     row.update(best=best_cost, lines=best)
     return row
 
@@ -356,6 +410,12 @@ def merge_declarations(lines: list[str], addr: str, matches, name: str | None = 
                 lines, changed = trial, True
                 break
     return lines
+
+
+def changed_outside(orig: list[str], match: list[str], addr: str, name: str | None = None) -> bool:
+    """Whether `match` differs from `orig` anywhere but fn_<addr>'s body (in a helper it inlines)."""
+    a, b = body_span(orig, addr, name), body_span(match, addr, name)
+    return orig[:a[0]] != match[:b[0]] or orig[a[1] + 1:] != match[b[1] + 1:]
 
 
 def put_back(real: list[str], match: list[str], addr: str) -> tuple[list[str], int]:
@@ -483,6 +543,16 @@ def registers_only(src: Path) -> list[str]:
 
 
 def run(job: tuple) -> dict:
+    """_run(job), with an error turned into a row that says so: a StopIteration raised in a worker would
+    otherwise end the pool's result iterator, and every row after it would be lost without a word."""
+    try:
+        return _run(job)
+    except Exception as e:  # noqa: BLE001 - reported per function, the others go on
+        return {"file": job[1], "address": job[2], "seconds": 0, "checked": False, "start": None, "best": None,
+                "matched": False, "tries": 0, "built": 0, "note": f"error: {type(e).__name__}: {e}"[:60]}
+
+
+def _run(job: tuple) -> dict:
     version, path, addr, iterations, seed, kinds = job
     if "orig" not in _state:
         _init(version)
@@ -506,7 +576,11 @@ def run(job: tuple) -> dict:
 
     def matches(lines):
         return cost(lines)[1]
-    row = search(orig, addr, cost, iterations, random.Random(seed), name, kinds)
+
+    def regions(lines):
+        span = body_span(lines, addr, name)
+        return [span, *rewrites.helper_spans(lines, span)] if span else []
+    row = search(orig, addr, cost, iterations, random.Random(seed), name, kinds, regions)
     lines = row.pop("lines")
     if row["matched"] and not row.get("note"):
         lines = merge_declarations(minimise(orig, lines, matches), addr, matches, name)
@@ -515,6 +589,7 @@ def run(job: tuple) -> dict:
         out.write_text("\n".join(lines if header else unprepared(lines, src)), encoding="utf-8", newline="\n")
         row["changes"] = [d for d in difflib.unified_diff(orig, lines, lineterm="", n=0)
                           if d[:1] in "+-" and d[:3] not in ("+++", "---")]
+        row["outside"] = changed_outside(orig, lines, addr, name)
     return {"file": path, "address": addr, "seconds": round(time.time() - t0, 1), "checked": bool(strict),
             **({"header": f"include/{header[0]}"} if header else {}), **row}
 
@@ -533,6 +608,12 @@ def write_back(rows: list[dict]) -> None:
         crlf = b"\r\n" in raw
         real = raw.decode("utf-8").replace("\r\n", "\n").split("\n")
         match = (OUT / f"{r['address']}.cpp").read_text(encoding="utf-8").split("\n")
+        if r.get("outside"):  # a helper changed too: a draft is one function's file, so it is written whole
+            if not r["file"].startswith("drafts/"):
+                print(f"not written  {r['address']}  {r['file']}: the match changes a helper other functions "
+                      f"may use; build/permute/{r['address']}.cpp has it, put it in by hand and run check.py")
+                continue
+            real = match
         new, removed = put_back(real, match, r["address"])
         p.write_bytes(("\r\n" if crlf else "\n").join(new).encode("utf-8"))
         done.append(r["address"])
@@ -546,21 +627,31 @@ def write_back(rows: list[dict]) -> None:
             print(f"{len(lines) - len(keep)} rows of data/equivalence.csv removed (a match needs no verdict)")
 
 
-def targets(args) -> list[tuple[str, str | None]]:
-    """[(file relative to the repository, address or None for every registers-only function of the file)]."""
+def targets(args, index: list[dict] | None = None) -> list[tuple[str, str | None]]:
+    """[(file relative to the repository, address or None for every registers-only function of the file)].
+    With --drafts, the `registers or order` rows of drafts/INDEX.csv (`index`, read when None); with --drafts
+    and files named, only the rows of those files, whatever their difference."""
     out: list[tuple[str, str | None]] = []
+    named: list[tuple[str, str | None]] = []
+    for t in args.files:
+        m = re.fullmatch(r"(.+\.cpp):(?:0x)?([0-9a-fA-F]{10})", t)
+        path = Path(m.group(1) if m else t).resolve()
+        named.append((path.relative_to(ROOT).as_posix(), m.group(2).lower() if m else None))
     if args.drafts:
-        with (ROOT / "drafts" / "INDEX.csv").open(newline="", encoding="utf-8") as fh:
-            out += [(r["file"], r["address"][2:]) for r in csv.DictReader(fh) if r["difference"] == "registers or order"]
+        if index is None:
+            with (ROOT / "drafts" / "INDEX.csv").open(newline="", encoding="utf-8") as fh:
+                index = list(csv.DictReader(fh))
+        if not named:
+            out += [(r["file"], r["address"][2:]) for r in index if r["difference"] == "registers or order"]
+        for path, addr in named:
+            rows = [(r["file"], r["address"][2:]) for r in index if r["file"] == path]
+            out += [(path, addr)] if addr else rows or [(path, None)]
+        named = []
     if args.minor:
         r = subprocess.run(["git", "grep", "-l", "NON_MATCHING(minor)", "--", "src"], cwd=ROOT, capture_output=True,
                            text=True)
         out += [(p, None) for p in r.stdout.split() if p.endswith(".cpp")]
-    for t in args.files:
-        m = re.fullmatch(r"(.+\.cpp):(?:0x)?([0-9a-fA-F]{10})", t)
-        path = Path(m.group(1) if m else t).resolve()
-        out.append((path.relative_to(ROOT).as_posix(), m.group(2).lower() if m else None))
-    return out
+    return out + named
 
 
 def main() -> int:
@@ -568,7 +659,8 @@ def main() -> int:
     ap.add_argument("--version", required=True)
     ap.add_argument("files", nargs="*", help="FILE.cpp, or FILE.cpp:ADDR for one function")
     ap.add_argument("--minor", action="store_true", help="every NON_MATCHING(minor) file under src/")
-    ap.add_argument("--drafts", action="store_true", help="the `registers or order` rows of drafts/INDEX.csv")
+    ap.add_argument("--drafts", action="store_true",
+                    help="the `registers or order` rows of drafts/INDEX.csv; with files named, only their rows")
     ap.add_argument("--iterations", type=int, default=1500, help="tries per function (default 1500)")
     ap.add_argument("--jobs", type=int, default=8, help="functions in parallel (default 8)")
     ap.add_argument("--seed", type=int, default=1112)

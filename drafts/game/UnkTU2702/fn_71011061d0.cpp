@@ -6,6 +6,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
+#include "reflected/CCharClassReferenceBoneToCreateBoundingBoxTrack.h"
 #include "types.h"
 
 struct UnkVec3_l1061d0 {
@@ -78,7 +79,7 @@ void fn_71011061d0(UnkBoundsComponent* component, UnkAabb* aabb) {
         return;
     alignas(8) UnkVec3_l1061d0 pos = {owner->x, owner->y, owner->z};
     if (UnkAnimationComponent* animation = owner->animation) {
-        UnkTrackQuery query = {fn_7100c47708(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
         if (query.result)
             fn_710117364c(self->owner->field_0x228, &reinterpret_cast<UnkBoneRecord_l1061d0*>(query.result)->id,

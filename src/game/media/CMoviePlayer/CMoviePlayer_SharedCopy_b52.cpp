@@ -14,7 +14,7 @@ struct UnkSharedHandle_b52 {
     UnkShared_b52* ptr;
 };
 
-__attribute__((always_inline)) static inline void CopySharedHandle_b52(void* dst, const void* src) {
+static inline void CopySharedHandle_b52(void* dst, const void* src) {
     auto* self = static_cast<UnkSharedHandle_b52*>(dst);
     auto* other = static_cast<const UnkSharedHandle_b52*>(src);
     self->ptr = nullptr;
@@ -34,7 +34,7 @@ void fn_710021e2c8(void* dst, const void* src) { CopySharedHandle_b52(dst, src);
 
 // The assignment helpers (CType+0x48 and +0x50): unless both already hold the same object, take a
 // reference of the source's object (if any) and drop the one held; returns the handle.
-__attribute__((always_inline)) static inline void* AssignSharedHandle_b52(void* dst, const void* src) {
+static inline void* AssignSharedHandle_b52(void* dst, const void* src) {
     auto* self = static_cast<UnkSharedHandle_b52*>(dst);
     auto* other = static_cast<const UnkSharedHandle_b52*>(src);
     if (self != other) {

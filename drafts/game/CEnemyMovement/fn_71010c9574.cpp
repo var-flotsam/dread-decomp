@@ -13,6 +13,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreCantFallTrack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -169,7 +170,7 @@ struct UnkSegment_l0c9574 {
 
 static inline bool IgnoresCantFallTrack(UnkEnemyOwner_l0c9574* owner) {
     UnkAnimationComponent* animation = owner->animation;
-    return animation && fn_710117b348(animation, fn_7100d06b98());
+    return animation && fn_710117b348(animation, CCharClassIgnoreCantFallTrack::refl_GetClass());
 }
 
 static inline base::reflection::ReflectedObject* AsComponent(UnkPath_l0c9574* path) {

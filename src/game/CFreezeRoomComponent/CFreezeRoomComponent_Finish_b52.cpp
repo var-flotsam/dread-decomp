@@ -26,7 +26,7 @@ struct UnkFreezeRoom_b52 {
     CStrId id_0xc40;
 };
 
-__attribute__((always_inline)) static inline UnkEnvironmentManager* GetEnvironmentManager_b52() {
+static inline UnkEnvironmentManager* GetEnvironmentManager_b52() {
     if (!g_unk_7101d47368) {
         void* m = fn_71000839a0(0x4c8, 0x3f);
         fn_7100d8ced8(m);

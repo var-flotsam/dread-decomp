@@ -91,7 +91,7 @@ static inline void AddPoint(UnkTileOutline* outline, f32 x, f32 y) {
     point.x = x;
     point.y = y;
     point.z = 0.0f;
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3*>(&point));
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 // The same, through the caller's point.
@@ -99,7 +99,7 @@ static inline void AddPoint(UnkTileOutline* outline, UnkTilePoint& point, f32 x,
     point.x = x;
     point.y = y;
     point.z = 0.0f;
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3*>(&point));
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 // Appends a copy of the outline's point `i`.
@@ -109,7 +109,7 @@ static inline void AddPointOf(UnkTileOutline* outline, UnkTileOutline* from, s32
     point.x = e->x;
     point.y = e->y;
     point.z = e->z;
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3*>(&point));
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 // Sweeps a quarter circle of radius 800 from `origin` into `arc`, to the side `angles` picks, as far as

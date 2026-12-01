@@ -38,7 +38,7 @@ struct UnkHyperBeamBlockLife {
     UnkBlockListener listener;  // 0x3a0
 };
 
-static inline __attribute__((always_inline)) void Destroy(UnkHyperBeamBlockLife* self) {
+static inline void Destroy(UnkHyperBeamBlockLife* self) {
     self->vtable = &g_unk_7101a7ee28[2];
     UnkBlockListener* l = &self->listener;
     l->vtable = &g_unk_7101a77000[2];

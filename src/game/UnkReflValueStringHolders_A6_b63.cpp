@@ -20,7 +20,7 @@ struct UnkValueStringHolder_A6_b63 {
     CRntString inline_str;  // 0xf0
 };
 
-static inline __attribute__((always_inline)) void Destroy_A6_b63(UnkValueStringHolder_A6_b63*& self) {
+static inline void Destroy_A6_b63(UnkValueStringHolder_A6_b63*& self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101aa01f0) + 2;
     CRntString_Clear(&self->inline_str);
     CRntString_Destroy(&self->inline_str);

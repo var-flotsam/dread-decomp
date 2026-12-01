@@ -25,7 +25,7 @@ struct UnkGrappleUsed_A4_b76 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) UnkGrappleUsedValue_A4_b76* Find(const UnkProperty& property) {
+    UnkGrappleUsedValue_A4_b76* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

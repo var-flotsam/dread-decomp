@@ -45,7 +45,7 @@ struct UnkBeamBurstQuery_A2_b75 {
     u8 pad_0x31[3];
     u32 field_0x34;
 
-    __attribute__((always_inline)) void Init() {
+    void Init() {
         field_0x1c = 0;
         field_0x34 = 0;
         field_0x20 = 0;

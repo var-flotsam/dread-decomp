@@ -17,7 +17,7 @@ struct UnkBoneXformOwner_ovb0262h {
 };
 static_assert(__builtin_offsetof(UnkBoneXformOwner_ovb0262h, bones) == 0x138, "layout");
 
-__attribute__((always_inline)) static inline void SetIdentity_ovb0262h(UnkMatrix44* m) {
+static inline void SetIdentity_ovb0262h(UnkMatrix44* m) {
     // Zeroes everything, then sets the diagonal from the last element.
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;

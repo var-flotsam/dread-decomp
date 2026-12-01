@@ -14,7 +14,7 @@ struct UnkScenarioLists_b52 {
 };
 
 // Removes the first node holding `value` (as src/game_lo/fn_710070f240.cpp) and frees it.
-static inline __attribute__((always_inline)) void Remove(UnkScenarioList_b52& list, u64 value) {
+static inline void Remove(UnkScenarioList_b52& list, u64 value) {
     UnkScenarioList_b52::Node* node = list.head;
     for (; node; node = node->next) {
         if (node->value == value)
@@ -50,7 +50,7 @@ static inline __attribute__((always_inline)) void Remove(UnkScenarioList_b52& li
     list.allocator->Free(node);
 }
 
-static inline __attribute__((always_inline)) s32 IndexOf(const UnkScenarioList_b52& list, u64 value) {
+static inline s32 IndexOf(const UnkScenarioList_b52& list, u64 value) {
     u32 i = 0;
     for (UnkScenarioList_b52::Node* n = list.head; n; n = n->next, ++i)
         if (n->value == value)
@@ -58,7 +58,7 @@ static inline __attribute__((always_inline)) s32 IndexOf(const UnkScenarioList_b
     return -1;
 }
 
-static inline __attribute__((always_inline)) void Move(UnkScenarioList_b52& from, UnkScenarioList_b52& to, u64 value) {
+static inline void Move(UnkScenarioList_b52& from, UnkScenarioList_b52& to, u64 value) {
     Remove(from, value);
     if (IndexOf(to, value) < 0)
         to.PushBack(value);

@@ -111,7 +111,7 @@ void fn_7101167aec(CPlayerLifeComponent* self, UnkHit* hit) {
 
     if (hit->field_0x8 && hit->field_0x8->field_0x10) {
         UnkHitAnswer* answer = hit->field_0x8->field_0x10->field_0x240;
-        base::global::CFilePathStrId path(g_unk_7101d470e8);
+        base::global::CFilePathStrId path(g_empty_file_path_id);
         if (hit->field_0xd4 && (hit->field_0x1c != 2 || hit->field_0x18)) {
             f32 time = self->field_0x460;
             bool ready = time <= -0.001f || !(time < 0.2f);

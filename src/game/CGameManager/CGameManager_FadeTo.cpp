@@ -1,5 +1,5 @@
 // CGameManager unit: starts the curve at +0x650 from the current value (+0x6a4) towards `target`
-// over `duration` with the modifiers in g_unk_7101d58d10, takes the target at once when the duration
+// over `duration` with the modifiers in g_empty_rnt_string, takes the target at once when the duration
 // is 0, then runs fn_7100df6688. Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/UnkTimedCurve.h"
@@ -18,7 +18,7 @@ void fn_7100df6688(UnkGameManagerFade* self);
 
 void fn_7100df6c78(UnkGameManagerFade* self, f32 target, f32 duration) {
     UnkTimedCurve* curve = &self->curve;
-    fn_7100075f78(self->value, target, duration, curve, &g_unk_7101d58d10);
+    fn_7100075f78(self->value, target, duration, curve, &g_empty_rnt_string);
     if (duration == 0.0f)
         self->value = target;
     fn_7100df6688(self);

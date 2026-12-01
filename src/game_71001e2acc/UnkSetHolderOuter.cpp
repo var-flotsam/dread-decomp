@@ -23,7 +23,7 @@ struct UnkSetHolderInner {
     void* data;
 };
 
-inline inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
+inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
     return reinterpret_cast<UnkSetHolderOuter*>(reinterpret_cast<char*>(self) - 8);
 }
 

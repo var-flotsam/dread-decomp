@@ -18,7 +18,7 @@ struct UnkPatternStrId_b56a3 {
     union {
         StringPoolEntry* data;
     };
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -45,7 +45,7 @@ struct UnkLaunchPattern_b56a3 : UnkLaunchPatternBase_b56a3 {
 };
 
 template <u32 Pad>
-static inline __attribute__((always_inline)) void Destroy_b56a3(UnkLaunchPattern_b56a3<Pad>* self, void** vtable) {
+static inline void Destroy_b56a3(UnkLaunchPattern_b56a3<Pad>* self, void** vtable) {
     self->vtable = vtable;
     self->lists.Free();
     self->field_0xf0.Release();

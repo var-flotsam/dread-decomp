@@ -20,7 +20,7 @@ struct UnkLinkOwner {
     UnkFreedVector<void*> field_0x258;
     UnkFreedVector<void*> field_0x280;
 
-    __attribute__((always_inline)) ~UnkLinkOwner() {
+    ~UnkLinkOwner() {
         vtable = Vtable + 2;
         for (UnkLinked **p = links.data, **end = p + links.count; p != end; ++p)
             (*p)->owner = nullptr;
@@ -32,7 +32,7 @@ struct UnkLinkOwner {
 static_assert(__builtin_offsetof(UnkLinkOwner<nullptr>, field_0x280) == 0x280, "UnkLinkOwner layout");
 
 template <void** Vtable, u32 At, class Base = UnkGuiDisplayObject, void (*BaseDtor)(Base*) = fn_71011d8e90>
-__attribute__((always_inline)) static inline void Destroy(UnkLinkOwner<Vtable, At>* self) {
+static inline void Destroy(UnkLinkOwner<Vtable, At>* self) {
     self->~UnkLinkOwner();
     BaseDtor(reinterpret_cast<Base*>(self));
 }

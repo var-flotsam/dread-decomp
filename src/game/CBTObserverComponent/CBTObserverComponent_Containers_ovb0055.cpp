@@ -65,7 +65,7 @@ static_assert(sizeof(UnkBTObserverEntry_ovb0055) == 0x80, "UnkBTObserverEntry_ov
 
 using UnkBTObserverEntries_ovb0055 = base::global::CRntSmallDictionary<u32, UnkBTObserverEntry_ovb0055>;
 
-__attribute__((noinline)) void fn_7100ca720c(UnkBTObserverEntries_ovb0055* self) {
+void fn_7100ca720c(UnkBTObserverEntries_ovb0055* self) {
     if (self->values) {
         for (u64 i = 0; i < self->count; ++i)
             self->values[i].~UnkBTObserverEntry_ovb0055();
@@ -74,7 +74,7 @@ __attribute__((noinline)) void fn_7100ca720c(UnkBTObserverEntries_ovb0055* self)
 }
 
 // Constructs `self` from `other`, pointing other's back-pointing slots at `self`.
-__attribute__((noinline)) void fn_7100ca9380(UnkBTObserverEntry_ovb0055* self, UnkBTObserverEntry_ovb0055* other) {
+void fn_7100ca9380(UnkBTObserverEntry_ovb0055* self, UnkBTObserverEntry_ovb0055* other) {
     new (&self->links) base::global::CRntVector<void**>(0xf);
     new (&self->field_0x28) base::global::CRntVector<void*>(0xf);
     new (&self->field_0x50) base::global::CRntVector<void*>(0xf);
@@ -200,7 +200,7 @@ struct UnkObserverIdMap_ovb0055 {
     UnkObserverIdNode_ovb0055* head;  // 0x40
 };
 
-__attribute__((noinline)) void fn_7100ca7900(UnkObserverIdMap_ovb0055* self) {
+void fn_7100ca7900(UnkObserverIdMap_ovb0055* self) {
     if (self->count) {
         for (UnkObserverIdNode_ovb0055* node = self->head; node;) {
             UnkObserverIdNode_ovb0055* next = node->next;
@@ -623,7 +623,7 @@ struct UnkCallback_ac3184;
 struct UnkObserverGroupsBase_ovb0055 {
     UnkObserverIdMap_ovb0055 map;
 
-    __attribute__((always_inline)) ~UnkObserverGroupsBase_ovb0055() {
+    ~UnkObserverGroupsBase_ovb0055() {
         fn_7100ca7900(&map);
         reinterpret_cast<base::global::CRntVector<void*>*>(&map.buckets)->Free();
     }
@@ -633,7 +633,7 @@ struct UnkObserverGroupsBase_ovb0055 {
 struct UnkObserverGroups_ovb0055 : UnkObserverGroupsBase_ovb0055 {
     base::UnkBlockPool nodes;  // 0x48
 
-    __attribute__((always_inline)) ~UnkObserverGroups_ovb0055() {
+    ~UnkObserverGroups_ovb0055() {
         nodes.field_0x3c = true;
         fn_7100ca7900(&map);
         map.allocator = nullptr;
@@ -647,7 +647,7 @@ struct UnkObserverCallback_ovb0055 {
     void* object;
     void (*function)();
 
-    __attribute__((always_inline)) ~UnkObserverCallback_ovb0055() {
+    inline ~UnkObserverCallback_ovb0055() {
         if (link) {
             Release(link, &link);
             link = nullptr;
@@ -658,7 +658,7 @@ struct UnkObserverCallback_ovb0055 {
 };
 
 struct UnkObserverPairs_ovb0055 : base::UnkPairArrays {
-    __attribute__((always_inline)) ~UnkObserverPairs_ovb0055() {
+    ~UnkObserverPairs_ovb0055() {
         count = 0;
         if (values)
             allocator->Free(values);
@@ -668,7 +668,7 @@ struct UnkObserverPairs_ovb0055 : base::UnkPairArrays {
 };
 
 struct UnkObserverEntryPairs_ovb0055 : base::UnkPairArrays {
-    __attribute__((always_inline)) ~UnkObserverEntryPairs_ovb0055() {
+    ~UnkObserverEntryPairs_ovb0055() {
         fn_7100ca720c(reinterpret_cast<UnkBTObserverEntries_ovb0055*>(this));
         if (values)
             allocator->Free(values);

@@ -13,6 +13,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
+#include "reflected/CCharClassForceDefaultActionTrack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -107,7 +108,7 @@ inline bool IsNear(f32 value, f32 target, f32 tolerance) {
 
 // Lets go of the default action track before another track is requested.
 inline void ClearDefaultAction(UnkAnimationComponent* animation) {
-    UnkTrackQuery query = {fn_7100cfabc8(), nullptr, -1.0f};
+    UnkTrackQuery query = {CCharClassForceDefaultActionTrack::refl_GetClass(), nullptr, -1.0f};
     fn_710117b08c(animation, &query);
 }
 
@@ -185,7 +186,7 @@ void fn_71009aea30(UnkMagnetState_l9aea30* self, const UnkMessage_l9aea30* msg) 
         return;
     UnkTrackParams_ovb0021 transition = ReleaseTrack(self);
     if (transition.id == -1) {
-        UnkTrackQuery query = {fn_7100cfabc8(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassForceDefaultActionTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(self->owner->animation, &query);
         transition = fn_71009767f4(self->movement, true);
         if (transition.id == -1)

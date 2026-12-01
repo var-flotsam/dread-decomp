@@ -15,6 +15,8 @@
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassCheckFloorHitExtraDistanceTrack.h"
+#include "reflected/CCharClassForceDefaultActionTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -182,7 +184,7 @@ static inline u64 FallId() {
 }
 
 void fn_71009b25b0(UnkSamusState_l9b25b0* self, bool forced) {
-    UnkTrackQuery force = Query(fn_7100cfabc8());
+    UnkTrackQuery force = Query(CCharClassForceDefaultActionTrack::refl_GetClass());
     if (UnkAnimationComponent* animation = self->owner->animation)
         fn_710117b08c(animation, &force);
     if (!force.result && !forced)
@@ -238,7 +240,7 @@ void fn_71009b25b0(UnkSamusState_l9b25b0* self, bool forced) {
             }
         }
         params.transition = land;
-        if (fn_710117b348(self->owner->animation, fn_7100c0f318())) {
+        if (fn_710117b348(self->owner->animation, CCharClassCheckFloorHitExtraDistanceTrack::refl_GetClass())) {
             bool on_floor;
             {
                 // Whether there is a floor within 20 below the owner.

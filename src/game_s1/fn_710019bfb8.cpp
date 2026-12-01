@@ -23,7 +23,7 @@ struct UnkPooledPair_710019bfb8 {
     base::UnkStrIdMember id;
 };
 
-inline static inline void Destroy(UnkPooledPair_710019bfb8* self) {
+static inline void Destroy(UnkPooledPair_710019bfb8* self) {
     self->vtable = unk_7101a1e248 + 0x10;
     if (self->pooled_0x68) {
         fn_7100161b90(self->pooled_0x68);

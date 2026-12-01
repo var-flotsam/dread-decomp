@@ -130,6 +130,6 @@ void fn_7100a08d5c(UnkWeightPlatform_la08d5c* self) {
     self->delegate.function = CWeightActivatedPlatformSmartObjectComponent_SetDisabledByEmmyNearby;
     self->delegate.field_0x10 = false;
     fn_7100a0cfe8(&self->ids);
-    fn_7100066630(&self->key, &g_unk_7101d58d10);
+    fn_7100066630(&self->key, &g_empty_rnt_string);
     self->field_0x5a8 = false;
 }

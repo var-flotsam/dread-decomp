@@ -39,7 +39,7 @@ struct UnkLayerBase224 {
     char* vtable;
     u8 pad_0x8[0x78];
 
-    __attribute__((always_inline)) ~UnkLayerBase224() {
+    ~UnkLayerBase224() {
         fn_710019e82c(this);
     }
 };

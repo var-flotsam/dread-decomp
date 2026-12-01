@@ -1,6 +1,9 @@
 """tools/fakematch.py on small inline sources (no game data)."""
 
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 
 from tools.tests import _path  # noqa: F401
 import fakematch
@@ -43,7 +46,8 @@ class ScanTest(unittest.TestCase):
     def test_member_defined_in_its_struct(self):
         src = ("struct UnkQuery {\n    u32 a;\n    void Set(u32 v) {\n"
                "        __builtin_memcpy(&a, &v, 4);\n    }\n};\n")
-        self.assertEqual(kinds(src), [(4, "untyped-store", "UnkQuery::(member)")])
+        self.assertEqual(kinds(src), [(4, "fixed-store", "UnkQuery::(member)"),
+                                      (4, "untyped-store", "UnkQuery::(member)")])
 
     def test_inlining_attributes(self):
         src = ("__attribute__((flatten)) u32* fn_7100000100(Vec* v, u32 i) {\n    return &v->GrowAt(i);\n}\n"
@@ -81,11 +85,34 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(hits, [(3, "inlining", "Tip::(member)"), (6, "inlining", "fn_7100000100")])
 
     def test_the_string_id_tag_is_found_in_the_headers(self):
-        self.assertIn("StrIdInline", fakematch.header_tags())
+        self.assertEqual(fakematch.header_tags().get("StrIdInline"), "inlining")
+
+    def test_tags_of_a_header_s_explicit_specializations(self):
+        header = ("struct Pick {};\nstruct Other {};\nstruct Id {\n    template <class Tag>\n"
+                  "    Id(Tag, const Id& other);\n};\n"
+                  "template <>\ninline Id::Id(Pick, const Id& other) : p(other.p) {}\n"
+                  "template <> struct Traits<Other> {};\n"
+                  "inline void Plain(Other o) {}\n")
+        self.assertEqual(fakematch.form_tags([header]), {"Pick"})
+        self.assertEqual(fakematch.inline_tags([header]), set())
+
+    def test_building_a_form_tag_is_a_tag_hit(self):
+        src = ("struct Desc {\n    Id id;\n    template <class... T>\n"
+               "    explicit Desc(T... t) : id(t..., Empty()) {}\n};\n"
+               "void fn_7100000100() {\n    Desc d(Pick{});\n}\n"
+               "void fn_7100000200() {\n    Desc d;\n}\n"
+               "void fn_7100000300() {\n    Id a(Inline(), \"a\");\n}\n")
+        hits = [(h.line, h.kind, h.function) for h in
+                fakematch.scan_text("x.cpp", src, {"Pick": "tag", "Inline": "inlining"})]
+        self.assertEqual(hits, [(7, "tag", "fn_7100000100"), (13, "inlining", "fn_7100000300")])
+
+    def test_the_sound_path_copy_tag_is_found_in_the_headers(self):
+        self.assertEqual(fakematch.header_tags().get("UnkCopyByPointer"), "tag")
 
     def test_an_inlining_attribute_steers_the_headline(self):
         import progress
         self.assertIn("inlining", progress.STEERING)
+        self.assertIn("tag", progress.STEERING)
 
     def test_union_kinds(self):
         steer = ["s32 ref_count;", "CStrId id;", "void* object; u64 raw;", "A* owner; B* weak_owner;",
@@ -196,6 +223,81 @@ class ScanTest(unittest.TestCase):
                 fakematch.ROOT = old
                 fakematch._LOCAL_HELPERS.clear()
         self.assertEqual(hits, [(4, "barrier", "fn_7100000100", "Touch")])
+
+    def test_a_helper_with_a_form_of_its_own_passes_on_its_callees_forms(self):
+        # #810's gap: Both has a volatile of its own and calls Peek (a barrier); a caller of Both gets both kinds
+        src = ("static inline void Peek(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n"
+               "static inline u32 Both(Foo* f) {\n    volatile u32 k = f->kind;\n    Peek(k);\n    return k;\n}\n"
+               "void fn_7100000100(Foo* f) {\n    Use(Both(f));\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertIn((11, "barrier", "fn_7100000100", "Both"), hits)
+        self.assertIn((11, "volatile", "fn_7100000100", "Both"), hits)
+
+    def test_an_offset_helper_steers_its_callers(self):
+        # the review's example shape (CRotationalPlatformComponent's constructor): stores through At<T>(self, 0x..)
+        src = ("template <class T>\nstatic inline T& At(void* base, u64 offset) {\n"
+               "    return *reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);\n}\n"
+               "void fn_7100000100(Foo* self) {\n    At<void**>(self, 0x40) = nullptr;\n    At<u32>(self, 0x60) = 10;\n}\n"
+               "void fn_7100000200(Foo* self) {\n    self->count = 0;\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(3, "offset-helper", "At", None), (6, "offset-helper", "fn_7100000100", "At")])
+
+    def test_offset_helper_look_alikes(self):
+        # a function of the game that takes an offset is no helper; an inline function adding a local is none either
+        src = ("void* fn_7100000100(void* base, u64 offset) {\n    return reinterpret_cast<char*>(base) + offset;\n}\n"
+               "static inline Entry* EraseAt(Entry* base, const u32* it) {\n    u64 offset = *it * 0x18;\n"
+               "    return reinterpret_cast<Entry*>(reinterpret_cast<char*>(base) + offset);\n}\n"
+               "void fn_7100000200(Foo* self) {\n    Use(fn_7100000100(self, 0x40), EraseAt(self->items, &self->at));\n}\n")
+        self.assertEqual(kinds(src), [])
+
+    def test_offset_forms(self):
+        src = ("bool fn_7100000100(u8* self, Foo* other) {\n"
+               "    u32 a = reinterpret_cast<u8*>(other)[0x50c];\n"
+               "    u32 b = *reinterpret_cast<u32*>(self + 0x58);\n"
+               "    u8* raw = other->bytes;\n"
+               "    return self[0x146f9] && raw[0x10] && reinterpret_cast<char*>(other) + 0x1b00;\n}\n")
+        # the last is an offset cast already; the byte pointers beside it are the line's offset form
+        self.assertEqual(kinds(src), [(2, "offset-form", "fn_7100000100"), (3, "offset-form", "fn_7100000100"),
+                                      (5, "offset-cast", "fn_7100000100"), (5, "offset-form", "fn_7100000100")])
+
+    def test_offset_form_look_alikes(self):
+        src = ("u32 fn_7100000100(const char* name, const char* colon, Block* b, Foo* x, u32* p) {\n"
+               "    char text[0x80];\n"
+               "    Use(name[0], colon + 1, reinterpret_cast<Header*>(b) + 1, (u32*)p[4], text[0x10]);\n"
+               "    Use(reinterpret_cast<void**>(g_unk_7101a20f88 + 0x10), reinterpret_cast<T*>(x->items[2]));\n"
+               "    return fn_7100000200(reinterpret_cast<Ability*>(x)) - 3;\n}\n")
+        self.assertEqual(kinds(src), [])
+
+    def test_an_offset_cast_is_not_an_offset_form_too(self):
+        src = "u32 fn_7100000100(void* p) {\n    return *(u32*)((char*)p + 0x10);\n}\n"
+        self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])
+
+    def test_goto_needs_its_comment(self):
+        src = ("void fn_7100000100(Foo* f) {\n    if (!f)\n        goto done;\n"                     # 3: bare
+               "    // the original jumps over the second call\n    if (f->a)\n        goto done;\n"   # 6: above its if
+               "    // straight to the end\n    goto done;\n"                                          # 8: above
+               "    goto done;  // as the original\n"                                                 # 9: trailing
+               "done:\n    Use(f);\n}\n")
+        self.assertEqual([(ln, k) for ln, k, _ in kinds(src)],
+                         [(3, "goto"), (3, "goto-no-comment"), (6, "goto"), (8, "goto"), (9, "goto")])
+
+    def test_fixed_size_stores(self):
+        src = ("void fn_7100000100(Foo* self, const Foo& o) {\n"
+               "    __builtin_memset(&self->field_0x1c0, 0, 0x23);\n"
+               "    __builtin_memcpy(&self->pos, &o.pos, sizeof(self->pos));\n"
+               "    __builtin_memcpy(self->data, o.data, (u64)o.count * sizeof(u64));\n}\n"
+               "template <u64 N>\nvoid Copy(u8* bytes, const u8* other) {\n    __builtin_memcpy(bytes, other, N);\n}\n")
+        self.assertEqual([(ln, k) for ln, k, _ in kinds(src)],
+                         [(2, "fixed-store"), (2, "untyped-store"), (3, "fixed-store"), (3, "untyped-store"),
+                          (4, "untyped-store"), (8, "untyped-store")])
+
+    def test_the_new_kinds_steer_the_headline(self):
+        import progress
+        for k in ("offset-form", "offset-helper", "goto-no-comment"):
+            self.assertIn(k, progress.STEERING)
+        self.assertNotIn("goto", progress.STEERING)
+        self.assertNotIn("untyped-store", progress.STEERING)
+        self.assertEqual("fixed-store" in progress.STEERING, progress.COUNT_FIXED_STORES)
 
     def test_a_union_steers_the_headline(self):
         import progress
@@ -335,6 +437,41 @@ class UnsetInOriginal(unittest.TestCase):
     def test_no_declaration_line(self):
         self.assertFalse(fakematch.unset_in_original(self.LINES, None))
         self.assertFalse(fakematch.unset_in_original(self.LINES, 99))
+
+
+class ChangedFiles(unittest.TestCase):
+    """--base lists what the branch adds under src/, a file moved there from drafts/ included (PR #807)."""
+
+    def git(self, *args: str) -> str:
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false",
+                               *args], cwd=self.root, capture_output=True, text=True, check=True).stdout
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name).resolve()
+        self.git("init", "-q")
+        (self.root / "drafts").mkdir()
+        (self.root / "src" / "game").mkdir(parents=True)
+        (self.root / "drafts" / "Moved.cpp").write_text("void f(u64 n) {\n    asm(\"\" : \"+r\"(n));\n}\n")
+        (self.root / "src" / "game" / "Kept.cpp").write_text("void g() {}\n")
+        self.git("add", "-A")
+        self.git("commit", "-qm", "base")
+        self.git("tag", "base")
+        self.old, fakematch.ROOT = fakematch.ROOT, self.root
+
+    def tearDown(self):
+        fakematch.ROOT = self.old
+        self.tmp.cleanup()
+
+    def test_a_draft_moved_into_src_counts_as_added(self):
+        self.git("mv", "drafts/Moved.cpp", "src/game/Moved.cpp")
+        self.git("commit", "-qm", "promote")
+        self.assertEqual(fakematch.changed_files("base"), [self.root / "src" / "game" / "Moved.cpp"])
+
+    def test_a_file_moved_out_of_src_is_not_listed(self):
+        self.git("mv", "src/game/Kept.cpp", "drafts/Kept.cpp")
+        self.git("commit", "-qm", "demote")
+        self.assertEqual(fakematch.changed_files("base"), [])
 
 
 if __name__ == "__main__":

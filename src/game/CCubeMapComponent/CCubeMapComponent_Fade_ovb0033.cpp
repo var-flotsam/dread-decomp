@@ -225,7 +225,7 @@ static inline UnkCubeMapRes_ovb0033* AsRes(UnkCubeMapRes_ovb0033* res) {
     return res && IsRes(res) ? res : nullptr;
 }
 
-__attribute__((always_inline)) static inline const CFilePathStrId* EmptyPath(UnkEmptyPathSlot_ovb0033* slot) {
+static inline const CFilePathStrId* EmptyPath(UnkEmptyPathSlot_ovb0033* slot) {
     u8* storage = slot->path;
     u64* guard = &slot->guard;
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(guard), __ATOMIC_ACQUIRE) & 1), 0)) {

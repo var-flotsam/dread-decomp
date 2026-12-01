@@ -18,7 +18,7 @@ inline void MoveInto_b43a2(UnkOwnedPtr* dst, UnkOwnedPtr* src) {
 
 struct UnkOwnedPtrVector_b43a2 : base::global::CRntVector<UnkOwnedPtr> {};
 
-static inline __attribute__((always_inline)) void Erase_b43a2(UnkOwnedPtrVector_b43a2* self, const u32* index) {
+static inline void Erase_b43a2(UnkOwnedPtrVector_b43a2* self, const u32* index) {
     u32 at = *index;
     if (at < self->count) {
         u64 i = at;

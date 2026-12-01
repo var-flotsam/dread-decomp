@@ -80,7 +80,7 @@ struct UnkHearingStimulusMap {
 
     // Adds `def` under `key`, at the head of its bucket's chain (hashed by the definition's name) and
     // the tail of the list.
-    __attribute__((always_inline)) CHearingStimulusDef* Add(const CStrId& key, CHearingStimulusDef&& def) {
+    CHearingStimulusDef* Add(const CStrId& key, CHearingStimulusDef&& def) {
         UnkHearingStimulusNode** slot = nullptr;
         if (field_0x18) {
             const char* raw = reinterpret_cast<const char*>(def.sId.data);

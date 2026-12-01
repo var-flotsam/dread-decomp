@@ -10,7 +10,7 @@ void fn_71010ce104(UnkSmMachine_A5_b73* machine, f32 dt) {
     if (machine->pending != none) {
         u32 id = machine->pending;
         if (id <= 6)
-            SwitchState_A5_b73<none, false>(machine, id, machine->current);
+            SwitchState_A5_b73<none>(machine, id, machine->current);
     }
     u32 i = 0;
     while (UnkSmState_A5_b73* current = machine->current) {
@@ -19,7 +19,7 @@ void fn_71010ce104(UnkSmMachine_A5_b73* machine, f32 dt) {
             break;
         u32 id = machine->pending;
         if (id <= 6)
-            SwitchState_A5_b73<none, false>(machine, id, machine->current);
+            SwitchState_A5_b73<none>(machine, id, machine->current);
         if (i++ > 8)
             break;
     }

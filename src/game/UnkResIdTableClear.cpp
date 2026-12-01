@@ -11,7 +11,7 @@ struct UnkResIdTable {  // the head of a larger object
     UnkStrIdMember* ids;
     u32 count;
 };
-__attribute__((always_inline)) static inline void Clear(UnkResIdTable* self) {
+static inline void Clear(UnkResIdTable* self) {
     if (self->ids && self->count)
         for (u64 i = 0; i < self->count; ++i)
             self->ids[i].~UnkStrIdMember();

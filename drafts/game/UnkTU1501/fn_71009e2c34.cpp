@@ -11,6 +11,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassAllowConvertFromMorphBallDisplacementTrack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -191,7 +192,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
 
     if (self->displacement != 0.0f) {
         UnkAnimationComponent* animation = self->owner->animation;
-        if (animation && fn_710117b348(animation, fn_7100bf1128())) {
+        if (animation && fn_710117b348(animation, CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_GetClass())) {
             f32 total = self->displacement;
             f32 step = total * 0.2f;
             self->displaced += step;

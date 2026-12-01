@@ -195,7 +195,7 @@ inline void Copy2D(CVector2D* to, const CVector2D& from) {
 // Adds a point of the plane to the pool's outline.
 inline void AddOutlinePoint(UnkShockWavePoolOutline* outline, const CVector2D& p) {
     UnkVec3f point(p.x, p.y, 0.0f);
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3*>(&point));
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 // The segment's slope: the angle between its normal and the up axis.

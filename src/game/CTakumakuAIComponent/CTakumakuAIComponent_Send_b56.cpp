@@ -44,7 +44,7 @@ struct UnkTakumakuAI_b56a3 {
     UnkTakumakuTimer_b56a3 timer;  // 0x146c8
 };
 
-static inline __attribute__((always_inline)) bool Send_b56a3(UnkAnimationComponent* target, u64 hash) {
+static inline bool Send_b56a3(UnkAnimationComponent* target, u64 hash) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;

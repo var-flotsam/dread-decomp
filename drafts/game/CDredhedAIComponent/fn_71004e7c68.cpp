@@ -13,6 +13,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "reflected/CCharClassMagnetSpiderPoseTrack.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -137,7 +138,7 @@ void fn_71004e7c68(UnkDredhedAI_l4e7c68* self, UnkDredhedSpeeds_l4e7c68* speeds)
     fn_7101106ae8(self, speeds);
     if (UnkActor* target = Target(self)) {
         if (void* anim = target->field_0x220) {
-            if (fn_710117b348(static_cast<UnkAnimationComponent*>(anim), fn_7100c3bf3c()))
+            if (fn_710117b348(static_cast<UnkAnimationComponent*>(anim), CCharClassMagnetSpiderPoseTrack::refl_GetClass()))
                 return;
         }
         if (target->field_0x208 && fn_71009e12d0(target->field_0x208)) {

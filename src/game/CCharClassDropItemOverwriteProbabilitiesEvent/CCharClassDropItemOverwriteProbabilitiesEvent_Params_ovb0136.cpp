@@ -93,7 +93,7 @@ struct UnkStruct_0x28;
 struct UnkCopiedId_ovb0136 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkCopiedId_ovb0136& operator=(const UnkCopiedId_ovb0136& other) {
+    UnkCopiedId_ovb0136& operator=(const UnkCopiedId_ovb0136& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
             StringPool* pool = g_string_pool;

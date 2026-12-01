@@ -53,8 +53,8 @@ inline void base::UnkIdValueTraits<UnkIdValueVecTag_b43a3<g_unk_7101cab400>>::pu
 }
 
 template <char* Vtable>
-static inline __attribute__((always_inline)) void CopyConstruct_b43a3(UnkIdValueVec_b43a3<Vtable>* self,
-                                                                      const UnkIdValueVec_b43a3<Vtable>* other) {
+static inline void CopyConstruct_b43a3(UnkIdValueVec_b43a3<Vtable>* self,
+                                       const UnkIdValueVec_b43a3<Vtable>* other) {
     using Traits = base::UnkIdValueTraits<UnkIdValueVecTag_b43a3<Vtable>>;
     self->data = nullptr;
     self->count = 0;

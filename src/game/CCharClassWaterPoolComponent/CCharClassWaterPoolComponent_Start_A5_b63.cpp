@@ -52,7 +52,7 @@ struct UnkWaterPool_A5_b63 {
 };
 
 // Takes the handle's value from the source (state 1 -> 2).
-__attribute__((always_inline)) static inline void Resolve_A5_b63(UnkWaterEntry_A5_b63* entry) {
+static inline void Resolve_A5_b63(UnkWaterEntry_A5_b63* entry) {
     UnkRef fresh = fn_7100353be8(entry->source);
     fn_710031d208(&entry->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
 }

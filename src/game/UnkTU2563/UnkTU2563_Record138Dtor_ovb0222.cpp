@@ -17,7 +17,7 @@ using base::global::StringPool;
 struct UnkPolyElemDtor_ovb0222 {
     void** vtable;
     u8 unk_0x8[0x18];
-    __attribute__((always_inline)) ~UnkPolyElemDtor_ovb0222() {
+    ~UnkPolyElemDtor_ovb0222() {
         reinterpret_cast<void (*)(UnkPolyElemDtor_ovb0222*)>(vtable[1])(this);
     }
 };
@@ -27,7 +27,7 @@ struct UnkItemDtor_ovb0222 {
     void** vtable;
     base::global::CRntVector<UnkPolyElemDtor_ovb0222> elems;
     u8 unk_0x30[0x20];
-    __attribute__((always_inline)) ~UnkItemDtor_ovb0222() {
+    ~UnkItemDtor_ovb0222() {
         vtable = g_unk_7101cac938 + 2;
         elems.Free();
     }

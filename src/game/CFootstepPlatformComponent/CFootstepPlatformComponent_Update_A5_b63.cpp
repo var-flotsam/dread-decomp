@@ -49,7 +49,7 @@ struct UnkFootstepPlatform_A5_b63 {
     base::UnkRefHandle handle;  // 0x80
 };
 
-__attribute__((always_inline)) static inline void Resolve_A5_b63(UnkFootstepPlatform_A5_b63* self) {
+static inline void Resolve_A5_b63(UnkFootstepPlatform_A5_b63* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);

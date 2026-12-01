@@ -39,7 +39,7 @@ struct UnkUnit1055Object_b66a4 {
     UnkNodeAllocator_b66a4* allocator;  // 0x30
 };
 
-static inline __attribute__((always_inline)) void Release_b66a4(UnkRefCounted_b66a4* p) {
+static inline void Release_b66a4(UnkRefCounted_b66a4* p) {
     if (--p->ref_count == 0)
         p->vf_0x10();
 }

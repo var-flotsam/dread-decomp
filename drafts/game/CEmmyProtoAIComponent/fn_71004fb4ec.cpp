@@ -17,6 +17,7 @@
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
+#include "reflected/CEmmyFloorSlideCameraCtrl.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -125,7 +126,7 @@ void fn_71004fb4ec(UnkEmmyProtoAI_l4fb4ec* self, bool on) {
     } else {
         UnkCameraCtrl* ctrl = fn_71010e389c(fn_7100defcec(g_unk_7101d47310),
                                             const_cast<base::global::CStrId*>(&FloorSlideCameraId()));
-        if (ctrl && ctrl->vf_0x0() == fn_71007d2ff4())
+        if (ctrl && ctrl->vf_0x0() == CEmmyFloorSlideCameraCtrl::refl_GetClass())
             static_cast<UnkFloorSlideCameraCtrl_l4fb4ec*>(ctrl)->done = true;
         Slots(g_unk_7101d47310)->field_0x720 = self;
         Slots(g_unk_7101d47310)->field_0x728 = fn_71004fd854;

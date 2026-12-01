@@ -50,7 +50,7 @@ using base::global::CStrId;
 struct UnkWeakTarget;
 
 template <class T, u64 Size, void (*Ctor)(T*)>
-__attribute__((always_inline)) static inline T* Singleton_b0161(T*& instance) {
+static inline T* Singleton_b0161(T*& instance) {
     if (!instance) {
         T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
         Ctor(p);

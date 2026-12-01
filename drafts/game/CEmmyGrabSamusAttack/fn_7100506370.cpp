@@ -24,6 +24,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/lua_lib.h"
 #include "game_s2/UnkChargeComponent.h"
+#include "reflected/CCharClassEmmyGrabOnlyImpactTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -131,7 +132,7 @@ static inline UnkEmmyAIState_l506370* EmmyState(UnkActor* owner) {
 // Whether the character class plays CCharClassEmmyGrabOnlyImpactTrack.
 static inline bool IsGrabOnlyImpact(UnkActor* owner) {
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
-    return animation && fn_710117b348(animation, fn_7100c15fd8());
+    return animation && fn_710117b348(animation, CCharClassEmmyGrabOnlyImpactTrack::refl_GetClass());
 }
 
 // The grab tunables (g_unk_71726e0aa8) as far as read here.

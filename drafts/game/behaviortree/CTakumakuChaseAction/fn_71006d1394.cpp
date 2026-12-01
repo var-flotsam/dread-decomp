@@ -15,6 +15,8 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
+#include "reflected/CCharClassTakumakuIgnoreJumpbackTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -219,7 +221,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
         return 6;
 
     s32 point = ai->point;
-    bool tracking = point >= 0 && !fn_710117b348(animation, fn_7100c526a8());
+    bool tracking = point >= 0 && !fn_710117b348(animation, CCharClassTakumakuIgnoreJumpbackTrack::refl_GetClass());
     UnkTakumakuCharClass_l6d1394* charclass = self->charclass;
     u32 count = ai->point_count;
     if (ai->SegmentCount() == 0 || !tracking)
@@ -286,7 +288,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
         UnkPointTarget_l6d1394 point_target;
         point_target.pos = goal;
         point_target.vtable = g_unk_7101a25b60 + 2;
-        params.SetTarget(fn_7100701c54(), &point_target);
+        params.SetTarget(CAIGotoPointNavigationState::SPointTarget::refl_GetClass(), &point_target);
         params.field_0x3f = false;
         params.field_0x40 = true;
         params.field_0x14 = true;

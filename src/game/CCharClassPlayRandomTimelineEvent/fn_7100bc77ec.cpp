@@ -32,7 +32,7 @@ struct UnkModeCondition {
     u8 unk_0x0[Offset];
     s32 mode;
 
-    __attribute__((always_inline)) bool Matches(const s32& value) const {
+    bool Matches(const s32& value) const {
         switch (mode) {
         case 1:
             if (value != 1)

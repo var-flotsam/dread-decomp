@@ -181,7 +181,7 @@ bool fn_7100ac3efc(UnkProjectileUpdate_ovb0046* self, void* arg) {
         if (!CProjectileMovement_CheckDestroyOnImpactSpeedBooster(self, self->field_0x528))
             return true;
         self->vf_0x348(self->field_0x53c, Ptr(((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(self->field_0x548)),
-                       g_unk_710164b89c, &g_unk_7101d470e8);
+                       g_unk_710164b89c, &g_empty_file_path_id);
     }
     fn_7100232c68(self->owner);
     return true;

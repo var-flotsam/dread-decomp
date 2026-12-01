@@ -9,20 +9,20 @@
 
 using base::reflection::UnkReflValue;
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;
 }
 
-static inline __attribute__((always_inline)) void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
+static inline void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     return ArgPtr_A5_b69(arg);
 }
 
-static inline __attribute__((always_inline)) void Request_A5_b69(UnkInputComponent* self, bool enable, bool reset,
-                                                                 void* arg) {
+static inline void Request_A5_b69(UnkInputComponent* self, bool enable, bool reset,
+                                  void* arg) {
     if (reset)
         fn_7100872268(self);
     if (enable)

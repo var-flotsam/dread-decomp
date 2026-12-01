@@ -131,6 +131,73 @@ class Table(unittest.TestCase):
         self.assertNotEqual(equiv_test.digest(code, a), equiv_test.digest(code, c))
 
 
+class DigestByAddress(unittest.TestCase):
+    """The "a1" digest records the address a relocation's symbol stands for, not its spelling."""
+
+    code = words(0x94000000, 0xD65F03C0)   # bl <relocated>; ret
+
+    def setUp(self):
+        from unittest import mock
+        from dread import global_names, names
+        # made-up maps: CFoo::Bar is fn_7100000100's name, g_foo is g_unk_7100000900's
+        fn = names.SymbolNormaliser([{"address": "0x7100000100", "name": "CFoo::Bar"}])
+        gl = global_names.GlobalNames([{"address": "0x7100000900", "name": "g_foo"}])
+        patcher = mock.patch.object(names, "normalise_symbol", lambda s: gl.normalise(fn(s)))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def call(self, symbol, addend=0):
+        from types import SimpleNamespace as R
+        return {0: R(type=283, symbol=symbol, addend=addend, section=False, data=None)}
+
+    def d(self, symbol, addend=0):
+        return equiv_test.digest(self.code, self.call(symbol, addend))
+
+    def test_the_address_a_symbol_stands_for(self):
+        a = equiv_test.symbol_address
+        self.assertEqual(a("fn_7100000100"), 0x7100000100)
+        self.assertEqual(a("g_unk_7100000900"), 0x7100000900)
+        self.assertEqual(a("_Z13fn_7100000100P13UnkReflObject"), 0x7100000100)
+        self.assertEqual(a("_ZNK13UnkReflObject13fn_7100000100Ev"), 0x7100000100)   # a const member
+        self.assertEqual(a("_ZN2ns16g_unk_7100000900E"), 0x7100000900)
+        self.assertIsNone(a("_ZN13fn_7100000100I3FooE3BarEv"))   # its own name is Bar, not the placeholder
+        self.assertIsNone(a("_ZTV13UnkReflObject"))
+        self.assertIsNone(a("memcpy"))
+
+    def test_a_type_rename_leaves_the_digest_as_it_was(self):
+        # a parameter's type, then the class of a member placeholder, renamed tree-wide
+        self.assertEqual(self.d("_Z13fn_7100000100P13UnkReflObject"), self.d("_Z13fn_7100000100P15ReflectedObject"))
+        self.assertEqual(self.d("_ZN12UnkReflValue13fn_7100000100Ev"), self.d("_ZN11CTypedValue13fn_7100000100Ev"))
+        # a named callee whose parameter type is renamed: normalised to its placeholder, then its address
+        self.assertEqual(self.d("_ZN4CFoo3BarEP13UnkReflObject"), self.d("_ZN4CFoo3BarEP15ReflectedObject"))
+        self.assertEqual(self.d("_ZN4CFoo3BarEP13UnkReflObject"), self.d("fn_7100000100"))
+        # the legacy digest did change: the case the "a1" format fixes
+        self.assertNotEqual(equiv_test.legacy_digest(self.code, self.call("_Z13fn_7100000100P13UnkReflObject")),
+                            equiv_test.legacy_digest(self.code, self.call("_Z13fn_7100000100P15ReflectedObject")))
+
+    def test_another_callee_or_global_changes_the_digest(self):
+        self.assertNotEqual(self.d("_Z13fn_7100000100P13UnkReflObject"), self.d("_Z13fn_7100000200P13UnkReflObject"))
+        self.assertNotEqual(self.d("g_unk_7100000900"), self.d("g_unk_7100000a00"))
+        self.assertNotEqual(self.d("fn_7100000100", 0), self.d("fn_7100000100", 4))
+        self.assertNotEqual(self.d("memcpy"), self.d("memmove"))   # a symbol with no address counts as spelled
+
+    def test_a_renamed_function_and_a_named_global_normalise_as_before(self):
+        self.assertEqual(self.d("_ZN4CFoo3BarEv"), self.d("_Z13fn_7100000100v"))
+        self.assertEqual(self.d("g_foo"), self.d("g_unk_7100000900"))
+        legacy = equiv_test.legacy_digest
+        self.assertEqual(legacy(self.code, self.call("_ZN4CFoo3BarEv")), legacy(self.code, self.call("_ZN4CFoo13fn_7100000100Ev")))
+        self.assertEqual(legacy(self.code, self.call("g_foo")), legacy(self.code, self.call("g_unk_7100000900")))
+
+    def test_a_legacy_row_stays_current_until_rehashed(self):
+        relocs = self.call("_Z13fn_7100000100P13UnkReflObject")
+        row = {"address": "0x7100000100", "digest": equiv_test.legacy_digest(self.code, relocs), "verdict": "pass",
+               "rules": str(equiv_test.RULES), "detail": ""}
+        both = equiv_test.digests(self.code, relocs)
+        self.assertTrue(equiv_test.current(row, both))
+        self.assertTrue(equiv_test.digest(self.code, relocs).startswith(equiv_test.DIGEST + ":"))
+        self.assertTrue(equiv_test.current({**row, "digest": both[0]}, both))
+        self.assertFalse(equiv_test.current(row, both[0]))   # the legacy digest is never an "a1" one
+
 class Stale(unittest.TestCase):
     """tools/check.py fails a `pass` row that no longer describes the tree."""
 

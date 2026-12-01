@@ -73,7 +73,7 @@ struct UnkGrowArray_ovb0092 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 n) {
+    void Reallocate(u32 n) {
         T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
         if (T* old = data) {
             T* dst = p;
@@ -106,7 +106,7 @@ struct UnkGrowArray_ovb0092 {
         return data[index];
     }
 
-    __attribute__((always_inline)) void PushBack(const T& value) {
+    void PushBack(const T& value) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;
@@ -175,7 +175,7 @@ found:
 }
 
 // The mark record at `index`, growing the array to reach it.
-__attribute__((noinline)) UnkLockonEntry_ovb0092* fn_7100319aec(UnkLockonMarks_ovb0092* entries, u32 index) {
+UnkLockonEntry_ovb0092* fn_7100319aec(UnkLockonMarks_ovb0092* entries, u32 index) {
     return &entries->At(index);
 }
 

@@ -11,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
+#include "reflected/CCharClassFloorSlideRunTurnTrack.h"
 #include "types.h"
 
 struct UnkDesc_SpitSend;
@@ -101,7 +102,7 @@ struct UnkGroundEvent_l99d420 {
 bool fn_710099d420(UnkGroundState_l99* self, const UnkGroundEvent_l99d420* event) {
     if (!event->source || event->kind != 1 || event->source->state->busy != 0)
         return false;
-    if (!fn_710117b348(self->owner->animation, fn_7100c1bda8()))
+    if (!fn_710117b348(self->owner->animation, CCharClassFloorSlideRunTurnTrack::refl_GetClass()))
         return fn_710117b348(self->owner->animation, fn_7100cf2ae8()) &&
                fn_710117b348(self->owner->animation, fn_7100cf25d8());
 

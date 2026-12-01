@@ -90,7 +90,7 @@ struct UnkTriggerComponent_ovb0067 {
 };
 
 // The text of a string id, counting the use.
-static inline __attribute__((always_inline)) const CRntString* UseText(UnkTriggerName_ovb0067* const& id) {
+static inline const CRntString* UseText(UnkTriggerName_ovb0067* const& id) {
     ++id->uses;
     return reinterpret_cast<const CRntString*>(id->text);
 }

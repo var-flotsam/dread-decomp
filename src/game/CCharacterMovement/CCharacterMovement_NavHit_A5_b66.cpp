@@ -11,7 +11,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 
-__attribute__((always_inline)) static inline CVector3D Position_A5_b66(UnkActor* actor) {
+static inline CVector3D Position_A5_b66(UnkActor* actor) {
     f32 x = actor->field_0x44;
     f32 y = actor->field_0x54;
     f32 z = actor->field_0x64;

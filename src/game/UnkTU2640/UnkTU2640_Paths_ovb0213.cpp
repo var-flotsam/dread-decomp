@@ -24,7 +24,7 @@ using base::global::StringPool;
 // A file-path id, released in two steps.
 struct UnkRecPath_b0213 : base::global::FilePathStrIdBase {
     // The empty path (as CFilePathStrId's default constructor).
-    __attribute__((always_inline)) UnkRecPath_b0213() {
+    UnkRecPath_b0213() {
         data = nullptr;
         if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
@@ -67,7 +67,7 @@ struct UnkPathRecordVec_b0213 {
 struct UnkPathRecordVec_b56;
 void fn_7100f86020(UnkPathRecordVec_b56* self, u32 n);
 
-__attribute__((always_inline)) static inline void Reserve(UnkPathRecordVec_b0213* self, u32 n) {
+static inline void Reserve(UnkPathRecordVec_b0213* self, u32 n) {
     fn_7100f86020(reinterpret_cast<UnkPathRecordVec_b56*>(self), n);
 }
 
@@ -212,7 +212,7 @@ struct UnkPathGroup_b0213 {
         return *this;
     }
 
-    __attribute__((always_inline)) ~UnkPathGroup_b0213() {
+    inline ~UnkPathGroup_b0213() {
         ids.Free();
         entries.Free();
     }
@@ -229,7 +229,7 @@ void fn_71010017f4(UnkElemArray<UnkElem78>* array) {
 }
 
 // Grows the array to n groups, moving the old ones over.
-__attribute__((noinline)) void fn_710100147c(UnkElemArray<UnkElem78>* array, u32 n) {
+void fn_710100147c(UnkElemArray<UnkElem78>* array, u32 n) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkPathGroup_b0213>*>(array);
     if (self->capacity < n) {
         auto* p = static_cast<UnkPathGroup_b0213*>(
@@ -346,7 +346,7 @@ struct UnkNodeMap_b0213 {
     char* tail;  // 0x38
     char* head;  // 0x40
 
-    __attribute__((always_inline)) ~UnkNodeMap_b0213() {
+    ~UnkNodeMap_b0213() {
         if (count) {
             for (char* n = head; n;) {
                 char* next = *reinterpret_cast<char**>(n + 0x38);
@@ -642,7 +642,7 @@ struct UnkIdArrayAssign_b0213 {
     CStrId id;
     UnkElemArray<UnkElem78> items;
 
-    __attribute__((always_inline)) UnkIdArrayAssign_b0213& operator=(const UnkIdArrayAssign_b0213& other) {
+    inline UnkIdArrayAssign_b0213& operator=(const UnkIdArrayAssign_b0213& other) {
         id = other.id;
         if (this != &other) {
             fn_71010017f4(&items);

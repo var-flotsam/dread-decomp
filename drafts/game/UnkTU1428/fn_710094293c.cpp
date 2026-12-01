@@ -222,7 +222,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
 
     if (!fn_7100df5a4c(g_unk_7101d47310)) {
         UnkBallBone_293c* control = FindBone(self);
-        UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkMatrix44&>(angles));
+        UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(angles));
         fn_71002e28d0(control, &rotation);
         fn_71002d60c4(reinterpret_cast<UnkLegNode*>(control), 1.0f);
     }

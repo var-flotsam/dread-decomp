@@ -48,7 +48,7 @@ struct UnkFogTransA2_b0196 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) void* CopyA(T* self, const T* other) {
+static inline void* CopyA(T* self, const T* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
         Assign(self->field_0x4, other->field_0x4);
@@ -97,7 +97,7 @@ struct UnkFogTransB2_b0196 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) void* CopyB(T* self, const T* other) {
+static inline void* CopyB(T* self, const T* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
         Assign(self->field_0x4, other->field_0x4);
@@ -195,10 +195,10 @@ using UnkVFogElem_b0196 = base::UnkStrIdValueElem<UnkVFogTag_b0196, UnkVFogValue
 using UnkFogVec_b0196 = base::global::CRntVector<UnkFogElem_b0196>;
 using UnkVFogVec_b0196 = base::global::CRntVector<UnkVFogElem_b0196>;
 
-__attribute__((noinline)) void fn_7100f799b0(void* v, u32 n) {
+void fn_7100f799b0(void* v, u32 n) {
     base::Resize2_b0196(static_cast<UnkFogVec_b0196*>(v), n);
 }
-__attribute__((noinline)) void fn_7100f7a7c8(void* v, u32 n) {
+void fn_7100f7a7c8(void* v, u32 n) {
     base::Resize2_b0196(static_cast<UnkVFogVec_b0196*>(v), n);
 }
 

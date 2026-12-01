@@ -65,7 +65,7 @@ struct UnkSetArray {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) UnkCallbackSet_7101a20950* MoveTo(u32 new_capacity) {
+    UnkCallbackSet_7101a20950* MoveTo(u32 new_capacity) {
         UnkCallbackSet_7101a20950* p = static_cast<UnkCallbackSet_7101a20950*>(
             allocator->Allocate((u64)new_capacity * sizeof(UnkCallbackSet_7101a20950), 8, flags));
         if (data) {

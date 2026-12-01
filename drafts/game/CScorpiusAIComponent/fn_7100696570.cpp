@@ -6,6 +6,7 @@
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassScorpiusAvoidMediumHeadPositionTrack.h"
 #include "types.h"
 
 extern const u64 g_unk_710164a5e0;
@@ -56,7 +57,7 @@ bool fn_7100696570(UnkScorpiusAI_l696570* self) {
         UnkAnimationComponent* animation = owner->animation;
         if (!animation)
             return false;
-        if (!fn_710117b348(animation, fn_7100c4ad78()))
+        if (!fn_710117b348(animation, CCharClassScorpiusAvoidMediumHeadPositionTrack::refl_GetClass()))
             return false;
         if (p->state != 2)
             return false;

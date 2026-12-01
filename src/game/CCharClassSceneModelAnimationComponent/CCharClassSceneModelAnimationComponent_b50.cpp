@@ -48,7 +48,7 @@ struct UnkEntryBody_b50a5 {
     alignas(16) u8 buffer[0x20];
     UnkDeleterCallable_b50a5* deleter;
 
-    __attribute__((always_inline)) void CallDeleter(void* arg) {
+    void CallDeleter(void* arg) {
         if (!deleter)
             fn_71009f2970();
         deleter->Call(&arg);

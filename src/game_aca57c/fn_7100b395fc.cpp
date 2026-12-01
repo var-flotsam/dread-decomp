@@ -39,7 +39,7 @@ struct UnkNameHolder {
     ~UnkNameHolder() { CRntString_Clear(&name); }
 };
 
-inline static inline void SetVtable(void* self, void** vtable) {
+static inline void SetVtable(void* self, void** vtable) {
     *reinterpret_cast<void***>(self) = vtable + 2;
 }
 

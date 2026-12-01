@@ -42,20 +42,20 @@ UnkGuiParams_gdo* fn_71011ce0d8(UnkGuiDisplayObject* self);
 UnkGuiParams_gdo* fn_71011ce24c(UnkGuiDisplayObject* self);
 
 template <class T>
-static inline __attribute__((always_inline)) T PickArg_gdo(UnkValueSource_gdo* src) {
+static inline T PickArg_gdo(UnkValueSource_gdo* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<T*>(src->holder);
     return *reinterpret_cast<T*>(src);
 }
 
-static inline __attribute__((always_inline)) UnkResult_0x18_gdo Done_gdo() {
+static inline UnkResult_0x18_gdo Done_gdo() {
     UnkResult_0x18_gdo result = {};
     result.kind_and_flag = 0x100000002;
     return result;
 }
 
 template <UnkGuiParams_gdo* (*Get)(UnkGuiDisplayObject*), u32 Offset>
-static inline __attribute__((always_inline)) UnkResult_0x18_gdo SetWord_gdo(UnkGuiOwner_gdo* owner,
+static inline UnkResult_0x18_gdo SetWord_gdo(UnkGuiOwner_gdo* owner,
                                                                              UnkValueSource_gdo** source) {
     UnkValueSource_gdo* src = *source;
     UnkGuiDisplayObject* target = owner->target;
@@ -138,14 +138,14 @@ struct UnkGuiVec2_gdo {
 
 // The comparison tests the component that was not set first.
 template <int Component>
-static inline __attribute__((always_inline)) bool Differs_gdo(const UnkGuiVec2_gdo& a, const UnkGuiVec2_gdo& b) {
+static inline bool Differs_gdo(const UnkGuiVec2_gdo& a, const UnkGuiVec2_gdo& b) {
     if (Component == 0)
         return a.y - b.y != 0.0f || a.x - b.x != 0.0f;
     return a.x - b.x != 0.0f || a.y - b.y != 0.0f;
 }
 
 template <u32 Offset, int Component, u32 Bits>
-static inline __attribute__((always_inline)) UnkResult_0x18_gdo SetComponent_gdo(UnkGuiOwner_gdo* owner,
+static inline UnkResult_0x18_gdo SetComponent_gdo(UnkGuiOwner_gdo* owner,
                                                                                   UnkValueSource_gdo** source) {
     UnkValueSource_gdo* src = *source;
     UnkGuiDisplayObject* target = owner->target;

@@ -11,7 +11,7 @@
 
 using base::reflection::UnkReflValue;
 
-static inline __attribute__((always_inline)) void* ArgPtr_A5_b67(UnkReflValue* arg) {
+static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;

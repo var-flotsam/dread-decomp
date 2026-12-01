@@ -23,7 +23,7 @@ struct UnkStrListOwner_A6_b63 {
     u8 pad_0x70[4];
     u8 field_0x74;
 
-    __attribute__((always_inline)) void FreeNodes() {
+    void FreeNodes() {
         for (UnkListNode<0x30>* node = head; node;) {
             UnkListNode<0x30>* next = node->next;
             UnkDestroyStrNodeOnly<0x30>(node);

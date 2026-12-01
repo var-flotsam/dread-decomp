@@ -11,7 +11,7 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-static inline __attribute__((always_inline)) void* ArgPtr_A6t_b63(UnkReflValue* arg) {
+static inline void* ArgPtr_A6t_b63(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
@@ -20,7 +20,7 @@ static inline __attribute__((always_inline)) void* ArgPtr_A6t_b63(UnkReflValue* 
 }
 
 template <u32 Offset>
-static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue HasStrId_A6t_b63(char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkReflValue* out = static_cast<UnkReflValue*>(ArgPtr_A6t_b63(&a[1]));

@@ -120,6 +120,13 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # A pointer to a type the class only refers to: declared ahead of the class (the "header" is the forward
     # declaration), not included. CGameObject's weak handle (game_s2/WeakHandle.h defines it).
     "WeakHandle*": ("WeakHandle*", 8, 8, "struct WeakHandle;"),
+    # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
+    "void*": ("void*", 8, 8, None),
+    # A counted reference (count at +8, deleted through its vtable; base/UnkDestructors.h defines the type).
+    "base::UnkRefCounted*": ("base::UnkRefCounted*", 8, 8, "namespace base { struct UnkRefCounted; }"),
+    # CCharClassComponent's table of 0x98-byte entries (game/UnkCharClassEntry.h defines the entry).
+    "base::global::CRntVector<UnkCharClassEntry_ovb0127>": (
+        "base::global::CRntVector<UnkCharClassEntry_ovb0127>", 0x28, 8, "game/UnkCharClassEntry.h"),
 }
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 

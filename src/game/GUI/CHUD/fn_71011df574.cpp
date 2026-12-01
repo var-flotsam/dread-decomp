@@ -10,7 +10,7 @@
 using UnkRecord80IterValue = base::UnkIterValue<UnkRecord80, u32>;
 
 // (base::operator== for iterator values, inlined.)
-__attribute__((always_inline)) static inline bool Equal(const UnkRecord80IterValue* a, const UnkRecord80IterValue* b) {
+static inline bool Equal(const UnkRecord80IterValue* a, const UnkRecord80IterValue* b) {
     u32 ka = a->state == 2 ? *a->ref.index : a->value.index;
     u32 kb = b->state == 2 ? *b->ref.index : b->value.index;
     if (ka != kb)

@@ -57,7 +57,7 @@ struct UnkCPerceptionComponent_b52 : UnkBaseComponent {
     UnkPerceptionOwnedList_b52 list;  // 0x58
 };
 
-__attribute__((always_inline)) static inline void Destroy_b52(UnkCPerceptionComponent_b52* self) {
+static inline void Destroy_b52(UnkCPerceptionComponent_b52* self) {
     self->vtable = g_unk_7101a88c60 + 2;
     self->list.~UnkPerceptionOwnedList_b52();
     fn_71011acd74(reinterpret_cast<UnkIdObject_8da5c0*>(self));

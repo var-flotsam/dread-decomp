@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU1730.h"
+#include "reflected/CSamusAirMovementState/CParams.h"
 #include "types.h"
 
 struct __attribute__((packed, aligned(4))) UnkTrackBlend {
@@ -121,7 +122,7 @@ static void ChangeState(UnkMoveMachine_l9a378c* self, u32 id) {
 
 // Hands the air state (id 1) its params and switches to it unless changes are locked.
 static void RequestAir(UnkMoveMachine_l9a378c* self, UnkLeaveParams_l9968ec* params) {
-    if (!fn_710009d50c(fn_7100988350(), fn_71009b0304()))
+    if (!fn_710009d50c(CSamusAirMovementState::CParams::refl_GetClass(), fn_71009b0304()))
         return;
     if (UnkMoveState_l9a378c* state = self->Find(1))
         state->vf30(params);

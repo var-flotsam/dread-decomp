@@ -18,6 +18,7 @@
 #include "game/UnkTU2577.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassMetroidCameraFollowMorphBallDCCamTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -183,7 +184,7 @@ bool fn_7100766a68(UnkCameraBoundaryCtrl_l766a68* self, const CVector3D* pos, bo
         }
         if (player->field_0x210) {
             if (UnkAnimationComponent* animation = player->animation) {
-                if (fn_710117b348(animation, fn_7100c3f96c()) && player->model) {
+                if (fn_710117b348(animation, CCharClassMetroidCameraFollowMorphBallDCCamTrack::refl_GetClass()) && player->model) {
                     CVector3D track;
                     track.x = 0.0f;
                     track.y = 0.0f;

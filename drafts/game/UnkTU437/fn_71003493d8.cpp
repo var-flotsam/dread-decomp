@@ -14,6 +14,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassIgnoreCalculateAimAngleToTargetTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -99,7 +100,7 @@ void fn_71003493d8(UnkAimComponent_l3493d8* self, UnkAimInfo_l3493d8* info, f32 
     f32 angle;
     if (action && fn_710009d50c(action->vf_0x18(), fn_7100c9a598())) {
         angle = base;
-        if (!fn_710117b348(animation, fn_7100c27dbc())) {
+        if (!fn_710117b348(animation, CCharClassIgnoreCalculateAimAngleToTargetTrack::refl_GetClass())) {
             u64 pose;
             f32 degrees = 0.0f;
             const UnkMatrix44& matrix = self->owner->xform.GetMatrix();

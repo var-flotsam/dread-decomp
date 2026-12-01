@@ -194,7 +194,7 @@ void fn_7100defe10(UnkGameManager* self) {
 
     if (view->field_0x610.data != &g_file_path_pool->empty) {
         fn_7100e00b48(self);
-        Assign(view->field_0x610, g_unk_7101d470e8);
+        Assign(view->field_0x610, g_empty_file_path_id);
     }
 
     fn_7100089894(Instance(g_unk_7101d4d828, 0x1348, fn_71000893a8));

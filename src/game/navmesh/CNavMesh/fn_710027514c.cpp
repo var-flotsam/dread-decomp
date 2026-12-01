@@ -10,7 +10,7 @@
 #include "game/UnkLinkGroups.h"
 #include "game/UnkLinked.h"
 
-static inline __attribute__((always_inline)) void Destroy(UnkLinkGroups* self) {
+static inline void Destroy(UnkLinkGroups* self) {
 #pragma clang loop unroll(full)
     for (int i = 5; i-- > 0;)
         self->groups[i].~UnkLinkGroup();
@@ -20,7 +20,7 @@ void fn_710027514c(UnkLinkGroups* self) {
     Destroy(self);
 }
 
-static inline __attribute__((always_inline)) void Construct(UnkLinkGroups* self) {
+static inline void Construct(UnkLinkGroups* self) {
 #pragma clang loop unroll(full)
     for (int i = 0; i < 5; i++)
         new (&self->groups[i]) UnkLinkGroup;
