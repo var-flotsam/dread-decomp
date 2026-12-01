@@ -66,6 +66,14 @@ struct UnkClearedArray {
     bool field_0x14;
     u32 flags;
     base::IAllocator* allocator;
+
+    __attribute__((always_inline)) ~UnkClearedArray() {
+        if (data) {
+            fn_7100da0870(this, 0);
+            allocator->vf_0x48(data);
+            capacity = 0;
+        }
+    }
 };
 
 // Shrinks the array to `count` records (it never grows it).

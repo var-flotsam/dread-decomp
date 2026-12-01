@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 
 extern const CType g_unk_71726a9e80 __attribute__((visibility("hidden")));
 
-template <typename T>
+template <class T>
 struct UnkArgument {
     u8 unk_0x0[8];
     T* field_0x8;

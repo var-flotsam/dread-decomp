@@ -15,6 +15,9 @@ template <class R, class... A>
 struct UnkNavMeshCallback {
     void* ctx;
     R (*fn)(void* ctx, A... args);
+
+    explicit operator bool() const { return fn != nullptr; }
+    R operator()(A... args) const { return fn(ctx, args...); }
 };
 
 struct UnkDirectionFilter;

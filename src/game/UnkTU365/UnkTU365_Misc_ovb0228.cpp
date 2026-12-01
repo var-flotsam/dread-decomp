@@ -219,6 +219,23 @@ struct UnkSortedList_ovb0229 {
     Node* tail;
     base::IAllocator* allocator;
     u32 flags;
+
+    __attribute__((always_inline)) void PushBack(const T& v) {
+        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        if (!n)
+            return;
+        new (&n->value) T(v);
+        n->next = nullptr;
+        if (count == 0) {
+            head = tail = n;
+            count = 1;
+        } else {
+            tail->next = n;
+            n->next = nullptr;
+            tail = n;
+            ++count;
+        }
+    }
 };
 
 using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
