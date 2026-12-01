@@ -29,7 +29,7 @@ struct UnkScourgeTongueSlashAttack {
     f32 timer;  // 0x60
 };
 
-void CScourgeTongueSlashAttack_UpdateAim(UnkScourgeTongueSlashAttack* self, bool);
+void fn_710069afac(UnkScourgeTongueSlashAttack* self, bool);
 void fn_710069b410(UnkScourgeTongueSlashAttack* self);
 
 void CScourgeTongueSlashAttack_UpdateStateMachine(UnkScourgeTongueSlashAttack* self, f32 delta) {
@@ -43,7 +43,7 @@ void CScourgeTongueSlashAttack_UpdateStateMachine(UnkScourgeTongueSlashAttack* s
         }
         self->state = next;
     }
-    CScourgeTongueSlashAttack_UpdateAim(self, 0);
+    fn_710069afac(self, 0);
     switch (self->state) {
     case 0:
     case 1:
