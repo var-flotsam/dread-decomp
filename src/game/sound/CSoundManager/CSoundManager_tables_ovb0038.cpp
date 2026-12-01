@@ -644,7 +644,7 @@ struct UnkSoundNamed_b0038 {
 };
 
 void fn_7101028b08(UnkSoundNamed_b0038* self) {
-    __builtin_memset(&self->name, 0, sizeof(self->name));
+    self->name = {};
     self->vtable = g_unk_7101cabad0 + 2;
     UnkSoundInlineString_b0038* s = &self->name;
     CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(s), reinterpret_cast<base::IAllocator*>(&s->vtable));

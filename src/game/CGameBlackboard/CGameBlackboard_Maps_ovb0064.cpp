@@ -286,7 +286,7 @@ UnkFloatsById_ovb0064* fn_7100aef070(UnkFloatsByIdMap_ovb0064* self, const CStrI
     {
         StringPoolEntry** dst = &self->keys[self->count];
         StringPoolEntry* d = key.data;
-        __builtin_memcpy(dst, &d, sizeof(d));
+        *dst = d;
         if (&g_string_pool->empty != d)
             ++d->ref_count;
     }

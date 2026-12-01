@@ -5405,4 +5405,4 @@ address,size,name,name_source,subsystem,status
 0x71005ff90c,32,fn_71005ff90c,unknown,game/ai?,O
 0x71005ff92c,148,fn_71005ff92c,unknown,game/ai?,O
 0x71005ff9c0,384,fn_71005ff9c0,unknown,game/ai?,O
-0x71005ffb40,1620,fn_71005ffb40,unknown,game/ai?,U
+0x71005ffb40,1620,fn_71005ffb40,unknown,game/ai?,O

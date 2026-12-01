@@ -64,7 +64,7 @@ void fn_7100ddbd18(UnkVisorHud_b0261* self) {
         u8* layer = self->widget->render->field_0x78;
         layer[0x181] = 0;
         fn_710019c284(reinterpret_cast<UnkBlendLayer_710019c284*>(layer));
-        __builtin_memset(&self->widget->render->field_0x88, 0, 4);
+        self->widget->render->field_0x88 = 0;
         fn_710019c564(self->widget->render->field_0x78, 1.0f, 1.0f, 1.0f, 1.0f);
         fn_710020ad90(self->widget->field_0x18, -21);
         {

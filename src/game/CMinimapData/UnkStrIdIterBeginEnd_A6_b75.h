@@ -31,11 +31,10 @@ struct UnkStrIdIterValue_A6_b75 {
     __attribute__((always_inline)) ~UnkStrIdIterValue_A6_b75() { Reset(); }
 
     __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             value.element.~E();
             value.key.Reset();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

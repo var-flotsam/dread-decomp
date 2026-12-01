@@ -5,6 +5,7 @@
 // clearing the found object's flag (+0x521 of +0x200). Returns 1. Names and layouts are placeholders.
 #include "base/UnkRefHandle.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCutsceneComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "base/UnkDestructors.h"
@@ -51,7 +52,6 @@ struct UnkSideFound_b49 {
     u8 pad_0x0[0x200];
     UnkSideFoundSub_b49* field_0x200;
 };
-void fn_71007a9268(UnkSideFound_b49* found, void* object);
 
 struct UnkCommanderSide_b49 {
     u8 pad_0x0[0x18];
