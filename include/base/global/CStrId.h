@@ -7,8 +7,8 @@
 //
 // Every other name in this header is inferred from what matched code does with the thing, with no
 // source for it (no RTTI, no reflection, no string, nothing in mercury-engine-data-structures):
-// StringPoolEntry, StringPool, EnsureStringPool, StrIdInline, StrIdBase, and the globals
-// g_string_pool, g_file_path_pool and g_empty_text. None is the engine's name.
+// StringPoolEntry, StringPool, StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the
+// globals g_string_pool, g_file_path_pool and g_empty_text. None is the engine's name.
 
 #include "types.h"
 
@@ -21,7 +21,7 @@ namespace base::global {
 class CRntString;
 
 // A pooled string (0x48 bytes), what an id points at. The pool builds it (StringPool_Insert; its own empty
-// one in its constructor, src/base/global/UnkStringPoolHolder.cpp) as base/global/UnkStringPoolBody.h lays it
+// one in its constructor, src/base/global/StringPoolStorage.cpp) as base/global/UnkStringPoolBody.h lays it
 // out: the pool's copy of the text, the count, the string, whether the copy is the pool's, the read count.
 struct StringPoolEntry {
     // The pool's own copy of the text, when it keeps one (null in the empty entry).
@@ -62,14 +62,11 @@ static_assert(__builtin_offsetof(StringPoolEntry, reads) == 0x44, "StringPoolEnt
 static_assert(__builtin_offsetof(StringPoolEntry, copy_text) == 0x40, "StringPoolEntry layout");
 static_assert(sizeof(StringPoolEntry) == 0x48, "StringPoolEntry layout");
 
-// A pooled string as the hash maps read it (its hash at 0x30): the same layout.
-using UnkHashedString = StringPoolEntry;
-
 // The pool as an id sees it (its whole layout, 0xe8 bytes, is base/global/UnkStringPoolBody.h): the global it
 // is published in, a byte, then (from 0x10) the empty string every default id points at.
 struct StringPool {
     StringPool** published_in;
-    // Cleared by the constructor (src/base/global/UnkStringPoolHolder.cpp); read by none of the pool's functions
+    // Cleared by the constructor (src/base/global/StringPoolStorage.cpp); read by none of the pool's functions
     // (insert, find, release, the destructor) or any other seen, so what it is for is not shown.
     bool unk_0x8;
     StringPoolEntry empty;  // 0x10
@@ -93,26 +90,29 @@ u64 StringCrc64(const char* str, u64 length);  // CRC64 of a string
 base::global::StringPoolEntry* StringPool_Find(base::global::StringPool* pool, u64 hash);  // lookup
 base::global::StringPoolEntry* StringPool_Insert(base::global::StringPool* pool, u64 hash, const char* str,
                                            u32 length, bool flag);  // insert
-u32 fn_7100080568();
+// The string pool's size, buckets and nodes alike (45,000).
+u32 StringPool_Capacity();
 void StringPool_InitHeap();
 // A string id's destructor, out of line: what static initialisers register with the atexit stub.
 void CStrId_Destroy(void* id);
 
 namespace base::global {
 
-// A weak function-local static (guard and object reached through the GOT) whose constructor
-// creates the pool: what the string-id constructor runs when there's no pool yet. It is the pool's
-// own storage, built in place (base/global/UnkStringPoolBody.h; the constructor publishes `this`
-// as the StringPool*), so "holder" is a misnomer and the name stays a placeholder.
-struct UnkStringPoolHolder {
-    u8 unk_0x0[0xe8];
-    // Defined in src/base/global/UnkStringPoolHolder.cpp.
-    UnkStringPoolHolder(u32 a, StringPool** pool) asm("fn_710007fe68");
-    ~UnkStringPoolHolder() asm("fn_7100080004");
+// The pool's own storage (0xe8 bytes), a weak function-local static (guard and object reached
+// through the GOT): what the string-id constructor builds when there's no pool yet. The
+// constructor builds the pool in place (base/global/UnkStringPoolBody.h lays it out), with
+// `capacity` buckets and as many nodes, and publishes `this` as the StringPool* in `published_in`;
+// the destructor frees the nodes and clears that global. The name is inferred.
+struct StringPoolStorage {
+    // The pool, as base/global/UnkStringPoolBody.h lays it out; nothing reads it through this type.
+    u8 bytes[0xe8];
+    // Defined in src/base/global/StringPoolStorage.cpp.
+    StringPoolStorage(u32 capacity, StringPool** published_in) asm("fn_710007fe68");
+    ~StringPoolStorage() asm("fn_7100080004");
 };
 
 inline void EnsureStringPool() {
-    static UnkStringPoolHolder s_holder(fn_7100080568(), &g_string_pool);
+    static StringPoolStorage s_holder(StringPool_Capacity(), &g_string_pool);
     StringPool_InitHeap();
 }
 

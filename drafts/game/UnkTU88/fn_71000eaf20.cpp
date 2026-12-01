@@ -11,7 +11,6 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::global::UnkHashedString;
 using base::global::StringPoolEntry;
 using base::reflection::CType;
 
@@ -76,7 +75,7 @@ UnkResLoadTypeIter fn_71000eb300(UnkResLoadTypeMap* map, const UnkResKey* key, c
 __attribute__((visibility("hidden"))) extern const char g_unk_71016478c8[];
 
 static inline u32 IdHash(const StringPoolEntry* data) {
-    const UnkHashedString* s = static_cast<const UnkHashedString*>(data);
+    const StringPoolEntry* s = static_cast<const StringPoolEntry*>(data);
     return s->hash[0] ^ s->hash[1];
 }
 
