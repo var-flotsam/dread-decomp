@@ -928,7 +928,7 @@ address,size,name,name_source,subsystem,status
 0x710072fe60,820,fn_710072fe60,unknown,game/characters?,U
 0x7100730194,336,fn_7100730194,unknown,game/characters?,O
 0x71007302e4,344,CCharClassBillboardComponent_ReturnItemToPool,inferred,game/characters?,O
-0x710073043c,2028,fn_710073043c,unknown,game/characters?,O
+0x710073043c,2028,CCharClassBillboardComponent_ReadFromFile,inferred,game/characters?,O
 0x7100730c28,28,fn_7100730c28,unknown,game/characters?,O
 0x7100730c44,8,CCharClassBillboardComponent::refl_Equals,reflection,game/characters,O
 0x7100730c4c,8,CCharClassBillboardComponent::refl_Hash,reflection,game/characters,O
@@ -1171,7 +1171,7 @@ address,size,name,name_source,subsystem,status
 0x7100746080,244,CSwarmAttackComponent::refl_GetClass,reflection,game/components,O
 0x7100746174,4,CSwarmAttackComponent::refl_AddFields,reflection,game/components,O
 0x7100746178,388,CSwarmAttackComponent::refl_InitClass,reflection,game/components,O
-0x71007462fc,108,fn_71007462fc,unknown,game/components?,O
+0x71007462fc,108,CSwarmAttackComponent_Destroy,inferred,game/components?,O
 0x7100746368,100,fn_7100746368,unknown,game/components?,O
 0x71007463cc,112,fn_71007463cc,unknown,game/components?,O
 0x710074643c,36,fn_710074643c,unknown,game/components?,O
@@ -2769,7 +2769,7 @@ address,size,name,name_source,subsystem,status
 0x71007934a4,244,CCharClassMultiModelUpdaterComponent::refl_GetClass,reflection,game/characters,O
 0x7100793598,212,CCharClassMultiModelUpdaterComponent::refl_AddFields,reflection,game/characters,O
 0x710079366c,388,CCharClassMultiModelUpdaterComponent::refl_InitClass,reflection,game/characters,O
-0x71007937f0,108,fn_71007937f0,unknown,game/characters?,O
+0x71007937f0,108,CCharClassMultiModelUpdaterComponent_Destroy,inferred,game/characters?,O
 0x710079385c,116,CCharClassMultiModelUpdaterComponent_DestroyAndDelete,inferred,game/characters?,O
 0x71007938d0,28,fn_71007938d0,unknown,game/characters?,O
 0x71007938ec,8,CCharClassMultiModelUpdaterComponent::refl_Equals,reflection,game/characters,O
