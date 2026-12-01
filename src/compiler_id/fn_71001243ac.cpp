@@ -3,17 +3,6 @@
 #include "game/UnkPool_0x48.h"
 #include "types.h"
 
-struct UnkStruct_0xc {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-};
-
-struct UnkStruct_0x48 {
-    UnkStruct_0xc* entries;
-    u8 pad_0x8[0x40];
-};
-
 // NON_MATCHING(minor): same instructions, different scheduling and register assignment.
 u32 fn_71001243ac(UnkPool_0x48* pool, u32 handle) {
     u32 slot = (handle >> 16) & 0x7fff;

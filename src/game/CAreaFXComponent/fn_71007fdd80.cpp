@@ -3,23 +3,12 @@
 // point moved along the surface by its angle, and 2 for a diagonal surface, 1 for any other. Names and
 // layouts are placeholders.
 #include "game/CAreaFXComponent.h"
+#include "game/UnkAreaFXPoint_ovb0081.h"
 #include "types.h"
 
 extern "C" f32 fmodf(f32, f32);
 
-typedef u32 __attribute__((may_alias)) a_u32_ovb0081;
-
 struct UnkAreaFXResult_A5_b66;
-
-struct UnkAreaFXPoint_ovb0081 {
-    f32 x, y;
-    UnkAreaFXPoint_ovb0081() : x(0.0f), y(0.0f) {}
-    UnkAreaFXPoint_ovb0081(const UnkAreaFXPoint_ovb0081& o) : x(o.x), y(o.y) {}
-    void Set(const UnkAreaFXResult_A5_b66& r) {
-        ((a_u32_ovb0081*)this)[0] = ((const a_u32_ovb0081*)&r)[0];
-        ((a_u32_ovb0081*)this)[1] = ((const a_u32_ovb0081*)&r)[1];
-    }
-};
 
 struct UnkAreaFXTarget_l7fdd80 {
     u8 pad_0x0[0x14];

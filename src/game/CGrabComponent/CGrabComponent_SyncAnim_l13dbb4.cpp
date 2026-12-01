@@ -2,6 +2,7 @@
 // animations by `time`; when both are in their grab tracks and the link mode at +0x128 asks for it,
 // the grabbed one's track is synchronised with the grabber's ("GrabSlaveAnimSync") first.
 // Names and layouts are placeholders.
+#include "../../game_5821e4/UnkStatics_710113f730.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/global/CStrId.h"
@@ -14,15 +15,6 @@
 using base::global::CStrId;
 using base::global::StrIdBase;
 using unk_static_init::HeaderIds;
-
-// The unit's statics (built by fn_710113f730).
-struct UnkStatics_710113f730 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x18];
-    u8 field_0x40[8];
-};
 
 void fn_71011781f4(UnkAnimationComponent* self, u64 key, bool flag);
 void fn_7101178274(UnkAnimationComponent* self, u64 key);

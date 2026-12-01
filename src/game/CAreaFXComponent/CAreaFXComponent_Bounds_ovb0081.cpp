@@ -3,20 +3,9 @@
 // (2, which sets *hit) or neither; for 0 the point comes from fn_71007fdc30 instead (the record layouts
 // repeat CAreaFXComponent_Pair_A5_b66.cpp's). Names and layouts are placeholders.
 #include "game/CAreaFXComponent.h"
+#include "game/UnkAreaFXPoint_ovb0081.h"
 #include "game/UnkAreaFXResult_A5_b66.h"
 #include "types.h"
-
-typedef u32 a_u32_ovb0081;
-
-struct UnkAreaFXPoint_ovb0081 {
-    f32 x, y;
-    UnkAreaFXPoint_ovb0081() : x(0.0f), y(0.0f) {}
-    UnkAreaFXPoint_ovb0081(const UnkAreaFXPoint_ovb0081& o) : x(o.x), y(o.y) {}
-    void Set(const UnkAreaFXResult_A5_b66& r) {
-        ((a_u32_ovb0081*)this)[0] = ((const a_u32_ovb0081*)&r)[0];
-        ((a_u32_ovb0081*)this)[1] = ((const a_u32_ovb0081*)&r)[1];
-    }
-};
 
 struct UnkAreaFXPointPair_ovb0081 {
     UnkAreaFXPoint_ovb0081 first;
