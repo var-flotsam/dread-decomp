@@ -7,6 +7,7 @@
 
 #include "reflected/CActorComponentDef.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/UnkCharClassEntry.h"
 #include "types.h"
 
 class CCharClassComponent : public CActorComponentDef {
@@ -26,6 +27,10 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassComponent() override;
-    u8 pad_0x30[0x28];
+    base::global::CRntVector<UnkCharClassEntry_ovb0127> entries;  // 0x30: the table of entries the component reads from its file (the name is inferred; the entry type has none yet)
 };
 static_assert(sizeof(CCharClassComponent) == 0x58, "CCharClassComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassComponent, entries) == 0x30, "CCharClassComponent::entries");
+#pragma GCC diagnostic pop

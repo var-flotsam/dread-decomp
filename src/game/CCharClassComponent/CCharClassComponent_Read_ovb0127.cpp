@@ -7,6 +7,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCharClassEntry.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -37,11 +38,6 @@ void fn_71011ad358(UnkCharClassRecord_ovb0127* self) {
 }
 
 
-// A 0x98-byte entry, read from a file (fn_71011ad60c), made by fn_71011ad29c and destroyed by
-// fn_71011ad580.
-struct UnkCharClassEntry_ovb0127 {
-    u8 data[0x98];
-};
 void fn_71011ad29c(UnkCharClassEntry_ovb0127* self);
 void fn_71011ad580(UnkCharClassEntry_ovb0127* self);
 void fn_71011ad60c(UnkCharClassEntry_ovb0127* self, void* context, base::global::CRntFile* file);
