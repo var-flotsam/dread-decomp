@@ -114,7 +114,7 @@ static_assert(__builtin_offsetof(UnkLavaDrops_b62a2, machine.pending) == 0x10c, 
 // The attack base's step every CCooldownXBoss attack calls first (one opaque type for all callers).
 struct UnkCooldownXBossAttack_b62a2;
 
-void CCooldownXBossLavaDropsAttack_Reset(UnkLavaDrops_b62a2* self) {
+void fn_71004c7864(UnkLavaDrops_b62a2* self) {
     fn_71004c196c(reinterpret_cast<UnkCooldownXBossAttack_b62a2*>(self));
     if (UnkWeakHandle* handle = self->field_0x340) {
         if (UnkWeakTarget* target = handle->target)
