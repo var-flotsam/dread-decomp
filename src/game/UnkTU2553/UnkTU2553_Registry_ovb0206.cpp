@@ -48,6 +48,7 @@
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkStepCallback.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
@@ -506,17 +507,6 @@ void fn_7100df2dd4(UnkGameManager* self, const CStrId& a, u8 b1, u8 b2, u8 b3, u
 // CGameManager::CTunableGameManager's unit: the callback at `index` of a step-callback array, which first
 // grows (zero-filled) to cover it. Names and layouts are placeholders.
 
-struct UnkStepCallback {
-    // Union members: no type-based alias info, so the array's count is reloaded after each copy.
-    union {
-        void* context;
-    };
-    union {
-        void (*fn)(void* context);
-    };
-    UnkStepCallback() = default;
-    UnkStepCallback(const UnkStepCallback& other) : context(other.context), fn(other.fn) {}
-};
 struct UnkStepCallbacks {
     base::global::CRntVector<UnkStepCallback> callbacks;
 };
