@@ -54,7 +54,7 @@ static_assert(__builtin_offsetof(UnkHeatRoom_la26828, field_0xc04) == 0xc04, "la
 // The list's qualified id, built on first use.
 static inline const UnkQualifiedId& HeatRoomsId() {
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727461c8);
-    if ((u64)qid.id.data == (u64)g_unk_7101d47108 + 0x10)
+    if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
         fn_7100ae9a10(&qid, ItemSource(g_unk_71727461c8), g_unk_7101d470e0);
     return qid;
 }

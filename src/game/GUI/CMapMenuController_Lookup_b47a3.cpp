@@ -10,7 +10,7 @@ struct UnkMapMenuController_b47a3 {
 };
 
 void* fn_7100b41fac(UnkMapMenuController_b47a3* self) {
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return nullptr;
     return fn_7100e94428(g_unk_7101d47310->field_0x2228, &self->id);
 }

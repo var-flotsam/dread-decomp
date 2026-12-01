@@ -14,19 +14,19 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 // A string id built from a string's text, out of line (fn_7100000850), moved out of.
 struct UnkTextStrId_l198978 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkTextStrId_l198978(const base::global::CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), text, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
     }
     ~UnkTextStrId_l198978() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -55,7 +55,7 @@ static inline void MoveBack(base::UnkStrIdVec* vec, UnkTextStrId_l198978& id) {
         }
     vec->Reserve(c);
     vec->data[vec->count].data = id.data;
-    id.data = &g_unk_7101d47108->empty;
+    id.data = &g_string_pool->empty;
     ++vec->count;
 }
 
@@ -89,8 +89,8 @@ void fn_7101198978(UnkCutsceneList_l198978* self) {
         }
         ++key->data->reads;
         UnkTunableLine name(key->data->String());
-        name = ReplaceAllSubstrings(name.Str(), "CutScenePlayed[", g_unk_710162e2ed);
-        name = ReplaceAllSubstrings(name.Str(), "]", g_unk_710162e2ed);
+        name = ReplaceAllSubstrings(name.Str(), "CutScenePlayed[", g_empty_text);
+        name = ReplaceAllSubstrings(name.Str(), "]", g_empty_text);
         UnkTextStrId_l198978 id(*name.Str());
         MoveBack(&self->unplayed, id);
         listed = true;

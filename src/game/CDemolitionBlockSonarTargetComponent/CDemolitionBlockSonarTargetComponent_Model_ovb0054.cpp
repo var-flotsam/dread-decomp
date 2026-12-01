@@ -69,7 +69,7 @@ UnkSceneNode* fn_7100a0feac(UnkRenderPool* pool, CFilePathStrId* path, UnkOverla
     fn_710014569c(model, id);
     UnkSceneNode* result = nullptr;
     if (model) {
-        if (path->data != &g_unk_7101d47200->empty &&
+        if (path->data != &g_file_path_pool->empty &&
             !fn_7100a0fff0(reinterpret_cast<UnkDemolitionModelHolder*>(model), *path)) {
             reinterpret_cast<UnkSonarModel_ovb0054*>(model)->vf_0x8();
             return nullptr;

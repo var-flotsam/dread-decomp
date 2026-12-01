@@ -32,7 +32,7 @@ struct UnkScorpiusAI_b59a4 {
 
 // A string id: its pooled data.
 struct UnkScorpiusKey_b59a4 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     u64 Hash() const { return data->Key(); }
     const CRntString& Str() const {

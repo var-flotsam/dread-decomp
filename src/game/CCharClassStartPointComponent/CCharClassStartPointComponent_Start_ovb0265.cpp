@@ -97,7 +97,7 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
         s32 found;
         if (CRntString_Contains(&self->name, ".")) {
             lua_State* L = g_unk_7172a01d18;
-            found = fn_71010c0bb0(L, self->name.data ? self->name.data : g_unk_710162e2ed);
+            found = fn_71010c0bb0(L, self->name.data ? self->name.data : g_empty_text);
         } else {
             lua_State* L = g_unk_7172a01d18;
             UnkStringSlot full;  // declared first: it gets the lower slot
@@ -105,7 +105,7 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
             new (&prefix.value) CRntString(CRntString_ConcatCString(
                 ScenarioName(reinterpret_cast<UnkScenarioInfo*>(g_unk_7101d47310->field_0x608)->name), "."));
             new (&full.value) CRntString(CRntString_Concat(&prefix.value, &self->name));
-            found = fn_71010c0bb0(L, full.value.data ? full.value.data : g_unk_710162e2ed);
+            found = fn_71010c0bb0(L, full.value.data ? full.value.data : g_empty_text);
             full.value.~CRntString();
             prefix.value.~CRntString();
         }
@@ -116,7 +116,7 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
             fn_71010c0d80(g_unk_7172a01d18, 2, out, 0x100, nullptr, nullptr);
         }
     }
-    if (self->id.data != &g_unk_7101d47108->empty)
+    if (self->id.data != &g_string_pool->empty)
         fn_7100df249c(g_unk_7101d47310, &self->id, self->flag);
     if (fn_7100dec788(g_unk_7101d47310) == player)
         fn_7100e01fc8(g_unk_7101d47310);

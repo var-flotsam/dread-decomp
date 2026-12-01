@@ -84,14 +84,14 @@ struct UnkList_f00af4 : base::UnkLinkedList<UnkListNode_f00af4> {
     }
 };
 
-// A file-path string id (pool g_unk_7101d47200) with CStrId's copy-assignment.
+// A file-path string id (pool g_file_path_pool) with CStrId's copy-assignment.
 struct UnkPathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkPathId& operator=(const UnkPathId& other) {
         if (data != other.data) {
-            base::global::UnkStringData* d = other.data;
-            base::global::UnkStringPool* pool = g_unk_7101d47200;
+            base::global::StringPoolEntry* d = other.data;
+            base::global::StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

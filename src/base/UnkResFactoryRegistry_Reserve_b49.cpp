@@ -12,24 +12,24 @@
 #include "game/UnkTU27.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so its pool is reloaded after the store.
 union UnkRegistryIdSlot_b49 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 // As UnkResFactoryRegistry.cpp's UnkRegistryEntryId: released in two steps.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkRegistryEntryId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkRegistryEntryId(UnkRegistryEntryId&& other) : data(other.data) {
         reinterpret_cast<UnkRegistryIdSlot_b49*>(&other.data)->p = &(*Pool)->empty;
     }
     ~UnkRegistryEntryId() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -45,9 +45,9 @@ struct UnkRegistryEntryId {
 struct UnkRegistryDesc;
 
 struct UnkRegistryEntry_b49 : UnkRegistryEntryHead {
-    UnkRegistryEntryId<&g_unk_7101d47108> id;
-    UnkRegistryEntryId<&g_unk_7101d47200> path_0x18;
-    UnkRegistryEntryId<&g_unk_7101d47200> path_0x20;
+    UnkRegistryEntryId<&g_string_pool> id;
+    UnkRegistryEntryId<&g_file_path_pool> path_0x18;
+    UnkRegistryEntryId<&g_file_path_pool> path_0x20;
     UnkRegistryCallback field_0x28;
     UnkRegistryCallback field_0x38;
 
@@ -55,10 +55,10 @@ struct UnkRegistryEntry_b49 : UnkRegistryEntryHead {
 };
 static_assert(sizeof(UnkRegistryEntry_b49) == 0x48, "UnkRegistryEntry_b49 layout");
 
-using UnkRegistryEntries = base::global::CRntSmallDictionary<UnkRegistryEntryId<&g_unk_7101d47108>, UnkRegistryEntry_b49>;
+using UnkRegistryEntries = base::global::CRntSmallDictionary<UnkRegistryEntryId<&g_string_pool>, UnkRegistryEntry_b49>;
 
 void fn_7100022e2c(UnkRegistryEntries* self, u32 capacity) {
-    using Key = UnkRegistryEntryId<&g_unk_7101d47108>;
+    using Key = UnkRegistryEntryId<&g_string_pool>;
     if (self->capacity >= capacity)
         return;
     UnkRegistryEntry_b49* values = static_cast<UnkRegistryEntry_b49*>(

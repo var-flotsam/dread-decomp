@@ -96,9 +96,9 @@ static_assert(sizeof(UnkCustomMarkersDialog_lafc0bc) == 0x300, "layout");
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100afc0bc(UnkCustomMarkersDialog_lafc0bc* self) {

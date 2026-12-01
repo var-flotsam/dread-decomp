@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPartF84868_b56;
 
@@ -121,16 +121,16 @@ struct UnkStrDataHash_ovb0224 {
 UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key, UnkEntry_ovb0224* value) {
     UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)self->allocator->vf_0x40(sizeof(UnkEntryNode_ovb0224), 8, self->flags);
     if (node) {
-        UnkStringData* key_data = key->data;
+        StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         if (empty != key_data)
             ++key_data->ref_count;
         node->value.id.data = value->id.data;
         value->id.data = empty;
         TakeVec_ovb0224(&node->value.records.vec, &value->records.vec);
         node->value.id2.data = value->id2.data;
-        value->id2.data = &g_unk_7101d47108->empty;
+        value->id2.data = &g_string_pool->empty;
         node->value.field_0x38 = value->field_0x38;
         TakeVec_ovb0224(&node->value.part, &value->part);
         node->next = nullptr;
@@ -264,7 +264,7 @@ UnkEntry_ovb0224* fn_7100f86150(UnkEntry_ovb0224* self, const UnkEntry_ovb0224* 
 }
 
 struct UnkPathEntry_ovb0224 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     u8 unk_0x8[0x10];
 };
 

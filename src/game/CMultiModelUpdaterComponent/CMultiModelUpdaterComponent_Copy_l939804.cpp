@@ -43,16 +43,16 @@ static_assert(sizeof(UnkModel_l939804) == sizeof(UnkModelValue_b0119), "model va
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 static inline void InitEmptyPath(CFilePathStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    id->data = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    id->data = &g_file_path_pool->empty;
 }
 
 void fn_7100939804(UnkModelValue_b0119* self, const UnkModelValue_b0119* other) {

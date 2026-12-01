@@ -20,8 +20,8 @@ __attribute__((always_inline)) inline void InitRntString(base::UnkNamedEntry* s,
 struct UnkStatics_71004a9c40 {
     HeaderIds ids;
     u8 pad_0x18[0x10];
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
     u8 pad_0x38[0x8];
     base::UnkNamedEntry field_0x40;
     u8 field_0x70[8];

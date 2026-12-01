@@ -10,9 +10,9 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringPool;
-using base::global::UnkStringData;
+using base::global::StrIdBase;
+using base::global::StringPool;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflValue;
 using unk_prop_bag::UnkPropBag;
 
@@ -79,14 +79,14 @@ void fn_71000a1710(UnkValueArg_b0165* out, const UnkReflValue* value);
 s32 fn_7100fbde70(void* state, UnkTypedPair_b0157* value, s32 arg0, s32 arg1);
 
 // The name's id, released at the end of the function.
-struct UnkNameId_b0165 : UnkStrIdBase {
-    UnkNameId_b0165() : UnkStrIdBase(base::global::UnkStrIdInline(), nullptr, false) {}
+struct UnkNameId_b0165 : StrIdBase {
+    UnkNameId_b0165() : StrIdBase(base::global::StrIdInline(), nullptr, false) {}
     ~UnkNameId_b0165() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if ((&pool->empty != data) & (data != nullptr)) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -108,13 +108,13 @@ s32 fn_7101095fb0(lua_State* L) {
         return 0;
     UnkResolvedSlot_b0165 resolved;
     {
-        UnkStrIdBase id(luaL_checklstring(L, -1, nullptr), true);
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        StrIdBase id(luaL_checklstring(L, -1, nullptr), true);
+        if (StringPool* pool = g_string_pool) {
             if (name.data && name.data != &pool->empty) {
                 --name.data->ref_count;
                 if (name.data->ref_count == 0) {
                     StringPool_Release(pool, name.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             name.data = &pool->empty;

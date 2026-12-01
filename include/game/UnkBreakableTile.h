@@ -41,9 +41,9 @@ struct UnkBreakableTileSlot {
 struct UnkBreakableTileName : UnkStrIdTwoStep {
     UnkBreakableTileName() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
 };
 

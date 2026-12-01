@@ -109,14 +109,14 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
         }
         const CStrId& section = SectionId_la6e354();
         UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727592f8);
-        if (qid.id.data == &g_unk_7101d47108->empty)
+        if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(g_unk_71727592f8), CStrId::Empty());
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710051d464(s, &qid, &self->id);
     }
 
     bool known = false;
-    if (self->id.data != &g_unk_7101d47108->empty && self->table_count) {
+    if (self->id.data != &g_string_pool->empty && self->table_count) {
         u32 h = (self->id.data->hash[0] ^ self->id.data->hash[1]) % self->bucket_count;
         UnkAccessNode_la6e354** slot = &self->buckets[h];
         if (slot) {

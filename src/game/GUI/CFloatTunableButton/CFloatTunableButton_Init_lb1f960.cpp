@@ -81,15 +81,15 @@ void CFloatTunableButton_CreateTunableLabel(UnkFloatTunableButton_lb1f960* self)
     fn_71011d0088(self->label, false);
     fn_71011ed018(self->label, 2);
     fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(self), self->label);
-    CRntString text(g_unk_710162e2ed);
+    CRntString text(g_empty_text);
     CRntString_AppendFloat(&text, self->value);
     fn_71011ec424(self->label, text);
     fn_71011cd5a0(self->label);
     fn_71011ed018(Sub(self), 0);
     UnkFloatScriptName_lb1f960* script = self->script;
-    if (script != reinterpret_cast<UnkFloatScriptName_lb1f960*>(&g_unk_7101d47108->empty)) {
+    if (script != reinterpret_cast<UnkFloatScriptName_lb1f960*>(&g_string_pool->empty)) {
         ++script->use_count;
         const char* name = self->script->text;
-        fn_7100000790(name ? name : g_unk_710162e2ed, "f", (f64)self->value);
+        fn_7100000790(name ? name : g_empty_text, "f", (f64)self->value);
     }
 }

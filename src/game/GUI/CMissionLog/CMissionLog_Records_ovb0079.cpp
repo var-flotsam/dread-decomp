@@ -102,11 +102,11 @@ UnkMissionLogEntryRef_ovb0079* fn_7100b5b158(UnkMissionLogEntryRef_ovb0079* self
     return self;
 }
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkMissionLogFindEntry_ovb0079 {
     u32 field_0x0;
-    UnkStringData* id;
+    StringPoolEntry* id;
     u8 unk_0x10[0x28];
 };
 

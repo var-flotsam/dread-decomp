@@ -37,12 +37,12 @@ struct UnkReflEntryRecord_ovb0078 {
 };
 
 static inline void ReleasePath(CFilePathStrId* id) {
-    if (base::global::UnkStringPool* pool = g_unk_7101d47200) {
+    if (base::global::StringPool* pool = g_file_path_pool) {
         if (id->data && id->data != &pool->empty) {
             --id->data->ref_count;
             if (id->data->ref_count == 0) {
                 StringPool_Release(pool, id->data);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         id->data = &pool->empty;
@@ -93,12 +93,12 @@ UnkReflIdEntry_ovb0078* fn_7100b7e994(UnkReflIdEntries_ovb0078* self, const CStr
 
 // base::reflection unit (tools/tu_map.py): fn_7100b7faf8 default-constructs a record laid out like
 // fn_7100b7fbb0's UnkPathWords (a word, a file path, a word, a vector of 8-byte values): the path is
-// built from g_unk_710162e2ed, the vector takes flags 0xc and reserves 40 entries. Names are placeholders.
+// built from g_empty_text, the vector takes flags 0xc and reserves 40 entries. Names are placeholders.
 
 
 struct UnkPathEntries_ovb0078 {
     u32 field_0x0 = 0;
-    CFilePathStrId path{g_unk_710162e2ed, true};
+    CFilePathStrId path{g_empty_text, true};
     u64 field_0x10 = 0;
     base::global::CRntVector<u64> values{0xc};
 

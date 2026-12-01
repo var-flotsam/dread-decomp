@@ -79,7 +79,7 @@ const CType* fn_710009deb0(const CType* self) {
     static CStrId s_name("sSerializationType", true);
     UnkReflValue value = Attribute(self, s_name);
     if (value.type) {
-        CStrId name(base::global::UnkStrIdInline(), nullptr, false);
+        CStrId name(base::global::StrIdInline(), nullptr, false);
         if (value.type && IsKindOf<CStrId>(reinterpret_cast<const CType*>(value.type)))
             name = *refl_ArgValue<CStrId>(&value);
         UnkVersionRegistry* registry = g_unk_7101d4c8d0;

@@ -46,7 +46,7 @@ static inline bool IsSet(const UnkMsg_b152& msg) {
 }
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 UnkIdHolder_b152* fn_71009e7870(UnkMove_b152* move) {

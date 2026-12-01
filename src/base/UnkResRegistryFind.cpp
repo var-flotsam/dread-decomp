@@ -7,7 +7,7 @@
 #include "base/UnkResKey.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A pooled id's data as the maps hash it.
 struct UnkResIdHashView {
@@ -16,13 +16,13 @@ struct UnkResIdHashView {
     u32 key_hi;
 };
 
-static inline u32 IdHash(const UnkStringData* data) {
+static inline u32 IdHash(const StringPoolEntry* data) {
     const UnkResIdHashView* v = reinterpret_cast<const UnkResIdHashView*>(data);
     return v->key_lo ^ v->key_hi;
 }
 
 struct UnkResPathNode {
-    UnkStringData* path;
+    StringPoolEntry* path;
     UnkCountedResource* resource;
     UnkResPathNode* next;
 };
@@ -37,14 +37,14 @@ struct UnkResPathMapView {
 UnkResPathNode** fn_71000ec350(UnkResPathMapView* map, u32 bucket);
 
 struct UnkResTypeNode {
-    UnkStringData* type;
+    StringPoolEntry* type;
     UnkResPathMapView paths;  // +0x8
     u8 pad_0x18[0x40];
     UnkResTypeNode* next;  // +0x58
 };
 
 struct UnkResPlainPathNode {
-    UnkStringData* path;
+    StringPoolEntry* path;
     void* field_0x8;
     UnkResPlainPathNode* next;
 };
@@ -64,7 +64,7 @@ UnkResRef fn_71000eac38(UnkResRegistry* registry, const UnkResKey* key) {
     UnkResRegistryFindView* self = reinterpret_cast<UnkResRegistryFindView*>(registry);
     if (self->type_count == 0)
         return UnkResRef();
-    UnkStringData* type = key->type.data;
+    StringPoolEntry* type = key->type.data;
     u32 bucket = IdHash(type) % self->type_modulus;
     if (bucket >= self->type_count)
         return UnkResRef();
@@ -91,7 +91,7 @@ UnkResRef fn_71000eac38(UnkResRegistry* registry, const UnkResKey* key) {
         }
     }
     if (self->path_count != 0) {
-        UnkStringData* path = key->path.data;
+        StringPoolEntry* path = key->path.data;
         u32 b = IdHash(path) % self->path_modulus;
         if (b < self->path_count) {
             UnkResPlainPathNode* p = self->path_buckets[b];

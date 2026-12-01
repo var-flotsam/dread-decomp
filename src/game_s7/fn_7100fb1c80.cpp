@@ -15,7 +15,7 @@ struct UnkStatics_7100fb1c80 {
 };
 extern UnkStatics_7100fb1c80 g_unk_71729eee48 __attribute__((visibility("hidden")));
 extern char g_unk_71729ee1b8[];
-void fn_7100fadb10(void* self, const UnkStrIdBase* ids, u32 count);
+void fn_7100fadb10(void* self, const StrIdBase* ids, u32 count);
 extern char g_unk_71729ee200[];
 extern UnkConversion g_unk_71729ee368;
 extern UnkConversion g_unk_71729ee388;
@@ -71,7 +71,7 @@ void fn_7100fb1c80() {
             UnkIdElem(UnkEmptyIdTag()),
             UnkIdElem(UnkEmptyIdTag()),
         };
-        fn_7100fadb10(g_unk_71729ee1b8, (const UnkStrIdBase*)ids, 9);
+        fn_7100fadb10(g_unk_71729ee1b8, (const StrIdBase*)ids, 9);
     }();
     __cxa_atexit(fn_7100ee1548, g_unk_71729ee1b8, g_unk_7101a19000);
     [] {
@@ -86,7 +86,7 @@ void fn_7100fb1c80() {
             UnkIdElem("NO_SUBAREA_RUNTIME", true),
             UnkIdElem("NO_SUBAREA_RUNTIME", true),
         };
-        fn_7100fadb10(g_unk_71729ee200, (const UnkStrIdBase*)ids, 9);
+        fn_7100fadb10(g_unk_71729ee200, (const StrIdBase*)ids, 9);
     }();
     __cxa_atexit(fn_7100ee1548, g_unk_71729ee200, g_unk_7101a19000);
     InitEnum(&base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, "ESubAreaItem", fn_7100fae524, fn_7100fae138, g_unk_71729ee360, &g_unk_71729ee368, fn_7100faf7f0, &g_unk_71729ee388, fn_7100faf7fc);

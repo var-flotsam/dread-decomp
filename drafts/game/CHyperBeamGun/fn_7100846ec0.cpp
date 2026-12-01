@@ -91,7 +91,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
         if (self->recoil_id == -1 && fn_710117b348(animation, fn_7100cf6ef8())) {
             UnkTrackQuery query = {fn_7100cf6ef8(), nullptr, -1.0f};
             fn_710117b08c(animation, &query);
-            if (query.result->sources.data != &g_unk_7101d47108->empty) {
+            if (query.result->sources.data != &g_string_pool->empty) {
                 UnkRecoilRequest_l846ec0 request;
                 const UnkRecoilDesc_l846ec0* desc = reinterpret_cast<const UnkRecoilDesc_l846ec0*>(&g_unk_710164b958);
                 u64 desc0 = desc->words[0];

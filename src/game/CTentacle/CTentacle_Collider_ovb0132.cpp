@@ -64,7 +64,7 @@ bool fn_710070a5f8(void* self, f32 width, const CVector3D* a, const CVector3D* b
 }
 
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 using UnkTentacleCreateCollider_ovb0132 = UnkCollisionObject* (*)(UnkCollisionContainer*, const CStrId*,
                                                                   const CStrId*, const CStrId*, const CStrId*, u32,
@@ -73,13 +73,13 @@ using UnkTentacleCreateCollider_ovb0132 = UnkCollisionObject* (*)(UnkCollisionCo
 
 // An empty string id: the pool's empty string, the pool created on first use.
 struct UnkTentacleEmptyId_ovb0132 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkTentacleEmptyId_ovb0132() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkTentacleEmptyId_ovb0132() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

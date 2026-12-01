@@ -342,7 +342,7 @@ static_assert(__builtin_offsetof(UnkPickPlaced_ovb0094, tree) == 0x1b8, "UnkPick
 // Finds the breakable tile under the entity, registers the item and hooks it to the game manager.
 void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
     if (!self->field_0x1b0 && self->field_0x128 && self->field_0x129 &&
-        self->field_0x98.data != &g_unk_7101d47108->empty)
+        self->field_0x98.data != &g_string_pool->empty)
         return;
     UnkPickEntity_ovb0094* entity = self->entity;
     f32 x = entity->x;

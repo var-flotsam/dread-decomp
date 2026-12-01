@@ -319,7 +319,7 @@ void refl_KeyedSet(UnkKeyedArray<Tag, T, T>* a, const T* key, const T* value) {
 template <class Tag, u64 Size>
 struct UnkKeyedCopyArray {
     UnkCloneBlock<Tag, Size>* values;
-    global::UnkStringData** keys;
+    global::StringPoolEntry** keys;
     u32 count;
     u32 capacity;
     u32 field_0x18;
@@ -342,9 +342,9 @@ void refl_KeyedArrayCopy(UnkKeyedCopyArray<Tag, Size>* self, const UnkKeyedCopyA
         UnkCallTraits<Tag>::copy(&self->values[i], &other->values[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        global::UnkStringData* d = other->keys[i];
+        global::StringPoolEntry* d = other->keys[i];
         __builtin_memcpy(&self->keys[i], &d, 8);
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
 }

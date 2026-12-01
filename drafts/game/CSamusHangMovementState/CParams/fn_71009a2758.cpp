@@ -47,7 +47,7 @@ struct UnkHangShotEvent_l9a2758 : base::reflection::UnkReflObject {
 };
 
 static bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 // Whether the owner's gun keeps the shot going: a ready hyper beam or a busy gun.

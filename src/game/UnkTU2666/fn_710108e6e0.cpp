@@ -61,7 +61,7 @@ struct UnkPreset_l08e6e0 {
     }
     UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(this); }
     bool IsSet() const {
-        return id.data != &g_unk_7101d47108->empty && path.data != &g_unk_7101d47200->empty;
+        return id.data != &g_string_pool->empty && path.data != &g_file_path_pool->empty;
     }
 };
 

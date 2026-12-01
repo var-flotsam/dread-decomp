@@ -27,7 +27,7 @@ static inline UnkActor* Target(UnkHomingMovement_lac20f0* self) {
 
 UnkVec3f CHomingMovement_GetTargetPoint(UnkHomingMovement_lac20f0* self) {
     UnkVec3f point(0.0f, 0.0f, 0.0f);
-    if (self->point.data != &g_unk_7101d47108->empty) {
+    if (self->point.data != &g_string_pool->empty) {
         FindPoint(Target(self)->field_0x228, self->point.data->Key(), &point);
     } else {
         UnkActor* target = Target(self);

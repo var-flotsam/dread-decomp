@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
 

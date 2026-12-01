@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using unk_static_init::UnkIdValue;
 
 struct UnkIdValueEntry_l0f41a0 {

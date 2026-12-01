@@ -50,7 +50,7 @@ void fn_710002fd10(UnkGuiKeyList* list, CStrId* key) {
         if (mem) {
             UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
             node->id.data = tmp.data;
-            tmp.data = &g_unk_7101d47108->empty;
+            tmp.data = &g_string_pool->empty;
             node->value_bits = 0xbf800000;
             node->next = nullptr;
             if (self->count == 0) {
@@ -88,7 +88,7 @@ void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value) {
         if (mem) {
             UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
             node->id.data = tmp.data;
-            tmp.data = &g_unk_7101d47108->empty;
+            tmp.data = &g_string_pool->empty;
             node->value = value;
             node->next = nullptr;
             if (self->count == 0) {

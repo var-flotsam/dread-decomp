@@ -14,8 +14,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::reflection::CType;
 
 struct UnkStruct_7101176ea8;
@@ -75,19 +75,19 @@ struct UnkNamedRequest_l981c6c {
     UnkAnimBlend_l981c6c blend;
     u32 flags;
     u32 mask;
-    UnkStringData* name;
+    StringPoolEntry* name;
 
     UnkNamedRequest_l981c6c(const CStrId& name_, const UnkAltFlags_ovb0115& flags_, UnkAltDesc_ovb0115c desc,
                             UnkAltBlend_ovb0115c blend_) {
         fn_71007121e0(reinterpret_cast<UnkAltNamedRequest_ovb0115*>(this), name_, flags_, desc, blend_);
     }
     ~UnkNamedRequest_l981c6c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (name && name != &pool->empty) {
                 --name->ref_count;
                 if (name->ref_count == 0) {
                     StringPool_Release(pool, name);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             name = &pool->empty;
@@ -145,7 +145,7 @@ void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
     UnkGrapplePoint_l981c6c* point = source->point;
     if (!fn_710009d50c(point->vf_0x0(), fn_71008163f4()))
         return;
-    if (CStrId(point->name).data == &g_unk_7101d47108->empty) {
+    if (CStrId(point->name).data == &g_string_pool->empty) {
         u64 id = PartHash_l981c6c(0x1258);
         UnkAnimTime_l981c6c time = reinterpret_cast<const UnkAnimTime_l981c6c&>(g_unk_710164b958);
         UnkAnimBlend_l981c6c blend = reinterpret_cast<const UnkAnimBlend_l981c6c&>(g_unk_7172769740);

@@ -759,7 +759,7 @@ void fn_7100862278(UnkCollisionComponent_Place_ovb0107* self, UnkPlacedRecord_ov
         return;
     if (record->fixed)
         return;
-    if (record->node.data == &g_unk_7101d47108->empty || SameId(record->node, GameManagerIdTable().field_0xd40)) {
+    if (record->node.data == &g_string_pool->empty || SameId(record->node, GameManagerIdTable().field_0xd40)) {
         UnkCollisionPlaced_ovb0107* object = record->object;
         object->vf_0x78(&fn_710002614c(&self->owner->xform));
     } else {

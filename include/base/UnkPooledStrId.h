@@ -13,10 +13,10 @@
 namespace base {
 
 struct UnkPooledString {
-    global::UnkStringData* data;
+    global::StringPoolEntry* data;
 };
 
-template <global::UnkStringPool*& Pool>
+template <global::StringPool*& Pool>
 struct UnkPooledStrId : UnkPooledString {
     // A copy holds another reference to the string (fn_710001e3b4).
     UnkPooledStrId(const UnkPooledStrId& other) : UnkPooledString(other) {
@@ -28,7 +28,7 @@ struct UnkPooledStrId : UnkPooledString {
 
     // Another reference to an id's string, such as the global empty id's (fn_710001de1c). The string
     // is stored in the body: the original loads it before it computes the member's address.
-    explicit UnkPooledStrId(global::UnkStringData* const& string) {
+    explicit UnkPooledStrId(global::StringPoolEntry* const& string) {
         data = string;
         if (&Pool->empty != data)
             ++data->ref_count;
@@ -37,8 +37,8 @@ struct UnkPooledStrId : UnkPooledString {
     // As CStrId's: the new string gains a reference before the old one is released.
     UnkPooledStrId& operator=(const UnkPooledStrId& other) {
         if (data != other.data) {
-            global::UnkStringData* d = other.data;
-            global::UnkStringPool* pool = Pool;
+            global::StringPoolEntry* d = other.data;
+            global::StringPool* pool = Pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -52,7 +52,7 @@ struct UnkPooledStrId : UnkPooledString {
     }
     // Releases the string as the destructor does, then takes the other's (fn_710001dffc).
     UnkPooledStrId& operator=(UnkPooledStrId&& other) {
-        if (global::UnkStringPool* pool = Pool) {
+        if (global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -70,7 +70,7 @@ struct UnkPooledStrId : UnkPooledString {
     bool operator==(const UnkPooledStrId& other) const { return data == other.data; }
 
     ~UnkPooledStrId() {
-        if (global::UnkStringPool* pool = Pool) {
+        if (global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {

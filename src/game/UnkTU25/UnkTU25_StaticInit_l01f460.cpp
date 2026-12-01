@@ -16,12 +16,12 @@
 #include "game/UnkTUInit.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // The unit's two header ids, "sources" first.
 struct UnkHeaderIds_l01f460 {
-    UnkStrIdBase sources;
-    UnkStrIdBase binaries;
+    StrIdBase sources;
+    StrIdBase binaries;
 };
 
 static inline UnkHeaderIds_l01f460& HeaderIds() { return *reinterpret_cast<UnkHeaderIds_l01f460*>(g_unk_7101d4e570); }
@@ -98,9 +98,9 @@ static inline void (*AsInit(void (*init)(base::reflection::CClass*)))() {
 }
 
 void InitAssetNameAndAssetIdStatics() {
-    new (&HeaderIds().sources) UnkStrIdBase("sources", true);
+    new (&HeaderIds().sources) StrIdBase("sources", true);
     fn_7100000250(CStrId_Destroy, &HeaderIds().sources, g_unk_7101a19000);
-    new (&HeaderIds().binaries) UnkStrIdBase("binaries", true);
+    new (&HeaderIds().binaries) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &HeaderIds().binaries, g_unk_7101a19000);
 
     InitClass(AsUnk(g_unk_7101d4d998), "base::core::AssetName", fn_7100018bc4, AsInit(fn_7100018a44));

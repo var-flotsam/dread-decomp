@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::color::CColor4F;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkGraphicsSystem;
@@ -44,7 +44,7 @@ struct UnkDrawItem_l1d010c {
 };
 
 struct UnkNamedConstant_l1d010c {
-    UnkStringData* name;
+    StringPoolEntry* name;
     f32 values[4];
 };
 
@@ -94,7 +94,7 @@ void fn_71001d010c(UnkGfx_l1d010c* self, UnkDrawItem_l1d010c* item, bool flag) {
     fn_71001a7bfc(reinterpret_cast<UnkRenderItem_b0247*>(item), 0x7ff);
     for (UnkNamedConstant_l1d010c* constant = self->constants;
          constant != &self->constants[self->constant_count]; constant++) {
-        if (constant->name == &g_unk_7101d47108->empty)
+        if (constant->name == &g_string_pool->empty)
             continue;
         u64 location;
         fn_71001aa0cc(self->program, 1, reinterpret_cast<const UnkGfxStrId*>(&constant->name), &location);

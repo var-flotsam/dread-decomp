@@ -11,8 +11,8 @@
 using base::global::CRntFile;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStrIdInline;
+using base::global::StringPoolEntry;
+using base::global::StrIdInline;
 
 // A line to write (0x160 bytes): its full id, its group, its name and its value.
 struct UnkTunableWriteLine_l13d35c {
@@ -44,18 +44,18 @@ struct UnkIdText_l13d35c {
 
 // Appends an id's text, counting the read.
 static inline void AppendId(CRntString* line, const CStrId& id) {
-    UnkStringData* d = id.data;
+    StringPoolEntry* d = id.data;
     ++d->reads;
     CRntString_Append(line, &d->String());
 }
 
 static inline void Write(CRntFile* file, const CRntString& s) {
-    CRntFile_WriteElements(file, s.data ? s.data : g_unk_710162e2ed, s.length, 1);
+    CRntFile_WriteElements(file, s.data ? s.data : g_empty_text, s.length, 1);
 }
 
 // Writes an id's text, counting the read.
 static inline void WriteId(CRntFile* file, const CStrId& id) {
-    UnkStringData* d = id.data;
+    StringPoolEntry* d = id.data;
     ++d->reads;
     Write(file, d->String());
 }
@@ -63,7 +63,7 @@ static inline void WriteId(CRntFile* file, const CStrId& id) {
 void WriteGroupedIdValueLinesToFile(UnkTunableRegistry* self, UnkTunableWriteList_l13d35c* list, CRntFile* file) {
     const CStrId& newline = g_unk_710b3726f8[0];
     const CStrId& separator = g_unk_710b3726f8[1];
-    CStrId group(UnkStrIdInline(), nullptr, false);
+    CStrId group(StrIdInline(), nullptr, false);
     for (UnkTunableWriteLine_l13d35c *it = fn_710013318c(list), *end = fn_7100133194(list); it != end; ++it) {
         if (group.data != it->group.data) {
             group = it->group;

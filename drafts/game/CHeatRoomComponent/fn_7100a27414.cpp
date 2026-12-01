@@ -72,7 +72,7 @@ void fn_7100a27414(UnkHeatRoom_la27414* self, void* arg, void* arg2) {
             s_sound.field_0x38 = 0.4f;
             self->sound = fn_7100d7c3b0(self->entity, reinterpret_cast<const u32*>(&s_sound), false, true, true);
         }
-        self->has_preset = self->preset.data != &g_unk_7101d47108->empty &&
+        self->has_preset = self->preset.data != &g_string_pool->empty &&
                            fn_7100d8efc0(EnvironmentManager(), &self->preset) != nullptr;
     }
     fn_7100a45cf0(reinterpret_cast<UnkDamageTrigger_b0119*>(self), arg, arg2);

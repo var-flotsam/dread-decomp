@@ -24,8 +24,8 @@
 #include "game/UnkHyperBeamEffectHandle.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 using base::reflection::UnkReflTypeId;
 using base::reflection::UnkReflTypeIdTag;
@@ -54,18 +54,18 @@ struct UnkHyperBeamEffectRef {
 };
 inline void* UnkHyperBeamEffectHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->target; return nullptr; }
 
-// A file-path id (pool g_unk_7101d47200).
+// A file-path id (pool g_file_path_pool).
 struct UnkHyperBeamPathId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
-    explicit UnkHyperBeamPathId(const base::global::UnkFilePathStrIdBase& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+    explicit UnkHyperBeamPathId(const base::global::FilePathStrIdBase& other) : data(other.data) {
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
-    UnkHyperBeamPathId& operator=(const base::global::UnkFilePathStrIdBase& other) {
+    UnkHyperBeamPathId& operator=(const base::global::FilePathStrIdBase& other) {
         if (other.data != data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -77,11 +77,11 @@ struct UnkHyperBeamPathId {
         return *this;
     }
     ~UnkHyperBeamPathId() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

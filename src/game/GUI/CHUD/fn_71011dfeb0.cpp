@@ -18,7 +18,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using base::reflection::CClass;
 using namespace unk_handle;
 
@@ -44,7 +44,7 @@ struct UnkIdPairValue_71011dfeb0 {
     };
     union {
         CFilePathStrId path_init;
-        base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+        base::UnkStrIdMemberOf<g_file_path_pool> path;
     };
 
     UnkIdPairValue_71011dfeb0(const CStrId& a, const CFilePathStrId& b) : id(a) {
@@ -142,7 +142,7 @@ void CHUD_BindLayoutChildren(UnkPanel_71011dfeb0* self) {
     self->field_0x328->field_0x2f8 = 3;
     AssignIds(self->field_0x4a8,
               UnkIdPairValue_71011dfeb0(g_unk_71727b9d30,
-                                        CFilePathStrId(UnkStrIdInline(),
+                                        CFilePathStrId(StrIdInline(),
                                                        "system/snd/presets/gui/timealarm_01", true)));
     fn_71011e1404(self);
 }

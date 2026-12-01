@@ -28,11 +28,11 @@ void fn_710002cff8(UnkUnit36Static* self) {
     self->field_0x460 = 0;
     self->field_0x9 = false;
     if (g_unk_7101d55000++ != 0)
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0);
     nn::os::InitializeEvent(&self->event, false, nn::os::EventClearMode_AutoClear);
     alignas(8) nn::Result result = nn::os::CreateThread(&self->thread, fn_710002d0d8, self, g_unk_7101d51000, 0x4000, 0x10);
     if (result.IsFailure())
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0,
-                                    &result, g_unk_710162e2ed);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0,
+                                    &result, g_empty_text);
     nn::os::StartThread(&self->thread);
 }

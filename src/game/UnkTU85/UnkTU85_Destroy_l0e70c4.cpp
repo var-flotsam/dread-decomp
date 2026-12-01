@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 struct UnkCallback_l0e70c4;

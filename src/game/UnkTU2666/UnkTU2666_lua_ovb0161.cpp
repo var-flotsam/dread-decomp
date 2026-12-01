@@ -131,10 +131,10 @@ s32 fn_7101093740(lua_State* L) {
         UnkInventory* inventory = player->inventory;
         UnkPropertyEx<>& item = g_unk_717275a898;
         UnkQualifiedId& qid = ItemQualifiedId(item);
-        if (qid.id.data == &g_unk_7101d47108->empty)
+        if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
         bool has = fn_71011428bc(inventory, qid);
-        if (qid.id.data == &g_unk_7101d47108->empty)
+        if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
         f32 amount = has ? 0.0f : 1.0f;
         fn_7101142a28(inventory, qid, true, true, true, amount, 0.0f);
@@ -326,13 +326,13 @@ s32 fn_71010866b0(lua_State* L) {
             if (UnkInventory* inventory = player->inventory) {
                 UnkPropertyEx<>& count_item = g_unk_7172759fd8;
                 UnkQualifiedId& count_id = ItemQualifiedId(count_item);
-                if (count_id.id.data == &g_unk_7101d47108->empty)
+                if (count_id.id.data == &g_string_pool->empty)
                     fn_7100ae9a10(&count_id, ItemSource(count_item), base::global::CStrId::Empty());
                 s32 current = fn_71011442a0(inventory, count_id, 0);
                 s32 total = added + current;
                 UnkPropertyEx<>& total_item = g_unk_717275a018;
                 UnkQualifiedId& total_id = ItemQualifiedId(total_item);
-                if (total_id.id.data == &g_unk_7101d47108->empty)
+                if (total_id.id.data == &g_string_pool->empty)
                     fn_7100ae9a10(&total_id, ItemSource(total_item), base::global::CStrId::Empty());
                 fn_71011406b4(inventory, total_id, total, true, true, true, 0.0f);
             }
@@ -407,7 +407,7 @@ s32 SpawnEntity(lua_State* L) {
     const CStrId& id = entry ? entry->name : base::global::CStrId::Empty();
     ++reinterpret_cast<UnkStringText_b0161*>(id.data)->readers;
     const char* text = reinterpret_cast<UnkStringText_b0161*>(id.data)->text;
-    return fn_71010c0b40(L, "s", text ? text : g_unk_710162e2ed);
+    return fn_71010c0b40(L, "s", text ? text : g_empty_text);
 }
 }  // namespace lua_bind
 

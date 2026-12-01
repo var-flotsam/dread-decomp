@@ -31,7 +31,7 @@ struct UnkMaskTrack_ovb0092 {
 
 static inline void CacheKind(const CStrId& id, u32* kind) {
     const char* text = reinterpret_cast<UnkStrIdText_ovb0092*>(id.data)->text;
-    CRntString str(text ? text : g_unk_710162e2ed);
+    CRntString str(text ? text : g_empty_text);
     *kind = fn_7100d4bc00(&str);
 }
 

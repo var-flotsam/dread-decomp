@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStaticZero_7172716dcc {
     u32 value;
@@ -41,7 +41,7 @@ struct UnkStateObject {
     u8 unk_0x44[0x4];
     CStrId field_0x48;
     CStrId field_0x50;
-    UnkStringData* field_0x58;  // CStrId
+    StringPoolEntry* field_0x58;  // CStrId
     bool field_0x60;
     u32 field_0x64;
     bool field_0x68;
@@ -132,9 +132,9 @@ void fn_7100a9e244(UnkStateObject* self) {
     new (&self->field_0x48) CStrId("", true);
     new (&self->field_0x50) CStrId("", true);
     self->field_0x58 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x58 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x58 = &g_string_pool->empty;
     self->field_0x60 = false;
     self->field_0x64 = 0;
     self->field_0x68 = false;

@@ -95,7 +95,7 @@ bool fn_71003f3390(UnkBigkranXSpitAttack_3f3390* self, const UnkVec3f* position,
     UnkSpitEntity_3f3390* entity = nullptr;
     UnkSpitMovement_3f3390* movement = nullptr;
     UnkSpitProjectileClass_3f3390* projectile = nullptr;
-    if (name.data != &g_unk_7101d47108->empty) {
+    if (name.data != &g_string_pool->empty) {
         UnkReflObject* spawned;
         {
             UnkSpitDefType_3f3390 type;

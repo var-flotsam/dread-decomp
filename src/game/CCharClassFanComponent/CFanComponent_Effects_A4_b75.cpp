@@ -41,7 +41,7 @@ static inline __attribute__((always_inline)) void CreateFanEffect(UnkFanEffects_
         self->*Effect = nullptr;
     }
     base::global::CStrId* path = &(self->desc->*Path);
-    if (*reinterpret_cast<const char**>(path) == reinterpret_cast<const char*>(g_unk_7101d47200) + 0x10)
+    if (*reinterpret_cast<const char**>(path) == reinterpret_cast<const char*>(g_file_path_pool) + 0x10)
         return;
     char* effect = fn_71011520a8(static_cast<char*>(self->object), 3, reinterpret_cast<char*>(path), 1);
     self->*Effect = effect;

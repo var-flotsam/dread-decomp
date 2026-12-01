@@ -183,6 +183,6 @@ s32 fn_7100ac4864(UnkProjectileHit_lac4864* self, UnkHitActor_lac4864* other) {
         }
     }
     if (UnkScriptCaller* script = self->owner->script)
-        fn_7100305088(script, "OnCollision", g_unk_710162e2ed);
+        fn_7100305088(script, "OnCollision", g_empty_text);
     return result;
 }

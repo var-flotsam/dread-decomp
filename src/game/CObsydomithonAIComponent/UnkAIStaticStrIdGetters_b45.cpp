@@ -7,17 +7,17 @@
 
 // Returned in x8 (a type with a user-written destructor); the destructor is not used here.
 struct UnkStrIdCopy_b45a2 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     ~UnkStrIdCopy_b45a2();
 };
 
 // The comparison is written on integers: as pointers Clang swaps the cmp operands.
 #define UNK_STATIC_STRID_GETTER(fn, var)                                                \
-    __attribute__((visibility("hidden"))) extern base::global::UnkStringData* var;      \
+    __attribute__((visibility("hidden"))) extern base::global::StringPoolEntry* var;      \
     UnkStrIdCopy_b45a2 fn() {                                                              \
-        base::global::UnkStringData* p = var;                                           \
+        base::global::StringPoolEntry* p = var;                                           \
         UnkStrIdCopy_b45a2 r{p};                                                           \
-        if (reinterpret_cast<u64>(p) != reinterpret_cast<u64>(g_unk_7101d47108) + 0x10)    \
+        if (reinterpret_cast<u64>(p) != reinterpret_cast<u64>(g_string_pool) + 0x10)    \
             ++p->ref_count;                                                                \
         return r;                                                                          \
     }

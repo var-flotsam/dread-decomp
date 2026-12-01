@@ -43,7 +43,7 @@ static_assert(sizeof(UnkTunableMenuItem_b0105) == 0x58, "UnkTunableMenuItem_b010
 
 static inline void MoveId(CStrId& dst, CStrId& src) {
     dst.data = src.data;
-    src.data = &g_unk_7101d47108->empty;
+    src.data = &g_string_pool->empty;
 }
 
 inline UnkTunableMenuItem_b0105::UnkTunableMenuItem_b0105(UnkTunableMenuItem_b0105&& o) {

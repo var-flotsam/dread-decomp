@@ -41,7 +41,7 @@ struct UnkLightsDefArray_b52 {
 };
 
 struct UnkLightsDefObj_b52 : UnkLightsDefBase_b52 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x58
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x58
     UnkLightsDefArray_b52 array;                    // 0x60
 
     __attribute__((always_inline)) ~UnkLightsDefObj_b52() { vtable = &g_unk_7101aa9140[2]; }

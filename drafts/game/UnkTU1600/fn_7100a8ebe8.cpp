@@ -141,6 +141,6 @@ void fn_7100a8ebe8(UnkTeleporterShow_la8ebe8* self, bool show) {
     const CRntString& a = UseName(self->scenario);
     const CRntString& b = UseName(self->field_0x558);
     const CRntString& c = UseName(self->field_0x560);
-    fn_7100df28d0(gm, a, b, c, CStrId(g_unk_710162e2ed, true), true, CRntString(g_unk_710162e2ed),
+    fn_7100df28d0(gm, a, b, c, CStrId(g_empty_text, true), true, CRntString(g_empty_text),
                   base::global::CStrId::Empty(), 0, nullptr, 0.0f);
 }

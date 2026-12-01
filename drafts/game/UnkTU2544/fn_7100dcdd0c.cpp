@@ -7,7 +7,7 @@ using base::global::CStrId;
 
 struct UnkSurvivalObject_dcdd0c {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* id;  // 0x18
+    base::global::StringPoolEntry* id;  // 0x18
 };
 
 struct UnkSurvivalStage_dcdd0c {
@@ -28,7 +28,7 @@ struct UnkSurvivalConfiguration_dcdd0c {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return reinterpret_cast<u64>(id.data) == reinterpret_cast<u64>(g_unk_7101d47108) + 0x10;
+    return reinterpret_cast<u64>(id.data) == reinterpret_cast<u64>(g_string_pool) + 0x10;
 }
 
 bool fn_7100dcdd0c(UnkSurvivalConfiguration_dcdd0c* self, UnkSurvivalObject_dcdd0c* object) {

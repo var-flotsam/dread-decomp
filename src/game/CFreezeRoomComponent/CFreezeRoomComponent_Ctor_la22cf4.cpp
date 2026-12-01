@@ -41,18 +41,18 @@ struct UnkFreezeRoom_la22cf4 {
 };
 static_assert(__builtin_offsetof(UnkFreezeRoom_la22cf4, field_0xc48) == 0xc48, "layout");
 
-static inline void InitEmpty(base::global::UnkStrIdBase* id) {
+static inline void InitEmpty(base::global::StrIdBase* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 static inline void InitEmpty(CFilePathStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    id->data = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    id->data = &g_file_path_pool->empty;
 }
 
 void fn_7100a22cf4(UnkFreezeRoom_la22cf4* self) {

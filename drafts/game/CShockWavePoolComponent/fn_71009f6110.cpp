@@ -294,7 +294,7 @@ void fn_71009f6110(UnkShockWavePoolStart* self, const UnkShockWavePoolParams* pa
         return;
     }
     self->field_0x314 = 0;
-    if (self->params.model_path.data != &g_unk_7101d47200->empty) {
+    if (self->params.model_path.data != &g_file_path_pool->empty) {
         UnkRenderManager* manager = g_unk_7101d47300;
         {
             UnkShockWavePoolModel* model = nullptr;

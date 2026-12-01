@@ -149,7 +149,7 @@ static inline void ConstructRest(T* self) {
     self->field_0x204 = 1500.0f;
     self->field_0x208 = 2630.0f;
     self->field_0x20c = 0;
-    new (&self->name) CStrId(g_unk_710162e2ed, true);
+    new (&self->name) CStrId(g_empty_text, true);
     self->entries.vtable = &g_unk_7101a202e0[2];
     self->entries.count = 0;
     self->entries.head = nullptr;

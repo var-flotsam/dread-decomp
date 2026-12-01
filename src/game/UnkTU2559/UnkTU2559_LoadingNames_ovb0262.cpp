@@ -35,7 +35,7 @@ struct UnkNameSource_ovb0262m {
 };
 
 struct UnkLoadName_ovb0262m {
-    base::global::UnkStringData* id;  // 0x0 (a string id)
+    base::global::StringPoolEntry* id;  // 0x0 (a string id)
     u8 pad_0x8[0xc];
     f32 weight;  // 0x14
 };

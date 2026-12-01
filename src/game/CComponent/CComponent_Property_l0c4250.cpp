@@ -10,7 +10,7 @@
 #include "game/UnkComponent.h"
 
 using namespace unk_prop;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 // The actor component's property handler.
@@ -19,7 +19,7 @@ u32 fn_710024fc10(UnkBaseComponent* self, UnkComponentProp* prop);
 // A character class object: its name at +0x98.
 struct UnkCharClass_c4250 : UnkReflObject {
     u8 unk_0x8[0x90];
-    UnkStringData* name;  // a CStrId's data
+    StringPoolEntry* name;  // a CStrId's data
 };
 static_assert(__builtin_offsetof(UnkCharClass_c4250, name) == 0x98, "UnkCharClass_c4250 layout");
 

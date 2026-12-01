@@ -11,7 +11,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The base constructor, as src/game/CChangeSetupLogicAction/CChangeSetupLogicAction_b35.cpp declares it.
 struct UnkChangeSetupLogicActionDef;
@@ -25,18 +25,18 @@ struct UnkSaveSnapshotCallbackSet_b52 {
     void* owner;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_ss52(UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_ss52(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 struct UnkSaveSnapshotLogicAction_b52 {
     void* vtable;
     u8 unk_0x8[0x8];
-    UnkStringData* first;                      // 0x10
-    UnkStringData* second;                     // 0x18
+    StringPoolEntry* first;                      // 0x10
+    StringPoolEntry* second;                     // 0x18
     UnkSaveSnapshotCallbackSet_b52 callbacks;  // 0x20
 };
 

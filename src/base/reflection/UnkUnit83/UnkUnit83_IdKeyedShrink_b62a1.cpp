@@ -13,14 +13,14 @@ using base::global::CStrId;
 
 // A string id over `Pool` taken over on a move (the moved-from id left empty through an untyped
 // store: the original reloads the count after it), released in two steps (as CStrId::Reset).
-template <base::global::UnkStringPool*& Pool>
-struct UnkMovedId_b62a1 : base::global::UnkStrIdBase {
-    __attribute__((always_inline)) UnkMovedId_b62a1(UnkMovedId_b62a1&& other) : UnkStrIdBase(other) {
-        base::global::UnkStringData* empty = &Pool->empty;
+template <base::global::StringPool*& Pool>
+struct UnkMovedId_b62a1 : base::global::StrIdBase {
+    __attribute__((always_inline)) UnkMovedId_b62a1(UnkMovedId_b62a1&& other) : StrIdBase(other) {
+        base::global::StringPoolEntry* empty = &Pool->empty;
         other.data = empty;
     }
     ~UnkMovedId_b62a1() {
-        if (base::global::UnkStringPool* pool = Pool) {
+        if (base::global::StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -32,8 +32,8 @@ struct UnkMovedId_b62a1 : base::global::UnkStrIdBase {
         }
     }
 };
-using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
-using UnkMovedPathId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47200>;
+using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
+using UnkMovedPathId_b62a1 = UnkMovedId_b62a1<g_file_path_pool>;
 
 template <class T>
 struct UnkKeyedArray_b62a1 {

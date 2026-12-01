@@ -95,7 +95,7 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 a, u64 b, const u8* c) {
     auto* player = reinterpret_cast<UnkUsablePlayer_laa0b04*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
-    if (user_anim.data == &g_unk_7101d47108->empty)
+    if (user_anim.data == &g_string_pool->empty)
         return false;
     UnkUsableAnimEntry_laa0b04* entry = nullptr;
     if (!fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(player->animation),
@@ -141,8 +141,8 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 a, u64 b, const u8* c) {
     }
 
     if (UnkAnimationComponent* animation = self->owner->animation) {
-        const CStrId& anim = own_anim.data == &g_unk_7101d47108->empty ? user_anim : own_anim;
-        if (anim.data != &g_unk_7101d47108->empty) {
+        const CStrId& anim = own_anim.data == &g_string_pool->empty ? user_anim : own_anim;
+        if (anim.data != &g_string_pool->empty) {
             own_mode.id = fn_710117ae38(animation, anim.data->Key(), false) ? 0 : 2;
             own_mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, anim.data->Key(), 0xf4061ff25a2163d6, &own_mode, &g_unk_710164b958,

@@ -253,7 +253,7 @@ static inline __attribute__((always_inline)) void ReadSub(CBlackboard::CSection*
 }
 
 static inline __attribute__((always_inline)) u32 ReadCount(CBlackboard* blackboard, UnkCutsceneMgr_b0188* mgr, const CFilePathStrId* path) {
-    if (path->data == &g_unk_7101d47200->empty)
+    if (path->data == &g_file_path_pool->empty)
         return 0;
     CBlackboard::CSection* section = fn_7101047484(blackboard, mgr->section);
     if (!section)
@@ -307,7 +307,7 @@ void fn_7101198348(UnkEventSource_b0188* self) {
         asm("" : "+r"(i));
         if (self->entries[i].kind != 1 || self->entries[i].id != id)
             continue;
-        fn_7100000790(self->name, g_unk_710162e2ed);
+        fn_7100000790(self->name, g_empty_text);
         if (!self->pending)
             continue;
         void* mgr = g_unk_7172729910;

@@ -90,7 +90,7 @@ struct UnkHeatableShield_l86bf60 {
 };
 
 inline bool IsSet(const CStrId& id) {
-    base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+    base::global::StringPoolEntry* empty = &g_string_pool->empty;
     return id.data != empty;
 }
 

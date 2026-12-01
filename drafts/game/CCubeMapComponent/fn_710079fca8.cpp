@@ -53,7 +53,7 @@ void fn_710079fca8(UnkCubeMapComponent_l79fca8* self, const CFilePathStrId& path
             fn_710001737c(old);
         self->texture.ptr = nullptr;
     }
-    if (path.data != &g_unk_7101d47200->empty) {
+    if (path.data != &g_file_path_pool->empty) {
         UnkResRegistry* registry = g_unk_7101d472f8;
         UnkResKey key(g_unk_716e4540f8.name, path);
         UnkResRef loaded = fn_71000ead80(registry, &key, 0x14, nullptr);

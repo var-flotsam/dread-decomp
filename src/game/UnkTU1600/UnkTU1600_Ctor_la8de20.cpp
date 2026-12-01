@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkUsableCallbacks_la8de20 {
     void** vtable;
@@ -35,7 +35,7 @@ struct UnkUsableListener_la8de20 {
 struct UnkUsable_la8de20 {
     void** vtable;
     u8 pad_0x8[0x540 - 0x8];
-    UnkStringData* ids[3];  // 0x540
+    StringPoolEntry* ids[3];  // 0x540
     UnkIdPair_7100a8e07c pair;  // 0x558
     UnkUsableListener_la8de20 listener;  // 0x568
     u8 pad_0x588[0x8];
@@ -43,11 +43,11 @@ struct UnkUsable_la8de20 {
 };
 static_assert(__builtin_offsetof(UnkUsable_la8de20, callbacks) == 0x590, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_7100a8de20(UnkUsable_la8de20* self) {

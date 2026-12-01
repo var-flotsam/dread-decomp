@@ -131,7 +131,7 @@ __attribute__((noinline)) void RefreshRegistryObjectGraphNodeIndices(UnkQueryEnt
 void MoveConstructObjectRegistry(UnkRegistry_b0255* self, UnkRegistry_b0255* other) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a6b820) + 0x10;
     self->name.data = other->name.data;
-    other->name.data = &g_unk_7101d47108->empty;
+    other->name.data = &g_string_pool->empty;
     self->field_0x10 = other->field_0x10;
     self->records.data = other->records.data;
     self->records.buckets = other->records.buckets;

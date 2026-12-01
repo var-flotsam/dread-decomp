@@ -18,13 +18,13 @@ struct UnkLightingColor_b51 {
 
 struct UnkLightingSetColorEvent_b51 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* light;  // 0x10, a CStrId's data
+    base::global::StringPoolEntry* light;  // 0x10, a CStrId's data
     UnkLightingColor_b51 color;          // 0x18
     f32 value;                           // 0x28
 };
 
 void fn_7100bbd750(UnkLightingSetColorEvent_b51* self, void** target) {
-    if (self->light == &g_unk_7101d47108->empty)
+    if (self->light == &g_string_pool->empty)
         return;
     UnkUnit2186Object* lighting = *target ? fn_71008d5d2c(*target) : nullptr;
     if (!lighting)

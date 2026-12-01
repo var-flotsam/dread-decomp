@@ -76,7 +76,7 @@ void fn_7100030fc0(void* list, const void* key_ptr, f32 value) {
         if (mem) {
             UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
             node->id.data = tmp.data;
-            tmp.data = &g_unk_7101d47108->empty;
+            tmp.data = &g_string_pool->empty;
             node->value = value;
             node->value2_bits = 0xbf800000;
             node->next = nullptr;
@@ -115,7 +115,7 @@ void fn_7100031140(void* list, const void* key_ptr, f32 value2, f32 value) {
         if (mem) {
             UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
             node->id.data = tmp.data;
-            tmp.data = &g_unk_7101d47108->empty;
+            tmp.data = &g_string_pool->empty;
             node->value = value;
             node->value2 = value2;
             node->next = nullptr;

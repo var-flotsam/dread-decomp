@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 using base::reflection::UnkReflObject;
 
 struct UnkMapCallback_ovb0090;
@@ -45,13 +45,13 @@ struct UnkMainMenu_lb4af98 {
 // taken from the other id, which is left empty).
 struct UnkPromptText_lb4af98 : UnkEmptyStrId {
     void Take(CStrId&& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
         }
@@ -59,12 +59,12 @@ struct UnkPromptText_lb4af98 : UnkEmptyStrId {
         other.data = &pool->empty;
     }
     ~UnkPromptText_lb4af98() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

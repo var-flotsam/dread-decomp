@@ -31,9 +31,9 @@ struct UnkTunableBoolCondition_l3a4774 {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 CRntString fn_71003a4774(UnkTunableBoolCondition_l3a4774* self) {
-    CRntString result(g_unk_710162e2ed);
+    CRntString result(g_empty_text);
     UnkTextEntry_l3a4774* first = self->field_0x40;
-    void* empty = &g_unk_7101d47108->empty;
+    void* empty = &g_string_pool->empty;
     if (first == empty || self->field_0x48 == empty) {
         const char* word = self->bValue == false ? "false" : "true";
         CRntString_AppendCString(&result, word);

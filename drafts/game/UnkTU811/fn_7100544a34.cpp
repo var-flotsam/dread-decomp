@@ -18,7 +18,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 struct UnkAnimComponent_b52;
 struct UnkActorTarget;
@@ -137,7 +137,7 @@ static inline void SetLayers(UnkEmmyAI_l544a34* self, const CStrId& action, cons
 void fn_7100544a34(UnkEmmyActor_b55* actor, char* data, bool on) {
     UnkEmmyAI_l544a34* self = reinterpret_cast<UnkEmmyAI_l544a34*>(actor);
     const CStrId& action = Id(data);
-    CStrId current(UnkStrIdInline(), nullptr, false);
+    CStrId current(StrIdInline(), nullptr, false);
     if (CBlackboard::CSection* section = fn_7101047270(&self->blackboard, IdTable_l544a34().field_0x1b58))
         fn_710051d464(section, reinterpret_cast<UnkPropertyName*>(g_unk_71726e20a8), &current);
     if (!(action == current)) {

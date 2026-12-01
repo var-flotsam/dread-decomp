@@ -12,8 +12,8 @@
 #include "game/sound/UnkMusicMapValue.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 template <u32 ValueSize, void (*Destroy)(void*)>
 struct UnkMapIter {

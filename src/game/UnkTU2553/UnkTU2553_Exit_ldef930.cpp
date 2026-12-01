@@ -132,7 +132,7 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
     if (self->field_0x608) {
         callee::fn_71011a2d7c(reinterpret_cast<u64>(self->field_0x608));
         if (!IsEditor(self))
-            fn_7100def678(self, CRntString("OnExit"), g_unk_710162e2ed);
+            fn_7100def678(self, CRntString("OnExit"), g_empty_text);
         fn_7100def888(reinterpret_cast<char*>(self));
         UnkExitActor* first = Target(view->field_0x2998);
         UnkExitActor* second = Target(view->field_0x29a0);
@@ -158,7 +158,7 @@ void fn_7100def930(UnkGameManager* self, u32 flags) {
     fn_7100ed779c(static_cast<char*>(g_unk_71726af0b0));
     UnkExitScriptHost* host = reinterpret_cast<UnkExitScriptHost*>(self->field_0x608);
     if ((flags & 4) && host && !view->field_0x578) {
-        fn_7100000790("Scenario.ResetCurrentScenarioInfo", g_unk_710162e2ed);
+        fn_7100000790("Scenario.ResetCurrentScenarioInfo", g_empty_text);
         UnkScriptManager_ovb0085* scripts = Instance(g_unk_71727bed90, 0x88, fn_710109d810);
         {
             UnkExitScriptHost* current = reinterpret_cast<UnkExitScriptHost*>(self->field_0x608);

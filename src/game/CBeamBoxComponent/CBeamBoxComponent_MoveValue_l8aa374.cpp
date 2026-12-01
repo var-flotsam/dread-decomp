@@ -9,19 +9,19 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // A string id whose move releases the old string, then takes the other's and leaves it the empty
 // string of the pool it last loaded.
 struct UnkMovedStrId_l8aa374 : CStrId {
     void Take(UnkMovedStrId_l8aa374& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

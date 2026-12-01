@@ -22,19 +22,19 @@ using base::global::UnkStringEntry;
 
 struct lua_State;
 
-using UnkPathMember_l092720 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l092720 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkTuneMgrView_b0019;
 void fn_7100fdc3c4(UnkTuneMgrView_b0019* manager, const u64* path, s32* first, s32* second);
 
 // The file path of a string id's text (its use count at +0x44 goes up first).
 struct UnkStreamPath_l092720 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l092720(const CStrId& id) {
         UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
         ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(this), entry->buffer, true);
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
     }
     ~UnkStreamPath_l092720() { reinterpret_cast<UnkPathMember_l092720*>(this)->~UnkPathMember_l092720(); }
     void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }
@@ -42,10 +42,10 @@ struct UnkStreamPath_l092720 {
 
 // A string id copied from another (retained) and released in two steps.
 struct UnkStreamName_l092720 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l092720(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_l092720() {

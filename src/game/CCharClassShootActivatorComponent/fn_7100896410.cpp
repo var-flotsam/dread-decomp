@@ -40,7 +40,7 @@ struct UnkShootActivatorStatics_l896410 {
 static_assert(__builtin_offsetof(UnkShootActivatorStatics_l896410, field_0x2c0) == 0x2c0, "layout");
 extern UnkShootActivatorStatics_l896410 g_unk_717272cf40 __attribute__((visibility("hidden")));
 
-extern UnkStrIdBase g_unk_717272c418;
+extern StrIdBase g_unk_717272c418;
 extern void* g_unk_7101a7c770[];
 void fn_7100893ae8(UnkProperty* p);
 void fn_710088d2c4(void* p);

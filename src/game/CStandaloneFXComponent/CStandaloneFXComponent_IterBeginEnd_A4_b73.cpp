@@ -19,7 +19,7 @@ struct UnkFxRecordDesc_A4_b73 {
 
 struct UnkFxRecord_A4_b73 {
     UnkFxRecordDesc_A4_b73* desc;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x8
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x8
     u8 pad_0x10[0x28];
     void* handle;  // 0x38
 
@@ -117,7 +117,7 @@ void fn_7100814e60(UnkFxRecordVector_A4_b73* self, UnkFxIter_A4_b73* out) {
 // over (the moved-from one gets the empty id of the pool loaded first), the rest copied, the handle included.
 struct UnkFxRecordMove_A4_b73 {
     UnkFxRecordDesc_A4_b73* desc;
-    base::global::UnkStringData* path;
+    base::global::StringPoolEntry* path;
     u32 field_0x10[9];
     void* handle;
 };
@@ -128,13 +128,13 @@ void* fn_7100815068(void* dst, const void* src) {
     UnkFxRecordMove_A4_b73* other = static_cast<UnkFxRecordMove_A4_b73*>(const_cast<void*>(src));
     if (self != other) {
         self->desc = other->desc;
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_file_path_pool;
         if (pool) {
             if (self->path && self->path != &pool->empty) {
                 --self->path->ref_count;
                 if (self->path->ref_count == 0) {
                     StringPool_Release(pool, self->path);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             self->path = &pool->empty;

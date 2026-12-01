@@ -30,7 +30,7 @@ void fn_710016b194(UnkNamedEntries_710016b194* self, u32 index) {
         UnkNamedEntry_710016b194* entries = self->entries;
         u64 object = entries[index].object;
         if (fn_710019e4fc(static_cast<UnkKeySetOwner*>(g_unk_716e34c2e0), object) &&
-            entries[index].name.data != &g_unk_7101d47108->empty)
+            entries[index].name.data != &g_string_pool->empty)
             fn_710019962c(reinterpret_cast<void*>(object));
     }
 }
@@ -41,7 +41,7 @@ void* fn_710016b0ec(UnkNamedEntries_710016b194* self, u32 index) {
         u64 object = entries[index].object;
         if (fn_710019e4fc(static_cast<UnkKeySetOwner*>(g_unk_716e34c2e0), object)) {
             base::global::CStrId& name = entries[index].name;
-            if (name.data != &g_unk_7101d47108->empty) {
+            if (name.data != &g_string_pool->empty) {
                 SaveListFlagsToPreviousAndOptionallyClear(reinterpret_cast<void*>(object), true);
                 u64 hash = name.data->Key();
                 fn_7100199420(reinterpret_cast<void*>(object), &hash, true);

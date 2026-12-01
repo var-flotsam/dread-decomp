@@ -62,7 +62,7 @@ LIST_CTOR = 0x7100228CA0       # UnkReflList<CRntString> from an initializer lis
 GUARD_ACQUIRE = 0x7101238DA0   # __cxa_guard_acquire
 GUARD_RELEASE = 0x7101238DB0   # __cxa_guard_release
 ATEXIT = 0x7100000250          # __cxa_atexit
-# Value type getter -> its string-id type with an inline constructor (UnkStrIdInline).
+# Value type getter -> its string-id type with an inline constructor (StrIdInline).
 INLINE_IDS = {0x7100009658: "CStrId", 0x710000AD9C: "base::global::CFilePathStrId"}
 # Virtual calls on a reflected function, as negative call targets: its attributes and a
 # parameter's attributes (UnkReflFunctionVtbl).
@@ -516,7 +516,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             if j >= n or vals or evs[j].target not in INLINE_IDS:
                 return None
             type_name = VALUE_TYPES[evs[j].target]
-            expr = f"{INLINE_IDS[evs[j].target]}(base::global::UnkStrIdInline{{}}, {c_string(text)}, {flag})"
+            expr = f"{INLINE_IDS[evs[j].target]}(base::global::StrIdInline{{}}, {c_string(text)}, {flag})"
         elif evs[j].target == CSTRID_CTOR:
             s = evs[j].regs.get("1")
             if vals or not s or s[0] != "str" or evs[j].regs.get("2") != ("imm", 1):

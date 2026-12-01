@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkSoundMgr;
 struct UnkPathNode_CEntity_2;
@@ -56,11 +56,11 @@ static inline __attribute__((always_inline)) UnkResult_0x18_psc SetPath_psc(UnkP
     UnkPositionalSoundComponent_psc* target = owner->target;
     const CFilePathStrId* value = PickArg_psc(src);
     CFilePathStrId* path = &target->paths[Index];
-    if (path->data != &g_unk_7101d47200->empty)
+    if (path->data != &g_file_path_pool->empty)
         fn_7100108094(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(path));
     if (path->data != value->data) {
-        UnkStringData* d = value->data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = value->data;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (path->data != &pool->empty) {
@@ -70,7 +70,7 @@ static inline __attribute__((always_inline)) UnkResult_0x18_psc SetPath_psc(UnkP
         }
         path->data = d;
     }
-    if (path->data != &g_unk_7101d47200->empty)
+    if (path->data != &g_file_path_pool->empty)
         fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(path));
     UnkResult_0x18_psc result = {};
     result.kind_and_flag = 0x100000002;

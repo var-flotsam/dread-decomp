@@ -34,6 +34,6 @@ struct UnkChozoCommanderAI_710045457c {
 void fn_710045457c(UnkChozoCommanderAI_710045457c* self) {
     fn_7100d7b054(self->field_0x30, 0.1f);
     fn_7100df28d0(g_unk_7101d47310, g_unk_71726c9528[0]->Text(), g_unk_71726c9528[1]->Text(), g_unk_71726c9528[2]->Text(),
-                  base::global::CStrId(g_unk_710162e2ed, true), 1, base::global::CRntString(g_unk_710162e2ed),
+                  base::global::CStrId(g_empty_text, true), 1, base::global::CRntString(g_empty_text),
                   base::global::CStrId::Empty(), 0, nullptr, 0.0f);
 }

@@ -19,7 +19,7 @@ struct UnkSetSceneGroupEnabledEvent_b47a3 {
 
 void CCharClassSetSceneGroupEnabledEvent_ApplySceneGroupEnabled(UnkSetSceneGroupEnabledEvent_b47a3* self) {
     UnkSceneGroupData_b47a3* group = self->group;
-    if (reinterpret_cast<void*>(group) == &g_unk_7101d47108->empty)
+    if (reinterpret_cast<void*>(group) == &g_string_pool->empty)
         return;
     fn_7100219c6c(g_unk_7101d47300, self->enabled, group->key, 0, false);
 }

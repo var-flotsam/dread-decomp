@@ -11,8 +11,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkModelUpdater_ovb0032;
 bool CModelUpdaterComponent_ModelHasPartWithId(UnkModelUpdater_ovb0032* self, const s64* id);
@@ -25,16 +25,16 @@ struct UnkSamusModelUpdater_l93a130 {
 // A model name: a string id built from a literal whose length and hash the caller computed
 // (CStrId's layout).
 struct UnkModelName_l93a130 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkModelName_l93a130(const char* str, u64 length, u64 hash, bool flag);  // fn_71000406dc
     ~UnkModelName_l93a130() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

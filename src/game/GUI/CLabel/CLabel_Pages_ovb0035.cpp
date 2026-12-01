@@ -448,7 +448,7 @@ static inline UnkGuiObjectState* State(T* self) {
 
 template <class T>
 static inline void* Font(T* self) {
-    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_unk_7101d47108->empty) {
+    if (!self->font && State(self)->frame != 0x7fffffff && self->font_path.data != &g_string_pool->empty) {
         auto lookup = reinterpret_cast<void* (*)(UnkGuiRoot*, const base::UnkStrIdMember*)>(CGUIManager_GetOrLoadCachedByPath);
         self->font = lookup(g_unk_717271e8f8, &self->font_path);
     }

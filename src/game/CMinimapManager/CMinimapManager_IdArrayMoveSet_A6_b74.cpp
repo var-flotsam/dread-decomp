@@ -8,12 +8,12 @@
 
 // The string id's move: the old string is released and the id reset to the empty string of the pool as it
 // stands after the release, then the other's string is taken.
-template <base::global::UnkStringPool** Pool>
+template <base::global::StringPool** Pool>
 struct UnkMovedId_A6_b74 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) void MoveFrom(UnkMovedId_A6_b74& other) {
-        base::global::UnkStringPool* pool = *Pool;
+        base::global::StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -30,7 +30,7 @@ struct UnkMovedId_A6_b74 {
 };
 
 struct UnkIdWords_A6_b74 {
-    UnkMovedId_A6_b74<&g_unk_7101d47108> id;
+    UnkMovedId_A6_b74<&g_string_pool> id;
     u32 field_0x8;
     u32 field_0xc;
 };
@@ -45,7 +45,7 @@ void fn_7100eaf68c(void* self, const u32* index, UnkIdWords_A6_b74* value) {
 }
 
 struct UnkPathIdWords_A6_b74 {
-    UnkMovedId_A6_b74<&g_unk_7101d47200> id;
+    UnkMovedId_A6_b74<&g_file_path_pool> id;
     struct Tail {
         u64 field_0x0;
         u32 field_0x8;

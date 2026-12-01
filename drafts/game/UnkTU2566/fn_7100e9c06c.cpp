@@ -40,7 +40,7 @@ bool fn_71008d2684(UnkReflObject* object);
 
 struct UnkActorDef_j : UnkReflObject {
     u8 unk_0x8[0x90];
-    base::global::UnkStringData* field_0x98;
+    base::global::StringPoolEntry* field_0x98;
 };
 
 struct UnkDoorOwner_j {

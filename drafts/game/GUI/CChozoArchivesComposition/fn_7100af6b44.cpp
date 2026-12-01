@@ -102,7 +102,7 @@ struct UnkScenarioList_laf6b44 : CRntVector<CStrId> {
 // The property's qualified id, built on first use.
 static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid;
 }
@@ -112,7 +112,7 @@ static inline const CStrId& ArchivesSectionId() {
     return GameManagerIdTable().field_0x1be8;
 }
 
-static inline bool SameId(const base::global::UnkStrIdBase& a, const base::global::UnkStrIdBase& b) {
+static inline bool SameId(const base::global::StrIdBase& a, const base::global::StrIdBase& b) {
     return a.data == b.data;
 }
 

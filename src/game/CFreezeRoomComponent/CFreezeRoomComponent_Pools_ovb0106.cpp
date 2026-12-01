@@ -128,7 +128,7 @@ void fn_7100a23fd0(UnkFreezeRoomEnter_ovb0106* self, UnkFreezeActor_ovb0106* act
     fn_7100a45f08(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (self->field_0x9b8 == 0 && self->sets_environment &&
-        self->previous_environment.data != &g_unk_7101d47108->empty) {
+        self->previous_environment.data != &g_string_pool->empty) {
         if (fn_7100d8efc8(EnvironmentManager())->data == self->environment.data)
             fn_7100d8e32c(EnvironmentManager(), reinterpret_cast<const CStrId*>(&self->previous_environment),
                           false, false);

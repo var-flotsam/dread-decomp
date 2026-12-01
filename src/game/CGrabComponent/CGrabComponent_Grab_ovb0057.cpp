@@ -29,7 +29,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 struct UnkStateObject;
@@ -337,9 +337,9 @@ __attribute__((noinline)) void fn_710113af2c(UnkGrabParams_ovb0057* self) {
     new (&info.field_0x8) CStrId("", true);
     new (&info.field_0x10) CStrId("", true);
     info.field_0x18.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    info.field_0x18.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    info.field_0x18.data = &g_string_pool->empty;
     info.flags.enabled = false;
     info.flags.field_0x4 = 0;
     info.flags.field_0x8 = false;

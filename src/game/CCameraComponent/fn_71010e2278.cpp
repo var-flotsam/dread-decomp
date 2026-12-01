@@ -126,7 +126,7 @@ struct UnkOwner_71010e2278 {
         // the copy on both paths.
         CStrId* k = &states.keys[states.count];
         __builtin_memcpy(k, &s->name, sizeof(*k));
-        if (&g_unk_7101d47108->empty != k->data)
+        if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
         states.values[states.count].ptr = s;
         ++states.count;

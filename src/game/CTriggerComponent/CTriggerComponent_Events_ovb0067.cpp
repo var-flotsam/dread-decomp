@@ -133,7 +133,7 @@ void CTriggerComponent_SendOnEnterEvent(UnkTriggerComponent_ovb0067* self, UnkTr
     UnkVec3f dir = DirFromTarget(actor);
     fn_7100a5ee80(self, 0, actor, &dir);
     if (self->field_0x205 && fn_7100dfbe3c(g_unk_7101d47310)) {
-        CRntString name(g_unk_710162e2ed);
+        CRntString name(g_empty_text);
         UnkTriggerScenario_ovb0067* scenario =
             reinterpret_cast<UnkTriggerScenario_ovb0067*>(g_unk_7101d47310->field_0x608);
         CRntString_Assign(&name, UseText(scenario->name));
@@ -148,7 +148,7 @@ static inline const CRntString* Addr(const CRntString& s) {
 }
 
 static inline const char* CStr(const char* s) {
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // Removes the entries from the last one on, as fn_7100a5eb64 does.
@@ -168,9 +168,9 @@ void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
         if (self->bCallEntityLuaCallback) {
             const char* script_name = *reinterpret_cast<const char**>(reinterpret_cast<u8*>(script) + 0x98);
             if (script_name && *script_name)
-                fn_7100305088(script, "OnDisable", g_unk_710162e2ed);
+                fn_7100305088(script, "OnDisable", g_empty_text);
         }
-        if (reinterpret_cast<base::global::UnkStringData*>(self->name) != &g_unk_7101d47108->empty) {
+        if (reinterpret_cast<base::global::StringPoolEntry*>(self->name) != &g_string_pool->empty) {
             UnkTriggerScenario_ovb0067* scenario =
                 reinterpret_cast<UnkTriggerScenario_ovb0067*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"

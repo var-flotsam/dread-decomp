@@ -27,8 +27,8 @@ bool fn_7100ad1af4(const UnkRecord80IterValue* a, const UnkRecord80IterValue* b)
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100eaf85c(base::global::CRntVector<UnkIdWordPair>* self) {
     if (self->data) {

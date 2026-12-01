@@ -61,7 +61,7 @@ void fn_710122faa0(UnkAtkVoice* self, void* params, u32 mode) {
             } else if (kind == 1) {
                 nn::audio::SetVoiceMixVolume(voice, (nn::audio::SubMixType*)self->source->sub_mix, volume, 0, idx);
             } else {
-                nn::detail::UnexpectedDefaultImpl(g_unk_710162e2ed, g_unk_710162e2ed, 0);
+                nn::detail::UnexpectedDefaultImpl(g_empty_text, g_empty_text, 0);
             }
         }
     }

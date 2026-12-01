@@ -18,7 +18,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 extern char g_unk_7101cb5528[];
 
@@ -30,9 +30,9 @@ struct UnkSlotArray;
 struct UnkTag_71007ed25c;
 template <class T>
 struct UnkKeyedArray_b62a1;
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
-using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_unk_7101d47108>;
+using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 
 void fn_710025b068(char* self);
 void fn_7100de5f98(UnkPoolList_deb914* self, u32 n, u32 a, u32 flags, base::IAllocator* allocator);
@@ -130,7 +130,7 @@ static inline void PushBackMoved(CRntVector<CStrId>* ids, CStrId& id) {
 static inline void AddAreaName(UnkGameManagerIdMap* map, const char* key, const char* value) {
     UnkAreaNameTable_l19fe50* table = reinterpret_cast<UnkAreaNameTable_l19fe50*>(map);
     CStrId k(key, true);
-    UnkStrIdBase v(value, true);
+    StrIdBase v(value, true);
     if (table->count == table->capacity)
         fn_71000d97fc(reinterpret_cast<UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>*>(table),
                       table->count + table->step);

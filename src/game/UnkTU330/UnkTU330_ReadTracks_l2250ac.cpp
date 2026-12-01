@@ -11,8 +11,8 @@
 #include "game/UnkBufferStringPool.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 class UnkMovieExtractor_l2233c4;
 struct UnkTrackInfo_l2233c4;
@@ -30,23 +30,23 @@ public:
 
 // A file-path id that starts as a copy of the shared one and is released in two steps.
 struct UnkPathId_l2250ac {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPathId_l2250ac() : data(g_unk_7101d470e8.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     UnkPathId_l2250ac(const UnkPathId_l2250ac& other) : data(other.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkPathId_l2250ac() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

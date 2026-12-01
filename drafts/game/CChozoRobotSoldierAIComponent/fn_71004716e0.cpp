@@ -11,7 +11,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string on 0x80 bytes of inline storage.
 struct UnkString80_l471920 : UnkBufferString<0x80, g_unk_7101a1b750> {
@@ -62,10 +62,10 @@ static_assert(__builtin_offsetof(UnkRobotSoldierAI_l4716e0, timer) == 0x14b1c, "
 
 // A string id built from a string (fn_7100000850).
 struct UnkAnimId_l4716e0 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkAnimId_l4716e0(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkAnimId_l4716e0() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

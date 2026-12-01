@@ -80,7 +80,7 @@ void fn_7100b7af7c(UnkSlotInfo_lb51d40* self);
 // The property's qualified id, built on first use.
 static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -138,6 +138,6 @@ void SetUpFileMenuScreenAndSlotHeader(UnkSlotOwner_lb51d40* self, UnkFileScreen_
         return;
     CRntString key("#GUI_FILEMENU_HEADER_");
     fn_710007f634(&key, slot_info->slot + 1);
-    CRntString text(key.data ? key.data : g_unk_710162e2ed);
+    CRntString text(key.data ? key.data : g_empty_text);
     fn_71011ec424(title, text);
 }

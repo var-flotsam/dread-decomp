@@ -87,7 +87,7 @@ void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c9
     query.value = -1.0f;
     if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query) && query.result)
         source = query.result->sources;
-    if (self->entry.data == &g_unk_7101d47108->empty)
+    if (self->entry.data == &g_string_pool->empty)
         return;
     if (!arg->flag) {
         auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);

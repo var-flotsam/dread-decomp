@@ -48,7 +48,7 @@ struct UnkPlayRequest_l802244 {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 void fn_7100802244(UnkAreaFX_l802244* self) {

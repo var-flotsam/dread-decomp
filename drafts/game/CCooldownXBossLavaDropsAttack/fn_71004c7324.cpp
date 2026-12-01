@@ -13,7 +13,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflObject;
 
 extern const u64 g_unk_7101649ae0;  // reached through the GOT
@@ -22,9 +22,9 @@ extern const u64 g_unk_7101649af0;  // reached through the GOT
 extern const u64 g_unk_7101649af8;  // reached through the GOT
 
 struct UnkLavaDrop_l4c7324 {
-    UnkStringData* kind;  // 0x0
+    StringPoolEntry* kind;  // 0x0
     u8 pad_0x8[0x8];
-    UnkStringData* name;  // 0x10
+    StringPoolEntry* name;  // 0x10
     u8 pad_0x18[0x18];
     UnkWeakHandle* handle;  // 0x30
     bool pending;  // 0x38

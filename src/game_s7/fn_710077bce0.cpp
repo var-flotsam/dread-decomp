@@ -16,7 +16,7 @@ using namespace unk_static_init;
 struct UnkStatics_710077bce0 {
     HeaderIds2 ids;
     u8 pad_0x20[0x8];
-    UnkStrIdBase field_0x28;
+    StrIdBase field_0x28;
     u8 pad_0x30[0x8];
     u8 field_0x38[8];
     u8 pad_0x40[0x130];
@@ -49,7 +49,7 @@ void fn_710076b708(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727141c8[];
 extern UnkConversion g_unk_71727141d0;
 void fn_710077768c() __attribute__((visibility("hidden")));
-extern UnkStrIdBase g_unk_71727141f0;
+extern StrIdBase g_unk_71727141f0;
 extern void* g_unk_7101a6edd0[];
 void fn_71007798d0(UnkProperty* p);
 void fn_710076b8e8(void* p);

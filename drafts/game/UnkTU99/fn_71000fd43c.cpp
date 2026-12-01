@@ -17,8 +17,8 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkPlayingSound_ovb0074 {
     u8 pad_0x0[0xd8];
@@ -138,8 +138,8 @@ struct UnkPathData_l0fd43c {
 // CStrId's copy-assignment, on the file-path pool.
 static inline void AssignPath(CFilePathStrId& dst, const CFilePathStrId& src) {
     if (dst.data != src.data) {
-        UnkStringData* d = src.data;
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPoolEntry* d = src.data;
+        StringPool* pool = g_file_path_pool;
         if (d != &pool->empty)
             ++d->ref_count;
         if (dst.data != &pool->empty) {

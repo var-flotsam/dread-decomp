@@ -11,7 +11,7 @@
 
 using base::IAllocator;
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A 0x30-byte string moved by fn_710007eab4.
 struct UnkMovedString {

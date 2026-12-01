@@ -26,7 +26,7 @@ struct UnkInventory;
 
 struct UnkPlayTimelineBySuitEvent_b60 {
     u8 unk_0x0[0x10];
-    base::global::UnkStringData* ids[4];
+    base::global::StringPoolEntry* ids[4];
 };
 
 struct UnkPlayTimelineBySuitTarget_b60 {
@@ -47,14 +47,14 @@ struct UnkTrackActionValue_b60d {
 // An item's qualified id, built on first use.
 static inline const UnkQualifiedId& ItemId_b60(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
 
 void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlayTimelineBySuitEvent_b60* self, UnkPlayTimelineBySuitTarget_b60* target) {
-    if (self->ids[0] == &g_unk_7101d47108->empty || self->ids[1] == &g_unk_7101d47108->empty ||
-        self->ids[2] == &g_unk_7101d47108->empty || self->ids[3] == &g_unk_7101d47108->empty)
+    if (self->ids[0] == &g_string_pool->empty || self->ids[1] == &g_string_pool->empty ||
+        self->ids[2] == &g_string_pool->empty || self->ids[3] == &g_string_pool->empty)
         return;
     UnkActor* actor = target->actor;
     if (!actor)
@@ -72,7 +72,7 @@ void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlay
             f32 varia = fn_7101142928(inventory, ItemId_b60(g_unk_717275a498));
             f32 gravity = fn_7101142928(inventory, ItemId_b60(g_unk_717275a458));
             f32 hyper = fn_7101142928(inventory, ItemId_b60(g_unk_717275a418));
-            base::global::UnkStringData* const* id;
+            base::global::StringPoolEntry* const* id;
             if (hyper > 0.0f)
                 id = &self->ids[3];
             else if (gravity > 0.0f)

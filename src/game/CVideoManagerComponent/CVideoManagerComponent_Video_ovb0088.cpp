@@ -35,9 +35,9 @@ struct UnkVideoManager_ovb0088 {
 };
 
 void fn_7100aa85d0(UnkVideoManager_ovb0088* self) {
-    if (self->video_0x40.data != &g_unk_7101d47108->empty)
+    if (self->video_0x40.data != &g_string_pool->empty)
         fn_7100f00f4c(SceneState(), 0x19, false);
-    if (self->video_0x48.data != &g_unk_7101d47108->empty)
+    if (self->video_0x48.data != &g_string_pool->empty)
         fn_7100f00f4c(SceneState(), 0x1a, false);
 }
 
@@ -54,12 +54,12 @@ struct UnkVideoId_ovb0088 {
 };
 
 // A file path filled by fn_710001a270, released as a CFilePathStrId.
-struct UnkVideoPath_ovb0088 : base::global::UnkFilePathStrIdBase {
+struct UnkVideoPath_ovb0088 : base::global::FilePathStrIdBase {
     ~UnkVideoPath_ovb0088() { reinterpret_cast<CFilePathStrId*>(this)->~CFilePathStrId(); }
 };
 
 void fn_7100aa8494(UnkVideoManager_ovb0088* self, u32 channel, const UnkVideoId_ovb0088* id) {
-    if (id->data == reinterpret_cast<UnkVideoIdData_ovb0088*>(&g_unk_7101d47108->empty))
+    if (id->data == reinterpret_cast<UnkVideoIdData_ovb0088*>(&g_string_pool->empty))
         return;
     ++id->data->count;
     UnkVideoPath_ovb0088 path;

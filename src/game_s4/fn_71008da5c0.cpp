@@ -7,8 +7,8 @@
 #include "game/CCharClassPickableComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 // An 8-byte value followed by a string id.

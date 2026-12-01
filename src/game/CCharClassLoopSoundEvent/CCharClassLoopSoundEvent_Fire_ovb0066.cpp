@@ -16,7 +16,7 @@ struct UnkLoopSoundEvent_ovb0066 {
     virtual void vf_0x0();
 
     u32 field_0x8;
-    UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x10
+    UnkStrIdMemberOf<g_file_path_pool> path;  // 0x10
     UnkStrIdMember field_0x18;
     f32 fVolume;
     f32 fRadiusMinAttenuation;
@@ -32,7 +32,7 @@ struct UnkLoopSoundEvent_ovb0066 {
     UnkStrIdMember sound;  // 0x48
 };
 
-void fn_7100cdc910(UnkLoopSoundEvent_ovb0066* self, UnkStrIdMemberOf<g_unk_7101d47200>* path,
+void fn_7100cdc910(UnkLoopSoundEvent_ovb0066* self, UnkStrIdMemberOf<g_file_path_pool>* path,
                    UnkStrIdMember* sound, const CStrId* a, const CStrId* b, f32 f0, f32 f1, f32 f2, f32 f3,
                    bool c, bool d, f32 f4, f32 f5, f32 f6, f32 f7, bool e, bool g, f32 f8, void* arg);
 

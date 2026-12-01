@@ -145,7 +145,7 @@ UnkShockWaveActor_l9f51f8* fn_71009f51f8(UnkShockWave_l9f51f8* self, UnkSpawner_
     if (auto* component = static_cast<UnkShockWaveComponent_l9f51f8*>(fn_710048fba4(actor)))
         component->SetSource(self);
 
-    if (self->effect.data == &g_unk_7101d47200->empty)
+    if (self->effect.data == &g_file_path_pool->empty)
         return actor;
 
     UnkModelManager* manager = ModelManager();

@@ -6,8 +6,8 @@
 
 struct UnkResObject_71000eb984 {
     u8 pad_0x0[0x8];
-    base::global::UnkStringData* field_0x8;  // 0x8
-    base::UnkPooledStrId<g_unk_7101d47200> field_0x10;  // 0x10
+    base::global::StringPoolEntry* field_0x8;  // 0x8
+    base::UnkPooledStrId<g_file_path_pool> field_0x10;  // 0x10
 };
 
 struct Unk2_71000eb984 {
@@ -27,7 +27,7 @@ struct UnkResRegistry_71000eb984 {
 };
 
 // Appends a copy of a path id, growing the list by its step; a capacity that does not grow hangs.
-static inline void PushBackPathCopy(UnkResPathVec* vec, const base::UnkPooledStrId<g_unk_7101d47200>& value) {
+static inline void PushBackPathCopy(UnkResPathVec* vec, const base::UnkPooledStrId<g_file_path_pool>& value) {
     u32 n = vec->count;
     u32 old_capacity = vec->capacity;
     u32 new_capacity = old_capacity;
@@ -38,7 +38,7 @@ static inline void PushBackPathCopy(UnkResPathVec* vec, const base::UnkPooledStr
         }
     fn_7100018450(vec, new_capacity);
     n = vec->count;
-    new (&vec->data[n]) base::UnkPooledStrId<g_unk_7101d47200>(value);
+    new (&vec->data[n]) base::UnkPooledStrId<g_file_path_pool>(value);
     ++vec->count;
 }
 

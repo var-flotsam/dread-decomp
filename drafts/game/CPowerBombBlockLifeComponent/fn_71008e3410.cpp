@@ -85,7 +85,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
     u32 count = self->properties.count;
     if (count) {
         CStrId* keys = self->properties.keys;
-        base::global::UnkStringData* key = g_unk_71727325b0.name.data;
+        base::global::StringPoolEntry* key = g_unk_71727325b0.name.data;
         for (; index != count; ++index) {
             if (keys[index].data == key)
                 break;
@@ -105,7 +105,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
             UnkPowerBombNameEntry_ovb0127* const& name = collider->name;
             ++name->uses;
             bool broken;
-            if (name != reinterpret_cast<UnkPowerBombNameEntry_ovb0127*>(&g_unk_7101d47108->empty) &&
+            if (name != reinterpret_cast<UnkPowerBombNameEntry_ovb0127*>(&g_string_pool->empty) &&
                 CRntString_Contains(&name->buffer, "_BREAK"))
                 broken = true;
             else

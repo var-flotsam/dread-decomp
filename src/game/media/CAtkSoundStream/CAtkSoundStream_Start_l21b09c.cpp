@@ -17,16 +17,16 @@
 using base::global::CStrId;
 using base::global::UnkStringEntry;
 
-using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The file path of a string id's text (its use count at +0x44 goes up first).
 struct UnkStreamPath_l21b09c {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l21b09c(const CStrId& id) {
         UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
         ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(this), entry->buffer, true);
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
     }
     ~UnkStreamPath_l21b09c() { reinterpret_cast<UnkPathMember_l21b09c*>(this)->~UnkPathMember_l21b09c(); }
     void operator=(const UnkPathMember_l21b09c& other) { *reinterpret_cast<UnkPathMember_l21b09c*>(this) = other; }
@@ -34,10 +34,10 @@ struct UnkStreamPath_l21b09c {
 
 // A string id copied from another (retained) and released in two steps.
 struct UnkStreamName_l21b09c {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkStreamName_l21b09c(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkStreamName_l21b09c() {

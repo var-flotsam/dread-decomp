@@ -56,8 +56,8 @@ struct UnkSoundIdList : base::UnkLinkedList<UnkSoundIdListNode> {
 // list of nodes (+0x20) and of its bucket (+0x30).
 struct UnkSoundIdEntry {
     u32 key;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;  // 0x8
-    base::UnkStrIdMemberOf<g_unk_7101d47108> name;  // 0x10
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x8
+    base::UnkStrIdMemberOf<g_string_pool> name;  // 0x10
     u8 field_0x18;
     bool field_0x19;
     u8 field_0x1a;

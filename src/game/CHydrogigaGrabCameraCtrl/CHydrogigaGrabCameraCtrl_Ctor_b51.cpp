@@ -23,20 +23,20 @@ struct UnkGrabCameraCtrlCtor {
     f32 field_0xc0;
     f32 field_0xc4;
     u8 pad_0xc8[0x110];
-    base::global::UnkStringData* camera;  // 0x1d8
+    base::global::StringPoolEntry* camera;  // 0x1d8
     u64 field_0x1e0;
     u32 field_0x1e8;
     u8 pad_0x1ec[0xc];
-    base::global::UnkStringData* field_0x1f8;
+    base::global::StringPoolEntry* field_0x1f8;
     u64 field_0x200;
 };
 static_assert(__builtin_offsetof(UnkGrabCameraCtrlCtor, camera) == 0x1d8, "layout");
 
-static inline __attribute__((always_inline)) void InitEmpty_hg(base::global::UnkStringData** id) {
+static inline __attribute__((always_inline)) void InitEmpty_hg(base::global::StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_710086e7c8(UnkGrabCameraCtrlCtor* self) {

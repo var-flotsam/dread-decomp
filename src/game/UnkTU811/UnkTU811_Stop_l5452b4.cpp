@@ -14,7 +14,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkRecord_54715c;
 struct UnkCentralUnit_b49;
@@ -149,8 +149,8 @@ void fn_71005452b4(UnkEmmyAI_l5452b4* self) {
     fn_7100d7820c(reinterpret_cast<char*>(self->owner), 0, 0, 1, 1);
 
     if (UnkRumble_l5452b4* rumble = self->rumble.Get()) {
-        UnkStringData* path = g_unk_7101d470e8.data;
-        if (path == &g_unk_7101d47200->empty || rumble->path.data != path) {
+        StringPoolEntry* path = g_unk_7101d470e8.data;
+        if (path == &g_file_path_pool->empty || rumble->path.data != path) {
             fn_7100072328(rumble, 0.2f, 0.0f);
             // The null handle, declared as game/UnkTU50.h's UnkHandle.
             self->rumble = reinterpret_cast<const UnkRumbleHandle_l5452b4&>(g_unk_7101d586c0);

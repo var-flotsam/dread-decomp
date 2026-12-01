@@ -7,11 +7,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The empty id is the string pool's empty entry (0x10 past the pool) and is never counted.
-static inline bool IsCounted(UnkStringData* p) {
-    return p != &g_unk_7101d47108->empty;
+static inline bool IsCounted(StringPoolEntry* p) {
+    return p != &g_string_pool->empty;
 }
 
 struct UnkRefRegistry {
@@ -22,7 +22,7 @@ struct UnkRefRegistry {
     CStrId* begin() { return reinterpret_cast<CStrId*>(data); }
     CStrId* end() { return begin() + count; }
     void Add(const CStrId& r) {
-        UnkStringData* p = r.data;
+        StringPoolEntry* p = r.data;
         if (IsCounted(p))
             ++p->ref_count;
         begin()[count].data = p;

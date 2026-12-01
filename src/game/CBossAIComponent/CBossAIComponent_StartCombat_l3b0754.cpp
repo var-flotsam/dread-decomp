@@ -14,27 +14,27 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkBossDoorAI_ovb0102;
 struct UnkCameraOwner;
 void CBossAIComponent_LockDoors(UnkBossDoorAI_ovb0102* self, bool locked);
 
 // The id's text, counting the read.
-static inline const char* const& TextOf(UnkStringData* const& id) {
+static inline const char* const& TextOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->text;
 }
 
 // The id's whole string, counting the read.
-static inline const CRntString& StringOf(UnkStringData* const& id) {
+static inline const CRntString& StringOf(StringPoolEntry* const& id) {
     ++id->reads;
     return id->String();
 }
 
 struct UnkBossActor_l3b0754 {
     u8 pad_0x0[0x30];
-    UnkStringData* name;
+    StringPoolEntry* name;
 };
 
 struct UnkBossTarget_l3b0754 : base::UnkRefCounted {
@@ -64,7 +64,7 @@ struct UnkBossAI_l3b0754 {
     u32 state;
     u8 pad_0x14944[4];
     base::UnkRefHandle handle;
-    UnkStringData* combat_id;
+    StringPoolEntry* combat_id;
 
     // vf_0x2d8: whether the boss is busy.
     bool IsBusy() {
@@ -106,7 +106,7 @@ void CBossAIComponent_OnStartCombat(UnkBossAI_l3b0754* self) {
     if (target && target->actor && fn_7100dfbe3c(g_unk_7101d47310)) {
         CRntString tag(StringOf(self->owner->name));
         CRntString_AppendCString(&tag, "_startcombat");
-        if (self->combat_id != &g_unk_7101d47108->empty)
+        if (self->combat_id != &g_string_pool->empty)
             fn_7100dfc344(g_unk_7101d47310, TextOf(self->combat_id), reinterpret_cast<const char* const&>(tag.data),
                           StringOf(self->Target()->actor->name), true);
         else

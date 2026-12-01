@@ -7,12 +7,12 @@
 #include "types.h"
 
 using base::global::UnkStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkNode_36dd1c : UnkBehaviorTreeNodeBase {
     UnkStrId field_0x30;
     UnkStrId field_0x38;
-    UnkStrIdBase field_0x40;
+    StrIdBase field_0x40;
     bool bWaitAnimEnd;
     bool bWaitIfFrozen;
     bool field_0x4a;
@@ -26,9 +26,9 @@ void fn_710036dd1c(UnkNode_36dd1c* self) {
     new (&self->field_0x30) UnkStrId("", true);
     new (&self->field_0x38) UnkStrId("", true);
     self->field_0x40.data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x40.data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x40.data = &g_string_pool->empty;
     self->bWaitAnimEnd = false;
     self->bWaitIfFrozen = true;
     self->field_0x4a = false;

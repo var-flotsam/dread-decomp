@@ -52,7 +52,7 @@ static inline void Store(UnkReadArg_b0249* arg, void* src) {
 
 // The string id of the key at `index` (the empty id when it is not a string).
 static inline CStrId KeyAt(lua_State* L, s32 index) {
-    CStrId key(base::global::UnkStrIdInline(), nullptr, false);
+    CStrId key(base::global::StrIdInline(), nullptr, false);
     if (lua_isstring(L, index))
         key = CStrId(luaL_checklstring(L, index, nullptr), true);
     return key;

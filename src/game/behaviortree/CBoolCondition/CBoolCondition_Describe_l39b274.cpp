@@ -31,8 +31,8 @@ struct UnkText_l39b274 {
 
 UnkText_l39b274 CBoolCondition_DescribeValueAsText(UnkBoolCondition_l39b274* self) {
     UnkText_l39b274 text;
-    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&text), g_unk_710162e2ed);
-    if (self->property != reinterpret_cast<UnkBoolPropertyName_l39b274*>(&g_unk_7101d47108->empty)) {
+    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&text), g_empty_text);
+    if (self->property != reinterpret_cast<UnkBoolPropertyName_l39b274*>(&g_string_pool->empty)) {
         ++self->property->uses;
         CRntString_Append(reinterpret_cast<CRntString*>(&text), &self->property->text);
         CRntString_AppendCString(&text, "?");

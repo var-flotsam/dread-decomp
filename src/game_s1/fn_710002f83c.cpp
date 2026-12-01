@@ -10,16 +10,16 @@
 #include "game/nn/time.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose release decrements and tests the count in two steps.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 struct UnkNodeId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     ~UnkNodeId() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -33,7 +33,7 @@ struct UnkNodeId {
 };
 
 // Gap: the bytes between the id and the next pointer.
-template <UnkStringPool*& Pool, u32 Gap>
+template <StringPool*& Pool, u32 Gap>
 struct UnkIdNode {
     UnkNodeId<Pool> id;
     u8 unk_0x8[Gap];
@@ -71,27 +71,27 @@ struct UnkIdListOwner {
 };
 
 
-void fn_710002f83c(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode<g_unk_7101d47108, 8>, 0>& self) {
+void fn_710002f83c(UnkIdListOwner<g_unk_7101a1a090, UnkIdNode<g_string_pool, 8>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_7100030c10(UnkIdListOwner<g_unk_7101a1a0b0, UnkIdNode<g_unk_7101d47108, 8>, 0>& self) {
+void fn_7100030c10(UnkIdListOwner<g_unk_7101a1a0b0, UnkIdNode<g_string_pool, 8>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_710006c364(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_unk_7101d47108, 0x10>, 0>& self) {
+void fn_710006c364(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_string_pool, 0x10>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
-void fn_7100087cf8(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_unk_7101d47200, 0>, 0>& self) {
+void fn_7100087cf8(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_file_path_pool, 0>, 0>& self) {
     self.~UnkIdListOwner();
 }
 
 // Deleting destructors (copies of fn_7100030300 in src/game_s7/fn_7100030300.cpp).
-void fn_710006c974(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_unk_7101d47108, 0x10>, 0>& self) {
+void fn_710006c974(UnkIdListOwner<g_unk_7101a1a160, UnkIdNode<g_string_pool, 0x10>, 0>& self) {
     delete &self;
 }
 
-void fn_710008883c(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_unk_7101d47200, 0>, 0>& self) {
+void fn_710008883c(UnkIdListOwner<g_unk_7101a1b030, UnkIdNode<g_file_path_pool, 0>, 0>& self) {
     delete &self;
 }

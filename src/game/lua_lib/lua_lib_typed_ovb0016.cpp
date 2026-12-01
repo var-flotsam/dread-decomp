@@ -15,7 +15,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 using base::reflection::UnkReflValue;
 
 struct UnkFormatArgs;
@@ -127,7 +127,7 @@ int fn_7100fc0810(lua_State* L) {
 bool fn_7100fc01d0(lua_State* L, CFilePathStrId* out, int index) {
     if (!lua_isstring(L, index))
         return false;
-    CFilePathStrId id(UnkStrIdInline(), luaL_checkstring(L, index), true);
+    CFilePathStrId id(StrIdInline(), luaL_checkstring(L, index), true);
     *out = static_cast<CFilePathStrId&&>(id);
     return true;
 }

@@ -5,7 +5,7 @@
 
 // A file-path id (CFilePathStrId's pool) paired with a word.
 struct UnkFXPathRecord_710104fe30 {
-    base::UnkPooledStrId<g_unk_7101d47200> path;  // 0x0
+    base::UnkPooledStrId<g_file_path_pool> path;  // 0x0
     u64 field_0x8;                                // 0x8
 };
 

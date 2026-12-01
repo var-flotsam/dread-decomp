@@ -21,18 +21,18 @@ void fn_7100a2b9a8(UnkTimelineRandom_ovb0089* self, const u32* value);
 
 // A string id whose release decrements and tests in two steps.
 struct UnkEventName_la2c798 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     UnkEventName_la2c798(const CStrId& other) : data(other.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkEventName_la2c798() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

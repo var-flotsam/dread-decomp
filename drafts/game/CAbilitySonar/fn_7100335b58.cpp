@@ -164,7 +164,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
     f32 t = grow / grow_time;
     f32 max_radius = tunable.max_radius;
     ++tunable.curve->uses;
-    const char* curve = tunable.curve->name ? tunable.curve->name : g_unk_710162e2ed;
+    const char* curve = tunable.curve->name ? tunable.curve->name : g_empty_text;
     f32 radius = max_radius * fn_7100076020(t, curve);
     self->radius = radius;
     if (radius <= tunable.max_radius * 0.01f) {

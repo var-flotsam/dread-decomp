@@ -25,7 +25,7 @@
 using base::global::CStrId;
 
 static inline const UnkQualifiedId& Qid(UnkDialogDef& def) {
-    if (def.qid.id.data == &g_unk_7101d47108->empty)
+    if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }
@@ -89,7 +89,7 @@ struct UnkCaptionId;
 bool fn_7101192838(void* player, UnkCaptionId* caption, bool on_text, bool on_alt, bool loop, f32 volume) {
     auto* self = static_cast<UnkVoice_b0255*>(player);
     const CStrId& key = *reinterpret_cast<const CStrId*>(caption);
-    if (key.data == &g_unk_7101d47108->empty)
+    if (key.data == &g_string_pool->empty)
         return false;
     self->handle = fn_7100fcdf00(g_unk_71729efa48, volume, key, loop);
     if (!self->handle.Get())

@@ -88,42 +88,42 @@ struct UnkFxDesc_ovb0103 {
 };
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A file-path id (CFilePathStrId's pool) released in two steps, as base::UnkStrIdMemberOf.
 struct UnkFxPath_ovb0103 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkFxPath_ovb0103() {
         data = nullptr;
-        if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        if (!g_file_path_pool)
+            base::global::EnsureFilePathPool();
+        data = &g_file_path_pool->empty;
     }
     UnkFxPath_ovb0103& operator=(UnkFxPath_ovb0103&& other) {
-        UnkStringPool* pool = g_unk_7101d47200;
+        StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
         data = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
     ~UnkFxPath_ovb0103() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -262,7 +262,7 @@ void fn_7100812d5c(UnkStandaloneFxComponent_ovb0103* self) {
     for (u32 i = 0; i < n; ++i) {
         u32 id;
         CFilePathStrId path = self->instances.At(i).path.Id();
-        if (path.data == &g_unk_7101d47200->empty) {
+        if (path.data == &g_file_path_pool->empty) {
             if (fn_710080fc90(&path, &id))
                 fn_71011aa0d4(GetManager(), id, &path, self->field_0x48, 0);
         }
@@ -320,7 +320,7 @@ UnkFxHandle_ovb0103* fn_71011a9c2c(UnkModelManager* self, u32 id, const CFilePat
 
 void fn_7100811f28(UnkStandaloneFx* fx) {
     auto* self = reinterpret_cast<UnkFxInstance_ovb0103*>(fx);
-    if (self->path.data == &g_unk_7101d47200->empty || self->handle)
+    if (self->path.data == &g_file_path_pool->empty || self->handle)
         return;
     u32 kind = self->desc->kind;
     {

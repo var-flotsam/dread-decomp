@@ -10,7 +10,7 @@ using base::global::CStrId;
 
 struct UnkSurvivalObject_b46a3 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* id;  // 0x18
+    base::global::StringPoolEntry* id;  // 0x18
 };
 
 struct UnkSurvivalStage_b46a3 {
@@ -36,7 +36,7 @@ void fn_7100dca36c(UnkSurvivalConfiguration_b46a3* self, UnkSurvivalObject_b46a3
 
 // Written on integers: as pointers Clang swaps the cmp operands.
 static inline bool IsEmpty(const CStrId& id) {
-    return reinterpret_cast<u64>(id.data) == reinterpret_cast<u64>(g_unk_7101d47108) + 0x10;
+    return reinterpret_cast<u64>(id.data) == reinterpret_cast<u64>(g_string_pool) + 0x10;
 }
 
 void fn_7100dd1358(UnkSurvivalConfiguration_b46a3* self, UnkSurvivalObject_b46a3* object, u32 kind) {

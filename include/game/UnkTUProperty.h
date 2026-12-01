@@ -38,7 +38,7 @@ __attribute__((always_inline)) inline void InitTunable(UnkTunable* tunable, void
 // Storage of a property's name: a string id constructed in place, so the property stays trivially
 // constructible.
 struct UnkPropertyName {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 };
 
 // The plain property: its name at 0x10 and its value at 0x18.
@@ -51,7 +51,7 @@ struct UnkProperty : UnkPropertyHead {
         next = head;
         head = this;
         vtable = vt + 2;
-        new (&name) base::global::UnkStrIdBase(str, true);
+        new (&name) base::global::StrIdBase(str, true);
         value = v;
         field_0x20 = 0;
     }
@@ -112,7 +112,7 @@ __attribute__((always_inline)) inline void InitPropertyEx(P* p, void** base_vtab
     p->vtable = base_vtable + 2;
     member_ctor(p->field_0x10);
     p->vtable = vtable + 2;
-    new (&p->name) base::global::UnkStrIdBase(name, true);
+    new (&p->name) base::global::StrIdBase(name, true);
     p->value = value;
     p->field_0x38 = 0;
     if (p->vf_0x10() && !p->vf_0x18())

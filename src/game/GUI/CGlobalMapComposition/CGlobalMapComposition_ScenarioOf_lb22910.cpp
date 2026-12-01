@@ -6,22 +6,22 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
 
 // The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
 // and is released and assigned like a CStrId.
 struct UnkScenarioId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkScenarioId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkScenarioId() { reinterpret_cast<CStrId*>(this)->Reset(); }
-    UnkScenarioId& operator=(const UnkStrIdBase& id) {
+    UnkScenarioId& operator=(const StrIdBase& id) {
         *reinterpret_cast<CStrId*>(this) = static_cast<const CStrId&>(id);
         return *this;
     }
@@ -29,7 +29,7 @@ struct UnkScenarioId {
 
 UnkScenarioId fn_7100b22910(const CStrId& map) {
     UnkScenarioId result;
-    const UnkStrIdBase* scenario;
+    const StrIdBase* scenario;
     if (map == CStrId("MAP_CAV", true))
         scenario = &g_unk_71727c7fe8;
     else if (map == CStrId("MAP_MAG", true))

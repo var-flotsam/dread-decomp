@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::CClass;
 using base::reflection::UnkReflObject;
 
@@ -16,7 +16,7 @@ struct UnkTag_7100233684;
 
 struct UnkStruct_7100233684 {
     u8 unk_0x0[0xa0];
-    base::UnkKeyedArray<UnkTag_7100233684, UnkStringData*, UnkReflObject*> components;
+    base::UnkKeyedArray<UnkTag_7100233684, StringPoolEntry*, UnkReflObject*> components;
 };
 
 // The id lives in an inline function: its guard and object are reached through the GOT.

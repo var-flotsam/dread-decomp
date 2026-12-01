@@ -25,7 +25,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 namespace base::file {
 
@@ -109,7 +109,7 @@ using base::file::UnkPathSlot;
 static inline const char* PathText(const CFilePathStrId& id) {
     ++reinterpret_cast<UnkIdTextData*>(id.data)->reads;
     const char* s = reinterpret_cast<UnkIdTextData*>(id.data)->str.data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ void fn_7100089510(UnkFileDevice* self) {
 }
 
 // Puts a request for `path` in the next ring slot (overwriting the oldest).
-static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_unk_7101d47200>& path, bool a, u32 b,
+static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_file_path_pool>& path, bool a, u32 b,
                            const UnkPathRequestArgs& args) {
     fn_710006691c(&self->mutex);
     UnkPathSlot& slot = self->slots[self->next];
@@ -171,7 +171,7 @@ static inline void Enqueue(UnkFileDevice* self, const UnkStrIdMemberOf<g_unk_710
 // x22, ours computes it after them into the device's register. fn_7100089cf8 inlines the same
 // Enqueue and matches.
 bool fn_7100089668(UnkFileDevice* self, const UnkPathRequestArgs& args) {
-    Enqueue(self, reinterpret_cast<const UnkStrIdMemberOf<g_unk_7101d47200>&>(g_unk_7101d470e8), false, 0x7fffffff,
+    Enqueue(self, reinterpret_cast<const UnkStrIdMemberOf<g_file_path_pool>&>(g_unk_7101d470e8), false, 0x7fffffff,
             args);
     return true;
 }
@@ -323,7 +323,7 @@ void fn_710008b248(CPackManagerDevice* self) {
 static inline void CopyConstruct(CPackManagerDevice* dst, const CPackManagerDevice* src) {
     dst->vtable = g_unk_7101a1b108 + 0x10;
     dst->name.data = src->name.data;
-    if (&g_unk_7101d47108->empty != dst->name.data)
+    if (&g_string_pool->empty != dst->name.data)
         ++dst->name.data->ref_count;
     __builtin_memcpy(&dst->mounted, &src->mounted, 0x1c);
     base::global::CRntVector<UnkPack*>& v = dst->packs;

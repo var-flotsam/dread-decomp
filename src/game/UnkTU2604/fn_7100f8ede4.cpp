@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHashedStr_lf8ede4 {
     u8 pad_0x0[0x30];
@@ -16,7 +16,7 @@ struct UnkHashedStr_lf8ede4 {
 };
 
 UnkStrIdToIdNode* fn_7100f8ede4(UnkStrIdToIdMap* self, const CStrId* key) {
-    UnkStringData* k = key->data;
+    StringPoolEntry* k = key->data;
     const UnkHashedStr_lf8ede4* h = reinterpret_cast<const UnkHashedStr_lf8ede4*>(k);
     u32 b = (h->hash_lo ^ h->hash_hi) % self->divisor;
     UnkStrIdToIdNode** slot = self->buckets + b;

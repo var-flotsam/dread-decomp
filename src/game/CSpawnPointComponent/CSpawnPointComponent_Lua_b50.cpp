@@ -103,7 +103,7 @@ void CSpawnPointComponent_OnEntityGenerated(CSpawnPointComponent* self, void* ac
         UnkOwnerDef_71011275d8* def = self->Owner<UnkOwnerDef_71011275d8>();
         ++def->name->use_count;
         const char* str = def->name->str;
-        spawner->vf_0x178(str ? str : g_unk_710162e2ed, actor);
+        spawner->vf_0x178(str ? str : g_empty_text, actor);
     }
     if (self->field_0x30 && fn_7100a506a8(self->field_0x30) && self->sOnEntityGenerated.data &&
         self->sOnEntityGenerated.data[0] && fn_71010c0bb0(g_unk_7172a01d18, self->sOnEntityGenerated.data)) {
