@@ -1836,7 +1836,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100e98090,408,drafts/game/UnkTU2566/fn_7100e98090.cpp,registers or order,46.1,55,pilot50,register assignment only; holds an empty barrier (without it: operations 41.2%)
 0x7100e9af80,632,drafts/game/UnkTU2566/fn_7100e9af80.cpp,operations,50.0,70,lean-o2,first 80 insns match; ours sinks the last point's bounds update into a shared tail where the original keeps it
 0x7100e9b7d4,320,drafts/game/UnkTU2566/fn_7100e9b7d4.cpp,operations,59.0,31,lean-b1,combining found and value: original ANDs the raw call result with the flag; ours masks it and uses tst/cset
-0x7100e9c06c,492,drafts/game/UnkTU2566/fn_7100e9c06c.cpp,match,100.0,0,overnight,passes tools/equiv_test.py; held: 2 declaration problems: src/game/UnkTU2566/fn_7100e9c06c.cpp:37 fn_7100e9565c: void fn_7100e9565c(UnkHiddenKinds_j*; const CStrId*) -> src/game/UnkTU2566/UnkTU2566_RemoveId_le9565c.cpp defines it w...
 0x7100e9d7fc,1040,drafts/game/UnkTU2566/fn_7100e9d7fc.cpp,control flow,3.5,249,lean-r2kd,instructions near-identical; stack layout differs (original keeps the manager spilled at sp+8 and a 16-byte sl
 0x7100e9dc0c,960,drafts/game/UnkTU2566/fn_7100e9dc0c.cpp,control flow,35.4,152,lean-ob3,original reloads icon->def after the record stores (float stores alias it: likely engine vector/rect types wit
 0x7100e9dfcc,408,drafts/game/UnkTU2566/fn_7100e9dfcc.cpp,registers or order,97.1,3,lean-p1,fadd operand order in margin check and y bound shift
@@ -2258,7 +2257,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71011b7514,724,drafts/game/UnkTU2744/fn_71011b7514.cpp,control flow,60.2,67,lean-p1,list link stores: original reloads tail/head after node link stores (aliasing); allocator tag load order; bloc
 0x71011b77e8,516,drafts/game/UnkTU2744/fn_71011b77e8.cpp,build fails,,,lean-p1,block layout (search loop unswitched on null key; tail pop out of line); node handle not reloaded after unlink
 0x71011b9a1c,424,drafts/game/UnkTU2744/fn_71011b9a1c.cpp,registers or order,99.1,1,overnight,
-0x71011bd7b8,320,drafts/game/UnkTU2744/fn_71011bd7b8.cpp,registers or order,93.8,5,fd-run2,first draft: Written from the listing as: allocate 0x130 bytes; construct the widget with fn_7100147d9c; load its resource when the p
 0x71011c06a4,568,drafts/game/GUI/CButton/fn_71011c06a4.cpp,registers or order,40.1,85,lean-r2ke,block layout: original places the state-3 case (+0x240) after the return; same instructions
 0x71011d8e90,280,drafts/game/GUI/CDisplayObjectContainer/fn_71011d8e90.cpp,operations,7.1,64,lean-oc1,one extra add x0+0x1c0 for the clearing store and vtable store order in the head; rest lines up
 0x71011d968c,244,drafts/game/GUI/CDisplayObjectContainer/fn_71011d968c.cpp,control flow,15.9,51,pilot50,behaves (functional); held: 2 declaration problems: src/game/GUI/CDisplayObjectContainer/fn_71011d968c.cpp:67 fn_71011ba2bc: void fn_71011ba2bc(UnkGuiRoot*; void*) -> signature differs from every existing one; copy one of the...
