@@ -7,16 +7,8 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkPlainVector.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {  // (the original reloads around the count, as through a union)
-        s32 ref_count;
-    };
-};
 
 struct UnkRefPtr_7100d40ba0 {
     UnkRefObject* ptr;

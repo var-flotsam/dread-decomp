@@ -6,18 +6,10 @@
 // slots after count updates).
 
 #include "base/global/CRntVector.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 extern void* g_unk_7101a209e0[];
-
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
-};
 
 struct UnkWeakTarget;
 
