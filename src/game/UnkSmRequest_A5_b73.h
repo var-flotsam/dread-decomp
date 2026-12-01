@@ -61,7 +61,6 @@ static inline void SwitchState_A5_b73(UnkSmMachine_A5_b73* self, u32 id, UnkSmSt
             enter = false;
             asm("" : "+r"(enter));
             next = nullptr;
-            asm("" : "+r"(next));
         }
         if (current) {
             current->vf_0x18(id);

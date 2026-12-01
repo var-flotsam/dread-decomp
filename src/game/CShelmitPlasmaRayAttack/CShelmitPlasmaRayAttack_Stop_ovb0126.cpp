@@ -17,7 +17,7 @@
 #include "game/UnkTU1055.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkActorTarget;
@@ -67,7 +67,7 @@ struct UnkPlasmaRayStop_ovb0126 {
     u32 state;  // 0x30
     u8 pad_0x34[4];
     u8 link[0x18];  // 0x38
-    UnkWeakHandle* handle;  // 0x50
+    WeakHandle* handle;  // 0x50
     u8 pad_0x58[0x1a];
     bool field_0x72;
 };
@@ -88,10 +88,10 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
     fn_71006bd4f0(reinterpret_cast<u8*>(Manager()) + 0x470, reinterpret_cast<UnkActor*>(self->owner));
     if (self->owner) {
         if (UnkActorTarget* target = self->owner->field_0x220) {
-            if (UnkWeakHandle* handle = self->handle) {
+            if (WeakHandle* handle = self->handle) {
                 if (UnkWeakTarget* t = handle->target)
                     fn_710117b3f0(t, self->link);
-                if (UnkWeakHandle* p = self->handle) {
+                if (WeakHandle* p = self->handle) {
                     if (--p->ref_count == 0)
                         p->vf_0x10();
                     self->handle = nullptr;

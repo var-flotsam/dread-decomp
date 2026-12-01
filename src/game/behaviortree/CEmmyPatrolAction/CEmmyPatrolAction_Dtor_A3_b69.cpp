@@ -9,9 +9,9 @@
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "types.h"
 
-extern void* g_unk_7101a47c98[];
 extern void* g_unk_7101a47c78[];
 extern void* g_unk_7101a21050[];
 

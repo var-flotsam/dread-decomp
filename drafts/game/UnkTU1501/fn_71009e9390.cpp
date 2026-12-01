@@ -42,7 +42,7 @@ struct UnkTrackLink_b152 {
     u8 pad_0x0[0x8];
     void* context;
     void (*callback)();
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 struct UnkMove_b152 {
@@ -54,7 +54,7 @@ struct UnkMove_b152 {
     u8 pad_0x80[0x79];
     bool field_0xf9;  // 0xf9
     u8 pad_0xfa[0x2e];
-    UnkWeakHandle* field_0x128;  // 0x128
+    WeakHandle* field_0x128;  // 0x128
     u8 pad_0x130[0xc];
     f32 field_0x13c;  // 0x13c
     f32 field_0x140;  // 0x140
@@ -225,7 +225,7 @@ void fn_71009e9390(UnkMove_b152* self, UnkOwnerState_b152* other) {
 void fn_71009e9890(UnkMove_b152* self);
 void fn_71009796dc(UnkMove_b152* self);
 void fn_71009f115c();
-void fn_7100316018(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100316018(UnkWeakTarget* self, WeakHandle** out);
 void fn_710117b3e8(UnkWeakTarget* target, void* link);
 
 void fn_71009e9890(UnkMove_b152* self) {
@@ -239,10 +239,10 @@ void fn_71009e9890(UnkMove_b152* self) {
     UnkTrackLink_b152* link = &self->link;
     link->context = self;
     link->callback = fn_71009f115c;
-    if (UnkWeakHandle* handle = link->handle) {
+    if (WeakHandle* handle = link->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = link->handle) {
+        if (WeakHandle* p = link->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             link->handle = nullptr;

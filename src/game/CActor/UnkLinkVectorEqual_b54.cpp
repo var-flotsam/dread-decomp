@@ -6,7 +6,7 @@
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkLinkHandle_b54a1.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLink_b54a1 {

@@ -9,7 +9,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -40,7 +40,7 @@ struct UnkNailongAI_l60e308 : ReflectedObject {
     u8 part[0x68];  // 0x1350, what fn_71002a76a4 takes
     u32 field_0x13b8;
     u8 pad_0x13bc[0x13474];
-    UnkWeakHandle* path;  // 0x14830
+    WeakHandle* path;  // 0x14830
 };
 static_assert(__builtin_offsetof(UnkNailongAI_l60e308, field_0x13b8) == 0x13b8, "layout");
 static_assert(__builtin_offsetof(UnkNailongAI_l60e308, path) == 0x14830, "layout");
@@ -60,9 +60,9 @@ struct UnkNailongFollowPathAction_l60e308 {
 
 // A counted hold on a weak handle while its target is read.
 struct UnkHeldHandle_l60e308 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHeldHandle_l60e308(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHeldHandle_l60e308(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -251,7 +251,7 @@ void fn_710060e308(UnkNailongFollowPathAction_l60e308* self) {
 
     UnkFollowParams_l60e308 params;
     UnkBreakableTarget* follow = *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(ai->part));
-    if (!follow || !reinterpret_cast<UnkWeakHandle*>(follow)->target)
+    if (!follow || !reinterpret_cast<WeakHandle*>(follow)->target)
         return;
     UnkWeakTarget* owner;
     {

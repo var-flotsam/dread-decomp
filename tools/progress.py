@@ -218,7 +218,7 @@ def print_origin(o: dict, overall: dict) -> None:
               f"{v['m']['bytes'] / 1e6:.2f} MB | {share:.1f}% |")
 
 
-STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "inlining")
+STEERING = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "inlining", "union")
 # "complete" is the key of the hand-written part of the headline (matching and clean in form); the key keeps its
 # old spelling for tools/tu_status.py and the JSON report, the label says what the row tests.
 QUALITIES = {
@@ -339,7 +339,8 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
 
     Clean in form is measured, for hand-written code, by what a tool can see: the function's source is not in a
     generated directory and has none of the forms that are there to steer the compiler (tools/fakematch.py's
-    offset casts, `volatile`, empty blocks and barriers, attributed to the function they sit in); generated code
+    offset casts, `volatile`, empty blocks, barriers, inlining attributes and unions that wrap a member, attributed
+    to the function they sit in, or for a union in a type of the file, the functions that reach it); generated code
     is clean in form once its family's sampled read passed (names_report). It cannot
     see a wrong comment, a meaningless name, a struct private to one file or a form inside a shared inline
     helper: reading does (tools/sample_review.py). Needs check.py's diff cache for where each function is

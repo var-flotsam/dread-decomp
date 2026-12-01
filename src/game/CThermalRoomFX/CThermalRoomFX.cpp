@@ -27,5 +27,5 @@ void fn_710087c0a4(UnkThermalRoomFX* self) {
     self->field_0x78 = false;
     self->field_0x7c = 0;
     self->vtable = g_unk_7101a7b1e0 + 2;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

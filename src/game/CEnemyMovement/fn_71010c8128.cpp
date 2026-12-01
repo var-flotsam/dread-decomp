@@ -4,7 +4,7 @@
 #include "base/UnkSList.h"
 #include "game/CComponent.h"
 #include "game/UnkStateMachineFind.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMoveListenersTag_l0c8128;

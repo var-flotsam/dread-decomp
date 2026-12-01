@@ -6,7 +6,6 @@
 #include "types.h"
 
 // As src/game_hi/fn_7100ebfa7c.cpp defines it (its point and result types are local there).
-struct Vec2_ebfa7c;
 struct Result;
 
 extern f32 g_unk_7101a5aee0;

@@ -2,6 +2,7 @@
 // Static initialiser of the unit of CEmmyCaveAIComponent: a string id, a property and the class
 // registration.
 #include "../../game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStatics_71004f1820.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEmmyCaveAIComponent.h"
 #include "game/CLogicActionTriggerComponent.h"
@@ -10,11 +11,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_71004f1820 {
-    HeaderIds ids;
-    u8 pad_0x18[8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_71004f1820 g_unk_7172750368 __attribute__((visibility("hidden")));
 extern UnkStatics_71004f1820 g_unk_7172739fb0 __attribute__((visibility("hidden")));
 extern UnkStatics_71004f1820 g_unk_7172735508 __attribute__((visibility("hidden")));

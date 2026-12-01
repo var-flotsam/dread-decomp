@@ -5,10 +5,10 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/CHearingSensor.h"
 #include "types.h"
 
 extern char g_unk_7101caa330[];  // the holder's base vtable
-extern char g_unk_7101caa308[];  // the holder's vtable
 
 struct UnkHearingShared_b0129 {
     virtual ~UnkHearingShared_b0129();

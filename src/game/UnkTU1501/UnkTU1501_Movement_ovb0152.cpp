@@ -564,10 +564,10 @@ void fn_71009e9890(UnkMove_b152* self) {
     UnkTrackLink_b152* link = &self->link;
     link->context = self;
     link->callback = fn_71009f115c;
-    if (UnkWeakHandle* handle = link->handle) {
+    if (WeakHandle* handle = link->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = link->handle) {
+        if (WeakHandle* p = link->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             link->handle = nullptr;

@@ -60,7 +60,7 @@ static_assert(sizeof(UnkDroppedItems_e211cc) == 0xa0f8, "layout");
 // A drop is built in place, then registered.
 inline void InitDrop(CDrop* drop) {
     fn_71007bf3f0(drop);
-    fn_7100023854(reinterpret_cast<UnkNode*>(drop));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(drop));
 }
 
 // NON_MATCHING(minor): registers and order only (equiv_test passes): ours materialises the dictionary's

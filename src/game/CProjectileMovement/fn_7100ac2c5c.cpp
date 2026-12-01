@@ -66,7 +66,7 @@ void fn_7100ac6a44();
 
 static inline void AddRef(StringPoolEntry* d, base::global::StringPool* pool) {
     if (d != &pool->empty)
-        ++*reinterpret_cast<s32*>(reinterpret_cast<char*>(d) + 8);
+        ++d->ref_count;
 }
 
 void fn_7100ac2c5c(UnkComponent_0x5b8* self) {

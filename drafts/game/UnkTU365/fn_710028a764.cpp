@@ -14,7 +14,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A counted reference whose move constructor starts empty and takes a new reference to the other's resource.
@@ -76,9 +76,9 @@ UnkActorDefEntry345* fn_7100255368(const UnkActorDef345* self, const u64* id);
 
 // A counted reference to a weak handle.
 struct UnkWeakRef_l28a764 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    UnkWeakRef_l28a764(UnkWeakHandle* p) : ptr(p) {
+    UnkWeakRef_l28a764(WeakHandle* p) : ptr(p) {
         if (p)
             ++p->ref_count;
     }
@@ -226,7 +226,7 @@ bool fn_710028a764(void* self, const UnkQuery_l28a764* query) {
     UnkWeakRef_l28a764* end = g_unk_71726a4828.data + g_unk_71726a4828.count;
     UnkWeakRef_l28a764* it = g_unk_71726a4828.data;
     for (; it != end; ++it) {
-        UnkWeakHandle* handle = it->ptr;
+        WeakHandle* handle = it->ptr;
         if (!handle || !handle->target)
             continue;
         auto* tracker = reinterpret_cast<UnkTracker_l28a764*>(fn_710028aca8(handle->target));

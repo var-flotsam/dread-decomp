@@ -1,6 +1,6 @@
 #include "types.h"
 #include "base/global/CRntVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 extern void* g_unk_7101caa3e0[];
 
@@ -17,9 +17,9 @@ struct Unk2_7100f04cfc {
 
 // A slot that holds a counted reference to a weak handle.
 struct Unk3_7100f04cfc {
-    UnkWeakHandle* field_0x0;  // 0x0
+    WeakHandle* field_0x0;  // 0x0
 
-    explicit Unk3_7100f04cfc(UnkWeakHandle* handle) : field_0x0(nullptr) { AssignRef(&field_0x0, handle); }
+    explicit Unk3_7100f04cfc(WeakHandle* handle) : field_0x0(nullptr) { AssignRef(&field_0x0, handle); }
 };
 
 struct UnkObject_7100f04cfc {

@@ -30,5 +30,5 @@ void fn_710087654c(UnkActionSwitcherComponent* self) {
     self->field_0x7c = 0;
     self->vtable = g_unk_7101a7a750 + 2;
     self->field_0x88 = false;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

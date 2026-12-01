@@ -4,7 +4,7 @@
 // base's destructor, fn_7100369380. Names are placeholders.
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkXParasiteAI.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a6a1c8[];
@@ -32,7 +32,7 @@ void fn_71006e6184(UnkXParasiteAI* self) {
     if (bindings.values)
         bindings.allocator->Free(bindings.values);
 
-    base::global::CRntVector<UnkWeakHandle*>& entries = self->entries;
+    base::global::CRntVector<WeakHandle*>& entries = self->entries;
     if (entries.data) {
         for (u64 i = 0; i < entries.count; ++i)
             Release(entries.data[i]);

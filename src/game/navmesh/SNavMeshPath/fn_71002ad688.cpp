@@ -19,7 +19,7 @@ static inline void Unlink(UnkLinkList** slot) {
     }
 }
 
-static inline UnkLinkOwner* OwnerOf(UnkWeakHandle* handle) {
+static inline UnkLinkOwner* OwnerOf(WeakHandle* handle) {
     return static_cast<UnkLinkOwner*>(handle->target);
 }
 
@@ -29,7 +29,7 @@ void fn_71002ad688(UnkNavMeshPath* self, UnkWeakTarget* target) {
         Unlink(&links->field_0x0);
         Unlink(&links->field_0x18);
     }
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&links->field_0xd8, handle);
     if (handle) {
         if (UnkLinkOwner* owner = OwnerOf(handle)) {
@@ -37,7 +37,7 @@ void fn_71002ad688(UnkNavMeshPath* self, UnkWeakTarget* target) {
             links->field_0x0 = reinterpret_cast<UnkLinkList*>(owner->field_0x90);
             fn_71002aeebc(links->field_0x0, &links->field_0x0);
             UnkLinkList** slot = &links->field_0x18;
-            UnkWeakHandle* d8 = links->field_0xd8;
+            WeakHandle* d8 = links->field_0xd8;
             UnkLinkOwner* o2 = d8 ? OwnerOf(d8) : nullptr;
             Unlink(slot);
             *slot = reinterpret_cast<UnkLinkList*>(o2->field_0x110);

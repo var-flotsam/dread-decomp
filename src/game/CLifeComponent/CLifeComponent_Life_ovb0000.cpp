@@ -14,7 +14,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -156,7 +156,7 @@ struct UnkBase_71003cc474;
 
 struct UnkDeathRequest_ovb0000 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x38];
     bool field_0x48;
     u8 pad_0x49[0xb7];

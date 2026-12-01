@@ -16,7 +16,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU432.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkStruct_71002334fc;
@@ -127,13 +127,13 @@ struct UnkGrowArray_ovb0092 {
 using UnkLockonMarks_ovb0092 = UnkGrowArray_ovb0092<UnkLockonEntry_ovb0092>;
 
 struct UnkHandlePtr_ovb0092 {
-    UnkWeakHandle* p = nullptr;
+    WeakHandle* p = nullptr;
 };
 
 // A reference held for the duration of the lock.
 struct UnkHandleRef_ovb0092 {
-    UnkWeakHandle* p;
-    UnkHandleRef_ovb0092(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkHandleRef_ovb0092(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -250,7 +250,7 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    UnkWeakHandle** slot = &v.data[v.count].p;
+    WeakHandle** slot = &v.data[v.count].p;
     // Cleared as raw memory: the original reloads the count after it.
     __builtin_memset(slot, 0, sizeof(*slot));
     AssignRef(slot, ref.p);

@@ -8,16 +8,16 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 // Keeps a counted reference for as long as it lives.
 struct UnkHecathonHeldRef_l5a5b98 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHecathonHeldRef_l5a5b98(UnkWeakHandle* h) : handle(h) {
+    explicit UnkHecathonHeldRef_l5a5b98(WeakHandle* h) : handle(h) {
         if (handle)
             ++handle->ref_count;
     }
@@ -104,7 +104,7 @@ struct UnkHecathonPathState_l5a5b98 {
     u8 pad_0x4[0xae];
     u16 field_0xb2;                // 0xb2
     u8 pad_0xb4[0xc];
-    UnkWeakHandle* target;         // 0xc0
+    WeakHandle* target;         // 0xc0
 };
 
 struct UnkHecathonAI_l5a5b98 {

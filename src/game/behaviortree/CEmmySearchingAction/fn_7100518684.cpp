@@ -17,7 +17,7 @@
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -74,7 +74,7 @@ struct UnkEmmySearchingAction_l518684 {
 
 // Stops listening to the animation the handle points at, and drops the handle.
 inline void DetachAnimation_l518684(UnkEmmySearchingAction_l518684* self, UnkEmmyAnimLink_l518684* link) {
-    if (UnkWeakHandle* handle = self->ref.handle) {
+    if (WeakHandle* handle = self->ref.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->ref.handle);

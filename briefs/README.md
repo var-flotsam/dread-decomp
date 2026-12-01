@@ -10,5 +10,7 @@ A brief is removed once its job has landed or has been taken over elsewhere; its
 | `F_type_name_conflicts.md` | $60 | nothing |
 | `G_one_declaration_per_symbol.md` | $50 | nothing; F and G both touch headers, so each merges `origin/main` before every PR |
 | `H_unprefixed_name_read.md` | $30 | nothing |
+| `I_overnight_name_read.md` | $25 | nothing |
+| `J_equiv_digest_type_renames.md` | $25 | nothing; the maintainer merges it after a run with the game files |
 
 Retired: A2 (reflection compatibility sweep) was taken over by a local worker after its pull requests failed the byte check; C (first-draft tooling) landed as PRs #716, #732 and #736.

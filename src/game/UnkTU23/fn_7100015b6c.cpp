@@ -1,14 +1,8 @@
 // Unit 23: appends a (key, 0x40-byte record) pair to a keyed array, growing it by its step when full,
 // and returns the last record. Names and layouts are placeholders.
 #include "base/global/CRntSmallDictionary.h"
+#include "game/UnkWordRecord_0x40.h"
 #include "types.h"
-
-// Words that may alias anything: the array's fields are reread after the copies.
-typedef u32 __attribute__((may_alias)) UnkAliasWord;
-
-struct UnkWordRecord_0x40 {
-    UnkAliasWord words[16];
-};
 
 using UnkRecordsByKeyStore = base::global::CRntSmallDictionary<u64, UnkWordRecord_0x40>;
 

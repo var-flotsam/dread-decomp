@@ -11,6 +11,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygonEdgeQuery.h"
 #include "game/malloc.h"
 #include "types.h"
 #include "game/UnkAIPath.h"
@@ -28,13 +29,7 @@ inline u32 UnkAIPath::PrevEdge(u32 i) const { return (i == 0 ? EdgeCount() : i) 
 inline f32 UnkAIPath::EdgeLength(u32 i) const { return i < EdgeCount() ? lengths[i] : -1.0f; }
 inline void UnkAIPath::Edge(UnkSegment2D* seg, u32 i) const { new (seg) UnkSegment2D(vertices[i].pos, (count - 1 == i ? vertices : &vertices[i + 1])->pos); }
 
-// The nearest edge of a polygon to a point (src/base/spatial/UnkPolygon2D.cpp, which defines the
-// types).
 struct UnkPolygon2D;
-using UnkPointFilter = std::function<bool(const CVector2D&)>;
-using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
-void fn_7100117f98(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge, f32* t, CVector2D* closest,
-                   f32* distance, bool flag, UnkPointFilter filter, UnkEdgeVisitor visit);
 // The distance along an open path from (edge_from, t_from) to (edge_to, t_to).
 f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from, f32 t_to);
 

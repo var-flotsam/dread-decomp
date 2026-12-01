@@ -37,7 +37,6 @@ static inline UnkUserDataOwner* GetOwner() {
 // data's section that holds them (one of the unit's static ids).
 extern UnkPropertyEx<> g_unk_71727bca40;
 extern UnkPropertyEx<> g_unk_71727bca80;
-extern UnkPropertyEx<> g_unk_71727bcac0;
 extern UnkPropertyEx<> g_unk_71727bcb00;
 extern UnkEnumType g_unk_71727bcb40;
 
