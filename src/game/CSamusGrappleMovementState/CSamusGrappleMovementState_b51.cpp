@@ -29,7 +29,7 @@ struct UnkGrappleState {
 };
 
 // Passes a CCharClassGrappleFinalPullEndEvent on to the first sub-state of kind 4.
-void CSamusGrappleMovementState_ForwardFinalPullEndEventToKind4State(UnkGrappleState* self, ReflectedObject* event) {
+void fn_710099a478(UnkGrappleState* self, ReflectedObject* event) {
     if (!fn_710009d50c(event->refl_GetDynamicClass(), fn_7100cc21a8()))
         return;
     // The search runs over the byte size of the array.

@@ -73,7 +73,7 @@ struct UnkTargetState_l0f9a58 {
             keys[i].~UnkStateKey_l0f9a58();
         key_count = 0;
         field_0x98 = 0;
-        SetPolylineClosed(reinterpret_cast<UnkTileOutline*>(this), false);
+        fn_7100119f98(reinterpret_cast<UnkTileOutline*>(this), false);
     }
 };
 static_assert(__builtin_offsetof(UnkTargetState_l0f9a58, field_0x98) == 0x98, "layout");

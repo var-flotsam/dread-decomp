@@ -559,7 +559,7 @@ struct UnkAimShot_ovb0198v {
 };
 static_assert(__builtin_offsetof(UnkAimShot_ovb0198v, valid) == 0x990, "layout");
 
-void CacheShotOrientationAxis(UnkAimShot_ovb0198v* self) {
+void fn_710034f374(UnkAimShot_ovb0198v* self) {
     self->valid = 0;
     UnkAnimationComponent* animation = self->actor->animation;
     UnkTrackQuery query = {fn_7100d34f18(), nullptr, -1.0f};

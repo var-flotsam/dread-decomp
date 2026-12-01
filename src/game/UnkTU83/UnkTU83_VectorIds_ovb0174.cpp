@@ -384,10 +384,10 @@ struct UnkIdPair_b0174 {
 using UnkStrPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_string_pool>, UnkMovedId_b0174<g_string_pool>>;
 using UnkPathPair_b0174 = UnkIdPair_b0174<UnkMovedId_b0174<g_file_path_pool>, UnkMovedId_b0174<g_string_pool>>;
 
-UnkMovedId_b0174<g_string_pool>* SwapEraseStrIdValueKeyedByStrIdAt(UnkStrPair_b0174* self, UnkMovedId_b0174<g_string_pool>* pos) {
+UnkMovedId_b0174<g_string_pool>* fn_71000d9de8(UnkStrPair_b0174* self, UnkMovedId_b0174<g_string_pool>* pos) {
     return self->Erase(pos);
 }
-UnkMovedId_b0174<g_file_path_pool>* EraseKeyedFilePathIdSwappingLast(UnkPathPair_b0174* self, UnkMovedId_b0174<g_file_path_pool>* pos) {
+UnkMovedId_b0174<g_file_path_pool>* fn_71000db82c(UnkPathPair_b0174* self, UnkMovedId_b0174<g_file_path_pool>* pos) {
     return self->Erase(pos);
 }
 

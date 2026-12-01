@@ -28,14 +28,14 @@ struct UnkParasiteBehavior_b0282 : base::reflection::ReflectedObject {
 };
 
 struct UnkXParasiteMode_A3_b75;
-void RebuildXParasiteEntriesFromList(UnkXParasiteAI* self, void* inner);
+void fn_71006ea584(UnkXParasiteAI* self, void* inner);
 CStrId fn_71007cd398(void* behavior);
 
-void XParasiteAI_ApplyBehavior(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {
+void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior) {
     u64 key;
     alignas(8) u32 kind_value;
     UnkXParasiteWeights* weights = &self->weights;
-    XParasiteAI_SetCanBeAbsorbed(self, behavior->flag);
+    fn_71006ea3fc(self, behavior->flag);
     if (behavior->param_0x10 >= 0.0f)
         weights->weight_2 = behavior->param_0x10;
     if (behavior->param_0x14 >= 0.0f)
@@ -47,10 +47,10 @@ void XParasiteAI_ApplyBehavior(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* 
     s32 kind = behavior->vf_0x18();
     if (kind == 4) {
         u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007cc85c()) ? reinterpret_cast<u8*>(behavior) : nullptr;
-        RebuildXParasiteEntriesFromList(self, cast + 0x20);
+        fn_71006ea584(self, cast + 0x20);
     } else if (kind == 5) {
         u8* cast = fn_710009d50c(behavior->refl_GetDynamicClass(), fn_71007ccf84()) ? reinterpret_cast<u8*>(behavior) : nullptr;
-        RebuildXParasiteEntriesFromList(self, cast + 0x60);
+        fn_71006ea584(self, cast + 0x60);
         UnkGameManager* manager = g_unk_7101d47310;
         UnkWeakTarget* entity;
         {

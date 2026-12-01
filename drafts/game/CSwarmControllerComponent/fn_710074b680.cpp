@@ -225,7 +225,7 @@ void fn_710074b680(UnkSwarmController_l74b680* self, UnkSwarmUnit_l74b680* membe
     void* manager = g_unk_71726da048;
     if (!manager) {
         manager = fn_71000839a0(0xe0, 0x3f);
-        ConstructBillboardManager(manager);
+        fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->effect->key;

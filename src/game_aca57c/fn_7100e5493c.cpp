@@ -223,7 +223,7 @@ UnkRecord60_7100e5493c* fn_7100e44e70(void* self, const u32* key) {
     UnkRecord60_7100e5493c value = UnkRecord60_7100e5493c();
     return fn_7100e550dc(self, key, &value);
 }
-UnkRecord60_7100e5493c* GetOrInsertDefaultRecord60ByU64Key(void* self, const u64* key) {
+UnkRecord60_7100e5493c* fn_7100e44f58(void* self, const u64* key) {
     UnkRecord60_7100e5493c value = UnkRecord60_7100e5493c();
     return fn_7100e56ed4(self, key, &value);
 }

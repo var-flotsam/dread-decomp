@@ -28,7 +28,7 @@ struct UnkKeyList_b0250_ovb0250 {
 
 void MoveConstructFloatCallbackSet(UnkDeferredSet<UnkDeferredCallback<f32>>* self, UnkDeferredSet<UnkDeferredCallback<f32>>* other);
 
-void ConstructIdListCopyingNodesAndMovingCallbacks(void* dst, const void* src) {
+void fn_710002f588(void* dst, const void* src) {
     UnkKeyList_b0250_ovb0250* self = static_cast<UnkKeyList_b0250_ovb0250*>(dst);
     const UnkKeyList_b0250_ovb0250* other = static_cast<const UnkKeyList_b0250_ovb0250*>(src);
     self->count = 0;

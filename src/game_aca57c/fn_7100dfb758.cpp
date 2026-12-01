@@ -79,6 +79,6 @@ bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char*
     UNK_CALL_SCRIPT(results, name, fmt)
 }
 
-bool CallScriptFunctionIntoPropBag(UnkPropBag* results, const char* name, const char* fmt, ...) {
+bool fn_7100e03d78(UnkPropBag* results, const char* name, const char* fmt, ...) {
     UNK_CALL_SCRIPT(results, name, fmt)
 }

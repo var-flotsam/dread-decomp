@@ -2312,7 +2312,7 @@ address,size,name,name_source,subsystem,status
 0x710086dbb0,592,fn_710086dbb0,unknown,game/components?,O
 0x710086de00,328,fn_710086de00,unknown,game/components?,O
 0x710086df48,356,fn_710086df48,unknown,game/components?,O
-0x710086e0ac,476,DestroyHeatableShieldValueRecord,inferred,game/components?,O
+0x710086e0ac,476,fn_710086e0ac,unknown,game/components?,O
 0x710086e288,392,DestroyStrIdArrayOf5,inferred,unknown,O
 0x710086e410,196,fn_710086e410,unknown,game/components?,O
 0x710086e4e0,140,fn_710086e4e0,unknown,unknown,O
@@ -4716,7 +4716,7 @@ address,size,name,name_source,subsystem,status
 0x71008e5f8c,120,fn_71008e5f8c,unknown,unknown,O
 0x71008e6004,248,fn_71008e6004,unknown,unknown,O
 0x71008e60fc,248,fn_71008e60fc,unknown,unknown,O
-0x71008e61f4,96,FadeCharClassLightScalarValue,inferred,unknown,O
+0x71008e61f4,96,fn_71008e61f4,unknown,unknown,O
 0x71008e6254,100,fn_71008e6254,unknown,game/components?,O
 0x71008e62b8,108,fn_71008e62b8,unknown,game/components?,O
 0x71008e6324,4,fn_71008e6324,unknown,unknown,O
