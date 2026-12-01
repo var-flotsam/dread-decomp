@@ -105,7 +105,7 @@ jobs:
       decomp: ${{ steps.decide.outputs.decomp }}
       inputs: ${{ steps.inputs.outputs.hash }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
           fetch-depth: 0
           submodules: false
@@ -146,7 +146,7 @@ jobs:
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
       - id: passed
         if: steps.diff.outputs.paths == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
         with:
           path: .check-passed
           key: check-passed-${{ steps.inputs.outputs.hash }}
@@ -178,7 +178,7 @@ jobs:
     runs-on: self-hosted
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
           submodules: true
           clean: false
@@ -213,12 +213,14 @@ jobs:
           }
       - name: Build check (tools/check.py --update)
         shell: powershell
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           # Normal priority, inherited by cmd, Python and every compiler process (see the header).
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           $log = Join-Path $env:RUNNER_TEMP 'check.log'
-          $extra = if ('${{ github.event_name }}' -eq 'schedule') { '--no-cache' } else { '' }
+          $extra = if ($env:EVENT_NAME -eq 'schedule') { '--no-cache' } else { '' }
           # One compile per logical processor (check.py's default is 8).
           $jobs = if ($env:NUMBER_OF_PROCESSORS) { $env:NUMBER_OF_PROCESSORS } else { '8' }
           $sw = [Diagnostics.Stopwatch]::StartNew()
@@ -271,8 +273,10 @@ jobs:
     if: needs.check.result == 'success' && needs.changes.outputs.inputs != ''
     runs-on: ubuntu-latest
     steps:
-      - run: mkdir -p .check-passed && echo "${{ needs.changes.outputs.inputs }}" > .check-passed/inputs
-      - uses: actions/cache/save@v4
+      - env:
+          INPUTS: ${{ needs.changes.outputs.inputs }}
+        run: mkdir -p .check-passed && echo "$INPUTS" > .check-passed/inputs
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (v4.3.0)
         with:
           path: .check-passed
           key: check-passed-${{ needs.changes.outputs.inputs }}
