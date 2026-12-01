@@ -110,9 +110,6 @@ extern void* g_unk_7101aa9530[];
 extern void* g_unk_7101aa9560[];
 extern void* g_unk_7101aa9588[];
 void fn_7100db78b0(void* self);  // its destructor, as registered
-extern StrIdBase g_unk_71727bd268;
-extern StrIdBase g_unk_71727bd280;
-extern StrIdBase g_unk_71727bd298;
 
 void InitBossRushManagerStatics() {
     InitHeaderIds(&g_unk_71727bdb68.ids);

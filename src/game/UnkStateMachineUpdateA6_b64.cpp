@@ -1,6 +1,7 @@
 // Component updates around the small state machine update (template copied from
 // src/game/UnkStateMachineUpdateA5_b62.cpp, fn_7100886c10): applies the pending state, then updates the
 // current state and applies what it asked for, at most ten times, while marked busy. Names are placeholders.
+#include "game/CSamusMovementState/CParams.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkObj_71011a50cc.h"
 #include "game/UnkStateMachineFind.h"
@@ -144,7 +145,6 @@ static inline void UpdateWith_A6_b64(UnkSmMachine_A6_b64* self, Arg arg,
 }
 
 // CSamusGrappleMovementState's unit: keeps the argument at +0xb88 while it runs.
-void fn_71009b0d24(void* self, void* arg);
 
 struct UnkGrappleOwner_A6_b64 : UnkSmOwner_A6_b64<0x188> {
     u8 pad_after[0xb88 - 0x188 - sizeof(UnkSmMachine_A6_b64)];

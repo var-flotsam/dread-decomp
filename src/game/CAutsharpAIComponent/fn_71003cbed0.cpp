@@ -5,7 +5,9 @@
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/CAutsharpAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
@@ -18,10 +20,7 @@ using base::math::CVector3D;
 struct UnkPolygonCollection2D;
 struct UnkAutsharpAI_b0117;
 
-UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
 char* fn_71011065a8(char* p0, char* p1);
-bool fn_71003cb4f8(UnkAutsharpAI_b0117* self);
-void fn_71003cb864(UnkAutsharpAI_b0117* self);
 
 struct UnkContact_l3cbed0;
 

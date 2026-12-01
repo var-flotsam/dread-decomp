@@ -8,12 +8,11 @@
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CGunComponent.h"
+#include "game/GUI/CHUD.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game_s2/UnkOwnedList.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-extern void* g_unk_7101cb6040[];
 
 struct UnkClone_fn_71011e83dc;
 struct UnkClone_fn_71011e824c;

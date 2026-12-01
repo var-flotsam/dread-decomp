@@ -7,6 +7,8 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/CCooldownXBossWindTunnelAttack.h"
+#include "game/CPlayerInfo.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttackComponent.h"
@@ -22,15 +24,10 @@
 struct UnkWindTunnelFan_b61a2;
 struct UnkWindTunnelEnd_ovb0265;
 struct UnkAbilitySpeedBooster;
-void fn_71004cbaa8(UnkWindTunnelFan_b61a2* self);
-void fn_71004cbc28(UnkWindTunnelEnd_ovb0265* self);
-void fn_7100f0e238(void* target, bool on);
 UnkAbility* fn_7100df5308(UnkPlayer* self);
 bool fn_710033f074(const UnkAbilitySpeedBooster* self);
 char* fn_71004d7524();
 u32 fn_71004ba0e4(char* p0, u32 p1);
-extern UnkDesc_SpitSend g_unk_710164b958;
-extern const base::global::CStrId g_unk_71726d8108 __attribute__((visibility("hidden")));
 extern const f32 g_unk_7101a3eadc;  // the time before the attack may give up waiting
 
 struct UnkWindTunnelName_l4cb680 {
@@ -143,7 +140,7 @@ static inline void StartWind(UnkWindTunnelAttack_l4cb680* self) {
         if (!started)
             return;
     }
-    fn_71004cbaa8(reinterpret_cast<UnkWindTunnelFan_b61a2*>(self));
+    fn_71004cbaa8(reinterpret_cast<UnkWindTunnelEnd_ovb0265*>(self));
     fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, false);
     fn_71004cbc28(reinterpret_cast<UnkWindTunnelEnd_ovb0265*>(self));
 }

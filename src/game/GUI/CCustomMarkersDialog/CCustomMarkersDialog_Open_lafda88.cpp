@@ -26,9 +26,7 @@ bool fn_7100ea53f0(char* p0);
 u32 fn_7100ea5a20(char* p0);
 u32 fn_7100ea5a38(char* p0);
 struct UnkMissionLogName_ovb0079;
-void fn_710007f688(UnkMissionLogName_ovb0079* self, u32 value);
 char* fn_7101201558(char* p0, u32 p1);
-char* fn_7101201658(char* p0);
 
 struct UnkMarkersEvent_ovb0124;
 extern UnkMarkersEvent_ovb0124 g_unk_717275d468 __attribute__((visibility("hidden")));

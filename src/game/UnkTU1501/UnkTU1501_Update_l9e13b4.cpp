@@ -3,6 +3,7 @@
 // with the game's slow motion for the player) and copies its transform out. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
@@ -104,7 +105,6 @@ UnkVec3f fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_71009e1714(UnkSamusMovement_l9e13b4* self, f32 dt);
 bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* self);
 void fn_71009e244c(UnkSamusMovement_l9e13b4* self, f32 dt);
-void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);
 void fn_71010db628(UnkSamusMovement_l9e13b4* self, f32 dt);
 void fn_71009e2778(UnkSamusMovement_l9e13b4* self, UnkBody_l9e13b4* body);
 void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const UnkVec3f* side);

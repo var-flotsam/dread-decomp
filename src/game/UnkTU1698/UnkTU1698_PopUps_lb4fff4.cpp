@@ -8,6 +8,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2544.h"
 #include "game/UnkTU2768.h"
 #include "types.h"
 
@@ -16,9 +17,6 @@ using base::global::StrIdBase;
 
 void fn_7100df8288(UnkGameManager* self);
 
-extern StrIdBase g_unk_71727bd268;  // "ShowBossRushPopUp"
-extern StrIdBase g_unk_71727bd280;  // "ShowDreadRushPopUp"
-extern StrIdBase g_unk_71727bd298;  // "ShowSurvivalPopUp"
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172764688;
 
 struct UnkPopUpScreen_lb4fff4 {

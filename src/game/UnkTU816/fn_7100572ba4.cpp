@@ -10,7 +10,9 @@
 #include "game/CFXComponent.h"
 #include "game/CMaterialFXComponent.h"
 #include "game/UnkEmmyScaledPoint.h"
+#include "game/UnkTU2666.h"
 #include "game/UnkTU2712.h"
+#include "game/UnkTU811.h"
 #include "game/UnkV4_b47.h"
 #include "types.h"
 
@@ -24,12 +26,10 @@ struct UnkFXComponent_ovb51;
 struct UnkMaterialFXEntry_b52;
 struct UnkMaterialFXVec4_b52;
 
-UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 UnkEmmyPoint4 fn_7100551e4c(UnkEmmyScaledAI* self);
 UnkV4_b47 fn_71000307d0(const UnkV4_b47* a, const UnkV4_b47* b);
 void fn_71009271d4(UnkMaterialFXEntry_b52* self, const CStrId& id, u32 value, u32 kind,
                    const UnkMaterialFXVec4_b52& a, const UnkMaterialFXVec4_b52& b, f32 f);
-void fn_7101156058(UnkFXComponent_ovb51* self, u64 hash, f32 x, f32 y, bool a, bool b, f32 z);
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726e33f8;
 
 struct UnkShaderConst_l572ba4 {

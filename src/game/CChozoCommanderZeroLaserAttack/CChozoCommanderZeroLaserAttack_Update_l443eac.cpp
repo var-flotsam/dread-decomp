@@ -5,6 +5,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CChozoCommanderBeamBurstAttack.h"
+#include "game/CChozoCommanderZeroLaserAttack.h"
 #include "game/CGunComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
@@ -63,10 +65,7 @@ struct UnkZeroLaserPlayerLink_l443eac {
 struct UnkZeroLaserAttack_b47;
 struct UnkBurstStart_ovb0135;
 
-void fn_7100444378(UnkZeroLaserAttack_b47* self);
 void fn_710044450c(UnkZeroLaserAttack_l443eac* self);
-void fn_7100426de4(UnkBurstStart_ovb0135* self, u32 a, f32 b, f32 c, f32 d);
-void** fn_7100443d5c(void* list, u32 index);
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726c8ad0;
 
 static inline const u64* PowerBombId() {

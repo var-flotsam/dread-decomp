@@ -18,3 +18,6 @@ extern UnkPropertyName g_unk_71727bd2a0;
 extern const base::global::CStrId g_unk_71727bdb80 __attribute__((visibility("hidden")));
 extern base::global::StrIdBase g_unk_71727bd278;
 extern base::global::StrIdBase g_unk_71727bd290;
+extern base::global::StrIdBase g_unk_71727bd268;
+extern base::global::StrIdBase g_unk_71727bd280;
+extern base::global::StrIdBase g_unk_71727bd298;

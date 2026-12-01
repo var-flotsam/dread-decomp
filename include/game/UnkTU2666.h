@@ -7,3 +7,5 @@
 #include "types.h"
 extern base::global::CStrId g_unk_7172a01968[2] __attribute__((visibility("hidden")));
 s32 fn_7101097578(const char* name);
+
+void fn_7101156058(void* self, u64 hash, f32 x, f32 y, bool a, bool b, f32 z);

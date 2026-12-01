@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/CBlackboard.h"
 #include "game/CModelUpdaterComponent.h"
@@ -30,7 +31,6 @@ using base::global::CStrId;
 UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 u64 fn_710110f224(char* p0);
 u64 fn_710110f230(char* p0);
-bool fn_710110c83c(void* object);
 void fn_71006e8a18(UnkXParasiteAI* self);
 void fn_71006e8bd4(UnkXParasiteAI* self);
 void fn_71006e9798(UnkXParasiteAI* self, void* target);

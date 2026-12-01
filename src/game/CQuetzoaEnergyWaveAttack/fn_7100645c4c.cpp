@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
@@ -40,7 +41,6 @@ struct UnkEnergyWaveAttack_ovb0102 {
 };
 
 // Whether the wave can travel from `pos` along `dir`.
-bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* self, const UnkVec3_ovb0102* pos, const UnkVec3_ovb0102* dir);
 
 struct UnkWaveName_l645c4c {
     u8 unk_0x0[0x10];

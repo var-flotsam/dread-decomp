@@ -3,6 +3,7 @@
 // jump track sends the tweak-jump-to-fall action's track (or a default one). Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -17,11 +18,9 @@ struct UnkAirSend_b56;
 struct CSamusMovementState3;
 struct UnkStandState_ovb0103;
 
-void fn_71009b0d24(void* object, void* arg);
 void fn_7100989754(UnkAirState_l989754* self);
 void fn_710098d8b8(UnkAirSend_b56* self);
 bool fn_71009b16c0(CSamusMovementState3* self);
-void fn_71009b170c(UnkStandState_ovb0103* self);
 bool fn_71009e8524(void*);
 
 struct UnkAirMachine_l989278 {

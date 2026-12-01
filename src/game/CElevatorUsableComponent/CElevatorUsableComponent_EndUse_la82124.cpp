@@ -41,8 +41,6 @@ extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkE
 struct UnkLinkGroups;
 struct UnkInputComponent;
 
-void fn_7100e10d78(UnkLoadingScreen* self, u32 kind);
-
 extern u8 g_unk_7172750910[] __attribute__((visibility("hidden")));
 
 struct UnkElevatorPlayer_la82124 {
