@@ -77,8 +77,8 @@ void fn_7101214c94(UnkAtkSystem_b0150* self) {
     }
     alignas(8) u32 result = fn_7101214040((UnkAtkTaskManager*)self);
     if (result)
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0,
-                                    (const nn::Result*)&result, g_unk_710162e2ed);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0,
+                                    (const nn::Result*)&result, g_empty_text);
     fn_7101236604(&self->part_558, self->sub_0x18);
     nn::audio::CloseAudioRenderer(self->renderer);
     nn::os::DestroySystemEvent(&self->event.event);
@@ -105,7 +105,7 @@ void fn_7101214c94(UnkAtkSystem_b0150* self) {
     self->param.flag = 0;
     self->param.count = 14;
     if (!nn::audio::IsValidAudioRendererParameter(*(nn::audio::AudioRendererParameter*)&self->param))
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0);
     self->v_a60 = 0;
     self->b_955 = 1;
     self->field_0x0 = false;

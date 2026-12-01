@@ -21,7 +21,7 @@ struct UnkHangPoint_b50 {
 
 struct UnkHangSource_b50 {
     u8 pad_0x0[0x20];
-    base::global::UnkStringData* field_0x20;
+    base::global::StringPoolEntry* field_0x20;
 };
 
 struct UnkHangSender_b50 {
@@ -37,7 +37,7 @@ struct UnkHangMessage_b50 {
 
 struct UnkHangDef_b50 {
     u8 pad_0x0[0x70];
-    base::global::UnkStringData* field_0x70;  // CStrId
+    base::global::StringPoolEntry* field_0x70;  // CStrId
     f32 field_0x78;  // the length an edge must reach to hang from its middle
 };
 

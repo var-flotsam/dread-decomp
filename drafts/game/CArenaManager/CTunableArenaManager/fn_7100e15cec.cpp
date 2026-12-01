@@ -162,7 +162,7 @@ static inline UnkArenaMemberEntity_le15cec* EntityOf(UnkSwifterMember_ovb0114* m
 // Whether the id's text contains `str` (an empty id contains nothing).
 static inline bool Contains(const CStrId& id, const char* str) {
     ++id.data->reads;
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&id.data->String(), str);
 }

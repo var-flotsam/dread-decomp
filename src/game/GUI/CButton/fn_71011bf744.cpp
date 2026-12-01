@@ -77,18 +77,18 @@ static_assert(__builtin_offsetof(UnkButtonSelect_l1bf744, container) == 0x270, "
 // An id that starts empty (the pool's empty string, making the pool if there is none yet) and can take a
 // reference to another; released as a CStrId.
 struct UnkLabelId_l1bf744 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkLabelId_l1bf744() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkLabelId_l1bf744() { Id().~CStrId(); }
     CStrId& Id() { return *reinterpret_cast<CStrId*>(this); }
     void Take(const CStrId& id) {
-        base::global::UnkStringData* other = id.data;
+        base::global::StringPoolEntry* other = id.data;
         if (data != other) {
             ++other->ref_count;
             data = other;
@@ -141,7 +141,7 @@ void fn_71011bf744(UnkGuiButtonIds* button, u32 state) {
     if (!container || !IsKindOf<fn_71011d7b84>(container))
         return;
     ++label.data->reads;
-    if (label.data == &g_unk_7101d47108->empty || !CRntString_Contains(&label.data->String(), ".")) {
+    if (label.data == &g_string_pool->empty || !CRntString_Contains(&label.data->String(), ".")) {
         // A plain name: a child of the container.
         if (UnkGuiDisplayObject* obj = fn_71011d94d4(container, label.Id())) {
             PlaySelectSound(self);

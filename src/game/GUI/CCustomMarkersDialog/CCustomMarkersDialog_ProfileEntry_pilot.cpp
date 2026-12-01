@@ -38,7 +38,7 @@ void* fn_7100afd628() {
     UnkProfile* profile = slot ? slot->field_0x10 : nullptr;
     CStrId id(profile->field_0x4a8);
     void* entry = fn_7100ea6120(store, &id);
-    if (!entry && id.data != &g_unk_7101d47108->empty) {
+    if (!entry && id.data != &g_string_pool->empty) {
         entry = fn_7100ea6164(store, &id, profile->field_0x4b0);
         if (!entry)
             entry = CMinimapManager_FindEntryNearRectCentre(store);

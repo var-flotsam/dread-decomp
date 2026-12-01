@@ -8,12 +8,12 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 __attribute__((always_inline)) static inline void ReleaseAndTake(base::UnkStrIdMemberOf<Pool>* self,
                                                                  base::UnkStrIdMemberOf<Pool>* other) {
-    if (UnkStringPool* pool = Pool) {
+    if (StringPool* pool = Pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;
             if (self->data->ref_count == 0) {
@@ -28,7 +28,7 @@ __attribute__((always_inline)) static inline void ReleaseAndTake(base::UnkStrIdM
 }
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
 UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 // The element fetch of fn_71000cdd48's array.
 

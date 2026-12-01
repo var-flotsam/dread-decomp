@@ -105,7 +105,7 @@ bool fn_7100100e74(void* self, void* object) {
     CRntString_AppendCString(&path, name);
     CRntString_AppendCString(&path, ".bfgrp");
 
-    nn::fs::OpenFile(&file, path.data ? path.data : g_unk_710162e2ed, nn::fs::OpenMode_Read);
+    nn::fs::OpenFile(&file, path.data ? path.data : g_empty_text, nn::fs::OpenMode_Read);
     s64 size = 0;
     nn::fs::GetFileSize(&size, file);
     entry->size = size;

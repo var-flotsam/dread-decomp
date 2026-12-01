@@ -32,7 +32,7 @@ UnkPlayerInfoValue_ovb0071* fn_7100f0eaec(UnkPropertyArrays* self, UnkPlayerInfo
         CStrId* ids = self->ids;
         u32 last = self->count - 1;
         ids[index].data = ids[last].data;
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         ids[last].data = empty;
         self->ids[self->count - 1].Reset();
     }
@@ -52,7 +52,7 @@ UnkTimedEntry_ovb0071* fn_7100f0ca9c(UnkTimedMap_ovb0071* self, UnkTimedEntry_ov
         CStrId* ids = self->keys;
         u32 last = self->count - 1;
         ids[index].data = ids[last].data;
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         ids[last].data = empty;
         self->keys[self->count - 1].Reset();
     }
@@ -78,14 +78,14 @@ void fn_7100f0f7b4(UnkTimedMap_ovb0071* self, u32 capacity) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
                 __builtin_memcpy(&ids[j], old, sizeof(CStrId));
-                base::global::UnkStringPool* pool = g_unk_7101d47108;
+                base::global::StringPool* pool = g_string_pool;
                 old->data = &pool->empty;
-                if ((pool = g_unk_7101d47108)) {
+                if ((pool = g_string_pool)) {
                     if (old->data != &pool->empty) {
                         --old->data->ref_count;
                         if (old->data->ref_count == 0) {
                             StringPool_Release(pool, old->data);
-                            pool = g_unk_7101d47108;
+                            pool = g_string_pool;
                         }
                     }
                     old->data = &pool->empty;

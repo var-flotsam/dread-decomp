@@ -23,7 +23,7 @@ void fn_71008169ac(CFunction* fn, const char* name);
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassGrapplePointComponent::refl_AddAttributes(CClass*) {}
 void CCharClassGrapplePointComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoEnableGlow_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100816d34);
+    DREAD_REFLECTED_FUNCTION_OF("_m_bAutoEnableGlow_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100816d34);
     DREAD_REFLECTED_FUNCTION("_m_bAutoEnableGlow_SetterFunction")
         fn_71008169ac(fn, "_m_bAutoEnableGlow_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bAutoEnableGlow", (DefaultValue, true), (Description, "Auto enable glow fx?"));

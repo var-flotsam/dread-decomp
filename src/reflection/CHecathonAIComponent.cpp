@@ -44,31 +44,31 @@ void refl_AddFields(CClass* cls) {
     CVariable* field2 = AddReflectedField(cls, CStrId("wpHarassPath", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14720, -1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     DREAD_REFLECTED_FIELD_OF("IPath::EType", "eHarassPathType", 0x14760, (DefaultValue, 3));
-    DREAD_REFLECTED_FUNCTION_OF("_fTimeToGoPatrol_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005abe98);
+    DREAD_REFLECTED_FUNCTION_OF("_fTimeToGoPatrol_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005abe98);
     DREAD_REFLECTED_FUNCTION("_fTimeToGoPatrol_SetterFunction")
         fn_71005a9250(fn, "_fTimeToGoPatrol_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTimeToGoPatrol", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005abe98);
+    DREAD_REFLECTED_FUNCTION_OF("_fSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005abe98);
     DREAD_REFLECTED_FUNCTION("_fSpeed_SetterFunction")
         fn_71005a9250(fn, "_fSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fSpeed", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bIsEating_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71005abef0);
+    DREAD_REFLECTED_FUNCTION_OF("_bIsEating_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71005abef0);
     DREAD_REFLECTED_FUNCTION("_bIsEating_SetterFunction")
         fn_71005a93cc(fn, "_bIsEating_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIsEating", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_bCanEat_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71005abef0);
+    DREAD_REFLECTED_FUNCTION_OF("_bCanEat_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71005abef0);
     DREAD_REFLECTED_FUNCTION("_bCanEat_SetterFunction")
         fn_71005a93cc(fn, "_bCanEat_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanEat", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatDuration_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005abe98);
+    DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatDuration_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005abe98);
     DREAD_REFLECTED_FUNCTION("_fPatrolEatDuration_SetterFunction")
         fn_71005a9250(fn, "_fPatrolEatDuration_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatDuration", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatCooldown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71005abe98);
+    DREAD_REFLECTED_FUNCTION_OF("_fPatrolEatCooldown_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71005abe98);
     DREAD_REFLECTED_FUNCTION("_fPatrolEatCooldown_SetterFunction")
         fn_71005a9250(fn, "_fPatrolEatCooldown_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fPatrolEatCooldown", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_uMask_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0, fn_71005abf48);
+    DREAD_REFLECTED_FUNCTION_OF("_uMask_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByValue, fn_71005abf48);
     DREAD_REFLECTED_FUNCTION("_uMask_SetterFunction")
         fn_71005a9548(fn, "_uMask_SetterFunction");
     DREAD_REFLECTED_PROPERTY(u32, "uMask", (Persistence, 0), (EditorVisible, false));

@@ -149,7 +149,7 @@ using UnkRecordNode_b0210 = UnkRecordMap_b0210::TNode;
 UnkRecord_b0210* fn_71011b94ac(UnkRecordMap_b0210* self, const CStrId* key) {
     auto* record = static_cast<UnkRecord_b0210*>(fn_71000839a0(0x40, 0xc));
     record->ref_count = 0;
-    new (&record->path) CFilePathStrId(g_unk_710162e2ed, true);
+    new (&record->path) CFilePathStrId(g_empty_text, true);
     record->field_0x10 = 0;
     new (&record->items) base::global::CRntVector<void*>(0xc);
     record->items.Reserve(0x28);
@@ -177,7 +177,7 @@ void fn_71011b97bc(UnkRecordOwner_b0210* self, const CRntString* name) {
     if (UnkRecordMap_b0210* map = self->map) {
         UnkRecordNode_b0210* found;
         {
-            CStrId id(name->data ? name->data : g_unk_710162e2ed, true);
+            CStrId id(name->data ? name->data : g_empty_text, true);
             found = map->FindNode(id);
         }
         if (found) {

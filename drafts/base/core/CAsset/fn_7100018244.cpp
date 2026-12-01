@@ -7,18 +7,18 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkIdPathValue_b45a1 {
-    UnkStringData* id;
-    UnkStringData* path;
+    StringPoolEntry* id;
+    StringPoolEntry* path;
 };
 
 struct UnkPathIdPairMap_b45a1 {
     UnkIdPathValue_b45a1* values;
-    UnkStringData** keys;
+    StringPoolEntry** keys;
     u32 count;
     u32 capacity;
     u32 step;
@@ -28,11 +28,11 @@ struct UnkPathIdPairMap_b45a1 {
 
 // A string id of the given pool as the map moves it: a move takes the string and leaves the
 // pool's empty one; the destructor releases it.
-template <UnkStringPool*& Pool>
-struct UnkPooledId_l018244 : UnkStrIdBase {
-    UnkPooledId_l018244(UnkPooledId_l018244&& other) : UnkStrIdBase(other) { other.data = &Pool->empty; }
+template <StringPool*& Pool>
+struct UnkPooledId_l018244 : StrIdBase {
+    UnkPooledId_l018244(UnkPooledId_l018244&& other) : StrIdBase(other) { other.data = &Pool->empty; }
     ~UnkPooledId_l018244() {
-        if (UnkStringPool* pool = Pool) {
+        if (StringPool* pool = Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -44,8 +44,8 @@ struct UnkPooledId_l018244 : UnkStrIdBase {
         }
     }
 };
-using UnkId_l018244 = UnkPooledId_l018244<g_unk_7101d47108>;
-using UnkPathId_l018244 = UnkPooledId_l018244<g_unk_7101d47200>;
+using UnkId_l018244 = UnkPooledId_l018244<g_string_pool>;
+using UnkPathId_l018244 = UnkPooledId_l018244<g_file_path_pool>;
 
 // A value as the map moves it.
 struct UnkIdPathPair_l018244 {
@@ -77,7 +77,7 @@ void fn_7100018244(UnkPathIdPairMap_b45a1* self, u32 capacity) {
             self->allocator->vf_0x48(self->keys);
         }
         self->values = reinterpret_cast<UnkIdPathValue_b45a1*>(values);
-        self->keys = reinterpret_cast<UnkStringData**>(keys);
+        self->keys = reinterpret_cast<StringPoolEntry**>(keys);
         self->capacity = capacity;
     }
 }

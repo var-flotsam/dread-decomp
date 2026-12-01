@@ -50,7 +50,7 @@ u32 CSetAnimAction_WaitForAnimEnd(UnkSetAnimAction_l36d290* self) {
     if (!self->bWaitAnimEnd)
         return 5;
     UnkAnimName_l36d290 name(&self->name);
-    if (self->name_property.data != &g_unk_7101d47108->empty)
+    if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
     if (self->number >= 0)

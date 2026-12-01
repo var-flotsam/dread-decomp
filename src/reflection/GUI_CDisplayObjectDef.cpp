@@ -35,12 +35,12 @@ void refl_AddFields(CClass* cls) {
     CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_unk_717275f310, 0x38, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewDOStateDef", true));
     field1->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
-    DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), 0, fn_7100b086b8);
+    DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), ByValue, fn_7100b086b8);
     DREAD_REFLECTED_FUNCTION("AfterStateDeserialization")
         fn_7100b05218(fn, "AfterStateDeserialization");
     CVariable* field2 = AddReflectedField(cls, CStrId("lstpChildren", true), &g_unk_717275e480, 0x60, -1, -1);
     field2->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewChild", true));
-    DREAD_REFLECTED_FUNCTION_OF("AddNewChild", fn_7100b05394(), 0, fn_7100b087d4);
+    DREAD_REFLECTED_FUNCTION_OF("AddNewChild", fn_7100b05394(), ByValue, fn_7100b087d4);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

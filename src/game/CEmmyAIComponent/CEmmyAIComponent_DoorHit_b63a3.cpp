@@ -20,7 +20,7 @@ struct UnkEmmyEvent_b63a3 {
     u8 pad_0x4[0x1e - 0x4];
     s16 field_0x1e;
     u8 pad_0x20[0x38 - 0x20];
-    base::global::UnkStringData* field_0x38;
+    base::global::StringPoolEntry* field_0x38;
     u8 pad_0x40[0xf8 - 0x40];
     UnkEmmyEventHolder_b63a3* field_0xf8;
 };
@@ -33,7 +33,7 @@ struct UnkEmmyAI_DoorHit_b63a3 {
 bool fn_710055b61c(UnkEmmyAI_DoorHit_b63a3* self, UnkEmmyEvent_b63a3* event) {
     if (event->field_0x2 == -1 || event->field_0x1e == -1)
         return false;
-    if (event->field_0x38 != &g_unk_7101d47108->empty)
+    if (event->field_0x38 != &g_string_pool->empty)
         return false;
     UnkEmmyEventHolder_b63a3* holder = event->field_0xf8;
     if (!holder)

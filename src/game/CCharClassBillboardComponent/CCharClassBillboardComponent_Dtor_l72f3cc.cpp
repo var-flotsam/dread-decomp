@@ -33,7 +33,7 @@ inline void* UnkBillboardManager_l72f3cc() {
 }
 
 inline bool UnkIsEmpty_l72f3cc(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 inline void UnkRemoveItems_l72f3cc(base::global::CRntVector<UnkItemBase_71011a91c4*>& items) {

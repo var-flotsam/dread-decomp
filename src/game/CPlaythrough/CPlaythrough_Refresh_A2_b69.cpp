@@ -34,8 +34,8 @@ bool fn_71002ebe84(UnkPlaythroughEntry_A2_b69* entry);
 
 UnkPlaythroughResult_A2_b69 fn_71002ee14c(void* self, UnkPlaythroughArg_A2_b69* arg) {
     UnkPlaythroughEntry_A2_b69* entry = arg->entry;
-    entry->valid = entry->id_a.data != &g_unk_7101d47108->empty && entry->id_b.data != &g_unk_7101d47108->empty &&
-                   entry->path.data != &g_unk_7101d47200->empty;
+    entry->valid = entry->id_a.data != &g_string_pool->empty && entry->id_b.data != &g_string_pool->empty &&
+                   entry->path.data != &g_file_path_pool->empty;
     entry->valid = fn_71002ebe84(entry);
     UnkPlaythroughResult_A2_b69 result;
     result.field_0x0 = 0;

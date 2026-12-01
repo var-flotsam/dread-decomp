@@ -320,8 +320,8 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x4d0 = -1.0f;
     self->field_0x4d4 = 0;
     self->field_0x4d8 = false;
-    new (&self->field_0x4e0) CStrId(base::global::UnkStrIdInline(), "", true);
-    new (&self->field_0x4e8) CStrId(base::global::UnkStrIdInline(), "", true);
+    new (&self->field_0x4e0) CStrId(base::global::StrIdInline(), "", true);
+    new (&self->field_0x4e8) CStrId(base::global::StrIdInline(), "", true);
     for (u64& v : self->field_0x4f0)
         v = 0;
     self->field_0x528 = false;
@@ -333,7 +333,7 @@ void fn_7100343054(UnkAim_l343054* self) {
     for (u64& v : self->field_0x580)
         v = 0;
     self->field_0x5b8 = 0;
-    new (&self->field_0x5c0) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x5c0) CStrId(g_empty_text, true);
     for (u64& v : self->field_0x5c8)
         v = 0;
     self->field_0x620 = 0;
@@ -369,7 +369,7 @@ void fn_7100343054(UnkAim_l343054* self) {
     self->field_0x968 = false;
     self->field_0x969 = false;
     self->field_0x970 = nullptr;
-    self->name = StringCrc64(g_unk_710162e2ed, 0);
+    self->name = StringCrc64(g_empty_text, 0);
     self->field_0x980 = 0;
     self->field_0x988 = 0;
     self->field_0x990 = false;

@@ -10,7 +10,7 @@
 #include "base/global/UnkBucketSet.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CFileCacheDevice.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU63.h"
 #include "types.h"
 

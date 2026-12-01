@@ -9,7 +9,7 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using UnkId_l620e0c = UnkPooledId<&g_unk_7101d47108>;
+using UnkId_l620e0c = UnkPooledId<&g_string_pool>;
 
 struct UnkNailongAI_b59a4;
 void fn_7100621020(UnkNailongAI_b59a4* self);

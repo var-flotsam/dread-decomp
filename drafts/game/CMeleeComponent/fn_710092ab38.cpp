@@ -109,7 +109,7 @@ struct UnkMeleeComponent {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 static inline bool HasTrack(UnkAnimationComponent* anim, const CStrId& name) {

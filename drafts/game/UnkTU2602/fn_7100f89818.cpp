@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkHashedStr_lf89818 {
     u8 pad_0x0[0x30];
@@ -21,7 +21,7 @@ struct UnkEntryValue_lf89818 {
 };
 
 struct UnkEntry_lf89818 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     UnkEntryValue_lf89818 value;  // 0x8
     UnkEntry_lf89818* next;       // 0x80
 };

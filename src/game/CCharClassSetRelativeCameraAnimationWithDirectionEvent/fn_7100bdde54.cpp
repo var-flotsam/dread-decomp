@@ -32,7 +32,7 @@ struct UnkSetRelativeCameraAnimationWithDirectionEvent_lbdde54 {
 
 // Whether the path is set and the forward axis lies within the cone around the direction.
 static inline bool Looks(const CFilePathStrId& path, UnkVec3f forward, f32 dx, f32 dy, f32 dz) {
-    return path.data != &g_unk_7101d47200->empty &&
+    return path.data != &g_file_path_pool->empty &&
            forward.x * dx + forward.y * dy + forward.z * dz >= 0.9f;
 }
 

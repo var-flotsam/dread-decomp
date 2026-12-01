@@ -22,7 +22,7 @@ using base::math::CVector3D;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
 using base::reflection::CType;
-using base::reflection::UnkReflTypeOf;
+using base::reflection::ValueType;
 using base::reflection::UnkReflValue;
 
 struct UnkFieldRecord_l0e82a8 {
@@ -61,7 +61,7 @@ inline UnkReflValue CopyValue(const UnkReflValue& from) {
 
 template <class T>
 inline bool ValueIs(const UnkReflValue& value) {
-    return value.type && fn_710009d50c(reinterpret_cast<const CType*>(value.type), UnkReflTypeOf<T>::Get());
+    return value.type && fn_710009d50c(reinterpret_cast<const CType*>(value.type), ValueType<T>());
 }
 
 template <class T>
@@ -84,7 +84,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'b': {
         bool value = false;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<bool>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<bool>(), &value};
             GetField(self, obj, &arg);
         }
         bool default_value = false;
@@ -95,7 +95,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'f': {
         f32 value = 0.0f;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<f32>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<f32>(), &value};
             GetField(self, obj, &arg);
         }
         f32 default_value = 0.0f;
@@ -106,7 +106,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'i': {
         s32 value = 0;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<s32>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<s32>(), &value};
             GetField(self, obj, &arg);
         }
         s32 default_value = 0;
@@ -115,12 +115,12 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         break;
     }
     case 's': {
-        CRntString value(g_unk_710162e2ed);
+        CRntString value(g_empty_text);
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<CRntString>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<CRntString>(), &value};
             GetField(self, obj, &arg);
         }
-        CRntString default_value(g_unk_710162e2ed);
+        CRntString default_value(g_empty_text);
         if (ValueIs<CRntString>(def))
             CRntString_Assign(&default_value, ValueAs<CRntString>(def));
         break;
@@ -131,7 +131,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         value.y = 0.0f;
         value.z = 0.0f;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<CVector3D>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector3D>(), &value};
             GetField(self, obj, &arg);
         }
         CVector3D default_value = {0.0f, 0.0f, 0.0f};
@@ -143,7 +143,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
         // CVector4D has a user-written constructor and assignment (fn_710007b518).
         UnkVector4D value;
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<CVector4D>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector4D>(), &value};
             GetField(self, obj, &arg);
         }
         UnkVector4D default_value;
@@ -154,7 +154,7 @@ void fn_71000e82a8(UnkElem_0xb0* entry, void* obj) {
     case 'y': {
         CVector2D value = {0.0f, 0.0f};
         if (obj) {
-            UnkFieldValueArg_l0e82a8 arg = {UnkReflTypeOf<CVector2D>::Get(), &value};
+            UnkFieldValueArg_l0e82a8 arg = {ValueType<CVector2D>(), &value};
             GetField(self, obj, &arg);
         }
         CVector2D default_value = {0.0f, 0.0f};

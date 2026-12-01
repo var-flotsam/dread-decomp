@@ -116,7 +116,7 @@ void fn_7100a042e0(UnkSmartObject2_ovb0094* self, const CStrId& id) {
         fn_7100a03118(self);
         return;
     }
-    if (reinterpret_cast<void*>(self->name) != &g_unk_7101d47108->empty) {
+    if (reinterpret_cast<void*>(self->name) != &g_string_pool->empty) {
         if (fn_71010c0bb0(g_unk_7172a01d18, self->NameStr())) {
             fn_7100fbc4e0(g_unk_7172a01d18, self->object);
             fn_7100fbc4e0(g_unk_7172a01d18, player);

@@ -67,7 +67,7 @@ void fn_7100a20b10(UnkSyncBlockCameraCtrlCtor_b0129* self) {
     self->field_0x2a8 = 0;
     self->field_0x2b0 = 0;
     self->field_0x2b8 = 0;
-    new (&self->field_0x2c0) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x2c0) CStrId(g_empty_text, true);
     self->field_0x2c8 = 0;
     self->field_0x2d0 = 0;
     new (&self->field_0x2e0) UnkEmptyStrId;
@@ -143,7 +143,7 @@ void fn_7100a20e00(UnkSyncCamera_b0129* self, UnkSyncArg_b0129* arg) {
     self->finished = false;
     self->dir = arg->def->dir;
     self->pos = fn_7100206154(&arg->node);
-    if (self->camera.data != &g_unk_7101d47108->empty)
+    if (self->camera.data != &g_string_pool->empty)
         fn_7100e038b0(g_unk_7101d47310, &self->camera, reinterpret_cast<UnkVec*>(self->field_0x2c8), 0);
     if (self->timer > 0.0f) {
         fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
@@ -161,7 +161,7 @@ void fn_7100a20e00(UnkSyncCamera_b0129* self, UnkSyncArg_b0129* arg) {
 
 void fn_7100a20f64(UnkSyncCamera_b0129* self) {
     fn_71010edd64(reinterpret_cast<UnkGrabCameraCtrl*>(self));
-    if (self->camera.data != &g_unk_7101d47108->empty) {
+    if (self->camera.data != &g_string_pool->empty) {
         fn_7100e03a78(g_unk_7101d47310, &self->camera);
         self->camera = base::global::CStrId::Empty();
     }

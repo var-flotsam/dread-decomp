@@ -20,7 +20,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPlayer;
 struct UnkLifeComponent;
@@ -94,7 +94,7 @@ static inline UnkSpecialEnergy_ovb0017* PlayerSpecialEnergy() {
 // The item's qualified id, built on first use.
 static inline UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
@@ -126,7 +126,7 @@ void CHUD_SendAeionRechargeIfNotFull(UnkHud_ovb0017* self) {
 
 // The ids the Aeion gauge reacts to, built by fn_71011df1b0 on first use.
 struct UnkAeionIdEntry_ovb0017 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 field_0x8;
 };
 struct UnkAeionIdList_ovb0017 {

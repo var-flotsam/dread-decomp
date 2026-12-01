@@ -5,7 +5,7 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkNode_37d138 : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
@@ -14,7 +14,7 @@ struct UnkNode_37d138 : UnkBehaviorTreeNodeBase {
     u64 field_0x40;
     u8 pad_0x48[8];
     u64 field_0x50;
-    UnkStringData* field_0x58;
+    StringPoolEntry* field_0x58;
 };
 
 extern void* g_unk_7101a25b90[];
@@ -26,11 +26,11 @@ void fn_710037d138(UnkNode_37d138* self) {
     self->field_0x38 = 0;
     self->field_0x40 = 0;
     self->field_0x50 = 0;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x50 = (u64)&g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x50 = (u64)&g_string_pool->empty;
     self->field_0x58 = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    self->field_0x58 = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    self->field_0x58 = &g_string_pool->empty;
 }

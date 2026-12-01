@@ -10,7 +10,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"

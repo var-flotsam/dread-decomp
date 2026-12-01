@@ -73,13 +73,13 @@ void fn_7100767ba0(UnkOscillationShake_l767ba0* self, void* camera, CVector3D* p
     if (!self->stopped && (self->duration <= 0.0f || self->time <= self->duration)) {
         f32 scale;
         UnkOscillationCurve_l767ba0* curve = self->curve;
-        if (curve == reinterpret_cast<UnkOscillationCurve_l767ba0*>(&g_unk_7101d47108->empty)) {
+        if (curve == reinterpret_cast<UnkOscillationCurve_l767ba0*>(&g_string_pool->empty)) {
             scale = 1.0f;
         } else {
             f32 t = self->time / self->period;
             ++curve->use_count;
             const char* text = self->curve->text;
-            scale = fn_7100076020(Saturate(t), text ? text : g_unk_710162e2ed);
+            scale = fn_7100076020(Saturate(t), text ? text : g_empty_text);
         }
         f32 strength = fn_71010f3f20(reinterpret_cast<UnkCameraShake_ovb0108*>(self),
                                      reinterpret_cast<const UnkShakePos_ovb0108*>(pos), scale);

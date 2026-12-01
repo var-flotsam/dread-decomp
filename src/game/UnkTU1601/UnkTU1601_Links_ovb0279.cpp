@@ -78,11 +78,11 @@ static inline UnkWeakTarget* LinkTarget(UnkThermalLink_b0279* link) {
 typedef s32 UnkAliasS32_b0279;
 
 static inline void CallScript(UnkThermalDevice_b0279* self, UnkStringEntry_b0279** slot) {
-    if (reinterpret_cast<u64>(*slot) == reinterpret_cast<u64>(&g_unk_7101d47108->empty))
+    if (reinterpret_cast<u64>(*slot) == reinterpret_cast<u64>(&g_string_pool->empty))
         return;
     ++*reinterpret_cast<UnkAliasS32_b0279*>(&(*slot)->readers);
     const char* text = (*slot)->text;
-    fn_7100000790(text ? text : g_unk_710162e2ed, "o", self->owner);
+    fn_7100000790(text ? text : g_empty_text, "o", self->owner);
 }
 
 void fn_7100a925a0(UnkThermalDevice_A5_b73* component) {

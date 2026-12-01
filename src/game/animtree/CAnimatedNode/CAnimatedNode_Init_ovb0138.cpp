@@ -102,14 +102,14 @@ static_assert(__builtin_offsetof(UnkAnimatedNode_ovb0138, allow_root_motion) == 
 
 // A copy of a string id that only lives for one call: retained, then released without being reset.
 struct UnkBoneId_ovb0138 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkBoneId_ovb0138(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkBoneId_ovb0138() {
-        base::global::UnkStringPool* pool = g_unk_7101d47108;
+        base::global::StringPool* pool = g_string_pool;
         if (pool && data != &pool->empty) {
             if (--data->ref_count == 0)
                 StringPool_Release(pool, data);

@@ -29,16 +29,16 @@ struct UnkUnit49Ref {
 // A file-path id moved in: the old one is released (decremented and tested in two steps) and the
 // source left with the empty id of the pool loaded before the release.
 struct UnkUnit49PathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkUnit49PathId& operator=(UnkUnit49PathId&& other) {
-        base::global::UnkStringPool* pool = g_unk_7101d47200;
+        base::global::StringPool* pool = g_file_path_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;

@@ -76,7 +76,7 @@ void CFloatTunableButton_StepTunableValue(UnkFloatTunableButton_ovb0130* self, s
         break;
     }
     }
-    CRntString text(g_unk_710162e2ed);
+    CRntString text(g_empty_text);
     CRntString_AppendFloat(&text, self->value);
     fn_71011ec424(self->label, text);
     reinterpret_cast<UnkFloatTunableLabel_ovb0130*>(self->label)->vf_0x88();
@@ -91,9 +91,9 @@ void CFloatTunableButton_StepTunableValue(UnkFloatTunableButton_ovb0130* self, s
         }
     }
     UnkScriptName_ovb0130* script = self->script;
-    if (script != reinterpret_cast<UnkScriptName_ovb0130*>(&g_unk_7101d47108->empty)) {
+    if (script != reinterpret_cast<UnkScriptName_ovb0130*>(&g_string_pool->empty)) {
         ++script->use_count;
         const char* name = self->script->text;
-        fn_7100000790(name ? name : g_unk_710162e2ed, "f", (f64)self->value);
+        fn_7100000790(name ? name : g_empty_text, "f", (f64)self->value);
     }
 }

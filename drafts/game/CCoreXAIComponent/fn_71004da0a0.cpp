@@ -164,7 +164,7 @@ static inline f32 InvLength(const UnkVec3f& v) {
 static inline f32 SpeedNearBound(UnkCoreXParams_l4da0a0* params, f32 speed, f32 radius, f32 distance) {
     f32 t = (distance - radius) / ((radius + params->slow_distance) - radius);
     ++params->slow_curve->uses;
-    const char* modifiers = params->slow_curve->modifiers ? params->slow_curve->modifiers : g_unk_710162e2ed;
+    const char* modifiers = params->slow_curve->modifiers ? params->slow_curve->modifiers : g_empty_text;
     f32 w = fn_7100076020(1.0f - Clamp(t, 0.0f, 1.0f), modifiers);
     f32 slow = params->slow_speed;
     if (w >= 1.0f)

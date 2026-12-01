@@ -101,7 +101,7 @@ struct UnkPowerBombModel_ovb0127 {
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the entry.
 static inline bool NameHas(UnkStringEntry* const& name, const char* str) {
     ++name->uses;
-    if (name == reinterpret_cast<UnkStringEntry*>(&g_unk_7101d47108->empty))
+    if (name == reinterpret_cast<UnkStringEntry*>(&g_string_pool->empty))
         return false;
     return CRntString_Contains(&name->buffer, str);
 }
@@ -182,7 +182,7 @@ void CPowerBombBlockLifeComponent_HideBreakPartsAndColliders(UnkPowerBombBlockLi
             UnkStringEntry* const& name = collider->name;
             ++name->uses;
             bool solid;
-            if (name != reinterpret_cast<UnkStringEntry*>(&g_unk_7101d47108->empty) &&
+            if (name != reinterpret_cast<UnkStringEntry*>(&g_string_pool->empty) &&
                 CRntString_Contains(&name->buffer, "_BREAK"))
                 solid = false;
             else

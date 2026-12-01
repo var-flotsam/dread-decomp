@@ -4,7 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/UnkTwoStepStrId.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkArray_a63224 {
     void* data;

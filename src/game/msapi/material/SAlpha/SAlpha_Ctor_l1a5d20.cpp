@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The material's vtable and its header blocks' vtables.
 extern void* g_unk_7101a1e3b8[];
@@ -64,9 +64,9 @@ struct UnkMaterialPass_l1a5d20 {
 struct UnkMaterial_l1a5d20 {
     void** vtable;
     UnkCountedResource* resource;  // 0x8
-    UnkStringData* field_0x10;
+    StringPoolEntry* field_0x10;
     u8 pad_0x18[0x8];
-    UnkStringData* field_0x20;
+    StringPoolEntry* field_0x20;
     UnkMaterialBlocks_l1a5d20 blocks;  // 0x28
     UnkMaterialBlocks_l1a5d20 copies;  // 0xb8
     u32 field_0x148;
@@ -79,7 +79,7 @@ struct UnkMaterial_l1a5d20 {
     u8 pad_0x380[0x8];
     UnkCountedResource* field_0x388;
     void* handle;  // 0x390
-    UnkStringData* key;  // 0x398
+    StringPoolEntry* key;  // 0x398
     u32 field_0x3a0;
     u16 field_0x3a4;
     CRntVector<base::global::CStrId> ids;  // 0x3a8
@@ -87,11 +87,11 @@ struct UnkMaterial_l1a5d20 {
 static_assert(__builtin_offsetof(UnkMaterial_l1a5d20, values) == 0x330, "layout");
 static_assert(__builtin_offsetof(UnkMaterial_l1a5d20, ids) == 0x3a8, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
 void fn_71001a5d20(UnkMaterial_l1a5d20* self) {

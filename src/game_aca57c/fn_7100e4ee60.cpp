@@ -17,8 +17,8 @@
 #include "game/UnkTwoWords.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).

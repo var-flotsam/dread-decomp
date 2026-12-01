@@ -5,12 +5,12 @@
 
 // CFilePathStrId's default constructor, inlined.
 struct UnkEmptyPathId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     __attribute__((always_inline)) UnkEmptyPathId() {
         data = nullptr;
-        if (!g_unk_7101d47200)
-            base::global::UnkEnsureFilePathPool();
-        data = &g_unk_7101d47200->empty;
+        if (!g_file_path_pool)
+            base::global::EnsureFilePathPool();
+        data = &g_file_path_pool->empty;
     }
 };

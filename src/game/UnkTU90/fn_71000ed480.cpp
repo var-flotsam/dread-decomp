@@ -65,7 +65,7 @@ void fn_71000ed480(UnkWriter_b0202* self, const UnkReflValueRef* ref) {
         base::global::CRntFile* file = self->file;
         const char* chars = text.Str()->data;
         if (!chars)
-            chars = g_unk_710162e2ed;
+            chars = g_empty_text;
         CRntFile_Write(file, chars, __builtin_strlen(chars) + 1);
     }
 }

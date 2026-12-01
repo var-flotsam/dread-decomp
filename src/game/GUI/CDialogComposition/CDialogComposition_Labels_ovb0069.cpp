@@ -110,11 +110,11 @@ static inline bool Differ(const CStrId& a, const CStrId& b) {
 }
 
 void CDialogComposition_ClosePage(UnkDialogClose_ovb0069* self) {
-    if (self->page.data != &g_unk_7101d47108->empty) {
+    if (self->page.data != &g_string_pool->empty) {
         auto* d = reinterpret_cast<UnkDlgIdData_ovb0069*>(self->page.data);
         ++d->reads;
         d = reinterpret_cast<UnkDlgIdData_ovb0069*>(self->page.data);
-        self->SendEvent(d->text ? d->text : g_unk_710162e2ed, false);
+        self->SendEvent(d->text ? d->text : g_empty_text, false);
     }
     if (Differ(self->page, CStrId("OnPageClose", true)))
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);

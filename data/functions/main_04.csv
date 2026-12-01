@@ -334,9 +334,9 @@ address,size,name,name_source,subsystem,status
 0x71004165e4,76,fn_71004165e4,unknown,game/characters?,O
 0x7100416630,68,fn_7100416630,unknown,game/characters?,O
 0x7100416674,68,fn_7100416674,unknown,game/characters?,O
-0x71004166b8,264,fn_71004166b8,unknown,game/characters?,U
+0x71004166b8,264,fn_71004166b8,unknown,game/characters?,O
 0x71004167c0,68,fn_71004167c0,unknown,game/characters?,O
-0x7100416804,264,fn_7100416804,unknown,game/characters?,U
+0x7100416804,264,fn_7100416804,unknown,game/characters?,O
 0x7100416910,160,fn_7100416910,unknown,game/characters?,O
 0x71004169b0,4,CCharClassBehaviorTreeAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71004169b4,244,CCharClassBehaviorTreeAIComponent::refl_GetClass,reflection,game/characters,O

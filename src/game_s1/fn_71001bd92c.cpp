@@ -38,7 +38,7 @@ void fn_71001bd92c(UnkObject_71001bd92c* self) { self->~UnkObject_71001bd92c(); 
 struct UnkObject_7100071928 {
     UnkCountedRef_71001bd92c counted;
     u8 pad_0x8[0x10];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
 };
 
 void fn_7100071928(UnkObject_7100071928* self) { self->~UnkObject_7100071928(); }

@@ -28,15 +28,15 @@ void fn_71008ebbec();
 void fn_71008eaea8(CFunction* fn, const char* name);
 void CDirLightComponent::refl_AddAttributes(CClass*) {}
 void CDirLightComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), 0x101, fn_71008eba60);
+    DREAD_REFLECTED_FUNCTION_OF("_vDir_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_71008eba60);
     DREAD_REFLECTED_FUNCTION("_vDir_SetterFunction")
         fn_71008eabb0(fn, "_vDir_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vDir", (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (EditorModeDataFlow, 3), (bSkipDataFlowOrder, true), (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_fAnimFrame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71008ebb34);
+    DREAD_REFLECTED_FUNCTION_OF("_fAnimFrame_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71008ebb34);
     DREAD_REFLECTED_FUNCTION("_fAnimFrame_SetterFunction")
         fn_71008ead2c(fn, "_fAnimFrame_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAnimFrame");
-    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71008ebbec);
+    DREAD_REFLECTED_FUNCTION_OF("_bCastShadows_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71008ebbec);
     DREAD_REFLECTED_FUNCTION("_bCastShadows_SetterFunction")
         fn_71008eaea8(fn, "_bCastShadows_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCastShadows");

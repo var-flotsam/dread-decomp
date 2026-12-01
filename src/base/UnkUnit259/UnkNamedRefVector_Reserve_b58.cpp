@@ -10,21 +10,21 @@
 
 namespace {
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id on `*Pool` that moves by taking the other's string (the other gets the empty one)
 // and is released in two steps (decrement, then reload and test), as CStrId::Reset.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkMovedId_b58 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMovedId_b58(UnkMovedId_b58&& other) {
         data = other.data;
         other.data = &(*Pool)->empty;
     }
     ~UnkMovedId_b58() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -60,13 +60,13 @@ struct UnkCountedRef_b58 {
     }
 };
 
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkNamedRef_b58 {
     UnkMovedId_b58<Pool> name;
     UnkCountedRef_b58 ref;
 };
 
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 __attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>* vector, u32 capacity) {
     using T = UnkNamedRef_b58<Pool>;
     auto* self = reinterpret_cast<base::global::CRntVector<T>*>(vector);
@@ -89,9 +89,9 @@ __attribute__((always_inline)) inline void Reserve(base::global::CRntVector<u8>*
 }  // namespace
 
 void fn_71001d7b64(base::global::CRntVector<u8>* vector, u32 capacity) {
-    Reserve<&g_unk_7101d47108>(vector, capacity);
+    Reserve<&g_string_pool>(vector, capacity);
 }
 
 void ReserveSmartLinkEntryVector(base::global::CRntVector<u8>* vector, u32 capacity) {
-    Reserve<&g_unk_7101d47200>(vector, capacity);
+    Reserve<&g_file_path_pool>(vector, capacity);
 }

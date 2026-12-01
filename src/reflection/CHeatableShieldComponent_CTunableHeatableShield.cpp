@@ -76,15 +76,15 @@ namespace CHeatableShieldComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateShield") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateShield", &base::reflection::TypeObject<void>::object, 0, fn_710086ce20);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateShield", &base::reflection::TypeObject<void>::object, ByValue, fn_710086ce20);
         fn_710086cb28(fn);
     }
     DREAD_REFLECTED_FUNCTION("AddShieldCollider") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddShieldCollider", &base::reflection::TypeObject<void>::object, 0, fn_710086d4f8);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("AddShieldCollider", &base::reflection::TypeObject<void>::object, ByValue, fn_710086d4f8);
         fn_7100500260(fn);
     }
     DREAD_REFLECTED_FUNCTION("SetTimeToStartHeatRecover") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetTimeToStartHeatRecover", &base::reflection::TypeObject<void>::object, 0, fn_710086d530);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetTimeToStartHeatRecover", &base::reflection::TypeObject<void>::object, ByValue, fn_710086d530);
         fn_7100500260(fn);
     }
 }

@@ -9,7 +9,7 @@
 using base::global::CStrId;
 
 struct UnkMapValue_b0213 {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     void* ptr;
     u32 field_0x10;
     u32 field_0x14;
@@ -21,7 +21,7 @@ struct UnkMapValue_b0213 {
     UnkMapValue_b0213(UnkMapValue_b0213&& o)
         : id(o.id) {
         void* p = o.ptr;
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         o.id = empty;
         ptr = p;
         field_0x10 = o.field_0x10;

@@ -26,11 +26,11 @@ void CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_AddAttributes(CClass* c
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Analog", true));
 }
 void CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fMinInvaligAngle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100c431fc);
+    DREAD_REFLECTED_FUNCTION_OF("_fMinInvaligAngle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100c431fc);
     DREAD_REFLECTED_FUNCTION("_fMinInvaligAngle_SetterFunction")
         fn_7100c42dd8(fn, "_fMinInvaligAngle_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinInvaligAngle", (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMaxInvaligAngle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100c432bc);
+    DREAD_REFLECTED_FUNCTION_OF("_fMaxInvaligAngle_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100c432bc);
     DREAD_REFLECTED_FUNCTION("_fMaxInvaligAngle_SetterFunction")
         fn_7100c42f54(fn, "_fMaxInvaligAngle_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxInvaligAngle", (DefaultValue, 0.0f));

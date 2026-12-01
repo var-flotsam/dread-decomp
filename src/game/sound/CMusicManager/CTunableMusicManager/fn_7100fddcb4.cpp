@@ -25,7 +25,7 @@ struct UnkEntry_0x60 {
     u8 field_0x26;
     UnkMusicPathList field_0x28;
     u64 field_0x50;
-    UnkPooledId<&g_unk_7101d47108> field_0x58;
+    UnkPooledId<&g_string_pool> field_0x58;
 
     UnkEntry_0x60(const UnkEntry_0x60& o)
         : field_0x0(o.field_0x0), field_0x4(o.field_0x4), field_0x8(o.field_0x8), field_0xc(o.field_0xc),

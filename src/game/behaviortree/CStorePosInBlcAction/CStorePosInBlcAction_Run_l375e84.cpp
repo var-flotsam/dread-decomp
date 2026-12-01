@@ -58,7 +58,7 @@ s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* sel
     }
     if (useTarget) {
         actor = fn_7100d7c990(self->owner);
-    } else if (self->source.data != &g_unk_7101d47108->empty &&
+    } else if (self->source.data != &g_string_pool->empty &&
                reinterpret_cast<UnkResolveFn_l375e84>(CBehavior_ReadStringProperty)(
                    reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->source,
                    reinterpret_cast<UnkInlineString_A2_b72*>(&value))) {

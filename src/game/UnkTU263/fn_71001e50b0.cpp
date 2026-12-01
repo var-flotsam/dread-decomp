@@ -8,10 +8,10 @@
 #include "game/UnkMinimapRenderStatics.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
-static inline void InitId(UnkStrIdBase* id, const char* str) {
-    new (id) UnkStrIdBase(str, true);
+static inline void InitId(StrIdBase* id, const char* str) {
+    new (id) StrIdBase(str, true);
     __cxa_atexit(CStrId_Destroy, id, g_unk_7101a19000);
 }
 

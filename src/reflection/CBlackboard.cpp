@@ -32,7 +32,7 @@ void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x30001u);
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_hashSections_GetterFunction", &base::reflection::TypeObject<CBlackboard::TSectionContainer>::object, 0x1, fn_7101049fa8);
+    DREAD_REFLECTED_FUNCTION_OF("_hashSections_GetterFunction", &base::reflection::TypeObject<CBlackboard::TSectionContainer>::object, ByReference, fn_7101049fa8);
     CVariable* field0 = AddReflectedField(cls, CStrId("hashSections", true), &base::reflection::TypeObject<CBlackboard::TSectionContainer>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 1);
     field0->attrs.Add<const char*>(base::reflection::attr::CreateElement(), "CreateSection");
@@ -43,7 +43,7 @@ void refl_AddFields(CClass* cls) {
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("sKey", true));
         fn->ParamAttrs(0)->Add<bool>(base::reflection::attr::Required(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("AfterSectionsDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_710104a108);
+    DREAD_REFLECTED_FUNCTION_OF("AfterSectionsDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_710104a108);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

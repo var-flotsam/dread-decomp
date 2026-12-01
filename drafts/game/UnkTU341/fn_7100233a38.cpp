@@ -129,7 +129,7 @@ void fn_7100233a38(void* object, UnkCommand_b0163* command) {
     auto* call = reinterpret_cast<UnkScriptCall_l233a38*>(command);
     auto& components = actor->components;
 
-    if (call->target.data == &g_unk_7101d47108->empty) {
+    if (call->target.data == &g_string_pool->empty) {
         for (Component **p = components.values, **end = p + components.count; p != end; ++p)
             if (*p)
                 (*p)->vf_0xc8(call);

@@ -102,20 +102,20 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l54bf1c, timeScale) == 0x2a6b0, "UnkE
 
 // The name of the action the blackboard holds; empty until read.
 struct UnkActionName_l54bf1c {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkActionName_l54bf1c() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkActionName_l54bf1c() {
-        if (base::global::UnkStringPool* pool = g_unk_7101d47108) {
+        if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

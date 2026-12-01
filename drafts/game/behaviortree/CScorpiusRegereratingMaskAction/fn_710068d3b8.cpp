@@ -134,7 +134,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
                         done = v >= total ? total : v;
                 }
                 f32 ratio = done / total;
-                if (charClass->field_0x598.data != &g_unk_7101d47108->empty)
+                if (charClass->field_0x598.data != &g_string_pool->empty)
                     ratio = fn_7100076020(ratio, charClass->field_0x598.Text());
                 f32 range = (charClass->field_0x590 > 1.0f ? charClass->field_0x590 : 1.0f) - 1.0f;
                 speed = ratio * range + 1.0f;

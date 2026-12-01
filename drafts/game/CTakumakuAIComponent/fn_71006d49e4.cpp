@@ -98,7 +98,7 @@ UnkVec3f fn_71010d8590(void* component, const UnkVec3f& point, UnkTakumakuDamage
 
 // Whether an id names a string (not the pool's empty one).
 static inline bool IsSet(const CStrId& id) {
-    return id.data != &g_unk_7101d47108->empty;
+    return id.data != &g_string_pool->empty;
 }
 
 static inline UnkActor* AsActor(UnkTakumakuOwner_l6d49e4* owner) {

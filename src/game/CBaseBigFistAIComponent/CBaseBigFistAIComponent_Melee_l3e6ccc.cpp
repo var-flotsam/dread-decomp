@@ -42,6 +42,6 @@ void fn_71003e6ccc(UnkBigFistAI_l3e6ccc* self, s32 mode, UnkMeleeRequest_l1065bc
             *out = true;
         }
     }
-    if (request->id.data == &g_unk_7101d47108->empty)
+    if (request->id.data == &g_string_pool->empty)
         fn_71011065bc(reinterpret_cast<UnkMeleeSelf_l1065bc*>(self), mode, request, out);
 }

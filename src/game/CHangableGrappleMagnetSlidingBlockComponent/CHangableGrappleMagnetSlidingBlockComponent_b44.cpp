@@ -29,7 +29,7 @@ void fn_7100825644(UnkGrappleBlock_b44a2* self, bool on);
 void fn_71008244c0(UnkGrappleBlock_b44a2* self, bool on) {
     fn_7100825644(self, on);
     const base::global::CStrId* name = &self->def->collider;
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         return;
     if (UnkCollisionObject* collider = fn_71008640a4(self->owner->collision, name))
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), on);

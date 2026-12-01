@@ -18,7 +18,7 @@ struct UnkMapMenuTeleport_lb44344 {
     u8 pad_0x348[0x160];
     CStrId id;  // 0x4a8: the selected teleporter
     u8 pad_0x4b0[0x440];
-    base::global::UnkStringData** known_ids;  // 0x8f0
+    base::global::StringPoolEntry** known_ids;  // 0x8f0
     u32 known_count;                          // 0x8f8
 };
 static_assert(__builtin_offsetof(UnkMapMenuTeleport_lb44344, known_ids) == 0x8f0, "layout");

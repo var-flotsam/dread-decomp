@@ -17,9 +17,9 @@
 // constructors: two string ids (base::global::CStrId's layout) and an array of them
 // (base::global::CRntVector's).
 struct UnkResFormat {
-    base::global::UnkStringData* class_name;
-    base::global::UnkStringData* extension;  // 0x8
-    base::global::UnkStringData** sources;   // 0x10
+    base::global::StringPoolEntry* class_name;
+    base::global::StringPoolEntry* extension;  // 0x8
+    base::global::StringPoolEntry** sources;   // 0x10
     u32 source_count;                        // 0x18
     u32 source_capacity;                     // 0x1c
     u32 source_step;                         // 0x20

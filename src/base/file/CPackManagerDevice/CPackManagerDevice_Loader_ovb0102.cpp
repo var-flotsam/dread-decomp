@@ -124,7 +124,7 @@ bool fn_71000898c8(UnkFileDevice* self) {
         --self->queued;
         UnkPackRequest request = slot;
         fn_7100066920(&self->mutex);
-        if (request.path.data != &g_unk_7101d47200->empty) {
+        if (request.path.data != &g_file_path_pool->empty) {
             bool mounted = self->field_0xb8 ? false
                                                                                         : reinterpret_cast<UnkPackMountFn>(fn_710008aa90)(
                                                   reinterpret_cast<UnkDevice*>(self->packs), request.path);
@@ -162,7 +162,7 @@ struct UnkFilePathList_71000839a0 : base::UnkVtableList<UnkListedPath> {
 };
 
 // Unmounts every pack of the pack set `path` (without forcing). False when the set can't be listed.
-bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::UnkFilePathStrIdBase* path) {
+bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path) {
     UnkFilePathList_71000839a0 list;
     bool ok = fn_710008c3bc(self->base_0x8, *static_cast<const CFilePathStrId*>(path), &list);
     if (ok) {

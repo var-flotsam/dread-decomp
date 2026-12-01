@@ -8,15 +8,15 @@
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a74b88[];
 
 struct UnkChozombieFXComponent_b49a3 {
     void** vtable;
     u8 pad_0x8[0x40];
-    UnkStringData* path;  // 0x48, a CFilePathStrId
+    StringPoolEntry* path;  // 0x48, a CFilePathStrId
     u32 field_0x50;
     u8 pad_0x54[0x284];
     UnkFxRenderObject_b49a3* item;  // 0x2d8
@@ -29,13 +29,13 @@ __attribute__((always_inline)) static inline void Destroy_b49a3(UnkChozombieFXCo
         self->item = nullptr;
     }
     self->field_0x50 = 0;
-    if (UnkStringPool* pool = g_unk_7101d47200) {
-        UnkStringData** path = &self->path;
+    if (StringPool* pool = g_file_path_pool) {
+        StringPoolEntry** path = &self->path;
         if (*path && *path != &pool->empty) {
             --(*path)->ref_count;
             if ((*path)->ref_count == 0) {
                 StringPool_Release(pool, *path);
-                pool = g_unk_7101d47200;
+                pool = g_file_path_pool;
             }
         }
         *path = &pool->empty;

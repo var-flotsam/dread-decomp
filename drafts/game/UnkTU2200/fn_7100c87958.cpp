@@ -11,7 +11,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes), as in src/game/UnkTU2553/fn_7100de9c74.cpp.
 struct UnkInlineString_lc87958 {
@@ -44,7 +44,7 @@ union UnkStrIdSlot_lc87958 {
 
 struct UnkCutSceneEntry_lc87958 {
     u8 pad_0x0[0x8];
-    UnkStringData* path;  // a file-path id
+    StringPoolEntry* path;  // a file-path id
     CStrId name;
     u8 pad_0x18[0x88];
 };
@@ -66,7 +66,7 @@ void fn_7100c87958(UnkCutSceneOwner_lc87958* self) {
         s32 dot = CRntString_FindLastChar(name.Str(), '.', -1);
         s32 slash = CRntString_FindLastChar(name.Str(), '/', -1);
         char* data = name.Str()->data;
-        const char* text = data ? data : g_unk_710162e2ed;
+        const char* text = data ? data : g_empty_text;
         u32 start;
         u32 end;
         if (strncmp(text + slash + 1, "actor", 5) != 0) {

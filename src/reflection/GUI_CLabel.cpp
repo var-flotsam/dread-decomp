@@ -57,55 +57,55 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bApplyVerticalAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bSequentialTyping", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71011ef99c);
+    DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011ef99c);
     DREAD_REFLECTED_FUNCTION("_Outline_SetterFunction")
         fn_71011eaa68(fn, "_Outline_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "Outline");
-    DREAD_REFLECTED_FUNCTION_OF("_IgnoreTextWidthAutosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_71011efa60);
+    DREAD_REFLECTED_FUNCTION_OF("_IgnoreTextWidthAutosize_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011efa60);
     DREAD_REFLECTED_FUNCTION("_IgnoreTextWidthAutosize_SetterFunction")
         fn_71011eabe4(fn, "_IgnoreTextWidthAutosize_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "IgnoreTextWidthAutosize");
-    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71011efb14);
+    DREAD_REFLECTED_FUNCTION_OF("_Font_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011efb14);
     DREAD_REFLECTED_FUNCTION("_Font_SetterFunction")
         fn_71011ead60(fn, "_Font_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "Font");
-    DREAD_REFLECTED_FUNCTION_OF("_EmbeddedSpritesSuffix_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_71011efc28);
+    DREAD_REFLECTED_FUNCTION_OF("_EmbeddedSpritesSuffix_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011efc28);
     DREAD_REFLECTED_FUNCTION("_EmbeddedSpritesSuffix_SetterFunction")
         fn_71011eaedc(fn, "_EmbeddedSpritesSuffix_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "EmbeddedSpritesSuffix");
-    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), 0, fn_71011efd60);
+    DREAD_REFLECTED_FUNCTION_OF("_Text_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByValue, fn_71011efd60);
     DREAD_REFLECTED_FUNCTION("_Text_SetterFunction")
         fn_71011eb058(fn, "_Text_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "Text");
-    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_71011efe68);
+    DREAD_REFLECTED_FUNCTION_OF("_TextAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011efe68);
     DREAD_REFLECTED_FUNCTION("_TextAlignment_SetterFunction")
         fn_71011eb1d4(fn, "_TextAlignment_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextAlignment");
-    DREAD_REFLECTED_FUNCTION_OF("_TextVerticalAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_71011effbc);
+    DREAD_REFLECTED_FUNCTION_OF("_TextVerticalAlignment_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_71011effbc);
     DREAD_REFLECTED_FUNCTION("_TextVerticalAlignment_SetterFunction")
         fn_71011eb350(fn, "_TextVerticalAlignment_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "TextVerticalAlignment");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxTextWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71011f0110);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxTextWidth_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71011f0110);
     DREAD_REFLECTED_FUNCTION("_MaxTextWidth_SetterFunction")
         fn_71011eb4cc(fn, "_MaxTextWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "MaxTextWidth");
-    DREAD_REFLECTED_FUNCTION_OF("_MinCharWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011f01c4);
+    DREAD_REFLECTED_FUNCTION_OF("_MinCharWidth_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f01c4);
     DREAD_REFLECTED_FUNCTION("_MinCharWidth_SetterFunction")
         fn_71011eb648(fn, "_MinCharWidth_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MinCharWidth");
-    DREAD_REFLECTED_FUNCTION_OF("_CurrentPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011f0278);
+    DREAD_REFLECTED_FUNCTION_OF("_CurrentPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0278);
     DREAD_REFLECTED_FUNCTION("_CurrentPage_SetterFunction")
         fn_71011eb7c4(fn, "_CurrentPage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "CurrentPage");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxVisibleLines_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011f0364);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxVisibleLines_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0364);
     DREAD_REFLECTED_FUNCTION("_MaxVisibleLines_SetterFunction")
         fn_71011eb940(fn, "_MaxVisibleLines_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MaxVisibleLines");
-    DREAD_REFLECTED_FUNCTION_OF("_MaxLinesPerPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011f0418);
+    DREAD_REFLECTED_FUNCTION_OF("_MaxLinesPerPage_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f0418);
     DREAD_REFLECTED_FUNCTION("_MaxLinesPerPage_SetterFunction")
         fn_71011ebabc(fn, "_MaxLinesPerPage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "MaxLinesPerPage");
-    DREAD_REFLECTED_FUNCTION_OF("_LineHeightOverride_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_71011f04cc);
+    DREAD_REFLECTED_FUNCTION_OF("_LineHeightOverride_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71011f04cc);
     DREAD_REFLECTED_FUNCTION("_LineHeightOverride_SetterFunction")
         fn_71011ebc38(fn, "_LineHeightOverride_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "LineHeightOverride");

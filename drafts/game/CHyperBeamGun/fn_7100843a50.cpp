@@ -18,18 +18,18 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::reflection::UnkReflTypeId;
 using base::reflection::UnkReflTypeIdTag;
 
-using UnkPathMember_l843a50 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathMember_l843a50 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // A string id copied from another (retained), released in two steps.
 struct UnkSoundName_l843a50 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundName_l843a50(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkSoundName_l843a50() {
@@ -40,10 +40,10 @@ struct UnkSoundName_l843a50 {
 
 // A file path copied from another (retained), released in two steps.
 struct UnkSoundPath_l843a50 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundPath_l843a50(const CFilePathStrId& id) : data(id.data) {
-        if (&g_unk_7101d47200->empty != data)
+        if (&g_file_path_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkSoundPath_l843a50() { reinterpret_cast<UnkPathMember_l843a50*>(this)->~UnkPathMember_l843a50(); }
@@ -275,7 +275,7 @@ refresh_track:
     UnkTrackQuery query = {fn_7100cf6ef8(), nullptr, -1.0f};
     if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         fn_710117b08c(animation, &query);
-        if (query.result && query.result->sources.data != &g_unk_7101d47108->empty)
+        if (query.result && query.result->sources.data != &g_string_pool->empty)
             CAnimationComponent_IsPlayingActionNameContaining(reinterpret_cast<UnkStruct_710117af10*>(animation),
                           reinterpret_cast<UnkCls_710117af10**>(&query.result->sources), false);
     }

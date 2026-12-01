@@ -26,7 +26,11 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CEvent();
-    u8 pad_0x8[0x4];
+    u32 props;  // 0x8: a TEventPropsFlags: a bit per EEventProps, the layers in the low byte, Discardable 0x100 and DiscardableOnSync 0x200 (the name is inferred)
 };
 }  // namespace base::global::timeline
 static_assert(sizeof(base::global::timeline::CEvent) == 0x10, "base::global::timeline::CEvent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(base::global::timeline::CEvent, props) == 0x8, "base::global::timeline::CEvent::props");
+#pragma GCC diagnostic pop

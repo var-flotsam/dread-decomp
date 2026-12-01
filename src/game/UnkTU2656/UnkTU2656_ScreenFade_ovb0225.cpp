@@ -36,7 +36,7 @@ void fn_7101053650(UnkScreenFade* self, u32 layer, bool enabled) {
     UnkRenderManager* render = g_unk_7101d47300;
     UnkFadeTarget* node;
     {
-        CFilePathStrId path(base::global::UnkStrIdInline(), "gui/textures/white.bctex", true);
+        CFilePathStrId path(base::global::StrIdInline(), "gui/textures/white.bctex", true);
         node = nullptr;
         fn_7100e13abc(render->field_0x218, &path, &node, &base::global::CStrId::Empty());
         fn_7100219ae0(render, reinterpret_cast<UnkSceneNode*>(node), 2);

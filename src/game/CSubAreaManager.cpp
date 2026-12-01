@@ -145,7 +145,7 @@ struct UnkIdSet {
 void ClearSubAreaChangeIdLists(UnkIdSet* self);
 
 // Members the reset (fn_7100ee34f0) empties.
-using UnkPathIdMember = base::UnkStrIdMemberOf<g_unk_7101d47200>;  // a file-path id
+using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;  // a file-path id
 
 // A queued sub-area request (0x10 bytes): an id and three flags (+0x8 picks the handler, +0x9 is
 // passed on).
@@ -297,7 +297,7 @@ struct UnkIdTextData_CSubAreaManager {
 static inline const char* PathText(const CFilePathStrId& id) {
     ++reinterpret_cast<UnkIdTextData_CSubAreaManager*>(id.data)->reads;
     const char* s = reinterpret_cast<UnkIdTextData_CSubAreaManager*>(id.data)->str.data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // Loads the scenario's collision (`name`.bmscc) and then the file with g_unk_71729daef0's
@@ -438,9 +438,9 @@ struct UnkPoppedRequest {
     // The moved-from id is cleared through an untyped store: the original reloads the queue's read
     // pointer after it.
     explicit UnkPoppedRequest(UnkSubAreaRequest& r) {
-        typedef base::global::UnkStringData* AnyData;
+        typedef base::global::StringPoolEntry* AnyData;
         id.data = r.id.data;
-        *reinterpret_cast<AnyData*>(&r.id.data) = &g_unk_7101d47108->empty;
+        *reinterpret_cast<AnyData*>(&r.id.data) = &g_string_pool->empty;
         flags = r.flags;
     }
     ~UnkPoppedRequest() { id.~CStrId(); }

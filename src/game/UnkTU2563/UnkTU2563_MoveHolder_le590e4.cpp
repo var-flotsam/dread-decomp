@@ -8,7 +8,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string id that is moved from: the source gets the empty string.
 using UnkMovedId_e590e4 = UnkMovedStrId;

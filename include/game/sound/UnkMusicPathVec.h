@@ -11,7 +11,7 @@
 #include "types.h"
 
 struct UnkPathRecord_b0019 {
-    UnkPooledId<&g_unk_7101d47200> id;  // the file path
+    UnkPooledId<&g_file_path_pool> id;  // the file path
     UnkVec3f field_0x8;
 };
 static_assert(sizeof(UnkPathRecord_b0019) == 0x18, "UnkPathRecord_b0019 layout");

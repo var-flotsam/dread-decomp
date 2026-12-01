@@ -117,7 +117,7 @@ static_assert(__builtin_offsetof(UnkRecord_l2b3114, callback) == 0x1f0, "UnkReco
 void fn_71002b3114(UnkRecord_l2b3114* self, UnkRecord_l2b3114* other) {
     self->field_0x0 = other->field_0x0;
     self->name.data = other->name.data;
-    other->name.data = &g_unk_7101d47108->empty;
+    other->name.data = &g_string_pool->empty;
     self->field_0x10 = other->field_0x10;
     ConstructIdListCopyingNodesAndMovingCallbacks(self->field_0x18, other->field_0x18);
     new (&self->array) UnkArray_l2b3114(static_cast<UnkArray_l2b3114&&>(other->array));

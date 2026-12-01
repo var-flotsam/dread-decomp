@@ -56,7 +56,7 @@ struct __attribute__((packed)) UnkCtorObject_ld77e38 {
 void fn_7100d77e38(UnkCtorObject_ld77e38* self) {
     const char* text = refl_GlobalRntString().data;
     if (!text)
-        text = g_unk_710162e2ed;
+        text = g_empty_text;
     fn_7100231cf8(self, text);
     self->field_0x312 = false;
     self->field_0x310 = false;

@@ -15,9 +15,9 @@ struct UnkUnit2545IdPair {
 // An empty id: the string id constructor for "" (the length folded) inlined.
 __attribute__((always_inline)) static inline void InitEmptyId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100dd26a0(UnkUnit2545IdPair* self) {

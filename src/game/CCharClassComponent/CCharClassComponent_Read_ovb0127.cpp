@@ -23,9 +23,9 @@ static_assert(__builtin_offsetof(UnkCharClassRecord_ovb0127, field_0x70) == 0x70
 // The empty id, the pool created first when there is none yet.
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_71011ad358(UnkCharClassRecord_ovb0127* self) {

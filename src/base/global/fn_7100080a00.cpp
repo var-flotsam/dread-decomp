@@ -3,7 +3,7 @@
 // destroys the node's string buffer and frees the node. An iterator from before the set's last
 // change (its modification count differs) is reset to the end first.
 #include "base/global/CRntVector.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 
 using base::global::UnkPoolIter;
 

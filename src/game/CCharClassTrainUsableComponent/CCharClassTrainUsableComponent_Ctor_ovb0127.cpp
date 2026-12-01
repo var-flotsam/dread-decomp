@@ -8,7 +8,7 @@
 struct UnkShipRechargeDef;
 extern void* g_unk_7101a93690[];  // the class's vtable
 
-using UnkTrainIdData_ovb0127 = base::global::UnkStringData;
+using UnkTrainIdData_ovb0127 = base::global::StringPoolEntry;
 
 struct UnkTrainUsableDef_ovb0127 {
     void** vtable;
@@ -22,7 +22,7 @@ void fn_7100a983c8(UnkTrainUsableDef_ovb0127* self) {
     // Copies of the empty id: the id and the pool's empty one are read once.
     UnkTrainIdData_ovb0127* id = base::global::CStrId::Empty().data;
     self->ids[0] = id;
-    bool counted = &g_unk_7101d47108->empty != id;
+    bool counted = &g_string_pool->empty != id;
     if (counted)
         ++id->ref_count;
     for (int i = 1; i < 12; ++i) {

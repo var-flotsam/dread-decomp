@@ -8,7 +8,7 @@
 
 struct UnkIdPathPair_7100333544 {
     base::UnkStrIdMember id;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
 };
 
 void fn_7100333544(UnkIdPathPair_7100333544* self) { self->~UnkIdPathPair_7100333544(); }
@@ -16,7 +16,7 @@ void fn_7100333544(UnkIdPathPair_7100333544* self) { self->~UnkIdPathPair_710033
 // The pair the other way round (the path id first), at 8 in another unit.
 struct UnkPathIdPairAt8_7100d8ef0c {
     u8 field_0x0[0x8];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     base::UnkStrIdMember id;
 };
 

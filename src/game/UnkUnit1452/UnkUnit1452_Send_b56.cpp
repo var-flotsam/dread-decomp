@@ -32,8 +32,8 @@ struct UnkUnit1452Owner_b56 {
 struct UnkUnit1452_b56;
 
 struct UnkUnit1452Message_b56 : base::reflection::UnkReflObject {
-    base::global::UnkStringData* field_0x8;
-    base::global::UnkStringData* field_0x10;  // CStrId
+    base::global::StringPoolEntry* field_0x8;
+    base::global::StringPoolEntry* field_0x10;  // CStrId
 };
 
 // The mode word as UnkReflTypeIdArg's first field, passed by value so that it and the block are
@@ -56,8 +56,8 @@ void fn_7100980234(UnkUnit1452_b56* self, UnkUnit1452Message_b56* msg) {
     void* target = owner->field_0x220;
     if (!target || owner->field_0x2b0->field_0x360)
         return;
-    base::global::UnkStringData* id = msg->field_0x10;
-    if (id == &g_unk_7101d47108->empty)
+    base::global::StringPoolEntry* id = msg->field_0x10;
+    if (id == &g_string_pool->empty)
         return;
     u64 hash = id->Key();
     base::reflection::UnkReflTypeIdArg mask;

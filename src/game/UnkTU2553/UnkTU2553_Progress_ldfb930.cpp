@@ -51,7 +51,7 @@ static inline UnkScriptValue_ldfb930* FindValue_ldfb930(UnkPropBag& results, con
 
 static inline const UnkQualifiedId& DefId_ldfb930(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
@@ -60,7 +60,7 @@ s32 fn_7100dfb930() {
     UnkGameManager* manager = g_unk_7101d47310;
     f32 ratio = 0.0f;
     UnkPropBag results;
-    if (CallScriptFunctionByName(&results, "Init.GetMaxGameProgressStats", g_unk_710162e2ed)) {
+    if (CallScriptFunctionByName(&results, "Init.GetMaxGameProgressStats", g_empty_text)) {
         const UnkQualifiedId& name = DefId_ldfb930(g_unk_71727590f8);
         s32 total = 0;
         UnkScriptValue_ldfb930* it = FindValue_ldfb930(results, name.id);

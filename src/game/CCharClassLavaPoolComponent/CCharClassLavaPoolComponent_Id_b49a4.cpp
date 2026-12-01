@@ -10,7 +10,7 @@
 
 static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (__builtin_expect(qid.id.data == &g_unk_7101d47108->empty, 0))
+    if (__builtin_expect(qid.id.data == &g_string_pool->empty, 0))
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

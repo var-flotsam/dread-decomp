@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -38,7 +38,7 @@ void fn_71011df574(base::global::CRntVector<UnkIdWordPair>* self);
 
 // The ids the Aeion gauge reacts to, built by fn_71011df1b0 on first use.
 struct UnkAeionIdEntry_ovb0017 {
-    UnkStringData* id;
+    StringPoolEntry* id;
     u64 field_0x8;
 };
 struct UnkAeionIdList_ovb0017 {
@@ -51,7 +51,7 @@ __attribute__((visibility("hidden"))) extern u64 g_unk_7172a10018;  // its guard
 // The item's qualified id (built on first use), read as a list element: the id and its source.
 static inline const UnkHudIdValue_ovb0017& ItemId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return reinterpret_cast<const UnkHudIdValue_ovb0017&>(qid);
 }

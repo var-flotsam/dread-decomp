@@ -12,7 +12,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 struct UnkObject_7100416db8;
 
@@ -45,7 +45,7 @@ struct UnkCharClassAI_l413084 {
     bool field_0xd0;
     f32 field_0xd4;
     bool field_0xd8;
-    UnkStrIdBase field_0xe0;
+    StrIdBase field_0xe0;
     bool field_0xe8;
     u32 field_0xec;
     u8 pad_0xf0[4];
@@ -74,14 +74,14 @@ struct UnkCharClassAI_l413084 {
     f32 field_0x144;
     f32 field_0x148;
     f32 field_0x14c;
-    UnkStrIdBase field_0x150;
+    StrIdBase field_0x150;
     bool field_0x158;
     u32 field_0x15c;
     u32 field_0x160;
     u32 field_0x164;
-    UnkStrIdBase field_0x168;
+    StrIdBase field_0x168;
     u16 field_0x170;
-    UnkStrIdBase field_0x178;
+    StrIdBase field_0x178;
     u64 field_0x180;
     u64 field_0x188;
     u64 field_0x190;
@@ -96,21 +96,21 @@ struct UnkCharClassAI_l413084 {
     f32 field_0x1b8;
     f32 field_0x1bc;
     u32 field_0x1c0;
-    UnkStrIdBase field_0x1c8;
+    StrIdBase field_0x1c8;
     u64 field_0x1d0;
-    UnkStrIdBase field_0x1d8;
+    StrIdBase field_0x1d8;
     u64 field_0x1e0;
-    UnkStrIdBase field_0x1e8;
-    UnkStrIdBase field_0x1f0;
+    StrIdBase field_0x1e8;
+    StrIdBase field_0x1f0;
     u32 field_0x1f8;
-    UnkStrIdBase field_0x200;
+    StrIdBase field_0x200;
     u32 field_0x208;
-    UnkStrIdBase field_0x210;
+    StrIdBase field_0x210;
     u32 field_0x218;
-    UnkStrIdBase field_0x220;
+    StrIdBase field_0x220;
     u32 field_0x228;
     bool field_0x22c;
-    UnkStrIdBase field_0x230;
+    StrIdBase field_0x230;
     u64 field_0x238;
     bool field_0x240;
     UnkAIHelper_l413084 field_0x248;
@@ -144,15 +144,15 @@ struct UnkCharClassAI_l413084 {
     f32 field_0x430;
     f32 field_0x434;
     u8 pad_0x438[8];
-    UnkStrIdBase field_0x440;
-    UnkStrIdBase field_0x448;
+    StrIdBase field_0x440;
+    StrIdBase field_0x448;
     u8 pad_0x450[8];
-    UnkStrIdBase field_0x458;
+    StrIdBase field_0x458;
     u64 field_0x460;
     u32 field_0x468;
     u8 pad_0x46c[0xc];
-    UnkStrIdBase field_0x478;
-    UnkStrIdBase field_0x480;
+    StrIdBase field_0x478;
+    StrIdBase field_0x480;
     bool field_0x488;
     bool field_0x489;
     bool field_0x48a;
@@ -163,7 +163,7 @@ struct UnkCharClassAI_l413084 {
     bool field_0x4dc;
     f32 field_0x4e0;
     bool field_0x4e4;
-    UnkStrIdBase field_0x4e8;
+    StrIdBase field_0x4e8;
     bool field_0x4f0;
     bool field_0x4f1;
     f32 field_0x4f4;
@@ -182,11 +182,11 @@ static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x4b0) == 0x4b0, 
 static_assert(__builtin_offsetof(UnkCharClassAI_l413084, field_0x4e8) == 0x4e8, "layout");
 
 // An id of the default pool's empty string, the pool created first if needed.
-static inline void InitEmptyId(UnkStrIdBase* id) {
+static inline void InitEmptyId(StrIdBase* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100413084(UnkObject_7100416db8* object) {
@@ -194,7 +194,7 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = g_unk_7101a34100 + 2;
     new (&self->field_0x58) base::global::CRntVector<void*>(0xf);
-    new (&self->field_0x80) CRntString(g_unk_710162e2ed);
+    new (&self->field_0x80) CRntString(g_empty_text);
     self->field_0xb0 = true;
     self->field_0xb4 = 0;
     self->field_0xb8 = false;
@@ -233,14 +233,14 @@ void fn_7100413084(UnkObject_7100416db8* object) {
     self->field_0x144 = 1400.0f;
     self->field_0x148 = -1.0f;
     self->field_0x14c = 1300.0f;
-    new (&self->field_0x150) UnkStrIdBase(g_unk_710162e2ed, true);
+    new (&self->field_0x150) StrIdBase(g_empty_text, true);
     self->field_0x158 = false;
     self->field_0x15c = 3;
     self->field_0x160 = 0;
     self->field_0x164 = 0;
-    new (&self->field_0x168) UnkStrIdBase("crazyend", true);
+    new (&self->field_0x168) StrIdBase("crazyend", true);
     self->field_0x170 = 0;
-    new (&self->field_0x178) UnkStrIdBase(g_unk_710162e2ed, true);
+    new (&self->field_0x178) StrIdBase(g_empty_text, true);
     self->field_0x180 = 0;
     self->field_0x188 = 0;
     self->field_0x190 = 0;

@@ -80,7 +80,7 @@ struct UnkLightPath_ovb0061 {
 struct UnkLightingComponentDtor_ovb0061 {
     void** vtable;
     u8 pad_0x8[0x38];
-    base::UnkStrIdMemberOf<g_unk_7101d47200> field_0x40;
+    base::UnkStrIdMemberOf<g_file_path_pool> field_0x40;
     UnkLightPath_ovb0061 path;                     // +0x48
     base::global::CRntVector<UnkLight_ovb0061*> lights;     // +0x60
 };
@@ -118,7 +118,7 @@ struct UnkLightIdText_ovb0061 {
 // "lightsdef:<path>" into the pair at +0x48.
 void fn_71008e756c(UnkLightingComponent3* component, void* arg) {
     UnkLightingComponentDtor_ovb0061* self = reinterpret_cast<UnkLightingComponentDtor_ovb0061*>(component);
-    self->field_0x40 = *static_cast<const base::UnkStrIdMemberOf<g_unk_7101d47200>*>(arg);
+    self->field_0x40 = *static_cast<const base::UnkStrIdMemberOf<g_file_path_pool>*>(arg);
     UnkLightIdText_ovb0061 text(g_unk_71727b9f30);
     CRntString_AppendCString(&text.str, ":");
     CRntString_Append(&text.str, &base::reflection::refl_RntStringOf(

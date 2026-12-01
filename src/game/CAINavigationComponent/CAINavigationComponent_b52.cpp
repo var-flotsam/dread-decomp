@@ -11,8 +11,8 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkStateObject;
 extern void* g_unk_7101a6b608[];  // the component's vtable
@@ -67,7 +67,7 @@ static inline __attribute__((always_inline)) void Detach_b52(UnkNavCallback_b52*
 }
 
 struct UnkNavComponentTail_b52 {
-    UnkStringData* id;  // 0x50
+    StringPoolEntry* id;  // 0x50
     u64 field_0x58;
     u32 field_0x60;
     UnkNavCallback_b52 on_a;  // 0x68
@@ -95,9 +95,9 @@ void fn_71006f411c(UnkNavComponent_b52* self) {
     self->field_0x4c = 0;
     self->field_0x4e = 0;
     tail->id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    tail->id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    tail->id = &g_string_pool->empty;
     tail->field_0x58 = 0;
     tail->field_0x60 = 0;
     tail->on_a.vtable = g_unk_7101a2aef8 + 2;
@@ -117,13 +117,13 @@ void fn_71006f4228(UnkNavComponent_b52* self) {
     self->vtable = g_unk_7101a6b608 + 2;
     Detach_b52<0>(&tail->on_b, g_unk_7101a6b780 + 2);
     Detach_b52<1>(&tail->on_a, g_unk_7101a2aef8 + 2);
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &tail->id;
+    if (StringPool* pool = g_string_pool) {
+        StringPoolEntry** id = &tail->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

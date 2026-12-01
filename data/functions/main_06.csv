@@ -2672,7 +2672,7 @@ address,size,name,name_source,subsystem,status
 0x710066c9a8,48,CRodotukSuckAttack::refl_MoveAssign,reflection,game/ai,O
 0x710066c9d8,248,fn_710066c9d8,unknown,game/ai?,U
 0x710066cad0,140,fn_710066cad0,unknown,game/ai?,O
-0x710066cb5c,368,fn_710066cb5c,unknown,game/ai?,U
+0x710066cb5c,368,fn_710066cb5c,unknown,game/ai?,O
 0x710066ccd0,160,fn_710066ccd0,unknown,game/ai?,O
 0x710066cd70,4,CCharClassRodotukAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x710066cd74,244,CCharClassRodotukAIComponent::refl_GetClass,reflection,game/characters,O
@@ -4092,9 +4092,9 @@ address,size,name,name_source,subsystem,status
 0x71006a1d98,108,fn_71006a1d98,unknown,game/ai?,O
 0x71006a1e04,236,fn_71006a1e04,unknown,game/ai?,O
 0x71006a1ef0,432,fn_71006a1ef0,unknown,unknown,O
-0x71006a20a0,316,fn_71006a20a0,unknown,unknown,U
+0x71006a20a0,316,fn_71006a20a0,unknown,unknown,O
 0x71006a21dc,212,fn_71006a21dc,unknown,unknown,O
-0x71006a22b0,276,fn_71006a22b0,unknown,game/ai?,U
+0x71006a22b0,276,fn_71006a22b0,unknown,game/ai?,O
 0x71006a23c4,128,SetWeakTargetUnlessCurrentAlive,inferred,game/ai?,O
 0x71006a2444,88,fn_71006a2444,unknown,game/ai?,U
 0x71006a249c,516,fn_71006a249c,unknown,ai/behaviortree?,U

@@ -8,18 +8,18 @@ using base::global::CStrId;
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
 __attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
-    base::global::UnkStringData* data = src->data;
+    base::global::StringPoolEntry* data = src->data;
     __builtin_memcpy(&dst->data, &data, sizeof(data));
-    if (&g_unk_7101d47108->empty != data)
+    if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
 
 struct UnkRawId_b0234 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
     __attribute__((always_inline)) UnkRawId_b0234(const UnkRawId_b0234& other) {
-        base::global::UnkStringData* d = other.data;
+        base::global::StringPoolEntry* d = other.data;
         __builtin_memcpy(&data, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
 };

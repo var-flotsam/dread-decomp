@@ -102,7 +102,7 @@ void fn_71010ea53c(UnkAnimatedCameraUpdate_l0ea53c* self, f32 dt, bool flag) {
             auto* player = reinterpret_cast<UnkPlayer_l0ea53c*>(fn_7100dec788(g_unk_7101d47310));
             if (player && player->input && fn_710087238c(player->input))
                 fn_7100872460(player->input, true, false, g_unk_7172a04768);
-            if (self->field_0x5a0.data != &g_unk_7101d47108->empty && !fn_7101196fd8(g_unk_7101d47330) &&
+            if (self->field_0x5a0.data != &g_string_pool->empty && !fn_7101196fd8(g_unk_7101d47330) &&
                 !static_cast<UnkGameState_l0ea53c*>(g_unk_7101d47330)->field_0xb14 &&
                 !(player && player->grab && fn_710113d83c(player->grab))) {
                 fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkCamMaskOf_b0101<UnkCamMaskTag_b0101>::All(),

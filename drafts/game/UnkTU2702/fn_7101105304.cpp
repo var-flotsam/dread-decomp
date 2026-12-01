@@ -96,7 +96,7 @@ bool fn_7101105304(UnkEventSelf_b0143* event_self, CStrId* id, f32 chance, bool 
     UnkSelf_l105304* self = reinterpret_cast<UnkSelf_l105304*>(event_self);
     if (!(chance > 0))
         return false;
-    if (id->data == &g_unk_7101d47108->empty)
+    if (id->data == &g_string_pool->empty)
         return false;
     s32 lo = min_counter;
     s32 hi = max_counter;

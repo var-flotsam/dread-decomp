@@ -7,25 +7,25 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkIdPair_7100a8e07c;
 void fn_7100ef1970(UnkIdPair_7100a8e07c* self);
 
 // A string id that moves by taking the id and leaving the pool's empty string.
 struct UnkIdSlot_eb498 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkIdSlot_eb498() = default;
-    UnkIdSlot_eb498(UnkIdSlot_eb498&& other) : data(other.data) { other.data = &g_unk_7101d47108->empty; }
+    UnkIdSlot_eb498(UnkIdSlot_eb498&& other) : data(other.data) { other.data = &g_string_pool->empty; }
     ~UnkIdSlot_eb498() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

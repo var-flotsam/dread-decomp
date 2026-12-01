@@ -135,7 +135,7 @@ inline const CStrId& Kind_COLLISION() {
 // Whether the spawned class is the one named.
 static inline bool SpawnsClass(CSpawnPointComponent* self, const char* name) {
     ++self->field_0x48.data->reads;
-    return self->field_0x48.data != &g_unk_7101d47108->empty &&
+    return self->field_0x48.data != &g_string_pool->empty &&
            CRntString_Contains(&self->field_0x48.data->String(), name);
 }
 

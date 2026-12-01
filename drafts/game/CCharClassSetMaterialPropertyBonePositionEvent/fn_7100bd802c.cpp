@@ -24,7 +24,7 @@ bool fn_71001c17e4(char* self, const void* name, f32* transform);
 void* fn_71011986a8(void* gui, const CStrId* id);
 
 static inline bool IsEmpty_lbd802c(const CStrId& id) {
-    return &g_unk_7101d47108->empty == id.data;
+    return &g_string_pool->empty == id.data;
 }
 
 // The key of a material table entry: a named slot, or the slot at an index when no name is given.

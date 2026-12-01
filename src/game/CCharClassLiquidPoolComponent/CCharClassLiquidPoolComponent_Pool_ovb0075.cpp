@@ -119,26 +119,26 @@ void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkLiquidPoolSelf_ovb
     fn_7100900cf4(reinterpret_cast<UnkLiquidPool_b44a2*>(self));
 }
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 union UnkLiquidKeySlot_ovb0075 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkLiquidKey_ovb0075 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkLiquidKey_ovb0075(UnkLiquidKey_ovb0075&& other) : data(other.data) {
-        reinterpret_cast<UnkLiquidKeySlot_ovb0075*>(&other.data)->p = &g_unk_7101d47108->empty;
+        reinterpret_cast<UnkLiquidKeySlot_ovb0075*>(&other.data)->p = &g_string_pool->empty;
     }
     ~UnkLiquidKey_ovb0075() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -239,9 +239,9 @@ UnkLiquidValueArray_ovb0075* fn_7100904ddc(UnkLiquidValueArray_ovb0075* self, co
         new (&self->values[i]) UnkLiquidValue_ovb0075(other->values[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        base::global::UnkStringData* data = other->keys[i].data;
+        base::global::StringPoolEntry* data = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     return self;
@@ -253,7 +253,7 @@ struct UnkLiquidKey : base::global::CStrId {
     UnkLiquidKey& operator=(UnkLiquidKey&& o) {
         Reset();
         data = o.data;
-        base::global::UnkStringData* empty = &g_unk_7101d47108->empty;
+        base::global::StringPoolEntry* empty = &g_string_pool->empty;
         o.data = empty;
         return *this;
     }
@@ -290,15 +290,15 @@ void* fn_7100903e88(void* dst, void* src) {
 
 // A file-path id released as CStrId::Reset does (the count re-read after the decrement).
 struct UnkLiquidPath_ovb0075 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Reset() {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
@@ -362,12 +362,12 @@ struct UnkSteamJetArg;
 
 // A file-path id copied as CStrId's assignment, on the file-path pool.
 struct UnkLiquidPathId_ovb0075 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkLiquidPathId_ovb0075& operator=(const UnkLiquidPathId_ovb0075& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {

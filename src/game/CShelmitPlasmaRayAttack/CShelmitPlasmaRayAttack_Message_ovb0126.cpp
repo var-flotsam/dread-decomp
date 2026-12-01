@@ -67,7 +67,7 @@ bool fn_71006b6540(UnkPlasmaRayAttack_ovb0126* self, const UnkPlasmaRayMessage_o
     UnkReflObject* ai = owner->ai;
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71006b98c0()))
         return true;
-    if (!self->target || id->data == &g_unk_7101d47108->empty)
+    if (!self->target || id->data == &g_string_pool->empty)
         return true;
     switch (message->kind) {
     case 1:

@@ -79,7 +79,7 @@ void fn_7100662110(UnkRobotAI_l662110* self, void* arg) {
     UnkRobotLife_l662110* life = slot->life;
     if (!life || !fn_710009d50c(life->refl_GetDynamicClass(), fn_71008bbf8c()))
         return;
-    if (life->vf_0x40(self->owner)->data != &g_unk_7101d47108->empty)
+    if (life->vf_0x40(self->owner)->data != &g_string_pool->empty)
         return;
     if (auto* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220))
         fn_710117ab64(animation, 1, g_unk_71726fd320);

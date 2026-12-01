@@ -13,8 +13,8 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 typedef u32 a_u32;
 
@@ -39,15 +39,15 @@ struct UnkPerceiverPtr_ovb0126 {
 
 // A string id whose release decrements and tests the count in two steps.
 struct UnkPerceptionStrId_ovb0126 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -106,7 +106,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
             __builtin_memcpy(&new_keys[j], old, sizeof(*old));
-            old->data = &g_unk_7101d47108->empty;
+            old->data = &g_string_pool->empty;
             old->Release();
         }
         self->allocator->vf_0x48(self->keys);
@@ -154,7 +154,7 @@ bool CPerceptionComponent_CreatePerceiversFromCharClass(UnkPerceptionComponent_o
             fn_71009c86a0(map, map->count + map->step);
         UnkPerceptionStrId_ovb0126* k = &map->keys[map->count];
         __builtin_memcpy(k, &entry->name, sizeof(*k));
-        if (&g_unk_7101d47108->empty != k->data)
+        if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
         __builtin_memcpy(&map->values[map->count], &perceiver, sizeof(perceiver));
         ++map->count;

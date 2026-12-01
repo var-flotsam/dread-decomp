@@ -6,7 +6,7 @@
 #include "game/UnkTU2747.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkColor_1e50 {
     f32 r, g, b, a;
@@ -18,7 +18,7 @@ void fn_71011ce488(UnkGuiDisplayObject* self, const UnkColor_1e50* color);
 // A display object as far as its name id (+0x130).
 struct UnkNamedObject_1e50 {
     u8 pad_0x0[0x130];
-    UnkStringData* name;  // 0x130
+    StringPoolEntry* name;  // 0x130
 };
 
 struct UnkChildLink_1e50 {

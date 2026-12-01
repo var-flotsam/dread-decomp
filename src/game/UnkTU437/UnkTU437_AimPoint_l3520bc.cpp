@@ -59,7 +59,7 @@ UnkVec3f fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const UnkVec3f* fal
     UnkAimClass_l3520bc* cast = nullptr;
     if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_7100408b2c()))
         cast = char_class;
-    if (!cast->field_0x158 || cast->aim_name.data == &g_unk_7101d47108->empty)
+    if (!cast->field_0x158 || cast->aim_name.data == &g_string_pool->empty)
         return result;
     UnkCollisionObject* object = fn_71008640a4(collision, &cast->aim_name);
     if (!object)

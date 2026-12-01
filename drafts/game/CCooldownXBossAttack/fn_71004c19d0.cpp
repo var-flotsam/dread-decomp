@@ -88,13 +88,13 @@ using UnkCreateCollider_l4c19d0 = UnkCollider_l4c19d0* (*)(UnkCollisionContainer
 
 // An empty string id: the pool's empty string, the pool created on first use.
 struct UnkEmptyId_l4c19d0 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEmptyId_l4c19d0() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkEmptyId_l4c19d0() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

@@ -50,7 +50,7 @@ s32 fn_71000ed2b8(UnkWriter_b0202* self, const CType* type) {
     CStrId name = g_unk_7101d470e0;
     if (fn_710009d760(reinterpret_cast<const ReflectedObject*>(type), reinterpret_cast<const CType*>(fn_710009bedc())))
         name = type->sName;
-    if (name.data != &g_unk_7101d47108->empty) {
+    if (name.data != &g_string_pool->empty) {
         CName hashed(base::global::UnkNameHash(), name.data->Key());
         TypedValueRef value = {fn_710000fd7c(), &hashed};
         fn_71000ed480(self, &value);

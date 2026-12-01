@@ -413,8 +413,8 @@ address,size,name,name_source,subsystem,status
 0x7100324284,116,fn_7100324284,unknown,game?,O
 0x71003242f8,156,fn_71003242f8,unknown,game?,O
 0x7100324394,220,fn_7100324394,unknown,game?,U
-0x7100324470,308,fn_7100324470,unknown,game?,U
-0x71003245a4,308,fn_71003245a4,unknown,game?,U
+0x7100324470,308,fn_7100324470,unknown,game?,O
+0x71003245a4,308,fn_71003245a4,unknown,game?,O
 0x71003246d8,216,fn_71003246d8,unknown,game?,U
 0x71003247b0,28,fn_71003247b0,unknown,game?,O
 0x71003247cc,144,CAbilityOpticCamouflage_Destroy,inferred,game?,O
@@ -3691,7 +3691,7 @@ address,size,name,name_source,subsystem,status
 0x71003aa538,368,fn_71003aa538,unknown,ai/behaviortree?,O
 0x71003aa6a8,248,fn_71003aa6a8,unknown,ai/behaviortree?,O
 0x71003aa7a0,36,fn_71003aa7a0,unknown,ai/behaviortree?,O
-0x71003aa7c4,280,fn_71003aa7c4,unknown,ai/behaviortree?,U
+0x71003aa7c4,280,fn_71003aa7c4,unknown,ai/behaviortree?,O
 0x71003aa8dc,4,fn_71003aa8dc,unknown,ai/behaviortree?,O
 0x71003aa8e0,360,fn_71003aa8e0,unknown,ai/behaviortree?,O
 0x71003aaa48,136,fn_71003aaa48,unknown,ai/behaviortree?,O

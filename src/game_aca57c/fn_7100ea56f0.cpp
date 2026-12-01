@@ -9,24 +9,24 @@
 #include "game/UnkTU57.h"
 #include "types.h"
 
-using base::global::UnkStrIdBase;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StrIdBase;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 // A string id taking over another (CStrId's move-assignment).
 struct UnkAssignedStrId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     __attribute__((always_inline)) void operator=(base::UnkPooledString&& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
         }
@@ -46,7 +46,7 @@ struct UnkNumberedIds {
 
 struct UnkTempStrIdT : base::UnkPooledString {
     __attribute__((always_inline)) UnkTempStrIdT(const UnkString20& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(this), *str.Str(), true);
+        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *str.Str(), true);
     }
 };
 
@@ -85,7 +85,7 @@ void fn_7100ae9bb0(UnkIdWord* self, const UnkStringWord* source, const UnkSuffix
         CRntString_AppendChar(str.Str(), ']');
     }
     base::UnkPooledString id;
-    CStrId_ConstructFromRntString(reinterpret_cast<UnkStrIdBase*>(&id), *str.Str(), true);
+    CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(&id), *str.Str(), true);
     self->id.~UnkStrIdTwoStep();
     self->id.data = id.data;
 }

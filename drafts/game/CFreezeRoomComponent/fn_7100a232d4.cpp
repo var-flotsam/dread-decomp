@@ -49,7 +49,7 @@ struct UnkFreezeRoom_la232d4 {
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& RoomsId() {
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172745bc0);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172745bc0), g_unk_7101d470e0);
     return qid;
 }

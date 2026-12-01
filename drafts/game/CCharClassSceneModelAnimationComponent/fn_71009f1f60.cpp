@@ -89,7 +89,7 @@ bool fn_71009f1f60(UnkSceneModelAnimDef_l9f1f60* self, CRntFile* file) {
             CRntFile_ReadCString(file, &str);
             entry.id = base::global::UnkStrId(str, true);
             CRntFile_ReadCString(file, &str);
-            CFilePathStrId path(base::global::UnkStrIdInline(), str, true);
+            CFilePathStrId path(base::global::StrIdInline(), str, true);
             entry.resource = fn_7100013484(path);
         }
     }

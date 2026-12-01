@@ -157,7 +157,7 @@ s32 GetScenarioID(lua_State* L) {
     s32 uses = holder->field_0x18->field_0x44 + 1;
     holder->field_0x18->field_0x44 = uses;
     const char* name = holder->field_0x18->field_0x10;
-    return fn_71010c0b40(L, "s", name ? name : g_unk_710162e2ed);
+    return fn_71010c0b40(L, "s", name ? name : g_empty_text);
 }
 }  // namespace lua_bind
 

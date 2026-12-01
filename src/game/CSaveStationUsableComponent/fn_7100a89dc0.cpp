@@ -58,7 +58,7 @@ struct UnkSaveStation_la89dc0 {
 };
 
 void CSaveStationUsableComponent_PlaySaveSound(UnkSaveStation_la89dc0* self) {
-    if (!Playing(self->sound) && self->CharClass()->sound.data != &g_unk_7101d47200->empty) {
+    if (!Playing(self->sound) && self->CharClass()->sound.data != &g_file_path_pool->empty) {
         static UnkSoundDesc s_params;
         s_params.kind.field_0x0 = 0;
         s_params.path = self->CharClass()->sound;

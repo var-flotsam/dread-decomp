@@ -19,9 +19,9 @@ base::UnkStrIdMember* fn_71000ce740(base::global::CRntVector<base::UnkStrIdMembe
         for (u32 i = list->count; i < want; ++i) {
             base::UnkStrIdMember* slot = &list->data[i];
             slot->data = nullptr;
-            if (!g_unk_7101d47108)
-                base::global::UnkEnsureStringPool();
-            slot->data = &g_unk_7101d47108->empty;
+            if (!g_string_pool)
+                base::global::EnsureStringPool();
+            slot->data = &g_string_pool->empty;
         }
         list->count = want;
     }

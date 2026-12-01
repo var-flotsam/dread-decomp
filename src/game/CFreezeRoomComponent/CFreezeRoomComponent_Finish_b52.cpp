@@ -42,11 +42,11 @@ void fn_7100a24204(UnkFreezeRoom_b52* self, f32 value) {
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(self), false);
     fn_7100a238f4(c);
     fn_7100a232d4(c);
-    if (self->id_0xc38.data == &g_unk_7101d47108->empty)
+    if (self->id_0xc38.data == &g_string_pool->empty)
         return;
     if (fn_7100d8efc8(GetEnvironmentManager_b52())->data != self->id_0xc38.data)
         return;
-    if (self->id_0xc40.data == &g_unk_7101d47108->empty)
+    if (self->id_0xc40.data == &g_string_pool->empty)
         return;
     fn_7100d8e32c(GetEnvironmentManager_b52(), &self->id_0xc40, false, false);
 }

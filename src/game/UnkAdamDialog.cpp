@@ -59,7 +59,7 @@ struct UnkAdamDialog {
 static_assert(__builtin_offsetof(UnkAdamDialog, field_0x98) == 0x98, "UnkAdamDialog placeholder layout");
 
 static inline const UnkQualifiedId& Qid(UnkDialogDef& def) {
-    if (def.qid.id.data == &g_unk_7101d47108->empty)
+    if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }
@@ -132,7 +132,7 @@ struct UnkIdText {
 static inline const char* IdText(const CStrId& id) {
     ++reinterpret_cast<UnkIdText*>(id.data)->reads;
     const char* s = reinterpret_cast<UnkIdText*>(id.data)->str;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // The sound player (reached through the GOT) and the voice calls.
@@ -156,7 +156,7 @@ static inline void* MusicManager() {
 // False when the key is empty or the voice did not start.
 bool fn_7100fb85cc(UnkAdamDialog* self, f32 volume, f32 fade, const CStrId& key, void* arg2, const char* voice,
                    bool stop, bool lower, const char* text, const UnkWordPair_fb89b4& pair) {
-    if (key.data == &g_unk_7101d47108->empty)
+    if (key.data == &g_string_pool->empty)
         return false;
     if (stop) {
         if (UnkSound* sound = self->voice.Get()) {

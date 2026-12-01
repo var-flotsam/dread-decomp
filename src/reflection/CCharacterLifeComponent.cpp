@@ -22,11 +22,11 @@ void fn_71011592e0();
 void fn_7101158a9c(CFunction* fn, const char* name);
 void CCharacterLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharacterLifeComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sImpactAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71011592e0);
+    DREAD_REFLECTED_FUNCTION_OF("_sImpactAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011592e0);
     DREAD_REFLECTED_FUNCTION("_sImpactAnim_SetterFunction")
         fn_7101158a9c(fn, "_sImpactAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sImpactAnim", (Persistence, 0));
-    DREAD_REFLECTED_FUNCTION_OF("_sDeadAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71011592e0);
+    DREAD_REFLECTED_FUNCTION_OF("_sDeadAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011592e0);
     DREAD_REFLECTED_FUNCTION("_sDeadAnim_SetterFunction")
         fn_7101158a9c(fn, "_sDeadAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAnim", (Persistence, 0));

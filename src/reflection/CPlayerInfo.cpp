@@ -42,7 +42,7 @@ void fn_7100f0f428();
 void fn_71003540d8(CFunction* fn);
 void CPlayerInfo::refl_AddAttributes(CClass*) {}
 void CPlayerInfo::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sInputPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_7100f0ed90);
+    DREAD_REFLECTED_FUNCTION_OF("_sInputPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100f0ed90);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(CStrId, "sInputPreset", (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("SetInputPreset") {
         fn_7100f07cf0(fn, "SetInputPreset");
@@ -54,7 +54,7 @@ void CPlayerInfo::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("SwitchiInput preset"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_iHazardousCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_7100f0ef94);
+    DREAD_REFLECTED_FUNCTION_OF("_iHazardousCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100f0ef94);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHazardousCount", (Description, "Number of hazardous triggers active"), (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("IncrementHazardousCount") {
         fn_7100f07e58(fn, "IncrementHazardousCount");
@@ -71,7 +71,7 @@ void CPlayerInfo::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Reset the number of hazardous triggers active"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_iHeatZoneCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), 0, fn_7100f0f0e0);
+    DREAD_REFLECTED_FUNCTION_OF("_iHeatZoneCount_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100f0f0e0);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iHeatZoneCount", (Description, "Number of heat zone triggers active"), (Persistence, 0));
     DREAD_REFLECTED_FUNCTION("IncrementHeatZoneCount") {
         fn_7100f08074(fn, "IncrementHeatZoneCount");
@@ -119,7 +119,7 @@ void CPlayerInfo::refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
     DREAD_REFLECTED_FUNCTION("IgnoreHang") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreHang", &base::reflection::TypeObject<void>::object, 0, fn_7100f0f428);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreHang", &base::reflection::TypeObject<void>::object, ByValue, fn_7100f0f428);
         fn_71003540d8(fn);
     }
 }

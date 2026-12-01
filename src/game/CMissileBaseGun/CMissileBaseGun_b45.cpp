@@ -18,7 +18,7 @@ s32 fn_710084f828(UnkMissileBaseGun_b45a2* self) {
     auto* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
     if (!inventory)
         return 0;
-    if (self->ammo.id.data == &g_unk_7101d47108->empty)
+    if (self->ammo.id.data == &g_string_pool->empty)
         return 0;
     return static_cast<s32>(fn_7101142928(inventory, self->ammo));
 }

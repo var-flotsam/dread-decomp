@@ -59,7 +59,7 @@ inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
 // Whether `type` (not null) is T's type or derives from it.
 template <class T>
 inline bool IsKindOf(const CType* type) {
-    const CType* base = base::reflection::UnkReflTypeOf<T>::Get();
+    const CType* base = base::reflection::ValueType<T>();
     do {
         if (type == base)
             return true;
@@ -79,7 +79,7 @@ const CType* fn_710009deb0(const CType* self) {
     static CStrId s_name("sSerializationType", true);
     UnkReflValue value = Attribute(self, s_name);
     if (value.type) {
-        CStrId name(base::global::UnkStrIdInline(), nullptr, false);
+        CStrId name(base::global::StrIdInline(), nullptr, false);
         if (value.type && IsKindOf<CStrId>(reinterpret_cast<const CType*>(value.type)))
             name = *refl_ArgValue<CStrId>(&value);
         UnkVersionRegistry* registry = g_unk_7101d4c8d0;

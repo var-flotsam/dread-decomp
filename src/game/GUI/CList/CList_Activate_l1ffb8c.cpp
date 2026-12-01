@@ -82,7 +82,7 @@ inline const CStrId& TableId(u32 index) {
 inline const char* Text(const CStrId& id) {
     ++id.data->reads;
     const char* text = id.data->text;
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 void CList_ActivateSelectedItem(UnkList_l1ffb8c* self, UnkListEvent_l1ffb8c* event) {
@@ -102,7 +102,7 @@ void CList_ActivateSelectedItem(UnkList_l1ffb8c* self, UnkListEvent_l1ffb8c* eve
                 base::UnkNamedEntry button;
                 CRntString_ConstructFromCString(&button, "ActivationButton");
                 const char* text = reinterpret_cast<base::global::CRntString*>(&button)->data;
-                unk_prop_bag::fn_710050e4dc(&bag, key, text ? text : g_unk_710162e2ed);
+                unk_prop_bag::fn_710050e4dc(&bag, key, text ? text : g_empty_text);
                 CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&button));
             }
             s32 kind = 0x11;

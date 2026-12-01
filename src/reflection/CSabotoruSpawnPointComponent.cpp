@@ -33,12 +33,12 @@ void fn_7100a1c06c(CFunction* fn, const char* name);
 namespace CSabotoruSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_wpDoor_GetterFunction", &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x101, fn_7100a1c60c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_wpDoor_GetterFunction", &base::reflection::TypeObject<CGameLink<CEntity>>::object, ByConstReference, fn_7100a1c60c);
     DREAD_REFLECTED_FUNCTION("_m_wpDoor_SetterFunction")
         fn_7100a1bef8(fn, "_m_wpDoor_SetterFunction");
     CVariable* field0 = AddReflectedField(cls, CStrId("wpDoor", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FUNCTION_OF("_m_wpHomeLandmark_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x101, fn_7100a1c878);
+    DREAD_REFLECTED_FUNCTION_OF("_m_wpHomeLandmark_GetterFunction", &base::reflection::TypeObject<CGameLink<CActor>>::object, ByConstReference, fn_7100a1c878);
     DREAD_REFLECTED_FUNCTION("_m_wpHomeLandmark_SetterFunction")
         fn_7100a1c06c(fn, "_m_wpHomeLandmark_SetterFunction");
     CVariable* field1 = AddReflectedField(cls, CStrId("wpHomeLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);

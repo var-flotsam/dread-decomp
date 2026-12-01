@@ -13,10 +13,10 @@ using namespace unk_static_init;
 
 struct UnkStatics_7100dd14a0 {
     HeaderIds ids;
-    UnkStrIdBase field_0x18;
-    UnkStrIdBase field_0x20;
-    UnkStrIdBase field_0x28;
-    UnkStrIdBase field_0x30;
+    StrIdBase field_0x18;
+    StrIdBase field_0x20;
+    StrIdBase field_0x28;
+    StrIdBase field_0x30;
     u8 pad_0x38[0x18];
     u8 field_0x50[8];
     u8 pad_0x58[0x130];
@@ -30,7 +30,7 @@ extern f32 g_unk_7101aa949c;
 extern f32 g_unk_7101aa94a0;
 extern f32 g_unk_7101aa94a8;
 extern f32 g_unk_7101aa94ac;
-extern UnkStrIdBase g_unk_71727bca38;
+extern StrIdBase g_unk_71727bca38;
 extern UnkEnumType g_unk_71727bcb40;
 extern UnkPropertyEx<> g_unk_71727bca40;
 extern void* g_unk_7101aa94d8[];
@@ -110,9 +110,9 @@ extern void* g_unk_7101aa9530[];
 extern void* g_unk_7101aa9560[];
 extern void* g_unk_7101aa9588[];
 void fn_7100db78b0(void* self);  // its destructor, as registered
-extern UnkStrIdBase g_unk_71727bd268;
-extern UnkStrIdBase g_unk_71727bd280;
-extern UnkStrIdBase g_unk_71727bd298;
+extern StrIdBase g_unk_71727bd268;
+extern StrIdBase g_unk_71727bd280;
+extern StrIdBase g_unk_71727bd298;
 
 void InitBossRushManagerStatics() {
     InitHeaderIds(&g_unk_71727bdb68.ids);
@@ -184,11 +184,11 @@ void InitBossRushManagerStatics() {
     g_unk_71727bd078.field_0x1c0 = g_unk_7101aa9588 + 2;
     __cxa_atexit(fn_7100db78b0, &g_unk_71727bd078, g_unk_7101a19000);
     InitId(&g_unk_71727bd268, "ShowBossRushPopUp");
-    InitId(&reinterpret_cast<UnkStrIdBase&>(g_unk_71727bd270), "BossRushUnlocked");
+    InitId(&reinterpret_cast<StrIdBase&>(g_unk_71727bd270), "BossRushUnlocked");
     InitId(&g_unk_71727bd278, "BossRushCompleted");
     InitId(&g_unk_71727bd280, "ShowDreadRushPopUp");
-    InitId(&reinterpret_cast<UnkStrIdBase&>(g_unk_71727bd288), "DreadRushUnlocked");
+    InitId(&reinterpret_cast<StrIdBase&>(g_unk_71727bd288), "DreadRushUnlocked");
     InitId(&g_unk_71727bd290, "DreadRushCompleted");
     InitId(&g_unk_71727bd298, "ShowSurvivalPopUp");
-    InitId(&reinterpret_cast<UnkStrIdBase&>(g_unk_71727bd2a0), "SurvivalUnlocked");
+    InitId(&reinterpret_cast<StrIdBase&>(g_unk_71727bd2a0), "SurvivalUnlocked");
 }

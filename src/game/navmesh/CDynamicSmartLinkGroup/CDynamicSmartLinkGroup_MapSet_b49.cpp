@@ -8,21 +8,21 @@
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // The moved-from id is cleared through a union, so the pool is reloaded after the store.
 union UnkSmartLinkIdSlot_b49a1 {
-    UnkStringData* p;
+    StringPoolEntry* p;
 };
 
 struct UnkSmartLinkPathId_b49a1 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkSmartLinkPathId_b49a1& operator=(const UnkSmartLinkPathId_b49a1& other) {
         if (data != other.data) {
-            UnkStringData* d = other.data;
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPoolEntry* d = other.data;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (data != &pool->empty) {
@@ -36,18 +36,18 @@ struct UnkSmartLinkPathId_b49a1 {
     }
 
     UnkSmartLinkPathId_b49a1& operator=(UnkSmartLinkPathId_b49a1&& other) {
-        if (UnkStringPool* pool = g_unk_7101d47200) {
+        if (StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47200;
+                    pool = g_file_path_pool;
                 }
             }
             data = &pool->empty;
         }
         reinterpret_cast<UnkSmartLinkIdSlot_b49a1*>(&data)->p = other.data;
-        other.data = &g_unk_7101d47200->empty;
+        other.data = &g_file_path_pool->empty;
         return *this;
     }
 };

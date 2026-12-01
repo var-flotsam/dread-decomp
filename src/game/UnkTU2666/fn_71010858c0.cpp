@@ -71,11 +71,11 @@ s32 fn_71010858c0(lua_State* L) {
                 return fn_71010c0b40(L, "i", value);
             }
             case 's': {
-                UnkBufferString<0x100, g_unk_7101a194b8> value(g_unk_710162e2ed);
+                UnkBufferString<0x100, g_unk_7101a194b8> value(g_empty_text);
                 if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
                     fn_7100395c38(s, &name, value.Str());
                 const char* text = value.Str()->data;
-                return fn_71010c0b40(L, "s", text ? text : g_unk_710162e2ed);
+                return fn_71010c0b40(L, "s", text ? text : g_empty_text);
             }
             }
         }

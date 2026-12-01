@@ -74,7 +74,7 @@ bool fn_710122f5f8(UnkAtkSoundVoice_l22f5f8* self) {
                                        reinterpret_cast<nn::audio::FinalMixType*>(self->owner->final_mix));
         break;
     default:
-        nn::detail::UnexpectedDefaultImpl(g_unk_710162e2ed, g_unk_710162e2ed, 0);
+        nn::detail::UnexpectedDefaultImpl(g_empty_text, g_empty_text, 0);
     }
     self->node_id = nn::audio::GetVoiceNodeId(voice);
     return true;

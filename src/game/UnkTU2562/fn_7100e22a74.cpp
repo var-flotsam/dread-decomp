@@ -11,21 +11,21 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 
 struct UnkRecord_b218;
 
 // The record's id: assigned and released with the count decremented and tested in one step.
-struct UnkRecordId : base::global::UnkStrIdBase {
-    using UnkStrIdBase::UnkStrIdBase;
+struct UnkRecordId : base::global::StrIdBase {
+    using StrIdBase::StrIdBase;
 
     UnkRecordId& operator=(const CStrId& other) {
-        UnkStringData* old = data;
-        UnkStringData* d = other.data;
+        StringPoolEntry* old = data;
+        StringPoolEntry* d = other.data;
         if (old != d) {
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (old != &pool->empty && --old->ref_count == 0)
@@ -36,10 +36,10 @@ struct UnkRecordId : base::global::UnkStrIdBase {
     }
 
     ~UnkRecordId() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty && --data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
             data = &pool->empty;
         }
@@ -67,7 +67,7 @@ struct UnkBillboardRecord {
     CRntVector<u32> field_0x88;             // 0x88
 
     UnkBillboardRecord()
-        : id(g_unk_710162e2ed, true), field_0x8(0), offsets(0xf), scales(0xf), byte_offsets(0xf), field_0x88(0xf) {}
+        : id(g_empty_text, true), field_0x8(0), offsets(0xf), scales(0xf), byte_offsets(0xf), field_0x88(0xf) {}
     ~UnkBillboardRecord() {
         field_0x88.Free();
         byte_offsets.Free();

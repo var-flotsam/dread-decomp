@@ -46,8 +46,8 @@ void fn_710013c7e0(UnkTunableRegistry* registry, const char* group, const char* 
 
 static inline void Resolve(UnkFloatCondition_ovb0121c* self, UnkFloatOperand_ovb0121c& operand, f32* out) {
     base::global::CStrId* property = &operand.property;
-    if (operand.group != reinterpret_cast<UnkTunableName_ovb0121*>(&g_unk_7101d47108->empty) &&
-        operand.name != reinterpret_cast<UnkTunableName_ovb0121*>(&g_unk_7101d47108->empty)) {
+    if (operand.group != reinterpret_cast<UnkTunableName_ovb0121*>(&g_string_pool->empty) &&
+        operand.name != reinterpret_cast<UnkTunableName_ovb0121*>(&g_string_pool->empty)) {
         UnkTunableRegistry* registry = g_unk_7101d47350;
         if (!registry) {
             registry = static_cast<UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
@@ -59,7 +59,7 @@ static inline void Resolve(UnkFloatCondition_ovb0121c* self, UnkFloatOperand_ovb
         ++operand.name->uses;
         const char* name = operand.name->text;
         fn_710013c7e0(registry, group, name, out);
-    } else if (property->data != &g_unk_7101d47108->empty) {
+    } else if (property->data != &g_string_pool->empty) {
         fn_7100394e2c(reinterpret_cast<UnkSelf*>(self), property, out);
     }
 }
@@ -126,7 +126,7 @@ struct UnkText_ovb0121 {
 };
 
 static inline void AppendOperand(UnkText_ovb0121* out, const UnkFloatOperand_ovb0121& operand) {
-    if (operand.property != reinterpret_cast<UnkNamedString_ovb0121*>(&g_unk_7101d47108->empty)) {
+    if (operand.property != reinterpret_cast<UnkNamedString_ovb0121*>(&g_string_pool->empty)) {
         ++operand.property->uses;
         CRntString_Append(reinterpret_cast<CRntString*>(out), &operand.property->text);
     } else {
@@ -137,12 +137,12 @@ static inline void AppendOperand(UnkText_ovb0121* out, const UnkFloatOperand_ovb
 static inline const char* OpName(s32 op) {
     if (op >= 1 && op <= 5)
         return g_unk_7101a27b98[op - 1];
-    return g_unk_710162e2ed;
+    return g_empty_text;
 }
 
 UnkText_ovb0121 fn_710039c2b0(UnkFloatCondition_ovb0121* self) {
     UnkText_ovb0121 text;
-    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&text), g_unk_710162e2ed);
+    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&text), g_empty_text);
     AppendOperand(&text, self->a);
     CRntString_AppendCString(&text, " ");
     CRntString_AppendCString(&text, OpName(self->op));

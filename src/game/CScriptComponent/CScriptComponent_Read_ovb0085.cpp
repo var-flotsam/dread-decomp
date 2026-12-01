@@ -84,7 +84,7 @@ void fn_710113a004(UnkScriptComponent_ovb0085* self, CRntFile* file) {
                       false, true);
 }
 
-static inline const char* Text(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* Text(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 u32 fn_7101139e08(UnkScriptComponent_ovb0085* self, UnkProp* p) {
     if (!p->set && Is(p, Key(0x16a0)))

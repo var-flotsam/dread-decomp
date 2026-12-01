@@ -112,7 +112,7 @@ static_assert(__builtin_offsetof(UnkTriggerComponent_la5ee80, conditions) == 0x2
 static_assert(__builtin_offsetof(UnkTriggerComponent_la5ee80, qualified_name) == 0x2b8, "layout");
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_unk_7101d47108->empty == id.data;
+    return &g_string_pool->empty == id.data;
 }
 
 // The string of an id, counting the read.

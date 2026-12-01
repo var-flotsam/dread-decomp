@@ -39,9 +39,9 @@ __attribute__((always_inline)) static inline UnkRecordIdArray<Size>* Assign(UnkR
     self->count = other.count;
     for (u64 i = 0; i < self->count; ++i) {
         // A bitwise copy (the original reloads the count after it), then the reference.
-        base::global::UnkStringData* data = other.ids[i].data;
+        base::global::StringPoolEntry* data = other.ids[i].data;
         __builtin_memcpy(&self->ids[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     return self;

@@ -14,7 +14,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
-using base::global::UnkStrIdInline;
+using base::global::StrIdInline;
 
 extern void* g_unk_7101a20420[];  // the vtable
 
@@ -49,7 +49,7 @@ static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
 
 // The registry key of the texture at path.
 static inline UnkResKey TextureKey(const char* path) {
-    return UnkResKey(g_unk_716e4540f8.name, CFilePathStrId(UnkStrIdInline(), path, true));
+    return UnkResKey(g_unk_716e4540f8.name, CFilePathStrId(StrIdInline(), path, true));
 }
 
 void fn_710021c4cc(UnkTextureHolder_l21c4cc* self) {

@@ -31,15 +31,15 @@ void fn_7100d691e0();
 void fn_7100d67fa8(CFunction* fn, const char* name);
 void game::logic::collision::COBoxShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::COBoxShape2D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_v2Extent_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), 0, fn_7100d69010);
+    DREAD_REFLECTED_FUNCTION_OF("_v2Extent_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector2D>::Get(), ByValue, fn_7100d69010);
     DREAD_REFLECTED_FUNCTION("_v2Extent_SetterFunction")
         fn_7100d67cb0(fn, "_v2Extent_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector2D, "v2Extent", (DefaultValue, base::math::CVector2D{400.0f, 400.0f}), (Description, base::global::CRntString("Extent")));
-    DREAD_REFLECTED_FUNCTION_OF("_fDegrees_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100d690c4);
+    DREAD_REFLECTED_FUNCTION_OF("_fDegrees_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100d690c4);
     DREAD_REFLECTED_FUNCTION("_fDegrees_SetterFunction")
         fn_7100d67e2c(fn, "_fDegrees_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fDegrees", (DefaultValue, 0.0f), (Description, base::global::CRntString("fDegrees")));
-    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100d691e0);
+    DREAD_REFLECTED_FUNCTION_OF("_bOutwardsNormal_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d691e0);
     DREAD_REFLECTED_FUNCTION("_bOutwardsNormal_SetterFunction")
         fn_7100d67fa8(fn, "_bOutwardsNormal_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOutwardsNormal", (DefaultValue, false));

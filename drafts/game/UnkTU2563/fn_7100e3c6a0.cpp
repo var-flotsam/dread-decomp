@@ -71,7 +71,7 @@ struct UnkMinimapMarker_e3c6a0 {
 
 static inline const CStrId& ItemId(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
     return qid.id;
 }

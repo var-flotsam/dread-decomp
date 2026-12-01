@@ -301,7 +301,7 @@ s32 GetProfileDescription(lua_State* L) {
     auto lookup = reinterpret_cast<CRntString (*)(UnkGameManager*, const base::UnkNamedEntry*)>(fn_7100dfb330);
     new (&result.string) CRntString(lookup(manager, &key));
     CRntString_Destroy(reinterpret_cast<CRntString*>(&key));
-    const char* text = result.string.data ? result.string.data : g_unk_710162e2ed;
+    const char* text = result.string.data ? result.string.data : g_empty_text;
     s32 ret = fn_71010c0b40(L, "s", text);
     CRntString_Destroy(&result.string);
     return ret;
@@ -460,7 +460,7 @@ static inline f64 ItemAmount_b0158(UnkPropertyEx<>& item) {
     if (UnkSuitPlayer_b0158* player = reinterpret_cast<UnkSuitPlayer_b0158*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory) {
             UnkQualifiedId& qid = ItemQualifiedId(item);
-            if (qid.id.data == &g_unk_7101d47108->empty)
+            if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
             amount = fn_7101142928(inventory, qid);
         }

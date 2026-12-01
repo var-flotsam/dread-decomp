@@ -139,7 +139,7 @@ void CAbilityComponent::refl_Construct(CAbilityComponent* self) {
     self->energy = -1.0f;
     self->life = nullptr;
     self->field_0xf0 = 0;
-    new (&self->field_0xf8) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0xf8) CStrId(g_empty_text, true);
     self->field_0x100 = nullptr;
     self->Virtual(0x18);
 }

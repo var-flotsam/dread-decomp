@@ -23,7 +23,7 @@ inline const CRntString& IdString(const CStrId& id) {
 }
 
 void fn_7100835dd8(UnkGunIds_l835dd8* self, const CStrId* name) {
-    if (name->data == &g_unk_7101d47108->empty)
+    if (name->data == &g_string_pool->empty)
         return;
 
     // Room for the ids fn_7100000850 builds; each is handed on, leaving the empty id behind.

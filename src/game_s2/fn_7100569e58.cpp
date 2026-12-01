@@ -5,14 +5,14 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
 struct UnkMatrixRecord {
     f32 m00;
     u8 pad_0x4[0x3c];
-    UnkStringData* field_0x40;
+    StringPoolEntry* field_0x40;
 
     UnkMatrixRecord() {
         char* p = reinterpret_cast<char*>(this);
@@ -26,9 +26,9 @@ struct UnkMatrixRecord {
         *reinterpret_cast<f32*>(p + 0x3c) = 1.0f;
         m00 = 1.0f;
         field_0x40 = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        field_0x40 = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        field_0x40 = &g_string_pool->empty;
     }
 };
 

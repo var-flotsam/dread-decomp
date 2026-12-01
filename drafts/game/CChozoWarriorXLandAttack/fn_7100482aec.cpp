@@ -118,7 +118,7 @@ struct UnkLandAttack_l482aec {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return &g_unk_7101d47108->empty == id.data;
+    return &g_string_pool->empty == id.data;
 }
 
 void fn_7100482aec(UnkLandAttack_l482aec* self) {

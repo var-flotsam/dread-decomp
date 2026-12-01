@@ -9,20 +9,20 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
-static inline void BuildId(base::UnkStrIdMember*, UnkStringData** out, const CRntString* str) {
-    CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(out), *str, true);
+static inline void BuildId(base::UnkStrIdMember*, StringPoolEntry** out, const CRntString* str) {
+    CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(out), *str, true);
 }
-static inline void BuildId(base::UnkStrIdMemberOf<g_unk_7101d47200>*, UnkStringData** out, const CRntString* str) {
-    fn_710001a270(reinterpret_cast<base::global::UnkFilePathStrIdBase*>(out), *str, true);
+static inline void BuildId(base::UnkStrIdMemberOf<g_file_path_pool>*, StringPoolEntry** out, const CRntString* str) {
+    fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(out), *str, true);
 }
 
-template <base::global::UnkStringPool*& Pool>
+template <base::global::StringPool*& Pool>
 static inline base::UnkStrIdMemberOf<Pool>* AssignFromString(base::UnkStrIdMemberOf<Pool>* self,
                                                              const CRntString* str) {
     if (reinterpret_cast<const CRntString*>(self) != str) {
-        UnkStringData* data;
+        StringPoolEntry* data;
         BuildId(self, &data, str);
         using Id = base::UnkStrIdMemberOf<Pool>;
         self->~Id();
@@ -35,7 +35,7 @@ base::UnkStrIdMember* AssignStrIdFromRntString(base::UnkStrIdMember* self, const
     return AssignFromString(self, str);
 }
 
-base::UnkStrIdMemberOf<g_unk_7101d47200>* AssignFilePathStrIdFromRntString(base::UnkStrIdMemberOf<g_unk_7101d47200>* self,
+base::UnkStrIdMemberOf<g_file_path_pool>* AssignFilePathStrIdFromRntString(base::UnkStrIdMemberOf<g_file_path_pool>* self,
                                                          const CRntString* str) {
     return AssignFromString(self, str);
 }

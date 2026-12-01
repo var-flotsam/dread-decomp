@@ -21,8 +21,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
@@ -57,18 +57,18 @@ struct UnkGoToPoint_l6e2b9c {
 
 // A string id built from a string out of line (fn_7100000850).
 struct UnkBuiltId_l6e2b9c {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkBuiltId_l6e2b9c(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkBuiltId_l6e2b9c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -78,7 +78,7 @@ struct UnkBuiltId_l6e2b9c {
 
 bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
     UnkBufferString<0x100, g_unk_7101a194b8> name;
-    if (self->entity_key.data != &g_unk_7101d47108->empty &&
+    if (self->entity_key.data != &g_string_pool->empty &&
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->entity_key,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name))) {
         UnkGameManager* manager = g_unk_7101d47310;
@@ -102,7 +102,7 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
             if (void* ai = found->field_0x240) {
                 UnkEntity* shape = static_cast<UnkEntity*>(found->field_0x228);
                 const CStrId* node = fn_710110f224(ai);
-                if (shape && node->data != &g_unk_7101d47108->empty) {
+                if (shape && node->data != &g_string_pool->empty) {
                     UnkMatrix44 m = {};
                     m.m[15] = 1.0f;
                     m.m[10] = 1.0f;
@@ -134,7 +134,7 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
             self->offset.z = self->target.z - owner->field_0x64;
             return true;
         }
-    } else if (self->point_key.data != &g_unk_7101d47108->empty &&
+    } else if (self->point_key.data != &g_string_pool->empty &&
                CBehavior_LoadVector3DValue(reinterpret_cast<UnkSelf*>(self), &self->point_key, &self->target)) {
         return true;
     }

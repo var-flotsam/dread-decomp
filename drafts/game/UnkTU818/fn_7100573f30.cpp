@@ -275,7 +275,7 @@ inline void Hide_l573f30(UnkSceneObject* model) {
 
 void fn_7100573f30(UnkVisionCone_l573f30* self) {
     const bool shown = self->field_0x60 || self->field_0x29;
-    if (!self->edge && self->edgePath.data != &g_unk_7101d47200->empty) {
+    if (!self->edge && self->edgePath.data != &g_file_path_pool->empty) {
         CFilePathStrId path = self->edgePath;
         fn_71001494f8(&self->edge, 0x2a, 3, &path, 2);
     }

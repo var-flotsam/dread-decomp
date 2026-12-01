@@ -142,7 +142,7 @@ bool fn_7100eb3278(void* self_) {
 // Like fn_7100e9d1f8 (src/game/CMinimapManager.cpp) for one more kind each, while an area is loaded.
 void fn_7100e9d428(UnkMinimapOwner* self_) {
     UnkMmKindsOwner_b0199* self = (UnkMmKindsOwner_b0199*)self_;
-    if (self->field_0x110.data == &g_unk_7101d47108->empty)
+    if (self->field_0x110.data == &g_string_pool->empty)
         return;
     UnkMmKinds_b0199* kinds = &self->hidden_kinds;
     CStrId* it = kinds->Find(g_unk_71727c83c0);
@@ -154,7 +154,7 @@ void fn_7100e9d428(UnkMinimapOwner* self_) {
 
 void fn_7100e9d4d0(UnkMinimapOwner* self_) {
     UnkMmKindsOwner_b0199* self = (UnkMmKindsOwner_b0199*)self_;
-    if (self->field_0x110.data == &g_unk_7101d47108->empty)
+    if (self->field_0x110.data == &g_string_pool->empty)
         return;
     UnkMmKinds_b0199* kinds = &self->hidden_kinds;
     CStrId* it = kinds->Find(g_unk_71727c8058);
@@ -282,7 +282,7 @@ void fn_7100ea585c(UnkMmOwner_b0199* self) {
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_7100dfbda4(manager, self->field_0x110);
     UnkQualifiedId* qualified = reinterpret_cast<UnkQualifiedId*>(g_unk_71727ca190.field_0x10);
-    if (qualified->id.data == &g_unk_7101d47108->empty)
+    if (qualified->id.data == &g_string_pool->empty)
         fn_7100ae9a10(qualified, reinterpret_cast<UnkIdSource*>(&g_unk_71727ca190), base::global::CStrId::Empty());
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!manager->field_0x968.field_0xe8) {
@@ -369,7 +369,7 @@ struct UnkMmName_b0199 {
 
 void fn_7100e9867c(void* world, const CStrId& area) {
     UnkMmOwner_b0199* self = (UnkMmOwner_b0199*)world;
-    if (area.data == &g_unk_7101d47108->empty)
+    if (area.data == &g_string_pool->empty)
         return;
     if (area.data == self->field_0x110.data)
         return;
@@ -456,7 +456,7 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
         *(u32*)dst = 2;
     }
     u8* result;
-    if (src->id.data == &g_unk_7101d47108->empty || src->id.data == g_unk_71727c81a0.data) {
+    if (src->id.data == &g_string_pool->empty || src->id.data == g_unk_71727c81a0.data) {
         result = nullptr;
     } else {
         UnkMmTable_b0199* t = self->table;
@@ -471,16 +471,16 @@ void fn_7100e94608(UnkMmLookup_b0199* self, UnkNoArg, UnkMmSrc_b0199* src, u8* d
 void fn_7100eb3c08(void* self, u32 capacity);
 
 struct UnkMmBounds_b0199 {
-    base::global::UnkStringData* id;
+    base::global::StringPoolEntry* id;
     f32 min[2];
     f32 max[2];
     u64 field_0x18;
 
     __attribute__((always_inline)) UnkMmBounds_b0199() {
         __builtin_memset(this, 0, sizeof(*this));
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        id = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        id = &g_string_pool->empty;
         u64 hi = 0x7f7fffff7f7fffffull;
         u64 lo = 0xff7fffffff7fffffull;
         __builtin_memcpy(min, &hi, 8);
@@ -553,9 +553,9 @@ UnkMmCell_b0199* fn_7100e97f8c(UnkMmCellList_b0199* self, const CStrId* key) {
     if (self->count == self->capacity)
         fn_7100e97c60(self, self->step + self->count);
     CStrId* slot = &self->keys[self->count];
-    base::global::UnkStringData* d = key->data;
+    base::global::StringPoolEntry* d = key->data;
     __builtin_memcpy(slot, &d, 8);
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
     UnkMmCell_b0199* e = new (&self->data[self->count]) UnkMmCell_b0199();
     (void)e;

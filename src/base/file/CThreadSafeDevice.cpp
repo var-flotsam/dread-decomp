@@ -16,15 +16,15 @@ using base::global::CStrId;
 // The empty id of each pool (the pool created first if there is none yet).
 static inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 static inline void InitEmpty(CFilePathStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    id->data = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    id->data = &g_file_path_pool->empty;
 }
 
 // Builds the pair for `path`: both ids start empty and fn_710008d99c fills them from the path's id.

@@ -12,8 +12,8 @@
 #include "types.h"
 
 using base::global::CRntFile;
-using base::global::UnkStringPool;
-using base::global::UnkStrIdBase;
+using base::global::StringPool;
+using base::global::StrIdBase;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
 
@@ -67,14 +67,14 @@ static inline void Set(UnkSpawnPointObject_l12812c* obj, u64 key, void* in) {
 
 // A string id as this loader builds it for a field: its destructor decrements and tests the count in one
 // step.
-struct UnkFieldId_l12812c : UnkStrIdBase {
-    using UnkStrIdBase::UnkStrIdBase;
+struct UnkFieldId_l12812c : StrIdBase {
+    using StrIdBase::StrIdBase;
     ~UnkFieldId_l12812c() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

@@ -146,7 +146,7 @@ void fn_7100944ca0(UnkBallMovement_l944ca0* self, const CVector3D* dir, f32 dt) 
     f32 t = self->time / config->duration;
     ++config->curve->use_count;
     const char* text = config->curve->text;
-    f32 eased = Clamp(fn_7100076020(t, text ? text : g_unk_710162e2ed), 0.0f, 1.0f);
+    f32 eased = Clamp(fn_7100076020(t, text ? text : g_empty_text), 0.0f, 1.0f);
     f32 speed = self->config->min + eased * (self->config->max - self->config->min);
 
     f32 side = Sign(self->contact.side);

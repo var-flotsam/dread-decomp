@@ -10,8 +10,8 @@
 using namespace unk_static_init;
 
 struct UnkResourceStatics {
-    UnkStrIdBase sources;
-    UnkStrIdBase binaries;
+    StrIdBase sources;
+    StrIdBase binaries;
     u8 pad_0x10[0x8];
     u8 type[8];  // the class type, built by the class getter
 };
@@ -19,9 +19,9 @@ struct UnkResourceStatics {
 __attribute__((always_inline)) inline void InitResource(UnkResourceStatics* s, const base::reflection::CClass* (*get_class)(), char* list,
                                                         const char* name, const char* ext, const char* source,
                                                         void* registry, const char* category) {
-    new (&s->sources) UnkStrIdBase("sources", true);
+    new (&s->sources) StrIdBase("sources", true);
     __cxa_atexit(CStrId_Destroy, &s->sources, g_unk_7101a19000);
-    new (&s->binaries) UnkStrIdBase("binaries", true);
+    new (&s->binaries) StrIdBase("binaries", true);
     __cxa_atexit(CStrId_Destroy, &s->binaries, g_unk_7101a19000);
     get_class();
     fn_710009ec00(list, s->type);

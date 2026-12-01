@@ -6,4 +6,4 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 extern void* g_unk_7101a31348[];  // The class's vtable.
-extern base::global::UnkStrIdBase g_unk_71726c2888[2] __attribute__((visibility("hidden")));
+extern base::global::StrIdBase g_unk_71726c2888[2] __attribute__((visibility("hidden")));

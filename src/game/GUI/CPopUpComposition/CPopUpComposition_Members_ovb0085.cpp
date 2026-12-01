@@ -27,8 +27,8 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // As src/game_s7/UnkGuiS7.h declares them.
 using UnkGuiObj = UnkGuiDisplayObject;
@@ -46,7 +46,7 @@ static inline const char* ChildName() {
     u8* data = g_unk_71727653a8;
     ++*reinterpret_cast<u32*>(data + 0x44);
     const char* text = *reinterpret_cast<const char* const*>(data + 0x10);
-    return text ? text : g_unk_710162e2ed;
+    return text ? text : g_empty_text;
 }
 
 static inline UnkGuiObj* FindByPath(void* self, const CRntString& path) {

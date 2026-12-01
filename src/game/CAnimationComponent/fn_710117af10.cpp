@@ -47,7 +47,7 @@ bool CAnimationComponent_IsPlayingActionNameContaining(UnkStruct_710117af10* sel
         UnkCls_710117af10** cls = fn_710070d7f8(obj);
         (*cls)->field_0x44++;
         UnkCls_710117af10* c = *cls;
-        if (c == reinterpret_cast<UnkCls_710117af10*>(&g_unk_7101d47108->empty))
+        if (c == reinterpret_cast<UnkCls_710117af10*>(&g_string_pool->empty))
             continue;
         const UnkClsStr_710117af10* str = &c->name;
         (*name)->field_0x44++;

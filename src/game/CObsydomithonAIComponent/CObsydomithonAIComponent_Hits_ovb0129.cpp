@@ -215,7 +215,7 @@ bool fn_710062f490(UnkObsydomithonAI_b0129c* self, UnkTrackEvent_b0129c* event) 
     UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
     UnkTrack_b0129c* track = event->track;
     const CStrId* name = track && track->data ? &track->data->name : &base::global::CStrId::Empty();
-    if (!animation || name->data == &g_unk_7101d47108->empty)
+    if (!animation || name->data == &g_string_pool->empty)
         return true;
     UnkObsyFacing_b0129c* facing = &self->facing;
     if (event->kind == 3 && fn_7100c978dc(track, fn_7100d2b3a8()))

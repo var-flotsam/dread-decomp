@@ -35,15 +35,15 @@ struct UnkPathEntry_b49a1 {
 
 inline void InitEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 inline void InitEmpty(CFilePathStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    id->data = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    id->data = &g_file_path_pool->empty;
 }
 
 }  // namespace
@@ -54,7 +54,7 @@ void fn_710008d2ec(UnkStrPair_0x10* s, const CFilePathStrId* path) {
     InitEmpty(&pair->path);
     ++*reinterpret_cast<UnkAliasU32_b49a1*>(&reinterpret_cast<UnkPathEntry_b49a1*>(path->data)->uses);
     const char* text = reinterpret_cast<UnkPathEntry_b49a1*>(path->data)->text;
-    CFilePathStrId p(text ? text : g_unk_710162e2ed, true);
+    CFilePathStrId p(text ? text : g_empty_text, true);
     fn_710008d99c(&p, &pair->id, &pair->path);
 }
 
@@ -63,6 +63,6 @@ void fn_710008d4c0(UnkStrPair_0x10* s, const UnkEntry_0x30* e) {
     InitEmpty(&pair->id);
     InitEmpty(&pair->path);
     const char* text = *reinterpret_cast<const char* const*>(e);
-    CFilePathStrId p(text ? text : g_unk_710162e2ed, true);
+    CFilePathStrId p(text ? text : g_empty_text, true);
     fn_710008d99c(&p, &pair->id, &pair->path);
 }

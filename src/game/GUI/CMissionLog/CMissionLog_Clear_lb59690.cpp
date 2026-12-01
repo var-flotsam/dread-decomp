@@ -29,7 +29,7 @@ static_assert(__builtin_offsetof(UnkMissionLogGameManager_b59690, field_0x968) =
 
 static inline const UnkQualifiedId& DefId_b59690(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }

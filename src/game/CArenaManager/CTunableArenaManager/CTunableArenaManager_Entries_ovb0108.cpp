@@ -159,7 +159,7 @@ struct UnkArenaActor_ovb0108 {
 void fn_7100e14fc8(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x608* owner, CBlackboard* blackboard);
 
 void fn_7100e14c8c(UnkArenaEntries_ovb0108* self, UnkArenaActor_ovb0108* actor) {
-    if (actor->name.data == &g_unk_7101d47108->empty)
+    if (actor->name.data == &g_string_pool->empty)
         return;
     UnkArenaEntry_ovb0108* it = self->Find(actor->name);
     fn_7100e14d74(it == self->end() ? nullptr : it, self->owner, &g_unk_7101d47310->field_0x968);

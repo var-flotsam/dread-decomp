@@ -12,7 +12,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // A track of a music request: its file and two words (0x18 bytes).
 struct UnkMusicFile {
@@ -51,18 +51,18 @@ void fn_7100fd73a4(UnkMusicManager* self, const CStrId* id, UnkMusicRequest* fir
 
 // The music id built from a name (fn_7100000850 builds it in place), released in one step.
 struct UnkMusicNameId_fd76d4 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     explicit UnkMusicNameId_fd76d4(const CRntString& name) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), name, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), name, true);
     }
     ~UnkMusicNameId_fd76d4() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
             }
-            data = &g_unk_7101d47108->empty;
+            data = &g_string_pool->empty;
         }
     }
     const CStrId* Id() const { return reinterpret_cast<const CStrId*>(this); }
@@ -75,7 +75,7 @@ inline const UnkMusicRequest& Playing(const UnkMusicManager* self, u32 index) {
 
 // Whether an id's text is `name` (its key compared; the text read is counted).
 inline bool IsNamed(const CStrId& id, const CRntString& name) {
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return false;
     id.Text();
     return id.data->Key() == static_cast<u64>(name.key);

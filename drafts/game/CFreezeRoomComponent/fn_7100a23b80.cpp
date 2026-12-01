@@ -15,8 +15,8 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::UnkStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c3b0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
@@ -26,25 +26,25 @@ void* fn_7100d8efc0(void* manager, const CStrId* name);
 
 // A string id copied from another (retained) that takes a new one by move.
 struct UnkSoundName_la23b80 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkSoundName_la23b80(const CStrId& id) : data(id.data) {
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     UnkSoundName_la23b80& operator=(UnkStrId&& other) {
-        UnkStringPool* pool = g_unk_7101d47108;
+        StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
         }
         data = other.data;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
         return *this;
     }
 };
@@ -134,7 +134,7 @@ void fn_7100a23b80(UnkFreezeRoom_la23b80* self, void* actor, void* arg) {
             self->enter_sound =
                 fn_7100d7c3b0(self->entity, reinterpret_cast<const u32*>(&desc), false, true, true);
         }
-        self->has_environment = self->environment.data != &g_unk_7101d47108->empty &&
+        self->has_environment = self->environment.data != &g_string_pool->empty &&
                                 fn_7100d8efc0(EnvironmentManager(), &self->environment) != nullptr;
     }
     fn_7100a45cf0(reinterpret_cast<UnkDamageTrigger_b0119*>(self), actor, arg);
