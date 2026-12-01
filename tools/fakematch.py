@@ -20,6 +20,9 @@ Kinds:
                     the CLAUDE.md rule)
   untyped-store     `__builtin_memcpy`/`__builtin_memset`: legitimate for bit casts and block copies,
                     but used for a single field store it often hides a field's wrong type
+  inlining          an attribute that decides inlining, `__attribute__((always_inline))`, `noinline` or
+                    `flatten` (or `[[gnu::...]]`): it steers the compiler's choice rather than saying what the
+                    code does. A hit on a line just above a definition belongs to that definition
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
 are also totalled in bytes, so the report gives "matched bytes in functions with a fake-match form".
@@ -58,7 +61,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from progress import GENERATED_DIRS  # noqa: E402
 
-KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store")
+KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store", "inlining")
 _BYTE_T = r"(?:const\s+)?(?:char|u8|s8|unsigned\s+char|signed\s+char|uintptr_t|uptr|intptr_t|size_t|u64|s64)"
 PATTERNS = {
     "offset-cast": re.compile(
@@ -69,6 +72,8 @@ PATTERNS = {
                               r"|\belse\s*\{\s*\}|\bdo\s*\{\s*\}\s*while"),
     "barrier": re.compile(r"\b(?:asm|__asm__)\s*(?:volatile\s*|__volatile__\s*)?\(\s*\"\""),
     "untyped-store": re.compile(r"\b__builtin_mem(?:cpy|set)\s*\("),
+    "inlining": re.compile(r"\b__attribute__\s*\(\(\s*(?:__)?(?:always_inline|noinline|flatten)(?:__)?\s*\)\)"
+                           r"|\[\[\s*gnu\s*::\s*(?:always_inline|noinline|flatten)\s*\]\]"),
 }
 FUNC_RE = re.compile(r"^(?!(?:struct|class|union|enum|namespace|typedef|using|template|extern\s+\"C\"\s*\{|static_assert"
                      r"|#|//|/\*|\}|return)\b)[^;{}]*?([~\w:]+)\s*\([^;]*$")
@@ -127,7 +132,7 @@ def function_starts(code: str) -> list[tuple[int, str]]:
         if t and "{" in "\n".join(lines[k - 1:k + 2]).split(";")[0]:
             starts.append((k, f"{t.group(1)}::(member)"))  # a member defined inside its struct
             continue
-        m = FUNC_RE.match(_ATTR.sub("", line))
+        m = FUNC_RE.match(_ATTR.sub("", line).split("{")[0])   # a one-line definition too
         if not m:
             continue
         rest = "\n".join(lines[k - 1:k + 3])  # a definition reaches `{` before any `;`
@@ -171,6 +176,11 @@ def scan_text(path: str, text: str) -> list[Hit]:
             ln = lineno(m.start())
             if kind == "offset-cast" and _GLOBAL_BASE.search(m.group(0)):
                 continue
+            if kind == "inlining":   # on its own line just above a definition: that definition's
+                after = next((n for k, n in starts if ln <= k <= ln + 2), None)
+                if after is not None:
+                    hits.append(Hit(path, ln, kind, after))
+                    continue
             if kind == "barrier":
                 above = next((raw[k].strip() for k in range(ln - 2, -1, -1) if raw[k].strip()), "")
                 if not above.startswith("//") and "//" not in raw[ln - 1]:
