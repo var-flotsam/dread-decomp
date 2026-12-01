@@ -39,13 +39,13 @@ struct UnkShakernautAI_b46a2 {
 
 void fn_71006618d8(UnkShakernautAI_b46a2* self);
 void fn_71006a41b8(void* member);
-void fn_71006a6de4(void* member);
+void CShakernautPiercingLaserAttack_Construct(void* member);
 
 void fn_71006b21a0(UnkShakernautAI_b46a2* self) {
     fn_71006618d8(self);
     *reinterpret_cast<void**>(self) = g_unk_7101a62f60 + 0x10;
     fn_71006a41b8(self->field_0x146d0);
-    fn_71006a6de4(self->field_0x14738);
+    CShakernautPiercingLaserAttack_Construct(self->field_0x14738);
     self->field_0x14800 = 1;
     self->field_0x14808 = -1.0f;
     self->field_0x1480c = -1.0f;

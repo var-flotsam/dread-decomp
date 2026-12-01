@@ -29,7 +29,7 @@ void fn_7100649274() __attribute__((visibility("hidden")));
 void fn_7100649280() __attribute__((visibility("hidden")));
 extern char g_unk_71726fbd80[];
 
-void fn_7100649430() {
+void CCharClassQuetzoaAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fbd88.ids);
     fn_71006483b4();
     fn_710009ec00(g_unk_71726fbbe8, g_unk_71726fbd88.field_0x28);

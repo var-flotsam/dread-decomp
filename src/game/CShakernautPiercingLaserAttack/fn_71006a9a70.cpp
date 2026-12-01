@@ -50,7 +50,7 @@ extern UnkConversion g_unk_7172705c30;
 void fn_71006a93b8() __attribute__((visibility("hidden")));
 void fn_71006a93c4() __attribute__((visibility("hidden")));
 
-void fn_71006a9a70() {
+void CShakernautPiercingLaserAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172705c50.ids);
     fn_71006a6330();
     fn_710009ec00(g_unk_7172705988, g_unk_7172705c50.field_0xd0);

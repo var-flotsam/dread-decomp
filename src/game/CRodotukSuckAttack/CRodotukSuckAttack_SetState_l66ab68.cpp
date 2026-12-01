@@ -52,7 +52,7 @@ static inline void Send(void* animation, u64 hash, base::reflection::UnkReflType
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, &g_unk_7172769740, mask);
 }
 
-void fn_710066ab68(UnkRodotukSuckAttack_l66ab68* self, s32 state) {
+void CRodotukSuckAttack_SetState(UnkRodotukSuckAttack_l66ab68* self, s32 state) {
     self->state = state;
     void* animation = self->owner->animation;
     UnkRodotukAI_l66ab68* ai_object = self->owner->ai;

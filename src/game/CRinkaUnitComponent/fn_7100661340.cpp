@@ -35,7 +35,7 @@ extern UnkConversion g_unk_71726fd0d0;
 void fn_7100660e18() __attribute__((visibility("hidden")));
 void fn_7100660e24() __attribute__((visibility("hidden")));
 
-void fn_7100661340() {
+void CRinkaUnitComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726fd0f0.ids);
     fn_710065e7c4();
     fn_710009ec00(g_unk_71726fce28, g_unk_71726fd0f0.field_0xc8);

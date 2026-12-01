@@ -30,7 +30,7 @@ void fn_71006bca54() __attribute__((visibility("hidden")));
 void fn_71006bca60() __attribute__((visibility("hidden")));
 extern char g_unk_7172707180[];
 
-void fn_71006bcc90() {
+void CShelmitAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172707188.ids);
     InitId(&g_unk_7172707188.field_0x18, "Angle");
     InitId(&g_unk_7172707188.field_0x20, "Factor");
