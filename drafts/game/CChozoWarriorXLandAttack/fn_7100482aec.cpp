@@ -72,8 +72,8 @@ static_assert(__builtin_offsetof(UnkLandWave_l482aec, owner) == 0x188, "UnkLandW
 static_assert(__builtin_offsetof(UnkLandWave_l482aec, time) == 0x200, "UnkLandWave_l482aec layout");
 
 struct UnkChozoWarriorAI_b66a2;
-f32 fn_710049b2fc(UnkChozoWarriorAI_b66a2* self);
-f32 fn_710049b360(UnkChozoWarriorAI_b66a2* self);
+f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkChozoWarriorAI_b66a2* self);
+f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkChozoWarriorAI_b66a2* self);
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l482aec {
@@ -133,8 +133,8 @@ void fn_7100482aec(UnkLandAttack_l482aec* self) {
     if (!self->owner->field_0x258)
         return;
 
-    f32 left_x = fn_710049b2fc(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai));
-    f32 right_x = fn_710049b360(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai));
+    f32 left_x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai));
+    f32 right_x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai));
     alignas(8) char storage[sizeof(UnkLandWave_l482aec)];
     fn_71009f35b0(storage);
     UnkLandWave_l482aec* wave = reinterpret_cast<UnkLandWave_l482aec*>(storage);

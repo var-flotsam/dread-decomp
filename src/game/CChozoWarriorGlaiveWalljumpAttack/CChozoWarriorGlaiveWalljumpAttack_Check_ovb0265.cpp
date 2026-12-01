@@ -31,8 +31,8 @@ struct UnkWarriorAI {
     u8 pad_0x0[8];
 };
 
-f32 fn_710049b2fc(UnkWarriorAI* ai);
-f32 fn_710049b360(UnkWarriorAI* ai);
+f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkWarriorAI* ai);
+f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkWarriorAI* ai);
 
 using base::math::CVector3D;
 
@@ -44,7 +44,7 @@ static inline const UnkMatrix44& Matrix(UnkActor* actor) {
     return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
 }
 
-bool fn_7100495740(UnkWalljumpAttack* self, void* arg, u32 mode) {
+bool CChozoWarriorGlaiveWalljumpAttack_CanStart(UnkWalljumpAttack* self, void* arg, u32 mode) {
     if (!fn_7100493b00(static_cast<void*>(self), arg, mode))
         return false;
     UnkActor* owner = self->owner;
@@ -60,15 +60,15 @@ bool fn_7100495740(UnkWalljumpAttack* self, void* arg, u32 mode) {
     UnkWarriorAI* ai = reinterpret_cast<UnkWarriorAI*>(component);
     f32 reach;
     if (Matrix(self->owner).m[2] >= 0.0f)
-        reach = fn_710049b360(ai);
+        reach = CChozoWarriorAIComponent_GetOffsetPathStartX(ai);
     else
-        reach = fn_710049b2fc(ai);
+        reach = CChozoWarriorAIComponent_GetOffsetPathEndX(ai);
     u32 result = 0;
     if (!(__builtin_fabsf(self->owner->field_0x44 - reach) > 100.0f))
         goto done;
     if (__builtin_fabsf(Matrix(self->owner).m[2]) < 0.99f)
         goto done;
-    if (fn_710049cbd8(ai)) {
+    if (CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack(ai)) {
         bool in_cutscene = fn_7100df5630(g_unk_7101d47310);
         result = !in_cutscene;
         if (in_cutscene)

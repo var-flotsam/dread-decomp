@@ -22,7 +22,7 @@ base::global::CStrId fn_710049c2f4(base::reflection::ReflectedObject* ai, f32 fa
 extern base::global::CStrId g_unk_71726d1270 __attribute__((visibility("hidden")));
 extern UnkChozoWarriorKind_b67a2* g_unk_71726d1260 __attribute__((visibility("hidden")));
 extern void* g_unk_7101a3cbc8[];
-bool fn_710049cbd8(UnkWarriorAI* ai);
+bool CChozoWarriorAIComponent_IsTargetHighEnoughToForceGlaiveSpinAttack(UnkWarriorAI* ai);
 
 namespace base::reflection {
 struct ReflectedObject;
