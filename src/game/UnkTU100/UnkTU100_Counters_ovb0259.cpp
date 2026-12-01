@@ -38,21 +38,18 @@ __attribute__((noinline)) UnkCounter_ovb0259* GrowCounterVectorAt(base::global::
     return &v->GrowAt(index);
 }
 
+static inline UnkCounter_ovb0259* FindCounterByKey(base::global::CRntVector<UnkCounter_ovb0259>& v, const u32& key) {
+    for (u32 i = 0; i < v.count; ++i) {
+        if (v.data[i].key == key)
+            return &v.data[i];
+    }
+    return nullptr;
+}
+
 // Counts one use of a key against its limit.
 bool fn_7100104940(UnkCounters_ovb0259* self, const u32* key) {
     base::global::CRntVector<UnkCounter_ovb0259>& v = self->items;
-    UnkCounter_ovb0259* entry = nullptr;
-    if (v.count) {
-        UnkCounter_ovb0259* p = v.data;
-        for (u64 n = v.count; n; ++p, --n) {
-            if (p->key == *key) {
-                // the original tests the found pointer even though it was just read through
-                asm("" : "+r"(p));
-                entry = p;
-                break;
-            }
-        }
-    }
+    UnkCounter_ovb0259* entry = FindCounterByKey(v, *key);
     if (!entry) {
         u32 n = v.count + 1;
         v.Reserve(n);
