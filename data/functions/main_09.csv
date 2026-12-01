@@ -501,7 +501,7 @@ address,size,name,name_source,subsystem,status
 0x71009115b8,20,base::reflection::ValueOps<CLogicCamera*>::CopyAssign,reflection,engine/reflection,O
 0x71009115cc,20,base::reflection::ValueOps<CLogicCamera*>::MoveAssign,reflection,engine/reflection,O
 0x71009115e0,76,fn_71009115e0,unknown,game/components?,O
-0x7100911630,308,fn_7100911630,unknown,game/components?,O
+0x7100911630,308,CLogicCameraComponent_InitStatics,inferred,game/components?,O
 0x7100911764,4,CLogicLookAtPlayerComponent::refl_AddAttributes,reflection,game/components,O
 0x7100911768,244,CLogicLookAtPlayerComponent::refl_GetClass,reflection,game/components,O
 0x710091185c,4,CLogicLookAtPlayerComponent::refl_AddFields,reflection,game/components,O
@@ -547,7 +547,7 @@ address,size,name,name_source,subsystem,status
 0x7100912878,8,CLogicPathComponent::refl_CopyAssign,reflection,game/components,O
 0x7100912880,8,CLogicPathComponent::refl_MoveAssign,reflection,game/components,O
 0x7100912888,112,fn_7100912888,unknown,game/components?,O
-0x7100912900,308,fn_7100912900,unknown,game/components?,O
+0x7100912900,308,CLogicPathComponent_InitStatics,inferred,game/components?,O
 0x7100912a34,4,CLogicShapeComponent::refl_AddAttributes,reflection,game/components,O
 0x7100912a38,244,CLogicShapeComponent::refl_GetClass,reflection,game/components,O
 0x7100912b2c,968,CLogicShapeComponent::refl_AddFields,reflection,game/components,O

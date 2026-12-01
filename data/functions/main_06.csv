@@ -5171,8 +5171,8 @@ address,size,name,name_source,subsystem,status
 0x71006d406c,96,fn_71006d406c,unknown,game/ai?,O
 0x71006d40cc,12,fn_71006d40cc,unknown,game/ai?,O
 0x71006d40d8,12,fn_71006d40d8,unknown,game/ai?,O
-0x71006d40e4,164,fn_71006d40e4,unknown,game/ai?,O
-0x71006d4188,172,fn_71006d4188,unknown,game/ai?,O
+0x71006d40e4,164,CTakumakuAIComponent_Destroy,inferred,game/ai?,O
+0x71006d4188,172,CTakumakuAIComponent_DeletingDestroy,inferred,game/ai?,O
 0x71006d4234,172,fn_71006d4234,unknown,game/ai?,O
 0x71006d42e0,36,fn_71006d42e0,unknown,game/ai?,O
 0x71006d4304,340,fn_71006d4304,unknown,game/ai?,O
@@ -5614,7 +5614,7 @@ address,size,name,name_source,subsystem,status
 0x71006e5520,1004,fn_71006e5520,unknown,engine/reflection?,O
 0x71006e590c,384,base::reflection::refl_InitType<CXParasiteAIComponent::EXParasiteBehaviorType>,reflection,engine/reflection,O
 0x71006e5a90,128,fn_71006e5a90,unknown,engine/reflection?,O
-0x71006e5b10,1044,fn_71006e5b10,unknown,engine/reflection?,O
+0x71006e5b10,1044,CXParasiteAIComponent_InitStatics,inferred,engine/reflection?,O
 0x71006e5f24,4,CXParasiteAIComponent::refl_AddAttributes,reflection,game/ai,O
 0x71006e5f28,244,CXParasiteAIComponent::refl_GetClass,reflection,game/ai,O
 0x71006e601c,4,CXParasiteAIComponent::refl_AddFields,reflection,game/ai,O
@@ -5662,7 +5662,7 @@ address,size,name,name_source,subsystem,status
 0x71006eb3a8,220,fn_71006eb3a8,unknown,game/ai?,O
 0x71006eb484,268,fn_71006eb484,unknown,game/ai?,m
 0x71006eb590,152,fn_71006eb590,unknown,game/ai?,O
-0x71006eb628,212,fn_71006eb628,unknown,game/ai?,O
+0x71006eb628,212,CXParasiteAIComponent_SetBeingAttractedToPowerBombPos,inferred,game/ai?,O
 0x71006eb6fc,4,fn_71006eb6fc,unknown,game/ai?,O
 0x71006eb700,204,fn_71006eb700,unknown,game/ai?,O
 0x71006eb7cc,256,XParasiteAI_FindFarthestEntry,inferred,game/ai?,O
@@ -5820,8 +5820,8 @@ address,size,name,name_source,subsystem,status
 0x71006ef064,244,CYamplotXAIComponent::refl_GetClass,reflection,game/ai,O
 0x71006ef158,4,CYamplotXAIComponent::refl_AddFields,reflection,game/ai,O
 0x71006ef15c,356,CYamplotXAIComponent::refl_InitClass,reflection,game/ai,O
-0x71006ef2c0,200,fn_71006ef2c0,unknown,game/ai?,O
-0x71006ef388,208,fn_71006ef388,unknown,game/ai?,O
+0x71006ef2c0,200,CYamplotXAIComponent_Destroy,inferred,game/ai?,O
+0x71006ef388,208,CYamplotXAIComponent_DeletingDestroy,inferred,game/ai?,O
 0x71006ef458,224,fn_71006ef458,unknown,game/ai?,O
 0x71006ef538,4,fn_71006ef538,unknown,game/ai?,O
 0x71006ef53c,4,fn_71006ef53c,unknown,game/ai?,O

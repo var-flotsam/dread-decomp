@@ -35,7 +35,7 @@ void fn_71006ebac8() __attribute__((visibility("hidden")));
 void fn_71006ebad4() __attribute__((visibility("hidden")));
 extern char g_unk_717270b880[];
 
-void fn_71006e5b10() {
+void CXParasiteAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_717270b898.ids);
     InitEnum(&base::reflection::TypeObject<CXParasiteAIComponent::EXParasiteBehaviorType, UnkEnumType>::object, "CXParasiteAIComponent::EXParasiteBehaviorType", fn_71006e590c, fn_71006e5520,
              g_unk_717270b828, &g_unk_717270b830, fn_71006ebac8, &g_unk_717270b850, fn_71006ebad4);
