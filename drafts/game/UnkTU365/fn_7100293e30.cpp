@@ -165,7 +165,7 @@ void fn_7100293e30(void* self, const UnkSegmentList_l293e30* input, UnkNavPolygo
         CopySegment(current, first);
         for (;;) {
             CVector3D point = {current.start.x, current.start.y, 0.0f};
-            fn_7100118b94(&polygon, reinterpret_cast<UnkVec3*>(&point));
+            fn_7100118b94(&polygon, reinterpret_cast<UnkVec3_71003e6530*>(&point));
             if (IsNear(current.end, first.start)) {
                 // Append a copy of the polygon, growing the array to the next multiple of its step.
                 u32 n = polygons->count;

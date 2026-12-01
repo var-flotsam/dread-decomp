@@ -7,6 +7,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassChangeCharacterColliderTrack.h"
 #include "types.h"
 
 struct UnkCharacterMovement_l976468;
@@ -56,7 +57,7 @@ struct UnkCharacterMovement_l976468 {
 void fn_7100976468(UnkCharacterMovement_l976468* self, f32 dt) {
     fn_71010d18e4(self, dt);
     self->collider = nullptr;
-    UnkTrackQuery query = {fn_7100cf1e58(), nullptr, -1.0f};
+    UnkTrackQuery query = {CCharClassChangeCharacterColliderTrack::refl_GetClass(), nullptr, -1.0f};
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation) {
         fn_710117b08c(animation, &query);
@@ -64,9 +65,9 @@ void fn_7100976468(UnkCharacterMovement_l976468* self, f32 dt) {
             UnkMovementCollider_l976468* current = self->collider ? self->collider : self->defaultCollider;
             if (UnkMovementCollision_l976468* collision = self->owner->collision)
                 collision->vf_0x178(self->defaultCollider, false);
-            if (!(current->name == query.result->sources))
+            if (!(current->name == static_cast<CCharClassChangeCharacterColliderTrack*>(query.result)->sCollider))
                 self->collider = reinterpret_cast<UnkMovementCollider_l976468*>(fn_71008640a4(
-                    reinterpret_cast<UnkCollisionContainer*>(self->owner->collision), &query.result->sources));
+                    reinterpret_cast<UnkCollisionContainer*>(self->owner->collision), &static_cast<CCharClassChangeCharacterColliderTrack*>(query.result)->sCollider));
         }
     }
 

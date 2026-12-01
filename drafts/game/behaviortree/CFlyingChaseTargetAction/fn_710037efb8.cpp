@@ -14,6 +14,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -165,7 +166,7 @@ s32 fn_710037efb8(UnkFlyingChaseTargetAction_l37efb8* self) {
         params.field_0x30 = false;
         params.field_0x88 = true;
         UnkPointTarget_l37efb8 request(point);
-        const base::reflection::CClass* cls = fn_7100701c54();
+        const base::reflection::CClass* cls = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
         fn_71000a1c60(&params.value);
         fn_71000a18d4(&params.value, cls, &request, false);
         fn_71006f4b0c(navigation, &params, 0);

@@ -13,6 +13,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTimelineCalls.h"
+#include "reflected/CCharClassIgnoreDeathTrack.h"
 #include "types.h"
 
 struct UnkChozoWarriorKey_l499a88;
@@ -115,7 +116,7 @@ static inline void Impact(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage
     UnkChozoWarriorLife_l499a88* life = owner->field_0x1b8;
     if (!life)
         return;
-    if (fn_710117b348(animation, fn_7100d09418())) {
+    if (fn_710117b348(animation, CCharClassIgnoreDeathTrack::refl_GetClass())) {
         fn_71008c1538(reinterpret_cast<UnkRequest*>(damage), life->field_0x54);
     } else {
         self->field_0x14b3c = true;
@@ -125,8 +126,8 @@ static inline void Impact(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(animation, &query);
-        if (UnkTrackRecord* record = query.result) {
-            base::global::StringPoolEntry* name = record->sources.data;
+        if (UnkTrackRecord* record = static_cast<UnkTrackRecord*>(query.result)) {
+            base::global::StringPoolEntry* name = record->sAction.data;
             if (name != &g_string_pool->empty)
                 self->field_0x14b40 = name->Key();
         }

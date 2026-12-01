@@ -77,7 +77,7 @@ static inline UnkScratchPart_l427cd4* AreaPart(UnkScratchPart_l427cd4* part) {
 }
 
 void fn_7100427cd4(UnkScratchAttack_l427cd4* self) {
-    fn_710042bb3c(reinterpret_cast<UnkSelf*>(self));
+    fn_710042bb3c(reinterpret_cast<UnkSelf_7100438b48*>(self));
     ReflectedObject* object = self->owner->ai;
     if (!object)
         return;

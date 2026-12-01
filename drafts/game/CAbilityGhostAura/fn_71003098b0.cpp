@@ -186,7 +186,7 @@ void fn_71003098b0(UnkGhostAura_l3098b0* self, f32 dt) {
                         struct {
                             f32 x, y, z;
                         } at = {actor->x, actor->y, actor->z};
-                        bool ok = fn_710030b8b4(reinterpret_cast<UnkSelf*>(self), &at, nullptr);
+                        bool ok = fn_710030b8b4(reinterpret_cast<UnkSelf_710030c0c0*>(self), &at, nullptr);
                         fn_710030b448(self, 6, ok);
                     }
                 }

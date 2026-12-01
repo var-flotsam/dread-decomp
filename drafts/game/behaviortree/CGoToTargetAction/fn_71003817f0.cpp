@@ -10,6 +10,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
 using base::reflection::CType;
@@ -100,7 +101,7 @@ struct UnkGoToParams_l3817f0 {
 
     void SetTarget(const UnkPointTarget_l3817f0& point) {
         has_target = true;
-        const CType* type = fn_7100701c54();
+        const CType* type = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
         fn_71000a1c60(&target);
         fn_71000a18d4(&target, type, &point, false);
     }

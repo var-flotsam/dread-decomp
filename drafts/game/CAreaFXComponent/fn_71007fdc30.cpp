@@ -11,13 +11,13 @@
 using base::math::CVector2D;
 
 // The rectangle: its low corner, then its high corner.
-struct UnkAreaFXRecord_A5_b66 {
+struct UnkAreaFXRecord_A5_b66_l7fdc30 {
     f32 field_0x0;
     f32 field_0x4;
     f32 field_0x8;
     f32 field_0xc;
 
-    UnkAreaFXRecord_A5_b66(const UnkAreaFXRecord_A5_b66& other)
+    UnkAreaFXRecord_A5_b66_l7fdc30(const UnkAreaFXRecord_A5_b66_l7fdc30& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc) {}
 };
@@ -92,7 +92,7 @@ static inline f32 ClampInto_l7fdc30(f32 v, f32 lo, const f32& hi) {
     return v;
 }
 
-UnkAreaFXResult_A5_b66 fn_71007fdc30(UnkAreaFXRecord_A5_b66 record, void* a, void* b) {
+UnkAreaFXResult_A5_b66 fn_71007fdc30(UnkAreaFXRecord_A5_b66_l7fdc30 record, void* a, void* b) {
     UnkTree* tree = static_cast<UnkTree*>(a);
     const UnkAreaFXTarget_l7fdc30* target = static_cast<const UnkAreaFXTarget_l7fdc30*>(b);
     f32 x = target->x;

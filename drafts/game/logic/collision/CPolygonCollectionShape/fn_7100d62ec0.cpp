@@ -144,7 +144,7 @@ void fn_7100d62ec0(UnkPolygonCollectionShape_ld62ec0* self, CRntFile* file) {
             Read(file, &pos);
             Read(file, &flags);
             UnkPolygonVertex_ld62ec0 vertex = {pos.x, pos.y, flags};
-            fn_7100118b94(&outline, reinterpret_cast<UnkVec3*>(&vertex));
+            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&vertex));
         }
 
         bool closed = true;

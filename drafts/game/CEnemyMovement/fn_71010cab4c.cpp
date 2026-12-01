@@ -12,6 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU57.h"
+#include "reflected/CCharClassAllowInterpolationTurnTrack.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -182,8 +183,8 @@ bool fn_71010cab4c(UnkEnemyMovement_l0cab4c* self, bool flag) {
     const CStrId* action = nullptr;
     if (UnkAnimationComponent* animation = self->owner->animation) {
         fn_710117b08c(animation, &query);
-        if (query.result && HasValue(&query.result->sources))
-            action = &query.result->sources;
+        if (query.result && HasValue(&static_cast<UnkTrackRecord*>(query.result)->sAction))
+            action = &static_cast<UnkTrackRecord*>(query.result)->sAction;
     }
     if (!action)
         action = settings->TurnAction(self->owner);
@@ -194,7 +195,7 @@ bool fn_71010cab4c(UnkEnemyMovement_l0cab4c* self, bool flag) {
         UnkAnimationComponent* animation = self->owner->animation;
         if (!animation || fn_710117b348(animation, fn_7100bfc588()))
             return false;
-        if (!fn_710117b348(animation, fn_7100bfc078())) {
+        if (!fn_710117b348(animation, CCharClassAllowInterpolationTurnTrack::refl_GetClass())) {
             u32 mode = flag;
             if (!fn_7101110964(ai, action, g_unk_7101649fc8, &mode, -1.0f, 0.0f)) {
                 if (!base::reflection::refl_EmitU32(animation, action->data->Key(), kMainTrack, flag,

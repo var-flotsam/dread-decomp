@@ -98,7 +98,7 @@ static inline bool HyperBeamFiring_l9ec09c(UnkShotGun_l9ec09c* gun) {
     const CStrId* current = fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun));
     if (!SameId_l9ec09c(*current, GameManagerIdTable().field_0x1848))
         return false;
-    base::reflection::ReflectedObject* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
+    base::reflection::ReflectedObject* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(gun)));
     if (beam && !fn_710009d50c(beam->refl_GetDynamicClass(), fn_71008424e8()))
         beam = nullptr;
     return fn_7100845fac(beam);
@@ -151,8 +151,8 @@ void fn_71009ec09c(UnkShotMovement_l9ec09c* self, UnkShotArgs_l9ec09c* args) {
     if (self->stealth) {
         UnkTrackQuery stealth = {fn_7100d33d28(), nullptr, -1.0f};
         fn_710117b08c(animation, &stealth);
-        if (stealth.result && stealth.result->sources.data != &g_string_pool->empty) {
-            Send_l9ec09c(animation, stealth.result->sources.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
+        if (stealth.result && static_cast<UnkTrackRecord*>(stealth.result)->sAction.data != &g_string_pool->empty) {
+            Send_l9ec09c(animation, static_cast<UnkTrackRecord*>(stealth.result)->sAction.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));
             return;
         }
         Send_l9ec09c(animation, GameManagerIdTable().field_0x1da8.data->Key(), UnkSendArg_l9ec09c(0), UnkSendArg_l9ec09c(UnkAll_SpitSend().value));

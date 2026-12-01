@@ -246,7 +246,7 @@ bool fn_7101067698(UnkCutscene_l067698* self, const CFilePathStrId* path) {
             }
 
             for (CFilePathStrId *sound = self->sounds.data, *last = sound + self->sounds.count; sound != last; ++sound)
-                fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode*>(sound));
+                fn_710010808c(g_unk_7101d4d820, reinterpret_cast<UnkPathNode_CEntity_2*>(sound));
 
             for (UnkCutsceneLight_l067698 *light = self->lights.data, *last = light + self->lights.count;
                  light != last; ++light)

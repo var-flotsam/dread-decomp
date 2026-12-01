@@ -15,6 +15,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCooldownXBossWeakPointLifeComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -134,7 +135,7 @@ void fn_71004d048c(UnkCooldownXAI_l4d048c* self) {
         part.active = true;
         Add(&self->parts, part);
         UnkCooldownXWeakPoint_l4d048c* life = spawned->life;
-        if (life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71004d65b4()))
+        if (life && fn_710009d50c(life->refl_GetDynamicClass(), CCooldownXBossWeakPointLifeComponent::refl_GetClass()))
             life->hash = g_unk_71726d86d8.slots[6][slot].data->Key();
     }
     fn_71004d0cf4(self, false, false);

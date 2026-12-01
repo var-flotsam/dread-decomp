@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassAllowAlternativeActionsTrack.h"
 #include "types.h"
 
 struct UnkAltRect_l711b24 {
@@ -44,7 +45,7 @@ void fn_7100711c88(UnkAltActionAbort_ovb0115* self);
 
 void fn_7100711b24(UnkAltActionUpdate_l711b24* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
-    if (!fn_710117b348(self->owner->animation, fn_7100bf0c1c()))
+    if (!fn_710117b348(self->owner->animation, CCharClassAllowAlternativeActionsTrack::refl_GetClass()))
         return;
     u32 count = self->count;
     for (UnkAltRect_l711b24 *rect = self->rects, *end = rect + count; rect != end; ++rect) {

@@ -16,6 +16,9 @@
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassFleeTrack.h"
+#include "reflected/CCharClassIgnorePatrolTrack.h"
+#include "reflected/CCharClassPatrolTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -118,12 +121,12 @@ static inline bool OnTrack(UnkAnimationComponent* animation, const base::reflect
 u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
     if (self->done)
         return 5;
-    if (OnTrack(self->animation, fn_7100c4ce68()) || fn_71010cab0c(self->owner->movement))
+    if (OnTrack(self->animation, CCharClassIgnorePatrolTrack::refl_GetClass()) || fn_71010cab0c(self->owner->movement))
         return 2;
     fn_7101178e08(reinterpret_cast<UnkActorTarget*>(self->animation), 12, false, false, -1.0f);
     fn_7101178e08(reinterpret_cast<UnkActorTarget*>(self->animation), 11, false, false, -1.0f);
     fn_710117662c(reinterpret_cast<UnkActorTarget*>(self->animation), 6, 0, false, false, -1.0f);
-    if (OnTrack(self->animation, fn_7100c19f48()) || OnTrack(self->animation, fn_7100c4d378()) ||
+    if (OnTrack(self->animation, CCharClassFleeTrack::refl_GetClass()) || OnTrack(self->animation, CCharClassPatrolTrack::refl_GetClass()) ||
         !OnTrack(self->animation, fn_7100c1181c()))
         return 5;
 
@@ -140,7 +143,7 @@ u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
         ResetRef(&self->handle);
     }
     if (tracked) {
-        fn_7100316018(tracked, &self->handle);
+        fn_7100316018(tracked, reinterpret_cast<UnkWeakRef*>(&self->handle));
         fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
     }
 

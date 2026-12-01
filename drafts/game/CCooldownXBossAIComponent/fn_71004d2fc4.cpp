@@ -12,6 +12,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "reflected/CCharClassCooldownXBossDeathActionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -56,12 +57,12 @@ void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
     if (self->owner->animation && !self->skip_death_track) {
         u64 hash = 0xd99849d4ae9273c3;
         UnkTrackQuery query;
-        query.cls = fn_7100bf92d8();
+        query.cls = CCharClassCooldownXBossDeathActionTrack::refl_GetClass();
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(self->owner->animation, &query);
-        if (query.result && query.result->sources.data != &g_string_pool->empty)
-            hash = query.result->sources.data->Key();
+        if (query.result && static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data != &g_string_pool->empty)
+            hash = static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data->Key();
         // Sends the hash with mode 0 to the character class; done when it was taken.
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;

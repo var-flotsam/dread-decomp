@@ -3,7 +3,7 @@
 // into the owner's property bag. Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/UnkPropBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
@@ -23,7 +24,7 @@ using base::reflection::UnkTypedRef;
 struct UnkReflFieldInfo;
 struct UnkFieldOwner;
 
-bool fn_71000e74bc(CVariable* field);  // whether a field without an accessor can be set
+bool fn_71000e74bc(base::reflection::CVariable* field);  // whether a field without an accessor can be set
 bool fn_71000e750c(UnkTunableFieldHandle* field);  // whether the field can be read
 UnkReflTypedPtr GetReflectedFieldTypedPtr(const UnkReflFieldInfo* field, UnkFieldOwner* owner);
 
@@ -145,7 +146,7 @@ bool fn_71000a23f0(UnkObjectVisitor_l0a23f0* self, const UnkReflTypedPtr* obj) {
         for (u64 i = 0, n = cls->m_fields.count; i != n; ++i) {
             UnkVisitedField_l0a23f0* field = &fields[i];
             if (self->AcceptsField(field) == 1) {
-                if (fn_71000e74bc(reinterpret_cast<CVariable*>(field))) {
+                if (fn_71000e74bc(reinterpret_cast<base::reflection::CVariable*>(field))) {
                     UnkReflTypedPtr at = GetReflectedFieldTypedPtr(reinterpret_cast<const UnkReflFieldInfo*>(field),
                                                        reinterpret_cast<UnkFieldOwner*>(const_cast<UnkReflTypedPtr*>(obj)));
                     if (at.type)
