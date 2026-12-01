@@ -47,10 +47,11 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTrackLink_b152.h"
-#include "game/UnkTrackRec_b152.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "reflected/CCharClassTweakAirFrictionTrack.h"
+#include "reflected/CCharClassTweakGravityTrack.h"
 #include "types.h"
 #include "game/UnkAbility.h"
 
@@ -314,9 +315,9 @@ f32 fn_71009e5114(UnkMove_b152* self) {
     if (self->actor->field_0x220)
         fn_710117b08c(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), &query);
     if (query.result) {
-        UnkTrackRec_b152* rec = reinterpret_cast<UnkTrackRec_b152*>(query.result);
-        a = rec->field_0x18;
-        b = rec->field_0x1c;
+        auto* rec = static_cast<CCharClassTweakGravityTrack*>(query.result);
+        a = rec->fGravity;
+        b = rec->fMinTimeOnAirToApply;
     } else {
         a = 3700.0f;
     }
@@ -387,8 +388,9 @@ bool fn_71009e73cc(UnkMove_b152* self, UnkVec2_b152* out) {
     if (void* cls = self->actor->field_0x220)
         fn_710117b08c(static_cast<UnkAnimationComponent*>(cls), &query);
     if (query.result) {
-        out->y = reinterpret_cast<UnkTrackRec_b152*>(query.result)->field_0x18;
-        out->x = fn_71009e754c(self) * reinterpret_cast<UnkTrackRec_b152*>(query.result)->field_0x1c;
+        out->y = static_cast<CCharClassTweakAirFrictionTrack*>(query.result)->fFrictionFactor;
+        out->x = fn_71009e754c(self) *
+                 static_cast<CCharClassTweakAirFrictionTrack*>(query.result)->fNonAffectedSpeedFactorFromAirVelocityX;
         return true;
     }
     void* cls = self->actor->field_0x220;

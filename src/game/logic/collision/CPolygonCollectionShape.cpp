@@ -311,7 +311,6 @@ struct UnkContactBuffer {
 
 // The edge of a handle (fn_710012436c, returned in memory), the type-8 shape's pair test against a segment
 // (fn_7100129910) and the polygon of a handle (fn_710012431c, src/game_s7/fn_710012431c.cpp).
-UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* polygons, u32 handle);
 bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
 struct UnkPool_0x48;
 struct UnkStruct_0x48;

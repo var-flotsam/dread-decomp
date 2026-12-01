@@ -10,3 +10,4 @@ struct UnkList_ovb0059;
 
 extern base::global::CStrId g_unk_7172a10df0 __attribute__((visibility("hidden")));
 void fn_71012004ac(UnkList_ovb0059* self);
+char* fn_7101201658(char* p0);

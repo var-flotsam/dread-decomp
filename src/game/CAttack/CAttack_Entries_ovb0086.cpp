@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU57.h"
+#include "reflected/CCharClassSetAnimStateTrack.h"
 #include "types.h"
 #include "game/CAttack.h"
 
@@ -217,7 +218,8 @@ CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor
     query.value = -1.0f;
     fn_710117b08c(self->owner->animation, &query);
     if (query.result)
-        CRntString_Append(str.Str(), UseText(reinterpret_cast<UnkIdText_b0086* const*>(&query.result->sources)));
+        CRntString_Append(str.Str(), UseText(reinterpret_cast<UnkIdText_b0086* const*>(
+                                         &static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState)));
     return CStrId(*str.Str(), true);
 }
 

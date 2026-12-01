@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkBody_l9e13b4;
+struct UnkOwner_l9e13b4;
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
 struct UnkCharacterMovementOwner_ovb0021;
@@ -29,3 +31,4 @@ bool fn_7100976c94(UnkGrappleTarget* target, const UnkVec3f* pos, u32 value, voi
 void fn_710097973c(UnkCharacterMovementOwner_ovb0021* self);
 // The downward collision probe: whether there is ground below `pos`, with the point and the hit.
 bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask, const base::math::CVector3D* pos, base::math::CVector3D* out_point, UnkCollisionHit* out_hit, const base::math::CVector3D* dir);
+void fn_7100978aa8(UnkBody_l9e13b4* body, UnkOwner_l9e13b4* owner, f32 dt);

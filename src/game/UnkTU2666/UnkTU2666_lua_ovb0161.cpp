@@ -32,6 +32,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
+#include "game/UnkTU2666.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
@@ -436,7 +437,6 @@ s32 IsEntityInsideTrigger(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkStruct_710024fa0c;
-void fn_7101156058(void* self, u64 hash, f32 x, f32 y, bool a, bool b, f32 z);
 
 namespace lua_bind {
 s32 SetActorFXFadeIntensity(lua_State* L) {
