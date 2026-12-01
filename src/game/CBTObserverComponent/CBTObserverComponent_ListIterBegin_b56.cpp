@@ -47,7 +47,7 @@ struct UnkIdArrayListOwner_b56 {
     u8* head;
 };
 
-inline inline void UnkIdArrayListAt_b56(u8* node, UnkListIter_b55<0>* out) {
+inline void UnkIdArrayListAt_b56(u8* node, UnkListIter_b55<0>* out) {
     UnkIdArrayIter_b56 it;
     it.node = node;
     it.state = 0;

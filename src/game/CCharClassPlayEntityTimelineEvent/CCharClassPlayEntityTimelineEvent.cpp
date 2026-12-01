@@ -78,7 +78,7 @@ struct UnkIdBytesEvent {
     u8 data[0x1c];
 };
 
-inline static inline void CopyIdBytes(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) {
+static inline void CopyIdBytes(UnkIdBytesEvent* self, const UnkIdBytesEvent* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = g_unk_7101aa6108 + 0x10;
     new (&self->id) CStrId(other->id);

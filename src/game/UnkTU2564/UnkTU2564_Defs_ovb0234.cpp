@@ -181,7 +181,7 @@ void fn_7100e6e4a0(void* self) { new (self) UnkIdTail_b0234(); }
 // ---- The records ----
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
-inline static inline void CopyId(CStrId* dst, const CStrId* src) {
+static inline void CopyId(CStrId* dst, const CStrId* src) {
     StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_string_pool->empty != data)
@@ -439,7 +439,7 @@ using UnkMovedPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_
 
 // Both ways end in the pair held in place. The in-place record's words are copied through loads, so
 // the two paths keep their own loads (the stores merge).
-inline static inline void MoveConstruct(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) {
+static inline void MoveConstruct(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) {
     self->state = 0;
     switch (other->state) {
     case 1:
@@ -464,7 +464,7 @@ void fn_7100e6eb28(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) { MoveCo
 using UnkCopyPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40Copy_b0234>;
 
 // The key is taken over, the record copied.
-inline static inline void CopyConstruct(UnkCopyPair_b0234* self, UnkCopyPair_b0234* other) {
+static inline void CopyConstruct(UnkCopyPair_b0234* self, UnkCopyPair_b0234* other) {
     self->state = 0;
     switch (other->state) {
     case 1:

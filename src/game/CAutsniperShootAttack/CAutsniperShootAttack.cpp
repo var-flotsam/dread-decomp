@@ -21,7 +21,7 @@ struct UnkAutsniperNode {
     u8 field_0xd0[0x10];
 };
 
-inline static inline void ConstructAutsniperNode(UnkAutsniperNode* self) {
+static inline void ConstructAutsniperNode(UnkAutsniperNode* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a2e5d0 + 2;
     self->field_0x28 = 0;

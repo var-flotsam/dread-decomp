@@ -66,7 +66,7 @@ struct UnkGunSoundOwner_A5_b66 {
 };
 
 // The mode a sound plays in: `none` without parameters, else what the parameters' source says (0 without one).
-inline static inline u32 GunSoundMode_A5_b66(UnkGunSoundParams_A5_b66* params, u32 none) {
+static inline u32 GunSoundMode_A5_b66(UnkGunSoundParams_A5_b66* params, u32 none) {
     if (!params)
         return none;
     if (params->link && params->link->holder && params->link->holder->source)
@@ -76,7 +76,7 @@ inline static inline u32 GunSoundMode_A5_b66(UnkGunSoundParams_A5_b66* params, u
 
 UnkGunSoundHandle_A5_b66 fn_7100ed659c(void* player, void* sound, u32 id, u32 kind, u32 mode);
 
-inline static inline void PlayGunSoundId_A5_b66(void* player, void* sound, u32 id, u32 kind,
+static inline void PlayGunSoundId_A5_b66(void* player, void* sound, u32 id, u32 kind,
                                                 u32 mode, UnkGunSoundParams_A5_b66* params) {
     UnkGunSoundHandle_A5_b66 h = fn_7100ed659c(player, sound, id, kind, mode);
     UnkInterp_7100105f94* sound_obj =
@@ -85,7 +85,7 @@ inline static inline void PlayGunSoundId_A5_b66(void* player, void* sound, u32 i
         fn_7100105f94(sound_obj, params->level, 0.0f);
 }
 
-inline static inline void PlayGunSound_A5_b66(void* player, UnkGunSoundOwner_A5_b66* self,
+static inline void PlayGunSound_A5_b66(void* player, UnkGunSoundOwner_A5_b66* self,
                                               void* sound, u32 kind, u32 mode,
                                               UnkGunSoundParams_A5_b66* params) {
     PlayGunSoundId_A5_b66(player, sound, self->sound_id, kind, mode, params);

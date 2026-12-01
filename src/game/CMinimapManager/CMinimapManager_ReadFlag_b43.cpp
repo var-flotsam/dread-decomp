@@ -30,7 +30,7 @@ static inline UnkSubId_7100fc4b34 SubId(UnkNamedDef_b43a3& def, const CStrId& na
     return fn_71003327a4(&def.name, &name);
 }
 
-inline inline void GetFlag(CBlackboard* set, const CStrId& section,
+inline void GetFlag(CBlackboard* set, const CStrId& section,
                            const UnkSubId_7100fc4b34& name, bool* out) {
     if (CBlackboard::CSection* s = fn_7101047270(set, section))
         fn_710006d11c(s, &name.id, out);

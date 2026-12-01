@@ -9,7 +9,7 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-inline static inline void MoveId(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
+static inline void MoveId(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
     other->data = &g_string_pool->empty;

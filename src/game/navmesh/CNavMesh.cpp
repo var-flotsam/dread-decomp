@@ -728,8 +728,8 @@ struct UnkNavLoadId {
     ~UnkNavLoadId() { id.~CStrId(); }
 };
 
-inline static inline void Read(UnkFileReader* r, void* dest, u64 size) { CRntFile_Read(&r->file, dest, size, 1); }
-inline static inline const char* ReadName(UnkFileReader* r) {
+static inline void Read(UnkFileReader* r, void* dest, u64 size) { CRntFile_Read(&r->file, dest, size, 1); }
+static inline const char* ReadName(UnkFileReader* r) {
     const char* s;
     CRntFile_ReadCString(&r->file, &s);
     return s;
@@ -901,7 +901,7 @@ union UnkNavLoadCellBuf {
 };
 
 // The cell copy: the vertex ids are copied into an array of the other's capacity.
-inline static inline void CopyCell(UnkNavLoadCell* dst, const UnkNavLoadCell& src) {
+static inline void CopyCell(UnkNavLoadCell* dst, const UnkNavLoadCell& src) {
     dst->id = src.id;
     dst->vertices.data = nullptr;
     dst->vertices.count = 0;
@@ -1154,13 +1154,13 @@ static_assert(__builtin_offsetof(UnkNavLoadMesh, field_0x3b0) == 0x3b0, "UnkNavL
 static_assert(__builtin_offsetof(UnkNavLoadMesh, tree) == 0x400, "UnkNavLoadMesh layout");
 
 // The cell at `index`, growing a growable array to cover it.
-inline static inline UnkNavLoadCell* CellAt(UnkNavLoadMesh* m, u32 index) {
+static inline UnkNavLoadCell* CellAt(UnkNavLoadMesh* m, u32 index) {
     return GrowAt(
         &m->cells, index, [](base::global::CRntVector<UnkNavLoadCell>* v, u32 n) { fn_7100279600(v, n); },
         [](UnkNavLoadCell* c) { fn_71002af630(AsCell(c)); });
 }
 
-inline static inline UnkNavLoadItem* ItemAt(UnkNavLoadMesh* m, u32 index) {
+static inline UnkNavLoadItem* ItemAt(UnkNavLoadMesh* m, u32 index) {
     return reinterpret_cast<UnkNavLoadItem*>(
         fn_7100279dd4(reinterpret_cast<base::global::CRntVector<UnkNavMeshItem>*>(&m->items), index));
 }

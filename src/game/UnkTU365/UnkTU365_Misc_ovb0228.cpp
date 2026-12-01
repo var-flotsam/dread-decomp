@@ -439,7 +439,7 @@ struct UnkFunction_b0228 {
     UnkCallable_b0228* Local() { return reinterpret_cast<UnkCallable_b0228*>(this); }
 };
 
-inline static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
+static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
     UnkFunction_b0228* self = &self_ref;
     UnkFunction_b0228* other = &f;
     if (other == self)

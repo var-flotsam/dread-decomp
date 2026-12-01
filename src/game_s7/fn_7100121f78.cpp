@@ -35,7 +35,7 @@ UnkCopiedVector<UnkWord>* fn_71000cf3b4(UnkCopiedVector<UnkWord>* self, const Un
     return &(*self = *other);
 }
 
-inline inline UnkPushedVector& UnkPushedVector::operator=(const UnkPushedVector& other) {
+inline UnkPushedVector& UnkPushedVector::operator=(const UnkPushedVector& other) {
     if (this != &other) {
         count = 0;
         u32 reserve = other.capacity;

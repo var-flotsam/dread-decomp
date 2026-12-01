@@ -507,7 +507,7 @@ namespace {
 
 typedef base::global::CRntVector<UnkVec3f> Vec3Vector_b0174;
 
-inline inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
+inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
     UnkVec3f* p = static_cast<UnkVec3f*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, self->flags));
     if (self->data) {
         UnkVec3f* src = self->data;
@@ -597,7 +597,7 @@ static_assert(sizeof(UnkVersionRegistryLayout_b0174) == 0x1a8, "layout");
 static_assert(__builtin_offsetof(UnkVersionRegistryLayout_b0174, set_b) == 0xe8, "layout");
 
 // A file cache set as the registry's constructor builds it.
-inline static inline void InitSet(UnkFileCacheSet* s) {
+static inline void InitSet(UnkFileCacheSet* s) {
     s->buckets.count = 0;
     s->buckets.capacity = 0;
     s->buckets.data = nullptr;

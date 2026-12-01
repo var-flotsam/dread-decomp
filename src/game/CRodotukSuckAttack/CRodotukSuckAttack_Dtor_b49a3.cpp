@@ -24,7 +24,7 @@ struct UnkRodotukSuckAttack_b49a3 {
     u8 field_0x70[0x8];
 };
 
-inline static inline void Destroy_b49a3(UnkRodotukSuckAttack_b49a3* self) {
+static inline void Destroy_b49a3(UnkRodotukSuckAttack_b49a3* self) {
     self->vtable = g_unk_7101a5da10 + 2;
     fn_7100d62bd8(self->field_0x70);
     base::UnkVtableList<UnkRefNode_b49a3>* list = &self->list;

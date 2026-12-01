@@ -675,7 +675,7 @@ void fn_7100ea4504(UnkMinimapOwner* self) {
 
 // Removes a kind from the hidden ones (`count` ids at `data`) and refreshes the map when it was
 // there.
-inline inline void UnkMinimapShowKind(UnkMinimapOwner* self,
+inline void UnkMinimapShowKind(UnkMinimapOwner* self,
                                                              base::global::CRntVector<base::global::CStrId>* kinds,
                                                              base::global::CStrId* data, u32 count,
                                                              const base::global::CStrId& kind) {

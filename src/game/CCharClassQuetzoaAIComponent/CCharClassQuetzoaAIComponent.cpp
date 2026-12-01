@@ -14,7 +14,7 @@ struct UnkQuetzoaDef : UnkBossAIComponent {
     u8 field_0x618[0xf0];
 };
 
-inline static inline void ConstructQuetzoa(UnkQuetzoaDef* self) {
+static inline void ConstructQuetzoa(UnkQuetzoaDef* self) {
     fn_710041a198(self);
     self->vtable = g_unk_7101a5a128 + 2;
     fn_7100642cd0(self->oQuetzoaChargeAttackDef);

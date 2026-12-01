@@ -15,7 +15,7 @@
 using base::global::StringPoolEntry;
 
 // What CStrId's copy constructor does.
-inline static inline void CopyId(base::UnkPooledString& dst, const base::UnkPooledString& src) {
+static inline void CopyId(base::UnkPooledString& dst, const base::UnkPooledString& src) {
     dst.data = src.data;
     if (&g_string_pool->empty != dst.data)
         ++dst.data->ref_count;

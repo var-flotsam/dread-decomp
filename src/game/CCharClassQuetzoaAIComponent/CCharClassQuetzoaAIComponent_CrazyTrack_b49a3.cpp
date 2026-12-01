@@ -7,7 +7,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-inline static inline u32 UnkCrazyTrackState_b49a3(UnkActor* actor) {
+static inline u32 UnkCrazyTrackState_b49a3(UnkActor* actor) {
     auto* cls = static_cast<UnkAnimationComponent*>(actor->field_0x220);
     if (!cls) {
         // Kept apart from the other 1 (the original returns it on its own path).

@@ -16,7 +16,7 @@ struct UnkSpitclawkAIComponent_b49a3 {
 
 void fn_710067c3f8(UnkSpitclawkAIComponent_b49a3* self);
 
-inline static inline void Destroy_b49a3(UnkSpitclawkAIComponent_b49a3* self) {
+static inline void Destroy_b49a3(UnkSpitclawkAIComponent_b49a3* self) {
     self->vtable = g_unk_7101a65cd8 + 2;
     self->refs.Free();
     fn_710067c3f8(self);

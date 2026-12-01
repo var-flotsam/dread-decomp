@@ -22,7 +22,7 @@ struct HeaderIds2 {
     StrIdBase field_0x18;
 };
 
-inline inline void InitHeaderIds(HeaderIds2* ids) {
+inline void InitHeaderIds(HeaderIds2* ids) {
     ids->field_0x0 = 6;
     new (&ids->field_0x10) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x10, g_unk_7101a19000);
@@ -39,7 +39,7 @@ struct __attribute__((packed, aligned(4))) HeaderIds4 {
     StrIdBase field_0xc;
 };
 
-inline inline void InitHeaderIds(HeaderIds4* ids) {
+inline void InitHeaderIds(HeaderIds4* ids) {
     ids->field_0x0 = 6;
     new (&ids->field_0x4) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x4, g_unk_7101a19000);
@@ -54,7 +54,7 @@ struct HeaderIdsRev {
     StrIdBase field_0x10;
 };
 
-inline inline void InitHeaderIds(HeaderIdsRev* ids) {
+inline void InitHeaderIds(HeaderIdsRev* ids) {
     new (&ids->field_0x8) StrIdBase("sources", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x8, g_unk_7101a19000);
     new (&ids->field_0x10) StrIdBase("binaries", true);
@@ -66,14 +66,14 @@ inline inline void InitHeaderIds(HeaderIdsRev* ids) {
 namespace unk_static_init {
 
 // A conversion between a reflected type object of this unit and a type reached through its getter.
-inline inline void InitConversion(UnkConversion* c, UnkEnumType* from_type,
+inline void InitConversion(UnkConversion* c, UnkEnumType* from_type,
                                   UnkEnumType* (*to_type)(), void (*fn)()) {
     void* from = from_type->field_0x8->field_0x30;
     *c = {from, to_type()->field_0x8->field_0x30, fn, 0};
     fn_71000a16c4(c);
 }
 
-inline inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
+inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
                                   UnkEnumType* to_type, void (*fn)()) {
     void* from = from_type()->field_0x8->field_0x30;
     *c = {from, to_type->field_0x8->field_0x30, fn, 0};
@@ -100,7 +100,7 @@ struct UnkNamedValue {
     UnkValueType* type;
 };
 
-inline inline void InitNamedValue(UnkNamedValue* v, const char* name,
+inline void InitNamedValue(UnkNamedValue* v, const char* name,
                                   UnkEnumType* (*type_getter)(), void (*dtor)(void*)) {
     {
         CStrId n(name, true);
@@ -171,7 +171,7 @@ struct UnkBufferParam {
     u32 field_0x78;
 };
 
-inline inline void InitBufferParam(UnkBufferParam* p, f32 a, f32 b, f32 c, void** vtable,
+inline void InitBufferParam(UnkBufferParam* p, f32 a, f32 b, f32 c, void** vtable,
                                    void (*dtor)(void*)) {
     p->field_0x0 = a;
     p->field_0x4 = b;
@@ -192,14 +192,14 @@ namespace unk_static_init {
 
 // An empty string id (the pool's empty string): built in place (an element of an array of them),
 // or on its own with its destructor registered.
-inline inline void MakeEmptyId(StrIdBase* id) {
+inline void MakeEmptyId(StrIdBase* id) {
     id->data = nullptr;
     if (!::g_string_pool)
         base::global::EnsureStringPool();
     id->data = &::g_string_pool->empty;
 }
 
-inline inline void InitEmptyId(StrIdBase* id) {
+inline void InitEmptyId(StrIdBase* id) {
     MakeEmptyId(id);
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }
@@ -255,7 +255,7 @@ namespace unk_static_init {
 
 // A string id built through fn_7100de8f78 from a class name held in a function-local static
 // (built on first use, guarded).
-inline inline void InitClassIdFrom(StrIdBase* id, const CStrId& name) {
+inline void InitClassIdFrom(StrIdBase* id, const CStrId& name) {
     new (id) CStrId(fn_7100de8f78(name));
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }

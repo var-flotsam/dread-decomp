@@ -64,7 +64,7 @@ struct UnkPtrArray_b56 {
     u32 count;
 };
 
-inline inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
+inline void UnkOwnedIdxIterAt_b56(u32 i, void** c, UnkOwnedIter_b55<0>* out) {
     UnkOwnedIdxIter_b56 it(i, c);
     UnkOwnedIdxIter_b56* o = reinterpret_cast<UnkOwnedIdxIter_b56*>(out);
     if (o != &it) {

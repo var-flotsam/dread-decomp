@@ -22,7 +22,7 @@ struct UnkLinkDefIterValue {
     void* Get() { return state == 2 ? ref : value; }
 };
 
-inline static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument) {
+static inline UnkReflValue GetLinkDef(UnkArgument<UnkLinkDefIterValue>* argument) {
     void* def = argument->field_0x8->Get();
     fn_71002d7ab4();
     UnkReflValue result;

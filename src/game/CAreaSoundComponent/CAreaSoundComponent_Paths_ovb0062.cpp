@@ -58,7 +58,7 @@ struct UnkAreaSoundHandles_ovb0062 {
     UnkSoundHandle handles[3];  // 0xad8
 };
 
-inline static inline void Forget_ovb0062(UnkAreaSoundHandles_ovb0062* self, UnkSound* sound) {
+static inline void Forget_ovb0062(UnkAreaSoundHandles_ovb0062* self, UnkSound* sound) {
     if (!sound)
         return;
     for (int i = 0; i < 3; ++i) {

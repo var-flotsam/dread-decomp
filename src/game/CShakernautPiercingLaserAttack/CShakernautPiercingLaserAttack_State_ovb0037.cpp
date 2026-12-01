@@ -37,7 +37,7 @@ struct UnkShakernautPiercingLaserAttack_ovb0037 {
 };
 static_assert(__builtin_offsetof(UnkShakernautPiercingLaserAttack_ovb0037, field_0x9c) == 0x9c, "layout");
 
-inline static inline void Construct_ovb0037(UnkShakernautPiercingLaserAttack_ovb0037* self) {
+static inline void Construct_ovb0037(UnkShakernautPiercingLaserAttack_ovb0037* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a62b48 + 2;
     self->field_0x28 = 0;

@@ -46,7 +46,7 @@ struct __attribute__((packed)) UnkCmdActorRef {
     char* actor;
 };
 
-inline static inline void RegisterState(UnkCmdComponent* self, u32 member_off,
+static inline void RegisterState(UnkCmdComponent* self, u32 member_off,
                                         void (*init)(void*, char*), u32 actor_off) {
     char* base = reinterpret_cast<char*>(self);
     char* member = base + member_off;

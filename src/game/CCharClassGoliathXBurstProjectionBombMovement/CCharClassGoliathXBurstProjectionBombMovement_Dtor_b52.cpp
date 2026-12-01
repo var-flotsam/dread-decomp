@@ -22,7 +22,7 @@ struct UnkBurstBombObject_b52 {
     StringPoolEntry* id;
 };
 
-inline static inline void DeleteBurstBomb_b52(UnkBurstBombObject_b52* self) {
+static inline void DeleteBurstBomb_b52(UnkBurstBombObject_b52* self) {
     self->vtable = &g_unk_7101a4bcf8[2];
     if (StringPool* pool = g_string_pool) {
         if (self->id && self->id != &pool->empty) {

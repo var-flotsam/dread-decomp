@@ -54,7 +54,7 @@ __attribute__((always_inline)) static inline void LoadModel(UnkModel*& slot, con
     fn_71001c0968(slot->field_0x138, 1);
 }
 
-inline static inline void* NewBuffer() {
+static inline void* NewBuffer() {
     void* data = fn_7100083ba0(1000, 0x42);
     __builtin_memset(data, 0, 1000);
     return data;

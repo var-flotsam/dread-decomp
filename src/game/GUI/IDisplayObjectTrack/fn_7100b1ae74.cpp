@@ -140,7 +140,7 @@ UnkWordStringVector* fn_7100b1a98c(UnkWordStringVector* self, const UnkWordStrin
 
 // base::global::CRntVector's MoveTo and Reallocate: the records are moved into new storage and the old ones
 // destroyed.
-inline static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
+static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = static_cast<UnkWordMovedString*>(
         self->allocator->Allocate((u64)capacity * sizeof(UnkWordMovedString), 8, self->flags));
     if (self->data) {
@@ -155,7 +155,7 @@ inline static inline UnkWordMovedString* MoveTo(UnkWordStringVector* self, u32 c
     return p;
 }
 
-inline static inline void Reallocate(UnkWordStringVector* self, u32 capacity) {
+static inline void Reallocate(UnkWordStringVector* self, u32 capacity) {
     UnkWordMovedString* p = MoveTo(self, capacity);
     self->data = p;
     self->capacity = capacity;

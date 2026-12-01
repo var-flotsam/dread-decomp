@@ -29,7 +29,7 @@ struct UnkAutclastChargeAttack {
     base::IAllocator* allocator;
 };
 
-inline static inline void Construct(UnkAutclastChargeAttack* self) {
+static inline void Construct(UnkAutclastChargeAttack* self) {
     fn_710036069c(self);
     self->field_0x28 = 0;
     self->vtable = g_unk_7101a2ae00 + 2;

@@ -12,7 +12,7 @@ struct UnkTUIdsRev {
     CStrId binaries;
 };
 
-inline static inline void InitIdsRev(UnkTUIdsRev& h) {
+static inline void InitIdsRev(UnkTUIdsRev& h) {
     new (&h.sources) CStrId("sources", true);
     fn_7100000250(CStrId_Destroy, &h.sources, &g_unk_7101a19000);
     new (&h.binaries) CStrId("binaries", true);
