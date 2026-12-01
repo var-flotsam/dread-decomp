@@ -1,7 +1,6 @@
 // Unit 224 (tools/tu_map.py, no class hint): the view's matrix, rebuilt on first use from its position and scale
 // (fn_710019d920, which also sets the aspect ratio of the size it is given), and the growth of an array of two-word
 // elements to hold an index (fn_710019cf9c). Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSize_ovb0245.h"
@@ -42,7 +41,8 @@ template <class T>
 struct UnkFrameVector;
 struct UnkFramePair;
 
-UnkFramePair* fn_710019cf9c(UnkFrameVector<UnkFramePair>* v, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkFramePair* fn_710019cf9c(UnkFrameVector<UnkFramePair>* v, u32 index) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkPair_ovb0245>*>(v);
     return reinterpret_cast<UnkFramePair*>(&self->GrowAt(index));
 }

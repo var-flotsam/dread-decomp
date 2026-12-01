@@ -11,7 +11,7 @@ struct UnkStruct_0xc {
 
 struct UnkStruct_0x48 {
     UnkStruct_0xc* entries;
-    u8 unk_0x8[0x40];
+    u8 pad_0x8[0x40];
 };
 
 // NON_MATCHING(minor): same instructions, different scheduling and register assignment.

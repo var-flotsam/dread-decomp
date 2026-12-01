@@ -3,6 +3,7 @@
 // one sends each holder's target its two messages and sets it enabled or not. Names and layouts are placeholders.
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"
 #include "game/CDemolitionBlockComponent.h"

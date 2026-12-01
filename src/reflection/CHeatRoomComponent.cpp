@@ -18,6 +18,7 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "base/global/StrIdInline.h"
 class CActor;
 template <class> class CGameLink;
 namespace base::global { template <class> class CRntVector; }

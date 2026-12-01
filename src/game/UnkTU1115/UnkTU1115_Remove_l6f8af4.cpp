@@ -20,7 +20,7 @@ static inline void EraseName(CRntVector<CStrId>& names, u32 index) {
     if (index < names.count) {
         names.data[index].~CStrId();
         for (u32 i = index; i < names.count - 1; ++i) {
-            CStrId::MoveConstructReloading(names.data + i, *(names.data + i + 1));
+            CStrId::MoveConstruct(names.data + i, *(names.data + i + 1));
             (names.data + i + 1)->~CStrId();
         }
         names.count = names.count - 1;

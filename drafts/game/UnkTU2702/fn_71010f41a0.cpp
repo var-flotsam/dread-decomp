@@ -5,6 +5,7 @@
 
 #include "../../../src/game_s7/UnkStaticInitS7.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "types.h"
 
 using base::global::CStrId;

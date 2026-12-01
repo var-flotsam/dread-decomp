@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/StrIdInline.h"
 #include "game/CEmmySancAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU811.h"

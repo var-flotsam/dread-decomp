@@ -20,8 +20,6 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkAssignedSlot.h"
-#include "game/UnkBoundValueArray.h"
-#include "game/UnkBoundValueString.h"
 #include "game/UnkIdPolyRecord.h"
 #include "game/UnkPartsRecord.h"
 #include "game/UnkTU108.h"

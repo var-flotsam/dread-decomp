@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CModelUpdaterComponent.h"

@@ -2,7 +2,6 @@
 // accessor of two arrays and the copy assignment of the 0x100-byte records), the destructor of a
 // component with three arrays and two file path ids, the Emmy AI's speed factor, the navigation query it
 // builds for a target and a navigation-cell test. Names and layouts are placeholders.
-#define UNK_VECTOR_GROW_AT_ATTR __attribute__((always_inline))
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
@@ -43,11 +42,13 @@ struct UnkMsg_b0194 {
     ~UnkMsg_b0194() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
 
-UnkRecord_b0194* fn_71005499f8(base::global::CRntVector<UnkRecord_b0194>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkRecord_b0194* fn_71005499f8(base::global::CRntVector<UnkRecord_b0194>* self, u32 index) {
     return &self->GrowAt(index);
 }
 
-UnkMsg_b0194* fn_710054cdac(base::global::CRntVector<UnkMsg_b0194>* self, u32 index) {
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
+__attribute__((flatten)) UnkMsg_b0194* fn_710054cdac(base::global::CRntVector<UnkMsg_b0194>* self, u32 index) {
     return &self->GrowAt(index);
 }
 

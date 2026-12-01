@@ -26,7 +26,7 @@ UnkFreedVectorPair* fn_7100e57018(char* array, void* it) {
         new (&self->values[index])
             UnkFreedVectorPair(static_cast<UnkFreedVectorPair&&>(self->values[self->count - 1]));
         self->values[self->count - 1].~UnkFreedVectorPair();
-        CStrId::MoveConstructReloading(&self->keys[index], self->keys[self->count - 1]);
+        CStrId::MoveConstruct(&self->keys[index], self->keys[self->count - 1]);
         self->keys[self->count - 1].Reset();
     }
     --self->count;

@@ -15,6 +15,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"

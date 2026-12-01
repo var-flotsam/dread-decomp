@@ -14,8 +14,8 @@ struct UnkIdPairRecord_lc90bb8 {
 
     // Takes over the other's ids; the other is left with empty ones.
     void MoveFrom(UnkIdPairRecord_lc90bb8& other) {
-        CStrId::MoveConstructReloading(&first, other.first);
-        CStrId::MoveConstructReloading(&second, other.second);
+        CStrId::MoveConstruct(&first, other.first);
+        CStrId::MoveConstruct(&second, other.second);
         field_0x10 = other.field_0x10;
     }
 };
@@ -38,7 +38,7 @@ UnkIdPairRecord_lc90bb8* fn_7100c90bb8(UnkIdPairArrays_lc90bb8* self, UnkIdPairR
     if (self->count - 1 != index) {
         self->records[index].MoveFrom(self->records[self->count - 1]);
         self->records[self->count - 1].~UnkIdPairRecord_lc90bb8();
-        CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].Reset();
     }
     --self->count;

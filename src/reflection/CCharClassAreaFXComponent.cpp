@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "base/global/StrIdInline.h"
 #include "reflected/CCharClassAreaFXComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;

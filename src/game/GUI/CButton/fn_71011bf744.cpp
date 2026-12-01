@@ -150,7 +150,7 @@ void fn_71011bf744(UnkGuiButtonIds* button, u32 state) {
         return;
     }
     ++label.data->reads;
-    UnkGuiDisplayObject* obj = fn_71011d9508(container, &label.data->text);
+    UnkGuiDisplayObject* obj = fn_71011d9508(container, &label.data->string.data);
     if (!obj)
         return;
     auto* target = reinterpret_cast<UnkButtonTarget_l1bf744*>(obj);

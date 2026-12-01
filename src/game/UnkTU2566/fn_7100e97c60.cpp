@@ -17,7 +17,7 @@ struct UnkMovableId {
     base::global::StringPoolEntry* data;
 
     UnkMovableId(UnkMovableId&& other) {
-        CStrId::MoveConstructReloading(reinterpret_cast<CStrId*>(this), reinterpret_cast<CStrId&>(other));
+        CStrId::MoveConstruct(reinterpret_cast<CStrId*>(this), reinterpret_cast<CStrId&>(other));
     }
     ~UnkMovableId() { reinterpret_cast<CStrId*>(this)->Reset(); }
 };

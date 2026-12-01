@@ -6,6 +6,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU167.h"
 #include "game/UnkTU308.h"
+#include "game/UnkWidgetMember.h"
 #include "game/UnkWidgetVtable.h"
 #include "types.h"
 
@@ -14,12 +15,6 @@ inline void* operator new(u64, void* p) { return p; }
 extern void* g_unk_7101a1f458[];
 
 struct UnkWidgetArg;
-struct UnkWidgetMember {
-    u8 data[0x38];
-    UnkWidgetMember() {}
-    UnkWidgetMember(const UnkWidgetMember&) {}
-};
-
 struct UnkWidget_71001fae8c {
     void** vtable_0x0;
     void* field_0x8;

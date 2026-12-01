@@ -4,6 +4,7 @@
 // layouts are placeholders.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/snd/UnkSoundSystemATK.h"
 
 using base::global::CFilePathStrId;

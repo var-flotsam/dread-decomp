@@ -8,6 +8,7 @@
 
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "types.h"

@@ -37,11 +37,11 @@ struct UnkRegistered_l14c890 {
 // An id's text as the string it was pooled from, counting the read.
 static inline const CRntString& RntText(const StrIdBase& id) {
     ++id.data->reads;
-    return *reinterpret_cast<const CRntString*>(&id.data->text);
+    return id.data->string;
 }
 static inline const CRntString& RntText(const CFilePathStrId& id) {
     ++id.data->reads;
-    return *reinterpret_cast<const CRntString*>(&id.data->text);
+    return id.data->string;
 }
 
 // Ids built out of line from a pooled string's text (fn_7100000850, fn_710001a270).

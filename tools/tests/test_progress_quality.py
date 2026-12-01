@@ -56,6 +56,15 @@ class Quality(unittest.TestCase):
         self.assertTrue(set(progress.STEERING) <= set(fakematch.KINDS))
         self.assertNotIn("untyped-store", progress.STEERING)     # block copies and bit casts are ordinary source
 
+    def test_an_alias_a_source_sets_names_the_function_it_stands_for(self):
+        # a constructor the cache knows by its address's name: its steering form counts under the alias
+        text = ('extern "C" void fn_71000166c8() __attribute__((alias("_ZN4base6global14CFilePathStrIdC2EPKcb")));\n'
+                "void fn_7100100000(Foo*)\n    __attribute__((alias(\"_ZN3FooD2Ev\")));\n"
+                "void Plain() __attribute__((noinline));\n")
+        self.assertEqual(progress.aliases(text), {"fn_71000166c8": "_ZN4base6global14CFilePathStrIdC2EPKcb",
+                                                  "fn_7100100000": "_ZN3FooD2Ev"})
+        self.assertEqual(progress.aliases("void f() {}\n"), {})
+
 
 if __name__ == "__main__":
     unittest.main()

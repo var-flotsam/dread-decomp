@@ -3,6 +3,7 @@
 // value is not a string id, or the class has no function by that name. Names and layouts are
 // placeholders.
 #include "base/global/CStrId.h"
+#include "base/global/StrIdInline.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"

@@ -11,6 +11,7 @@ using base::reflection::CFunction;
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/TypeObject.h"
+#include "base/global/StrIdInline.h"
 namespace base::core { class CAssetLink; }
 template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }

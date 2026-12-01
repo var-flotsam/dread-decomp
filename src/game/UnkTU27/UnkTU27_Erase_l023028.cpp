@@ -74,7 +74,7 @@ UnkRegistryEntry_l023028* fn_7100023028(char* array, void* it) {
     if (self->count - 1 != index) {
         new (&self->values[index]) UnkRegistryEntry_l023028(static_cast<UnkRegistryEntry_l023028&&>(self->values[self->count - 1]));
         fn_7100020164(reinterpret_cast<char*>(&self->values[self->count - 1]));
-        CStrId::MoveConstructReloading(&self->keys[index], self->keys[self->count - 1]);
+        CStrId::MoveConstruct(&self->keys[index], self->keys[self->count - 1]);
         self->keys[self->count - 1].Reset();
     }
     --self->count;
