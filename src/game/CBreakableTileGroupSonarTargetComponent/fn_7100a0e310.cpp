@@ -93,9 +93,12 @@ void fn_7100a0e310(UnkBreakableTileGroupSonarTarget_la0e310* self, const CVector
         UnkTile_la0e310* tile = reinterpret_cast<UnkTile_la0e310*>(fn_7100ca1ea8(group, i));
         if (!tile || tile->field_0x38 != 0)
             continue;
-        f32 dx = point->x - (tile->x + 50.0f);
-        f32 dy = point->y - (tile->y + 50.0f);
-        if (dx * dx + dy * dy > range_sq)
+        f32 x = tile->x;
+        f32 y = tile->y;
+        CVector2D centre = {x + 50.0f, y + 50.0f};
+        f32 dx = point->x - centre.x;
+        f32 dy = point->y - centre.y;
+        if (!(dx * dx + dy * dy <= range_sq))
             continue;
         UnkTileMarker_la0e310* marker = FindMarker(shown, tile);
         if (!marker) {
@@ -104,9 +107,10 @@ void fn_7100a0e310(UnkBreakableTileGroupSonarTarget_la0e310* self, const CVector
             g_unk_71727436c0.free--;
             marker = static_cast<UnkTileMarker_la0e310*>(
                 fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(g_unk_71727436c0.allocator)));
+            void* owner = g_unk_71727436b8;
             UnkCallback_la0e310 on_a = {self, fn_7100a0e69c};
             UnkCallback_la0e310 on_b = {self, fn_7100a0e71c};
-            fn_7100a0ea10(marker, tile, g_unk_71727436b8, &on_a, &on_b);
+            fn_7100a0ea10(marker, tile, owner, &on_a, &on_b);
             if (!marker)
                 continue;
         }
