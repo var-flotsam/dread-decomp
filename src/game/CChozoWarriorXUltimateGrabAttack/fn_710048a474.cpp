@@ -8,6 +8,7 @@
 #include "game/CChozoWarriorXAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayerObject.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -17,17 +18,6 @@ struct UnkObject_710048a474 {
     void** vtable;
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkObject_710048a474*)>(vtable[0])(this); }
     bool vf_0x2d8() { return reinterpret_cast<bool (*)(UnkObject_710048a474*)>(vtable[0x5b])(this); }
-};
-
-struct UnkPlayerObject {
-    void** vtable;
-    u8 pad_0x8[0x48];
-    f32 field_0x50;
-    f32 field_0x54;
-    void vf_0x180(u32 a, u32 b) { reinterpret_cast<void (*)(UnkPlayerObject*, u32, u32)>(vtable[0x30])(this, a, b); }
-    void vf_0x168(u32 mode, f32 rate) {
-        reinterpret_cast<void (*)(UnkPlayerObject*, u32, f32)>(vtable[0x2d])(this, mode, rate);
-    }
 };
 
 using UnkAttack = UnkAnimationComponent;
