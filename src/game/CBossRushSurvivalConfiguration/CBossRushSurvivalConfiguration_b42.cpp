@@ -17,7 +17,7 @@ struct UnkSurvivalArray_b42a3 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Init() {
+    void Init() {
         data = nullptr;
         count = 0;
         capacity = 0;
@@ -29,7 +29,7 @@ struct UnkSurvivalArray_b42a3 {
     }
 
     // Takes the other's storage and settings, leaving it empty.
-    __attribute__((always_inline)) void MoveFrom(UnkSurvivalArray_b42a3& other) {
+    void MoveFrom(UnkSurvivalArray_b42a3& other) {
         data = other.data;
         // The count and the capacity are copied as one word.
         __builtin_memcpy(&count, &other.count, sizeof(count) + sizeof(capacity));

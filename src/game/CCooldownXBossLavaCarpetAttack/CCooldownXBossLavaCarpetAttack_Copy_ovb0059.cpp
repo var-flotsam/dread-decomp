@@ -28,7 +28,7 @@ struct UnkLavaCarpetAttack_ovb0059 {
     u8 field_0xa0[0x138];
     u32 count_0x1d8;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a3e5b8 + 2;
         count_0x1d8 = 0;
         fn_7100d62bd8(field_0xa0);

@@ -42,7 +42,7 @@ struct UnkAnim_ovb0010 {
     UnkActionSetMap** sets;
     u32 count;
 
-    __attribute__((always_inline)) void* Lookup(const u64& key1, const u64& key2) {
+    void* Lookup(const u64& key1, const u64& key2) {
         void* r = nullptr;
         UnkActionSetMap** it = sets;
         UnkActionSetMap** end = it + count;

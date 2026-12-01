@@ -24,7 +24,7 @@ struct UnkResult_0x18_aia {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) T* PickArg_aia(UnkValueSource_aia* src) {
+static inline T* PickArg_aia(UnkValueSource_aia* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return static_cast<T*>(src->holder);
     return reinterpret_cast<T*>(src);
@@ -46,7 +46,7 @@ struct UnkAimInvalidAnglesTrackOwner_aia {
     UnkAimInvalidAnglesTrack_aia* target;
 };
 
-static inline __attribute__((always_inline)) void SetAngle_aia(UnkAimAngle_aia* angle, f32 degrees) {
+static inline void SetAngle_aia(UnkAimAngle_aia* angle, f32 degrees) {
     angle->degrees = degrees;
     angle->radians = static_cast<f32>(static_cast<double>(degrees) * 3.141592653589793 / 180.0);
 }

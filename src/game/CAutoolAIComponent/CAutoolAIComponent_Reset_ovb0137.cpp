@@ -126,7 +126,7 @@ struct UnkAutoolRefSlot_ovb0137 {
         base::UnkRefCounted* ptr;
     };
 
-    __attribute__((always_inline)) void Assign(base::UnkRefCounted* p) {
+    void Assign(base::UnkRefCounted* p) {
         if (p) {
             ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
@@ -136,7 +136,7 @@ struct UnkAutoolRefSlot_ovb0137 {
             ptr = p;
         }
     }
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (base::UnkRefCounted* old = ptr) {
             if (--old->ref_count == 0)
                 delete old;

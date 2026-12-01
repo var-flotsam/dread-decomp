@@ -33,7 +33,7 @@ struct UnkAIIdLists_b41a3 {
 
 void* CLogicPathComponent_FindById(const CStrId* id);
 
-static inline __attribute__((always_inline)) void Append_b41a3(UnkIdList_b41a3* list, const CStrId* id) {
+static inline void Append_b41a3(UnkIdList_b41a3* list, const CStrId* id) {
     new (&list->ids[list->count]) CStrId(*id);
     ++list->count;
 }

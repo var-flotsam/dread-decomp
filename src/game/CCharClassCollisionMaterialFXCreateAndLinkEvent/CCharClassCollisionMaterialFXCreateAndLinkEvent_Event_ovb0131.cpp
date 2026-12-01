@@ -40,7 +40,7 @@ template <StringPool** Pool>
 struct UnkCopiedId_ovb0131 {
     StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkCopiedId_ovb0131& operator=(const UnkCopiedId_ovb0131& other) {
+    UnkCopiedId_ovb0131& operator=(const UnkCopiedId_ovb0131& other) {
         if (data != other.data) {
             StringPoolEntry* d = other.data;
             StringPool* pool = *Pool;

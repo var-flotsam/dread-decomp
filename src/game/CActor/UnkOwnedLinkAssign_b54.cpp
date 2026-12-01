@@ -49,7 +49,7 @@ struct UnkOwnedLink_b54a1 {
     }
 
     // Drops what the link holds (a switch on the state).
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             Release();
@@ -61,7 +61,7 @@ struct UnkOwnedLink_b54a1 {
 
     // The same written as a chain of tests (it keeps the two paths of Assign apart, as in the
     // original), then points the link at `o`.
-    __attribute__((always_inline)) void Set(UnkOwnedObject_b54a1* o) {
+    void Set(UnkOwnedObject_b54a1* o) {
         if (state == 2) {
             state = 0;
         } else if (state == 1) {

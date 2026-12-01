@@ -28,7 +28,7 @@ struct UnkIdArrayIter_b56 {
     UnkIdArrayIter_b56() {}
     ~UnkIdArrayIter_b56() {}
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.items.Free();
@@ -47,7 +47,7 @@ struct UnkIdArrayListOwner_b56 {
     u8* head;
 };
 
-__attribute__((always_inline)) inline void UnkIdArrayListAt_b56(u8* node, UnkListIter_b55<0>* out) {
+inline inline void UnkIdArrayListAt_b56(u8* node, UnkListIter_b55<0>* out) {
     UnkIdArrayIter_b56 it;
     it.node = node;
     it.state = 0;

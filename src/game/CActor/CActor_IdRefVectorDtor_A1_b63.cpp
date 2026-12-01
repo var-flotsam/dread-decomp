@@ -31,7 +31,7 @@ struct UnkIdRefVector_A1_b63 {
     base::global::CRntVector<UnkRefPtr_A1_b63> items;
 
     // (CRntVector::Free with a 64-bit index.)
-    __attribute__((always_inline)) ~UnkIdRefVector_A1_b63() {
+    inline ~UnkIdRefVector_A1_b63() {
         if (items.data) {
             for (u64 i = 0; i < items.count; ++i)
                 items.data[i].~UnkRefPtr_A1_b63();

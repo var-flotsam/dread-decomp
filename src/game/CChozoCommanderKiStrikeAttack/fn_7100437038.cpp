@@ -21,7 +21,7 @@ struct UnkRecord_437038 {
     u8 field_0x84;
 };
 
-__attribute__((always_inline)) static inline void Assign(UnkRecord_437038* self, const UnkRecord_437038* other) {
+inline static inline void Assign(UnkRecord_437038* self, const UnkRecord_437038* other) {
     if (self == other)
         return;
     u64 a0 = other->field_0x8[0], a1 = other->field_0x8[1];
