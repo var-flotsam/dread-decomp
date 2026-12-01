@@ -539,7 +539,7 @@ def registers_only(src: Path) -> list[str]:
     codes = {f.symbol: f.code for f in funcs}
     results, _, _, _ = check.diff_with_targets(funcs, _state["orig"], _state["by_name"])
     return [f"{r.address:x}" for r in results if not r.bytes_match
-            and asmdiff.classify(_state["orig"].function(r.address), codes[r.symbol]).startswith("registers")]
+            and asmdiff.same_instructions(asmdiff.classify(_state["orig"].function(r.address), codes[r.symbol]))]
 
 
 def run(job: tuple) -> dict:

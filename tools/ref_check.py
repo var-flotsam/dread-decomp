@@ -319,7 +319,7 @@ def failing(row: dict, minor_note: str | None = None) -> list[dict]:
     for f in row["findings"]:
         if f["kind"] == "near":
             continue
-        if f["kind"] == "slot" or row["difference"] == "registers":
+        if f["kind"] == "slot" or row["difference"] in ("registers", "order"):
             out.append(f)
         elif minor_note is not None and not named(f["key"], minor_note):
             out.append(f)
@@ -388,7 +388,7 @@ def main() -> int:
     bad = [o for o in out if o["findings"]]
     order = {"slot": 0, "call": 1, "global": 2, "near": 3}
     for o in sorted(out, key=lambda o: (min((order[f["kind"]] for f in o["findings"]), default=9),
-                                        o["difference"] != "registers", o["file"])):
+                                        o["difference"] not in ("registers", "order"), o["file"])):
         if not o["findings"] and not args.all:
             continue
         print(f"{o['address']}  {o['difference']:10}  {o['file']}  {o['function']}")
