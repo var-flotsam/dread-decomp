@@ -9,7 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The root's list of keys at +0xca8, as far as the two functions below use it: a linked list of
@@ -34,8 +34,8 @@ struct UnkGuiRoot {
     UnkGuiDisplayObject* menu;
     u8 unk_0x70[0x148];
     u8 field_0x1b8[0x78];  // a list of focus links (fn_71011b77e8 adds to it)
-    UnkWeakHandle* field_0x230;  // the focus: the weak handle of the focused object (its target is at +0x10)
-    UnkWeakHandle* field_0x238;  // the handle of the object fn_71011b6bbc checks the new focus against
+    WeakHandle* field_0x230;  // the focus: the weak handle of the focused object (its target is at +0x10)
+    WeakHandle* field_0x238;  // the handle of the object fn_71011b6bbc checks the new focus against
     u8 unk_0x240[0xa68];
     UnkGuiKeyList field_0xca8;
 };

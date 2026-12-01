@@ -41,5 +41,5 @@ void fn_7100a1a8cc(void* self) {
     InitList(self, 0x3b8);
     InitList(self, 0x3f8);
     At<bool>(self, 0x438) = false;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

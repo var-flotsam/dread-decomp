@@ -10,7 +10,7 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -47,7 +47,7 @@ struct UnkShotRecord10_lecc424 {
 
 struct UnkShotLock_lecc424 {
     u8 pad_0x0[0x680];
-    UnkWeakHandle* target;  // 0x680
+    WeakHandle* target;  // 0x680
 };
 
 struct UnkShotSource_lecc424 : UnkWeakTarget {
@@ -77,9 +77,9 @@ struct UnkShot_lecc424 {
     UnkRefObject* field_0x28;
     UnkRefObject* field_0x30;
     u8 pad_0x38[0x30];
-    UnkWeakHandle* shooter;  // 0x68
-    UnkWeakHandle* source;   // 0x70
-    UnkWeakHandle* target;  // 0x78
+    WeakHandle* shooter;  // 0x68
+    WeakHandle* source;   // 0x70
+    WeakHandle* target;  // 0x78
     void* field_0x80;
     f32 speed;  // 0x88
     u8 pad_0x8c[0x4];
@@ -142,7 +142,7 @@ void fn_7100ecc424(UnkShot_lecc424* self, const UnkShotParams_lecc424* params, U
     if (params->field_0x5) {
         self->flags |= 0x100;
         // The weak reference's assignment: the handle of what the lock's target refers to.
-        UnkWeakHandle** other = &source->lock->target;
+        WeakHandle** other = &source->lock->target;
         if (&self->target != other) {
             if (UnkWeakTarget* target = *other ? (*other)->target : nullptr)
                 AssignRef(&self->target, GetWeakHandle(target));

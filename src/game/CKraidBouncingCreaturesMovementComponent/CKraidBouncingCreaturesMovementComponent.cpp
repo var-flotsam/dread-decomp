@@ -35,5 +35,5 @@ void fn_7100605fe8(UnkKraidBouncingCreaturesMovement* self) {
     self->field_0x5e8 = 0;
     self->field_0x5f0 = 0;
     self->field_0x5f8 = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

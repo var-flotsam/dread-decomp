@@ -6,7 +6,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2739.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern char* g_unk_71726b2398;
@@ -69,9 +69,9 @@ static inline UnkModelManager* ModelManager() {
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l189cdc {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l189cdc(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_l189cdc(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }

@@ -8,7 +8,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkAnimationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkAction_710107f0a0 {
     u8 pad_0x0[0x28];

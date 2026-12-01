@@ -19,7 +19,7 @@
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "types.h"
 
@@ -143,10 +143,10 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
         link->context = self;
         link->callback = fn_71004385ac;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-        if (UnkWeakHandle* handle = self->handle.handle) {
+        if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
-            if (UnkWeakHandle* p = self->handle.handle) {
+            if (WeakHandle* p = self->handle.handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 self->handle.handle = nullptr;

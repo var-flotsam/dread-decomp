@@ -12,7 +12,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -53,7 +53,7 @@ struct UnkLandWave_l482aec {
     f32 field_0x134;
     bool field_0x138;
     u8 pad_0x139[0x4f];
-    UnkWeakHandle* owner;  // 0x188
+    WeakHandle* owner;  // 0x188
     u8 pad_0x190[0x20];
     CStrId field_0x1b0;
     u8 pad_0x1b8[0x10];
@@ -77,9 +77,9 @@ f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkChozoWarriorAI_b66a2* self);
 
 // A counted reference to a weak handle.
 struct UnkHandleRef_l482aec {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l482aec(UnkWeakHandle* h) : handle(nullptr) { AssignRef(&handle, h); }
+    explicit UnkHandleRef_l482aec(WeakHandle* h) : handle(nullptr) { AssignRef(&handle, h); }
     ~UnkHandleRef_l482aec() {
         if (handle) {
             if (--handle->ref_count == 0)

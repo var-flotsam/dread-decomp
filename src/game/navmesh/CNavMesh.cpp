@@ -712,7 +712,7 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
 #include "base/global/CStrId.h"
 #include "game/UnkObject_0x100.h"
 #include "game_s2/UnkOwnedList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 
@@ -990,7 +990,7 @@ UnkNavMeshItem* fn_7100279dd4(base::global::CRntVector<UnkNavMeshItem>* self, u3
 // value.
 struct UnkNavLoadEntry {
     CStrId key;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u32 value;
 
     UnkNavLoadEntry(const CStrId& key_, u32 value_) : key(key_), handle(nullptr), value(value_) {}
@@ -1000,7 +1000,7 @@ struct UnkNavLoadEntry {
         value = other.value;
     }
     ~UnkNavLoadEntry() {
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (--h->ref_count == 0)
                 h->vf_0x10();
         }

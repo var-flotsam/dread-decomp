@@ -5,7 +5,7 @@
 #include "base/UnkTimedCurve.h"
 #include "game/CComponent.h"
 #include "game/CFloatingPropActingComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "../../game_s7/UnkPropBagS7.h"
 
@@ -13,7 +13,7 @@ struct UnkParent;
 
 struct UnkFloatingProp_b50 {
     u8 pad_0x0[0x40];
-    UnkWeakHandle* handle;  // 0x40
+    WeakHandle* handle;  // 0x40
     UnkTimedCurve curve;    // 0x48
 };
 

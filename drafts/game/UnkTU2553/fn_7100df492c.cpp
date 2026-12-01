@@ -8,7 +8,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -91,7 +91,7 @@ inline const CStrId& Kind_AUDIO() {
 struct UnkPlayerOwner_df492c {
     u8 pad_0x0[0x38];
     u8 field_0x38[0x29b8 - 0x38];  // what is told when the player changes
-    UnkWeakHandle* player;
+    WeakHandle* player;
 };
 
 static inline UnkWeakTarget* Player(UnkPlayerOwner_df492c* self) {

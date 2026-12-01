@@ -3,7 +3,7 @@
 // to, the two slots are assigned by fn_71002a5d1c and the list at +0x100 by fn_71000cf3b4.
 // Names and layouts are placeholders.
 #include "game/UnkAssignedSlot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 template <class T>
@@ -73,7 +73,7 @@ struct UnkSpitRecord_3f3e04 {
     UnkSpitPair_3f3e04 field_0x28;
     u64 field_0x38;  // not copied by the assignment
     UnkSpitPair_3f3e04 field_0x40;
-    UnkWeakHandle* field_0x50;  // a weak reference
+    WeakHandle* field_0x50;  // a weak reference
     UnkSpitVec3_3f3e04 field_0x58;
     UnkSpitVec3_3f3e04 field_0x64;
     UnkSpitVec3_3f3e04 field_0x70;
@@ -82,7 +82,7 @@ struct UnkSpitRecord_3f3e04 {
     UnkSpitAim_3f3e04 field_0x88;
     UnkSpitWords_3f3e04 field_0xd0;
     UnkSpitVec3_3f3e04 field_0xec;
-    UnkWeakHandle* field_0xf8;  // a weak reference
+    WeakHandle* field_0xf8;  // a weak reference
     UnkSpitList_3f3e04 field_0x100;
 };
 static_assert(__builtin_offsetof(UnkSpitRecord_3f3e04, field_0x40) == 0x40, "layout");

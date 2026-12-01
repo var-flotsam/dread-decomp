@@ -13,7 +13,7 @@
 #include "game/UnkXformNode.h"
 #include "game/animtree/CLayerNode.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -116,7 +116,7 @@ struct UnkAutsniperAI_l3da7a4 {
     u32 field_0x27258;
     u8 pad_0x2725c[4];
     UnkAutsniperLink_l3da7a4 link;   // 0x27260
-    UnkWeakHandle* handle;           // 0x27278
+    WeakHandle* handle;           // 0x27278
 };
 static_assert(__builtin_offsetof(UnkAutsniperAI_l3da7a4, handle) == 0x27278, "layout");
 
@@ -189,11 +189,11 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
         link->callback.object = self;
         link->callback.function = reinterpret_cast<void*>(fn_71003db714);
         UnkActorTarget* target = self->owner->animation;
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (handle->target)
                 fn_710117b3f0(handle->target, link);
-            if (UnkWeakHandle* old = self->handle) {
-                UnkWeakHandle* held = old;
+            if (WeakHandle* old = self->handle) {
+                WeakHandle* held = old;
                 if (--held->ref_count == 0)
                     held->vf_0x10();
                 self->handle = nullptr;

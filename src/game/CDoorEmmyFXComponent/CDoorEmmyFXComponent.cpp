@@ -41,5 +41,5 @@ void fn_71007b7024(UnkDoorEmmyFXComponent* self) {
     self->field_0x120 = 0;
     self->field_0x128 = 0;
     self->field_0x130 = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

@@ -18,7 +18,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2656.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 
@@ -98,7 +98,7 @@ struct UnkUsable_laa1b08 {
     u8 pad_0x8[0x10];
     void* field_0x18;  // what the linked cutscene is looked up from
     u8 pad_0x20[0xe8 - 0x20];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x100 - 0xf0];
     UnkSmMachine_A5_b73 machine;  // 0x100
 };

@@ -17,7 +17,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -112,7 +112,7 @@ struct UnkMeleeAim_l352b14 {
     u8 pad_0x0[0x30];
     UnkMeleeOwner_l352b14* owner;  // 0x30
     u8 pad_0x38[0x648];
-    UnkWeakHandle* target;  // 0x680
+    WeakHandle* target;  // 0x680
 
     UnkMeleeEntity_l352b14* TargetEntity() { return reinterpret_cast<UnkMeleeEntity_l352b14*>(target->target); }
     // The unit direction from the owner to the target.
@@ -148,7 +148,7 @@ void fn_7100352b14(void* body_field, UnkActor* owner, u32 flag) {
     if (!owner || !reinterpret_cast<UnkMeleeSource_l352b14*>(owner)->field_0x1b8)
         return;
     AssignRef(&self->target, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(owner)));
-    UnkWeakHandle* handle = self->target;
+    WeakHandle* handle = self->target;
     if (!handle || !handle->target)
         return;
     UnkMelee_l352b14* melee = reinterpret_cast<UnkMeleeTargetEntity_l352b14*>(handle->target)->melee;

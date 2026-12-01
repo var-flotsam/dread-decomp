@@ -7,16 +7,16 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100decc8c(UnkGameManager* self);
 
 struct UnkHandleNode_l19818c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkHandleNode_l19818c* next;
 
-    explicit UnkHandleNode_l19818c(UnkWeakHandle* h) : handle(nullptr) {
+    explicit UnkHandleNode_l19818c(WeakHandle* h) : handle(nullptr) {
         AssignRef(&handle, h);
         next = nullptr;
     }
@@ -24,9 +24,9 @@ struct UnkHandleNode_l19818c {
 
 // A counted reference held while it is in use.
 struct UnkHandleRef_l19818c {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 
-    explicit UnkHandleRef_l19818c(UnkWeakHandle* handle) : p(handle) {
+    explicit UnkHandleRef_l19818c(WeakHandle* handle) : p(handle) {
         if (p)
             ++p->ref_count;
     }
@@ -59,7 +59,7 @@ struct UnkHandleList_l19818c {
     void Clear() {
         for (UnkHandleNode_l19818c* node = list.head; node;) {
             UnkHandleNode_l19818c* next = node->next;
-            if (UnkWeakHandle* handle = node->handle) {
+            if (WeakHandle* handle = node->handle) {
                 if (--handle->ref_count == 0)
                     handle->vf_0x10();
             }
@@ -82,7 +82,7 @@ struct UnkCutsceneManager_l19818c {
 void fn_710119818c(UnkCutsceneManager_l19818c* self) {
     fn_7100decc8c(g_unk_7101d47310);
     for (UnkHandleNode_l19818c* node = self->pending.list.head; node; node = node->next) {
-        UnkWeakHandle* pending = node->handle;
+        WeakHandle* pending = node->handle;
         if (!pending || !pending->target)
             continue;
         UnkWeakTarget* target = pending->target;

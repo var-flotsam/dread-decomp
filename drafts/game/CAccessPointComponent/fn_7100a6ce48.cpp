@@ -13,7 +13,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -127,7 +127,7 @@ struct UnkAp_la6ce48 {
     void** listener_vtable;  // 0x878
     u64 field_0x880;
     u64 field_0x888;
-    UnkWeakHandle* listener_link;  // 0x890
+    WeakHandle* listener_link;  // 0x890
     CRntVector<UnkApEntry_la6ce48> listener_items;  // 0x898
     CRntVector<CStrId> list;  // 0x8c0
     u8 pad_0x8e8[0x928 - 0x8e8];
@@ -169,7 +169,7 @@ void fn_7100a6ce48(UnkAp_la6ce48* self) {
     self->listener_items.Free();
 
     self->listener_vtable = g_unk_7101a22d48 + 2;
-    if (UnkWeakHandle* link = self->listener_link) {
+    if (WeakHandle* link = self->listener_link) {
         if (UnkWeakTarget* target = link->target) {
             fn_710117b3f0(target, &self->listener_vtable);
             link = self->listener_link;

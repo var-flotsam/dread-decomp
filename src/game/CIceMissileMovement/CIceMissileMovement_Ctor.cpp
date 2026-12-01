@@ -23,5 +23,5 @@ void fn_7100ab4a60(UnkIceMissileMovement* self) {
     self->vtable = g_unk_7101a95730 + 2;
     self->field_0x620 = true;
     self->field_0x448 = 0x18;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

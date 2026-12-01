@@ -10,7 +10,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU883.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLifeBase_A5_b63;
@@ -49,15 +49,15 @@ struct UnkItemLife_l8e1cbc {
     UnkItemLifeOwner_l8e1cbc* owner;  // 0x30
     u8 pad_0x38[0x318 - 0x38];
     UnkItemLifeListener_l8e1cbc listener;  // 0x318
-    UnkWeakHandle* handle;                 // 0x330, what the listener is hooked up to
+    WeakHandle* handle;                 // 0x330, what the listener is hooked up to
     UnkHitInfo_A5_b63* info;               // 0x338
 
     // Unhooks the listener from the target of its handle and drops the handle.
     void Unhook() {
-        if (UnkWeakHandle* h = handle) {
+        if (WeakHandle* h = handle) {
             if (UnkWeakTarget* target = h->target)
                 fn_710117b3f0(target, &listener);
-            if (UnkWeakHandle* p = handle) {
+            if (WeakHandle* p = handle) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 handle = nullptr;

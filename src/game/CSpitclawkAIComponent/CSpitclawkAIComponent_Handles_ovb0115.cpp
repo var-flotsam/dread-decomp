@@ -3,11 +3,11 @@
 // released and the array emptied. Names and layouts are placeholders.
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSpitclawkHandles_ovb0115 {
-    UnkWeakHandle** data;
+    WeakHandle** data;
     u32 count;
 };
 
@@ -18,8 +18,8 @@ struct UnkSpitclawkAI_ovb0115 {
 
 // Lets each handle's object go (a temporary reference held around the call), then releases them all.
 static inline void ClearHandles(UnkSpitclawkHandles_ovb0115* handles) {
-    for (UnkWeakHandle** it = handles->data, **end = handles->data + handles->count; it != end; ++it) {
-        UnkWeakHandle* handle = *it;
+    for (WeakHandle** it = handles->data, **end = handles->data + handles->count; it != end; ++it) {
+        WeakHandle* handle = *it;
         if (!handle)
             continue;
         ++handle->ref_count;
@@ -29,7 +29,7 @@ static inline void ClearHandles(UnkSpitclawkHandles_ovb0115* handles) {
             handle->vf_0x10();
     }
     for (u64 i = 0; i < handles->count; ++i) {
-        if (UnkWeakHandle* handle = handles->data[i]) {
+        if (WeakHandle* handle = handles->data[i]) {
             if (--handle->ref_count == 0)
                 handle->vf_0x10();
         }

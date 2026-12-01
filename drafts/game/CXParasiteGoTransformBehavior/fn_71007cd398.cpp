@@ -5,7 +5,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/CSpawnPointComponent.h"
 #include "base/UnkPooledStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkGoTransformBehavior_71007cd398 {
     u8 pad_0x0[0x20];
@@ -14,7 +14,7 @@ struct UnkGoTransformBehavior_71007cd398 {
 
 struct UnkSmartObject_71007cd398 {
     u8 pad_0x0[0x40];
-    UnkWeakHandle* field_0x40;  // 0x40
+    WeakHandle* field_0x40;  // 0x40
 };
 
 struct UnkNamedTarget_71007cd398 : UnkWeakTarget {
@@ -23,7 +23,7 @@ struct UnkNamedTarget_71007cd398 : UnkWeakTarget {
 };
 
 // What a weak handle refers to, or null.
-static inline UnkWeakTarget* GetTarget_71007cd398(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* GetTarget_71007cd398(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

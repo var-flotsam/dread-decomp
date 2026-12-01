@@ -36,7 +36,7 @@ static inline UnkActor* Target(CGameLink<CActor>& link) {
 
 // The object found by fn_710112c4d8, or null.
 static inline UnkActor* Found(CSpawnPointComponent* self) {
-    UnkWeakHandle* handle = self->field_0x380;
+    WeakHandle* handle = self->field_0x380;
     return reinterpret_cast<UnkActor*>(handle ? handle->target : nullptr);
 }
 

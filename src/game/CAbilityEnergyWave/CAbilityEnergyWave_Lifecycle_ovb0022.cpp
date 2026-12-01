@@ -146,7 +146,7 @@ void fn_71002fd4b0(CAbilityComponent* self) {
             (*it)->Virtual(0x10);
     self->abilities.count = 0;
     self->field_0xf8.Reset();
-    if (UnkWeakHandle* life = self->life) {
+    if (WeakHandle* life = self->life) {
         if (--life->ref_count == 0)
             life->vf_0x10();
     }

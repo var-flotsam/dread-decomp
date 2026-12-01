@@ -14,7 +14,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -60,7 +60,7 @@ struct UnkLavaCarpet_b62a2 {
     UnkActor* owner;
     u8 pad_0x10[0x70 - 0x10];
     u8 link[0x18];  // 0x70
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
     u8 pad_0x90[0x1d8 - 0x90];
     u32 count;
     UnkCarpetEntry_b62a2 entries[30];
@@ -73,7 +73,7 @@ static_assert(__builtin_offsetof(UnkLavaCarpet_b62a2, field_0x785) == 0x785, "la
 
 void fn_71004c4fac(UnkLavaCarpet_b62a2* self) {
     fn_71004c196c(reinterpret_cast<UnkCooldownXBossAttack_b62a2*>(self));
-    if (UnkWeakHandle* handle = self->field_0x88) {
+    if (WeakHandle* handle = self->field_0x88) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->field_0x88);

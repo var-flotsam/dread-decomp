@@ -10,7 +10,7 @@
 #include "game/UnkTU1449.h"
 #include "game/UnkTU1452.h"
 #include "game/UnkTU1454.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The common base: a vtable and a member at +0x18 (0x30 bytes).

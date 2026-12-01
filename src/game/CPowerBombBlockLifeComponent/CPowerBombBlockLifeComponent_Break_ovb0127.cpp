@@ -17,7 +17,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A listener holding a counted link to what it listens to; on destruction it detaches itself from
@@ -25,12 +25,12 @@
 struct UnkPowerBombListener_ovb0127 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 
     template <class F>
     __attribute__((always_inline)) void Destroy(void** vt, F detach) {
         vtable = vt;
-        if (UnkWeakHandle* l = link) {
+        if (WeakHandle* l = link) {
             bool held = true;
             if (UnkWeakTarget* target = l->target) {
                 detach(target, this);

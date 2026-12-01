@@ -33,5 +33,5 @@ void fn_71002e89a8(UnkSamusLegsBoneControl* self) {
     self->index = -1;
     for (f32& v : self->field_0xac)
         v = 0.0f;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

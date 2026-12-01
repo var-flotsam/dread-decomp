@@ -13,13 +13,17 @@ extern void* g_unk_7101a209e0[];
 
 struct UnkWeakTarget;
 
-struct UnkWeakHandle : UnkRefObject {
+// The weak handle of an object (the name is inferred): a counted block that points back at the object,
+// held by the object (CGameObject's at +0x8, CGameObject::weak_handle; its slot 5, fn_7100233f40, returns
+// where it is) and by whoever keeps a weak reference to it. The object's destructor (CGameObject's,
+// fn_7101043934) clears `target` and drops its own count, so references that outlive the object see null.
+struct WeakHandle : UnkRefObject {
     UnkWeakTarget* target;
 };
 
 // A slot that refers to an object through its weak handle (fn_7100316018 fills it).
 struct UnkWeakRef {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 // An object that can be pointed at through a weak handle.
@@ -29,7 +33,7 @@ struct UnkWeakTarget {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkWeakHandle** vf_0x28();  // the object's weak handle slot
+    virtual WeakHandle** vf_0x28();  // the object's weak handle slot
 };
 
 // Removes `link` from the list at +0x438 of `target` (it forwards to fn_710117eb1c; the listeners
@@ -60,13 +64,13 @@ static inline void ResetRef(T** slot) {
 }
 
 // The weak handle of `target`, created on first use.
-__attribute__((always_inline)) static inline UnkWeakHandle* GetWeakHandle(UnkWeakTarget* target) {
-    UnkWeakHandle** slot = target->vf_0x28();
+__attribute__((always_inline)) static inline WeakHandle* GetWeakHandle(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
     if (!slot)
         return nullptr;
-    UnkWeakHandle* handle = *slot;
+    WeakHandle* handle = *slot;
     if (!handle) {
-        handle = static_cast<UnkWeakHandle*>(fn_71000839a0(0x18, 0x3e));
+        handle = static_cast<WeakHandle*>(fn_71000839a0(0x18, 0x3e));
         *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
         handle->ref_count = 0;
         handle->target = target;
@@ -77,9 +81,9 @@ __attribute__((always_inline)) static inline UnkWeakHandle* GetWeakHandle(UnkWea
 
 // Makes `slot` refer to the weak handle of whatever `other` refers to (nothing when it refers to
 // nothing or the target has no handle slot).
-static inline void CopyWeakRef(UnkWeakHandle** slot, UnkWeakHandle* other) {
+static inline void CopyWeakRef(WeakHandle** slot, WeakHandle* other) {
     UnkWeakTarget* target = other ? other->target : nullptr;
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(slot, handle);
 }
 
