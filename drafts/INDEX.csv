@@ -1029,7 +1029,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71006e2598,1540,drafts/game/UnkTU1095/fn_71006e2598.cpp,calls,25.2,175,lean-fam0a,81% only with flatten (CRntVector<UnkVec3f>::PushBackCopy x2 and EraseAt must inline); without it both pushes
 0x71006e2b9c,716,drafts/game/UnkTU1095/fn_71006e2b9c.cpp,operations,54.1,81,lean-r2ki,8 extra bytes: a branch target shifts early (around the 0x30-key path); node-matrix translation copy wants loc
 0x71006e2e6c,1652,drafts/game/UnkTU1095/fn_71006e2e6c.cpp,control flow,11.9,362,sib-cloud-1,dt spilled early in original (stur s8) shifts everything; register allocation/scheduling of float math differs
-0x71006e640c,2308,drafts/game/UnkTU1102/fn_71006e640c.cpp,registers or order,99.1,5,sib-cloud-a,only add operand order (w9;w8 vs w8;w9) in 5 grow-calls
 0x71006e6ee0,1300,drafts/game/UnkTU1102/fn_71006e6ee0.cpp,control flow,7.7,298,lean-fam0a,original reloads self->owner after byte stores (0x3b0; shape 0x114) that ours keeps in a register; ALIAS line
 0x71006e7e8c,512,drafts/game/UnkTU1102/fn_71006e7e8c.cpp,operations,76.6,30,lean-sib2,id-list remove (player +0x2b0; count +0x848; ids +0x84c): original guards the find on the byte size and keeps
 0x71006e9384,1012,drafts/game/UnkTU1102/fn_71006e9384.cpp,registers or order,99.2,2,lean-callee1,w9 vs w8 for the 0x1260 blackboard offset constant before the first section lookup
@@ -1544,7 +1543,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100a603e4,748,drafts/game/CTriggerComponent/fn_7100a603e4.cpp,control flow,25.1,138,lean-r2k,record address computed as self+count*0x18 not (self+0x64)+count*0x18; one register fewer; jumps 6 vs 7 (loop
 0x7100a63ae4,200,drafts/game/CTriggerComponent/fn_7100a63ae4.cpp,operations,34.0,31,lean-b6,unrolled loop and merged stp store pair; needs union around ptr to avoid hoisting
 0x7100a66354,1624,drafts/game/CWaterTriggerChangeComponent/fn_7100a66354.cpp,operations,9.1,365,lean-fam0a,opcodes 96% in order but score shifted: original loads the link target twice (check; then argument; CCentralUn
-0x7100a69c70,2124,drafts/game/CAccessPointCommanderComponent/fn_7100a69c70.cpp,build fails,,,sib-cloud-a,one extra branch (67 vs 66) in the inlined movement-state request / state-machine switch; 33 insns differ; KIN
 0x7100a6ce48,1380,drafts/game/CAccessPointComponent/fn_7100a6ce48.cpp,registers or order,97.1,10,lean-r2kc,store order only: state[3] binding zeroes and the 0x868/0x870 clears scheduled descending instead of ascending
 0x7100a6e354,1076,drafts/game/CAccessPointComponent/fn_7100a6e354.cpp,calls,30.7,178,sib-cloud-1,unknown 0x50-byte variant/iterator object on stack around the fallback id assign; loop unswitched on the sub-o
 0x7100a6ebc0,400,drafts/game/CAccessPointComponent/fn_7100a6ebc0.cpp,registers or order,93.0,7,lean-fam0a,ALIAS: 40% -> 93% without strict aliasing (reload of char class +0x190 after ++use_count); unit 1581 not in da

@@ -10,18 +10,17 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
+#include "game/CHydrogigaAttack.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU883.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern void* g_unk_7101a50bc0[];  // the component's vtable
-extern void* g_unk_7101a504d0[];
-extern void* g_unk_7101a505c8[];
 extern void* g_unk_7101a514b8[];
 extern void* g_unk_7101a51460[];
 

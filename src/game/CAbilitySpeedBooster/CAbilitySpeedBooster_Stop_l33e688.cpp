@@ -8,6 +8,7 @@
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
+#include "game/CAbilitySpeedBooster.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
@@ -18,8 +19,6 @@
 
 struct UnkSelf_710030c0c0;
 
-extern const u64 g_unk_7101649028;
-extern const u64 g_unk_7101649030;
 extern const u64 g_unk_7101649090;
 extern const u64 g_unk_7101649098;
 extern const u64 g_unk_71016490a0;

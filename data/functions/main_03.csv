@@ -800,7 +800,7 @@ address,size,name,name_source,subsystem,status
 0x710033e494,4,fn_710033e494,unknown,game?,O
 0x710033e498,472,fn_710033e498,unknown,game?,U
 0x710033e670,24,fn_710033e670,unknown,game?,O
-0x710033e688,2472,fn_710033e688,unknown,game?,U
+0x710033e688,2472,fn_710033e688,unknown,game?,O
 0x710033f030,8,fn_710033f030,unknown,game?,O
 0x710033f038,20,fn_710033f038,unknown,game?,O
 0x710033f04c,20,fn_710033f04c,unknown,game?,O

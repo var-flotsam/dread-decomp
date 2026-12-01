@@ -8,9 +8,13 @@
 #include "base/UnkRefHandle.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CCutsceneComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CSamusInteractMovementState/CParams.h"
+#include "game/CUsableComponent.h"
+#include "game/UnkTU2615.h"
 #include "reflected/CSamusInteractMovementState/CParams.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix4_b0233.h"
@@ -23,7 +27,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTeleporterActor_b0233;
@@ -32,23 +36,22 @@ struct UnkManager;
 struct UnkCommanderUsable_la69c70;
 struct UnkCommanderUser_la69c70;
 
-void fn_7100a6da5c(UnkCommanderUsable_la69c70* self, f32 dt);
-bool fn_7100aa1098(UnkCommanderUsable_la69c70* self, UnkWeakTarget* target);
-void fn_7100d7c828(UnkActor* self, const u64* key, bool flag);
-void fn_71007aa604(void* component);
-void fn_7100eed85c(void* self, void* key, bool a, bool b);
-void fn_7100fb790c(void* self);
-void fn_7100fb927c(void* self);
+struct UnkUsableDialog_A6_b62;
+template <u32 MachineOffset, u32 DataOffset>
+struct UnkUseStation_A6_b62;
+struct UnkUsable_A5_b73;
+struct UnkDialogState_ovb0215;
+struct UnkCutsceneComponent_b43a2;
+void fn_7100a6da5c(UnkUseStation_A6_b62<0x5e8, 0x698>* self, f32 dt);
+void fn_7100fb927c(UnkDialogState_ovb0215* self);
 extern __attribute__((visibility("hidden"))) u64 g_unk_710164b528;
 extern __attribute__((visibility("hidden"))) u64 g_unk_710164b530;
-extern __attribute__((visibility("hidden"))) char g_unk_717274eab0[];
-extern void* g_unk_717274ea80;
 
 struct UnkCutscene_la69c70 {
     u8 pad_0x0[0x200];
     u8* player;  // 0x200
 };
-void fn_71007a93cc(void* component, bool reset);
+void fn_71007a93cc(UnkCutsceneComponent_b43a2* component, bool reset);
 
 struct UnkSubArea_la69c70 {
     u8 pad_0x0[0xae0];
@@ -143,8 +146,8 @@ static inline void SendParams_la69c70(UnkMoveTarget_la69c70* movement, UnkAccess
     }
     u32* pending = &machine->pending;
     *pending = id;
-    if (!machine->busy && id <= 14)
-        SwitchState_A5_b73<15>(machine, id, machine->current);
+    if (!machine->busy && *pending <= 14)
+        SwitchState_A5_b73<15>(machine, *pending, machine->current);
 }
 
 struct UnkCommanderOwner_la69c70 {
@@ -177,7 +180,7 @@ struct UnkCommanderUsable_la69c70 {
     u8 pad_0x8[0x28];
     UnkCommanderOwner_la69c70* owner;  // 0x30
     u8 pad_0x38[0xb0];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[8];
     bool field_0xf8;
     u8 pad_0xf9[7];
@@ -199,7 +202,9 @@ static_assert(__builtin_offsetof(UnkCommanderUsable_la69c70, elapsed) == 0xa1c, 
 static_assert(__builtin_offsetof(UnkCommanderUsable_la69c70, machine2) == 0x5e8, "layout");
 
 static inline bool NearZero_la69c70(f32 v) {
-    return (v + -0.001f <= 0.0f) & (v + 0.001f >= 0.0f);
+    bool below = v + -0.001f <= 0.0f;
+    bool above = v + 0.001f >= 0.0f;
+    return above & below;
 }
 
 static inline bool OutsideEps_la69c70(f32 v) {
@@ -208,7 +213,7 @@ static inline bool OutsideEps_la69c70(f32 v) {
 
 void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
     self->elapsed += dt;
-    fn_7100a6da5c(self, dt);
+    fn_7100a6da5c(reinterpret_cast<UnkUseStation_A6_b62<0x5e8, 0x698>*>(self), dt);
     if (self->first) {
         UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
         UnkCommanderUser_la69c70* user = reinterpret_cast<UnkCommanderUser_la69c70*>(player);
@@ -232,7 +237,7 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
         }
         self->field_0xf8 = true;
         fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b528, false);
-        fn_7100aa1098(self, reinterpret_cast<UnkWeakTarget*>(player));
+        fn_7100aa1098(reinterpret_cast<UnkUsable_A5_b73*>(self), reinterpret_cast<UnkWeakTarget*>(player));
         self->first = false;
     }
     f32 t = self->countdown;
@@ -261,15 +266,16 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
     SubAreaManager_la69c70()->field_0xae0 = false;
     cutscene->player[0x505] = 0;
     fn_71007aa604(cutscene);
-    fn_71007a93cc(cutscene, true);
+    fn_71007a93cc(reinterpret_cast<UnkCutsceneComponent_b43a2*>(cutscene), true);
     fn_7100eed85c(SubAreaManager_la69c70(), g_unk_717274eab0, true, true);
     SubAreaManager_la69c70()->field_0xae0 = true;
     RequestState_A5_b73<15, 5>(&self->machine2, 1);
     RequestState_A5_b73<15, 8>(&self->machine, 1);
     self->vtable->vf_0x3c0(self);
-    fn_7100fb927c(DialogManager_la69c70());
+    fn_7100fb927c(reinterpret_cast<UnkDialogState_ovb0215*>(DialogManager_la69c70()));
     UnkCommanderUser_la69c70* player =
         reinterpret_cast<UnkCommanderUser_la69c70*>(fn_7100dec788(g_unk_7101d47310));
+    UnkTimelineComponent* timeline = player->timeline;
     u32 mask = UnkAll_SpitSend().value;
-    fn_7100a2cb7c(player->timeline, &g_unk_710164b530, &mask, false, -1.0f);
+    fn_7100a2cb7c(timeline, &g_unk_710164b530, &mask, false, -1.0f);
 }

@@ -3,9 +3,8 @@
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
+#include "game/CHydrogigaAttack.h"
 
-extern void* g_unk_7101a505c8[];  // CHydrogigaBraidAttack's vtable
-extern void* g_unk_7101a504d0[];  // CHydrogigaAttack's vtable
 
 struct UnkAttack_71005b40a8 {
     void** vtable;

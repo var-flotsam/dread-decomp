@@ -20,3 +20,4 @@ const base::reflection::CType* fn_71007adf30();
 UnkTriggerListElement** fn_71007a804c(void* list, u32 index);
 extern void* g_unk_7101a6ff40[];
 extern char g_unk_7101a70078[];
+void fn_71007aa604(void* component);

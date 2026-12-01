@@ -5621,7 +5621,7 @@ address,size,name,name_source,subsystem,status
 0x71006e6020,356,CXParasiteAIComponent::refl_InitClass,reflection,game/ai,O
 0x71006e6184,612,fn_71006e6184,unknown,game/ai?,O
 0x71006e63e8,36,fn_71006e63e8,unknown,game/ai?,O
-0x71006e640c,2308,fn_71006e640c,unknown,game/ai?,U
+0x71006e640c,2308,fn_71006e640c,unknown,game/ai?,O
 0x71006e6d10,464,fn_71006e6d10,unknown,game/ai?,O
 0x71006e6ee0,1300,fn_71006e6ee0,unknown,game/ai?,U
 0x71006e73f4,500,XParasiteAI_PickWeightedChoice,inferred,game/ai?,O
