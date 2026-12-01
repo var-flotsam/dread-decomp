@@ -250,10 +250,12 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   define and nothing names fails as `RELOC ... special`; a wrong address fails as any RELOC does.
 - **Relocation check limits:** the content of string literals and constant-pool entries is compared
   with the original's since 2026-11-11 (a `RELOC ... string` or `const` line). Still not checked,
-  about 92,000 relocations: unresolved symbols (callees, statics and vtables whose name is not
-  address-based), jump tables and lookup tables outside the constant pool, wide strings, and
-  conditional branches. So a callee declared under a made-up name is not verified. A callee with no address is unresolved: write the
-  atexit stub as `fn_7100000250`, not `__cxa_atexit`. The unchecked count is a ratchet since 2026-12-01
+  58,565 relocations on 2026-12-01: unresolved symbols (function-local statics and their guards, vtables
+  by class name, destructors referred to through the GOT, other names that are not address-based), jump
+  tables and lookup tables outside the constant pool, wide strings, and conditional branches. So a callee
+  declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
+  (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
+  `data/functions/` resolves to that function. The unchecked count is a ratchet since 2026-12-01
   (`data/reloc_ceiling.csv`, per hand-written function and kind, generated sources as one total): a rise
   prints `UNCHECKED <addr> <name> <kind> <n> > ceiling <c>: <use> <target>, ...` and fails `check.py`;
   give each named target a name that resolves to its address. `check.py --update` only lowers the ceiling;
