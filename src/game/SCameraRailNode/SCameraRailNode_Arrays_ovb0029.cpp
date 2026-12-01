@@ -197,10 +197,9 @@ struct UnkElem50DValue_b29 {
 
     UnkElem50DValue_b29() : state(0) {}
     ~UnkElem50DValue_b29() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             reinterpret_cast<Value*>(storage)->~Value();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

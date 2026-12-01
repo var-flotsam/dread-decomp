@@ -6,6 +6,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CBossAIComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkRecord_7101147868.h"
@@ -57,8 +58,6 @@ static inline bool HasItem(UnkInventory_7101147868* self, UnkPropertyEx<>& item)
     }
     return false;
 }
-
-void fn_71003af880(base::global::CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
 
 
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self, base::global::CRntVector<UnkRecord_7101147868>* records) {

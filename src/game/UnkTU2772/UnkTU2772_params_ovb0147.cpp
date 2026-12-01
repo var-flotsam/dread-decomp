@@ -129,7 +129,7 @@ struct UnkAtkClearList_b0147 {
 
 void fn_7101213168(UnkAtkClearList_b0147* self) {
     for (u64 i = 0; i < (self->hasCount ? *self->count : 0); i++)
-        __builtin_memset(&self->data[i], 0, sizeof(u64));
+        self->data[i] = 0;
 }
 
 struct UnkAtkLevel_b0147 {
