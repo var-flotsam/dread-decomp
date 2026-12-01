@@ -7,16 +7,12 @@
 #include "game/UnkCooldownOwner_ovb0037.h"
 #include "game/UnkCooldownRequest_ovb0037.h"
 #include "game/UnkTU55.h"
+#include "game/UnkVec3.h"
 #include "types.h"
 
 struct UnkTakumakuComponent;
 
 // As src/game/CBatalloonAIComponent/fn_71003de7b4.cpp declares them.
-struct UnkVec3 {
-    u32 a;
-    u32 b;
-    u32 c;
-};
 
 extern const UnkVec3 g_unk_7101649b20 __attribute__((visibility("hidden")));
 extern const UnkVec3 g_unk_7101649b2c __attribute__((visibility("hidden")));

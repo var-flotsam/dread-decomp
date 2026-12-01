@@ -6,6 +6,7 @@
 
 #include "base/UnkErasedVector.h"
 #include "base/UnkFreedString.h"
+#include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
 #include "base/UnkRefHandle.h"
@@ -25,50 +26,11 @@
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
+#include "game/UnkValuePairRef.h"
 #include "game/UnkValuesIdArrays.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-template <class X, class Y>
-struct UnkValuePairRef {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-
-    // Destroys the in-place values (state 1); either way the pair is left empty.
-    void Reset() {
-        switch (state) {
-        case 1:
-            values.y.~Y();
-            values.x.~X();
-            state = 0;
-            break;
-        case 2:
-            state = 0;
-            break;
-        }
-    }
-
-    // Refers to `x` and `y`.
-    void Set(X* x, Y* y) {
-        Reset();
-        state = 2;
-        refs.x = x;
-        refs.y = y;
-    }
-};
 
 // Assigns both values whatever the other's state.
 template <class X, class Y>
@@ -175,10 +137,6 @@ using UnkU32ValueStringPair = UnkValuePairRef<u32, UnkValueString>;
 
 // A value and an optional external array, with a pair referring to both: assignment copies the
 // value and the array pointer and rebinds the pair. The in-place array frees its storage.
-template <class T>
-struct UnkFreedVector : base::global::CRntVector<T> {
-    ~UnkFreedVector() { this->Free(); }
-};
 
 struct UnkBoundValueArray {
     u32 value;

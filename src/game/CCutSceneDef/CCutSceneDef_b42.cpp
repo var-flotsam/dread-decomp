@@ -5,13 +5,10 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkElem40Array_b42a3.h"
+#include "game/UnkElem40_b42a3.h"
 #include "game/UnkElemA0Array_b42a3.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
-
-struct UnkElem40_b42a3 {
-    u8 unk_0x0[0x40];
-};
 
 void fn_7100c9115c(UnkElem40_b42a3* self);  // the element's constructor, after it is cleared
 void* fn_7100c91450(void*, const void*);  // the element's copy assignment, as src/clones/clones_04.cpp declares it

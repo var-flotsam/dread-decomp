@@ -2,13 +2,8 @@
 // maximum corner through two virtual getters and stores each component times ten as an int.
 #include "game/UnkBounded.h"
 #include "game/UnkTU307.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkVec3f {
-    f32 x, y, z;
-    UnkVec3f() {}
-    UnkVec3f(const UnkVec3f& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 // `arg` (x1) reaches the base update untouched in the original (tools/forwarded_args.py).
 void fn_7100212040(UnkBounded* self, const void* arg) {

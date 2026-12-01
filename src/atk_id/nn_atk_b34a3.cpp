@@ -1,6 +1,7 @@
 // nn::atk unit: a sound archive ("FSAR") file header, copied out when its magic, byte-order mark and
 // version are valid. Names and layouts are placeholders.
 #include "game/UnkAtkItemRefs.h"
+#include "game/UnkAtkLoader.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -197,10 +198,6 @@ f32 fn_7101230ab4(const UnkAtkOptionalParamsOwner4* self) {
 // items it refers to (flags 4 and 8: up to four ids fn_7101206b4c fills in, -1 for none, each loaded
 // by fn_7101211a64). False when a step fails.
 struct UnkAtkArchive;
-struct UnkAtkLoader {
-    u8 pad_0x0[0x8];
-    UnkAtkArchive* archive;  // 0x8
-};
 bool fn_7101211a64(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg);
 bool fn_710121166c(UnkAtkLoader* self, u32 id, void* heap, u32 flags, void* arg) {
     if (flags & 1) {

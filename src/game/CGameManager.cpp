@@ -28,6 +28,7 @@
 #include "game/UnkNamedUser.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkStepCallback.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU23.h"
@@ -726,11 +727,6 @@ struct UnkStrVector {
 };
 static_assert(sizeof(UnkStrVector) == 0x28, "UnkStrVector layout");
 
-// Callbacks run before the blackboard pass.
-struct UnkStepCallback {
-    void* context;
-    void (*fn)(void* context);
-};
 struct UnkStepCallbacks {
     u8 pad_0x0[0x8];
     u32 count;

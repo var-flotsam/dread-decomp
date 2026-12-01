@@ -5,6 +5,7 @@
 
 #include <new>
 
+#include "base/UnkAssetKeyedMap.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -15,26 +16,6 @@
 
 using UnkAssetStrId = base::UnkStrIdMember;
 using UnkAssetPathId = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-// As src/base/UnkAssetRecordMap.cpp defines them.
-template <class V, class K>
-struct UnkAssetKeyedMap {
-    V* values;
-    K* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    UnkAssetKeyedMap(UnkAssetKeyedMap&& other)
-        : values(other.values), keys(other.keys), count(other.count), capacity(other.capacity),
-          step(other.step), flags(other.flags), allocator(other.allocator) {
-        other.count = 0;
-        other.values = nullptr;
-        other.keys = nullptr;
-    }
-};
 
 struct UnkRecord80 {
     UnkAssetKeyedMap<UnkStrIdPathPair, UnkAssetPathId> field_0x0;

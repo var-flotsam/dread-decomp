@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkMovedArray.h"
+#include "game/UnkRecord60.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -59,15 +60,6 @@ struct UnkRecordWords {
         field_0x20 = other.field_0x20;
         field_0x24 = other.field_0x24;
     }
-};
-
-struct UnkRecord60 {
-    UnkRecordWords words;
-    UnkMovedStrId field_0x28;
-    UnkMovedStrId field_0x30;
-    UnkMovedArray field_0x38;
-
-    UnkRecord60(UnkRecord60&& other) = default;
 };
 
 using UnkRecordTable = base::global::CRntSmallDictionary<UnkTableId, UnkRecord60>;

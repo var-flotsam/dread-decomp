@@ -3,6 +3,7 @@
 // the still box. Names and layouts are placeholders.
 #include "base/math/CVectorOps.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkContact2D.h"
 #include "game/UnkSweep2D.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -10,51 +11,14 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkContact2D {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    f32 param;
-    u32 flags;
-
-    void SetPoint(f32 x, f32 y) {
-        point.x = x;
-        point.y = y;
-        point.z = 0.0f;
-        flags |= 8;
-    }
-    void SetParam(f32 t) {
-        param = t;
-        flags |= 0x200;
-    }
-    void SetNormalA(const CVector2D& n) {
-        normal_a.x = n.x;
-        normal_a.y = n.y;
-        normal_a.z = 0.0f;
-        flags |= 0x20;
-    }
-    void SetNormalB(const CVector2D& n) {
-        normal_b.x = n.x;
-        normal_b.y = n.y;
-        normal_b.z = 0.0f;
-        flags |= 0x10;
-    }
-};
-
 // One contact point (0x2c bytes): the position, two vectors that belong to the first and the
 // second shape of the pair (swapped when the pair is reported the other way round), and flags.
 struct UnkContactPoint {
-    CVector3D pos;
-    CVector3D field_0xc;
-    CVector3D field_0x18;
+    CVector3D point;
+    CVector3D normal_a;
+    CVector3D normal_b;
     u32 field_0x24;
     u32 flags;
-
-    UnkContactPoint() = default;
-    // Copied word by word (fn_7100d574c4 too).
-    UnkContactPoint(const UnkContactPoint& o)
-        : pos{o.pos.x, o.pos.y, o.pos.z}, field_0xc{o.field_0xc.x, o.field_0xc.y, o.field_0xc.z},
-          field_0x18{o.field_0x18.x, o.field_0x18.y, o.field_0x18.z}, field_0x24(o.field_0x24), flags(o.flags) {}
 };
 static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 

@@ -174,6 +174,7 @@ struct UnkLanguage;
 // The text the label is given (game/UnkGuiLabel.h), with its destructor.
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
+    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
 };
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
