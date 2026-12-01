@@ -264,7 +264,7 @@ static inline void CopyParams(UnkShelmitParamsAI_ovb0111::Block& block, UnkActor
     UnkShelmitParamsTuning_ovb0111* tuning = block.tuning;
     if (!tuning)
         return;
-    auto* state = *reinterpret_cast<UnkShelmitParamsOwnerState_ovb0111**>(owner->pad_0x1c0 + 0x10);  // 0x1d0
+    auto* state = static_cast<UnkShelmitParamsOwnerState_ovb0111*>(owner->field_0x1d0);
     if ((state == nullptr) | (block.field_0xbc == 1))
         return;
     if ((~state->flags & 3) != 0)

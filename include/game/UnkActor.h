@@ -29,7 +29,8 @@ struct UnkActor {
     void* field_0x1b8;   // tested with fn_7101161088
     CLifeComponent* field_0x1c0;  // the life component: fn_7101161088 (CLifeComponent's unit) tests it, and
                                   // fn_710116a170 and fn_7101167da0 (CPlayerLifeComponent's) take the player's
-    u8 pad_0x1c8[0x10];
+    u8 pad_0x1c8[0x8];
+    void* field_0x1d0;   // the Shelmit's grab tests two flag bits at +0x248 of it
     void* field_0x1d8;
     u8 pad_0x1e0[0x18];
     void* field_0x1f8;   // answers vf_0x2d8 (a tracked entry) and fn_7100979a60 (a position)
