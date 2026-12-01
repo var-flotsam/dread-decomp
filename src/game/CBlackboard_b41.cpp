@@ -17,8 +17,8 @@ UnkReflValue fn_7101049fe0(void*, char* obj, UnkReflValue* const* args) {
     const CStrId* key;
     if (!a->type)
         key = nullptr;
-    else if (a->field_0x14 == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
-        key = static_cast<const CStrId*>(a->field_0x0);
+    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+        key = static_cast<const CStrId*>(a->data);
     else
         key = reinterpret_cast<const CStrId*>(a);
     CBlackboard::CSection* section = static_cast<CBlackboard::CSection*>(fn_71000839a0(sizeof(CBlackboard::CSection), 0x15));
@@ -41,7 +41,7 @@ UnkReflValue fn_7101049fe0(void*, char* obj, UnkReflValue* const* args) {
     const base::reflection::CType* type = fn_7101045d7c();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &result, false);
     return r;

@@ -158,10 +158,10 @@ void fn_7100233a38(void* object, UnkCommand_b0163* command) {
 
     u32 param_count = function->param_count;
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
-    result.field_0x14 = 1;
+    result.by_reference = 1;
 
     static const CStrId s_packed_params("RntFilePackedParams", true);
     UnkKeyedArray_l233a38<UnkReflValue>* attrs = function->vf_0x40();
@@ -182,7 +182,7 @@ void fn_7100233a38(void* object, UnkCommand_b0163* command) {
         UnkReflArgList_l233a38 list;
         {
             UnkReflValue value;
-            value.field_0x0 = nullptr;
+            value.data = nullptr;
             value.type = nullptr;
             value.kind = 2;
             fn_71000a18d4(&value, &g_unk_7101d58bd0, &call->file, true);
@@ -192,7 +192,7 @@ void fn_7100233a38(void* object, UnkCommand_b0163* command) {
         {
             UnkReflValue value;
             value.kind = 2;
-            value.field_0x0 = nullptr;
+            value.data = nullptr;
             value.type = nullptr;
             fn_71000a18d4(&value, fn_710009d884(), &result, true);
             list.Push(value);

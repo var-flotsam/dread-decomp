@@ -34,10 +34,10 @@ static inline bool HandsOn(ReflectedObject* type, u32 owned) {
 
 s32 fn_7100fbd320(lua_State* L, UnkTypedValue_b49a6* value, u32 owned, s32 mode) {
     UnkReflValue* v = static_cast<UnkReflValue*>(lua_newuserdata(L, sizeof(UnkReflValue)));
-    v->field_0x0 = nullptr;
+    v->data = nullptr;
     v->type = nullptr;
     v->kind = 6;
-    v->field_0x14 = 1;
+    v->by_reference = 1;
     luaL_getmetatable(L, "__TypedValueType");
     lua_setmetatable(L, -2);
     ReflectedObject* type = value->type;

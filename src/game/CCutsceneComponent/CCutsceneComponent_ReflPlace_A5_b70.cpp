@@ -30,9 +30,9 @@ UnkReflValue CCutsceneComponent_InvokeSetupCurrentTakePositions(void*, char* obj
         fn_710106bcfc(self->object, Add_A5_b70(base, offset));
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

@@ -24,21 +24,21 @@ inline UnkReflValue Attribute(const CType* type, const CStrId& name) {
     if (base::reflection::Attributes* attrs = type->m_attributes) {
         UnkReflValue* it = attrs->values.Find(name);
         if (it != attrs->values.End()) {
-            r.field_0x0 = nullptr;
+            r.data = nullptr;
             r.type = nullptr;
             r.kind = it->kind;
             const CType* t = reinterpret_cast<const CType*>(it->type);
             const void* value = nullptr;
             if (t)
-                value = it->field_0x14 == 1 || t->m_size > 8 ? it->field_0x0 : static_cast<const void*>(it);
+                value = it->by_reference == 1 || t->m_size > 8 ? it->data : static_cast<const void*>(it);
             fn_71000a18d4(&r, t, value, false);
             return r;
         }
     }
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 

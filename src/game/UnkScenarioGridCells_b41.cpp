@@ -22,8 +22,8 @@ UnkReflValue fn_7100e7c8cc(void*, char* obj, UnkReflValue* const* args) {
     const UnkU32Array_b41a3* src;
     if (!a->type)
         src = nullptr;
-    else if (a->field_0x14 == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
-        src = static_cast<const UnkU32Array_b41a3*>(a->field_0x0);
+    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+        src = static_cast<const UnkU32Array_b41a3*>(a->data);
     else
         src = reinterpret_cast<const UnkU32Array_b41a3*>(a);
     const u32* count = reinterpret_cast<const u32*>(target + 0x5f5c);

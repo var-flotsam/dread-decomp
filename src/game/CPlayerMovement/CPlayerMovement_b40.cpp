@@ -21,8 +21,8 @@ UnkReflValue fn_71010dcf24(void*, char* obj, UnkReflValue* const* args) {
     void* stream;
     if (!arg->type)
         stream = nullptr;
-    else if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        stream = arg->field_0x0;
+    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        stream = arg->data;
     else
         stream = arg;
     bool value = true;
@@ -33,7 +33,7 @@ UnkReflValue fn_71010dcf24(void*, char* obj, UnkReflValue* const* args) {
     const base::reflection::CType* type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &zero, false);
     return r;
@@ -47,8 +47,8 @@ UnkReflValue fn_71010dcfd0(void*, char* obj, UnkReflValue* const* args) {
     void* stream;
     if (!arg->type)
         stream = nullptr;
-    else if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        stream = arg->field_0x0;
+    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        stream = arg->data;
     else
         stream = arg;
     {
@@ -62,7 +62,7 @@ UnkReflValue fn_71010dcfd0(void*, char* obj, UnkReflValue* const* args) {
     const base::reflection::CType* type = fn_7100014768();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &zero, false);
     return r;

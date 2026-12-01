@@ -38,7 +38,7 @@ struct UnkAnimTreeRes {
 };
 
 // Reads the resource from its file; whether the file could be parsed.
-bool fn_71002e0090(UnkAnimTreeRes* self) {
+bool CAnimTreeRes_ReadFromFile(UnkAnimTreeRes* self) {
     UnkFileReader reader;
     {
         UnkStrPair_0x10 s;
@@ -59,7 +59,7 @@ bool fn_71002e0090(UnkAnimTreeRes* self) {
     {
         const base::reflection::CType* type = self->vf_0x0();
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, self, true);

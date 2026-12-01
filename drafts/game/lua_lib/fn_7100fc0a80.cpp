@@ -89,10 +89,10 @@ static inline UnkClassField_lfc0a80* FindField(const CClass* cls, u64 key) {
 
 // An empty value of `type`.
 static inline void InitValue(UnkReflValue* v, const CType* type) {
-    v->field_0x0 = nullptr;
+    v->data = nullptr;
     v->type = nullptr;
     v->kind = 2;
-    v->field_0x14 = 1;
+    v->by_reference = 1;
     fn_71000a2014(v, type);
 }
 
@@ -100,8 +100,8 @@ static inline void InitValue(UnkReflValue* v, const CType* type) {
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
+        return v->data;
     return v;
 }
 

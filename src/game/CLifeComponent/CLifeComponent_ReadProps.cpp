@@ -46,7 +46,7 @@ static inline __attribute__((always_inline)) UnkReflValue ReturnOne_lcr(s32& one
     one = 1;
     const base::reflection::CType* type = fn_7100014768();
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, type, &one, false);

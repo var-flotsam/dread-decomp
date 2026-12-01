@@ -4154,7 +4154,7 @@ address,size,name,name_source,subsystem,status
 0x71003bdf40,40,fn_71003bdf40,unknown,game/ai?,O
 0x71003bdf68,188,fn_71003bdf68,unknown,game/ai?,O
 0x71003be024,4,fn_71003be024,unknown,game/ai?,O
-0x71003be028,300,fn_71003be028,unknown,game/ai?,O
+0x71003be028,300,CAutomperAutomaticIrradiationAttack_SetIrradiationDamage,inferred,game/ai?,O
 0x71003be154,220,fn_71003be154,unknown,game/ai?,O
 0x71003be230,28,fn_71003be230,unknown,game/ai?,O
 0x71003be24c,12,CAutomperAutomaticIrradiationAttack::refl_Equals,reflection,game/ai,O

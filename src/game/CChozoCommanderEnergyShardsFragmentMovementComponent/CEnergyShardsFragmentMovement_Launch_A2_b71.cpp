@@ -46,7 +46,7 @@ struct UnkShardsTunables_710045984c {
     f32 field_0xa0;  // 0xa0
 };
 
-void fn_710045984c(UnkShardsFragment_A2_b71* fragment, UnkShardsFragmentMover_A2_b71* self) {
+void CChozoCommanderEnergyShardsFragmentMovementComponent_FillDamageParams(UnkShardsFragment_A2_b71* fragment, UnkShardsFragmentMover_A2_b71* self) {
     self->state = 1;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self),
                   reinterpret_cast<const UnkShardsTunables_710045984c&>(g_unk_7172716160).field_0xa0);

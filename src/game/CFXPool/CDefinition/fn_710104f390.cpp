@@ -30,7 +30,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetDefinition(UnkFxDef
     void* def = argument->field_0x8->Get();
     fn_710104d52c();
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &g_unk_71729fdbd0, def, 1);

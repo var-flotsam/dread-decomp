@@ -40,8 +40,8 @@ struct UnkGuiShapeOwner_b44a3 {
 UnkReflValue fn_71011d403c(UnkGuiShapeOwner_b44a3* owner, UnkReflValue** source) {
     UnkReflValue* src = *source;
     UnkGuiShapeView_b44a3* target = owner->target;
-    if (src->field_0x14 == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
-        src = static_cast<UnkReflValue*>(src->field_0x0);
+    if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
+        src = static_cast<UnkReflValue*>(src->data);
     CStrId id(*reinterpret_cast<const CStrId*>(src));
     bool has;
     if (id.data == g_empty_str_id.data) {
@@ -56,7 +56,7 @@ UnkReflValue fn_71011d403c(UnkGuiShapeOwner_b44a3* owner, UnkReflValue** source)
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &has, false);
     return r;

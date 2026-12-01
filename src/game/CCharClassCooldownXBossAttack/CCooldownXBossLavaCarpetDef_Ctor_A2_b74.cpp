@@ -19,7 +19,7 @@ struct UnkLavaCarpetDef_A2_b74 {
     f32 field_0x12c;
 };
 
-void fn_71004a4ffc(UnkLavaCarpetDef_A2_b74* self) {
+void CCharClassCooldownXBossLavaCarpetAttack_Construct(UnkLavaCarpetDef_A2_b74* self) {
     fn_71004a09b4(reinterpret_cast<UnkCooldownXBossAttackDef*>(self));
     self->vtable = g_unk_7101a3dfc0 + 2;
     new (&self->field_0x100) base::global::CRntVector<void*>(15);

@@ -49,8 +49,8 @@ UnkTunableReflValue fn_71000e76dc(UnkTunableFieldHandle* field, const UnkReflTyp
     void* value_ptr;
     if (!result.type)
         value_ptr = nullptr;
-    else if (result.field_0x14 == 1 || *reinterpret_cast<const u64*>(result.type + 0x18) > 8)
-        value_ptr = result.field_0x0;
+    else if (result.by_reference == 1 || *reinterpret_cast<const u64*>(result.type + 0x18) > 8)
+        value_ptr = result.data;
     else
         value_ptr = &result;
     dst.ptr = value_ptr;

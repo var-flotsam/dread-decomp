@@ -32,8 +32,8 @@ void fn_71000f0568(UnkUnit94Holder* self, UnkReflValue* value, u32 id) {
     const void* data;
     if (!type)
         data = nullptr;
-    else if (value->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
-        data = value->field_0x0;
+    else if (value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
+        data = value->data;
     else
         data = value;
     fn_71000a1c60(slot);

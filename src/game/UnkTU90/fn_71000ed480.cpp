@@ -58,8 +58,8 @@ void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref) {
     if (value_type && fn_710009d50c(value_type, fn_7100007f84())) {
         const base::global::CRntString* src = nullptr;
         if (value.type)
-            src = value.field_0x14 == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8
-                      ? static_cast<const base::global::CRntString*>(value.field_0x0)
+            src = value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8
+                      ? static_cast<const base::global::CRntString*>(value.data)
                       : reinterpret_cast<const base::global::CRntString*>(&value);
         CRntString_Assign(text.Str(), src);
         base::global::CRntFile* file = self->file;

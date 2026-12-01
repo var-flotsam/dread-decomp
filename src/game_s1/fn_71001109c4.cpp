@@ -43,7 +43,7 @@ UnkReflValue fn_7100110a98(void*, char* obj) {
     const base::reflection::CType* type = fn_710000abbc();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
     return r;
@@ -55,7 +55,7 @@ __attribute__((always_inline)) static inline UnkReflValue MakeValue(T value) {
     const base::reflection::CType* type = Getter();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
     return r;
@@ -171,8 +171,8 @@ __attribute__((always_inline)) static inline s32 ReturningZero(void* self, const
     const void* value;                                                                           \
     if (!arg->type)                                                                              \
         value = nullptr;                                                                         \
-    else if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)        \
-        value = arg->field_0x0;                                                                  \
+    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)      \
+        value = arg->data;                                                                       \
     else                                                                                         \
         value = arg;                                                                             \
     return MakeValue<fn_7100014768, s32>(method(target, value));

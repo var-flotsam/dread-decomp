@@ -22,8 +22,8 @@ struct UnkShelmitAI_b66a4 {
 };
 
 static inline __attribute__((always_inline)) void* ArgPtr_b66a4(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -42,9 +42,9 @@ UnkReflValue fn_71006bcbcc(void*, char* obj, UnkReflValue* const* args) {
         }
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

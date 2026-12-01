@@ -28,7 +28,7 @@ struct UnkIrradiationRequest_A2_b71 {
     u32 field_0xc8;
 };
 
-void fn_71003be028(void* self, void* unused, UnkIrradiationRequest_A2_b71* request) {
+void CAutomperAutomaticIrradiationAttack_SetIrradiationDamage(void* self, void* unused, UnkIrradiationRequest_A2_b71* request) {
     UnkIrradiationSource_A2_b71* source = request->source;
     if (!source)
         return;

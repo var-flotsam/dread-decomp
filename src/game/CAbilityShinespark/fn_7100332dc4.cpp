@@ -48,7 +48,7 @@ void fn_7100332dc4(UnkValueMap_7100332c80* map, const u64* key_, const UnkTypedR
         UnkTypedRef dst;
         dst.type = reinterpret_cast<const CType*>(it->type);
         if (const char* type = it->type)
-            dst.ptr = it->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? it->field_0x0 : it;
+            dst.ptr = it->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? it->data : it;
         else
             dst.ptr = nullptr;
         fn_710009d7a8(dst.type, &dst, const_cast<UnkTypedRef*>(value));

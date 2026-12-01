@@ -38,7 +38,7 @@ UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void*, char* obj) {
     const base::reflection::CType* type = fn_7100009658();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
     return r;

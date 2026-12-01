@@ -211,7 +211,7 @@ void fn_710013af08(UnkTunableObjects_b0235* self) {
         UnkReadTarget target;
         {
             base::reflection::UnkReflValue value;
-            value.field_0x0 = nullptr;
+            value.data = nullptr;
             value.type = nullptr;
             value.kind = 2;
             fn_71000a18d4(&value, &g_unk_710b371c60, self, true);

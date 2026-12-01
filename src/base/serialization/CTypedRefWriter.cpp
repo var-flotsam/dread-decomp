@@ -42,7 +42,7 @@ UnkReflTypedPtr fn_710009c460(const UnkReflTypedPtr& pointer);
 static inline void* ValueAddress(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    return value->field_0x14 == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->field_0x0
+    return value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->data
                                                                                            : value;
 }
 static inline UnkReflTypedPtr TypedAddress(UnkReflValue* value) {
