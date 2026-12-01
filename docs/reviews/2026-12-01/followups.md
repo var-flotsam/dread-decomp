@@ -15,6 +15,8 @@ when the list is empty.
 | F3, a second runner | Allowed, but the second machine is rarely on; register it with the same `dread` label so `check` jobs go to whichever runner is free. Its setup is optional |
 | F1, merge `main` only on a conflict | Not adopted as written: on 2026-12-01 two pull requests, each green against a different `main`, merged into a tree that did not build (#782 with #800, fixed by #814). Use GitHub's merge queue instead, which tests each pull request combined with those ahead of it and needs no manual branch updates |
 | G1, read 8,017 reflection functions by text | Not adopted. Text alone failed a strict read 11 of 20 (#738): the placeholders sit in member types and inline helpers. The strict rule of `tools/refl_families.py` (#745, #775, #784) stays; under it `reflection-declared` holds about 4,172 functions and has no passing read yet |
+| The merge queue, the admin bypass | Neither changes (owner, 2026-12-01): the repository stays on the user account, where GitHub offers no merge queue, and the ruleset keeps its admin bypass. Merging is by the procedure in item 5 below |
+| Session start cost (token-cost plan) | Owner, 2026-12-01: `CLAUDE.md` drops its command list (`docs/commands.md` is the index) and the expired rule-freeze line; `.claude/settings.json` turns off the claude.ai connectors and the plugins this project does not use (`claude-code-setup`, `claude-security`, `desktop-commander`). Skills and plugins synced from claude.ai can only be turned off per checkout, in the untracked `.claude/settings.local.json` (`syncClaudeAiSkills`, `syncClaudeAiPlugins`). The token-cost plan's own work (a corrected `usage.py`, a lean worker definition) is another session's pull request |
 | New tier-2 verdicts | Held until V2 lands: `equiv_test.py` sorts instructions before comparing, assumes callees write nothing and pointers never overlap, so a load moved across a call can pass. No draft is promoted to tier 2 on a new verdict until then. Rehashing digests (#798) is unaffected: it judges nothing |
 
 ## Order of work
@@ -27,7 +29,10 @@ when the list is empty.
    **The audit is done (2026-12-01): no collateral.** 11 revert commits (the list above plus #701, #705 and
    #707), 416 names, 1,843 rewritten occurrences, each line its old text with only the reverted identifier
    swapped. None of the names had a scope or a short last component (the shortest has 14 characters), so the
-   whole-word rewrite met nothing else. The tool fix is still owed.
+   whole-word rewrite met nothing else. **The tool is fixed in #827** (2026-12-01): a revert, and a rename
+   from a readable name, rewrite only the function's own occurrences, completed by a syntax-only build and
+   proven by identical objects. `tools/rename_global.py --revert` has the same defect for globals; its fix
+   and the audit of past global reverts are in progress.
 2. **V2, then V3.** Split "registers" from "order" in `asmdiff.py`; prove pure register renamings by a block
    walk instead of the emulator; harden the emulator for the rest (callees write reachable memory, overlapping
    pointers, coverage only from compared inputs, result shape from the IR, whole stack objects); add
@@ -40,20 +45,20 @@ when the list is empty.
    more tools and 6 more data files to the list; of the `--base` tools only `fakematch.py` had the blind spot.
 4. **V1.** Ratchet the unchecked relocation count (71,246 on 2026-12-01: 71,075 unresolved, 162 section,
    9 string); run `name_check.py --strict` on the runner; then shrink the set.
-5. **The merge queue** (replaces F1), and the second runner when that machine is on (F3). Found on
-   2026-12-01: GitHub offers merge queues only on repositories owned by an organization, and this one belongs
-   to a user account. Until the owner decides whether to move it, merges go one at a time under the ruleset's
-   strict "branch up to date" rule (update the branch, wait for all three checks, merge). That rule does not
-   enforce itself: the ruleset's admin bypass applies silently to a plain `gh pr merge --merge`, which is how
-   #782 and #800 merged while behind `main` (40 of the 88 most recent rule evaluations on `main` were
-   bypasses). Merge only when `mergeStateStatus` is `CLEAN`, with `--match-head-commit`
-   (`docs/maintaining.md`, "Bypass"). Removing the bypass actor from the ruleset would make GitHub enforce it;
-   that is the owner's setting.
+5. **No merge queue; merge by procedure** (closed 2026-12-01), and the second runner when that machine is on
+   (F3). GitHub offers merge queues only on repositories owned by an organization, and this one belongs to a
+   user account; the owner keeps it there, and keeps the ruleset's admin bypass. That bypass applies silently
+   to a plain `gh pr merge --merge`, which is how #782 and #800 merged while behind `main` (40 of the 88 most
+   recent rule evaluations on `main` were bypasses). So the procedure is the safeguard: one pull request at a
+   time, update the branch, wait for all three checks, and merge only when `mergeStateStatus` is `CLEAN`, with
+   `--match-head-commit` (`CLAUDE.md`, "Pushing and merging"; `docs/maintaining.md`, "Bypass").
 6. **Q2's missing kinds.** `fakematch.py` has gained `inlining` (#777), `union` (#784), inline-helper
    propagation (#810) and `tag` (#817); still missing are untyped stores (decide them explicitly), uncommented
    `goto`, and offset access through a helper such as `At<T>(self, 0x..)`.
 7. **Speed plan B1 to B3.** Promote the drafts graded as matching; clear the drafts held on a declaration
    (`drafts/INDEX.csv` names what holds each); repair the drafts that no longer build, grouped by first error.
+   **B3 is done in #828** (2026-12-01): 212 of 254 build again; 42 need real rework (each row's note says
+   why), one repaired draft byte-matches (`0x710094b548`, to promote) and 19 differ in registers or order only.
    Then B4 with the V2 proof.
 8. The rest of the remediation plan in its own order (T2, T4, P1, S4, S6; steps 3 and 4), and the speed plan's
    measurement table (A).
