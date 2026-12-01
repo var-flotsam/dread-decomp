@@ -31,7 +31,7 @@ Keep your context small. It is the main cost of this run.
 2. Write the target file (replace `<What>` with one readable word for what the function does, e.g.
    `src/game/CFoo/CFoo_Reset_l3a7f10.cpp`). The function is at global scope, named `fn_<addr>`.
 3. Run try.py. Revise from the diff and its KIND line (fix calls first, then control flow, then
-   operations, then registers). The SHAPE line under KIND says how close you are apart from registers: a
+   operations, then order and registers). The SHAPE line under KIND says how close you are apart from registers: a
    low score with opcodes 90% or more in the same order is a few instructions off, worth finishing. Each run that builds is one attempt, and the budget in your brief is a cap:
    try.py counts, ends its output with an `ATTEMPT n of N` line that says how many are left, and after the
    last one prints `BUDGET SPENT` and grades nothing more. So make each attempt a considered one: read the
@@ -54,14 +54,15 @@ Keep your context small. It is the main cost of this run.
    match two confirmation runs are free).
 5. Result. Only a match stays in src/; the coordinator places everything else.
    - MATCH (and no RELOC line): keep the file. Outcome `match`.
-   - The budget is spent and the last KIND line says `registers` (the same instructions in another order or
-     with other registers): outcome `registers`. This is a good result, not a failure: a reordering search
-     and a machine test take it from here, so do NOT spend attempts on register choice, and do not force it.
+   - The budget is spent and the last KIND line says `order` (the same instructions in another order) or
+     `registers` (the same instructions with other registers): outcome `order` or `registers`, as KIND says.
+     This is a good result, not a failure: a reordering search and a machine test take it from here, so do
+     NOT spend attempts on register choice or instruction order, and do not force it.
    - Anything else: outcome `differs` (or `skipped` if you could not start, with the reason as the blocker).
-   For `registers`, `differs` and `skipped`: move your best version to `build/lean/drafts/<addr>.cpp`
+   For `order`, `registers`, `differs` and `skipped`: move your best version to `build/lean/drafts/<addr>.cpp`
    (overwrite) and delete the src file.
    Write `build/lean/results/<addr>.json`:
-   `{"addr": "<addr>", "outcome": "match"|"registers"|"differs"|"skipped", "best": <0-100>, "attempts": <n>,
+   `{"addr": "<addr>", "outcome": "match"|"order"|"registers"|"differs"|"skipped", "best": <0-100>, "attempts": <n>,
      "file": "<the src path you used>", "blocker": "<few words on what still differs>"}`
    (`attempts` is the n of try.py's last `ATTEMPT n of N` line.)
 6. When every function is done, reply with one line per function, in the brief's order: `<addr> <outcome> <best>%`.
@@ -103,7 +104,7 @@ change what the compiler emits:
 
 One of these usually stands for something real that is missing: a helper, a field's true type, two variables
 merged into one. Look for that. If the function matches only with one of them, take it out, grade again and
-report what the file then is (usually `registers`), naming the form in the blocker ("matches with flatten on
+report what the file then is (usually `order` or `registers`), naming the form in the blocker ("matches with flatten on
 Foo"). Inline asm with instructions in it is never allowed.
 
 ## Conventions (CLAUDE.md, condensed)

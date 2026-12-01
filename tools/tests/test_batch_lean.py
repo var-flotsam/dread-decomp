@@ -114,7 +114,7 @@ class Brief(unittest.TestCase):
 
     def test_the_brief_keeps_non_matches_out_of_src_and_names_the_forms(self):
         brief = (KIT / "worker.md").read_text(encoding="utf-8")
-        for needle in ('"match"|"registers"|"differs"|"skipped"', "build/lean/drafts/<addr>.cpp", "flatten",
+        for needle in ('"match"|"order"|"registers"|"differs"|"skipped"', "build/lean/drafts/<addr>.cpp", "flatten",
                        "Readable first", "tools/batch/lean/try.py", "## Reference matches", "BUDGET SPENT",
                        "`ATTEMPT n of N`"):
             self.assertIn(needle, brief)

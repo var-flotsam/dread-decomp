@@ -47,8 +47,9 @@ worktree. `PY` below is `.venv/Scripts/python`.
      matched KB pass the line in `config.json`; report it and stop there. Going on (`--past-stop-line`) is
      the owner's call.
 
-A worker ends each of its functions with `match` (its file is in `src/`), `registers` (the same instructions in another order or
-with other registers; no further model attempt is spent on it) or `differs`. Everything but a match is in
+A worker ends each of its functions with `match` (its file is in `src/`), `order` or `registers` (the same instructions in
+another order, or with other registers; no further model attempt is spent on it, and the queue counts both as registers-only)
+or `differs`. Everything but a match is in
 `build/lean/drafts/`.
 
 ## After the workers
