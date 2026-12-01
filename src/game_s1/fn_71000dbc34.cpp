@@ -11,7 +11,7 @@ template <void (*Move)(void*, void*), u64 Size>
 struct UnkMovedElem {
     u64 words[Size / 8];
 
-    UnkMovedElem(UnkMovedElem&& other) { Move(this, &other); }
+    inline UnkMovedElem(UnkMovedElem&& other) { Move(this, &other); }
 };
 
 void fn_7100097d18(void* self, void* other);

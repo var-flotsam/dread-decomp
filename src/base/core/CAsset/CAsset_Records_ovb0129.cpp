@@ -22,7 +22,7 @@ using base::global::CFilePathStrId;
 
 // As src/base/UnkResRegistry.cpp defines it: the copy reserves the source's capacity (fn_7100018450)
 // and appends the ids one by one.
-inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
+inline inline UnkResPathVec::UnkResPathVec(const UnkResPathVec& other)
     : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
       flags(other.flags), allocator(other.allocator) {
     fn_7100018450(this, other.capacity);

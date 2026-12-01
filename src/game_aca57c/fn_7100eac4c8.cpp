@@ -18,7 +18,7 @@ template <u32 N, u32 Align>
 struct alignas(Align) UnkBlock_7100eac4c8 {
     u8 bytes[N];
 
-    UnkBlock_7100eac4c8(const UnkBlock_7100eac4c8& other) { __builtin_memcpy(bytes, other.bytes, N); }
+    inline UnkBlock_7100eac4c8(const UnkBlock_7100eac4c8& other) { __builtin_memcpy(bytes, other.bytes, N); }
 };
 
 struct UnkObject30 {

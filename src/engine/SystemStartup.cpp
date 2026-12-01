@@ -836,7 +836,7 @@ static inline void UnkCopyContact(UnkContact2D* dst, const UnkContact2D& src) {
     dst->flags = src.flags;
 }
 
-static inline void UnkMergeContact(UnkContactList2D* out, const UnkContact2D& c) {
+inline static inline void UnkMergeContact(UnkContactList2D* out, const UnkContact2D& c) {
     if (!UnkHasContactAt(out, c.point.y))
         UnkCopyContact(&out->items[out->Add()], c);
 }

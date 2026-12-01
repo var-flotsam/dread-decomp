@@ -24,7 +24,7 @@ namespace unk_static_init {
 using base::global::CStrId;
 using base::global::StrIdBase;
 
-inline void InitHeaderIds(HeaderIds* ids) {
+inline inline void InitHeaderIds(HeaderIds* ids) {
     ids->field_0x0 = 6;
     new (&ids->field_0x8) StrIdBase("binaries", true);
     fn_7100000250(CStrId_Destroy, &ids->field_0x8, g_unk_7101a19000);
@@ -33,7 +33,7 @@ inline void InitHeaderIds(HeaderIds* ids) {
 }
 
 // A string id built from a class name through fn_7100de8f78.
-inline void InitClassId(StrIdBase* id, const char* name) {
+inline inline void InitClassId(StrIdBase* id, const char* name) {
     {
         CStrId n(name, true);
         new (id) CStrId(fn_7100de8f78(n));
@@ -42,7 +42,7 @@ inline void InitClassId(StrIdBase* id, const char* name) {
 }
 
 // A file path id built from a string.
-inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
+inline inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
     fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
 }
@@ -68,7 +68,7 @@ struct UnkStrIdTmp : StrIdBase {
 void fn_710058a070(void* self, const StrIdBase* ids, u32 count);
 
 // A string id built directly from a string.
-inline void InitId(StrIdBase* id, const char* str) {
+inline inline void InitId(StrIdBase* id, const char* str) {
     new (id) StrIdBase(str, true);
     fn_7100000250(CStrId_Destroy, id, g_unk_7101a19000);
 }
@@ -144,8 +144,8 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
 }
 
 // A conversion between two reflected types, registered on its own.
-inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
-                           UnkEnumType* (*to_type)(), void (*fn)()) {
+inline inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
+                                  UnkEnumType* (*to_type)(), void (*fn)()) {
     void* from = from_type()->field_0x8->field_0x30;
     *c = {from, to_type()->field_0x8->field_0x30, fn, 0};
     fn_71000a16c4(c);

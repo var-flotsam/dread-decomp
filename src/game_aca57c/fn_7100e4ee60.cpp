@@ -65,7 +65,7 @@ template <class T, void (*Destroy)(T*)>
 struct UnkOwned {
     T* ptr;
 
-    ~UnkOwned() {
+    inline ~UnkOwned() {
         T* p = ptr;
         ptr = nullptr;
         if (p) {
@@ -185,8 +185,8 @@ void fn_7100e4cd88(UnkKeyedThreeArrays* self) { self->~UnkKeyedThreeArrays(); }
 // destroyed, then the state and the reference are copied.
 using UnkArrayRecord60IterValue = base::UnkIterValue<UnkArrayRecord60, UnkReleasedStrId>;
 
-static inline void TakeRef(UnkArrayRecord60IterValue* self,
-                           const UnkArrayRecord60IterValue* other) {
+inline static inline void TakeRef(UnkArrayRecord60IterValue* self,
+                                  const UnkArrayRecord60IterValue* other) {
     using Pair = UnkArrayRecord60IterValue::Value;
     if (self->state == 2) {
         self->state = 0;

@@ -9,14 +9,14 @@ using namespace unk_static_init;
 
 extern void* g_unk_7101a1d770[];
 
-inline void InitHolder(UnkPtrHolder* h) {
+inline inline void InitHolder(UnkPtrHolder* h) {
     h->vtable = &g_unk_7101a1d770[2];
     h->ptr = nullptr;
 }
 
 void fn_7100153998(void* object);
 
-inline void InitObject(UnkObject_0x130* o) {
+inline inline void InitObject(UnkObject_0x130* o) {
     o->field_0x100 = 0;
     o->field_0x108 = 0;
     o->field_0x110 = 0;

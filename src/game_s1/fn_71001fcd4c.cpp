@@ -8,7 +8,7 @@
 #include "game/UnkTU280.h"
 #include "types.h"
 
-static inline UnkItem* Find(const UnkPtrArray* items, s32 id) {
+inline static inline UnkItem* Find(const UnkPtrArray* items, s32 id) {
     for (UnkItem **it = items->data, **end = it + items->count; it != end; ++it) {
         if ((*it)->id == id)
             return *it;

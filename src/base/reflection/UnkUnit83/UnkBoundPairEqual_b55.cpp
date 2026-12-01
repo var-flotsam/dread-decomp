@@ -17,7 +17,7 @@ struct UnkBoundKeyFloat {
     const f32& Value() const { return kind == 2 ? *value_ref : value; }
 };
 
-static bool Equal(const UnkBoundKeyFloat* a, const UnkBoundKeyFloat* b) {
+static inline bool Equal(const UnkBoundKeyFloat* a, const UnkBoundKeyFloat* b) {
     const u64& ka = a->Key();
     const u64& kb = b->Key();
     if (ka != kb)

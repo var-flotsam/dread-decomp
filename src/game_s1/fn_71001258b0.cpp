@@ -6,7 +6,7 @@
 #include "game/UnkTUHeaderRev.h"
 #include "game/UnkTUInit.h"
 
-static inline void InitHeaderRev(UnkTUHeaderRev& h) {
+inline static inline void InitHeaderRev(UnkTUHeaderRev& h) {
     new (&h.sources) CStrId("sources", true);
     fn_7100000250(CStrId_Destroy, &h.sources, &g_unk_7101a19000);
     new (&h.binaries) CStrId("binaries", true);

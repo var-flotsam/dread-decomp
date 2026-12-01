@@ -167,7 +167,7 @@ void fn_71002098a4(UnkUpdater_710020c780* self) {
 void PassXformTranslationToSphereOnMatrixChange(UnkSource_710020c780* source, void* state);
 void fn_71001c1030(UnkSource_710020c780* source, bool, f32 dt);
 
-static inline void CopyBack(UnkUpdater_710020c780* self) {
+inline static inline void CopyBack(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* s = self->field_0x108;
     f32 old = self->field_0x88;
     self->field_0x88 = s->field_0x28;

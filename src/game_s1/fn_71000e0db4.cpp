@@ -19,7 +19,7 @@ template <u32 Size, void (*Destroy)(void*)>
 struct UnkDestroyed {
     u64 unk_0x0[Size / 8];
 
-    ~UnkDestroyed() { Destroy(this); }
+    inline ~UnkDestroyed() { Destroy(this); }
 };
 
 // The 0x30-byte values are strings (base/global/CRntString.h).

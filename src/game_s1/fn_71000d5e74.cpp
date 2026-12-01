@@ -17,7 +17,7 @@ template <u32 Size, class T, void (*Destroy)(T*)>
 struct UnkDestroyed {
     u64 unk_0x0[Size / 8];
 
-    ~UnkDestroyed() { Destroy(static_cast<T*>(static_cast<void*>(this))); }
+    inline ~UnkDestroyed() { Destroy(static_cast<T*>(static_cast<void*>(this))); }
 };
 
 using UnkBound18 = UnkDestroyed<0x18, base::reflection::UnkReflValue, fn_71000a1c60>;

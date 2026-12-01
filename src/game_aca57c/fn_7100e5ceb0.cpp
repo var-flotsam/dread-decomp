@@ -25,10 +25,10 @@ void fn_7100e5cfd0(UnkIdVecEntry* self, UnkMovedStrId* key, const base::UnkStrId
 template <class Key>
 using UnkIdVecIterValue = base::UnkIterValue<base::UnkStrIdVec, Key>;
 
-static inline bool KeyEqual(const UnkMovedStrId& a, const UnkMovedStrId& b) {
+inline static inline bool KeyEqual(const UnkMovedStrId& a, const UnkMovedStrId& b) {
     return a.data == b.data;
 }
-static inline bool KeyEqual(const u32& a, const u32& b) { return a == b; }
+inline static inline bool KeyEqual(const u32& a, const u32& b) { return a == b; }
 
 template <class Key>
 static inline bool Equal(const UnkIdVecIterValue<Key>* a, const UnkIdVecIterValue<Key>* b) {

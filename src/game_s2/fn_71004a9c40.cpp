@@ -12,7 +12,7 @@
 
 using namespace unk_static_init;
 
-inline void InitRntString(base::UnkNamedEntry* s, const char* str) {
+inline inline void InitRntString(base::UnkNamedEntry* s, const char* str) {
     CRntString_ConstructFromCString(s, str);
     __cxa_atexit(reinterpret_cast<void (*)(void*)>(CRntString_Destroy), s, g_unk_7101a19000);
 }

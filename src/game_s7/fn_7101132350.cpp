@@ -91,7 +91,7 @@ struct UnkIter {
     UnkIterValue current;
 
     UnkIter(u32 index, UnkCallbackSetElem* element);
-    UnkIter& operator=(const UnkIter& other) {
+    inline UnkIter& operator=(const UnkIter& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;

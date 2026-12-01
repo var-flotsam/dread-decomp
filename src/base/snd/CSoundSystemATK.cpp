@@ -1059,7 +1059,7 @@ void fn_7101205f54(void* listener, const f32 (*matrix)[4]);
 extern u8 g_unk_7108b6aec0[] __attribute__((visibility("hidden")));
 
 // Two rows of a matrix from the interleaved halves of two vectors: {a.x, b.x, a.y, b.y}.
-static inline base::math::simd::Vec4 Interleave(base::math::simd::Vec2 a,
+inline static inline base::math::simd::Vec4 Interleave(base::math::simd::Vec2 a,
                                                                                 base::math::simd::Vec2 b) {
     return __builtin_shufflevector(a, b, 0, 2, 1, 3);
 }

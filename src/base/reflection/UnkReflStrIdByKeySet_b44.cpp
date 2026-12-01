@@ -66,8 +66,8 @@ struct UnkPathIdsByStrId {
 using UnkPathIdsByStrIdIter = base::UnkIterValue<UnkPathIdMember, base::UnkStrIdMember>;
 
 // base::UnkIterValue::SetRef, inlined.
-static inline void SetRef(UnkPathIdsByStrIdIter* out, const base::UnkStrIdMember* index,
-                          UnkPathIdMember* element) {
+inline static inline void SetRef(UnkPathIdsByStrIdIter* out, const base::UnkStrIdMember* index,
+                                 UnkPathIdMember* element) {
     if (out->state == 2) {
         out->state = 0;
     } else if (out->state == 1) {

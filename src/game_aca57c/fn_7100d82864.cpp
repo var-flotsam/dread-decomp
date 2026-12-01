@@ -130,7 +130,7 @@ struct UnkRecord58 {
         : field_0x8(other.field_0x8), field_0x10(other.field_0x10), field_0x18(std::move(other.field_0x18)) {}
 };
 
-static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* arg) {
+inline static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* arg) {
     UnkRecordArray* a = reinterpret_cast<UnkRecordArray*>(holder->owner);
     u32 index = (*arg)->Get<u32>();
     if (a->count > index) {

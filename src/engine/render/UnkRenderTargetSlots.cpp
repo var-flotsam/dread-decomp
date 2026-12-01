@@ -53,7 +53,7 @@ struct UnkRenderTargetOwner {
 };
 static_assert(__builtin_offsetof(UnkRenderTargetOwner, mutex) == 0x1250, "UnkRenderTargetOwner placeholder layout");
 
-static inline void AddSlot(UnkRenderTargetOwner* self, u32 width, u32 height) {
+inline static inline void AddSlot(UnkRenderTargetOwner* self, u32 width, u32 height) {
     UnkRenderTargetSlot slot;
     slot.field_0x10 = false;
     slot.field_0x0 = 0;

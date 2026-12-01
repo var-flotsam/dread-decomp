@@ -61,7 +61,7 @@ struct UnkMapIter {
 
     void Advance();  // fn_71000c2f58
 
-    ~UnkMapIter() {
+    inline ~UnkMapIter() {
         switch (kind) {
         case 1:
             Destroy(&entry.value);

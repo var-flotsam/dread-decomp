@@ -18,7 +18,7 @@ template <u32 Size, void (*Destroy)(void*)>
 struct UnkDestroyed {
     u64 unk_0x0[Size / 8];
 
-    ~UnkDestroyed() { Destroy(this); }
+    inline ~UnkDestroyed() { Destroy(this); }
 };
 
 using UnkBound80 = UnkDestroyed<0x80, fn_7100ad04c4>;

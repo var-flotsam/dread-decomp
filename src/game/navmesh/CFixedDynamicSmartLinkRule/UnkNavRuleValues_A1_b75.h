@@ -111,7 +111,7 @@ struct UnkNavRuleValue_A1_b75 {
 };
 static_assert(sizeof(UnkNavRuleValue_A1_b75) == 0x50, "UnkNavRuleValue_A1_b75 layout");
 
-inline void UnkNavRuleValues_A1_b75::Clear() {
+inline inline void UnkNavRuleValues_A1_b75::Clear() {
     for (u32 i = 0; i < count; ++i)
         data[i].~UnkNavRuleValue_A1_b75();
     count = 0;
@@ -135,7 +135,7 @@ inline UnkNavRuleValues_A1_b75& UnkNavRuleValues_A1_b75::operator=(UnkNavRuleVal
     return *this;
 }
 
-inline void UnkNavRuleValues_A1_b75::PushBackCopy(const UnkNavRuleValue_A1_b75& value) {
+inline inline void UnkNavRuleValues_A1_b75::PushBackCopy(const UnkNavRuleValue_A1_b75& value) {
     u32 n = count;
     u32 new_capacity = capacity;
     if (new_capacity <= n && step != 0)
@@ -148,7 +148,7 @@ inline void UnkNavRuleValues_A1_b75::PushBackCopy(const UnkNavRuleValue_A1_b75& 
     ++count;
 }
 
-static inline void Grow_A1_b75(UnkNavRuleValues_A1_b75* self, u32 index) {
+inline static inline void Grow_A1_b75(UnkNavRuleValues_A1_b75* self, u32 index) {
     u32 capacity = self->capacity;
     if (capacity <= index && self->step != 0)
         capacity = (index / self->step + 1) * self->step;
