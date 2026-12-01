@@ -79,7 +79,7 @@ static inline UnkGrappleBeamGun_l99ab10* GrappleGun(UnkGrappleState_l99ab10* sel
     UnkComponent* c = self->movement->owner->actor->field_0x2a8;
     if (c == nullptr)
         return nullptr;
-    auto* gun = static_cast<UnkGrappleBeamGun_l99ab10*>(fn_710083cd30(c));
+    auto* gun = static_cast<UnkGrappleBeamGun_l99ab10*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(c)));
     if (gun == nullptr)
         return nullptr;
     return fn_710009d50c(gun->vf_0x0(), fn_7100832034()) ? gun : nullptr;

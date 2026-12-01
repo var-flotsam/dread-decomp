@@ -2,6 +2,7 @@
 digest's spelling of a renamed callee. No compiler and no game data."""
 import contextlib
 import io
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -127,29 +128,64 @@ class Rewrite(unittest.TestCase):
             self.assertEqual([r["address"] for r in names.read(p)], ["0x7100000200", "0x7100219588"])
 
 
+# A genuine use of the function is marked /*fn*/ right after its name, for the stand-in compiler below.
 REVERT_SRC = '''// Calls ProjectToScreen's callee by address.
-bool ProjectToScreen(void* self);
+bool ProjectToScreen/*fn*/(void* self);
 bool Other(void* self) {
-    return ProjectToScreen(self);
+    return ProjectToScreen/*fn*/(self);
 }
-bool ProjectToScreen(void* self) {
+bool ProjectToScreen/*fn*/(void* self) {
     return self != nullptr;
 }
 '''
 
+INCLUDE = re.compile(r'^#include "([^"]+)"', re.M)
 
-class Revert(unittest.TestCase):
-    """rename.revert on a tree of its own: a map, a one-file function list and one source."""
+
+def stand_in_compiler(root: Path, old: str, new: str):
+    """rename.syntax_check's stand-in: a source and the headers it includes have an error at every genuine use
+    (marked /*fn*/) still spelled `old` (its declaration is gone) and at every `new` that is not one (the rewrite
+    took something else). No compiler, no game data."""
+    def check(paths):
+        out = {}
+        for p in paths:
+            text = (root / p).read_text(encoding="utf-8")
+            files = [p] + [f"include/{h}" for h in INCLUDE.findall(text) if (root / "include" / h).is_file()]
+            texts = {f: (root / f).read_text(encoding="utf-8") for f in files}
+            renamed = any(f"{new}/*fn*/" in t for t in texts.values())  # the declaration no longer says `old`
+            groups = []
+            for f, t in texts.items():
+                for m in re.finditer(rf"(?<!\w)({re.escape(old)}|{re.escape(new)})(?!\w)(/\*fn\*/)?", t):
+                    if m.group(1) == old and m.group(2) and not renamed:
+                        continue
+                    if (m.group(1) == old) == bool(m.group(2)):
+                        line = t.count("\n", 0, m.start()) + 1
+                        col = m.start() - (t.rfind("\n", 0, m.start()) + 1) + 1
+                        what = "use of undeclared identifier" if m.group(1) == old else "no viable conversion from"
+                        groups.append([(f, line, col, f"{what} '{m.group(1)}'")])
+            out[p] = (False, groups)
+        return out
+    return check
+
+
+class TreeCase(unittest.TestCase):
+    """rename.revert and rename.rename on a tree of their own: a map, a one-file function list and sources, with
+    the compiler and the object comparison stood in for."""
+    FILES = {"src/a.cpp": REVERT_SRC}
+    OLD, NEW = "ProjectToScreen", "fn_7100219588"
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        (self.root / "src").mkdir()
+        for p, t in self.FILES.items():
+            (self.root / p).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / p).write_text(t, encoding="utf-8", newline="")
         self.src = self.root / "src" / "a.cpp"
-        self.src.write_text(REVERT_SRC, encoding="utf-8", newline="")
         self.map = self.root / "names.csv"
-        names.write([row(), row(address="0x7100000200", name="Kept")], self.map)
+        names.write([row(), row(address="0x7100000200", name="Kept"),
+                     row(address="0x710008f920", name="base::reflection::attr::Name"),
+                     row(address="0x7100000400", name="UnkFoo::Update")], self.map)
         self.frows = {"main_02.csv": [
             {"address": "0x7100000100", "size": "8", "name": "CFoo::refl_GetClass", "name_source": "reflection",
              "subsystem": "game", "status": "O"},
@@ -157,13 +193,23 @@ class Revert(unittest.TestCase):
              "subsystem": "game", "status": "O"},
             {"address": "0x7100000300", "size": "8", "name": "fn_7100000300", "name_source": "unknown",
              "subsystem": "game", "status": "U"},
+            {"address": "0x7100000400", "size": "8", "name": "UnkFoo::Update", "name_source": "inferred",
+             "subsystem": "game", "status": "O"},
+            {"address": "0x710008f920", "size": "8", "name": "base::reflection::attr::Name",
+             "name_source": "inferred", "subsystem": "base", "status": "O"},
             {"address": "0x7100219588", "size": "8", "name": "ProjectToScreen", "name_source": "inferred",
              "subsystem": "game", "status": "O"}]}
         self.written: dict[str, list[dict]] = {}
+        self.objects = []  # what verify_objects reports
         patches = [
             mock.patch.object(rename, "ROOT", self.root),
-            mock.patch.object(rename, "tracked_files", lambda: ["src/a.cpp"]),
+            mock.patch.object(rename, "tracked_files", lambda: sorted(self.FILES)),
             mock.patch.object(rename, "tools_mentioning", lambda ident: []),
+            mock.patch.object(rename, "compiler_ready", lambda: True),
+            mock.patch.object(rename, "syntax_check", stand_in_compiler(self.root, self.OLD, self.NEW)),
+            mock.patch.object(rename, "verify_objects", lambda *a: self.objects),
+            mock.patch("baseline.includers", lambda h: {p for p in self.FILES if p.endswith(".cpp")
+                                                         and f'"{Path(h).name}"' in self.FILES[p]}),
             mock.patch.object(rename.functions, "by_file",
                               lambda: {f: [dict(r) for r in rows] for f, rows in self.frows.items()}),
             mock.patch.object(rename.functions, "write", lambda name, rows: self.written.__setitem__(name, rows)),
@@ -175,29 +221,44 @@ class Revert(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def run_revert(self, address, reason="the code does not support the name", dry_run=False):
+    def run_revert(self, address, reason="the code does not support the name", dry_run=False, **kw):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = rename.revert(address, reason, dry_run)
+            code = rename.revert(address, reason, dry_run, **kw)
         return code, out.getvalue(), err.getvalue()
+
+    def text(self, p):
+        return (self.root / p).read_text(encoding="utf-8")
+
+    def only_marked_renamed(self, old, new):
+        """Every file is as written with exactly the marked occurrences renamed."""
+        for p, t in self.FILES.items():
+            self.assertEqual(self.text(p), t.replace(f"{old}/*fn*/", f"{new}/*fn*/"), p)
+
+    def untouched(self):
+        return all(self.text(p) == t for p, t in self.FILES.items())
+
+
+class Revert(TreeCase):
+
+    MAPPED = ["0x7100000200", "0x7100000400", "0x710008f920", "0x7100219588"]
 
     def unchanged(self):
         return (self.written == {} and self.src.read_text(encoding="utf-8") == REVERT_SRC
-                and [r["address"] for r in names.read(self.map)] == ["0x7100000200", "0x7100219588"])
+                and [r["address"] for r in names.read(self.map)] == self.MAPPED)
 
     def test_restores_map_list_and_code(self):
-        code, out, _ = self.run_revert(0x7100219588)
-        self.assertEqual(code, 0)
-        self.assertEqual([r["name"] for r in names.read(self.map)], ["Kept"])
+        code, out, err = self.run_revert(0x7100219588)
+        self.assertEqual(code, 0, err)
+        self.assertEqual([r["address"] for r in names.read(self.map)], self.MAPPED[:3])
         self.assertEqual(list(self.written), ["main_02.csv"])
         by_addr = {r["address"]: r for r in self.written["main_02.csv"]}
         self.assertEqual((by_addr["0x7100219588"]["name"], by_addr["0x7100219588"]["name_source"]),
                          ("fn_7100219588", "unknown"))
         untouched = [r for r in self.written["main_02.csv"] if r["address"] != "0x7100219588"]
-        self.assertEqual(untouched, self.frows["main_02.csv"][:3])
+        self.assertEqual(untouched, self.frows["main_02.csv"][:5])
         text = self.src.read_text(encoding="utf-8")
-        self.assertEqual(text, REVERT_SRC.replace("bool ProjectToScreen(", "bool fn_7100219588(")
-                         .replace("return ProjectToScreen(", "return fn_7100219588("))
+        self.assertEqual(text, REVERT_SRC.replace("ProjectToScreen/*fn*/", "fn_7100219588/*fn*/"))
         self.assertIn("// Calls ProjectToScreen's callee", text)
         self.assertIn("reason: the code does not support the name", out)
 
@@ -209,7 +270,7 @@ class Revert(unittest.TestCase):
             code = rename.rename(0x7100219588, "ProjectToScreen", "projects a point", False)
         self.assertEqual(code, 0, err.getvalue())
         self.assertEqual(self.src.read_text(encoding="utf-8"), REVERT_SRC)
-        self.assertEqual(names.read(self.map), [row(address="0x7100000200", name="Kept"), row()])
+        self.assertEqual(names.read(self.map)[-1], row())
 
     def test_refuses_a_name_the_binary_carries(self):
         code, _, err = self.run_revert(0x7100000100)
@@ -238,6 +299,161 @@ class Revert(unittest.TestCase):
         self.assertIn("ProjectToScreen -> fn_7100219588, 3 uses in 1 files", out)
         self.assertIn("dry run", out)
         self.assertTrue(self.unchanged())
+
+
+# Review finding T1 (2026-12-01): the shape of base::reflection::attr::Name. Only the /*fn*/ occurrences are the
+# function; a type, a constructor, a local helper, template parameters, a parameter, another class's method and
+# a member access of the same name must survive a revert.
+ATTR_H = '''namespace base { namespace reflection { namespace attr {
+const AttributeKey& Name/*fn*/();
+const AttributeKey& Description();
+} } }
+'''
+ATTR_DEF = '''#include "attr.h"
+namespace base {
+namespace reflection {
+namespace attr {
+const AttributeKey& Name/*fn*/() { return g_key; }
+void Same() { Name/*fn*/(); }
+}  // namespace attr
+void Inner() { attr::Name/*fn*/(); }
+}  // namespace reflection
+}  // namespace base
+struct Name {
+    int data;
+    Name(Name&& other) : data(other.data) {}
+};
+template <class Name> struct Holder { Name name; };
+template <int (*Name)(int)> int Call(int x) { return Name(x); }
+static int Helper(int Name) { return Name + 1; }
+struct Other { void Name(); };
+void Other::Name() {}
+void Use(Other& o) {
+    o.Name();
+    base::reflection::attr::Name/*fn*/();
+    ::base::reflection::attr::Name/*fn*/();
+}
+'''
+ATTR_HELPER = '''#include "attr.h"
+static const AttributeKey& Name() { return g_other; }  // a local helper
+void Register() { Add(Name(), "sName"); }
+'''
+
+# A member function, UnkFoo::Update, beside another class's Update and a local of that name.
+FOO_H = '''struct UnkFoo {
+    void Update/*fn*/();
+    void Tick();
+};
+struct UnkBar { void Update(); };
+'''
+FOO_SRC = '''#include "UnkFoo.h"
+void UnkFoo::Update/*fn*/() {}
+void UnkBar::Update() {}
+void UnkFoo::Tick() {
+    Update/*fn*/();
+    this->Update/*fn*/();
+}
+void Drive(UnkFoo* f, UnkBar* b) {
+    f->Update/*fn*/();
+    b->Update();
+    int Update = 0;
+    (void)Update;
+}
+'''
+
+
+class ScopedAttr(TreeCase):
+    FILES = {"include/attr.h": ATTR_H, "src/a.cpp": ATTR_DEF, "src/helper.cpp": ATTR_HELPER}
+    OLD, NEW = "Name", "fn_710008f920"
+
+    def test_text_rule(self):
+        kind = rename.scope_kind(self.FILES, "base::reflection::attr")
+        self.assertEqual(kind, "namespace")
+        uses = rename.classify(ATTR_DEF, "src/a.cpp", "Name", "base::reflection::attr", kind)
+        own = [ATTR_DEF[u.qual_start:u.start + 4] for u in uses if u.verdict == rename.OWN]
+        self.assertEqual(own, ["Name", "attr::Name", "base::reflection::attr::Name",
+                               "::base::reflection::attr::Name"])
+        self.assertEqual([u.verdict for u in uses if ATTR_DEF[u.start:u.start + 10] == "Name/*fn*/"].count(
+            rename.OTHER), 0)
+        self.assertEqual(sum(u.verdict == rename.UNSURE for u in uses), 1)  # Same()'s unqualified call
+        helper = rename.classify(ATTR_HELPER, "src/helper.cpp", "Name", "base::reflection::attr", kind)
+        self.assertEqual({u.verdict for u in helper}, {rename.OTHER})
+
+    def test_revert_keeps_every_other_name(self):
+        code, out, err = self.run_revert(0x710008f920)
+        self.assertEqual(code, 0, err + out)
+        self.only_marked_renamed("Name", "fn_710008f920")
+        self.assertIn("base::reflection::attr::Name -> fn_710008f920, 6 uses in 2 files", out)
+
+    def test_dry_run_lists_and_writes_nothing(self):
+        code, out, err = self.run_revert(0x710008f920, dry_run=True)
+        self.assertEqual(code, 0, err + out)
+        self.assertTrue(self.untouched())
+        self.assertIn("kept src/a.cpp:11:8: names a type (struct)", out)
+        self.assertIn("kept src/helper.cpp:2:28: declares a function of scope (global)", out)
+
+    def test_without_the_compiler_it_stops(self):
+        code, out, _ = self.run_revert(0x710008f920, use_compiler=False)
+        self.assertEqual(code, 1)
+        self.assertIn("UNDECIDED src/a.cpp:6:15", out)
+        self.assertTrue(self.untouched())
+        self.assertEqual(self.written, {})
+
+    def test_by_hand_leaves_the_undecided(self):
+        code, out, err = self.run_revert(0x710008f920, use_compiler=False, by_hand=True)
+        self.assertEqual(code, 0, err + out)
+        self.assertIn("void Same() { Name/*fn*/(); }", self.text("src/a.cpp"))
+        self.assertIn("attr::fn_710008f920/*fn*/()", self.text("src/a.cpp"))
+        self.assertEqual(self.text("src/helper.cpp"), ATTR_HELPER)
+
+    def test_objects_that_differ_stop_it(self):
+        self.objects = ["src/a.cpp: symbols only after: _ZN13fn_710008f920C2EOS_"]
+        code, out, _ = self.run_revert(0x710008f920)
+        self.assertEqual(code, 1)
+        self.assertIn("CHANGED src/a.cpp", out)
+        self.assertTrue(self.untouched())
+        self.assertEqual(self.written, {})
+
+
+class ScopedMember(TreeCase):
+    FILES = {"include/UnkFoo.h": FOO_H, "src/foo.cpp": FOO_SRC}
+    OLD, NEW = "Update", "fn_7100000400"
+
+    def test_revert(self):
+        code, out, err = self.run_revert(0x7100000400)
+        self.assertEqual(code, 0, err + out)
+        self.only_marked_renamed("Update", "fn_7100000400")
+        self.assertIn("undecided", out)
+        self.assertIn("kept src/foo.cpp:10:8: a member access (the object's type decides)", out)
+        self.assertIn("5 occurrences of Update kept (not the function), 0 undecided", out)
+
+    def test_rename_from_a_readable_name_is_scoped_too(self):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), \
+                mock.patch.object(rename, "syntax_check", stand_in_compiler(self.root, "Update", "Refresh")):
+            code = rename.rename(0x7100000400, "UnkFoo::Refresh", "refreshes", False)
+        self.assertEqual(code, 0, err.getvalue() + out.getvalue())
+        self.only_marked_renamed("Update", "Refresh")
+
+
+class Objects(unittest.TestCase):
+    """rename.object_differences: the function's own symbol may differ, nothing else."""
+
+    @staticmethod
+    def record(fn, ctor="_ZN4NameC2EOS_"):
+        sec = f".text.{fn}"
+        return {"sections": [{"name": sec, "type": 1, "flags": 6, "align": 4, "size": 8, "sha256": "ab",
+                              "relocs": [[4, 283, 0, fn]]}],
+                "symbols": [[fn, sec, 0, 8, 2, 1, 0], [ctor, ".text", 0, 4, 2, 1, 0]]}
+
+    def test_own_symbol_only(self):
+        rows = [{"address": "0x710008f920", "name": "base::reflection::attr::Name"}]
+        before = {"src/a.cpp": self.record("_ZN4base10reflection4attr4NameEv")}
+        after = {"src/a.cpp": self.record("_ZN4base10reflection4attr13fn_710008f920Ev")}
+        self.assertEqual(rename.object_differences(before, after, rows, []), [])
+        # The struct Name's constructor renamed too: the collateral T1 describes.
+        after = {"src/a.cpp": self.record("_ZN4base10reflection4attr13fn_710008f920Ev", "_ZN13fn_710008f920C2EOS_")}
+        self.assertEqual(len(rename.object_differences(before, after, rows, [])), 1)
 
 
 class Tree(unittest.TestCase):

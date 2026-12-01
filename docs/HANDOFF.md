@@ -109,8 +109,11 @@ The pull request's description is its journal entry.
 
 ## Open decisions for the owner
 
-S1 of the 2026-12-01 review (the Actions setting for fork pull requests) is the owner's, later. Decided that
-day: the user name in history stays (S5), a second runner is allowed but rarely on (F3); see
+S1 of the 2026-12-01 review is done: fork pull request workflows need approval for all external contributors
+(`docs/maintaining.md`); the dedicated runner account is not adopted. Open: GitHub offers no merge queue on a
+repository owned by a user account, so merges stay one at a time under the strict rule unless the owner moves
+the repository to an organization. Decided on 2026-12-01: the user name in history stays (S5), a second runner
+is allowed but rarely on (F3); see
 `docs/reviews/2026-12-01/followups.md`. Past decisions are in `docs/reference.md`, "Decisions made". Decided on 2026-11-23: the headline
 is matching and clean in form, hand-written or from a generated family that passed its sampled read, with
 names reported beside it as their own figure; inferred names count as named, as their own tier

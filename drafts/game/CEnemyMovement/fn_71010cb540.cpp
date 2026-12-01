@@ -9,6 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassIgnoreRelocateInPathTrack.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -181,7 +182,7 @@ void fn_71010cb540(UnkGroundMovement_l0cb540* self, UnkMoveHitList_ovb0021* hits
         self->vf_0x218(&hit);
         self->SetIgnoreRelocate(true);
     } else {
-        if (animation && fn_710117b348(animation, fn_7100c33638())) {
+        if (animation && fn_710117b348(animation, CCharClassIgnoreRelocateInPathTrack::refl_GetClass())) {
             self->SetIgnoreRelocate(true);
         } else {
             self->SetIgnoreRelocate(false);

@@ -170,11 +170,14 @@ class RelocReport:
     checked: Counter = field(default_factory=Counter)    # kind -> count
     unchecked: Counter = field(default_factory=Counter)  # kind -> count
     mismatches: list[RelocMismatch] = field(default_factory=list)
+    # (symbol, use) of each relocation counted as unchecked "unresolved"; use is call, jump, got or address
+    unresolved: list[tuple[str, str]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
         self.unchecked.update(other.unchecked)
         self.mismatches.extend(other.mismatches)
+        self.unresolved.extend(other.unresolved)
 
 
 class Original:
@@ -546,6 +549,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 record(kind + "-plt", r, off, None, actual, name, ok=name == r.symbol)
             else:
                 rep.unchecked["unresolved"] += 1
+                rep.unresolved.append((r.symbol, "call" if r.type == CALL26 else "jump"))
         elif r.type == GOT_PAGE:
             if off not in partner:
                 rep.unchecked["got-unpaired"] += 1
@@ -558,12 +562,14 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 record("got-import", r, off, None, actual, name, ok=name == r.symbol)
             elif actual is not None:
                 rep.unchecked["unresolved"] += 1
+                rep.unresolved.append((r.symbol, "got"))
             else:
                 rep.unchecked["got-unknown"] += 1
         elif r.type == GOT_LO12:
             rep.unchecked["got-unpaired"] += 1
         elif expected is None:
             rep.unchecked["unresolved"] += 1
+            rep.unresolved.append((r.symbol, "address"))
         elif r.type in ADRP_TYPES:
             page = adrp_target(insn(off), pc)
             if off in partner:

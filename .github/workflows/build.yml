@@ -51,7 +51,8 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
-          git diff --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
+          # --no-renames: a file moved from src/ into docs/ lists its old path too.
+          git diff --no-renames --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
           echo "$(wc -l < "$RUNNER_TEMP/changed.txt") files changed; the ones that are not documentation:"
           if grep -Ev '^docs/|\.md$' "$RUNNER_TEMP/changed.txt"; then
             echo "docs_only=false" >> "$GITHUB_OUTPUT"

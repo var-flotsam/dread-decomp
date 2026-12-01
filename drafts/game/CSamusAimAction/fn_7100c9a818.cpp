@@ -8,6 +8,10 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU1730.h"
+#include "reflected/CCharClassFromRecoilBlendTimeOverrideTrack.h"
+#include "reflected/CCharClassIgnoreRecoilTopBoneMaskTrack.h"
+#include "reflected/CCharClassToAimBlendTimeOverrideTrack.h"
+#include "reflected/CCharClassToDefaultBlendTimeOverrideTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -181,7 +185,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
     } else if (entry) {
         u64 no_recoil_mask = 0x424D34332A067652;
         bool mask = animation && !fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(animation),
-                                               fn_7100c32c18());
+                                               CCharClassIgnoreRecoilTopBoneMaskTrack::refl_GetClass());
         if (!request->keep_blend) {
             if (entry->name.data->Key() == kAimHash) {
                 const u64& key = mask ? no_recoil_mask : g_unk_7101647910;
@@ -191,7 +195,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                 if (entry->name == DefaultAimId_c9a818()) {
                     from_aim = request->previous && request->previous->name.data->Key() == kAimHash;
                     if (!from_aim) {
-                        UnkTrackQuery query = {fn_7100c531a8(), nullptr, -1.0f};
+                        UnkTrackQuery query = {CCharClassToDefaultBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                         fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query);
                         request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_unk_717270e8d0.to_default),
                                                             true};
@@ -199,14 +203,14 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                 } else if (entry->name.data->Key() == kHoldHash) {
                     from_aim = request->previous && request->previous->name.data->Key() == kAimHash;
                     if (!from_aim) {
-                        UnkTrackQuery query = {fn_7100c52bb8(), nullptr, -1.0f};
+                        UnkTrackQuery query = {CCharClassToAimBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                         fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query);
                         request->blend = UnkAimBlend_c9a818{~0ull, OverrideTime(query, g_unk_717270e8d0.to_aim),
                                                             true};
                     }
                 }
                 if (from_aim) {
-                    UnkTrackQuery query = {fn_7100c1f838(), nullptr, -1.0f};
+                    UnkTrackQuery query = {CCharClassFromRecoilBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};
                     fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query);
                     if (query.result) {
                         request->blend = UnkAimBlend_c9a818{

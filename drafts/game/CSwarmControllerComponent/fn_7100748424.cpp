@@ -182,5 +182,5 @@ void fn_7100748424(UnkSwarmController_l748424* self) {
     }
     void* list = static_cast<char*>(manager) + 0xa60;
     *link = list;
-    fn_71005c41bc(list, reinterpret_cast<UnkCallback*>(link));
+    fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(link));
 }

@@ -13,6 +13,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassIgnoreDamageInFloorSlideTunnelTrack.h"
 #include "types.h"
 
 struct UnkCollisionObject;
@@ -188,7 +189,7 @@ static bool MayHitInTunnel(UnkAIAttackComponent_l134f04* self, UnkHitTarget_l134
     bool sliding = (slide && slide->field_0x2d08 && slide->field_0x2d08->state == 3) || target->field_0x210;
     if (!sliding) {
         UnkAnimationComponent* anim = target->field_0x220;
-        if (!anim || !fn_710117b348(anim, fn_7100c2b7c8()))
+        if (!anim || !fn_710117b348(anim, CCharClassIgnoreDamageInFloorSlideTunnelTrack::refl_GetClass()))
             return true;
     }
     UnkHitShape_l134f04* shape = reinterpret_cast<UnkHitShape_l134f04*>(fn_7100976588(target->field_0x200));

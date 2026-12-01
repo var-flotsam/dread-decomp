@@ -17,6 +17,7 @@
 #include "game_s2/WeakHandle.h"
 #include "game/UnkUsableKeys.h"
 #include "game/CSamusInteractMovementState/CParams.h"
+#include "reflected/CSamusInteractMovementState/CParams.h"
 #include "types.h"
 
 extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));
@@ -131,7 +132,7 @@ static void ConfigureState_la870ec(UnkSmMachine_A5_b73* machine, u32 id, UnkMapP
 
 // Hands the movement machine the params' state, as fn_710031433c does for the usable components.
 static inline void RequestMovement_la870ec(UnkMapMovement_la870ec* movement, UnkMapParams_la870ec* params) {
-    if (!fn_710009d50c(fn_71009a3d24(), fn_71009b0304()))
+    if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(), fn_71009b0304()))
         return;
     u32 id = reinterpret_cast<UnkMapParamsVtable_la870ec*>(params->vtable)->vf_0x18(params);
     UnkSmMachine_A5_b73* machine = &movement->machine;

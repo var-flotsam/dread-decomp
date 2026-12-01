@@ -451,7 +451,7 @@ s32 fn_710028f954(UnkNavMeshGenerator_28f954* self, UnkNavSource_28f954* source,
                 v.x = n->p.x;
                 v.y = n->p.y;
                 v.z = 0.0f;
-                fn_7100118b94(&outline, reinterpret_cast<UnkVec3*>(&v));
+                fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&v));
             }
         }
 

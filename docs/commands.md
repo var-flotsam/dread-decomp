@@ -354,7 +354,7 @@ Build every source in src/ with the project toolchain and check it against the o
 
 ```sh
 python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
-python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/
+python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv
 python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
 python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
 python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -464,6 +464,7 @@ Give a function a readable name: the name map (data/names.csv), the function lis
 python tools/rename.py 0x7100219588 UnkRenderManager::ProjectToScreen --reason "projects a point through the view"
 python tools/rename.py 0x7100219588 ... --dry-run    # what would change, nothing written
 python tools/rename.py --revert 0x7100219588 --reason "the code does not support the name" [--dry-run]
+python tools/rename.py --revert 0x7100219588 --reason "..." --by-hand   # leave undecided occurrences to you
 python tools/rename.py --check                       # the map is valid, applied and complete; exit 1 if not
 python tools/rename.py --list                        # the map
 ```

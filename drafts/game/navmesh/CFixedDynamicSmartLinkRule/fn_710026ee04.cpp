@@ -4,7 +4,7 @@
 // placeholders.
 #include <string.h>
 
-#include "UnkNavRuleValues_A1_b75.h"
+#include "../../../../src/game/navmesh/CFixedDynamicSmartLinkRule/UnkNavRuleValues_A1_b75.h"
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU56.h"

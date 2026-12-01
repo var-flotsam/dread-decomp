@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassScorpiusAvoidMediumHeadPositionTrack.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -64,7 +65,7 @@ s32 fn_71006966d0(UnkScorpiusAIComponent* self, UnkScorpiusAttackChoice* choice)
     UnkAnimationComponent* animation = self->owner->animation;
     bool avoiding = false;
     if (animation)
-        avoiding = fn_710117b348(animation, fn_7100c4ad78());
+        avoiding = fn_710117b348(animation, CCharClassScorpiusAvoidMediumHeadPositionTrack::refl_GetClass());
 
     const UnkScorpiusAttackNode* allowed = choice->allowed;
     if (allowed) {

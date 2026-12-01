@@ -8,6 +8,7 @@
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharClassTurnEndTrack.h"
 #include "types.h"
 
 struct UnkGrappleMoveState_B71a6;
@@ -167,7 +168,7 @@ UnkGrappleActionRequest_l99bab0 fn_710099bab0(UnkGrappleState_l99bab0* self) {
         action = self->field_0xbb0 ? 0xd08f2832f76c457f : 0xf051cc33348493b5;
         mirrored = 0xc6e6978254cc71b2;
     } else if (IsPlaying(actor, fn_7100d25ea8()) || IsPlaying(actor, fn_7100d2b3a8()) ||
-               IsPlaying(actor, fn_7100d2ae9c()) || self->movement->field_0xf9) {
+               IsPlaying(actor, CCharClassTurnEndTrack::refl_GetClass()) || self->movement->field_0xf9) {
         stopping = true;
     } else if (self->field_0xbb1) {
         action = 0xbd6f7fef3c42980a;

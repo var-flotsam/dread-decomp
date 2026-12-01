@@ -7,6 +7,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassAllowMeleeLimitsTrack.h"
+#include "reflected/CCharClassApplyMeleeMovementToEnemyTrack.h"
+#include "reflected/CCharClassForceMoveInDesiredViewDirectionTrack.h"
 #include "types.h"
 
 struct UnkVec3_cc6bc {
@@ -72,7 +75,7 @@ struct UnkEnemyMovement_cc6bc {
 };
 
 void fn_71010cc6bc(UnkEnemyMovement_cc6bc* self, UnkMoveStep_cc6bc* step) {
-    if (self->InTrack(fn_7100c1e968)) {
+    if (self->InTrack(CCharClassForceMoveInDesiredViewDirectionTrack::refl_GetClass)) {
         f32 speed = step->velocity.Length();
         f32 inv = 1.0f / (self->desired_dir.Length() + 0.0001f);
         UnkVec3_cc6bc dir = {self->desired_dir.x * inv, self->desired_dir.y * inv, self->desired_dir.z * inv};
@@ -81,10 +84,10 @@ void fn_71010cc6bc(UnkEnemyMovement_cc6bc* self, UnkMoveStep_cc6bc* step) {
         step->applied = v;
     }
     if (self->melee_limits &&
-        (self->InTrack(fn_7100cf3508) || self->InTrack(fn_7100d253f8) || self->InTrack(fn_7100bf2cdc))) {
+        (self->InTrack(fn_7100cf3508) || self->InTrack(fn_7100d253f8) || self->InTrack(CCharClassAllowMeleeLimitsTrack::refl_GetClass))) {
         UnkActor* enemy = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
         if (enemy && enemy->field_0x208 && enemy->field_0x220 &&
-            fn_710117b348(static_cast<UnkAnimationComponent*>(enemy->field_0x220), fn_7100cec578())) {
+            fn_710117b348(static_cast<UnkAnimationComponent*>(enemy->field_0x220), CCharClassApplyMeleeMovementToEnemyTrack::refl_GetClass())) {
             UnkMelee_cc6bc* melee = static_cast<UnkMelee_cc6bc*>(enemy->field_0x208);
             f32 limit = melee->strength * step->dt;
             f32 push = step->dt * melee->push;

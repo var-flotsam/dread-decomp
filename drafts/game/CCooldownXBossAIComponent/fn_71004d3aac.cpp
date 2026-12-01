@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTUProperty.h"
+#include "reflected/CCharClassCooldownXBossPhase2ActionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -148,11 +149,11 @@ void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac
     if (self->field_0x15836) {
         hash = 0x6807ded87add32d0;
     } else {
-        query.cls = fn_7100bf9f88();
+        query.cls = CCharClassCooldownXBossPhase2ActionTrack::refl_GetClass();
         query.result = nullptr;
         query.value = -1.0f;
         fn_710117b08c(cls, &query);
-        hash = query.result ? query.result->sources.data->Key() : 0xee0204a29a395d8e;
+        hash = query.result ? static_cast<CCharClassCooldownXBossPhase2ActionTrack*>(query.result)->sAction.data->Key() : 0xee0204a29a395d8e;
     }
     id.value = 0x80;
     fn_7101178564(reinterpret_cast<UnkShakernautCtrl_b53*>(cls), &id, true, false);

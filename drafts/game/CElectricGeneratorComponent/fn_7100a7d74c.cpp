@@ -13,6 +13,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2656.h"
+#include "reflected/CSamusInteractMovementState/CParams.h"
 #include "types.h"
 
 extern void* g_unk_7101a874c0[];
@@ -149,7 +150,7 @@ bool fn_7100a7d74c(UnkElectricGenerator_la7d74c* self, UnkUser_la7d74c* user, co
         fn_7100000790("Scenario.OnLevelChangeUse", "s", OrEmpty_la7d74c(*level));
         if (UnkUserMovement_la7d74c* movement = user->movement) {
             UnkInteractParams_la7d74c params;
-            if (fn_710009d50c(fn_71009a3d24(), fn_71009b0304())) {
+            if (fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(), fn_71009b0304())) {
                 if (UnkSmState_la7d74c* state = movement->machine.Find(12))
                     state->SetParams(&params);
                 movement->machine.Request(12, 15);

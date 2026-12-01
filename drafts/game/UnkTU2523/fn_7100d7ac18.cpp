@@ -1,6 +1,7 @@
 #include "base/global/CRntFile.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "reflected/CCharClassComponent.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -106,7 +107,7 @@ void fn_7100d7ac18(UnkEntityReset_b0220* self) {
             UnkDefComponent_b0220* component = *it;
             if (!component)
                 continue;
-            if (!IsKind_b0220<fn_71011aca94>(reinterpret_cast<ReflectedObject*>(component)))
+            if (!IsKind_b0220<CCharClassComponent::refl_GetClass>(reinterpret_cast<ReflectedObject*>(component)))
                 continue;
             u8* entry = component->entries;
             u64 remaining = (u64)component->count * 0x98;

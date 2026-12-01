@@ -2,7 +2,7 @@
 // or holds a ready hyper beam, or the game manager says so, sends the owner's animation component the id of
 // the stealth tweak track (when the movement is in stealth and the track names one) or the id table's
 // default with mode 0 (as UnkSpitSend, src/game_s2/UnkSpitSend.h). Names and layouts are placeholders.
-#include "../../../../build/lean/scratch/game/UnkGameManagerIdTable.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -59,7 +59,7 @@ static bool GunBusy(UnkHangShotOwner_l9a2758* owner) {
         return false;
     if (*fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun)) == GameManagerIdTable().field_0x1848) {
         auto* beam = static_cast<base::reflection::ReflectedObject*>(
-            fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
+            fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(gun)));
         if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
             beam = nullptr;
         if (fn_7100845fac(beam))

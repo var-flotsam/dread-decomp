@@ -11,6 +11,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/sound/UnkSoundHandle.h"
+#include "reflected/CCharClassTryToLaunchBlockableAttackWarningTrack.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -74,11 +75,11 @@ void fn_7101100544(UnkAI_l100544* self) {
     UnkWorld* fx = owner->fx;
     UnkAnimationComponent* animation = owner->animation;
     if (fx && animation) {
-        UnkTrackQuery query = {fn_7100c54e58(), nullptr, -1.0f};
+        UnkTrackQuery query = {CCharClassTryToLaunchBlockableAttackWarningTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
-        UnkTrackRecord* record = query.result;
-        u64 effect = record && record->sources.data != &g_string_pool->empty
-                         ? record->sources.data->Key()
+        auto* record = static_cast<CCharClassTryToLaunchBlockableAttackWarningTrack*>(query.result);
+        u64 effect = record && record->sFXName.data != &g_string_pool->empty
+                         ? record->sFXName.data->Key()
                          : StringCrc64("blockableattackwarning", 22);
         fn_710114fe8c(fx, effect, 1, 1);
     }

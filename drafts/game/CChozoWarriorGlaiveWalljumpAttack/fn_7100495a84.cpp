@@ -3,8 +3,8 @@
 // chosen by which side it is on, facing and height. Names and layouts are placeholders.
 // Status: builds, 24.5%. Left: the original keeps the chosen direction in general-purpose registers (one
 // more saved GPR, two fewer saved FP registers) and does not merge the two band compares into one ccmp.
-#include "../../game_5821e4/CAttackDtor.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_5821e4/CAttackDtor.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

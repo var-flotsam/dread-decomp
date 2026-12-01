@@ -14,6 +14,8 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTUInit.h"
+#include "reflected/CCharClassForceMeleeActionTrack.h"
+#include "reflected/CCharClassRunNearWallTrack.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -152,7 +154,7 @@ static const CStrId* PickAction(UnkMeleeComponent* self, UnkAnimationComponent* 
         } else if (NearZero(fabsf(movement->field_0x10c), 0.1f)) {
             return &GameManagerIdTable().field_0x1770;
         }
-        if (fn_710117b348(anim, fn_7100c4c958()) || self->owner->aim->field_0x360 ||
+        if (fn_710117b348(anim, CCharClassRunNearWallTrack::refl_GetClass()) || self->owner->aim->field_0x360 ||
             fn_7100df5740(g_unk_7101d47310) || IsBusy(GameState()))
             return &GameManagerIdTable().field_0x1770;
         return &tu.melee_run;
@@ -192,7 +194,7 @@ bool fn_710092ab38(UnkMeleeComponent* self) {
         return false;
 
     u32 mode;
-    if (fn_710117b348(anim, fn_7100cfb318()) || self->field_0x9c == -3.40282347e+38f ||
+    if (fn_710117b348(anim, CCharClassForceMeleeActionTrack::refl_GetClass()) || self->field_0x9c == -3.40282347e+38f ||
         fn_710117ae38(anim, action->data->Key(), false))
         mode = 3;
     else

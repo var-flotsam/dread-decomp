@@ -15,6 +15,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassTakumakuAllowSpikesTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -108,7 +109,7 @@ static inline UnkActor* AsActor(UnkTakumakuOwner_l6d49e4* owner) {
 void fn_71006d49e4(UnkTakumakuAI_l6d49e4* self, void* arg, UnkTakumakuDamage_l6d49e4* damage) {
     fn_7101105c90(reinterpret_cast<UnkKraidAI2*>(self), arg, reinterpret_cast<UnkKraidRequest*>(damage));
     UnkTakumakuOwner_l6d49e4* owner = self->owner;
-    bool onSpikes = owner && owner->animation && fn_710117b348(owner->animation, fn_7100c51c88());
+    bool onSpikes = owner && owner->animation && fn_710117b348(owner->animation, CCharClassTakumakuAllowSpikesTrack::refl_GetClass());
     if (!onSpikes && fn_71006d01fc(self->field_0x146d0)) {
         UnkTakumakuAttackSlot_l6d49e4* slot = self->owner->attack;
         ReflectedObject* component = slot ? slot->component : nullptr;
