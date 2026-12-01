@@ -45,9 +45,12 @@ struct UnkInlineSoundDesc {
     bool field_0x6d;
     bool field_0x6e;
 
-    UnkInlineSoundDesc()
+    // The default path is a copy of the empty one. Given a tag, it is copied in the form the tag picks
+    // (CFilePathStrId's tagged copy; fn_7100552af0 passes game/sound/SoundPathCopyTag.h's).
+    template <class... PathCopyTag>
+    explicit UnkInlineSoundDesc(PathCopyTag... tag)
         : kind{0, 0}, field_0x8{0, 0}, field_0x10(0), name(base::global::CStrId::Empty()),
-          path(base::global::UnkCopyByPointer(), g_empty_file_path_id),
+          path(tag..., g_empty_file_path_id),
           position{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f), field_0x3c(500.0f), field_0x40(2000.0f),
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
           field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),
