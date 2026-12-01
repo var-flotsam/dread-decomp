@@ -37,7 +37,6 @@ struct UnkRefPtrArray;
 
 void fn_7100108030(UnkSoundSystem_b65a1* self, bool a, bool b);
 void fn_7101196bf4(UnkOwner_b0188* self, bool release);
-void CSubAreaManager_Reset(CSubAreaManager* self);
 void CCameraComponent_RemoveAllQueuedCameras(void* self);
 void fn_7100debf3c(UnkGameManager* self);
 void fn_710008989c(base::file::UnkFileDevice* self);

@@ -7,6 +7,7 @@
 
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntString.h"
+#include "base/global/timeline/CEvent.h"
 #include "game/UnkMutexLock.h"
 #include "game/UnkTU2622.h"
 #include "game/UnkTU2768.h"
@@ -47,9 +48,6 @@ void fn_710120320c(UnkUserDataOwner* self) {
     self->field_0x2a8 = false;
     self->field_0x2b0 = nullptr;
 }
-
-// Signals a light event (a call of nn::os::SignalLightEvent).
-void fn_7100066698(nn::os::LightEventType* event);
 
 // The load itself, run on the loader at +0x8, with the three strings this builds.
 void fn_7100fc7920(void* loader, u32 kind, const CRntString* scenario, const CRntString* name,

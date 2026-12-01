@@ -5,18 +5,13 @@
 // and clears +0x149c4; finally sets the timeline (+0x2e8) id g_unk_710164a0e0 to the all-flags mask. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
+#include "game/CCollisionComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
-
-// As in src/game/CCollisionComponent/fn_71008651c8.cpp.
-struct UnkStruct_71008651c8_Entry;
-struct UnkStruct_71008651c8;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
 
 extern void* const g_unk_71726eb438 __attribute__((visibility("hidden")));
 struct UnkTimelineKey_b59a3;

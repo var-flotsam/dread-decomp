@@ -5,6 +5,7 @@
 // fn_71000d12a4). Also equality of a 4-byte value and a float vector compared within a tolerance:
 // two components and a global tolerance (fn_7100121508, fn_710012187c), three components and 0.001
 // (fn_71000cb0c8, fn_71000cb4dc).
+#include "base/math/UnkScaleTolerance.h"
 #include "types.h"
 
 template <class X, class Y>
@@ -78,9 +79,6 @@ UnkU32HalfPair* fn_71000d12a4(UnkU32HalfPair* self, UnkU32HalfPair* other) { ret
 bool fn_71000d10d4(UnkU32HalfPair* a, UnkU32HalfPair* b) { return Equals(a, b); }
 
 bool fn_71000d13e4(UnkU32HalfPair* a, UnkU32HalfPair* b) { return Equals(a, b); }
-
-// The tolerance of the two-component compare.
-extern const f32 g_unk_7101647774;
 
 struct UnkApproxVec2f {
     f32 x, y;

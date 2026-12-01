@@ -5,6 +5,7 @@
 // copied plainly). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
 #include "game/animtree/CLookAtEntityControlDef.h"
 #include <new>
 #include "types.h"
@@ -13,11 +14,8 @@
 // g_unk_7101a21af8, g_unk_7101a21718): each level resets its vtable and releases its string id
 // (0x40, 0x10, 0x8); the last id is not reset to the empty string since the object is freed.
 
-
 using base::global::CStrId;
 using base::global::StringPool;
-
-extern void* g_unk_7101a21af8[];
 
 struct UnkLookAtDef_ovb0125 {
     void** vtable;

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU67.h"
 #include "types.h"
 
 using base::global::StringPool;
@@ -29,7 +30,6 @@ __attribute__((always_inline)) static inline void ReleaseAndTake(base::UnkStrIdM
 
 // fn_710008c174's signature as src/game/CSubAreaManager.cpp declares it.
 using UnkPathIdMember = base::UnkStrIdMemberOf<g_file_path_pool>;
-UnkPathIdMember* fn_710008c174(base::global::CRntVector<UnkPathIdMember>*, u32);
 // The element fetch of fn_71000cdd48's array.
 
 void fn_71000cdd48(base::global::CRntVector<base::UnkStrIdMember>* self, const u32* index, base::UnkStrIdMember* value) {

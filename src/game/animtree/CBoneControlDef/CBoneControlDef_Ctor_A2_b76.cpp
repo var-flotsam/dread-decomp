@@ -8,11 +8,10 @@
 
 #include "base/global/CStrId.h"
 #include "game/animtree/CAnimatedNodeDef.h"
+#include "game/animtree/CBoneControlDef.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-extern void* g_unk_7101a21af8[];
 
 struct UnkBoneControlDef_A2_b76 {
     char* vtable;

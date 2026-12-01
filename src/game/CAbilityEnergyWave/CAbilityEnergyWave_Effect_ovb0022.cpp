@@ -49,9 +49,6 @@ struct UnkEnergyWaveCompB_b49;
 struct UnkEnergyWaveObject_b49;
 struct UnkEnergyWaveFxComp_b49;
 
-extern char g_unk_7101648d28[];
-extern const u64 g_unk_7101648d18;
-
 struct UnkPart;
 void fn_71002078e4(void* fade, f32 target, f32 from, f32 to, bool a, bool b);
 

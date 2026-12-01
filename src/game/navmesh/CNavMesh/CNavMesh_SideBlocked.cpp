@@ -6,8 +6,6 @@
 using Cell = UnkNavMeshCell;
 using Edge = UnkNavMeshEdge;
 
-bool fn_71002afcd8(Cell*, Edge*, u32);
-
 struct UnkNavMeshCellSlot_710027d100 {
     Cell cell;
     u8 pad[0x70 - sizeof(Cell)];

@@ -13,9 +13,8 @@
 #include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU373.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
-
-
 
 struct Vec2_ebfa7c {
     f32 x;
@@ -63,11 +62,7 @@ struct Result {
     }
 };
 
-
-
 Vec2_ebfa7c fn_7100125a64(Vec2_ebfa7c*);
-bool fn_71002afcd8(Cell*, Edge*, u32);
-Vec2_ebfa7c* CNavMesh_GetVertex(Mesh*, u16);
 
 // Vec2_ebfa7c has CVector2D's layout (it only adds the out-of-line copy constructor); fn_710007b430 reads
 // only the x and y of its source.

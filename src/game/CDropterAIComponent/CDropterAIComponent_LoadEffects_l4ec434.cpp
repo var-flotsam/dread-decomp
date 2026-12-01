@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkZeroVector4.h"
 #include "game/CDropterAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU140.h"
@@ -13,8 +14,6 @@
 
 using base::global::CFilePathStrId;
 using base::math::CVector4D;
-
-extern const base::math::CVector4D g_unk_71016477b4;  // (0, 0, 0, 0)
 
 struct UnkPlanktonInstance_b44a2;
 

@@ -116,7 +116,6 @@ struct UnkNavMeshIdList {
 using UnkNavMeshVisited = UnkNavMeshIdList<32>;
 static_assert(sizeof(UnkNavMeshVisited) == 0x44, "UnkNavMeshVisited layout");
 
-bool fn_71002afcd8(Cell*, Edge*, u32);
 f32 fn_710027d34c(UnkNavMesh* self, const u16* cell, const u8* side, u32 flags, f32 width);
 bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
                    u16* out_cell, u8* out_side, UnkNavMeshVisited visited);
@@ -898,7 +897,7 @@ static_assert(sizeof(UnkNavLoadEdgeLinks) == sizeof(UnkNavMeshEdge), "UnkNavLoad
 // The cell array's reserve.
 // Reads cell `id` of `mesh` (src/game/UnkNavMeshCellLoad.cpp, with its own names for the types).
 struct UnkNavCellData;
-struct Mesh;
+using Mesh = UnkNavMesh;
 void fn_71002b0880(UnkNavCellData* cell, base::global::CRntFile* file, u16 id, Mesh* mesh);
 
 static inline UnkNavMeshCell* AsCell(UnkNavLoadCell* c) { return reinterpret_cast<UnkNavMeshCell*>(c); }

@@ -116,7 +116,6 @@ __attribute__((noinline)) void fn_7100eeac18(UnkFourIds_b189* self) {
 
 // ---- fn_7100eecd08 ----
 struct CSubAreaManager;
-void CSubAreaManager_Reset(CSubAreaManager* self);
 void fn_7100ef1c10(void* list, u32 count);
 
 struct UnkMgrReset_b189 {

@@ -10,6 +10,7 @@
 #include "base/global/CRntFile.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -67,8 +68,7 @@ void fn_71002afa48(UnkNavMeshCell* cell, const u8& index, const u16& neighbour, 
 }
 
 // The cell as fn_71002b0880 fills it.
-struct Mesh;
-struct Vec2_ebfa7c;
+using Mesh = UnkNavMesh;
 struct UnkNavCellData {
     u16 id;
     base::global::CRntVector<u16> vertices;
@@ -77,9 +77,6 @@ struct UnkNavCellData {
 };
 static_assert(__builtin_offsetof(UnkNavCellData, edges) == 0x30, "UnkNavCellData placeholder layout");
 static_assert(__builtin_offsetof(UnkNavCellData, mesh) == 0x58, "UnkNavCellData placeholder layout");
-
-// The position of vertex `id` of the mesh (src/game_hi/fn_7100ebfa7c.cpp; a CVector2D).
-Vec2_ebfa7c* CNavMesh_GetVertex(Mesh*, u16);
 
 // The record values of a side with no edge in the file: no neighbour and no flags.
 extern const u16 g_unk_7101648ce8 __attribute__((visibility("hidden")));

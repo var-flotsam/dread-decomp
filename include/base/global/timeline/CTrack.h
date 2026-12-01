@@ -5,3 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 void fn_710006b5dc(void* self);  // Derived classes call it as their base's destructor.
+// CTrack's vtable: the base destructor resets to it, and derived tracks' constructors and copies store it first.
+extern void* g_unk_7101a1a138[];

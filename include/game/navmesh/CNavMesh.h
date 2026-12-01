@@ -31,3 +31,7 @@ bool fn_710027b780(UnkNavMesh* mesh, const base::math::CVector2D* point, u32 fla
                    u32 filter_arg3, UnkDirectionFilter* direction, UnkNavMeshHits* out,
                    const UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>& filter,
                    const UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>& verdict);
+
+// The mesh's vertex `index`, an 8-byte 2D point (src/game/navmesh/CNavMesh/fn_710027a410.cpp).
+struct Vec2_ebfa7c;
+Vec2_ebfa7c* CNavMesh_GetVertex(UnkNavMesh* mesh, u16 index);
