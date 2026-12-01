@@ -49,7 +49,7 @@ u32 fn_710067d4a4(UnkSclawkAIComponent* self, u32* out, void* arg2, UnkSclawkHit
             if (id.Hash() != 0x1cdf12aa84de383c && !(info->flags & 0x8011020)) {
                 // An untyped store: the original reloads the string pool after it.
                 u32 one = 1;
-                __builtin_memcpy(out, &one, sizeof(one));
+                *out = one;
                 handled = true;
             }
         }

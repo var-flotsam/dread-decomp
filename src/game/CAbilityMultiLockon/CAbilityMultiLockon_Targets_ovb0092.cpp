@@ -252,7 +252,7 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     UnkWeakHandle** slot = &v.data[v.count].p;
     // Cleared as raw memory: the original reloads the count after it.
-    __builtin_memset(slot, 0, sizeof(*slot));
+    *slot = {};
     AssignRef(slot, ref.p);
     ++v.count;
 }

@@ -278,7 +278,7 @@ void fn_710033b7c4(UnkSpeedBoosterEnd_ovb0088* self, UnkActor* other) {
         if (auto* movement = static_cast<UnkSpeedBoosterEndMovement_ovb0088*>(actor->field_0x1f8))
             fn_7100d7c828(actor, movement->field_0x3a8 ? &g_unk_7101648ff8 : &g_unk_7101649000, false);
         if (other && other->field_0x208 && other->field_0x220) {
-            __builtin_memset(&self->field_0x3a2, 0, sizeof(bool));  // untyped: the class pointer is reloaded
+            self->field_0x3a2 = false;
             fn_7101178e08(static_cast<UnkActorTarget*>(other->field_0x220), 3, 0, 0, -1.0f);
             fn_7101178e08(static_cast<UnkActorTarget*>(other->field_0x220), 2, 0, 0, -1.0f);
         }

@@ -63,7 +63,7 @@ bool fn_7100a8f1d0(UnkTeleporterOwner_b0233* self, UnkTeleporterObject_b0233* ob
     UnkTeleporterActor_b0233* actor = self->actor;
     if (void* component = actor->field_0x260) {
         UnkMatrix4_b0233 matrix;
-        __builtin_memset(&matrix, 0, sizeof(matrix));
+        matrix = {};
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;

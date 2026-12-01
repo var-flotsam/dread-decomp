@@ -707,7 +707,7 @@ void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
     // The slot is written bitwise: the original reloads the count after the writes.
     UnkWeakHandle** slot = &v.data[v.count].p;
-    __builtin_memset(slot, 0, sizeof(*slot));
+    *slot = {};
     UnkWeakHandle* p = ref.p;
     if (*slot != p) {
         if (p)
@@ -716,7 +716,7 @@ void fn_710111b96c(UnkSpawnGroupList_ovb0065* self, UnkWeakTarget* target) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }
-        __builtin_memcpy(slot, &p, sizeof(p));
+        *slot = p;
     }
     ++v.count;
 }
@@ -804,7 +804,7 @@ void fn_710111b31c(UnkSpawnGroupTrigger_ovb0065* self, UnkCollectList_ovb0065* l
             list->count = 1;
         } else {
             list->tail->next = node;
-            __builtin_memset(&node->next, 0, sizeof(node->next));
+            node->next = nullptr;
             list->tail = node;
             ++list->count;
         }
