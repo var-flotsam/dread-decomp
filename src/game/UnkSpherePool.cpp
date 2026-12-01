@@ -17,7 +17,6 @@
 #include "types.h"
 
 // The vtable of the box class the pool uses (GOT 0x7101cc7410).
-extern const char g_unk_7101a20090[];
 // The pool's vtable (GOT 0x7101cc75c0).
 
 // One pool entry (0xe0 bytes): a transform, a sphere, a box and the box quantised to tenths.

@@ -4,9 +4,9 @@
 // (fn_7100369380). fn_710049fdc0 destroys, fn_710049fe64 also frees.
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/CChozoZombieXPoisonClawsAttack.h"
 
 extern void* g_unk_7101a3d6b0[];  // the object's vtable
-extern void* g_unk_7101a3d4d0[];  // CChozoZombieXPoisonClawsAttack's vtable
 
 struct UnkAttack_710049fdc0 {
     void** vtable;

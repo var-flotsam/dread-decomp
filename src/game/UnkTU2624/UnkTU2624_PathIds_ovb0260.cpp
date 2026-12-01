@@ -49,7 +49,7 @@ UnkResPathVec fn_7100fc85d4() {
         fn_7100018450(&result, new_capacity);
         CFilePathStrId* slot = &result.data[result.count];
         base::global::StringPoolEntry* value = holder->path.data;
-        __builtin_memcpy(slot, &value, sizeof(value));
+        slot->data = value;
         if (&g_file_path_pool->empty != value)
             ++value->ref_count;
         ++result.count;

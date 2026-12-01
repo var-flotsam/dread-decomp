@@ -33,7 +33,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
     }
 };
 
-// Appends a counted copy of `id` (PushBack's growth, including its hang), stored bitwise.
+// Appends a counted copy of `id` (PushBack's growth, including its hang).
 static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_path_pool>& id) {
     u32 n = v->count;
     u32 c = v->capacity;
@@ -45,7 +45,7 @@ static inline void Append(UnkResPathVec* v, const base::UnkStrIdMemberOf<g_file_
     fn_7100018450(v, c);
     CFilePathStrId* slot = &v->data[v->count];
     base::global::StringPoolEntry* d = id.data;
-    __builtin_memcpy(slot, &d, 8);
+    slot->data = d;
     if (&g_file_path_pool->empty != d)
         ++d->ref_count;
     ++v->count;

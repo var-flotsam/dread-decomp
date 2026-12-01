@@ -30,7 +30,8 @@ struct UnkCollisionRecord {
     base::UnkStrIdMember field_0x0;
     base::UnkStrIdMember field_0x8;
     base::UnkStrIdMember field_0x10;
-    u64 field_0x18;
+    u32 field_0x18;
+    u32 field_0x1c;
     u64 field_0x20;
     UnkCollisionObject* field_0x28;
 

@@ -13,3 +13,7 @@ bool fn_71005ff8c0(base::reflection::ReflectedObject* ai);
 extern base::global::CStrId g_unk_71726f3778 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726f3788 __attribute__((visibility("hidden")));
 bool fn_71005fdb70(UnkKraidAI_ovb0118* ai);
+namespace unk_flag_list {
+struct UnkFlagListKey;
+}  // namespace unk_flag_list
+extern unk_flag_list::UnkFlagListKey g_unk_71726f37a0 __attribute__((visibility("hidden")));

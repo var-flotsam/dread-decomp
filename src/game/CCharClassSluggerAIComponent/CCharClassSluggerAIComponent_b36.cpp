@@ -11,7 +11,6 @@ using base::global::CStrId;
 // Declared as src/game/CCharClassGooplotAIComponent/CCharClassGooplotAIComponent.cpp does.
 struct UnkObject_7100416db8;
 void fn_71006c0044(void* self);
-extern void* g_unk_7101a64f60[];
 
 struct UnkSluggerDef {
     void** vtable;

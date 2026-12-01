@@ -28,7 +28,7 @@ struct UnkShieldAttack_ovb0130 {
     f32 height;  // 0x4c
 };
 
-void CChozoWarriorDeflectorShieldAttack_ComputeTimelineMotionAbsZ(UnkShieldAttack_ovb0130* self) {
+void fn_7100494578(UnkShieldAttack_ovb0130* self) {
     self->height = 0.0f;
     UnkStruct_7101176ea8* actions = self->owner->actions;
     if (!actions)

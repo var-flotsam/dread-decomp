@@ -4,11 +4,10 @@
 // Names and layouts are placeholders.
 #include <memory>
 
+#include "base/animation/CAnimationSkeletonTransformer.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU23.h"
 #include "types.h"
-
-extern char g_unk_7101a190e8[];
 
 struct UnkSkeletonTransformerMember_b66a1 {
     alignas(8) u8 data[0x38];

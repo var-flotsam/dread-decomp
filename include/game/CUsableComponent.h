@@ -46,3 +46,4 @@ extern UnkLinkGroups g_unk_7172753260;
 void fn_7100aa3264(UnkElectricGeneratorUpd_ovb0120* self);
 struct UnkLifeRecharge_b45a2;
 bool fn_7100aa3330(UnkLifeRecharge_b45a2* self);  // The recharge test of a linked station.
+extern const u64 g_unk_710164b648[];

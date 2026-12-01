@@ -427,6 +427,12 @@ class Declarations(unittest.TestCase):
                                                 "__attribute__((always_inline))", "__attribute__((noinline))",
                                                 "[[gnu::always_inline]]"])
 
+    def test_a_union_that_wraps_a_member_steers(self):
+        code = rf.strip("struct Entry {\n    char* copy;\n    union {\n        s32 ref_count;\n    };\n"
+                        "    union { u64 key; const u64* key_ref; };\n    union { f32 f; u32 bits; };\n};\n"
+                        "union Raw { void* object; u64 raw; };\n")
+        self.assertEqual(rf.open_tokens(code), ["union", "union"])
+
     def test_a_steering_form_in_reach_opens_a_function(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

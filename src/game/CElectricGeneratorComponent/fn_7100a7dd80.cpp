@@ -4,6 +4,7 @@
 #include "../../game_s7/UnkStatics_71002d4770.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/animtree/CAnimatedNodeDef.h"
 
 using namespace unk_static_init;
 
@@ -19,7 +20,6 @@ namespace CNavMeshItemStage { enum class ESide : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CNavMeshItemStage::ESide, UnkEnumType>::object asm("g_unk_717273ef58");
 namespace CSideEnemyMovement { enum class EDir : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CSideEnemyMovement::EDir, UnkEnumType>::object asm("g_unk_717273d020");
-void fn_71002d3b70(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a7c484();
 void fn_71009c5668();
 void fn_71009b5aec();

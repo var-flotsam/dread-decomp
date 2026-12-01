@@ -7,6 +7,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CComponent.h"
 #include "game/UnkFixedVector_l808234.h"
+#include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
 #include "types.h"
@@ -45,7 +46,7 @@ struct UnkChozombieFX_l8073c0 {
 
 // The model's scene node (its base at +0x8).
 static inline UnkItemBase_71011a91c4* Node(UnkModel* model) {
-    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(reinterpret_cast<char*>(model) + 8) : nullptr;
+    return model ? reinterpret_cast<UnkItemBase_71011a91c4*>(&model->field_0x8) : nullptr;
 }
 
 void fn_71008073c0(UnkChozombieFX_l8073c0* self) {
