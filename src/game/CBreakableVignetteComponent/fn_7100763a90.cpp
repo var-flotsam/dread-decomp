@@ -17,7 +17,7 @@ extern UnkPropertyEx<> g_unk_71727133c0;
 extern UnkEnumType g_unk_7172735f58;
 extern char g_unk_7172713400[];
 
-void fn_7100763a90() {
+void CBreakableVignetteComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172713408.ids);
     InitPropertyEx(&g_unk_71727133c0, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "OCCLUDER_VIGNETTES", &g_unk_7172735f58,
                   fn_71004fd2cc, fn_71004fa3b8);

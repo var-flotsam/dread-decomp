@@ -50,7 +50,7 @@ __attribute__((always_inline)) static inline void Construct_ovb0037(UnkShakernau
     self->field_0x9c = {0.0f, 0.0f, 0.0f};
 }
 
-void fn_71006a6de4(UnkShakernautPiercingLaserAttack_ovb0037* self) {
+void CShakernautPiercingLaserAttack_Construct(UnkShakernautPiercingLaserAttack_ovb0037* self) {
     Construct_ovb0037(self);
 }
 

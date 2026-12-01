@@ -25,7 +25,7 @@ void fn_710058f314() __attribute__((visibility("hidden")));
 void fn_710058f320() __attribute__((visibility("hidden")));
 extern char g_unk_71726e62b8[];
 
-void fn_710058f690() {
+void CGoliathAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726e62c0.ids);
     InitEnum(&base::reflection::TypeObject<CGoliathAttack::EGoliathAttackState, UnkEnumType>::object, "CGoliathAttack::EGoliathAttackState", fn_710058df44, fn_710058dd38,
              g_unk_71726e6270, &g_unk_71726e6278, fn_710058f314, &g_unk_71726e6298, fn_710058f320);

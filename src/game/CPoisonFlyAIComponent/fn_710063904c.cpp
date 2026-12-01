@@ -33,7 +33,7 @@ struct UnkOwner_710063904c {
     }
 };
 
-void fn_710063904c(UnkOwner_710063904c* self) {
+void CPoisonFlyAIComponent_Destroy(UnkOwner_710063904c* self) {
     self->Destroy();
 }
 

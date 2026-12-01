@@ -48,7 +48,7 @@ void fn_710066a370(UnkRodotukSuckAttack_b49a3* self) {
     Destroy_b49a3(self);
 }
 
-void fn_710066a4b0(UnkRodotukSuckAttack_b49a3* self) {
+void CRodotukSuckAttack_DeletingDestroy(UnkRodotukSuckAttack_b49a3* self) {
     Destroy_b49a3(self);
     operator delete(self);
 }

@@ -22,7 +22,7 @@ extern UnkConversion g_unk_7172709428;
 void fn_71006d0858() __attribute__((visibility("hidden")));
 void fn_71006d0864() __attribute__((visibility("hidden")));
 
-void fn_71006d0e30() {
+void CTakumakuDashAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172709448.ids);
     fn_71006ce0a4();
     fn_710009ec00(g_unk_71727092e0, g_unk_7172709448.field_0x20);
