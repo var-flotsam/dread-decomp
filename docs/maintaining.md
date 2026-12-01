@@ -131,8 +131,11 @@ which the required check counts as passing; if `changes` fails, the check runs. 
 filtered the same way over the pushed range (since 2026-11-16: a merge of a pull request that changed no
 input needs no second check). Manual runs always run it, and a nightly run at 02:17 UTC runs `check.py --no-cache`, rebuilding
 and rediffing every source, so a fault in `check.py`'s caches (`build/check/2.1.0/*.inputs.json`,
-`*.diff.json`) shows up within a day. Add a path to `DECOMP_PATHS` when `check.py` starts reading
-a new file. To force a full check on a pull request, run the workflow by hand on its branch.
+`*.diff.json`) shows up within a day. `tools/tests/test_decomp_paths.py` derives what `check.py`
+depends on (every `tools/` module it imports, transitively, and the `data/` files they name) and
+fails when one is missing from `DECOMP_PATHS`; a file `check.py` reads some other way still has to be
+added by hand. Both path filters diff with `--no-renames`, so a move out of a watched path counts
+(since 2026-12-01). To force a full check on a pull request, run the workflow by hand on its branch.
 The hosted `compile` job (`build.yml`) is skipped the same way, but only on pull requests that change
 nothing outside `docs/` and Markdown files (its `docs-only` job decides).
 
