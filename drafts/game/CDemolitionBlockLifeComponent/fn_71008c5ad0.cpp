@@ -389,7 +389,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
     }
     if (self->def->husk_removed || husk_removed) {
         SetPhaseTwo(self);
-        CStrId name = g_unk_7101d470e0;
+        CStrId name = g_empty_str_id;
         if (UnkCollisionObject* husk = FindCollider(self->owner->colliders, CStrId("HUSK", true))) {
             name = reinterpret_cast<UnkDemolitionHuskCollider*>(husk)->name;
             fn_7100d35a98(reinterpret_cast<UnkEntry*>(husk), false);

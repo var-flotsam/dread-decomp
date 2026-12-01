@@ -103,7 +103,7 @@ void fn_710059eae0(UnkGooshockerAI_l59eae0* self) {
             s_desc.field_0x4c = 0.0f;
             s_desc.field_0x6c = true;
             s_desc.field_0x6d = true;
-            self->sound = fn_7100d7c374(self->owner, &s_desc, &g_unk_7101d470e0, false, true, true);
+            self->sound = fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
         }
     }
     if (!self->field_0x148e0) {

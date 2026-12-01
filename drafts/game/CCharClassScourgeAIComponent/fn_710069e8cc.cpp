@@ -25,10 +25,10 @@ struct UnkScourgeHit_l69e8cc {
 static inline const CStrId& CollisionId(UnkScourgeActor_l69e8cc* actor, void* object) {
     if (object && actor->collision)
         return *fn_7100864018(actor->collision, object);
-    return g_unk_7101d470e0;
+    return g_empty_str_id;
 }
 
 u32 fn_710069e8cc(void* self, UnkScourgeActor_l69e8cc* actor, void* arg, UnkScourgeHit_l69e8cc* hit) {
-    const CStrId& id = hit ? CollisionId(actor, hit->object) : g_unk_7101d470e0;
+    const CStrId& id = hit ? CollisionId(actor, hit->object) : g_empty_str_id;
     return id.data == g_unk_7172704c38.data ? 4 : 1;
 }

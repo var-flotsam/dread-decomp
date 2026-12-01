@@ -231,7 +231,7 @@ void fn_71007744d0(UnkCentralUnit_l7744d0* self, s32 mode) {
         for (UnkEntityLink_l7744d0* link = self->locks; link != end; ++link) {
             if (UnkWeakTarget* t = link->Get()) {
                 if (UnkDoorLock* lock = fn_71002af860(t)) {
-                    CStrId id = g_unk_7101d470e0;
+                    CStrId id = g_empty_str_id;
                     fn_71008d586c(lock, false, false, &id);
                 }
             }

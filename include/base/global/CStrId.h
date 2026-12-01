@@ -8,7 +8,7 @@
 // Every other name in this header is inferred from what matched code does with the thing, with no
 // source for it (no RTTI, no reflection, no string, nothing in mercury-engine-data-structures):
 // StringPoolEntry, StringPool, StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the
-// globals g_string_pool, g_file_path_pool and g_empty_text. None is the engine's name.
+// globals g_string_pool, g_file_path_pool, g_empty_text and g_empty_str_id. None is the engine's name.
 
 #include "types.h"
 
@@ -77,14 +77,14 @@ static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout"
 
 // The empty text an id with no string reads as (also what the CRntString constructors pass to the
 // pool for a string with no text; fn_7100000850, src/base/global/fn_71000003d4.cpp).
-// The three names below are inferred from what matched code does with the objects; each label is the
-// original's object, by address, which is how tools/check.py knows it.
-extern const char g_empty_text[] asm("g_unk_710162e2ed") __attribute__((visibility("hidden")));
+// The three names below are inferred from what matched code does with the objects; data/global_names.csv
+// maps each to the original's object (tools/rename_global.py).
+extern const char g_empty_text[] __attribute__((visibility("hidden")));
 
 // The global string pool (reached through the GOT): null until the first id is built.
-extern base::global::StringPool* g_string_pool asm("g_unk_7101d47108");
+extern base::global::StringPool* g_string_pool;
 // CFilePathStrId's pool (base/global/CFilePathStrId.h).
-extern base::global::StringPool* g_file_path_pool asm("g_unk_7101d47200");
+extern base::global::StringPool* g_file_path_pool;
 void StringPool_Release(base::global::StringPool* pool, base::global::StringPoolEntry* data);
 u64 StringCrc64(const char* str, u64 length);  // CRC64 of a string
 base::global::StringPoolEntry* StringPool_Find(base::global::StringPool* pool, u64 hash);  // lookup
@@ -336,9 +336,6 @@ inline base::global::CStrId::CStrId(const CRntString& str, bool flag) : StrIdBas
 
 // The global empty string id: a guarded static that unit 0's initializer (fn_7100001390) builds
 // from no string, so it holds the pool's empty entry; its destructor is fn_710000051c. Default
-// ids are copied from it and ids are compared with it. Declared by its address name, which many
-// sources (and the generated clones) still use; g_empty_str_id is the inferred name, a reference
-// to the same object (a use of the reference is a use of the object, so code is unchanged).
-extern base::global::CStrId g_unk_7101d470e0;
-inline constexpr base::global::CStrId& g_empty_str_id = g_unk_7101d470e0;
+// ids are copied from it and ids are compared with it. The name is inferred (data/global_names.csv).
+extern base::global::CStrId g_empty_str_id;
 inline base::global::CStrId& base::global::CStrId::Empty() { return g_empty_str_id; }

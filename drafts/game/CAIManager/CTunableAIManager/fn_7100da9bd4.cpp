@@ -129,7 +129,7 @@ void fn_7100da9bd4(UnkAIManager_da92b0* self, UnkAITarget_da92b0* object) {
         UnkRenderManager* render = g_unk_7101d47300;
         UnkSceneObject_lc93ff8* scene = nullptr;
         fn_7100c93ff8(reinterpret_cast<UnkSceneMap_lc93ff8*>(render->field_0x218), nullptr, &scene,
-                      &g_unk_7101d470e0);
+                      &g_empty_str_id);
         fn_7100219ae0(render, reinterpret_cast<UnkSceneNode*>(scene), 2);
         node->label = reinterpret_cast<UnkAILabel_lda9bd4*>(scene);
     }

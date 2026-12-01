@@ -42,7 +42,7 @@ static_assert(__builtin_offsetof(UnkUltGrab_488990, field_0x131) == 0x131, "layo
 static inline const UnkQualifiedId& MetroidnizationId() {
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275ab18);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(g_unk_717275ab18), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(g_unk_717275ab18), g_empty_str_id);
     return qid;
 }
 

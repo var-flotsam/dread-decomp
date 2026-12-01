@@ -81,7 +81,7 @@ void fn_7100a92ba4(UnkThermalDevice_la92ba4* self) {
     void* composition;
     if (entry && (composition = entry->composition)) {
         static CStrId s_message("#CAVE_THERMAL_DOOR_MESSAGE", true);
-        fn_7100b5fd6c(composition, &s_message.data, &g_unk_7101d470e0, true, false);
+        fn_7100b5fd6c(composition, &s_message.data, &g_empty_str_id, true, false);
     }
     s32 previous = self->previous_level;
     if (previous == self->level) {

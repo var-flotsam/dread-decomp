@@ -92,7 +92,7 @@ bool fn_7100fd76d4(void* manager, const CRntString* name) {
     }
     if (first.files.count == 0 && second.files.count == 0)
         return false;
-    if (first.name.data != g_unk_7101d470e0.data && first.name.data == Playing(self, 0).name.data)
+    if (first.name.data != g_empty_str_id.data && first.name.data == Playing(self, 0).name.data)
         return true;
     bool result = false;
     if (first.files.count != 0 && Playing(self, 0).files.count != 0) {
@@ -100,7 +100,7 @@ bool fn_7100fd76d4(void* manager, const CRntString* name) {
             return false;
         result = true;
     }
-    if (second.name.data != g_unk_7101d470e0.data && second.name.data == Playing(self, 1).name.data)
+    if (second.name.data != g_empty_str_id.data && second.name.data == Playing(self, 1).name.data)
         return true;
     if (second.files.count != 0 && Playing(self, 1).files.count != 0) {
         if (!IsNamed(Playing(self, 1).name, *name))

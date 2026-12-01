@@ -150,7 +150,7 @@ UnkNavMeshPoint_l9b8910 fn_71009b8910(UnkNavMeshItemStage_l9b8910* self) {
     UnkNavMeshPoint_l9b8910 result;
     bool found = false;
     if (self->object && self->object->owner) {
-        CStrId name(g_unk_7101d470e0);
+        CStrId name(g_empty_str_id);
         if (UnkAnimationNavMeshItem_ov110* item = fn_71009b8c78(self->object->owner)) {
             UnkAnimId_ov110 id = CAnimationNavMeshItemComponent_GetAnimationId(item);
             name.ReleaseAndTake(reinterpret_cast<CStrId&>(id));

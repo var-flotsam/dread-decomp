@@ -123,7 +123,7 @@ int fn_710108b410(lua_State* L) {
         s_desc.field_0x3c = value_0x3c;
         s_desc.field_0x40 = value_0x40;
         s_desc.field_0x44 = value_0x44;
-        fn_7100d7c374(entity, &s_desc, &g_unk_7101d470e0, false, false, true);
+        fn_7100d7c374(entity, &s_desc, &g_empty_str_id, false, false, true);
     }
     return 0;
 }

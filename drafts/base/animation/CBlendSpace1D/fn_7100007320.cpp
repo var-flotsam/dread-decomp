@@ -79,7 +79,7 @@ static_assert(__builtin_offsetof(UnkBlendSpaceRead13, slot_count) == 0x50, "layo
 
 void fn_7100007320(UnkBlendSpaceRead13* self, UnkBlendStream13* stream) {
     base::global::CStrId name(self->name);
-    if (name.data != g_unk_7101d470e0.data) {
+    if (name.data != g_empty_str_id.data) {
         f32 value = 0.0f;
         const UnkBlendStringHash13* key = reinterpret_cast<const UnkBlendStringHash13*>(name.data);
         UnkBlendStreamValue13* it =

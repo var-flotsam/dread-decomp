@@ -80,7 +80,7 @@ void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
         void* target = self->owner->field_0x228;
         bool found = false;
         // The name gives a point of its own when it is set and is neither of two ids of the table.
-        if (target && !SameId(it->name, g_unk_7101d470e0) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
+        if (target && !SameId(it->name, g_empty_str_id) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
             !SameId(it->name, IdTableSlot2128())) {
             u64 hash = reinterpret_cast<const UnkStringEntry*>(it->name.data)->buffer.key;
             found = fn_710117364c(target, &hash, reinterpret_cast<UnkGrappleAnswer_b50*>(&point));

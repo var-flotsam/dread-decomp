@@ -150,6 +150,6 @@ void fn_710049a34c(UnkChozoWarriorAI_l49a34c* self, void* arg, UnkChozoWarriorHi
     turn.y = -1.57079637f;
     turn.z = angle;
     fn_710007b8f0(&name, "Shield_SKN");
-    fn_710115217c(effects, fx, 0, 6, &g_unk_7101d470e0, offset, turn, name);
+    fn_710115217c(effects, fx, 0, 6, &g_empty_str_id, offset, turn, name);
     fn_710007b9d8(&name);
 }

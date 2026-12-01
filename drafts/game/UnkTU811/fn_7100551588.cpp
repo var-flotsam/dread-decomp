@@ -81,7 +81,7 @@ struct UnkSoundDesc_l551588 {
     bool field_0x6e;
 
     UnkSoundDesc_l551588()
-        : kind(0), field_0x4(0), field_0x8(0), field_0x10(0), name(g_unk_7101d470e0), path(g_unk_7101d470e8),
+        : kind(0), field_0x4(0), field_0x8(0), field_0x10(0), name(g_empty_str_id), path(g_unk_7101d470e8),
           position{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f), range{500.0f, 2000.0f},
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
           field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),
@@ -133,7 +133,7 @@ bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
         s_sound.range = UnkSoundRange_l551588{100.0f, 5000.0f};
         s_sound.field_0x44 = 1.0f;
         fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity), &s_sound,
-                      const_cast<CStrId*>(&g_unk_7101d470e0), false, true, true);
+                      const_cast<CStrId*>(&g_empty_str_id), false, true, true);
         fn_710114fe8c(self->entity->world, 0xe83eac0c8c30776cull, 0, 0);
     }
     if (*message == IdTable_l551588().field_0x970) {

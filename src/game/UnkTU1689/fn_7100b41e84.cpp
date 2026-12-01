@@ -35,7 +35,7 @@ bool fn_7100b41e84(UnkMapMenuController_lb41e84* self) {
     if (self->id.data == &g_string_pool->empty)
         return false;
     UnkMapEntry_lb41e84* entries = Lookup(self);
-    CStrId name = entries ? *entries[self->index].name : g_unk_7101d470e0;
+    CStrId name = entries ? *entries[self->index].name : g_empty_str_id;
     if (g_unk_71727c8030 == name || g_unk_71727c8040 == name || g_unk_71727c8078 == name)
         return false;
     if (name.data == &g_string_pool->empty)

@@ -95,7 +95,7 @@ static inline UnkRollSoundHandle_l945d00 Play(UnkRollOwner_l945d00* owner, void*
 
 static inline UnkRollSoundHandle_l945d00 Play(UnkRollOwner_l945d00* owner, UnkSoundDesc* desc) {
     using PlayFn = UnkRollSoundHandle_l945d00 (*)(UnkRollOwner_l945d00*, void*, void*, bool, bool, bool);
-    return reinterpret_cast<PlayFn>(&fn_7100d7c374)(owner, desc, &g_unk_7101d470e0, true, true, true);
+    return reinterpret_cast<PlayFn>(&fn_7100d7c374)(owner, desc, &g_empty_str_id, true, true, true);
 }
 
 // Held between 0 and `max`.

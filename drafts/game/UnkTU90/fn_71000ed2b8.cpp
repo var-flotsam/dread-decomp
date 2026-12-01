@@ -47,7 +47,7 @@ s32 fn_71000ed2b8(UnkWriter_b0202* self, const CType* type) {
     CName root("Root");
     CRntFile_Write(self->file, &root, sizeof(root));
 
-    CStrId name = g_unk_7101d470e0;
+    CStrId name = g_empty_str_id;
     if (fn_710009d760(reinterpret_cast<const ReflectedObject*>(type), reinterpret_cast<const CType*>(fn_710009bedc())))
         name = type->sName;
     if (name.data != &g_string_pool->empty) {

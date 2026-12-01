@@ -43,7 +43,7 @@ struct UnkSubareaManager_l7a9e60 {
     u8 pad_0x0[0x3f0];
     UnkSubarea_l7a9e60* current;  // 0x3f0
 
-    const CStrId& CurrentName() { return current ? current->name : g_unk_7101d470e0; }
+    const CStrId& CurrentName() { return current ? current->name : g_empty_str_id; }
 };
 
 static inline bool SameId(const base::UnkStrIdMember& a, const CStrId& b) { return a.data == b.data; }

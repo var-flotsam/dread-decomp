@@ -226,7 +226,7 @@ void fn_7100a4bd54(UnkColliderTrigger_a4bd54* self, UnkTriggerOverlapList_a4bd54
         } else {
             UnkTriggerOverlap_a4bd54 overlap;
             overlap.point = base::math::CVector3D();
-            if (!self->GetPoint(g_unk_7101d470e0, &overlap.point))
+            if (!self->GetPoint(g_empty_str_id, &overlap.point))
                 return;
             overlap.entity = player;
             out->Push(overlap.entity, overlap.point);

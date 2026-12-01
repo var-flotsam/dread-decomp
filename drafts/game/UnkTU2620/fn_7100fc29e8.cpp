@@ -66,7 +66,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
     switch (self->mode) {
     case 0:
         if (self->depth <= 0) {
-            Store<fn_7100009658>(arg, &g_unk_7101d470e0);
+            Store<fn_7100009658>(arg, &g_empty_str_id);
             return true;
         }
         fn_7100fbded0(self->L, arg, -2);

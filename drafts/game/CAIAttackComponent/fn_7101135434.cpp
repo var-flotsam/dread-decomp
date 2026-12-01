@@ -125,7 +125,7 @@ static s32 ForceDamageMode(UnkAIAttackComponent_l135434* self, UnkAttackTarget_l
         if (!is_ai)
             ai_object = nullptr;
     }
-    const CStrId* id = owner->collision ? fn_7100864018(owner->collision, info) : &g_unk_7101d470e0;
+    const CStrId* id = owner->collision ? fn_7100864018(owner->collision, info) : &g_empty_str_id;
     if (!ai_object || self->owner->ai->vf_0x1e0(info->field_0x20, id)) {
         ReflectedObject* frozen = base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(self->owner);
         if (!frozen || !fn_71007f9f20(frozen) || fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(frozen)))

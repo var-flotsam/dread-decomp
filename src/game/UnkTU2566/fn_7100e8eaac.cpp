@@ -88,7 +88,7 @@ static inline UnkMinimapScene_le8eaac* CreateEffect(u32 layer) {
     UnkRenderManager* manager = g_unk_7101d47300;
     UnkMinimapScene_le8eaac* object = nullptr;
     fn_7100149930(manager->field_0x218, nullptr, reinterpret_cast<UnkSceneObject**>(&object),
-                  &g_unk_7101d470e0);
+                  &g_empty_str_id);
     fn_7100219ae0(manager, object, layer);
     return object;
 }
@@ -101,7 +101,7 @@ void fn_7100e8eaac(UnkMinimapSelf_le8eaac* self) {
         UnkRenderManager* manager = g_unk_7101d47300;
         UnkMinimapScene_le8eaac* camera = nullptr;
         fn_7100e13928(manager->field_0x218, nullptr, reinterpret_cast<UnkSceneObj_71010e2278**>(&camera),
-                      &g_unk_7101d470e0);
+                      &g_empty_str_id);
         fn_7100219ae0(manager, camera, 6);
         scenes.camera = camera;
         fn_710014543c(camera, true);
@@ -144,7 +144,7 @@ void fn_7100e8eaac(UnkMinimapSelf_le8eaac* self) {
         UnkRenderManager* manager = g_unk_7101d47300;
         UnkMinimapModel_le8eaac* model = nullptr;
         fn_710021d3d4(manager->field_0x218, nullptr, reinterpret_cast<UnkModelInstance**>(&model),
-                      &g_unk_7101d470e0);
+                      &g_empty_str_id);
         fn_7100219ae0(manager, model, 2);
         scenes.model = model;
     }

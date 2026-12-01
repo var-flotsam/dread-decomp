@@ -28,10 +28,10 @@ struct UnkActor_l5a3b98 {
 
 u32 fn_71005a3b98(void* self, UnkActor_l5a3b98* actor, void* arg, UnkHitInfo_l5a3b98* info) {
     UnkHitObject_l5a3b98* object = info ? info->object : nullptr;
-    const CStrId* collisionId = &g_unk_7101d470e0;
+    const CStrId* collisionId = &g_empty_str_id;
     if (object && actor->collision)
         collisionId = fn_7100864018(actor->collision, object);
-    const CStrId* objectId = object ? &object->id : &g_unk_7101d470e0;
+    const CStrId* objectId = object ? &object->id : &g_empty_str_id;
     if (*objectId == GameManagerIdTable().field_0xec8 || *collisionId == g_unk_71726e8618[0] ||
         *collisionId == g_unk_71726e8618[1] || *collisionId == g_unk_71726e8618[2])
         return 4;

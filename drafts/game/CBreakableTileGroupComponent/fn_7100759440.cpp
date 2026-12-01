@@ -126,7 +126,7 @@ struct UnkTileGroupComponent_l759440 {
 inline const CStrId& PropertyId(UnkPropertyEx<>& property) {
     UnkQualifiedId& id = ItemQualifiedId(property);
     if (id.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&id, ItemSource(property), g_unk_7101d470e0);
+        fn_7100ae9a10(&id, ItemSource(property), g_empty_str_id);
     return id.id;
 }
 

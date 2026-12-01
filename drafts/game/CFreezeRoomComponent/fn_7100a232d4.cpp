@@ -50,7 +50,7 @@ struct UnkFreezeRoom_la232d4 {
 static inline UnkQualifiedId& RoomsId() {
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172745bc0);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(g_unk_7172745bc0), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(g_unk_7172745bc0), g_empty_str_id);
     return qid;
 }
 

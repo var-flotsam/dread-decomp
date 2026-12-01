@@ -93,7 +93,7 @@ void fn_7100a8b840(UnkShipRecharge_la8b840* self) {
     s_desc.field_0x6c = true;
     s_desc.field_0x6d = true;
     s_desc.field_0x4c = 0.25f;
-    self->loop_sound = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_desc, &g_unk_7101d470e0,
+    self->loop_sound = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->owner), &s_desc, &g_empty_str_id,
                                      false, true, true);
 }
 
@@ -139,7 +139,7 @@ void fn_7100a8bc44(UnkShipRecharge_la8bc44* self) {
         s_params.field_0x6c = true;
         s_params.field_0x6d = true;
         s_params.field_0x4c = 0.25f;
-        self->sound = fn_7100d7c374(self->entity, &s_params, &g_unk_7101d470e0, false, true, true);
+        self->sound = fn_7100d7c374(self->entity, &s_params, &g_empty_str_id, false, true, true);
     }
     fn_7100aa35ac(self);
     fn_7100aa35ec(self);

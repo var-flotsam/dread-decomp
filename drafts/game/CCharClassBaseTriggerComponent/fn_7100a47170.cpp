@@ -87,7 +87,7 @@ struct UnkTriggerComponent_la47170 {
     // The player's name is no longer kept once it leaves.
     void OnExit(UnkWeakTarget* actor, UnkTriggerInfo_la47170* info) {
         if (fn_7100dec788(g_unk_7101d47310) == reinterpret_cast<UnkPlayer*>(actor))
-            player_name = g_unk_7101d470e0;
+            player_name = g_empty_str_id;
         vf_0x1a0(actor, info);
     }
 };

@@ -26,7 +26,7 @@ static inline UnkSceneNode* NodeOf(UnkSceneObject* object) {
 static inline UnkSceneObject* CreateOnLayer(u32 layer) {
     UnkRenderManager* render = g_unk_7101d47300;
     UnkSceneObject* created = nullptr;
-    fn_7100149930(render->field_0x218, nullptr, &created, &g_unk_7101d470e0);
+    fn_7100149930(render->field_0x218, nullptr, &created, &g_empty_str_id);
     fn_7100219ae0(render, NodeOf(created), layer);
     return created;
 }

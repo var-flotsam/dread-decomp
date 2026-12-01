@@ -87,7 +87,7 @@ void fn_7100427cd4(UnkScratchAttack_l427cd4* self) {
     if (!spawner || !is_ai)
         return;
     UnkScratchSpawned_l427cd4* spawned =
-        spawner->vf_0x168(g_unk_71726c72c0, g_unk_71726c72c0, &g_unk_7101d470e0, &GameManagerIdTable().field_0x628, 0,
+        spawner->vf_0x168(g_unk_71726c72c0, g_unk_71726c72c0, &g_empty_str_id, &GameManagerIdTable().field_0x628, 0,
                           0, 1, 0, -1, 0, -1, 0, -1, false, false, true);
     if (!spawned)
         return;

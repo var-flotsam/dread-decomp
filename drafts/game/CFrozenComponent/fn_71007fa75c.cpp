@@ -112,7 +112,7 @@ void fn_71007fa75c(UnkFrozenComponent_l7fa75c* self) {
     if (!animation || !self->char_class)
         return;
     void* movement = self->owner->movement;
-    CStrId track = g_unk_7101d470e0;
+    CStrId track = g_empty_str_id;
     CStrId blend = track;
     self->GetTrackIds(&track, &blend);
     fn_710117abfc(animation, false, g_unk_7172721120, Key_l7fa75c(track));

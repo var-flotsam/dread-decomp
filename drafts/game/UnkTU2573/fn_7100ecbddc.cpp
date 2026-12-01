@@ -119,7 +119,7 @@ void fn_7100ecbddc(UnkObj290_b43a3* shot) {
     self->field_0x148[0] = 0;
     self->field_0x148[1] = 0;
     self->field_0x148[2] = 0;
-    new (&self->path.ids.id) CStrId(g_unk_7101d470e0);
+    new (&self->path.ids.id) CStrId(g_empty_str_id);
     new (&self->path.ids.path) base::global::CFilePathStrId(g_unk_7101d470e8);
     self->path.resource = nullptr;
     self->field_0x170 = 0;

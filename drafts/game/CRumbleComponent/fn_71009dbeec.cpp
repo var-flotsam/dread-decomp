@@ -69,7 +69,7 @@ struct UnkRumbleEntry_l9dbeec {
     f32 field_0x4c = 1.0f;
     bool field_0x50 = false;
     bool field_0x51 = false;
-    UnkRumbleStrId_l9dbeec<g_string_pool> name{g_unk_7101d470e0.data};  // 0x58
+    UnkRumbleStrId_l9dbeec<g_string_pool> name{g_empty_str_id.data};  // 0x58
     bool field_0x60 = true;
     bool field_0x61 = true;
     bool restart = false;  // 0x62

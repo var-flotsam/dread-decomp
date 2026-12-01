@@ -74,7 +74,7 @@ void fn_7100890ea4(UnkShootActivator_l890ea4* self, CBlackboard* blackboard) {
     if (!activated || !found)
         return;
     self->timer = self->duration;
-    Activate(self, g_unk_7101d470e0);
+    Activate(self, g_empty_str_id);
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);

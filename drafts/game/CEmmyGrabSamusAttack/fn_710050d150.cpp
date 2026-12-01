@@ -106,9 +106,9 @@ void fn_710050d150(UnkGrabAttack_A3_b68* self) {
     s_sound.field_0x38 = 0.0f;
     s_sound.field_0x6d = true;
     s_sound.field_0x4c = 0.0f;
-    fn_7100d7c374(owner->entity, &s_sound, &g_unk_7101d470e0, false, true, true);
+    fn_7100d7c374(owner->entity, &s_sound, &g_empty_str_id, false, true, true);
     s_sound.path = g_unk_71726de588;
-    fn_7100d7c374(owner->entity, &s_sound, &g_unk_7101d470e0, false, true, true);
+    fn_7100d7c374(owner->entity, &s_sound, &g_empty_str_id, false, true, true);
 
     static const UnkVibrationPath_l50d150 s_hitvoice("actors/emmy/emmy_hitvoice_01.bnvib");
     UnkRumbleDesc_l50d150 rumble;

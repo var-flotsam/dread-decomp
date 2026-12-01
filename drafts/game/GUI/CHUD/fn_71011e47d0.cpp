@@ -33,7 +33,7 @@ bool fn_71011e42cc(UnkHud_42cc* self, UnkItemChange_42cc change);
 static inline UnkQualifiedId& Qid_47d0(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(item), g_unk_7101d470e0);
+        fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 
