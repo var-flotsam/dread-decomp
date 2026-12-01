@@ -40,7 +40,7 @@ void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 struct UnkRenderItemPair_b64a2;
 void fn_710035d558(UnkRenderItemPair_b64a2* self);
 void fn_71008ca284(UnkCentralUnitDoor_b46a2* door);
-void fn_71003af880(CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
+void fn_71003af880(base::global::CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
 struct UnkInventory_7101147868;
 void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,

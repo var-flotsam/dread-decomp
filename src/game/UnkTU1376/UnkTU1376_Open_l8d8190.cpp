@@ -80,9 +80,9 @@ struct UnkDoorLinkTarget_l8d8190 {
     void* Target() const { return __atomic_load_n(&target, __ATOMIC_RELAXED); }
 };
 
-struct UnkDoorLight_l8d8190;
-UnkDoorLight_l8d8190* fn_71007cfcb0(void* target);
-void fn_71008df16c(UnkDoorLight_l8d8190* light);
+struct UnkElectricLight_ovb0130;
+UnkElectricLight_ovb0130* fn_71007cfcb0(void* target);
+void fn_71008df16c(UnkElectricLight_ovb0130* light);
 
 // A linked light: resolved from its source once (state 1 to 2), then reached through the handle.
 struct UnkDoorLink_l8d8190 {
@@ -107,7 +107,7 @@ struct UnkDoorLink_l8d8190 {
     void Refresh() {
         UnkDoorLinkTarget_l8d8190* link = Get();
         if (link && link->Target()) {
-            if (UnkDoorLight_l8d8190* light = fn_71007cfcb0(link->Target()))
+            if (UnkElectricLight_ovb0130* light = fn_71007cfcb0(link->Target()))
                 fn_71008df16c(light);
         }
     }
@@ -142,12 +142,13 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d8190, def) == 0x9f8, "layout");
 static_assert(__builtin_offsetof(UnkDoorLife_l8d8190, field_0xaed) == 0xaed, "layout");
 
 // The door events: opened (+0x0) and registered (+0x80).
-struct UnkDoorEvents_l8d8190 {
+struct UnkStruct_7172731438 {
     u8 opened[0x80];
     u8 registered[0x80];
 };
-extern UnkDoorEvents_l8d8190 g_unk_7172731438;
-void fn_710082d0ac(void* set, UnkDoorLife_l8d8190* const* door);
+extern UnkStruct_7172731438 g_unk_7172731438;
+struct UnkPickList_ovb0094;
+void fn_710082d0ac(UnkPickList_ovb0094* set, void* const& door);
 void fn_71008d6d38(UnkDoorLife_l8d8190* self);
 
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {
@@ -198,8 +199,8 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
     if (self->field_0x41d)
         fn_71008d2c28(reinterpret_cast<UnkTimelineUserA5_b61*>(self), &g_unk_710164b0b8);
     {
-        UnkDoorLife_l8d8190* door = self;
-        fn_710082d0ac(g_unk_7172731438.opened, &door);
+        void* door = self;
+        fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(g_unk_7172731438.opened), door);
     }
     if (UnkAnimationComponent* animation = self->owner->animation) {
         if (!fn_710117ae38(animation, TrackId(1).data->Key(), false) &&
@@ -244,7 +245,7 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
     self->links[1].Refresh();
     fn_7100874460(self->watchers, reinterpret_cast<UnkWeakTarget**>(&self->owner));
     {
-        UnkDoorLife_l8d8190* door = self;
-        fn_710082d0ac(g_unk_7172731438.registered, &door);
+        void* door = self;
+        fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(g_unk_7172731438.registered), door);
     }
 }
