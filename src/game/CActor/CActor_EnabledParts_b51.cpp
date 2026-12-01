@@ -57,7 +57,7 @@ struct UnkActor_7100233970 {
 typedef void (UnkActorPart_7100233970::*UnkActorPartFn)();
 
 template <UnkActorPartFn Fn>
-__attribute__((always_inline)) static inline void ForEachEnabledPart(UnkActor_7100233970* self) {
+static inline void ForEachEnabledPart(UnkActor_7100233970* self) {
     for (UnkActorPart_7100233970 **it = self->parts, **end = it + self->part_count; it != end; ++it) {
         UnkActorPart_7100233970* part = *it;
         if (part->enabled)

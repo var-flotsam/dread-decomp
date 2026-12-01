@@ -12,7 +12,7 @@ using base::reflection::UnkReflValue;
 
 namespace {
 template <u32 Offset>
-__attribute__((always_inline)) inline UnkReflValue SetVector(char* obj, UnkReflValue* const* args) {
+inline UnkReflValue SetVector(char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     UnkVector4D v(*base::reflection::refl_ArgValue<UnkVector4D>(arg));

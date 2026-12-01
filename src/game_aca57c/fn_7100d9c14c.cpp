@@ -36,7 +36,7 @@ struct UnkArgument_d9c14c {
 };
 
 template <u32 Offset>
-__attribute__((always_inline)) static inline UnkReflValue GetWord(UnkArgument_d9c14c* argument, const void* descriptor) {
+static inline UnkReflValue GetWord(UnkArgument_d9c14c* argument, const void* descriptor) {
     u32 value = *reinterpret_cast<u32*>(argument->field_0x8 + Offset);
     UnkReflValue result;
     result.data = nullptr;

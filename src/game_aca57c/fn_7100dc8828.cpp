@@ -28,7 +28,7 @@ static inline UnkUserDataOwner* GetOwner() {
 }
 
 template <UnkPropertyName* Name>
-__attribute__((always_inline)) static inline void SetFlag() {
+static inline void SetFlag() {
     CBlackboard* data = fn_710120384c(GetOwner());
     {
         UnkTypedValue v;
@@ -50,7 +50,7 @@ void fn_7100dc8a68() { SetFlag<&g_unk_71727bd2a0>(); }
 
 
 template <UnkPropertyName* Name>
-__attribute__((always_inline)) static inline bool GetFlag() {
+static inline bool GetFlag() {
     CBlackboard* data = fn_710120384c(GetOwner());
     bool value = false;
     {

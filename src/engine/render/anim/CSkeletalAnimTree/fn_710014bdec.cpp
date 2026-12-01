@@ -42,7 +42,7 @@ struct UnkKeySetOwner {
 
 // Fold: the bucket hash is the key's two halves xor'd instead of its low half.
 template <bool Fold = false>
-__attribute__((always_inline)) static inline UnkKeyNode* Find(UnkKeySet* set, u64 key) {
+static inline UnkKeyNode* Find(UnkKeySet* set, u64 key) {
     if (set->buckets.size == 0)
         return nullptr;
     u32 hash = Fold ? (u32)(key >> 32) ^ (u32)key : (u32)key;

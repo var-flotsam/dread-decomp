@@ -18,16 +18,16 @@ template <u32 N, u32 Align>
 struct alignas(Align) UnkBlock_7100eac4c8 {
     u8 bytes[N];
 
-    __attribute__((always_inline)) UnkBlock_7100eac4c8(const UnkBlock_7100eac4c8& other) { __builtin_memcpy(bytes, other.bytes, N); }
+    inline UnkBlock_7100eac4c8(const UnkBlock_7100eac4c8& other) { __builtin_memcpy(bytes, other.bytes, N); }
 };
 
 struct UnkObject30 {
     u64 field_0x0[6];
 
-    __attribute__((always_inline)) UnkObject30(const UnkObject30& other) {
+    UnkObject30(const UnkObject30& other) {
         CRntString_CopyConstruct(reinterpret_cast<base::UnkNamedEntry*>(this), reinterpret_cast<const base::UnkNamedEntry*>(&other));
     }
-    __attribute__((always_inline)) UnkObject30(UnkObject30&& other) {
+    UnkObject30(UnkObject30&& other) {
         CRntString_MoveConstruct(reinterpret_cast<base::global::CRntString*>(this),
                       reinterpret_cast<base::global::CRntString*>(&other));
     }

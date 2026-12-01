@@ -155,7 +155,7 @@ void fn_7100132a30(s32 value);
 // The NVN entry points are called through inline wrappers, so the arguments are evaluated
 // before the pointer is loaded.
 template <class R, class... A, class... B>
-__attribute__((always_inline)) inline R Call(R (*&fn)(A...), B... args) {
+inline R Call(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 

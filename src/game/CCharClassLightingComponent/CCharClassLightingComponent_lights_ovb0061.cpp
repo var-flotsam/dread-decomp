@@ -68,7 +68,7 @@ extern void* g_unk_7101a7f790[];  // the component's vtable
 // The id and path pair at +0x48 with its resource: fn_7100027044, then the resource's count, then the ids.
 struct UnkLightPath_ovb0061 {
     UnkStrIdPathResource value;
-    __attribute__((always_inline)) ~UnkLightPath_ovb0061() {
+    ~UnkLightPath_ovb0061() {
         fn_7100027044(&value);
         if (UnkCountedResource* r = value.resource) {
             if (--r->ref_count == 0)

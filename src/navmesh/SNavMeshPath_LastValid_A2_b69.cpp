@@ -27,7 +27,7 @@ struct UnkNavPathEntries_A2_b69 {
     UnkNavPathEntry_A2_b69 entries[1];  // +0x10
 };
 
-static inline __attribute__((always_inline)) UnkNavPathEntry_A2_b69* FindLastValid(UnkNavPathEntries_A2_b69* self) {
+static inline UnkNavPathEntry_A2_b69* FindLastValid(UnkNavPathEntries_A2_b69* self) {
     for (u32 i = self->count; i != 0; --i) {
         UnkNavPathEntry_A2_b69* e = &self->entries[i - 1];
         if (e->cell != -1 && e->next_cell != -1 && e->valid)

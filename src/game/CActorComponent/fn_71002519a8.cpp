@@ -118,7 +118,7 @@ using UnkValues80ByKey = base::UnkKeyedArray<UnkKeyedValues_7100e6095c, u64, Unk
 UnkValue_0x80* fn_7100e6164c(UnkValues80ByKey* a, UnkValue_0x80* value);
 
 template <class A>
-__attribute__((always_inline)) static inline auto FindOrNull(A* a, const u64* key) -> decltype(a->End()) {
+static inline auto FindOrNull(A* a, const u64* key) -> decltype(a->End()) {
     auto* p = a->Find(*key);
     return p == a->End() ? nullptr : p;
 }

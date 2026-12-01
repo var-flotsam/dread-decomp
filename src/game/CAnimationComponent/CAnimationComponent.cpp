@@ -21,7 +21,7 @@ struct UnkAnimActionSetsOwner {
     UnkAnimIdNode* ids;
 
     // Each set in turn until one holds the pair; the last result.
-    __attribute__((always_inline)) void* Lookup(u64 key1, u64 key2) {
+    void* Lookup(u64 key1, u64 key2) {
         void* r = nullptr;
         UnkActionSetMap** it = sets;
         UnkActionSetMap** end = it + count;

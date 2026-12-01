@@ -20,7 +20,7 @@ struct UnkComponentOwner {
 };
 
 template <u32 Slot>
-__attribute__((always_inline)) static inline void CallEach(UnkComponentOwner* self) {
+static inline void CallEach(UnkComponentOwner* self) {
     for (UnkComponent_d7adec** it = self->components; it != self->components + self->count; ++it) {
         UnkComponent_d7adec* c = *it;
         if (c && fn_710009d50c(c->vf_0x0(), fn_71010c23d0())) {

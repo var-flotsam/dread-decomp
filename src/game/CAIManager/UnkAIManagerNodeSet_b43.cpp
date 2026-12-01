@@ -16,7 +16,7 @@ extern void* g_unk_7101a49720[];  // unit 822's set
 extern void* g_unk_7101a501b8[];  // unit 867's set
 
 template <u32 Next>
-__attribute__((always_inline)) inline void UnkKeepNode_b43a1(UnkListNode<Next>*) {}
+inline void UnkKeepNode_b43a1(UnkListNode<Next>*) {}
 
 struct UnkNodeSetTag_b43a1;
 using UnkNodeSetList_b43a1 = UnkNodeOwner<UnkListNode<8>, UnkKeepNode_b43a1<8>>;
@@ -37,7 +37,7 @@ struct UnkNodeSet_b43a1 {
     }
 
     // The value's position, or -1.
-    __attribute__((always_inline)) s32 IndexOf(u64 v) {
+    s32 IndexOf(u64 v) {
         u32 i = 0;
         for (auto* n = Values()->head; n; n = n->next, ++i) {
             if (n->value == v)
@@ -46,7 +46,7 @@ struct UnkNodeSet_b43a1 {
         return -1;
     }
 
-    __attribute__((always_inline)) void Add(u64 v) {
+    void Add(u64 v) {
         if (IndexOf(v) < 0)
             Values()->PushBack(v);
     }

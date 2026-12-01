@@ -21,13 +21,13 @@ using base::reflection::UnkReflValue;
 using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
-static inline __attribute__((always_inline)) f32 NonNegative_ovb0036(f32 v) {
+static inline f32 NonNegative_ovb0036(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
 
 // Each component of `color` clamped to be non-negative, assigned to the colour at `offset` of the light.
-static inline __attribute__((always_inline)) void SetLightColor_ovb0036(char* self, const CColor4F* color,
-                                                                        u32 offset) {
+static inline void SetLightColor_ovb0036(char* self, const CColor4F* color,
+                                         u32 offset) {
     char* a = *reinterpret_cast<char**>(self + 0x58);
     char* b = *reinterpret_cast<char**>(a + 0x138);
     char* light = *reinterpret_cast<char**>(b + 0x78);
@@ -69,12 +69,12 @@ UnkReflValue fn_71008ebc44(void*, char* obj, UnkReflValue* const* args) {
 struct UnkMat4f;
 
 // Whether `a` is within 0.001 of `b`.
-static inline __attribute__((always_inline)) bool Near_ovb0036(f32 a, f32 b) {
+static inline bool Near_ovb0036(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
 // `v` through the matrix `m` (fn_7100078170).
-static inline __attribute__((always_inline)) UnkVec3f Rotate_ovb0036(const UnkMatrix44& m, const UnkVec3f& v) {
+static inline UnkVec3f Rotate_ovb0036(const UnkMatrix44& m, const UnkVec3f& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 

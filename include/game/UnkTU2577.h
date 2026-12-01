@@ -54,3 +54,4 @@ const base::reflection::CType* fn_7100ef0e00();
 void fn_7100ee62bc(CSubAreaManager* self, UnkSubArea* area);
 // Defined in this unit and called from other units' files (placeholder name).
 void fn_7100ee6884(CSubAreaManager* self);
+void fn_7100eed85c(void* self, void* key, bool a, bool b);

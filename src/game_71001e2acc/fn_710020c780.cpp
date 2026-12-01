@@ -92,7 +92,7 @@ void fn_71001bdc9c(UnkSource_710020c780* source, ReflectedObject* obj);
 void fn_71001bcb50(UnkSource_710020c780* source, ReflectedObject* obj);
 
 template <void (*Apply)(UnkSource_710020c780*, ReflectedObject*)>
-__attribute__((always_inline)) static inline void Update(UnkUpdater_710020c780* self) {
+static inline void Update(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* source = self->field_0x108;
     ReflectedObject* obj = self->field_0x78;
     ReflectedObject* cast = nullptr;
@@ -167,7 +167,7 @@ void fn_71002098a4(UnkUpdater_710020c780* self) {
 void PassXformTranslationToSphereOnMatrixChange(UnkSource_710020c780* source, void* state);
 void fn_71001c1030(UnkSource_710020c780* source, bool, f32 dt);
 
-__attribute__((always_inline)) static inline void CopyBack(UnkUpdater_710020c780* self) {
+inline static inline void CopyBack(UnkUpdater_710020c780* self) {
     UnkSource_710020c780* s = self->field_0x108;
     f32 old = self->field_0x88;
     self->field_0x88 = s->field_0x28;

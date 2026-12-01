@@ -23,7 +23,7 @@ struct UnkFXMaterialEvent {
 extern void* g_unk_7101aa5b60[];
 extern void* g_unk_7101aa5b90[];
 
-__attribute__((always_inline)) inline void InitFXMaterialEvent(UnkFXMaterialEvent* self, void** vtable) {
+inline inline void InitFXMaterialEvent(UnkFXMaterialEvent* self, void** vtable) {
     fn_7100067ea4(self);
     self->vtable = vtable + 2;
     CStrId_Construct(&self->id_0x10, "", true);

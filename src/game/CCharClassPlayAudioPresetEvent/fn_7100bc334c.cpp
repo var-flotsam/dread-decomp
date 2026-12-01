@@ -31,7 +31,7 @@ struct UnkPathRefBase {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void Destroy(UnkPathRefBase<Vtable>* self) {
+static inline void Destroy(UnkPathRefBase<Vtable>* self) {
     self->~UnkPathRefBase();
     fn_7100067ed4(self);
 }

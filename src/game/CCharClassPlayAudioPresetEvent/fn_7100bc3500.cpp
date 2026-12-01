@@ -30,7 +30,7 @@ struct UnkPathRefRecord {
 };
 
 template <char* Vtable>
-__attribute__((always_inline)) static inline void CopyRecord(UnkPathRefRecord* self, const UnkPathRefRecord* other) {
+static inline void CopyRecord(UnkPathRefRecord* self, const UnkPathRefRecord* other) {
     fn_7100067ebc(reinterpret_cast<char*>(self), reinterpret_cast<const char*>(other));
     self->vtable = unk_7101aa15b8 + 0x10;
     new (&self->a) CStrId(other->a);

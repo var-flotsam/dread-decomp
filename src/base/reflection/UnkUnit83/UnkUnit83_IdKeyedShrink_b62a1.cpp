@@ -15,7 +15,7 @@ using base::global::CStrId;
 // store: the original reloads the count after it), released in two steps (as CStrId::Reset).
 template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1 : base::global::StrIdBase {
-    __attribute__((always_inline)) UnkMovedId_b62a1(UnkMovedId_b62a1&& other) : StrIdBase(other) {
+    UnkMovedId_b62a1(UnkMovedId_b62a1&& other) : StrIdBase(other) {
         base::global::StringPoolEntry* empty = &Pool->empty;
         other.data = empty;
     }
@@ -49,7 +49,7 @@ struct UnkKeyedArray_b62a1 {
 // Moves the values and keys into new arrays of `capacity` entries (the keys are moved too, unlike
 // the shrink's).
 template <class T>
-__attribute__((always_inline)) static inline void MoveTo_b62a1(UnkKeyedArray_b62a1<T>* self, u32 capacity) {
+static inline void MoveTo_b62a1(UnkKeyedArray_b62a1<T>* self, u32 capacity) {
     T* values = static_cast<T*>(self->allocator->Allocate((u64)capacity * sizeof(T), 8, self->flags));
     auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (T* src = self->values) {
@@ -75,13 +75,13 @@ __attribute__((always_inline)) static inline void MoveTo_b62a1(UnkKeyedArray_b62
 }
 
 template <class T>
-__attribute__((always_inline)) static inline void Reserve_b62a1(UnkKeyedArray_b62a1<T>* self, u32 capacity) {
+static inline void Reserve_b62a1(UnkKeyedArray_b62a1<T>* self, u32 capacity) {
     if (self->capacity < capacity)
         MoveTo_b62a1(self, capacity);
 }
 
 template <class T>
-__attribute__((always_inline)) static inline void ShrinkToFit_b62a1(UnkKeyedArray_b62a1<T>* self) {
+static inline void ShrinkToFit_b62a1(UnkKeyedArray_b62a1<T>* self) {
     if (self->count == self->capacity)
         return;
     T* values = static_cast<T*>(self->allocator->Allocate((u64)self->count * sizeof(T), 8, self->flags));

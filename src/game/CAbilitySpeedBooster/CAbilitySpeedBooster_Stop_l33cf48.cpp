@@ -22,8 +22,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkActorTarget;
 struct UnkV4_b47;
-extern const u64 g_unk_7101649028;
-extern const u64 g_unk_7101649030;
 
 struct UnkBoostState_l33cf48 {
     virtual void vf_0x0();

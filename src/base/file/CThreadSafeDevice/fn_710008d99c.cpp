@@ -31,7 +31,7 @@ using UnkString200_l08d99c = UnkBufferString<0x200, g_unk_7101a1a5a8>;
 
 // A counted part of a string, on 0x200 bytes of inline storage.
 struct UnkPart200_l08d99c : UnkString200_l08d99c {
-    __attribute__((always_inline)) UnkPart200_l08d99c(const char* str, u32 length) {
+    UnkPart200_l08d99c(const char* str, u32 length) {
         CRntString_AssignPrefix(Str(), str, length);
     }
 };

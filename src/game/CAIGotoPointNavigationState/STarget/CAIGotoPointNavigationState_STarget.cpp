@@ -22,7 +22,7 @@ struct UnkGotoTarget {
     u8 pad_0x138[0x8];
     u8 field_0x140[0x8];
 
-    __attribute__((always_inline)) ~UnkGotoTarget() {
+    ~UnkGotoTarget() {
         vtable = g_unk_7101a6bb48 + 2;
         fn_71007068ec(field_0x140);
         field_0xb0 = g_unk_7101a25b38 + 2;

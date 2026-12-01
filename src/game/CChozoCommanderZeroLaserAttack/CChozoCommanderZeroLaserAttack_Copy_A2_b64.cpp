@@ -10,7 +10,7 @@
 
 extern void* g_unk_7101a364e8[];
 
-static inline __attribute__((always_inline)) void CopyZeroLaser(char* self, const char* other) {
+static inline void CopyZeroLaser(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];
     __builtin_memcpy(self + 0x8, other + 0x8, 32);
     *reinterpret_cast<void***>(self) = &g_unk_7101a35248[2];

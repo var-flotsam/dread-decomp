@@ -25,7 +25,7 @@ struct UnkResetOwner {
     UnkResetTable* table;
 };
 
-static inline __attribute__((always_inline)) void ResetEntries(UnkResetOwner* self) {
+static inline void ResetEntries(UnkResetOwner* self) {
     u32 count = self->table->count;
     for (u64 i = 0; i < count; ++i) {
         if (UnkResetEntry* entry = self->table->entries[i])

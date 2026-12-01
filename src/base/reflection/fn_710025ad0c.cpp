@@ -24,7 +24,7 @@ struct UnkKeyedArray_710025ad0c {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         if (keys && count)
             for (u64 i = 0; i < count; ++i)
                 keys[i].~UnkStrIdMemberOf();
@@ -63,7 +63,7 @@ struct UnkNodeMap_710025ad0c {
     UnkNode_710025ad0c* head;
     u64 field_0x48;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         if (count) {
             for (UnkNode_710025ad0c* n = head; n;) {
                 UnkNode_710025ad0c* next = n->next;
@@ -77,7 +77,7 @@ struct UnkNodeMap_710025ad0c {
         }
     }
 
-    __attribute__((always_inline)) ~UnkNodeMap_710025ad0c() {
+    ~UnkNodeMap_710025ad0c() {
         Clear();
         if (buckets) {
             field_0x18 = 0;

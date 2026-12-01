@@ -32,8 +32,8 @@ struct UnkFanEffects_A4_b75 {
 
 template <char* UnkFanEffects_A4_b75::*Effect, base::global::CStrId UnkFanDesc_A4_b75::*Path,
           f32 UnkFanEffects_A4_b75::*Size>
-static inline __attribute__((always_inline)) void CreateFanEffect(UnkFanEffects_A4_b75* self, f32 scale,
-                                                                  base::math::CVector3D& v) {
+static inline void CreateFanEffect(UnkFanEffects_A4_b75* self, f32 scale,
+                                   base::math::CVector3D& v) {
     if (!self->object)
         return;
     if (char* old = self->*Effect) {
