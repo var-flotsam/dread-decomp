@@ -168,14 +168,14 @@ using UnkTransitions = CRntVector<UnkStrIdValueElem<UnkTransitionTag<Id, T>, T>>
 template <class Tag, class T>
 static void Reallocate(CRntVector<UnkStrIdValueElem<Tag, T>>* v, u32 n) {
     using E = UnkStrIdValueElem<Tag, T>;
-    E* p = static_cast<E*>(v->allocator->vf_0x40((u64)n * sizeof(E), 8, v->flags));
+    E* p = static_cast<E*>(v->allocator->Allocate((u64)n * sizeof(E), 8, v->flags));
     if (E* s = v->data) {
         E* o = p;
         for (u32 i = 0; i < v->count; ++i, ++s, ++o) {
             new (o) E(*s);
             s->~E();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = n;

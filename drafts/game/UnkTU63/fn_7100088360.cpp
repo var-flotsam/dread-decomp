@@ -47,7 +47,7 @@ struct UnkFilePathList_b0248 : base::UnkVtableList<UnkListedPath_b0248> {
         for (UnkListedPath_b0248* n = head; n;) {
             UnkListedPath_b0248* next = n->next;
             n->id.~UnkStrIdMemberOf();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -134,7 +134,7 @@ bool fn_7100088360(UnkRegistry_0x70* registry, const UnkStrPair_0x10* key_, u32 
             UnkPairSlot_b0248 temp;
             fn_710008d88c(&temp.pair, handler->vf_0x18(), &n->id);
             auto* item = static_cast<UnkListedPair_b0248*>(
-                out->allocator->vf_0x40(sizeof(UnkListedPair_b0248), 8, out->flags));
+                out->allocator->Allocate(sizeof(UnkListedPair_b0248), 8, out->flags));
             if (item) {
                 fn_710008d830(&item->pair, &temp.pair);
                 item->next = nullptr;

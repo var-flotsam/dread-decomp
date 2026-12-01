@@ -55,9 +55,9 @@ void fn_7100d4ae50(UnkHandleGroupArray_ld4ae50* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkHandleGroup_ld4ae50* groups = static_cast<UnkHandleGroup_ld4ae50*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkHandleGroup_ld4ae50), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkHandleGroup_ld4ae50), 8, self->flags));
     UnkRefCountedU_ovb0244** handles =
-        static_cast<UnkRefCountedU_ovb0244**>(self->allocator->vf_0x40((u64)capacity * 8, 8, self->flags));
+        static_cast<UnkRefCountedU_ovb0244**>(self->allocator->Allocate((u64)capacity * 8, 8, self->flags));
     UnkHandleGroup_ld4ae50* old_groups = self->values;
     if (old_groups) {
         if (self->count) {
@@ -69,7 +69,7 @@ void fn_7100d4ae50(UnkHandleGroupArray_ld4ae50* self, u32 capacity) {
             }
             old_groups = self->values;
         }
-        self->allocator->vf_0x48(old_groups);
+        self->allocator->Free(old_groups);
     }
     UnkRefCountedU_ovb0244** old_handles = self->keys;
     if (old_handles) {
@@ -92,7 +92,7 @@ void fn_7100d4ae50(UnkHandleGroupArray_ld4ae50* self, u32 capacity) {
             }
             old_handles = self->keys;
         }
-        self->allocator->vf_0x48(old_handles);
+        self->allocator->Free(old_handles);
     }
     self->values = groups;
     self->keys = handles;

@@ -26,7 +26,7 @@ struct UnkWidePoolListBase_b44a3g {
     void FreeNodes() {
         for (char* n = head; n;) {
             char* next = *reinterpret_cast<char**>(n + 0x8);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }

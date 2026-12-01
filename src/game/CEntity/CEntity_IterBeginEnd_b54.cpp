@@ -36,7 +36,7 @@ struct UnkEntityPolyArray_b54 {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkEntityPolyElem_b54();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

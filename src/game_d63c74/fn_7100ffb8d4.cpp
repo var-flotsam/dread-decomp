@@ -20,7 +20,7 @@ void fn_7100ffb8d4(base::global::CRntVector<UnkFilePathIdWordPair>* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkFilePathIdWordPair();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

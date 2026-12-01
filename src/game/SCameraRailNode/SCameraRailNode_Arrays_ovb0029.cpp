@@ -171,7 +171,7 @@ struct UnkNodeArray_b29 {
                 data[i].Destroy();
             UnkRailNodeB_b29* p = data;
             count = 0;
-            allocator->vf_0x48(p);
+            allocator->Free(p);
             capacity = 0;
         }
     }
@@ -405,13 +405,13 @@ struct UnkWordPairVector_b29 {
         if (capacity >= n)
             return;
         UnkWordPair_b29* p =
-            static_cast<UnkWordPair_b29*>(allocator->vf_0x40((u64)n * sizeof(UnkWordPair_b29), 8, flags));
+            static_cast<UnkWordPair_b29*>(allocator->Allocate((u64)n * sizeof(UnkWordPair_b29), 8, flags));
         if (data) {
             UnkWordPair_b29* src = data;
             UnkWordPair_b29* dst = p;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 new (dst) UnkWordPair_b29(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

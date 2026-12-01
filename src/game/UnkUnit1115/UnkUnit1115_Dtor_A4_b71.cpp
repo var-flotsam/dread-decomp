@@ -20,7 +20,7 @@ struct UnkUnit1115Vec_A4_b71 {
             for (u64 i = 0; i < v->count; ++i)
                 v->data[i].~T();
             v->count = 0;
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
             v->capacity = 0;
         }
     }

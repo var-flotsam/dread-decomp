@@ -97,9 +97,9 @@ struct UnkMinimapArrays_e8cbdc {
 
     void FreeArrays() {
         if (second)
-            allocator->vf_0x48(second);
+            allocator->Free(second);
         if (first)
-            allocator->vf_0x48(first);
+            allocator->Free(first);
     }
 };
 static_assert(sizeof(UnkMinimapArrays_e8cbdc) == 0x28, "UnkMinimapArrays_e8cbdc layout");
@@ -124,9 +124,9 @@ struct UnkMinimapRecords_e8cbdc {
                 fn_7100ea7034(reinterpret_cast<UnkRecord118*>(&records[i]));
         count = 0;
         if (second)
-            allocator->vf_0x48(second);
+            allocator->Free(second);
         if (records)
-            allocator->vf_0x48(records);
+            allocator->Free(records);
     }
 };
 static_assert(sizeof(UnkMinimapRecords_e8cbdc) == 0x28, "UnkMinimapRecords_e8cbdc layout");

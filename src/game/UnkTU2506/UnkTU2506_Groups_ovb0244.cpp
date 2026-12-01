@@ -42,9 +42,9 @@ void fn_7100d4b0f4(UnkGroupArray_ovb0244* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkSlotGroup_ovb0244* groups = static_cast<UnkSlotGroup_ovb0244*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkSlotGroup_ovb0244), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkSlotGroup_ovb0244), 8, self->flags));
     UnkRefCountedU_ovb0244** handles =
-        static_cast<UnkRefCountedU_ovb0244**>(self->allocator->vf_0x40((u64)capacity * 8, 8, self->flags));
+        static_cast<UnkRefCountedU_ovb0244**>(self->allocator->Allocate((u64)capacity * 8, 8, self->flags));
     UnkSlotGroup_ovb0244* old_groups = self->groups;
     if (old_groups) {
         if (self->count) {
@@ -58,7 +58,7 @@ void fn_7100d4b0f4(UnkGroupArray_ovb0244* self, u32 capacity) {
             }
             old_groups = self->groups;
         }
-        self->allocator->vf_0x48(old_groups);
+        self->allocator->Free(old_groups);
     }
     UnkRefCountedU_ovb0244** old_handles = self->handles;
     if (old_handles) {
@@ -81,7 +81,7 @@ void fn_7100d4b0f4(UnkGroupArray_ovb0244* self, u32 capacity) {
             }
             old_handles = self->handles;
         }
-        self->allocator->vf_0x48(old_handles);
+        self->allocator->Free(old_handles);
     }
     self->groups = groups;
     self->handles = handles;
@@ -102,15 +102,15 @@ void fn_7100d47d1c(UnkWorld_ovb0244* self, void* a, void* b) {
     if (n == p->capacity) {
         u32 grown = p->step + n;
         if (n < grown) {
-            u64* first = static_cast<u64*>(p->allocator->vf_0x40((u64)grown * 8, 8, p->flags));
-            u64* second = static_cast<u64*>(p->allocator->vf_0x40((u64)grown * 8, 8, p->flags));
+            u64* first = static_cast<u64*>(p->allocator->Allocate((u64)grown * 8, 8, p->flags));
+            u64* second = static_cast<u64*>(p->allocator->Allocate((u64)grown * 8, 8, p->flags));
             if (p->values) {
                 __builtin_memcpy(first, p->values, (u64)p->count * 8);
-                p->allocator->vf_0x48(p->values);
+                p->allocator->Free(p->values);
             }
             if (p->keys) {
                 __builtin_memcpy(second, p->keys, (u64)p->count * 8);
-                p->allocator->vf_0x48(p->keys);
+                p->allocator->Free(p->keys);
             }
             n = p->count;
             p->values = first;

@@ -66,7 +66,7 @@ UnkPtrNode_A1b72* fn_710024536c(UnkPtrMap_A1b72* self, UnkHashedObject_A1b72* co
         r = n->Prev();
     }
     fn_710024515c(n);
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

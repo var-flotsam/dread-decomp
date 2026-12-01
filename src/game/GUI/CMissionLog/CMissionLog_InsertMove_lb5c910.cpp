@@ -52,7 +52,7 @@ struct UnkStrIdArray_b5c910 {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkMovableStrId_b5c910();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

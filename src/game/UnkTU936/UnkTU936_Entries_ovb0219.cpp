@@ -32,7 +32,7 @@ struct UnkEntry_ovb0219 {
 using Entry = UnkEntry_ovb0219;
 
 __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVector<Entry>* self, u32 capacity) {
-    Entry* p = static_cast<Entry*>(self->allocator->vf_0x40((u64)capacity * sizeof(Entry), 8, self->flags));
+    Entry* p = static_cast<Entry*>(self->allocator->Allocate((u64)capacity * sizeof(Entry), 8, self->flags));
     if (self->data) {
         Entry* src = self->data;
         Entry* dst = p;
@@ -40,7 +40,7 @@ __attribute__((always_inline)) static inline Entry* MoveTo(base::global::CRntVec
             new (dst) Entry(*src);
             src->~Entry();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }

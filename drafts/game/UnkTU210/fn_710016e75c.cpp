@@ -25,8 +25,8 @@ struct UnkCount_710016e75c {
 };
 
 void fn_710016e75c() {
-    u16* indices = static_cast<u16*>(GetDefaultAllocator()->vf_0x40(0x3000, 8, 0x30));
-    g_unk_716e34c3c0 = static_cast<void**>(GetDefaultAllocator()->vf_0x40(0x10, 8, 0x30));
+    u16* indices = static_cast<u16*>(GetDefaultAllocator()->Allocate(0x3000, 8, 0x30));
+    g_unk_716e34c3c0 = static_cast<void**>(GetDefaultAllocator()->Allocate(0x10, 8, 0x30));
     // Two triangles per quad.
     for (u32 i = 0; i < 0x400; ++i) {
         indices[i * 6 + 0] = i * 4;
@@ -36,8 +36,8 @@ void fn_710016e75c() {
         indices[i * 6 + 4] = i * 4 + 1;
         indices[i * 6 + 5] = i * 4 + 3;
     }
-    g_unk_716e34c3c0[0] = GetDefaultAllocator()->vf_0x40(0x24000, 8, 0x30);
-    void* second = GetDefaultAllocator()->vf_0x40(0x24000, 8, 0x30);
+    g_unk_716e34c3c0[0] = GetDefaultAllocator()->Allocate(0x24000, 8, 0x30);
+    void* second = GetDefaultAllocator()->Allocate(0x24000, 8, 0x30);
     void** buffers = g_unk_716e34c3c0;
     buffers[1] = second;
     g_unk_716e34c3d0 = buffers[g_unk_716e34c3c8];
@@ -46,5 +46,5 @@ void fn_710016e75c() {
     UnkCount_710016e75c count = UnkCount_710016e75c::GetDefault();
     fn_7100154020(&g_unk_716e34c3b8, 0x3000, &count.field_0x0, indices, 1, 2);
     fn_710016e910();
-    GetDefaultAllocator()->vf_0x48(indices);
+    GetDefaultAllocator()->Free(indices);
 }

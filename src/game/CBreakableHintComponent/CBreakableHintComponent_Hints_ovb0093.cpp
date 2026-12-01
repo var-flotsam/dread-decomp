@@ -75,8 +75,8 @@ __attribute__((noinline)) void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_c
     if (self->capacity >= new_capacity)
         return;
     UnkHintRef_ovb0093* values = static_cast<UnkHintRef_ovb0093*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkHintRef_ovb0093), 8, self->flags));
-    u64* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(u64), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkHintRef_ovb0093), 8, self->flags));
+    u64* keys = static_cast<u64*>(self->allocator->Allocate((u64)new_capacity * sizeof(u64), 8, self->flags));
     if (self->values) {
         UnkHintRef_ovb0093* src = self->values;
         UnkHintRef_ovb0093* dst = values;
@@ -86,11 +86,11 @@ __attribute__((noinline)) void fn_7100752fbc(UnkHintMap_ovb0093* self, u32 new_c
             ++src;
             ++dst;
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         __builtin_memcpy(keys, self->keys, (u64)self->count * sizeof(u64));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -218,9 +218,9 @@ void fn_7100751eb8(UnkBreakableHint_ovb0093* self) {
     }
     hints->count = 0;
     if (hints->keys)
-        hints->allocator->vf_0x48(hints->keys);
+        hints->allocator->Free(hints->keys);
     if (hints->values)
-        hints->allocator->vf_0x48(hints->values);
+        hints->allocator->Free(hints->values);
     self->vtable = g_unk_7101a81968 + 2;
     UnkHintArea_ovb0093* area = self->area;
     self->area = nullptr;

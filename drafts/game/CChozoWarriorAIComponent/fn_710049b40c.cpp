@@ -123,7 +123,7 @@ static inline void Erase(UnkChozoWarriorList_l49b40c* list, UnkChozoWarriorList_
                 list->head = nullptr;
                 list->tail = nullptr;
             }
-            list->allocator->vf_0x48(pos);
+            list->allocator->Free(pos);
             return;
         }
         prev = it;

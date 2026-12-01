@@ -66,7 +66,7 @@ struct UnkTeamMembers_l1a73c0 : base::UnkVtableList<UnkTeamNode_l1a73c0> {
             tail = nullptr;
         }
         node->handle.~UnkTeamRef_l1a73c0();
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 };
 

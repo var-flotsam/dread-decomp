@@ -52,16 +52,16 @@ struct UnkIdMap {
 template <class V, void (*Destroy)(V*)>
 __attribute__((always_inline)) static inline void Reserve(UnkIdMap<V>* self, u32 capacity) {
     if (self->capacity < capacity) {
-        V* values = static_cast<V*>(self->allocator->vf_0x40((u64)capacity * sizeof(V), 8, self->flags));
+        V* values = static_cast<V*>(self->allocator->Allocate((u64)capacity * sizeof(V), 8, self->flags));
         auto* keys = static_cast<UnkReleasedStrId*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReleasedStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReleasedStrId), 8, self->flags));
         if (V* src = self->values) {
             V* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) V(static_cast<V&&>(*src));
                 Destroy(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkReleasedStrId* src = self->keys) {
             UnkReleasedStrId* dst = keys;
@@ -69,7 +69,7 @@ __attribute__((always_inline)) static inline void Reserve(UnkIdMap<V>* self, u32
                 new (dst) UnkReleasedStrId(static_cast<UnkReleasedStrId&&>(*src));
                 src->~UnkReleasedStrId();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

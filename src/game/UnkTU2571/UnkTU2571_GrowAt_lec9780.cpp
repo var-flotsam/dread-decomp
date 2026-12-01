@@ -48,7 +48,7 @@ using UnkTU2571Entries_ec9780 = base::global::CRntVector<UnkTU2571Entry_ec9780>;
 
 // Moves the records into a new array of `n` and frees the old one.
 static inline void Reallocate(UnkTU2571Entries_ec9780* self, u32 n) {
-    auto* p = static_cast<UnkTU2571Entry_ec9780*>(self->allocator->vf_0x40((u64)n * sizeof(UnkTU2571Entry_ec9780), 8, self->flags));
+    auto* p = static_cast<UnkTU2571Entry_ec9780*>(self->allocator->Allocate((u64)n * sizeof(UnkTU2571Entry_ec9780), 8, self->flags));
     if (self->data) {
         UnkTU2571Entry_ec9780* src = self->data;
         UnkTU2571Entry_ec9780* dst = p;
@@ -56,7 +56,7 @@ static inline void Reallocate(UnkTU2571Entries_ec9780* self, u32 n) {
             new (dst) UnkTU2571Entry_ec9780(static_cast<UnkTU2571Entry_ec9780&&>(*src));
             src->~UnkTU2571Entry_ec9780();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;

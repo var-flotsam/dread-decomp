@@ -48,10 +48,10 @@ struct UnkWordArray_l2c6684 {
 
     void Reserve(u32 n) {
         if (capacity < n) {
-            u32* p = static_cast<u32*>(allocator->vf_0x40((u64)n * sizeof(u32), 8, flags));
+            u32* p = static_cast<u32*>(allocator->Allocate((u64)n * sizeof(u32), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u32));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -74,7 +74,7 @@ void fn_71002c6684(base::global::CRntVector<UnkRecord_l2c6684>* records, u32 n) 
     if (records->capacity >= n)
         return;
     auto* p = static_cast<UnkRecord_l2c6684*>(
-        records->allocator->vf_0x40((u64)n * sizeof(UnkRecord_l2c6684), 8, records->flags));
+        records->allocator->Allocate((u64)n * sizeof(UnkRecord_l2c6684), 8, records->flags));
     if (records->data) {
         UnkRecord_l2c6684* src = records->data;
         UnkRecord_l2c6684* dst = p;
@@ -82,7 +82,7 @@ void fn_71002c6684(base::global::CRntVector<UnkRecord_l2c6684>* records, u32 n) 
             new (dst) UnkRecord_l2c6684(static_cast<UnkRecord_l2c6684&&>(*src));
             src->~UnkRecord_l2c6684();
         }
-        records->allocator->vf_0x48(records->data);
+        records->allocator->Free(records->data);
     }
     records->data = p;
     records->capacity = n;

@@ -111,9 +111,9 @@ void fn_7100718dec(UnkAudioComponent_l718dec* self) {
     UnkAudioPairList_l718dec& pairs = self->pairs;
     pairs.count = 0;
     if (pairs.ptrs)
-        pairs.allocator->vf_0x48(pairs.ptrs);
+        pairs.allocator->Free(pairs.ptrs);
     if (pairs.data)
-        pairs.allocator->vf_0x48(pairs.data);
+        pairs.allocator->Free(pairs.data);
 
     UnkAudioVector_l718dec<UnkAudioLink_l718dec>& links = self->links;
     if (links.data) {
@@ -125,7 +125,7 @@ void fn_7100718dec(UnkAudioComponent_l718dec* self) {
             link.field_0x38.Reset();
         }
         links.count = 0;
-        links.allocator->vf_0x48(links.data);
+        links.allocator->Free(links.data);
         links.capacity = 0;
     }
 
@@ -134,7 +134,7 @@ void fn_7100718dec(UnkAudioComponent_l718dec* self) {
         for (u32 i = 0; i < sounds.count; ++i)
             fn_710071f878(reinterpret_cast<UnkAudioSound_ovb0015*>(&sounds.data[i]));
         sounds.count = 0;
-        sounds.allocator->vf_0x48(sounds.data);
+        sounds.allocator->Free(sounds.data);
         sounds.capacity = 0;
     }
 

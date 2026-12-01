@@ -14,7 +14,7 @@ struct UnkPathPointEntryArray {
     base::IAllocator* allocator;
 
     void Reallocate(u32 new_capacity) {
-        UnkPathPointEntry* p = static_cast<UnkPathPointEntry*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkPathPointEntry), 8, flags));
+        UnkPathPointEntry* p = static_cast<UnkPathPointEntry*>(allocator->Allocate((u64)new_capacity * sizeof(UnkPathPointEntry), 8, flags));
         if (data) {
             UnkPathPointEntry* src = data;
             UnkPathPointEntry* dst = p;
@@ -27,7 +27,7 @@ struct UnkPathPointEntryArray {
                 dst->field_0x18 = src->field_0x18;
                 src->Destroy();
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;

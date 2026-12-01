@@ -29,7 +29,7 @@ struct UnkSwarmSlot {
     void Destroy() {
         if (buffer) {
             size = 0;
-            allocator->vf_0x48(buffer);
+            allocator->Free(buffer);
             capacity = 0;
         }
         vtable = g_unk_7101a20a08 + 0x10;

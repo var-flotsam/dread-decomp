@@ -50,7 +50,7 @@ struct UnkParallel_l3a8158 {
                 head = nullptr;
                 tail = nullptr;
             }
-            allocator->vf_0x48(entry);
+            allocator->Free(entry);
             return it;
         }
         return it;

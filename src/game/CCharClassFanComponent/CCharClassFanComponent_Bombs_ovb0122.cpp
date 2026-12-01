@@ -126,7 +126,7 @@ void fn_710087ea38(UnkFan_A4_b74* fan) {
         if (!area->vf_0x50(&point))
             continue;
         UnkFanNode_ovb0122* node =
-            static_cast<UnkFanNode_ovb0122*>(self->allocator->vf_0x40(0x18, 8, self->alloc_flags));
+            static_cast<UnkFanNode_ovb0122*>(self->allocator->Allocate(0x18, 8, self->alloc_flags));
         if (!node)
             continue;
         node->bomb = bomb;

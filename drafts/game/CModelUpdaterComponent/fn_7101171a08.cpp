@@ -158,9 +158,9 @@ static inline void DestroyContext(UnkIdRecordMapWithPath_b45a1& c) {
     }
     c.count = 0;
     if (c.keys)
-        c.allocator->vf_0x48(c.keys);
+        c.allocator->Free(c.keys);
     if (c.values)
-        c.allocator->vf_0x48(c.values);
+        c.allocator->Free(c.values);
 }
 
 // Takes the model off the render manager's layer and forgets its path.

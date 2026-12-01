@@ -17,7 +17,7 @@ struct UnkClearedArray {
     __attribute__((always_inline)) ~UnkClearedArray() {
         if (data) {
             fn_7100da0870(this, 0);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

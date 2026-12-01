@@ -21,7 +21,7 @@ static inline void DestroyOwned(UnkTriggerOwnedPtr_a63be0* slot) {
 // Moves the pointers into a new array of `n` and frees the old one.
 static inline void Reallocate(UnkTriggerOwnedVec_a63be0* self, u32 n) {
     auto* p = static_cast<UnkTriggerOwnedPtr_a63be0*>(
-        self->allocator->vf_0x40((u64)n * sizeof(UnkTriggerOwnedPtr_a63be0), 8, self->flags));
+        self->allocator->Allocate((u64)n * sizeof(UnkTriggerOwnedPtr_a63be0), 8, self->flags));
     if (self->data) {
         UnkTriggerOwnedPtr_a63be0* src = self->data;
         UnkTriggerOwnedPtr_a63be0* dst = p;
@@ -31,7 +31,7 @@ static inline void Reallocate(UnkTriggerOwnedVec_a63be0* self, u32 n) {
             *dst = moved;
             DestroyOwned(src);
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     self->data = p;
     self->capacity = n;

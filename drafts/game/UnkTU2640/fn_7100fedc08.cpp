@@ -109,7 +109,7 @@ struct UnkIdArray78Map_lfedc08 {
         UnkIdArray78Node_lfedc08** bucket = BucketFor(key);
         UnkIdArray78Node_lfedc08* old = *bucket;
         auto* node = static_cast<UnkIdArray78Node_lfedc08*>(
-            allocator->vf_0x40(sizeof(UnkIdArray78Node_lfedc08), 8, flags));
+            allocator->Allocate(sizeof(UnkIdArray78Node_lfedc08), 8, flags));
         if (node)
             new (node) UnkIdArray78Node_lfedc08(key, static_cast<UnkIdArray78Record_lfedc08&&>(value));
         node->chain = old;

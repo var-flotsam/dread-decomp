@@ -74,7 +74,7 @@ void fn_7100d633ec(UnkPolygonShapeClear_ovb0044* self) {
         UnkPolygonPoints_ovb0044& p = self->polygons[i];
         if (p.data) {
             p.count = 0;
-            p.allocator->vf_0x48(p.data);
+            p.allocator->Free(p.data);
             p.capacity = 0;
         }
     }

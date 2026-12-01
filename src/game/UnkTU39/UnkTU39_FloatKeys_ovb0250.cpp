@@ -43,7 +43,7 @@ void fn_7100030ce0(void* list) {
         UnkKeyNode_b0250_ovb0250* next = node->next;
         for (;;) {
             node->id.Reset();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             if (!next)
                 break;
             node = next;
@@ -72,7 +72,7 @@ void fn_7100030fc0(void* list, const void* key_ptr, f32 value) {
         found->value2_bits = 0xbf800000;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
         if (mem) {
             UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
             node->id.data = tmp.data;
@@ -111,7 +111,7 @@ void fn_7100031140(void* list, const void* key_ptr, f32 value2, f32 value) {
         found->value2 = value2;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->vf_0x40(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
         if (mem) {
             UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
             node->id.data = tmp.data;
@@ -176,7 +176,7 @@ void fn_71000312c4(void* list, const void* key_ptr) {
                 head_slot[1] = nullptr;
             }
             node->id.Reset();
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
         }
     }
     f32 now = self->count ? self->tail->value : 0.0f;

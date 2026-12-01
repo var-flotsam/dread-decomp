@@ -60,7 +60,7 @@ static inline UnkComponentDef_7100df60c0* CreateDef_7100df60c0(UnkRegClass_b0129
     const UnkRegClassView_7100df60c0* c = reinterpret_cast<const UnkRegClassView_7100df60c0*>(reg);
     if (!c->field_0x28)
         return nullptr;
-    void* p = GetDefaultAllocator()->vf_0x40(c->field_0x18, 8, 5);
+    void* p = GetDefaultAllocator()->Allocate(c->field_0x18, 8, 5);
     if (p)
         c->field_0x28(p);
     return static_cast<UnkComponentDef_7100df60c0*>(p);

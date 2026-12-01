@@ -77,15 +77,15 @@ __attribute__((noinline)) u64* AppendU32KeyU64ValueToSmallDictionary(void* map, 
     if (n == self->capacity) {
         u32 new_capacity = self->step + n;
         if (n < new_capacity) {
-            u64* new_values = static_cast<u64*>(self->allocator->vf_0x40((u64)new_capacity * 8, 8, self->flags));
-            u32* new_keys = static_cast<u32*>(self->allocator->vf_0x40((u64)new_capacity * 4, 8, self->flags));
+            u64* new_values = static_cast<u64*>(self->allocator->Allocate((u64)new_capacity * 8, 8, self->flags));
+            u32* new_keys = static_cast<u32*>(self->allocator->Allocate((u64)new_capacity * 4, 8, self->flags));
             if (self->values) {
                 __builtin_memcpy(new_values, self->values, (u64)self->count * 8);
-                self->allocator->vf_0x48(self->values);
+                self->allocator->Free(self->values);
             }
             if (self->keys) {
                 __builtin_memcpy(new_keys, self->keys, (u64)self->count * 4);
-                self->allocator->vf_0x48(self->keys);
+                self->allocator->Free(self->keys);
             }
             n = self->count;
             self->values = new_values;

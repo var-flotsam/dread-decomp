@@ -107,7 +107,7 @@ struct UnkSwarmTargets_ovb6 {
     ~UnkSwarmTargets_ovb6() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -356,18 +356,18 @@ using UnkSwarmWordsAndPairs_ovb6 = base::global::CRntSmallDictionary<UnkSwarmPai
 void fn_710074e938(UnkSwarmWordsAndPairs_ovb6* self, u32 n) {
     if (self->capacity >= n)
         return;
-    u32* words = static_cast<u32*>(self->allocator->vf_0x40((u64)n * sizeof(u32), 8, self->flags));
+    u32* words = static_cast<u32*>(self->allocator->Allocate((u64)n * sizeof(u32), 8, self->flags));
     UnkSwarmPair_ovb6* pairs =
-        static_cast<UnkSwarmPair_ovb6*>(self->allocator->vf_0x40((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
+        static_cast<UnkSwarmPair_ovb6*>(self->allocator->Allocate((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
     if (self->values) {
         memcpy(words, self->values, (u64)self->count * sizeof(u32));
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkSwarmPair_ovb6* old = self->keys) {
         UnkSwarmPair_ovb6* dst = pairs;
         for (u32 i = 0; i < self->count; ++i)
             *dst++ = *old++;
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = words;
     self->keys = pairs;
@@ -381,20 +381,20 @@ void fn_710074e82c(UnkSwarmPairs2_ovb6* self, u32 n) {
     if (self->capacity >= n)
         return;
     UnkSwarmPair_ovb6* first =
-        static_cast<UnkSwarmPair_ovb6*>(self->allocator->vf_0x40((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
+        static_cast<UnkSwarmPair_ovb6*>(self->allocator->Allocate((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
     UnkSwarmPair_ovb6* second =
-        static_cast<UnkSwarmPair_ovb6*>(self->allocator->vf_0x40((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
+        static_cast<UnkSwarmPair_ovb6*>(self->allocator->Allocate((u64)n * sizeof(UnkSwarmPair_ovb6), 8, self->flags));
     if (UnkSwarmPair_ovb6* old = self->values) {
         UnkSwarmPair_ovb6* dst = first;
         for (u32 i = 0; i < self->count; ++i)
             *dst++ = *old++;
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkSwarmPair_ovb6* old = self->keys) {
         UnkSwarmPair_ovb6* dst = second;
         for (u32 i = 0; i < self->count; ++i)
             *dst++ = *old++;
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = first;
     self->keys = second;

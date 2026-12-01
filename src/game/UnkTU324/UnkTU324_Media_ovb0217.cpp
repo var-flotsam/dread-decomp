@@ -53,7 +53,7 @@ struct UnkMovieSmartPtrVector_b0217 {
 
 void fn_710022037c(UnkMovieSmartPtrVector_b0217* self, u32 n) {
     if (self->capacity < n) {
-        auto* p = static_cast<UnkMovieSmartPtr_b0217*>(self->allocator->vf_0x40((u64)n * 8, 8, self->flags));
+        auto* p = static_cast<UnkMovieSmartPtr_b0217*>(self->allocator->Allocate((u64)n * 8, 8, self->flags));
         if (self->data) {
             UnkMovieSmartPtr_b0217* src = self->data;
             UnkMovieSmartPtr_b0217* dst = p;
@@ -64,7 +64,7 @@ void fn_710022037c(UnkMovieSmartPtrVector_b0217* self, u32 n) {
                     src->Release();
                 }
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

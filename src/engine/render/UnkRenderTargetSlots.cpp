@@ -20,13 +20,13 @@ static_assert(sizeof(UnkRenderTargetSlot) == 0x18, "UnkRenderTargetSlot placehol
 // stores may alias the array's own fields: its count is read again after each one).
 struct UnkRenderTargetSlots : base::global::CRntVector<UnkRenderTargetSlot> {
     __attribute__((always_inline)) void Grow(u32 n) {
-        auto* p = static_cast<UnkRenderTargetSlot*>(allocator->vf_0x40((u64)n * sizeof(UnkRenderTargetSlot), 8, flags));
+        auto* p = static_cast<UnkRenderTargetSlot*>(allocator->Allocate((u64)n * sizeof(UnkRenderTargetSlot), 8, flags));
         if (data) {
             UnkRenderTargetSlot* dst = p;
             const UnkRenderTargetSlot* src = data;
             for (u32 i = 0; i < count; ++i)
                 __builtin_memcpy(dst++, src++, sizeof(UnkRenderTargetSlot));
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

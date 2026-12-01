@@ -23,7 +23,7 @@ struct UnkCanAttackNodeList_ovb0137 : base::UnkVtableList<void> {
         void* n = head;
         while (n) {
             void* next = *reinterpret_cast<void**>(static_cast<char*>(n) + 8);
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

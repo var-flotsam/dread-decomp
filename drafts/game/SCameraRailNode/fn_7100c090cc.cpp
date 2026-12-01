@@ -47,7 +47,7 @@ void fn_7100c090cc(base::global::CRntVector<UnkRailNode_b43a3>* self, const UnkR
     UnkRailNode_b43a3* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkRailNode_b43a3*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkRailNode_b43a3), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkRailNode_b43a3), 8, self->flags));
         if (UnkRailNode_b43a3* src = self->data) {
             UnkRailNode_b43a3* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -61,7 +61,7 @@ void fn_7100c090cc(base::global::CRntVector<UnkRailNode_b43a3>* self, const UnkR
                 ++src;
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;

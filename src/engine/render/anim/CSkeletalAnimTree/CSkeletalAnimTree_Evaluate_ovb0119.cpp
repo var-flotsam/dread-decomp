@@ -157,7 +157,7 @@ struct UnkFlagMap_b0119 {
     void Add(u64 key) {
         UnkFlagNode_b0119** bucket = bucket_count ? At((u32)key % bucket_capacity) : nullptr;
         UnkFlagNode_b0119* first = *bucket;
-        UnkFlagNode_b0119* n = static_cast<UnkFlagNode_b0119*>(allocator->vf_0x40(sizeof(UnkFlagNode_b0119), 8, flags));
+        UnkFlagNode_b0119* n = static_cast<UnkFlagNode_b0119*>(allocator->Allocate(sizeof(UnkFlagNode_b0119), 8, flags));
         if (n)
             new (n) UnkFlagNode_b0119(key);
         n->chain = first;

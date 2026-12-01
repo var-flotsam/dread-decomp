@@ -78,16 +78,16 @@ using UnkIdMap_ovb0064 = base::global::CRntSmallDictionary<UnkReleasedId_ovb0064
 template <class V, void (*Destroy)(V*)>
 static inline void Reserve(UnkIdMap_ovb0064<V>* self, u32 capacity) {
     if (self->capacity < capacity) {
-        V* values = static_cast<V*>(self->allocator->vf_0x40((u64)capacity * sizeof(V), 8, self->flags));
+        V* values = static_cast<V*>(self->allocator->Allocate((u64)capacity * sizeof(V), 8, self->flags));
         auto* keys = static_cast<UnkReleasedId_ovb0064*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkReleasedId_ovb0064), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkReleasedId_ovb0064), 8, self->flags));
         if (V* src = self->values) {
             V* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) V(static_cast<V&&>(*src));
                 Destroy(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkReleasedId_ovb0064* src = self->keys) {
             UnkReleasedId_ovb0064* dst = keys;
@@ -95,7 +95,7 @@ static inline void Reserve(UnkIdMap_ovb0064<V>* self, u32 capacity) {
                 new (dst) UnkReleasedId_ovb0064(static_cast<UnkReleasedId_ovb0064&&>(*src));
                 src->~UnkReleasedId_ovb0064();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;
@@ -218,15 +218,15 @@ void fn_7100aebde8(UnkGameBlackboard_ovb0064* self) {
     }
     t.count = 0;
     if (t.keys)
-        t.allocator->vf_0x48(t.keys);
+        t.allocator->Free(t.keys);
     if (t.values)
-        t.allocator->vf_0x48(t.values);
+        t.allocator->Free(t.values);
     UnkIdSetMap_ovb0064& s = self->sets;
     fn_7100aecdc4(reinterpret_cast<UnkIdRecordTable<UnkOwned<void, fn_7100aef674>>*>(&s));
     if (s.keys)
-        s.allocator->vf_0x48(s.keys);
+        s.allocator->Free(s.keys);
     if (s.values)
-        s.allocator->vf_0x48(s.values);
+        s.allocator->Free(s.values);
     fn_7101046ac0(self);
 }
 

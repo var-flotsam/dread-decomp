@@ -75,7 +75,7 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
         for (Node* n = this->head; n;) {
             Node* next = n->next;
             n->Release();
-            this->allocator->vf_0x48(n);
+            this->allocator->Free(n);
             n = next;
         }
     }
@@ -195,7 +195,7 @@ void fn_7100daa178(UnkPointMap_b0025* self) {
                 for (u64 j = 0; j < points->count; ++j)
                     points->data[j].~UnkNamedPoint_b0025();
                 points->count = 0;
-                points->allocator->vf_0x48(points->data);
+                points->allocator->Free(points->data);
                 points->capacity = 0;
             }
         }
@@ -249,7 +249,7 @@ static inline s32 IndexOf(UnkNavOwner_b0025* self, void* item) {
 // Registers `item` (once) and hands it to the members that track items.
 void fn_7100da9e88(UnkNavOwner_b0025* self, void* item) {
     if (IndexOf(self, item) < 0) {
-        auto* link = static_cast<UnkItemLink_b0025*>(self->allocator->vf_0x40(0x10, 8, self->flags));
+        auto* link = static_cast<UnkItemLink_b0025*>(self->allocator->Allocate(0x10, 8, self->flags));
         if (link) {
             link->item = item;
             link->next = nullptr;

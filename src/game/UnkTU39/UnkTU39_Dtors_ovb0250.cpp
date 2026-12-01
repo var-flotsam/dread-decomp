@@ -21,7 +21,7 @@ struct UnkKeyListBase_b0250 : base::UnkVtableList<UnkKeyNode_b0250> {
         for (UnkKeyNode_b0250* n = head; n;) {
             UnkKeyNode_b0250* next = n->next;
             n->id.Reset();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

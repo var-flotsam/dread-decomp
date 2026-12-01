@@ -52,13 +52,13 @@ struct UnkIndexQueue_l6539fc {
     ~UnkIndexQueue_l6539fc() {
         for (Node* n = head; n;) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
 
     void PushBack(u32 value) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, 0x13));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, 0x13));
         if (!n)
             return;
         n->value = value;
@@ -79,7 +79,7 @@ struct UnkIndexQueue_l6539fc {
         u32 value = head->value;
         if (head) {
             Node* next = head->next;
-            allocator->vf_0x48(head);
+            allocator->Free(head);
             if (--count == 0)
                 tail = next;
             head = next;

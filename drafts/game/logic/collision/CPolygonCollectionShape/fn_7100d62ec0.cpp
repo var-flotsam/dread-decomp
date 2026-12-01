@@ -106,11 +106,11 @@ static inline UnkTileOutline& At(CRntVector<UnkTileOutline>& v, u32 index) {
 // Grows a point array's storage to at least `n`, copying the points over.
 static inline void Reserve(CRntVector<UnkTilePoint>& v, u32 n) {
     if (v.capacity < n) {
-        UnkTilePoint* p = static_cast<UnkTilePoint*>(v.allocator->vf_0x40((u64)n * sizeof(UnkTilePoint), 8, v.flags));
+        UnkTilePoint* p = static_cast<UnkTilePoint*>(v.allocator->Allocate((u64)n * sizeof(UnkTilePoint), 8, v.flags));
         if (v.data) {
             for (u32 i = 0; i < v.count; ++i)
                 p[i] = v.data[i];
-            v.allocator->vf_0x48(v.data);
+            v.allocator->Free(v.data);
         }
         v.data = p;
         v.capacity = n;

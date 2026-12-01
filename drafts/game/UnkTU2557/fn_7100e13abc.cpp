@@ -48,7 +48,7 @@ struct UnkPoolMap_b0247 {
             slot = &buckets[i];
         }
         Node* c = *slot;
-        auto* n = static_cast<Node*>(allocator->vf_0x40(0x28, 8, flags));
+        auto* n = static_cast<Node*>(allocator->Allocate(0x28, 8, flags));
         if (n) {
             n->key = key;
             n->value = value;

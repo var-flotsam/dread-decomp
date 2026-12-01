@@ -165,7 +165,7 @@ void fn_71011ebfa0(UnkLabelDtor_b0035* self) {
     self->lines_vtable = g_unk_7101cb65e8 + 0x10;
     for (UnkLabelDtorLineNode_b0035* n = self->lines; n;) {
         UnkLabelDtorLineNode_b0035* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->line_count = 0;
@@ -241,7 +241,7 @@ struct UnkLabelList_b0035 {
     void FreeNodes() {
         for (UnkLabelNode_b0035<T>* n = head; n;) {
             UnkLabelNode_b0035<T>* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }

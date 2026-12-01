@@ -77,7 +77,7 @@ bool fn_710007c1ac(UnkFileReader* reader, const UnkStrPair_0x10* path, const bas
         u64 size = self->opened->vf_0x30();
         void* data;
         if (base::IAllocator* allocator = self->Allocator()) {
-            data = allocator->vf_0x40(size, self->alloc_align, self->alloc_flags);
+            data = allocator->Allocate(size, self->alloc_align, self->alloc_flags);
             self->data = data;
             if (data) {
                 self->size = size;

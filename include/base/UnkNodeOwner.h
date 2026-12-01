@@ -37,7 +37,7 @@ struct UnkNodeOwner {
         for (Node* node = field_0x10; node;) {
             Node* next = node->next;
             DestroyNode(node);
-            field_0x20->vf_0x48(node);
+            field_0x20->Free(node);
             node = next;
         }
     }
@@ -53,7 +53,7 @@ struct UnkNodeOwner {
         field_0x30 = g_unk_7101a1a4c8 + 0x10;
         if (void* block = field_0x40.buffer) {
             fn_71000837f4(&field_0x40);
-            field_0x38->vf_0x48(block);
+            field_0x38->Free(block);
             field_0x38 = nullptr;
         }
         vtable = base_vtable + 2;

@@ -52,7 +52,7 @@ struct UnkScriptNode_l09dd6c {
 
     // Nodes come from the map's allocator, which may give none.
     static void* operator new(decltype(sizeof(0)) size, base::IAllocator* allocator, u32 flags) noexcept {
-        return allocator->vf_0x40(size, 8, flags);
+        return allocator->Allocate(size, 8, flags);
     }
 
     UnkScriptNode_l09dd6c(const CRntString* name, UnkScript_l09dd6c* value) {

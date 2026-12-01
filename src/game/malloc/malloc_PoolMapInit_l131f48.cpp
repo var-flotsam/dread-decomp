@@ -36,7 +36,7 @@ void fn_7100131f48(UnkStatsObject* self) {
     self->map.Clear();
     for (UnkPoolMapBlock* block = self->pool_blocks; block;) {
         UnkPoolMapBlock* next = block->next;
-        self->pool_allocator->vf_0x48(block);
+        self->pool_allocator->Free(block);
         block = next;
     }
     self->pool_field_0x50 = 0;

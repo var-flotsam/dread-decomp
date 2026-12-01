@@ -65,15 +65,15 @@ struct UnkTunableGroupArrays {
 void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
     if (self->capacity < new_capacity) {
         UnkTunableGroup* groups = static_cast<UnkTunableGroup*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkTunableGroup), 8, self->flags));
-        CStrId* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkTunableGroup), 8, self->flags));
+        CStrId* names = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
         if (UnkTunableGroup* old = self->groups) {
             UnkTunableGroup* dst = groups;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
                 MoveConstructTunableGroup(dst, old);
                 old->~UnkTunableGroup();
             }
-            self->allocator->vf_0x48(self->groups);
+            self->allocator->Free(self->groups);
         }
         if (CStrId* old = self->names) {
             CStrId* dst = names;
@@ -86,7 +86,7 @@ void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
                 reinterpret_cast<Slot*>(&old->data)->p = &g_string_pool->empty;
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->names);
+            self->allocator->Free(self->names);
         }
         self->groups = groups;
         self->names = names;

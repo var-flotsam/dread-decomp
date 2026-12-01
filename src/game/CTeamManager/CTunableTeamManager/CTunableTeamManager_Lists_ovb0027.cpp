@@ -107,7 +107,7 @@ struct UnkTeamPool {
         vtable = g_unk_7101a1a4c8 + 0x10;
         if (void* buffer = blocks.buffer) {
             fn_71000837f4(&blocks);
-            parent->vf_0x48(buffer);
+            parent->Free(buffer);
             parent = nullptr;
         }
     }
@@ -118,7 +118,7 @@ __attribute__((always_inline)) inline void FreeNodes(List* list) {
     for (auto* n = list->head; n;) {
         auto* next = n->next;
         n->Ref().~UnkTeamRef();
-        list->allocator->vf_0x48(n);
+        list->allocator->Free(n);
         n = next;
     }
 }
@@ -227,7 +227,7 @@ void fn_71011a67b8(UnkTeamSortedList* self, u32 capacity, u32 flags, base::IAllo
     u32 pool_flags = self->flags;
     if (void* buffer = self->pool.blocks.buffer) {
         fn_71000837f4(&self->pool.blocks);
-        self->pool.parent->vf_0x48(buffer);
+        self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
     if (capacity) {
@@ -235,7 +235,7 @@ void fn_71011a67b8(UnkTeamSortedList* self, u32 capacity, u32 flags, base::IAllo
             source = GetDefaultAllocator();
         self->pool.parent = source;
         u64 size = (u64)capacity * sizeof(UnkTeamSortedNode);
-        void* buffer = source->vf_0x40(size, 8, pool_flags);
+        void* buffer = source->Allocate(size, 8, pool_flags);
         fn_710008378c(&self->pool.blocks, buffer, size, sizeof(UnkTeamSortedNode));
     }
     // The nodes come from the pool from now on.
@@ -294,7 +294,7 @@ void CTeamManager_UpdateTargetDistances(UnkTeamList* self) {
 
 // Inserts `key` before the first node it goes before (by the comparator, or by value without one).
 void fn_71011a6ec8(UnkTeamSortedList* self, const UnkTeamKey* key) {
-    void* mem = self->allocator->vf_0x40(sizeof(UnkTeamSortedNode), 8, self->flags);
+    void* mem = self->allocator->Allocate(sizeof(UnkTeamSortedNode), 8, self->flags);
     UnkTeamSortedNode* node = mem ? new (mem) UnkTeamSortedNode(*key) : nullptr;
     if (self->count == 0) {
         self->head = node;
@@ -372,7 +372,7 @@ void CTeamManager_AddMember(UnkTeamList* self, UnkWeakTarget* target) {
     if (found)
         return;
     UnkTeamRef ref(HandleOf(target));
-    void* mem = self->allocator->vf_0x40(sizeof(UnkTeamNode), 8, self->flags);
+    void* mem = self->allocator->Allocate(sizeof(UnkTeamNode), 8, self->flags);
     if (mem)
         self->PushBack(new (mem) UnkTeamNode(ref));
 }

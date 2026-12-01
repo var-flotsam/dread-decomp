@@ -48,10 +48,10 @@ struct UnkTU2640Group {
         u32 capacity = o.ids.capacity;
         u64* p = nullptr;
         if (capacity) {
-            p = static_cast<u64*>(ids.allocator->vf_0x40((u64)capacity * sizeof(u64), 8, ids.flags));
+            p = static_cast<u64*>(ids.allocator->Allocate((u64)capacity * sizeof(u64), 8, ids.flags));
             if (ids.data) {
                 __builtin_memcpy(p, ids.data, (u64)ids.count * sizeof(u64));
-                ids.allocator->vf_0x48(ids.data);
+                ids.allocator->Free(ids.data);
             }
             ids.data = p;
             ids.capacity = capacity;

@@ -36,11 +36,11 @@ static inline __attribute__((always_inline)) void DestroyNode_b257j(UnkNamedSet_
     fn_71000ea064(&node->list);
     if (node->list.data) {
         node->list.count = 0;
-        node->list.allocator->vf_0x48(node->list.data);
+        node->list.allocator->Free(node->list.data);
         node->list.capacity = 0;
     }
     node->name.Reset();
-    set->node_allocator->vf_0x48(node);
+    set->node_allocator->Free(node);
 }
 
 void fn_71000ea16c(UnkNamedSet_b257j* self) {

@@ -19,14 +19,14 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
         if (self->data == str)
             return;
         if (self->data != g_unk_7101647847)
-            self->GetAllocator()->vf_0x48(self->data);
+            self->GetAllocator()->Free(self->data);
         self->data = nullptr;
         self->length = 0;
         self->key = -1;
     }
     if (!str && !length)
         return;
-    self->data = static_cast<char*>(self->GetAllocator()->vf_0x40(length + 1, 8, 0x11));
+    self->data = static_cast<char*>(self->GetAllocator()->Allocate(length + 1, 8, 0x11));
     strcpy(self->data, length && str ? str : g_unk_7101647847);
     self->length = strlen(self->data);
     self->key = key;
@@ -267,7 +267,7 @@ void CRntString_AppendChars(CRntString* self, const char* str, u32 length) {
     } else {
         u32 total = (u32)old + length;
         if (total) {
-            char* p = static_cast<char*>(GetDefaultAllocator()->vf_0x40(total + 1, 8, 0x11));
+            char* p = static_cast<char*>(GetDefaultAllocator()->Allocate(total + 1, 8, 0x11));
             *p = 0;
             if (data)
                 strcpy(p, data);
@@ -276,7 +276,7 @@ void CRntString_AppendChars(CRntString* self, const char* str, u32 length) {
             u32 n = strlen(p);
             CRntString_SetText(self, p, n, StringCrc64(p, n));
             if (p && p != g_unk_7101647847)
-                GetDefaultAllocator()->vf_0x48(p);
+                GetDefaultAllocator()->Free(p);
         } else {
             CRntString_SetText(self, nullptr, 0, -1);
         }
@@ -322,7 +322,7 @@ __attribute__((always_inline)) static inline void ClearTemporary(UnkTrimString& 
         if (!s.data)
             return;
         if (s.data != g_unk_7101647847)
-            s.GetAllocator()->vf_0x48(s.data);
+            s.GetAllocator()->Free(s.data);
     }
     s.data = nullptr;
     s.length = 0;
@@ -365,7 +365,7 @@ __attribute__((always_inline)) static inline void AssignLong(CRntString* self, c
         if (!data)
             return;
         if (data != g_unk_7101647847)
-            tmp.GetAllocator()->vf_0x48(data);
+            tmp.GetAllocator()->Free(data);
     }
     tmp.data = nullptr;
     tmp.key = -1;

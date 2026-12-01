@@ -46,7 +46,7 @@ struct UnkPerceptionOwnedList_b52 {
             for (u32 i = 0; i < count; ++i)
                 data[i].~UnkPerceptionOwnedPtr_b52();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

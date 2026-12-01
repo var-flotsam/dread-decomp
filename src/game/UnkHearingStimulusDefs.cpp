@@ -88,7 +88,7 @@ struct UnkHearingStimulusMap {
             slot = buckets + h % bucket_count;
         }
         UnkHearingStimulusNode* chain_head = *slot;
-        auto* n = static_cast<UnkHearingStimulusNode*>(allocator->vf_0x40(sizeof(UnkHearingStimulusNode), 8, flags));
+        auto* n = static_cast<UnkHearingStimulusNode*>(allocator->Allocate(sizeof(UnkHearingStimulusNode), 8, flags));
         if (n)
             new (n) UnkHearingStimulusNode(key, static_cast<CHearingStimulusDef&&>(def));
         n->chain = chain_head;

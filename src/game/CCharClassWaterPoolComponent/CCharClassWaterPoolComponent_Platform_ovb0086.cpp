@@ -192,14 +192,14 @@ void fn_7100908424(UnkWaterPoolComponent2_b0086* self) {
     ReleaseId(&self->field_0xd28);
     if (self->field_0xd00.data) {
         self->field_0xd00.count = 0;
-        self->field_0xd00.allocator->vf_0x48(self->field_0xd00.data);
+        self->field_0xd00.allocator->Free(self->field_0xd00.data);
         self->field_0xd00.capacity = 0;
     }
     self->field_0xcd0.~UnkOwnedStrIdTable();
     ReleaseId(&self->field_0xcc8);
     if (self->callbacks.data) {
         fn_710090d2f4(reinterpret_cast<UnkCallbackSetVector*>(&self->callbacks), 0);
-        self->callbacks.allocator->vf_0x48(self->callbacks.data);
+        self->callbacks.allocator->Free(self->callbacks.data);
         self->callbacks.capacity = 0;
     }
     CCharClassLiquidPoolComponent_Destroy(self);

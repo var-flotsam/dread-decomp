@@ -34,9 +34,9 @@ static inline void MoveInto(CStrId* slot, CStrId& from) {
 
 void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity) {
     if (self->capacity < new_capacity) {
-        UnkCutSceneRecord_lc8bec8* records = static_cast<UnkCutSceneRecord_lc8bec8*>(self->allocator->vf_0x40(
+        UnkCutSceneRecord_lc8bec8* records = static_cast<UnkCutSceneRecord_lc8bec8*>(self->allocator->Allocate(
             (u64)new_capacity * sizeof(UnkCutSceneRecord_lc8bec8), 8, self->flags));
-        CStrId* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+        CStrId* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
         if (UnkCutSceneRecord_lc8bec8* old = self->values) {
             UnkCutSceneRecord_lc8bec8* dst = records;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
@@ -45,7 +45,7 @@ void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity) {
                 dst->field_0x10 = old->field_0x10;
                 old->~UnkCutSceneRecord_lc8bec8();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             CStrId* dst = keys;
@@ -53,7 +53,7 @@ void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity) {
                 CStrId::MoveConstructReloading(dst, *old);
                 old->Reset();
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = records;
         self->keys = keys;

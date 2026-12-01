@@ -58,7 +58,7 @@ UnkUnit1674List* fn_7100b1e1f4(void* a, void* b, bool create) {
         if (self->field_0x10.count)
             slot = &self->field_0x10.data[*key % self->field_0x10.capacity];
         Unk2_7100b1e1f4* old = *slot;
-        Unk2_7100b1e1f4* node = static_cast<Unk2_7100b1e1f4*>(self->field_0x0->vf_0x40(0x28, 8, self->field_0x8));
+        Unk2_7100b1e1f4* node = static_cast<Unk2_7100b1e1f4*>(self->field_0x0->Allocate(0x28, 8, self->field_0x8));
         if (node) {
             node->field_0x0 = *key;
             node->field_0x8 = list;

@@ -60,7 +60,7 @@ __attribute__((always_inline)) static inline void ResetVariant(char* self) {
             }
             UnkCallbackSlot_c05060* slots = r->slots;
             r->count = 0;
-            r->allocator->vf_0x48(slots);
+            r->allocator->Free(slots);
             r->field_0x2c = 0;
         }
         r->state = 0;

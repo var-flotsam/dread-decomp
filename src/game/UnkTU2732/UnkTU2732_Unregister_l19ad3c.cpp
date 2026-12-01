@@ -56,7 +56,7 @@ struct UnkItemList_l19ad3c : base::UnkVtableList<UnkItemNode_l19ad3c> {
             head = nullptr;
             tail = nullptr;
         }
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 };
 

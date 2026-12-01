@@ -60,7 +60,7 @@ void fn_710006c598(UnkPointList_l06c598* self, const base::global::CStrId& key, 
         base::global::CStrId id(key);
         UnkPoint_l06c598 value(point);
         node = static_cast<UnkPointNode_l06c598*>(
-            self->points.allocator->vf_0x40(sizeof(UnkPointNode_l06c598), 8, self->points.flags));
+            self->points.allocator->Allocate(sizeof(UnkPointNode_l06c598), 8, self->points.flags));
         if (node) {
             node->key.data = id.data;
             id.data = &g_string_pool->empty;

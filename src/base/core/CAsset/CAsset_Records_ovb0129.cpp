@@ -130,9 +130,9 @@ struct UnkAssetRecordMap_b0129 {
                 fn_7100017ce8(&values[i]);
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 

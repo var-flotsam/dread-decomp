@@ -52,14 +52,14 @@ struct UnkStrIdPathPairVec_b45a1 {
 void fn_710001e4e8(UnkStrIdPathPairVec_b45a1* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkMovedPair_b45a1*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkMovedPair_b45a1), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkMovedPair_b45a1), 8, self->flags));
         if (UnkMovedPair_b45a1* src = self->data) {
             UnkMovedPair_b45a1* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
                 new (dst) UnkMovedPair_b45a1(static_cast<UnkMovedPair_b45a1&&>(*src));
                 src->~UnkMovedPair_b45a1();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

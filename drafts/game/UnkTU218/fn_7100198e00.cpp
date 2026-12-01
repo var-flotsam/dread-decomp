@@ -76,7 +76,7 @@ struct UnkNodeMap_l198e00 {
             UnkMapNode_l198e00* node = head;
             while (node) {
                 UnkMapNode_l198e00* next = node->next;
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 node = next;
             }
             memset(buckets.data, 0, buckets.capacity * u64(8));
@@ -123,14 +123,14 @@ void fn_7100198e00(UnkObject218_l198e00* self) {
             delete owned;
         self->owned[i] = nullptr;
     }
-    GetDefaultAllocator()->vf_0x48(self->owned);
+    GetDefaultAllocator()->Free(self->owned);
     self->owned = nullptr;
 
     for (u64 i = 0; i < self->decal_count; ++i) {
         fn_71001a080c(g_unk_716e352450, self->decals[i]);
         self->decals[i] = nullptr;
     }
-    GetDefaultAllocator()->vf_0x48(self->decals);
+    GetDefaultAllocator()->Free(self->decals);
     self->decals = nullptr;
 
     self->refs.Clear();
@@ -142,7 +142,7 @@ void fn_7100198e00(UnkObject218_l198e00* self) {
                 self->objects[i] = nullptr;
             }
         }
-        GetDefaultAllocator()->vf_0x48(self->objects);
+        GetDefaultAllocator()->Free(self->objects);
         self->objects = nullptr;
     }
 

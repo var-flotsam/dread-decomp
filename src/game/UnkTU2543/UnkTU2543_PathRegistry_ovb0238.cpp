@@ -63,7 +63,7 @@ struct UnkPathRegistry {
         for (UnkPathNode_b0238* n = head; n;) {
             UnkPathNode_b0238* next = n->next;
             n->Destroy();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
@@ -94,7 +94,7 @@ void fn_7100db3918(UnkPathRegistry* self) {
     self->pool_vtable = g_unk_7101a1a4c8 + 0x10;
     if (void* buffer = self->pool.buffer) {
         fn_71000837f4(&self->pool);
-        self->pool_allocator->vf_0x48(buffer);
+        self->pool_allocator->Free(buffer);
         self->pool_allocator = nullptr;
     }
     self->vtable = g_unk_7101aa9468 + 0x10;

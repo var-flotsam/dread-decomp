@@ -50,7 +50,7 @@ struct UnkNodeList_0x40 {
         vtable = &g_unk_7101cb5010[2];
         for (UnkNode_01185ea8* n = head; n;) {
             UnkNode_01185ea8* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

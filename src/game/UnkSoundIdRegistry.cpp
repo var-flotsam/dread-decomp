@@ -44,7 +44,7 @@ struct UnkSoundIdList : base::UnkLinkedList<UnkSoundIdListNode> {
                     tail = nullptr;
                 }
                 node->~UnkSoundIdListNode();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 return it;
             }
         }
@@ -129,7 +129,7 @@ void fn_7100f004dc(UnkSoundIdRegistry* self) {
         for (UnkSoundIdEntry* n = self->first; n;) {
             UnkSoundIdEntry* next = n->list_next;
             n->~UnkSoundIdEntry();
-            self->allocator->vf_0x48(n);
+            self->allocator->Free(n);
             n = next;
         }
         memset(self->buckets.data, 0, self->buckets.capacity * u64(8));

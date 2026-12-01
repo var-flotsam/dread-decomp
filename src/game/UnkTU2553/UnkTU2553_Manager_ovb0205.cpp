@@ -434,7 +434,7 @@ void fn_7100defd08(UnkGameManager* manager) {
         for (UnkTgmIdNode_b205* n = self->set.head; n;) {
             UnkTgmIdNode_b205* next = n->next;
             ResetPath(n->id);
-            self->set.allocator->vf_0x48(n);
+            self->set.allocator->Free(n);
             n = next;
         }
         memset(self->set.buckets, 0, self->set.capacity * u64(8));
@@ -462,7 +462,7 @@ struct UnkTgmStrVector_b205 {
             for (u32 i = 0; i < count; ++i)
                 CRntString_Destroy(&data[i]);
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

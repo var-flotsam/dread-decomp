@@ -34,13 +34,13 @@ struct UnkBoxVector_b0236 {
             Reallocate(n);
     }
     void Reallocate(u32 new_capacity) {
-        UnkBox_b0236* p = static_cast<UnkBox_b0236*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkBox_b0236), 8, flags));
+        UnkBox_b0236* p = static_cast<UnkBox_b0236*>(allocator->Allocate((u64)new_capacity * sizeof(UnkBox_b0236), 8, flags));
         if (data) {
             UnkBox_b0236* src = data;
             UnkBox_b0236* dst = p;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 new (dst) UnkBox_b0236(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;

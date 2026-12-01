@@ -119,7 +119,7 @@ struct UnkStrDataHash_ovb0224 {
 };
 
 UnkEntryNode_ovb0224* fn_7100f87368(UnkEntryMap_ovb0224* self, const CStrId* key, UnkEntry_ovb0224* value) {
-    UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)self->allocator->vf_0x40(sizeof(UnkEntryNode_ovb0224), 8, self->flags);
+    UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)self->allocator->Allocate(sizeof(UnkEntryNode_ovb0224), 8, self->flags);
     if (node) {
         StringPoolEntry* key_data = key->data;
         node->key.data = key_data;
@@ -297,7 +297,7 @@ struct UnkRec50_ovb0224 {
             for (u64 j = 0; j < count; ++j)
                 data[j].path.~UnkStrIdMemberOf();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -317,7 +317,7 @@ struct UnkRec50Vec_ovb0224 {
 void fn_7100f85d24(UnkRecord50Vec_b56* vec, u32 n) {
     UnkRec50Vec_ovb0224* self = reinterpret_cast<UnkRec50Vec_ovb0224*>(vec);
     if (self->capacity < n) {
-        UnkRec50_ovb0224* mem = static_cast<UnkRec50_ovb0224*>(self->allocator->vf_0x40((u64)n * sizeof(UnkRec50_ovb0224), 8, self->flags));
+        UnkRec50_ovb0224* mem = static_cast<UnkRec50_ovb0224*>(self->allocator->Allocate((u64)n * sizeof(UnkRec50_ovb0224), 8, self->flags));
         if (self->data) {
             UnkRec50_ovb0224* src = self->data;
             UnkRec50_ovb0224* dst = mem;
@@ -325,7 +325,7 @@ void fn_7100f85d24(UnkRecord50Vec_b56* vec, u32 n) {
                 new (dst) UnkRec50_ovb0224(static_cast<UnkRec50_ovb0224&&>(*src));
                 src->~UnkRec50_ovb0224();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = mem;
         self->capacity = n;

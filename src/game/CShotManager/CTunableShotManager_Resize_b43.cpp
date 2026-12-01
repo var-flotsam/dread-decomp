@@ -14,7 +14,7 @@ void fn_7100ecbddc(UnkObj290_b43a3* self);  // constructor
 void CShotManager_ResizeObj290Vector(base::global::CRntVector<UnkObj290_b43a3>* self, u32 n) {
     if (self->capacity < n) {
         UnkObj290_b43a3* p =
-            static_cast<UnkObj290_b43a3*>(self->allocator->vf_0x40((u64)n * sizeof(UnkObj290_b43a3), 8, self->flags));
+            static_cast<UnkObj290_b43a3*>(self->allocator->Allocate((u64)n * sizeof(UnkObj290_b43a3), 8, self->flags));
         if (UnkObj290_b43a3* old = self->data) {
             UnkObj290_b43a3* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -23,7 +23,7 @@ void CShotManager_ResizeObj290Vector(base::global::CRntVector<UnkObj290_b43a3>* 
                 ++dst;
                 ++old;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

@@ -94,7 +94,7 @@ struct UnkPausedList_lf022c4 : base::UnkLinkedList<UnkPausedNode_lf022c4> {
     }
 
     void Add(UnkSoundIdInstance* instance) {
-        void* mem = allocator->vf_0x40(sizeof(UnkPausedNode_lf022c4), 8, flags);
+        void* mem = allocator->Allocate(sizeof(UnkPausedNode_lf022c4), 8, flags);
         if (mem)
             PushBack(new (mem) UnkPausedNode_lf022c4(instance));
     }

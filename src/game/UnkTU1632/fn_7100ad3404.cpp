@@ -26,7 +26,7 @@ void ConstructErasedValueVectorFromArray(UnkErasedVector* self, const UnkErasedV
     self->allocator = GetDefaultAllocator();
     if (self->capacity < n) {
         auto* p = static_cast<UnkErasedValue_0x10*>(
-            self->allocator->vf_0x40((u64)n * sizeof(UnkErasedValue_0x10), 8, self->flags));
+            self->allocator->Allocate((u64)n * sizeof(UnkErasedValue_0x10), 8, self->flags));
         if (self->data) {
             UnkErasedValue_0x10* src = self->data;
             UnkErasedValue_0x10* dst = p;
@@ -34,7 +34,7 @@ void ConstructErasedValueVectorFromArray(UnkErasedVector* self, const UnkErasedV
                 new (dst) UnkErasedValue_0x10(static_cast<UnkErasedValue_0x10&&>(*src));
                 src->~UnkErasedValue_0x10();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

@@ -51,16 +51,16 @@ void fn_71004f1558(UnkStruct_71004f1558* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkEntry_71004f1558* entries = static_cast<UnkEntry_71004f1558*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkEntry_71004f1558), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkEntry_71004f1558), 8, self->flags));
     UnkId_71004f1558* ids = static_cast<UnkId_71004f1558*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkId_71004f1558), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkId_71004f1558), 8, self->flags));
     if (UnkEntry_71004f1558* src = self->values) {
         UnkEntry_71004f1558* dst = entries;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             new (dst) UnkEntry_71004f1558(*src);
             src->~UnkEntry_71004f1558();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkId_71004f1558* src = self->keys) {
         UnkId_71004f1558* dst = ids;
@@ -68,7 +68,7 @@ void fn_71004f1558(UnkStruct_71004f1558* self, u32 capacity) {
             new (dst) UnkId_71004f1558(static_cast<UnkId_71004f1558&&>(*src));
             src->~UnkId_71004f1558();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = entries;
     self->keys = ids;

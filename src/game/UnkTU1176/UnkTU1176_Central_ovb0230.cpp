@@ -91,7 +91,7 @@ void fn_710077a700(base::global::CRntVector<UnkEntry_cu>* vec, const UnkEntry_cu
     UnkSetPair_b0230* p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkSetPair_b0230*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkSetPair_b0230), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkSetPair_b0230), 8, self->flags));
         if (self->data) {
             UnkSetPair_b0230* src = self->data;
             UnkSetPair_b0230* dst = p;
@@ -99,7 +99,7 @@ void fn_710077a700(base::global::CRntVector<UnkEntry_cu>* vec, const UnkEntry_cu
                 new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                 DestroyEntry_b0230(src);
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;
@@ -128,7 +128,7 @@ UnkSetPair_b0230* fn_710077ad70(UnkPairVec_b0230* self, u32 index) {
             u32 grown = self->GrownCapacity(index);
             if (cap < grown) {
                 UnkSetPair_b0230* p = static_cast<UnkSetPair_b0230*>(
-                    self->allocator->vf_0x40((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
+                    self->allocator->Allocate((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
                 if (self->data) {
                     UnkSetPair_b0230* src = self->data;
                     UnkSetPair_b0230* dst = p;
@@ -136,7 +136,7 @@ UnkSetPair_b0230* fn_710077ad70(UnkPairVec_b0230* self, u32 index) {
                         new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                         DestroyEntry_b0230(src);
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = p;
                 self->capacity = grown;
@@ -249,7 +249,7 @@ struct UnkItems_b0230 {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkCallable_b0230();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -565,7 +565,7 @@ void fn_710077a96c(UnkPairVec_b0230* self, const UnkSetPair_b0230* value, u32 in
         u32 grown = self->GrownCapacity(n);
         if (cap < grown) {
             UnkSetPair_b0230* p = static_cast<UnkSetPair_b0230*>(
-                self->allocator->vf_0x40((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
+                self->allocator->Allocate((u64)grown * sizeof(UnkSetPair_b0230), 8, self->flags));
             if (self->data) {
                 UnkSetPair_b0230* src = self->data;
                 UnkSetPair_b0230* dst = p;
@@ -573,7 +573,7 @@ void fn_710077a96c(UnkPairVec_b0230* self, const UnkSetPair_b0230* value, u32 in
                     new (dst) UnkSetPair_b0230(static_cast<UnkSetPair_b0230&&>(*src));
                     DestroyEntry_b0230(src);
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = p;

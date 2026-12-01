@@ -37,10 +37,10 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
         flags = 6;
         allocator = GetDefaultAllocator();
         if (capacity < 400) {
-            u64* p = static_cast<u64*>(allocator->vf_0x40(400 * sizeof(u64), 8, flags));
+            u64* p = static_cast<u64*>(allocator->Allocate(400 * sizeof(u64), 8, flags));
             if (data) {
                 memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = 400;
@@ -51,7 +51,7 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -70,7 +70,7 @@ typedef void (*UnkLuaReportFn)(const char* message, s32 a, s32 b);
 void fn_710109c880(const char* str, UnkLuaReportFn report) {
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 6;
-    u64* data = static_cast<u64*>(allocator->vf_0x40(0x190 * sizeof(u64), 8, flags));
+    u64* data = static_cast<u64*>(allocator->Allocate(0x190 * sizeof(u64), 8, flags));
     u32 top = g_unk_7172a025a0.count;
     UnkLuaScratch& scratch = g_unk_7172a025a0.entries[top];
     scratch.data = data;
@@ -157,7 +157,7 @@ s32 fn_710109d4f0(const char* format, ...) {
 s32 fn_710109cef0(lua_State* L, s32 nargs, s32 nresults, s32 errfunc) {
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 6;
-    u64* data = static_cast<u64*>(allocator->vf_0x40(0x190 * sizeof(u64), 8, flags));
+    u64* data = static_cast<u64*>(allocator->Allocate(0x190 * sizeof(u64), 8, flags));
     u32 top = g_unk_7172a025a0.count;
     UnkLuaScratch& scratch = g_unk_7172a025a0.entries[top];
     scratch.data = data;

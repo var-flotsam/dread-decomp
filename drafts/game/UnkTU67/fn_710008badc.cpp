@@ -83,7 +83,7 @@ struct UnkPathSetTable {
         UnkPathSetNode** bucket = bucket_count ? &buckets[name.Hash() % bucket_capacity] : nullptr;
         UnkPathSetNode* chain = *bucket;
         UnkPathSetNode* node =
-            new (allocator->vf_0x40(sizeof(UnkPathSetNode), 8, flags)) UnkPathSetNode(name);
+            new (allocator->Allocate(sizeof(UnkPathSetNode), 8, flags)) UnkPathSetNode(name);
         node->chain = chain;
         *bucket = node;
         if (!head) {

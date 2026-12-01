@@ -76,7 +76,7 @@ UnkLightValue_e0c0d4* fn_7100e0c0d4(UnkLightMap_e0c0d4* map, const CFilePathStrI
         }
     }
     UnkLightNode_e0c0d4* old = *bucket;
-    auto* node = static_cast<UnkLightNode_e0c0d4*>(map->allocator->vf_0x40(sizeof(UnkLightNode_e0c0d4), 8, map->flags));
+    auto* node = static_cast<UnkLightNode_e0c0d4*>(map->allocator->Allocate(sizeof(UnkLightNode_e0c0d4), 8, map->flags));
     if (node) {
         new (node) UnkLightNode_e0c0d4(*key);
     }

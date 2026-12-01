@@ -54,7 +54,7 @@ struct UnkEdgeLinks_l2a2dc8 {
     }
 
     void PushBack() {
-        void* mem = allocator->vf_0x40(sizeof(UnkEdgeLink_l2a2dc8), 8, flags);
+        void* mem = allocator->Allocate(sizeof(UnkEdgeLink_l2a2dc8), 8, flags);
         if (mem) {
             UnkEdgeLink_l2a2dc8* link = new (mem) UnkEdgeLink_l2a2dc8;
             if (count != 0) {

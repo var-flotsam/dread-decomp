@@ -49,7 +49,7 @@ void CCharClassGrabComponent_Destroy(UnkGrabComponent_b43a2* self) {
     for (UnkListNode_grab_b43a2* node = list->head; node;) {
         UnkListNode_grab_b43a2* next = node->next;
         fn_7100431cec(node);
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         node = next;
     }
     list->count = 0;

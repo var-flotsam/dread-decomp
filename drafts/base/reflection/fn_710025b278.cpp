@@ -45,10 +45,10 @@ struct UnkResizedVector_ovb0036 : CRntVector<T> {
             if (this->capacity >= n) {
                 p = this->data;
             } else {
-                p = static_cast<T*>(this->allocator->vf_0x40((u64)n * sizeof(T), 8, this->flags));
+                p = static_cast<T*>(this->allocator->Allocate((u64)n * sizeof(T), 8, this->flags));
                 if (this->data) {
                     __builtin_memcpy(p, this->data, (u64)this->count * sizeof(T));
-                    this->allocator->vf_0x48(this->data);
+                    this->allocator->Free(this->data);
                 }
                 this->capacity = n;
                 this->data = p;

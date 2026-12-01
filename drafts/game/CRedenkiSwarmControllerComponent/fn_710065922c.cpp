@@ -27,7 +27,7 @@ struct UnkRedenkiSubList_ovb0084 {
     void Free() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -128,7 +128,7 @@ static inline UnkRedenkiSubList_ovb0084* ListAt(UnkRedenkiSubLists_ovb0084* list
         if (lists->capacity <= index && lists->step != 0) {
             u32 grown = (index / lists->step + 1) * lists->step;
             if (lists->capacity < grown) {
-                UnkRedenkiSubList_ovb0084* p = static_cast<UnkRedenkiSubList_ovb0084*>(lists->allocator->vf_0x40(
+                UnkRedenkiSubList_ovb0084* p = static_cast<UnkRedenkiSubList_ovb0084*>(lists->allocator->Allocate(
                     (u64)grown * sizeof(UnkRedenkiSubList_ovb0084), 8, lists->flags));
                 if (lists->data) {
                     UnkRedenkiSubList_ovb0084* src = lists->data;
@@ -145,7 +145,7 @@ static inline UnkRedenkiSubList_ovb0084* ListAt(UnkRedenkiSubLists_ovb0084* list
                         // fn_710065b1b0 does (base::refl_ResizeSubVecs).
                         __builtin_memset(src, 0, 16);
                     }
-                    lists->allocator->vf_0x48(lists->data);
+                    lists->allocator->Free(lists->data);
                 }
                 lists->data = p;
                 lists->capacity = grown;

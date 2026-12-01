@@ -510,7 +510,7 @@ UnkHashNode_b189* fn_7100eecb08(UnkHashMap_b189* m, const base::UnkStrIdMember* 
     UnkHashNode_b189* next = n->next;
     n->field_0x8.Free();
     n->key.~UnkStrIdMemberOf();
-    m->allocator->vf_0x48(n);
+    m->allocator->Free(n);
     --m->count;
     return next;
 }

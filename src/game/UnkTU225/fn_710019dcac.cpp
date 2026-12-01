@@ -41,7 +41,7 @@ void fn_710019dcac(UnkGfxSceneRegistry* self) {
         auto* node = static_cast<UnkGfxCameraNode*>(m->first);
         while (node) {
             UnkGfxCameraNode* next = node->next;
-            m->alloc->vf_0x48(node);
+            m->alloc->Free(node);
             node = next;
         }
         __builtin_memset(m->buckets.data, 0, m->buckets.capacity * u64(8));

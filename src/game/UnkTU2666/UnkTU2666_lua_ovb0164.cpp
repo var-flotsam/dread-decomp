@@ -81,7 +81,7 @@ struct UnkList_b0164 : base::UnkVtableList<UnkList_b0164Node> {
             return;
         while (n) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }

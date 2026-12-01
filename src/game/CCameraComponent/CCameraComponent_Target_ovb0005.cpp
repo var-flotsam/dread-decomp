@@ -140,7 +140,7 @@ void fn_71010e20b0(UnkCamComp2_ovb5* self) {
         reinterpret_cast<UnkCamListener_ovb5*>(it->value)->vf_0x48();
     for (List::Node* it = list.head; it;) {
         List::Node* next = it->next;
-        list.allocator->vf_0x48(it);
+        list.allocator->Free(it);
         it = next;
     }
     list.count = 0;

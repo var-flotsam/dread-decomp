@@ -35,7 +35,7 @@ struct UnkFlagList_l9d2dc0 : CRntVector<bool> {
     ~UnkFlagList_l9d2dc0() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

@@ -22,7 +22,7 @@ void fn_7100d36688(UnkObj188_b43a3* self, UnkObj188_b43a3* other);  // move cons
 void fn_7100c77bcc(base::global::CRntVector<UnkObj188_b43a3>* self, u32 n) {
     if (self->capacity < n) {
         UnkObj188_b43a3* p =
-            static_cast<UnkObj188_b43a3*>(self->allocator->vf_0x40((u64)n * sizeof(UnkObj188_b43a3), 8, self->flags));
+            static_cast<UnkObj188_b43a3*>(self->allocator->Allocate((u64)n * sizeof(UnkObj188_b43a3), 8, self->flags));
         if (UnkObj188_b43a3* old = self->data) {
             UnkObj188_b43a3* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -31,7 +31,7 @@ void fn_7100c77bcc(base::global::CRntVector<UnkObj188_b43a3>* self, u32 n) {
                 ++dst;
                 ++old;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

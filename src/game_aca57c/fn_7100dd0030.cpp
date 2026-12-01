@@ -19,15 +19,15 @@ struct UnkU32PairArray {
     void Reserve(u32 n) {
         if (capacity >= n)
             return;
-        u32* new_values = static_cast<u32*>(allocator->vf_0x40((u64)n * sizeof(u32), 8, flags));
-        u32* new_ids = static_cast<u32*>(allocator->vf_0x40((u64)n * sizeof(u32), 8, flags));
+        u32* new_values = static_cast<u32*>(allocator->Allocate((u64)n * sizeof(u32), 8, flags));
+        u32* new_ids = static_cast<u32*>(allocator->Allocate((u64)n * sizeof(u32), 8, flags));
         if (values) {
             __builtin_memcpy(new_values, values, (u64)count * sizeof(u32));
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         }
         if (ids) {
             __builtin_memcpy(new_ids, ids, (u64)count * sizeof(u32));
-            allocator->vf_0x48(ids);
+            allocator->Free(ids);
         }
         values = new_values;
         ids = new_ids;

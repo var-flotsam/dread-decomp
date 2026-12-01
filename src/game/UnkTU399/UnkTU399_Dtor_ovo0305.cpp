@@ -72,21 +72,21 @@ void fn_71002d52f0(UnkTreeOwner_b0249* self) {
         void* values = self->pair_b.values;
         self->pair_b.count = 0;
         if (values)
-            self->pair_b.allocator->vf_0x48(values);
+            self->pair_b.allocator->Free(values);
     }
     if (self->pair_b.keys)
-        self->pair_b.allocator->vf_0x48(self->pair_b.keys);
+        self->pair_b.allocator->Free(self->pair_b.keys);
     {
         void* values = self->pair_a.values;
         self->pair_a.count = 0;
         if (values)
-            self->pair_a.allocator->vf_0x48(values);
+            self->pair_a.allocator->Free(values);
     }
     if (self->pair_a.keys)
-        self->pair_a.allocator->vf_0x48(self->pair_a.keys);
+        self->pair_a.allocator->Free(self->pair_a.keys);
     if (self->list.data) {
         self->list.count = 0;
-        self->list.allocator->vf_0x48(self->list.data);
+        self->list.allocator->Free(self->list.data);
         self->list.capacity = 0;
     }
     fn_71002d5538(map);

@@ -91,7 +91,7 @@ void fn_710000e610(UnkElem18Vector* self, u32 n) {
     if (v->capacity >= n)
         return;
     UnkBlendEntry_ovb0000* p = static_cast<UnkBlendEntry_ovb0000*>(
-        v->allocator->vf_0x40((u64)n * sizeof(UnkBlendEntry_ovb0000), 8, v->flags));
+        v->allocator->Allocate((u64)n * sizeof(UnkBlendEntry_ovb0000), 8, v->flags));
     if (v->data) {
         UnkBlendEntry_ovb0000* src = v->data;
         UnkBlendEntry_ovb0000* dst = p;
@@ -99,7 +99,7 @@ void fn_710000e610(UnkElem18Vector* self, u32 n) {
             new (dst) UnkBlendEntry_ovb0000(static_cast<UnkBlendEntry_ovb0000&&>(*src));
             src->~UnkBlendEntry_ovb0000();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     v->data = p;
     v->capacity = n;

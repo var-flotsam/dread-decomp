@@ -19,7 +19,7 @@ __attribute__((always_inline)) inline void DestroyStrList(UnkNodeList_71002f608c
         auto* str = reinterpret_cast<base::global::CRntString*>(n);
         CRntString_Clear(str);
         CRntString_Destroy(str);
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;

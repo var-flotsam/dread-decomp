@@ -46,7 +46,7 @@ struct UnkShockWaveList_ovb0123 : base::UnkVtableList<UnkShockWaveNode_ovb0123> 
     }
 
     void PushBack(UnkOwner* value) {
-        auto* node = static_cast<UnkShockWaveNode_ovb0123*>(allocator->vf_0x40(0x10, 8, flags));
+        auto* node = static_cast<UnkShockWaveNode_ovb0123*>(allocator->Allocate(0x10, 8, flags));
         if (!node)
             return;
         node->value = value;

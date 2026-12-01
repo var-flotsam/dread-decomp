@@ -67,7 +67,7 @@ bool fn_7100872860(UnkInputComponentState* self, UnkInputListener* listener) {
     for (;;) {
         if (!node) {
             node = static_cast<UnkInputListenerNode*>(
-                self->allocator->vf_0x40(sizeof(UnkInputListenerNode), 8, self->alloc_flags));
+                self->allocator->Allocate(sizeof(UnkInputListenerNode), 8, self->alloc_flags));
             if (node) {
                 node->listener = listener;
                 node->next = nullptr;

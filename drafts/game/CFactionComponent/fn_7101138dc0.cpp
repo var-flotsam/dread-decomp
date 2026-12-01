@@ -59,7 +59,7 @@ static inline void Erase(UnkFactionList_ovb0139* list, UnkFactionNode_l138dc0* n
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

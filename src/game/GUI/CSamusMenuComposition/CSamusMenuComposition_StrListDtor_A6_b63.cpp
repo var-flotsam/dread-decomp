@@ -27,7 +27,7 @@ struct UnkStrListOwner_A6_b63 {
         for (UnkListNode<0x30>* node = head; node;) {
             UnkListNode<0x30>* next = node->next;
             UnkDestroyStrNodeOnly<0x30>(node);
-            allocator->vf_0x48(node);
+            allocator->Free(node);
             node = next;
         }
     }
@@ -43,7 +43,7 @@ void fn_7100b6f3c0(UnkStrListOwner_A6_b63* self) {
     self->field_0x38 = g_unk_7101a1a4c8 + 0x10;
     if (void* block = self->field_0x48.buffer) {
         fn_71000837f4(&self->field_0x48);
-        self->field_0x40->vf_0x48(block);
+        self->field_0x40->Free(block);
         self->field_0x40 = nullptr;
     }
     self->vtable = reinterpret_cast<void**>(unk_7101a9e948) + 2;

@@ -105,8 +105,8 @@ void fn_71011abec4(UnkCharClass_ovb0066* self) {
     }
     fn_71011ac8e8(reinterpret_cast<UnkResIdTable*>(&self->refs));
     if (self->ids)
-        self->table_allocator->vf_0x48(self->ids);
+        self->table_allocator->Free(self->ids);
     if (self->refs)
-        self->table_allocator->vf_0x48(self->refs);
+        self->table_allocator->Free(self->refs);
     fn_7100254e84(self);
 }

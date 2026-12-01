@@ -45,7 +45,7 @@ void fn_7100fa0b50(base::global::CRntVectorReloading<UnkOwnedIds_ovb0066>* self)
     for (u64 i = 0; i < self->count; i++)
         self->data[i].~UnkOwnedIds_ovb0066();
     self->count = 0;
-    self->allocator->vf_0x48(self->data);
+    self->allocator->Free(self->data);
     self->capacity = 0;
 }
 

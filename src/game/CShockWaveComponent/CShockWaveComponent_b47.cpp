@@ -49,7 +49,7 @@ void CShockWaveComponent_Reset(UnkShockWaveResetB47* self) {
     }
     for (UnkShockWaveNodeB47* n = self->field_0x260; n;) {
         UnkShockWaveNodeB47* next = n->next;
-        self->field_0x270->vf_0x48(n);
+        self->field_0x270->Free(n);
         n = next;
     }
     self->field_0x258 = 0;

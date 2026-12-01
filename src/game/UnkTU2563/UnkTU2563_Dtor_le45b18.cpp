@@ -62,9 +62,9 @@ struct UnkTable_le45b18 {
     ~UnkTable_le45b18() {
         Ops::Clear(this);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -74,9 +74,9 @@ struct UnkOwnedDictionary_le45b18 : base::global::CRntSmallDictionary<K, V> {
     ~UnkOwnedDictionary_le45b18() {
         this->Clear();
         if (this->keys)
-            this->allocator->vf_0x48(this->keys);
+            this->allocator->Free(this->keys);
         if (this->values)
-            this->allocator->vf_0x48(this->values);
+            this->allocator->Free(this->values);
     }
 };
 

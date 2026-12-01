@@ -40,7 +40,7 @@ inline void* AllocateBlock(CRntFile* file, s64 size) {
         if (!allocator)
             return nullptr;
     }
-    return allocator->vf_0x40(size, file->alloc_align, file->alloc_flags);
+    return allocator->Allocate(size, file->alloc_align, file->alloc_flags);
 }
 
 inline bool Allocate(CRntFile* file, s64 size) {
@@ -79,7 +79,7 @@ CRntFile* CRntFile_CopyAssign(CRntFile* self, const CRntFile* other) {
                 view->owner->vf_0x8(view->data);
                 view->owner = nullptr;
             } else if (view->allocator) {
-                view->allocator->vf_0x48(view->data);
+                view->allocator->Free(view->data);
             }
             view->data = nullptr;
         }

@@ -79,7 +79,7 @@ static inline void Erase(UnkFxTakenList_l846678* list, UnkFxTakenList_l846678::N
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

@@ -33,9 +33,9 @@ void fn_7100e2f4bc(UnkEntry_le2fa5c* dst, UnkEntry_le2fa5c* src);
 void fn_7100e2fa5c(UnkEntryArray_le2fa5c* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkEntry_le2fa5c* values =
-            static_cast<UnkEntry_le2fa5c*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkEntry_le2fa5c), 8, self->flags));
+            static_cast<UnkEntry_le2fa5c*>(self->allocator->Allocate((u64)capacity * sizeof(UnkEntry_le2fa5c), 8, self->flags));
         UnkAliasWord_le2fa5c* keys =
-            static_cast<UnkAliasWord_le2fa5c*>(self->allocator->vf_0x40((u64)capacity * sizeof(u64), 8, self->flags));
+            static_cast<UnkAliasWord_le2fa5c*>(self->allocator->Allocate((u64)capacity * sizeof(u64), 8, self->flags));
         if (self->values) {
             UnkEntry_le2fa5c* src = self->values;
             UnkEntry_le2fa5c* dst = values;
@@ -43,13 +43,13 @@ void fn_7100e2fa5c(UnkEntryArray_le2fa5c* self, u32 capacity) {
                 fn_7100e2f4bc(dst, src);
                 src->pairs.~UnkIdPairs_le2fa5c();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkAliasWord_le2fa5c* old = self->keys) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j)
                 keys[j] = old[j];
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

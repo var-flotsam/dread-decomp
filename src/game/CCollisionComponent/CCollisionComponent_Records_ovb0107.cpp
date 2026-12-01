@@ -345,8 +345,8 @@ void fn_71008633e0(UnkCollisionContainer* container, UnkCollisionNode_ovb0107* n
     u32* bits = nullptr;
     if (u32 count = m->count) {
         u32 allocFlags = m->allocFlags;
-        masks = static_cast<u32*>(allocator->vf_0x40((u64)count * 4, 8, allocFlags));
-        bits = static_cast<u32*>(allocator->vf_0x40((u64)count * 4, 8, allocFlags));
+        masks = static_cast<u32*>(allocator->Allocate((u64)count * 4, 8, allocFlags));
+        bits = static_cast<u32*>(allocator->Allocate((u64)count * 4, 8, allocFlags));
         size = (u64)m->count * 4;
     }
     __builtin_memcpy(masks, m->masks, size);
@@ -367,9 +367,9 @@ void fn_71008633e0(UnkCollisionContainer* container, UnkCollisionNode_ovb0107* n
     }
 done:
     if (bits)
-        allocator->vf_0x48(bits);
+        allocator->Free(bits);
     if (masks)
-        allocator->vf_0x48(masks);
+        allocator->Free(masks);
 }
 
 // Creating a collider group under a name and keeping it.
@@ -455,9 +455,9 @@ void fn_7100860364(void* object) {
     }
     self->filterCount = 0;
     if (self->masks)
-        self->filterAllocator->vf_0x48(self->masks);
+        self->filterAllocator->Free(self->masks);
     if (self->filters)
-        self->filterAllocator->vf_0x48(self->filters);
+        self->filterAllocator->Free(self->filters);
     self->objects.Free();
     self->groups.Free();
     self->records.Free();

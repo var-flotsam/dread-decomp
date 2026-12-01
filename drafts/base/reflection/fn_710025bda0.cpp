@@ -66,7 +66,7 @@ static inline UnkLink_l25bda0* LinkAt(UnkLinkSet_l25bda0* set, u32 index) {
 static void Reserve(UnkLinkSet_l25bda0* set, u32 n) {
     if (set->capacity < n) {
         UnkCallbackSet_7101a20950* p = static_cast<UnkCallbackSet_7101a20950*>(
-            set->allocator->vf_0x40((u64)n * sizeof(UnkCallbackSet_7101a20950), 8, set->flags));
+            set->allocator->Allocate((u64)n * sizeof(UnkCallbackSet_7101a20950), 8, set->flags));
         if (set->data) {
             UnkCallbackSet_7101a20950* src = set->data;
             UnkCallbackSet_7101a20950* dst = p;
@@ -76,7 +76,7 @@ static void Reserve(UnkLinkSet_l25bda0* set, u32 n) {
                 ++dst;
                 ++src;
             }
-            set->allocator->vf_0x48(set->data);
+            set->allocator->Free(set->data);
         }
         set->data = p;
         set->capacity = n;
@@ -125,7 +125,7 @@ struct UnkLinkMap_l25bda0 {
             buckets.count ? &buckets.data[(name.data->hash[0] ^ name.data->hash[1]) % buckets.capacity] : nullptr;
         UnkLinkNode_l25bda0* chain = *bucket;
         UnkLinkNode_l25bda0* node =
-            static_cast<UnkLinkNode_l25bda0*>(allocator->vf_0x40(sizeof(UnkLinkNode_l25bda0), 8, flags));
+            static_cast<UnkLinkNode_l25bda0*>(allocator->Allocate(sizeof(UnkLinkNode_l25bda0), 8, flags));
         if (node)
             new (node) UnkLinkNode_l25bda0(name, static_cast<UnkLinkSet_l25bda0&&>(empty));
         node->bucket_next = chain;

@@ -49,7 +49,7 @@ struct UnkTileStateArray_ovb0028 {
                 data[i].vf_0x0();
             UnkTileState_ovb0028* p = data;
             count = 0;
-            allocator->vf_0x48(p);
+            allocator->Free(p);
             capacity = 0;
         }
     }
@@ -88,7 +88,7 @@ void fn_71007586b0(UnkTileInfoVector_ovb0028* self) {
             self->data[i].Destroy();
         UnkTileInfo_ovb0028* p = self->data;
         self->count = 0;
-        self->allocator->vf_0x48(p);
+        self->allocator->Free(p);
         self->capacity = 0;
     }
 }
@@ -274,15 +274,15 @@ void fn_7100760bf0(UnkTileStatesMap_ovb0028* self) {
     if (self->count == self->capacity)
         return;
     auto* values = static_cast<UnkTileElemVector_ovb0028*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkTileElemVector_ovb0028), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkTileElemVector_ovb0028), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkTileElemVector_ovb0028* src = self->values) {
         UnkTileElemVector_ovb0028* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
             MoveVector(dst, src);
             src->Free();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* src = self->keys) {
         CStrId* dst = keys;
@@ -290,7 +290,7 @@ void fn_7100760bf0(UnkTileStatesMap_ovb0028* self) {
             new (dst) CStrId(*src);
             src->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

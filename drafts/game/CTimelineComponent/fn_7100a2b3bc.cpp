@@ -61,7 +61,7 @@ void fn_7100a2b3bc(UnkTimelineComponent* self, f32 dt) {
                 self->timed_head = nullptr;
                 self->timed_tail = nullptr;
             }
-            self->timed_allocator->vf_0x48(entry);
+            self->timed_allocator->Free(entry);
             entry = next;
         }
     } while (entry);

@@ -32,7 +32,7 @@ struct UnkQueueAI_l105990 {
         first = entry->next;
         if (first)
             first->prev = nullptr;
-        allocator->vf_0x48(entry);
+        allocator->Free(entry);
         if (--count == 0)
             first = last;
     }
@@ -57,7 +57,7 @@ void fn_7101105990(UnkQueueAI_l105990* self, void* object, bool flag) {
     if (self->count >= 10 && self->first)
         self->PopFirst();
     f32 time = g_unk_7101d47310->field_0x2444;
-    void* mem = self->allocator->vf_0x40(sizeof(UnkQueueEntry_l105990), 8, self->flags);
+    void* mem = self->allocator->Allocate(sizeof(UnkQueueEntry_l105990), 8, self->flags);
     if (!mem)
         return;
     self->Append(new (mem) UnkQueueEntry_l105990(object, time, flag));

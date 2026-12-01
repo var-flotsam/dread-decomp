@@ -50,14 +50,14 @@ static_assert(sizeof(UnkEntry_b0129) == 0x50, "entry size");
 void fn_71009f24c0(base::global::CRntVector<UnkEntry_b0129>* self, u32 n) {
     if (self->capacity < n) {
         UnkEntry_b0129* p =
-            static_cast<UnkEntry_b0129*>(self->allocator->vf_0x40((u64)n * sizeof(UnkEntry_b0129), 8, self->flags));
+            static_cast<UnkEntry_b0129*>(self->allocator->Allocate((u64)n * sizeof(UnkEntry_b0129), 8, self->flags));
         if (UnkEntry_b0129* old = self->data) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j) {
                 new (&p[j]) UnkEntry_b0129(static_cast<UnkEntry_b0129&&>(old[j]));
                 fn_71009f26a0(reinterpret_cast<UnkEntry_b50a5*>(&old[j]));
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

@@ -18,12 +18,12 @@ inline void* AllocateBlock(CRntFile* file, s64 size) {
         if (!allocator)
             return nullptr;
     }
-    return allocator->vf_0x40(size, file->alloc_align, file->alloc_flags);
+    return allocator->Allocate(size, file->alloc_align, file->alloc_flags);
 }
 
 inline void FreeBlock(CRntFile* file) {
     if (file->allocator)
-        file->allocator->vf_0x48(file->data);
+        file->allocator->Free(file->data);
 }
 
 }  // namespace

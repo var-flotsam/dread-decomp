@@ -33,13 +33,13 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     UnkGhostAuraTrailPoint_l308a90* p;
     if (cap < new_capacity) {
         p = static_cast<UnkGhostAuraTrailPoint_l308a90*>(
-            trail->allocator->vf_0x40((u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
+            trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
         if (trail->data) {
             UnkGhostAuraTrailPoint_l308a90* src = trail->data;
             UnkGhostAuraTrailPoint_l308a90* dst = p;
             for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
                 new (dst) UnkGhostAuraTrailPoint_l308a90(*src);
-            trail->allocator->vf_0x48(trail->data);
+            trail->allocator->Free(trail->data);
         }
         n = trail->count;
         trail->data = p;

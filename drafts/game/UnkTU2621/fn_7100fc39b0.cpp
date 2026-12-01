@@ -129,7 +129,7 @@ struct UnkEntryList_b0235 {
         vtable = reinterpret_cast<void**>(g_unk_7101aa9ac0 + 0x10);
         for (UnkEntryListNode_b0235* n = head; n;) {
             UnkEntryListNode_b0235* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;
@@ -197,7 +197,7 @@ __attribute__((noinline)) void fn_7100fc6fc0(UnkEntry_b0235* self_, const UnkEnt
     self->blackboards.flags = o->blackboards.flags;
     for (const UnkEntryListNode_b0235* n = o->blackboards.head; n; n = n->next) {
         auto* node = static_cast<UnkEntryListNode_b0235*>(
-            self->blackboards.allocator->vf_0x40(sizeof(UnkEntryListNode_b0235), 8, self->blackboards.flags));
+            self->blackboards.allocator->Allocate(sizeof(UnkEntryListNode_b0235), 8, self->blackboards.flags));
         if (!node)
             continue;
         node->value = n->value;
@@ -229,7 +229,7 @@ void fn_7100fc6e20(base::global::CRntVector<UnkEntry_b0235>* self, const UnkEntr
         }
     if (old_capacity < new_capacity) {
         auto* p = static_cast<UnkEntry_b0235*>(
-            self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry_b0235), 8, self->flags));
+            self->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_b0235), 8, self->flags));
         if (self->data) {
             UnkEntry_b0235* src = self->data;
             UnkEntry_b0235* dst = p;
@@ -237,7 +237,7 @@ void fn_7100fc6e20(base::global::CRntVector<UnkEntry_b0235>* self, const UnkEntr
                 new (dst) UnkEntry_b0235(static_cast<UnkEntry_b0235&&>(*src));
                 src->~UnkEntry_b0235();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;

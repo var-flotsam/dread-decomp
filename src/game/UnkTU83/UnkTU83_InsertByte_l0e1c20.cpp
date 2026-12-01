@@ -7,10 +7,10 @@ using UnkBytes_l0e1c20 = base::global::CRntVector<u8>;
 
 // Allocates new_capacity bytes and copies the bytes over, freeing the old array.
 static inline u8* MoveTo(UnkBytes_l0e1c20* v, u32 new_capacity) {
-    u8* p = static_cast<u8*>(v->allocator->vf_0x40(new_capacity, 8, v->flags));
+    u8* p = static_cast<u8*>(v->allocator->Allocate(new_capacity, 8, v->flags));
     if (v->data) {
         __builtin_memcpy(p, v->data, v->count);
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

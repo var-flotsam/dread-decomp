@@ -64,10 +64,10 @@ struct UnkSoundDefMap_l0f8b30 {
         if (c < n) {
             Node** p;
             if (bucket_capacity < n) {
-                p = static_cast<Node**>(allocator->vf_0x40((u64)n * sizeof(Node*), 8, bucket_flags));
+                p = static_cast<Node**>(allocator->Allocate((u64)n * sizeof(Node*), 8, bucket_flags));
                 if (buckets) {
                     memcpy(p, buckets, (u64)bucket_count * sizeof(Node*));
-                    allocator->vf_0x48(buckets);
+                    allocator->Free(buckets);
                 }
                 c = bucket_count;
                 buckets = p;
@@ -87,7 +87,7 @@ struct UnkSoundDefMap_l0f8b30 {
         if (bucket_count)
             slot = &buckets[*reinterpret_cast<const u32*>(id) % bucket_capacity];
         Node* first = *slot;
-        Node* n = static_cast<Node*>(node_allocator->vf_0x40(sizeof(Node), 8, node_flags));
+        Node* n = static_cast<Node*>(node_allocator->Allocate(sizeof(Node), 8, node_flags));
         if (n)
             new (n) Node(id, value);
         n->chain = first;

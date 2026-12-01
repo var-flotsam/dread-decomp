@@ -100,7 +100,7 @@ bool fn_7100d77f54(UnkEntity_ld77f54* self, const UnkSource_ld77f54* source) {
         for (UnkPathNode_ld77f54* node = AsCharClass(self->char_class)->paths; node; node = node->next) {
             if (!TakePath(&node->path))
                 continue;
-            void* mem = self->paths.allocator->vf_0x40(sizeof(UnkPathNode_ld77f54), 8, self->paths.flags);
+            void* mem = self->paths.allocator->Allocate(sizeof(UnkPathNode_ld77f54), 8, self->paths.flags);
             if (mem)
                 self->paths.PushBackTailFirst(new (mem) UnkPathNode_ld77f54{node->path, nullptr});
         }

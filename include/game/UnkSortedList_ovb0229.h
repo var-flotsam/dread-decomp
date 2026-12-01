@@ -28,7 +28,7 @@ struct UnkSortedList_ovb0229 {
     u32 flags;
 
     __attribute__((always_inline)) void PushBack(const T& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (!n)
             return;
         new (&n->value) T(v);

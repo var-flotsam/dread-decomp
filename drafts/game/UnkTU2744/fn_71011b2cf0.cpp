@@ -34,7 +34,7 @@ struct UnkRefList_b0209 {
         for (UnkRefNode_b0209* n = head; n;) {
             UnkRefNode_b0209* next = n->next;
             n->ref.~UnkRef_b0209();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }

@@ -63,8 +63,8 @@ UnkTimedEntry_ovb0071* fn_7100f0ca9c(UnkTimedMap_ovb0071* self, UnkTimedEntry_ov
 void fn_7100f0f7b4(UnkTimedMap_ovb0071* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkTimedEntry_ovb0071* values = static_cast<UnkTimedEntry_ovb0071*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkTimedEntry_ovb0071), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkTimedEntry_ovb0071), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkTimedEntry_ovb0071* src = self->values;
             UnkTimedEntry_ovb0071* dst = values;
@@ -72,7 +72,7 @@ void fn_7100f0f7b4(UnkTimedMap_ovb0071* self, u32 capacity) {
                 new (dst) UnkTimedEntry_ovb0071(static_cast<UnkTimedEntry_ovb0071&&>(*src));
                 fn_7100f0e85c(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->keys) {
             u64 j = 0;
@@ -91,7 +91,7 @@ void fn_7100f0f7b4(UnkTimedMap_ovb0071* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = ids;

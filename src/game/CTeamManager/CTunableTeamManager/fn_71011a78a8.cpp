@@ -48,7 +48,7 @@ struct UnkRefList {
         for (Node* n = head; n;) {
             Node* next = n->next;
             n->ref.~UnkRef_011a78a8();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

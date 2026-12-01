@@ -45,5 +45,5 @@ void fn_710070f240(UnkOwner_710070f240* self, u32 value) {
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
 }

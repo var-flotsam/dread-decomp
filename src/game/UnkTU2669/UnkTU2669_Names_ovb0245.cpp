@@ -84,7 +84,7 @@ void fn_710109dc90(UnkScriptManager_ovb0085* self_, UnkLuaNameList_b0160* out_) 
     for (UnkScriptEntry_ovb0245* e = self->first; e; e = e->next) {
         u32 r = fn_710109dd6c(self, e->source, reinterpret_cast<UnkUnit2669Str*>(e), true, true);
         if (out && r == 3) {
-            auto* node = static_cast<UnkScriptNode_ovb0245*>(out->allocator->vf_0x40(0x38, 8, out->flags));
+            auto* node = static_cast<UnkScriptNode_ovb0245*>(out->allocator->Allocate(0x38, 8, out->flags));
             if (node) {
                 CRntString_CopyConstruct(reinterpret_cast<base::UnkNamedEntry*>(node), reinterpret_cast<base::UnkNamedEntry*>(e));
                 node->next = nullptr;
@@ -171,7 +171,7 @@ UnkScriptItem_ovb0245* fn_710109da60(UnkScriptTable_ovb0245* self, UnkScriptItem
         result = nullptr;
     }
     CRntString_Destroy(&node->name);
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     self->count = self->count - 1;
     return result;
 }

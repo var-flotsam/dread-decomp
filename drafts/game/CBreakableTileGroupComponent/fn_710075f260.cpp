@@ -15,10 +15,10 @@ using UnkItem16Vector_l75f260 = base::global::CRntVector<UnkItem16_l75f260>;
 
 static UnkItem16_l75f260* Grow(UnkItem16Vector_l75f260* self, u32 new_capacity) {
     UnkItem16_l75f260* p = static_cast<UnkItem16_l75f260*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkItem16_l75f260), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkItem16_l75f260), 8, self->flags));
     if (self->data) {
         __builtin_memcpy(p, self->data, (u64)self->count * sizeof(UnkItem16_l75f260));
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     return p;
 }

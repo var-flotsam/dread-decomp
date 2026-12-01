@@ -32,7 +32,7 @@ void fn_71007613d8(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, u32
     UnkTileRecordVector_l7613d8* self = reinterpret_cast<UnkTileRecordVector_l7613d8*>(array);
     if (self->capacity < capacity) {
         UnkTileRecordOwned_l7613d8* p = static_cast<UnkTileRecordOwned_l7613d8*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkTileRecordOwned_l7613d8), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkTileRecordOwned_l7613d8), 8, self->flags));
         if (self->data) {
             UnkTileRecordOwned_l7613d8* src = self->data;
             UnkTileRecordOwned_l7613d8* dst = p;
@@ -40,7 +40,7 @@ void fn_71007613d8(base::global::CRntVector<UnkTileRecordElem_b43a2>* array, u32
                 new (dst) UnkTileRecordOwned_l7613d8(static_cast<UnkTileRecordOwned_l7613d8&&>(*src));
                 src->~UnkTileRecordOwned_l7613d8();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

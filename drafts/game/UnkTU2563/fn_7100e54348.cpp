@@ -20,10 +20,10 @@ struct UnkWordArray_e54348 : UnkMovedArray<u16> {
         flags = other.flags;
         allocator = other.allocator;
         if (capacity < other.capacity) {
-            u16* p = static_cast<u16*>(allocator->vf_0x40((u64)other.capacity * sizeof(u16), 8, flags));
+            u16* p = static_cast<u16*>(allocator->Allocate((u64)other.capacity * sizeof(u16), 8, flags));
             if (data) {
                 std::memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = other.capacity;

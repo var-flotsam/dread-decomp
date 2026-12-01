@@ -72,7 +72,7 @@ static inline void EraseNode(UnkPointList_l06c76c* list, UnkPointNode_l06c76c* n
             list->tail = nullptr;
         }
         node->key.Reset();
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

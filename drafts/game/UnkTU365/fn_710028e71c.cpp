@@ -64,7 +64,7 @@ struct UnkNavPolygon_l28e71c {
     ~UnkNavPolygon_l28e71c() {
         if (vertices.data) {
             vertices.count = 0;
-            vertices.allocator->vf_0x48(vertices.data);
+            vertices.allocator->Free(vertices.data);
             vertices.capacity = 0;
         }
     }

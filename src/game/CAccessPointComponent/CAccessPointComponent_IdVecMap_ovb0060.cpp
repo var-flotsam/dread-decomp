@@ -94,7 +94,7 @@ UnkIdVecNode_ovb0060* fn_7100a75548(UnkIdVecMap_ovb0060* self, const CStrId* key
         slot = &self->buckets[i];
     }
     UnkIdVecNode_ovb0060* chain = *slot;
-    auto* n = static_cast<UnkIdVecNode_ovb0060*>(self->allocator->vf_0x40(0x48, 8, self->flags));
+    auto* n = static_cast<UnkIdVecNode_ovb0060*>(self->allocator->Allocate(0x48, 8, self->flags));
     if (n)
         new (n) UnkIdVecNode_ovb0060(*key, *value);
     n->chain = chain;

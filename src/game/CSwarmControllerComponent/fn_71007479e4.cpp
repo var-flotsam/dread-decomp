@@ -28,7 +28,7 @@ struct UnkSwarmArray_l7479e4 {
             for (u64 i = 0; i < v.count; ++i)
                 v.data[i].~T();
             v.count = 0;
-            v.allocator->vf_0x48(v.data);
+            v.allocator->Free(v.data);
             v.capacity = 0;
         }
     }
@@ -42,9 +42,9 @@ struct UnkSwarmDictionary_l7479e4 {
     ~UnkSwarmDictionary_l7479e4() {
         d.Clear();
         if (d.keys)
-            d.allocator->vf_0x48(d.keys);
+            d.allocator->Free(d.keys);
         if (d.values)
-            d.allocator->vf_0x48(d.values);
+            d.allocator->Free(d.values);
     }
 };
 
@@ -66,7 +66,7 @@ static void FreeNamedLists(CRntVector<UnkSwarmNamedList_l7479e4>& v) {
         for (u64 i = 0; i < v.count; ++i)
             v.data[i].~UnkSwarmNamedList_l7479e4();
         v.count = 0;
-        v.allocator->vf_0x48(v.data);
+        v.allocator->Free(v.data);
         v.capacity = 0;
     }
 }

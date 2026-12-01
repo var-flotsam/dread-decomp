@@ -37,7 +37,7 @@ struct UnkUnit56Block_b59 {
             p = nullptr;
             data = nullptr;
         } else {
-            p = static_cast<u8*>(allocator->vf_0x40(n, align, flags));
+            p = static_cast<u8*>(allocator->Allocate(n, align, flags));
             data = p;
             if (p) {
                 size = n;

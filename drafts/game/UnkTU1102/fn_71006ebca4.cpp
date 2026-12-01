@@ -13,19 +13,19 @@ using UnkTU1102BindingTable = base::global::CRntSmallDictionary<u32, UnkXParasit
 void fn_71006ebca4(UnkTU1102BindingTable* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkXParasiteBinding* values = static_cast<UnkXParasiteBinding*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkXParasiteBinding), 8, self->flags));
-        u32* keys = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkXParasiteBinding), 8, self->flags));
+        u32* keys = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
         if (UnkXParasiteBinding* old = self->values) {
             UnkXParasiteBinding* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
                 new (dst) UnkXParasiteBinding(static_cast<UnkXParasiteBinding&&>(*old));
                 old->~UnkXParasiteBinding();
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (self->keys) {
             memcpy(keys, self->keys, self->count * sizeof(u32));
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

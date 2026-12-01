@@ -18,7 +18,7 @@ static inline void FreeVector_b54a1(base::global::CRntVector<UnkVectorRecord48_b
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].items.Free();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

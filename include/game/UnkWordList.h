@@ -5,7 +5,7 @@
 
 struct UnkWordList : base::UnkVtableList<UnkWordNode> {
     void PushBack(const u64& value) {
-        auto* node = static_cast<UnkWordNode*>(allocator->vf_0x40(sizeof(UnkWordNode), 8, flags));
+        auto* node = static_cast<UnkWordNode*>(allocator->Allocate(sizeof(UnkWordNode), 8, flags));
         if (node) {
             node->value = value;
             node->next = nullptr;

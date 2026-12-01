@@ -74,7 +74,7 @@ void fn_7100543148(UnkEmmyAI_l543148* self, f32 dt) {
     for (u32 i = 0; i < 4; i++)
         fn_710007b518(reinterpret_cast<CVector4D*>(fn_7100149230(&colors, i)), &color);
     // The diamond as a fan of two triangles around its first vertex.
-    u16* indices = static_cast<u16*>(allocator->vf_0x40(6 * sizeof(u16), 8, 0xf));
+    u16* indices = static_cast<u16*>(allocator->Allocate(6 * sizeof(u16), 8, 0xf));
     for (u32 i = 0; i < 2; i++) {
         indices[i * 3 + 0] = 0;
         indices[i * 3 + 1] = i + 1;
@@ -97,5 +97,5 @@ void fn_7100543148(UnkEmmyAI_l543148* self, f32 dt) {
     fn_7100149490(marker.object, true);
 
     colors.Free();
-    allocator->vf_0x48(indices);
+    allocator->Free(indices);
 }

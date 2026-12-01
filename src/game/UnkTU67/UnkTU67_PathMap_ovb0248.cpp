@@ -43,7 +43,7 @@ struct UnkIdList_b0248 {
     void Free() {
         if (data) {
             Clear();
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -90,7 +90,7 @@ void fn_710008b924(UnkPooledPathMap_b0248* self) {
     self->vtable = g_unk_7101a1a4c8 + 0x10;
     if (void* buffer = self->free_list.buffer) {
         fn_71000837f4(&self->free_list);
-        self->pool_allocator->vf_0x48(buffer);
+        self->pool_allocator->Free(buffer);
         self->pool_allocator = nullptr;
     }
     ClearStringKeyedListMapNodes(self);
@@ -105,7 +105,7 @@ void ClearStringKeyedListMapNodes(UnkPooledPathMap_b0248* self) {
         UnkPathNode_b0248* next = n->next;
         if (n->storage) {
             n->unk_0x10 = 0;
-            n->allocator->vf_0x48(n->storage);
+            n->allocator->Free(n->storage);
             n->unk_0x14 = 0;
         }
         if (StringPool* pool = g_file_path_pool) {
@@ -118,7 +118,7 @@ void ClearStringKeyedListMapNodes(UnkPooledPathMap_b0248* self) {
             }
             n->key = &pool->empty;
         }
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     memset(self->buckets.data, 0, (u64)self->buckets.capacity * 8);

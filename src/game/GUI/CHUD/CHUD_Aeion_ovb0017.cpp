@@ -289,7 +289,7 @@ void fn_71011e755c(UnkHudOwnedVector_ovb0017* self, UnkHudOwnedRef_ovb0017* valu
         u32 grown = self->GrownCapacity(n);
         if (cap < grown) {
             auto* p = static_cast<UnkHudOwnedRef_ovb0017*>(
-                self->allocator->vf_0x40((u64)grown * sizeof(UnkHudOwnedRef_ovb0017), 8, self->flags));
+                self->allocator->Allocate((u64)grown * sizeof(UnkHudOwnedRef_ovb0017), 8, self->flags));
             if (self->data) {
                 UnkHudOwnedRef_ovb0017* src = self->data;
                 UnkHudOwnedRef_ovb0017* dst = p;
@@ -297,7 +297,7 @@ void fn_71011e755c(UnkHudOwnedVector_ovb0017* self, UnkHudOwnedRef_ovb0017* valu
                     new (dst) UnkHudOwnedRef_ovb0017(static_cast<UnkHudOwnedRef_ovb0017&&>(*src));
                     src->~UnkHudOwnedRef_ovb0017();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = p;

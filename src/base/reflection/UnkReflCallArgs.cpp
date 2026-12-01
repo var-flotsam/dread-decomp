@@ -85,7 +85,7 @@ done:
         for (u64 i = 0; i < params.count; ++i)
             params.data[i].name.Reset();
         params.count = 0;
-        params.allocator->vf_0x48(params.data);
+        params.allocator->Free(params.data);
     }
     return bound;
 }

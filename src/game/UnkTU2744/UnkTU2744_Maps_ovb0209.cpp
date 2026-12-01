@@ -176,7 +176,7 @@ UnkGuiTextNode_b0209* fn_71011b8344(UnkGuiTextMap_b0209* self, const CStrId* key
         r = n->Next();
     }
     fn_71011bbe4c(n);
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return r;
 }

@@ -27,7 +27,7 @@ static inline UnkFXIdNode*& Tail(UnkParentPoolList* self) { return reinterpret_c
 // Releases the node's id and gives the node back to the pool.
 static inline void FreeNode(UnkParentPoolList* self, UnkFXIdNode* node) {
     node->id.Reset();
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
 }
 
 static inline void ClearIds(UnkParentPoolList* self) {

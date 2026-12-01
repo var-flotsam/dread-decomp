@@ -38,7 +38,7 @@ using UnkHolders_l06f88c = base::global::CRntVector<Holder>;
 
 // Allocates new_capacity holders and moves the holders over, freeing the old array.
 static inline Holder* MoveTo(UnkHolders_l06f88c* v, u32 new_capacity) {
-    Holder* p = static_cast<Holder*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(Holder), 8, v->flags));
+    Holder* p = static_cast<Holder*>(v->allocator->Allocate((u64)new_capacity * sizeof(Holder), 8, v->flags));
     if (v->data) {
         Holder* src = v->data;
         Holder* dst = p;
@@ -46,7 +46,7 @@ static inline Holder* MoveTo(UnkHolders_l06f88c* v, u32 new_capacity) {
             new (dst) Holder(static_cast<Holder&&>(*src));
             src->~Holder();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

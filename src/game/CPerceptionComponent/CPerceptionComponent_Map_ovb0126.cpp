@@ -79,9 +79,9 @@ struct UnkPerceptionMap_ovb0126 {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 };
 
@@ -89,8 +89,8 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
     if (self->capacity >= n)
         return;
     u64 size = (u64)n * 8;
-    auto* new_values = static_cast<UnkPerceiverPtr_ovb0126*>(self->allocator->vf_0x40(size, 8, self->flags));
-    auto* new_keys = static_cast<UnkPerceptionStrId_ovb0126*>(self->allocator->vf_0x40(size, 8, self->flags));
+    auto* new_values = static_cast<UnkPerceiverPtr_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
+    auto* new_keys = static_cast<UnkPerceptionStrId_ovb0126*>(self->allocator->Allocate(size, 8, self->flags));
     if (UnkPerceiverPtr_ovb0126* old = self->values) {
         // A 64-bit index for the new array beside the 32-bit counter: the end test compares 32 bits.
         u64 j = 0;
@@ -100,7 +100,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
             new_values[j].ptr = p;
             old->Reset();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (UnkPerceptionStrId_ovb0126* old = self->keys) {
         u64 j = 0;
@@ -109,7 +109,7 @@ void fn_71009c86a0(UnkPerceptionMap_ovb0126* self, u32 n) {
             old->data = &g_string_pool->empty;
             old->Release();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = new_values;
     self->keys = new_keys;

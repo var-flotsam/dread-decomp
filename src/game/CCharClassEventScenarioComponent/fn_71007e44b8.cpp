@@ -44,7 +44,7 @@ UnkObj_71007e44b8* fn_71007e44b8(UnkStruct_71007e44b8* self, void* owner, const 
     if (obj) {
         obj->vf_0x18();
         UnkNode_71007e44b8* node =
-            static_cast<UnkNode_71007e44b8*>(self->allocator->vf_0x40(sizeof(UnkNode_71007e44b8), 8, self->flags));
+            static_cast<UnkNode_71007e44b8*>(self->allocator->Allocate(sizeof(UnkNode_71007e44b8), 8, self->flags));
         if (node) {
             node->obj = obj;
             node->next = nullptr;

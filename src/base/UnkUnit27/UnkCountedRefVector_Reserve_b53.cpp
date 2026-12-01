@@ -11,7 +11,7 @@ void fn_71000231f4(base::global::CRntVector<u8>* vector, u32 capacity) {
     auto* self = reinterpret_cast<base::global::CRntVector<UnkCountedRef_b53>*>(vector);
     if (self->capacity < capacity) {
         auto* p = static_cast<UnkCountedRef_b53*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkCountedRef_b53), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkCountedRef_b53), 8, self->flags));
         if (self->data) {
             UnkCountedRef_b53* src = self->data;
             UnkCountedRef_b53* dst = p;
@@ -19,7 +19,7 @@ void fn_71000231f4(base::global::CRntVector<u8>* vector, u32 capacity) {
                 new (dst) UnkCountedRef_b53(static_cast<UnkCountedRef_b53&&>(*src));
                 src->~UnkCountedRef_b53();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

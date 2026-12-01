@@ -201,13 +201,13 @@ void fn_7100904f7c(UnkLiquidValueArray_ovb0075* self) {
     if (self->count == self->capacity)
         return;
     auto* values = static_cast<UnkLiquidValue_ovb0075*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkLiquidValue_ovb0075), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkLiquidValue_ovb0075), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkLiquidValue_ovb0075* src = self->values) {
         UnkLiquidValue_ovb0075* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
             new (dst) UnkLiquidValue_ovb0075(*src);
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -215,7 +215,7 @@ void fn_7100904f7c(UnkLiquidValueArray_ovb0075* self) {
             new (&keys[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

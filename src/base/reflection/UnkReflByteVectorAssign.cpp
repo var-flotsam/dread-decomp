@@ -12,10 +12,10 @@ base::global::CRntVector<u8>* fn_71000e1980(base::global::CRntVector<u8>* self, 
         u32 capacity = other->capacity;
         u8* data;
         if (self->capacity < capacity) {
-            data = static_cast<u8*>(self->allocator->vf_0x40(capacity, 8, self->flags));
+            data = static_cast<u8*>(self->allocator->Allocate(capacity, 8, self->flags));
             if (self->data) {
                 memcpy(data, self->data, self->count);
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             self->data = data;
             self->capacity = capacity;

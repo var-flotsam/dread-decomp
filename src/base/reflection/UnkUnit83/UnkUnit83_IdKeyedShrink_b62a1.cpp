@@ -50,15 +50,15 @@ struct UnkKeyedArray_b62a1 {
 // the shrink's).
 template <class T>
 __attribute__((always_inline)) static inline void MoveTo_b62a1(UnkKeyedArray_b62a1<T>* self, u32 capacity) {
-    T* values = static_cast<T*>(self->allocator->vf_0x40((u64)capacity * sizeof(T), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+    T* values = static_cast<T*>(self->allocator->Allocate((u64)capacity * sizeof(T), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
     if (T* src = self->values) {
         T* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) T(static_cast<T&&>(*src));
             src->~T();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -67,7 +67,7 @@ __attribute__((always_inline)) static inline void MoveTo_b62a1(UnkKeyedArray_b62
             new (&keys[j]) UnkMovedStrId_b62a1(static_cast<UnkMovedStrId_b62a1&&>(*from));
             from->~UnkMovedStrId_b62a1();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;
@@ -84,15 +84,15 @@ template <class T>
 __attribute__((always_inline)) static inline void ShrinkToFit_b62a1(UnkKeyedArray_b62a1<T>* self) {
     if (self->count == self->capacity)
         return;
-    T* values = static_cast<T*>(self->allocator->vf_0x40((u64)self->count * sizeof(T), 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+    T* values = static_cast<T*>(self->allocator->Allocate((u64)self->count * sizeof(T), 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (T* src = self->values) {
         T* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             new (dst) T(static_cast<T&&>(*src));
             src->~T();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -100,7 +100,7 @@ __attribute__((always_inline)) static inline void ShrinkToFit_b62a1(UnkKeyedArra
             new (&keys[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

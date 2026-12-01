@@ -45,7 +45,7 @@ struct UnkMaterialValuesVector_l1a77a4 : base::global::CRntVector<UnkMaterialVal
     void Reserve(u32 n) {
         if (capacity < n) {
             UnkMaterialValues_l1a77a4* p = static_cast<UnkMaterialValues_l1a77a4*>(
-                allocator->vf_0x40((u64)n * sizeof(UnkMaterialValues_l1a77a4), 8, flags));
+                allocator->Allocate((u64)n * sizeof(UnkMaterialValues_l1a77a4), 8, flags));
             if (data) {
                 UnkMaterialValues_l1a77a4* src = data;
                 UnkMaterialValues_l1a77a4* dst = p;
@@ -53,7 +53,7 @@ struct UnkMaterialValuesVector_l1a77a4 : base::global::CRntVector<UnkMaterialVal
                     new (dst) UnkMaterialValues_l1a77a4(*src);
                     src->Destroy();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;

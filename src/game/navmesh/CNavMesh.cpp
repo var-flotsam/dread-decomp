@@ -1125,9 +1125,9 @@ template <class V, class Clear>
 static inline void DestroyMap(UnkNavLoadMap<V>* map, Clear clear) {
     clear(map);
     if (map->keys)
-        map->allocator->vf_0x48(map->keys);
+        map->allocator->Free(map->keys);
     if (map->values)
-        map->allocator->vf_0x48(map->values);
+        map->allocator->Free(map->values);
 }
 
 struct UnkNavMeshTree;  // the bounding-box tree at +0x400
@@ -1345,7 +1345,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             u32 capacity = n;
             base::IAllocator* a = GetDefaultAllocator();
             UnkIdKindKey* data =
-                capacity ? static_cast<UnkIdKindKey*>(a->vf_0x40((u64)capacity * sizeof(UnkIdKindKey), 8, 0x57))
+                capacity ? static_cast<UnkIdKindKey*>(a->Allocate((u64)capacity * sizeof(UnkIdKindKey), 8, 0x57))
                          : nullptr;
             auto& map = m->field_0x310;
             if (map.count == map.capacity)
@@ -1503,7 +1503,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     base::IAllocator* a3 = GetDefaultAllocator();
                     UnkNavLoadPathRecord* data =
                         capacity ? static_cast<UnkNavLoadPathRecord*>(
-                                       a3->vf_0x40((u64)capacity * sizeof(UnkNavLoadPathRecord), 8, 0x57))
+                                       a3->Allocate((u64)capacity * sizeof(UnkNavLoadPathRecord), 8, 0x57))
                                  : nullptr;
                     if (node->count == node->capacity)
                         fn_710027fe8c(AsIdMap(node), node->step + node->count);

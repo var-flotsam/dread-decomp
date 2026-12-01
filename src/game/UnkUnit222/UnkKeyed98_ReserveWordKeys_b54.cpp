@@ -30,9 +30,9 @@ void fn_7100194ba4(UnkRecord98_b54a1* self, UnkRecord98_b54a1* other);
 void fn_710019b7e8(UnkKeyedArray98_b54a1* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkRecord98_b54a1* values = static_cast<UnkRecord98_b54a1*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkRecord98_b54a1), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkRecord98_b54a1), 8, self->flags));
         UnkAliasWord_b54a1* keys = static_cast<UnkAliasWord_b54a1*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(u64), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(u64), 8, self->flags));
         if (self->values) {
             UnkRecord98_b54a1* src = self->values;
             UnkRecord98_b54a1* dst = values;
@@ -40,13 +40,13 @@ void fn_710019b7e8(UnkKeyedArray98_b54a1* self, u32 capacity) {
                 fn_7100194ba4(dst, src);
                 fn_710019506c(reinterpret_cast<UnkObject_710019506c*>(src));
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (UnkAliasWord_b54a1* old = self->keys) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j)
                 keys[j] = old[j];
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

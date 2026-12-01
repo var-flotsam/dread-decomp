@@ -151,7 +151,7 @@ struct UnkSetVector {
             }
         UnkSet* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<UnkSet*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkSet), 8, flags));
+            p = static_cast<UnkSet*>(allocator->Allocate((u64)new_capacity * sizeof(UnkSet), 8, flags));
             if (data) {
                 UnkSet* src = data;
                 UnkSet* dst = p;
@@ -159,7 +159,7 @@ struct UnkSetVector {
                     fn_71002458a4(dst, src);
                     src->Destroy();
                 }
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;
@@ -183,7 +183,7 @@ struct UnkOrphanNode {
     explicit UnkOrphanNode(const CStrId& id) : key(id), members(0xf), next(nullptr), prev(nullptr), chain(nullptr) {}
 
     static void* operator new(unsigned long size, base::IAllocator* allocator, u32 flags) noexcept {
-        return allocator->vf_0x40(size, 8, flags);
+        return allocator->Allocate(size, 8, flags);
     }
     void Destroy() {
         members.Free();
@@ -243,7 +243,7 @@ struct UnkOrphanMap {
             for (UnkOrphanNode* node = head; node;) {
                 UnkOrphanNode* next = node->next;
                 node->Destroy();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 node = next;
             }
             __builtin_memset(buckets.data, 0, (u64)buckets.capacity * sizeof(UnkOrphanNode*));
