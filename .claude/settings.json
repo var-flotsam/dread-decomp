@@ -138,5 +138,11 @@
       "Bash(git reset --hard *)",
       "Bash(git clean *)"
     ]
+  },
+  "disableClaudeAiConnectors": true,
+  "enabledPlugins": {
+    "claude-code-setup@claude-plugins-official": false,
+    "claude-security@claude-plugins-official": false,
+    "desktop-commander@claude-plugins-official": false
   }
 }
