@@ -112,7 +112,7 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
         __builtin_memcpy(&hit.values[6], &nx, 4);
         __builtin_memcpy(&hit.values[7], &ny, 4);
         __builtin_memcpy(&hit.values[8], &nz, 4);
-        __builtin_memset(&hit.values[9], 0, 4);
+        hit.values[9] = 0.0f;
         u32 flags = 0x38;
         __builtin_memcpy(&hit.values[10], &flags, 4);
     }
