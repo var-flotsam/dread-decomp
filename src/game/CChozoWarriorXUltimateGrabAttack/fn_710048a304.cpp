@@ -8,19 +8,13 @@
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayerObject.h"
 #include "game/UnkSelf_710048a194.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkVec_710048a194.h"
 #include "types.h"
-
-struct UnkPlayerObject {
-    void** vtable;
-    u8 pad_0x8[0x4c];
-    f32 field_0x54;
-    void vf_0x180(u32 a, u32 b) { reinterpret_cast<void (*)(UnkPlayerObject*, u32, u32)>(vtable[0x30])(this, a, b); }
-};
 
 using UnkAttack = UnkAnimationComponent;
 

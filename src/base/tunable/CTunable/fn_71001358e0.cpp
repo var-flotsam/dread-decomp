@@ -3,10 +3,10 @@
 // The same code for 14 maps; fn_7100b48944 (src/game_aca57c/fn_7100eb1824.cpp) is another copy.
 #include <new>
 
+#include "base/UnkReleasedStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
-#include "game/UnkReleasedStrId.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
 
@@ -52,9 +52,7 @@ __attribute__((always_inline)) static inline void Reserve(UnkIdMap<V>* self, u32
     }
 }
 
-
 inline void DestroyList(UnkOwnedList* list) { list->~UnkOwnedList(); }
-
 
 void fn_71001358e0(UnkOwnedListMap* self, u32 capacity) {
     Reserve<UnkOwnedList, DestroyList>(reinterpret_cast<UnkIdMap<UnkOwnedList>*>(self), capacity);

@@ -12,6 +12,7 @@
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
 #include "game/UnkRecord118.h"
+#include "game/UnkReleasedStrIdRecords.h"
 #include "game/UnkReleasedStrIdT.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
@@ -21,7 +22,6 @@
 
 using namespace base::global;
 
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;
 // The same id in CFilePathStrId's pool.
 using UnkFilePathReleasedStrId = UnkReleasedStrIdT<&g_file_path_pool>;
 
@@ -72,14 +72,6 @@ struct UnkVariantHolder_710104f600 {
     UnkIdRefVariant_710104f600 variant;
 };
 
-// A count followed directly (at +4, packed) by the ids.
-#pragma pack(push, 4)
-struct UnkCountedIds {
-    u32 count;
-    UnkReleasedStrId ids[1];
-};
-#pragma pack(pop)
-
 struct UnkIdValues_0104f600 {
     UnkFilePathReleasedStrId id;
     u32 field_0x8;
@@ -88,18 +80,6 @@ struct UnkIdValues_0104f600 {
     UnkIdValues_0104f600(UnkIdValues_0104f600&& other)
         : id(static_cast<UnkFilePathReleasedStrId&&>(other.id)), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc) {}
-};
-
-struct UnkIdValues4 {
-    UnkReleasedStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-
-    UnkIdValues4(UnkIdValues4&& other)
-        : id(static_cast<UnkReleasedStrId&&>(other.id)), field_0x8(other.field_0x8), field_0xc(other.field_0xc),
-          field_0x10(other.field_0x10), field_0x14(other.field_0x14) {}
 };
 
 // Copy-assignment of a polymorphic record: a value, a string id and 0x1c plain bytes (copied as
@@ -120,11 +100,6 @@ struct UnkIdBlockRecord_0104f600 {
     }
 };
 
-struct UnkIdArrayOwner {
-    u8 unk_0x0[0xd642f0];
-    UnkClearedArray<UnkReleasedStrId> ids;
-};
-
 void fn_710104f600(UnkClearedArray<UnkIdValues_0104f600>* self) { self->Clear(); }
 
 // The same Clear for 0x18-byte elements (a path id and four values) in another unit: fn_7100ffb5c8.
@@ -135,82 +110,12 @@ struct UnkIdValues18 {
 
 void fn_7100ffb5c8(UnkClearedArray<UnkIdValues18>* self) { self->Clear(); }
 
-struct UnkIdPairValue {
-    UnkReleasedStrId first;
-    UnkReleasedStrId second;
-    u32 field_0x10;
-};
-
 // Releases the old id, then takes the other's (leaving it empty).
 __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
     self->~UnkReleasedStrId();
     self->data = other->data;
     other->data = &g_string_pool->empty;
 }
-
-// Move-assignment of six values, an id and a half-word.
-struct UnkValuesIdRecord {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    UnkReleasedStrId id;
-    u16 field_0x20;
-};
-
-struct UnkValuesIdArrayRecord {
-    u32 field_0x0;
-    u32 field_0x4;
-    UnkMovedArray<UnkReleasedStrId> ids;
-};
-
-// Move-assignment of a value, an id and an array of ids.
-struct UnkValueIdIdArrayRecord {
-    u32 field_0x0;
-    UnkReleasedStrId id;
-    UnkMovedArray<UnkReleasedStrId> ids;
-};
-
-// Move-assignment of an array of records holding a value, an id and an array of ids (which
-// frees its storage).
-struct UnkFreedIdArray {
-    UnkReleasedStrId* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkFreedIdArray() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i)
-                data[i].~UnkReleasedStrId();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-struct UnkIdArrayRecord {
-    u64 field_0x0;
-    UnkReleasedStrId id;
-    UnkFreedIdArray ids;
-};
-
-// Move-assignment of an id, four values and a large plain block.
-struct UnkIdValuesBlock {
-    UnkReleasedStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u64 unk_0x18;
-    u8 data[0x5f54];
-};
 
 template <class T, class Index>
 static inline UnkSecondPtrArray<T>* MoveAssign(UnkSecondPtrArray<T>* self, UnkSecondPtrArray<T>* other) {

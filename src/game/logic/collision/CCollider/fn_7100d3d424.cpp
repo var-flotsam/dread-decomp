@@ -10,10 +10,9 @@
 #include "base/global/CStrId.h"
 #include "game/UnkClearedArray.h"
 #include "game/UnkIdPairCopy.h"
-#include "game/UnkIdValues.h"
 #include "game/UnkRecord118.h"
 #include "game/UnkRecord60.h"
-#include "game/UnkReleasedStrId.h"
+#include "game/UnkReleasedStrIdRecords.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkUnionRefObject.h"
@@ -74,14 +73,6 @@ void fn_7100d3d8ac(UnkVariantHolder* self) { self->variant.Reset(); }
 void fn_7100d40ed8(UnkIdRefVariant* self) { self->Reset(); }
 void fn_7100d414b0(UnkIdRefVariant* self) { self->Reset(); }
 
-// A count followed directly (at +4, packed) by the ids.
-#pragma pack(push, 4)
-struct UnkCountedIds {
-    u32 count;
-    UnkReleasedStrId ids[1];
-};
-#pragma pack(pop)
-
 void fn_7100de4928(UnkCountedIds* self) {
     for (u64 i = 0; i < self->count; ++i)
         self->ids[i].~UnkReleasedStrId();
@@ -95,18 +86,6 @@ UnkIdValues* fn_7100ead030(UnkIdValues* self, UnkIdValues* other) {
     }
     return self;
 }
-
-struct UnkIdValues4 {
-    UnkReleasedStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-
-    UnkIdValues4(UnkIdValues4&& other)
-        : id(static_cast<UnkReleasedStrId&&>(other.id)), field_0x8(other.field_0x8), field_0xc(other.field_0xc),
-          field_0x10(other.field_0x10), field_0x14(other.field_0x14) {}
-};
 
 UnkIdValues4* fn_7100e6e704(UnkIdValues4* self, UnkIdValues4* other) {
     if (self != other) {
@@ -137,19 +116,8 @@ struct UnkIdBlockRecord {
 UnkIdBlockRecord* fn_7100cd4af8(UnkIdBlockRecord* self, const UnkIdBlockRecord* other) { return &(*self = *other); }
 UnkIdBlockRecord* fn_7100cd4bac(UnkIdBlockRecord* self, const UnkIdBlockRecord* other) { return &(*self = *other); }
 
-struct UnkIdArrayOwner {
-    u8 unk_0x0[0xd642f0];
-    UnkClearedArray<UnkReleasedStrId> ids;
-};
-
 void fn_7100e9b5d0(UnkIdArrayOwner* self) { self->ids.Clear(); }
 void fn_7100eaf4e0(UnkClearedArray<UnkIdValues>* self) { self->Clear(); }
-
-struct UnkIdPairValue {
-    UnkReleasedStrId first;
-    UnkReleasedStrId second;
-    u32 field_0x10;
-};
 
 // Releases the old id, then takes the other's (leaving it empty).
 __attribute__((always_inline)) static inline void MoveAssign(UnkReleasedStrId* self, UnkReleasedStrId* other) {
@@ -167,18 +135,6 @@ UnkIdPairValue* fn_7100c8f970(UnkIdPairValue* self, UnkIdPairValue* other) {
     return self;
 }
 
-// Move-assignment of six values, an id and a half-word.
-struct UnkValuesIdRecord {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    UnkReleasedStrId id;
-    u16 field_0x20;
-};
-
 UnkValuesIdRecord* fn_7100e4f980(UnkValuesIdRecord* self, UnkValuesIdRecord* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
@@ -192,12 +148,6 @@ UnkValuesIdRecord* fn_7100e4f980(UnkValuesIdRecord* self, UnkValuesIdRecord* oth
     }
     return self;
 }
-
-struct UnkValuesIdArrayRecord {
-    u32 field_0x0;
-    u32 field_0x4;
-    UnkMovedArray<UnkReleasedStrId> ids;
-};
 
 UnkValuesIdArrayRecord* fn_7100e504b4(UnkValuesIdArrayRecord* self, UnkValuesIdArrayRecord* other) {
     if (self != other) {
@@ -236,13 +186,6 @@ struct UnkWordIdPairCopy {
 UnkWordIdPairCopy* fn_71007f1fb0(UnkWordIdPairCopy* self, const UnkWordIdPairCopy* other) { return Assign(self, other); }
 UnkWordIdPairCopy* fn_71007f20a4(UnkWordIdPairCopy* self, const UnkWordIdPairCopy* other) { return Assign(self, other); }
 
-// Move-assignment of a value, an id and an array of ids.
-struct UnkValueIdIdArrayRecord {
-    u32 field_0x0;
-    UnkReleasedStrId id;
-    UnkMovedArray<UnkReleasedStrId> ids;
-};
-
 UnkValueIdIdArrayRecord* fn_7100e077d0(UnkValueIdIdArrayRecord* self, UnkValueIdIdArrayRecord* other) {
     if (self != other) {
         self->field_0x0 = other->field_0x0;
@@ -277,50 +220,11 @@ UnkMovedArray<UnkFreedVectorPair>* fn_7100e52a58(UnkMovedArray<UnkFreedVectorPai
     return self;
 }
 
-// Move-assignment of an array of records holding a value, an id and an array of ids (which
-// frees its storage).
-struct UnkFreedIdArray {
-    UnkReleasedStrId* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    ~UnkFreedIdArray() {
-        if (data) {
-            for (u64 i = 0; i < count; ++i)
-                data[i].~UnkReleasedStrId();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-struct UnkIdArrayRecord {
-    u64 field_0x0;
-    UnkReleasedStrId id;
-    UnkFreedIdArray ids;
-};
-
 UnkMovedArray<UnkIdArrayRecord>* fn_7100b5c0d0(UnkMovedArray<UnkIdArrayRecord>* self, UnkMovedArray<UnkIdArrayRecord>* other) {
     if (self != other)
         self->MoveFrom<u32>(other);
     return self;
 }
-
-// Move-assignment of an id, four values and a large plain block.
-struct UnkIdValuesBlock {
-    UnkReleasedStrId id;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u64 unk_0x18;
-    u8 data[0x5f54];
-};
 
 UnkIdValuesBlock* fn_7100e7c638(UnkIdValuesBlock* self, UnkIdValuesBlock* other) {
     if (self != other) {
