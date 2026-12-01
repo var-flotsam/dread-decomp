@@ -29,7 +29,7 @@ struct UnkUnit280Array {
     u32 flags;                      // 0x18
     base::IAllocator* allocator;  // 0x20
 
-    __attribute__((always_inline)) UnkUnit280Array& operator=(const UnkUnit280Array& other) {
+    UnkUnit280Array& operator=(const UnkUnit280Array& other) {
         count = 0;
         u32 cap = other.capacity;
         u64* p;
@@ -58,7 +58,7 @@ struct UnkUnit280Value {
     UnkUnit280Record records[100];  // 0x48
     u32 field_0xfe8;
 
-    __attribute__((always_inline)) UnkUnit280Value& operator=(const UnkUnit280Value& other) {
+    UnkUnit280Value& operator=(const UnkUnit280Value& other) {
         if (this != &other) {
             entries = other.entries;
             field_0x28 = other.field_0x28;

@@ -45,7 +45,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -234,7 +234,7 @@ struct UnkDoorOpen_b0251 {
     UnkDoorPart_b0251* parts;
     u32 part_count;
 
-    __attribute__((always_inline)) UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
+    UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

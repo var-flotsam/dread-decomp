@@ -23,7 +23,7 @@ struct UnkFxRecord_A4_b73 {
     u8 pad_0x10[0x28];
     void* handle;  // 0x38
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         if (handle) {
             if (!g_unk_71726b0cd8) {
                 UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
@@ -57,25 +57,23 @@ struct UnkFxIterValue_A4_b73 {
     s32 state;
 
     UnkFxIterValue_A4_b73() : state(0) {}
-    __attribute__((always_inline)) ~UnkFxIterValue_A4_b73() {
-        if (state == 2) {
-        } else if (state == 1) {
+    ~UnkFxIterValue_A4_b73() {
+        if (state == 1) {
             value.element.Destroy();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
     }
-    __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+    void Reset() {
+        if (state == 1) {
             fn_710081348c(reinterpret_cast<UnkStruct_710081348c*>(&value.element));
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
     }
-    __attribute__((always_inline)) void SetRef(const u32* i, UnkFxRecord_A4_b73* e) {
+    void SetRef(const u32* i, UnkFxRecord_A4_b73* e) {
         Reset();
         state = 2;
         ref.index = i;
@@ -88,11 +86,11 @@ struct UnkFxIter_A4_b73 {
     UnkFxRecord_A4_b73* element;
     UnkFxIterValue_A4_b73 current;
 
-    __attribute__((always_inline)) UnkFxIter_A4_b73(u32 i, UnkFxRecord_A4_b73* e) : index(i), element(e) {
+    UnkFxIter_A4_b73(u32 i, UnkFxRecord_A4_b73* e) : index(i), element(e) {
         if (e)
             current.SetRef(&index, e);
     }
-    __attribute__((always_inline)) UnkFxIter_A4_b73& operator=(const UnkFxIter_A4_b73& other) {
+    UnkFxIter_A4_b73& operator=(const UnkFxIter_A4_b73& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;

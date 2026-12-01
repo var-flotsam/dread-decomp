@@ -2,13 +2,13 @@
 // hands the weak handle of a new target to the two slots at +0x260 and +0x2d8.
 #include "game/UnkTU2523.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Takes a counted reference to a weak handle (the caller drops its own).
 struct UnkHandleList;
 
-static inline UnkRefPtr MakeRef(UnkWeakHandle* handle) {
+static inline UnkRefPtr MakeRef(WeakHandle* handle) {
     UnkRefPtr ref;
     ref.field_0x0 = nullptr;
     if (handle) {

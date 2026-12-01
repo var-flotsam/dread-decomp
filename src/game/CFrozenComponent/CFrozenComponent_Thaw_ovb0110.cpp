@@ -13,7 +13,7 @@
 #include "game/UnkComponent.h"
 #include "game/animtree/CLayerNode.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -162,7 +162,7 @@ struct UnkLinkList;
 struct UnkFrozenHolderTag_ov110;
 using UnkFrozenHolder_ov110 = base::UnkValueHolder<UnkFrozenHolderTag_ov110>;
 
-static inline __attribute__((always_inline)) void DestroyHolder_ov110(UnkFrozenHolder_ov110* self) {
+static inline void DestroyHolder_ov110(UnkFrozenHolder_ov110* self) {
     for (int i = 3; i >= 0; --i)
         self->pairs[i].~UnkClearedPair();
     self->vtable = g_unk_7101a74370 + 0x10;
@@ -183,7 +183,7 @@ struct UnkFrozenListener_ov110 {
     UnkFrozenLink_ov110* link;  // 0x18
 };
 
-static inline __attribute__((always_inline)) void DestroyListener_ov110(UnkFrozenListener_ov110* self) {
+static inline void DestroyListener_ov110(UnkFrozenListener_ov110* self) {
     self->vtable = &g_unk_7101a22d48[2];
     UnkFrozenLink_ov110* link = self->link;
     if (!link)
@@ -207,7 +207,7 @@ struct UnkFrozenMachine_ov110 {
 };
 
 template <class T>
-static inline __attribute__((always_inline)) void Free_ov110(base::global::CRntVector<T>* v) {
+static inline void Free_ov110(base::global::CRntVector<T>* v) {
     if (v->data) {
         v->count = 0;
         v->allocator->Free(v->data);

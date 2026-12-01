@@ -3,7 +3,7 @@
 // fn_710067c3f8; fn_71006c8a28 also frees the object. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/UnkRefSlot_b49a3.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a65cd8[];
@@ -16,7 +16,7 @@ struct UnkSpitclawkAIComponent_b49a3 {
 
 void fn_710067c3f8(UnkSpitclawkAIComponent_b49a3* self);
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkSpitclawkAIComponent_b49a3* self) {
+inline static inline void Destroy_b49a3(UnkSpitclawkAIComponent_b49a3* self) {
     self->vtable = g_unk_7101a65cd8 + 2;
     self->refs.Free();
     fn_710067c3f8(self);

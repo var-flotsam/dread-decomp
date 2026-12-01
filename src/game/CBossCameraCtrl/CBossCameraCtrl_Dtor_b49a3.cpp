@@ -5,7 +5,7 @@
 #include "game/CBossCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkRefSlot_b49a3.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkBossCameraCtrl_b49a3 {
@@ -14,7 +14,7 @@ struct UnkBossCameraCtrl_b49a3 {
     base::global::CRntVector<UnkRefSlot_b49a3> refs;  // 0x2a0
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkBossCameraCtrl_b49a3* self) {
+inline static inline void Destroy_b49a3(UnkBossCameraCtrl_b49a3* self) {
     self->vtable = g_unk_7101a6df08 + 2;
     self->refs.Free();
     fn_7100763f74(self);

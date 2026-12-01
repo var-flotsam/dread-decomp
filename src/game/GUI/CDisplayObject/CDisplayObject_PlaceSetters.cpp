@@ -41,7 +41,7 @@ struct UnkGuiPlacement_gdp {
     f32 scale_y;
 };
 
-static inline __attribute__((always_inline)) f32 PickArg_gdp(UnkValueSource_gdp* src) {
+static inline f32 PickArg_gdp(UnkValueSource_gdp* src) {
     if (src->kind == 1 || src->set->count >= 9)
         return *static_cast<f32*>(src->holder);
     return *reinterpret_cast<f32*>(src);
@@ -49,8 +49,8 @@ static inline __attribute__((always_inline)) f32 PickArg_gdp(UnkValueSource_gdp*
 
 // A unit scale (within the tolerance) changes only the position (bit 0), any other also the size
 // (bit 4); the first change runs vf_0xa0.
-static inline __attribute__((always_inline)) void MarkPlaced_gdp(UnkGuiDisplayObject* self,
-                                                                 const UnkGuiPlacement_gdp* p) {
+static inline void MarkPlaced_gdp(UnkGuiDisplayObject* self,
+                                  const UnkGuiPlacement_gdp* p) {
     f32 sx = p->scale_x;
     f32 eps = g_unk_7101647774;
     if (sx - eps > 1.0f || sx + eps < 1.0f || p->scale_y - eps > 1.0f || eps + p->scale_y < 1.0f) {
@@ -71,8 +71,8 @@ static inline __attribute__((always_inline)) void MarkPlaced_gdp(UnkGuiDisplayOb
 }
 
 template <bool Y, u32 Mode>
-static inline __attribute__((always_inline)) UnkResult_0x18_gdp SetCoord_gdp(UnkGuiOwner_gdp* owner,
-                                                                             UnkValueSource_gdp** source) {
+static inline UnkResult_0x18_gdp SetCoord_gdp(UnkGuiOwner_gdp* owner,
+                                              UnkValueSource_gdp** source) {
     UnkValueSource_gdp* src = *source;
     UnkGuiDisplayObject* target = owner->target;
     f32 v = PickArg_gdp(src);

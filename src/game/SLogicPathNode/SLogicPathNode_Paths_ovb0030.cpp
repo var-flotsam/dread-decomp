@@ -484,8 +484,8 @@ __attribute__((flatten)) void fn_710105fc24(const base::global::CRntVector<UnkPa
 }
 
 // Move-assigns the pair another value holds or refers to (no self check).
-__attribute__((flatten)) base::UnkIterValue<UnkPathItemD>* fn_710105e890(base::UnkIterValue<UnkPathItemD>* self,
-                                                                         base::UnkIterValue<UnkPathItemD>* other) {
+base::UnkIterValue<UnkPathItemD>* fn_710105e890(base::UnkIterValue<UnkPathItemD>* self,
+                                                base::UnkIterValue<UnkPathItemD>* other) {
     if (other->state == 1) {
         self->Index() = other->value.index;
         *ElementOf(self) = static_cast<UnkPathItemD&&>(other->value.element);

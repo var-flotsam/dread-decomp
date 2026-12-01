@@ -4,9 +4,8 @@
 // placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderHypersparkAttack.h"
 #include "types.h"
-
-extern void* g_unk_7101a358f8[];
 
 struct UnkHypersparkListener_b46a1 {
     void** vtable;
@@ -25,7 +24,7 @@ struct UnkHypersparkAttack_b46a1 {
     UnkHypersparkListener_b46a1 listener;
 };
 
-static inline __attribute__((always_inline)) void Construct(UnkHypersparkAttack_b46a1* self) {
+static inline void Construct(UnkHypersparkAttack_b46a1* self) {
     fn_710042baa8(self);
     self->vtable = &g_unk_7101a358f8[2];
     self->field_0x6c = 0;

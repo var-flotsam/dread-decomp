@@ -15,7 +15,7 @@ struct UnkFixedValues_b60 {
     UnkFixedValue_b60 values[3];
 };
 
-static inline __attribute__((always_inline)) void ResetValue_b60(UnkFixedValue_b60* value) {
+static inline void ResetValue_b60(UnkFixedValue_b60* value) {
     UnkFixedValue_b60 tmp;
     fn_710025b068(tmp.data);
     fn_710025b7f4(value->data, tmp.data);

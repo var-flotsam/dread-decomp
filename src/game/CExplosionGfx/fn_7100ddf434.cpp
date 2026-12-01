@@ -19,11 +19,11 @@ void fn_7100ddf434(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("fLength", true), base::reflection::ValueType<f32>(), 0xd4, -1, -1);
     field0->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
     CVariable* field1 = AddReflectedField(cls, CStrId("sParticlesPath", true), base::reflection::ValueType<base::global::CFilePathStrId>(), 0xa0, -1, -1);
-    field1->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_unk_7101d470e8));
+    field1->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_empty_file_path_id));
     CVariable* field2 = AddReflectedField(cls, CStrId("sAdditionalParticlesPath", true), base::reflection::ValueType<base::global::CFilePathStrId>(), 0xa8, -1, -1);
-    field2->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_unk_7101d470e8));
+    field2->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_empty_file_path_id));
     CVariable* field3 = AddReflectedField(cls, CStrId("sMeshPath", true), base::reflection::ValueType<base::global::CFilePathStrId>(), 0xb0, -1, -1);
-    field3->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_unk_7101d470e8));
+    field3->attrs.Add<base::global::CFilePathStrId>(base::reflection::attr::DefaultValue(), base::global::CFilePathStrId(g_empty_file_path_id));
     CVariable* field4 = AddReflectedField(cls, CStrId("fMainExplosionScale", true), base::reflection::ValueType<f32>(), 0xb8, -1, -1);
     field4->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 1.0f);
     CVariable* field5 = AddReflectedField(cls, CStrId("vRandomScale", true), base::reflection::ValueType<base::math::CVector2D>(), 0xbc, -1, -1);

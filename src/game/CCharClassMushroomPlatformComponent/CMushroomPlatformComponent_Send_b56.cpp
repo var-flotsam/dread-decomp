@@ -13,7 +13,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU372.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkWeakTarget;
@@ -59,11 +59,11 @@ struct UnkMushroomLinked_b56 {
     UnkWeakRef handle;
 };
 
-static inline __attribute__((always_inline)) void Unhook_b56(UnkMushroomLinked_b56* self) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+static inline void Unhook_b56(UnkMushroomLinked_b56* self) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

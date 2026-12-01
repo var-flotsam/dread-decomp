@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkTU101.h"
+#include "game/sound/SoundPathCopyTag.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
@@ -41,7 +42,7 @@ struct UnkEmmyAI_l552af0 {
 };
 
 void fn_7100552af0(UnkEmmyAI_l552af0* self) {
-    UnkInlineSoundDesc desc;
+    UnkInlineSoundDesc desc(base::global::UnkCopyByPointer{});
     desc.kind.field_0x0 = 0;
     desc.path = g_unk_71726e2058;
     desc.field_0x6c = false;

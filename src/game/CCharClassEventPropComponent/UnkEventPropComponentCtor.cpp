@@ -11,7 +11,6 @@
 #include "types.h"
 
 struct UnkStateObject;
-extern void* g_unk_7101a72d70[];
 
 struct UnkEventPropComponent {
     void** vtable;
@@ -22,7 +21,7 @@ struct UnkEventPropComponent {
     bool field_0x7a;
 };
 
-static inline __attribute__((always_inline)) void InitEventPropComponent(UnkEventPropComponent* self) {
+static inline void InitEventPropComponent(UnkEventPropComponent* self) {
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101a72d70 + 2;
     fn_71007d762c(reinterpret_cast<char*>(self->field_0x40));

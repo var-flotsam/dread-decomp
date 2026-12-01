@@ -11,7 +11,7 @@
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkRefl_fn_7100a48b60;
@@ -69,7 +69,7 @@ struct UnkColliderTrigger_b0058 {
 };
 static_assert(__builtin_offsetof(UnkColliderTrigger_b0058, shape_ref.handle) == 0x460, "layout");
 
-__attribute__((noinline)) void CColliderTriggerComponent_RebuildColliderFromShape(UnkColliderTrigger_b0058* self, void* shape);
+void CColliderTriggerComponent_RebuildColliderFromShape(UnkColliderTrigger_b0058* self, void* shape);
 
 // The collision manager (as src/game/CBreakableTileGroup_Reset_b49.cpp declares it).
 struct UnkManager_7100863a8c;
@@ -88,7 +88,7 @@ static inline UnkManager_7100863a8c* Manager() {
 }
 
 // Hands the old collider back to the manager and has it create a new one named after the actor.
-__attribute__((always_inline)) static inline void Recreate(UnkColliderTrigger_b0058* self) {
+inline static inline void Recreate(UnkColliderTrigger_b0058* self) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
         self->collider = nullptr;
@@ -119,7 +119,7 @@ void fn_7100a4c38c(UnkColliderTrigger_b0058* self) {
         [[fallthrough]];
     }
     case 2: {
-        UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(ref.handle.ptr);
+        WeakHandle* handle = reinterpret_cast<WeakHandle*>(ref.handle.ptr);
         if (!handle) {
             actor = nullptr;
             break;

@@ -6,10 +6,10 @@
 // flag at +0x110..+0x11c cleared, the member at +0x120 (fn_71006fbadc), which then takes the point
 // wrapped in a temporary (vtable 0x7101a47d80) through fn_7100515388. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "game/behaviortree/CEmmyStateAction.h"
 #include "types.h"
 
-extern void* g_unk_7101a47c98[];
 extern void* g_unk_7101a47d80[];
 
 struct UnkComponent_710051d360;

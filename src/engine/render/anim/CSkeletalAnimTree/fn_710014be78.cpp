@@ -24,7 +24,7 @@ struct UnkChildArray {
 };
 
 template <class T>
-__attribute__((always_inline)) static inline void CallEach(UnkChildArray<T>* children, f32 arg) {
+static inline void CallEach(UnkChildArray<T>* children, f32 arg) {
     T** end = children->data + children->count;
     for (T** p = children->data; p != end; ++p)
         (*p)->vf_0x30(arg);
@@ -147,7 +147,7 @@ struct UnkChildOwner60 {
 };
 
 template <void (*Pass)(void*)>
-__attribute__((always_inline)) static inline void PassEach(UnkChildOwner60* self) {
+static inline void PassEach(UnkChildOwner60* self) {
     void** end = self->children.data + self->children.count;
     for (void** p = self->children.data; p != end; ++p)
         Pass(*p);

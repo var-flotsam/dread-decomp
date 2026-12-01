@@ -22,7 +22,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU57.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,9 +31,9 @@ using base::global::CRntString;
 
 // A counted reference to a weak handle; assigning another one refers to the handle of its target.
 struct UnkRef_ovb0102 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    __attribute__((always_inline)) UnkRef_ovb0102& operator=(const UnkRef_ovb0102& other) {
+    inline UnkRef_ovb0102& operator=(const UnkRef_ovb0102& other) {
         if (this != &other)
             CopyWeakRef(&ptr, other.ptr);
         return *this;
@@ -105,8 +105,8 @@ struct UnkBossDoorAI_ovb0102 {
 template <class Notify>
 static inline void ForEachDoor(UnkBossDoorAI_ovb0102* self, Notify notify) {
     for (UnkBossDoorLink_ovb0102 *it = self->doors.data, *end = it + self->doors.count; it != end; ++it) {
-        UnkWeakHandle* handle =
-            *reinterpret_cast<UnkWeakHandle**>(fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(it)));
+        WeakHandle* handle =
+            *reinterpret_cast<WeakHandle**>(fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(it)));
         if (!handle || !handle->target)
             continue;
         if (UnkDoorLock* door = fn_71002af860(handle->target)) {

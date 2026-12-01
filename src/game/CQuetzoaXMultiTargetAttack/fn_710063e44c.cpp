@@ -12,7 +12,7 @@ struct CQuetzoaXMultiTargetAttack : CAttack {
     u64 field_0x38;
     UnkAttackListener field_0x40;
 
-    __attribute__((always_inline)) CQuetzoaXMultiTargetAttack& operator=(const CQuetzoaXMultiTargetAttack&) = default;
+    inline CQuetzoaXMultiTargetAttack& operator=(const CQuetzoaXMultiTargetAttack&) = default;
 };
 
 void fn_710063e44c(CQuetzoaXMultiTargetAttack* self, const CQuetzoaXMultiTargetAttack* other) {

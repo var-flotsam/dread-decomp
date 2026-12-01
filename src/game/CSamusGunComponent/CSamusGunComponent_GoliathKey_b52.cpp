@@ -33,7 +33,7 @@ struct UnkGunInstance_b52 {
     UnkGunPlayer_b52* player;
 };
 
-__attribute__((always_inline)) static inline UnkGunAIComponent_b52* PlayerGoliathX_b52() {
+inline static inline UnkGunAIComponent_b52* PlayerGoliathX_b52() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
         instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));

@@ -23,7 +23,7 @@ struct UnkFunctionRefs_b52 {
     UnkTypedWord_b52 field_0x28;
 };
 
-static inline __attribute__((always_inline)) void Resolve(UnkTypedWord_b52* slot, CClass* cls) {
+static inline void Resolve(UnkTypedWord_b52* slot, CClass* cls) {
     if (slot->type != fn_7100010e58())
         return;
     s64 index = slot->value;

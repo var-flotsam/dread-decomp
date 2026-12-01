@@ -5,7 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkManagedEntity : base::reflection::ReflectedObject {
@@ -26,7 +26,7 @@ struct UnkManagedEntityNodeB {
 
 struct UnkEntityPickManager {
     u8 pad_0x0[0x7e8];
-    UnkWeakHandle* field_0x7e8;
+    WeakHandle* field_0x7e8;
     u8 pad_0x7f0[0x1e48];
     UnkManagedEntityNodeA* field_0x2638;
     u8 pad_0x2640[0x58];
@@ -34,7 +34,7 @@ struct UnkEntityPickManager {
 
     // The first listed entity of the entity class with something at +0x248 becomes the reference.
     template <class Node>
-    __attribute__((always_inline)) void PickFrom(Node* head) {
+    inline void PickFrom(Node* head) {
         for (Node* n = head; n; n = n->next) {
             UnkManagedEntity* entity = n->entity;
             if (entity && fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()) && entity->field_0x248) {

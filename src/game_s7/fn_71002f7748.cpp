@@ -23,7 +23,7 @@ struct UnkLoadRequest;
 }
 
 template <class Tag, UnkResourceNode** (*Bucket)(UnkBuckets*, u32)>
-__attribute__((always_inline)) static inline UnkShared54Ref GetOrCreate(UnkResourceMap<Tag>* self,
+static inline UnkShared54Ref GetOrCreate(UnkResourceMap<Tag>* self,
                                                                          const UnkResourceKey& key, u32 arg,
                                                                          void* data) {
     UnkResourceNode* found = nullptr;
@@ -58,7 +58,7 @@ struct UnkTag_7100d94118;
 
 // Finds the resource through vf_0x0, creating it through vf_0x48 when there is none.
 template <class Tag>
-__attribute__((always_inline)) static inline UnkShared54Ref FindOrCreate(UnkResourceMap<Tag>* self,
+static inline UnkShared54Ref FindOrCreate(UnkResourceMap<Tag>* self,
                                                                           const UnkResourceKey& key, u32 arg,
                                                                           void* data) {
     UnkShared54Ref ref = self->vf_0x0(key, arg, data);

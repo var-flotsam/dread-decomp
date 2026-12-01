@@ -399,7 +399,7 @@ struct UnkCopyVec_b0011 {
 
     void Reserve(u32 n);
 
-    __attribute__((always_inline)) void PushBackCopy(const T& value) {
+    void PushBackCopy(const T& value) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;
@@ -413,7 +413,7 @@ struct UnkCopyVec_b0011 {
         ++count;
     }
 
-    __attribute__((always_inline)) void CopyFrom(const UnkCopyVec_b0011& other) {
+    void CopyFrom(const UnkCopyVec_b0011& other) {
         data = nullptr;
         count = 0;
         capacity = 0;

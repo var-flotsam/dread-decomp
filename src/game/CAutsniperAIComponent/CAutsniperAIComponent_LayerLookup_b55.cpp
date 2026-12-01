@@ -42,7 +42,7 @@ static inline ReflectedObject** Find(UnkNodeMapB55* map, const u64& key) {
     return map->values + map->count;
 }
 
-static inline __attribute__((always_inline)) void ForwardToLayer(UnkSelfB55* self, f32 value) {
+static inline void ForwardToLayer(UnkSelfB55* self, f32 value) {
     UnkTreeB55* tree = self->owner->tree;
     if (tree == nullptr) {
         return;

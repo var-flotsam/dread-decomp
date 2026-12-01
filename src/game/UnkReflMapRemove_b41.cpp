@@ -40,7 +40,7 @@ void* fn_7100fedf08(UnkStrIdMap_b41a3<0x48>* map, const CStrId* key);
 void* fn_7100feefa0(UnkStrIdMap_b41a3<0x68>* map, const CStrId* key);
 
 template <u32 MapOffset, u32 NextOffset, void* (*Erase)(UnkStrIdMap_b41a3<NextOffset>*, const CStrId*)>
-static inline __attribute__((always_inline)) UnkReflValue RemoveById_b41a3(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue RemoveById_b41a3(char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     asm("" ::: "memory");  // the object is read before the argument
     UnkReflValue* arg = args[0];

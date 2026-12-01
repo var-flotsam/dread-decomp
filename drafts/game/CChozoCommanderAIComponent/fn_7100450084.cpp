@@ -9,7 +9,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern base::reflection::UnkTunable g_unk_71726c91d0;
@@ -24,7 +24,7 @@ void fn_710045696c();
 
 struct UnkCoreXQuery_A2_b73 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle** field_0x8;
+    WeakHandle** field_0x8;
     u32 field_0x10;
 };
 UnkCoreXQuery_A2_b73* fn_710110c438(UnkCoreXAI_A2_b73* self);
@@ -76,7 +76,7 @@ struct UnkChozoCommanderAI_l450084 {
     UnkChozoState_l450084 state;  // 0x15d1c
     u8 pad_0x15ed0[0x38];
     UnkChozoLink_l450084 link;  // 0x15f08
-    UnkWeakHandle* handle;      // 0x15f20
+    WeakHandle* handle;      // 0x15f20
 
     void vf_0x208(s32 mode, bool immediate) {
         reinterpret_cast<void (*)(UnkChozoCommanderAI_l450084*, s32, bool)>(vtable[0x208 / 8])(this, mode,
@@ -100,7 +100,7 @@ void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
     }
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(self->owner->field_0x240)) {
         if (query->field_0x10 == 1) {
-            if (UnkWeakHandle* handle = *query->field_0x8) {
+            if (WeakHandle* handle = *query->field_0x8) {
                 if (auto* source = reinterpret_cast<UnkArenaSource_l450084*>(handle->target)) {
                     if (source->field_0x60)
                         source->vf_0x98();
@@ -128,7 +128,7 @@ void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
     UnkChozoLink_l450084* link = &self->link;
     link->context = self;
     link->callback = fn_710045696c;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->handle);

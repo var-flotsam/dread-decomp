@@ -20,7 +20,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU432.h"
 #include "game/UnkV4_b47.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a230a8[];  // the ability's vtable
@@ -83,7 +83,7 @@ struct UnkOpticValueHolder_ovb0059 {
     base::reflection::UnkReflValue value;
     UnkClearedPair_ovb0059 pairs[4];
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         for (int i = 3; i >= 0; --i)
             pairs[i].~UnkClearedPair_ovb0059();
         vtable = &g_unk_7101a225f8[2];
@@ -103,7 +103,7 @@ struct UnkOpticMember_ovb0059 {
 struct UnkOpticListener_ovb0059 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* link;  // 0x18
+    WeakHandle* link;  // 0x18
 };
 
 struct UnkOpticAbility_ovb0059 {
@@ -127,7 +127,7 @@ void CAbilityOpticCamouflage_Destroy(UnkOpticAbility_ovb0059* self) {
     self->vtable = &g_unk_7101a230a8[2];
     UnkOpticListener_ovb0059* listener = &self->listener;
     listener->vtable = &g_unk_7101a23280[2];
-    if (UnkWeakHandle* link = listener->link) {
+    if (WeakHandle* link = listener->link) {
         if (UnkWeakTarget* owner = link->target) {
             fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(listener));
             link = listener->link;
@@ -161,7 +161,7 @@ void CAbilityOpticCamouflage_DestroyAndDelete(UnkOpticAbility_ovb0059* self) {
     self->vtable = &g_unk_7101a230a8[2];
     UnkOpticListener_ovb0059* listener = &self->listener;
     listener->vtable = &g_unk_7101a23280[2];
-    if (UnkWeakHandle* link = listener->link) {
+    if (WeakHandle* link = listener->link) {
         if (UnkWeakTarget* owner = link->target) {
             fn_710083b0bc(owner, reinterpret_cast<UnkListener_b40*>(listener));
             link = listener->link;
@@ -184,7 +184,7 @@ void CAbilityOpticCamouflage_DestroyAndDelete(UnkOpticAbility_ovb0059* self) {
 // src/game/CBossCameraCtrl/CBossCameraCtrl_Targets_ovb0008.cpp).
 struct UnkHandlePtr_ovb0008;
 struct UnkOpticHandlePtr_ovb0059 {
-    UnkWeakHandle* p;
+    WeakHandle* p;
 };
 
 template <class Tag>
@@ -214,13 +214,13 @@ void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
             }
         fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(self), capacity);
         // The slot is written bitwise: the original reloads the count after the writes.
-        UnkWeakHandle** slot = &self->data[self->count].p;
+        WeakHandle** slot = &self->data[self->count].p;
         __builtin_memset(slot, 0, sizeof(*slot));
-        UnkWeakHandle* p = it->p;
+        WeakHandle* p = it->p;
         if (*slot != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkWeakHandle* old = *slot) {
+            if (WeakHandle* old = *slot) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }

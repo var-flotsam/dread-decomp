@@ -11,7 +11,7 @@
 #include "game/UnkAttack.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/UnkParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTunable;

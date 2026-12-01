@@ -9,7 +9,7 @@
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;
@@ -25,7 +25,7 @@ struct UnkSnapshotStrEntry_b53 {
     };
 };
 
-static inline __attribute__((always_inline)) const char* const& Text(UnkSnapshotStrEntry_b53* const& id) {
+static inline const char* const& Text(UnkSnapshotStrEntry_b53* const& id) {
     ++id->uses;
     return id->text;
 }
@@ -61,7 +61,7 @@ void CSaveSnapshotToCheckpointLogicAction_ForwardSnapshotCheckpointAndStartPoint
         self->state = 2;
     }
     const char* text = "";
-    if (UnkWeakHandle* handle = reinterpret_cast<UnkWeakHandle*>(self->handle.ptr)) {
+    if (WeakHandle* handle = reinterpret_cast<WeakHandle*>(self->handle.ptr)) {
         // The weak handle's target is the actor.
         auto* actor = reinterpret_cast<UnkSnapshotActor_b53*>(handle->target);
         if (actor) {

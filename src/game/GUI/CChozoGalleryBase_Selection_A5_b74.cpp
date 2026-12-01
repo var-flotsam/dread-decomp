@@ -59,7 +59,7 @@ struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0220;
 
 // The selected entry's "selection lost" animation (hidden entries show their hidden state instead).
-static inline __attribute__((always_inline)) void Deselect_A5_b74(UnkGallery_A5_b74* self) {
+static inline void Deselect_A5_b74(UnkGallery_A5_b74* self) {
     u32 selected = self->selected;
     UnkGalleryEntry_A5_b74& entry = self->entries[selected];
     bool hidden = entry.hidden;
@@ -76,7 +76,7 @@ static inline __attribute__((always_inline)) void Deselect_A5_b74(UnkGallery_A5_
 
 // Plays the move sound, deselects the current entry, then selects the one `next` gives.
 template <typename F>
-static inline __attribute__((always_inline)) void Move_A5_b74(UnkGallery_A5_b74* self, F next) {
+static inline void Move_A5_b74(UnkGallery_A5_b74* self, F next) {
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
     Deselect_A5_b74(self);
     u32 selected = next(self->selected);

@@ -346,7 +346,6 @@ struct UnkSetupPartId {
     ~UnkSetupPartId() { id.~CStrId(); }
 };
 
-void fn_71000730a0(const char* str, const char* separators, UnkSetupStrList* out);
 void fn_7100fabd60(UnkSubareaSetupState* self, const CStrId& id, bool a, bool b);
 
 // Reads the string under `key` in the section `section` names; false when there is none.

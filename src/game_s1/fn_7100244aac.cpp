@@ -3,13 +3,13 @@
 // pointers: the same id and handles to the same targets: fn_7100244aac, fn_71002443e0.
 #include "base/UnkPooledStrId.h"
 #include "base/global/CStrId.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
 struct UnkHandleArray {
-    UnkWeakHandle** data;
+    WeakHandle** data;
     u32 count;
 };
 
@@ -34,9 +34,9 @@ struct UnkHandlesHolder {
     UnkHandleArray& Handles() { return kind == 2 ? *Ref().handles : Value().handles; }
 };
 
-static inline UnkWeakTarget* Target(UnkWeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline UnkWeakTarget* Target(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-static inline __attribute__((always_inline)) bool Equal(UnkHandlesHolder* self, UnkHandlesHolder* other) {
+static inline bool Equal(UnkHandlesHolder* self, UnkHandlesHolder* other) {
     base::UnkPooledString& x = self->Id();
     base::UnkPooledString& y = other->Id();
     if (x.data != y.data)
@@ -45,8 +45,8 @@ static inline __attribute__((always_inline)) bool Equal(UnkHandlesHolder* self, 
     UnkHandleArray& b = other->Handles();
     if (a.count != b.count)
         return false;
-    UnkWeakHandle** p = a.data;
-    UnkWeakHandle** q = b.data;
+    WeakHandle** p = a.data;
+    WeakHandle** q = b.data;
     for (u64 n = a.count; n != 0; --n, ++q, ++p) {
         UnkWeakTarget* t = Target(*p);
         if (Target(*q) != t)

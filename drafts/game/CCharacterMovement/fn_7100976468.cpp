@@ -6,7 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCharacterMovement_l976468;
@@ -18,7 +18,7 @@ UnkTimedRef_ovb0021* fn_7100979360(base::global::CRntVector<UnkTimedRef_ovb0021>
 
 // A weak reference with a countdown (16 bytes).
 struct UnkTimedRef_l976468 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     f32 time;
 };
 

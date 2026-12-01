@@ -16,7 +16,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU257.h"
 #include "game/UnkTU2744.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -70,7 +70,7 @@ static_assert(__builtin_offsetof(UnkAILabel_lda9bd4, text) == 0x130, "UnkAILabel
 
 struct UnkAILabelNode_lda9bd4 {
     UnkAILabel_lda9bd4* label;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkAILabelNode_lda9bd4* next;
 
     UnkAILabelNode_lda9bd4() : label(nullptr), handle(nullptr), next(nullptr) {}
@@ -107,7 +107,7 @@ struct UnkAIManager_da92b0 {
 };
 static_assert(__builtin_offsetof(UnkAIManager_da92b0, label_pool_size) == 0x2568, "UnkAIManager_da92b0 layout");
 
-static inline UnkAITarget_da92b0* Target(UnkWeakHandle* handle) {
+static inline UnkAITarget_da92b0* Target(WeakHandle* handle) {
     return reinterpret_cast<UnkAITarget_da92b0*>(handle->target);
 }
 

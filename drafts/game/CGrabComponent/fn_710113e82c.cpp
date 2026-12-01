@@ -9,7 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubAreaGuiCache.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // As src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp defines them.
@@ -62,7 +62,7 @@ struct UnkGrabComponent_b3e82c {
     u8 pad_0xe1[7];
     s32 state;                       // 0xe8: 1 while a grab is pending
     u8 pad_0xec[4];
-    UnkWeakHandle* grabbed;          // 0xf0
+    WeakHandle* grabbed;          // 0xf0
     u8 pad_0xf8[0x88];
     u64 field_0x180;
     u32 field_0x188;

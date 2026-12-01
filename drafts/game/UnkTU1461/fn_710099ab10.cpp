@@ -8,7 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGunComponent.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkComponent;
@@ -67,7 +67,7 @@ struct UnkGrappleState_l99ab10 {
     u8 pad_0x10[0x188 - 0x10];
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x238[0xb18 - 0x238];
-    UnkWeakHandle* target;
+    WeakHandle* target;
     u8 pad_0xb20[0xb90 - 0xb20];
     bool field_0xb90;
     UnkGrappleHoldValues_l99ab10 hold;
@@ -94,7 +94,7 @@ void fn_710099ab10(UnkGrappleState_l99ab10* self, s32 kind) {
     if (UnkGrappleBeamGun_l99ab10* gun = GrappleGun(self)) {
         if (UnkGrappleHold_l99ab10* hold = gun->field_0x1888->beam->hold) {
             if (UnkGrappleTarget_l99ab10* target = hold->target) {
-                UnkWeakHandle* handle = GetWeakHandle(target);
+                WeakHandle* handle = GetWeakHandle(target);
                 AssignRef(&self->target, handle);
                 s32 state = static_cast<UnkGrappleTarget_l99ab10*>(handle->target)->vf_0x178();
                 if (state != 5)

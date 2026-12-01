@@ -101,7 +101,7 @@ const CFilePathStrId* CRinkaUnitComponent_GetSpawningLoopFxPath(UnkRinkaUnitKind
     return kind == 2 ? &c : path;
 }
 
-__attribute__((noinline)) const CFilePathStrId* CRinkaUnitComponent_GetInitLoopFxPath(UnkRinkaUnitKind_ovb0090* self) {
+const CFilePathStrId* CRinkaUnitComponent_GetInitLoopFxPath(UnkRinkaUnitKind_ovb0090* self) {
     static const CFilePathStrId a("actors/props/rinkaunit/fx/rinka_initloopa.bcptl", true);
     static const CFilePathStrId b("actors/props/rinkaunit/fx/rinka_initloopb.bcptl", true);
     static const CFilePathStrId c("actors/props/rinkaunit/fx/rinka_initloopc.bcptl", true);

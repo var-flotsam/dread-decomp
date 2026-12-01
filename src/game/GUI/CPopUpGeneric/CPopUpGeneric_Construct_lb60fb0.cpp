@@ -39,7 +39,7 @@ struct UnkPopUpRecord_lb60fb0 {
     u64 field_0x10;
 
     UnkPopUpRecord_lb60fb0()
-        : name(base::global::CStrId::Empty(), g_string_pool), path(g_unk_7101d470e8, g_file_path_pool), field_0x10(0) {}
+        : name(base::global::CStrId::Empty(), g_string_pool), path(g_empty_file_path_id, g_file_path_pool), field_0x10(0) {}
 };
 
 // Three vectors (allocation flags 0xf) and a flag.

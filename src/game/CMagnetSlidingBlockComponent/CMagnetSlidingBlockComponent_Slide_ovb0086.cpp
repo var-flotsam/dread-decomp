@@ -107,7 +107,7 @@ struct UnkMagnetRumbleParams_b0086 {
     bool field_0x41;
 
     UnkMagnetRumbleParams_b0086()
-        : path(g_unk_7101d470e8), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(g_unk_710164779c),
           field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
 };
@@ -315,7 +315,7 @@ static inline f32 NonNegative(f32 v) { return v <= 0.0f ? 0.0f : v; }
 
 // Fades the block's glow material (key 0x117cd46281e7f67a) to its colour with alpha `speed`.
 // Out of line in the original (fn_7100920f40 calls it).
-__attribute__((noinline)) void CMagnetSlidingBlockComponent_SendMaterialColorChange(CMagnetSlidingBlockComponent* component, f32 speed) {
+void CMagnetSlidingBlockComponent_SendMaterialColorChange(CMagnetSlidingBlockComponent* component, f32 speed) {
     UnkMagnetSlidingBlock4_b0086* self = reinterpret_cast<UnkMagnetSlidingBlock4_b0086*>(component);
     u64 key = 0x117cd46281e7f67a;
     UnkMagnetModelComponent_b0086* model = self->owner->model;

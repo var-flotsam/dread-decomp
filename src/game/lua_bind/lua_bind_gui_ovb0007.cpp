@@ -40,7 +40,7 @@
 #include "game/UnkTU2761.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_bind.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -499,7 +499,7 @@ struct UnkIdRequest_b0007 {
     base::global::CRntVector<UnkListedId_b0007> ids{0xc};
 
     UnkIdRequest_b0007(UnkIdArg_b0007 id) : field_0x0(0), id(id.Id()) {}
-    __attribute__((always_inline)) ~UnkIdRequest_b0007() { ids.Free(); }
+    inline ~UnkIdRequest_b0007() { ids.Free(); }
 };
 
 struct UnkGameManagerRequests_b0007 {
@@ -527,7 +527,7 @@ extern char g_unk_7101caf688[];
 // A counted reference to a display object's weak handle (0x10 bytes, vtable g_unk_7101caf688).
 struct UnkWeakRef_b0007 {
     char* vtable;
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkWeakRef_b0007() : vtable(g_unk_7101caf688 + 0x10), handle(nullptr) {}
 };
 

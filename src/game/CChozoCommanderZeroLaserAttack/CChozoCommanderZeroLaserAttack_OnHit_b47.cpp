@@ -4,6 +4,7 @@
 // are placeholders.
 #include <math.h>
 #include "base/math/CVector.h"
+#include "game/CChozoCommanderZeroLaserAttack.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -37,8 +38,6 @@ struct UnkZeroLaserHit_b47 {
     u8 pad_0x0[0x2c];
     CVector3D dir;  // 0x2c
 };
-
-void fn_7100444378(UnkZeroLaserAttack_b47* self);
 
 void fn_71004446d4(UnkZeroLaserAttack_b47* self, void* unused, const UnkZeroLaserHit_b47* hit) {
     const CVector3D axis = {1.0f, 0.0f, 0.0f};

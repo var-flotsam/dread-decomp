@@ -3,14 +3,14 @@
 // the weak handle of what the other refers to, created on first use) and a word at +0x68. Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A weak reference to an actor: assigning takes the weak handle of what the other refers to.
 struct UnkSlamWeakRef_ovb0138 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    __attribute__((always_inline)) UnkSlamWeakRef_ovb0138& operator=(const UnkSlamWeakRef_ovb0138& other) {
+    inline UnkSlamWeakRef_ovb0138& operator=(const UnkSlamWeakRef_ovb0138& other) {
         if (this != &other)
             CopyWeakRef(&handle, other.handle);
         return *this;

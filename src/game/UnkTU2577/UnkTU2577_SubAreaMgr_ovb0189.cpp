@@ -158,7 +158,7 @@ void fn_7100ee48ec(UnkMgrPaths_b189* self) {
 }
 
 // ---- reflected removals of an owned entry by index ----
-static inline __attribute__((always_inline)) void* ArgPtr_b189(UnkReflValue* arg) {
+static inline void* ArgPtr_b189(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;
@@ -634,7 +634,7 @@ void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bo
             fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(self->field_0x3f0), reinterpret_cast<const CStrId*>(request)));
         if (found && self->field_0x110 == 0) {
             fn_7100ee8044(manager, self->field_0x3f0->field_0x38, found,
-                          reinterpret_cast<UnkIdSet*>(reinterpret_cast<char*>(self) + 0x158));
+                          reinterpret_cast<UnkIdSet*>(self->field_0x158));
             if (CountAt(self, 0x188) != 0 || CountAt(self, 0x160) != 0 || CountAt(self, 0x1b0) != 0 ||
                 CountAt(self, 0x1d8) != 0 || CountAt(self, 0x228) != 0 || CountAt(self, 0x200) != 0) {
                 UnkSubArea* cur = self->field_0x3f0;

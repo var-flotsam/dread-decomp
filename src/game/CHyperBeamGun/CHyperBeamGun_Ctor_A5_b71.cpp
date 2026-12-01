@@ -80,5 +80,5 @@ void fn_7100848e00_A5_b71(UnkHyperBeamGunCtor_A5_b71* self) {
     base::color::CColor4F c(0.0f, 1.0f, 0.0f, 1.0f);
     self->color = c;
     self->kind = 5;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

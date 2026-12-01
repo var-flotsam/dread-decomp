@@ -16,7 +16,7 @@ struct UnkScourgeAI_b66a4 {
 bool fn_710069f728(UnkScourgeAI_b66a4* self, const CVector3D* pos, const CVector3D* axisA, const CVector3D* axisB,
                    void* a, void* b);
 
-static inline __attribute__((always_inline)) CVector3D Position_b66a4(const UnkActor* a) {
+static inline CVector3D Position_b66a4(const UnkActor* a) {
     CVector3D v;
     v.x = a->field_0x44;
     v.y = a->field_0x54;
@@ -24,7 +24,7 @@ static inline __attribute__((always_inline)) CVector3D Position_b66a4(const UnkA
     return v;
 }
 
-static inline __attribute__((always_inline)) CVector3D Column_b66a4(const UnkMatrix44& m, int i) {
+static inline CVector3D Column_b66a4(const UnkMatrix44& m, int i) {
     CVector3D v;
     v.x = m.m[i];
     v.y = m.m[4 + i];
@@ -32,7 +32,7 @@ static inline __attribute__((always_inline)) CVector3D Column_b66a4(const UnkMat
     return v;
 }
 
-static inline __attribute__((always_inline)) const UnkMatrix44& Matrix_b66a4(UnkActor* a) {
+static inline const UnkMatrix44& Matrix_b66a4(UnkActor* a) {
     return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(a->field_0x38));
 }
 

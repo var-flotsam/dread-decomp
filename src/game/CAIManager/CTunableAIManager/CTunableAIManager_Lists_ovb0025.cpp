@@ -5,6 +5,7 @@
 // and a timed weak reference at +0x2410. The pool lists of render items (0x18- and 0x20-byte nodes)
 // drop each node's item from the render manager before freeing it. Names and layouts are placeholders.
 #include "base/UnkVtableList.h"
+#include "game/CCutsceneComponent.h"
 #include "game/UnkTU1501.h"
 #include <new>
 
@@ -23,7 +24,7 @@
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -79,7 +80,7 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
             n = next;
         }
     }
-    __attribute__((always_inline)) ~UnkItemListBase_b0025() {
+    ~UnkItemListBase_b0025() {
         this->vtable = BaseVtable + 0x10;
         FreeNodes();
         this->count = 0;
@@ -221,7 +222,7 @@ struct UnkItemLink_b0025 {
 };
 
 struct UnkNavOwner_b0025 {
-    UnkWeakHandle* field_0x0;
+    WeakHandle* field_0x0;
     u8 unk_0x8[0x10];
     u32 count;
     UnkItemLink_b0025* head;
@@ -277,14 +278,14 @@ void fn_7100da9e88(UnkNavOwner_b0025* self, void* item) {
 
 struct UnkAIManagerRef_b0025 {
     u8 unk_0x0[0xbf0];
-    UnkWeakHandle* field_0xbf0;
+    WeakHandle* field_0xbf0;
 };
 
 // Drops the reference at +0xbf0 when it refers to `target`.
 void fn_7100daaee4(UnkAIManagerRef_b0025* self, UnkWeakTarget* target) {
     if (!target)
         return;
-    UnkWeakHandle* handle = self->field_0xbf0;
+    WeakHandle* handle = self->field_0xbf0;
     UnkWeakTarget* current = handle ? handle->target : nullptr;
     if (current == target)
         ResetRef(&self->field_0xbf0);
@@ -295,16 +296,14 @@ struct UnkTimedRef;
 
 struct UnkTimedRefOwner_b0025 {
     u8 unk_0x0[0x2410];
-    UnkWeakHandle* field_0x2410;
+    WeakHandle* field_0x2410;
     f32 field_0x2418;
     u8 unk_0x241c[0xc];
     u8 field_0x2428[0x80];
     u8 field_0x24a8[0x28];
 };
 
-void fn_71007aa604(void* component);
-
-static inline UnkWeakTarget* RefTarget(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* RefTarget(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 

@@ -21,7 +21,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
 #include "game/sound/UnkSoundHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -91,7 +91,7 @@ struct UnkMainMenu_ovb0186 : UnkMainMenuBase_ovb0186 {
     }
 
     // Tells the playing sound to fade out and forgets it.
-    __attribute__((always_inline)) void FadeOutSound() {
+    void FadeOutSound() {
         UnkSoundRef* ref = sound.ref;
         if (ref && ref->serial == sound.serial && sound.serial != -1 && ref->object) {
             fn_7100105a80(ref->object, 0.0f, 0.0f);
@@ -115,7 +115,7 @@ void fn_710119056c(UnkMainMenu_ovb0186* self) {
 
 struct UnkGameManagerPopup_ovb0186 {
     u8 pad_0x0[0x2268];
-    UnkWeakHandle* field_0x2268;
+    WeakHandle* field_0x2268;
 };
 
 bool fn_7101190fa4(UnkMainMenu_ovb0186* self, void* arg) {

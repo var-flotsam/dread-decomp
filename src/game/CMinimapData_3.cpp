@@ -14,13 +14,13 @@
 struct UnkMinimapEmptyStrId {
     base::global::StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkMinimapEmptyStrId() {
+    UnkMinimapEmptyStrId() {
         data = nullptr;
         if (!g_string_pool)
             base::global::EnsureStringPool();
         data = &g_string_pool->empty;
     }
-    __attribute__((always_inline)) UnkMinimapEmptyStrId(UnkMinimapEmptyStrId&& other) : data(other.data) {
+    UnkMinimapEmptyStrId(UnkMinimapEmptyStrId&& other) : data(other.data) {
         other.data = &g_string_pool->empty;
     }
 };
@@ -66,7 +66,7 @@ struct UnkMinimapBoundsNameItem {
     UnkMinimapEmptyStrId name;  // +0x18
     u16 field_0x20;
 
-    __attribute__((always_inline)) UnkMinimapBoundsNameItem(UnkMinimapBoundsNameItem&& other)
+    UnkMinimapBoundsNameItem(UnkMinimapBoundsNameItem&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), min{other.min[0], other.min[1]},
           max{other.max[0], other.max[1]}, name(static_cast<UnkMinimapEmptyStrId&&>(other.name)) {
         field_0x20 = other.field_0x20;
@@ -141,7 +141,7 @@ struct UnkMinimapKeyedItem {
     u32 field_0x74;
     u32 field_0x78;
 
-    __attribute__((always_inline)) UnkMinimapKeyedItem(UnkMinimapKeyedItem&& other)
+    UnkMinimapKeyedItem(UnkMinimapKeyedItem&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc), name(other.name) {
         other.name = &g_string_pool->empty;
@@ -177,7 +177,7 @@ struct UnkMinimapKeyedItem2 {
     base::global::StringPoolEntry* name1;  // +0x30
     UnkMinimapList list;                 // +0x38
 
-    __attribute__((always_inline)) UnkMinimapKeyedItem2(UnkMinimapKeyedItem2&& other)
+    UnkMinimapKeyedItem2(UnkMinimapKeyedItem2&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8),
           field_0xc(other.field_0xc), field_0x10(other.field_0x10), field_0x14(other.field_0x14),
           field_0x18(other.field_0x18), field_0x1c(other.field_0x1c), field_0x20(other.field_0x20),
@@ -199,7 +199,7 @@ struct UnkMinimapKeyedItem3 {
     u32 field_0x58;
     u32 field_0x5c;
 
-    __attribute__((always_inline)) UnkMinimapKeyedItem3(UnkMinimapKeyedItem3&& other) {
+    UnkMinimapKeyedItem3(UnkMinimapKeyedItem3&& other) {
         UnkMinimapKeyedItem::MoveList(&list0, &other.list0);
         UnkMinimapKeyedItem::MoveList(&list1, &other.list1);
         field_0x50 = other.field_0x50;
@@ -220,7 +220,7 @@ static inline void CopyKey(base::global::CStrId* slot, const base::global::CStrI
 }
 static inline void CopyKey(u64* slot, const u64* key) {
     u64 value = *key;
-    __builtin_memcpy(slot, &value, sizeof(value));
+    *slot = value;
 }
 
 // Items with a key each, in two parallel arrays.
@@ -305,7 +305,7 @@ static inline void CopyIndices(base::global::CRntVector<u16>* list, const base::
 }
 
 // Its move constructor: the id is taken, the arrays are copied.
-__attribute__((flatten)) void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimapPathItem* other) {
+void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimapPathItem* other) {
     self->name = other->name;
     other->name = &g_string_pool->empty;
     fn_71000cbae4(reinterpret_cast<UnkPart48*>(self->points),
@@ -321,7 +321,7 @@ __attribute__((flatten)) void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimap
 struct UnkMinimapStrId {
     base::global::StringPoolEntry* data;
 
-    __attribute__((always_inline)) UnkMinimapStrId(const UnkMinimapStrId& other) : data(other.data) {
+    UnkMinimapStrId(const UnkMinimapStrId& other) : data(other.data) {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
@@ -336,7 +336,7 @@ struct UnkMinimapPath {
     u32 field_0x58;
     u32 field_0x5c;
 
-    __attribute__((always_inline)) UnkMinimapPath(const UnkMinimapPath& other) {
+    UnkMinimapPath(const UnkMinimapPath& other) {
         fn_71000cbae4(reinterpret_cast<UnkPart48*>(points), reinterpret_cast<const UnkPart48*>(other.points));
         CopyIndices(reinterpret_cast<base::global::CRntVector<u16>*>(indices),
                     reinterpret_cast<const base::global::CRntVector<u16>*>(other.indices));
@@ -369,7 +369,7 @@ struct UnkMinimapAreaItem {
 static_assert(sizeof(UnkMinimapAreaItem) == 0x138, "layout");
 
 // Its copy constructor.
-__attribute__((flatten)) void fn_7100e50e20(UnkMinimapAreaItem* self, const UnkMinimapAreaItem* other) {
+void fn_7100e50e20(UnkMinimapAreaItem* self, const UnkMinimapAreaItem* other) {
     new (self) UnkMinimapAreaItem(*other);
 }
 

@@ -13,7 +13,7 @@ struct UnkUnit2545IdPair {
 };
 
 // An empty id: the string id constructor for "" (the length folded) inlined.
-__attribute__((always_inline)) static inline void InitEmptyId(CStrId* id) {
+inline static inline void InitEmptyId(CStrId* id) {
     id->data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

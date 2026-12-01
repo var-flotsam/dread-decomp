@@ -7,7 +7,7 @@
 #include "../../game_5821e4/CAttackDtor.h"
 #include "game/CRodotukSuckAttack.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
@@ -24,7 +24,7 @@ struct UnkRodotukSuckAttack_b49a3 {
     u8 field_0x70[0x8];
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkRodotukSuckAttack_b49a3* self) {
+inline static inline void Destroy_b49a3(UnkRodotukSuckAttack_b49a3* self) {
     self->vtable = g_unk_7101a5da10 + 2;
     fn_7100d62bd8(self->field_0x70);
     base::UnkVtableList<UnkRefNode_b49a3>* list = &self->list;

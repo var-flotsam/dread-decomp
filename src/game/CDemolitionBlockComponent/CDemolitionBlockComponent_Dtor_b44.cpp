@@ -11,6 +11,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
+#include "game/CEmmyWakeUpComponent.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/UnkComponent.h"
 #include "types.h"
@@ -18,7 +19,6 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-extern void* g_unk_7101a72d70[];  // CEmmyWakeUpComponent unit
 extern void* g_unk_7101a80778[];  // CCharClassLavaPoolComponent unit
 
 // The id at `IdOffset` (0x48 in the activatable component), the table right after it.
@@ -30,7 +30,7 @@ struct UnkActivatable_b44a2 : UnkBaseComponent {
 };
 
 template <void** Vtable, void (*Base)(UnkBaseComponent*), u32 IdOffset>
-__attribute__((always_inline)) inline void UnkActivatableDtor_b44a2(UnkActivatable_b44a2<IdOffset>* self) {
+inline void UnkActivatableDtor_b44a2(UnkActivatable_b44a2<IdOffset>* self) {
     self->vtable = Vtable + 2;
     self->field_0x50.~UnkOwnedStrIdTable();
     if (StringPool* pool = g_string_pool) {

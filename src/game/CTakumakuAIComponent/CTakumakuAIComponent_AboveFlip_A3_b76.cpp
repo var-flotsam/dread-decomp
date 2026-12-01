@@ -35,7 +35,7 @@ struct UnkTakumakuAI_A3_b76 {
 };
 
 // fn_71006d57f8's body.
-static inline __attribute__((always_inline)) bool IsAbove(UnkTakumakuAI_A3_b76* self) {
+static inline bool IsAbove(UnkTakumakuAI_A3_b76* self) {
     UnkActor* owner = self->owner;
     if (!owner)
         return false;

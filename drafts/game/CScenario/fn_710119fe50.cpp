@@ -155,7 +155,7 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x380), 0x400, 0, 5, nullptr);
     self->field_0x3f0 = false;
     fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(self->navmesh));
-    fn_7100023854(reinterpret_cast<UnkNode*>(self->navmesh));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self->navmesh));
     self->field_0x820 = nullptr;
     new (&self->colliders) CRntVector<void*>(5);
     fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&self->colliders), 0x800);

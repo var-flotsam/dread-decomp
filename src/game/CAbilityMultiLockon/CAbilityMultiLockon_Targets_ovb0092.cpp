@@ -16,7 +16,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU432.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkStruct_71002334fc;
@@ -73,7 +73,7 @@ struct UnkGrowArray_ovb0092 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 n) {
+    void Reallocate(u32 n) {
         T* p = static_cast<T*>(allocator->Allocate((u64)n * sizeof(T), 8, flags));
         if (T* old = data) {
             T* dst = p;
@@ -106,7 +106,7 @@ struct UnkGrowArray_ovb0092 {
         return data[index];
     }
 
-    __attribute__((always_inline)) void PushBack(const T& value) {
+    void PushBack(const T& value) {
         u32 n = count;
         u32 old_capacity = capacity;
         u32 new_capacity = old_capacity;
@@ -127,13 +127,13 @@ struct UnkGrowArray_ovb0092 {
 using UnkLockonMarks_ovb0092 = UnkGrowArray_ovb0092<UnkLockonEntry_ovb0092>;
 
 struct UnkHandlePtr_ovb0092 {
-    UnkWeakHandle* p = nullptr;
+    WeakHandle* p = nullptr;
 };
 
 // A reference held for the duration of the lock.
 struct UnkHandleRef_ovb0092 {
-    UnkWeakHandle* p;
-    UnkHandleRef_ovb0092(UnkWeakHandle* h) : p(h) {
+    WeakHandle* p;
+    UnkHandleRef_ovb0092(WeakHandle* h) : p(h) {
         if (p)
             ++p->ref_count;
     }
@@ -175,7 +175,7 @@ found:
 }
 
 // The mark record at `index`, growing the array to reach it.
-__attribute__((noinline)) UnkLockonEntry_ovb0092* fn_7100319aec(UnkLockonMarks_ovb0092* entries, u32 index) {
+UnkLockonEntry_ovb0092* fn_7100319aec(UnkLockonMarks_ovb0092* entries, u32 index) {
     return &entries->At(index);
 }
 
@@ -250,9 +250,9 @@ void fn_710031a13c(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag) {
         for (;;) {
         }
     fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&v), capacity);
-    UnkWeakHandle** slot = &v.data[v.count].p;
+    WeakHandle** slot = &v.data[v.count].p;
     // Cleared as raw memory: the original reloads the count after it.
-    __builtin_memset(slot, 0, sizeof(*slot));
+    *slot = {};
     AssignRef(slot, ref.p);
     ++v.count;
 }

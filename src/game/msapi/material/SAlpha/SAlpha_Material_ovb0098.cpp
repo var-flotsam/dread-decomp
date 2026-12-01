@@ -343,7 +343,7 @@ static inline void SetInts(void* state, u32 stage, const UnkMatUniform_ovb0098* 
 }
 
 // Sets every block of the list as a uniform of each stage that has it, on the material's program.
-__attribute__((noinline)) void fn_71001a7f50(UnkMatProgramOwner_ovb0098* self, UnkMatUniforms_ovb0098* list) {
+void fn_71001a7f50(UnkMatProgramOwner_ovb0098* self, UnkMatUniforms_ovb0098* list) {
     if (!self->program)
         return;
     UnkMatUniform_ovb0098* it = list->data;
@@ -603,7 +603,7 @@ void fn_71001a12f4(void* e);
 // The getters, defined in this unit, return their class object, so only the call remains and the
 // object is named directly.
 template <auto Getter, int Index>
-__attribute__((always_inline)) static inline void AddClass(char* list) {
+static inline void AddClass(char* list) {
     Getter();
     fn_710009ec00(list, &g_unk_716e352938[Index]);
 }

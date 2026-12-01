@@ -23,13 +23,13 @@ struct UnkDoorLifeComponent {
 
 void fn_71008b4c88(UnkDoorLifeComponent* self);
 
-static inline __attribute__((always_inline)) void InitDefaults(UnkDoorLifeComponent* self) {
+static inline void InitDefaults(UnkDoorLifeComponent* self) {
     self->field_0x11c = true;
     self->field_0x120 = 0.0f;
     self->field_0x124 = 300.0f;
 }
 
-static inline __attribute__((always_inline)) void InitFloats(UnkDoorLifeComponent* self) {
+static inline void InitFloats(UnkDoorLifeComponent* self) {
     __builtin_memset(self->field_0x128, 0, sizeof(self->field_0x128));
     self->field_0x130[0] = 1.0f;
     self->field_0x130[1] = 0.8f;
@@ -46,7 +46,7 @@ void fn_71008b2cb4(UnkDoorLifeComponent* self) {
     InitDefaults(self);
     self->vtable = g_unk_7101a7dd50 + 2;
     InitFloats(self);
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }
 
 void fn_71008b2bbc(UnkDoorLifeComponent* self) {

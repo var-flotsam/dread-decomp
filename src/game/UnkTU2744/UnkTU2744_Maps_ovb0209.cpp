@@ -36,7 +36,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -143,7 +143,7 @@ UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key
 }
 
 // The node's destructor, released through its members.
-__attribute__((noinline)) void fn_71011bbe4c(UnkGuiTextNode_b0209* self) {
+void fn_71011bbe4c(UnkGuiTextNode_b0209* self) {
     self->~TNode();
 }
 
@@ -230,7 +230,7 @@ static inline UnkRegistry_0x70* Registry() {
         USE_FN(reinterpret_cast<UnkGuiRoot*>(self), reinterpret_cast<const UnkStrPair_0x10*>(&key));            \
     }
 
-__attribute__((noinline)) void fn_71011b8d10(void* self, const char* const* name) {
+void fn_71011b8d10(void* self, const char* const* name) {
     REG_BODY(fn_71011b8a80, fn_71011b8dc4)
 }
 
@@ -352,7 +352,7 @@ UnkRefPtr fn_71011b685c(void* self, const char* const* path, CRntString* name, v
     UnkScriptManager_ovb0085* manager = ScriptManager();
     u32 loaded = fn_710109dd6c(manager, &key, reinterpret_cast<UnkUnit2669Str*>(name), false, false);
     UnkWeakTarget* target = fn_71011b5f5c(loaded, path, name, arg);
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     UnkRefPtr out;
     out.field_0x0 = nullptr;
     if (handle) {

@@ -27,7 +27,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
@@ -153,7 +153,7 @@ struct UnkAIC_b0144 {
 
 static inline u64 EffectKey() { return *reinterpret_cast<u64*>(g_unk_7172a062e0 + 0x30); }
 
-__attribute__((noinline)) void fn_710110cacc(UnkAIC_b0144* self);
+void fn_710110cacc(UnkAIC_b0144* self);
 
 struct UnkAIFx_b0144 {
     u8 pad_0x0[0xb];

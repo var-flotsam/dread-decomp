@@ -101,7 +101,7 @@ inline void TakePathId(CFilePathStrId& dst, FilePathStrIdBase&& src) {
 }
 
 CFilePathStrId fn_71002ec304(UnkPathOwner_l2ec304* self, const u64* key) {
-    CFilePathStrId result(g_unk_7101d470e8);
+    CFilePathStrId result(g_empty_file_path_id);
     UnkEntry_l2ec304** entry = self->entries.Find(*key);
     if (entry != self->entries.End()) {
         UnkDefObject_l2ec304* object = self->object;

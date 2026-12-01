@@ -3,8 +3,7 @@
 // destructor; fn_7100448964 also frees the object. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "../../game_5821e4/CAttackDtor.h"
-
-extern void* g_unk_7101a36718[];  // the attack's vtable
+#include "game/CChozoCommanderZeroLaserGroundedAttack.h"
 
 struct UnkZeroLaserGroundedAttack_b49 {
     void** vtable;
@@ -12,7 +11,7 @@ struct UnkZeroLaserGroundedAttack_b49 {
     base::global::CRntVector<u64> field_0x78;
     UnkAttackListenerRaw listener;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a36718 + 2;
         listener.Destroy();
         field_0x78.Free();

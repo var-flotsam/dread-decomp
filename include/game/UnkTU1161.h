@@ -8,3 +8,4 @@
 struct UnkParent_71007455dc;
 struct UnkVec3Result;
 UnkVec3Result fn_7100745e24(UnkParent_71007455dc* parent);
+extern void* g_unk_7101a6da30[];

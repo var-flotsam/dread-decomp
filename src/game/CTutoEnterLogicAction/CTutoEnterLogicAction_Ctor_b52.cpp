@@ -30,7 +30,7 @@ struct UnkTutoEnterCallbackSet_b52 {
     void* owner;
 };
 
-static inline __attribute__((always_inline)) void InitEmpty_te52(StringPoolEntry** id) {
+static inline void InitEmpty_te52(StringPoolEntry** id) {
     *id = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

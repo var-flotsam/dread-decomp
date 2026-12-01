@@ -106,7 +106,7 @@ void fn_710088fce4(void* self_) {
     self->field_0x440 = 0;
     self->field_0x448 = 0;
     new (&self->field_0x450) CStrId(g_empty_str_id);
-    new (&self->field_0x458) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->field_0x458) CFilePathStrId(g_empty_file_path_id);
     self->field_0x460 = 0;
     self->field_0x468 = 0;
     self->field_0x470 = -1;

@@ -2,10 +2,10 @@
 // (the flag at +0x38), an add cancels a pending removal of the same object or is queued instead.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using UnkHandleVector_lc77fec = base::global::CRntVector<UnkWeakHandle*>;
+using UnkHandleVector_lc77fec = base::global::CRntVector<WeakHandle*>;
 
 // Grows the array to hold at least `capacity` handles.
 void fn_7100864cec(UnkHandleVector_lc77fec* self, u32 capacity);
@@ -18,9 +18,9 @@ struct UnkHandlerList_lc77fec {
     UnkHandleVector_lc77fec pendingRemoves;  // 0x68
 };
 
-static inline UnkWeakTarget* TargetOf(UnkWeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-static inline void Release(UnkWeakHandle* handle) {
+static inline void Release(WeakHandle* handle) {
     if (handle) {
         if (--handle->ref_count == 0)
             handle->vf_0x10();
@@ -28,14 +28,14 @@ static inline void Release(UnkWeakHandle* handle) {
 }
 
 // Copies a handle into a slot, taking a reference to it.
-static inline void Assign(UnkWeakHandle** slot, UnkWeakHandle* handle) {
+static inline void Assign(WeakHandle** slot, WeakHandle* handle) {
     if (handle)
         ++handle->ref_count;
     Release(*slot);
     *slot = handle;
 }
 
-static inline void Append(UnkHandleVector_lc77fec* v, UnkWeakHandle** ref) {
+static inline void Append(UnkHandleVector_lc77fec* v, WeakHandle** ref) {
     u32 n = v->count;
     u32 new_capacity = v->capacity;
     if (new_capacity <= n && v->step != 0)
@@ -44,14 +44,14 @@ static inline void Append(UnkHandleVector_lc77fec* v, UnkWeakHandle** ref) {
         for (;;) {
         }
     fn_7100864cec(v, new_capacity);
-    UnkWeakHandle** slot = &v->data[v->count];
+    WeakHandle** slot = &v->data[v->count];
     *slot = nullptr;
     Assign(slot, *ref);
     ++v->count;
 }
 
-static inline UnkWeakHandle** Find(UnkHandleVector_lc77fec* v, UnkWeakHandle** ref) {
-    UnkWeakHandle** it = v->data;
+static inline WeakHandle** Find(UnkHandleVector_lc77fec* v, WeakHandle** ref) {
+    WeakHandle** it = v->data;
     for (u64 n = v->count; n != 0; --n, ++it) {
         if (TargetOf(*it) == TargetOf(*ref))
             return it;
@@ -73,13 +73,13 @@ static inline void RemoveAt(UnkHandleVector_lc77fec* v, u32 index) {
     }
 }
 
-void fn_7100c77fec(void* self, UnkWeakHandle** ref) {
+void fn_7100c77fec(void* self, WeakHandle** ref) {
     UnkHandlerList_lc77fec* list = static_cast<UnkHandlerList_lc77fec*>(self);
     if (!list->iterating) {
         Append(&list->handlers, ref);
         return;
     }
-    UnkWeakHandle** it = Find(&list->pendingRemoves, ref);
+    WeakHandle** it = Find(&list->pendingRemoves, ref);
     if (it != &list->pendingRemoves.data[list->pendingRemoves.count])
         RemoveAt(&list->pendingRemoves, it - list->pendingRemoves.data);
     else

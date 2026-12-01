@@ -7,7 +7,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU372.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkKeyed {
     u8 pad_0x0[0x30];
@@ -17,7 +17,7 @@ struct UnkKeyed {
 struct UnkEntry_2b3828 {
     u8 pad_0x0[0x128];
     UnkKeyed* field_0x128;
-    UnkWeakHandle* field_0x130;
+    WeakHandle* field_0x130;
     u32 field_0x138;
 };
 
@@ -81,7 +81,7 @@ void fn_71002b3828(UnkOwner_71002b3828* self) {
         UnkWeakTarget* object = fn_7100debbc8(g_unk_7101d47310, &key, &kind);
         if (!object)
             continue;
-        UnkWeakHandle* handle = GetWeakHandle(object);
+        WeakHandle* handle = GetWeakHandle(object);
         AssignRef(&entry->field_0x130, handle);
         void* component = fn_71002b3b84(object);
         if (!component)

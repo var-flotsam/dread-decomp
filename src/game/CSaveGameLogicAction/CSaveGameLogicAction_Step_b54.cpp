@@ -15,7 +15,7 @@
 #include "game/UnkModeFlags.h"
 #include "game/UnkSaveGamePair_b54.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -33,7 +33,7 @@ struct UnkSaveGameStrEntry_b54 {
     };
 };
 
-static inline __attribute__((always_inline)) const char* Text(UnkSaveGameStrEntry_b54* const& id) {
+static inline const char* Text(UnkSaveGameStrEntry_b54* const& id) {
     ++id->uses;
     const char* t = id->text;
     return t ? t : "";
@@ -57,7 +57,7 @@ struct UnkSaveGameAction_b54 {
     base::UnkRefHandle handle;  // 0x58
     bool flag;                  // 0x60
 
-    __attribute__((always_inline)) const char* TargetName() {
+    const char* TargetName() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);

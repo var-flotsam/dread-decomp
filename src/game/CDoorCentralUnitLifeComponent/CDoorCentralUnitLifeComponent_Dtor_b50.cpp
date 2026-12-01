@@ -6,7 +6,7 @@
 // placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU811.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a7e628[];
@@ -37,7 +37,7 @@ struct UnkDoorCentralUnitLife {
     UnkDoorListener listener;  // 0xc28
 };
 
-static inline __attribute__((always_inline)) void Destroy(UnkDoorCentralUnitLife* self) {
+static inline void Destroy(UnkDoorCentralUnitLife* self) {
     self->vtable = &g_unk_7101a7e628[2];
     UnkDoorListener* l = &self->listener;
     l->vtable = &g_unk_7101a22d48[2];

@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusMovementState/CParams.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a879b8[];
@@ -43,7 +43,7 @@ struct UnkSamusParamsValue_A4_b76 {
 };
 
 // As src/game/CSamusHangMovementState/CSamusHangMovementState_Dtor_b49a4.cpp declares it.
-__attribute__((flatten)) void fn_71009b0800(void* object) {
+void fn_71009b0800(void* object) {
     char* self = static_cast<char*>(object);
     base::refl_DtorInlineBase<
         UnkSamusParamsDtor_A4_b76,

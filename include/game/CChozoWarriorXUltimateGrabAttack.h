@@ -14,3 +14,4 @@ void fn_7100489f3c(UnkSelf_7100489ea0* self);
 bool fn_710048a070(UnkSelf_710048a194* self);
 extern void* g_unk_7101a3b438[];
 extern void* g_unk_7101a3b610[];
+extern const u64 g_unk_7101649988 __attribute__((visibility("hidden")));

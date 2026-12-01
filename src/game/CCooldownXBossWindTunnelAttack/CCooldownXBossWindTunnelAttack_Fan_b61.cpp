@@ -36,11 +36,15 @@ struct UnkWindTunnelHandle_b61a2 {
     UnkWindTunnelRef_b61a2* ref;
 };
 // Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49;
+struct UnkZiplineLink_b49 {
+    u8 pad_0x0[0x40];
+};
 struct UnkZiplineLinkTarget_b49;
 
 struct UnkWindTunnelAI_b61a2 {
     virtual const CClass* vf_0x0();
+    u8 pad_0x8[0x15690 - 0x8];
+    UnkZiplineLink_b49 field_0x15690;
 };
 
 struct UnkWindTunnelFan_b61a2 {
@@ -52,7 +56,7 @@ void fn_71004cbaa8(UnkWindTunnelFan_b61a2* self) {
     auto* ai = static_cast<UnkWindTunnelAI_b61a2*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71004cf318()))
         return;
-    UnkWindTunnelRef_b61a2* ref = reinterpret_cast<UnkWindTunnelHandle_b61a2*>(fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(reinterpret_cast<u8*>(ai) + 0x15690)))->ref;
+    UnkWindTunnelRef_b61a2* ref = reinterpret_cast<UnkWindTunnelHandle_b61a2*>(fn_71003b0c4c(&ai->field_0x15690))->ref;
     if (!ref)
         return;
     UnkWindTunnelEntity_b61a2* entity = ref->entity;

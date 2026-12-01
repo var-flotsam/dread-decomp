@@ -13,7 +13,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::ReflectedObject;
 
@@ -89,7 +89,7 @@ void fn_710116a168(void* target, void* key);
 // The damage request (0x100 bytes): its source handle at +0x8.
 struct UnkDamageRequest_b0119 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x11];
     bool field_0x21;
     u8 pad_0x22[0x7];
@@ -187,7 +187,7 @@ void fn_7100a45ac4(UnkCharClassDamageTrigger_b0119* self, f32 dt) {
     if (!target || target->field_0x349)
         return;
     self->vf_0x1f8(player);
-    UnkWeakHandle* source = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner));
+    WeakHandle* source = fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner));
     UnkDamageRequest_b0119* own = &self->request;
     AssignRef(&own->source, source);
     UnkDamageRequest_b0119 request(*own);

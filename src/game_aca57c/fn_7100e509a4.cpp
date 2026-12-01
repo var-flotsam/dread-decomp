@@ -43,7 +43,7 @@ struct UnkU16Array_e509a4 {
     base::IAllocator* allocator;
 
     // Takes the settings, reserves the source's capacity and copies the elements.
-    __attribute__((always_inline)) UnkU16Array_e509a4(const UnkU16Array_e509a4& other)
+    UnkU16Array_e509a4(const UnkU16Array_e509a4& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
@@ -112,7 +112,7 @@ void fn_7100e5190c(UnkRecord80_7100e509a4* self, const UnkRecord80_7100e509a4& o
 // Move-assignment of an array of plain values: unless assigning to itself, takes over the other's
 // array and settings (the old storage is not freed) and leaves the other empty.
 template <class A>
-__attribute__((always_inline)) static inline void MoveAssign(A* self, A* other) {
+static inline void MoveAssign(A* self, A* other) {
     if (self != other) {
         self->count = 0;
         self->allocator = other->allocator;

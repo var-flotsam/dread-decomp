@@ -13,7 +13,9 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU57.h"
+#include "reflected/CCharClassSetAnimStateTrack.h"
 #include "types.h"
+#include "game/CAttack.h"
 
 struct UnkAttackTarget_A2_b68;
 
@@ -185,21 +187,6 @@ static inline const CRntString* UseText(UnkIdText_b0086* const* id) {
     return &(*id)->text;
 }
 
-// A string id as this function returns it (CStrId's layout and mangling-neutral return): built from a
-// string (fn_7100000850) or copied from another id.
-struct UnkAttackStrId_b0086 {
-    StringPoolEntry* data;
-
-    explicit UnkAttackStrId_b0086(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    explicit UnkAttackStrId_b0086(const CStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkAttackStrId_b0086() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
-
 struct UnkAttackOwner3_b0086 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;
@@ -216,14 +203,12 @@ struct UnkAttack3_b0086 {
     }
 };
 
-struct UnkGoliathXSlamAttack_b58a3;
-
 // The attack's animation id: the name vf_0xb0 gives followed by the sources of the owner's
 // CCharClassSetAnimStateTrack record, as a string id; the empty id without a target.
-UnkAttackStrId_b0086 CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner) {
+CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* attack, UnkActor* owner) {
     UnkAttack3_b0086* self = reinterpret_cast<UnkAttack3_b0086*>(attack);
     if (!self->target)
-        return UnkAttackStrId_b0086(base::global::CStrId::Empty());
+        return base::global::CStrId::Empty();
     const CRntString* name = UseText(self->vf_0xb0());
     UnkInlineString_b0086 str;
     CRntString_Assign(str.Str(), name);
@@ -233,8 +218,9 @@ UnkAttackStrId_b0086 CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* at
     query.value = -1.0f;
     fn_710117b08c(self->owner->animation, &query);
     if (query.result)
-        CRntString_Append(str.Str(), UseText(reinterpret_cast<UnkIdText_b0086* const*>(&query.result->sources)));
-    return UnkAttackStrId_b0086(*str.Str());
+        CRntString_Append(str.Str(), UseText(reinterpret_cast<UnkIdText_b0086* const*>(
+                                         &static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState)));
+    return CStrId(*str.Str(), true);
 }
 
 struct UnkIdHash_b0086 {

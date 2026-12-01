@@ -11,7 +11,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
@@ -30,10 +29,10 @@ struct UnkCrouchTrackParams_ovb0131 {
     u32 flags;
     u32 mask;
 
-    __attribute__((always_inline)) UnkCrouchTrackParams_ovb0131(UnkCrouchTrackTime_ovb0131 time_,
-                                                                UnkCrouchTrackBlend_ovb0131 blend_, u32 mask_)
+    UnkCrouchTrackParams_ovb0131(UnkCrouchTrackTime_ovb0131 time_,
+                                 UnkCrouchTrackBlend_ovb0131 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    __attribute__((always_inline)) UnkCrouchTrackParams_ovb0131()
+    UnkCrouchTrackParams_ovb0131()
         : UnkCrouchTrackParams_ovb0131(reinterpret_cast<const UnkCrouchTrackTime_ovb0131&>(g_unk_710164b958),
                                        reinterpret_cast<const UnkCrouchTrackBlend_ovb0131&>(g_unk_7172769740),
                                        base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
@@ -41,7 +40,7 @@ struct UnkCrouchTrackParams_ovb0131 {
 
 struct UnkCrouchParamsVtable_ovb0131 {
     void* vtable;
-    __attribute__((always_inline)) UnkCrouchParamsVtable_ovb0131() { vtable = g_unk_7101a22cb8 + 2; }
+    UnkCrouchParamsVtable_ovb0131() { vtable = g_unk_7101a22cb8 + 2; }
 };
 
 struct UnkCrouchRequest_ovb0131 : UnkCrouchParamsVtable_ovb0131 {
@@ -51,7 +50,7 @@ struct UnkCrouchRequest_ovb0131 : UnkCrouchParamsVtable_ovb0131 {
     u32 field_0x40;
     u32 field_0x44;
 
-    __attribute__((always_inline)) UnkCrouchRequest_ovb0131() {
+    UnkCrouchRequest_ovb0131() {
         field_0x38 = 3;
         __builtin_memset(&field_0x3c, 0, 8);
         field_0x44 = 0;

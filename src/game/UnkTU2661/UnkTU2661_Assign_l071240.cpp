@@ -8,7 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/sound/UnkSoundHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -109,7 +109,7 @@ struct UnkVec3_l071240 {
 
 // A weak reference: assigning takes the weak handle of what the other one refers to.
 struct UnkWeakRef_l071240 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkWeakRef_l071240& operator=(const UnkWeakRef_l071240& other);
 };

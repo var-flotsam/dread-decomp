@@ -45,11 +45,10 @@ struct UnkPathIterValue_A6_b75 {
     };
     s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
 
-    __attribute__((always_inline)) ~UnkPathIterValue_A6_b75() {
-        if (state == 2) {
-        } else if (state == 1) {
+    ~UnkPathIterValue_A6_b75() {
+        if (state == 1) {
             value.~Value();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
@@ -62,7 +61,7 @@ struct UnkPathIter_A6_b75 {
     Elem* element;
     UnkPathIterValue_A6_b75<Elem> current;
 
-    __attribute__((always_inline)) UnkPathIter_A6_b75(u64 index, Elem* element) : index(index), element(element) {
+    inline UnkPathIter_A6_b75(u64 index, Elem* element) : index(index), element(element) {
         current.state = 0;
         if (element) {
             current.state = 2;
@@ -71,7 +70,7 @@ struct UnkPathIter_A6_b75 {
         }
     }
 
-    __attribute__((always_inline)) UnkPathIter_A6_b75& operator=(const UnkPathIter_A6_b75& other) {
+    inline UnkPathIter_A6_b75& operator=(const UnkPathIter_A6_b75& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;

@@ -37,7 +37,7 @@ struct UnkRumbleParams_l07f820 {
     bool field_0x41;
 
     UnkRumbleParams_l07f820()
-        : path(g_unk_7101d470e8), field_0x8(0), field_0x10(0x7fffffff),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff),
           field_0x14(reinterpret_cast<const UnkRumbleWords_l07f820&>(g_unk_710164779c)), field_0x20(0),
           field_0x28(1.0f), field_0x2c(1.0f), field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}

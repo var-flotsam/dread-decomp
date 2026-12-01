@@ -94,7 +94,7 @@ struct UnkIter {
     UnkIterValue current;
 
     UnkIter(u32 index, UnkCallbackSetElem* element);
-    __attribute__((always_inline)) UnkIter& operator=(const UnkIter& other) {
+    inline UnkIter& operator=(const UnkIter& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;
@@ -208,7 +208,7 @@ struct UnkCallbackSetVector {
 };
 
 template <void (*Sync)(void*)>
-static inline __attribute__((always_inline)) void Begin(const UnkCallbackSetVector* v, UnkIter<Sync>* out) {
+static inline void Begin(const UnkCallbackSetVector* v, UnkIter<Sync>* out) {
     *out = UnkIter<Sync>(0, v->data);
 }
 

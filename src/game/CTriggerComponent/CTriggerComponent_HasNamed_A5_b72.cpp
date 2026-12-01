@@ -40,13 +40,13 @@ struct UnkTriggerList_A5_b72 {
 #pragma pack(pop)
 static_assert(sizeof(UnkTriggerRecord_A5_b72) == 0x18, "record");
 
-static inline __attribute__((always_inline)) UnkTriggerRecord_A5_b72* Find_A5_b72(
+static inline UnkTriggerRecord_A5_b72* Find_A5_b72(
     UnkTriggerRecord_A5_b72* it, UnkTriggerRecord_A5_b72* end, const base::global::CRntString& key) {
     for (; it != end; ++it) {
         if (UnkTriggerObj_A5_b72* obj = it->obj) {
             if (UnkTriggerInner_A5_b72* inner = obj->inner) {
                 ++*reinterpret_cast<UnkAliasS32_A5_b72*>(&inner->target->visits);
-                if (inner->target->key == *(volatile s64*)&key.key)
+                if (inner->target->key == key.key)
                     break;
             }
         }

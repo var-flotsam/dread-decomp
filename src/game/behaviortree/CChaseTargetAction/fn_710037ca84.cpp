@@ -2,6 +2,7 @@
 // few flags and sentinel values (-1 for an index and a float pair) and finishes in fn_7100023854.
 #include "base/core/CBaseObject.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/behaviortree/CChaseTargetAction.h"
 #include "types.h"
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
@@ -12,7 +13,6 @@ struct UnkNode {
     void** vtable;
 };
 
-extern void* g_unk_7101a25a60[];
 
 template <class T>
 static inline void St(UnkNode* self, u32 off, T value) {
@@ -47,5 +47,5 @@ void fn_710037ca84(UnkNode* self) {
     St<u64>(self, 0xc8, 0xbf80000000000000ull);
     St<u64>(self, 0xd0, 0);
     St<u32>(self, 0xd8, 0);
-    fn_7100023854(self);
+    CBaseObject_ApplyDefaultValues(self);
 }

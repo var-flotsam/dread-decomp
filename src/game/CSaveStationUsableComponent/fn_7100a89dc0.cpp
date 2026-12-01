@@ -10,7 +10,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "game/sound/UnkSoundHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -43,7 +43,7 @@ struct UnkSaveStation_la89dc0 {
     u8 pad_0x18[0x18];
     UnkEntityWithSound* entity;  // 0x30
     u8 pad_0x38[0xb0];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x450];
     UnkSoundHandle sound;  // 0x540
     u8 pad_0x550[0x8];

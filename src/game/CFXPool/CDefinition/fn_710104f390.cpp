@@ -18,7 +18,7 @@ struct UnkFxDefIterValue {
     };
     s32 state;
 
-    __attribute__((always_inline)) void* Get() { return state == 2 ? ref : value; }
+    void* Get() { return state == 2 ? ref : value; }
 };
 
 struct UnkFxDefArgument {
@@ -26,7 +26,7 @@ struct UnkFxDefArgument {
     UnkFxDefIterValue* field_0x8;
 };
 
-__attribute__((always_inline)) static inline UnkReflValue GetDefinition(UnkFxDefArgument* argument) {
+inline static inline UnkReflValue GetDefinition(UnkFxDefArgument* argument) {
     void* def = argument->field_0x8->Get();
     fn_710104d52c();
     UnkReflValue result;

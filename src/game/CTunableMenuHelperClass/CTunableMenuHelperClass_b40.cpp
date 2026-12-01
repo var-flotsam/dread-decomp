@@ -8,7 +8,7 @@ using base::reflection::UnkReflValue;
 
 void CTunableMenuHelperClass_SetIdPairAndFlag(char* self, void* a, void* b);
 
-static inline __attribute__((always_inline)) void* ArgPtr_b40a3(UnkReflValue* arg) {
+static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)

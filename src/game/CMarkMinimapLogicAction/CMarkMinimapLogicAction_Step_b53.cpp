@@ -9,7 +9,7 @@
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2566.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;
@@ -27,7 +27,7 @@ struct UnkMarkMinimapRef_b53 {
     base::UnkRefHandle handle;
 
     // The referenced actor's tracked component's +0x30 object, or null.
-    __attribute__((always_inline)) void* Resolve() {
+    void* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);

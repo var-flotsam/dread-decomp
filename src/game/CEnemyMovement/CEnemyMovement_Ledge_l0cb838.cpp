@@ -3,7 +3,7 @@
 // `slot`: unregisters it from the old list, then registers it with the new one unless already there.
 // Names and layouts are placeholders.
 #include "base/UnkSList.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLedgeListenersTag_l0cb838;

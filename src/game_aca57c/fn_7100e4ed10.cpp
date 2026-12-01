@@ -40,7 +40,7 @@ struct UnkRecordIdArray {
 };
 
 template <class Record>
-__attribute__((always_inline)) static inline void Clear(UnkRecordIdArray<Record>* self) {
+static inline void Clear(UnkRecordIdArray<Record>* self) {
     if (self->ids) {
         for (u64 i = 0; i < self->count; ++i)
             self->ids[i].~UnkStrIdTwoStep();

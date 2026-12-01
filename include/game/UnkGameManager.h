@@ -14,7 +14,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The object behind +0x608: its +0x820 is the collision tracker that fn_7100d59994,
@@ -236,3 +236,7 @@ void fn_7100de9540(UnkGameManager* manager, const u64* id, UnkWeakTarget* object
 // The list of the objects registered under `*id`, or an empty one when no object is
 // (src/game/CGameManager.cpp).
 UnkGameManagerIdList* fn_7100de94cc(UnkGameManager* self, const u64* id);
+
+// Whether every archive flag of `scenario` is set, read from the manager's second blackboard
+// (src/game/CPickableItemComponent/CPickableItemComponent_ArchiveLocked_l9d2dc0.cpp).
+bool fn_71009d2dc0(const base::global::CStrId& scenario);

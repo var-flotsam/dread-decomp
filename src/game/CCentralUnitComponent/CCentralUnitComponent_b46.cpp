@@ -18,7 +18,10 @@
 struct lua_State;
 
 struct UnkWeakTarget;
-struct UnkDoorLock;
+struct UnkDoorLock {
+    u8 pad_0x0[0x30];
+    void* field_0x30;
+};
 struct UnkEntityState;
 
 using UnkRef = base::UnkRefPtrMember;
@@ -60,7 +63,7 @@ u32 fn_7100776248(UnkCentralUnit_b46a2* self) {
             asm("" : "+r"(target));
             UnkWeakTarget* entity = target->field_0x10;
             if (UnkDoorLock* door = fn_71002af860(entity)) {
-                if (UnkCentralUnitDoor_b46a2* d = fn_71004056fc(*reinterpret_cast<void**>(reinterpret_cast<char*>(door) + 0x30)))
+                if (UnkCentralUnitDoor_b46a2* d = fn_71004056fc(door->field_0x30))
                     fn_71008ca700(d, 1);
             }
         }

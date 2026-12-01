@@ -5,10 +5,10 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/CHearingSensor.h"
 #include "types.h"
 
 extern char g_unk_7101caa330[];  // the holder's base vtable
-extern char g_unk_7101caa308[];  // the holder's vtable
 
 struct UnkHearingShared_b0129 {
     virtual ~UnkHearingShared_b0129();
@@ -25,7 +25,7 @@ struct UnkHearingHolder_b0129 {
     u32 value;
     UnkHearingShared_b0129* shared;
 
-    __attribute__((always_inline)) UnkHearingHolder_b0129(const UnkHearingHolder_b0129& other) {
+    UnkHearingHolder_b0129(const UnkHearingHolder_b0129& other) {
         vtable = g_unk_7101caa330 + 0x10;
         value = other.value;
         vtable = g_unk_7101caa308 + 0x10;

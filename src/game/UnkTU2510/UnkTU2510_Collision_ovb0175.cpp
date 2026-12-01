@@ -19,9 +19,10 @@
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVisitResult_b0040.h"
+#include "game/UnkWeakRefAt.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkBvhTree.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 #include "game/UnkTU2510.h"
@@ -466,7 +467,6 @@ UnkColliderResult fn_7100d57ab4(UnkCollider* a, UnkCollider* b, void* c, u32 d) 
 
 template <u32 Offset>
 struct UnkWeakRefAt;
-void SetWeakRefAt0ToObjectHandle(UnkWeakRefAt<0>* self, UnkWeakTarget* other);
 struct UnkWeakTargetSlot_A5_b63;  // src/game/CMeleeComponent/CMeleeComponent_WeakSet_A5_b63.cpp
 void fn_710092f0b4(UnkWeakTargetSlot_A5_b63* self, UnkWeakTarget* target);
 
@@ -598,7 +598,7 @@ struct UnkTree_c96c {
 };
 #pragma pack(pop)
 
-__attribute__((flatten)) void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id, u32 mask) {
+void fn_7100d5c96c(UnkTree_c96c* self, const CStrId* id, u32 mask) {
     UnkTreeSub_c96c* base = reinterpret_cast<UnkTreeSub_c96c*>(self->subs);
     u32 n = self->subCount;
     UnkTreeSub_c96c* sub = base + n;

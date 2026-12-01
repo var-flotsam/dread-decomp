@@ -60,7 +60,7 @@ void fn_7100fa4eb8(void* dst, void* src) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101cab428 + 0x10);
     new (&self->field_0x10) CStrId(g_empty_str_id);
     new (&self->field_0x18) CStrId(g_empty_str_id);
-    new (&self->field_0x20) CFilePathStrId(g_unk_7101d470e8);
+    new (&self->field_0x20) CFilePathStrId(g_empty_file_path_id);
     new (&self->field_0x28) CStrId(g_empty_str_id);
     MakeEmpty(&self->field_0x30);
     MakeEmpty(&self->field_0x38);

@@ -64,7 +64,7 @@ struct UnkSabotoruRequest_b69a4 {
 };
 
 // Sets the direction from the projection of a 3D one.
-static inline __attribute__((always_inline)) void SetDirection_b69a4(UnkSabotoruRequest_b69a4* request,
+static inline void SetDirection_b69a4(UnkSabotoruRequest_b69a4* request,
                                                                       const base::math::CVector3D* v) {
     base::math::CVector2D direction;
     fn_710007b430(&direction, v);

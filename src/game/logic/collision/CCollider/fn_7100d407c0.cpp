@@ -4,18 +4,8 @@
 // old one. Two array types (one Reserve each) have two Insert copies each.
 #include "base/global/CRntVector.h"
 #include "game/UnkTU432.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// A reference-counted object released through vf_0x10. The count is a union member (no
-// type-based alias info: the original reloads the slots after the count changes).
-struct UnkRefObject {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    union {
-        s32 ref_count;
-    };
-};
 
 struct UnkRefPtr {
     UnkRefObject* ptr = nullptr;
@@ -86,7 +76,7 @@ __attribute__((always_inline)) static inline void Insert(UnkSlotArray<Tag>* self
 // Copy-assignment: releases the elements, reserves the source's capacity and appends each
 // source element.
 template <class Tag, void (*Reserve)(UnkSlotArray<Tag>*, u32)>
-__attribute__((always_inline)) static inline UnkSlotArray<Tag>* Assign(UnkSlotArray<Tag>* self,
+static inline UnkSlotArray<Tag>* Assign(UnkSlotArray<Tag>* self,
                                                                          const UnkSlotArray<Tag>& other) {
     if (self == &other)
         return self;

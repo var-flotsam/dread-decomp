@@ -8,3 +8,5 @@
 struct UnkHydrogigaAttack_b63a3;
 void fn_71005b2c58(void* self);
 bool fn_71005b2ec4(UnkHydrogigaAttack_b63a3* self, void* arg, u32 mode);
+extern void* g_unk_7101a504d0[];  // CHydrogigaAttack's vtable
+extern void* g_unk_7101a505c8[];  // CHydrogigaBraidAttack's vtable

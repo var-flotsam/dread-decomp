@@ -81,16 +81,193 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(hits, [(3, "inlining", "Tip::(member)"), (6, "inlining", "fn_7100000100")])
 
     def test_the_string_id_tag_is_found_in_the_headers(self):
-        self.assertIn("StrIdInline", fakematch.header_tags())
+        self.assertEqual(fakematch.header_tags().get("StrIdInline"), "inlining")
+
+    def test_tags_of_a_header_s_explicit_specializations(self):
+        header = ("struct Pick {};\nstruct Other {};\nstruct Id {\n    template <class Tag>\n"
+                  "    Id(Tag, const Id& other);\n};\n"
+                  "template <>\ninline Id::Id(Pick, const Id& other) : p(other.p) {}\n"
+                  "template <> struct Traits<Other> {};\n"
+                  "inline void Plain(Other o) {}\n")
+        self.assertEqual(fakematch.form_tags([header]), {"Pick"})
+        self.assertEqual(fakematch.inline_tags([header]), set())
+
+    def test_building_a_form_tag_is_a_tag_hit(self):
+        src = ("struct Desc {\n    Id id;\n    template <class... T>\n"
+               "    explicit Desc(T... t) : id(t..., Empty()) {}\n};\n"
+               "void fn_7100000100() {\n    Desc d(Pick{});\n}\n"
+               "void fn_7100000200() {\n    Desc d;\n}\n"
+               "void fn_7100000300() {\n    Id a(Inline(), \"a\");\n}\n")
+        hits = [(h.line, h.kind, h.function) for h in
+                fakematch.scan_text("x.cpp", src, {"Pick": "tag", "Inline": "inlining"})]
+        self.assertEqual(hits, [(7, "tag", "fn_7100000100"), (13, "inlining", "fn_7100000300")])
+
+    def test_the_sound_path_copy_tag_is_found_in_the_headers(self):
+        self.assertEqual(fakematch.header_tags().get("UnkCopyByPointer"), "tag")
 
     def test_an_inlining_attribute_steers_the_headline(self):
         import progress
         self.assertIn("inlining", progress.STEERING)
+        self.assertIn("tag", progress.STEERING)
+
+    def test_union_kinds(self):
+        steer = ["s32 ref_count;", "CStrId id;", "void* object; u64 raw;", "A* owner; B* weak_owner;",
+                 "u32 a, b;", "void (*fn)(void*);", "CStrId id; Slot() {} ~Slot() { id.~CStrId(); }",
+                 "bool empty; u8 shown;"]
+        honest = ["u64 key; const u64* key_ref;", "f32 f; u32 u;", "u8 inline_data[8]; u8* data;",
+                  "Value value; Ref ref;", "u32 flags; u8 kinds;", "struct { u32 a; u32 b; } pair; u64 raw;", ""]
+        for body in steer:
+            self.assertTrue(fakematch.union_steers(fakematch.union_members(body)), body)
+        for body in honest:
+            self.assertFalse(fakematch.union_steers(fakematch.union_members(body)), body)
+
+    def test_a_union_in_a_function(self):
+        src = "void fn_7100000100(Foo* f) {\n    if (f) {\n        union {\n            CStrId id;\n        } t;\n    }\n}\n"
+        self.assertEqual(kinds(src), [(3, "union", "fn_7100000100")])
+
+    def test_a_union_in_a_type_steers_the_functions_that_reach_it(self):
+        src = ("struct Entry {\n    union {\n        s32 ref_count;\n    };\n    s32 plain;\n"
+               "    void Drop() { --ref_count; }\n};\n"
+               "struct Other {\n    s32 ref_count;\n};\n"
+               "union Slot {\n    Entry* p;\n};\n"
+               "void fn_7100000100(Entry* e) {\n    if (--e->ref_count == 0)\n        Free(e);\n}\n"
+               "void fn_7100000200(Entry* e) {\n    e->plain = 0;\n}\n"
+               "void fn_7100000300(Other* o) {\n    --o->ref_count;\n}\n"
+               "void fn_7100000400(Slot* s) {\n    Use(s);\n}\n"
+               "s32 Entry::Count() const {\n    return ref_count;\n}\n"
+               "A::A() : id{}, b(2) {\n    union {\n        CStrId id;\n    };\n}\n")
+        self.assertEqual(kinds(src), [(2, "union", "Entry::(member)"), (6, "union", "Drop"),
+                                      (11, "union", "Slot::(member)"), (15, "union", "fn_7100000100"),
+                                      (24, "union", "fn_7100000400"),   # not fn_7100000300: Other's own
+                                      (28, "union", "Entry::Count"), (31, "union", "A::A")])
+
+    def test_a_union_reached_through_a_declared_pointer(self):
+        src = ("struct Counted {\n    union {\n        s32 ref_count;\n    };\n};\n"
+               "struct Holder {\n    Counted* counted;\n    Entry* id;\n"
+               "    void Ref() { ++id->ref_count; }\n    void Drop() { --counted->ref_count; }\n};\n")
+        self.assertEqual(kinds(src), [(2, "union", "Counted::(member)"), (10, "union", "Drop")])
+
+    def test_a_steering_form_in_an_inline_helper_steers_its_callers(self):
+        src = ("static inline u32 Peek(Foo* f) {\n    volatile u32 k = f->kind;\n    return k;\n}\n"
+               "u32 Plain(Foo* f) {\n    volatile u32 k = f->kind;\n    return k;\n}\n"
+               "void fn_7100000100(Foo* f) {\n    Use(Peek(f));\n}\n"
+               "void fn_7100000200(Foo* f) {\n    Use(Plain(f));\n}\n"
+               "inline u32 Twice(Foo* f) { return Peek(f) + 1; }\n"
+               "void fn_7100000300(Foo* f) {\n    Use(Twice(f));\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(2, "volatile", "Peek", None), (6, "volatile", "Plain", None),
+                                (10, "volatile", "fn_7100000100", "Peek"),   # not fn_7100000200: Plain is no helper
+                                (15, "volatile", "Twice", "Peek"), (17, "volatile", "fn_7100000300", "Twice")])
+
+    def test_an_operator_helper_is_called_by_an_assignment_to_its_type(self):
+        src = ("struct View {\n    char* copy;\n    union {\n        s32 ref_count;\n    };\n};\n"
+               "struct Element {\n    View* counted;\n"
+               "    Element& operator=(const Element& o) {\n        Assign(o);\n        return *this;\n    }\n"
+               "    void Assign(const Element& o) { --counted->ref_count; }\n};\n"
+               "typedef Pair<Element, u32> ElementValue;\n"
+               "void fn_7100000100(ElementValue* self, const ElementValue* o) {\n    self->Get() = o->value;\n}\n"
+               "void fn_7100000200(ElementValue* self, Element* e) {\n    Element* p = e;\n    self->count = 1;\n}\n"
+               "void fn_7100000300(Element* a, const Element& b) {\n    *a = b;\n}\n")
+        hits = [(h.line, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set()) if h.kind == "union"]
+        self.assertEqual(hits, [(3, "View::(member)", None), (10, "operator=", "Assign"), (13, "Assign", None),
+                                (17, "fn_7100000100", "operator="), (24, "fn_7100000300", "operator=")])
+
+    def test_an_assignment_to_a_container_of_the_type_is_not_the_operator(self):
+        src = ("struct Element {\n    union {\n        s32 ref_count;\n    };\n"
+               "    Element& operator=(const Element& o) {\n        ref_count = o.ref_count;\n        return *this;\n    }\n};\n"
+               "typedef Vector<Element> Elements;\n"
+               "typedef Element Item;\n"
+               "Elements* fn_7100000100(Elements* v, Elements* o) { return &(*v = static_cast<Elements&&>(*o)); }\n"
+               "void fn_7100000200(Item* a, const Element& b) {\n    *a = b;\n}\n")
+        hits = [(h.line, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set()) if h.kind == "union"]
+        self.assertEqual(hits, [(2, "Element::(member)", None), (6, "operator=", None),
+                                (14, "fn_7100000200", "operator=")])   # not fn_7100000100: Vector's own operator=
+
+    def test_aliases_of_a_type(self):
+        code = ("using A = ns::Element;\ntypedef const A B;\ntypedef Vector<Element> C;\nusing D = Element*;\n"
+                "typedef struct Element E;\n")
+        self.assertEqual(fakematch.aliases_of(code, "Element"), {"Element", "A", "B", "E"})
+
+    def test_a_constructor_helper_is_called_by_building_one(self):
+        src = ("struct Slot {\n    u32 v;\n    Slot(void* p) : v(*(u32*)((char*)p + 8)) {}\n};\n"
+               "void fn_7100000100(void* p) {\n    Slot s(p);\n    Use(s);\n}\n"
+               "void fn_7100000200(Slot* s) {\n    Use(s);\n}\n")
+        hits = [(h.line, h.kind, h.function, h.via) for h in fakematch.scan_text("x.cpp", src, set())]
+        self.assertEqual(hits, [(3, "offset-cast", "Slot::(member)", None),
+                                (6, "offset-cast", "fn_7100000100", "Slot")])
+
+    def test_a_helper_in_a_file_local_header(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "src" / "game").mkdir(parents=True)
+            (root / "include").mkdir()
+            (root / "src" / "game" / "Local.h").write_text(
+                "#pragma once\ninline void Touch(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n")
+            (root / "include" / "Shared.h").write_text(
+                "#pragma once\ninline void Other(u64 n) {\n    // keeps n live\n    asm(\"\" : \"+r\"(n));\n}\n")
+            src = ("#include \"Local.h\"\n#include \"Shared.h\"\n"
+                   "void fn_7100000100(u64 n) {\n    Touch(n);\n}\n"
+                   "void fn_7100000200(u64 n) {\n    Other(n);\n}\n")
+            old, fakematch.ROOT = fakematch.ROOT, root
+            fakematch._LOCAL_HELPERS.clear()
+            try:
+                hits = [(h.line, h.kind, h.function, h.via)
+                        for h in fakematch.scan_text("src/game/a.cpp", src, set())]
+            finally:
+                fakematch.ROOT = old
+                fakematch._LOCAL_HELPERS.clear()
+        self.assertEqual(hits, [(4, "barrier", "fn_7100000100", "Touch")])
+
+    def test_a_union_steers_the_headline(self):
+        import progress
+        self.assertIn("union", progress.STEERING)
 
     def test_attribute_before_the_name(self):
         src = ("__attribute__((visibility(\"hidden\"))) void fn_7100000100(void* p) {\n"
                "    *(u8*)((u8*)p + 3) = 0;\n}\n")
         self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])
+
+
+class InliningRemoval(unittest.TestCase):
+    TEXT = ("// keeps __attribute__((noinline)) in a comment\n"
+            "static inline __attribute__((always_inline)) u32 Peek(Foo* f) { return f->a; }\n"
+            "__attribute__((noinline))\n"
+            "void fn_7100000100(Foo* f) {\n    Use(Peek(f));\n}\n"
+            "void fn_7100000200(Foo* f) __attribute__((flatten));\n"
+            "[[gnu::always_inline]] void Poke(Foo* f) { f->a = 0; }\n")
+
+    def edits(self, hint=False):
+        found = fakematch.inlining_attributes(self.TEXT)
+        return [fakematch.without_attribute(self.TEXT, s, e, hint).split("\n") for s, e, _ in found]
+
+    def test_attributes_found_outside_comments(self):
+        found = fakematch.inlining_attributes(self.TEXT)
+        self.assertEqual([w for _, _, w in found], ["always_inline", "noinline", "flatten", "always_inline"])
+        self.assertEqual([self.TEXT[:s].count("\n") + 1 for s, _, _ in found], [2, 3, 7, 8])
+
+    def test_each_edit(self):
+        inline, alone, after, gnu = self.edits()
+        self.assertEqual(inline[1], "static inline u32 Peek(Foo* f) { return f->a; }")
+        self.assertEqual(alone[2], "void fn_7100000100(Foo* f) {")   # its line goes
+        self.assertEqual(len(alone), len(self.TEXT.split("\n")) - 1)
+        self.assertEqual(after[6], "void fn_7100000200(Foo* f);")
+        self.assertEqual(gnu[7], "void Poke(Foo* f) { f->a = 0; }")
+        self.assertEqual(fakematch.inlining_attributes("\n".join(gnu)), fakematch.inlining_attributes(self.TEXT)[:3])
+
+    def test_continuation_lines_move_with_the_parenthesis(self):
+        text = ("static inline __attribute__((always_inline)) void Move(Foo* dst,\n"
+                + " " * 55 + "Foo* src) {\n"
+                "    Use(dst, src);\n}\n")
+        (s, e, _), = fakematch.inlining_attributes(text)
+        self.assertEqual(fakematch.without_attribute(text, s, e),
+                         "static inline void Move(Foo* dst,\n                        Foo* src) {\n    Use(dst, src);\n}\n")
+
+    def test_the_inline_hint(self):
+        self.assertEqual(self.edits(hint=True)[3][7], "inline void Poke(Foo* f) { f->a = 0; }")
+        found = fakematch.inlining_attributes(self.TEXT)
+        self.assertEqual([fakematch.needs_hint(self.TEXT, s) for s, _, _ in found], [False, True, True, True])
 
 
 class BarrierRemoval(unittest.TestCase):

@@ -84,7 +84,7 @@ struct UnkSpriteGridReset_ovb0043 {
 void fn_71011fcc54(UnkSpriteGridReset_ovb0043* self) {
     fn_71011cd4b4(self);
     CFilePathStrId* path = &self->path;
-    const CFilePathStrId* value = &g_unk_7101d470e8;
+    const CFilePathStrId* value = &g_empty_file_path_id;
     if (path->data != value->data) {
         StringPoolEntry* d = value->data;
         StringPool* pool = g_file_path_pool;

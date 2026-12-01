@@ -8,7 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern u64 g_unk_710164afd8;
@@ -17,7 +17,7 @@ extern u64 g_unk_710164afe8;
 extern u64 g_unk_710164aff0;
 
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, UnkWeakHandle** out);
+void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 
 struct UnkBeamDoorLife_l8ace98;
 void fn_71008ad2b8(UnkBeamDoorLife_l8ace98* self);
@@ -46,7 +46,7 @@ struct UnkBeamDoorListener_l8ace98 {
     void** vtable;
     UnkBeamDoorLife_l8ace98* context;             // 0x8
     void (*callback)(UnkBeamDoorLife_l8ace98*);   // 0x10
-    UnkWeakHandle* link;                          // 0x18
+    WeakHandle* link;                          // 0x18
 };
 
 struct UnkBeamDoorLife_l8ace98 {
@@ -101,17 +101,17 @@ u32 fn_71008ace98(UnkBeamDoorLife_l8ace98* self, const UnkBeamHit_l8ace98* hit) 
             if (timeline) {
                 self->listener.context = self;
                 self->listener.callback = fn_71008ad2b8;
-                if (UnkWeakHandle* link = self->listener.link) {
+                if (WeakHandle* link = self->listener.link) {
                     if (UnkWeakTarget* target = link->target)
                         fn_7100a2d4d0(target, &self->listener);
-                    if (UnkWeakHandle* p = self->listener.link) {
+                    if (WeakHandle* p = self->listener.link) {
                         if (--p->ref_count == 0)
                             p->vf_0x10();
                         self->listener.link = nullptr;
                     }
                 }
                 fn_710082efe8(timeline, &self->listener.link);
-                UnkWeakHandle* link = self->listener.link;
+                WeakHandle* link = self->listener.link;
                 fn_7100a2d4c8(link ? link->target : nullptr, &self->listener);
             }
             fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->last_hit),

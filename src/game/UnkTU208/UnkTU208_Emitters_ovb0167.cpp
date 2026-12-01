@@ -92,7 +92,7 @@ void fn_710016c038(UnkEmitter2_ovb0167* self, UnkOwner_ovb0167* owner, void* arg
     EnsureEntries(owner);
     self->vtable = g_unk_7101a1d998 + 0x10;
     self->field_0x20 = nullptr;
-    __builtin_memset(&self->field_0x18, 0, 8);
+    self->field_0x18 = nullptr;
     self->field_0x10 = arg;
     u8* scene = reinterpret_cast<u8*>(self->owner->scene);
     self->field_0x18 = reinterpret_cast<UnkOwner_ovb0167*>(scene + 0x90);

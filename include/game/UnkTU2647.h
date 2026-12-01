@@ -13,3 +13,4 @@ void fn_710103a240(UnkPathIdListPair_710103a240* self, const UnkPathIdListPair_7
 void fn_7101037bc0(UnkSoundDef* self, UnkInlineSoundDesc* out, f32* scales, u32 index);
 void fn_71010372dc(void* items, const void* other_items);
 extern char g_unk_7101cac748[];
+extern u32 g_unk_710164c2d4[16];

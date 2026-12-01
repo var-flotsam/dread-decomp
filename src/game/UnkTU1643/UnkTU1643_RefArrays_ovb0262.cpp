@@ -39,7 +39,7 @@ struct UnkHolder_ovb0262a {
     UnkRefArray_ovb0262a c;  // 0x68
 };
 
-__attribute__((noinline)) void fn_7100ae01d0(UnkHolder_ovb0262a* self) {
+void fn_7100ae01d0(UnkHolder_ovb0262a* self) {
     self->c.Free();
     self->b.Free();
     self->a.Free();

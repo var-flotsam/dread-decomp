@@ -6,7 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 template <u32 IdOffset>
@@ -28,7 +28,7 @@ struct UnkWakeUpListener_b0129 {
     u8 pad_0x8[0x10];
     UnkWakeUpLink_b0129* link;  // 0x18
 
-    __attribute__((always_inline)) ~UnkWakeUpListener_b0129() {
+    ~UnkWakeUpListener_b0129() {
         vtable = g_unk_7101a22d48 + 2;
         UnkWakeUpLink_b0129* l = link;
         if (!l)
@@ -58,7 +58,7 @@ struct UnkWakeUpCallbacks_b0129 {
     u32 field_0x30;
     UnkWakeUpRef_b0129* ref;  // 0x38
 
-    __attribute__((always_inline)) ~UnkWakeUpCallbacks_b0129() {
+    ~UnkWakeUpCallbacks_b0129() {
         vtable = g_unk_7101a20950 + 2;
         if (UnkWakeUpRef_b0129* r = ref) {
             if (--r->ref_count == 0)

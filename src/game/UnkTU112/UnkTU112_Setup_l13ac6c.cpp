@@ -34,7 +34,7 @@ struct UnkRegistration_l13ac6c {
     void (*callback_0x40)(void* context, void* arg);
 
     explicit UnkRegistration_l13ac6c(UnkDesc_7100d92158* desc)
-        : desc(desc), factory(nullptr), id(g_empty_str_id), path(g_unk_7101d470e8), field_0x28(nullptr),
+        : desc(desc), factory(nullptr), id(g_empty_str_id), path(g_empty_file_path_id), field_0x28(nullptr),
           callback_0x30(fn_71000204c4), field_0x38(nullptr), callback_0x40(fn_71000204cc) {}
 };
 

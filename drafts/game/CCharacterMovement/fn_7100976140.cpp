@@ -5,7 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAssignedSlot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // CCharacterMovement's class (what fn_7100975b3c returns).
@@ -29,7 +29,7 @@ struct UnkMovementSettings_l976140 {
 
 // A weak reference to an object (through its weak handle).
 struct UnkWeakRef_l976140 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 static inline void AssignWeakRef(UnkWeakRef_l976140& dst, const UnkWeakRef_l976140& src) {

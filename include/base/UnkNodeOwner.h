@@ -84,3 +84,5 @@ extern void* g_unk_7101a1a4a8[];
 using UnkStrList30 = UnkNodeOwner<UnkListNode<0x30>, UnkDestroyStrNodeOnly<0x30>>;
 static_assert(sizeof(UnkStrList30) == 0x70, "UnkNodeOwner placeholder layout");
 void fn_71000732d4(UnkStrList30* self);
+// Splits `str` at any of `separators`, appending each part to `out`.
+void fn_71000730a0(const char* str, const char* separators, UnkStrList30* out);

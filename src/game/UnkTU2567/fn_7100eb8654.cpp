@@ -47,7 +47,7 @@ struct UnkModifier_eb8654 {
     // Jumps straight to the off value.
     void SnapOff() {
         f32 target = range.off_value;
-        fn_7100075f78(target, target, 0.0f, &curve, &g_unk_7101d58d10);
+        fn_7100075f78(target, target, 0.0f, &curve, &g_empty_rnt_string);
         value = target;
         on = false;
     }

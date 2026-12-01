@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "game/UnkQueryParam.h"
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
@@ -11,14 +12,8 @@ using base::global::UnkStrId;
 
 extern char g_unk_7101a21348[];  // CFilter's vtable
 
-struct UnkQueryParam {
-    char* vtable;
-    UnkStrId name;
-    bool field_0x10;
-};
-
 void CFilter_Construct(UnkQueryParam* self) {
-    self->vtable = g_unk_7101a21348 + 0x10;
-    new (&self->name) UnkStrId("XXXX", true);
+    self->vtable = reinterpret_cast<void**>(g_unk_7101a21348 + 0x10);
+    new (&self->field_0x8) UnkStrId("XXXX", true);
     self->field_0x10 = false;
 }

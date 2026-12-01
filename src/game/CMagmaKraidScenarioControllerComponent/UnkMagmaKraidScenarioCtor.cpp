@@ -24,7 +24,7 @@ struct UnkMagmaKraidContainer {
     u64 field_0x38;
 };
 
-static inline __attribute__((always_inline)) void InitContainer(UnkMagmaKraidContainer* c) {
+static inline void InitContainer(UnkMagmaKraidContainer* c) {
     c->vtable = g_unk_7101a20998 + 2;
     c->field_0x8 = 0;
     c->field_0x10 = 0;

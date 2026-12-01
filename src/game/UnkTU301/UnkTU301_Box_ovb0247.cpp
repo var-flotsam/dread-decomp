@@ -5,10 +5,9 @@
 #include "base/UnkMatrix44.h"
 #include "game/UnkPoolBox.h"
 #include "game/UnkSphere.h"
+#include "game/UnkTU270.h"
 #include "game/UnkTU307.h"
 #include "types.h"
-
-extern const char g_unk_7101a20090[];
 
 // A box and its corners quantised to tenths (0x40 bytes).
 struct UnkViewBox_b0247 {
@@ -19,7 +18,7 @@ struct UnkViewBox_b0247 {
     u32 pad_0x3c;
 };
 
-__attribute__((always_inline)) static inline void Quantise(UnkViewBox_b0247* self) {
+inline static inline void Quantise(UnkViewBox_b0247* self) {
     UnkPoolBox* box = &self->box;
     *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
     UnkVec3f min = box->GetMin();

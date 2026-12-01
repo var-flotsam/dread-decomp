@@ -5,9 +5,8 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderZeroLaserGroundedAttack.h"
 #include "types.h"
-
-extern void* g_unk_7101a36718[];  // the attack's vtable
 
 struct UnkZeroLaserListener_b67a2 {
     void** vtable;
@@ -29,7 +28,7 @@ struct UnkZeroLaserGroundedAttack_b67a2 {
 // Typed as CChozoCommanderHypersparkAttack_Ctors_b46.cpp declares it (one signature per symbol).
 struct UnkHypersparkAttack_b46a1;
 
-static inline __attribute__((always_inline)) void Construct(UnkZeroLaserGroundedAttack_b67a2* self) {
+static inline void Construct(UnkZeroLaserGroundedAttack_b67a2* self) {
     fn_710042baa8(reinterpret_cast<UnkHypersparkAttack_b46a1*>(self));
     self->vtable = &g_unk_7101a36718[2];
     self->field_0x6c = 0;

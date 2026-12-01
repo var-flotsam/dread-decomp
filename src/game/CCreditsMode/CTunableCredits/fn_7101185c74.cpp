@@ -8,20 +8,20 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkReportRef.h"
 #include "game/UnkWeakRefF0.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::CClass;
 
 // A weak reference to a GUI::CBossRushReport, assigned from another weak reference: it refers to
 // nothing when the other's object is not one.
 
-__attribute__((always_inline)) static inline const CClass* GetClass(UnkWeakTarget* target) {
+inline static inline const CClass* GetClass(UnkWeakTarget* target) {
     return reinterpret_cast<const CClass* (*)(UnkWeakTarget*)>((*reinterpret_cast<void***>(target))[0])(target);
 }
 
 UnkReportRef* fn_7101185c74(UnkReportRef* self, const UnkReportRef* other) {
     UnkWeakTarget* target = other->handle ? other->handle->target : nullptr;
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (target && fn_710009d50c(GetClass(target), fn_71011c3868()))
         handle = GetWeakHandle(target);
     AssignRef(&self->handle, handle);

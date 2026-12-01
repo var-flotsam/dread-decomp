@@ -5,7 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU39.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -20,7 +20,7 @@ struct UnkUnit1134Object_b49a3 {
     u8 field_0xb0[0x8];
 };
 
-__attribute__((always_inline)) static inline void Destroy_b49a3(UnkUnit1134Object_b49a3* self) {
+inline static inline void Destroy_b49a3(UnkUnit1134Object_b49a3* self) {
     self->vtable = g_unk_7101a6c048 + 2;
     fn_710002f67c(self->field_0xb0);
     if (StringPool* pool = g_string_pool) {

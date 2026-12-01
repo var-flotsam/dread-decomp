@@ -24,7 +24,7 @@ struct UnkRegistry_b58 {
 };
 
 template <u64 Size, void (*Ctor)(void*)>
-__attribute__((always_inline)) inline void SetChild(void** slot, void* owner) {
+inline void SetChild(void** slot, void* owner) {
     if (*slot) {
         fn_710019e100(static_cast<UnkKeyOwner*>(g_unk_716e34c2e0), reinterpret_cast<u64>(*slot));
         *slot = nullptr;

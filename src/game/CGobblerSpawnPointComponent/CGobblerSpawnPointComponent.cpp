@@ -22,7 +22,7 @@ static inline T& At(void* base, u64 offset) {
 
 // A callback list at `o`: the base's vtable and empty array (data, count and capacity, step, a flag,
 // allocator flags, allocator), a cleared word, the list's vtable and a cleared pointer.
-static inline __attribute__((always_inline)) void InitList(void* self, u64 o) {
+static inline void InitList(void* self, u64 o) {
     At<char*>(self, o) = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
     At<u64>(self, o + 8) = 0;
     At<u64>(self, o + 0x10) = 0;
@@ -41,5 +41,5 @@ void fn_7100a1a8cc(void* self) {
     InitList(self, 0x3b8);
     InitList(self, 0x3f8);
     At<bool>(self, 0x438) = false;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

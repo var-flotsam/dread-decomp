@@ -30,7 +30,7 @@
 #include "game/UnkTU2732.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTUInit.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
@@ -115,7 +115,7 @@ struct UnkCallbackList_b0188 {
 };
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) __attribute__((noinline)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
+__attribute__((flatten)) UnkCallback_kr_ovb0188* fn_71011998b4(base::global::CRntVector<UnkCallback_kr_ovb0188>* v, u32 index) {
     return &v->GrowAt(index);
 }
 
@@ -244,7 +244,7 @@ struct UnkCutsceneMgr_b0188 {
     CStrId section;  // 0xb18
 };
 
-static inline __attribute__((always_inline)) void ReadSub(CBlackboard::CSection* section, const void* key, u32* count) {
+static inline void ReadSub(CBlackboard::CSection* section, const void* key, u32* count) {
     UnkGameManagerNamedDef& def = g_unk_7172a0bb10;
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());

@@ -39,6 +39,6 @@ void fn_7100aa7ef8(UnkVideoManager_laa7ef8* self) {
     new (&self->path_0x58) CFilePathStrId();
     self->video_0x40 = base::global::CStrId::Empty();
     self->video_0x48 = base::global::CStrId::Empty();
-    self->path_0x50 = g_unk_7101d470e8;
-    self->path_0x58 = g_unk_7101d470e8;
+    self->path_0x50 = g_empty_file_path_id;
+    self->path_0x58 = g_empty_file_path_id;
 }

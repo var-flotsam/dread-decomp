@@ -12,7 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU25.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -120,7 +120,7 @@ void fn_7100ecbddc(UnkObj290_b43a3* shot) {
     self->field_0x148[1] = 0;
     self->field_0x148[2] = 0;
     new (&self->path.ids.id) CStrId(g_empty_str_id);
-    new (&self->path.ids.path) base::global::CFilePathStrId(g_unk_7101d470e8);
+    new (&self->path.ids.path) base::global::CFilePathStrId(g_empty_file_path_id);
     self->path.resource = nullptr;
     self->field_0x170 = 0;
     self->field_0x174 = 0;

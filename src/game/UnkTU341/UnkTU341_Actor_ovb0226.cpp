@@ -29,7 +29,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkXformStaticZero32.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include <new>
 #include "types.h"
 
@@ -398,7 +398,7 @@ struct UnkActor_7100233230 {
     UnkSwapMap_7100233230 components;  // 0xa0
 };
 
-__attribute__((always_inline)) static inline UnkComponent_7100233230** FindSlot(UnkSwapMap_7100233230* self,
+inline static inline UnkComponent_7100233230** FindSlot(UnkSwapMap_7100233230* self,
                                                                           UnkComponent_7100233230* key) {
     for (u64 i = 0; i < self->count; ++i) {
         if (self->values[i] == key)
@@ -768,12 +768,12 @@ struct UnkPathRes_7100231e80 {
 
 struct UnkComponentMap_7100231e80 {
     u8 data[0x30];
-    __attribute__((always_inline)) ~UnkComponentMap_7100231e80() { fn_7100231fd4(this); }
+    ~UnkComponentMap_7100231e80() { fn_7100231fd4(this); }
 };
 
 struct UnkMember_7100231e80 {
     u8 data[0x1];
-    __attribute__((always_inline)) ~UnkMember_7100231e80() { DetachTreeNodeFromParentAndChildren(this); }
+    ~UnkMember_7100231e80() { DetachTreeNodeFromParentAndChildren(this); }
 };
 
 struct UnkEntityBase_7100231e80 {

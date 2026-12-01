@@ -4,7 +4,7 @@
 #include "base/UnkErasedVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCameraRailCallbackSet_b52 {
@@ -19,12 +19,12 @@ struct UnkCameraRailCallbackOwner_b52 {
     u8 pad_0x8[0x10];
     UnkCameraRailCallbackSet_b52 set;  // 0x20
 
-    __attribute__((always_inline)) ~UnkCameraRailCallbackOwner_b52();
+    ~UnkCameraRailCallbackOwner_b52();
 };
 
 // A delete expression lets the compiler drop the last store into the freed object (the capacity), as
 // the original's deleting destructor does.
-__attribute__((always_inline)) inline UnkCameraRailCallbackOwner_b52::~UnkCameraRailCallbackOwner_b52() {
+inline inline UnkCameraRailCallbackOwner_b52::~UnkCameraRailCallbackOwner_b52() {
     UnkCameraRailCallbackOwner_b52* self = this;
     self->vtable = reinterpret_cast<void**>(g_unk_7101aa2888 + 0x10);
     UnkCameraRailCallbackSet_b52* set = &self->set;

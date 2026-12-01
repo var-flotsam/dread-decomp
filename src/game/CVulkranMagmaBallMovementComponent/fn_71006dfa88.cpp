@@ -53,7 +53,7 @@ bool fn_71006dfa88(UnkVulkranMagmaBall* self, UnkActor* other, void* a2, void* a
     angles.x = 0.0f;
     angles.y = 0.0f;
     angles.z = heading;
-    self->vtbl->vf_0x338(self, &shot, &angles, g_unk_710164a808, &g_unk_7101d470e8);
+    self->vtbl->vf_0x338(self, &shot, &angles, g_unk_710164a808, &g_empty_file_path_id);
     if (!self->def->no_hit)
         self->vtbl->vf_0x2a8(self, other, a4);
     return false;

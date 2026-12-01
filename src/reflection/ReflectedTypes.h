@@ -20,7 +20,6 @@ extern base::reflection::CType g_unk_7101d5e168;
 extern base::reflection::CType g_unk_7101d5f2b0;
 extern base::reflection::CType g_unk_7101d5f6a8;
 extern base::reflection::CType g_unk_7101d60688;
-extern base::reflection::CType g_unk_7101d60e78;
 extern base::reflection::CType g_unk_7108b6c9c8;
 extern base::reflection::CType g_unk_7108b6cb28;
 extern base::reflection::CType g_unk_7108b6cc88;
@@ -594,8 +593,6 @@ constexpr const CType* TypeNamed(std::string_view name) {
         return &g_unk_71726f1480;
     if (name == "base::global::CRntVector<base::global::CWeakPtr<game::logic::collision::CCollider>>")
         return &g_unk_71727b06e8;
-    if (name == "base::global::CRntVector<bool>")
-        return &g_unk_7101d60e78;
     if (name == "base::global::CRntVector<float32>")
         return &g_unk_7101d5e168;
     if (name == "base::global::CRntVector<navmesh::CDynamicSmartLinkGroup::SDynamicSmartLinkRulesSet>")

@@ -20,7 +20,7 @@ using base::math::CVector2D;
 
 // Allocates new_capacity elements and moves the elements over, freeing the old array.
 template <class T>
-__attribute__((always_inline)) static inline T* MoveTo(base::global::CRntVector<T>* self, u32 new_capacity) {
+static inline T* MoveTo(base::global::CRntVector<T>* self, u32 new_capacity) {
     T* p = static_cast<T*>(self->allocator->Allocate((u64)new_capacity * sizeof(T), 8, self->flags));
     if (self->data) {
         T* src = self->data;
@@ -51,7 +51,7 @@ __attribute__((flatten)) void fn_7100121d90(base::global::CRntVector<UnkPathPair
 
 // base::global::CRntVector::Insert with the new element's slot taken in each branch.
 template <class T>
-__attribute__((always_inline)) static inline void InsertAt(base::global::CRntVector<T>* self, T* value, u32 index) {
+static inline void InsertAt(base::global::CRntVector<T>* self, T* value, u32 index) {
     u32 cap = self->capacity;
     u32 n = self->count;
     if (n == index) {
@@ -258,7 +258,7 @@ struct UnkPointSet_b61 : base::global::CRntVector<UnkVertex12> {};
 
 // The vertex at index, growing the array to it first.
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) __attribute__((noinline)) void* fn_7100118950(UnkPointSet_b61* self, u32 index) {
+__attribute__((flatten)) void* fn_7100118950(UnkPointSet_b61* self, u32 index) {
     return &self->GrowAt(index);
 }
 
@@ -271,10 +271,10 @@ struct UnkPolygonBase {
     u32 state;  // 0x40
 
     // The number of edges: one per vertex when closed, one fewer otherwise.
-    __attribute__((always_inline)) u32 EdgeCount() const { return count - (!closed & (count != 0)); }
+    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
 
     // The edge from vertex i to the next one (the first after the last).
-    __attribute__((always_inline)) UnkSegment2D Edge(u32 i) const {
+    UnkSegment2D Edge(u32 i) const {
         UnkPolyPoint* v = static_cast<UnkPolyPoint*>(vertices);
         const UnkPolyPoint* cur = &v[i];
         const UnkPolyPoint* next = count - 1 == i ? v : &v[i + 1];
@@ -312,7 +312,7 @@ void ReversePolygonVertexXYOrder(UnkPolygon_b61* self) {
 struct UnkTarget108 : UnkPolygonBase {};
 
 // The signed area of the polygon (the shoelace sum over its points).
-static inline __attribute__((always_inline)) f32 SignedArea(const UnkPolygonBase* p) {
+static inline f32 SignedArea(const UnkPolygonBase* p) {
     f32 area = 0.0f;
     UnkPolyPoint* points = static_cast<UnkPolyPoint*>(p->vertices);
     for (u64 i = 0; i != p->count; ++i) {

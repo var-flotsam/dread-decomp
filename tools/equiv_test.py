@@ -55,7 +55,14 @@ day on 94 registers-only mutants: 64 rejected and none accepted without it, 66 r
 with it. Since 2026-11-14 it also tries every index of a jump table up to its bound (jump_table_bounds), makes each
 register compare of a run equal by setting a word that held one side to the other (equal_variants: the
 emulator records the compares' values), and when that still leaves an instruction or a branch outcome
-unreached, sweeps once more, wider.
+unreached, sweeps once more, wider. Since 2026-12-01, then up to EXTRA_ROUNDS rounds aimed at what the runs
+compared (more_inputs' targeted): float compares too, the compared bytes set wherever in the word they sit,
+to the other side and one step past it either way (placed_variants); a call's x0 or f32 result set so
+(result_variants; every f32 result was n + 0.5 before); a word the function loads again after a call set as a
+callee might leave it (("w", ...) inputs); and a run that crashed given valid pointers. A function-local
+static and its guard variable, which data/ does not name, sit at the original's addresses (pair_statics), and
+no guard is preset (prepare()): the guard is an input, so a run takes the initialisation or skips it, both
+versions alike.
 
 Needs the dump, the Ghidra-derived caches of the port oracle (build/port/abi_facts_v*.pickle and
 pcode_cache.pickle; tools/worktree_setup.py --oracle copies them into a worktree) and, for names other than
@@ -809,6 +816,249 @@ def original_refs(code: bytes, address: int) -> set[int]:
     return refs
 
 
+# --- function-local statics (2026-12-01) ---------------------------------------------------------------
+# An inline function's local static (`GameManagerIdTable()::s_table`) and its guard variable have no name in
+# data/, so a draft that inlines one was inconclusive on "unresolved guard variable" (62 of 322 verdicts in the
+# week to 2026-12-01). The original forms their addresses itself, through a GOT slot or directly: the same
+# place in the same instructions, since only registers-only drafts are judged. The object's statics are paired
+# with the original's addresses in the order the function first forms each, guards with the addresses the
+# original tests with an acquire load (`ldarb`: the guard's check) and objects with the rest, and both sides
+# then read and write the same guard and object: the guard byte is an input like any other word (prepare()),
+# so a run takes the initialisation or skips it, and both versions take the same path on it.
+
+GOT_TYPES = {311, 312}          # ADR_GOT_PAGE, LD64_GOT_LO12_NC
+# What a static's initialisation calls and passes under the C++ runtime's names, in main: __cxa_atexit is
+# fn_7100000250 (include/base/UnkAtExit.h), __dso_handle the address gen_lift.DSO_HANDLE names.
+RUNTIME = {"__cxa_atexit": 0x7100000250, "__dso_handle": 0x7101a19000}
+ACQUIRE_LOADS = ("ldarb", "ldarh", "ldar", "ldaxrb", "ldaxrh", "ldaxr", "ldaprb", "ldapr")
+
+
+def _xreg(name: str) -> str:
+    """A register's 64-bit name (w8 -> x8), for tracking what it holds."""
+    return "x" + name[1:] if name[:1] == "w" and name[1:].isdigit() else name
+
+
+def original_targets(code: bytes, address: int, got_target, events: list | None = None) -> list[tuple[int, bool, bool]]:
+    """(target, through the GOT, acquire-loaded) for each address the function forms, in the order it first
+    forms each: adr, adrp + add, adrp + a load or store, and adrp + `ldr x` from a slot that `got_target(slot)`
+    knows (a GOT slot: the address it holds, through the GOT). Acquire-loaded: an acquire load (`ldarb`) reads
+    the target itself, as a guard variable's check does. A straight scan: what a register holds is forgotten
+    when it is written, and the caller-saved ones at a call. `events` gets ("form", (target, through the
+    GOT)) for every address formed and ("call", target) for every `bl`, in order (guard_regions)."""
+    import capstone
+    from capstone import arm64_const as c
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    pages: dict[str, int] = {}
+    held: dict[str, tuple[int, bool]] = {}   # register -> (target, through the GOT) it holds
+    order: dict[tuple[int, bool], bool] = {}
+
+    def formed(key: tuple[int, bool]) -> None:
+        order.setdefault(key, False)
+        if events is not None and (not events or events[-1] != ("form", key)):
+            events.append(("form", key))
+    for i in cs.disasm(code, address):
+        ops = i.operands
+        name = [_xreg(cs.reg_name(o.reg)) if o.type == c.ARM64_OP_REG else None for o in ops]
+        mem = next((o for o in ops if o.type == c.ARM64_OP_MEM), None)
+        base = _xreg(cs.reg_name(mem.mem.base)) if mem is not None and mem.mem.base else None
+        dest = name[0] if name and i.mnemonic not in ("cmp", "cmn", "tst") \
+            and not i.mnemonic.startswith(("st", "b", "cb", "tb", "ret")) else None
+        new: tuple[int, bool] | None = None
+        if i.mnemonic == "adrp":
+            pages[dest] = ops[1].imm
+            held.pop(dest, None)
+            continue
+        if i.mnemonic == "adr":
+            new = (ops[1].imm, False)
+        elif i.mnemonic in ACQUIRE_LOADS and base in held and not mem.mem.disp:
+            order[held[base]] = True
+        elif mem is not None and base in pages and not mem.mem.index:
+            at = pages[base] + mem.mem.disp
+            there = got_target(at) if i.mnemonic == "ldr" and dest and dest.startswith("x") else None
+            new = (there, True) if there is not None else None
+            formed(new or (at, False))
+        elif i.mnemonic == "add" and len(ops) == 3 and name[1] in pages and ops[2].type == c.ARM64_OP_IMM:
+            new = (pages[name[1]] + ops[2].imm, False)
+        elif i.mnemonic == "mov" and len(ops) == 2 and name[1] in held:
+            new = held[name[1]]
+        if i.mnemonic in ("bl", "blr"):
+            if events is not None and i.mnemonic == "bl":
+                events.append(("call", ops[0].imm))
+            for r in [r for r in (*pages, *held) if r[:1] == "x" and r[1:].isdigit() and int(r[1:]) < 19]:
+                pages.pop(r, None)
+                held.pop(r, None)
+        if dest:
+            pages.pop(dest, None)
+            held.pop(dest, None)
+            if new is not None:
+                formed(new)
+                held[dest] = new
+    return [(t, got, acq) for (t, got), acq in order.items()]
+
+
+def object_targets(relocs: dict) -> list[tuple[str, int, bool]]:
+    """(symbol, addend, through the GOT) for each place a function of our object forms an address to, in the
+    order of its first relocation (asmdiff.ObjReloc by offset); branches and calls left out."""
+    out: dict[tuple[str, int, bool], None] = {}
+    for _, r in sorted(relocs.items()):
+        if r.type in (279, 280, 282, 283):  # TSTBR14, CONDBR19, JUMP26, CALL26
+            continue
+        out.setdefault((r.symbol, r.addend, r.type in GOT_TYPES))
+    return list(out)
+
+
+def object_events(relocs: dict) -> list[tuple[str, object]]:
+    """object_targets() as original_targets() gives its events: ("form", (symbol, addend, through the GOT)) and
+    ("call", symbol), in the order of the relocations."""
+    out: list[tuple[str, object]] = []
+    for _, r in sorted(relocs.items()):
+        if r.type in (282, 283):
+            ev = ("call", r.symbol)
+        elif r.type in (279, 280):
+            continue
+        else:
+            ev = ("form", (r.symbol, r.addend, r.type in GOT_TYPES))
+        if not out or out[-1] != ev or ev[0] == "call":
+            out.append(ev)
+    return out
+
+
+def guard_regions(events, acquire, release, guard) -> dict:
+    """{guard: what the function forms between a call to __cxa_guard_acquire on it and the next call to
+    __cxa_guard_release}: the static the guard initialises (and what its initialisation names). `guard(key)`
+    says whether a formed key is a guard; the acquire's guard is the last one formed before the call."""
+    out: dict = {}
+    last, cur = None, None
+    for kind, what in events:
+        if kind == "form":
+            if cur is not None:
+                out[cur].add(what)
+            if guard(what):
+                last = what
+        elif what == acquire and last is not None:
+            cur = last
+            out.setdefault(cur, set())
+        elif what == release:
+            cur = None
+    return out
+
+
+def is_guard(symbol: str) -> bool:
+    return symbol.startswith("_ZGV")
+
+
+def is_static(symbol: str) -> bool:
+    """A guard variable, a function-local static (`_ZZ...`) or a guarded variable (what a `_ZGV` names)."""
+    return is_guard(symbol) or symbol.startswith("_ZZ")
+
+
+def pair_statics(ours: list[tuple[str, int, bool]], theirs: list[tuple[int, bool, bool]], address,
+                 writable, function=lambda t: False, regions: tuple | None = None) -> dict[str, int]:
+    """{symbol: original address} for our statics. `ours` is object_targets() of our function, `theirs`
+    original_targets() of the original's, `address(symbol)` the original address of a symbol of ours (None for
+    a static data/ does not name), `writable(address)` whether an address is in the original's writable data,
+    where every static lives, and `function(address)` whether it starts a function of the original. Of the
+    original's targets, those a named symbol of ours stands for are set aside; the rest are paired in order
+    with our unnamed symbols of the same class: guards with the writable targets the original acquire-loads,
+    other statics with the other writable ones, and a function whose address the GOT gives (a static's
+    destructor, passed to __cxa_atexit) with the original's functions so loaded; through the GOT with through
+    the GOT. A symbol formed with several addends must come out at one address in every pair, and a class whose
+    counts differ pairs nothing: a symbol left unpaired stays unresolved (inconclusive), never a guess.
+    `regions`, (ours, theirs) of guard_regions(): a static ours initialises under a guard must be one the
+    original initialises under the guard it pairs with, or nothing is paired."""
+    named = set()
+    for s, a, got in ours:
+        there = address(s)
+        if there is not None:
+            named.add((there + a, got))
+    rest = [t for t in theirs if (t[0], t[1]) not in named]
+
+    def kind_of_ours(s: str, got: bool) -> str | None:
+        if address(s) is not None:
+            return None
+        if is_static(s):
+            return "guard" if is_guard(s) else "object"
+        return "function" if got else None
+
+    def kind_of_theirs(t: int, got: bool, acquire: bool) -> str | None:
+        if writable(t):
+            return "guard" if acquire else "object"
+        return "function" if got and function(t) else None
+    want = [(s, a, got, kind_of_ours(s, got)) for s, a, got in ours]
+    out: dict[str, int] = {}
+    bad: set[str] = set()
+    for kind in ("guard", "object", "function"):
+        for got in (True, False):
+            mine = [(s, a) for s, a, g, k in want if k == kind and g == got]
+            cand = [t for t, g, acq in rest if kind_of_theirs(t, g, acq) == kind and g == got]
+            if not mine:
+                continue
+            if len(mine) != len(cand):
+                bad |= {s for s, _ in mine}
+                continue
+            for (s, a), t in zip(mine, cand):
+                there = t - a
+                if out.get(s, there) != there:
+                    bad.add(s)
+                out[s] = there
+    out = {s: t for s, t in out.items() if s not in bad}
+    if regions is not None:
+        # Each guard's initialisation must form, at the paired addresses, what ours forms in it: two statics
+        # whose order differs between the versions would otherwise be paired crosswise, and a draft that
+        # mixes them up would be compared with itself.
+        mine, theirs_r = regions
+        for (g, _, ggot), inside in mine.items():
+            if g not in out:
+                continue
+            there = theirs_r.get((out[g], ggot), set())
+            for s, a, got in inside:
+                if s in out and not is_guard(s) and (out[s] + a, got) not in there:
+                    return {}
+    return out
+
+
+def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str], resolve) -> dict[str, int]:
+    """pair_statics() for the function at `addr` of `obj`: {mangled symbol: original address}. `resolve` takes
+    a demangled name to the original address of an import or a named symbol (load())."""
+    import asmdiff
+    import pcode_emu
+    funcs = asmdiff.read_object(obj)
+    mine = None
+    for f in funcs:
+        full = demangled.get(f.symbol, f.symbol)
+        if full.split("(")[0] == f"fn_{addr:x}" or resolve(full) == addr:
+            mine = f
+            break
+    if mine is None or not any(is_static(r.symbol) for r in mine.relocs.values()):
+        return {}
+    img = ctx.orig.img
+
+    def got_target(slot: int) -> int | None:
+        return ctx.orig.got_slot(slot)[0]
+
+    def address(sym: str) -> int | None:
+        return resolve(demangled.get(sym, sym))
+    lo, hi = pcode_emu.BASE + img.rwdata[0], pcode_emu.BASE + img.rwdata[1]
+    events: list = []
+    theirs = original_targets(ctx.orig.function(addr), addr, got_target, events)
+    acquired = {(t, got) for t, got, acq in theirs if acq}
+    regions = (guard_regions(object_events(mine.relocs), "__cxa_guard_acquire", "__cxa_guard_release",
+                             lambda k: is_guard(k[0])),
+               guard_regions(events, ctx.import_by_name.get("__cxa_guard_acquire"),
+                             ctx.import_by_name.get("__cxa_guard_release"), lambda k: k in acquired))
+    return pair_statics(object_targets(mine.relocs), theirs, address, lambda t: lo <= t < hi,
+                        lambda t: t in ctx.orig.sizes, regions)
+
+
+def prepare(oracle) -> None:
+    """The oracle under this tool's rules: no guard variable preset. The oracle presets the guards of the
+    statics the lifter turns into helpers (gen_lift.GUARDS) as taken, so the original never runs their
+    initialisation; here both versions read the same guard (pair_statics), so it is an input like any word and
+    each run takes the initialisation or skips it, as the inputs say."""
+    oracle.preset_orig = {}
+
+
 SOURCES: dict[Path, str] = {}  # object -> its source (a repository path), for the special members' labels
 SPECIAL_DEFS: set[tuple[Path, int]] = set()  # (object, address) of a constructor or destructor it defines
 
@@ -841,14 +1091,21 @@ def load(ctx: Context, obj: Path, addr: int):
     missing: list[str] = []
     blobs: dict[str, bytes] = {}
 
-    def resolve(name: str):
+    def named(name: str):
         if name.split("(")[0] in ctx.import_by_name:
             return ctx.import_by_name[name.split("(")[0]]
         sym = mangled.get(name, name)
         if sym in ctx.data_imports:
             return ctx.data_imports[sym]
+        if sym in RUNTIME:
+            return RUNTIME[sym]
         hit = ctx.address_of(sym, name)
         return hit if hit is not None else special_address(sym, name, obj)
+    statics = local_statics(ctx, obj, addr, demangled, named)
+
+    def resolve(name: str):
+        hit = named(name)
+        return hit if hit is not None else statics.get(mangled.get(name, name))
 
     def anchor(name, section, offset, kind):
         if name is None:
@@ -868,6 +1125,8 @@ def load(ctx: Context, obj: Path, addr: int):
         there = ctx.address_of(name, demangled.get(name, name))
         if there is None:
             there = special_address(name, demangled.get(name, name), obj)
+        if there is None:
+            there = statics.get(name)  # a function-local static, at the original's (pair_statics)
         if kind == "STT_FUNC":
             return there + offset if there is not None else False
         if section["sh_flags"] & 1 or name.startswith(("_ZTV", "_ZTI", "_ZTS", "_ZGV")):
@@ -982,6 +1241,133 @@ def equal_variants(compares, words, held, inside, limit: int = SYS_COMPARES) -> 
     return out
 
 
+# --- inputs aimed at the branches still one way (2026-12-01) -------------------------------------------
+# Of the week's inconclusive verdicts to 2026-12-01, 212 of 322 were coverage, most of them a branch on a
+# float (no float went into memory or came back from a call: every call's f32 result was n + 0.5, never 0 or
+# below), a compare whose side sits in the other half of the word read (equal_variants sets the whole word
+# from where it was first read), a crash past which the sweep never repaired, or a word the function stored
+# and loads again after a call (only a callee can change it). Each kind below is a set of inputs made from
+# what a run compared, read and crashed on; EXTRA_ROUNDS more rounds of them, from the runs the round before
+# kept, before the verdict. The bar stays where it was: every instruction and both ways of every branch.
+
+EXTRA_ROUNDS = 4         # rounds of targeted inputs after the sweeps, while one finds something new
+TARGET_RUNS = 8          # runs each targeted round starts from (the newest kept)
+TARGET_LIMIT = 96        # inputs a run's compares give, at most
+REPAIR_TRIES = 24        # inputs a crashed run gets towards a valid pointer, at most
+RELOAD_WORDS = 16        # of the words a run loaded again after a call, the first
+TARGET_CALLS = 16        # of a run's calls, the first, whose x0 is tried as 0 and 1
+
+
+def neighbours(value: int, size: int, floating: bool) -> list[int]:
+    """The values a compare's side is set to, to make it equal to `value` and to step just past it either
+    way: value, then (a float) the next float up and down, or (an integer) value + 1 and - 1, in `size` bytes."""
+    import math
+    import pcode_emu
+    mask = (1 << 8 * size) - 1
+    if not floating:
+        return list(dict.fromkeys(v & mask for v in (value, value + 1, value - 1)))
+    f = pcode_emu.f_from(value & mask, size)
+    if math.isnan(f):
+        return [value & mask]
+    step = pcode_emu.nextafterf if size == 4 else math.nextafter
+    return list(dict.fromkeys([value & mask] + [pcode_emu.f_to(step(f, d), size) & mask
+                                                for d in (math.inf, -math.inf)]))
+
+
+def whole_word(base, w: int) -> int:
+    """The 8 bytes at w as a finished run's input held them (port_lift.held without the shift), 0 when they
+    cannot be read."""
+    import pcode_emu
+    try:
+        return base.peek(w, 8)
+    except (pcode_emu.Fault, pcode_emu.Inconclusive):
+        return 0
+
+
+def compared(base, inside, aim=frozenset()) -> list[tuple[int, int, int, bool]]:
+    """(x, y, size, floating) of each compare a run made inside the function, once each: `cmp` of two
+    registers (Machine.compares, 32 or 64 bits as the run saw them) and `fcmp`/`fccmp` (Machine.fcompares).
+    Those at an address of `aim` (the compares that decide a branch still one way: feeding()) come first."""
+    out = []
+    for pc, x, y in getattr(base, "compares", ()):
+        if inside(pc):
+            out.append((pc not in aim, x, y, 8 if max(x, y) >= 1 << 32 else 4, False))
+    for pc, x, y, size in getattr(base, "fcompares", ()):
+        if inside(pc):
+            out.append((pc not in aim, x, y, size, True))
+    out.sort(key=lambda c: c[0])
+    return list(dict.fromkeys(c[1:] for c in out))[:SYS_COMPARES * 2]
+
+
+def feeding(code: bytes, address: int) -> dict[int, list[int]]:
+    """{conditional branch: the compares before it in its block} (cmp, cmn, tst, ccmp, fcmp, fccmp and the
+    like, from the block's start or the last flag-setting compare chain): what decides which way it goes."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    out: dict[int, list[int]] = {}
+    block: list[int] = []
+    for i in cs.disasm(code, address):
+        m = i.mnemonic
+        if m.startswith(("cmp", "cmn", "tst", "ccmp", "ccmn", "fcmp", "fccmp")):
+            block.append(i.address)
+        elif m.startswith("b.") or m in ("cbz", "cbnz", "tbz", "tbnz"):
+            out[i.address] = list(block)
+            block = []
+        elif m in ("b", "br", "ret", "bl", "blr"):
+            block = []
+    return out
+
+
+def placed_variants(sides, words, word, limit: int = TARGET_LIMIT) -> list[tuple[int, int]]:
+    """(word, its new value) inputs that make a compare's side equal to the other side or step just past it
+    (neighbours): for each (x, y, size, floating) of `sides`, each word of `words` that holds x (or y) at an
+    offset of the word aligned to `size` (`word(w)`: the whole 8 bytes as the run read them), with those
+    bytes set and the rest of the word left as it was. A float in the high half of a word, or a field read
+    after its neighbour, is found where equal_variants (from the word's first read on) misses it."""
+    out: list[tuple[int, int]] = []
+    seen: set = set()
+    for x, y, size, floating in sides:
+        mask = (1 << 8 * size) - 1
+        for w in words:
+            full = word(w)
+            for off in range(0, 9 - size, size):
+                v = (full >> 8 * off) & mask
+                for want, other in ((x & mask, y & mask), (y & mask, x & mask)):
+                    if v != want:
+                        continue
+                    for t in neighbours(other, size, floating):
+                        new = (full & ~(mask << 8 * off)) | (t << 8 * off)
+                        if new != full and (w, new) not in seen:
+                            seen.add((w, new))
+                            out.append((w, new))
+                            if len(out) >= limit:
+                                return out
+    return out
+
+
+def result_variants(sides, results: list[int], fresults: list[int], outs=()) -> list[tuple[tuple, int]]:
+    """(override key, value) inputs that set what a call gave back to the other side of a compare (or just
+    past it) where the run compared it: ("c", n) for x0 (`results`, each call's x0 in order), ("f", n) for the
+    f32 in s0 (`fresults`) and ("o", key) for an out-parameter word (`outs`: Machine.out_words, (key, word))."""
+    out: list[tuple[tuple, int]] = []
+    seen: set = set()
+    ints = [(("c", n), r) for n, r in enumerate(results, 1)] + [(("o", k), r) for k, r in outs]
+    fls = [(("f", n), r) for n, r in enumerate(fresults, 1)]
+    for x, y, size, floating in sides:
+        mask = (1 << 8 * size) - 1
+        for key, r in (fls if floating else ints):
+            for want, other in ((x & mask, y & mask), (y & mask, x & mask)):
+                if (r & mask) != want:
+                    continue
+                for t in neighbours(other, size, floating):
+                    if key[0] == "o":
+                        t |= r & ~mask & 0xFFFFFFFFFFFFFFFF   # (the rest of the word as it was)
+                    if t != r and (key, t) not in seen:
+                        seen.add((key, t))
+                        out.append((key, t))
+    return out
+
+
 def more_inputs(oracle, a: int) -> int:
     """Systematic inputs on top of the oracle's; returns how many runs were added to its list for `a`.
 
@@ -1083,12 +1469,82 @@ def more_inputs(oracle, a: int) -> int:
                 keep(seed, o, m)
         return True
 
+    def inside(pc: int) -> bool:
+        return a <= pc < a + size
+    feed = feeding(code, a)
+
+    def targeted(frontier: list) -> list | None:
+        """One round of inputs aimed at what the frontier's runs compared, crashed on and loaded again after
+        a call; the runs it kept, or None when out of time or done."""
+        found = []
+
+        def attempt(seed, o) -> bool:
+            if done() or oracle.out_of_time("targeted inputs"):
+                return False
+            try:
+                m = oracle.run_original(a, seed, o)
+            except pcode_emu.Inconclusive:
+                return True
+            if keep(seed, o, m):
+                found.append((seed, o, m))
+            return True
+        aim = {c for b in one_way(sorted(own), state["outs"]) for c in feed.get(b, ())}
+        for seed, ovr, base in frontier:
+            sides = compared(base, inside, aim)
+            words = [w for w in base.read_words[:WIDE_WORDS] if mutable(w) and ("m", w) not in ovr]
+            for w, v in placed_variants(sides, words, lambda w, base=base: whole_word(base, w)):
+                if not attempt(seed, {**ovr, ("m", w): v}):
+                    return None
+            fres = [ovr.get(("f", n), pcode_emu.f_to(n + 0.5, 4)) for n in range(1, min(base.calls, SYS_CALLS) + 1)]
+            for key, v in result_variants(sides, list(getattr(base, "results", ()))[:SYS_CALLS], fres,
+                                          getattr(base, "out_words", ())):
+                if not attempt(seed, {**ovr, key: v}):
+                    return None
+            # each call's x0 as false and true, past the first SYS_CALLS too (a guard's __cxa_guard_acquire
+            # late in a run, tested with cbz)
+            for n in range(1, min(base.calls, TARGET_CALLS) + 1):
+                for v in (0, 1):
+                    if ("c", n) not in ovr and not attempt(seed, {**ovr, ("c", n): v}):
+                        return None
+            # a float call result at the values the function compares floats with and the usual ones
+            fconsts = [y for _, y, sz, fl in sides if fl and sz == 4] + floats
+            for n in range(1, min(base.calls, SYS_CALLS) + 1):
+                for v in dict.fromkeys(fconsts):
+                    if ("f", n) not in ovr and not attempt(seed, {**ovr, ("f", n): v}):
+                        return None
+            # a word the function loads again after a call: what a callee may have left there
+            for n, w, off in getattr(base, "reloads", ())[:RELOAD_WORDS]:
+                if not mutable(w) or ("w", (n, w)) in ovr:
+                    continue
+                for v in [*ints, *[y for _, y, _, fl in sides if not fl]][:len(ints) + 8]:
+                    if not attempt(seed, {**ovr, ("w", (n, w)): (v << 8 * off) & 0xFFFFFFFFFFFFFFFF}):
+                        return None
+            # a run that crashed: the latest call results, the arguments (one the sweep set to a number
+            # too) and the words read before the crash, latest first, as a valid pointer
+            if getattr(base, "fault", None) is not None:
+                keys = [("c", n) for n in range(min(base.calls, SYS_CALLS), 0, -1) if ("c", n) not in ovr] \
+                    + [("r", k) for k in regs if k < 8] \
+                    + [("m", w) for w in reversed([w for w in base.read_words if mutable(w)]) if ("m", w) not in ovr]
+                for key in keys[:REPAIR_TRIES]:
+                    v = port_lift.repair_object(seed, len(ovr))
+                    if not attempt(seed, {**ovr, key: port_lift.placed(base, key[1], v) if key[0] == "m" else v}):
+                        return None
+        return found
+
     first = [r for r in runs if not isinstance(r[2], str)][:SYS_FRONTIER]
     if sweep(SYS_WORDS, SYS_ROUNDS, SYS_FRONTIER, first) and equalize() and not done():
         # from the newest runs: the equal inputs open paths whose own words no sweep has set yet
         wide = [r for r in runs if not isinstance(r[2], str)][-WIDE_FRONTIER:]
-        if sweep(WIDE_WORDS, WIDE_ROUNDS, WIDE_FRONTIER, wide):
-            equalize()
+        if sweep(WIDE_WORDS, WIDE_ROUNDS, WIDE_FRONTIER, wide) and equalize() and not done():
+            frontier = [r for r in runs if not isinstance(r[2], str)][-TARGET_RUNS:]
+            for _ in range(EXTRA_ROUNDS):
+                kept = targeted(frontier)
+                if not kept:
+                    break
+                # what the new runs open: their own words swept once, then aimed at again
+                if not sweep(SYS_WORDS, 1, SYS_FRONTIER, kept[-SYS_FRONTIER:]) or done():
+                    break
+                frontier = [r for r in runs if not isinstance(r[2], str)][-TARGET_RUNS:]
     return state["added"]
 
 
@@ -1321,6 +1777,7 @@ def main() -> int:
         db = port_lift.pcode_db(words_of(ctx, [(a, obj) for a, obj, _, _ in jobs]),
                                 ROOT / "build" / "port" / "pcode_cache.pickle")
         oracle = port_lift.Oracle(ctx.orig, ctx.af, db, port_lift.INPUTS)
+        prepare(oracle)
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             v, d = judge(ctx, oracle, obj, a, text, args.budget)
             if v == "pass" and row["kind"] != "registers":

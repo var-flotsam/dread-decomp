@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBigkranXAIComponent.h"
+#include "game/CBigkranXMagmaRainAttack.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -17,7 +18,6 @@
 // +0x149c0 (its listener at +0x38, then CAttack's part), then the base component (fn_71003e59d0).
 // Names and layouts are placeholders.
 
-extern void* g_unk_7101a31160[];  // the magma rain attack's vtable
 
 struct UnkSpitAttackDtor;
 void fn_71003f39a8(UnkSpitAttackDtor* self);
@@ -28,7 +28,7 @@ struct UnkMagmaRainAttack_ovb0125 {
     u8 pad_0x8[0x30];
     UnkAttackListenerRaw listener;  // 0x38
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = g_unk_7101a31160 + 2;
         listener.Destroy();
         fn_71003606c0(this);

@@ -66,7 +66,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // ---- fn_7100df5cec ----
@@ -527,7 +527,7 @@ static inline const UnkQualifiedId& Qid_dfbba8(UnkPropertyEx<>& item) {
 }
 
 // fn_7100dfbda4 (src/game/CGameManager.cpp), inlined.
-static inline __attribute__((always_inline)) CStrId Mapped_dfbba8(UnkGameManager* self, const CStrId& id) {
+static inline CStrId Mapped_dfbba8(UnkGameManager* self, const CStrId& id) {
     CStrId* it = self->field_0x1000.Find(id);
     if (it != self->field_0x1000.values + self->field_0x1000.count)
         return *it;
@@ -599,7 +599,7 @@ struct UnkObjectListTag_e02498;
 using UnkObjectList_e02498 = base::UnkSList<UnkObjectListTag_e02498>;
 
 // Removes the first node holding `value` and frees it (as src/game/CScenario/CScenario_Actors_ovb0032.cpp).
-static inline __attribute__((always_inline)) void Remove_e02498(UnkObjectList_e02498& list, u64 value) {
+static inline void Remove_e02498(UnkObjectList_e02498& list, u64 value) {
     UnkObjectList_e02498::Node* node = list.head;
     for (; node; node = node->next) {
         if (node->value == value)
@@ -635,7 +635,7 @@ static inline __attribute__((always_inline)) void Remove_e02498(UnkObjectList_e0
     list.allocator->Free(node);
 }
 
-static inline __attribute__((always_inline)) s32 IndexOf_e02498(const UnkObjectList_e02498& list, u64 value) {
+static inline s32 IndexOf_e02498(const UnkObjectList_e02498& list, u64 value) {
     u32 i = 0;
     for (UnkObjectList_e02498::Node* n = list.head; n; n = n->next, ++i)
         if (n->value == value)
@@ -684,7 +684,7 @@ struct UnkObjectListTag_dea304;
 using UnkObjectList_dea304 = base::UnkSList<UnkObjectListTag_dea304>;
 
 // Removes the first node holding `value` and frees it (as src/game/CScenario/CScenario_Actors_ovb0032.cpp).
-static inline __attribute__((always_inline)) void Remove_dea304(UnkObjectList_dea304& list, u64 value) {
+static inline void Remove_dea304(UnkObjectList_dea304& list, u64 value) {
     UnkObjectList_dea304::Node* node = list.head;
     for (; node; node = node->next) {
         if (node->value == value)

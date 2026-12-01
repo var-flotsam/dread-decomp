@@ -101,7 +101,7 @@ UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr*
     UnkReflTypedPtr r;
     if (self->offset == 0xffffffff) {
         UnkReflTypedPtr o;
-        __builtin_memcpy(&o, obj, sizeof(o));
+        o = *obj;
         void* p = o.ptr;
         UnkTypedRef typed = {reinterpret_cast<const CType*>(fn_710009dcd8(o.type, p)), p};
         UnkReflValue value = self->accessor->vf_0x10(typed, UnkFieldArgs85{nullptr, nullptr}, 0);
@@ -148,7 +148,7 @@ struct UnkTypedWord85 {
 
 // Makes the slot hold -1 as the 8-byte type's value: the old value destroyed (type +0x40), the new one
 // constructed from a temporary (type +0x38).
-static inline __attribute__((always_inline)) void InitWord85(UnkTypedWord85* slot) {
+static inline void InitWord85(UnkTypedWord85* slot) {
     s64 index = -1;
     slot->type = nullptr;
     const CType* t = fn_7100010e58();

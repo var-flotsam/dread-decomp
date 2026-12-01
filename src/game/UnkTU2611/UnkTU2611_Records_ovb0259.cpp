@@ -146,7 +146,9 @@ void fn_7100fac120(UnkSubArea* area, UnkMask mask, bool a, bool b, void* other, 
 struct UnkSetupNamedDef : UnkPropertyEx<0x160> {};
 
 struct UnkNamePart_ovb0259 {
-    u8 pad_0x0[0x44];
+    u8 pad_0x0[0x10];
+    base::global::CRntString field_0x10;
+    u8 pad_0x40[4];
     union {
         s32 counter;  // 0x44: reloaded after the increment
     };
@@ -168,7 +170,7 @@ void fn_7100fac824(UnkNameSet_ovb0259* self, CBlackboard* blackboard) {
         if (text->length != 0)
             CRntString_AppendCString(text, ">");
         ++(*p)->counter;
-        CRntString_Append(text, reinterpret_cast<const base::global::CRntString*>(reinterpret_cast<char*>(*p) + 0x10));
+        CRntString_Append(text, &(*p)->field_0x10);
     }
     UnkGameManager* manager = g_unk_7101d47310;
     if (manager->field_0x608) {

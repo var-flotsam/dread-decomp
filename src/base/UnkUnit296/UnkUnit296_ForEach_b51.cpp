@@ -17,7 +17,7 @@ struct UnkSlotTable {
 };
 
 template <typename Table>
-__attribute__((always_inline)) static inline void VisitSlots(Table* table, UnkSlotVisitor* visitor) {
+static inline void VisitSlots(Table* table, UnkSlotVisitor* visitor) {
     u64 n = table->count;
     if (n == 0)
         return;

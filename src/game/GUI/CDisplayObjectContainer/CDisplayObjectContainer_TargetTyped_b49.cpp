@@ -6,7 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "game/GUI/CDisplayObjectContainer.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::reflection::UnkReflTypedPtr;
 
@@ -15,8 +15,8 @@ struct folded_b49_2 {
     static const base::reflection::CClass* fn_71011d7b84();
 };
 
-UnkReflTypedPtr fn_71011da640(UnkWeakHandle* const* handle) {
-    UnkWeakHandle* h = *handle;
+UnkReflTypedPtr fn_71011da640(WeakHandle* const* handle) {
+    WeakHandle* h = *handle;
     void* obj = h ? h->target : nullptr;
     UnkReflTypedPtr r;
     if (obj) {

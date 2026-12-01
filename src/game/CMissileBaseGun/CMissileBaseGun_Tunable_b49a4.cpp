@@ -30,7 +30,7 @@ struct UnkMissileGunState_b49a4 {
     u8 pad_0x28[0xb4 - 0x28];
     s32 kind;
 
-    __attribute__((always_inline)) s32 GetState() {
+    s32 GetState() {
         if (kind == 7)
             return field_0x20 ? field_0x20->state : 0;
         return kind;

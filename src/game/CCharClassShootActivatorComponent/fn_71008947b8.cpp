@@ -10,6 +10,7 @@
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkId.h"
+#include "game/UnkMovedPairRef.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
@@ -254,13 +255,8 @@ struct UnkMovedPair {
     UnkMovedEntry entry;
 };
 
-struct UnkMovedPairRef {
-    u32* value;
-    UnkMovedEntry* entry;
-};
-
 // Moves either form into an owned pair.
-static inline __attribute__((always_inline)) void MoveHolder(UnkHolder_71008947b8* self, UnkHolder_71008947b8* other) {
+static inline void MoveHolder(UnkHolder_71008947b8* self, UnkHolder_71008947b8* other) {
     self->kind = 0;
     UnkMovedPair* pair = reinterpret_cast<UnkMovedPair*>(self->storage);
     if (other->kind == 1) {
@@ -286,7 +282,7 @@ void fn_71008aa158(UnkHolder_71008947b8* self, UnkHolder_71008947b8* other) {
 }
 
 template <UnkEntry* (*Get)(void*, u32)>
-static inline __attribute__((always_inline)) void SetEntry(void* self, const u32* key, UnkEntry* value) {
+static inline void SetEntry(void* self, const u32* key, UnkEntry* value) {
     *Get(self, *key) = static_cast<UnkEntry&&>(*value);
 }
 
@@ -298,7 +294,7 @@ void fn_71008aaeb0(void* self, const u32* key, UnkEntry* value) {
     SetEntry<fn_71008a84e4>(self, key, value);
 }
 
-static inline __attribute__((always_inline)) UnkEntry* MoveAssign(UnkEntry* self, UnkEntry* other) {
+static inline UnkEntry* MoveAssign(UnkEntry* self, UnkEntry* other) {
     if (self != other)
         *self = static_cast<UnkEntry&&>(*other);
     return self;
@@ -312,7 +308,7 @@ UnkEntry* fn_71008aa03c(UnkEntry* self, UnkEntry* other) {
     return MoveAssign(self, other);
 }
 
-static inline __attribute__((always_inline)) UnkHolder_71008947b8* AssignHolder(UnkHolder_71008947b8* self, const UnkHolder_71008947b8* other) {
+static inline UnkHolder_71008947b8* AssignHolder(UnkHolder_71008947b8* self, const UnkHolder_71008947b8* other) {
     if (self != other) {
         self->Value() = other->Value();
         self->Entry() = other->Entry();

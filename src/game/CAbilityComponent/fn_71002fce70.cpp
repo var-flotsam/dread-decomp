@@ -14,7 +14,7 @@ struct UnkStaticIds19And1 {
     UnkStaticId ids[19];
     UnkStaticId last;
 
-    __attribute__((always_inline)) ~UnkStaticIds19And1() {}
+    ~UnkStaticIds19And1() {}
 };
 ARRAY_DTOR(71007fd8b0, UnkStaticIds19And1, 1, g_unk_7172721508)
 ARRAY_DTOR(7100536450, UnkStaticId, 3, g_unk_71726e2308)
@@ -29,12 +29,12 @@ struct UnkStaticIdPair30 {
     UnkStaticId b;
     u8 unk_0x28[0x8];
 
-    __attribute__((always_inline)) ~UnkStaticIdPair30() {}
+    ~UnkStaticIdPair30() {}
 };
 // Seven of them, as separate members (the original's release is not a loop).
 struct UnkStaticIdPair30x7 {
     UnkStaticIdPair30 r0, r1, r2, r3, r4, r5, r6;
 
-    __attribute__((always_inline)) ~UnkStaticIdPair30x7() {}
+    ~UnkStaticIdPair30x7() {}
 };
 ARRAY_DTOR(71002fce70, UnkStaticIdPair30x7, 1, g_unk_71726aef08)

@@ -29,7 +29,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 using base::global::CStrId;
 
@@ -185,7 +185,7 @@ UnkCameraCallbackSet_ovb0171* fn_7101130850(UnkCameraCallbackSet_ovb0171* self,
     return self;
 }
 
-__attribute__((always_inline)) static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
+inline static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
     if (set->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(&set->callbacks);
@@ -233,7 +233,7 @@ extern "C++" void operator delete(void*);
 // A reflected value that releases the object it holds when it dies: through fn_7100232124 while
 // the game manager is up, else it destroys and frees it.
 struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
-    __attribute__((always_inline)) void Release() {
+    void Release() {
         if (type) {
             bool live = fn_7100deabe4(g_unk_7101d47310);
             void* held = nullptr;
@@ -247,7 +247,7 @@ struct UnkHeldValue_ovb0171 : base::reflection::UnkReflValue {
             }
         }
     }
-    __attribute__((always_inline)) ~UnkHeldValue_ovb0171() {
+    ~UnkHeldValue_ovb0171() {
         Release();
         fn_71000a1c60(this);
     }
@@ -266,7 +266,7 @@ __attribute__((flatten)) void fn_710112d438(UnkHeldIter_ovb0171* it) {
 struct UnkHeldValueCopy_ovb0171 : UnkHeldValue_ovb0171 {};
 using UnkHeldIterCopy_ovb0171 = base::UnkCollectionIter<UnkHeldValueCopy_ovb0171, u64>;
 
-__attribute__((flatten)) void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
+void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
     if (it->element)
         it->current.SetRef(&it->index, it->element);
     else
@@ -275,7 +275,7 @@ __attribute__((flatten)) void fn_710112d91c(UnkHeldIterCopy_ovb0171* it) {
 
 void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, bool b, u32 value, bool c,
                    UnkWeakTarget* second) {
-    UnkWeakHandle* handle = first ? GetWeakHandle(first) : nullptr;
+    WeakHandle* handle = first ? GetWeakHandle(first) : nullptr;
     AssignRef(&self->field_0x348, handle);
     self->field_0x330 = true;
     self->field_0x331 = a;
@@ -284,7 +284,7 @@ void fn_7101127c24(CSpawnPointComponent* self, UnkWeakTarget* first, bool a, boo
     self->field_0x332 = b;
     self->field_0x334 = value;
     self->field_0x338 = c;
-    UnkWeakHandle* other = second ? GetWeakHandle(second) : nullptr;
+    WeakHandle* other = second ? GetWeakHandle(second) : nullptr;
     AssignRef(&self->field_0x340, other);
 }
 

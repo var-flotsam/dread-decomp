@@ -8,3 +8,5 @@ struct UnkPlasmaBeamGun_ovb0135 {
     u8 pad_0x0[0x1870];
     bool fx_registered;  // 0x1870
 };
+
+void CPowerBeamGun_ReleaseEffects(UnkPlasmaBeamGun_ovb0135* self);

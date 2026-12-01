@@ -66,7 +66,7 @@ void fn_7100ac6a44();
 
 static inline void AddRef(StringPoolEntry* d, base::global::StringPool* pool) {
     if (d != &pool->empty)
-        ++*reinterpret_cast<s32*>(reinterpret_cast<char*>(d) + 8);
+        ++d->ref_count;
 }
 
 void fn_7100ac2c5c(UnkComponent_0x5b8* self) {
@@ -112,7 +112,7 @@ void fn_7100ac2c5c(UnkComponent_0x5b8* self) {
     StringPoolEntry* id = base::global::CStrId::Empty().data;
     self->field_0x580 = id;
     AddRef(id, g_string_pool);
-    StringPoolEntry* path = g_unk_7101d470e8.data;
+    StringPoolEntry* path = g_empty_file_path_id.data;
     self->field_0x588 = path;
     AddRef(path, g_file_path_pool);
     self->field_0x590 = 0;

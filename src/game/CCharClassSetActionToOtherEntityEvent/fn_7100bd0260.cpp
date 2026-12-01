@@ -13,7 +13,7 @@ struct UnkIdValueRecord {
     CStrId id_0x20;
     u64 field_0x28;
 
-    __attribute__((always_inline)) UnkIdValueRecord& operator=(const UnkIdValueRecord& other) {
+    inline UnkIdValueRecord& operator=(const UnkIdValueRecord& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             id_0x10 = other.id_0x10;
@@ -35,7 +35,7 @@ struct UnkIdPairBlockRecord {
     CStrId id_0x18;
     u8 data[0x20];
 
-    __attribute__((always_inline)) UnkIdPairBlockRecord& operator=(const UnkIdPairBlockRecord& other) {
+    inline UnkIdPairBlockRecord& operator=(const UnkIdPairBlockRecord& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             id_0x10 = other.id_0x10;
@@ -61,7 +61,7 @@ struct UnkIdsBlockRecord {
     CStrId ids[NumIds];
     u8 data[Bytes];
 
-    __attribute__((always_inline)) UnkIdsBlockRecord& operator=(const UnkIdsBlockRecord& other) {
+    inline UnkIdsBlockRecord& operator=(const UnkIdsBlockRecord& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             for (u32 i = 0; i < NumIds; ++i)
@@ -110,7 +110,7 @@ struct UnkWordsIdsRecord {
     CStrId id_0x78;
     u32 field_0x80;
 
-    __attribute__((always_inline)) UnkWordsIdsRecord& operator=(const UnkWordsIdsRecord& other) {
+    inline UnkWordsIdsRecord& operator=(const UnkWordsIdsRecord& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             field_0xc = other.field_0xc;

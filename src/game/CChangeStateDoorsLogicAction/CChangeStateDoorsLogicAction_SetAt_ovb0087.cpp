@@ -28,7 +28,7 @@ struct UnkDoorSetElem_ovb0087 {
     UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
     const UnkErasedVector* List() const { return reinterpret_cast<const UnkErasedVector*>(&list_data); }
 
-    __attribute__((always_inline)) void Construct() {
+    void Construct() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         list_data = nullptr;
         list_count = 0;
@@ -41,7 +41,7 @@ struct UnkDoorSetElem_ovb0087 {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         owner.ptr = nullptr;
     }
-    __attribute__((always_inline)) void Assign(const UnkDoorSetElem_ovb0087& other) {
+    void Assign(const UnkDoorSetElem_ovb0087& other) {
         const base::UnkRefHandle* src = &other.owner;
         fn_710031d208(&owner, src);
         field_0x30 = other.field_0x30;
@@ -62,7 +62,7 @@ struct UnkDoorSetVector_ovb0087 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void GrowTo(u32 index) {
+    inline void GrowTo(u32 index) {
         if (growable && count <= index) {
             u32 n = capacity;
             if (n <= index && step != 0)

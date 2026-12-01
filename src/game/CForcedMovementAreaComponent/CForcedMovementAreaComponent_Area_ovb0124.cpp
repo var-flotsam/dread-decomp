@@ -36,7 +36,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU811.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "types.h"
 
@@ -69,7 +69,7 @@ struct UnkAreaRefs_ovb0124 {
 // allocator: 0x20
 using UnkAreaMap_ovb0124 = base::global::CRntSmallDictionary<base::UnkStrIdMember, UnkAreaRefs_ovb0124>;
 
-__attribute__((noinline)) void fn_71007e9580(void* p) {
+void fn_71007e9580(void* p) {
     UnkAreaMap_ovb0124* self = static_cast<UnkAreaMap_ovb0124*>(p);
     if (self->keys) {
         for (u64 i = 0; i < self->count; ++i)
@@ -319,7 +319,7 @@ struct UnkForcedAreaPush_ovb0124 {
     UnkVec3f push;  // 0xec
 };
 
-__attribute__((noinline)) void fn_71007ea408(UnkForcedMovementArea_A5_b68e* area) {
+void fn_71007ea408(UnkForcedMovementArea_A5_b68e* area) {
     auto* self = reinterpret_cast<UnkForcedAreaPush_ovb0124*>(area);
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {

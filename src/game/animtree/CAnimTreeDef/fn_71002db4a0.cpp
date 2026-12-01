@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>>::TKeyElementConstIterator::value_type, base::global::CRntVector<animtree::CAnimTreeDef::TAnimTreeLinkDef>.
+#include "../../../game_s7/UnkStatics_71002db4a0.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -7,13 +8,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_71002db4a0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x10];
-    u8 field_0x28[8];
-    u8 pad_0x30[0x130];
-    u8 field_0x160[8];
-};
 extern UnkStatics_71002db4a0 g_unk_71726a9d20 __attribute__((visibility("hidden")));
 extern char g_unk_71726a93d0[];
 extern char g_unk_71726a93d1[];

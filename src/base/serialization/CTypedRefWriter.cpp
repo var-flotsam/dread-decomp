@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkTU80.h"
 #include "game/UnkTU94.h"
 #include "game/UnkTUInit.h"
 #include "types.h"
@@ -35,7 +36,6 @@ struct UnkOwnedReflValue : UnkReflValue {
 };
 
 // The object a pointer value points to, with its dynamic type.
-UnkReflTypedPtr fn_710009c460(const UnkReflTypedPtr& pointer);
 
 // The address of a reflected value's object: inline when it fits in 8 bytes, else through
 // field_0x0; null for an empty value.

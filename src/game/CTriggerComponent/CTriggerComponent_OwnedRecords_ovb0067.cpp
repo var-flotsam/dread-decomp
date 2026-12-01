@@ -55,7 +55,7 @@ struct UnkTriggerKeyedVariant_ovb0067 {
     // Takes the key, then the other's record (`slot` gives the other's slot; it is looked up only
     // after the key is stored), destroying the record held before.
     template <class Slot>
-    __attribute__((always_inline)) void Assign(u32 key, Slot slot) {
+    void Assign(u32 key, Slot slot) {
         Key() = key;
         UnkTriggerOwned_b56*& owned = slot();
         UnkTriggerOwned_b56*& dst = Owned();

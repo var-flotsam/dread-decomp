@@ -1,6 +1,6 @@
 // CScorpiusMovingPoisonousGasAttack's unit (tools/tu_map.py), fn_7100689410: a copy assignment of the base
 // part of fn_71006892bc's type (CScorpiusMovingPoisonousGasAttack_Assign_A3_b76.cpp). Unless assigning to itself,
-// the weak reference at +0x38 is made to refer to the weak handle of the other's target (game_s2/UnkWeakHandle.h).
+// the weak reference at +0x38 is made to refer to the weak handle of the other's target (game_s2/WeakHandle.h).
 // Names and layouts are placeholders.
 #include "CScorpiusMovingPoisonousGasAttack_Gas_A3_b76.h"
 

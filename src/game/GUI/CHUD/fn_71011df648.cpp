@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/GUI/CHUD.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
@@ -54,7 +55,6 @@ struct UnkGuiObject_71011df648 {
     void* field_0x4b8;
 };
 
-extern void* g_unk_7101cb6040[];
 void fn_71011e7f14();
 void fn_71011e7bf8();
 void fn_71011e7c10();
@@ -109,7 +109,7 @@ void fn_71011df648(UnkGuiObject_71011df648* self) {
     self->field_0x4a8 = id;
     if (&g_string_pool->empty != id)
         ++id->ref_count;
-    StringPoolEntry* path = g_unk_7101d470e8.data;
+    StringPoolEntry* path = g_empty_file_path_id.data;
     self->field_0x4b0 = path;
     if (&g_file_path_pool->empty != path)
         ++path->ref_count;

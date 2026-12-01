@@ -14,7 +14,7 @@
 #include "game/CBouncingCreaturesLaunchPattern.h"
 #include "game/CKraidAttack.h"
 #include "game/UnkTU2772.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -60,7 +60,7 @@ struct UnkKraidBouncingAttack_b62a4 {
     UnkWeakRef handle;
 };
 
-static inline __attribute__((always_inline)) void Send_b62a4(void* target, u64 hash, u64 kind, u32 m) {
+static inline void Send_b62a4(void* target, u64 hash, u64 kind, u32 m) {
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;
@@ -74,10 +74,10 @@ void CKraidBouncingCreaturesAttack_StartAndPickPattern(UnkKraidBouncingAttack_b6
     link->context = self;
     link->callback = fn_71005f3e4c;
     UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(self->owner + 0x220);
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

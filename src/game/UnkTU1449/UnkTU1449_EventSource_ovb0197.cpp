@@ -8,7 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU1449.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -84,7 +84,7 @@ struct UnkEventHolder_b0197 : UnkEventBase_b0197 {
 };
 static_assert(__builtin_offsetof(UnkEventHolder_b0197, listener_0x258) == 0x258, "layout");
 
-static inline __attribute__((always_inline)) void Destroy_b0197(UnkEventHolder_b0197* self) {
+static inline void Destroy_b0197(UnkEventHolder_b0197* self) {
     self->vtable = g_unk_7101a85bd8 + 2;
     UnkListener_b0197* listener = &self->listener_0x258;
     listener->vtable = g_unk_7101a22d48 + 2;

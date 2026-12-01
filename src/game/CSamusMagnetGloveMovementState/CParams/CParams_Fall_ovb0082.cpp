@@ -14,7 +14,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
@@ -43,7 +42,7 @@ struct UnkTrackParams_ovb0082 {
 // request, then a derived part (vtable g_unk_7101a22ce8).
 struct UnkParamsVtable_ovb0082 {
     void* vtable;
-    __attribute__((always_inline)) UnkParamsVtable_ovb0082() { vtable = g_unk_7101a22cb8 + 2; }
+    UnkParamsVtable_ovb0082() { vtable = g_unk_7101a22cb8 + 2; }
 };
 
 struct UnkTrackId_ovb0082 {
@@ -59,7 +58,7 @@ struct UnkFallRequest_ovb0082 : UnkParamsVtable_ovb0082 {
     u32 field_0x40;
     u32 field_0x44;
 
-    __attribute__((always_inline)) UnkFallRequest_ovb0082() {
+    UnkFallRequest_ovb0082() {
         field_0x38 = 3;
         __builtin_memset(&field_0x3c, 0, 8);
         field_0x44 = 0;

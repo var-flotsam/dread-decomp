@@ -162,7 +162,7 @@ void fn_7101029ec8(UnkSoundIdTable_b0038* self, u32 capacity) {
 }
 
 // CStrId's copy constructor, with the pointer copied untyped (the count is reloaded after it).
-__attribute__((always_inline)) static inline void CopyId(CStrId* dst, const CStrId* src) {
+inline static inline void CopyId(CStrId* dst, const CStrId* src) {
     base::global::StringPoolEntry* data = src->data;
     dst->data = data;
     if (&g_string_pool->empty != data)
@@ -246,15 +246,15 @@ struct UnkSoundPairRef_b0038 {
 // Move construction that always holds the values in place: from in-place values (state 1) or
 // from the referents (state 2).
 template <class X, class Y>
-__attribute__((always_inline)) static inline void Emplace(UnkSoundPairRef_b0038<X, Y>* self, X& x, Y& y) {
+static inline void Emplace(UnkSoundPairRef_b0038<X, Y>* self, X& x, Y& y) {
     self->state = 1;
     new (&self->values.x) X(static_cast<X&&>(x));
     new (&self->values.y) Y(static_cast<Y&&>(y));
 }
 
 template <class X, class Y>
-__attribute__((always_inline)) static inline void MoveConstruct(UnkSoundPairRef_b0038<X, Y>* self,
-                                                                UnkSoundPairRef_b0038<X, Y>* other) {
+static inline void MoveConstruct(UnkSoundPairRef_b0038<X, Y>* self,
+                                 UnkSoundPairRef_b0038<X, Y>* other) {
     self->state = 0;
     switch (other->state) {
     case 1:
@@ -385,7 +385,7 @@ struct UnkSoundOwnerObject_b0038 {
 };
 static_assert(__builtin_offsetof(UnkSoundOwnerObject_b0038, table) == 0x80, "");
 
-__attribute__((always_inline)) static inline void Construct(UnkSoundOwnerObject_b0038* self) {
+inline static inline void Construct(UnkSoundOwnerObject_b0038* self) {
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac688 + 2;
     fn_7101028988(&self->objects, 0x40, 0xb);
@@ -448,7 +448,7 @@ struct UnkSoundOwnedObject_b0038 {
     u64 field_0x0;
     UnkSoundOwned_b0038* owned;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         UnkSoundOwned_b0038* p = owned;
         owned = nullptr;
         if (p) {
@@ -468,7 +468,7 @@ struct UnkSoundVariant_b0038 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.Destroy();
@@ -480,7 +480,7 @@ struct UnkSoundVariant_b0038 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -503,7 +503,7 @@ struct UnkSoundIter_b0038 {
     void* current;
     UnkSoundVariant_b0038 variant;
 
-    __attribute__((always_inline)) void Sync() {
+    inline void Sync() {
         void* c = current;
         if (c)
             variant.SetPair(this, c);
@@ -522,7 +522,7 @@ struct UnkSoundIdxIter_b0038 {
     void** current;
     UnkSoundVariant_b0038 variant;
 
-    __attribute__((always_inline)) UnkSoundIdxIter_b0038(u32 i, void** c) : index(i), current(c) {
+    UnkSoundIdxIter_b0038(u32 i, void** c) : index(i), current(c) {
         variant.state = 0;
         if (c) {
             variant.Reset();
@@ -533,7 +533,7 @@ struct UnkSoundIdxIter_b0038 {
             variant.Reset();
         }
     }
-    __attribute__((always_inline)) ~UnkSoundIdxIter_b0038() { variant.Reset(); }
+    ~UnkSoundIdxIter_b0038() { variant.Reset(); }
 };
 
 struct UnkSoundPtrArray_b0038 {
@@ -541,7 +541,7 @@ struct UnkSoundPtrArray_b0038 {
     u32 count;
 };
 
-__attribute__((always_inline)) inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
+inline inline void UnkSoundIdxIterAt_b0038(u32 i, void** c,
                                                                     UnkSoundIter_b0038<0>* out) {
     UnkSoundIdxIter_b0038 it(i, c);
     UnkSoundIdxIter_b0038* o = reinterpret_cast<UnkSoundIdxIter_b0038*>(out);
@@ -566,8 +566,8 @@ void fn_710102b828(UnkSoundPtrArray_b0038* self, UnkSoundIter_b0038<0>* out) {
 // layouts are placeholders.
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
-__attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* self,
-                                                             UnkStrIdTwoStep* other) {
+inline static inline void MoveAssign(UnkStrIdTwoStep* self,
+                                     UnkStrIdTwoStep* other) {
     self->~UnkStrIdTwoStep();
     self->data = other->data;
     base::global::StringPoolEntry* empty = &g_string_pool->empty;
@@ -577,7 +577,7 @@ __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* se
 using UnkSoundIdRecordPair_b0038 = UnkSoundPairRef_b0038<UnkStrIdTwoStep, UnkStrIdPathResource>;
 
 template <class Y>
-__attribute__((always_inline)) static inline UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* MoveAssignSet(
+static inline UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* MoveAssignSet(
     UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* self, UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* other) {
     if (other->state == 1) {
         MoveAssign(&self->GetX(), &other->values.x);
@@ -644,7 +644,7 @@ struct UnkSoundNamed_b0038 {
 };
 
 void fn_7101028b08(UnkSoundNamed_b0038* self) {
-    __builtin_memset(&self->name, 0, sizeof(self->name));
+    self->name = {};
     self->vtable = g_unk_7101cabad0 + 2;
     UnkSoundInlineString_b0038* s = &self->name;
     CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(s), reinterpret_cast<base::IAllocator*>(&s->vtable));

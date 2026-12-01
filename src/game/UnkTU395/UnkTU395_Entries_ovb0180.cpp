@@ -67,30 +67,55 @@ struct UnkBlock24 {
     u64 field_0x10;
 };
 
+// The pool entry as the id assignment below counts it, the count a union member. This unit is built with
+// strict aliasing, and in the assignment the original reloads the id and its count after each store to a
+// count (fn_71002cccf8), which a plain `s32` lets the compiler keep in registers; a union member access
+// carries no type-based alias information. Only this assignment needs it.
+struct UnkCountedEntry_ovb0180 {
+    char* heap_copy;
+    union {
+        s32 ref_count;
+    };
+};
+
 struct UnkElement {
     UnkList field_0x0;
     // Released by hand: the destructor decrements and tests in two steps, like CStrId's move.
     union {
         CStrId field_0x28;
         base::global::StringPoolEntry* id;
+        UnkCountedEntry_ovb0180* counted;
     };
     UnkBlock24 field_0x30;
 
-    // Takes a reference to the id with an int-typed increment: the original keeps the pool pointer
-    // in a register across it.
+    // Takes a reference to the id: the original keeps the pool pointer in a register across the
+    // increment.
     void RefId() {
-        if (&g_string_pool->empty != id) {
-            s32* count = &id->ref_count;
-            ++*count;
-        }
+        if (&g_string_pool->empty != id)
+            ++id->ref_count;
     }
 
     UnkElement();
     UnkElement& operator=(const UnkElement& other) {
         field_0x0 = other.field_0x0;
-        field_0x28 = other.field_0x28;
+        AssignId(other);
         field_0x30 = other.field_0x30;
         return *this;
+    }
+    // CStrId's copy assignment (base/global/CStrId.h), the counts reached through `counted`.
+    void AssignId(const UnkElement& other) {
+        if (id != other.id) {
+            base::global::StringPoolEntry* d = other.id;
+            base::global::StringPool* pool = g_string_pool;
+            if (d != &pool->empty)
+                ++other.counted->ref_count;
+            if (id != &pool->empty) {
+                --counted->ref_count;
+                if (counted->ref_count == 0)
+                    StringPool_Release(pool, id);
+            }
+            id = d;
+        }
     }
     UnkElement(const UnkElement& other) : field_0x0(other.field_0x0), id(other.id) {
         RefId();
@@ -135,7 +160,7 @@ void fn_71002cd4c0(UnkElements* v) { v->Free(); }
 UnkElements* fn_71002cd5ec(UnkElements* v, UnkElements* other) { return &(*v = static_cast<UnkElements&&>(*other)); }
 
 // PushBack's growth with the array grown out of line (fn_71002cd854), copying the element in.
-static inline __attribute__((always_inline)) void PushBackCopyOol(UnkElements* v, const UnkElement& value) {
+static inline void PushBackCopyOol(UnkElements* v, const UnkElement& value) {
     u32 n = v->count;
     u32 old_capacity = v->capacity;
     u32 new_capacity = old_capacity;

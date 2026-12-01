@@ -9,12 +9,12 @@
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
+#include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 // Reads the vector stored under `name` into `out`; false when there is none.
-bool fn_7100395d3c(CBlackboard::CSection* self, const CStrId* name, base::math::CVector3D* out);
 
 struct UnkGrapplePointValue_b49 {
     CStrId id;
@@ -35,7 +35,7 @@ struct UnkGrapplePoint_b49 {
     u64* keys;
     u32 count;
 
-    __attribute__((always_inline)) const CStrId* Find(const UnkProperty& property) {
+    const CStrId* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

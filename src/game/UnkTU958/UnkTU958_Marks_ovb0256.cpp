@@ -7,13 +7,13 @@
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/UnkTU958.h"
 #include "game/UnkTUProperty.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkMark_b256 {
     u32 field_0x8, field_0xc, field_0x10;
     f32 x, y, z;
-    UnkWeakHandle* handle;  // 0x20
+    WeakHandle* handle;  // 0x20
     u8 flag;                // 0x28
 
     UnkMark_b256(const f32* v, bool f) : field_0x8(0), field_0xc(0), field_0x10(0), x(v[0]), y(v[1]), z(v[2]), handle(nullptr), flag(f) {}
@@ -72,9 +72,9 @@ void fn_710063cc8c(UnkMarkArray_b256* self, const UnkMark_b256* value) {
     ++self->count;
 }
 
-void fn_710063c934(UnkMark_b256* self, const f32* v, UnkWeakHandle** owner, u32 flag) {
+void fn_710063c934(UnkMark_b256* self, const f32* v, WeakHandle** owner, u32 flag) {
     new (self) UnkMark_b256(v, flag & 1);
-    if (UnkWeakHandle* o = *owner)
+    if (WeakHandle* o = *owner)
         if (UnkWeakTarget* t = o->target)
             AssignRef(&self->handle, GetWeakHandle(t));
 }
@@ -98,7 +98,7 @@ struct UnkFlyOwner_b256 : UnkWeakTarget {
 };
 
 struct UnkFlyHandleNode_b256 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkFlyHandleNode_b256* next;
 };
 
@@ -106,7 +106,7 @@ struct UnkFlyMgr_b256 {
     u8 pad_0x0[0x40];
     UnkFlyHandleNode_b256* head;  // 0x40
     u8 pad_0x48[0x60];
-    UnkWeakHandle* handle;  // 0xa8
+    WeakHandle* handle;  // 0xa8
     u8 pad_0xb0[4];
     u32 field_0xb4;
 };

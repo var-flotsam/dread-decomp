@@ -9,9 +9,9 @@
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBaseAction.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
+#include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "types.h"
 
-extern void* g_unk_7101a47c98[];
 extern void* g_unk_7101a47c78[];
 extern void* g_unk_7101a21050[];
 
@@ -41,7 +41,7 @@ struct UnkPatrolMemberVector_A3_b69 {
 };
 
 struct UnkPatrolMember_A3_b69 {
-    __attribute__((always_inline)) static void Release(char* self) {
+    inline static void Release(char* self) {
         char* member = self + 0x120;
         *reinterpret_cast<char**>(member) = base::UnkDtorTraits<UnkPatrolMemberDtor_A3_b69>::vtable() + 0x10;
         UnkPatrolMemberVector_A3_b69::Release(member);
@@ -69,7 +69,7 @@ struct UnkPatrolValues_A3_b69 {
     static void Release(char* self) { reinterpret_cast<base::global::CRntVector<u64>*>(self + Offset)->Free(); }
 };
 
-__attribute__((always_inline)) inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
+inline inline void UnkPatrolNoNodeDtor_A3_b69(UnkListNode<8>*) {}
 
 struct UnkPatrolNodes_A3_b69 {
     static void Release(char* self) {

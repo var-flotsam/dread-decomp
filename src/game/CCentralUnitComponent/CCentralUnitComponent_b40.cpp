@@ -13,6 +13,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkEntry_cu.h"
+#include "game/UnkTU1175.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -23,8 +24,8 @@ void fn_710077a630(base::global::CRntVector<UnkEntry_cu>* self, u32 n) {
     self->Reserve(n);
 }
 
-static inline __attribute__((always_inline)) void AppendAll_cu(base::global::CRntVector<UnkEntry_cu>* self,
-                                                               const base::global::CRntVector<UnkEntry_cu>* other) {
+static inline void AppendAll_cu(base::global::CRntVector<UnkEntry_cu>* self,
+                                const base::global::CRntVector<UnkEntry_cu>* other) {
     for (const UnkEntry_cu *it = other->data, *end = other->data + other->count; it != end; ++it)
         fn_710077a700(self, it);
 }
@@ -51,7 +52,6 @@ base::global::CRntVector<UnkEntry_cu>* fn_710077a82c(base::global::CRntVector<Un
     return self;
 }
 
-extern void* g_unk_7101a6ec50[];
 void fn_71002b22ac(void* member, const base::global::CStrId* name, f32 min, f32 max);
 
 struct UnkRanged_cu {

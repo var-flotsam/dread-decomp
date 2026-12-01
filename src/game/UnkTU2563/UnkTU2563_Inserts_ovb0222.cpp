@@ -13,10 +13,10 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-// Copies a key into its slot, bitwise (the original reloads the count after the store) and retains it.
+// Copies a key into its slot (the original reloads the count after the store) and retains it.
 static inline void CopyKey(CStrId* slot, const CStrId* key) {
     StringPoolEntry* data = key->data;
-    __builtin_memcpy(slot, &data, sizeof(data));
+    slot->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
@@ -30,7 +30,7 @@ struct UnkKeyedItems_ovb0222 {
     u32 step;
 
     // Appends a copy of `item` under `key`.
-    __attribute__((always_inline)) void Add(void (*grow)(void*, u32), const CStrId* key, const Item* item) {
+    void Add(void (*grow)(void*, u32), const CStrId* key, const Item* item) {
         if (count == capacity)
             grow(this, step + count);
         CopyKey(&keys[count], key);
@@ -38,7 +38,7 @@ struct UnkKeyedItems_ovb0222 {
         ++count;
     }
     // Appends `item` (moved) under `key`; returns the new item.
-    __attribute__((always_inline)) Item* AddMove(void (*grow)(void*, u32), const CStrId* key, Item* item) {
+    Item* AddMove(void (*grow)(void*, u32), const CStrId* key, Item* item) {
         if (count == capacity)
             grow(this, step + count);
         CopyKey(&keys[count], key);

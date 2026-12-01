@@ -14,7 +14,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -156,7 +156,7 @@ struct UnkBase_71003cc474;
 
 struct UnkDeathRequest_ovb0000 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x38];
     bool field_0x48;
     u8 pad_0x49[0xb7];
@@ -248,7 +248,7 @@ void fn_7101160f9c(UnkLifeDamaged_ovb0000* self, UnkDamageInfo_ovb0000* info, bo
         UnkScriptCaller* script = self->actor->script;
         const char* function;
         if (script && (function = self->on_damaged) && function[0]) {
-            const CRntString* name = &g_unk_7101d58d10;
+            const CRntString* name = &g_empty_rnt_string;
             if (info->source && info->source->target) {
                 UnkDamageSourceTarget_ovb0000* target = info->source->target;
                 ++target->named->use_count;

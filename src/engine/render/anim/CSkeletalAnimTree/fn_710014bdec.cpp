@@ -4,6 +4,8 @@
 // fn_710019e100's owner (at +8, buckets at +0x18): fn_710019e4fc; and one at 0x108 hashing both
 // key halves: fn_71001ef3f8.
 #include "engine/UnkKeyNode.h"
+#include "game/UnkKeySet.h"
+#include "game/UnkRntVector.h"
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
@@ -13,21 +15,6 @@ struct UnkFlagNode {
     bool flag;
     u8 field_0x9[0x17];
     UnkFlagNode* next;
-};
-
-// base::global::CRntVector (the name comes from its assertion).
-template <class T>
-struct UnkRntVector {
-    T* data;
-    u32 size;
-    u32 capacity;
-
-    // operator[]; the caller takes the element's address and null-checks it.
-    T* At(u32 i) {
-        if (!(i < size))
-            __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
-        return &data[i];
-    }
 };
 
 struct UnkFlagMapOwner {
@@ -48,11 +35,6 @@ bool fn_710014bdec(UnkFlagMapOwner* self, u64 key) {
     return true;
 }
 
-struct UnkKeySet {
-    u8 field_0x0[0x10];
-    UnkRntVector<UnkKeyNode*> buckets;  // +0x10
-};
-
 struct UnkKeySetOwner {
     u8 field_0x0[0x8];
     UnkKeySet set;  // +0x8
@@ -60,7 +42,7 @@ struct UnkKeySetOwner {
 
 // Fold: the bucket hash is the key's two halves xor'd instead of its low half.
 template <bool Fold = false>
-__attribute__((always_inline)) static inline UnkKeyNode* Find(UnkKeySet* set, u64 key) {
+static inline UnkKeyNode* Find(UnkKeySet* set, u64 key) {
     if (set->buckets.size == 0)
         return nullptr;
     u32 hash = Fold ? (u32)(key >> 32) ^ (u32)key : (u32)key;

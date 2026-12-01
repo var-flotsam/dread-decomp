@@ -47,7 +47,7 @@ struct UnkModelSetup_ovb0032 {
     UnkEmptyStrId ids[3];  // 0x68
     u64 field_0x80;
 
-    __attribute__((always_inline)) UnkModelSetup_ovb0032() : field_0x0(false), field_0x80(0) {}
+    UnkModelSetup_ovb0032() : field_0x0(false), field_0x80(0) {}
 };
 static_assert(__builtin_offsetof(UnkModelSetup_ovb0032, field_0x80) == 0x80, "UnkModelSetup_ovb0032 layout");
 
