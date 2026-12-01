@@ -24,7 +24,6 @@
 using base::global::CRntVector;
 using base::global::CStrId;
 
-bool fn_71009d2dc0(const CStrId& scenario);
 
 struct UnkStrIdHandle {
     CStrId id;

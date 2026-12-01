@@ -19,6 +19,7 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU56.h"
+#include "game/UnkUserId_b0235.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -80,10 +81,6 @@ s32 MountSaveData(const char* name, const account::Uid& user);
 extern const char* g_unk_7101cab938;
 extern u64 g_unk_71729efff0[2];
 
-struct UnkUserId_b0235 {
-    u64 words[2];
-};
-UnkUserId_b0235 fn_71001329f0();
 
 u64 fn_7100fc3510() {
     if (g_unk_71729efff0[0] | g_unk_71729efff0[1]) {
@@ -446,7 +443,6 @@ struct UnkSaveSystem_b0235 {
 s32 fn_7100fc3cc0(UnkNoArg, UnkSaveCommand_b0235* command);
 void fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command);
 
-UnkUserId_b0235 fn_71001329f0();
 
 s32 fn_7100fc38e0(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command) {
     if (self->mounted) {

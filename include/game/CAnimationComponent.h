@@ -75,3 +75,8 @@ void fn_7101179d08(UnkAnimationComponent* self, UnkStruct_71007142e8* motion, co
 
 struct UnkAnimationComponent;
 UnkTimelineId fn_7101177be0(UnkAnimationComponent* self, u64 key);
+
+struct UnkParent_71002d58e4;
+void fn_71002d58e4(UnkParent_71002d58e4* self, const float* dt);
+struct UnkOwner_710070f098;
+void SetKeyEntryInListSortedByValueDesc(UnkOwner_710070f098* self, u32 value, u32 extra);

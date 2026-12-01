@@ -24,7 +24,6 @@ struct UnkXParasiteMode_A3_b75 {
     u64 unk_0x8;
 };
 
-void fn_71006e9fcc(UnkXParasiteAI* self, UnkActor* target);
 
 // The blackboard properties: the owner's position (a CVector3D) and a flag (a bool).
 extern u8 g_unk_717270b8b8[] __attribute__((visibility("hidden")));

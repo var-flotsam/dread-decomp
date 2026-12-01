@@ -17,7 +17,6 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
-s32 fn_710086427c(UnkCollisionContainer* self, const UnkCollisionObject* object);
 s32 fn_7100ac6ed0(void* actor, void* info);
 
 struct UnkHitActor_lac79d8 {

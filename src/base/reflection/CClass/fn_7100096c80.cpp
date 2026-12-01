@@ -6,13 +6,13 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "base/reflection/CClass.h"
+#include "base/reflection/UnkReflFunctionVtable.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-extern char g_unk_7101a1b460[];  // CFunction's virtual table (its address point is +0x10)
 
 namespace refl_function_shrink_l096c80 {
 
@@ -80,7 +80,8 @@ static_assert(sizeof(UnkReflFunctionData) == 0xb8, "CFunction layout");
 
 using namespace refl_function_shrink_l096c80;
 
-void fn_7100096c80(UnkKeyedArray<UnkReflFunctionData>* self) {
+void fn_7100096c80(base::reflection::UntypedSmallDictionary* dict) {
+    auto* self = reinterpret_cast<UnkKeyedArray<UnkReflFunctionData>*>(dict);
     if (self->count == self->capacity)
         return;
     UnkReflFunctionData* values = static_cast<UnkReflFunctionData*>(

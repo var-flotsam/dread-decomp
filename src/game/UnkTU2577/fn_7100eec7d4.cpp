@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CBTObserverComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -28,13 +29,6 @@ struct UnkEntryList_eec7d4 {
     UnkTableEntry_eec7d4** data;
     u32 count;
 };
-
-// The table's lookups, as their definitions declare them.
-struct UnkOwner_7100ca7634;
-struct UnkObserverGroupOwner_ovb0055;
-struct UnkObserverGroupItems_ovb0055;
-void* fn_7100ca7634(UnkOwner_7100ca7634*, const CStrId*);
-UnkObserverGroupItems_ovb0055* fn_7100ca7510(UnkObserverGroupOwner_ovb0055*, const CStrId*);
 
 struct UnkGroupMember_eec7d4 {
     u8 pad_0x0[0x58];
