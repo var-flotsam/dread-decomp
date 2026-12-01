@@ -119,6 +119,8 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # A pointer to a type the class only refers to: declared ahead of the class (the "header" is the forward
     # declaration), not included. CGameObject's weak handle (game_s2/WeakHandle.h defines it).
     "WeakHandle*": ("WeakHandle*", 8, 8, "struct WeakHandle;"),
+    # A reflected class with no header of its own yet (CComponent's owner, kept when it is an entity).
+    "CEntity*": ("CEntity*", 8, 8, "class CEntity;"),
 }
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 
