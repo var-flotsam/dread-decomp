@@ -19,7 +19,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The manager the mean position goes to (a singleton reached through the GOT).

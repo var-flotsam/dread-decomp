@@ -8,7 +8,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
 #include "game/logic/collision/CCircleShape2D.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a956b8[];

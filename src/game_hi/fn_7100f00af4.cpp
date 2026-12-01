@@ -3,6 +3,7 @@
 // id as started. Returns false when disabled or when nothing could be started.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkPathKey.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"
@@ -153,12 +154,6 @@ struct UnkStruct_0x128 {
         u32 state = ref.ptr->field_0x2c;
         return state != 0xa && state != 0xc;
     }
-};
-
-struct UnkPathKey {
-    u8 data[0x10];
-    UnkPathKey(const UnkPathId* path);  // fn_710008d2ec
-    ~UnkPathKey();                      // fn_710008d8e8
 };
 
 struct UnkPlayer;

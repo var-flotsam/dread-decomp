@@ -21,7 +21,7 @@
 #include "game/UnkVisitResult_b0040.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkBvhTree.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 #include "game/UnkTU2510.h"

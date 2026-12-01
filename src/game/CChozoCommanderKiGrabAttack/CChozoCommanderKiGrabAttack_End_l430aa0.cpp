@@ -17,7 +17,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -43,7 +43,7 @@ struct UnkKiGrabBossCamera_l430aa0 : UnkCameraCtrl {
 
 struct UnkKiGrabRequest_l430aa0 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x11];
     bool field_0x21;
     u8 pad_0x22[0x96];
@@ -84,7 +84,7 @@ struct UnkKiGrabAttack_l430aa0 {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x58];
     u8 link[0x18];             // 0x68
-    UnkWeakHandle* handle;     // 0x80
+    WeakHandle* handle;     // 0x80
     UnkDoorStateMachine_b58 states;  // 0x88
     bool grabbed;  // 0x138
     u8 pad_0x139[2];
@@ -127,7 +127,7 @@ void fn_7100430aa0(UnkKiGrabAttack_l430aa0* self) {
             static_cast<UnkKiGrabBossCamera_l430aa0*>(camera)->field_0x344 = 1.0f;
     }
     RequestState_b58(&self->states, 1);
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->link);
         ResetRef(&self->handle);

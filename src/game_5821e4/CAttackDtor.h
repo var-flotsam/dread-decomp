@@ -6,7 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackOwner {
@@ -25,7 +25,7 @@ struct UnkAttackListenerRaw {
     u64 field_0x10;
     UnkAttackOwner* owner;
 
-    // `unregister` is fn_710117b3f0 (game_s2/UnkWeakHandle.h) unless the class has its own.
+    // `unregister` is fn_710117b3f0 (game_s2/WeakHandle.h) unless the class has its own.
     template <class Unregister = void (*)(UnkWeakTarget*, void*)>
     void Destroy(void** vt = g_unk_7101a22d48, Unregister unregister = fn_710117b3f0) {
         vtable = vt + 2;

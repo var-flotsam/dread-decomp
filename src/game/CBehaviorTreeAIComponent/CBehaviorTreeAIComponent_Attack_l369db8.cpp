@@ -6,7 +6,7 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU394.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 #include <math.h>

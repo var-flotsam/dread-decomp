@@ -10,7 +10,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -58,7 +58,7 @@ struct UnkShakernautLaserAttack_l6a71f0 {
     u32 step;  // 0x30
     u8 pad_0x34[0x4];
     UnkShakernautLaserLink_l6a71f0 link;  // 0x38
-    UnkWeakHandle* handle;                // 0x50
+    WeakHandle* handle;                // 0x50
     UnkWeakTarget* anim;                  // 0x58
     u64 field_0x60;
     u64 field_0x68;
@@ -112,10 +112,10 @@ void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     link->context = self;
     link->callback = fn_71006a9a5c;
     UnkWeakTarget* track = self->anim;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle = nullptr;

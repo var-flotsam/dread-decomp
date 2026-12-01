@@ -11,7 +11,7 @@
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTU134.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -223,7 +223,7 @@ struct UnkAutoolState_ovb0137 {
     base::math::CVector3D field_0xb0;
     u8 pad_0xbc[4];
     u8 link[0x18];          // 0xc0
-    UnkWeakHandle* target;  // 0xd8
+    WeakHandle* target;  // 0xd8
 };
 
 struct UnkAutoolAIReset_ovb0137 {
@@ -270,7 +270,7 @@ void CAutoolAIComponent_ResetState(UnkAutoolAIReset_ovb0137* self) {
     }
     s->ref_count = 0;
     s->field_0x60 = 0;
-    if (UnkWeakHandle* handle = s->target) {
+    if (WeakHandle* handle = s->target) {
         if (handle->target)
             fn_710117b3f0(handle->target, s->link);
         ResetRef(&s->target);

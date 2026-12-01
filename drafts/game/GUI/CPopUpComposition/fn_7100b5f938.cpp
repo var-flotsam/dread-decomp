@@ -12,7 +12,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::UnkDeferredSet;
@@ -88,8 +88,8 @@ struct UnkPopUpComposition_b5f938 : UnkGuiDisplayObject {
     bool field_0x2e3;
     bool field_0x2e4;
     u8 pad_0x2e5[0x33];
-    UnkWeakHandle* panel;        // 0x318
-    UnkWeakHandle* fade_screen;  // 0x320
+    WeakHandle* panel;        // 0x318
+    WeakHandle* fade_screen;  // 0x320
     u8 pad_0x328[0x78];
     bool field_0x3a0;
 };

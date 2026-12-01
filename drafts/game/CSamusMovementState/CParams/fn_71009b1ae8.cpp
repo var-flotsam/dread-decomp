@@ -14,7 +14,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU437.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -50,7 +50,7 @@ struct UnkAreaCollider_ovb0124 {
 
 struct UnkForcedAreaBounds_ovb0124;
 bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box);
-CRntVector<UnkWeakHandle*>* fn_71007ecbf0();
+CRntVector<WeakHandle*>* fn_71007ecbf0();
 void fn_71007e9a18(UnkWeakTarget* self, bool enable);
 void fn_71009b3030();
 
@@ -69,19 +69,19 @@ struct UnkSamusStateLink_l9b1ae8 {
     u8 pad_0x0[0x8];
     void* context;
     void (*callback)();
-    UnkWeakHandle* handle;  // what the link is hooked up to
+    WeakHandle* handle;  // what the link is hooked up to
 };
 
 struct UnkSamusState_l9b1ae8 {
     u8 pad_0x0[0x30];
     UnkSamusStateOwner_l9b1ae8* owner;  // 0x30
     u8 pad_0x38[0x128];
-    UnkWeakHandle* area;  // 0x160
+    WeakHandle* area;  // 0x160
     UnkSamusStateLink_l9b1ae8 link;  // 0x168
 };
 static_assert(__builtin_offsetof(UnkSamusState_l9b1ae8, link.handle) == 0x180, "UnkSamusState_l9b1ae8 layout");
 
-static inline UnkWeakTarget* Target(UnkWeakHandle* handle) { return handle ? handle->target : nullptr; }
+static inline UnkWeakTarget* Target(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
 void fn_71009b1ae8(UnkSamusState_l9b1ae8* self, const u64* event) {
     if (void* body = self->owner->body)
@@ -108,9 +108,9 @@ void fn_71009b1ae8(UnkSamusState_l9b1ae8* self, const u64* event) {
     box.max_x = dx + bounds.max_x;
     box.max_y = dy + bounds.max_y;
 
-    CRntVector<UnkWeakHandle*>* areas = fn_71007ecbf0();
-    UnkWeakHandle** end = areas->data + areas->count;
-    for (UnkWeakHandle** it = areas->data; it != end; ++it) {
+    CRntVector<WeakHandle*>* areas = fn_71007ecbf0();
+    WeakHandle** end = areas->data + areas->count;
+    for (WeakHandle** it = areas->data; it != end; ++it) {
         UnkWeakTarget* area = Target(*it);
         if (!area || !fn_710009d50c(reinterpret_cast<ReflectedObject*>(area)->refl_GetDynamicClass(), fn_71007e8fb0()))
             continue;
@@ -125,10 +125,10 @@ void fn_71009b1ae8(UnkSamusState_l9b1ae8* self, const u64* event) {
             UnkSamusStateLink_l9b1ae8* link = &self->link;
             link->context = self;
             link->callback = fn_71009b3030;
-            if (UnkWeakHandle* handle = link->handle) {
+            if (WeakHandle* handle = link->handle) {
                 if (UnkWeakTarget* target = handle->target)
                     fn_710117b3f0(target, link);
-                if (UnkWeakHandle* p = link->handle) {
+                if (WeakHandle* p = link->handle) {
                     if (--p->ref_count == 0)
                         p->vf_0x10();
                     link->handle = nullptr;

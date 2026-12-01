@@ -9,7 +9,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkInputComponentState;
@@ -43,7 +43,7 @@ struct UnkCharacterLifeComponent {
     u8 pad_0x0[0x30];
     UnkLifeOwner_l158d78* owner;  // 0x30
     u8 pad_0x38[0x208];
-    UnkWeakHandle* handle;  // 0x240
+    WeakHandle* handle;  // 0x240
 };
 
 bool fn_7101158d78(UnkCharacterLifeComponent* self, f32 fraction, bool flag) {
@@ -62,7 +62,7 @@ bool fn_7101158d78(UnkCharacterLifeComponent* self, f32 fraction, bool flag) {
             CAnimationComponent_SendActionToTrack(track, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
         }
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkActor* target = reinterpret_cast<UnkActor*>(handle->target)) {
             UnkLifeOwner_l158d78* owner = self->owner;
             UnkVec3f pos(target->field_0x44, target->field_0x54, target->field_0x64);

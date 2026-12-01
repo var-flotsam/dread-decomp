@@ -10,7 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -123,8 +123,8 @@ struct UnkSamusMovement_l9e2c34 {
     u8 pad_0x3a8_[0x3a8 - 0x280 - sizeof(UnkBody_l9e2c34)];
     bool on_wall;  // 0x3a8
     u8 pad_0x3a9[0x2390 - 0x3a9];
-    UnkWeakHandle* link;        // 0x2390
-    UnkWeakHandle* second_link;  // 0x2398
+    WeakHandle* link;        // 0x2390
+    WeakHandle* second_link;  // 0x2398
     u8 pad_0x23a0[0x23cc - 0x23a0];
     u32 field_0x23cc;
     u8 pad_0x23d0[0x2d08 - 0x23d0];

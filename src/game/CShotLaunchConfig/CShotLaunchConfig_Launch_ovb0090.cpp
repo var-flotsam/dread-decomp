@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU58.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkShotCandidate_ovb0090 {
@@ -22,7 +22,7 @@ struct UnkShotCandidate_ovb0090 {
     u8 pad_0x3c[0xc];
     bool primary;  // 0x48
     u8 pad_0x49[7];
-    UnkWeakHandle* target;  // 0x50
+    WeakHandle* target;  // 0x50
     u8 pad_0x58[0xc];
     f32 pos_x;  // 0x64
     f32 pos_y;

@@ -1,4 +1,5 @@
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<std::unique_ptr<CTentacle>>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<std::unique_ptr<CTentacle>>>::TKeyElementConstIterator::value_type, base::global::CRntVector<std::unique_ptr<CTentacle>> reflected types.
+#include "../../game_5821e4/UnkStatics_710070ce40.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -7,11 +8,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_710070ce40 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_710070ce40 g_unk_717270de60 __attribute__((visibility("hidden")));
 extern char g_unk_717270d3e0[];
 extern char g_unk_717270d3e1[];

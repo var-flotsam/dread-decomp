@@ -6,7 +6,7 @@
 // Names are placeholders.
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
@@ -38,7 +38,7 @@ struct UnkSlamEventSelf_b59 {
     UnkActor* owner;
     u8 pad_0x10[0x50];
     u8 field_0x60[0x18];
-    UnkWeakHandle* field_0x78;
+    WeakHandle* field_0x78;
 };
 
 bool fn_7100437dd0(UnkSlamEventSelf_b59* self, UnkSlamEvent_b59* event) {
@@ -50,7 +50,7 @@ bool fn_7100437dd0(UnkSlamEventSelf_b59* self, UnkSlamEvent_b59* event) {
             fn_7101178e08(anim, below ? 5 : 4, 0, 0, -1.0f);
             fn_710117662c(anim, below ? 4 : 5, 1, false, false, -1.0f);
             UnkSpitSend(anim, 0xf94afb5ec7557bd5, 0xf4061ff25a2163d6);
-            if (UnkWeakHandle* handle = self->field_0x78) {
+            if (WeakHandle* handle = self->field_0x78) {
                 if (handle->target)
                     fn_710117b3f0(handle->target, self->field_0x60);
                 ResetRef(&self->field_0x78);

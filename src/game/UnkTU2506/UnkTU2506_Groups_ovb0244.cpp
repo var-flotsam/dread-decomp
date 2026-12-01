@@ -15,7 +15,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/UnkGroupArray_ovb0244.h"
 #include "game/UnkTU2506.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Releases the five handles of every record and empties the group.
@@ -158,10 +158,10 @@ struct UnkPairRec_ovb0244 {
 
 void fn_7100d4a740(UnkPairRec_ovb0244* self, UnkWeakTarget* first, UnkWeakTarget* second,
                    const UnkRec48_ovb0244* record, u32 a, u32 b) {
-    UnkWeakHandle* h1 = GetWeakHandle(first);
+    WeakHandle* h1 = GetWeakHandle(first);
     self->field_0x0 = nullptr;
     AssignRef(&self->field_0x0, static_cast<UnkRefObject*>(h1));
-    UnkWeakHandle* h2 = GetWeakHandle(second);
+    WeakHandle* h2 = GetWeakHandle(second);
     self->field_0x8 = nullptr;
     AssignRef(&self->field_0x8, static_cast<UnkRefObject*>(h2));
     fn_7100331c7c(&self->record, record);

@@ -5,7 +5,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkActor_l9eff9c {
@@ -22,7 +22,7 @@ struct UnkMovement_l9eff9c {
     u8 pad_0x0[0x30];
     UnkActor_l9eff9c* actor;  // 0x30
     u8 pad_0x38[0xf0];
-    UnkWeakHandle* field_0x128;  // 0x128
+    WeakHandle* field_0x128;  // 0x128
     u8 pad_0x130[0x51f4];
     UnkApproach_l9eff9c approach;  // 0x5324
 };

@@ -26,5 +26,5 @@ void fn_710036a3e4_A2_b76(UnkBtAI_A2_b76* self) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a24230) + 0x10;
     __builtin_memset(self->block_0x146ac, 0, sizeof(self->block_0x146ac));
     __builtin_memset(self->block_0x146b8, 0, sizeof(self->block_0x146b8));
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

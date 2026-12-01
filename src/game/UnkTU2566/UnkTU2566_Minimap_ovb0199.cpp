@@ -24,6 +24,8 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapRecord.h"
+#include "game/UnkMinimapRect.h"
+#include "game/UnkMmOwner_b0199.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU2566.h"
@@ -40,46 +42,7 @@ using base::global::CStrId;
 
 #define HIDDEN __attribute__((visibility("hidden")))
 
-typedef u32 a_u32;
-
 struct UnkMinimapOwner;
-
-// A rectangle returned in memory, copied word by word (as in src/game/CMinimapManager.cpp).
-struct UnkMinimapRect {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    UnkMinimapRect() {}
-    UnkMinimapRect(f32 x0, f32 y0, f32 x1, f32 y1) : min_x(x0), min_y(y0), max_x(x1), max_y(y1) {}
-    UnkMinimapRect(const UnkMinimapRect& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-    }
-    UnkMinimapRect& operator=(const UnkMinimapRect& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-        return *this;
-    }
-};
-
-// The owner as the camera follow and the properties see it.
-struct UnkMmOwner_b0199 {
-    u8 unk_0x0[0x9c];
-    f32 margin;  // 0x9c
-    u8 unk_0xa0[0x70];
-    CStrId field_0x110;
-    u8 unk_0x118[0xd63d30 - 0x118];
-    UnkMinimapRect view;  // 0xd63d30
-    u8 unk_0xd63d40[0x10];
-    f32 offset[2];        // 0xd63d50
-    u8 unk_0xd63d58[0x14];
-    f32 cam[9];           // 0xd63d6c
-};
 
 // The hidden icon kinds (+0xd642c8): found by id, shown again by a callback that erases the kind
 // (fn_71000ce604) and refreshes the map (fn_7100e957a8). Find() returns the slot past the last kind

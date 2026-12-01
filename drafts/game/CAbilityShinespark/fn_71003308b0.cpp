@@ -11,7 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU56.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -53,7 +53,7 @@ struct UnkShinespark_l3308b0 {
     UnkOwner_l3308b0* owner;
     u8 pad_0xc8[0x3d8 - 0xc8];
     u8 link[0x18];             // 0x3d8
-    UnkWeakHandle* animation;  // 0x3f0
+    WeakHandle* animation;  // 0x3f0
     u8 pad_0x3f8[0x438 - 0x3f8];
     u64 launch;  // 0x438, -1 when not chosen
 };
@@ -93,7 +93,7 @@ void fn_71003308b0(UnkShinespark_l3308b0* self) {
             launch = actor->movement->field_0xf9 ? 0x03028bdbb837ab80 : 0xf2987a821f6613b3;
     }
     UnkSpitSend(animation, launch, 0xf4061ff25a2163d6);
-    if (UnkWeakHandle* handle = self->animation) {
+    if (WeakHandle* handle = self->animation) {
         if (handle->target)
             fn_710117b3f0(handle->target, self->link);
         ResetRef(&self->animation);

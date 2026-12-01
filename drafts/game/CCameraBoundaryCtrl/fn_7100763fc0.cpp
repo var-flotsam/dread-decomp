@@ -13,7 +13,7 @@
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 static const f64 kPi = 3.14159265358979323846;
@@ -22,7 +22,7 @@ static const f64 kPi = 3.14159265358979323846;
 template <u32 Offset>
 struct UnkWeakRefAt {
     u8 pad_0x0[Offset];
-    UnkWeakHandle* ref;
+    WeakHandle* ref;
 };
 void fn_71010e6038(UnkWeakRefAt<0xc30>* self, UnkWeakTarget* other);
 
@@ -50,8 +50,8 @@ struct UnkBoundaryCollider_l763fc0 {
 
 struct UnkBoundaryObject_l763fc0 {
     u8 pad_0x0[0xc30];
-    UnkWeakHandle* ref_0xc30;
-    UnkWeakHandle* ref_0xc38;
+    WeakHandle* ref_0xc30;
+    WeakHandle* ref_0xc38;
 };
 
 struct UnkBoundaryOwner_l763fc0 {
@@ -142,7 +142,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return t;
 }
 
-static inline UnkBoundaryCollider_l763fc0* Target(UnkWeakHandle* handle) {
+static inline UnkBoundaryCollider_l763fc0* Target(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkBoundaryCollider_l763fc0*>(handle->target) : nullptr;
 }
 

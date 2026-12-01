@@ -8,7 +8,7 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/UnkTU2772.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSelf_7100438b48;
@@ -41,10 +41,10 @@ struct UnkZeroLaserAttack_A2_b72 {
 
 // Unhooks `link` from what the attack's handle refers to and drops the handle.
 static inline void RemoveTrackLink_A2_b72(UnkZeroLaserAttack_A2_b72* self, UnkZeroLaserTrackLink_A2_b72* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle.handle) {
+        if (WeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle.handle = nullptr;

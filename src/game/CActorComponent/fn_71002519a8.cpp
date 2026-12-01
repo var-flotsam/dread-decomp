@@ -8,6 +8,7 @@
 #include "game/UnkRecord_0x40.h"
 #include "game/UnkTU23.h"
 #include "game/UnkValue_0x10.h"
+#include "game/UnkWordRecord_0x40.h"
 #include "types.h"
 
 struct UnkKeyedValues_71002519a8;
@@ -136,15 +137,6 @@ void fn_7100e608e0(UnkValues80ByKey* a, const u64* key) {
     if (p != a->End())
         fn_7100e6164c(a, p);
 }
-
-// The reserve of a keyed array of 0x40-byte records with its storage (fn_7100015378): both arrays
-// grow to `capacity`, the records copied word by word (the count reread for each) and the keys
-// copied by a 64-bit index beside a 32-bit counter.
-typedef u32 UnkAliasWord;
-
-struct UnkWordRecord_0x40 {
-    UnkAliasWord words[16];
-};
 
 using UnkRecordsByKeyStore = base::global::CRntSmallDictionary<u64, UnkWordRecord_0x40>;
 

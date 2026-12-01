@@ -7,7 +7,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -61,8 +61,8 @@ struct UnkXParasiteAI_l6e9aa8 {
     f32 field_0x1471c;
     bool field_0x14720;
     u8 pad_0x14721[0x14790 - 0x14721];
-    UnkWeakHandle* link;           // 0x14790: the grabbed object's weak handle
-    UnkWeakHandle* field_0x14798;  // the prey's weak handle
+    WeakHandle* link;           // 0x14790: the grabbed object's weak handle
+    WeakHandle* field_0x14798;  // the prey's weak handle
 };
 static_assert(__builtin_offsetof(UnkXParasiteAI_l6e9aa8, field_0x146fc) == 0x146fc, "layout");
 static_assert(__builtin_offsetof(UnkXParasiteAI_l6e9aa8, link) == 0x14790, "layout");

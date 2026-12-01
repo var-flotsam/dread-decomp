@@ -10,7 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;

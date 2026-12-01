@@ -20,7 +20,7 @@
 #include "game/UnkVec2f_A5.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -228,12 +228,12 @@ struct UnkVectorSet_s {
 struct UnkTrackListener_s {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 
     // Detaches from the tracked object and drops the handle's reference.
     void Destroy() {
         vtable = &g_unk_7101a22d48[2];
-        UnkWeakHandle* h = handle;
+        WeakHandle* h = handle;
         if (!h)
             return;
         if (UnkWeakTarget* target = h->target) {

@@ -4,7 +4,7 @@
 #include "game/CAttack.h"
 #include "game/UnkTU365.h"
 #include "base/math/CVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Two words copied together.
@@ -17,7 +17,7 @@ struct UnkSpitPair {
 struct UnkSpitListener {
     virtual ~UnkSpitListener();
     UnkSpitPair field_0x8;
-    UnkWeakHandle* owner;
+    WeakHandle* owner;
 };
 
 // Words assigned one by one.
@@ -67,7 +67,7 @@ struct UnkSluggerSpitAttack_l6c3e40 : CAttack {
     bool field_0x80;
     UnkSpitTargets field_0x88;
     UnkSpitPair field_0xd0;
-    UnkWeakHandle* field_0xe0;
+    WeakHandle* field_0xe0;
 };
 static_assert(sizeof(UnkSluggerSpitAttack_l6c3e40) == 0xe8, "CSluggerSpitAttack layout");
 

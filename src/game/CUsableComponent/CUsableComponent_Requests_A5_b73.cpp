@@ -3,7 +3,7 @@
 // state machine at +0x100 ("none" 8). Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkUsableUser_A5_b73 {
@@ -29,7 +29,7 @@ struct UnkUsable_A5_b73 {
     s32 field_0xd8;
     s32 field_0xdc;
     u8 pad_0xe0[0xe8 - 0xe0];
-    UnkWeakHandle* user;
+    WeakHandle* user;
     u8 pad_0xf0[0xf8 - 0xf0];
     bool field_0xf8;
     u8 pad_0xf9[0xfb - 0xf9];

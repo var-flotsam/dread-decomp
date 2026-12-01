@@ -4,7 +4,7 @@
 // (+0x90, count +0x98, 0x28 bytes each) holds at +0x20. Names and layouts are placeholders.
 #include "game/CEnemyMovement.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkChargeEntry_b49 {
@@ -17,7 +17,7 @@ struct UnkChargeAttack_b49 {
     void* actor;
     u8 pad_0x10[0x28];
     u8 link[0x18];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     u8 pad_0x58[0x38];
     UnkChargeEntry_b49* entries;
     u32 count;
@@ -25,7 +25,7 @@ struct UnkChargeAttack_b49 {
 
 void CAutclastChargeAttack_ResetAndReleaseRefs(UnkChargeAttack_b49* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (handle->target) {
             fn_71010cb2fc(handle->target, self->link);
             if (!self->handle)
