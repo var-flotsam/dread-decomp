@@ -57,13 +57,13 @@ void RegisterBaseCurvesEnumTypes() {
     fn_710009ec00(g_unk_7101d4f028, &base::reflection::TypeObject<base::curves::EKeysType, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::curves::EKeysType, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d4f030.from = a;
         g_unk_7101d4f030.to = b;
         g_unk_7101d4f030.convert = fn_7100029530;
         g_unk_7101d4f030.next = nullptr;
         fn_71000a16c4(&g_unk_7101d4f030);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::curves::EKeysType, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d4f050.from = c;
         g_unk_7101d4f050.to = d;
@@ -79,13 +79,13 @@ void RegisterBaseCurvesEnumTypes() {
     fn_710009ec00(g_unk_7101d4f188, &base::reflection::TypeObject<base::curves::ETimeType, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::curves::ETimeType, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d4f190.from = a;
         g_unk_7101d4f190.to = b;
         g_unk_7101d4f190.convert = fn_7100029548;
         g_unk_7101d4f190.next = nullptr;
         fn_71000a16c4(&g_unk_7101d4f190);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::curves::ETimeType, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d4f1b0.from = c;
         g_unk_7101d4f1b0.to = d;
@@ -101,13 +101,13 @@ void RegisterBaseCurvesEnumTypes() {
     fn_710009ec00(g_unk_7101d4f2e8, &base::reflection::TypeObject<base::curves::EInterpMode, UnkEnumInfo>::object);
     {
         void* a = base::reflection::TypeObject<base::curves::EInterpMode, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d4f2f0.from = a;
         g_unk_7101d4f2f0.to = b;
         g_unk_7101d4f2f0.convert = fn_7100029560;
         g_unk_7101d4f2f0.next = nullptr;
         fn_71000a16c4(&g_unk_7101d4f2f0);
-        void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         void* d = base::reflection::TypeObject<base::curves::EInterpMode, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d4f310.from = c;
         g_unk_7101d4f310.to = d;

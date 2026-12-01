@@ -29,7 +29,7 @@ UnkReflValue fn_710117bc98(void*, char* obj, UnkReflValue* const* args) {
     void* p1 = ArgPtr_b40a3(&a[1]);
     CAnimationComponent_ScriptTestPlayingTracksForClassName(target, p0, p1);
     s32 one = 1;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -39,7 +39,7 @@ UnkReflValue fn_710117bc98(void*, char* obj, UnkReflValue* const* args) {
 }
 
 static inline __attribute__((always_inline)) UnkReflValue ReturnBool_b40a3(bool& v) {
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -37,24 +37,24 @@ __attribute__((always_inline)) static inline UnkReflValue MakeValue(const CType*
 
 UnkReflValue fn_71005abe98() {
     u32 value = 0;
-    return MakeValue(fn_710000abbc(), &value);
+    return MakeValue(base::reflection::ValueType<f32>(), &value);
 }
 
 UnkReflValue fn_71005abf48() {
     u32 value = 0;
-    return MakeValue(fn_7100005178(), &value);
+    return MakeValue(base::reflection::ValueType<u32>(), &value);
 }
 
 // Flags of the argument's object (at 0xd63d6b, 0xd641c4 and 0xd641c5).
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue GetFlag(UnkArgument<bool>* argument) {
     bool value = argument->field_0x8[Offset];
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 __attribute__((always_inline)) static inline UnkReflValue GetVirtualFlag(UnkArgument<UnkFlagSource>* argument) {
     bool value = argument->field_0x8->vf_0x58();
-    return MakeValue(fn_710000d228(), &value);
+    return MakeValue(base::reflection::ValueType<bool>(), &value);
 }
 
 // Values of kind 2 referring (flag 1) to a cutscene definition held by an iterator value: in place

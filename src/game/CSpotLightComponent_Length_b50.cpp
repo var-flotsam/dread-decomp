@@ -15,7 +15,7 @@ UnkReflValue fn_71008f4c34(void*, char* obj) {
     char* b = *reinterpret_cast<char**>(a + 0x138);
     const f32* v = reinterpret_cast<const f32*>(*reinterpret_cast<char**>(b + 0x78) + 0x30);
     f32 value = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
-    const base::reflection::CType* type = fn_710000abbc();
+    const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -25,7 +25,7 @@ static inline void SetSectionFloat(CBlackboard* blackboard, const CStrId& sectio
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000abbc();
+            v.type = base::reflection::ValueType<f32>();
             v.value = value;
             fn_7100332c80(s, name, &v);
         }

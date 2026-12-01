@@ -69,7 +69,7 @@ UnkReflValue fn_7100f0edfc(char* obj, UnkReflValue* const* args) {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&entry));
     }
     s32 zero = 0;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

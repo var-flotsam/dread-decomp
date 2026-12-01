@@ -33,7 +33,7 @@ void CMagnetSlidingBlockComponent_InitStatics() {
     new (&g_unk_7172737528) CStrId("MAGNET_SLIDING_BLOCK", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172737528, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_7172737530, reinterpret_cast<void**>(g_unk_7101a82b50), g_unk_71726db788,
-                            "FinishedMovement", refl_TypeOf<fn_710000d228>(), fn_71009217a4, fn_710091d7d0);
+                            "FinishedMovement", refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71009217a4, fn_710091d7d0);
     fn_710091d84c();
     fn_710009ec00(&g_unk_7172737558, &tu.type);
     new (&tu.magnet) CStrId("magnet", true);

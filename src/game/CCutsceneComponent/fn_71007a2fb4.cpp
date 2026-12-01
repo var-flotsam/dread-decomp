@@ -58,7 +58,7 @@ void fn_71007ae40c(CFunction* fn);
 void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sCutsceneName_GetterFunction", true))) {
         fn->name = base::global::UnkStrId("_m_sCutsceneName_GetterFunction", true);
-        fn->return_type = fn_7100009658();
+        fn->return_type = base::reflection::ValueType<CStrId>();
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->field_0x40 = nullptr;
@@ -66,19 +66,19 @@ void fn_71007a2fb4(CClass* cls) {
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sCutsceneName_SetterFunction", true)))
         fn_71007a515c(fn, "_m_sCutsceneName_SetterFunction");
-    CVariable* field0 = AddReflectedField(cls, CStrId("sCutsceneName", true), fn_7100009658(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
+    CVariable* field0 = AddReflectedField(cls, CStrId("sCutsceneName", true), base::reflection::ValueType<CStrId>(), 0xffffffff, cls->m_functions.size() - 2, cls->m_functions.size() - 1);
     field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), true);
-    CVariable* field1 = AddReflectedField(cls, CStrId("bDisableScenarioEntitiesOnPlay", true), fn_710000d228(), 0x20e, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("bDisableScenarioEntitiesOnPlay", true), base::reflection::ValueType<bool>(), 0x20e, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::DefaultValue(), true);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vOriginalPos_GetterFunction", true))) {
         fn->name = base::global::UnkStrId("_m_vOriginalPos_GetterFunction", true);
-        fn->return_type = fn_71000246e4();
+        fn->return_type = base::reflection::ValueType<base::math::CVector3D>();
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->field_0x40 = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad5e8);
     }
-    CVariable* field2 = AddReflectedField(cls, CStrId("vOriginalPos", true), fn_71000246e4(), 0xffffffff, cls->m_functions.size() - 1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("vOriginalPos", true), base::reflection::ValueType<base::math::CVector3D>(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::PersistenceKey(), &base::reflection::TypeObject<base::serialization::EPersistence>::object, 0);
     field2->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlowKey(), &base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object, 1);
     field2->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
@@ -100,7 +100,7 @@ void fn_71007a2fb4(CClass* cls) {
     field5->attrs_0x70.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Extra Actor", true));
     CVariable* field6 = AddReflectedField(cls, CStrId("vctOnBeforeCutsceneStartsLA", true), &g_unk_717274caa0, 0xf8, -1, -1);
     CVariable* field7 = AddReflectedField(cls, CStrId("vctOnAfterCutsceneEndsLA", true), &g_unk_717274caa0, 0x120, -1, -1);
-    CVariable* field8 = AddReflectedField(cls, CStrId("bHasSamusAsExtraActor", true), fn_710000d228(), 0x210, -1, -1);
+    CVariable* field8 = AddReflectedField(cls, CStrId("bHasSamusAsExtraActor", true), base::reflection::ValueType<bool>(), 0x210, -1, -1);
     field8->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCutsceneForEditor", true))) {
         fn->name = base::global::UnkStrId("SetupCutsceneForEditor", true);
@@ -178,7 +178,7 @@ void fn_71007a2fb4(CClass* cls) {
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("HasCutsceneBeenPlayed", true))) {
         fn->name = base::global::UnkStrId("HasCutsceneBeenPlayed", true);
-        fn->return_type = fn_710000d228();
+        fn->return_type = base::reflection::ValueType<bool>();
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->field_0x40 = nullptr;
@@ -218,7 +218,7 @@ void fn_71007a2fb4(CClass* cls) {
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("TryLaunchCutscene", true))) {
         fn->name = base::global::UnkStrId("TryLaunchCutscene", true);
-        fn->return_type = fn_710000d228();
+        fn->return_type = base::reflection::ValueType<bool>();
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->field_0x40 = nullptr;

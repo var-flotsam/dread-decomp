@@ -53,7 +53,7 @@ static inline void MarkSeen(CBlackboard* blackboard, const CStrId& section_id, c
         UnkTypedValue v;
         UnkSubId_7100fc4b34 key = SubId(g_unk_7172a0bb10, name);
         value = 1;
-        v.type = fn_7100005178();
+        v.type = base::reflection::ValueType<u32>();
         v.value = &value;
         fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(&key.id), &v);
     }

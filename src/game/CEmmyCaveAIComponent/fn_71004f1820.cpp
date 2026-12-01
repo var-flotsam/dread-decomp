@@ -20,7 +20,7 @@ extern char g_unk_71726db770[];
 void CEmmyCaveAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726db7c0.ids);
     InitId(&g_unk_71726db740, "EMMY_CAVE");
-    InitProperty(&g_unk_71726db748, g_unk_7101a438b8, g_unk_71726db788, "ForceGrab2", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_71726db748, g_unk_7101a438b8, g_unk_71726db788, "ForceGrab2", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71004f1338, fn_71004f0038);
     fn_71004f00b4();
     fn_710009ec00(g_unk_71726db770, g_unk_71726db7c0.field_0x20);

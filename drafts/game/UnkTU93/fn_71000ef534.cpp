@@ -27,7 +27,7 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
 // Copies the value into `out` when it holds a string id.
 static inline bool GetStrId(UnkReflValue* value, CStrId& out) {
     const CType* type = reinterpret_cast<const CType*>(value->type);
-    if (!type || !fn_710009d50c(type, fn_7100009658()))
+    if (!type || !fn_710009d50c(type, base::reflection::ValueType<CStrId>()))
         return false;
     out = *base::reflection::refl_ArgValue<CStrId>(value);
     return true;
@@ -43,7 +43,7 @@ bool fn_71000ef534(UnkTextWriter_b0166* self, const UnkTypedRef* value) {
     const CType* type = value->type;
     UnkTypedRef ref;
     fn_71000a174c(&ref, value);
-    UnkReflValue converted = fn_710009da40(type, &ref, fn_7100009658());
+    UnkReflValue converted = fn_710009da40(type, &ref, base::reflection::ValueType<CStrId>());
     UnkReflValueRelease_l0ef534 release = {&converted};
     if (!converted.type)
         return false;

@@ -104,32 +104,32 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
     {
         u64 key = StringCrc64("sCharClass", 10);
         UnkFieldId_l12812c id(charClass, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnBeforeGenerate", 17);
         UnkFieldId_l12812c id(onBeforeGenerate, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnEntityGenerated", 18);
         UnkFieldId_l12812c id(onEntityGenerated, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sStartAnimation", 15);
         UnkFieldId_l12812c id(startAnimation, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("bSpawnOnFloor", 13);
-        Set<fn_710000d228>(self, key, &spawnOnFloor);
+        Set<base::reflection::ValueType<bool>>(self, key, &spawnOnFloor);
     }
     if (HasMore(file)) {
         bool checkCollisions;
         CRntFile_Read(file, &checkCollisions, 1, 1);
         u64 key = StringCrc64("bCheckCollisions", 16);
-        Set<fn_710000d228>(self, key, &checkCollisions);
+        Set<base::reflection::ValueType<bool>>(self, key, &checkCollisions);
     }
     if (HasMore(file)) {
         f32 timeToActivate;
@@ -137,23 +137,23 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
         CRntFile_Read(file, &timeToActivate, 4, 1);
         CRntFile_Read(file, &maxNumToGenerate, 4, 1);
         u64 key = StringCrc64("fTimeToActivate", 15);
-        Set<fn_710000abbc>(self, key, &timeToActivate);
+        Set<base::reflection::ValueType<f32>>(self, key, &timeToActivate);
         key = StringCrc64("iMaxNumToGenerate", 17);
-        Set<fn_7100014768>(self, key, &maxNumToGenerate);
+        Set<base::reflection::ValueType<s32>>(self, key, &maxNumToGenerate);
     }
     if (HasMore(file)) {
         const char* sceneShapeId;
         CRntFile_ReadCString(file, &sceneShapeId);
         u64 key = StringCrc64("sSceneShapeId", 13);
         UnkFieldId_l12812c id(sceneShapeId, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (HasMore(file)) {
         const char* collisionSceneShapeId;
         CRntFile_ReadCString(file, &collisionSceneShapeId);
         u64 key = StringCrc64("sCollisionSceneShapeId", 22);
         UnkFieldId_l12812c id(collisionSceneShapeId, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     if (HasMore(file)) {
         bool startEnabled;
@@ -161,15 +161,15 @@ void fn_710112812c(CSpawnPointComponent* component, CRntFile* file) {
         CRntFile_Read(file, &startEnabled, 1, 1);
         CRntFile_Read(file, &automanaged, 1, 1);
         u64 key = StringCrc64("bStartEnabled", 13);
-        Set<fn_710000d228>(self, key, &startEnabled);
+        Set<base::reflection::ValueType<bool>>(self, key, &startEnabled);
         key = StringCrc64("bAutomanaged", 12);
-        Set<fn_710000d228>(self, key, &automanaged);
+        Set<base::reflection::ValueType<bool>>(self, key, &automanaged);
     }
     if (HasMore(file)) {
         const char* navigableShape;
         CRntFile_ReadCString(file, &navigableShape);
         u64 key = StringCrc64("sNavigableShape", 15);
         UnkFieldId_l12812c id(navigableShape, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
 }

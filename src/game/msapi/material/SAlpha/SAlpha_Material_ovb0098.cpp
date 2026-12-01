@@ -546,14 +546,14 @@ void fn_71001a69a0(UnkNoArg, CRntFile* file, void* dst) {
     for (UnkReadField_ovb0098* f = cls->fields; f != cls->fields + cls->count; ++f) {
         if (!Readable(f))
             continue;
-        if (fn_710009d52c(reinterpret_cast<const CType*>(f->type), fn_71000081e8())) {
+        if (fn_710009d52c(reinterpret_cast<const CType*>(f->type), base::reflection::ValueType<const char*>())) {
             char buf[0x200];
             fn_710007ca94(file, buf);
             UnkReflTypedPtr typed;
             typed.type = reinterpret_cast<char*>(obj->GetClass());
             typed.ptr = obj;
             char* text = buf;
-            UnkReadValue_ovb0098 value = {fn_71000081e8(), &text};
+            UnkReadValue_ovb0098 value = {base::reflection::ValueType<const char*>(), &text};
             SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(f), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         } else {

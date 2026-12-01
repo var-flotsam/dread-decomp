@@ -87,7 +87,7 @@ void fn_71009cb05c(UnkPhotoModeCameraCtrl_l9cb05c* self, UnkArg_fc* arg) {
     self->field_0xbe1 = false;
     UnkGameManager* manager = g_unk_7101d47310;
     SetValue(&manager->field_0x968, GameManagerIdTable().field_0x1148,
-             Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758df0)), fn_710000d228, true);
+             Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758df0)), base::reflection::ValueType<bool>, true);
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), arg, 1);
     self->field_0xbe4 = self->holder->tuning->field_0xe4;
     if (!fn_7100decc5c(g_unk_7101d47310))

@@ -64,7 +64,7 @@ void fn_7100dcdfa4(UnkBossRushSurvival* self) {
     self->survival_rush_record = -1;
     self->survival_rush_time = 0.0f;
     CBlackboard* data = fn_710120384c(GetOwner());
-    Store<fn_7100014768>(data, g_unk_71727bcac0, &self->survival_rush_record);
-    Store<fn_710000abbc>(data, g_unk_71727bcb00, &self->survival_rush_time);
+    Store<base::reflection::ValueType<s32>>(data, g_unk_71727bcac0, &self->survival_rush_record);
+    Store<base::reflection::ValueType<f32>>(data, g_unk_71727bcb00, &self->survival_rush_time);
     fn_7101203854(GetOwner());
 }

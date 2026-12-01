@@ -35,7 +35,7 @@ static inline void SetString_ldf6e04(CBlackboard* blackboard, const CStrId& sect
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_7100007f84();
+            v.type = base::reflection::ValueType<base::global::CRntString>();
             v.value = value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
         }

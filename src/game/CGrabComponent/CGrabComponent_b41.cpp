@@ -22,7 +22,7 @@ UnkReflValue fn_710113f59c(void*, char* obj) {
         UnkGrabLink_b41a3* b = *reinterpret_cast<UnkGrabLink_b41a3**>(self + 0xd0);
         held = b && b->target;
     }
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

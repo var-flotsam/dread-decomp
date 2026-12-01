@@ -75,7 +75,7 @@ struct UnkAttrValue_l08ef70 {
     const void* Value() const { return (field_0x14 == 1 || TypeSize() > 8) ? field_0x0 : this; }
 
     // Whether the value is a bool, and the value as one.
-    bool IsBool() const { return type && fn_710009d50c(type, fn_710000d228()); }
+    bool IsBool() const { return type && fn_710009d50c(type, base::reflection::ValueType<bool>()); }
     bool AsBool() const { return *static_cast<const bool*>(Value()); }
     // Whether the value is a bool and true.
     bool IsTrue() const { return IsBool() && AsBool(); }

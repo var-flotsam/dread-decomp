@@ -40,13 +40,13 @@ void RegisterEBlendFunctionEnum() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d4d6e8, &base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object);
     void* a = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
-    void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7101d4d6f0.from = a;
     g_unk_7101d4d6f0.to = b;
     g_unk_7101d4d6f0.convert = fn_7100014be4;
     g_unk_7101d4d6f0.next = nullptr;
     fn_71000a16c4(&g_unk_7101d4d6f0);
-    void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     void* d = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
     g_unk_7101d4d710.from = c;
     g_unk_7101d4d710.to = d;

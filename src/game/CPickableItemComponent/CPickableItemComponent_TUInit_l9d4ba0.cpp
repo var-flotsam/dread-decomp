@@ -56,9 +56,9 @@ void CPickableItemComponent_InitStatics() {
     new (&g_unk_717273fe00) CStrId("PICKABLE", true);
     fn_7100000250(CStrId_Destroy, &g_unk_717273fe00, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_717273fe08, reinterpret_cast<void**>(g_unk_7101a89520), g_unk_71726db788,
-                            "Unveiled", refl_TypeOf<fn_710000d228>(), fn_71009d3f7c, fn_71009ce4c0);
+                            "Unveiled", refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71009d3f7c, fn_71009ce4c0);
     InitProperty(&g_unk_717273fe30, reinterpret_cast<void**>(g_unk_7101a89520), g_unk_71726db788, "PickedUp",
-                 refl_TypeOf<fn_710000d228>(), fn_71009d3f7c, fn_71009ce4c0);
+                 refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71009d3f7c, fn_71009ce4c0);
     fn_71009ce53c();
     fn_710009ec00(&g_unk_717273fe58, &tu.type);
     new (&tu.items_key) CStrId(fn_7100de8f78(CStrId("PickableItems", true)));

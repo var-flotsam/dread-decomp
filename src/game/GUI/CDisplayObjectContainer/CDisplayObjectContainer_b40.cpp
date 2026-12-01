@@ -79,7 +79,7 @@ UnkReflValue fn_71011dc848(void*, char* obj, UnkReflValue* const* args) {
     u32 index = *base::reflection::refl_ArgValue<u32>(a);
     fn_71011b57c4(g_unk_717271e8f8, ChildAt_b40a3(target, index));
     bool done = true;
-    const CType* type = fn_710000d228();
+    const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

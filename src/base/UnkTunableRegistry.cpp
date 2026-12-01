@@ -336,7 +336,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'b': {
                     u8 v = 0;  // a bool, tested as a byte
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {fn_710000d228(), &v};
+                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<bool>(), &v};
                     GetField(field, &obj, &arg);
                     CRntString_AssignCString(value.Str(), v != 0 ? "true" : "false");
                     break;
@@ -344,7 +344,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'f': {
                     f32 v = 0.0f;
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {fn_710000abbc(), &v};
+                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<f32>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "%f", (f64)v);
                     CRntString_AssignCString(value.Str(), text);
@@ -353,7 +353,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'i': {
                     s32 v = 0;
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {fn_7100014768(), &v};
+                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<s32>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "%i", v);
                     CRntString_AssignCString(value.Str(), text);
@@ -370,7 +370,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 case 'v': {
                     base::math::CVector3D v = {0.0f, 0.0f, 0.0f};
                     UnkReflTypedPtr obj = Typed(type, object);
-                    UnkTunableValue_UnkTunableRegistry arg = {fn_71000246e4(), &v};
+                    UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
                     GetField(field, &obj, &arg);
                     sprintf(text, "V3D(%f,%f,%f)", (f64)v.x, (f64)v.y, (f64)v.z);
                     CRntString_AssignCString(value.Str(), text);
@@ -394,21 +394,21 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
             case 'b': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 bool v = (value.Data()[0] | 0x20) == 't';
-                UnkTunableValue_UnkTunableRegistry arg = {fn_710000d228(), &v};
+                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<bool>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
             case 'f': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 f32 v = (f32)atof(value.Data());
-                UnkTunableValue_UnkTunableRegistry arg = {fn_710000abbc(), &v};
+                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<f32>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
             case 'i': {
                 UnkReflTypedPtr obj = Typed(type, object);
                 s32 v = atoi(value.Data());
-                UnkTunableValue_UnkTunableRegistry arg = {fn_7100014768(), &v};
+                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<s32>(), &v};
                 SetField(field, &obj, &arg);
                 break;
             }
@@ -452,7 +452,7 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                             v.z = (f32)atof(t->next->text.Data());
                     }
                 }
-                UnkTunableValue_UnkTunableRegistry arg = {fn_71000246e4(), &v};
+                UnkTunableValue_UnkTunableRegistry arg = {base::reflection::ValueType<base::math::CVector3D>(), &v};
                 SetField(field, &obj, &arg);
                 fn_71000fc7cc(&tokens);
                 break;

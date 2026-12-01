@@ -38,7 +38,7 @@ void CRotationalPlatformComponent_InitStatics() {
     new (&g_unk_71727408e8) CStrId("ROTATIONAL", true);
     fn_7100000250(CStrId_Destroy, &g_unk_71727408e8, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_71727408f0, reinterpret_cast<void**>(g_unk_7101a89e08), g_unk_71726db788, "Used",
-                            refl_TypeOf<fn_710000d228>(), fn_71009d93f4, fn_71009d7d8c);
+                            refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71009d93f4, fn_71009d7d8c);
     fn_71009d7e08();
     fn_710009ec00(&g_unk_7172740918, &tu.type);
     new (&tu.player_detector_right) CStrId("player_detector_right", true);

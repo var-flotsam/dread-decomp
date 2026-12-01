@@ -84,7 +84,7 @@ inline void SetSectionBool_l40484c(CBlackboard* blackboard, const CStrId& sectio
                                    UnkTypedValue* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
-            value->type = fn_710000d228();
+            value->type = base::reflection::ValueType<bool>();
             value->value = flag;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), value);
         }

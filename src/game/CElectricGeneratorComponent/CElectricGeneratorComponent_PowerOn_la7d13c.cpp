@@ -113,7 +113,7 @@ static inline void SetBool_la7d13c(CBlackboard* blackboard, CBlackboard::CSectio
                                    bool* value) {
     if (!blackboard->field_0xe8) {
         UnkTypedValue v;
-        v.type = fn_710000d228();
+        v.type = base::reflection::ValueType<bool>();
         v.value = value;
         fn_7100332c80(section, name, &v);
     }
