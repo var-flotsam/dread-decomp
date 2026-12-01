@@ -15,6 +15,9 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 ## Start here
 
 - **Open work:** `gh pr list` is the source of truth for what is waiting to merge.
+- **Next, in order:** `docs/reviews/2026-12-01/followups.md`, the response to the independent review of
+  2026-12-01 (#822): decisions, order of work (T1 and its revert audit, then V2 before any new tier-2
+  verdict), and the open items of the last session.
 - **The headline** (owner, 2026-11-23, #641): matching and clean in form, hand-written with no steering form
   or from a generated family that passed its sampled read (`data/family_reads.csv`). Names are a second figure
   beside it, and inferred names are their own tier, reported apart from names with a source. The metric itself
@@ -106,7 +109,9 @@ The pull request's description is its journal entry.
 
 ## Open decisions for the owner
 
-None open. Past decisions are in `docs/reference.md`, "Decisions made". Decided on 2026-11-23: the headline
+S1 of the 2026-12-01 review (the Actions setting for fork pull requests) is the owner's, later. Decided that
+day: the user name in history stays (S5), a second runner is allowed but rarely on (F3); see
+`docs/reviews/2026-12-01/followups.md`. Past decisions are in `docs/reference.md`, "Decisions made". Decided on 2026-11-23: the headline
 is matching and clean in form, hand-written or from a generated family that passed its sampled read, with
 names reported beside it as their own figure; inferred names count as named, as their own tier
 (`tools/progress.py` reports both so since #641). Since 2026-11-24 names and matching candidates
