@@ -5,6 +5,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkEntityBox.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU105.h"
 #include "game/UnkTU315.h"
@@ -12,10 +13,6 @@
 
 using base::reflection::UnkReflValue;
 
-struct UnkEntityBox {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 struct UnkEntityBounds;
 UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self);
 

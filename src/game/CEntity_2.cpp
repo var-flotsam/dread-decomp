@@ -13,6 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CRumbleComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/UnkEntityBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
 #include "game/UnkTU101.h"
@@ -222,12 +223,6 @@ bool fn_7100d7b1f8(const UnkEntityState* self) {
     return (self->field_0x1b4 && (!self->field_0x1b0 || self->field_0x1a8)) || self->field_0x3ac >= 0.0f;
 }
 
-// The entity's box: its position (the translation of the transform at +0x38), raised by +0x394,
-// widened by the half of the extents at +0x388.
-struct UnkEntityBox {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
 struct UnkEntityBounds {
     u8 pad_0x0[0x44];
     f32 x;
