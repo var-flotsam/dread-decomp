@@ -174,10 +174,11 @@ class Statements(unittest.TestCase):
     def test_temp_gives_a_call_a_local(self):
         out = results("temp", "void f(Obj* o) {\n    x = Count(o) + o->b;\n}")
         self.assertIn("    auto tmp = Count(o);\n    x = tmp + o->b;", out)
-        self.assertIn("    auto tmp = o->b;\n    x = Count(o) + tmp;", out)
+        self.assertIn("    auto b = o->b;\n    x = Count(o) + b;", out)    # named for the member it reads
         # a name already taken is not reused, however many are
-        out = results("temp", "void f(Obj* tmp, Obj* tmp1) {\n    x = Count(tmp) + tmp1->b;\n}")
-        self.assertIn("    auto tmp2 = Count(tmp);\n    x = tmp2 + tmp1->b;", out)
+        out = results("temp", "void f(Obj* tmp, Obj* tmp1, u32 b) {\n    x = Count(tmp) + tmp1->b + b;\n}")
+        self.assertIn("    auto tmp2 = Count(tmp);\n    x = tmp2 + tmp1->b + b;", out)
+        self.assertIn("    auto tmp2 = tmp1->b;\n    x = Count(tmp) + tmp2 + b;", out)
 
 
 class Helpers(unittest.TestCase):

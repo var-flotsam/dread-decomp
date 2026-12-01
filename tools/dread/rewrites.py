@@ -734,7 +734,7 @@ def _braceless_body(lines: list[str], i: int) -> bool:
 def temp(lines: list[str], lo: int, hi: int) -> list[list[str]]:
     """A local used once put in place of its use, and a call or member read given a local of its own."""
     out = []
-    names = set(re.findall(r"\b[A-Za-z_]\w*\b", "\n".join(lines[lo:hi + 1])))
+    names = set(re.findall(r"(?<![.>:\w])[A-Za-z_]\w*", "\n".join(lines[lo:hi + 1])))  # not members
     fresh = next(n for n in (f"tmp{k or ''}" for k in itertools.count()) if n not in names)
     for i in range(lo, hi + 1):
         m = DECL.match(lines[i])
@@ -769,8 +769,10 @@ def temp(lines: list[str], lo: int, hi: int) -> list[list[str]]:
                 continue
             expr = _text(lines[i], toks, a, b)
             pad = lines[i][:indent(lines[i])]
-            new = lines[i][:toks[a].start] + fresh + lines[i][toks[b].end:]
-            out.append(lines[:i] + [f"{pad}auto {fresh} = {expr};", new] + lines[i + 1:])
+            # named for the member it reads (`o->count` gives `count`) where that names nothing else here
+            local = span[-1] if len(span) > 2 and span[-2] in ("->", ".") and span[-1] not in names else fresh
+            new = lines[i][:toks[a].start] + local + lines[i][toks[b].end:]
+            out.append(lines[:i] + [f"{pad}auto {local} = {expr};", new] + lines[i + 1:])
     return out
 
 
