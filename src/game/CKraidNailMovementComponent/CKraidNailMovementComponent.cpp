@@ -13,7 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKraidBouncingCreaturesMovement2;
 struct UnkKraidCreatureArg;
@@ -21,14 +21,14 @@ struct UnkRequest;
 
 struct UnkKraidNailMovement {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x230];
     UnkRequest* field_0x248[1];
     u8 pad_0x250[0xac];
     u32 field_0x2fc;
     CStrId field_0x300;
     u8 pad_0x308[0x2d0];
-    UnkReflObject* field_0x5d8;
+    ReflectedObject* field_0x5d8;
 };
 
 extern CStrId g_unk_71726f4338 __attribute__((visibility("hidden")));
@@ -40,8 +40,8 @@ struct UnkTunable_7100606404 {
 
 bool CKraidNailMovementComponent_CacheCharClassAndSetSpinningNailsDamage(UnkKraidNailMovement* self, UnkKraidCreatureArg* arg) {
     bool result = fn_7100ac3108(reinterpret_cast<UnkKraidBouncingCreaturesMovement2*>(self), arg);
-    UnkReflObject* obj = self->field_0x10;
-    self->field_0x5d8 = obj && fn_710009d50c(obj->vf_0x0(), fn_7100602d44()) ? obj : nullptr;
+    ReflectedObject* obj = self->field_0x10;
+    self->field_0x5d8 = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100602d44()) ? obj : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->field_0x248),
                   reinterpret_cast<const UnkTunable_7100606404*>(&g_unk_7172716160)->field_0x290);
     self->field_0x300 = g_unk_71726f4338;

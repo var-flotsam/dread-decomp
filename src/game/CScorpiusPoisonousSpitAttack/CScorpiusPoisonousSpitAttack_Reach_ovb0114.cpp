@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkScorpiusSpitAI_ovb0114 {
     virtual void vf_0x0();
@@ -47,9 +47,9 @@ bool fn_71006865a8(UnkScorpiusSpit_ovb0114* self);  // the base check
 bool fn_710068ae0c(UnkScorpiusSpit_ovb0114* self) {
     if (!fn_71006865a8(self))
         return false;
-    UnkReflObject* obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkScorpiusSpitAI_ovb0114* ai = reinterpret_cast<UnkScorpiusSpitAI_ovb0114*>(
-        obj && fn_710009d50c(obj->vf_0x0(), fn_7100690c74()) ? obj : nullptr);
+        obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100690c74()) ? obj : nullptr);
     f32 x = 0.0f;
     f32 facing = 0.0f;
     ai->Reference(&x, &facing);

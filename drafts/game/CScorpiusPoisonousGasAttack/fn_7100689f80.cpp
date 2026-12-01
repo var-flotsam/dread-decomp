@@ -14,7 +14,7 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_710068685c(CAttack* self, f32 dt);
 bool fn_7100689c0c(CAttack* self);
@@ -121,9 +121,9 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
                               time * Tunable().fShockWaveLength / Tunable().fShockWaveTimeGrowing);
             }
         }
-        UnkReflObject* object = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-        bool isScorpius = object ? fn_710009d50c(object->vf_0x0(), fn_7100690c74()) : false;
-        UnkReflObject* ai = isScorpius ? object : nullptr;
+        ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+        bool isScorpius = object ? fn_710009d50c(object->refl_GetDynamicClass(), fn_7100690c74()) : false;
+        ReflectedObject* ai = isScorpius ? object : nullptr;
         UnkScorpiusGasFlags_l689f80& gas = reinterpret_cast<UnkScorpiusAI_l689f80*>(ai)->gas;
         gas.gassing = true;
         if (fn_7100d7c990(self->field_0x8)) {

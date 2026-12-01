@@ -20,7 +20,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPolygon2D;
 using UnkPointFilter = std::function<bool(const CVector2D&)>;
@@ -56,9 +56,9 @@ struct UnkAIPath_l1074c0 {
 
 struct UnkMovementVtable_l1074c0 {
     void* unk_0x0[0x42];
-    UnkVec3f (*velocity)(UnkReflObject* self);  // 0x210
+    UnkVec3f (*velocity)(ReflectedObject* self);  // 0x210
 };
-static inline UnkVec3f Velocity(UnkReflObject* movement) {
+static inline UnkVec3f Velocity(ReflectedObject* movement) {
     return (*reinterpret_cast<UnkMovementVtable_l1074c0**>(movement))->velocity(movement);
 }
 
@@ -72,7 +72,7 @@ struct UnkPathOwner_l1074c0 {
     u8 pad_0x0[0x38];
     UnkXform xform;  // 0x38
     u8 pad_0x94[0x15c];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
 };
 static_assert(__builtin_offsetof(UnkPathOwner_l1074c0, movement) == 0x1f0, "layout");
 
@@ -138,8 +138,8 @@ f32 fn_71011074c0(UnkPathAI_l1074c0* self, const CVector2D* point, bool one_side
     }
 
     bool side;
-    UnkReflObject* movement = self->owner->movement;
-    if (movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) && fn_71010cc3a4(movement) == 1)
+    ReflectedObject* movement = self->owner->movement;
+    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) && fn_71010cc3a4(movement) == 1)
         side = reinterpret_cast<UnkEnemyMovement_l1074c0*>(movement)->turned;
     else
         side = self->owner->xform.GetAngle().y > 0.0f;

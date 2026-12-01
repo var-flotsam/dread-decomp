@@ -10,7 +10,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSelf_710042bb48;
 struct UnkOut_42bb48;
@@ -39,8 +39,8 @@ struct UnkPulseAttack_l439bd8 {
 };
 
 bool CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall(UnkPulseAttack_l439bd8* self, UnkVec3f* out) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    UnkReflObject* commander = ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()) ? ai : nullptr;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    ReflectedObject* commander = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
     UnkPulseRange_l439bd8* range = &reinterpret_cast<UnkPulseAI_l439bd8*>(commander)->range;
     UnkActor* owner = self->owner;
     f32 x = owner->field_0x44;

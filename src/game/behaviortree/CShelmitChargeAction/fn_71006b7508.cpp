@@ -13,21 +13,21 @@
 struct UnkShelmitAI_b35;
 void CShelmitAIComponent_StartCrystalEmissiveRampToMin(UnkShelmitAI_b35* self, f32 dt);
 
-struct UnkShelmitChargeCharClass_l6b7508 : base::reflection::UnkReflObject {
+struct UnkShelmitChargeCharClass_l6b7508 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x63c - 0x8];
     f32 field_0x63c;
 };
 
-struct UnkShelmitChargeAI_l6b7508 : base::reflection::UnkReflObject {
+struct UnkShelmitChargeAI_l6b7508 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1610 - 0x8];
-    base::reflection::UnkReflObject* charClass;
+    base::reflection::ReflectedObject* charClass;
 };
 
 struct UnkShelmitChargeOwner_l6b7508 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;
     u8 pad_0x228[0x240 - 0x228];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
 };
 
 struct UnkShelmitChargeAction_l6b7508 {
@@ -45,13 +45,13 @@ u32 fn_71006b7508(UnkShelmitChargeAction_l6b7508* self, f32 dt) {
     bool isShelmit = false;
     if (UnkShelmitChargeOwner_l6b7508* owner = self->owner) {
         animation = owner->animation;
-        base::reflection::UnkReflObject* component = owner->field_0x240;
+        base::reflection::ReflectedObject* component = owner->field_0x240;
         if (component) {
-            isShelmit = fn_710009d50c(component->vf_0x0(), fn_71006b98c0());
+            isShelmit = fn_710009d50c(component->refl_GetDynamicClass(), fn_71006b98c0());
             if (isShelmit) {
                 ai = static_cast<UnkShelmitChargeAI_l6b7508*>(component);
-                base::reflection::UnkReflObject* cc = ai->charClass;
-                if (cc && fn_710009d50c(cc->vf_0x0(), fn_71006b8744()))
+                base::reflection::ReflectedObject* cc = ai->charClass;
+                if (cc && fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006b8744()))
                     charClass = static_cast<UnkShelmitChargeCharClass_l6b7508*>(cc);
             }
         }

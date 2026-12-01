@@ -40,7 +40,7 @@
 // placeholders.
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkCollisionContainer;
 
@@ -51,7 +51,7 @@ struct UnkMorphBallOwner_b7c4 {
 
 struct UnkMorphBallLink_b7c4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 
 struct UnkMorphBallLinkHolder_b7c4 {
@@ -76,9 +76,9 @@ bool fn_710094b7c4(UnkMorphBall_b7c4* self) {
         if (holder) {
             UnkMorphBallLink_b7c4* link = holder->field_0x10;
             if (link) {
-                UnkReflObject* object = link->field_0x10;
+                ReflectedObject* object = link->field_0x10;
                 if (object) {
-                    if (fn_710009d50c(object->vf_0x0(), fn_710085fc44()) &&
+                    if (fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()) &&
                         fn_7100864018(reinterpret_cast<UnkCollisionContainer*>(object), link)->data ==
                             g_unk_7172739458.data)
                         return false;
@@ -260,9 +260,9 @@ inline const UnkStaticZero_dcf0& StaticZero_dcf0() {
 UnkHitFlags_b152 fn_710094dcf0(UnkMorphBall_dcf0* self, UnkHitInfo_dcf0* hit) {
     u32 flags = StaticZero_dcf0().value;
     UnkHitFlags_b152 result(flags);
-    base::reflection::UnkReflObject* tile =
-        reinterpret_cast<base::reflection::UnkReflObject*>(hit->field_0x0->field_0x10->field_0x10);
-    if (tile && fn_710009d50c(tile->vf_0x0(), fn_7100ca0484())) {
+    base::reflection::ReflectedObject* tile =
+        reinterpret_cast<base::reflection::ReflectedObject*>(hit->field_0x0->field_0x10->field_0x10);
+    if (tile && fn_710009d50c(tile->refl_GetDynamicClass(), fn_7100ca0484())) {
         u64 unused = 0;
         if (fn_71010d9638(reinterpret_cast<UnkMove_b152*>(self), reinterpret_cast<UnkHitInfo_b152*>(hit), &unused) &&
             !fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310))) {

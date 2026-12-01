@@ -11,13 +11,13 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkOwner_kt41 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkSelf_kt41 {
@@ -52,8 +52,8 @@ struct UnkAttackRequest_l5f44f0 {
 bool fn_71005f44f0(UnkSelf_kt41* self, void* a, void* b) {
     if (!fn_71005f2014(self, a, b))
         return false;
-    UnkReflObject* ai = self->owner->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ||
+    ReflectedObject* ai = self->owner->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ||
         !fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)))
         return true;
     if (!fn_71005f20e4(self))

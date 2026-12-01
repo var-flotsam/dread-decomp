@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_71726f98b8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f98c0 __attribute__((visibility("hidden")));
@@ -26,12 +26,12 @@ struct UnkPoisonFlyClass_A3_b72 {
 
 struct UnkPoisonFlyAI_A3_b72 {
     u8 pad_0x0[0x1610];
-    UnkReflObject* char_class;  // 0x1610
+    ReflectedObject* char_class;  // 0x1610
 };
 
 struct UnkPoisonFlyOwner_A3_b72 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkPoisonFlyDive_A3_b72 {
@@ -51,11 +51,11 @@ static inline const f32* TunableValue_A3_b72(u32 offset) {
 }
 
 void fn_71006331ec(UnkPoisonFlyDive_A3_b72* self, void* unused, UnkPoisonFlyRequest_A3_b72* request) {
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     UnkPoisonFlyAI_A3_b72* cast =
-        fn_710009d50c(ai->vf_0x0(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAI_A3_b72*>(ai) : nullptr;
-    UnkReflObject* klass = cast->char_class;
-    UnkPoisonFlyClass_A3_b72* data = fn_710009d50c(klass->vf_0x0(), fn_7100638214())
+        fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAI_A3_b72*>(ai) : nullptr;
+    ReflectedObject* klass = cast->char_class;
+    UnkPoisonFlyClass_A3_b72* data = fn_710009d50c(klass->refl_GetDynamicClass(), fn_7100638214())
                                          ? reinterpret_cast<UnkPoisonFlyClass_A3_b72*>(klass)
                                          : nullptr;
     const f32* value;

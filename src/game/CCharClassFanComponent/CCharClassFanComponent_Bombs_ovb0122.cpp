@@ -11,7 +11,7 @@
 #include "game/CBombMovement.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp declares it.
 struct UnkFan_A4_b74;
@@ -54,7 +54,7 @@ static_assert(__builtin_offsetof(UnkFanBomb_ovb0122, field_0x488) == 0x488, "lay
 
 struct UnkFanBombEntry_ovb0122 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
 };
 
 struct UnkFanBombList_ovb0122 {
@@ -105,8 +105,8 @@ void fn_710087ea38(UnkFan_A4_b74* fan) {
         UnkFanBombEntry_ovb0122* entry = *it;
         if (!entry)
             continue;
-        UnkReflObject* movement = entry->movement;
-        if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_7100aa9174()))
+        ReflectedObject* movement = entry->movement;
+        if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100aa9174()))
             continue;
         UnkFanBomb_ovb0122* bomb = reinterpret_cast<UnkFanBomb_ovb0122*>(movement);
         if (bomb->field_0x488 || Contains_ovb0122(self, bomb))

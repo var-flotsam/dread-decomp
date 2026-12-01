@@ -9,7 +9,7 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSelf_710042bb48;
 struct UnkOut_42bb48;
@@ -29,7 +29,7 @@ struct UnkShardsOwner_ovb0120 {
     u8 pad_0x0[0x38];
     UnkMatrix44 xform;  // 0x38 (its translation x at +0x44)
     u8 pad_0x78[0x1c8];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 static_assert(__builtin_offsetof(UnkShardsOwner_ovb0120, ai) == 0x240, "layout");
 
@@ -51,8 +51,8 @@ static inline u32 PosY(const UnkShardsOwner_ovb0120* owner) {
 }
 
 bool fn_710042b1a0(UnkShardsAttack_ovb0120* self, UnkShardsTarget_ovb0120* out) {
-    UnkReflObject* ai = self->owner->ai;
-    bool isCommander = fn_710009d50c(ai->vf_0x0(), fn_710044e708());
+    ReflectedObject* ai = self->owner->ai;
+    bool isCommander = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708());
     UnkShardsRange_ovb0120* range = &reinterpret_cast<UnkShardsAI_ovb0120*>(isCommander ? ai : nullptr)->range;
     UnkShardsOwner_ovb0120* owner = self->owner;
     f32 mid = (range->left + range->right) * 0.5f;

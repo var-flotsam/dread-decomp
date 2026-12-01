@@ -16,7 +16,7 @@
 struct lua_State;
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkTypedRef;
 
 // As src/clones/clones_06.cpp declares it.
@@ -38,8 +38,8 @@ struct UnkPointerType2_b49a6 {
 };
 
 static inline UnkPointerType2_b49a6* AsPointerType(const CType* type) {
-    const UnkReflObject* o = reinterpret_cast<const UnkReflObject*>(type);
-    return fn_710009d50c(o->vf_0x0(), fn_710009bedc()) ? reinterpret_cast<UnkPointerType2_b49a6*>(const_cast<CType*>(type))
+    const ReflectedObject* o = reinterpret_cast<const ReflectedObject*>(type);
+    return fn_710009d50c(o->refl_GetDynamicClass(), fn_710009bedc()) ? reinterpret_cast<UnkPointerType2_b49a6*>(const_cast<CType*>(type))
                                                          : nullptr;
 }
 

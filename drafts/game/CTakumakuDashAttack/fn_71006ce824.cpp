@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTakumakuCharClass_ovb0135 {
     u8 pad_0x0[0x640];
@@ -33,11 +33,11 @@ struct __attribute__((packed)) UnkTakumakuTarget_ovb0135 {
 // The Takumaku AI component (CTakumakuAIComponent).
 struct UnkTakumakuAI_ovb0135 {
     u8 pad_0x0[0x10];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x13d4 - 0x18];
     f32 field_0x13d4;
     u8 pad_0x13d8[0x1610 - 0x13d8];
-    UnkReflObject* field_0x1610;
+    ReflectedObject* field_0x1610;
     u8 pad_0x1618[0x14699 - 0x1618];
     UnkTakumakuTarget_ovb0135 target;  // 0x14699
     u8 pad_0x146a8[0x14759 - 0x146a8];
@@ -61,8 +61,8 @@ struct UnkTakumakuDashPick_l6ce824 {
 };
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline bool IsA(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), Getter());
+static inline bool IsA(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), Getter());
 }
 
 const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* self) {
@@ -72,11 +72,11 @@ const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* self) {
     void* life = target ? reinterpret_cast<UnkTakumakuTargetActor_l6ce824*>(target)->life : nullptr;
     if (!self->owner)
         return &g_unk_7101d470e0;
-    UnkReflObject* ai_obj = static_cast<UnkReflObject*>(self->owner->field_0x240);
+    ReflectedObject* ai_obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai_obj || !IsA<fn_71006d3ba8>(ai_obj))
         return &g_unk_7101d470e0;
     UnkTakumakuAI_ovb0135* ai = reinterpret_cast<UnkTakumakuAI_ovb0135*>(ai_obj);
-    UnkReflObject* cc_obj = ai->char_class;
+    ReflectedObject* cc_obj = ai->char_class;
     if (!cc_obj || !IsA<fn_71006d2174>(cc_obj))
         return &g_unk_7101d470e0;
     UnkTakumakuCharClass_ovb0135* char_class = reinterpret_cast<UnkTakumakuCharClass_ovb0135*>(cc_obj);

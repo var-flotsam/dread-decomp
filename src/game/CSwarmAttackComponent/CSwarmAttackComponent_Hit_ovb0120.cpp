@@ -9,7 +9,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSwarmTarget_ovb0120 {
     u8 pad_0x0[0x1b5];
@@ -20,14 +20,14 @@ struct UnkSwarmTarget_ovb0120 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-struct UnkSwarmCollision_ovb0120 : UnkReflObject {
+struct UnkSwarmCollision_ovb0120 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkSwarmTarget_ovb0120* owner;  // 0x30
 };
 
 struct UnkSwarmCollider_ovb0120 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkSwarmHit_ovb0120 {
@@ -67,8 +67,8 @@ static inline bool CanHit(const UnkSwarmTarget_ovb0120& target, const UnkSwarmTa
 }
 
 bool fn_71007465e0(UnkSwarmAttack_ovb0120* self, UnkSwarmMessage_ovb0120* msg) {
-    UnkReflObject* component = msg->hit->collider->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* component = msg->hit->collider->component;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     UnkSwarmTarget_ovb0120* target = static_cast<UnkSwarmCollision_ovb0120*>(component)->owner;
     if (!target || target == self->owner)

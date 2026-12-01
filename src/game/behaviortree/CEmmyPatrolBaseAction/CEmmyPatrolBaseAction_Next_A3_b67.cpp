@@ -33,7 +33,7 @@ struct UnkEmmyNodeSet_A3_b67 {
     UnkNodeAllocator_A3_b67* allocator;  // 0x70
 };
 
-struct UnkEmmyAI_A3_b67 : base::reflection::UnkReflObject {
+struct UnkEmmyAI_A3_b67 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146c8];
     UnkEmmyNodeSet_A3_b67 nodes;  // 0x146d0
 };
@@ -55,7 +55,7 @@ struct UnkPatrolAction_A3_b67 {
 void fn_7100515ed8(UnkPatrolAction_A3_b67* self) {
     self->field_0x11c = false;
     UnkEmmyAI_A3_b67* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) && ai->nodes.path) {
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) && ai->nodes.path) {
         UnkEmmyNodeSet_A3_b67* set = &ai->nodes;
         u32 steps = ++self->steps;
         asm("" : "+r"(set));

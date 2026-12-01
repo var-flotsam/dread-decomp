@@ -15,7 +15,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflAttrKey;
+using base::reflection::AttributeKey;
 using base::reflection::CVariable;
 #include "base/reflection/TypeObject.h"
 enum class EFXType : u32;

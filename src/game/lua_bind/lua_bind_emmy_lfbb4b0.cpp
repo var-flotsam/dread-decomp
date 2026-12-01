@@ -14,14 +14,14 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLuaDoorTarget;
 
 // The entity as this binding sees it: its AI component.
 struct UnkLuaEntity_lfbb4b0 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 // The CEmmyAIComponent as this binding sees it: the door it is linked to.
@@ -69,8 +69,8 @@ int SetWorldGraphToEmmy(lua_State* L) {
         }
         if (object && entity) {
             UnkLuaDoorTarget* door = fn_710055b104(object);
-            if (UnkReflObject* ai = reinterpret_cast<UnkLuaEntity_lfbb4b0*>(entity)->ai) {
-                ai = fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? ai : nullptr;
+            if (ReflectedObject* ai = reinterpret_cast<UnkLuaEntity_lfbb4b0*>(entity)->ai) {
+                ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
                 if (door && ai)
                     reinterpret_cast<UnkEmmyAI_lfbb4b0*>(ai)->door = door;
             }

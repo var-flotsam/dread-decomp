@@ -1240,8 +1240,8 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
 // fn_7100d70c20 gives; else null.
 UnkWeakTarget* fn_7100debbc8(UnkGameManager* self, const u64* id, const u32* flags) {
     alignas(8) u32 copy = *flags;
-    auto* object = static_cast<base::reflection::UnkReflObject*>(fn_7100deba8c(self, id, &copy));
-    if (object && !fn_710009d50c(object->vf_0x0(), fn_7100d70c20()))
+    auto* object = static_cast<base::reflection::ReflectedObject*>(fn_7100deba8c(self, id, &copy));
+    if (object && !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
         object = nullptr;
     return reinterpret_cast<UnkWeakTarget*>(object);
 }

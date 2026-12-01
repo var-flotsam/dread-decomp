@@ -61,7 +61,7 @@ struct UnkEmmyActor_l51c018 {
     u8 pad_0x1f8[0x28];
     void* animation;  // 0x220
     u8 pad_0x228[0x18];
-    base::reflection::UnkReflObject* ai;  // 0x240
+    base::reflection::ReflectedObject* ai;  // 0x240
 };
 
 // A listener on an animation: the callback with its context, and the weak handle of what it listens to.
@@ -120,8 +120,8 @@ void fn_710051c018(UnkEmmySearchingAction_b0068* action, bool* fromTarget, bool*
     base::reflection::UnkReflTypeIdArg maskB;
     *played = false;
     *fromTarget = false;
-    base::reflection::UnkReflObject* ai = self->actor->ai;
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* ai = self->actor->ai;
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
     void* animation = self->actor->animation;
     UnkEmmyMovement_l51c018* movement = self->actor->movement;

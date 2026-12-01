@@ -21,8 +21,8 @@ struct UnkEmmySearchingAction_A3_b67 {
 };
 
 bool CEmmySearchingAction_ShouldDeferSearchStart(UnkEmmySearchingAction_A3_b67* self) {
-    auto* ai = static_cast<base::reflection::UnkReflObject*>(self->owner->field_0x240);
-    u8* emmy = ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? reinterpret_cast<u8*>(ai) : nullptr;
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    u8* emmy = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? reinterpret_cast<u8*>(ai) : nullptr;
     void* movement = self->owner->field_0x218;
     if (!movement)
         return false;

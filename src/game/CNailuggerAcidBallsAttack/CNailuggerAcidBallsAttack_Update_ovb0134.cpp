@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkNailPatternEntry_ovb0134 {
     u8 pad_0x0[0x1c];
@@ -55,7 +55,7 @@ struct UnkNailAttack_ovb0134 {
     f32 timer;        // 0x7c
 };
 
-UnkNailPatternRef_ovb0134* fn_7100621aa8(UnkReflObject* ai, s32 id);
+UnkNailPatternRef_ovb0134* fn_7100621aa8(ReflectedObject* ai, s32 id);
 
 void fn_71006250c0(UnkNailAttack_ovb0134* self, UnkNailPatternEntry_ovb0134* entry, u32 index,
                    __attribute__((noescape)) base::UnkPooledString* name);
@@ -63,10 +63,10 @@ void fn_7100624fe0(UnkNailAttack_ovb0134* self, s32 state);
 
 void CNailuggerAcidBallsAttack_UpdateChargeThenPatternEntries(UnkNailAttack_ovb0134* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
-    UnkReflObject* component = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    UnkReflObject* ai = nullptr;
+    ReflectedObject* component = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    ReflectedObject* ai = nullptr;
     if (component)
-        ai = fn_710009d50c(component->vf_0x0(), fn_710061f464()) ? component : nullptr;
+        ai = fn_710009d50c(component->refl_GetDynamicClass(), fn_710061f464()) ? component : nullptr;
     switch (self->state) {
     case 1:
         self->delay_timer += dt;

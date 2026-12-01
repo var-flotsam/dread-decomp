@@ -26,7 +26,7 @@
 
 using base::reflection::CType;
 using base::reflection::CFunction;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern char g_unk_71729ffb90[] __attribute__((visibility("hidden")));  // SLogicPathNode's class
@@ -207,7 +207,7 @@ struct UnkPathPointsData {
 
 // Inserts a point at the position given before `index`, marks the list dirty and returns the
 // point at `index`, growing the array to it when needed.
-UnkReflObject* fn_71010590dc(char* self, u32 index, void* arg) {
+ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
     UnkPathPointsData* node = reinterpret_cast<UnkPathPointsData*>(self);
     const u32* pos = static_cast<const u32*>(arg);
     UnkPathPointInit point;
@@ -227,7 +227,7 @@ UnkReflObject* fn_71010590dc(char* self, u32 index, void* arg) {
         }
         fn_710106111c(reinterpret_cast<UnkPathPointArray*>(v), index + 1);
     }
-    return reinterpret_cast<UnkReflObject*>(&v->data[index]);
+    return reinterpret_cast<ReflectedObject*>(&v->data[index]);
 }
 
 // ---- Reflection ----

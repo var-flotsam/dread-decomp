@@ -10,7 +10,7 @@
 #include "game/UnkSphereList.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHyperDashOwner {
     u8 pad_0x0[0x44];
@@ -18,7 +18,7 @@ struct UnkHyperDashOwner {
     u8 pad_0x48[0x220 - 0x48];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkHyperDashCondition {
@@ -28,9 +28,9 @@ struct UnkHyperDashCondition {
 
 struct UnkCommanderAI {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x1148 - 0x18];
-    UnkReflObject* attack;  // 0x1148
+    ReflectedObject* attack;  // 0x1148
 };
 
 struct UnkCommanderAITunable {
@@ -80,8 +80,8 @@ struct UnkCommanderAttack {
 };
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline UnkReflObject* Cast(UnkReflObject* p) {
-    return fn_710009d50c(p->vf_0x0(), Getter()) ? p : nullptr;
+static inline ReflectedObject* Cast(ReflectedObject* p) {
+    return fn_710009d50c(p->refl_GetDynamicClass(), Getter()) ? p : nullptr;
 }
 
 bool fn_710044b9d4(UnkHyperDashCondition* self) {
@@ -90,19 +90,19 @@ bool fn_710044b9d4(UnkHyperDashCondition* self) {
         return false;
     if (!self->owner)
         return false;
-    UnkReflObject* raw = self->owner->ai;
+    ReflectedObject* raw = self->owner->ai;
     if (!raw)
         return false;
-    if (!fn_710009d50c(raw->vf_0x0(), fn_710044e708()))
+    if (!fn_710009d50c(raw->refl_GetDynamicClass(), fn_710044e708()))
         return false;
-    UnkReflObject* attack = reinterpret_cast<UnkCommanderAI*>(raw)->attack;
+    ReflectedObject* attack = reinterpret_cast<UnkCommanderAI*>(raw)->attack;
     if (!attack)
         return false;
-    if (!fn_710009d50c(attack->vf_0x0(), fn_710042b82c()))
+    if (!fn_710009d50c(attack->refl_GetDynamicClass(), fn_710042b82c()))
         return false;
     UnkCommanderAI* ai = nullptr;
     if (self->owner) {
-        UnkReflObject* o = self->owner->ai;
+        ReflectedObject* o = self->owner->ai;
         if (o)
             ai = reinterpret_cast<UnkCommanderAI*>(Cast<fn_710044e708>(o));
     }
@@ -111,7 +111,7 @@ bool fn_710044b9d4(UnkHyperDashCondition* self) {
     query.count = 0;
     bool result = false;
     if (reinterpret_cast<UnkCommanderAttack*>(attack)->vf_0xe8(&query)) {
-        UnkReflObject* tunable_object = ai->field_0x10;
+        ReflectedObject* tunable_object = ai->field_0x10;
         f32 distance = __builtin_fabsf(base - query.value);
         UnkCommanderAITunable* tunable =
             reinterpret_cast<UnkCommanderAITunable*>(Cast<fn_710044d0c0>(tunable_object));
@@ -123,8 +123,8 @@ bool fn_710044b9d4(UnkHyperDashCondition* self) {
                 UnkSphereEntry** end = it + list->count;
                 do {
                     UnkSphereEntry* entry = *it;
-                    UnkReflObject* object = entry ? entry->object : nullptr;
-                    UnkReflObject* sphere = object ? Cast<fn_710045b404>(object) : nullptr;
+                    ReflectedObject* object = entry ? entry->object : nullptr;
+                    ReflectedObject* sphere = object ? Cast<fn_710045b404>(object) : nullptr;
                     if (sphere)
                         result = false;
                     ++it;

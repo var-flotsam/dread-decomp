@@ -57,7 +57,7 @@ struct UnkSaveStationClass_la8a1ec {
 struct UnkSaveStation_la8a1ec {
     void** vtable;
     u8 pad_0x8[0x8];
-    base::reflection::UnkReflObject* char_class;  // 0x10
+    base::reflection::ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0xd0];
     UnkWeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x464];
@@ -70,8 +70,8 @@ struct UnkSaveStation_la8a1ec {
 };
 
 // The char class, when it is a CCharClassSaveStationUsableComponent.
-static inline UnkSaveStationClass_la8a1ec* CharClass(base::reflection::UnkReflObject* object) {
-    return fn_710009d50c(object->vf_0x0(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass_la8a1ec*>(object)
+static inline UnkSaveStationClass_la8a1ec* CharClass(base::reflection::ReflectedObject* object) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a8886c()) ? reinterpret_cast<UnkSaveStationClass_la8a1ec*>(object)
                                                             : nullptr;
 }
 
@@ -98,7 +98,7 @@ void fn_7100a8a1ec(UnkSaveStation_la8a1ec* self) {
         self->vf_0x2b8(false);
         return;
     }
-    base::reflection::UnkReflObject* object = self->char_class;
+    base::reflection::ReflectedObject* object = self->char_class;
     UnkSaveStationClass_la8a1ec* char_class = object ? CharClass(object) : nullptr;
     void* music = MusicManager();
     ++char_class->music->use_count;

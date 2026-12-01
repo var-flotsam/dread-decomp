@@ -22,7 +22,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkComponent_71005174e0;
 struct UnkDoorEmmyFX_b50;
@@ -37,7 +37,7 @@ struct UnkEmmyDoorTunable_l512b94 {
 
 struct UnkEmmyDoor_l512b94 {
     u8 pad_0x0[0x10];
-    UnkReflObject* fx;  // 0x10
+    ReflectedObject* fx;  // 0x10
 };
 
 struct UnkEmmyMovement_l512b94 {
@@ -53,11 +53,11 @@ struct UnkEmmyAI_l512b94 {
 
 struct UnkEmmyChaseOwner_l512b94 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];
     UnkActorTarget* field_0x220;
     u8 pad_0x228[0x240 - 0x228];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* field_0x298;
 };
@@ -85,9 +85,9 @@ static inline void SetProperty(CBlackboard* blackboard, UnkPropertyName* name, T
 }
 
 void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
-    UnkReflObject* movement = self->owner->movement;
+    ReflectedObject* movement = self->owner->movement;
     if (movement)
-        movement = fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+        movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     // Faithful to the original: the words are cleared without checking that the cast succeeded.
     UnkEmmyMovement_l512b94* mover = reinterpret_cast<UnkEmmyMovement_l512b94*>(movement);
     mover->field_0x19e0 = 0;
@@ -99,8 +99,8 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
             UnkEmmyDoor_l512b94* door = reinterpret_cast<UnkEmmyDoor_l512b94*>(doors->items[i]);
             if (!door)
                 continue;
-            UnkReflObject* fx = door->fx;
-            if (fx && fn_710009d50c(fx->vf_0x0(), fn_71007b55e4()))
+            ReflectedObject* fx = door->fx;
+            if (fx && fn_710009d50c(fx->refl_GetDynamicClass(), fn_71007b55e4()))
                 CDoorEmmyFXComponent_SetEmmyChaseKey(reinterpret_cast<UnkDoorEmmyFX_b50*>(fx), false);
         }
     }
@@ -109,9 +109,9 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
     if (self->owner->field_0x220)
         fn_7101178e08(self->owner->field_0x220, 10, false, false, -1.0f);
 
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     if (ai)
-        ai = fn_710009d50c(ai->vf_0x0(), fn_710053b934()) ? ai : nullptr;
+        ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
     CBlackboard* blackboard = &reinterpret_cast<UnkEmmyAI_l512b94*>(ai)->blackboard;
     SetProperty(blackboard, &g_unk_71726debd8, &g_unk_7101d470e0);
     bool chasing = false;

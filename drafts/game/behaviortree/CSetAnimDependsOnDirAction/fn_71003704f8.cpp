@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A name built from a string id (fn_710007eb6c).
 struct UnkAnimName_l3704f8 : UnkBufferString<0x100, g_unk_7101a194b8> {
@@ -25,7 +25,7 @@ struct UnkAnimName_l3704f8 : UnkBufferString<0x100, g_unk_7101a194b8> {
 
 struct UnkDirOwner_l3704f8 {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x28];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0xa0];
@@ -73,7 +73,7 @@ static inline void ResolveName(UnkSetAnimDependsOnDir_l3704f8* self, CStrId* pro
 }
 
 // Whether the owner's enemy movement is turning (state 4).
-static inline bool MovementTurning(UnkSetAnimDependsOnDir_l3704f8* self, UnkReflObject* enemy) {
+static inline bool MovementTurning(UnkSetAnimDependsOnDir_l3704f8* self, ReflectedObject* enemy) {
     return enemy && self->use_movement && fn_71010cc3a4(enemy) == 4;
 }
 
@@ -107,9 +107,9 @@ u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
 
     UnkDirOwner_l3704f8* owner = self->owner;
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
-    UnkReflObject* movement = owner->movement;
-    UnkReflObject* enemy =
-        movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+    ReflectedObject* movement = owner->movement;
+    ReflectedObject* enemy =
+        movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     if (MovementTurning(self, enemy) ||
         (animation && self->use_turn_track && fn_710117b348(animation, fn_7100d2b3a8()))) {
         if (MovementTurning(self, enemy))

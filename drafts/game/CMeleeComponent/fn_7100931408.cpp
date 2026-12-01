@@ -7,9 +7,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkItem_l931408 : UnkReflObject {
+struct UnkItem_l931408 : ReflectedObject {
     u8 pad_0x8[0x18];
     u64 id;  // 0x20
 };
@@ -25,7 +25,7 @@ struct UnkItemOwner_l931408 {
 static inline UnkItem_l931408* AsGun(UnkItem_l931408* item) {
     if (!item)
         return nullptr;
-    return fn_710009d50c(item->vf_0x0(), fn_71008351ac()) ? item : nullptr;
+    return fn_710009d50c(item->refl_GetDynamicClass(), fn_71008351ac()) ? item : nullptr;
 }
 
 UnkItem_l931408* fn_7100931408(UnkItemOwner_l931408* self, const u64* id) {

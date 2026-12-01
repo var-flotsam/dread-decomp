@@ -23,7 +23,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkModel;
 struct UnkMorphBallLauncher_b57;
@@ -31,7 +31,7 @@ struct UnkModelData;
 
 void fn_71009f194c(char*);
 
-struct UnkAreaFXDef_ovb0081 : UnkReflObject {
+struct UnkAreaFXDef_ovb0081 : ReflectedObject {
     u8 pad_0x8[0x50];
     CFilePathStrId path;  // 0x58
     u8 pad_0x60[0x24];
@@ -40,7 +40,7 @@ struct UnkAreaFXDef_ovb0081 : UnkReflObject {
 
 struct UnkAreaFXSet_ovb0081 {
     u8 pad_0x0[0x10];
-    UnkReflObject* def;  // 0x10
+    ReflectedObject* def;  // 0x10
     u8 pad_0x18[0x2d];
     bool shared;  // 0x45
     u8 pad_0x46[0x2];
@@ -116,8 +116,8 @@ void fn_7100803394(UnkAreaFXSet_ovb0081* self) {
 
 bool CAreaFXComponent_InitFromCharClassAndLoadModel(UnkAreaFXSet_ovb0081* self, void* arg) {
     bool result = fn_71010c41bc(reinterpret_cast<UnkBaseComponent*>(self), arg);
-    UnkReflObject* def = self->def;
-    self->def = def && fn_710009d50c(def->vf_0x0(), fn_7100804314()) ? def : nullptr;
+    ReflectedObject* def = self->def;
+    self->def = def && fn_710009d50c(def->refl_GetDynamicClass(), fn_7100804314()) ? def : nullptr;
     self->path = CFilePathStrId(static_cast<UnkAreaFXDef_ovb0081*>(self->def)->path);
     self->shared = static_cast<UnkAreaFXDef_ovb0081*>(self->def)->shared;
     if (!self->model) {

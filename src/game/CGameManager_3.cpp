@@ -8,7 +8,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-struct UnkManagedEntity : base::reflection::UnkReflObject {
+struct UnkManagedEntity : base::reflection::ReflectedObject {
     u8 pad_0x8[0x240];
     void* field_0x248;
 };
@@ -37,7 +37,7 @@ struct UnkEntityPickManager {
     __attribute__((always_inline)) void PickFrom(Node* head) {
         for (Node* n = head; n; n = n->next) {
             UnkManagedEntity* entity = n->entity;
-            if (entity && fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()) && entity->field_0x248) {
+            if (entity && fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()) && entity->field_0x248) {
                 AssignRef(&field_0x7e8, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entity)));
                 return;
             }

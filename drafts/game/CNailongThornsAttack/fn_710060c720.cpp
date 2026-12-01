@@ -24,7 +24,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlayerMovementCache;
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
@@ -91,7 +91,7 @@ struct alignas(8) UnkThornDefType_l60c720 {
     u32 id;
 };
 
-struct UnkThornAI_l60c720 : UnkReflObject {
+struct UnkThornAI_l60c720 : ReflectedObject {
     u8 pad_0x8[0x14840];
     CStrId* nodes;  // 0x14848
     u8 pad_0x14850[0x78];
@@ -105,7 +105,7 @@ struct UnkThornsActor_l60c720 {
     u8 pad_0x94[0x194];
     void* model;  // 0x228
     u8 pad_0x230[0x10];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x130];
     u32 collision_mask;  // 0x378
 };
@@ -142,7 +142,7 @@ struct UnkThornCollider_l60c720 {
 struct UnkThornMovement_l60c720 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
     UnkVec3f dir;  // 0x40
     u8 pad_0x4c[0x590];
@@ -197,8 +197,8 @@ static inline bool Differs(f32 a, f32 b) {
 }
 
 void fn_710060c720(UnkThornsAttack_l60c720* self) {
-    UnkReflObject* ai_object = self->owner->ai;
-    UnkThornAI_l60c720* ai = ai_object && fn_710009d50c(ai_object->vf_0x0(), fn_710061f464())
+    ReflectedObject* ai_object = self->owner->ai;
+    UnkThornAI_l60c720* ai = ai_object && fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464())
                                  ? static_cast<UnkThornAI_l60c720*>(ai_object)
                                  : nullptr;
     u32 node = self->node;
@@ -230,7 +230,7 @@ void fn_710060c720(UnkThornsAttack_l60c720* self) {
 
     UnkThornMovement_l60c720* movement = fn_710060d778(thorn);
     if (!movement || !movement->char_class ||
-        !fn_710009d50c(movement->char_class->vf_0x0(), fn_71006227bc()))
+        !fn_710009d50c(movement->char_class->refl_GetDynamicClass(), fn_71006227bc()))
         return;
     movement->field_0x5dc = ai->field_0x148c8;
     movement->dir = dir;

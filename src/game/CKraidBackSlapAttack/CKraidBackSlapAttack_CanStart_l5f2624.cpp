@@ -9,7 +9,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkKraidAI_ovb0118;
 
@@ -21,7 +21,7 @@ struct UnkKraidAttackNode_l5f2624 {
     UnkKraidAttackNode_l5f2624* next;  // 0x18
 };
 
-struct UnkKraidAI_l5f2624 : UnkReflObject {
+struct UnkKraidAI_l5f2624 : ReflectedObject {
     u8 unk_0x8[0x1138];
     s32 mode;  // 0x1140
     u8 unk_0x1144[0x13994];
@@ -54,7 +54,7 @@ bool fn_71005f2624(UnkKraidBackSlapAttack_l5f2624* self, UnkAttackContext_l5f262
         return false;
     UnkKraidAI_l5f2624* ai = static_cast<UnkKraidAI_l5f2624*>(self->owner->field_0x240);
     int ok = true;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) && fn_7100d7c990(self->owner) &&
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) && fn_7100d7c990(self->owner) &&
         ai->mode == 1) {
         ok = fn_71005f20e4(base) && fn_71005fdb70(reinterpret_cast<UnkKraidAI_ovb0118*>(ai)) &&
              !fn_71005ff8c0(ai);

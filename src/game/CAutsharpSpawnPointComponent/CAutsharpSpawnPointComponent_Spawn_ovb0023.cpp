@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkFlagTarget;
 
@@ -51,7 +51,7 @@ struct UnkAutsharpHashed_b57;
 
 struct UnkAutsharpComponents_ovb0023 {
     u8 pad_0x0[0x240];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
 };
 
 struct UnkAutsharpEntity_ovb0023 {
@@ -69,8 +69,8 @@ extern CStrId g_unk_7172744430 __attribute__((visibility("hidden")));
 void fn_71003c91cc(UnkAutsharpSend_b57* self, UnkAutsharpHashed_b57* const* item);
 
 void fn_7100a144c8(UnkAutsharpSpawnPoint2_ovb0023* self) {
-    UnkReflObject* ai = self->entity->components->field_0x240;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003c8a7c())) {
+    ReflectedObject* ai = self->entity->components->field_0x240;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003c8a7c())) {
         CStrId id(g_unk_7172744430);
         fn_71003c91cc(reinterpret_cast<UnkAutsharpSend_b57*>(ai),
                       reinterpret_cast<UnkAutsharpHashed_b57* const*>(&id));

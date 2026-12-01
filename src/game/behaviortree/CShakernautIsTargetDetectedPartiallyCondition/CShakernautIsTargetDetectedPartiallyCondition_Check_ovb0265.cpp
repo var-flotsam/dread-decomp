@@ -12,7 +12,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkDetectLimit {
     f32 x, y, z;
@@ -33,9 +33,9 @@ struct UnkShakernautAI_ovb0265 {
 
 struct UnkDetectOwner {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x37c - 0x248];
     f32 radius;  // 0x37c
 };
@@ -79,15 +79,15 @@ static inline bool Outside(f32 radius, u32 ua, u32 ub, const CVector2D& screen) 
 bool fn_71006abe10(UnkDetectCondition* self) {
     if (!self->owner)
         return false;
-    UnkReflObject* raw = self->owner->ai;
-    UnkShakernautAI_ovb0265* ai = fn_710009d50c(raw->vf_0x0(), fn_71006ad0a4()) ? reinterpret_cast<UnkShakernautAI_ovb0265*>(raw) : nullptr;
+    ReflectedObject* raw = self->owner->ai;
+    UnkShakernautAI_ovb0265* ai = fn_710009d50c(raw->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<UnkShakernautAI_ovb0265*>(raw) : nullptr;
     if (!ai->field_0x148a0)
         return false;
     f32* tunable = &ai->field_0x14810;
-    UnkReflObject* movement_raw = self->owner->movement;
+    ReflectedObject* movement_raw = self->owner->movement;
     UnkDetectMovement* movement = nullptr;
     if (movement_raw)
-        movement = fn_710009d50c(movement_raw->vf_0x0(), fn_71010c74e0()) ? reinterpret_cast<UnkDetectMovement*>(movement_raw) : nullptr;
+        movement = fn_710009d50c(movement_raw->refl_GetDynamicClass(), fn_71010c74e0()) ? reinterpret_cast<UnkDetectMovement*>(movement_raw) : nullptr;
     u32 kind_of = fn_71010cc3a4(movement);
     f32 gate = *tunable;
     UnkDetectLimit min;

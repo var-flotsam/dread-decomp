@@ -8,10 +8,10 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A gun (a reflected object): its id at +0x20.
-struct UnkAuraGun : UnkReflObject {
+struct UnkAuraGun : ReflectedObject {
     u8 unk_0x8[0x18];
     CStrId id;
 };
@@ -28,7 +28,7 @@ struct CGrappleBeamGun;
 static inline CGrappleBeamGun* AsGrappleBeamGun(UnkAuraGun* gun) {
     if (!gun)
         return nullptr;
-    return fn_710009d50c(gun->vf_0x0(), fn_7100832034()) ? reinterpret_cast<CGrappleBeamGun*>(gun) : nullptr;
+    return fn_710009d50c(gun->refl_GetDynamicClass(), fn_7100832034()) ? reinterpret_cast<CGrappleBeamGun*>(gun) : nullptr;
 }
 
 // The last gun of the group with the id, as a grapple beam gun (null if it is another gun).

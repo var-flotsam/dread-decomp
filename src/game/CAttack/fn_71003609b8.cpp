@@ -11,9 +11,9 @@
 #include "base/reflection/UnkClassGetters.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkStruct_71003609b8_Ai : UnkReflObject {
+struct UnkStruct_71003609b8_Ai : ReflectedObject {
     u8 pad_0x8[0x169];
     bool field_0x171;
     u8 pad_0x172[0x365];
@@ -22,7 +22,7 @@ struct UnkStruct_71003609b8_Ai : UnkReflObject {
 
 struct UnkStruct_71003609b8_Holder {
     u8 pad_0x0[0x10];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
 
 struct UnkStruct_71003609b8_Target {
@@ -87,8 +87,8 @@ inline const UnkMask_71003609b8& UnkAll_71003609b8() {
 void fn_71003609b8(UnkAttackBase* self) {
     UnkStruct_71003609b8_Ai* ai = nullptr;
     if (auto* h = static_cast<UnkStruct_71003609b8_Holder*>(self->field_0x8->field_0x240)) {
-        UnkReflObject* c = h->field_0x10;
-        if (c && fn_710009d50c(c->vf_0x0(), fn_7100408b2c()))
+        ReflectedObject* c = h->field_0x10;
+        if (c && fn_710009d50c(c->refl_GetDynamicClass(), fn_7100408b2c()))
             ai = static_cast<UnkStruct_71003609b8_Ai*>(c);
     }
     if (ai && ai->field_0x171)

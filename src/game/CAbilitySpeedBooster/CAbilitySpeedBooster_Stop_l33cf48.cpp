@@ -18,7 +18,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorTarget;
 struct UnkV4_b47;
@@ -90,7 +90,7 @@ struct UnkBoostOwner_l33cf48 {
 
 struct UnkBoostModelActor_l33cf48 {
     u8 pad_0x0[0x228];
-    UnkReflObject* model_updater;  // 0x228
+    ReflectedObject* model_updater;  // 0x228
 };
 
 struct UnkBoostModelHolder_l33cf48 {
@@ -115,8 +115,8 @@ struct UnkSpeedBooster_l33cf48 {
 };
 static_assert(__builtin_offsetof(UnkSpeedBooster_l33cf48, machine.pending) == 0x44c, "layout");
 
-static inline void ResetModelColour(UnkReflObject* comp) {
-    if (comp && fn_710009d50c(comp->vf_0x0(), fn_7100939af4()))
+static inline void ResetModelColour(ReflectedObject* comp) {
+    if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         fn_710093adc0(comp, &g_unk_7101649044, g_unk_7101649054, 0.2f);
 }
 

@@ -12,7 +12,7 @@
 #include <stdlib.h>
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726e55c8;
 
@@ -25,7 +25,7 @@ struct UnkAttackNode_l585e38 {
     UnkAttackNode_l585e38* next;  // 0x20
 };
 
-struct UnkAIComponent_l585e38 : UnkReflObject {
+struct UnkAIComponent_l585e38 : ReflectedObject {
     u8 pad_0x8[0x1168];
     u32 count;                    // 0x1170
     UnkAttackNode_l585e38* last;  // 0x1178
@@ -68,8 +68,8 @@ struct UnkBombsAttack_l585e38 {
 static inline f32 Random01() { return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)); }
 
 f32 fn_7100585e38(UnkBombsAttack_l585e38* self) {
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_71010f6b50()))
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_71010f6b50()))
         return 0.0f;
     UnkAIComponent_l585e38* ai = static_cast<UnkAIComponent_l585e38*>(object);
     const CStrId* id;

@@ -7,11 +7,11 @@
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkOwner_CInfesterFleeFromTargetAction {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* field_0x1f0;
+    ReflectedObject* field_0x1f0;
 };
 
 struct UnkFleeAction {
@@ -28,10 +28,10 @@ void fn_71005c8780(UnkFleeAction* self) {
     fn_7100394bd4(self);
     UnkOwner_CInfesterFleeFromTargetAction* owner = self->field_0x18;
     *reinterpret_cast<u16*>(&self->field_0x59) = 0;
-    UnkReflObject* movement = owner->field_0x1f0;
-    UnkReflObject* cast = nullptr;
+    ReflectedObject* movement = owner->field_0x1f0;
+    ReflectedObject* cast = nullptr;
     if (movement)
-        cast = fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) ? movement : nullptr;
+        cast = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     if (fn_71010cc3a4(cast) != 4) {
         UnkParams params;
         __builtin_memset(params.field_0x8, 0, 13);

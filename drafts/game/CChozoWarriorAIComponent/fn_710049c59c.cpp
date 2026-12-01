@@ -45,10 +45,10 @@ struct UnkTimelineId {
 UnkTimelineId fn_7101177be0(UnkAnimationComponent* self, u64 key);
 
 namespace base::reflection {
-struct UnkReflObject;
+struct ReflectedObject;
 }
-bool fn_71010fc554(base::reflection::UnkReflObject* component, f32* out);
-bool fn_71010fc5fc(base::reflection::UnkReflObject* component, f32* out);
+bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
+bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 
 // As src/game/CChozoWarriorAIComponent/fn_710049cbd8.cpp defines it.
 struct UnkSelf;
@@ -132,10 +132,10 @@ CStrId fn_710049c59c(UnkChozoWarriorAI_l49c59c* self) {
         f32 limit;
         f32 edge;
         if (fn_710002614c(Transform(self->owner)).m[2] >= 0.0f) {
-            fn_71010fc554(reinterpret_cast<base::reflection::UnkReflObject*>(self), &limit);
+            fn_71010fc554(reinterpret_cast<base::reflection::ReflectedObject*>(self), &limit);
             edge = Front(self);
         } else {
-            fn_71010fc5fc(reinterpret_cast<base::reflection::UnkReflObject*>(self), &limit);
+            fn_71010fc5fc(reinterpret_cast<base::reflection::ReflectedObject*>(self), &limit);
             edge = Back(self);
         }
         f32 room = __builtin_fabsf(edge - self->owner->field_0x44) - self->vtable->vf_0x840(self);

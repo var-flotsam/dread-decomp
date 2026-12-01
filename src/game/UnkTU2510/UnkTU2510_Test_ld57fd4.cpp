@@ -14,7 +14,7 @@
 #include "types.h"
 #include "game/UnkTU2510.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -68,7 +68,7 @@ struct UnkTestedCollider_d57fd4 {
     virtual void vf_0x90();
     virtual void UpdateBounds();  // vf_0x98
     u8 pad_0x8[0x8];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x28];
     f32 minX;  // 0x40
     f32 minY;  // 0x44
@@ -117,8 +117,8 @@ UnkColliderResult fn_7100d57fd4(void* a, void* b, UnkCollider* collider, void* c
                               .bits;
             if (result.bits & 1) {
                 // A breakable tile group also reports which of its tiles were touched.
-                UnkReflObject* object = self->object;
-                if (object && fn_710009d50c(object->vf_0x0(), fn_7100ca0484()))
+                ReflectedObject* object = self->object;
+                if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100ca0484()))
                     fn_7100ca2978(reinterpret_cast<UnkTileGroup*>(object), static_cast<UnkTileQueryShape*>(a), b,
                                   reinterpret_cast<UnkTileVisitor*>(&filter));
             }

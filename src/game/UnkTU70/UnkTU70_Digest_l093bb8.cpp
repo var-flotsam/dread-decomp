@@ -15,7 +15,7 @@
 
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
-using base::reflection::UnkReflValueRef;
+using base::reflection::TypedValueRef;
 
 struct UnkVersionRegistry;
 struct UnkClone_fn_71000a53c0;
@@ -23,7 +23,7 @@ extern template void* base::refl_KeyedFind<UnkClone_fn_71000a53c0, 0xc0, 0x18>(c
 
 struct UnkReflValueArg;
 // The hash of a value given as a type and a typed reference.
-u32 fn_710009db88(const base::reflection::CType* type, const UnkReflValueRef* value);
+u32 fn_710009db88(const base::reflection::CType* type, const TypedValueRef* value);
 
 // One attribute as an iterator over the attribute arrays yields it: the key and value pointed to
 // (kind 2), or a key and value of its own (kind 1), or nothing (kind 0).
@@ -81,7 +81,7 @@ u32 HashFlaggedAttributeKeysAndValues(void* ref) {
         if (!info || !info->hashed)
             continue;
         stream.Put(it.Key()->data->Key());
-        UnkReflValueRef arg;
+        TypedValueRef arg;
         fn_71000a1710(reinterpret_cast<UnkReflValueArg*>(&arg), it.Value());
         stream.Put(fn_710009db88(arg.type, &arg));
     }

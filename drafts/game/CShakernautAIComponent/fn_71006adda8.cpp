@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // One slot: a timer (below zero when idle) and a counted reference released with the slot.
 struct UnkShakernautSlot_l6adda8 {
@@ -65,9 +65,9 @@ struct UnkShakernautOwner_l6adda8 {
     u8 pad_0x0[0x38];
     UnkXform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkShakernautAI_l6adda8 {
@@ -110,8 +110,8 @@ static inline void ResizeSlots_l6adda8(UnkShakernautSlots_l6adda8* slots, u32 n)
 
 void fn_71006adda8(UnkShakernautAI_l6adda8* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
-    UnkReflObject* ai = self->owner->ai;
-    const CClass* cls = ai->vf_0x0();
+    ReflectedObject* ai = self->owner->ai;
+    const CClass* cls = ai->refl_GetDynamicClass();
     fn_71006ad0a4();
     UnkShakernautAIView_l6adda8* comp =
         fn_710009d50c(cls, &g_unk_7172706520) ? reinterpret_cast<UnkShakernautAIView_l6adda8*>(ai) : nullptr;
@@ -138,8 +138,8 @@ void fn_71006adda8(UnkShakernautAI_l6adda8* self) {
     fn_710007b444(self->facing, reinterpret_cast<const UnkVec3*>(&dir));
     fn_71006ad858(self);
 
-    UnkReflObject* movement = self->owner->movement;
-    if (movement && !fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movement = self->owner->movement;
+    if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     UnkShakernautRange_l6adda8* range =
         fn_71010cc3a4(movement) == 1 ? &reinterpret_cast<UnkShakernautMovement_l6adda8*>(movement)->range : nullptr;

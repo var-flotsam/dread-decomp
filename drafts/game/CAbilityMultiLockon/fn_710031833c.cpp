@@ -14,7 +14,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The definitions' type. The unit's other statics live in its initialiser (fn_710031d5f0); this one is
 // defined here so that it shares one base address with the marker names, as in the original.
@@ -29,8 +29,8 @@ struct alignas(8) UnkMarkerDefType_l31833c {
 };
 
 // Has the actordef factory load the marker definition `path` names (actordef type 0xe).
-static inline UnkReflObject* LoadMarker(const CRntString& path) {
-    return reinterpret_cast<UnkReflObject*>(fn_710119438c(
+static inline ReflectedObject* LoadMarker(const CRntString& path) {
+    return reinterpret_cast<ReflectedObject*>(fn_710119438c(
         g_unk_71726a0220, reinterpret_cast<const char*>(&path), &s_markerType,
         UnkMarkerDefType_l31833c(0xe), nullptr));
 }
@@ -46,8 +46,8 @@ void fn_710031833c(UnkMultiLockon_l31833c* self) {
         "lockonmissilemarker04", "lockonmissilemarker05",
     };
     for (u32 i = 0; i < 5; ++i) {
-        UnkReflObject* marker = LoadMarker(s_markers[i]);
-        if (!marker || !fn_710009d50c(marker->vf_0x0(), fn_7100d70c20()))
+        ReflectedObject* marker = LoadMarker(s_markers[i]);
+        if (!marker || !fn_710009d50c(marker->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
         fn_7100232864(reinterpret_cast<UnkEntityState*>(marker), false);
         AssignRef(&self->slots[i], fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(marker)));

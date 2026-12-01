@@ -41,7 +41,7 @@ struct UnkHangShotParams_l9a2758 {
     UnkHangShotMovement_l9a2758* movement;  // 0x38
 };
 
-struct UnkHangShotEvent_l9a2758 : base::reflection::UnkReflObject {
+struct UnkHangShotEvent_l9a2758 : base::reflection::ReflectedObject {
     u8 pad_0x8[4];
     bool field_0xc;
 };
@@ -58,7 +58,7 @@ static bool GunBusy(UnkHangShotOwner_l9a2758* owner) {
     if (!gun)
         return false;
     if (*fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun)) == GameManagerIdTable().field_0x1848) {
-        auto* beam = static_cast<base::reflection::UnkReflObject*>(
+        auto* beam = static_cast<base::reflection::ReflectedObject*>(
             fn_710083cd30(reinterpret_cast<UnkComponent*>(gun)));
         if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
             beam = nullptr;

@@ -18,7 +18,7 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp declares them.
 // As src/game/CGobblerAIComponent/fn_71005820c4.cpp declares it.
@@ -70,5 +70,5 @@ void CSabotoruAIComponent_UpdateBlackboardPlayerPos(UnkSabotoruUpdAI_A3_b75* sel
             }
         }
     }
-    fn_7100679410(reinterpret_cast<UnkReflObject*>(self), 0);
+    fn_7100679410(reinterpret_cast<ReflectedObject*>(self), 0);
 }

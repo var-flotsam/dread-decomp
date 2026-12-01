@@ -9,7 +9,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkSabotoruTurnInDoor : UnkAttackBase {
     u8 pad_0x20[0x18];
@@ -24,7 +24,7 @@ void CSabotoruTurnInDoorAttack_UnhookLinkAndNotifyAI(UnkSabotoruTurnInDoor* self
             fn_710117b3f0(target, self->field_0x38);
         ResetRef(&self->field_0x50);
     }
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_7100677dd4()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100677dd4()))
         fn_7100679410(ai, 1);
 }

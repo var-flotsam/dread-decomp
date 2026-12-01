@@ -61,7 +61,7 @@ static inline void Append(CRntVector<UnkWeakHandle*>& list, const UnkHandleRef_l
 // An actor as seen here: its component at +0x1b8.
 struct UnkDoorActor_l705830 : UnkWeakTarget {
     u8 pad_0x8[0x1b0];
-    base::reflection::UnkReflObject* component;  // 0x1b8
+    base::reflection::ReflectedObject* component;  // 0x1b8
 };
 static_assert(__builtin_offsetof(UnkDoorActor_l705830, component) == 0x1b8, "layout");
 
@@ -83,8 +83,8 @@ static inline bool Contains(const CRntVector<UnkWeakHandle*>& list, UnkWeakTarge
 bool fn_7100705830(UnkDoorList_l705830* self, UnkDoorActor_l705830* actor) {
     if (!actor || Contains(self->handles, actor))
         return false;
-    base::reflection::UnkReflObject* component = actor->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_71008cb078()))
+    base::reflection::ReflectedObject* component = actor->component;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_71008cb078()))
         return false;
     UnkHandleRef_l705830 handle(GetWeakHandle(actor));
     Append(self->handles, handle);

@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkActorDef_b61 {
@@ -23,15 +23,15 @@ struct UnkActorIds_b61 {
     u8 pad_0x0[0x18];
     base::global::StringPoolEntry* name;  // 0x18
     base::global::StringPoolEntry* path;  // 0x20
-    UnkReflObject* def;                 // 0x28
+    ReflectedObject* def;                 // 0x28
 };
 
 UnkReflValue fn_710023e1ac(void*, char* obj) {
     auto* self = *reinterpret_cast<UnkActorIds_b61**>(obj + 8);
     const base::global::CStrId* value = &base::global::CStrId::Empty();
     if (self->name != &g_string_pool->empty && self->path != &g_file_path_pool->empty) {
-        UnkReflObject* def = self->def;
-        if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->vf_0x0()),
+        ReflectedObject* def = self->def;
+        if (def && !fn_710009d50c(reinterpret_cast<const CType*>(def->refl_GetDynamicClass()),
                                   reinterpret_cast<const CType*>(fn_7100254b14())))
             def = nullptr;
         value = &reinterpret_cast<UnkActorDef_b61*>(def)->field_0x98;

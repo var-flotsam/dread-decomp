@@ -10,14 +10,14 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAreaCollider_A5_b65;
 
 // The collider as a weak-handle target: its entity (+0x10) and the id of what it belongs to (+0x20).
 struct UnkCollider_l7eb998 : UnkWeakTarget {
     u64 field_0x8;
-    UnkReflObject* entity;
+    ReflectedObject* entity;
     u64 field_0x18;
     u64 owner;
 };
@@ -28,7 +28,7 @@ struct UnkKeyed_l7eb998 {
 };
 
 // The entity as a collision component: what it is attached to (+0x30).
-struct UnkCollision_l7eb998 : UnkReflObject {
+struct UnkCollision_l7eb998 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkKeyed_l7eb998* owner;
 };
@@ -116,9 +116,9 @@ static inline void AppendHandle(UnkHandleList_l7eb998& list, const UnkHandleRef_
 
 void fn_71007eb998(UnkForcedMovementArea_A5_b65* self, UnkAreaCollider_A5_b65* area_collider) {
     UnkCollider_l7eb998* collider = reinterpret_cast<UnkCollider_l7eb998*>(area_collider);
-    UnkReflObject* entity = collider->entity;
+    ReflectedObject* entity = collider->entity;
     UnkCollision_l7eb998* collision =
-        fn_710009d50c(entity->vf_0x0(), fn_710085fc44()) ? static_cast<UnkCollision_l7eb998*>(entity) : nullptr;
+        fn_710009d50c(entity->refl_GetDynamicClass(), fn_710085fc44()) ? static_cast<UnkCollision_l7eb998*>(entity) : nullptr;
     UnkHandleList_l7eb998* entry = self->Find(collision->owner->id);
     if (entry == self->entries + self->count)
         return;

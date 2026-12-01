@@ -11,7 +11,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Keeps a counted reference for as long as it lives.
 struct UnkHecathonHeldRef_l5a5b98 {
@@ -114,7 +114,7 @@ struct UnkHecathonAI_l5a5b98 {
 
 struct UnkHecathonOwner_l5a5b98 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x50];
     void* field_0x298;  // 0x298
 };
@@ -126,8 +126,8 @@ struct UnkHecathonFollowPath_l5a5b98 {
 
 void fn_71005a5b98(UnkHecathonFollowPath_l5a5b98* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* o = self->owner->ai;
-    bool is_ai = o && fn_710009d50c(o->vf_0x0(), fn_71005a7e74());
+    ReflectedObject* o = self->owner->ai;
+    bool is_ai = o && fn_710009d50c(o->refl_GetDynamicClass(), fn_71005a7e74());
     UnkHecathonAI_l5a5b98* ai = is_ai ? reinterpret_cast<UnkHecathonAI_l5a5b98*>(o) : nullptr;
     if (!is_ai)
         return;

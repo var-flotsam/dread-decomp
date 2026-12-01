@@ -23,7 +23,7 @@
 #include "../../../../src/game_s2/UnkSpitSend.h"
 
 using base::global::CRntVector;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAnimationComponent;
 extern char g_unk_7101a264a8[];
@@ -41,13 +41,13 @@ struct UnkFlyingTrack_l386ea4 {
 };
 
 // The movement the path holder's AI is built on: where its limits are.
-struct UnkFlyingMovement_l386ea4 : UnkReflObject {
+struct UnkFlyingMovement_l386ea4 : ReflectedObject {
     u8 pad_0x8[0x134];
     u32 field_0x13c;
     u32 field_0x140;
 };
 
-struct UnkFlyingNavClass_l386ea4 : UnkReflObject {
+struct UnkFlyingNavClass_l386ea4 : ReflectedObject {
     u8 pad_0x8[0x6c];
     u8 field_0x74;
 };
@@ -55,14 +55,14 @@ struct UnkFlyingNavClass_l386ea4 : UnkReflObject {
 // The slot at +0x218 of the owner: the movement's holder, with a point at +0x70.
 struct UnkFlyingMoverHolder_l386ea4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
     u8 pad_0x18[0x58];
     UnkVec3f field_0x70;
 };
 
 struct UnkFlyingNav_l386ea4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* charclass;  // 0x10
+    ReflectedObject* charclass;  // 0x10
 };
 
 struct UnkFlyingPathHolder_l386ea4 {
@@ -76,7 +76,7 @@ struct UnkFlyingLink_l386ea4 {
     UnkActor* actor;  // 0x10
 };
 
-struct UnkFlyingAI_l386ea4 : UnkReflObject {
+struct UnkFlyingAI_l386ea4 : ReflectedObject {
     u8 pad_0x8[0x1348];
     u8 part[8];  // 0x1350
     u8 pad_0x1358[0x60];
@@ -255,18 +255,18 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
     UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));
     UnkFlyingNavClass_l386ea4* nav_class = nullptr;
     if (navigation) {
-        if (UnkReflObject* object = reinterpret_cast<UnkFlyingNav_l386ea4*>(navigation)->charclass)
-            nav_class = fn_710009d50c(object->vf_0x0(), fn_71006f5fbc())
+        if (ReflectedObject* object = reinterpret_cast<UnkFlyingNav_l386ea4*>(navigation)->charclass)
+            nav_class = fn_710009d50c(object->refl_GetDynamicClass(), fn_71006f5fbc())
                             ? static_cast<UnkFlyingNavClass_l386ea4*>(object)
                             : nullptr;
     }
     UnkFlyingMoverHolder_l386ea4* mover = static_cast<UnkFlyingMoverHolder_l386ea4*>(self->actor->field_0x218);
     if (!mover)
         return;
-    UnkReflObject* movement_object = mover->movement;
+    ReflectedObject* movement_object = mover->movement;
     if (!movement_object)
         return;
-    bool is_movement = fn_710009d50c(movement_object->vf_0x0(), fn_710095629c());
+    bool is_movement = fn_710009d50c(movement_object->refl_GetDynamicClass(), fn_710095629c());
     UnkFlyingMovement_l386ea4* movement = is_movement ? static_cast<UnkFlyingMovement_l386ea4*>(movement_object) : nullptr;
     if (!nav_class || !is_movement)
         return;

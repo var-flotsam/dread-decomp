@@ -93,7 +93,7 @@ bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* self) {
         const CType* value_type = reinterpret_cast<const CType*>(top->value.type);
         void* value = ValueAddress(top->value);
         const CCollectionType* coll = nullptr;
-        if (type && fn_710009d50c(reinterpret_cast<const base::reflection::UnkReflObject*>(type)->vf_0x0(), fn_71000986d0()))
+        if (type && fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(), fn_71000986d0()))
             coll = static_cast<const CCollectionType*>(type);
         if (coll->m_add_copy && type == coll && coll->m_key == key.type && coll->m_element == value_type)
             reinterpret_cast<UnkCollectionInsertFn_f21bc>(coll->m_add_move)(collection, key.ptr, value);
