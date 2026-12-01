@@ -2166,7 +2166,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710114debc,628,drafts/game/CFXComponent/fn_710114debc.cpp,registers or order,95.5,7,lean-sib2,scheduling: original loads the file-path pool (for +0xf0) above the id list count/head/tail zeroing stores; ou
 0x710114e130,728,drafts/game/CFXComponent/fn_710114e130.cpp,operations,15.7,153,lean,
 0x710114fb84,776,drafts/game/CFXComponent/fn_710114fb84.cpp,control flow,8.8,177,lean-r2kd,kind tests: original reads kind byte before null test (cmp/ccmp) in first loop; u32 top-byte compare in set lo
-0x71011531cc,848,drafts/game/CFXComponent/fn_71011531cc.cpp,conditions,99.1,2,lean-oc2,one branch polarity after the inlined find on the fall-through path (b.ne/b vs b.eq/b); also fn_710014580c nee
 0x710115596c,264,drafts/game/CFXComponent/fn_710115596c.cpp,registers or order,95.5,3,lean-oc1,index compare: and/cmp order after the key search
 0x7101156c6c,780,drafts/game/CFXComponent/fn_7101156c6c.cpp,operations,71.4,55,lean,
 0x7101157dbc,324,drafts/game/CFXComponent/fn_7101157dbc.cpp,calls,37.2,46,lean-b3,swap-erase: compiler keeps extra release call and register order; count reload and tail id move not reproduced

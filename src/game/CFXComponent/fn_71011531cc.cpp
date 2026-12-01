@@ -67,7 +67,7 @@ struct UnkFXTriggerEffects {
 
     UnkFXTriggerEntry* End() { return &values[count]; }
     UnkFXTriggerEntry* Find(u64 hash) {
-        for (u64 i = 0; i < count; ++i)
+        for (u32 i = 0; i < count; ++i)
             if (names[i]->hash == hash)
                 return &values[i];
         return End();
