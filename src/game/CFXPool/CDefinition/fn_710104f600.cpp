@@ -22,7 +22,7 @@ using namespace base::global;
 
 // A string id whose destructor decrements and tests in two steps (the original reloads the id
 // after the decrement).
-template <StringPool** Pool, bool Reread = Pool == &g_string_pool>
+template <StringPool** Pool>
 struct UnkReleasedStrIdT {
     StringPoolEntry* data;
 
@@ -44,27 +44,6 @@ struct UnkReleasedStrIdT {
             }
             data = &pool->empty;
         }
-    }
-    // Releases the id, then takes the other's (a string id re-reads the pool for the other's empty
-    // string, a file path id usually keeps the one read for the release).
-    UnkReleasedStrIdT& operator=(UnkReleasedStrIdT&& other) {
-        StringPool* pool = *Pool;
-        if (pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = *Pool;
-                }
-            }
-            data = &pool->empty;
-        }
-        data = other.data;
-        if constexpr (Reread)
-            other.data = &(*Pool)->empty;
-        else
-            other.data = &pool->empty;
-        return *this;
     }
 };
 using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool>;

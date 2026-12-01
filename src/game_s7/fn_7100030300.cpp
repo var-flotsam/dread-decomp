@@ -29,7 +29,7 @@ struct UnkIdList {
     ~UnkIdList() {
         for (Node* n = head; n;) {
             Node* next = n->next;
-            n->id.~UnkStrIdTwoStep();
+            n->id.~decltype(n->id)();
             allocator->Free(n);
             n = next;
         }
