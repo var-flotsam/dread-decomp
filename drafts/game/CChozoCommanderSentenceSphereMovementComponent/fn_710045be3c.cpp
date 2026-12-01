@@ -11,7 +11,7 @@
 
 struct UnkClamper;
 struct UnkSentenceSphereMovement_ovb0135;
-UnkVec3Bits fn_710045bd10(UnkClamper* self);
+UnkVec3Bits CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(UnkClamper* self);
 void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSphereMovement_ovb0135* self);
 UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
@@ -83,7 +83,7 @@ void fn_710045be3c(UnkSentenceSphere_l45be3c* self, f32 dt) {
         CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(reinterpret_cast<UnkSentenceSphereMovement_ovb0135*>(self));
     }
 
-    UnkVec3Bits target = fn_710045bd10(reinterpret_cast<UnkClamper*>(self));
+    UnkVec3Bits target = CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(reinterpret_cast<UnkClamper*>(self));
     UnkSpherePosed_l45be3c* owner = self->owner;
     f32 dx = target.x - owner->x;
     f32 dy = target.y - owner->y;
