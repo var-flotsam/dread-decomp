@@ -253,7 +253,12 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   about 92,000 relocations: unresolved symbols (callees, statics and vtables whose name is not
   address-based), jump tables and lookup tables outside the constant pool, wide strings, and
   conditional branches. So a callee declared under a made-up name is not verified. A callee with no address is unresolved: write the
-  atexit stub as `fn_7100000250`, not `__cxa_atexit`. Every generator verifies targets itself
+  atexit stub as `fn_7100000250`, not `__cxa_atexit`. The unchecked count is a ratchet since 2026-12-01
+  (`data/reloc_ceiling.csv`, per hand-written function and kind, generated sources as one total): a rise
+  prints `UNCHECKED <addr> <name> <kind> <n> > ceiling <c>: <use> <target>, ...` and fails `check.py`;
+  give each named target a name that resolves to its address. `check.py --update` only lowers the ceiling;
+  `--raise-reloc-ceiling <addr>` raises it, for a target that cannot carry an address (a function-local
+  static), with the reason in the pull request. Every generator verifies targets itself
   (`asmdiff.diff_object(strict=True)`), so a `RELOC` line in a generated file means a generator
   regression: fix the generator, never the output.
 - **`decl_check.py` is a brace-structure heuristic**, not a parser: a brace-init default argument
