@@ -5,7 +5,7 @@
 // +0x15040 from the target of the weak handle at +0x15058 and drops the handle. Always returns
 // true. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHydrogigaIdNode_b57a3 {
@@ -40,7 +40,7 @@ struct UnkHydrogigaAIEv_b57a3 {
     UnkHydrogigaOwner_b57a3* owner;
     u8 pad_0x38[0x15040 - 0x38];
     u8 field_0x15040[0x18];
-    UnkWeakHandle* field_0x15058;
+    WeakHandle* field_0x15058;
 };
 
 bool fn_71005c3ac0(UnkHydrogigaAIEv_b57a3* self, UnkHydrogigaEvent_b57a3* event) {
@@ -56,8 +56,8 @@ bool fn_71005c3ac0(UnkHydrogigaAIEv_b57a3* self, UnkHydrogigaEvent_b57a3* event)
     mask.id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(target, 0x252f517d6a8cfb08, 0x2b145cf4efb3d2c6, &mode, &g_unk_710164b958, &g_unk_7172769740,
                   &mask);
-    UnkWeakHandle** slot = &self->field_0x15058;
-    if (UnkWeakHandle* h = *slot) {
+    WeakHandle** slot = &self->field_0x15058;
+    if (WeakHandle* h = *slot) {
         if (h->target)
             fn_710117b3f0(h->target, self->field_0x15040);
         ResetRef(slot);

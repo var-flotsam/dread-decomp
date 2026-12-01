@@ -30,9 +30,20 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
+
+// As src/game/CCollisionComponent/fn_71008651c8.cpp defines it.
+struct UnkStruct_71008651c8_Entry {
+    u8 pad_0x0[0x8];
+    void* field_0x8;
+    u8 pad_0x10[0x8];
+    bool field_0x18;
+    u8 pad_0x19[0xf];
+    void* field_0x28;
+};
+static_assert(sizeof(UnkStruct_71008651c8_Entry) == 0x30, "entry size");
 
 using base::global::CStrId;
 
@@ -437,6 +448,6 @@ void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self) {
     UnkOut_71008651c8 colliders(0xf);
     CCollisionComponent_CollectRecordsBySecondaryId(reinterpret_cast<UnkStruct_71008651c8*>(container), &g_unk_71726d86f8, &colliders);
     for (UnkStruct_71008651c8_Entry **it = colliders.data, **end = colliders.data + colliders.count; it != end; ++it)
-        fn_7100d35a98(*reinterpret_cast<UnkEntry**>(reinterpret_cast<char*>(*it) + 0x28), inside);
+        fn_7100d35a98(static_cast<UnkEntry*>((*it)->field_0x28), inside);
     colliders.Free();
 }

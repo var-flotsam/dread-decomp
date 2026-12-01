@@ -27,7 +27,6 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 
 struct UnkStandTrackTime_ovb0280 {
     u64 key;

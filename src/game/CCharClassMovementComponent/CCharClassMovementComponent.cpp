@@ -16,5 +16,5 @@ void fn_710097b304(UnkCharClassMovementComponent* self) {
     self->vtable = g_unk_7101a85840 + 2;
     self->bWantsCheckViewDirInComputeKinematicRotationDelta = true;
     self->field_0x18 = 4000;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

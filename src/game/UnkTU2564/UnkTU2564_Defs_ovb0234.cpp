@@ -138,7 +138,7 @@ void fn_7100e68cac(CStrId* kind, const CStrId& name) {
     if (registry.count == registry.capacity)
         fn_7100e72518(&registry, registry.count + registry.step);
     CStrId* slot = &registry.ids[registry.count];
-    __builtin_memcpy(slot, kind, sizeof(CStrId));
+    slot->data = kind->data;
     if (&g_string_pool->empty != slot->data)
         ++slot->data->ref_count;
     registry.kinds[registry.count] = kind;

@@ -12,7 +12,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -96,7 +96,7 @@ struct UnkHyperDashAttackAction_l44a540 {
     bool dashing;  // 0x70
     u8 pad_0x71[0x88 - 0x71];
     u8 link[0x18];  // 0x88
-    UnkWeakHandle* handle;  // 0xa0
+    WeakHandle* handle;  // 0xa0
 };
 
 void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
@@ -130,7 +130,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
             fn_71010c7e6c(sink, &params, 1);
         }
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->link);
         ResetRef(&self->handle);

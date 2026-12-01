@@ -29,7 +29,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CBaseObject();
-    virtual void vf_0x18();
+    virtual void ApplyDefaultValues();
 };
 }  // namespace base::core
 static_assert(sizeof(base::core::CBaseObject) == 0x8, "base::core::CBaseObject size");

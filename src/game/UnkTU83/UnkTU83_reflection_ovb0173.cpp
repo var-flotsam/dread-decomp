@@ -414,10 +414,9 @@ struct UnkMoveIter_ovb0173 {
     }
     ~UnkMoveIter_ovb0173() { Reset(); }
     void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             value.~Value();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

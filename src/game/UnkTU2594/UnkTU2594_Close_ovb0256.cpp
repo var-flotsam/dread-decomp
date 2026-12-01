@@ -63,7 +63,7 @@ bool fn_7100f12a08(UnkSlotTable_b256* self, void* key) {
     UnkSlotKey_b256* k = slot->key;
     slot->closed = 1;
     slot->field_0x48 = 0;
-    __builtin_memset(&k->link, 0, 8);
+    k->link = nullptr;
     slot->key->link = nullptr;
     for (int i = 0; i < 8; ++i)
         slot->parts[i]->vf_0x98();

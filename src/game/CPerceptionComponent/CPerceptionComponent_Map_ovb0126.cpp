@@ -31,7 +31,7 @@ struct UnkPerceiverPtr_ovb0126 {
 
     void Reset() {
         UnkPerceiver_ovb0126* p = ptr;
-        __builtin_memset(&ptr, 0, sizeof(ptr));
+        ptr = nullptr;
         if (p)
             p->Delete();
     }

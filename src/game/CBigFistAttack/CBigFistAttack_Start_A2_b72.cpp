@@ -10,7 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTU2702.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -44,7 +44,7 @@ struct UnkBigFistAI_A2_b72 {
 
 // Takes the link off the object the handle refers to, if any, and drops the handle.
 static inline void UnhookTrackLink_A2_b72(UnkBigFistStart_A2_b72* self, UnkBigFistTrackLink_A2_b72* link) {
-    if (UnkWeakHandle* handle = self->handle.handle) {
+    if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(&self->handle.handle);

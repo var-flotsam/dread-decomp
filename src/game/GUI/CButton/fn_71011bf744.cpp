@@ -10,6 +10,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CButton.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/CList.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"
@@ -19,7 +20,6 @@ using base::global::CStrId;
 
 struct UnkList_ovb0059;
 void CList_SelectItemById(UnkList_ovb0059* self, const CStrId* id);
-char* fn_7101201658(char* p0);
 
 // A GUI::CList as this function uses it.
 struct UnkButtonList_l1bf744 {

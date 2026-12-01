@@ -16,7 +16,6 @@
 
 using base::reflection::ReflectedObject;
 
-f32 fn_7100da9260(UnkManager_71726af468* self);
 struct UnkWarriorXAI_ovb0092;
 void fn_71004990ac(UnkWarriorXAI_ovb0092* self);
 struct UnkSelf_710048ecbc;

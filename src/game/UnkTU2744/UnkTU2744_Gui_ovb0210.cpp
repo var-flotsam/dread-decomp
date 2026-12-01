@@ -32,7 +32,7 @@
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU92.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -46,8 +46,8 @@ using unk_prop_bag::UnkPropBag;
 
 // A counted reference to a weak handle, as the list unlink takes it.
 struct UnkFocusLink_b0210 {
-    UnkWeakHandle* handle;
-    UnkFocusLink_b0210(UnkWeakHandle* h) : handle(nullptr) {
+    WeakHandle* handle;
+    UnkFocusLink_b0210(WeakHandle* h) : handle(nullptr) {
         if (h) {
             ++h->ref_count;
             handle = h;
@@ -74,7 +74,7 @@ struct UnkFocusTarget_b0210 {
 void fn_71011b77e8(void* list, UnkFocusLink_b0210* link);
 
 void fn_71011b5d94(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
-    if (UnkWeakHandle* h = root->field_0x230) {
+    if (WeakHandle* h = root->field_0x230) {
         if (h->target && h->target == reinterpret_cast<UnkWeakTarget*>(object)) {
             UnkGuiEvent event;
             s32 kind = 3;
@@ -84,12 +84,12 @@ void fn_71011b5d94(UnkGuiRoot* root, UnkGuiDisplayObject* object) {
             fn_7101202488(&event);
         }
     }
-    if (UnkWeakHandle* h = root->field_0x238) {
+    if (WeakHandle* h = root->field_0x238) {
         if (h->target && h->target == reinterpret_cast<UnkWeakTarget*>(object))
             ResetRef(&root->field_0x238);
     }
     void* list = root->field_0x1b8;
-    UnkWeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
+    WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object));
     UnkFocusLink_b0210 link(handle);
     fn_71011b77e8(list, &link);
 }
@@ -220,7 +220,7 @@ UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntS
     UnkBufferString<0x100, g_unk_7101a194b8> part;
     CRntString_AssignPrefix(part.Str(), text, length);
     UnkScriptManager_ovb0085* manager = ScriptManager();
-    UnkWeakHandle* handle = nullptr;
+    WeakHandle* handle = nullptr;
     if (u32 script = fn_710109dd6c(manager, const_cast<CRntString*>(&path),
                                    reinterpret_cast<UnkUnit2669Str*>(part.Str()), false, false)) {
         if (UnkWeakTarget* object = fn_71011b5f5c(script, reinterpret_cast<const char* const*>(&name), part.Str(), bag))

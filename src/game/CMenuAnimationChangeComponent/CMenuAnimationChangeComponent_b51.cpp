@@ -1,7 +1,7 @@
 // CMenuAnimationChangeComponent (unit 1423): hooking the component up to the object its owner tracks.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkMenuAnimOwner {
     u8 pad_0x0[0x220];
@@ -19,7 +19,7 @@ struct UnkMenuAnimChange {
     UnkMenuAnimOwner* owner;
     u8 pad_0x38[0x8];
     UnkMenuAnimLink link;    // 0x40
-    UnkWeakHandle* handle;   // 0x58
+    WeakHandle* handle;   // 0x58
 };
 
 void fn_7100932ed0();
@@ -32,10 +32,10 @@ void fn_7100932b48(UnkMenuAnimChange* self) {
     UnkMenuAnimLink* link = &self->link;
     link->context = self;
     link->callback = fn_7100932ed0;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle = nullptr;

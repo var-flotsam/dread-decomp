@@ -3,7 +3,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2523.h"
 #include "base/reflection/CClass.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct Unk0_71006a22b0 {
     virtual void vf_0x0();
@@ -24,7 +24,7 @@ struct Unk1_71006a22b0 {
 
 struct Unk2_71006a22b0 {
     u8 pad_0x0[0x2d0];
-    UnkWeakHandle* field_0x2d0;            // 0x2d0
+    WeakHandle* field_0x2d0;            // 0x2d0
     u8 pad_0x2d8[0x8];
     u32 field_0x2e0;                       // 0x2e0
     Unk1_71006a22b0* field_0x2e8;       // 0x2e8
@@ -42,7 +42,7 @@ bool fn_71006a22b0(void* list, UnkActor* actor) {
     {
         UnkRefPtr ref;
         ref.field_0x0 = nullptr;
-        if (UnkWeakHandle* handle = fn_7100d78378(target)) {
+        if (WeakHandle* handle = fn_7100d78378(target)) {
             ++handle->ref_count;
             ref.field_0x0 = handle;
         }

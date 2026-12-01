@@ -15,7 +15,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU341.h"
 #include "game/logic/collision/CAABoxShape2D.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;

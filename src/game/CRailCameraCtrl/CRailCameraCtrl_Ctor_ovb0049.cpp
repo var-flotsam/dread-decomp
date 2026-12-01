@@ -49,5 +49,5 @@ void fn_71009d799c(UnkRailCameraCtrl_ovb0049* self) {
     self->field_0x2f0 = 0;
     self->field_0x28 = 2;
     self->field_0x265 = true;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

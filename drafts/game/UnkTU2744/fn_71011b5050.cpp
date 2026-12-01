@@ -5,14 +5,14 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 bool fn_71011cffe4(UnkGuiDisplayObject* self, UnkGuiDisplayObject* container);
 
 // A node of the focus ring: the weak handle of an object and the next node.
 struct UnkGuiFocusNode_b5050 {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
     UnkGuiFocusNode_b5050* next;
 };
 
@@ -30,7 +30,7 @@ struct UnkGuiFocusable_b5050 {
     s32 field_0x138;
 };
 
-static inline UnkGuiDisplayObject* Target(UnkWeakHandle* handle) {
+static inline UnkGuiDisplayObject* Target(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 

@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "types.h"
 
+struct UnkMissionLogName_ovb0079;
 struct UnkPooledStrId;
 struct UnkCompared_0x30;
 struct UnkString_7100fc4b34;
@@ -25,3 +26,4 @@ s32 CRntString_FindLastChar(const base::global::CRntString* self, char c, s32 st
 void CRntString_ConstructFromStrId(base::global::CRntString* self, const UnkPooledStrId* id);
 s32 CRntString_Find(const base::global::CRntString* self, const char* str, u32 start);  // Finds `str`.
 bool CRntString_StartsWith(const base::global::CRntString* self, const base::global::CRntString* prefix);
+void fn_710007f688(UnkMissionLogName_ovb0079* self, u32 value);

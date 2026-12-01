@@ -43,5 +43,5 @@ void fn_7100609010(UnkSpikePlatformCtor_ovb0020* self) {
     self->field_0x278 = 0.0f;
     self->field_0x27c = 0.0f;
     self->state = 0;
-    fn_7100023854(reinterpret_cast<UnkNode*>(self));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

@@ -1,5 +1,6 @@
 // Static initialiser of the unit of the ECutPathMode, EXpawnAngPolicy.
 #include "../../game_s7/UnkStaticInitS7.h"
+#include "../../game_s7/UnkStatics_710035d230.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/SDeathImpactDisplacement.h"
 
@@ -10,11 +11,6 @@ template <> base::reflection::CType base::reflection::TypeObject<ECutPathMode>::
 enum class EXpawnAngPolicy : u32;
 template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy>::object asm("g_unk_71726b1f10");
 
-struct UnkStatics_710035d230 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_710035d230 g_unk_71726b2078 __attribute__((visibility("hidden")));
 void fn_710035c5fc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710035c4b0();

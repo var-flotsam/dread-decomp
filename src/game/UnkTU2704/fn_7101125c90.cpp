@@ -5,11 +5,11 @@
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2704.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Drops a counted reference to a weak handle.
-static inline void Release(UnkWeakHandle* handle) {
+static inline void Release(WeakHandle* handle) {
     if (handle && --handle->ref_count == 0)
         handle->vf_0x10();
 }

@@ -58,19 +58,17 @@ struct UnkFxIterValue_A4_b73 {
 
     UnkFxIterValue_A4_b73() : state(0) {}
     __attribute__((always_inline)) ~UnkFxIterValue_A4_b73() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             value.element.Destroy();
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;
     }
     __attribute__((always_inline)) void Reset() {
-        if (state == 2) {
-        } else if (state == 1) {
+        if (state == 1) {
             fn_710081348c(reinterpret_cast<UnkStruct_710081348c*>(&value.element));
-        } else {
+        } else if (state != 2) {
             return;
         }
         state = 0;

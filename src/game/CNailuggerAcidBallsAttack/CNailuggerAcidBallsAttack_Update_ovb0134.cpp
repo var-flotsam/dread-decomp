@@ -13,7 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkSpitAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -111,7 +111,7 @@ struct UnkNailuggerRecord_ovb0134 {
     u64 field_0x28;
     u8 pad_0x30[0x8];
     u8 field_0x38[0x10];
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     u8 field_0x50[0x30];
 };
 

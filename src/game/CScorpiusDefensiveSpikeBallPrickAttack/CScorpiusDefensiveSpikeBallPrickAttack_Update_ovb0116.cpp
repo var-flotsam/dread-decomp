@@ -9,6 +9,7 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassOverrideSamusMeleeActionTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -34,9 +35,9 @@ void CScorpiusDefensiveSpikeBallPrickAttack_SetTargetOverrideFromTrackAndUpdate(
     if (melee && anim && fn_710117b348(anim, fn_7100c44688())) {
         UnkTrackQuery query = {fn_7100c44688(), nullptr, -1.0f};
         fn_710117b08c(anim, &query);
-        UnkTrackRecord* record = query.result;
+        auto* record = static_cast<CCharClassOverrideSamusMeleeActionTrack*>(query.result);
         melee->active = true;
-        melee->action = record->sources;
+        melee->action = record->sMeleeAction;
     } else {
         melee->active = false;
     }

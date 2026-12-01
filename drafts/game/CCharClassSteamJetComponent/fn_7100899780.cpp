@@ -7,7 +7,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU437.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkSteamJetLinkTarget_l899780 {

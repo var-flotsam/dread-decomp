@@ -8,14 +8,14 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTimelineComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern u64 g_unk_710164af20;
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_710082efe8(UnkWeakTarget* self, WeakHandle** out);
 
 struct UnkSteamJetNode_l89a7c0 {
     u8 pad_0x0[0x3d];
@@ -58,7 +58,7 @@ struct UnkSteamJetComponent_l89a7c0 {
     bool field_0xf4;
     u8 pad_0xf5[0xa3];
     u8 listener[0x18];  // 0x198
-    UnkWeakHandle* handle;  // 0x1b0
+    WeakHandle* handle;  // 0x1b0
 };
 
 bool fn_710089a7c0(UnkSteamJetComponent_l89a7c0* self, UnkActor* unused, UnkSteamJetMessage_l89a7c0* message) {
@@ -67,7 +67,7 @@ bool fn_710089a7c0(UnkSteamJetComponent_l89a7c0* self, UnkActor* unused, UnkStea
         return false;
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164af20, false);
     if (UnkWeakTarget* timeline = self->owner->timeline) {
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* target = handle->target) {
                 fn_7100a2d4d0(target, self->listener);
                 if (!self->handle)

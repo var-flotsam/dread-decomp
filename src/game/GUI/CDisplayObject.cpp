@@ -24,9 +24,6 @@ struct UnkGuiEntryIter {
     UnkGuiListEntry* entry;
 };
 
-// Applies the entry the iterator is at; true when that changed the object.
-bool fn_71011cd5dc(UnkGuiDisplayObject* self, const UnkGuiEntryIter* it);
-
 void fn_71011cd424(UnkGuiDisplayObject* self, const UnkGuiEntryList* list) {
     UnkGuiEntryIter it{list, list->data};
     bool changed = false;

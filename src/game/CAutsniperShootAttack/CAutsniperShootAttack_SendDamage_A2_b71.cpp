@@ -10,7 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -24,7 +24,7 @@ struct UnkBase_71003cc474;
 
 struct UnkSniperRequest_A2_b71 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0x11];
     bool field_0x21;
     u8 pad_0x22[0x8];

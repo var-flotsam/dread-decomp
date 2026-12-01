@@ -17,7 +17,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 extern const u64 g_unk_710164b380;  // the key while fn_7100df5874 holds
 extern const u64 g_unk_710164b388;
 struct UnkAirTarget_B71a6;

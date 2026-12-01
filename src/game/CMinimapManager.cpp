@@ -20,6 +20,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapDrawList.h"
+#include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapStatics.h"
 #include "game/UnkMinimapView.h"
 #include "game/UnkTU254.h"
@@ -39,8 +40,6 @@
 #include "types.h"
 
 #define HIDDEN __attribute__((visibility("hidden")))
-
-typedef u32 a_u32;
 
 // The vectors and the colour copy word by word; their user-provided copy constructors make
 // by-value arguments go through a temporary passed by address.
@@ -175,29 +174,6 @@ struct UnkMinimapItem {
     UnkMinimapModifiers size_modifiers;
 };
 static_assert(__builtin_offsetof(UnkMinimapItem, size_modifiers) == 0x2ec, "UnkMinimapItem layout");
-
-// A rectangle (min x, min y, max x, max y); returned in memory, copied word by word.
-struct UnkMinimapRect {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    UnkMinimapRect() {}
-    UnkMinimapRect(f32 x0, f32 y0, f32 x1, f32 y1) : min_x(x0), min_y(y0), max_x(x1), max_y(y1) {}
-    UnkMinimapRect(const UnkMinimapRect& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-    }
-    UnkMinimapRect& operator=(const UnkMinimapRect& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-        return *this;
-    }
-};
 
 // The map's camera object and the scene objects of the two draw passes (game/UnkSceneObject.h): the
 // camera's view transform at 0x20 and, two levels down, a dirty flag.

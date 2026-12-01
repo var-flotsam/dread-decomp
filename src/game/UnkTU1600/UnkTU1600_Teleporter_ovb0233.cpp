@@ -63,7 +63,7 @@ bool fn_7100a8f1d0(UnkTeleporterOwner_b0233* self, UnkTeleporterObject_b0233* ob
     UnkTeleporterActor_b0233* actor = self->actor;
     if (void* component = actor->field_0x260) {
         UnkMatrix4_b0233 matrix;
-        __builtin_memset(&matrix, 0, sizeof(matrix));
+        matrix = {};
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;
@@ -166,7 +166,6 @@ u32 fn_7100a8f448(UnkTeleporter_b0233* self, bool flag) {
 
 // ---- fn_7100a8e4c0 ----
 
-extern UnkTeleporterFxEntry_b0233 g_unk_7172751a60[8] __attribute__((visibility("hidden")));
 
 void fn_7100a8e614(UnkTeleporterSelf_b0233* self);
 struct UnkEnergyWaveFxComp_b49;
@@ -188,7 +187,7 @@ void fn_7100a8e4c0(UnkTeleporterSelf_b0233* self) {
 // ---- fn_7100a8e9b4 ----
 
 struct UnkWeakTarget;
-struct UnkWeakHandle;
+struct WeakHandle;
 
 struct UnkTeleporterHandlesVtable_b0233 {
     u8 pad_0x0[0x2a0];

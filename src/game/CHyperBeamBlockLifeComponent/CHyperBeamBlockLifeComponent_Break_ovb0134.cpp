@@ -9,7 +9,7 @@
 #include "game/CTimelineComponent.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTimelineCalls.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHyperStaticZero_ovb0134 {
@@ -29,7 +29,7 @@ inline u32 UnkHyperDefaultMask() {
 
 extern u64 g_unk_710164b158;  // the timeline id
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, UnkWeakHandle** out);
+void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 
 struct UnkHyperBeamBlockLife_ovb0134;
 void fn_71008dfe04(UnkHyperBeamBlockLife_ovb0134* self);
@@ -44,7 +44,7 @@ struct UnkHyperListener_ovb0134 {
     void** vtable;
     UnkHyperBeamBlockLife_ovb0134* context;               // 0x8
     void (*callback)(UnkHyperBeamBlockLife_ovb0134*);     // 0x10
-    UnkWeakHandle* link;                                  // 0x18
+    WeakHandle* link;                                  // 0x18
 };
 
 struct UnkHyperBeamBlockLife_ovb0134 {
@@ -61,16 +61,16 @@ u32 fn_71008df930(UnkHyperBeamBlockLife_ovb0134* self) {
         UnkHyperListener_ovb0134* listener = &self->listener;
         listener->context = self;
         listener->callback = fn_71008dfe04;
-        if (UnkWeakHandle* link = listener->link) {
+        if (WeakHandle* link = listener->link) {
             if (UnkWeakTarget* target = link->target)
                 fn_7100a2d4d0(target, listener);
-            if (UnkWeakHandle* p = listener->link) {
+            if (WeakHandle* p = listener->link) {
                 if (--p->ref_count == 0)
                     p->vf_0x10();
                 listener->link = nullptr;
             }
         }
-        fn_710082efe8(timeline, reinterpret_cast<UnkWeakHandle**>(reinterpret_cast<u8*>(self) + 0x3b8));
+        fn_710082efe8(timeline, reinterpret_cast<WeakHandle**>(reinterpret_cast<u8*>(self) + 0x3b8));
         fn_7100a2d4c8(listener->link ? listener->link->target : nullptr, listener);
     }
     if (void* switcher = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))

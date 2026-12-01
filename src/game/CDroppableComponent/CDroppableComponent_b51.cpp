@@ -7,7 +7,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkHolder_71008397f4;
@@ -28,7 +28,7 @@ struct UnkDroppable_b51 {
     u8 pad_0x0[0x30];
     void* field_0x30;
     u8 pad_0x38[0x68];
-    UnkWeakHandle* field_0xa0;
+    WeakHandle* field_0xa0;
 };
 
 bool fn_71007ba2d4(UnkDroppable_b51* self) {

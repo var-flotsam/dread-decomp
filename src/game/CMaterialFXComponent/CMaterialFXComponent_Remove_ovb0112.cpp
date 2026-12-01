@@ -63,7 +63,7 @@ void fn_7100926494(UnkMaterialFX_b49a4* self_, s32 index_) {
             u32 n = e->slot;
             Assign(s->field_0x240[n], e->field_0x1c);
             if (UnkMaterialFXTarget_ovb0112* t = s->field_0x2e0[n])
-                __builtin_memcpy(t->value, &e->field_0x1c, sizeof(CVector4D));
+                *t->value = e->field_0x1c;
             break;
         }
         case 1: {
@@ -71,7 +71,7 @@ void fn_7100926494(UnkMaterialFX_b49a4* self_, s32 index_) {
             u32 n = e->slot;
             Assign(s->field_0x14c[n], e->field_0x1c);
             if (UnkMaterialFXTarget_ovb0112* t = s->field_0x1f0[n])
-                __builtin_memcpy(t->value, &e->field_0x1c, sizeof(CVector4D));
+                *t->value = e->field_0x1c;
             break;
         }
         }

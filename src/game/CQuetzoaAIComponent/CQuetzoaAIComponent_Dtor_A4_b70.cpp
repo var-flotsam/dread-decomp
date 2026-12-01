@@ -8,7 +8,7 @@
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101a5a240[];

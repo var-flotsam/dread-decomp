@@ -30,7 +30,7 @@
 #include "game/UnkTU2732.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTUInit.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "types.h"
 #include "base/UnkLinkedList.h"

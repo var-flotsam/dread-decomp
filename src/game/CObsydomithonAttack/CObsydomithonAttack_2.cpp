@@ -5,7 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -13,7 +13,7 @@ using base::reflection::ReflectedObject;
 struct UnkObsydomithonAttack : UnkAttackBase {
     u8 pad_0x20[0x10];
     u8 field_0x30[0x18];
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     u64 field_0x50;
     f32 field_0x58;
     f32 field_0x5c;
@@ -42,7 +42,7 @@ static inline UnkObsydomithonAIComponent_710062a768* CastToObsydomithonAI(Reflec
 void CObsydomithonAttack_Reset(UnkObsydomithonAttack* self) {
     fn_71003609b8(self);
     self->field_0x50 = 0;
-    if (UnkWeakHandle* handle = self->field_0x48) {
+    if (WeakHandle* handle = self->field_0x48) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x30);
         ResetRef(&self->field_0x48);

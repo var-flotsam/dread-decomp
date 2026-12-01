@@ -19,7 +19,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCollider.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -314,12 +314,12 @@ struct UnkShape;
 
 struct UnkBombAimMovement_ovb0078 {
     u8 pad_0x0[0x4a0];
-    UnkWeakHandle* field_0x4a0;  // the target
+    WeakHandle* field_0x4a0;  // the target
     f32 field_0x4a8;             // the angle towards it
 };
 
 void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkWeakTarget* target) {
-    UnkWeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
+    WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->field_0x4a0, handle);
     if (handle && handle->target) {
         UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(handle->target));

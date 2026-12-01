@@ -5,7 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/operator_new.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -30,7 +30,7 @@ struct UnkSonarTarget_la0e310 {
 
 struct UnkBreakableTileGroupSonarTarget_la0e310 {
     u8 pad_0x0[0x40];
-    UnkWeakHandle* handle;  // 0x40
+    WeakHandle* handle;  // 0x40
 };
 
 // A marker shown on a tile.

@@ -29,7 +29,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkXformStaticZero32.h"
 #include "game/lua_lib.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include <new>
 #include "types.h"
 

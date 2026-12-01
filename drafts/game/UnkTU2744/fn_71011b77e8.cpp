@@ -2,12 +2,12 @@
 // (the first whose handle points at the same object; head and tail are tried first). Names and layouts
 // are placeholders.
 #include "base/global/CRntVector.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // A counted reference to a weak handle.
 struct UnkWeakRef {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
     UnkWeakTarget* Get() const { return handle ? handle->target : nullptr; }
     bool operator==(const UnkWeakRef& other) const {
