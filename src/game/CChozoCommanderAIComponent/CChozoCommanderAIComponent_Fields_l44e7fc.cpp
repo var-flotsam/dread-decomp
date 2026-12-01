@@ -18,7 +18,7 @@ static inline const CType* TypeOf(UnkReflType& t) { return reinterpret_cast<cons
 static inline const CType* TypeOf(UnkEnumType& t) { return reinterpret_cast<const CType*>(&t); }
 
 void fn_710044e7fc(CClass* cls) {
-    CVariable* testMode = AddReflectedField(cls, CStrId("bUltimateGrabTestMode", true), fn_710000d228(), 0x15d70, -1, -1);
+    CVariable* testMode = AddReflectedField(cls, CStrId("bUltimateGrabTestMode", true), base::reflection::ValueType<bool>(), 0x15d70, -1, -1);
     testMode->attrs.Add<bool>(base::reflection::attr::DefaultValue(), false);
     CVariable* landmark = AddReflectedField(cls, CStrId("wpUltimateGrabLandmark", true), TypeOf(g_unk_717269bb48), 0x15d30, -1, -1);
     landmark->attrs.Add<u32>(base::reflection::attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 6);

@@ -24,7 +24,7 @@ extern char g_unk_7172725000[];
 void CPullOffGrapplePointComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172725048.ids);
     InitId(&g_unk_7172724fd0, "GRAPPLEPULLOFF");
-    InitProperty(&g_unk_7172724fd8, g_unk_7101a76fa8, g_unk_71726db788, "ActivatableObjectLastAnim", TypeOf<fn_7100009658>(),
+    InitProperty(&g_unk_7172724fd8, g_unk_7101a76fa8, g_unk_71726db788, "ActivatableObjectLastAnim", TypeOf<base::reflection::ValueType<base::global::CStrId>>(),
                  fn_710082ec70, fn_710082d53c);
     fn_710082d5b8();
     fn_710009ec00(g_unk_7172725000, g_unk_7172725048.field_0x40);

@@ -40,7 +40,7 @@ UNK_SET_F32_PAIR(fn_7100eaa2b0, 0xa4)
 UnkReflValue fn_7100110a98(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     f32 value = *reinterpret_cast<f32*>(target + 0x24) + *reinterpret_cast<f32*>(target + 0x20);
-    const base::reflection::CType* type = fn_710000abbc();
+    const base::reflection::CType* type = base::reflection::ValueType<f32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -67,7 +67,7 @@ static inline char* Target(char* obj) { return *reinterpret_cast<char**>(obj + 8
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue ClearWord(char* obj) {
     *reinterpret_cast<u32*>(Target(obj) + Offset) = 0;
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 
 UnkReflValue fn_7100f0f090(void*, char* obj) { return ClearWord<0x144>(obj); }
@@ -78,7 +78,7 @@ UnkReflValue fn_7100f0f2dc(void*, char* obj) { return ClearWord<0xf0>(obj); }
 template <u32 Offset, s32 Delta>
 __attribute__((always_inline)) static inline UnkReflValue StepWord(char* obj) {
     *reinterpret_cast<s32*>(Target(obj) + Offset) += Delta;
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 
 UnkReflValue fn_7100f0efe0(void*, char* obj) { return StepWord<0x144, 1>(obj); }
@@ -90,11 +90,11 @@ UnkReflValue fn_7100f0f284(void*, char* obj) { return StepWord<0xf0, -1>(obj); }
 
 // A flag of the object, and one two pointers away.
 UnkReflValue fn_7101115c1c(void*, char* obj) {
-    return MakeValue<fn_710000d228, bool>(*reinterpret_cast<bool*>(Target(obj) + 0x178d));
+    return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(Target(obj) + 0x178d));
 }
 UnkReflValue fn_71007a0bdc(void*, char* obj) {
     char* p = *reinterpret_cast<char**>(Target(obj) + 0x50);
-    return MakeValue<fn_710000d228, bool>(*reinterpret_cast<bool*>(p + 0x10f));
+    return MakeValue<base::reflection::ValueType<bool>, bool>(*reinterpret_cast<bool*>(p + 0x10f));
 }
 
 // A flag fn_710020c4a8 reports for a sub-object of the object at +0x58.
@@ -103,7 +103,7 @@ bool fn_710020c4a8(void* self);
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue SubFlag(char* obj) {
     char* p = *reinterpret_cast<char**>(Target(obj) + 0x58);
-    return MakeValue<fn_710000d228, bool>(fn_710020c4a8(p + Offset));
+    return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710020c4a8(p + Offset));
 }
 
 UnkReflValue fn_71008ebbec(void*, char* obj) { return SubFlag<0x20>(obj); }
@@ -117,38 +117,38 @@ bool fn_71007aa610(void* self);
 
 UnkReflValue fn_71006020c0(void*, char* obj) {
     fn_71006004d4(Target(obj));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 UnkReflValue fn_71008dcbb8(void*, char* obj) {
     fn_71008d5200(Target(obj));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
-UnkReflValue fn_71007adbe8(void*, char* obj) { return MakeValue<fn_710000d228, bool>(fn_71007aa610(Target(obj))); }
-UnkReflValue fn_71008dcc08(void*, char* obj) { return MakeValue<fn_710000d228, bool>(OpenDoorUnlessOpen(Target(obj))); }
+UnkReflValue fn_71007adbe8(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(fn_71007aa610(Target(obj))); }
+UnkReflValue fn_71008dcc08(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(OpenDoorUnlessOpen(Target(obj))); }
 
 UnkReflValue fn_7101132928(void*, char* obj) {
     fn_7101126af4(reinterpret_cast<CSpawnPointComponent*>(Target(obj)));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 UnkReflValue fn_71011329bc(void*, char* obj) {
-    return MakeValue<fn_710000d228, bool>(fn_710112c3dc(reinterpret_cast<CSpawnPointComponent*>(Target(obj))));
+    return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710112c3dc(reinterpret_cast<CSpawnPointComponent*>(Target(obj))));
 }
 
 // More of the same in other units.
 
 UnkReflValue fn_710093b104(void*, char* obj) {
     fn_710093aad0(Target(obj));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 UnkReflValue fn_7100a05828(void*, char* obj) {
     fn_7100a03118(Target(obj));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
 UnkReflValue fn_71011328d8(void*, char* obj) {
     fn_71011269c0(reinterpret_cast<CSpawnPointComponent*>(Target(obj)));
-    return MakeValue<fn_7100014768, s32>(1);
+    return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
-UnkReflValue fn_71010c57bc(void*, char* obj) { return MakeValue<fn_710000d228, bool>(fn_710024fbc8(Target(obj))); }
+UnkReflValue fn_71010c57bc(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(fn_710024fbc8(Target(obj))); }
 
 // Hand the first argument's value to a method of the object and return what it returns as an int,
 // or 0 whatever the method returns (four units' copies, each calling its own method).
@@ -175,7 +175,7 @@ __attribute__((always_inline)) static inline s32 ReturningZero(void* self, const
         value = arg->data;                                                                       \
     else                                                                                         \
         value = arg;                                                                             \
-    return MakeValue<fn_7100014768, s32>(method(target, value));
+    return MakeValue<base::reflection::ValueType<s32>, s32>(method(target, value));
 
 UnkReflValue fn_710117bba0(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<s32, CAnimationComponent_ScriptSendNamedActionToMainTrack>)) }
 UnkReflValue fn_7100874214(void*, char* obj, UnkReflValue* const* args) { UNK_CALL_WITH_ARG((ReturningZero<void, fn_7100873bf8>)) }

@@ -57,7 +57,7 @@ void CHeatRoomComponent_SetEnabledAndSaveToBlackboard(UnkHeatRoom_b49* self, boo
         UnkSubId_7100fc4b34 key = SubId(g_unk_7172746208, self->owner->name);
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &value;
                 fn_7100332c80(s, (UnkPropertyName*)&key.id, &v);
             }

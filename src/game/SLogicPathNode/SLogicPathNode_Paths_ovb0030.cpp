@@ -250,7 +250,7 @@ struct UnkPathNodeParams;
 
 template <>
 struct base::UnkPushPairTraits<UnkPathNodeParams> {
-    static void* first() { return const_cast<CType*>(fn_7100005178()); }
+    static void* first() { return const_cast<CType*>(base::reflection::ValueType<u32>()); }
     static void* second() {
         fn_7101054330();
         return g_unk_71729ffb90;

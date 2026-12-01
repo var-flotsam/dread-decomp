@@ -32,7 +32,7 @@ static inline __attribute__((always_inline)) UnkReflValue ReadVector_b40a3(char*
     void** vtable = *reinterpret_cast<void***>(target);
     reinterpret_cast<void (*)(char*, f32)>(vtable[0xa8 / 8])(target, 0.0f);
     s32 one = 1;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -75,7 +75,7 @@ UnkReflValue fn_71011745dc(void*, char* obj, UnkReflValue* const* args) {
         v = 1;
     }
     done = v;
-    const base::reflection::CType* type = fn_7100014768();
+    const base::reflection::CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

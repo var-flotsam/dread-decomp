@@ -124,7 +124,7 @@ void fn_710006790c(UnkTimelineEvent* event, CRntFile* file) {
                 CRntFile_Read(file, text, length, 1);
             text[length] = '\0';
             const char* str = text;
-            UnkEventValue_06790c arg = {fn_71000081e8(), &str};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<const char*>(), &str};
             SetField(field, &obj, &arg);
             break;
         }
@@ -132,42 +132,42 @@ void fn_710006790c(UnkTimelineEvent* event, CRntFile* file) {
         case 0xB97CD894D76CACD6: {
             u32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkEventValue_06790c arg = {fn_7100005178(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<u32>(), &value};
             SetField(field, &obj, &arg);
             break;
         }
         case 0x937459BA5ED68A51: {
             f32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkEventValue_06790c arg = {fn_710000abbc(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<f32>(), &value};
             SetField(field, &obj, &arg);
             break;
         }
         case 0x291E3F130F064F1D: {
             s32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkEventValue_06790c arg = {fn_7100014768(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<s32>(), &value};
             SetField(field, &obj, &arg);
             break;
         }
         case 0x6A0C7BDE338B1A2B: {
             bool value;
             CRntFile_Read(file, &value, 1, 1);
-            UnkEventValue_06790c arg = {fn_710000d228(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<bool>(), &value};
             SetField(field, &obj, &arg);
             break;
         }
         case 0x28230A7FDBF66651: {
             u64 name = ~0ull;
             CRntFile_Read(file, &name, 8, 1);
-            UnkEventValue_06790c arg = {fn_710000fd7c(), &name};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<base::global::CName>(), &name};
             SetField(field, &obj, &arg);
             break;
         }
         case 0x0D7B335721099BF9: {
             base::math::CVector3D value = {0.0f, 0.0f, 0.0f};
             CRntFile_Read(file, &value, 12, 1);
-            UnkEventValue_06790c arg = {fn_71000246e4(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<base::math::CVector3D>(), &value};
             SetField(field, &obj, &arg);
             break;
         }
@@ -181,7 +181,7 @@ void fn_710006790c(UnkTimelineEvent* event, CRntFile* file) {
         case 0x313DF0831835525F: {
             base::math::CVector4D value = {0.0f, 0.0f, 0.0f, 0.0f};
             CRntFile_Read(file, &value, 16, 1);
-            UnkEventValue_06790c arg = {fn_71000248c4(), &value};
+            UnkEventValue_06790c arg = {base::reflection::ValueType<base::math::CVector4D>(), &value};
             SetField(field, &obj, &arg);
             break;
         }

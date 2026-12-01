@@ -50,31 +50,31 @@ __attribute__((disable_tail_calls)) const CType* fn_7100094cf0(u32 id) {
         type = fn_7100010e58();
         break;
     case 0x62:
-        type = fn_710000d228();
+        type = base::reflection::ValueType<bool>();
         break;
     case 0x63:
         type = static_cast<const CType*>(fn_710000ffd0());
         break;
     case 0x66:
-        type = fn_710000abbc();
+        type = base::reflection::ValueType<f32>();
         break;
     case 0x69:
-        type = fn_7100014768();
+        type = base::reflection::ValueType<s32>();
         break;
     case 0x73:
-        type = fn_7100007f84();
+        type = base::reflection::ValueType<base::global::CRntString>();
         break;
     case 0x75:
-        type = fn_7100005178();
+        type = base::reflection::ValueType<u32>();
         break;
     case 0x76:
-        type = fn_71000246e4();
+        type = base::reflection::ValueType<base::math::CVector3D>();
         break;
     case 0x77:
-        type = fn_71000248c4();
+        type = base::reflection::ValueType<base::math::CVector4D>();
         break;
     case 0x79:
-        type = fn_7100024504();
+        type = base::reflection::ValueType<base::math::CVector2D>();
         break;
     case 0x61:
         type = &g_unk_7101d4dad8;

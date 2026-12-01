@@ -98,7 +98,7 @@ static inline void SetFlag(CBlackboard* blackboard, const CStrId& section, const
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, PropertyName(name), &v);
         }

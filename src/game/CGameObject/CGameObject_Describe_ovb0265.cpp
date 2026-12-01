@@ -56,7 +56,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
         switch (fn_7100024140(it->type)) {
         case 'b': {
             bool v = false;
-            UnkObjValue value = {fn_710000d228(), &v};
+            UnkObjValue value = {base::reflection::ValueType<bool>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             unk_prop_bag::fn_710050f4ac(bag, name, v);
@@ -64,7 +64,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
         }
         case 'f': {
             f32 v = 0.0f;
-            UnkObjValue value = {fn_710000abbc(), &v};
+            UnkObjValue value = {base::reflection::ValueType<f32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             unk_prop_bag::fn_710033187c(bag, name, v);
@@ -72,7 +72,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
         }
         case 'i': {
             u32 v = 0;
-            UnkObjValue value = {fn_7100014768(), &v};
+            UnkObjValue value = {base::reflection::ValueType<s32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             unk_prop_bag::fn_7100aa3b9c(bag, name, v);
@@ -80,7 +80,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
         }
         case 's': {
             CRntString v(g_empty_text);
-            UnkObjValue value = {fn_7100007f84(), &v};
+            UnkObjValue value = {base::reflection::ValueType<CRntString>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
             unk_prop_bag::fn_710050e4dc(bag, name, v.data ? v.data : g_empty_text);

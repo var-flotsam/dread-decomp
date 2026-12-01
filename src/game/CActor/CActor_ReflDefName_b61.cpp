@@ -36,7 +36,7 @@ UnkReflValue fn_710023e1ac(void*, char* obj) {
             def = nullptr;
         value = &reinterpret_cast<UnkActorDef_b61*>(def)->field_0x98;
     }
-    const CType* type = fn_7100009658();
+    const CType* type = base::reflection::ValueType<base::global::CStrId>();
     UnkReflValue r;
     r.data = nullptr;
     r.type = nullptr;

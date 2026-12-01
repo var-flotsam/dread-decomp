@@ -240,6 +240,6 @@ void fn_7101096ecc(UnkTimeArgs_b0163* args) {
         seconds = 7200.0f;
         break;
     }
-    SetValue(&manager->field_0x968, TableId(0x1148), DefId(g_unk_7172758cf0), fn_710000abbc, seconds);
+    SetValue(&manager->field_0x968, TableId(0x1148), DefId(g_unk_7172758cf0), base::reflection::ValueType<f32>, seconds);
     fn_7100dffc3c(g_unk_7101d47310, seconds);
 }

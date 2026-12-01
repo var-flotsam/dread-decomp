@@ -70,7 +70,7 @@ static inline void SetInt_lae8bfc(CBlackboard* blackboard, const CStrId& section
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_7100014768();
+            v.type = base::reflection::ValueType<s32>();
             v.value = value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
         }

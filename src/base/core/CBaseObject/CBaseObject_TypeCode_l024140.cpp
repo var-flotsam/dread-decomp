@@ -15,23 +15,23 @@ using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
 s32 fn_7100024140(const CType* type) {
-    if (type == fn_710000d228())
+    if (type == base::reflection::ValueType<bool>())
         return 'b';
-    if (type == fn_7100014768())
+    if (type == base::reflection::ValueType<s32>())
         return 'i';
-    if (type == fn_7100005178())
+    if (type == base::reflection::ValueType<u32>())
         return 'u';
     if (type == fn_7100024324())
         return 'I';
     if (type == fn_7100010e58())
         return 'U';
-    if (type == fn_710000abbc())
+    if (type == base::reflection::ValueType<f32>())
         return 'f';
-    if (type == fn_7100024504())
+    if (type == base::reflection::ValueType<base::math::CVector2D>())
         return 'y';
-    if (type == fn_71000246e4())
+    if (type == base::reflection::ValueType<base::math::CVector3D>())
         return 'v';
-    if (type == fn_71000248c4())
+    if (type == base::reflection::ValueType<base::math::CVector4D>())
         return 'w';
     if (type == fn_710000ffd0())
         return 'c';
@@ -41,9 +41,9 @@ s32 fn_7100024140(const CType* type) {
         return 'e';
     if (fn_710009d760(object, fn_710009a11c()))
         return 'F';
-    if (fn_710009d52c(type, fn_7100007f84()))
+    if (fn_710009d52c(type, base::reflection::ValueType<base::global::CRntString>()))
         return 's';
-    if (fn_710009d52c(type, fn_710000ad9c()))
+    if (fn_710009d52c(type, base::reflection::ValueType<base::global::CFilePathStrId>()))
         return 'p';
     return fn_710009d52c(type, &g_unk_7101d4dad8) ? 'a' : 'n';
 }

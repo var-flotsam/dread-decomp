@@ -21,5 +21,5 @@ void fn_7100a19530(CFunction* fn, const char* name) {
     fn->returns_const = false;
     fn->field_0x40 = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_7100a199a0);
-    fn->params.PushBack(fn_7100009658());
+    fn->params.PushBack(base::reflection::ValueType<base::global::CStrId>());
 }

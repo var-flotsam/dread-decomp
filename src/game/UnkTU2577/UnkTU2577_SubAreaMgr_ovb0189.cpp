@@ -215,7 +215,7 @@ UnkReflValue fn_7100ef0cdc(void*, char* obj, UnkReflValue* const* args) {
     } else {
         found = false;
     }
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -274,7 +274,7 @@ UnkReflValue fn_7100ef11f4(void*, char* obj, UnkReflValue* const* args) {
     } else {
         found = false;
     }
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

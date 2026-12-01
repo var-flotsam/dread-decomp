@@ -19,7 +19,7 @@ static inline bool AnyActive(const CAbilityComponent* self) {
 UnkReflValue fn_7100302aa4(void*, char* obj) {
     CAbilityComponent* owner = *reinterpret_cast<CAbilityComponent**>(obj + 8);
     bool value = AnyActive(owner);
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

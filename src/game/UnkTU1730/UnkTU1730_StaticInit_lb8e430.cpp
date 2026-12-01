@@ -98,7 +98,7 @@ void InitActionEnumStatics() {
     InitEnum(&g_unk_7172769498, "EActionInsertFlags", fn_7100b8dc1c, fn_7100b8d5f0, g_unk_71727695b0,
              &g_unk_71727695b8, fn_7100b8e13c, &g_unk_71727695d8, fn_7100b8e148);
     InitFlagSet(&g_unk_71727695f8, "TActionInsertFlagset", fn_7100b8dd9c, fn_710009a368, g_unk_71727696e8,
-                TypeOf<fn_7100005178>, &g_unk_71727696f0, fn_7100b8e154, &g_unk_7172769710, fn_7100b8e160);
+                TypeOf<base::reflection::ValueType<u32>>, &g_unk_71727696f0, fn_7100b8e154, &g_unk_7172769710, fn_7100b8e160);
 
     g_unk_7172769730 = 0;
     g_unk_7172769738 = (u64)2 << 32 | 0x3f800000;  // 1.0f, mode 2

@@ -42,7 +42,7 @@ bool IsLinkAttributeSet(UnkVersionEntry* self) {
         ok = 0;
         UnkReflValue v = CType_GetAttributeValue(self, base::reflection::attr::IsLink());
         const CType* type = reinterpret_cast<const CType*>(v.type);
-        if (type && fn_710009d50c(type, fn_710000d228()))
+        if (type && fn_710009d50c(type, base::reflection::ValueType<bool>()))
             ok = *base::reflection::refl_ArgValue<u8>(&v);
         fn_71000a1c60(&v);
     }

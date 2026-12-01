@@ -54,7 +54,7 @@ s32 RecoverSpecialEnergy(lua_State* L) {
         CStrId section_id("PLAYER_INVENTORY", true);
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!manager->field_0x968.field_0xe8) {
-                v.type = fn_710000abbc();
+                v.type = base::reflection::ValueType<f32>();
                 v.value = &energy;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&current_key), &v);
             }

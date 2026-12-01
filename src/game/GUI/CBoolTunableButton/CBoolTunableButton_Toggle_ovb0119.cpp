@@ -63,7 +63,7 @@ void CBoolTunableButton_ToggleValue(UnkBoolTunableButton_b0119* self) {
         if (self->field) {
             UnkTypedPtr_b0119 obj = {object->vf_0x0(), object};
             UnkReflField* field = self->field;
-            UnkTypedPtr_b0119 value = {fn_710000d228(), &self->value};
+            UnkTypedPtr_b0119 value = {base::reflection::ValueType<bool>(), &self->value};
             SetReflectedFieldValue(field, reinterpret_cast<const UnkReflFieldObject*>(&obj),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         }
