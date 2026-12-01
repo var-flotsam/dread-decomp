@@ -37,11 +37,11 @@ using UnkRecordsIdValue_lfff488 = base::UnkIterValue<UnkRecordsIdEntry_lfff488, 
 // Moves the pair `other` holds or refers to into the one `self` holds or refers to.
 UnkRecordsIdValue_lfff488* fn_7100fff488(UnkRecordsIdValue_lfff488* self, UnkRecordsIdValue_lfff488* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkRecordsIdEntry_lfff488&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkRecordsIdEntry_lfff488&&>(*other->ref.element);
     }
     return self;

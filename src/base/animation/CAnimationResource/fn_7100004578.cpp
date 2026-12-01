@@ -20,7 +20,7 @@ inline void AppendMoved(base::UnkStrIdVec* ids, CStrId& id) {
         for (;;) {
         }
     ids->Reserve(c);
-    CStrId::MoveConstructReloading(&ids->data[ids->count], id);
+    CStrId::MoveConstruct(&ids->data[ids->count], id);
     ++ids->count;
 }
 

@@ -244,8 +244,7 @@ base::reflection::ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const
     if (map.buckets.count == 0)
         return nullptr;
     const StringPoolEntry* data = id->data;
-    const u32* hash = data->hash;
-    u32 bucket = (hash[0] ^ hash[1]) % map.buckets.capacity;
+    u32 bucket = data->Hash() % map.buckets.capacity;
     if (bucket >= map.buckets.count)
         return nullptr;
     for (UnkActorDefMapNode* node = map.buckets.data[bucket]; node; node = node->next) {

@@ -56,7 +56,7 @@ inline UnkTextNode_l19d040** Bucket_l19d040(UnkTextMap_l19d040* map, StringPoolE
     if (!map->count)
         return nullptr;
     const StringPoolEntry* hashed = static_cast<const StringPoolEntry*>(key);
-    u32 h = hashed->hash[0] ^ hashed->hash[1];
+    u32 h = hashed->Hash();
     u32 i = h % map->capacity;
     return map->buckets + i;
 }

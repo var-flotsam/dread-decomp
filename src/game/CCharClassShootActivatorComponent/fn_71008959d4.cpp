@@ -63,7 +63,7 @@ void fn_71008959d4(UnkShootEntryVector_l8959d4* v, const UnkShootEntry_l8959d4* 
         UnkShootEntry_l8959d4* from = &v->data[i];
         UnkShootEntry_l8959d4* to = from + 1;
         new (&to->set) UnkShootSet_l8959d4(static_cast<UnkShootSet_l8959d4&&>(from->set));
-        CStrId::MoveConstructReloading(&to->id, from->id);
+        CStrId::MoveConstruct(&to->id, from->id);
         v->data[i].~UnkShootEntry_l8959d4();
         if (i == 0)
             break;

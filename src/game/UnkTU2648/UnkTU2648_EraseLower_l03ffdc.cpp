@@ -33,7 +33,7 @@ inline UnkIdNode_l03ffdc** Bucket_l03ffdc(UnkIdMap_l03ffdc* map, StringPoolEntry
     if (!map->count)
         return nullptr;
     const StringPoolEntry* hashed = static_cast<const StringPoolEntry*>(key);
-    u32 h = hashed->hash[0] ^ hashed->hash[1];
+    u32 h = hashed->Hash();
     u32 i = h % map->capacity;
     return map->buckets + i;
 }

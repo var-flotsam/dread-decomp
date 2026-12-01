@@ -82,7 +82,7 @@ UnkHandle fn_7100074354(UnkRumbleManager* manager, const UnkRumbleParams* desc) 
         return g_unk_7101d586c0;
     // The path's text, counting the read (StrIdBase::Text on the file-path id).
     ++params->path.data->reads;
-    const char* name = params->path.data->text;
+    const char* name = params->path.data->string.data;
     auto* file = reinterpret_cast<UnkRumbleFile_l074354*>(fn_710007454c(manager, name ? name : g_empty_text));
     if (!file)
         return g_unk_7101d586c0;

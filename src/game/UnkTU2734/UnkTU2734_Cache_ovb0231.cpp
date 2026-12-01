@@ -116,8 +116,7 @@ struct UnkGuiCacheView_b0231 {
     UnkGuiNode_b0231** BucketFor(base::global::StringPoolEntry* key) {
         if (count == 0)
             return nullptr;
-        const u32* hash = key->hash;
-        u32 idx = (hash[0] ^ hash[1]) % divisor;
+        u32 idx = key->Hash() % divisor;
         return buckets + idx;
     }
 };
@@ -161,8 +160,7 @@ UnkSweepNode_b49* fn_710119d7e4(UnkSweepList_b49* list, UnkSweepNode_b49* node_)
     auto* self = reinterpret_cast<UnkGuiCacheView_b0231*>(list);
     auto* node = reinterpret_cast<UnkGuiNode_b0231*>(node_);
     auto* key = node->key.data;
-    const u32* hash = key->hash;
-    u32 idx = (hash[0] ^ hash[1]) % self->divisor;
+    u32 idx = key->Hash() % self->divisor;
     UnkGuiNode_b0231** slot = self->buckets + idx;
     UnkGuiNode_b0231* found = *slot;
     UnkGuiNode_b0231* prev = nullptr;

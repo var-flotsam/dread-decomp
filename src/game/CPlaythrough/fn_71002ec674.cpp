@@ -54,7 +54,7 @@ u64* fn_71002ec674(UnkValuesByKey* a, u64* value) {
         new (&self->records[index])
             UnkRecordPtr_l2ec674(static_cast<UnkRecordPtr_l2ec674&&>(self->records[self->count - 1]));
         self->records[self->count - 1].~unique_ptr();
-        CStrId::MoveConstructReloading(&self->names[index], self->names[self->count - 1]);
+        CStrId::MoveConstruct(&self->names[index], self->names[self->count - 1]);
         self->names[self->count - 1].Reset();
     }
     --self->count;

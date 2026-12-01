@@ -41,7 +41,7 @@ static inline const char* IdChars(const Id& id) {
     __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
     ++uses;
     __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
-    const char* s = id.data->text;
+    const char* s = id.data->string.data;
     return s ? s : g_empty_text;
 }
 

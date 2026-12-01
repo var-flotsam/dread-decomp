@@ -19,7 +19,7 @@ namespace base::global {
 // base::UnkStrIdMemberOf): the two halves of its string's 64-bit hash xored.
 template <class K>
 struct CRntDictionaryHash {
-    static u32 Of(const K& key) { return key.data->hash[0] ^ key.data->hash[1]; }
+    static u32 Of(const K& key) { return key.data->Hash(); }
 };
 
 // A pointer key: its low 32 bits.

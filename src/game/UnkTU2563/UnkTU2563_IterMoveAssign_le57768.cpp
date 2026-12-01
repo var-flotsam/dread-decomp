@@ -46,11 +46,11 @@ inline void MoveDict_le57768(UnkEntryDict_le57768& other, UnkEntryDict_le57768& 
 // Moves the (id, dictionary) pair `other` holds or refers to into the one `self` holds or refers to.
 UnkEntryDictIdValue_le57768* fn_7100e57768(UnkEntryDictIdValue_le57768* self, UnkEntryDictIdValue_le57768* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         MoveDict_le57768(other->value.element, self->Element());
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         MoveDict_le57768(*other->ref.element, self->Element());
     }
     return self;

@@ -54,7 +54,7 @@ UnkResRecord_l1d51c0* fn_71001d51c0(char* array, void* it) {
     if (self->count - 1 != index) {
         new (&self->records[index]) UnkResRecord_l1d51c0(self->records[self->count - 1]);
         self->records[self->count - 1].~UnkResRecord_l1d51c0();
-        CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].Reset();
     }
     --self->count;
