@@ -26,7 +26,6 @@ public:
     ~ICharClassFXDeleteEvent() override;
     base::global::CStrId sName;  // 0x10
     f32 fTimeToDelete;  // 0x18
-    u8 pad_0x1c[0x4];
 };
 static_assert(sizeof(ICharClassFXDeleteEvent) == 0x20, "ICharClassFXDeleteEvent size");
 #pragma GCC diagnostic push

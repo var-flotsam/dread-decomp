@@ -5,6 +5,7 @@
 // at their offsets; the pad_ arrays are members nothing describes yet.
 #include <cstddef>
 
+#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,13 +27,13 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CFilter();
-    u8 pad_0x8[0x8];
+    base::global::CStrId name;  // 0x8: the filter's name, one per filter class (the name is inferred)
     bool bNegate;  // 0x10
-    u8 pad_0x11[0x3];
 };
 }  // namespace querysystem
 static_assert(sizeof(querysystem::CFilter) == 0x18, "querysystem::CFilter size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(querysystem::CFilter, name) == 0x8, "querysystem::CFilter::name");
 static_assert(offsetof(querysystem::CFilter, bNegate) == 0x10, "querysystem::CFilter::bNegate");
 #pragma GCC diagnostic pop

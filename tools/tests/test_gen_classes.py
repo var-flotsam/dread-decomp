@@ -69,6 +69,25 @@ class ClassLines(unittest.TestCase):
         with self.assertRaises(gc.LayoutError):
             gc.class_lines("CLeaf", TYPES, bad)
 
+    def test_base_gap_that_alignment_explains(self):
+        # CBase's bool ends at 0x11; CKid's float starts at 0x14, where its alignment puts it after 0x11 anyway.
+        types = {
+            "CBase": {"type": "CBase", "kind": "class", "parent": "", "size": "0x18"},
+            "CKid": {"type": "CKid", "kind": "class", "parent": "CBase", "size": "0x18"},
+            "CEmpty": {"type": "CEmpty", "kind": "class", "parent": "CBase", "size": "0x18"},
+        }
+        fields = {"CBase": [(0x10, "bNegate", "bool")], "CKid": [(0x14, "fMax", "float")]}
+        self.assertNotIn("pad_0x11", " ".join(gc.class_lines("CBase", types, fields)[0]))
+        # A bool at 0x14 would go to 0x11 without the padding: it stays.
+        bool_kid = {**fields, "CKid": [(0x14, "bOn", "bool")]}
+        self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines("CBase", types, bool_kid)[0])
+        # A class with no members passes the question on to its own derived classes.
+        deeper = {**types, "CGrand": {"type": "CGrand", "kind": "class", "parent": "CEmpty", "size": "0x18"}}
+        self.assertNotIn("pad_0x11", " ".join(gc.class_lines(
+            "CBase", deeper, {**fields, "CGrand": [(0x14, "fMin", "float")]})[0]))
+        self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines(
+            "CBase", deeper, {**fields, "CGrand": [(0x14, "bOn", "bool")]})[0])
+
     def test_include_path(self):
         self.assertEqual(gc.include_of("base::core::CRoot"), "reflected/base/core/CRoot.h")
 

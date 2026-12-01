@@ -29,7 +29,6 @@ public:
     bool bWaitIfFrozen;  // 0x2e
     u8 pad_0x2f[0x1];
     bool bSyncWithCurrent;  // 0x30
-    u8 pad_0x31[0x7];
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CSetEndAnimAction) == 0x38, "behaviortree::CSetEndAnimAction size");
