@@ -65,10 +65,10 @@ void fn_7100d36688(Unk1_7100d36688* self, Unk1_7100d36688* other) {
 
     // The list is copied node by node, not taken over.
     UnkList_7100d36688* list = &self->field_0x128;
+    list->vtable = g_unk_7101aa8660 + 0x10;
     list->field_0x8 = 0;
     list->field_0x10 = nullptr;
     list->field_0x18 = nullptr;
-    list->vtable = g_unk_7101aa8660 + 0x10;
     list->field_0x20 = other->field_0x128.field_0x20;
     list->field_0x28 = other->field_0x128.field_0x28;
     for (Unk3_7100d36688* node = other->field_0x128.field_0x10; node; node = node->field_0x8)
