@@ -131,7 +131,7 @@ void CGoliathXBurstProjectionBombMovement_SpawnBombOrTrackerFxAtOwner(UnkGoliath
             fn_7100146d84(fx, &position);
             const UnkVec3f* zero = reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
             fn_7100146d98(self->fx, zero);
-            self->fx->vtable->set_scale(self->fx, reinterpret_cast<const UnkVec3f*>(&g_unk_71016477a8));
+            self->fx->vtable->set_scale(self->fx, reinterpret_cast<const UnkVec3f*>(&g_vector3d_one));
             fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(self->fx), true);
             self->fx->vtable->set_loop(self->fx, false);
             self->fx->vtable->set_speed(self->fx, 1.0f);

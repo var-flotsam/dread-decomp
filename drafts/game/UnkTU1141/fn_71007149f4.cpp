@@ -23,7 +23,7 @@ struct UnkWeighted_7100714808 {
 static_assert(sizeof(UnkWeighted_7100714808) == 0x70, "UnkWeighted_7100714808 layout");
 
 __attribute__((visibility("hidden"))) extern u32 g_unk_717270ec80;
-extern const CVector3D g_unk_71016477a8;
+extern const CVector3D g_vector3d_one;
 
 void fn_7100714604(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* other);
 UnkMatrix44 fn_7100078834(const UnkMatrix44* a, const UnkMatrix44* b, f32 t);
@@ -67,7 +67,7 @@ static inline void BlendIn(UnkWeighted_7100714808* self, const UnkWeighted_71007
             UnkVector4D arg(scaled);
             rotation = fn_7100079fb0(&arg);
         }
-        UnkMatrix44 m = fn_7100078b24(&translation, &rotation, &g_unk_71016477a8);
+        UnkMatrix44 m = fn_7100078b24(&translation, &rotation, &g_vector3d_one);
         if (!(other->weight > 0.0f) || other->mask == 0)
             return;
         f32 weight = other->weight;
