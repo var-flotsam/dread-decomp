@@ -56,22 +56,22 @@ const base::global::CStrId& refl_GetStaticStrIdCopy() {
 // A typed lookup by a static name: find(owner, name) returns an object, kept only if
 // is_a(its class, type()) holds (a component or child of type T, by name).
 template <class G>
-UnkReflObject* refl_FindTyped(void* owner) {
+ReflectedObject* refl_FindTyped(void* owner) {
     static base::global::CStrId s_name(UnkReflStatic<G>::name, true);
-    UnkReflObject* obj = UnkReflStatic<G>::find(owner, s_name);
-    return obj && UnkReflStatic<G>::is_a(obj->vf_0x0(), UnkReflStatic<G>::type()) ? obj : nullptr;
+    ReflectedObject* obj = UnkReflStatic<G>::find(owner, s_name);
+    return obj && UnkReflStatic<G>::is_a(obj->refl_GetDynamicClass(), UnkReflStatic<G>::type()) ? obj : nullptr;
 }
 
 // The same with a class whose descriptor has internal linkage elsewhere (reached directly, not
 // through the GOT): init() is its getter, called for the initialisation only.
 template <class G>
-UnkReflObject* refl_FindTypedHidden(void* owner) {
+ReflectedObject* refl_FindTypedHidden(void* owner) {
     using S = UnkReflStatic<G>;
     static base::global::CStrId s_name(S::name, true);
-    UnkReflObject* obj = S::find(owner, s_name);
+    ReflectedObject* obj = S::find(owner, s_name);
     if (!obj)
         return nullptr;
-    const CClass* cls = obj->vf_0x0();
+    const CClass* cls = obj->refl_GetDynamicClass();
     S::init();
     return S::is_a(cls, &S::type) ? obj : nullptr;
 }
