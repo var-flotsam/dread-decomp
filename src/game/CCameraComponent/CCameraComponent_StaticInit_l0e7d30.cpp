@@ -87,5 +87,5 @@ void fn_71010e7d30() {
         ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(&g_unk_7172a04280),
                       reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);
     }
-    fn_7100000250(DestroyOpsEntryVector, &g_unk_7172a04280, &g_unk_7101a19000);
+    fn_7100000250(fn_7100d8ce3c, &g_unk_7172a04280, &g_unk_7101a19000);
 }

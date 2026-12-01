@@ -52,7 +52,7 @@ void fn_71001b387c(UnkTrackedTarget_71001b387c* self) {
 
     UnkTrackedBlock_71001b387c* block = self->field_0x10;
     if (block->field_0x28) {
-        FillRenderTargetSlotByFormat(reinterpret_cast<UnkRenderTargetSlot*>(&self->field_0x38), block->field_0x8,
+        fn_710015f810(reinterpret_cast<UnkRenderTargetSlot*>(&self->field_0x38), block->field_0x8,
                                      block->field_0x10, block->field_0x14, block->field_0xc,
                                      reinterpret_cast<void*>(block->field_0x28), block + 1, block->field_0x18, 0);
         self->field_0x18 = self->field_0x10->field_0x4;

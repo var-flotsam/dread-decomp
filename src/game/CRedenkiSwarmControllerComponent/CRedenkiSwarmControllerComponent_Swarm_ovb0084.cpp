@@ -386,7 +386,7 @@ void CRedenkiSwarmControllerComponent_InitTimersAndBuildPath(UnkRedenkiStart_ovb
         void* manager = g_unk_71726da048;
         if (!manager) {
             manager = fn_71000839a0(0xe0, 0x3f);
-            ConstructBillboardManager(manager);
+            fn_7100e1bca4(manager);
             g_unk_71726da048 = manager;
         }
         u64 key = billboard->field_0xd0->field_0x30;
@@ -455,7 +455,7 @@ bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* self, CVector2D* from, CVector2D* to
 
 bool fn_7100655390(UnkRedenkiCheck_ovb0084* self, CVector2D* point, bool flag) {
     UnkRedenkiPlayerState_ovb0084* player =
-        static_cast<UnkRedenkiPlayerState_ovb0084*>(GetPlayerOpticCamouflageAbility(g_unk_7101d47310));
+        static_cast<UnkRedenkiPlayerState_ovb0084*>(fn_7100df57f4(g_unk_7101d47310));
     s32 state = player->state;
     if (state == 7) {
         if (!player->sub)
@@ -841,7 +841,7 @@ void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* membe
     void* manager = g_unk_71726da048;
     if (!manager) {
         manager = fn_71000839a0(0xe0, 0x3f);
-        ConstructBillboardManager(manager);
+        fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->field_0x30;
@@ -1070,7 +1070,7 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
     void* manager = g_unk_71726da048;
     if (!manager) {
         manager = fn_71000839a0(0xe0, 0x3f);
-        ConstructBillboardManager(manager);
+        fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }
     u64 key = billboard->field_0xd0->field_0x30;

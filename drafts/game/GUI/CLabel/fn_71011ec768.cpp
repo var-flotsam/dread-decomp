@@ -103,7 +103,7 @@ void* CGUIManager_FindInEntryListByKey(UnkGuiListOwner_b49* self, u64 key);
 void fn_7100b1c56c(const UnkGuiItemState* parent, UnkGuiItemState* out, const UnkGuiItemState* child, u32 mode,
                    u32 changes);
 void fn_710020a6e8(UnkXformNodeNegZ* self, const UnkVec3f* v);
-void SetFadeLayerColor(UnkFadeLayer* layer, const base::color::CColor4F* color);
+void fn_710019c4fc(UnkFadeLayer* layer, const base::color::CColor4F* color);
 
 extern f32 g_unk_710164d1c8;  // the colour scale
 
@@ -419,7 +419,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                             sized = fn_71011b8160(item.field_0x38, sized);
                             UnkLabelVec2 scale = fn_71011b7f48(item.field_0x38, sized);
                             UnkLabelVec2 arg = scale;
-                            SetNode2DScale(reinterpret_cast<UnkStruct_710020a5a0*>(&glyph->object->node),
+                            fn_710020a5a0(reinterpret_cast<UnkStruct_710020a5a0*>(&glyph->object->node),
                                           reinterpret_cast<const base::math::CVector2D*>(&arg));
                         }
                         item.color.r *= 0.925f;
@@ -429,7 +429,7 @@ void fn_71011ec768(UnkLabelLayout* layout) {
                             base::color::CColor4F glyph_color(
                                 NonNegative(color_scale * item.color.r), NonNegative(color_scale * item.color.g),
                                 NonNegative(color_scale * item.color.b), NonNegative(color_scale * item.color.a));
-                            SetFadeLayerColor(glyph->object->holder->layer, &glyph_color);
+                            fn_710019c4fc(glyph->object->holder->layer, &glyph_color);
                         }
                         fn_710020ac34(&glyph->object->node, item.field_0x3c);
                     }
