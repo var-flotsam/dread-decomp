@@ -13,7 +13,8 @@ trymatch.py does.
 How: each source is compiled to unoptimised LLVM IR with its own flags (`-disable-llvm-passes`, so its
 `// build-flags:` and its declarations stay its own). A function that maps to an address outside the unit becomes
 a declaration, as it was in the original, unless its source is mostly the unit's (a boundary tu_map.py has off);
-a function the draft defines replaces another source's definition of it; the generated reflection sources'
+a function the draft defines replaces another source's definition of it; an inline helper with no address stays
+each source's own, under a private name, as when the sources are compiled apart; the generated reflection sources'
 stand-ins for the unit's other statics (`refl_UnkStaticsUse_*`) are left out, since the real statics are there
 (--keep-padding keeps them). Clang links the modules (`-mlink-bitcode-file`); the definitions and globals are then
 put back in each source's own order, the sources interleaved by address (reorder()), and the module is compiled
