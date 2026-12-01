@@ -8,7 +8,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTrainUsableClass {
     u8 pad_0x0[0x1b8];
@@ -17,14 +17,14 @@ struct UnkTrainUsableClass {
 
 struct UnkTrainUsable {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x530];
     s32 side;  // 0x548
 };
 
 static inline UnkTrainUsableClass* GetTrainClass(UnkTrainUsable* self) {
-    UnkReflObject* object = self->object;
-    return object && fn_710009d50c(object->vf_0x0(), fn_7100a97794())
+    ReflectedObject* object = self->object;
+    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100a97794())
                ? reinterpret_cast<UnkTrainUsableClass*>(object)
                : nullptr;
 }

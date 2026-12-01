@@ -17,13 +17,13 @@ struct UnkScorpiusTunable_b44a2 {
 };
 
 f32 fn_710067fa34(void* self, UnkActor* actor) {
-    using base::reflection::UnkReflObject;
-    auto* ai = static_cast<UnkReflObject*>(actor->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_7100690c74()))
+    using base::reflection::ReflectedObject;
+    auto* ai = static_cast<ReflectedObject*>(actor->field_0x240);
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100690c74()))
         ai = nullptr;
     f32 second = 0.0f;
     f32 first = 0.0f;
-    using Get = void (*)(UnkReflObject*, f32*, f32*);
+    using Get = void (*)(ReflectedObject*, f32*, f32*);
     (*reinterpret_cast<Get**>(ai))[0x5e0 / 8](ai, &second, &first);
     f32 d = fn_7100d7c990(actor)->field_0x44 - first;
     f32 v = first < second ? -d : d;

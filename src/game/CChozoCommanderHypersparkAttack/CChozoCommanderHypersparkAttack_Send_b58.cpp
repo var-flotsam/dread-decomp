@@ -15,7 +15,7 @@ struct UnkHypersparkSendOwner_b58 {
     void* field_0x218;
     void* field_0x220;
     u8 pad_0x228[0x18];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
     u8 pad_0x248[0x50];
     void* field_0x298;
 };
@@ -28,8 +28,8 @@ struct UnkHypersparkSend_b58 {
 };
 
 void fn_710042cb8c(UnkHypersparkSend_b58* self) {
-    base::reflection::UnkReflObject* component = self->owner->field_0x240;
-    bool isCommander = component ? fn_710009d50c(component->vf_0x0(), fn_710044e708()) : false;
+    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+    bool isCommander = component ? fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) : false;
     UnkHypersparkSendOwner_b58* owner = self->owner;
     void* target = owner->field_0x220;
     void* a = owner->field_0x218;

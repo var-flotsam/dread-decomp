@@ -19,7 +19,7 @@
 #include <math.h>
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -51,7 +51,7 @@ struct alignas(8) UnkSplashDefType_l5f5c3c {
     u32 id;
 };
 
-struct UnkSplashCharClass_l5f5c3c : UnkReflObject {
+struct UnkSplashCharClass_l5f5c3c : ReflectedObject {
     u8 pad_0x8[0xcc];
     f32 field_0xd4;
 };
@@ -117,7 +117,7 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
     if (!movement)
         return;
     UnkSplashCharClass_l5f5c3c* charClass = movement->char_class;
-    if (!charClass || !fn_710009d50c(charClass->vf_0x0(), fn_71006035f4()))
+    if (!charClass || !fn_710009d50c(charClass->refl_GetDynamicClass(), fn_71006035f4()))
         return;
     movement->direction = direction;
     movement->vf_0x290(self->owner);

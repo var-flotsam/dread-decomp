@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLinked_l0dcab0;
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
@@ -31,7 +31,7 @@ u32 fn_710033dc00(void* component);
 extern const UnkMovementVec_71010d08d4 g_unk_7101649038 __attribute__((visibility("hidden")));
 
 // A collision object a contact refers to: its link at +0x18 and component at +0x30.
-struct UnkContactObject_l33d6e8 : UnkReflObject {
+struct UnkContactObject_l33d6e8 : ReflectedObject {
     u8 pad_0x8[0x10];
     UnkLinked_l0dcab0* link;  // 0x18
     u8 pad_0x20[0x10];
@@ -119,8 +119,8 @@ struct UnkSpeedBoosterTunable_l33d6e8 {
     f32 field_0x3c;
 };
 
-static inline bool IsA(UnkReflObject* object, const CClass* cls) {
-    return fn_710009d50c(object->vf_0x0(), cls);
+static inline bool IsA(ReflectedObject* object, const CClass* cls) {
+    return fn_710009d50c(object->refl_GetDynamicClass(), cls);
 }
 
 // How much the contact's normal points along the boost direction.

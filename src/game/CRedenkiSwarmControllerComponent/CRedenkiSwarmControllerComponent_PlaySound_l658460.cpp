@@ -5,6 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU32.h"
 #include "game/sound/UnkSoundHandle.h"
 #include "types.h"
@@ -14,8 +15,6 @@ using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
 struct UnkStrIdPathPair;
-
-UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
 using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);

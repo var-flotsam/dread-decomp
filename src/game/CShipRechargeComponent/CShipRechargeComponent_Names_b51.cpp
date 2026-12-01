@@ -12,7 +12,7 @@ using base::global::CRntString;
 
 struct UnkShipRechargeComponent_b51 {
     u8 unk_0x0[0x10];
-    base::reflection::UnkReflObject* charClass;  // 0x10
+    base::reflection::ReflectedObject* charClass;  // 0x10
     u8 unk_0x18[0x539 - 0x18];
     bool active;  // 0x539
 };
@@ -25,8 +25,8 @@ template <u32 Offset, CRntString (*Default)(UnkShipRechargeComponent_b51*)>
 static inline CRntString ShipRechargeName(UnkShipRechargeComponent_b51* self) {
     if (!self->active)
         return Default(self);
-    base::reflection::UnkReflObject* o = self->charClass;
-    char* cls = (o && fn_710009d50c(o->vf_0x0(), fn_7100a8ae5c())) ? reinterpret_cast<char*>(o) : nullptr;
+    base::reflection::ReflectedObject* o = self->charClass;
+    char* cls = (o && fn_710009d50c(o->refl_GetDynamicClass(), fn_7100a8ae5c())) ? reinterpret_cast<char*>(o) : nullptr;
     return *reinterpret_cast<const CRntString*>(cls + Offset);
 }
 

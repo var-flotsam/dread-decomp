@@ -28,7 +28,7 @@ using base::reflection::CClass;
 using base::reflection::CCollectionType;
 using base::reflection::CPointerType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -78,7 +78,7 @@ struct UnkLuaVisitor_lfbd670 {
 // Whether the type descriptor `type` is of the descriptor class `Class` gives.
 template <const CClass* (*Class)()>
 static inline bool IsKindOf(const char* type) {
-    const CType* t = reinterpret_cast<const UnkReflObject*>(type)->vf_0x0();
+    const CType* t = reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass();
     return fn_710009d50c(t, Class());
 }
 

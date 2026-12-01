@@ -6,7 +6,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int rand();
 
@@ -26,7 +26,7 @@ struct UnkScorpiusAttackChoice {
 
 struct UnkScorpiusBehavior {
     u8 pad_0x0[0x1a0];
-    UnkReflObject* current;  // 0x1a0, the action running
+    ReflectedObject* current;  // 0x1a0, the action running
 };
 
 struct UnkScorpiusOwner {
@@ -57,8 +57,8 @@ static inline bool Allows(const UnkScorpiusAttackNode* node, s32 attack) {
 s32 fn_71006966d0(UnkScorpiusAIComponent* self, UnkScorpiusAttackChoice* choice) {
     UnkScorpiusBehavior* behavior = self->owner->behavior;
     if (behavior) {
-        UnkReflObject* current = behavior->current;
-        if (current && fn_710009d50c(current->vf_0x0(), fn_710068aaf4()))
+        ReflectedObject* current = behavior->current;
+        if (current && fn_710009d50c(current->refl_GetDynamicClass(), fn_710068aaf4()))
             return 3;
     }
     UnkAnimationComponent* animation = self->owner->animation;

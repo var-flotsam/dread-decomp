@@ -7,7 +7,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAbility;
 struct UnkAbilitySet;
@@ -153,10 +153,10 @@ static_assert(__builtin_offsetof(UnkAttackComponent_l136bb4, callback) == 0x128,
 
 template <const CClass* (*Getter)()>
 static inline UnkHitAbility_l136bb4* CastAbility(UnkAbility* a) {
-    UnkReflObject* obj = reinterpret_cast<UnkReflObject*>(a);
+    ReflectedObject* obj = reinterpret_cast<ReflectedObject*>(a);
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), Getter()) ? reinterpret_cast<UnkHitAbility_l136bb4*>(obj) : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), Getter()) ? reinterpret_cast<UnkHitAbility_l136bb4*>(obj) : nullptr;
 }
 
 s32 fn_7101136bb4(UnkAttackComponent_l136bb4* self, UnkHitActor_l136bb4* actor, UnkHitInfo_l136bb4* info,

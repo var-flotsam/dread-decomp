@@ -12,7 +12,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEnergyGun_b52;
 u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self);
@@ -22,7 +22,7 @@ u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_b58* self);
 
 struct UnkSamusGunOwner_b58 {
     u8 pad_0x0[0x220];
-    UnkReflObject* field_0x220;
+    ReflectedObject* field_0x220;
 };
 
 struct UnkSamusGun_b58 {
@@ -33,8 +33,8 @@ struct UnkSamusGun_b58 {
 };
 
 void fn_710085a2f4(UnkSamusGun_b58* self, bool secondary) {
-    UnkReflObject* target = self->owner->field_0x220;
-    if (target && fn_710009d50c(target->vf_0x0(), fn_7100713bb0())) {
+    ReflectedObject* target = self->owner->field_0x220;
+    if (target && fn_710009d50c(target->refl_GetDynamicClass(), fn_7100713bb0())) {
         self->field_0x384 = 0;
         u64 hash = secondary ? CSamusGunComponent_GetSecondaryWeaponSelectKey(reinterpret_cast<UnkEnergyGun_b52*>(self))
                              : CSamusGunComponent_GetPrimaryWeaponKey(self);

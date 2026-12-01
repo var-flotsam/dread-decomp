@@ -12,7 +12,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBeamVec_ovb0138;
 struct UnkGrappleBeamPos_ovb0047;
@@ -98,14 +98,14 @@ struct UnkGrappleMachine_l818cf0 {
 };
 static_assert(__builtin_offsetof(UnkGrappleMachine_l818cf0, pending) == 0xa4, "UnkGrappleMachine_l818cf0 layout");
 
-struct UnkGrappleSamusAnimation_l818cf0 : UnkReflObject {
+struct UnkGrappleSamusAnimation_l818cf0 : ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
     u32 bone;  // 0x530
 };
 
 struct UnkGrappleOwner_l818cf0 {
     u8 pad_0x0[0x220];
-    UnkReflObject* animation;  // 0x220
+    ReflectedObject* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
     void* skeleton;  // 0x2b0
 };
@@ -133,9 +133,9 @@ void fn_7100818cf0(UnkGrappleBeam_l818cf0* self, f32 dt) {
     UnkVec3f dir(1.0f, 0.0f, 0.0f);
     UnkGrappleOwner_l818cf0* owner = self->link->owner;
     void* skeleton = owner->skeleton;
-    UnkReflObject* animation = owner->animation;
+    ReflectedObject* animation = owner->animation;
     u32 bone = 0;
-    if (animation && fn_710009d50c(animation->vf_0x0(), fn_7100713bb0()))
+    if (animation && fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         bone = static_cast<UnkGrappleSamusAnimation_l818cf0*>(animation)->bone;
     fn_710034f54c(skeleton, bone, reinterpret_cast<UnkBeamVec_ovb0138*>(&dir));
     self->aim = dir;

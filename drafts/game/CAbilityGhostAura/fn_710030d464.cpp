@@ -76,7 +76,7 @@ struct UnkRayQuery_l30d464 {
 };
 static_assert(sizeof(UnkRayQuery_l30d464) == 0xa0, "query");
 
-struct UnkHitComponent_l30d464 : base::reflection::UnkReflObject {
+struct UnkHitComponent_l30d464 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* entity;  // 0x30
 };
@@ -129,10 +129,10 @@ bool fn_710030d464(void* self, UnkShape* shape, const UnkVec3f* from, const UnkV
                 UnkHitTarget_l30d464* target = handle->target;
                 if (target && target->component) {
                     UnkHitComponent_l30d464* component = target->component;
-                    if (fn_710009d50c(component->vf_0x0(), fn_7100ca0484())) {
+                    if (fn_710009d50c(component->refl_GetDynamicClass(), fn_7100ca0484())) {
                         along += -100.0f;
                     } else if ((target->vf_0x58() & 0x10000) || target->field_0x20 == g_unk_71726af4b8) {
-                        if (!fn_710009d50c(component->vf_0x0(), fn_71010c23d0()) || !component->entity)
+                        if (!fn_710009d50c(component->refl_GetDynamicClass(), fn_71010c23d0()) || !component->entity)
                             return false;
                         if (!base::reflection::refl_FindTyped<UnkRefl_fn_710030d850>(component->entity))
                             return false;

@@ -181,7 +181,6 @@ void fn_71000887a8(UnkRegistry_0x70* self, const CStrId& name);
 void fn_7100087800(UnkRegistry_0x70* self);
 // The pack sets object (0x1348 bytes, base/file/UnkFileDevice.h): its pack manager and the pack
 // set table it loads.
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 void fn_71000895c8(UnkFileDevice* self, UnkDevice* packs);
 bool fn_7100089c1c(UnkFileDevice* self, const CFilePathStrId& path);
 // Loads the cache's file table; mounts a pack.

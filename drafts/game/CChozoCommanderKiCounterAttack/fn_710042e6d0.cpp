@@ -10,7 +10,7 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkHypersparkAttack3_ovb0023;
 bool fn_710042bb38(UnkHypersparkAttack3_ovb0023* self);
@@ -36,7 +36,7 @@ struct UnkKiCounter_l42e6d0 {
     UnkKiCounterTunables_l42e6d0* field_0x50;
 };
 
-struct UnkCommanderClass_l42e6d0 : UnkReflObject {
+struct UnkCommanderClass_l42e6d0 : ReflectedObject {
     u8 pad_0x8[0x15a8];
     f32 field_0x15b0;  // the health threshold
     u8 pad_0x15b4[0x8];
@@ -44,9 +44,9 @@ struct UnkCommanderClass_l42e6d0 : UnkReflObject {
 };
 static_assert(__builtin_offsetof(UnkCommanderClass_l42e6d0, field_0x15bc) == 0x15bc, "layout");
 
-struct UnkCommanderAI_l42e6d0 : UnkReflObject {
+struct UnkCommanderAI_l42e6d0 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* field_0x10;  // the character class component
+    ReflectedObject* field_0x10;  // the character class component
     u8 pad_0x18[0x15cee];
     bool field_0x15d06;  // ready
     u8 pad_0x15d07;
@@ -92,14 +92,14 @@ bool fn_710042e6d0(UnkKiCounter_l42e6d0* self) {
     if (!fn_710042bb38(reinterpret_cast<UnkHypersparkAttack3_ovb0023*>(self)))
         return false;
 
-    auto* component = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    auto* commander = component && fn_710009d50c(component->vf_0x0(), fn_710044e708())
+    auto* component = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    auto* commander = component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708())
                           ? static_cast<UnkCommanderAI_l42e6d0*>(component)
                           : nullptr;
     UnkCommanderClass_l42e6d0* cls = nullptr;
     if (commander) {
-        UnkReflObject* charClass = commander->field_0x10;
-        cls = charClass && fn_710009d50c(charClass->vf_0x0(), fn_710044d0c0())
+        ReflectedObject* charClass = commander->field_0x10;
+        cls = charClass && fn_710009d50c(charClass->refl_GetDynamicClass(), fn_710044d0c0())
                   ? static_cast<UnkCommanderClass_l42e6d0*>(charClass)
                   : nullptr;
     }

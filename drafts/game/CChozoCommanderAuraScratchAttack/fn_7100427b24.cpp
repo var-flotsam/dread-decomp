@@ -12,7 +12,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/game/CChozoCommanderHypersparkAttack/CChozoCommanderHypersparkAttack_Aim_ovb0023.cpp declares it.
 struct UnkHypersparkAttack3_ovb0023;
@@ -24,7 +24,7 @@ bool fn_7100453d84(const UnkUnit665Object* self);
 
 struct UnkSphereEntry {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkSphereList {
@@ -32,9 +32,9 @@ struct UnkSphereList {
     u32 count;
 };
 
-struct UnkScratchCommanderAI_l427b24 : UnkReflObject {
+struct UnkScratchCommanderAI_l427b24 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* tunables;  // 0x10
+    ReflectedObject* tunables;  // 0x10
     u8 pad_0x18[0x15ed0 - 0x18];
     bool flag;  // 0x15ed0
 };
@@ -49,8 +49,8 @@ struct UnkScratchRequest_l427b24 {
 };
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline UnkReflObject* Cast(UnkReflObject* p) {
-    return fn_710009d50c(p->vf_0x0(), Getter()) ? p : nullptr;
+static inline ReflectedObject* Cast(ReflectedObject* p) {
+    return fn_710009d50c(p->refl_GetDynamicClass(), Getter()) ? p : nullptr;
 }
 
 // Whether no sentence sphere is among the tracked entries.
@@ -62,8 +62,8 @@ static inline bool NoSentenceSphere() {
         UnkSphereEntry** end = it + list->count;
         do {
             UnkSphereEntry* entry = *it;
-            UnkReflObject* object = entry ? entry->object : nullptr;
-            UnkReflObject* sphere = object ? Cast<fn_710045b404>(object) : nullptr;
+            ReflectedObject* object = entry ? entry->object : nullptr;
+            ReflectedObject* sphere = object ? Cast<fn_710045b404>(object) : nullptr;
             if (sphere)
                 none = false;
             ++it;
@@ -75,7 +75,7 @@ static inline bool NoSentenceSphere() {
 bool fn_7100427b24(CAttack* self, UnkScratchRequest_l427b24* request) {
     if (!fn_710042bb38(reinterpret_cast<UnkHypersparkAttack3_ovb0023*>(self)) || !NoSentenceSphere())
         return false;
-    UnkReflObject* object = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
     if (!object || !Cast<fn_710044e708>(object))
         return true;
     auto* ai = static_cast<UnkScratchCommanderAI_l427b24*>(object);

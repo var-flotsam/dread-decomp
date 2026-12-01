@@ -38,7 +38,7 @@ struct UnkGrabList_l54cff8 {
     }
 };
 
-struct UnkGrabHolder_l54cff8 : base::reflection::UnkReflObject {
+struct UnkGrabHolder_l54cff8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x50];
     UnkGrabList_l54cff8 grabs;  // 0x58
 };
@@ -84,7 +84,7 @@ void fn_710054cff8(UnkEmmyAI_l54cff8* self, f32 dt) {
     UnkGrabHolder_l54cff8* holder = slot->holder;
     if (!holder)
         return;
-    if (!fn_710009d50c(holder->vf_0x0(), fn_7100790104()))
+    if (!fn_710009d50c(holder->refl_GetDynamicClass(), fn_7100790104()))
         return;
 
     // While the owner moves in state 4 or 3, the entry before the last one; otherwise the last.

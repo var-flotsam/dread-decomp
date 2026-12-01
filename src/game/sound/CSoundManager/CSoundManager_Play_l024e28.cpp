@@ -26,7 +26,7 @@ struct UnkSoundDef;
 struct UnkAudioPreset_b0038;
 
 // The audio preset a sound source refers to (sound::CAudioPreset).
-struct UnkAudioPreset_l024e28 : base::reflection::UnkReflObject {
+struct UnkAudioPreset_l024e28 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x56c];
     u32 field_0x574;
     u8 pad_0x578[0x30];
@@ -63,7 +63,7 @@ UnkSoundHandle CSoundManager_PlayPresetFromIdPath(UnkDropTarget* self, const Unk
     UnkAudioPreset_l024e28* preset = nullptr;
     if (source->id.data != &g_string_pool->empty && source->path.data != &g_file_path_pool->empty) {
         preset = source->preset;
-        if (preset && !fn_710009d50c(preset->vf_0x0(), fn_710102df18()))
+        if (preset && !fn_710009d50c(preset->refl_GetDynamicClass(), fn_710102df18()))
             preset = nullptr;
     }
     if (!fn_710102423c(self, reinterpret_cast<UnkAudioPreset_b0038*>(preset)))

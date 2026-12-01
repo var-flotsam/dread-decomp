@@ -8,7 +8,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkObsydomithonAttack : UnkAttackBase {
     u8 pad_0x20[0x10];
@@ -21,21 +21,21 @@ struct UnkObsydomithonAttack : UnkAttackBase {
     bool field_0x61;
 };
 
-static inline bool IsObsydomithonAI(UnkReflObject* ai) {
-    return ai && fn_710009d50c(ai->vf_0x0(), fn_710062c51c());
+static inline bool IsObsydomithonAI(ReflectedObject* ai) {
+    return ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710062c51c());
 }
 
-static inline char* AsObsydomithonAI(UnkReflObject* ai) {
+static inline char* AsObsydomithonAI(ReflectedObject* ai) {
     return reinterpret_cast<char*>(IsObsydomithonAI(ai) ? ai : nullptr);
 }
 
-struct UnkObsydomithonAIComponent_710062a768 : UnkReflObject {
+struct UnkObsydomithonAIComponent_710062a768 : ReflectedObject {
     u8 pad_0x8[0x14794];
     u32 field_0x1479c;  // 0x1479c
     u32 field_0x147a0;  // 0x147a0
 };
 
-static inline UnkObsydomithonAIComponent_710062a768* CastToObsydomithonAI(UnkReflObject* ai) {
+static inline UnkObsydomithonAIComponent_710062a768* CastToObsydomithonAI(ReflectedObject* ai) {
     return static_cast<UnkObsydomithonAIComponent_710062a768*>(IsObsydomithonAI(ai) ? ai : nullptr);
 }
 
@@ -50,9 +50,9 @@ void fn_710062a768(UnkObsydomithonAttack* self) {
     self->field_0x58 = -1.0f;
     self->field_0x5c = -1.0f;
     self->field_0x61 = false;
-    if (IsObsydomithonAI(static_cast<UnkReflObject*>(self->field_0x8->field_0x240))) {
+    if (IsObsydomithonAI(static_cast<ReflectedObject*>(self->field_0x8->field_0x240))) {
         UnkObsydomithonAIComponent_710062a768* ai =
-            CastToObsydomithonAI(static_cast<UnkReflObject*>(self->field_0x8->field_0x240));
+            CastToObsydomithonAI(static_cast<ReflectedObject*>(self->field_0x8->field_0x240));
         ai->field_0x1479c = 0;
         ai->field_0x147a0 = 0;
     }

@@ -19,7 +19,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkWindTunnelEnd_ovb0265;
 struct UnkCooldownXBossAttack_b62a2;
@@ -48,16 +48,16 @@ void fn_71004cc42c(UnkWindTunnelEnd_ovb0265* self) {
     fn_71004c196c(reinterpret_cast<UnkCooldownXBossAttack_b62a2*>(self));
     fn_7100f0e238(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, false);
     fn_71004cbaa8(self);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318()))
         fn_71004d432c(reinterpret_cast<UnkCooldownAI_ovb0265*>(ai), 0);
     if (UnkCollisionContainer* container = self->owner->field_0x2a0) {
         if (UnkCollisionObject* object = fn_71008640a4(container, &g_unk_71726d8108))
             fn_7100d35a98(reinterpret_cast<UnkEntry*>(object), false);
     }
     fn_71004cbc28(self);
-    ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
+    ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004cf318())) {
         fn_71004d1fb0(reinterpret_cast<UnkCooldownAI_ovb0265*>(ai));
         reinterpret_cast<UnkWindTunnelFlag*>(&g_unk_7172790a08)->field_0x40 = 1.0f;
     }

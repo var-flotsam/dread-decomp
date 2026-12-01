@@ -11,18 +11,18 @@ extern __attribute__((visibility("hidden"))) u64 g_unk_71726d8720;
 extern __attribute__((visibility("hidden"))) u64 g_unk_71726d8728;
 extern __attribute__((visibility("hidden"))) u64 g_unk_71726d8730;
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkLayerNode;
 
 struct UnkNodeMap_l4d1b38 {
     u8 pad_0x0[0x78];
-    UnkReflObject** values;  // 0x78
+    ReflectedObject** values;  // 0x78
     u64* keys;               // 0x80
     u32 count;               // 0x88
 
-    UnkReflObject** End() { return &values[count]; }
-    UnkReflObject** Find(const u64& key) {
+    ReflectedObject** End() { return &values[count]; }
+    ReflectedObject** Find(const u64& key) {
         u64 i = 0;
         for (; i != count; ++i)
             if (keys[i] == key)
@@ -47,19 +47,19 @@ struct UnkCooldownAI_l4d1b38 {
 };
 
 // The anim-tree node with this key, or null when there is none.
-static inline UnkReflObject* FindNode(UnkTree_l4d1b38* tree, u64 key) {
+static inline ReflectedObject* FindNode(UnkTree_l4d1b38* tree, u64 key) {
     UnkNodeMap_l4d1b38* map = tree->map;
-    UnkReflObject** it = map->Find(key);
+    ReflectedObject** it = map->Find(key);
     if (it == map->End())
         return nullptr;
-    UnkReflObject* node = *it;
-    if (node && !fn_710009d50c(node->vf_0x0(), fn_71002df4ec()))
+    ReflectedObject* node = *it;
+    if (node && !fn_710009d50c(node->refl_GetDynamicClass(), fn_71002df4ec()))
         return nullptr;
     return node;
 }
 
-static inline void SetLayer(UnkReflObject* node, bool enable) {
-    if (node && fn_710009d50c(node->vf_0x0(), fn_71002e43a4()))
+static inline void SetLayer(ReflectedObject* node, bool enable) {
+    if (node && fn_710009d50c(node->refl_GetDynamicClass(), fn_71002e43a4()))
         fn_71002e465c(reinterpret_cast<UnkLayerNode*>(node), enable ? 1.0f : 0.0f);
 }
 
@@ -71,10 +71,10 @@ void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* p, bool enable) {
     UnkTree_l4d1b38* tree = self->owner->tree;
     if (!tree)
         return;
-    UnkReflObject* first = FindNode(tree, g_unk_71726d8718);
-    UnkReflObject* second = FindNode(tree, g_unk_71726d8720);
-    UnkReflObject* third = FindNode(tree, g_unk_71726d8728);
-    UnkReflObject* fourth = FindNode(tree, g_unk_71726d8730);
+    ReflectedObject* first = FindNode(tree, g_unk_71726d8718);
+    ReflectedObject* second = FindNode(tree, g_unk_71726d8720);
+    ReflectedObject* third = FindNode(tree, g_unk_71726d8728);
+    ReflectedObject* fourth = FindNode(tree, g_unk_71726d8730);
     SetLayer(first, enable);
     SetLayer(second, enable);
     SetLayer(third, enable);

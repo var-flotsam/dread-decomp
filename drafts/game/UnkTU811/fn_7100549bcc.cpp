@@ -23,7 +23,7 @@ bool fn_7100daaae0(UnkManager_71726af468* self, bool flag);
 
 struct UnkGroupLink_l549bcc {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;  // 0x10
+    base::reflection::ReflectedObject* object;  // 0x10
 };
 
 struct UnkGroupSlot_l549bcc {
@@ -152,9 +152,9 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
     move = Movement(target);
     UnkMoveState_l549bcc* hang = FindState(move, 6);
     if (hang && move->current == hang && hang->group && hang->group->link) {
-        base::reflection::UnkReflObject* group = hang->group->link->object;
+        base::reflection::ReflectedObject* group = hang->group->link->object;
         if (group)
-            free = !fn_710009d50c(group->vf_0x0(), fn_7100ca0484());
+            free = !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484());
     }
     if (!free)
         return false;

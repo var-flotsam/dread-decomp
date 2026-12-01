@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 
 struct UnkShakernautAI_l6a4260 {
@@ -31,8 +31,8 @@ const CStrId* fn_71006a4260(UnkShakernautAttack_l6a4260* self) {
                              0xf4061ff25a2163d6));
     const CStrId* result;
     if (id == g_unk_7172705848) {
-        UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-        UnkShakernautAI_l6a4260* shakernaut = fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4())
+        ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+        UnkShakernautAI_l6a4260* shakernaut = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4())
                                                   ? reinterpret_cast<UnkShakernautAI_l6a4260*>(ai)
                                                   : nullptr;
         f32 along = shakernaut->facing_x * 1.0f + shakernaut->facing_y * 0.0f;

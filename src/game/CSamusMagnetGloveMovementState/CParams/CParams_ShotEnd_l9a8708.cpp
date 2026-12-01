@@ -38,8 +38,8 @@ struct UnkMagnetParams_l9a8708 {
 static bool HyperBeamReady(UnkMagnetGun_l9a8708* gun) {
     if (!(*fn_71008407fc(reinterpret_cast<UnkGunComponent*>(gun)) == GameManagerIdTable().field_0x1848))
         return false;
-    auto* beam = static_cast<base::reflection::UnkReflObject*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(gun)));
-    if (beam && !fn_710009d50c(beam->vf_0x0(), fn_71008424e8()))
+    auto* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(reinterpret_cast<UnkComponent_710035131c*>(gun)));
+    if (beam && !fn_710009d50c(beam->refl_GetDynamicClass(), fn_71008424e8()))
         beam = nullptr;
     return fn_7100845fac(beam);
 }
@@ -51,8 +51,8 @@ static inline void Send(void* animation, u64 hash, base::reflection::UnkReflType
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, &g_unk_7172769740, mask);
 }
 
-void fn_71009a8708(UnkMagnetParams_l9a8708* self, base::reflection::UnkReflObject* event) {
-    if (!fn_710009d50c(event->vf_0x0(), fn_7100cb0528()))
+void fn_71009a8708(UnkMagnetParams_l9a8708* self, base::reflection::ReflectedObject* event) {
+    if (!fn_710009d50c(event->refl_GetDynamicClass(), fn_7100cb0528()))
         return;
     UnkMagnetGun_l9a8708* gun = self->owner->gun;
     if (!gun)

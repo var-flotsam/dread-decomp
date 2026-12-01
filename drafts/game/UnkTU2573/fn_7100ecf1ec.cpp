@@ -10,7 +10,7 @@
 
 #include <stdlib.h>
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 static const u32 kInvalidTargetId = 0x80000000;
 
@@ -25,7 +25,7 @@ struct UnkTU2573KeyRef {
 
 struct UnkTU2573Actor {
     u8 pad_0x0[0x2a0];
-    UnkReflObject* collision;  // 0x2a0
+    ReflectedObject* collision;  // 0x2a0
 };
 
 // A counted reference held for the length of a scope.
@@ -67,7 +67,7 @@ struct UnkTU2573TargetList {
     base::global::CRntVector<UnkTU2573TargetEntry> targets;  // 0xf8
 };
 
-u32 fn_710086427c(UnkReflObject* collision, void* key);
+u32 fn_710086427c(ReflectedObject* collision, void* key);
 
 // Ids match when equal, or when the stored one is the negated form of the wanted one.
 static inline bool IsSameTargetId(s32 wanted, s32 stored) {
@@ -83,8 +83,8 @@ bool fn_7100ecf1ec(UnkTU2573TargetList* self, UnkTU2573Actor* actor, UnkTU2573Ke
 
     u32 id = kInvalidTargetId;
     if (actor != nullptr) {
-        UnkReflObject* collision = actor->collision;
-        if (collision != nullptr && fn_710009d50c(collision->vf_0x0(), fn_7100723914())) {
+        ReflectedObject* collision = actor->collision;
+        if (collision != nullptr && fn_710009d50c(collision->refl_GetDynamicClass(), fn_7100723914())) {
             UnkTU2573Key* key = keyRef->key;
             id = fn_710086427c(collision, key ? key->field_0x10 : nullptr);
         }

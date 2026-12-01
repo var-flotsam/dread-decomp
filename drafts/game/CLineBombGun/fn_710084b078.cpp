@@ -20,13 +20,13 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkInventory;
 
 struct UnkFanBombEntry_ovb0122 {
     u8 pad_0x0[0x10];
-    UnkReflObject* movement;  // 0x10
+    ReflectedObject* movement;  // 0x10
 };
 
 struct UnkFanBombList_ovb0122 {
@@ -70,8 +70,8 @@ static inline UnkSubAreaGuiCache* GuiCache_l84b078() {
 }
 
 // Whether a live line bomb has not yet settled (unset, or its value at +0x498 under 0.2).
-static inline bool BombSettling(UnkReflObject* movement) {
-    if (!movement || !fn_710009d50c(movement->vf_0x0(), fn_7100aac8cc()))
+static inline bool BombSettling(ReflectedObject* movement) {
+    if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100aac8cc()))
         return false;
     UnkLineBombMovement_l84b078* bomb = reinterpret_cast<UnkLineBombMovement_l84b078*>(movement);
     return !bomb->field_0x488 || bomb->field_0x498 < 0.2f;

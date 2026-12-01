@@ -112,8 +112,8 @@ static UnkGrappleGun_l9b0d24* GrappleGun(UnkSamusOwner_l9b0d24* owner) {
     UnkComponent_710035131c* c = owner->field_0x2a8;
     if (!c)
         return nullptr;
-    auto* obj = static_cast<base::reflection::UnkReflObject*>(fn_710083cd30(c));
-    if (!obj || !fn_710009d50c(obj->vf_0x0(), fn_7100832034()))
+    auto* obj = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(c));
+    if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100832034()))
         return nullptr;
     return reinterpret_cast<UnkGrappleGun_l9b0d24*>(obj);
 }

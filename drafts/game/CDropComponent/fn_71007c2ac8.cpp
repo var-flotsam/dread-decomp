@@ -15,7 +15,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec3;
 
@@ -25,7 +25,7 @@ extern f32 g_unk_7101a715b8;
 // What fn_71004dad10 returns for the actor: its drop component is at +0x10.
 struct UnkDropRecord_l7c2ac8 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 // The drop component as far as this function reads it.
@@ -77,8 +77,8 @@ static inline CVector3D Negated(const CVector3D& v) {
 }
 
 static inline bool IsDoorShield(UnkActor* actor) {
-    UnkReflObject* life = static_cast<UnkReflObject*>(actor->field_0x1b8);
-    return life && fn_710009d50c(life->vf_0x0(), fn_71008ddcf0());
+    ReflectedObject* life = static_cast<ReflectedObject*>(actor->field_0x1b8);
+    return life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71008ddcf0());
 }
 
 // The way the actor faces: a door shield looks along its negated x axis, anything else along z.
@@ -132,9 +132,9 @@ void fn_71007c2ac8(UnkActor* self, UnkDropParams_l7c2ac8* params, s32* blocked) 
     bool hasFacing = false;
     CVector2D facing;
     UnkDropRecord_l7c2ac8* record = reinterpret_cast<UnkDropRecord_l7c2ac8*>(fn_71004dad10(self));
-    UnkReflObject* component;
+    ReflectedObject* component;
     if (record && (component = record->component) &&
-        fn_710009d50c(component->vf_0x0(), fn_71007be344())) {
+        fn_710009d50c(component->refl_GetDynamicClass(), fn_71007be344())) {
         UnkDropComponent_l7c2ac8* drop = reinterpret_cast<UnkDropComponent_l7c2ac8*>(component);
         facing.x = 0.0f;
         facing.y = 0.0f;

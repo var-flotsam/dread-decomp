@@ -16,7 +16,7 @@
 #include "game/UnkXParasiteAI.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkChozoWarriorAI_l498ff0;
 void fn_7100498ff0(UnkChozoWarriorAI_l498ff0*);
@@ -57,8 +57,8 @@ void fn_710048e5b4(UnkChozoWarriorAI_l498ff0* self) {
         if (!handle)
             continue;
         ++handle->ref_count;
-        UnkReflObject* target = reinterpret_cast<UnkReflObject*>(handle->target);
-        if (target && fn_710009d50c(target->vf_0x0(), fn_71006e5f28())) {
+        ReflectedObject* target = reinterpret_cast<ReflectedObject*>(handle->target);
+        if (target && fn_710009d50c(target->refl_GetDynamicClass(), fn_71006e5f28())) {
             UnkXParasiteAI* parasite = reinterpret_cast<UnkXParasiteAI*>(target);
             SetParasiteState(parasite, 6, 1.5f);
             parasite->field_0x146e9 = true;

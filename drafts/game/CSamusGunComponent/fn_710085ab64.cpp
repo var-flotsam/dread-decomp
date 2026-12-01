@@ -16,7 +16,7 @@
 
 #include <new>
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
@@ -73,7 +73,7 @@ struct UnkColliderVtable_l85ab64 {
 struct UnkCollider_l85ab64 {
     UnkColliderVtable_l85ab64* vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkShotRef_l85ab64 {
@@ -106,10 +106,10 @@ struct UnkActor_l85ab64 {
     u8 pad_0x0[0x1b8];
     UnkDamageTarget_l85ab64* damage_target;  // 0x1b8
     u8 pad_0x1c0[0x2a0 - 0x1c0];
-    UnkReflObject* collision;  // 0x2a0
+    ReflectedObject* collision;  // 0x2a0
 };
 
-struct UnkCollisionComponent_l85ab64 : UnkReflObject {
+struct UnkCollisionComponent_l85ab64 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkActor_l85ab64* owner;  // 0x30
 };
@@ -233,8 +233,8 @@ static inline s32 FilterHeldHit(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* act
     // The cast is read through even when it fails, as in the original.
     UnkActor_l85ab64* hitOwner = nullptr;
     if (collider) {
-        UnkReflObject* component = collider->component;
-        hitOwner = (fn_710009d50c(component->vf_0x0(), fn_710085fc44())
+        ReflectedObject* component = collider->component;
+        hitOwner = (fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())
                         ? static_cast<UnkCollisionComponent_l85ab64*>(component)
                         : nullptr)
                        ->owner;
@@ -244,7 +244,7 @@ static inline s32 FilterHeldHit(UnkSamusGun_l85ab64* self, UnkActor_l85ab64* act
 
     UnkHandleRef_l85ab64 handle(actor ? fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)) : nullptr);
     f32 now = g_unk_7101d47310->field_0x2444;
-    if (actor && actor->collision && fn_710009d50c(actor->collision->vf_0x0(), fn_7100723914()))
+    if (actor && actor->collision && fn_710009d50c(actor->collision->refl_GetDynamicClass(), fn_7100723914()))
         return 0;
     for (UnkShotRecord_l85ab64& record : self->records) {
         if (IsRepeat(self, record, handle.handle, now))

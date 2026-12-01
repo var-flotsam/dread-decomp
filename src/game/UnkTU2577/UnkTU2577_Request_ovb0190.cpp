@@ -32,7 +32,6 @@ struct UnkIdSet {
 };
 
 struct UnkSubAreaRecord_0x188;
-void fn_7100faa3d8(UnkSubAreaRecord_0x188* self);
 struct UnkSubAreaRecord_0x188 {
     u8 data[0x188];
     ~UnkSubAreaRecord_0x188() { fn_7100faa3d8(this); }
@@ -75,7 +74,6 @@ struct UnkSubAreaEntityList_b190 {
 bool fn_7100fad994(UnkSubareaIdLists* self, const CStrId* id);
 void fn_7100faa9ec(UnkSubAreaRecord_0x188* self, UnkSubArea* area);
 void fn_7100fad0bc(UnkSubAreaRecord_0x188* self, const CStrId* id, bool flag, bool other);
-void fn_7100ee6884(CSubAreaManager* self);
 
 void fn_7100ee4704(CSubAreaManager* self_, const UnkPoppedRequest* request_, bool a, bool b) {
     UnkSubAreaMgr_b190_ee4704* self = reinterpret_cast<UnkSubAreaMgr_b190_ee4704*>(self_);

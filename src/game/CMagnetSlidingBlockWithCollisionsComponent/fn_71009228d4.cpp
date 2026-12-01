@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -30,14 +30,14 @@ struct UnkBody_l9228d4 {
     void* attached;  // 0x200
 };
 
-struct UnkCollision_l9228d4 : UnkReflObject {
+struct UnkCollision_l9228d4 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkBody_l9228d4* body;  // 0x30
 };
 
 struct UnkHolder_l9228d4 {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkOwner_l9228d4 {
@@ -60,8 +60,8 @@ static_assert(__builtin_offsetof(UnkNearest_l9228d4, ignored) == 0x88, "layout")
 static inline f32 Sign_l9228d4(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
 static inline bool IsExcluded(const UnkNearest_l9228d4* self, const UnkAimTarget* target) {
-    UnkReflObject* object = static_cast<UnkOwner_l9228d4*>(target->slot.ptr)->holder->object;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_710085fc44())) {
+    ReflectedObject* object = static_cast<UnkOwner_l9228d4*>(target->slot.ptr)->holder->object;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44())) {
         UnkBody_l9228d4* body = static_cast<UnkCollision_l9228d4*>(object)->body;
         return body && (body == self->ignored || body->attached);
     }

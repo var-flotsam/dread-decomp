@@ -20,7 +20,7 @@
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEmmyChaseAction3_ovb0001;
 bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self);
@@ -34,9 +34,9 @@ extern char g_unk_71726df1a0[];
 extern UnkPropertyName g_unk_71726df1b8;
 
 // The EMMY's AI component (CEmmyAIComponent).
-struct UnkEmmyAI_l512e60 : UnkReflObject {
+struct UnkEmmyAI_l512e60 : ReflectedObject {
     u8 pad_0x8[0x8];
-    UnkReflObject* char_class;  // 0x10
+    ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x1260 - 0x18];
     CBlackboard blackboard;  // 0x1260
     u8 pad_0x1350[0x146c8 - 0x1350];
@@ -117,7 +117,7 @@ static inline UnkCentralUnit_l512e60* CentralUnit() {
 // The AI and its character class component, both null without an AI.
 struct UnkChaseParts_l512e60 {
     UnkEmmyAI_l512e60* ai;
-    UnkReflObject* char_class;
+    ReflectedObject* char_class;
 };
 
 static inline UnkChaseParts_l512e60 Parts(UnkEmmyAI_l512e60* emmy) {
@@ -125,8 +125,8 @@ static inline UnkChaseParts_l512e60 Parts(UnkEmmyAI_l512e60* emmy) {
     if (!emmy)
         return parts;
     parts.ai = emmy;
-    UnkReflObject* char_class = emmy->char_class;
-    if (char_class && fn_710009d50c(char_class->vf_0x0(), fn_710051e010()))
+    ReflectedObject* char_class = emmy->char_class;
+    if (char_class && fn_710009d50c(char_class->refl_GetDynamicClass(), fn_710051e010()))
         parts.char_class = char_class;
     return parts;
 }
@@ -134,11 +134,11 @@ static inline UnkChaseParts_l512e60 Parts(UnkEmmyAI_l512e60* emmy) {
 s32 fn_7100512e60(UnkEmmyChaseAction_l512e60* self, f32 dt) {
     // The AI component's blackboard is reached through the cast's own result.
     UnkEmmyAI_l512e60* emmy = static_cast<UnkEmmyAI_l512e60*>(self->owner->field_0x240);
-    if (emmy && !fn_710009d50c(emmy->vf_0x0(), fn_710053b934()))
+    if (emmy && !fn_710009d50c(emmy->refl_GetDynamicClass(), fn_710053b934()))
         emmy = nullptr;
     UnkChaseParts_l512e60 parts = Parts(emmy);
     UnkEmmyAI_l512e60* ai = parts.ai;
-    UnkReflObject* char_class = parts.char_class;
+    ReflectedObject* char_class = parts.char_class;
 
     if (fn_7100d7bea0(self->owner, 1)) {
         self->field_0x58 = 0.0f;
@@ -171,7 +171,7 @@ s32 fn_7100512e60(UnkEmmyChaseAction_l512e60* self, f32 dt) {
         UnkChaseTargetInfo_l512e60* info = reinterpret_cast<UnkChaseTarget_l512e60*>(target)->info;
         if (info && !info->field_0x7b9) {
             UnkCentralState_l512e60* state = CentralUnit()->state;
-            if ((state && (state->id == 2 || state->id == 6)) || fn_710009d50c(ai->vf_0x0(), fn_71004fa488()))
+            if ((state && (state->id == 2 || state->id == 6)) || fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004fa488()))
                 fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(ai), 2, target, in_view);
         }
     }

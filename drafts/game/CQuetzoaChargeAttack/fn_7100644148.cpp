@@ -89,9 +89,9 @@ void fn_7100644148(UnkQuetzoaChargeAttack_l644148* self, f32 dt) {
     UnkActor* owner = self->owner;
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     void* nav = owner->field_0x298;
-    base::reflection::UnkReflObject* component =
-        static_cast<base::reflection::UnkReflObject*>(owner->field_0x240);
-    bool isQuetzoa = component && fn_710009d50c(component->vf_0x0(), fn_7100649630());
+    base::reflection::ReflectedObject* component =
+        static_cast<base::reflection::ReflectedObject*>(owner->field_0x240);
+    bool isQuetzoa = component && fn_710009d50c(component->refl_GetDynamicClass(), fn_7100649630());
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!anim || !nav || !isQuetzoa || !target)
         return;

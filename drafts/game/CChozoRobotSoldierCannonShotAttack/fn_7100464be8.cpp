@@ -186,14 +186,14 @@ struct UnkCannonShotAttack_l464be8 {
     UnkCannonOwner_l464be8* owner;  // 0x8
 };
 
-struct UnkCannonCollider_l464be8 : base::reflection::UnkReflObject {
+struct UnkCannonCollider_l464be8 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     UnkActor* actor;  // 0x30
 };
 
 struct UnkCannonHitEntity_l464be8 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* component;  // 0x10
+    base::reflection::ReflectedObject* component;  // 0x10
 };
 
 struct UnkCannonHitObject_l464be8 {
@@ -264,8 +264,8 @@ bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, C
             UnkActor* hit = nullptr;
             UnkCannonHitObject_l464be8* object = reinterpret_cast<UnkCannonHitObject_l464be8*>(query.hit.object.ptr);
             if (object && object->entity) {
-                base::reflection::UnkReflObject* component = object->entity->component;
-                if (component && fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+                base::reflection::ReflectedObject* component = object->entity->component;
+                if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
                     hit = static_cast<UnkCannonCollider_l464be8*>(component)->actor;
             }
             blocked = hit != actor;

@@ -64,8 +64,8 @@ struct UnkMinimapIcon_le3c9d0 {
 
 template <const base::reflection::CClass* (*GetClass)()>
 static inline bool IsA(UnkIconComponent_le3c9d0* self) {
-    auto* obj = reinterpret_cast<base::reflection::UnkReflObject*>(self);
-    return fn_710009d50c(obj->vf_0x0(), GetClass());
+    auto* obj = reinterpret_cast<base::reflection::ReflectedObject*>(self);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), GetClass());
 }
 
 void fn_7100e3c9d0(UnkIconComponent_le3c9d0* self, UnkMinimapIcon_le3c9d0* icon) {

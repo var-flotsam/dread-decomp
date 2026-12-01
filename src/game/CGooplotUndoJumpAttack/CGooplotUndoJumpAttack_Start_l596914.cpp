@@ -16,7 +16,7 @@
 #include "types.h"
 
 struct UnkGooplotJump_ovb0123;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 UnkVec3f fn_710059b7ec(void* ai);
 
 // The string id of the angle value, reached PC-relative.
@@ -69,7 +69,7 @@ void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80),
                                 *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71726e7170), angle);
 
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710059e014()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710059e014()))
         fn_710059f058(ai);
 }

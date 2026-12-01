@@ -21,7 +21,7 @@ using base::global::CRntFile;
 using base::global::CRntString;
 using base::reflection::CEnumType;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 
 struct UnkFlagsetType_b0068;
@@ -38,7 +38,7 @@ void fn_7100099960(const CEnumType* self, const UnkReflFieldObject* obj, s32 val
 // A reflected field as read here: its type.
 struct UnkReadField {
     u8 pad_0x0[0x10];
-    UnkReflObject* type;  // +0x10
+    ReflectedObject* type;  // +0x10
 };
 
 // An object or a value with its type, as the field setter takes them.
@@ -53,29 +53,29 @@ inline bool SetField(UnkReadField* field, const UnkReadRef* obj, UnkReadRef* val
 }
 
 // Where the field's member of `self` is, with its type.
-inline UnkReflTypedPtr MemberOf(UnkReflObject* self, UnkReadField* field) {
-    UnkReadRef obj = {self->vf_0x0(), self};
+inline UnkReflTypedPtr MemberOf(ReflectedObject* self, UnkReadField* field) {
+    UnkReadRef obj = {self->refl_GetDynamicClass(), self};
     return GetReflectedFieldTypedPtr(reinterpret_cast<const UnkReflFieldInfo*>(field), reinterpret_cast<UnkFieldOwner*>(&obj));
 }
 
 // Reads a T's bytes from the file into `value` and sets the field to it.
 template <class T, const CType* (*TypeOf)()>
-inline bool ReadInto(UnkReflObject* self, UnkReadField* field, CRntFile* file, T& value) {
+inline bool ReadInto(ReflectedObject* self, UnkReadField* field, CRntFile* file, T& value) {
     CRntFile_Read(file, &value, sizeof(T), 1);
-    UnkReadRef obj = {self->vf_0x0(), self};
+    UnkReadRef obj = {self->refl_GetDynamicClass(), self};
     UnkReadRef arg = {TypeOf(), &value};
     return SetField(field, &obj, &arg);
 }
 
-bool fn_7100023d2c(UnkReflObject* self, UnkReadField* field, CRntFile* file) {
+bool fn_7100023d2c(ReflectedObject* self, UnkReadField* field, CRntFile* file) {
     if (!field)
         return false;
 
     switch (fn_7100024140(reinterpret_cast<const CType*>(field->type))) {
     case 'F': {
-        UnkReflObject* type = field->type;
-        UnkReflObject* flagset = type && fn_710009d50c(type->vf_0x0(), fn_710009a11c()) ? type : nullptr;
-        UnkReadRef obj = {self->vf_0x0(), self};
+        ReflectedObject* type = field->type;
+        ReflectedObject* flagset = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009a11c()) ? type : nullptr;
+        UnkReadRef obj = {self->refl_GetDynamicClass(), self};
         // The reader's result is not used: the field counts as not read.
         fn_710009a430(reinterpret_cast<UnkFlagsetType_b0068*>(flagset), reinterpret_cast<const UnkReflFieldObject*>(&obj),
                       reinterpret_cast<CVariable*>(field), file);
@@ -104,7 +104,7 @@ bool fn_7100023d2c(UnkReflObject* self, UnkReadField* field, CRntFile* file) {
     case 's': {
         const char* text;
         CRntFile_ReadCString(file, &text);
-        UnkReadRef obj = {self->vf_0x0(), self};
+        UnkReadRef obj = {self->refl_GetDynamicClass(), self};
         CRntString value(text);
         UnkReadRef arg = {fn_7100007f84(), &value};
         return SetField(field, &obj, &arg);
@@ -120,8 +120,8 @@ bool fn_7100023d2c(UnkReflObject* self, UnkReadField* field, CRntFile* file) {
     case 'e': {
         const char* name;
         CRntFile_ReadCString(file, &name);
-        UnkReflObject* type = field->type;
-        const CEnumType* enum_type = type && fn_710009d50c(type->vf_0x0(), fn_710009921c())
+        ReflectedObject* type = field->type;
+        const CEnumType* enum_type = type && fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c())
                                          ? reinterpret_cast<const CEnumType*>(type)
                                          : nullptr;
         s32 value;  // set by the lookup

@@ -20,7 +20,7 @@ using base::UnkStrIdVec;
 using base::global::CRntSmallDictionary;
 using base::global::CStrId;
 using base::math::CVector2D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A 0x60-byte record with its 2D bounds at 8, destroyed out of line.
 struct UnkRect60_le43acc {
@@ -62,7 +62,7 @@ struct UnkOwner_le43acc {
     CStrId id;
 };
 
-struct UnkVignette_le43acc : UnkReflObject {
+struct UnkVignette_le43acc : ReflectedObject {
     u8 unk_0x8[0x10];
     UnkOwner_le43acc* owner;  // 0x18
     u8 unk_0x20[0x10];
@@ -71,7 +71,7 @@ struct UnkVignette_le43acc : UnkReflObject {
 
 struct UnkHandle_le43acc {
     u8 unk_0x0[0x10];
-    UnkReflObject* target;
+    ReflectedObject* target;
 };
 struct UnkHandleList_le43acc {
     UnkHandle_le43acc** data;
@@ -130,8 +130,8 @@ void fn_7100e43acc(UnkMinimapRects_le43acc* self) {
         UnkHandle_le43acc* handle = *h;
         if (!handle)
             continue;
-        UnkReflObject* target = handle->target;
-        if (!target || !fn_710009d50c(target->vf_0x0(), fn_710076238c()))
+        ReflectedObject* target = handle->target;
+        if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), fn_710076238c()))
             continue;
         UnkVignette_le43acc* vignette = static_cast<UnkVignette_le43acc*>(target);
         UnkStrIdVec& ids = AddIdList(self->field_0x6320, vignette->owner->id);

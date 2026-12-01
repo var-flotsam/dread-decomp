@@ -491,7 +491,6 @@ struct UnkReflValueArg;
 // The member object a field of `obj` holds.
 UnkReflTypedPtr GetReflectedFieldTypedPtr(UnkReflField* field, const UnkReflTypedPtr* obj);
 // The field's attribute `key` as a value (an empty value when the field has none).
-void fn_710007ca94(CRntFile*, char*);
 // Reads `size` bytes (fn_710007c714 with one element).
 
 // A field's type: its class (vtable slot 0) and its size.

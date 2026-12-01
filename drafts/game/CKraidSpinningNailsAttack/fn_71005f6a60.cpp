@@ -22,7 +22,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
@@ -57,7 +57,7 @@ struct alignas(8) UnkKraidDefType_l5f6a60 {
     u32 id;
 };
 
-struct UnkKraidAI_l5f6a60 : UnkReflObject {
+struct UnkKraidAI_l5f6a60 : ReflectedObject {
     u8 pad_0x8[0x1140 - 0x8];
     s32 phase;  // 0x1140
 };
@@ -69,7 +69,7 @@ struct UnkKraidOwner_l5f6a60 {
     void* animation;   // +0x220
     UnkEntity* model;  // +0x228
     u8 pad_0x230[0x10];
-    UnkReflObject* ai;  // +0x240
+    ReflectedObject* ai;  // +0x240
 };
 static_assert(__builtin_offsetof(UnkKraidOwner_l5f6a60, ai) == 0x240, "layout");
 
@@ -91,7 +91,7 @@ struct UnkKraidNail_l5f6a60 {
 };
 
 // The nail's character class: the speeds of a throw by kind (odd kinds first).
-struct UnkKraidNailClass_l5f6a60 : UnkReflObject {
+struct UnkKraidNailClass_l5f6a60 : ReflectedObject {
     u8 pad_0x8[0x138 - 0x8];
     f32 near_speed_odd;   // +0x138
     f32 far_speed_odd;    // +0x13c
@@ -139,9 +139,9 @@ static inline f32 Lerp(f32 from, f32 to, f32 t) {
 
 void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
     u64 launch_point = ~0ull;
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     UnkKraidAI_l5f6a60* kraid =
-        ai && fn_710009d50c(ai->vf_0x0(), fn_71005fac74()) ? static_cast<UnkKraidAI_l5f6a60*>(ai) : nullptr;
+        ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) ? static_cast<UnkKraidAI_l5f6a60*>(ai) : nullptr;
 
     u64 action;
     u64 track;
@@ -189,7 +189,7 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
     if (!movement)
         return;
     UnkKraidNailClass_l5f6a60* nail_class = movement->nail_class;
-    if (!nail_class || !fn_710009d50c(nail_class->vf_0x0(), fn_7100602d44()))
+    if (!nail_class || !fn_710009d50c(nail_class->refl_GetDynamicClass(), fn_7100602d44()))
         return;
 
     movement->direction = dir;

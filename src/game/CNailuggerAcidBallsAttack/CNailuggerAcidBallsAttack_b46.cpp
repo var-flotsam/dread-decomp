@@ -6,11 +6,11 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAcidBallsOwner_b46a2 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;
+    ReflectedObject* ai;
 };
 
 struct UnkAcidBallsAttack_b46a2 {
@@ -26,17 +26,17 @@ struct UnkAcidBallsAttack_b46a2 {
     u32 field_0x78;
 };
 
-u32 fn_7100621a5c(UnkReflObject* ai);
-u32 fn_7100621ac0(UnkReflObject* ai, u32 value);
+u32 fn_7100621a5c(ReflectedObject* ai);
+u32 fn_7100621ac0(ReflectedObject* ai, u32 value);
 void fn_7100625478(UnkAcidBallsAttack_b46a2* self, u64 key);
 
 void fn_7100624fe0(UnkAcidBallsAttack_b46a2* self, u32 state) {
     if (self->state == state)
         return;
     self->state = state;
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     if (ai)
-        ai = fn_710009d50c(ai->vf_0x0(), fn_710061f464()) ? ai : nullptr;
+        ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
     switch (self->state) {
     case 1:
         self->field_0x68 = 0;

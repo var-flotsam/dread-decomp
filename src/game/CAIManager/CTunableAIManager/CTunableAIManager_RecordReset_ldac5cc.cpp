@@ -33,8 +33,8 @@ static inline char* IdTable() {
 // The holder's controller for `key` when it is of the class `get_class` returns.
 static inline UnkWeakTarget* CameraCtrl(void* holder, u32 key, const CClass* (*get_class)()) {
     UnkCameraCtrl* ctrl = fn_71010e389c(holder, IdTable() + key);
-    auto* object = reinterpret_cast<base::reflection::UnkReflObject*>(ctrl);
-    return object->vf_0x0() == get_class() ? reinterpret_cast<UnkWeakTarget*>(ctrl) : nullptr;
+    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(ctrl);
+    return object->refl_GetDynamicClass() == get_class() ? reinterpret_cast<UnkWeakTarget*>(ctrl) : nullptr;
 }
 
 void fn_7100dac5cc(UnkAIRecord_dac5cc* self) {

@@ -19,15 +19,15 @@
 #include "game/UnkGoliathTunables_gla.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkBigFistAI_gla;
 
 static inline UnkBigFistAI_gla* BigFistAI_gla(UnkActor* actor) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(actor->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(actor->field_0x240);
     if (!ai)
         return nullptr;
-    return fn_710009d50c(ai->vf_0x0(), fn_71003e53c4()) ? reinterpret_cast<UnkBigFistAI_gla*>(ai) : nullptr;
+    return fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003e53c4()) ? reinterpret_cast<UnkBigFistAI_gla*>(ai) : nullptr;
 }
 
 bool fn_710058e488(CAttack* self, void* arg, u32 mode) {
@@ -72,8 +72,8 @@ void fn_710058f1c8(UnkGoliathAttack_gla* self) {
     void* owner = self->link ? self->link->owner : nullptr;
     alignas(8) char shot[0x210];
     fn_71009f35b0(shot);
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005908ac())) {
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005908ac())) {
         base::global::CFilePathStrId* path = reinterpret_cast<base::global::CFilePathStrId*>(shot + 0x1d8);
         *path = base::global::CFilePathStrId(*reinterpret_cast<UnkGoliathAI_gla*>(ai)->ShotPath());
     }

@@ -74,7 +74,7 @@ struct UnkGuardedRequest_l836908 {
 extern UnkGuardedRequest_l836908 g_unk_7172725f18 __attribute__((visibility("hidden")));
 
 // The owner's AI component (a CCharClassAIComponent): slot 0xa8 gives the sound for a kind.
-struct UnkGunAI_l836908 : base::reflection::UnkReflObject {
+struct UnkGunAI_l836908 : base::reflection::ReflectedObject {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
@@ -100,7 +100,7 @@ struct UnkGunAI_l836908 : base::reflection::UnkReflObject {
 inline UnkGunAI_l836908* AsAIComponent(UnkGunAI_l836908* object) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), fn_7100408b2c()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c()) ? object : nullptr;
 }
 
 struct UnkGunAIHolder_l836908 {

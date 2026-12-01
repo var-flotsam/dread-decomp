@@ -23,6 +23,10 @@ struct CAttack {
 };
 static_assert(sizeof(CAttack) == 0x28, "CAttack layout");
 
+// CAttack's vtable: every subclass's constructors store it first (the copy constructors copy CAttack's
+// part, 0x8 to 0x28, under it).
+extern void* g_unk_7101a24060[];
+
 // The base check whether an attack may start (the CAttack unit): the derived checks pass on the
 // pointer (x1) and the mode (w2) they are given.
 bool fn_7100360b84(CAttack* self, void* arg, u32 mode);

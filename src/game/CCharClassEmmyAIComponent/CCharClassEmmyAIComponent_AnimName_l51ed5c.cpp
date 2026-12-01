@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // Pairs of animation names, and the one a cell asks for.
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726df5a0[2];
@@ -117,7 +117,7 @@ struct UnkEmmyTarget_l51ed5c {
     virtual UnkNavMeshCell* vf_0x2d0();
 };
 
-struct UnkEmmyAI_l51ed5c : UnkReflObject {
+struct UnkEmmyAI_l51ed5c : ReflectedObject {
     u8 pad_0x8[0x2a370];
     u8 timer[8];  // 0x2a378
 };
@@ -150,7 +150,7 @@ const CStrId* fn_710051ed5c(UnkEmmyAIComponent_l51ed5c* self, UnkEmmyOwner_l51ed
         fn_7101176e78(owner->animation, reinterpret_cast<void*>(g_unk_71726df5d0.data->Key()), nullptr))
         return &g_unk_71726df5d0;
     UnkEmmyAI_l51ed5c* ai = owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()) &&
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) &&
         (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(ai)) ||
          fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(ai)))) {
         bool waiting = fn_710002fb70(ai->timer);

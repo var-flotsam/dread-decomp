@@ -223,7 +223,7 @@ struct UnkHitTarget_l63a7ec {
     void* field_0x200;
 };
 
-struct UnkHitComponent_l63a7ec : base::reflection::UnkReflObject {
+struct UnkHitComponent_l63a7ec : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     UnkHitTarget_l63a7ec* target;  // 0x30
 };
@@ -288,7 +288,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const U
                       reinterpret_cast<const Vec2*>(&sweep), &query, false)) {
         UnkHitObject_l63a7ec* object = reinterpret_cast<UnkHitObject_l63a7ec*>(query.hit.object.ptr);
         if (UnkHitComponent_l63a7ec* component = object->entity->component) {
-            if (fn_710009d50c(component->vf_0x0(), fn_710085fc44()) && component->target->field_0x200) {
+            if (fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) && component->target->field_0x200) {
                 UnkVec3f pos = *target;
                 clear = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
                                        reinterpret_cast<const CVector3D*>(&pos), ignore);
