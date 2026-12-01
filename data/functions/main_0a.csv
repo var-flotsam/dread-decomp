@@ -379,7 +379,7 @@ address,size,name,name_source,subsystem,status
 0x7100a10958,12,CSonarTargetComponent::refl_Destroy,reflection,game/components,O
 0x7100a10964,8,CSonarTargetComponent::refl_CopyAssign,reflection,game/components,O
 0x7100a1096c,8,CSonarTargetComponent::refl_MoveAssign,reflection,game/components,O
-0x7100a10980,308,fn_7100a10980,unknown,game/components?,O
+0x7100a10980,308,CSonarTargetComponent_InitStatics,inferred,game/components?,O
 0x7100a10ab4,4,CBossSpawnGroupComponent::refl_AddAttributes,reflection,game/components,O
 0x7100a10ab8,244,CBossSpawnGroupComponent::refl_GetClass,reflection,game/components,O
 0x7100a10bac,148,CBossSpawnGroupComponent::refl_AddFields,reflection,game/components,O

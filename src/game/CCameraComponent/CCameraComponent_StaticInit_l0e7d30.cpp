@@ -80,7 +80,7 @@ void fn_71010e7d30() {
     fn_710009ec00(g_unk_7172a0426a, const_cast<base::reflection::CType*>(fn_71010e17f4()));
     fn_710009ec00(g_unk_7172a0426b, const_cast<base::reflection::CType*>(fn_71010e18d0()));
 
-    new (&g_unk_7172a04270) UnkValue(CStrId("vPos", true), refl_TypeOf<fn_7100009658>);
+    new (&g_unk_7172a04270) UnkValue(CStrId("vPos", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172a04270, &g_unk_7101a19000);
     {
         UnkValueCopy_l0e7d30 copy(g_unk_7172a04270);

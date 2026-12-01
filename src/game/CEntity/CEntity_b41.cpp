@@ -57,7 +57,7 @@ UnkReflValue fn_7100d82448(void*, char* obj) {
         result = IsPositionOnScreen(manager, &pos, 0, 0);
     }
     bool value = result;
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

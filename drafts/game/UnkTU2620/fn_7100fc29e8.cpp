@@ -66,7 +66,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
     switch (self->mode) {
     case 0:
         if (self->depth <= 0) {
-            Store<fn_7100009658>(arg, &g_empty_str_id);
+            Store<base::reflection::ValueType<CStrId>>(arg, &g_empty_str_id);
             return true;
         }
         fn_7100fbded0(self->L, arg, -2);
@@ -86,7 +86,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
         return found;
         }
         UnkLuaObject_fc29e8* object = fn_7100fbdf20(self->L, -1);
-        Store<fn_7100009658>(arg, &object->type);
+        Store<base::reflection::ValueType<CStrId>>(arg, &object->type);
         return false;
     }
 
@@ -101,7 +101,7 @@ bool fn_7100fc29e8(void* reader, u32 flags, UnkReadArg_b0249* arg, const CStrId*
                 ++count;
             lua_settop(self->L, -2);
         }
-        Store<fn_7100005178>(arg, &count);
+        Store<base::reflection::ValueType<u32>>(arg, &count);
         return true;
     }
     }

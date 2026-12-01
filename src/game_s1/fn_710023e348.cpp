@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 UnkReflValue fn_710023e348(void*, char* obj) {
     UnkXform* x = reinterpret_cast<UnkXform*>(*reinterpret_cast<char**>(obj + 8) + 0x38);
     UnkVec3f value = x->GetAngle();
-    const base::reflection::CType* type = fn_71000246e4();
+    const base::reflection::CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

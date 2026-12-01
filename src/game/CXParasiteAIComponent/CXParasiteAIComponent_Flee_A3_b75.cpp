@@ -51,7 +51,7 @@ void fn_71006e892c(UnkXParasiteAI* self) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            v.type = fn_71000246e4();
+            v.type = base::reflection::ValueType<CVector3D>();
             v.value = &pos;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(g_unk_717270b870), &v);
         }

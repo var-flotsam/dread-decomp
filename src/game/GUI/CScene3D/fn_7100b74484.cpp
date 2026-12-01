@@ -20,7 +20,7 @@ struct UnkHolder_b74484 {
 template <u32 Offset>
 __attribute__((always_inline)) static inline UnkReflValue GetId(const UnkHolder_b74484* holder) {
     UnkBuiltId id(*reinterpret_cast<const CRntString*>(holder->object + Offset));
-    const CType* type = fn_7100009658();  // refl_GetType<base::global::CStrId>
+    const CType* type = base::reflection::ValueType<CStrId>();  // refl_GetType<base::global::CStrId>
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;
@@ -57,7 +57,7 @@ struct UnkReleasedEmptyStrId {
 // Two getters that return an empty string id as a typed value.
 __attribute__((always_inline)) static inline UnkReflValue GetEmptyId() {
     UnkReleasedEmptyStrId id;
-    const CType* type = fn_7100009658();  // refl_GetType<base::global::CStrId>
+    const CType* type = base::reflection::ValueType<CStrId>();  // refl_GetType<base::global::CStrId>
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;

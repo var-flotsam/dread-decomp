@@ -115,9 +115,9 @@ __attribute__((always_inline)) inline void InitEnum(UnkEnumType* type, const cha
     fn_7100000250(CEnumType_Destroy, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
     void* from = type->field_0x8->field_0x30;
-    *to_int = {from, TypeOf<fn_7100014768>()->field_0x8->field_0x30, to_int_fn, 0};
+    *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, to_int_fn, 0};
     fn_71000a16c4(to_int);
-    void* i = TypeOf<fn_7100014768>()->field_0x8->field_0x30;
+    void* i = TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30;
     *from_int = {i, type->field_0x8->field_0x30, from_int_fn, 0};
     fn_71000a16c4(from_int);
 }

@@ -10,7 +10,7 @@ using base::reflection::UnkReflValue;
 UnkReflValue fn_7100f6f874(void*, char* obj) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     base::global::CFilePathStrId value = *reinterpret_cast<base::global::CFilePathStrId*>(target + 0x8);
-    const base::reflection::CType* type = fn_710000ad9c();
+    const base::reflection::CType* type = base::reflection::ValueType<base::global::CFilePathStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

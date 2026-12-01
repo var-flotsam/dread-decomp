@@ -139,7 +139,7 @@ void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name) {
     bool value = true;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71729ce198)) {
         if (!manager->field_0x968.field_0xe8) {
-            v.type = fn_710000d228();
+            v.type = base::reflection::ValueType<bool>();
             v.value = &value;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&key.id), &v);
         }

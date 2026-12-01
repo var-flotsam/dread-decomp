@@ -12,7 +12,7 @@ CStrId fn_71011fd7a0(char* self);
 
 UnkReflValue fn_71011fdf34(void*, char* obj) {
     CStrId value = fn_71011fd7a0(*reinterpret_cast<char**>(obj + 8));
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

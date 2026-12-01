@@ -118,7 +118,7 @@ bool fn_71000eed30(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
             return true;
         u32 count = reinterpret_cast<UnkClassView_b0236*>(object)->field_0xf8;
         type = out->type;
-        src.type = fn_7100005178();
+        src.type = base::reflection::ValueType<u32>();
         src.ptr = &count;
         fn_710009d7a8(type, out, &src);
         return true;
@@ -140,7 +140,7 @@ bool fn_71000eed30(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
         else
             size_count = 0;
         type = out->type;
-        src.type = fn_7100005178();
+        src.type = base::reflection::ValueType<u32>();
         src.ptr = &size_count;
         fn_710009d7a8(type, out, &src);
         return true;

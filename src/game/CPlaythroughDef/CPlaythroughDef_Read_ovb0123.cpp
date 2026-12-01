@@ -115,7 +115,7 @@ UnkReflValue fn_71002f500c(void*, char* obj, UnkReflValue* const* args) {
     const UnkPlaythroughIds_ovb0123* self = *reinterpret_cast<UnkPlaythroughIds_ovb0123**>(obj + 8);
     CStrId id(*static_cast<CStrId*>(ArgPtr(args[0])));
     bool value = Find(self, id) != self->ids + self->count;
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

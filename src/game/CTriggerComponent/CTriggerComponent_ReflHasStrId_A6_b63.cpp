@@ -25,7 +25,7 @@ static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char*
     char* self = *reinterpret_cast<char**>(obj + 8);
     UnkReflValue* out = static_cast<UnkReflValue*>(ArgPtr_A6t_b63(&a[1]));
     bool value = *reinterpret_cast<base::global::StringPoolEntry**>(self + Offset) != &g_string_pool->empty;
-    const CType* t = fn_710000d228();
+    const CType* t = base::reflection::ValueType<bool>();
     const CType* cur = reinterpret_cast<const CType*>(out->type);
     if (cur && out->by_reference == 0 &&
         (cur == t ? t->m_copyAssign != nullptr
@@ -36,7 +36,7 @@ static inline __attribute__((always_inline)) UnkReflValue HasStrId_A6t_b63(char*
         fn_71000a18d4(out, t, &value, false);
     }
     s32 result = 1;
-    const CType* int_type = fn_7100014768();
+    const CType* int_type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

@@ -98,7 +98,7 @@ static inline void SetBool_ovb0130(CBlackboard* blackboard, const char* key, boo
     bool v = value;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
         if (!blackboard->field_0xe8) {
-            tv.type = fn_710000d228();
+            tv.type = base::reflection::ValueType<bool>();
             tv.value = &v;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &tv);
         }

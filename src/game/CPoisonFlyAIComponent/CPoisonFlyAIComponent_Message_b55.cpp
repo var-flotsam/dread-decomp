@@ -91,7 +91,7 @@ u32 fn_71006394d0(UnkPoisonFlyAI_b55* self, UnkPoisonFlyMessage_b55* msg) {
         bool copy = self->field_0x121e;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &copy;
                 fn_7100332c80(s, &g_unk_71726fa598, &v);
             }

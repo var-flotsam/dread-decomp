@@ -217,7 +217,7 @@ UnkReflValue fn_7100915970(void*, char* obj, UnkReflValue* const* args) {
     UnkLogicShapeTest_ovb0037* self = *reinterpret_cast<UnkLogicShapeTest_ovb0037**>(obj + 8);
     const UnkShapeObject_ovb0037* target = *base::reflection::refl_ArgValue<const UnkShapeObject_ovb0037*>(args[0]);
     bool value = self->Contains(target);
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

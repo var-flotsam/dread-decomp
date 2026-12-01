@@ -52,7 +52,7 @@ UnkReflValue fn_71011fe3d8(void*, char* obj) {
         UnkFrameString_ovb0043 text(grid->frame);
         return UnkFrameId_ovb0043(text.str);
     }();
-    const base::reflection::CType* type = fn_7100009658();
+    const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

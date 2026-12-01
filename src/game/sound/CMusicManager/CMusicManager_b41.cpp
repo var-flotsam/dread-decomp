@@ -87,7 +87,7 @@ static inline __attribute__((always_inline)) UnkReflValue RemoveMusicEntry_b41a3
         }
     }
     bool found = removed;
-    const base::reflection::CType* type = fn_710000d228();
+    const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

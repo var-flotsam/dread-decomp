@@ -44,7 +44,7 @@ void fn_7100bfff5c(CFunction* fn, const char* name) {
 
 // Pushes two parameter types on a reflected function: unsigned and the camera-rail node class.
 void fn_7100c07d10(CFunction* fn) {
-    fn->params.PushBack(fn_7100005178());
+    fn->params.PushBack(base::reflection::ValueType<u32>());
     fn_7100bfe80c();
     fn->params.PushBack(reinterpret_cast<const CType*>(g_unk_717277cb68));
 }

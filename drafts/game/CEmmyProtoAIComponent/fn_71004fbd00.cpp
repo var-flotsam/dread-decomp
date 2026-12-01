@@ -231,7 +231,7 @@ void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
         if (CBlackboard::CSection* s = fn_71010472e0(&gm->field_0x968, section)) {
             if (!gm->field_0x968.field_0xe8) {
                 UnkTypedValue v;
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &launched;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&id), &v);
             }

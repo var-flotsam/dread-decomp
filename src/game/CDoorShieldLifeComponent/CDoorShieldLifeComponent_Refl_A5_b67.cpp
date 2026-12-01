@@ -28,7 +28,7 @@ UnkReflValue fn_71008dc7b0(void*, char* obj, UnkReflValue* const* args) {
     bool b = *static_cast<u8*>(ArgPtr_A5_b67(&values[1]));
     u8 c = *static_cast<u8*>(ArgPtr_A5_b67(&values[2]));
     bool result = reinterpret_cast<bool (*)(UnkDoorLife_b44a2*, u32, u32, u32)>(&fn_71008d498c)(target, a, b, c);
-    const CType* type = fn_710000d228();
+    const CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;
@@ -44,7 +44,7 @@ UnkReflValue fn_71008dca58(void*, char* obj, UnkReflValue* const*) {
         fn_71008d586c(door, true, 1, &name);
     }
     s32 one = 1;
-    const CType* type = fn_7100014768();
+    const CType* type = base::reflection::ValueType<s32>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

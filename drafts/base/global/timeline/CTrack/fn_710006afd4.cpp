@@ -117,14 +117,14 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
         case TypeId(0xb97cd894d76cacd6): {
             u32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {fn_7100005178(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<u32>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
         case TypeId(0x28230a7fdbf66651): {
             u64 value = -1;
             CRntFile_Read(file, &value, 8, 1);
-            UnkTrackValue_l06afd4 arg = {fn_710000fd7c(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<base::global::CName>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
@@ -137,7 +137,7 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
                 CRntFile_Read(file, text, size, 1);
             text[size] = '\0';
             const char* value = text;
-            UnkTrackValue_l06afd4 arg = {fn_71000081e8(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<const char*>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
@@ -159,21 +159,21 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
         case TypeId(0x937459ba5ed68a51): {
             f32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {fn_710000abbc(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<f32>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
         case TypeId(0x291e3f130f064f1d): {
             s32 value;
             CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {fn_7100014768(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<s32>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
         case TypeId(0x313df0831835525f): {
             f32 value[4] = {};
             CRntFile_Read(file, value, 0x10, 1);
-            UnkTrackValue_l06afd4 arg = {fn_71000248c4(), value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<base::math::CVector4D>(), value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
@@ -196,14 +196,14 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
         case TypeId(0x6a0c7bde338b1a2b): {
             bool value;
             CRntFile_Read(file, &value, 1, 1);
-            UnkTrackValue_l06afd4 arg = {fn_710000d228(), &value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<bool>(), &value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }
         case TypeId(0x0d7b335721099bf9): {
             f32 value[3] = {};
             CRntFile_Read(file, value, 0xc, 1);
-            UnkTrackValue_l06afd4 arg = {fn_71000246e4(), value};
+            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<base::math::CVector3D>(), value};
             Set_l06afd4(field, &obj, &arg);
             break;
         }

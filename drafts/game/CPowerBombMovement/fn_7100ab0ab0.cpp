@@ -92,7 +92,7 @@ UnkTgmRefVector_b205* fn_71006e9fb4();
 struct UnkXParasiteAI;
 struct UnkVector3_b55;
 bool fn_71006eb590(UnkXParasiteAI* self);
-void fn_71006eb628(UnkXParasiteAI* self, UnkVector3_b55* position);
+void CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(UnkXParasiteAI* self, UnkVector3_b55* position);
 void fn_71006eb6fc(UnkXParasiteAI* self);  // lets the parasite go
 
 void fn_7100e2f030(void* manager, void* actor);
@@ -250,7 +250,7 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
             point = point + UnkPbVec2_lab0ab0{RandomRange(-parasite->spread_x, parasite->spread_x), 0.0f};
             point = point + UnkPbVec2_lab0ab0{0.0f, RandomRange(0.0f, parasite->spread_x)};
             UnkVec3f target(point.x, point.y, 0.0f);
-            fn_71006eb628(reinterpret_cast<UnkXParasiteAI*>(parasite),
+            CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(reinterpret_cast<UnkXParasiteAI*>(parasite),
                                            reinterpret_cast<UnkVector3_b55*>(&target));
         }
     }

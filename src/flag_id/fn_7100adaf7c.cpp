@@ -21,7 +21,7 @@ UnkReflValue fn_7100adaf7c(void* self, const UnkHolder_adaf7c* holder) {
     void* data = holder->payload;
     if (holder->payload->kind == 2)
         data = holder->payload->data;
-    const CType* type = fn_7100005178();
+    const CType* type = base::reflection::ValueType<u32>();
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;

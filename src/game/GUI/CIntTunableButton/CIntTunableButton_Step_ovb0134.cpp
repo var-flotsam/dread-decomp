@@ -92,7 +92,7 @@ void CIntTunableButton_StepTunableValue(UnkIntTunableButton_ovb0134* self, s32 d
             UnkTypedPtr_ovb0134 obj = {object->vf_0x0(), object};
             UnkReflField* field = self->field;
             s32* p = &self->value;
-            UnkTypedPtr_ovb0134 value = {fn_7100014768(), p};
+            UnkTypedPtr_ovb0134 value = {base::reflection::ValueType<s32>(), p};
             SetReflectedFieldValue(field, reinterpret_cast<const UnkReflFieldObject*>(&obj),
                           reinterpret_cast<UnkReflValueArg*>(&value));
         }

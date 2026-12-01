@@ -63,17 +63,17 @@ bool fn_710110a82c(char* self, void* a, void* b) {
     UnkPropertyName* name = static_cast<UnkPropertyName*>(a);
     UnkReflValue* value = static_cast<UnkReflValue*>(b);
     const CType* type = reinterpret_cast<const CType*>(value->type);
-    if (type == fn_710000abbc()) {
-        SetValue<fn_710000abbc>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == fn_710000d228()) {
-        SetValue<fn_710000d228>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == fn_7100014768()) {
-        SetValue<fn_7100014768>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == fn_71000246e4()) {
-        SetValue<fn_71000246e4>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (fn_710009d52c(reinterpret_cast<const CType*>(value->type), fn_71000081e8())) {
+    if (type == base::reflection::ValueType<f32>()) {
+        SetValue<base::reflection::ValueType<f32>>(&owner->blackboard, name, ValueData<void>(value));
+    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<bool>()) {
+        SetValue<base::reflection::ValueType<bool>>(&owner->blackboard, name, ValueData<void>(value));
+    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<s32>()) {
+        SetValue<base::reflection::ValueType<s32>>(&owner->blackboard, name, ValueData<void>(value));
+    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<base::math::CVector3D>()) {
+        SetValue<base::reflection::ValueType<base::math::CVector3D>>(&owner->blackboard, name, ValueData<void>(value));
+    } else if (fn_710009d52c(reinterpret_cast<const CType*>(value->type), base::reflection::ValueType<const char*>())) {
         CBlackboard* blackboard = &owner->blackboard;
-        UnkReflValue text = ConvertReflValueToType(value, fn_71000081e8());
+        UnkReflValue text = ConvertReflValueToType(value, base::reflection::ValueType<const char*>());
         SetString(blackboard, name, ValueData<const char*>(&text));
         fn_71000a1c60(&text);
     }
