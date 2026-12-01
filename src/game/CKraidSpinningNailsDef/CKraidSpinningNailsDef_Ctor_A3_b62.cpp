@@ -22,7 +22,7 @@ struct UnkLaunchPattern_b62a3 {
     UnkGrowArray_b62a3 field_0x118;
 };
 
-void fn_71005eaafc(UnkLaunchPattern_b62a3* self) {
+void CCharClassKraidSpinningNailsAttack_Construct(UnkLaunchPattern_b62a3* self) {
     fn_71005dbdd4(self);
     self->vtable = g_unk_7101a538e0 + 2;
     self->field_0xf0.data = nullptr;

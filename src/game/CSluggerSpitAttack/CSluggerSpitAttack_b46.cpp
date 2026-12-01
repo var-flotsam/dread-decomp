@@ -38,7 +38,7 @@ struct UnkSluggerSpitAttack_b46a2 {
 
 void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, UnkVec3f* angles);
 
-void fn_71006c25d0(UnkSluggerSpitAttack_b46a2* self, f32 dt) {
+void CSluggerSpitAttack_Update(UnkSluggerSpitAttack_b46a2* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     if (self->state != 2)
         return;
