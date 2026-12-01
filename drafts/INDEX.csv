@@ -13,7 +13,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100015680,372,drafts/game/UnkTU23/fn_7100015680.cpp,control flow,31.2,59,lean-b5,null check emitted as separate cbz instead of cmp+ccmp; copy placement and last-column restore ordering
 0x710001ab7c,380,drafts/game/UnkTU25/fn_710001ab7c.cpp,registers or order,97.9,2,lean-b4,load of count/values after key retain is split across the two paths (extra branch); address of pool and a few
 0x710001b12c,1860,drafts/game/UnkTU25/fn_710001b12c.cpp,control flow,17.6,381,lean-r2k,directory text/length read through the CRntString view keeps data+0x10 live in a register (one extra mov per d
-0x710001e1d0,100,drafts/game/UnkTU25/fn_710001e1d0.cpp,registers or order,84.0,4,lean-b4,same instructions; the two compares in the other order
 0x710001ead8,516,drafts/game/UnkTU25/fn_710001ead8.cpp,operations,7.0,116,lean-r2k,original tail-merges only the value move after the id store; GOT 0x7101d47200 hoisted to prologue
 0x710001f1c8,312,drafts/game/UnkTU25/fn_710001f1c8.cpp,control flow,60.0,30,lean-b4,temp id dtor/pool load scheduling and block layout differ after the id move
 0x71000239a8,856,drafts/base/core/CBaseObject/fn_71000239a8.cpp,control flow,15.6,179,lean-r2kf,field lookup loop shape (not-found index phi) and stack slots: source typed-ptr at sp+0x40 vs 0x50; the existi
@@ -113,7 +112,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71000f8b30,2336,drafts/game/UnkTU99/fn_71000f8b30.cpp,operations,69.2,178,lean-r6k,original reads the section count after the map allocation but before its constructor stores (a constructor tak
 0x71000f9450,340,drafts/game/UnkTU99/fn_71000f9450.cpp,conditions,98.8,1,overnight,
 0x71000f9700,1568,drafts/game/UnkTU99/fn_71000f9700.cpp,calls,3.1,373,lean-r2ke,early-return block placed last (original lays it out first; 14% only with __builtin_expect; 3% readable; draft
-0x71000fbe1c,188,drafts/game/UnkTU99/fn_71000fbe1c.cpp,operations,60.4,18,lean-b1,tail layout: original branches to shared dirty-flag store; folds str wzr and keeps array index in x8; ours dup
 0x71000fc18c,564,drafts/game/UnkTU99/fn_71000fc18c.cpp,conditions,95.7,6,overnight,
 0x71000fc3c0,432,drafts/game/UnkTU99/fn_71000fc3c0.cpp,conditions,94.4,6,overnight,
 0x71000fc570,604,drafts/game/UnkTU99/fn_71000fc570.cpp,operations,60.9,57,lean-o1,pool resize: original picks the parent allocator with csel and does not keep &pool_blocks in a register; two i
@@ -180,7 +178,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71001421e0,444,drafts/game/UnkTU122/fn_71001421e0.cpp,calls,75.0,24,lean-ob1,case 20 (vtable slot 3 call) not tail-merged into the virtual-delete case's blr; block order around cases 18-2
 0x710014cff0,344,drafts/game/UnkTU151/fn_710014cff0.cpp,operations,12.8,74,lean-oc1,same loops and calls; original keeps items base (+0x7d0) live across both loops (one more saved register); shi
 0x7100152e4c,1136,drafts/game/UnkTU169/fn_7100152e4c.cpp,registers or order,12.0,250,lean-r2ki,register allocation in the binary-search loop and the reload of the upper key time; one extra instruction per
-0x7100154020,372,drafts/game/UnkTU174/fn_7100154020.cpp,control flow,74.2,24,lean-ob1,heap choice by flag bit 0 is a csel of the two globals; original branches (ldrb/tbnz); late load order around
 0x7100158130,1708,drafts/game/UnkTU176/fn_7100158130.cpp,operations,8.5,385,functional-r1,behaves; held: declares a shared symbol that no unit header can take yet
 0x710015c9b0,3112,drafts/game/UnkTU180/fn_710015c9b0.cpp,build fails,,,lean-r6k,control flow 66 vs 62 branches; frame 0x20 larger (more spills); &rec->table (rec+0x78) hoisted to entry where | B3 (2026-12-01): still does not build: it declares g_unk_716e29b040 with another type than the tree's one declaration
 0x710015dd00,180,drafts/game/UnkTU180/fn_710015dd00.cpp,operations,11.1,39,lean-b2,null-check order (handle first) and 64-bit index add not reproduced
@@ -190,7 +187,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710015e9fc,1272,drafts/game/UnkTU181/fn_710015e9fc.cpp,control flow,21.1,250,lean-r2kg,key packing schedule (bitfields?); grow copy-loop unroll shape and count reloads in the map insert; g_unk_716e
 0x710015fd50,664,drafts/game/UnkTU182/fn_710015fd50.cpp,registers or order,97.6,4,fd-p5a,first draft: First write: creates a kind-2 (cube-like; width x width) texture record from a relative-offset data blob; staging the da
 0x7100160260,632,drafts/game/UnkTU182/fn_7100160260.cpp,registers or order,94.9,8,fd-p5a,first draft: Same reading; but the mip count is computed first at the top and the pool offset is written as in CreateRowStridedTextur
-0x7100161410,264,drafts/game/UnkTU182/fn_7100161410.cpp,control flow,80.3,13,lean-oc2,type 2 should be a select (layout == 16 ? 0xa : 0); ours branches; likely the last fix; untested
 0x7100161800,332,drafts/game/UnkTU182/fn_7100161800.cpp,operations,11.9,73,lean-oc1,loop hoists &buffers into an extra callee-saved reg (x27) and the counter reset moves below the callback load;
 0x7100161e60,332,drafts/game/UnkTU182/fn_7100161e60.cpp,operations,29.8,58,lean-callee1,base: original stores only when data is set then reloads; draft uses a select that always stores (behaviour di
 0x710016a414,384,drafts/game/UnkTU205/fn_710016a414.cpp,registers or order,97.9,2,fd-r3b,first draft: Plain C++ form: a polymorphic class with an out-of-line virtual destructor (so the vtable and destructor come through th
@@ -381,7 +377,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710024e2e8,220,drafts/game/CActorComponent/fn_710024e2e8.cpp,control flow,12.1,48,lean-b5,loop iterator/end register shape and key load order after retain
 0x710024f71c,340,drafts/game/CActorComponent/fn_710024f71c.cpp,control flow,64.7,24,lean-b5,behaves (functional); held: 1 declaration problem: src/game/CActorComponent/fn_710024f71c.cpp:50 fn_710024f71c: defined as UnkNewComponent* fn_710024f71c(UnkNamedOwner*) -> declared elsewhere with other types; use this parame...
 0x710024fc10,1288,drafts/game/CActorComponent/fn_710024fc10.cpp,control flow,44.4,176,sib-cloud-1,97% opcodes in order but one extra branch (34 vs 33) and 3 insns short near the flag-switch/table-search tail
-0x7100251af0,152,drafts/game/CActorComponent/fn_7100251af0.cpp,operations,57.9,16,lean-b5,inner search loop form (original counts i against -count; hoists both maps loads)
 0x710025539c,2380,drafts/game/CActorDef/fn_710025539c.cpp,build fails,,,lean-r6k,byte match (no RELOC once declared in include/) needs a header change: add to class base::global::CFilePathStr | B3 (2026-12-01): still does not build: base::global::CFilePathStrId has no constructor for the arguments it passes
 0x7100255ce8,1180,drafts/game/CActorDef/fn_7100255ce8.cpp,calls,5.1,275,lean-r2kf,same structure and calls; one extra callee-saved register (x25; cls kept apart from the result) shifts the fra
 0x710025b278,1404,drafts/base/reflection/fn_710025b278.cpp,operations,51.1,171,lean-r2ki,constructor part matches; the append loop needs the count reloaded after the key store: ALIAS 39.9% -> 51.1% w
@@ -426,7 +421,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71002a3b0c,688,drafts/game/UnkTU365/fn_71002a3b0c.cpp,registers or order,82.0,31,lean-r2kh,scheduling of the neighbour x/y tolerance adds and register choice only
 0x71002a3dbc,500,drafts/game/UnkTU365/fn_71002a3dbc.cpp,control flow,18.9,101,lean-r2kh,near-test branch shape (fccmp condition order) and 8 extra bytes; per-axis loop helper gets layout close
 0x71002a45cc,584,drafts/game/UnkTU365/fn_71002a45cc.cpp,control flow,40.4,84,lean-r2kh,one extra jump in the link search/loop exit; stack slots and edge-cursor load order differ
-0x71002a554c,1072,drafts/game/UnkTU365/fn_71002a554c.cpp,calls,36.6,137,lean-r2kh,8 vs 7 calls: ours merges the two paths second a.PointB edge build and return-false block placement differs
 0x71002a6ab8,292,drafts/game/UnkTU365/fn_71002a6ab8.cpp,operations,35.1,47,overnight,
 0x71002a7298,168,drafts/game/UnkTU365/fn_71002a7298.cpp,operations,2.4,39,lean-b3,result is returned through x8 (non-trivial struct) in original; mine returns in w0; so rest shifts
 0x71002a9170,624,drafts/game/UnkTU365/fn_71002a9170.cpp,operations,29.5,108,lean-r2kh,std::function arg temps in swapped stack slots; &seg->end hoisted before the direction loads; bad_function_cal
@@ -491,7 +485,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710032f678,408,drafts/game/CAbilityShinespark/fn_710032f678.cpp,operations,21.6,76,lean-oc1,limit selection: original selects addresses (add+csel) for three limits and the high limit by value after the
 0x710033003c,1576,drafts/game/CAbilityShinespark/fn_710033003c.cpp,calls,17.1,325,lean-r2kh,two extra calls (likely the hit-list destructor emitted twice); structure and layouts drafted; later diff unse
 0x71003308b0,776,drafts/game/CAbilityShinespark/fn_71003308b0.cpp,operations,71.6,55,lean-r2kh,float local and request mode swap stack slots (0x1c/0x18); register swaps in the bag lookup; later lines unsee
-0x710033187c,716,drafts/game/CAbilityShinespark/fn_710033187c.cpp,operations,83.2,30,fable1,
 0x7100335858,648,drafts/game/CAbilitySonar/fn_7100335858.cpp,operations,49.7,81,lean-fam0a,fn_71003356ac call: original leaves x0 unloaded (its self param is unused; needs UnkNoArg in its definition);
 0x7100335b58,864,drafts/game/CAbilitySonar/fn_7100335b58.cpp,operations,86.6,29,lean-sib4,pulse loop: original iterates by byte count from the count field (end computed once); comparator stored after
 0x7100335eb8,624,drafts/game/CAbilitySonar/fn_7100335eb8.cpp,control flow,62.0,58,lean-r2kd,slot reload after refcount store needs the union-around-ref_count form (WeakHandle.h); fn_7100336ca0 is def
@@ -843,7 +836,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710059b324,1224,drafts/game/CGooplotAIComponent/fn_710059b324.cpp,registers or order,99.3,2,sib-cloud-b,effect params store order (0x3e/0x3f set as strh 0x101 after field_0x38; likely write them after field_0x38) a
 0x710059b7ec,232,drafts/game/CGooplotAIComponent/fn_710059b7ec.cpp,registers or order,98.3,1,lean-r2kh,tail not reloaded after prev->next store (original reloads); fallback GetMatrix call
 0x710059b8d4,580,drafts/game/CGooplotAIComponent/fn_710059b8d4.cpp,operations,86.9,19,lean-fam0a,control flow matches only with a ternary that repeats the mode query for a null object (fn_71010cc3a4(nullptr)
-0x710059cecc,308,drafts/game/UnkTU852/fn_710059cecc.cpp,operations,46.2,41,lean-oc2,search and erase match; node reference release reloads the handle (UnkRefPtr destructor) where the original ke
 0x710059de30,164,drafts/game/CCharClassGooshockerAIComponent/fn_710059de30.cpp,registers or order,92.7,3,lean-sib2,load order of obj id vs table id before cmp
 0x710059e6a0,576,drafts/game/CGooshockerAIComponent/fn_710059e6a0.cpp,registers or order,71.5,41,lean-sib2,scheduling of the segment arithmetic (start stores; radius doubling) before the tree query
 0x710059eae0,720,drafts/game/CGooshockerAIComponent/fn_710059eae0.cpp,operations,26.7,131,lean-sib2,one instruction short (opcodes 99.2% in order): the original addresses the path g_unk_71726e7a20 and the stati
@@ -1366,7 +1358,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710094aab8,408,drafts/game/UnkTU1428/fn_710094aab8.cpp,registers or order,94.1,6,lean-oc2,instruction scheduling of the dot products and of the z store in the diagonal cases
 0x710094ac7c,904,drafts/game/UnkTU1428/fn_710094ac7c.cpp,operations,96.5,8,lean-r2k,same instructions; only the static params object offset from its guard differs (unit .bss placement). Draft re
 0x710094b16c,856,drafts/game/UnkTU1428/fn_710094b16c.cpp,operations,96.3,8,lean-r2k,same instructions; only the static params object offset from its guard differs (0x168 in the unit .bss vs 8 in
-0x710094b548,624,drafts/game/UnkTU1428/fn_710094b548.cpp,match,100.0,0,lean-sib2,matches; held: fn_7100977e50 needs one shared declaration (callers use local CVector3D types)
 0x710094cad8,2104,drafts/game/UnkTU1428/fn_710094cad8.cpp,control flow,26.4,368,sib-cloud-a,control flow (60 vs 64 branches); null-check folding on link/node chain; shared sret/stack slots for the 2D/3D
 0x710094dba0,304,drafts/game/UnkTU1428/fn_710094dba0.cpp,operations,32.9,50,lean-sib2,one instruction short: original clears shape/element (+0x2428/+0x2430) with add+stp xzr;xzr (a 16-byte store);
 0x71009518d8,796,drafts/game/CMovablePlatformComponent/fn_71009518d8.cpp,registers or order,96.5,7,lean-r2ki,only the final out = (move * fraction; 0) - dir block: x/y computed in other order/registers
@@ -1393,7 +1384,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710097762c,568,drafts/game/CCharacterMovement/fn_710097762c.cpp,control flow,10.3,127,lean-oc2,contact loop guard: ours folds begin==end to count==0; original compares pointers; stop block layout
 0x71009784b4,500,drafts/game/CCharacterMovement/fn_71009784b4.cpp,build fails,,,lean-r2ke,"needs CStrId field_0xfe8 in UnkGameManagerIdTable (tested via scratch header); IR sinks the shared .data load | B3 (2026-12-01): still does not build: it reads field_0xfe8 of UnkGameManagerIdTable, which the shared declaration does not have"
 0x7100978740,436,drafts/game/CCharacterMovement/fn_7100978740.cpp,operations,45.0,55,lean-r2ke,constant-store merging of the 0x60-0xb7 zero/identity block: original pairs 8-byte stores from 0x7c with 0x78/
-0x71009788f4,436,drafts/game/CCharacterMovement/fn_71009788f4.cpp,operations,45.0,59,lean-oc2,identity matrix store merging: original has no memset runs (pairs merged from 0x7c); ours merges zero runs
 0x7100978aa8,380,drafts/game/CCharacterMovement/fn_7100978aa8.cpp,operations,89.5,10,lean-callee1,zero-store merging/order of the 0x60 vectors and matrix off-diagonal
 0x7100978c24,756,drafts/game/CCharacterMovement/fn_7100978c24.cpp,operations,48.1,94,lean-oc1,control flow matches; copy of the rescaled product back into the local matrix is scalarized differently (origi
 0x710097a1fc,784,drafts/game/CCharacterMovement/fn_710097a1fc.cpp,control flow,27.0,130,lean-r2ki,slope-sign tails become selects instead of branches; widths store order vs pos ctor; pos copy memberwise
@@ -1640,7 +1630,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100b23090,756,drafts/game/GUI/CGlobalMapComposition/fn_7100b23090.cpp,registers or order,78.3,41,lean-r2kf,registers only: the reloaded id data and the empty-entry pointer take each other's scratch registers (x9/x10)
 0x7100b241f0,976,drafts/game/GUI/CGlobalMapComposition/fn_7100b241f0.cpp,control flow,5.7,226,lean-r2k,state searches: original tests the byte count (count*8) and keeps found/next/enter apart (the A5_b73 template
 0x7100b259c8,2348,drafts/game/GUI/CGlobalMapComposition/fn_7100b259c8.cpp,build fails,,,lean-r6kb,"statics are merged with the unit's other globals (_MergedGlobals d00..e4c): offsets from the merge base differ | B3 (2026-12-01): still does not build: its own UnkGuiPos clashes with the shared one, which it also uses"
-0x7100b26470,612,drafts/game/GUI/CGlobalMapComposition/fn_7100b26470.cpp,build fails,,,lean-oc2,sky path: stack slots of origin (sp+8) and position (sp+0x10) swapped; try declaring position before the secon | B3 (2026-12-01): still does not build: it declares g_unk_71729f0188 with another type than the tree's one declaration
 0x7100b266d4,1236,drafts/game/GUI/CGlobalMapComposition/fn_7100b266d4.cpp,build fails,,,lean-sib3,opcodes 86% in order; frame/regs differ (orig keeps a separate found-bool in x24 in the inlined state change; | B3 (2026-12-01): still does not build: type UnkGlobalMapComposition is no longer declared
 0x7100b27e10,820,drafts/game/GUI/CGlobalMapComposition/fn_7100b27e10.cpp,calls,0.0,180,lean-r2k,the two map-name lookups (0x700/0x790) merge into one call; original keeps two copies with tail-merged destruc
 0x7100b2a450,292,drafts/game/GUI/CGlobalMapComposition/fn_7100b2a450.cpp,registers or order,75.3,18,fd-run2,first draft: First write-up: picks the visible region marker (+0x50 of each 0x58-byte region; visible flag at +0xb5) that lies best a
@@ -1763,7 +1752,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100d7ac18,444,drafts/game/UnkTU2523/fn_7100d7ac18.cpp,operations,95.5,5,overnight,
 0x7100d7bea0,884,drafts/game/UnkTU2523/fn_7100d7bea0.cpp,operations,0.9,213,lean-oc1,control flow now lines up; center/size copies are float-typed where original keeps them in integer regs (extra
 0x7100d822c0,292,drafts/game/UnkTU2523/fn_7100d822c0.cpp,operations,52.1,35,lean-b2,store order/scheduling of tail fields; 35 insns differ
-0x7100d8664c,152,drafts/game/UnkTU2523/fn_7100d8664c.cpp,operations,7.9,34,lean-b2,inner find loop shape and hoisted ldp of other map fields
 0x7100d87d90,400,drafts/game/UnkTU2523/fn_7100d87d90.cpp,operations,1.0,99,lean-b2,callback-set base construction store order and extra callee-saved registers
 0x7100d88030,168,drafts/game/UnkTU2523/fn_7100d88030.cpp,operations,14.3,34,lean-b2,index zero-extension via lsl/lsr 6 and loop/prologue register shape
 0x7100d88ba0,596,drafts/game/UnkTU2523/fn_7100d88ba0.cpp,registers or order,97.3,4,overnight,
@@ -1799,7 +1787,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100dcc404,1676,drafts/game/UnkTU2544/fn_7100dcc404.cpp,operations,1.2,414,lean-r2ke,88% needs UnkTU2544.h fn_7100dcc404 4th param bool->u32 (level; scratch build/lean/scratch/UnkTU2544_Start_ldc
 0x7100dccd90,736,drafts/game/UnkTU2544/fn_7100dccd90.cpp,registers or order,90.2,18,lean-r2ki,the true flag store is placed before the USER_DATA string-id ctor instead of after it (w21 kept)
 0x7100dcdd0c,112,drafts/game/UnkTU2544/fn_7100dcdd0c.cpp,operations,16.7,23,lean-b4,compiler hoists null check above stage pick; empty-id global loaded differently
-0x7100dd09a0,148,drafts/game/UnkTU2544/fn_7100dd09a0.cpp,operations,56.8,16,lean-b4,inner search loop is pointer-strength-reduced; original indexes with u64 j and neg-count compare
 0x7100dd1e34,2156,drafts/game/UnkTU2545/fn_7100dd1e34.cpp,operations,22.6,417,lean-r6k,539 vs 537 instrs: zeroing of +0xe4..+0x113 lowers as one memset (pre-index base) where the original has six s
 0x7100dd2ca8,1260,drafts/game/UnkTU2545/fn_7100dd2ca8.cpp,control flow,46.4,168,lean,
 0x7100dd8540,1052,drafts/game/UnkTU2545/fn_7100dd8540.cpp,operations,54.3,119,lean-r2kh,frame 0x10 smaller: sound-id temp shares a stack slot with the popup callbacks (original keeps them apart); bo
@@ -1866,7 +1853,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100e948b4,440,drafts/game/UnkTU2566/fn_7100e948b4.cpp,operations,63.4,39,functional-r1,behaves; held: declares a shared symbol that no unit header can take yet
 0x7100e94a6c,932,drafts/game/UnkTU2566/fn_7100e94a6c.cpp,control flow,32.9,152,lean-ob3,two extra branches (likely the area-points find) and max compare forms in the map/marker blocks
 0x7100e951d4,684,drafts/game/UnkTU2566/fn_7100e951d4.cpp,operations,31.6,114,lean-ob3,block layout of the by-kind/visited branch inverted (tbnz vs tbz); 3 instructions short
-0x7100e9565c,332,drafts/game/UnkTU2566/fn_7100e9565c.cpp,operations,18.8,67,lean-b1,pool global loaded PC-relative not via GOT; first-element release and shift loop differ; erase-by-value on id
 0x7100e98090,408,drafts/game/UnkTU2566/fn_7100e98090.cpp,registers or order,46.1,55,pilot50,register assignment only; holds an empty barrier (without it: operations 41.2%)
 0x7100e9af80,632,drafts/game/UnkTU2566/fn_7100e9af80.cpp,operations,50.0,70,lean-o2,first 80 insns match; ours sinks the last point's bounds update into a shared tail where the original keeps it
 0x7100e9b7d4,320,drafts/game/UnkTU2566/fn_7100e9b7d4.cpp,operations,59.0,31,lean-b1,combining found and value: original ANDs the raw call result with the flag; ours masks it and uses tst/cset
@@ -1987,7 +1973,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100fdbd98,1580,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fdbd98.cpp,operations,30.4,272,lean-r2kb,9 instructions short; original rematerializes the string-pool GOT loads and spills differently; path record ve
 0x7100fdc598,584,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fdc598.cpp,control flow,70.5,42,lean-o1,tune loop: original reloads count/items/id after the f32 store at tune+0x38 (no TBAA); only a union around tha
 0x7100fdc7e0,584,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fdc7e0.cpp,control flow,70.5,42,lean-o1,tune loop: original skips the tune-count reload on the empty-tune path (load placement/branch layout); value s
-0x7100fdcf2c,804,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fdcf2c.cpp,calls,0.0,65,lean-oc1,slot_active.GrowAt (CRntVector<u8>) is inlined twice only with always_inline (UNK_VECTOR_GROW_AT_ATTR; as CMus
 0x7100fde040,564,drafts/game/sound/CMusicManager/CTunableMusicManager/fn_7100fde040.cpp,registers or order,98.6,2,lean-r2kg,linking a node: original reloads tail after tail->next store and count before ++ (link stores alias; no TBAA);
 0x7100fedc08,768,drafts/game/UnkTU2640/fn_7100fedc08.cpp,control flow,15.6,150,lean-r2k,find-or-add of an id map; last version inlines the empty record; offsets shift from register/scheduling and th
 0x7100fee244,788,drafts/game/UnkTU2640/fn_7100fee244.cpp,registers or order,77.2,45,lean-r2k,list-link phi copy (mov x8;x25) placed in a split edge; the head reload after node->prev needs the prev store
@@ -2044,7 +2029,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710106ef8c,216,drafts/game/UnkTU2661/fn_710106ef8c.cpp,operations,9.3,44,lean-b3,index arrives as a multiply by the inverse of 3 (source form unknown); 64-bit index loop
 0x710106f88c,744,drafts/game/UnkTU2661/fn_710106f88c.cpp,operations,89.8,18,lean-r2k,only the inserted element copy differs: load/store scheduling of field_0x8 + 27-byte block (post-index vtable
 0x710106fb74,744,drafts/game/UnkTU2661/fn_710106fb74.cpp,registers or order,96.8,6,lean-r2k,load/store order of the inserted element copy (packed 35-byte block)
-0x7101070630,92,drafts/game/UnkTU2661/fn_7101070630.cpp,operations,26.1,15,lean-b3,index offset masked to 35 bits and memcpy call form
 0x7101071bc0,792,drafts/game/UnkTU2661/fn_7101071bc0.cpp,control flow,60.1,79,fable1,
 0x71010721f0,2180,drafts/game/UnkTU2661/fn_71010721f0.cpp,control flow,17.5,449,lean-r6k,libc++ __inplace_merge written out; register allocation/spills and unroll-remainder counter forms differ (copy
 0x7101073c30,1112,drafts/game/UnkTU2662/fn_7101073c30.cpp,calls,7.2,237,lean-r2kg,stack slot order (buffer at sp+8 not sp+4); the float case's miss path shares a push; and the parameter search
@@ -2253,7 +2237,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101198978,660,drafts/game/UnkTU2730/fn_7101198978.cpp,registers or order,97.6,4,lean-r2ki,ALIAS: 76.4% -> 97.6% without strict aliasing (unit 2730 not in data/unit_flags.csv); the original reloads the
 0x7101198e88,608,drafts/game/UnkTU2730/fn_7101198e88.cpp,operations,38.8,93,lean-o1,near registers-only: original spills &iter.value.element to [sp] in the preheader (one extra live value; regs
 0x71011991c4,796,drafts/game/UnkTU2730/fn_71011991c4.cpp,operations,14.5,170,lean-ob3,list count must be read without type-based alias info (original reloads it after node-link stores; with a unio
-0x71011995c0,424,drafts/game/UnkTU2730/fn_71011995c0.cpp,operations,66.0,30,lean-o1,matches 100% only with a per-field __builtin_memcpy copy constructor (as UnkCallback_kr move ctor in UnkTU2730
 0x710119a110,528,drafts/game/UnkTU2730/fn_710119a110.cpp,control flow,31.6,90,lean-o1,find-by-path loop block layout (end vs it register; exit branch direction); erase loop index form
 0x710119a610,612,drafts/game/UnkTU2730/fn_710119a610.cpp,registers or order,79.1,32,lean-o1,x19/x20 swapped (self vs path/node); uses a union read counter in the pooled-text view as in CAttack_Entries_o
 0x710119b1cc,304,drafts/game/UnkTU2732/fn_710119b1cc.cpp,control flow,0.0,21,fd-run2,first draft: First write: lazily builds the 0x2208-byte singleton g_unk_7172729910 (vtable g_unk_7101cb5328+0x10; list header; 60 ent
