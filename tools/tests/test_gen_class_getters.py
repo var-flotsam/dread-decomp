@@ -81,5 +81,19 @@ class Render(unittest.TestCase):
         self.assertEqual(gen_class_getters.render(rows), gen_class_getters.render(list(rows)))
 
 
+class Callers(unittest.TestCase):
+    def test_a_draft_is_a_caller_and_a_generated_source_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for rel, name in (("src/game/a.cpp", "fn_7100000010"), ("include/game/b.h", "fn_7100000020"),
+                              ("drafts/game/X/fn_7100000300.cpp", "fn_7100000030"),
+                              ("src/reflection/c.cpp", "fn_7100000040")):
+                (root / rel).parent.mkdir(parents=True, exist_ok=True)
+                (root / rel).write_text(f"void f() {{ {name}(); }}\n", encoding="utf-8")
+            with mock.patch.object(gen_class_getters, "ROOT", root):
+                names = gen_class_getters.hand_written_names()
+        self.assertEqual(names, {"fn_7100000010", "fn_7100000020", "fn_7100000030"})
+
+
 if __name__ == "__main__":
     unittest.main()

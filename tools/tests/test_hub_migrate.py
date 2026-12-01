@@ -229,5 +229,50 @@ class ReadWrite(unittest.TestCase):
             hub_migrate.write("x.cpp", text.replace("int b;\n", ""), crlf)
             self.assertEqual((Path(d) / "x.cpp").read_bytes(), b"int a;\r\n")
 
+
+class Drafts(unittest.TestCase):
+    """A draft gets src/'s edit for the symbols that one header now declares."""
+    DRAFT = ('// A draft.\n#include "types.h"\n\nvoid fn_7100000010(int a);\nint g_unk_7101000000;\n\n'
+             "void fn_7100000020() { fn_7100000010(1); }\n")
+
+    def test_its_declaration_goes_and_the_header_comes(self):
+        out = hub_migrate.draft_edit(self.DRAFT, "drafts/game/X/fn_7100000020.cpp",
+                                     {"fn_7100000010": "include/game/UnkX.h"})
+        self.assertNotIn("void fn_7100000010(int a);", out)
+        self.assertIn('#include "game/UnkX.h"', out)
+        self.assertIn("int g_unk_7101000000;", out)          # not a symbol of the run
+        self.assertIn("fn_7100000010(1);", out)             # the call stays
+
+    def test_a_draft_that_declares_none_of_them_is_not_edited(self):
+        self.assertIsNone(hub_migrate.draft_edit(self.DRAFT, "drafts/x.cpp", {"fn_7100000099": "include/y.h"}))
+
+
+class CarryDrafts(unittest.TestCase):
+    """tools/drafts.py's carry(), with a stand-in for the compiler: an edit is kept only where the draft compiles to
+    the code it did before, and a draft the rewrite broke is listed."""
+
+    def test_kept_put_back_and_broken(self):
+        import drafts
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(drafts, "ROOT", Path(d)):
+            for name in ("same", "other", "broken", "old"):
+                (Path(d) / f"{name}.cpp").write_bytes(b"int x;\r\n")
+            # compiled(): a list of functions' code when the file builds, its first error (a string) when not
+            a, b = [("0x1", "match", "A")], [("0x1", "calls", "B")]
+            codes = {"same": a, "other": b, "broken": "error: gone", "old": "error: before"}
+
+            def functions(path):
+                text = path.read_text(encoding="utf-8")
+                return a if path.stem == "same" or "int x;" in text and path.stem == "other" else codes[path.stem]
+            with mock.patch.object(drafts, "functions", functions), mock.patch.object(drafts, "compiled", lambda f: f):
+                before = {"same.cpp": a, "other.cpp": a, "broken.cpp": a, "old.cpp": "error: before"}
+                kept, left = drafts.carry(before, lambda p, t: None if p == "broken.cpp" else t.replace("x", "y"))
+            self.assertEqual(kept, ["same.cpp"])
+            self.assertEqual((Path(d) / "same.cpp").read_bytes(), b"int y;\r\n")    # its line ends kept
+            self.assertEqual((Path(d) / "other.cpp").read_bytes(), b"int x;\r\n")   # put back
+            self.assertEqual([p for p, _ in left], ["other.cpp", "broken.cpp"])
+            self.assertIn("keeps its own text", left[0][1])
+            self.assertIn("BROKEN by the rewrite: error: gone", left[1][1])
+
+
 if __name__ == "__main__":
     unittest.main()

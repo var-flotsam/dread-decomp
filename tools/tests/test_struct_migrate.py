@@ -96,5 +96,20 @@ class Header(unittest.TestCase):
         self.assertIn("struct UnkB {", once)
 
 
+class Drafts(unittest.TestCase):
+    """A draft goes along when it defines the type with the header's text, and keeps its own variant otherwise."""
+    BLOCK = "struct UnkTypedValue {\n    const base::reflection::CType* type;\n    void* value;\n};"
+
+    def test_the_same_definition_goes_and_the_header_comes(self):
+        out = struct_migrate.same_definition(SRC, "UnkTypedValue", self.BLOCK, "game/UnkTypedValue.h")
+        self.assertNotIn("struct UnkTypedValue {", out)
+        self.assertIn('#include "game/UnkTypedValue.h"', out)
+
+    def test_a_draft_s_own_variant_stays(self):
+        mine = SRC.replace("    void* value;\n", "    u64 value;\n")
+        self.assertIsNone(struct_migrate.same_definition(mine, "UnkTypedValue", self.BLOCK, "game/UnkTypedValue.h"))
+        self.assertIsNone(struct_migrate.same_definition("int a;\n", "UnkTypedValue", self.BLOCK, "x.h"))
+
+
 if __name__ == "__main__":
     unittest.main()
