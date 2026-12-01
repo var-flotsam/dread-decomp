@@ -193,7 +193,7 @@ const base::math::CVector3D* GetMinimapMarkerColorForKind(const void* kind) {
         return &Colors_ovb0203()[52];
     if (type == g_unk_71727c8020.data)
         return &Colors_ovb0203()[53];
-    return type == g_unk_71727c8028.data ? &Colors_ovb0203()[54] : &g_unk_71016477a8;
+    return type == g_unk_71727c8028.data ? &Colors_ovb0203()[54] : &g_vector3d_one;
 }
 
 // ---- fn_7100b44ae4

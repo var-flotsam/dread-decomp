@@ -17,4 +17,4 @@ static inline const UnkVector3Words_b42a1& Words(const base::math::CVector3D& v)
 
 UnkVector3Words_b42a1 fn_7100145864() { return Words(g_unk_710164779c); }
 UnkVector3Words_b42a1 fn_7100145880() { return Words(g_unk_710164779c); }
-UnkVector3Words_b42a1 fn_710014589c() { return Words(g_unk_71016477a8); }
+UnkVector3Words_b42a1 fn_710014589c() { return Words(g_vector3d_one); }
