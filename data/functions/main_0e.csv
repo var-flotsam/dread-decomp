@@ -2517,7 +2517,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9be04,348,fn_7100e9be04,unknown,unknown,O
 0x7100e9bf60,268,fn_7100e9bf60,unknown,engine/reflection?,m
 0x7100e9c06c,492,fn_7100e9c06c,unknown,unknown,U
-0x7100e9c258,484,fn_7100e9c258,unknown,game/components?,U
+0x7100e9c258,484,fn_7100e9c258,unknown,game/components?,O
 0x7100e9c43c,1904,fn_7100e9c43c,unknown,game/core?,U
 0x7100e9cbac,352,fn_7100e9cbac,unknown,unknown,O
 0x7100e9cd0c,940,fn_7100e9cd0c,unknown,unknown,U

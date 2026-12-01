@@ -12,6 +12,7 @@
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game/logic/collision/CCircleShape2D.h"
+#include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/COBoxShape2D.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
@@ -25,8 +26,6 @@ struct UnkCollisionShape_d462b4 {
 };
 
 struct UnkShapeOwner;
-// Gives the shape to its owner (which then owns it).
-void CCollider_SetShape(UnkShapeOwner* self, UnkCollisionShape_d462b4* shape, bool owned);
 
 template <void (*Construct)(void*)>
 static inline UnkCollisionShape_d462b4* NewShape(u64 size) {
@@ -56,6 +55,7 @@ void fn_7100d462b4(void*, UnkShapeOwner* owner, void* stream) {
         shape = NewShape<fn_7100d62b04>(0x120);
     else
         return;
-    CCollider_SetShape(owner, shape, true);
+    // The owner gets the shape, and owns it.
+    CCollider_SetShape(reinterpret_cast<UnkColliderShapeHolder_b46a3*>(owner), reinterpret_cast<UnkColliderShape_b46a3*>(shape), true);
     shape->vf_0x20(stream);
 }

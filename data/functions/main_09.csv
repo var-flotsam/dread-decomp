@@ -4299,7 +4299,7 @@ address,size,name,name_source,subsystem,status
 0x71009e7d9c,372,fn_71009e7d9c,unknown,game/player?,O
 0x71009e7f10,16,fn_71009e7f10,unknown,game/player?,O
 0x71009e7f20,252,fn_71009e7f20,unknown,game/player?,O
-0x71009e801c,508,fn_71009e801c,unknown,game/player?,U
+0x71009e801c,508,fn_71009e801c,unknown,game/player?,O
 0x71009e8218,484,fn_71009e8218,unknown,game/player?,O
 0x71009e83fc,232,fn_71009e83fc,unknown,game/player?,O
 0x71009e84e4,64,fn_71009e84e4,unknown,game/player?,O

@@ -101,14 +101,12 @@ void fn_71000733e4(UnkRumbleManager* self) {
 #include "base/global/CRntDictionary.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/res/CRes.h"  // the rumble files' resource type
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// The rumble files' resource type.
-extern const UnkResType g_unk_7101d676d8;
 
 // A loaded base::res::CRes as the cache reads it.
 struct UnkRumbleSource {

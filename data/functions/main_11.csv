@@ -1213,7 +1213,7 @@ address,size,name,name_source,subsystem,status
 0x710114da84,388,CFXComponent::refl_InitClass,reflection,game/components,O
 0x710114dc08,180,fn_710114dc08,unknown,game/components?,O
 0x710114dcbc,180,fn_710114dcbc,unknown,game/components?,O
-0x710114dd70,332,fn_710114dd70,unknown,game/components?,U
+0x710114dd70,332,fn_710114dd70,unknown,game/components?,O
 0x710114debc,628,fn_710114debc,unknown,game/components?,U
 0x710114e130,728,fn_710114e130,unknown,game/components?,U
 0x710114e408,208,fn_710114e408,unknown,game/components?,O
@@ -2460,7 +2460,7 @@ address,size,name,name_source,subsystem,status
 0x71011ac024,204,CCharClass_ClearPathsAndResourceTable,inferred,game/characters?,O
 0x71011ac0f0,84,fn_71011ac0f0,unknown,game/characters?,O
 0x71011ac144,1068,fn_71011ac144,unknown,game/characters?,O
-0x71011ac570,348,fn_71011ac570,unknown,game/characters?,U
+0x71011ac570,348,fn_71011ac570,unknown,game/characters?,O
 0x71011ac6cc,292,fn_71011ac6cc,unknown,game/characters?,O
 0x71011ac7f0,28,fn_71011ac7f0,unknown,game/characters?,O
 0x71011ac80c,8,CCharClass::refl_Equals,reflection,game/characters,O

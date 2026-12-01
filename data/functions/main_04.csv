@@ -2356,7 +2356,7 @@ address,size,name,name_source,subsystem,status
 0x710046eb20,608,CChozoRobotSoldierAIComponent::refl_AddFields,reflection,game/ai,O
 0x710046ed80,356,CChozoRobotSoldierAIComponent::refl_InitClass,reflection,game/ai,O
 0x710046eee4,24,fn_710046eee4,unknown,game/ai?,O
-0x710046eefc,472,fn_710046eefc,unknown,game/ai?,U
+0x710046eefc,472,fn_710046eefc,unknown,game/ai?,O
 0x710046f0d4,716,fn_710046f0d4,unknown,game/ai?,O
 0x710046f3a0,36,fn_710046f3a0,unknown,game/ai?,O
 0x710046f3c4,60,fn_710046f3c4,unknown,game/ai?,O
@@ -3452,7 +3452,7 @@ address,size,name,name_source,subsystem,status
 0x71004981a4,356,CChozoWarriorAIComponent::refl_InitClass,reflection,game/ai,O
 0x7100498308,524,fn_7100498308,unknown,game/ai?,O
 0x7100498514,384,base::reflection::refl_InitType<CChozoWarriorAIComponent::ETransformationType>,reflection,engine/reflection,O
-0x7100498694,376,fn_7100498694,unknown,game/ai?,U
+0x7100498694,376,fn_7100498694,unknown,game/ai?,O
 0x710049880c,520,fn_710049880c,unknown,game/ai?,O
 0x7100498a14,36,fn_7100498a14,unknown,game/ai?,O
 0x7100498a38,248,fn_7100498a38,unknown,game/ai?,O

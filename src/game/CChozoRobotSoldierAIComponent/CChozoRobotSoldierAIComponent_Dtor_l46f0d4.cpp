@@ -7,12 +7,11 @@
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
+#include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkTU341.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-extern void* g_unk_7101a38c68[];  // CChozoRobotSoldierAIComponent's vtable
 
 struct UnkHolderOwner_b47;
 void fn_71002c5394(UnkHolderOwner_b47* self);

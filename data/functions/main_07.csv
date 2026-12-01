@@ -2066,7 +2066,7 @@ address,size,name,name_source,subsystem,status
 0x7100774fc8,896,fn_7100774fc8,unknown,unknown,U
 0x7100775348,16,fn_7100775348,unknown,unknown,O
 0x7100775358,352,fn_7100775358,unknown,game/components?,O
-0x71007754b8,344,fn_71007754b8,unknown,unknown,U
+0x71007754b8,344,fn_71007754b8,unknown,unknown,O
 0x7100775610,12,fn_7100775610,unknown,game/characters?,O
 0x710077561c,764,fn_710077561c,unknown,unknown,O
 0x7100775918,424,fn_7100775918,unknown,unknown,O
