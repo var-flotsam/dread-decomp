@@ -73,7 +73,7 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
     bool ok = false;
     if (cls && attr.type) {
         CStrId name(base::global::StrIdInline{}, nullptr, false);
-        if (Holds<fn_7100009658>(attr)) {
+        if (Holds<base::reflection::ValueType<CStrId>>(attr)) {
             name = *base::reflection::refl_ArgValue<CStrId>(&attr);
             auto* func = static_cast<UnkReflFunction_l010274*>(
                 fn_71000978e4(reinterpret_cast<char*>(const_cast<CClass*>(cls)), &name));

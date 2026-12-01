@@ -48,7 +48,7 @@ bool fn_71000eed30(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out);
 // Copies the string id `name` into the value `dst` refers to.
 inline bool ReadStrId(UnkTypedRef* dst, const base::global::CStrId* name) {
     const CType* type = dst->type;
-    UnkTypedRef src = {fn_7100009658(), const_cast<base::global::CStrId*>(name)};
+    UnkTypedRef src = {base::reflection::ValueType<base::global::CStrId>(), const_cast<base::global::CStrId*>(name)};
     return fn_710009d7a8(type, dst, &src);
 }
 

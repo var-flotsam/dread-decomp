@@ -63,7 +63,7 @@ static inline bool Get(UnkLifeObject_l8bbc24* obj, u64 key, f32* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkLifeValue_l8bbc24 value = {fn_710000abbc(), out};
+    UnkLifeValue_l8bbc24 value = {base::reflection::ValueType<f32>(), out};
     if (UnkLifeField_l8bbc24* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

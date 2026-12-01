@@ -25,7 +25,7 @@ UnkReflValue fn_71008f49e4(void*, char* obj) {
     value.x = x;
     value.y = y;
     value.z = z;
-    const base::reflection::CType* type = fn_71000246e4();
+    const base::reflection::CType* type = base::reflection::ValueType<CVector3D>();
     UnkReflValue r;
     r.kind = 2;
     r.data = nullptr;

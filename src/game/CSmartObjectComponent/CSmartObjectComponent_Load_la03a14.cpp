@@ -103,34 +103,34 @@ void CSmartObjectComponent_LoadFromFile(UnkSmartObjectObject_la03a14* self, CRnt
     {
         u64 key = StringCrc64("sOnUseStart", 11);
         UnkFieldId_la03a14 id(onUseStart, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnUseFailure", 13);
         UnkFieldId_la03a14 id(onUseFailure, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sOnUseSuccess", 13);
         UnkFieldId_la03a14 id(onUseSuccess, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sUsableEntity", 13);
         UnkFieldId_la03a14 id(usableEntity, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sDefaultUseAction", 17);
         UnkFieldId_la03a14 id(defaultUseAction, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
     {
         u64 key = StringCrc64("sDefaultAbortAction", 19);
         UnkFieldId_la03a14 id(defaultAbortAction, true);
-        Set<fn_7100009658>(self, key, &id);
+        Set<base::reflection::ValueType<base::global::CStrId>>(self, key, &id);
     }
-    Set<fn_710000d228>(self, StringCrc64("bStartEnabled", 13), &startEnabled);
+    Set<base::reflection::ValueType<bool>>(self, StringCrc64("bStartEnabled", 13), &startEnabled);
 
     // Two values older files no longer use: read and dropped.
     if (file->position < file->size) {

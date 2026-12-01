@@ -83,7 +83,7 @@ void CCharClassWaterPoolComponent_InitStatics() {
 
     new (&g_unk_7172734630) CStrId("WATERPOOL", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172734630, &g_unk_7101a19000);
-    InitProperty(&g_unk_7172734638, g_unk_7101a81150, g_unk_71726db788, "ChangeIdx", refl_TypeOf<fn_7100014768>(),
+    InitProperty(&g_unk_7172734638, g_unk_7101a81150, g_unk_71726db788, "ChangeIdx", refl_TypeOf<base::reflection::ValueType<s32>>(),
                  fn_710090ba1c, fn_7100906580);
     InitPropertyEx(&g_unk_7172734660, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc,
                    "WATER_VOLUMES", &g_unk_7172733a70, fn_71004fd2cc, fn_71004fa3b8);

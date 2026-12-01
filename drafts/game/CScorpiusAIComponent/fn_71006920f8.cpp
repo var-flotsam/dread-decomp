@@ -79,7 +79,7 @@ static inline void SetTunable(UnkScorpiusObject_l6920f8* obj, u64 key, f32* in) 
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkScorpiusValue_l6920f8 value = {fn_710000abbc(), in};
+    UnkScorpiusValue_l6920f8 value = {base::reflection::ValueType<f32>(), in};
     if (UnkScorpiusField_l6920f8* field = cls->FindField(key))
         SetReflectedFieldValue(reinterpret_cast<CVariable*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

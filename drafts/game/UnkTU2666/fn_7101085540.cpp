@@ -93,7 +93,7 @@ int fn_7101085540(lua_State* L) {
         bool value = fn_71010a4900(L, 5) != 0;
         CBlackboard::CSection* section = fn_71010472e0(board, section_id);
         if (section && !board->field_0xe8) {
-            UnkTypedValue typed = {fn_710000d228(), &value};
+            UnkTypedValue typed = {base::reflection::ValueType<bool>(), &value};
             fn_7100332c80(section, property, &typed);
         }
         break;
@@ -102,7 +102,7 @@ int fn_7101085540(lua_State* L) {
         f32 value = luaL_checknumber(L, 5);
         CBlackboard::CSection* section = fn_71010472e0(board, section_id);
         if (section && !board->field_0xe8) {
-            UnkTypedValue typed = {fn_710000abbc(), &value};
+            UnkTypedValue typed = {base::reflection::ValueType<f32>(), &value};
             fn_7100332c80(section, property, &typed);
         }
         break;
@@ -111,7 +111,7 @@ int fn_7101085540(lua_State* L) {
         s32 value = luaL_checknumber(L, 5);
         CBlackboard::CSection* section = fn_71010472e0(board, section_id);
         if (section && !board->field_0xe8) {
-            UnkTypedValue typed = {fn_7100014768(), &value};
+            UnkTypedValue typed = {base::reflection::ValueType<s32>(), &value};
             fn_7100332c80(section, property, &typed);
         }
         break;

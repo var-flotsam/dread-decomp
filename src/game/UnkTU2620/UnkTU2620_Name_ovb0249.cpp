@@ -39,7 +39,7 @@ s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::ReflectedObject* 
     UnkReadArg_b0249 arg;
     u64 name = (u64)-1;
     void* reader = self->reader;
-    arg.type = fn_710000fd7c();
+    arg.type = base::reflection::ValueType<base::global::CName>();
     arg.value = &name;
     fn_7100fc29e8(reader, 0, &arg, &base::global::CStrId::Empty());
     const base::reflection::CType* type = fn_710009c640(obj);
@@ -47,7 +47,7 @@ s32 fn_7100fc2600(UnkNameReader_b0249* self, base::reflection::ReflectedObject* 
                       reinterpret_cast<const base::reflection::CType*>(fn_710009bedc()))) {
         u64 id = (u64)-1;
         reader = self->reader;
-        arg.type = fn_710000fd7c();
+        arg.type = base::reflection::ValueType<base::global::CName>();
         arg.value = &id;
         fn_7100fc29e8(reader, 1, &arg, &base::global::CStrId::Empty());
         if (id != (u64)-1)

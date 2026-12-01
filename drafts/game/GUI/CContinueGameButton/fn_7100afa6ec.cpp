@@ -97,7 +97,7 @@ static inline bool Equal(const CRntString& a, const CRntString& b) {
 // Stores a string under `name` in a blackboard section.
 static inline void SetString(CBlackboard::CSection* section, const UnkQualifiedId& name, CRntString* value) {
     UnkTypedValue v;
-    v.type = fn_7100007f84();
+    v.type = base::reflection::ValueType<CRntString>();
     v.value = value;
     fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
 }

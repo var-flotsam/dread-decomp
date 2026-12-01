@@ -29,9 +29,9 @@ void CItemLifeComponent_InitStatics() {
     new (&g_unk_7172732318) CStrId("LIFE", true);
     fn_7100000250(CStrId_Destroy, &g_unk_7172732318, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_7172732320, reinterpret_cast<void**>(g_unk_7101a7f228), g_unk_71726db788, "Dead",
-                            refl_TypeOf<fn_710000d228>(), fn_71008e2738, fn_71008dff20);
+                            refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71008e2738, fn_71008dff20);
     InitProperty(&g_unk_7172732348, reinterpret_cast<void**>(g_unk_7101a7f228), g_unk_71726db788, "Disabled",
-                 refl_TypeOf<fn_710000d228>(), fn_71008e2738, fn_71008dff20);
+                 refl_TypeOf<base::reflection::ValueType<bool>>(), fn_71008e2738, fn_71008dff20);
     new (&tu.destroyed) CStrId("destroyed", true);
     fn_7100000250(CStrId_Destroy, &tu.destroyed, &g_unk_7101a19000);
     fn_71008dff9c();

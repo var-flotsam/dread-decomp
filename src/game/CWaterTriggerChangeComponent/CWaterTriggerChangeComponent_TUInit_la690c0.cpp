@@ -43,20 +43,20 @@ void fn_7100a690c0() {
     new (&g_unk_717274e770) CStrId("WATERCHANGE", true);
     fn_7100000250(CStrId_Destroy, &g_unk_717274e770, &g_unk_7101a19000);
     InitPropertyVtableFirst(&g_unk_717274e778, vtable, g_unk_71726db788, "OriginInitH",
-                            refl_TypeOf<fn_710000abbc>(), fn_7100a68d04, fn_7100a653b8);
-    InitProperty(&g_unk_717274e7a0, vtable, g_unk_71726db788, "OriginInitY", refl_TypeOf<fn_710000abbc>(),
+                            refl_TypeOf<base::reflection::ValueType<f32>>(), fn_7100a68d04, fn_7100a653b8);
+    InitProperty(&g_unk_717274e7a0, vtable, g_unk_71726db788, "OriginInitY", refl_TypeOf<base::reflection::ValueType<f32>>(),
                  fn_7100a68d04, fn_7100a653b8);
     InitPropertyVtableFirst(&g_unk_717274e7c8, vtable, g_unk_71726db788, "TROriginIdx",
-                            refl_TypeOf<fn_7100005178>(), fn_7100a68d04, fn_7100a653b8);
-    InitProperty(&g_unk_717274e7f0, vtable, g_unk_71726db788, "TLOriginIdx", refl_TypeOf<fn_7100005178>(),
+                            refl_TypeOf<base::reflection::ValueType<u32>>(), fn_7100a68d04, fn_7100a653b8);
+    InitProperty(&g_unk_717274e7f0, vtable, g_unk_71726db788, "TLOriginIdx", refl_TypeOf<base::reflection::ValueType<u32>>(),
                  fn_7100a68d04, fn_7100a653b8);
     InitPropertyVtableFirst(&g_unk_717274e818, vtable, g_unk_71726db788, "TargetInitH",
-                            refl_TypeOf<fn_710000abbc>(), fn_7100a68d04, fn_7100a653b8);
-    InitProperty(&g_unk_717274e840, vtable, g_unk_71726db788, "TargetInitY", refl_TypeOf<fn_710000abbc>(),
+                            refl_TypeOf<base::reflection::ValueType<f32>>(), fn_7100a68d04, fn_7100a653b8);
+    InitProperty(&g_unk_717274e840, vtable, g_unk_71726db788, "TargetInitY", refl_TypeOf<base::reflection::ValueType<f32>>(),
                  fn_7100a68d04, fn_7100a653b8);
     InitPropertyVtableFirst(&g_unk_717274e868, vtable, g_unk_71726db788, "TRTargetIdx",
-                            refl_TypeOf<fn_7100005178>(), fn_7100a68d04, fn_7100a653b8);
-    InitProperty(&g_unk_717274e890, vtable, g_unk_71726db788, "TLTargetIdx", refl_TypeOf<fn_7100005178>(),
+                            refl_TypeOf<base::reflection::ValueType<u32>>(), fn_7100a68d04, fn_7100a653b8);
+    InitProperty(&g_unk_717274e890, vtable, g_unk_71726db788, "TLTargetIdx", refl_TypeOf<base::reflection::ValueType<u32>>(),
                  fn_7100a68d04, fn_7100a653b8);
     fn_7100a65434();
     fn_710009ec00(&g_unk_717274e8b8, &tu.type);

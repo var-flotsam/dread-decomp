@@ -36,7 +36,7 @@ u32 fn_71006f2fdc(UnkYamplotXAI_b69a4* self, UnkYamplotXMsg_b69a4* msg) {
         bool value = false;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
             if (!blackboard->field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &value;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&name), &v);
             }

@@ -20,9 +20,9 @@ extern char g_unk_7172723620[];
 void CGrapplePointComponent_InitStatics() {
     InitHeaderIds(&g_unk_7172723668.ids);
     InitId(&g_unk_71727235c8, "GRAPPLE");
-    InitProperty(&g_unk_71727235d0, g_unk_7101a75830, g_unk_71726db788, "Used", TypeOf<fn_710000d228>(),
+    InitProperty(&g_unk_71727235d0, g_unk_7101a75830, g_unk_71726db788, "Used", TypeOf<base::reflection::ValueType<bool>>(),
                  fn_71008230c8, fn_7100821f40);
-    InitProperty(&g_unk_71727235f8, g_unk_7101a75830, g_unk_71726db788, "Position", TypeOf<fn_71000246e4>(),
+    InitProperty(&g_unk_71727235f8, g_unk_7101a75830, g_unk_71726db788, "Position", TypeOf<base::reflection::ValueType<base::math::CVector3D>>(),
                  fn_71008230c8, fn_7100821f40);
     fn_7100821fbc();
     fn_710009ec00(g_unk_7172723620, g_unk_7172723668.field_0x20);

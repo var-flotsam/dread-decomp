@@ -56,7 +56,7 @@ static inline bool Get(UnkKraidAttackObject_ovb0114* obj, u64 key, bool* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkKraidAttackValue_ovb0114 value = {fn_710000d228(), out};
+    UnkKraidAttackValue_ovb0114 value = {base::reflection::ValueType<bool>(), out};
     if (UnkKraidAttackField_ovb0114* field = cls->FindField(key)) {
         ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                       reinterpret_cast<UnkReflValueArg*>(&value));

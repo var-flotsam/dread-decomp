@@ -98,14 +98,14 @@ void fn_71008ce35c(void* self);  // its destructor, as registered
 void fn_71008da6c0() {
     InitHeaderIds(&g_unk_7172731708.ids);
     InitId(&g_unk_71727310b8, "DOOR");
-    InitProperty(&g_unk_71727310c0, g_unk_7101a7ea58, g_unk_71726db788, "Opened", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_71727310e8, g_unk_7101a7ea58, g_unk_71726db788, "Disabled", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_7172731110, g_unk_7101a7ea58, g_unk_71726db788, "StayOpened", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_7172731138, g_unk_7101a7ea58, g_unk_71726db788, "ChangeWhenVisible", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_71727310c0, g_unk_7101a7ea58, g_unk_71726db788, "Opened", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_71727310e8, g_unk_7101a7ea58, g_unk_71726db788, "Disabled", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_7172731110, g_unk_7101a7ea58, g_unk_71726db788, "StayOpened", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_7172731138, g_unk_7101a7ea58, g_unk_71726db788, "ChangeWhenVisible", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
     InitProperty(&g_unk_7172731160, g_unk_7101a7ea58, g_unk_71726db788, "NextState", &base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object, fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_7172731188, g_unk_7101a7ea58, g_unk_71726db788, "ControlledByUsable", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_71727311b0, g_unk_7101a7ea58, g_unk_71726db788, "IsWet", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
-    InitProperty(&g_unk_71727311d8, g_unk_7101a7ea58, g_unk_71726db788, "FrozenDuringCooldown", TypeOf<fn_710000d228>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_7172731188, g_unk_7101a7ea58, g_unk_71726db788, "ControlledByUsable", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_71727311b0, g_unk_7101a7ea58, g_unk_71726db788, "IsWet", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
+    InitProperty(&g_unk_71727311d8, g_unk_7101a7ea58, g_unk_71726db788, "FrozenDuringCooldown", TypeOf<base::reflection::ValueType<bool>>(), fn_71008dbddc, fn_71008cac70);
     InitId(&g_unk_7172731708.field_0x18, "door");
     InitPathId(&g_unk_7172731708.field_0x20, "props/genericdoor/mdoor_fireopened.wav");
     InitPathId(&g_unk_7172731708.field_0x28, "props/genericdoor/mdoor_fireclosed.wav");

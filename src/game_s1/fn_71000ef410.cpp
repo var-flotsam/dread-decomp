@@ -38,13 +38,13 @@ void RegisterEDeserializeCollectionElementModeEnum() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d67d28, &base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object);
     void* a = base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object.desc_0x8->field_0x30;
-    void* b = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7101d67d30.from = a;
     g_unk_7101d67d30.to = b;
     g_unk_7101d67d30.convert = fn_71000ef384;
     g_unk_7101d67d30.next = nullptr;
     fn_71000a16c4(&g_unk_7101d67d30);
-    void* c = TypeOf<fn_7100014768>()->desc_0x8->field_0x30;
+    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     void* d = base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode, UnkEnumInfo>::object.desc_0x8->field_0x30;
     g_unk_7101d67d50.from = c;
     g_unk_7101d67d50.to = d;

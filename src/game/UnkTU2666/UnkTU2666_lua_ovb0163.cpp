@@ -392,7 +392,7 @@ s32 WriteToGameBlackboard(lua_State* L) {
         CStrId section_id = fn_71011a2fbc(owner);
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!manager->field_0x968.field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &value;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&key), &v);
             }
@@ -417,7 +417,7 @@ s32 WriteToGameBlackboardSection(lua_State* L) {
         CStrId section_id(section_name, true);
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
             if (!manager->field_0x968.field_0xe8) {
-                v.type = fn_710000d228();
+                v.type = base::reflection::ValueType<bool>();
                 v.value = &value;
                 fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(&key), &v);
             }
