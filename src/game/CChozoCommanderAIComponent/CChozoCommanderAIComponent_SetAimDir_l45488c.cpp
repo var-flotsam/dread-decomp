@@ -12,8 +12,6 @@
 
 using base::global::CStrId;
 
-UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
-
 struct UnkCommanderBagOwner_l45488c {
     u8 pad_0x0[0x80];
     unk_prop_bag::UnkPropBag bag;  // 0x80

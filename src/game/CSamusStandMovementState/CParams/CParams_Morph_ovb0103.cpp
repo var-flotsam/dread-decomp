@@ -7,6 +7,7 @@
 #include "base/UnkMatrix44.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
@@ -72,7 +73,6 @@ struct UnkStandTarget_ovb0103 {
 bool fn_71009b49dc(UnkStandState_ovb0103* self);
 bool fn_71009b4b50(UnkStandState_ovb0103* self, bool* out);
 u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out);
-void fn_71009b170c(UnkStandState_ovb0103* self);
 void fn_71009b4688(UnkStandState_ovb0103* self, u32 kind);
 void fn_710099d8f4(UnkStandState_ovb0103* self);
 
