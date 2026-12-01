@@ -5,6 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkElectricLight_ovb0130;
 struct UnkSmartObjectActor;
 struct UnkSmartObjectUserA;
 UnkSmartObjectUserA* fn_71007cfd8c(UnkSmartObjectActor* actor);
+UnkElectricLight_ovb0130* fn_71007cfcb0(void* target);

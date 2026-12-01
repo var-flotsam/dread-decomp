@@ -5,8 +5,10 @@
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/CElectricReactionComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkDoorShieldIds.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -21,7 +23,6 @@ using base::global::CStrId;
 
 struct UnkFlagTarget;
 struct UnkTimelineUserA5_b61;
-void fn_71008d2c28(UnkTimelineUserA5_b61* self, const u64* key);
 
 extern const u64 g_unk_710164b0b8;
 extern const u64 g_unk_710164b0c0;
@@ -81,7 +82,6 @@ struct UnkDoorLinkTarget_l8d8190 {
 };
 
 struct UnkElectricLight_ovb0130;
-UnkElectricLight_ovb0130* fn_71007cfcb0(void* target);
 void fn_71008df16c(UnkElectricLight_ovb0130* light);
 
 // A linked light: resolved from its source once (state 1 to 2), then reached through the handle.
@@ -146,9 +146,7 @@ struct UnkStruct_7172731438 {
     u8 opened[0x80];
     u8 registered[0x80];
 };
-extern UnkStruct_7172731438 g_unk_7172731438;
 struct UnkPickList_ovb0094;
-void fn_710082d0ac(UnkPickList_ovb0094* set, void* const& door);
 void fn_71008d6d38(UnkDoorLife_l8d8190* self);
 
 static inline UnkDoorState_l8d0250* FindState(UnkDoorStateMachine_l8d0250* self, s32 id) {

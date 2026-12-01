@@ -9,6 +9,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/CCutsceneComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBossAIComponent.h"
@@ -80,7 +81,7 @@ struct UnkKraidAI_l5ffb40 {
 static_assert(__builtin_offsetof(UnkKraidAI_l5ffb40, field_0x14e00) == 0x14e00, "");
 static_assert(__builtin_offsetof(UnkKraidAI_l5ffb40, death_listener) == 0x14e50, "");
 
-char* fn_71007a9268(char* p0, char* p1);
+struct UnkSideFound_b49;
 
 static inline UnkMlogMessage_b42a1 MlogMessage(CStrId text) { return UnkMlogMessage_b42a1(text); }
 
@@ -138,7 +139,7 @@ void fn_71005ffb40(UnkKraidAI_l5ffb40* self, void* arg) {
         target = self->grab_target.Target();
         if (self->stage_target.Target()) {
             if (void* grabber = fn_71004067a4(self->grab_target.Target()))
-                fn_71007a9268(static_cast<char*>(grabber), reinterpret_cast<char*>(self->stage_target.Target()));
+                fn_71007a9268(static_cast<UnkSideFound_b49*>(grabber), self->stage_target.Target());
             UnkModeFlags* mode = g_unk_71726bc570;
             // The flag at +0xba lies in the header's unknown bytes.
             if (mode->field_0xb8 && mode->unk_0xb9[1] && self->stage_target.Target()) {

@@ -19,6 +19,7 @@
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU437.h"
+#include "game/UnkTU441.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -29,18 +30,11 @@ using base::global::CStrId;
 extern CStrId g_unk_71726c40f8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c4100 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c4108 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726c4110 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726c4118 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726c4120 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726c4130 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726c4140 __attribute__((visibility("hidden")));
 
 struct UnkCounters_b0166;
 void fn_7100ec78e8(UnkCounters_b0166* self, const CStrId* name);
 struct UnkRenderItemPair_b64a2;
-void fn_710035d558(UnkRenderItemPair_b64a2* self);
 void fn_71008ca284(UnkCentralUnitDoor_b46a2* door);
-void fn_71003af880(base::global::CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
 struct UnkInventory_7101147868;
 void fn_7101148b6c(UnkInventory_7101147868* self, CRntVector<UnkRecord_7101147868>* records);
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self,
