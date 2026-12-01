@@ -1,12 +1,7 @@
 // Wraps each component of an angle vector (radians) into (-pi, pi]: subtract the multiple of
 // 2 pi below it, then step back one turn if the remainder is past pi.
+#include "game/UnkXformNode.h"
 #include "types.h"
-
-struct UnkVec3f {
-    f32 x, y, z;
-    UnkVec3f() {}
-    UnkVec3f(const UnkVec3f& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 static inline f32 WrapAngle(f32 v) {
     const f32 two_pi = 6.2831855f;

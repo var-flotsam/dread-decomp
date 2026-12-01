@@ -1,6 +1,7 @@
 // Forwards a request record (unless its id is -1) with the entry found by key and the default all-bits mask.
 #include "game/CAnimationComponent.h"
 #include "game/UnkS12.h"
+#include "game/UnkS16.h"
 #include "types.h"
 #include "game/UnkFlags_7101176ea8.h"
 
@@ -27,8 +28,6 @@ struct UnkStruct_7101176ea8 {
     char pad[0x40];
     UnkMap_7101176ea8* field_0x40;
 };
-
-struct UnkS16 { u64 a, b; };
 
 struct UnkMaskBase_7101176ea8 {
     u8 value;

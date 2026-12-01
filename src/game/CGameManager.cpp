@@ -728,8 +728,15 @@ static_assert(sizeof(UnkStrVector) == 0x28, "UnkStrVector layout");
 
 // Callbacks run before the blackboard pass.
 struct UnkStepCallback {
-    void* context;
-    void (*fn)(void* context);
+    // Union members: no type-based alias info, so the array's count is reloaded after each copy.
+    union {
+        void* context;
+    };
+    union {
+        void (*fn)(void* context);
+    };
+    UnkStepCallback() = default;
+    UnkStepCallback(const UnkStepCallback& other) : context(other.context), fn(other.fn) {}
 };
 struct UnkStepCallbacks {
     u8 pad_0x0[0x8];

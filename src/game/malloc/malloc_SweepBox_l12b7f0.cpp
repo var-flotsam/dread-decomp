@@ -5,42 +5,12 @@
 
 #include "base/math/CVectorOps.h"
 #include "game/UnkBox2D.h"
+#include "game/UnkContact2D.h"
 #include "game/UnkSweep2D.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkContact2D {
-    CVector3D point;
-    CVector3D normal_a;
-    CVector3D normal_b;
-    f32 param;
-    u32 flags;
-
-    void SetPoint(f32 x, f32 y) {
-        point.x = x;
-        point.y = y;
-        point.z = 0.0f;
-        flags |= 8;
-    }
-    void SetParam(f32 t) {
-        param = t;
-        flags |= 0x200;
-    }
-    void SetNormalA(const CVector2D& n) {
-        normal_a.x = n.x;
-        normal_a.y = n.y;
-        normal_a.z = 0.0f;
-        flags |= 0x20;
-    }
-    void SetNormalB(const CVector2D& n) {
-        normal_b.x = n.x;
-        normal_b.y = n.y;
-        normal_b.z = 0.0f;
-        flags |= 0x10;
-    }
-};
 
 static const f32 kParallelEpsilon = 1.1920929e-07f;
 static const f32 kSamePointEpsilon = 1e-05f;
