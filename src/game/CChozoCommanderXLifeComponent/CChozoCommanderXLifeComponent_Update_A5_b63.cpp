@@ -50,30 +50,23 @@ static inline f32& Rate_A5_b63() {
     return g_unk_7172790a08.field_0x7c;
 }
 
+struct UnkCommanderBagHolder_A5_b63 {
+    u8 pad_0x0[0x80];
+    unk_prop_bag::UnkPropBag field_0x80;  // 0x80
+};
+
 void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
     fn_7101160078(self, dt);
-    if (!self->active) {
-        u8 wanted = self->wanted;
-        if (!wanted) {
-            asm("" : "+r"(wanted));  // the original stores the loaded flag, not a zero
-            self->active = wanted;
-            goto off;
-        }
+    if (!self->active && self->wanted) {
         UnkTimelineComponent* timeline = self->owner->timeline;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
         fn_7100a2cb7c(timeline, &g_unk_710164aff8, &mask.id, false, -1.0f);
-        self->active = self->wanted;
-        if (!self->active)
-            goto off;
-    } else {
-        if (!self->wanted)
-            fn_7100a2b7b8(self->owner->timeline, &g_unk_710164aff8);
-        self->active = self->wanted;
-        if (!self->active)
-            goto off;
+    } else if (self->active && !self->wanted) {
+        fn_7100a2b7b8(self->owner->timeline, &g_unk_710164aff8);
     }
-    {
+    self->active = self->wanted;
+    if (self->active) {
         self->wanted = 0;
         self->field_0x26c += dt;
         f32 rate = self->tunable->field_0xa8;
@@ -82,23 +75,20 @@ void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
         else
             rate = 1.3f < rate ? 1.3f : rate;
         Rate_A5_b63() = rate;
-        goto done;
+    } else {
+        f32 rate = Rate_A5_b63();
+        f32 lo = rate - 0.001f;
+        f32 hi = rate + 0.001f;
+        if (!(hi >= 1.3f && lo <= 1.3f)) {
+            rate = (dt + dt) + rate;
+            Rate_A5_b63() = rate;
+            if (rate > 1.3f)
+                Rate_A5_b63() = 1.3f;
+        }
     }
-off : {
-    f32 rate = Rate_A5_b63();
-    f32 lo = rate - 0.001f;
-    f32 hi = rate + 0.001f;
-    if (!(hi >= 1.3f && lo <= 1.3f)) {
-        rate = (dt + dt) + rate;
-        Rate_A5_b63() = rate;
-        if (rate > 1.3f)
-            Rate_A5_b63() = 1.3f;
-    }
-}
-done:
     self->field_0x274 -= dt + dt;
     if (char* bag = self->owner->field_0x220)
-        unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(bag + 0x80),
+        unk_prop_bag::fn_710033187c(&reinterpret_cast<UnkCommanderBagHolder_A5_b63*>(bag)->field_0x80,
                                     *reinterpret_cast<const base::global::CStrId*>(g_unk_71727302a8),
                                     self->field_0x274);
 }
