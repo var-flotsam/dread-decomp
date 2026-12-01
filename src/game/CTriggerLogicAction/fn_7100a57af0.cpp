@@ -1,6 +1,7 @@
 // Copies of fn_710070ce40 (src/game/CTentacle/fn_710070ce40.cpp) for other types, with their own callees and data (they name their own callees, data and strings; the comments describe the original): fn_7100a57af0.
 // Static initialiser of the unit of the base::reflection::CollectionTypeMapper<base::global::CRntVector<std::unique_ptr<CTentacle>>>::TKeyElementIterator::value_type, base::reflection::CollectionTypeMapper<base::global::CRntVector<std::unique_ptr<CTentacle>>>::TKeyElementConstIterator::value_type, base::global::CRntVector<std::unique_ptr<CTentacle>> reflected types.
 #include "../../game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStatics_710070ce40.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
@@ -9,11 +10,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_710070ce40 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    u8 field_0x20[8];
-};
 extern UnkStatics_710070ce40 g_unk_717274d298 __attribute__((visibility("hidden")));
 extern char g_unk_717274c818[];
 extern char g_unk_717274c819[];
