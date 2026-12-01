@@ -6,7 +6,7 @@
 
 struct UnkHolder_710104de9c {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* res;  // +0x10
+    base::reflection::ReflectedObject* res;  // +0x10
 };
 
 struct UnkOwner_710104de9c {
@@ -15,9 +15,9 @@ struct UnkOwner_710104de9c {
 };
 
 char* fn_710104de9c(UnkOwner_710104de9c* self) {
-    base::reflection::UnkReflObject* res = (*self->holder)->res;
-    base::reflection::UnkReflObject* r = nullptr;
-    if (res && fn_710009d50c(res->vf_0x0(), fn_71000e8a5c()))
+    base::reflection::ReflectedObject* res = (*self->holder)->res;
+    base::reflection::ReflectedObject* r = nullptr;
+    if (res && fn_710009d50c(res->refl_GetDynamicClass(), fn_71000e8a5c()))
         r = res;
     return reinterpret_cast<char*>(r) + 0x10;
 }

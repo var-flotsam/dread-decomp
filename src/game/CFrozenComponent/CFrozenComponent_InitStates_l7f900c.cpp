@@ -7,7 +7,7 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_71007fb604();
 void fn_71007fb610();
@@ -68,11 +68,11 @@ struct UnkFrozenMachine_l7f900c {
 
 struct UnkFrozenComponent_l7f900c {
     u8 pad_0x0[0x10];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x68 - 0x18];
     UnkFrozenState_l7f900c states[4];  // 0x68
     UnkFrozenMachine_l7f900c machine;  // 0x228
-    UnkReflObject* char_class;  // 0x2d8
+    ReflectedObject* char_class;  // 0x2d8
 };
 static_assert(__builtin_offsetof(UnkFrozenComponent_l7f900c, machine) == 0x228, "layout");
 static_assert(__builtin_offsetof(UnkFrozenComponent_l7f900c, char_class) == 0x2d8, "layout");
@@ -89,8 +89,8 @@ bool CFrozenComponent_CacheCharClassAndRegisterStates(void* component, void* arg
     UnkFrozenComponent_l7f900c* self = static_cast<UnkFrozenComponent_l7f900c*>(component);
     if (!fn_71010c41bc(static_cast<UnkBaseComponent*>(component), arg))
         return false;
-    UnkReflObject* owner = self->owner;
-    self->char_class = owner && fn_710009d50c(owner->vf_0x0(), fn_71007ed888()) ? owner : nullptr;
+    ReflectedObject* owner = self->owner;
+    self->char_class = owner && fn_710009d50c(owner->refl_GetDynamicClass(), fn_71007ed888()) ? owner : nullptr;
     self->machine.owner = self;
     Bind(self, &self->states[0], fn_71007fb604, fn_71007fb610, fn_71007fb61c);
     Bind(self, &self->states[1], fn_71007fb628, fn_71007fb634, fn_71007fb640);

@@ -12,7 +12,7 @@ struct UnkEmmyCheckActor_b56 {
     u8 pad_0x0[0x220];
     void* field_0x220;
     u8 pad_0x228[0x18];
-    base::reflection::UnkReflObject* field_0x240;
+    base::reflection::ReflectedObject* field_0x240;
     u8 pad_0x248[0x30];
     void* field_0x278;
 };
@@ -30,8 +30,8 @@ struct UnkEmmyCheckEvent_b56 {
 void CCharClassEmmyCheckSetSuccessActionEvent_SendActionToActor(UnkEmmyCheckEvent_b56* self, UnkEmmyCheckActor_b56** actor) {
     if (!*actor)
         return;
-    base::reflection::UnkReflObject* comp = (*actor)->field_0x240;
-    if (!comp || !fn_710009d50c(comp->vf_0x0(), fn_710053b934()))
+    base::reflection::ReflectedObject* comp = (*actor)->field_0x240;
+    if (!comp || !fn_710009d50c(comp->refl_GetDynamicClass(), fn_710053b934()))
         return;
     if (!(*actor)->field_0x220 || !(*actor)->field_0x278 || !fn_7101136308((*actor)->field_0x278))
         return;

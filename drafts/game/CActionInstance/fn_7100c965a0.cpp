@@ -11,7 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEventDispatchA1;
 void fn_7100068e08(UnkEventDispatchA1* self);
@@ -66,7 +66,7 @@ struct UnkActionSource_lc965a0 {
 
 struct UnkActionTarget_lc965a0 {
     u8 pad_0x0[0x18];
-    UnkReflObject* transformer;  // 0x18
+    ReflectedObject* transformer;  // 0x18
 };
 
 struct UnkActionInstance_lc965a0 {
@@ -85,8 +85,8 @@ struct UnkActionInstance_lc965a0 {
 void fn_710070da30(UnkActionTarget_lc965a0* target, UnkActionInstance_lc965a0** instance);
 
 static inline bool IsAsset(UnkCountedResource* res) {
-    auto* obj = reinterpret_cast<UnkReflObject*>(res);
-    return fn_710009d50c(obj->vf_0x0(), fn_7100016894());
+    auto* obj = reinterpret_cast<ReflectedObject*>(res);
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100016894());
 }
 
 // A counted reference to the resource when it is an asset, else null.
@@ -101,8 +101,8 @@ static inline UnkAssetResRef AsAsset(UnkCountedResource* res) {
 
 void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** out) {
     if (self->source->asset) {
-        UnkReflObject* transformer = self->target->transformer;
-        if (transformer && fn_710009d50c(transformer->vf_0x0(), fn_7100003520()))
+        ReflectedObject* transformer = self->target->transformer;
+        if (transformer && fn_710009d50c(transformer->refl_GetDynamicClass(), fn_7100003520()))
             fn_7100003a40(reinterpret_cast<UnkBlendTransformer_b66a1*>(transformer),
                           UnkMadeShared_lc965a0(fn_7100013734(AsAsset(self->source->asset))).Get());
     }

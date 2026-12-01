@@ -18,7 +18,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern CStrId g_unk_7172705c70 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172705c78 __attribute__((visibility("hidden")));
@@ -62,10 +62,10 @@ struct UnkShakernautAttack_l6a6eac {
 };
 
 // The AI component as a CShakernautAIComponent, or null when it is none.
-static inline UnkShakernautAI_l6a6eac* ShakernautAI(UnkReflObject* object) {
+static inline UnkShakernautAI_l6a6eac* ShakernautAI(ReflectedObject* object) {
     if (!object)
         return nullptr;
-    if (!fn_710009d50c(object->vf_0x0(), fn_71006ad0a4()))
+    if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_71006ad0a4()))
         return nullptr;
     return reinterpret_cast<UnkShakernautAI_l6a6eac*>(object);
 }
@@ -75,7 +75,7 @@ bool fn_71006af438(UnkShakernautAI_l6a6eac* self, const CVector3D* target, bool*
 const CStrId* fn_71006a6eac(UnkShakernautAttack_l6a6eac* self) {
     CStrId id(*fn_7101177ae8(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
                              0xf4061ff25a2163d6));
-    UnkShakernautAI_l6a6eac* ai = ShakernautAI(static_cast<UnkReflObject*>(self->owner->field_0x240));
+    UnkShakernautAI_l6a6eac* ai = ShakernautAI(static_cast<ReflectedObject*>(self->owner->field_0x240));
     if (id == g_unk_7172705ce8) {
         f32 along = ai->facing_x * 1.0f + ai->facing_y * 0.0f;
         return along > 0.0f ? &g_unk_7172705c70 : &g_unk_7172705c78;

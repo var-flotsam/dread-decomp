@@ -3,7 +3,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkEntityReset_b0220;
 void fn_71002327e4(UnkEntityReset_b0220* self);
@@ -43,7 +43,7 @@ struct UnkActorDef_b0220 {
 
 struct UnkEntityReset_b0220 {
     u8 pad_0x0[0x28];
-    UnkReflObject* def;  // 0x28
+    ReflectedObject* def;  // 0x28
     u8 pad_0x30[0x94 - 0x30];
     u32 field_0x94;
     u32 field_0x98;
@@ -68,8 +68,8 @@ struct UnkEntityReset_b0220 {
 };
 
 template <const base::reflection::CClass* (*Getter)()>
-static inline bool IsKind_b0220(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), reinterpret_cast<const base::reflection::CType*>(Getter()));
+static inline bool IsKind_b0220(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), reinterpret_cast<const base::reflection::CType*>(Getter()));
 }
 
 void fn_7100d7ac18(UnkEntityReset_b0220* self) {
@@ -81,9 +81,9 @@ void fn_7100d7ac18(UnkEntityReset_b0220* self) {
     self->flag_0x312 = false;
     if (was_set)
         self->flag_0x310 = false;
-    UnkReflObject* def = self->def;
+    ReflectedObject* def = self->def;
     if (def && IsKind_b0220<fn_7100254b14>(def)) {
-        UnkReflObject* object = self->def;
+        ReflectedObject* object = self->def;
         if (object && IsKind_b0220<fn_71011abbd4>(object)) {
             UnkCharClass_b0220* cls = reinterpret_cast<UnkCharClass_b0220*>(object);
             self->field_0x37c = cls->field_0x13c;
@@ -106,7 +106,7 @@ void fn_7100d7ac18(UnkEntityReset_b0220* self) {
             UnkDefComponent_b0220* component = *it;
             if (!component)
                 continue;
-            if (!IsKind_b0220<fn_71011aca94>(reinterpret_cast<UnkReflObject*>(component)))
+            if (!IsKind_b0220<fn_71011aca94>(reinterpret_cast<ReflectedObject*>(component)))
                 continue;
             u8* entry = component->entries;
             u64 remaining = (u64)component->count * 0x98;

@@ -72,7 +72,7 @@ struct UnkGroundParkourRequest_l99 : UnkGroundParamsBase_l99 {
 
 struct UnkGroundAimHolder_l99 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* aim;  // 0x10
+    base::reflection::ReflectedObject* aim;  // 0x10
 };
 
 struct UnkGroundAimComponent_l99 {
@@ -129,9 +129,9 @@ inline UnkGroundTrackRecord_l99* FindTrack_l99e714(UnkGroundState_l99* self, con
 
 inline void AddAim_l99e714(UnkGroundState_l99* self) {
     UnkGroundAimHolder_l99* holder = self->owner->aim_holder;
-    base::reflection::UnkReflObject* object = holder->aim;
+    base::reflection::ReflectedObject* object = holder->aim;
     auto* aim = reinterpret_cast<UnkGroundAimComponent_l99*>(
-        fn_710009d50c(object->vf_0x0(), fn_7100359cb0()) ? object : nullptr);
+        fn_710009d50c(object->refl_GetDynamicClass(), fn_7100359cb0()) ? object : nullptr);
     fn_71003529d4(holder, aim->field_0x94);
 }
 

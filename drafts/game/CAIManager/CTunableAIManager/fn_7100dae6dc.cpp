@@ -11,9 +11,9 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkListed_ldae6dc : UnkReflObject {
+struct UnkListed_ldae6dc : ReflectedObject {
     u8 pad_0x8[0x27720 - 0x8];
     u8 field_0x27720;
     u8 pad_0x27721[0x29418 - 0x27721];
@@ -44,7 +44,7 @@ static bool NoneBlocks(UnkDetectList_ldae6dc* self) {
     for (UnkListedHolder_ldae6dc** end = it + self->count; it != end; ++it) {
         UnkListedHolder_ldae6dc* entry = *it;
         if (entry && entry->object) {
-            if (fn_710009d50c(entry->object->vf_0x0(), fn_71004fa488()))
+            if (fn_710009d50c(entry->object->refl_GetDynamicClass(), fn_71004fa488()))
                 return false;
         }
         UnkListed_ldae6dc* object = entry ? entry->object : nullptr;

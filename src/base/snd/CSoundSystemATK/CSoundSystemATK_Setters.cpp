@@ -31,7 +31,6 @@ void QueueSoundCommand(UnkSoundSystemATK* self, s32 command, __attribute__((noes
     "_Z13fn_71000faac4PN4base3snd17UnkSoundSystemATKEiPKv");
 
 void fn_71000fa05c(UnkSoundSystemATK* self, f32 value);
-void fn_71000fbce0(UnkSoundSystemATK* self, bool on, const s32* mask);
 
 // A command's payload (one word, 8-byte aligned).
 struct alignas(8) UnkWordPayload {
@@ -95,4 +94,3 @@ void fn_71000fbed8(UnkSoundSystemATK* self, s32 index, f32 value) {
         Flag(self, 0x347) = true;
     }
 }
-

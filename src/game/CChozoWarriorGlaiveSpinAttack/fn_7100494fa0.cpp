@@ -1,8 +1,8 @@
 // Copy constructor of a layered class.
+#include "game/CAttack.h"
 #include "game/UnkRefObj.h"
 #include "types.h"
 
-extern void* g_unk_7101a24060[];
 extern void* g_unk_7101a3c6c8[];
 extern void* g_unk_7101a3c8b8[];
 

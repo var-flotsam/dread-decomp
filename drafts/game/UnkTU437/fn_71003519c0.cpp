@@ -92,7 +92,7 @@ struct UnkSweepQuery_l3519c0 {
     ~UnkSweepQuery_l3519c0() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkMotionAI_l3519c0 : base::reflection::UnkReflObject {
+struct UnkMotionAI_l3519c0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0xe4];
     u32 mode;  // 0xec
 };
@@ -222,7 +222,7 @@ UnkVec3f fn_71003519c0(UnkMotionSelf_l3519c0* self, UnkMotionOwner_l3519c0* owne
         f32 y = result.y;
         f32 z = result.z;
         f32 fraction = query.hit.fraction;
-        UnkMotionAI_l3519c0* ai = fn_710009d50c(holder->vf_0x0(), fn_7100408b2c()) ? holder : nullptr;
+        UnkMotionAI_l3519c0* ai = fn_710009d50c(holder->refl_GetDynamicClass(), fn_7100408b2c()) ? holder : nullptr;
         if (ai->mode == 2) {
             result.x = fraction * x;
             result.y = fraction * y;

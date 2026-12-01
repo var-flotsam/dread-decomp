@@ -14,7 +14,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_7100481424();
@@ -51,12 +51,12 @@ struct UnkChangeWallStart_b0266 {
     UnkWeakRef handle;         // 0x60
 };
 
-static inline UnkReflObject* Ai_b0266(char* owner) { return *reinterpret_cast<UnkReflObject**>(owner + 0x240); }
+static inline ReflectedObject* Ai_b0266(char* owner) { return *reinterpret_cast<ReflectedObject**>(owner + 0x240); }
 
 void fn_71004806fc(UnkChangeWallStart_b0266* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* ai = Ai_b0266(self->owner);
-    bool is_wx = ai && fn_710009d50c(ai->vf_0x0(), fn_710048db44());
+    ReflectedObject* ai = Ai_b0266(self->owner);
+    bool is_wx = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44());
     char* owner = self->owner;
     if (is_wx) {
         if (void* target = *reinterpret_cast<void**>(owner + 0x220)) {

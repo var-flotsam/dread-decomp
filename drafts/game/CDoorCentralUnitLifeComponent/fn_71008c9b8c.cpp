@@ -94,7 +94,7 @@ struct UnkDoorOwner_l8c9b8c {
     u8 pad_0x0[0x220];
     void* field_0x220;
     u8 pad_0x228[0x2a0 - 0x228];
-    base::reflection::UnkReflObject* field_0x2a0;
+    base::reflection::ReflectedObject* field_0x2a0;
 };
 
 struct UnkDoorLife_l8c9b8c {

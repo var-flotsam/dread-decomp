@@ -185,7 +185,7 @@ void fn_7100e62bec(UnkRec138Insert_b0223* self, UnkRec138_b0223* value, u32 inde
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMinimapRec_b0223;
 UnkMinimapRec_b0223* fn_7100e44f58(void* self, const u64* key);
@@ -229,7 +229,7 @@ struct UnkShape_b0223 {
 
 struct UnkHandle_b0223 {
     u8 unk_0x0[0x10];
-    UnkReflObject* target;
+    ReflectedObject* target;
 };
 struct UnkHandleList_b0223 {
     UnkHandle_b0223** data;
@@ -248,7 +248,7 @@ UnkHandleList_b0223* fn_7100914230(UnkRoom_b0223* self);
 UnkHandleList_b0223* fn_7100a26740(UnkRoom_b0223* self);
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 
-struct UnkPoolComp_b0223 : UnkReflObject {
+struct UnkPoolComp_b0223 : ReflectedObject {
     u8 unk_0x8[0x10];
     UnkPlaceOwner_b0223* owner;  // 0x18
 };
@@ -268,8 +268,8 @@ static inline __attribute__((always_inline)) void ForEachPlace(UnkRoom_b0223* se
         UnkHandle_b0223* handle = *it;
         if (!handle)
             continue;
-        UnkReflObject* target = handle->target;
-        if (!target || !fn_710009d50c(target->vf_0x0(), cls()))
+        ReflectedObject* target = handle->target;
+        if (!target || !fn_710009d50c(target->refl_GetDynamicClass(), cls()))
             continue;
         UnkWithShape<ShapeOff>* comp = static_cast<UnkWithShape<ShapeOff>*>(target);
         UnkBoundsRec_b0223* rec = reinterpret_cast<UnkBoundsRec_b0223*>(
@@ -634,7 +634,7 @@ UnkStrIdVecMap_b0223* fn_7100e5db10(UnkStrIdVecMap_b0223* self, const UnkStrIdVe
 }
 
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The id and path pair built from a path, destroyed out of line.
 struct UnkPathPairTemp_b45a1 {
@@ -648,7 +648,7 @@ struct UnkPathPairTemp_b45a1 {
 // The parser's callbacks of this unit.
 extern UnkParseCallbacks g_unk_71727c7270 __attribute__((visibility("hidden")));
 
-struct UnkMinimapFile_b0223 : UnkReflObject {
+struct UnkMinimapFile_b0223 : ReflectedObject {
     u8 path[0x50];  // 0x8
     s32 field_0x58;
 };
@@ -684,7 +684,7 @@ bool fn_7100e3e5c8(UnkMinimapFile_b0223* self, const UnkMinimapLoadRequest_b0223
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

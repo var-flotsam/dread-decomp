@@ -15,28 +15,28 @@
 using base::global::CName;
 using base::global::CStrId;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
-using base::reflection::UnkReflValueRef;
+using base::reflection::ReflectedObject;
+using base::reflection::TypedValueRef;
 using base::reflection::UnkTypedRef;
 
 struct UnkWriter_b0202;
 
-void fn_71000ed480(UnkWriter_b0202* self, const UnkReflValueRef* ref);
+void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref);
 
 struct UnkWriteNode_l0edb4c {
     u8 pad_0x0[0xe0];
     s32 kind;  // 0xe0
     u8 pad_0xe4[0xc];
-    UnkReflObject* object;  // 0xf0
+    ReflectedObject* object;  // 0xf0
 };
 
 s32 fn_71000edb4c(UnkWriter_b0202* self, UnkWriteNode_l0edb4c* node, const void* ref, const CType* type) {
     if (node->kind == 2) {
         UnkTypedRef value;
         fn_71000a174c(&value, ref);
-        fn_71000ed480(self, reinterpret_cast<const UnkReflValueRef*>(&value));
+        fn_71000ed480(self, reinterpret_cast<const TypedValueRef*>(&value));
     }
-    UnkReflObject* object = node->object;
+    ReflectedObject* object = node->object;
     CStrId name = base::global::CStrId::Empty();
     if (fn_710009d760(object, reinterpret_cast<const CType*>(fn_710009bedc()))) {
         if (!type)
@@ -45,7 +45,7 @@ s32 fn_71000edb4c(UnkWriter_b0202* self, UnkWriteNode_l0edb4c* node, const void*
     }
     if (name.data != &g_string_pool->empty) {
         CName hashed(base::global::UnkNameHash(), name.data->Key());
-        UnkReflValueRef value = {fn_710000fd7c(), &hashed};
+        TypedValueRef value = {fn_710000fd7c(), &hashed};
         fn_71000ed480(self, &value);
     }
     return 1;

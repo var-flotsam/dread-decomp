@@ -5,12 +5,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The declaration's types (src/game/CEmmyAttackComponent/CEmmyAttackComponent_TileHit_A3_b64.cpp).
 struct UnkTileHitLink1_A3_b64 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* object;
+    base::reflection::ReflectedObject* object;
 };
 struct UnkTileHitLink0_A3_b64 {
     u8 pad_0x0[0x10];
@@ -26,7 +26,7 @@ struct UnkTileHit_A3_b64 {
 
 struct UnkTileHitOwner_A3_b64 {
     u8 pad_0x0[0x240];
-    base::reflection::UnkReflObject* ai;
+    base::reflection::ReflectedObject* ai;
     u8 pad_0x248[0x18];
     void* field_0x260;
 };
@@ -74,25 +74,25 @@ struct UnkAttackOwner_l137c8c {
     u8 pad_0x1b6[2];
     UnkAttackGate_l137c8c* gate;  // 0x1b8
     u8 pad_0x1c0[0x1f0 - 0x1c0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x258 - 0x1f8];
     UnkAttackListener_l137c8c* listener;  // 0x258
 };
 
-struct UnkAttackCollision_l137c8c : UnkReflObject {
+struct UnkAttackCollision_l137c8c : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkAttackOwner_l137c8c* owner;  // 0x30
 };
 
-s32 fn_7100ac62c8(UnkReflObject* movement, UnkAttackOwner_l137c8c* target, UnkTileHitLink0_A3_b64** hit);
+s32 fn_7100ac62c8(ReflectedObject* movement, UnkAttackOwner_l137c8c* target, UnkTileHitLink0_A3_b64** hit);
 
 static inline UnkAttackOwner_l137c8c* Owner(UnkEmmyAttackComponent_A3_b64* self) {
     return reinterpret_cast<UnkAttackOwner_l137c8c*>(self->owner);
 }
 
 bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
-    UnkReflObject* component = hit->link->link->object;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* component = hit->link->link->object;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     UnkAttackOwner_l137c8c* target = static_cast<UnkAttackCollision_l137c8c*>(component)->owner;
     if (!target || target == Owner(self))
@@ -106,8 +106,8 @@ bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) 
     }
 
     s32 result;
-    UnkReflObject* movement = Owner(self)->movement;
-    if (movement && fn_710009d50c(movement->vf_0x0(), fn_7100ac2434())) {
+    ReflectedObject* movement = Owner(self)->movement;
+    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100ac2434())) {
         result = fn_7100ac62c8(movement, target, &hit->link);
     } else {
         UnkAttackListener_l137c8c* listener = Owner(self)->listener;

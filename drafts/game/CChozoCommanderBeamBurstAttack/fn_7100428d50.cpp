@@ -16,7 +16,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypeIdArg;
 using base::reflection::UnkTunable;
 
@@ -66,7 +66,7 @@ struct UnkBurstHit_l428d50 {
 // The collider a hit handle points at: its component sits at +0x10.
 struct UnkBurstCollider_l428d50 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;
+    ReflectedObject* component;
 };
 
 struct UnkBurstVictim_l428d50 {
@@ -75,7 +75,7 @@ struct UnkBurstVictim_l428d50 {
 };
 
 // CCollisionComponent, as far as the update reads it.
-struct UnkBurstCollision_l428d50 : UnkReflObject {
+struct UnkBurstCollision_l428d50 : ReflectedObject {
     u8 pad_0x8[0x28];
     UnkBurstVictim_l428d50* owner;  // 0x30
 };
@@ -133,8 +133,8 @@ static inline UnkBurstStart_ovb0135* Start(UnkBeamBurstUpdate_l428d50* self) {
 inline UnkBurstCollision_l428d50* HitCollision(const UnkBurstHit_l428d50& hit) {
     if (!hit.collider || !hit.collider->target)
         return nullptr;
-    UnkReflObject* component = reinterpret_cast<UnkBurstCollider_l428d50*>(hit.collider->target)->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* component = reinterpret_cast<UnkBurstCollider_l428d50*>(hit.collider->target)->component;
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return nullptr;
     return static_cast<UnkBurstCollision_l428d50*>(component);
 }

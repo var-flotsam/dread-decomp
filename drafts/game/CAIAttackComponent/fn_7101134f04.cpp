@@ -21,7 +21,7 @@ bool fn_7100d5bfbc(void* tracker, u32 mask, UnkCollisionObject* object, void* ar
 // The hits of a collision query: an inline array of up to eight 0x48-byte records after the count,
 // each starting with two reference-counted pointers (the hit object's handle first). The
 // destructor (vtable g_unk_7101a23478) releases both, as fn_7100331700 does.
-struct UnkHitComponent : base::reflection::UnkReflObject {
+struct UnkHitComponent : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     void* field_0x30;
 };
@@ -142,12 +142,12 @@ struct UnkHitListener_l134f04 {
     }
 };
 
-struct UnkHitProjectile_l134f04 : base::reflection::UnkReflObject {
+struct UnkHitProjectile_l134f04 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x118 - 0x8];
     bool field_0x118;
 };
 
-struct UnkHitMovement_l134f04 : base::reflection::UnkReflObject {
+struct UnkHitMovement_l134f04 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x8];
     UnkHitProjectile_l134f04* field_0x10;
 };
@@ -209,7 +209,7 @@ static bool MayHitInTunnel(UnkAIAttackComponent_l134f04* self, UnkHitTarget_l134
             if (!it->field_0x0 || !it->field_0x0->field_0x10)
                 continue;
             UnkHitComponent* c = it->field_0x0->field_0x10->field_0x10;
-            if (!c || !fn_710009d50c(c->vf_0x0(), fn_710085fc44()))
+            if (!c || !fn_710009d50c(c->refl_GetDynamicClass(), fn_710085fc44()))
                 continue;
             if (c->field_0x30 == self->owner)
                 clear = false;
@@ -237,7 +237,7 @@ s32 fn_7101134f04(UnkAIAttackComponent_l134f04* self, UnkHitTarget_l134f04* targ
     UnkHitMovement_l134f04* movement = self->owner->movement;
     UnkHitListener_l134f04* weapon = nullptr;
     bool told_weapon = false;
-    if (movement && fn_710009d50c(movement->vf_0x0(), fn_7100ac6c48())) {
+    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100ac6c48())) {
         weapon = reinterpret_cast<UnkHitListener_l134f04*>(movement);
         weapon->vf_0x280(hit);
         told_weapon = true;
@@ -260,9 +260,9 @@ s32 fn_7101134f04(UnkAIAttackComponent_l134f04* self, UnkHitTarget_l134f04* targ
         fn_7100a2cb7c(timeline, &g_unk_710164cfe0, &value, false, -1.0f);
     }
     if (UnkHitMovement_l134f04* projectile = self->owner->movement) {
-        if (fn_710009d50c(projectile->vf_0x0(), fn_7100ac2434())) {
+        if (fn_710009d50c(projectile->refl_GetDynamicClass(), fn_7100ac2434())) {
             UnkHitProjectile_l134f04* cls = projectile->field_0x10;
-            if (cls && fn_710009d50c(cls->vf_0x0(), fn_7100ac0730()) && cls->field_0x118)
+            if (cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_7100ac0730()) && cls->field_0x118)
                 fn_7100232c68(self->owner);
         }
     }

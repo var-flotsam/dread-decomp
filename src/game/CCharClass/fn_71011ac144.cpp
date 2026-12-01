@@ -58,7 +58,7 @@ static inline UnkAssetResRef Resolve(UnkRegistry_7100d92158* registry, const Unk
 static inline UnkAssetResRef AsActionSet(const UnkAssetResRef& found) {
     UnkAssetResRef set;
     UnkCountedResource* res = found.ptr;
-    if (res && fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(res)->vf_0x0(), fn_7100b8bbf4()))
+    if (res && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(res)->refl_GetDynamicClass(), fn_7100b8bbf4()))
         Assign(set.ptr, res);
     return set;
 }

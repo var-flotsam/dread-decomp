@@ -15,7 +15,7 @@
 
 using base::global::CStrId;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71003608ac(UnkAttackBase* self);
@@ -30,7 +30,7 @@ struct UnkShakernautFacing_l6a71f0 {
     f32 y;
 };
 
-struct UnkShakernautAI_l6a71f0 : UnkReflObject {
+struct UnkShakernautAI_l6a71f0 : ReflectedObject {
     u8 pad_0x8[0x14810 - 0x8];
     UnkShakernautFacing_l6a71f0 facing;  // 0x14810
 };
@@ -40,9 +40,9 @@ struct UnkShakernautOwner_l6a71f0 {
     UnkWeakTarget* anim;      // 0x220
     void* model_updater;      // 0x228
     u8 pad_0x230[0x10];
-    UnkReflObject* ai;        // 0x240
+    ReflectedObject* ai;        // 0x240
     u8 pad_0x248[0x58];
-    UnkReflObject* collision;  // 0x2a0
+    ReflectedObject* collision;  // 0x2a0
 };
 
 struct UnkShakernautLaserLink_l6a71f0 {
@@ -77,9 +77,9 @@ static_assert(__builtin_offsetof(UnkShakernautLaserAttack_l6a71f0, collider) == 
 void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->step = 0;
-    UnkReflObject* ai = self->owner->ai;
+    ReflectedObject* ai = self->owner->ai;
     UnkShakernautAI_l6a71f0* shakernaut =
-        fn_710009d50c(ai->vf_0x0(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a71f0*>(ai) : nullptr;
+        fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a71f0*>(ai) : nullptr;
     UnkShakernautFacing_l6a71f0* facing = &shakernaut->facing;
     self->side = facing->x + facing->y * 0.0f > 0.0f ? 2 : 1;
     fn_710117364c(self->owner->model_updater, &g_unk_710164a660,
@@ -104,8 +104,8 @@ void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     self->origin.x = origin_x;
     self->origin.y = origin_y;
     self->origin.z = origin_z;
-    UnkReflObject* collision = self->owner->collision;
-    if (collision && !fn_710009d50c(collision->vf_0x0(), fn_710085fc44()))
+    ReflectedObject* collision = self->owner->collision;
+    if (collision && !fn_710009d50c(collision->refl_GetDynamicClass(), fn_710085fc44()))
         collision = nullptr;
     self->collider = fn_71008640a4(reinterpret_cast<UnkCollisionContainer*>(collision), &g_unk_7172705cf0);
     UnkShakernautLaserLink_l6a71f0* link = &self->link;

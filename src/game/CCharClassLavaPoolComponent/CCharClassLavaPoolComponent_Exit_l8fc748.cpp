@@ -16,7 +16,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec3f;
 
@@ -43,7 +43,7 @@ struct UnkLavaPoolCharClass_l8fc748 {
 
 struct UnkLavaPoolActor_l8fc748 {
     u8 pad_0x0[0x28];
-    UnkReflObject* char_class;               // 0x28
+    ReflectedObject* char_class;               // 0x28
     UnkLavaPoolResource_l8fc748* resource;  // 0x30
 
     const CRntString& ResourceName() {
@@ -81,10 +81,10 @@ struct UnkTextStrId_l8fc748 {
     }
 };
 
-static inline UnkLavaPoolCharClass_l8fc748* CharClass(UnkReflObject* obj) {
+static inline UnkLavaPoolCharClass_l8fc748* CharClass(ReflectedObject* obj) {
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->vf_0x0(), fn_71011abbd4()) ? reinterpret_cast<UnkLavaPoolCharClass_l8fc748*>(obj)
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_71011abbd4()) ? reinterpret_cast<UnkLavaPoolCharClass_l8fc748*>(obj)
                                                          : nullptr;
 }
 

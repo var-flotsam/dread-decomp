@@ -9,18 +9,18 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkStruct_0x68;
 
-struct UnkTakumakuCharClass_ovb0125 : UnkReflObject {
+struct UnkTakumakuCharClass_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x634];
     s32 direction;  // 0x63c
 };
 
-struct UnkTakumakuAI_ovb0125 : UnkReflObject {
+struct UnkTakumakuAI_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x1608];
-    UnkReflObject* charclass;  // 0x1610
+    ReflectedObject* charclass;  // 0x1610
     u8 pad_0x1618[0x13140];
     bool field_0x14758;
 };
@@ -38,19 +38,19 @@ struct UnkTakumakuChaseAction_ovb0125 {
 
 void fn_71006d1260(UnkTakumakuChaseAction_ovb0125* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* object = self->actor ? static_cast<UnkReflObject*>(self->actor->field_0x240) : nullptr;
-    if (!object || !fn_710009d50c(object->vf_0x0(), fn_71006d3ba8())) {
+    ReflectedObject* object = self->actor ? static_cast<ReflectedObject*>(self->actor->field_0x240) : nullptr;
+    if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_71006d3ba8())) {
         self->ai = nullptr;
         self->charclass = nullptr;
         return;
     }
     self->ai = static_cast<UnkTakumakuAI_ovb0125*>(object);
-    UnkReflObject* cc = self->ai->charclass;
+    ReflectedObject* cc = self->ai->charclass;
     if (!cc) {
         self->charclass = nullptr;
         return;
     }
-    bool is_cc = fn_710009d50c(cc->vf_0x0(), fn_71006d2174());
+    bool is_cc = fn_710009d50c(cc->refl_GetDynamicClass(), fn_71006d2174());
     UnkTakumakuAI_ovb0125* ai = self->ai;
     UnkTakumakuCharClass_ovb0125* charclass = is_cc ? static_cast<UnkTakumakuCharClass_ovb0125*>(cc) : nullptr;
     self->charclass = charclass;

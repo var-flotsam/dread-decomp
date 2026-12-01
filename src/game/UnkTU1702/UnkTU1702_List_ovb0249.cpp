@@ -83,7 +83,7 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
 // composition (+0x540). Names and layouts are placeholders.
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 static inline const CStrId& IdTableKey(u32 offset) {
     return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + offset);
@@ -117,7 +117,7 @@ struct UnkPopUpTimer_b0249 {
 
 struct UnkPopUpOwner_b0249 {
     u8 pad_0x0[0x540];
-    UnkReflObject* popup;  // 0x540
+    ReflectedObject* popup;  // 0x540
 };
 
 void TickFileMenuNewChozoMemoriesPromptTimer(UnkPopUpTimer_b0249* self, UnkPopUpOwner_b0249* owner, f32 dt) {
@@ -135,9 +135,9 @@ void TickFileMenuNewChozoMemoriesPromptTimer(UnkPopUpTimer_b0249* self, UnkPopUp
         fn_7100df99f8(g_unk_7101d47310, 0, &arg, 0);
     }
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172764720);
-    UnkReflObject* popup = owner->popup;
+    ReflectedObject* popup = owner->popup;
     if (popup)
-        popup = fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()) ? popup : nullptr;
+        popup = fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()) ? popup : nullptr;
     CStrId id("#GUI_FILEMENU_PROMPT_NEWCHOZOMEMORIES", true);
     fn_7100b5fd6c(popup, &id.data, &base::global::CStrId::Empty(), true, false);
 }

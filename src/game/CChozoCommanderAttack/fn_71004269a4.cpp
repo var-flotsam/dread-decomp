@@ -11,12 +11,12 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_71004269a4(UnkChozoCommanderAttack* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->field_0x8->field_0x240);
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()))
         return;
     CStrId id(*fn_7101177ae8(static_cast<UnkAnimationComponent*>(self->field_0x8->field_0x220),
                              0x71b15e29dc542a11));

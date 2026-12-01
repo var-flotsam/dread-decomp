@@ -8,15 +8,15 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
-struct UnkRodomithonXCharClass_l664724 : UnkReflObject {
+struct UnkRodomithonXCharClass_l664724 : ReflectedObject {
     u8 pad_0x8[0x630 - 0x8];
     f32 fFireActiveTime;
     f32 fRestTime;
 };
 
-struct UnkRodomithonXAI_l664724 : UnkReflObject {
+struct UnkRodomithonXAI_l664724 : ReflectedObject {
     u8 pad_0x8[0x8];
     UnkRodomithonXCharClass_l664724* char_class;  // 0x10
 };
@@ -45,7 +45,7 @@ template <class T>
 inline T* Cast(T* object, const base::reflection::CClass* (*get_class)()) {
     if (!object)
         return nullptr;
-    return fn_710009d50c(object->vf_0x0(), get_class()) ? object : nullptr;
+    return fn_710009d50c(object->refl_GetDynamicClass(), get_class()) ? object : nullptr;
 }
 
 static inline void Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,

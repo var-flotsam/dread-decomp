@@ -22,7 +22,7 @@ using base::global::CRntVector;
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
@@ -65,7 +65,7 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
         return false;
     const CClass* cls = nullptr;
     if (const CType* type = value->type) {
-        if (fn_710009d50c(reinterpret_cast<const UnkReflObject*>(type)->vf_0x0(), fn_7100096100()))
+        if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100()))
             cls = static_cast<const CClass*>(type);
     }
     UnkReflValue attr = CType_GetAttributeValue(reinterpret_cast<UnkVersionEntry*>(const_cast<CType*>(value->type)),

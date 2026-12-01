@@ -13,7 +13,7 @@
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // A position returned in memory (not a plain vector: the original builds it through x8).
 struct UnkSluggerPos {
@@ -36,7 +36,7 @@ struct UnkTakumakuActor {
     u8 pad_0x68[0x1b8];
     UnkAnimationComponent* field_0x220;
     u8 pad_0x228[0x18];
-    UnkReflObject* field_0x240;
+    ReflectedObject* field_0x240;
     u8 pad_0x248[0x10];
     void* field_0x258;  // the attack component
     u8 pad_0x260[0x68];
@@ -56,8 +56,8 @@ u32 fn_71006d3558(UnkTakumakuAIState* self, UnkTakumakuActor* actor, UnkTakumaku
     void* attack = actor->field_0x258;
     UnkAnimationComponent* anim = actor->field_0x220;
     void* frozen = actor->field_0x2c8;
-    UnkReflObject* ai = actor->field_0x240;
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_71006d3ba8()))
+    ReflectedObject* ai = actor->field_0x240;
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006d3ba8()))
         ai = nullptr;
     void* melee = other ? other->field_0x2f8 : nullptr;
     if (frozen && fn_71007f9f20(frozen))

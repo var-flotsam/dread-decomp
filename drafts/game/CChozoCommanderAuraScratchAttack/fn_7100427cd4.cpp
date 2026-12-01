@@ -11,7 +11,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern char g_unk_71726c72c0[] __attribute__((visibility("hidden")));
 
@@ -23,7 +23,7 @@ struct UnkScratchArea_l427cd4 {
     u32 field_0xc;
 };
 
-struct UnkScratchAI_l427cd4 : UnkReflObject {
+struct UnkScratchAI_l427cd4 : ReflectedObject {
     u8 pad_0x8[0x15d1c - 0x8];
     UnkScratchArea_l427cd4 area;  // 0x15d1c
 };
@@ -61,7 +61,7 @@ struct UnkScratchSpawner_l427cd4 {
 
 struct UnkScratchOwner_l427cd4 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x2a0 - 0x248];
     UnkScratchSpawner_l427cd4* spawner;  // 0x2a0
 };
@@ -78,11 +78,11 @@ static inline UnkScratchPart_l427cd4* AreaPart(UnkScratchPart_l427cd4* part) {
 
 void fn_7100427cd4(UnkScratchAttack_l427cd4* self) {
     fn_710042bb3c(reinterpret_cast<UnkSelf*>(self));
-    UnkReflObject* object = self->owner->ai;
+    ReflectedObject* object = self->owner->ai;
     if (!object)
         return;
     UnkScratchSpawner_l427cd4* spawner = self->owner->spawner;
-    bool is_ai = fn_710009d50c(object->vf_0x0(), fn_710044e708());
+    bool is_ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_710044e708());
     UnkScratchAI_l427cd4* ai = is_ai ? static_cast<UnkScratchAI_l427cd4*>(object) : nullptr;
     if (!spawner || !is_ai)
         return;

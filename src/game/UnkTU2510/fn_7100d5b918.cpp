@@ -12,7 +12,7 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -95,7 +95,7 @@ UnkColliderResult fn_7100d5b918(UnkBvhSubTree* tree, UnkColliderResult result, U
         if (!Overlaps(other, bounds))
             continue;
         InitSkip();
-        total.bits |= fn_7100d5823c(reinterpret_cast<UnkReflObject*>(collider), reinterpret_cast<UnkReflObject*>(other),
+        total.bits |= fn_7100d5823c(reinterpret_cast<ReflectedObject*>(collider), reinterpret_cast<ReflectedObject*>(other),
                                     delta, collider->GetLayers(), mask, arg, false).bits;
     }
     return total;

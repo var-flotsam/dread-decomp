@@ -242,7 +242,6 @@ s32 HUDShowMessage(lua_State* L) {
 }
 }  // namespace lua_bind
 
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 struct UnkSoundMgr;
 bool fn_7100089864(base::file::UnkFileDevice* self, const CFilePathStrId* path);
 

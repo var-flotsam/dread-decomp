@@ -13,7 +13,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPlasmaRayAttack_ovb0126;
 bool fn_71006b5c00(UnkPlasmaRayAttack_ovb0126* self);
@@ -52,8 +52,8 @@ bool fn_71006b5e10(CAttack* self, void* arg, u32 mode) {
     UnkActor* owner = self->field_0x8;
     if (!owner || !owner->field_0x240)
         return true;
-    UnkReflObject* component = static_cast<UnkReflObject*>(owner->field_0x240);
-    bool is_shelmit = fn_710009d50c(component->vf_0x0(), fn_71006b98c0());
+    ReflectedObject* component = static_cast<ReflectedObject*>(owner->field_0x240);
+    bool is_shelmit = fn_710009d50c(component->refl_GetDynamicClass(), fn_71006b98c0());
     UnkShelmitAI_l6b5e10* ai = is_shelmit ? reinterpret_cast<UnkShelmitAI_l6b5e10*>(component) : nullptr;
     if (!ai)
         return true;

@@ -13,7 +13,7 @@
 #include "game/UnkTU92.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 struct UnkDisplayObjectDef_ovb0108;
@@ -57,19 +57,19 @@ struct UnkCopyContext_ovb0108 {
 
 struct UnkDisplayReader_ovb0108;
 
-UnkDisplayObjectDef_ovb0108* fn_7100b06708(UnkReflObject* source) {
+UnkDisplayObjectDef_ovb0108* fn_7100b06708(ReflectedObject* source) {
     auto* def = static_cast<UnkDisplayObjectDef_ovb0108*>(operator new(0x90));
     fn_7100b064bc(def);
     UnkCopyContext_ovb0108 ctx;
     UnkCopyStack_ovb0108 stack;
     {
-        UnkCopyRoot_ovb0108 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(source->vf_0x0())), source),
+        UnkCopyRoot_ovb0108 root = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(source->refl_GetDynamicClass())), source),
                                     source};
         InitReflValueListWithRoot(reinterpret_cast<UnkWriteStack_b0026*>(&stack), reinterpret_cast<UnkWriteRoot_b0026*>(&root), 2);
     }
     UnkReadTarget target;
     {
-        auto* type = reinterpret_cast<const base::reflection::CType*>(reinterpret_cast<UnkReflObject*>(def)->vf_0x0());
+        auto* type = reinterpret_cast<const base::reflection::CType*>(reinterpret_cast<ReflectedObject*>(def)->refl_GetDynamicClass());
         UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;
@@ -89,7 +89,7 @@ UnkDisplayObjectDef_ovb0108* fn_7100b06708(UnkReflObject* source) {
         ctx.callbacks.words[4] = callbacks->words[4];
         ctx.callbacks.words[5] = callbacks->words[5];
         UnkReadEntry* end = &target.entries[target.count];
-        UnkReflObject* obj = target.count ? static_cast<UnkReflObject*>(end[-1].field_0x0->field_0x10) : nullptr;
+        ReflectedObject* obj = target.count ? static_cast<ReflectedObject*>(end[-1].field_0x0->field_0x10) : nullptr;
         fn_7100b09720(reinterpret_cast<UnkDisplayReader_ovb0108*>(&ctx), obj);
     }
     for (u64 i = 0; i < target.count; ++i) {

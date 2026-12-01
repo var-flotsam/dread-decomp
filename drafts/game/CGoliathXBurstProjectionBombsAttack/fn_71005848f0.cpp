@@ -14,7 +14,7 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
 extern void* g_unk_7101a25b38[];
@@ -76,7 +76,7 @@ struct UnkBombsParams_l5848f0 {
 
 struct UnkSphereEntry {
     u8 pad_0x0[0x10];
-    UnkReflObject* object;  // 0x10
+    ReflectedObject* object;  // 0x10
 };
 
 struct UnkSphereList {
@@ -84,7 +84,7 @@ struct UnkSphereList {
     u32 count;
 };
 
-struct UnkBombMovement_l5848f0 : UnkReflObject {
+struct UnkBombMovement_l5848f0 : ReflectedObject {
     u8 pad_0x8[0x28];
     void* owner;  // 0x30
 };
@@ -128,8 +128,8 @@ struct UnkBombsAttack_l5848f0 {
 };
 
 static inline UnkBombMovement_l5848f0* AsBomb(UnkSphereEntry* entry) {
-    UnkReflObject* object = entry ? entry->object : nullptr;
-    if (object && fn_710009d50c(object->vf_0x0(), fn_7100589df4()))
+    ReflectedObject* object = entry ? entry->object : nullptr;
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100589df4()))
         return static_cast<UnkBombMovement_l5848f0*>(object);
     return nullptr;
 }

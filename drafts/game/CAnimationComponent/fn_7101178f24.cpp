@@ -20,7 +20,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMtx44_b46a2 {
     f32 m[16];
@@ -120,7 +120,7 @@ struct UnkIdTableSlots_l178f24 {
 struct UnkAnimationComponent_l178f24 {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkReflObject* field_0x10;
+    ReflectedObject* field_0x10;
     u8 pad_0x18[0x18];
     UnkAnimOwner_l178f24* owner;  // 0x30
     u8 pad_0x38[0x8];
@@ -182,10 +182,10 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
             if (CRntString_ContainsString(pending, StringOf_l178f24(GameManagerIdTable().field_0x1d78))) {
                 self->action_sets = self->pending;
             } else {
-                UnkReflObject* object = self->field_0x10;
+                ReflectedObject* object = self->field_0x10;
                 // Read even when the object is of another class, as in the original.
                 auto* char_class = reinterpret_cast<UnkCharClassAnim_l178f24*>(
-                    fn_710009d50c(object->vf_0x0(), fn_71007105e4()) ? object : nullptr);
+                    fn_710009d50c(object->refl_GetDynamicClass(), fn_71007105e4()) ? object : nullptr);
                 self->action_sets = char_class->action_sets;
             }
         }

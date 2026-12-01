@@ -14,7 +14,7 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 void fn_71005c7824();
@@ -27,7 +27,7 @@ struct UnkInfesterVec3_A3_b73 {
     UnkInfesterVec3_A3_b73(const UnkInfesterVec3_A3_b73& other);
 };
 
-struct UnkInfesterMovement_A3_b73 : UnkReflObject {
+struct UnkInfesterMovement_A3_b73 : ReflectedObject {
     UnkInfesterVec3_A3_b73 vf_0x210() {
         return reinterpret_cast<UnkInfesterVec3_A3_b73 (*)(UnkInfesterMovement_A3_b73*)>(
             (*reinterpret_cast<void***>(this))[0x210 / 8])(this);
@@ -104,9 +104,9 @@ void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
         }
     }
     void* nav = *reinterpret_cast<void**>(self->owner + 0x298);
-    UnkReflObject* m = *reinterpret_cast<UnkReflObject**>(self->owner + 0x1f0);
+    ReflectedObject* m = *reinterpret_cast<ReflectedObject**>(self->owner + 0x1f0);
     UnkInfesterMovement_A3_b73* movement =
-        m && fn_710009d50c(m->vf_0x0(), fn_71010c74e0()) ? static_cast<UnkInfesterMovement_A3_b73*>(m) : nullptr;
+        m && fn_710009d50c(m->refl_GetDynamicClass(), fn_71010c74e0()) ? static_cast<UnkInfesterMovement_A3_b73*>(m) : nullptr;
     UnkInfesterParams_A3_b73 params;
     params.field_0x30 = 0;
     params.field_0x1c = 0;

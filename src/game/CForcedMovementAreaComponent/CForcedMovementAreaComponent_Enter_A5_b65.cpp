@@ -6,7 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAreaCollider_A5_b65 {
     virtual void vf_0x0();
@@ -22,7 +22,7 @@ struct UnkAreaCollider_A5_b65 {
     virtual void vf_0x50();
     virtual u32 vf_0x58();
     u64 field_0x8;
-    UnkReflObject* entity;  // 0x10
+    ReflectedObject* entity;  // 0x10
 };
 
 struct UnkForcedMovementArea_A5_b65;
@@ -35,10 +35,10 @@ __attribute__((always_inline)) static inline bool Accepts_A5_b65(UnkAreaCollider
         if (collider->vf_0x58())
             return false;
     }
-    UnkReflObject* entity = collider->entity;
+    ReflectedObject* entity = collider->entity;
     if (!entity)
         return false;
-    return fn_710009d50c(entity->vf_0x0(), fn_710085fc44());
+    return fn_710009d50c(entity->refl_GetDynamicClass(), fn_710085fc44());
 }
 
 void fn_71007ec4d4(UnkForcedMovementArea_A5_b65* self, UnkAreaCollider_A5_b65* collider, u32 flags) {

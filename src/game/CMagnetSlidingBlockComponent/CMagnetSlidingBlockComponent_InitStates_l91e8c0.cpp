@@ -6,7 +6,7 @@
 #include "game/UnkComponent.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 void fn_7100921b34();
 void fn_7100921b40();
@@ -63,9 +63,9 @@ struct UnkMagnetMachine_l91e8c0 {
 
 struct UnkMagnetSlidingBlock_l91e8c0 {
     u8 pad_0x0[0x10];
-    UnkReflObject* owner;  // 0x10
+    ReflectedObject* owner;  // 0x10
     u8 pad_0x18[0x40 - 0x18];
-    UnkReflObject* char_class;  // 0x40
+    ReflectedObject* char_class;  // 0x40
     u8 pad_0x48[0x50 - 0x48];
     UnkMagnetState_l91e8c0 states[5];  // 0x50
     UnkMagnetMachine_l91e8c0 machine;  // 0x280
@@ -75,8 +75,8 @@ static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91e8c0, machine) == 0x28
 bool fn_710091e8c0(void* component, void* arg) {
     UnkMagnetSlidingBlock_l91e8c0* self = static_cast<UnkMagnetSlidingBlock_l91e8c0*>(component);
     fn_71010c41bc(static_cast<UnkBaseComponent*>(component), arg);
-    UnkReflObject* owner = self->owner;
-    self->char_class = owner && fn_710009d50c(owner->vf_0x0(), fn_710091b104()) ? owner : nullptr;
+    ReflectedObject* owner = self->owner;
+    self->char_class = owner && fn_710009d50c(owner->refl_GetDynamicClass(), fn_710091b104()) ? owner : nullptr;
     self->machine.owner = self;
 
     UnkMagnetState_l91e8c0* state = &self->states[0];

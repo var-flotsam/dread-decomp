@@ -13,7 +13,7 @@
 using base::math::CVector2D;
 using base::math::Length;
 using base::math::operator-;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkPathPoint {
     CVector2D position;
@@ -31,7 +31,7 @@ struct UnkPath {
     const UnkPathPoint& Next(u32 index) const { return index == count - 1 ? points[0] : points[index + 1]; }
 };
 
-struct UnkPathMovement : UnkReflObject {
+struct UnkPathMovement : ReflectedObject {
     u8 pad_0x8[0xf1];
     bool field_0xf9;
     bool field_0xfa;
@@ -48,7 +48,7 @@ static_assert(__builtin_offsetof(UnkPathMovement, end) == 0x9a8, "layout");
 
 struct UnkPathOwner {
     u8 pad_0x0[0x1f0];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
     UnkPath* path;  // 0x240
 };
@@ -62,9 +62,9 @@ struct UnkIsOnPathEdge {
 };
 
 bool fn_71003a2508(UnkIsOnPathEdge* self) {
-    UnkReflObject* raw = self->owner->movement;
+    ReflectedObject* raw = self->owner->movement;
     UnkPathMovement* movement = nullptr;
-    if (raw && fn_710009d50c(raw->vf_0x0(), fn_71010c74e0()))
+    if (raw && fn_710009d50c(raw->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = static_cast<UnkPathMovement*>(raw);
     if (fn_71010cc3a4(movement) != 1 || movement->field_0xf9 || movement->field_0xfa)
         return false;

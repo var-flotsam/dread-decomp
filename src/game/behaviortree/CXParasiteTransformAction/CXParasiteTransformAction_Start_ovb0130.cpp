@@ -11,7 +11,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // As src/flag_id/fn_71004dd360.cpp declares it.
 struct UnkStruct_0x68;
@@ -59,7 +59,7 @@ using UnkResolveFn_ovb0130 = bool (*)(UnkStringEqualsCondition_A2_b72*, CStrId*,
 
 struct UnkXParasiteOwner_ovb0130 {
     u8 pad_0x0[0x240];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
 };
 
 struct UnkXParasiteTransform_ovb0130 {
@@ -76,8 +76,8 @@ struct UnkStrData_ovb0130 {
 
 void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkReflObject* o = self->owner->ai;
-    if (!o || !fn_710009d50c(o->vf_0x0(), fn_71006e5f28()))
+    ReflectedObject* o = self->owner->ai;
+    if (!o || !fn_710009d50c(o->refl_GetDynamicClass(), fn_71006e5f28()))
         return;
     u64 key;
     alignas(8) u32 kind;

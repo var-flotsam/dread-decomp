@@ -12,7 +12,7 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkAIPathFollower;
 struct UnkAIPathSearchOut;
@@ -75,16 +75,16 @@ struct UnkSabotoruMovement_l675a28 {
 
 struct UnkSabotoruSpawnHolder_l675a28 {
     u8 pad_0x0[0x10];
-    UnkReflObject* component;  // 0x10
+    ReflectedObject* component;  // 0x10
 };
 
 struct UnkSabotoruOwner_l675a28 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
-    UnkReflObject* movement;  // 0x1f0
+    ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x37c - 0x248];
     f32 reach;  // 0x37c
     u8 pad_0x380[0x18];
@@ -125,11 +125,11 @@ static inline CVector3D UnkAxisZ(const UnkMatrix44& m) {
 bool fn_7100675a28(UnkFarFromCornerCondition_l675a28* self) {
     if (!self->owner)
         return false;
-    UnkReflObject* ai_obj = self->owner->ai;
-    if (!ai_obj || !fn_710009d50c(ai_obj->vf_0x0(), fn_7100677dd4()))
+    ReflectedObject* ai_obj = self->owner->ai;
+    if (!ai_obj || !fn_710009d50c(ai_obj->refl_GetDynamicClass(), fn_7100677dd4()))
         return false;
-    UnkReflObject* movement_obj = self->owner->movement;
-    if (!movement_obj || !fn_710009d50c(movement_obj->vf_0x0(), fn_71010c74e0()))
+    ReflectedObject* movement_obj = self->owner->movement;
+    if (!movement_obj || !fn_710009d50c(movement_obj->refl_GetDynamicClass(), fn_71010c74e0()))
         return false;
     if (fn_71010cc3a4(movement_obj) != 1)
         return false;
@@ -154,8 +154,8 @@ bool fn_7100675a28(UnkFarFromCornerCondition_l675a28* self) {
 
     UnkAIPathFollower* follower = reinterpret_cast<UnkAIPathFollower*>(ai->follower);
     UnkSabotoruSpawnHolder_l675a28* spawn = self->owner->spawn;
-    UnkReflObject* point = spawn ? spawn->component : nullptr;
-    if (!point || !fn_710009d50c(point->vf_0x0(), fn_7100a1b7b4()))
+    ReflectedObject* point = spawn ? spawn->component : nullptr;
+    if (!point || !fn_710009d50c(point->refl_GetDynamicClass(), fn_7100a1b7b4()))
         Assign(&corner, tunable->home);
 
     f32 radius = tunable->radius_near;

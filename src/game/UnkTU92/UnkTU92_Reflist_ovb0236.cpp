@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::reflection::CType;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -111,10 +111,10 @@ bool fn_71000eed30(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
     const CType* type;
     switch (entry->kind) {
     case 0: {
-        UnkReflObject* object = reinterpret_cast<UnkReflObject*>(entry->typed.type);
+        ReflectedObject* object = reinterpret_cast<ReflectedObject*>(entry->typed.type);
         if (!object)
             return true;
-        if (!fn_710009d50c(object->vf_0x0(), fn_7100096100()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100096100()))
             return true;
         u32 count = reinterpret_cast<UnkClassView_b0236*>(object)->field_0xf8;
         type = out->type;
@@ -124,10 +124,10 @@ bool fn_71000eed30(UnkNoArg, UnkListEntry_b0236* entry, UnkTypedRef* out) {
         return true;
     }
     case 1: {
-        UnkReflObject* object = reinterpret_cast<UnkReflObject*>(entry->typed.type);
+        ReflectedObject* object = reinterpret_cast<ReflectedObject*>(entry->typed.type);
         if (!object)
             return true;
-        if (!fn_710009d50c(object->vf_0x0(), fn_71000986d0()))
+        if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_71000986d0()))
             return true;
         char* t = entry->typed.type;
         void* p = entry->typed.ptr;

@@ -17,7 +17,11 @@
 #include "game/CCharacterMovement.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusFloorSlideMovementState/CParams.h"
 #include "game/CSamusGroundMovementState/CParams.h"
+#include "game/CSamusHangMovementState/CParams.h"
+#include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkDesc16_ovb0004.h"
@@ -46,7 +50,6 @@ using base::global::StringPool;
 
 // ---- shared declarations ----
 
-extern const base::global::CStrId g_unk_717273b7c0 __attribute__((visibility("hidden")));  // the slide collider's name
 extern const CStrId g_unk_717273b7b8 __attribute__((visibility("hidden")));
 extern const CStrId g_unk_717273b7c8 __attribute__((visibility("hidden")));
 extern const CStrId g_unk_717273b7d0 __attribute__((visibility("hidden")));

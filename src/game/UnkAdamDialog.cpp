@@ -22,6 +22,7 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2615.h"
+#include "game/UnkTU2626.h"
 #include "game/UnkTU2733.h"
 #include "game/UnkTUProperty.h"
 #include "game/sound/CMusicManager.h"
@@ -134,9 +135,6 @@ static inline const char* IdText(const CStrId& id) {
     const char* s = reinterpret_cast<UnkIdText*>(id.data)->str;
     return s ? s : g_empty_text;
 }
-
-// The sound player (reached through the GOT) and the voice calls.
-UnkSoundHandle fn_7100fcdf00(void* player, f32 volume, const CStrId& name, bool arg3);
 
 // The music manager (game/sound/CMusicManager.h), created on first use, and its level.
 static inline void* MusicManager() {

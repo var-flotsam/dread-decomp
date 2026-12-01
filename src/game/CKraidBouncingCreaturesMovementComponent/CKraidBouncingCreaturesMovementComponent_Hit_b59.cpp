@@ -23,7 +23,7 @@ extern UnkBouncingKey_b59a4 g_unk_710164a290;  // reached through the GOT
 
 struct UnkBouncingOther_b59a4 {
     u8 pad_0x0[0x1f0];
-    base::reflection::UnkReflObject* movement;
+    base::reflection::ReflectedObject* movement;
     u8 pad_0x1f8[8];
     void* field_0x200;
     u8 pad_0x208[0x18];
@@ -57,7 +57,7 @@ bool fn_7100605d64(UnkBouncing_b59a4* self, UnkBouncingOther_b59a4* other, void*
                    void* a5) {
     if (!other)
         return false;
-    if (other->movement && fn_710009d50c(other->movement->vf_0x0(), fn_7100ac2434()))
+    if (other->movement && fn_710009d50c(other->movement->refl_GetDynamicClass(), fn_7100ac2434()))
         return true;
     UnkBouncingHeld_b59a4* held = self->field_0x230;
     if ((held ? held->other : nullptr) == other) {

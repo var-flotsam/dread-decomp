@@ -114,7 +114,7 @@ struct UnkClearancePoint_l345464 : CVector2D {
     explicit UnkClearancePoint_l345464(const UnkVec3f& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
 };
 
-struct UnkClearanceComponent_l345464 : base::reflection::UnkReflObject {
+struct UnkClearanceComponent_l345464 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
     UnkWeakTarget* lock;  // 0x30
 };
@@ -156,7 +156,7 @@ static inline bool HitsDoorLock(const UnkClearanceQuery_l345464& query) {
     if (!object || !object->entity)
         return false;
     UnkClearanceComponent_l345464* component = object->entity->component;
-    if (!component || !fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
+    if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     return component->lock && fn_71002af860(component->lock);
 }

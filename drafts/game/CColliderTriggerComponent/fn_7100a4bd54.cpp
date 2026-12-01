@@ -92,7 +92,7 @@ struct UnkTriggerContact_a4bd54 {
 // two reference-counted pointers. The first leads to the entity hit.
 struct UnkTriggerHitOwner_a4bd54 {
     u8 pad_0x0[0x10];
-    base::reflection::UnkReflObject* entity;  // 0x10
+    base::reflection::ReflectedObject* entity;  // 0x10
 };
 struct UnkTriggerHitShape_a4bd54 : UnkRefObject {
     UnkTriggerHitOwner_a4bd54* owner;  // 0x10
@@ -238,8 +238,8 @@ void fn_7100a4bd54(UnkColliderTrigger_a4bd54* self, UnkTriggerOverlapList_a4bd54
         if (self->mask)
             fn_7100d5bfbc(tree, self->mask, reinterpret_cast<UnkCollisionObject*>(self->collider), &hits, 0);
         for (UnkTriggerHitRecord_a4bd54* hit = hits.begin(); hit != hits.end(); ++hit) {
-            base::reflection::UnkReflObject* entity = hit->shape->owner->entity;
-            if (entity && fn_710009d50c(entity->vf_0x0(), fn_7100d70c20()))
+            base::reflection::ReflectedObject* entity = hit->shape->owner->entity;
+            if (entity && fn_710009d50c(entity->refl_GetDynamicClass(), fn_7100d70c20()))
                 out->Push(entity, hit->point);
         }
     }

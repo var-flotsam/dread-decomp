@@ -8,7 +8,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 // The AI component's character class, as the chase sees it.
 struct UnkBigFistCharClass_ovb0114 {
@@ -32,7 +32,7 @@ struct UnkBigFistQuery_ovb0114 {
 
 struct __attribute__((packed, aligned(4))) UnkBigFistAI_ovb0114 {
     u8 pad_0x0[0x10];
-    UnkReflObject* charClass;  // 0x10
+    ReflectedObject* charClass;  // 0x10
     u8 pad_0x18[0x1128];
     u32 field_0x1140;
     u8 pad_0x1144[0x4d4];
@@ -57,9 +57,9 @@ f32 CBigFistChaseAction_ComputeDesiredChaseDistance(UnkBigFistChase_ovb0114* sel
     f32 max, min;
     if (distance < 0.0f) {
         if (UnkBigFistAI_ovb0114* ai = AI(self->owner)) {
-            UnkReflObject* obj = ai->charClass;
+            ReflectedObject* obj = ai->charClass;
             UnkBigFistCharClass_ovb0114* charClass = reinterpret_cast<UnkBigFistCharClass_ovb0114*>(
-                fn_710009d50c(obj->vf_0x0(), fn_7100408b2c()) ? obj : nullptr);
+                fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100408b2c()) ? obj : nullptr);
             charClass->Range(self->owner, &max, &min);
             distance = (max + min) * 0.5f;
         }

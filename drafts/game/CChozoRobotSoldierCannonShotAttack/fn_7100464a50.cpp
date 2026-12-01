@@ -10,7 +10,7 @@
 #include "game/CAttack.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkRobotSoldierAI_b49;
 bool fn_71004718fc(UnkRobotSoldierAI_b49* self);
@@ -41,7 +41,7 @@ struct UnkCannonShotOwner_l464a50 {
     u8 pad_0x58[0xc];
     u32 z;  // 0x64
     u8 pad_0x68[0x240 - 0x68];
-    UnkReflObject* ai;  // 0x240
+    ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x278 - 0x248];
     UnkCannonShotAttacks_l464a50* attacks;  // 0x278
 };
@@ -86,8 +86,8 @@ static inline bool RunsSameAttack(UnkCannonShotAI_l464a50* other, UnkCannonShot_
 bool fn_7100464a50(UnkCannonShot_l464a50* self, void* arg, u32 mode) {
     if (!fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode))
         return false;
-    UnkReflObject* ai = self->owner->ai;
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710046ea2c())) {
+    ReflectedObject* ai = self->owner->ai;
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710046ea2c())) {
         if (fn_71004718fc(reinterpret_cast<UnkRobotSoldierAI_b49*>(ai)) &&
             !(fn_71004738b8(AsAI(ai)) >= reinterpret_cast<const UnkCannonShotTunable_l464a50*>(&g_unk_71726ca688)->field_0x30))
             return false;

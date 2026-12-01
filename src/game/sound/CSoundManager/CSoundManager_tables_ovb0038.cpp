@@ -43,7 +43,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkIdPair;
 
@@ -676,8 +676,8 @@ void fn_7101025628(UnkDropTarget* self, UnkAudioPreset_b0038* preset, f32 blend,
 void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, f32 start) {
     if (ids->id.data == &g_string_pool->empty || ids->path.data == &g_file_path_pool->empty)
         return;
-    auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
-    UnkReflObject* preset = obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr;
+    auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+    ReflectedObject* preset = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr;
     fn_7101025628(self, reinterpret_cast<UnkAudioPreset_b0038*>(preset), blend, start);
 }
 
@@ -701,9 +701,9 @@ struct UnkSoundRequest_b0038 {
 UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
     if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
-        auto* obj = reinterpret_cast<UnkReflObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+        auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
         preset = reinterpret_cast<UnkAudioPreset_b0038*>(
-            obj && fn_710009d50c(obj->vf_0x0(), fn_710102df18()) ? obj : nullptr);
+            obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr);
     }
     if (fn_710102423c(self, preset) && request->key == preset->key &&
         (request->path != &g_file_path_pool->empty || !(preset->field_0x5a8 > 0.0f))) {
@@ -724,7 +724,7 @@ UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, c
 extern UnkParseCallbacks g_unk_71729f9bb0 __attribute__((visibility("hidden")));
 
 // A reflected resource and its path.
-struct UnkSoundResource_b0038 : UnkReflObject {
+struct UnkSoundResource_b0038 : ReflectedObject {
     u8 path[0x50];  // 0x8
 };
 
@@ -760,7 +760,7 @@ bool fn_7101022d54(UnkSoundResource_b0038* self, const UnkSoundLoadRequest_b0038
     UnkReadTarget target;
     {
         u32 mode = request->mode;
-        const base::reflection::CClass* type = self->vf_0x0();
+        const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
         value.field_0x0 = nullptr;
         value.type = nullptr;

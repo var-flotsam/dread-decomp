@@ -13,7 +13,7 @@
 #include "game/UnkActor.h"
 #include "types.h"
 
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkVec3_ovb0102 {
     f32 x, y, z;
@@ -103,8 +103,8 @@ struct UnkQuetzoaNavigation_l645a08 {
 };
 
 bool fn_7100645a08(UnkEnergyWaveAttack_ovb0102* self, void* arg, u32 mode) {
-    UnkReflObject* ai = static_cast<UnkReflObject*>(self->owner->field_0x240);
-    if (ai && !fn_710009d50c(ai->vf_0x0(), fn_7100649630()))
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
+    if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100649630()))
         ai = nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!ai || !target || !self->owner->field_0x220)
