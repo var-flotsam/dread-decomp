@@ -44,9 +44,9 @@ struct UnkRowTexts_le785e4 {
         u32* k = keys;
         count = 0;
         if (k)
-            allocator->vf_0x48(k);
+            allocator->Free(k);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 
     UnkRowText_le785e4* End() { return &values[count]; }

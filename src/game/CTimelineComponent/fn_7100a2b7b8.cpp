@@ -18,13 +18,13 @@ static inline void AppendBitwise(base::global::CRntVector<T>& a, const T& value)
         }
     T* p;
     if (old_capacity < new_capacity) {
-        p = static_cast<T*>(a.allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, a.flags));
+        p = static_cast<T*>(a.allocator->Allocate((u64)new_capacity * sizeof(T), 8, a.flags));
         if (T* old = a.data) {
             T* src = old;
             T* dst = p;
             for (u32 i = 0; i < a.count; ++i, ++src, ++dst)
                 __builtin_memcpy(dst, src, sizeof(T));
-            a.allocator->vf_0x48(a.data);
+            a.allocator->Free(a.data);
         }
         a.data = p;
         n = a.count;

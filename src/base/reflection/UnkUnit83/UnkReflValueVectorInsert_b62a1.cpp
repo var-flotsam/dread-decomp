@@ -49,7 +49,7 @@ __attribute__((always_inline)) static inline void InsertCopy_b62a1(base::global:
             for (;;) {
             }
         if (cap < new_capacity) {
-            p = static_cast<T*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(T), 8, self->flags));
+            p = static_cast<T*>(self->allocator->Allocate((u64)new_capacity * sizeof(T), 8, self->flags));
             if (self->data) {
                 T* src = self->data;
                 T* dst = p;
@@ -57,7 +57,7 @@ __attribute__((always_inline)) static inline void InsertCopy_b62a1(base::global:
                     new (dst) T(static_cast<T&&>(*src));
                     src->~T();
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             index = self->count;
             self->data = p;
@@ -69,7 +69,7 @@ __attribute__((always_inline)) static inline void InsertCopy_b62a1(base::global:
         if (cap <= n && self->step != 0) {
             u32 grown = self->GrownCapacity(n);
             if (cap < grown) {
-                T* q = static_cast<T*>(self->allocator->vf_0x40((u64)grown * sizeof(T), 8, self->flags));
+                T* q = static_cast<T*>(self->allocator->Allocate((u64)grown * sizeof(T), 8, self->flags));
                 if (self->data) {
                     T* src = self->data;
                     T* dst = q;
@@ -77,7 +77,7 @@ __attribute__((always_inline)) static inline void InsertCopy_b62a1(base::global:
                         new (dst) T(static_cast<T&&>(*src));
                         src->~T();
                     }
-                    self->allocator->vf_0x48(self->data);
+                    self->allocator->Free(self->data);
                 }
                 self->data = q;
                 self->capacity = grown;

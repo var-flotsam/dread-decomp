@@ -64,9 +64,9 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkModelValue_b0119*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkModelValue_b0119), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkModelValue_b0119), 8, self->flags));
     auto* keys = static_cast<base::UnkPooledString*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(base::UnkPooledString), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(base::UnkPooledString), 8, self->flags));
     if (self->values) {
         UnkModelValue_b0119* src = self->values;
         UnkModelValue_b0119* dst = values;
@@ -74,7 +74,7 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
             fn_7100939804(dst, src);
             fn_7100938dec(reinterpret_cast<UnkStrIdPathResource*>(src));
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         base::UnkPooledString* src = self->keys;
@@ -94,7 +94,7 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
                 src->data = &pool->empty;
             }
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

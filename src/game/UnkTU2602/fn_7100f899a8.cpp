@@ -29,7 +29,7 @@ static inline UnkEntryMap_lf899a8::TNode* Add(UnkEntryMap_lf899a8* map, const CS
         bucket = map->buckets.data + index;
     }
     TNode* old = *bucket;
-    TNode* node = new (map->allocator->vf_0x40(sizeof(TNode), 8, map->flags))
+    TNode* node = new (map->allocator->Allocate(sizeof(TNode), 8, map->flags))
         TNode{key, static_cast<UnkMusicMapValue&&>(entry), nullptr, nullptr, old};
     *bucket = node;
     if (!map->first)

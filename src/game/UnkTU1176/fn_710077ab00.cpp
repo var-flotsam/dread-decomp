@@ -28,7 +28,7 @@ static inline void Destroy(UnkEntry_l77ab00* entry) {
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkEntry_l77ab00* MoveTo(UnkEntries_l77ab00* v, u32 new_capacity) {
     UnkEntry_l77ab00* p = static_cast<UnkEntry_l77ab00*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry_l77ab00), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_l77ab00), 8, v->flags));
     if (UnkEntry_l77ab00* src = v->data) {
         UnkEntry_l77ab00* dst = p;
         for (u32 i = 0; i < v->count; ++i) {
@@ -37,7 +37,7 @@ static inline UnkEntry_l77ab00* MoveTo(UnkEntries_l77ab00* v, u32 new_capacity) 
             ++src;
             ++dst;
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

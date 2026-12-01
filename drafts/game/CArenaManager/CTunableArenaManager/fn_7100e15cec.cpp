@@ -78,7 +78,7 @@ struct UnkArenaRefArray_ovb0108 {
                 } while (++i < count);
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -90,9 +90,9 @@ struct UnkArenaTable_ovb0108 {
     ~UnkArenaTable_ovb0108() {
         fn_71004f11f8(&table);
         if (table.keys)
-            table.allocator->vf_0x48(table.keys);
+            table.allocator->Free(table.keys);
         if (table.values)
-            table.allocator->vf_0x48(table.values);
+            table.allocator->Free(table.values);
     }
 };
 

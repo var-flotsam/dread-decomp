@@ -23,7 +23,7 @@ struct base::reflection::UnkCastTraits<UnkChozoCommanderCastTag_ovb0088> {
 const void* fn_710044e264(void* self, UnkActor* actor) {
     auto* ai = reinterpret_cast<UnkChozoCommanderAI_ovb0088*>(
         base::reflection::refl_CastTo<UnkChozoCommanderCastTag_ovb0088>(
-            static_cast<base::reflection::UnkReflObject*>(actor->field_0x240)));
+            static_cast<base::reflection::ReflectedObject*>(actor->field_0x240)));
     if (ai->phase == 1)
         return g_unk_71726c9250;
     return &GameManagerIdTable().field_0x23a8;

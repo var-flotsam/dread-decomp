@@ -45,13 +45,13 @@ struct alignas(16) UnkFlagList {
     ~UnkFlagList() {
         for (Node* n = head; n;) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
 
     void PushBack(const u32& value) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (!n)
             return;
         n->value = value;

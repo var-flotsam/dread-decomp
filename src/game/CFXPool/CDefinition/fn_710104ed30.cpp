@@ -37,7 +37,7 @@ void fn_710104ed30(base::global::CRntVector<UnkPathWordPair>* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkPathWordPair();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }
@@ -47,7 +47,7 @@ void fn_710104f8e0(base::global::CRntVector<UnkPathWordPair>* self) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].~UnkPathWordPair();
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

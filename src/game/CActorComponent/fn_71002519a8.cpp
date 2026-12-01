@@ -151,20 +151,20 @@ using UnkRecordsByKeyStore = base::global::CRntSmallDictionary<u64, UnkWordRecor
 void fn_7100015378(UnkRecordsByKeyStore* self, u32 capacity) {
     if (self->capacity < capacity) {
         auto* values = static_cast<UnkWordRecord_0x40*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkWordRecord_0x40), 8, self->flags));
-        auto* keys = static_cast<u64*>(self->allocator->vf_0x40((u64)capacity * sizeof(u64), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkWordRecord_0x40), 8, self->flags));
+        auto* keys = static_cast<u64*>(self->allocator->Allocate((u64)capacity * sizeof(u64), 8, self->flags));
         if (UnkWordRecord_0x40* src = self->values) {
             UnkWordRecord_0x40* dst = values;
             for (u32 i = 0; i < self->count; ++i, ++src, ++dst)
                 for (u32 w = 0; w < 16; ++w)
                     dst->words[w] = src->words[w];
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (u64* src = self->keys) {
             u64 j = 0;
             for (u32 i = 0; i < self->count; ++i, ++j)
                 keys[j] = src[j];
-            self->allocator->vf_0x48(self->keys);
+            self->allocator->Free(self->keys);
         }
         self->values = values;
         self->keys = keys;

@@ -33,7 +33,7 @@ using UnkSoundOwnedArray_l02b8d8 = base::global::CRntVector<UnkSoundOwnedPtr_l02
 // Allocates new_capacity entries and moves the entries over, freeing the old array.
 static inline UnkSoundOwnedPtr_l02b8d8* MoveTo(UnkSoundOwnedArray_l02b8d8* v, u32 new_capacity) {
     UnkSoundOwnedPtr_l02b8d8* p = static_cast<UnkSoundOwnedPtr_l02b8d8*>(
-        v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkSoundOwnedPtr_l02b8d8), 8, v->flags));
+        v->allocator->Allocate((u64)new_capacity * sizeof(UnkSoundOwnedPtr_l02b8d8), 8, v->flags));
     if (v->data) {
         UnkSoundOwnedPtr_l02b8d8* src = v->data;
         UnkSoundOwnedPtr_l02b8d8* dst = p;
@@ -41,7 +41,7 @@ static inline UnkSoundOwnedPtr_l02b8d8* MoveTo(UnkSoundOwnedArray_l02b8d8* v, u3
             new (dst) UnkSoundOwnedPtr_l02b8d8(static_cast<UnkSoundOwnedPtr_l02b8d8&&>(*src));
             src->~UnkSoundOwnedPtr_l02b8d8();
         }
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
     }
     return p;
 }

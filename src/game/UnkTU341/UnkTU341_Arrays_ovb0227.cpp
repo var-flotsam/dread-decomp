@@ -67,7 +67,7 @@ struct UnkSetArray {
 
     __attribute__((always_inline)) UnkCallbackSet_7101a20950* MoveTo(u32 new_capacity) {
         UnkCallbackSet_7101a20950* p = static_cast<UnkCallbackSet_7101a20950*>(
-            allocator->vf_0x40((u64)new_capacity * sizeof(UnkCallbackSet_7101a20950), 8, flags));
+            allocator->Allocate((u64)new_capacity * sizeof(UnkCallbackSet_7101a20950), 8, flags));
         if (data) {
             UnkCallbackSet_7101a20950* src = data;
             UnkCallbackSet_7101a20950* dst = p;
@@ -77,7 +77,7 @@ struct UnkSetArray {
                 ++dst;
                 ++src;
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         return p;
     }

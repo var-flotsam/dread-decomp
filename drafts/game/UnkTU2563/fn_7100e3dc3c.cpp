@@ -127,7 +127,7 @@ void fn_7100e3dc3c(UnkWeldMesh_le3dc3c* self) {
 
         UnkWeldNode_le3dc3c** bucket = map.Bucket(v);
         UnkWeldNode_le3dc3c* first = *bucket;
-        void* mem = map.allocator->vf_0x40(sizeof(UnkWeldNode_le3dc3c), 8, map.flags);
+        void* mem = map.allocator->Allocate(sizeof(UnkWeldNode_le3dc3c), 8, map.flags);
         UnkWeldNode_le3dc3c* node = new (mem) UnkWeldNode_le3dc3c(*v, kept);
         node->chain = first;
         *bucket = node;

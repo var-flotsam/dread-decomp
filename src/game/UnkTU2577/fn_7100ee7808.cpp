@@ -36,7 +36,7 @@ inline void Clear(UnkResPathVec* v) {
 inline void Release(UnkResPathVec* v) {
     if (v->data) {
         Clear(v);
-        v->allocator->vf_0x48(v->data);
+        v->allocator->Free(v->data);
         v->capacity = 0;
     }
 }

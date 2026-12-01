@@ -49,7 +49,7 @@ void fn_71011a96d4(char* self) {
         while (node) {
             char* next = *reinterpret_cast<char**>(node + 0x10);
             reinterpret_cast<UnkRumbleFileKey_b0192*>(node)->~UnkRumbleFileKey_b0192();
-            (*reinterpret_cast<base::IAllocator**>(self))->vf_0x48(node);
+            (*reinterpret_cast<base::IAllocator**>(self))->Free(node);
             node = next;
         }
         memset(*reinterpret_cast<void**>(self + 0x10), 0, *reinterpret_cast<u32*>(self + 0x1c) * u64(8));
@@ -278,7 +278,7 @@ void fn_71011a9390(UnkManager_a9390* self) {
         fn_71011a91c4(reinterpret_cast<UnkModelManager*>(self), n->item, 0);
     for (UnkItemNode_a9390* n = self->item_head; n;) {
         UnkItemNode_a9390* next = n->next;
-        self->item_allocator->vf_0x48(n);
+        self->item_allocator->Free(n);
         n = next;
     }
     self->item_count = 0;
@@ -295,7 +295,7 @@ void fn_71011a9390(UnkManager_a9390* self) {
         for (UnkPoolNode_a9390* n = self->head; n;) {
             UnkPoolNode_a9390* next = n->next;
             n->key.~UnkStrIdMemberOf();
-            self->allocator->vf_0x48(n);
+            self->allocator->Free(n);
             n = next;
         }
         memset(self->buckets, 0, self->bucket_capacity * u64(8));

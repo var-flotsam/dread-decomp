@@ -147,19 +147,19 @@ inline void ResizeSlots_l83b83c(UnkGunSlots_l83b83c& slots, u32 n) {
 
 // The list at `index`, growing the slot lists to it first (to the next multiple of the step).
 inline UnkGunList_l83b83c& SlotAt_l83b83c(UnkGunSlots_l83b83c& slots, u32 index) {
-    if (slots.field_0x14 && slots.count <= index) {
+    if (slots.grow_on_access && slots.count <= index) {
         u32 cap = slots.capacity;
         if (cap <= index && slots.step != 0) {
             u32 grown = (index / slots.step + 1) * slots.step;
             if (cap < grown) {
                 UnkGunList_l83b83c* p = static_cast<UnkGunList_l83b83c*>(
-                    slots.allocator->vf_0x40((u64)grown * sizeof(UnkGunList_l83b83c), 8, slots.flags));
+                    slots.allocator->Allocate((u64)grown * sizeof(UnkGunList_l83b83c), 8, slots.flags));
                 if (slots.data) {
                     UnkGunList_l83b83c* src = slots.data;
                     UnkGunList_l83b83c* dst = p;
                     for (u32 i = 0; i < slots.count; ++i, ++dst, ++src)
                         new (dst) UnkGunList_l83b83c(static_cast<UnkGunList_l83b83c&&>(*src));
-                    slots.allocator->vf_0x48(slots.data);
+                    slots.allocator->Free(slots.data);
                 }
                 slots.data = p;
                 slots.capacity = grown;
@@ -184,10 +184,10 @@ inline void Append_l83b83c(UnkGunList_l83b83c& list, UnkSecondaryGun_l83b83c* gu
     UnkSecondaryGun_l83b83c** p;
     if (old_capacity < new_capacity) {
         p = static_cast<UnkSecondaryGun_l83b83c**>(
-            list.allocator->vf_0x40((u64)new_capacity * sizeof(*p), 8, list.flags));
+            list.allocator->Allocate((u64)new_capacity * sizeof(*p), 8, list.flags));
         if (list.data) {
             __builtin_memcpy(p, list.data, (u64)list.count * sizeof(*p));
-            list.allocator->vf_0x48(list.data);
+            list.allocator->Free(list.data);
         }
         list.data = p;
         list.capacity = new_capacity;
@@ -228,7 +228,7 @@ UnkSecondaryGun_l83b83c* CGunComponent_CreateGunByTypeNameAndAddToSlot(char* sel
         return nullptr;
     if (!type->construct)
         return nullptr;
-    void* object = GetDefaultAllocator()->vf_0x40(type->size, 8, 5);
+    void* object = GetDefaultAllocator()->Allocate(type->size, 8, 5);
     if (!object)
         return nullptr;
     type->construct(object);

@@ -16,6 +16,6 @@ struct UnkNodeList_b0019 {
 
     void Destroy(UnkNode_0x68* node) {
         fn_7100fde6c4(node);
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 };

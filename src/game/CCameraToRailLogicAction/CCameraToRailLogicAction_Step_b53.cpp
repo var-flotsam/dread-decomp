@@ -26,7 +26,7 @@ struct UnkCameraCtrl;
 
 struct UnkRefl_fn_7100a4df20;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100a4df20>(void*);
 
 void fn_7100a4dffc(void* holder);

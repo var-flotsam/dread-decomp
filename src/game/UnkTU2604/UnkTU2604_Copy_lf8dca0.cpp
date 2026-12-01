@@ -53,7 +53,7 @@ struct UnkTU2604CopySoundMap {
         }
         UnkTU2604CopySoundNode* old = *bucket;
         auto* node =
-            static_cast<UnkTU2604CopySoundNode*>(allocator->vf_0x40(sizeof(UnkTU2604CopySoundNode), 8, flags));
+            static_cast<UnkTU2604CopySoundNode*>(allocator->Allocate(sizeof(UnkTU2604CopySoundNode), 8, flags));
         if (node)
             new (node) UnkTU2604CopySoundNode(key, sound);
         node->chain = old;

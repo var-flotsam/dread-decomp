@@ -19,7 +19,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkRefl_fn_710113569c;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(void*);
 
 // The record the ModifyForceDamage track resolves: the mode it forces.

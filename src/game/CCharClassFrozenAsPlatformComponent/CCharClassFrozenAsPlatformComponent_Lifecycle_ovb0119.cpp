@@ -108,7 +108,7 @@ struct UnkFrozenAsPlatformInit_b0119 {
         base::global::CRntVector<base::UnkPooledString>* v = &field_0xd8;
         if (v->capacity >= capacity)
             return;
-        auto* ids = static_cast<base::UnkPooledString*>(v->allocator->vf_0x40((u64)capacity * sizeof(base::UnkPooledString), 8, v->flags));
+        auto* ids = static_cast<base::UnkPooledString*>(v->allocator->Allocate((u64)capacity * sizeof(base::UnkPooledString), 8, v->flags));
         if (base::UnkPooledString* old = v->data) {
             u64 j = 0;
             for (u32 i = 0; i < v->count; ++i, ++j, ++old) {
@@ -126,7 +126,7 @@ struct UnkFrozenAsPlatformInit_b0119 {
                     old->data = &pool->empty;
                 }
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = ids;
         v->capacity = capacity;

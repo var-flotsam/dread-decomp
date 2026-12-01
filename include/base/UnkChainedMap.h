@@ -28,10 +28,10 @@ struct UnkChainedMap {
     __attribute__((always_inline)) void ResizeBuckets(u32 n) {
         if (buckets.count < n) {
             if (buckets.capacity < n) {
-                UnkMapNode** p = static_cast<UnkMapNode**>(buckets.allocator->vf_0x40((u64)n * sizeof(UnkMapNode*), 8, buckets.flags));
+                UnkMapNode** p = static_cast<UnkMapNode**>(buckets.allocator->Allocate((u64)n * sizeof(UnkMapNode*), 8, buckets.flags));
                 if (buckets.data) {
                     __builtin_memcpy(p, buckets.data, (u64)buckets.count * sizeof(UnkMapNode*));
-                    buckets.allocator->vf_0x48(buckets.data);
+                    buckets.allocator->Free(buckets.data);
                 }
                 buckets.capacity = n;
                 buckets.data = p;
@@ -46,10 +46,10 @@ struct UnkChainedMap {
     __attribute__((always_inline)) void ResizeBucketsPtrFirst(u32 n) {
         if (buckets.count < n) {
             if (buckets.capacity < n) {
-                UnkMapNode** p = static_cast<UnkMapNode**>(buckets.allocator->vf_0x40((u64)n * sizeof(UnkMapNode*), 8, buckets.flags));
+                UnkMapNode** p = static_cast<UnkMapNode**>(buckets.allocator->Allocate((u64)n * sizeof(UnkMapNode*), 8, buckets.flags));
                 if (buckets.data) {
                     __builtin_memcpy(p, buckets.data, (u64)buckets.count * sizeof(UnkMapNode*));
-                    buckets.allocator->vf_0x48(buckets.data);
+                    buckets.allocator->Free(buckets.data);
                 }
                 buckets.data = p;
                 buckets.capacity = n;

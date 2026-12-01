@@ -20,7 +20,7 @@ struct UnkTimelineCharClass {
 
 struct UnkTimelineOwner_a2c13c {
     u8 pad_0x0[0x28];
-    base::reflection::UnkReflObject* char_class;
+    base::reflection::ReflectedObject* char_class;
     u8 pad_0x30[0x210];
     void* remap;  // 0x240
 };

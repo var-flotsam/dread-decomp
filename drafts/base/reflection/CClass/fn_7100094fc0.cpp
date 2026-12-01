@@ -106,9 +106,9 @@ void fn_7100094fc0(void* self_ptr, void* owner_ptr, void* args_ptr) {
                         fn_71000a1c60(&static_cast<UnkReflValue*>(values)[i]);
                 count = 0;
                 if (ids)
-                    allocator->vf_0x48(ids);
+                    allocator->Free(ids);
                 if (values)
-                    allocator->vf_0x48(values);
+                    allocator->Free(values);
             }
         };
         Arrays arrays;

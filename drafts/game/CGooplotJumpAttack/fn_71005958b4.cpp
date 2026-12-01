@@ -190,7 +190,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     base::UnkLinkedList<UnkGooplotDirNode_l5958b4>& directions = ai->directions;
     UnkVec3f back = -self->dir;
     UnkGooplotDirNode_l5958b4* node = static_cast<UnkGooplotDirNode_l5958b4*>(
-        directions.allocator->vf_0x40(sizeof(UnkGooplotDirNode_l5958b4), 8, directions.flags));
+        directions.allocator->Allocate(sizeof(UnkGooplotDirNode_l5958b4), 8, directions.flags));
     if (node) {
         node->dir = back;
         node->next = nullptr;

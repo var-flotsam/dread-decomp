@@ -53,7 +53,7 @@ struct UnkHandleList_l6de9f8 {
     }
 
     void PushBack(const UnkHandleRef_l6de9f8& handle) {
-        void* mem = list.allocator->vf_0x40(sizeof(UnkHandleNode_l6de9f8), 8, list.flags);
+        void* mem = list.allocator->Allocate(sizeof(UnkHandleNode_l6de9f8), 8, list.flags);
         if (mem)
             list.PushBack(new (mem) UnkHandleNode_l6de9f8(handle.p));
     }

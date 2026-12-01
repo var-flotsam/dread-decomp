@@ -61,7 +61,7 @@ struct UnkMusicMap_dca88 {
             bucket = buckets + i;
         }
         UnkMusicNode_dca88* old = *bucket;
-        auto* node = static_cast<UnkMusicNode_dca88*>(allocator->vf_0x40(sizeof(UnkMusicNode_dca88), 8, flags));
+        auto* node = static_cast<UnkMusicNode_dca88*>(allocator->Allocate(sizeof(UnkMusicNode_dca88), 8, flags));
         new (node) UnkMusicNode_dca88(key, static_cast<UnkMusicMapValue&&>(value));
         node->chain = old;
         *bucket = node;

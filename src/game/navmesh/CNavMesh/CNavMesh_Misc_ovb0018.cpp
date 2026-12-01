@@ -349,9 +349,9 @@ struct UnkNavBucketE93c {
     ~UnkNavBucketE93c() {
         fn_710027f8ac(reinterpret_cast<UnkNavLoadRecordMaps*>(this));
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (field_0x0)
-            allocator->vf_0x48(field_0x0);
+            allocator->Free(field_0x0);
     }
 };
 
@@ -416,7 +416,7 @@ struct UnkNavCellRecord9600 {
         vertices.count = 0;
         vertices.capacity = 0;
         vertices.step = other.step;
-        vertices.field_0x14 = other.field_0x14;
+        vertices.grow_on_access = other.grow_on_access;
         vertices.flags = other.flags;
         vertices.allocator = other.allocator;
         vertices.Reserve(other.capacity);
@@ -435,7 +435,7 @@ void fn_7100279600(base::global::CRntVector<UnkNavLoadCell>* self, u32 capacity)
     auto* v = reinterpret_cast<base::global::CRntVector<UnkNavCellRecord9600>*>(self);
     if (v->capacity < capacity) {
         auto* p = static_cast<UnkNavCellRecord9600*>(
-            v->allocator->vf_0x40((u64)capacity * sizeof(UnkNavCellRecord9600), 8, v->flags));
+            v->allocator->Allocate((u64)capacity * sizeof(UnkNavCellRecord9600), 8, v->flags));
         if (v->data) {
             UnkNavCellRecord9600* src = v->data;
             UnkNavCellRecord9600* dst = p;
@@ -443,7 +443,7 @@ void fn_7100279600(base::global::CRntVector<UnkNavLoadCell>* self, u32 capacity)
                 new (dst) UnkNavCellRecord9600(static_cast<UnkNavCellRecord9600&&>(*src));
                 src->~UnkNavCellRecord9600();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = capacity;
@@ -504,7 +504,7 @@ __attribute__((flatten)) void fn_710027ebe4(base::global::CRntVector<UnkNavMeshE
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);
@@ -527,7 +527,7 @@ __attribute__((flatten)) void fn_710027e258(void* self, const void* other) {
     dst->count = 0;
     dst->capacity = 0;
     dst->step = src->step;
-    dst->field_0x14 = src->field_0x14;
+    dst->grow_on_access = src->grow_on_access;
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);

@@ -50,7 +50,7 @@ static inline void Erase(UnkMoveListeners_l0c8128* list, UnkMoveListenerNode_l0c
             list->head = nullptr;
             list->tail = nullptr;
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         return;
     }
 }

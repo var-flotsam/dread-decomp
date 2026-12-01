@@ -26,10 +26,10 @@ struct UnkUnit100Array_b59 {
         u32 cap = o.capacity;
         UnkUnit100Elem_b59* p;
         if (capacity < cap) {
-            p = static_cast<UnkUnit100Elem_b59*>(allocator->vf_0x40((u64)cap * sizeof(UnkUnit100Elem_b59), 8, flags));
+            p = static_cast<UnkUnit100Elem_b59*>(allocator->Allocate((u64)cap * sizeof(UnkUnit100Elem_b59), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(UnkUnit100Elem_b59));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = cap;

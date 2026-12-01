@@ -124,7 +124,7 @@ struct UnkIdOwned_71001a98dc {
 __attribute__((always_inline)) static inline void Destroy(UnkIdOwned_71001a98dc* self) {
     self->vtable = unk_7101a1e4d8 + 0x10;
     if (self->owned) {
-        GetDefaultAllocator()->vf_0x48(self->owned);
+        GetDefaultAllocator()->Free(self->owned);
         self->owned = nullptr;
     }
     using Id = base::UnkStrIdMember;

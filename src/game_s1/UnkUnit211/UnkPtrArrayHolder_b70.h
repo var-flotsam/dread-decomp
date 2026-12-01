@@ -20,10 +20,10 @@ struct UnkPtrArray_b70a1 {
     __attribute__((always_inline)) void Resize(u32 n) {
         if (count < n) {
             if (capacity < n) {
-                void** p = static_cast<void**>(allocator->vf_0x40((u64)n * sizeof(void*), 8, flags));
+                void** p = static_cast<void**>(allocator->Allocate((u64)n * sizeof(void*), 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(void*));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = n;

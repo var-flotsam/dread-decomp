@@ -31,7 +31,7 @@ struct UnkReleasedStrIdArray {
             for (u64 i = 0; i < count; ++i)
                 data[i].~UnkReleasedStrId();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

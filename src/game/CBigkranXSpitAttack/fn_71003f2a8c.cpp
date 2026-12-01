@@ -38,12 +38,12 @@ struct UnkHashList {
             }
         UnkHash* p;
         if (old_capacity < new_capacity) {
-            p = static_cast<UnkHash*>(allocator->vf_0x40((u64)new_capacity * sizeof(UnkHash), 8, flags));
+            p = static_cast<UnkHash*>(allocator->Allocate((u64)new_capacity * sizeof(UnkHash), 8, flags));
             if (UnkHash* old = data) {
                 UnkHash* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++old)
                     __builtin_memcpy(dst, old, sizeof(UnkHash));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             n = count;
             data = p;

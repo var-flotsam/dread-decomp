@@ -19,8 +19,8 @@ void fn_710086dbb0(UnkHeatableValue_0xd0* self, const UnkHeatableValue_0xd0* oth
 void fn_710086da20(UnkPropertyArrays* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkHeatableValue_0xd0* values = static_cast<UnkHeatableValue_0xd0*>(
-            self->allocator->vf_0x40((u64)capacity * sizeof(UnkHeatableValue_0xd0), 8, self->flags));
-        CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)capacity * sizeof(CStrId), 8, self->flags));
+            self->allocator->Allocate((u64)capacity * sizeof(UnkHeatableValue_0xd0), 8, self->flags));
+        CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
         if (self->values) {
             UnkHeatableValue_0xd0* src = static_cast<UnkHeatableValue_0xd0*>(self->values);
             UnkHeatableValue_0xd0* dst = values;
@@ -28,7 +28,7 @@ void fn_710086da20(UnkPropertyArrays* self, u32 capacity) {
                 fn_710086dbb0(dst, src);
                 fn_710086e0ac(src);
             }
-            self->allocator->vf_0x48(self->values);
+            self->allocator->Free(self->values);
         }
         if (CStrId* old = self->ids) {
             u64 j = 0;
@@ -47,7 +47,7 @@ void fn_710086da20(UnkPropertyArrays* self, u32 capacity) {
                     old->data = &pool->empty;
                 }
             }
-            self->allocator->vf_0x48(self->ids);
+            self->allocator->Free(self->ids);
         }
         self->values = values;
         self->ids = ids;

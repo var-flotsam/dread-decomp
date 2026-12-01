@@ -14,6 +14,7 @@
 #include "game/UnkNavCallbackCopy.h"
 #include "game/UnkNavComponent.h"
 #include "game/UnkNavComponentVtbl.h"
+#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
@@ -27,15 +28,6 @@ using base::math::CVector2D;
 
 struct UnkDirectionFilter;     // src/game/UnkDirectionFilter.cpp
 struct UnkNavMeshSideSegment;  // src/game/navmesh/CNavMesh.cpp
-
-template <class R, class... A>
-struct UnkNavMeshCallback {
-    void* ctx;
-    R (*fn)(void* ctx, A... args);
-
-    explicit operator bool() const { return fn != nullptr; }
-    R operator()(A... args) const { return fn(ctx, args...); }
-};
 
 using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
 using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;

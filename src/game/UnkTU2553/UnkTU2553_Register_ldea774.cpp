@@ -47,7 +47,7 @@ static inline void EraseNode(UnkList2& list, UnkList2::Node* node) {
             list.head = nullptr;
             list.tail = nullptr;
         }
-        list.allocator->vf_0x48(node);
+        list.allocator->Free(node);
         return;
     }
 }

@@ -61,7 +61,7 @@ static __attribute__((always_inline)) inline UnkFileHashNode* Erase(UnkFileHashM
         n->next->prev = n->prev;
     Node* next = n->next;
     n->key.~FileKey();
-    m->allocator->vf_0x48(n);
+    m->allocator->Free(n);
     --m->count;
     return next;
 }

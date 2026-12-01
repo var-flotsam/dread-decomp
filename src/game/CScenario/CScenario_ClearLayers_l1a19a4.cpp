@@ -46,7 +46,7 @@ struct UnkIdMap_l1a19a4 {
             while (node) {
                 UnkIdNode_l1a19a4* next = node->next;
                 node->id.Reset();
-                allocator->vf_0x48(node);
+                allocator->Free(node);
                 node = next;
             }
             memset(buckets, 0, bucket_count * u64(8));

@@ -47,7 +47,7 @@ static inline void MoveAssign(UnkBombVector_b49* self, UnkBombVector_b49* other)
 static inline void Free(UnkBombVector_b49* self) {
     if (self->data) {
         self->count = 0;
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
         self->capacity = 0;
     }
 }

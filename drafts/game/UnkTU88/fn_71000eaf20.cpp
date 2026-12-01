@@ -83,7 +83,7 @@ static inline u32 IdHash(const StringPoolEntry* data) {
 inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, UnkCountedResource* resource) {
     ++map->version;
     UnkResLoadPathNode* node =
-        static_cast<UnkResLoadPathNode*>(map->node_allocator->vf_0x40(sizeof(UnkResLoadPathNode), 8, map->node_flags));
+        static_cast<UnkResLoadPathNode*>(map->node_allocator->Allocate(sizeof(UnkResLoadPathNode), 8, map->node_flags));
     if (node) {
         StringPoolEntry* path = key->path.data;
         node->path = path;
@@ -149,7 +149,7 @@ UnkCountedResource* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key
 
     UnkCountedResource* resource = nullptr;
     if (fn_710009d50c(type, reinterpret_cast<const CType*>(fn_71000e8a5c())) && type->m_construct) {
-        resource = static_cast<UnkCountedResource*>(GetDefaultAllocator()->vf_0x40(type->m_size, 8, flags));
+        resource = static_cast<UnkCountedResource*>(GetDefaultAllocator()->Allocate(type->m_size, 8, flags));
         if (resource) {
             reinterpret_cast<void (*)(void*)>(type->m_construct)(resource);
             if (fn_71000171a0(resource, reinterpret_cast<const char*>(key), &request)) {

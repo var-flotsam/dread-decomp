@@ -108,9 +108,9 @@ struct UnkShinesparkBuffers_l32804c {
     void Destroy() {
         count = 0;
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
     }
 };
 

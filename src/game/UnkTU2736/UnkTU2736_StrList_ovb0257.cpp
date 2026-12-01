@@ -42,7 +42,7 @@ void fn_71011a4f1c(UnkStrList_b257b* self) {
     while (str_node) {
         UnkStrNode_b257b* next = str_node->next;
         CRntString_Destroy(&str_node->str);
-        self->allocator_0x50->vf_0x48(str_node);
+        self->allocator_0x50->Free(str_node);
         str_node = next;
     }
     self->count_0x38 = 0;
@@ -53,7 +53,7 @@ void fn_71011a4f1c(UnkStrList_b257b* self) {
     while (id_node) {
         UnkIdNode_b257b* next = id_node->next;
         id_node->id.Reset();
-        self->allocator->vf_0x48(id_node);
+        self->allocator->Free(id_node);
         id_node = next;
     }
     self->count = 0;

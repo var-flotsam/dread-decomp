@@ -32,13 +32,13 @@ struct UnkGrowEntries16_ovb0180 {
 
     __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
         UnkEntry16_ovb0180* p = static_cast<UnkEntry16_ovb0180*>(
-            allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry16_ovb0180), 8, flags));
+            allocator->Allocate((u64)new_capacity * sizeof(UnkEntry16_ovb0180), 8, flags));
         if (data) {
             UnkEntry16_ovb0180* dst = p;
             UnkEntry16_ovb0180* src = data;
             for (u32 i = 0; i < count; ++i, ++dst, ++src)
                 new (dst) UnkEntry16_ovb0180(*src);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = new_capacity;

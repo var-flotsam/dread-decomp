@@ -141,9 +141,9 @@ static void FreeNodeMap(UnkNavNodeMap_l9bffdc& map) {
     }
     map.count = 0;
     if (map.keys)
-        map.allocator->vf_0x48(map.keys);
+        map.allocator->Free(map.keys);
     if (map.values)
-        map.allocator->vf_0x48(map.values);
+        map.allocator->Free(map.values);
 }
 
 // The section's properties, looked up by name.

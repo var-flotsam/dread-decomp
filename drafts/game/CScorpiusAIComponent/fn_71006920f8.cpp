@@ -135,12 +135,12 @@ struct UnkScorpiusPhaseList_l6920f8 {
             head = nullptr;
             tail = nullptr;
         }
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 
     void PushFront(u32 phase) {
         UnkScorpiusPhaseNode_l6920f8* node = static_cast<UnkScorpiusPhaseNode_l6920f8*>(
-            allocator->vf_0x40(sizeof(UnkScorpiusPhaseNode_l6920f8), 8, alloc_flags));
+            allocator->Allocate(sizeof(UnkScorpiusPhaseNode_l6920f8), 8, alloc_flags));
         if (!node)
             return;
         node->phase = phase;

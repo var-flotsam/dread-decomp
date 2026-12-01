@@ -17,7 +17,7 @@ base::global::CRntVector<UnkEntry_b43a3>* fn_7100d88824(base::global::CRntVector
     self->count = 0;
     u32 n = other->capacity;
     if (self->capacity < n) {
-        UnkEntry_b43a3* p = static_cast<UnkEntry_b43a3*>(self->allocator->vf_0x40((u64)n * sizeof(UnkEntry_b43a3), 8, self->flags));
+        UnkEntry_b43a3* p = static_cast<UnkEntry_b43a3*>(self->allocator->Allocate((u64)n * sizeof(UnkEntry_b43a3), 8, self->flags));
         if (UnkEntry_b43a3* src = self->data) {
             UnkEntry_b43a3* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
@@ -25,7 +25,7 @@ base::global::CRntVector<UnkEntry_b43a3>* fn_7100d88824(base::global::CRntVector
                 (src++)->~UnkEntry_b43a3();
                 ++dst;
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;

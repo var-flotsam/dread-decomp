@@ -182,14 +182,14 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
     u64 other_size = other->pool.blocks.size;
     if (void* buffer = self->pool.blocks.buffer) {
         fn_71000837f4(&self->pool.blocks);
-        self->pool.parent->vf_0x48(buffer);
+        self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
     u32 capacity = (u32)(other_size / sizeof(UnkMissionLogNode_ovb0079));
     if (capacity) {
         self->pool.parent = source;
         u64 size = (u64)capacity * sizeof(UnkMissionLogNode_ovb0079);
-        void* buffer = source->vf_0x40(size, 8, flags);
+        void* buffer = source->Allocate(size, 8, flags);
         fn_710008378c(&self->pool.blocks, buffer, size, sizeof(UnkMissionLogNode_ovb0079));
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
@@ -198,14 +198,14 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
         return;
     for (UnkMissionLogNode_ovb0079* n = self->head; n;) {
         UnkMissionLogNode_ovb0079* next = n->next;
-        self->allocator->vf_0x48(n);
+        self->allocator->Free(n);
         n = next;
     }
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
     for (UnkMissionLogNode_ovb0079* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->vf_0x40(sizeof(UnkMissionLogNode_ovb0079), 8, self->flags);
+        void* mem = self->allocator->Allocate(sizeof(UnkMissionLogNode_ovb0079), 8, self->flags);
         if (!mem)
             continue;
         UnkMissionLogNode_ovb0079* node = static_cast<UnkMissionLogNode_ovb0079*>(mem);

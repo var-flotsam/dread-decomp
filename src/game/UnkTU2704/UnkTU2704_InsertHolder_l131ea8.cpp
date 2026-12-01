@@ -18,7 +18,7 @@ void fn_7101131ea8(base::global::CRntVector<UnkSpawnHolder>* self, const UnkSpaw
         u32 capacity = self->GrownCapacity(n);
         if (self->capacity < capacity) {
             UnkSpawnHolder* fresh = static_cast<UnkSpawnHolder*>(
-                self->allocator->vf_0x40((u64)capacity * sizeof(UnkSpawnHolder), 8, self->flags));
+                self->allocator->Allocate((u64)capacity * sizeof(UnkSpawnHolder), 8, self->flags));
             if (UnkSpawnHolder* src = self->data) {
                 UnkSpawnHolder* dst = fresh;
                 for (u32 i = 0; i < self->count; ++i) {
@@ -26,7 +26,7 @@ void fn_7101131ea8(base::global::CRntVector<UnkSpawnHolder>* self, const UnkSpaw
                     (src++)->~UnkSpawnHolder();
                     ++dst;
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             n = self->count;
             self->data = fresh;

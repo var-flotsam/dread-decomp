@@ -86,7 +86,7 @@ static inline UnkCamNode_l3530d4* Erase(UnkCameraOwner_l3530d4* self, UnkCamNode
         self->head = nullptr;
         self->tail = nullptr;
     }
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     return next;
 }
 

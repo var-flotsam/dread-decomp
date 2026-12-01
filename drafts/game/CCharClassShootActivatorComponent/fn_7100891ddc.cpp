@@ -31,7 +31,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 // The "ACTIVATABLE" component of an object, or null.
 struct UnkRefl_fn_71008922f0;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71008922f0>(void*);
 
 struct UnkSteamJetPart_b49;

@@ -20,10 +20,10 @@ struct UnkTU2640IdArray : base::global::CRntVector<u64> {
             u32 n = other.capacity;
             u64* p;
             if (capacity < n) {
-                p = static_cast<u64*>(allocator->vf_0x40((u64)n * sizeof(u64), 8, flags));
+                p = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(u64));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = n;

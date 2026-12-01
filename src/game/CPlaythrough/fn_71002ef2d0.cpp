@@ -63,15 +63,15 @@ void fn_71002ef2d0(UnkRecordArrays_l2ef2d0* self, u32 new_capacity) {
     if (self->capacity >= new_capacity)
         return;
     UnkRecordPtr_l2ef2d0* records = static_cast<UnkRecordPtr_l2ef2d0*>(
-        self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkRecordPtr_l2ef2d0), 8, self->flags));
-    CStrId* names = static_cast<CStrId*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkRecordPtr_l2ef2d0), 8, self->flags));
+    CStrId* names = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
     if (UnkRecordPtr_l2ef2d0* old = self->records) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
             new (&records[j]) UnkRecordPtr_l2ef2d0(static_cast<UnkRecordPtr_l2ef2d0&&>(*old));
             old->~UnkRecordPtr_l2ef2d0();
         }
-        self->allocator->vf_0x48(self->records);
+        self->allocator->Free(self->records);
     }
     if (CStrId* old = self->names) {
         u64 j = 0;
@@ -79,7 +79,7 @@ void fn_71002ef2d0(UnkRecordArrays_l2ef2d0* self, u32 new_capacity) {
             CStrId::MoveConstructReloading(&names[j], *old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->names);
+        self->allocator->Free(self->names);
     }
     self->records = records;
     self->names = names;

@@ -72,9 +72,9 @@ __attribute__((always_inline)) static inline void Free(UnkKeyedStrIds* self) {
             self->ids[i].~UnkStrIdMember();
     self->count = 0;
     if (self->ids)
-        self->allocator->vf_0x48(self->ids);
+        self->allocator->Free(self->ids);
     if (self->keys)
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
 }
 
 void fn_7100ae2df8(UnkKeyedStrIds* self) { Free(self); }

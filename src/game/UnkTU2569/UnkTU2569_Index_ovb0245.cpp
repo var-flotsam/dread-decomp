@@ -53,7 +53,7 @@ __attribute__((noinline, flatten)) void fn_7100ec51e8(base::global::CRntVector<U
     auto* vec = reinterpret_cast<UnkIdVec_ovb0245*>(vec_);
     auto* v = reinterpret_cast<base::global::CRntVector<Entry>*>(vec);
     if (v->capacity < n) {
-        Entry* p = static_cast<Entry*>(v->allocator->vf_0x40((u64)n * sizeof(Entry), 8, v->flags));
+        Entry* p = static_cast<Entry*>(v->allocator->Allocate((u64)n * sizeof(Entry), 8, v->flags));
         if (v->data) {
             Entry* src = v->data;
             Entry* dst = p;
@@ -61,7 +61,7 @@ __attribute__((noinline, flatten)) void fn_7100ec51e8(base::global::CRntVector<U
                 new (dst) Entry(static_cast<Entry&&>(*src));
                 src->~Entry();
             }
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = n;

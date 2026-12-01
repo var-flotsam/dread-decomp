@@ -63,7 +63,7 @@ void fn_7100262dd4(UnkBoundMap_b260_ovb0260* self) {
         while (node) {
             UnkIdNode_b260* next = node->next;
             node->id.Reset();
-            self->map.allocator->vf_0x48(node);
+            self->map.allocator->Free(node);
             node = next;
         }
         memset(self->map.buckets, 0, self->map.bucket_count * u64(8));

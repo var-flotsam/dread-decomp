@@ -86,7 +86,7 @@ struct UnkVideoMap {
             bucket = buckets + index;
         }
         UnkVideoNode* first = *bucket;
-        UnkVideoNode* n = static_cast<UnkVideoNode*>(alloc->vf_0x40(sizeof(UnkVideoNode), 8, alloc_flags));
+        UnkVideoNode* n = static_cast<UnkVideoNode*>(alloc->Allocate(sizeof(UnkVideoNode), 8, alloc_flags));
         if (n)
             new (n) UnkVideoNode(key, value);
         n->chain = first;

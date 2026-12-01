@@ -55,7 +55,7 @@ bool fn_71003aa8e0(UnkBehaviorTree_l3aa8e0* self, f32 dt) {
     UnkBehaviorNodeView_l3aa8e0* node = first->key;
     u32 state = first->state;
     self->pending.head = first->next;
-    self->pending.allocator->vf_0x48(first);
+    self->pending.allocator->Free(first);
     if (--self->pending.count == 0)
         self->pending.tail = self->pending.head;
     if (!node)
@@ -71,7 +71,7 @@ bool fn_71003aa8e0(UnkBehaviorTree_l3aa8e0* self, f32 dt) {
             if (holder->listener)
                 holder->listener->vf_0x40(node);
     } else {
-        void* mem = self->pending.allocator->vf_0x40(sizeof(UnkPendingNode_l3aa8e0), 8, self->pending.flags);
+        void* mem = self->pending.allocator->Allocate(sizeof(UnkPendingNode_l3aa8e0), 8, self->pending.flags);
         if (mem)
             self->pending.PushBack(new (mem) UnkPendingNode_l3aa8e0(node, state));
     }

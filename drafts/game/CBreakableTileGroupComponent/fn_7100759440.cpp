@@ -72,9 +72,9 @@ struct UnkActorTileStates_l759440 {
         }
         count = 0;
         if (keys)
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         if (values)
-            allocator->vf_0x48(values);
+            allocator->Free(values);
     }
 
     UnkMinimapTiles_l759440* End() { return &values[count]; }

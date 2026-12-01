@@ -12,7 +12,7 @@ struct UnkNodeArrayCopy {
     explicit UnkNodeArrayCopy(const base::global::CRntVector<UnkNamedNode*>& other) {
         allocator = other.allocator;
         data = other.capacity ? static_cast<UnkNamedNode**>(
-                                    allocator->vf_0x40((u64)other.capacity * sizeof(UnkNamedNode*), 8, other.flags))
+                                    allocator->Allocate((u64)other.capacity * sizeof(UnkNamedNode*), 8, other.flags))
                               : nullptr;
         __builtin_memcpy(data, other.data, (u64)other.count * sizeof(UnkNamedNode*));
         count = other.count;
@@ -21,6 +21,6 @@ struct UnkNodeArrayCopy {
     UnkNamedNode** end() { return data + count; }
     ~UnkNodeArrayCopy() {
         if (data)
-            allocator->vf_0x48(data);
+            allocator->Free(data);
     }
 };

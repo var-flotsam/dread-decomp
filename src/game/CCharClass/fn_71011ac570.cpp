@@ -22,7 +22,7 @@ struct UnkCharClass_71011ac570 {
 // Appends a node holding another reference to the path's string to the list at +0x100.
 static inline void AppendPath(UnkCharClass_71011ac570* self, const base::global::CFilePathStrId& id) {
     Unk2_71011ac570* node =
-        static_cast<Unk2_71011ac570*>(self->field_0x120->vf_0x40(0x10, 8, self->field_0x128));
+        static_cast<Unk2_71011ac570*>(self->field_0x120->Allocate(0x10, 8, self->field_0x128));
     if (!node)
         return;
     node->field_0x0.data = id.data;

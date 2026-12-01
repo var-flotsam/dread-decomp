@@ -243,7 +243,7 @@ UnkSoundHandle fn_710071bae8(UnkEntitySoundComponent* component, const u32* para
             u32 n = slots.count + 1;
             if (slots.capacity < n) {
                 UnkAudioSlot_bae8* data = static_cast<UnkAudioSlot_bae8*>(
-                    slots.allocator->vf_0x40((u64)n * sizeof(UnkAudioSlot_bae8), 8, slots.flags));
+                    slots.allocator->Allocate((u64)n * sizeof(UnkAudioSlot_bae8), 8, slots.flags));
                 if (UnkAudioSlot_bae8* src = slots.data) {
                     UnkAudioSlot_bae8* dst = data;
                     for (u32 i = 0; i < slots.count; ++i, ++dst, ++src) {
@@ -251,7 +251,7 @@ UnkSoundHandle fn_710071bae8(UnkEntitySoundComponent* component, const u32* para
                                       reinterpret_cast<UnkStruct_710071faf4*>(src));
                         fn_710071f878(reinterpret_cast<UnkAudioSound_ovb0015*>(src));
                     }
-                    slots.allocator->vf_0x48(slots.data);
+                    slots.allocator->Free(slots.data);
                 }
                 slots.data = data;
                 slots.capacity = n;

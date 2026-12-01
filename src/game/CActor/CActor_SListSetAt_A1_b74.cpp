@@ -47,7 +47,7 @@ static inline __attribute__((always_inline)) void SetAt_A1_b74(List* self, const
             self->head = nullptr;
             self->tail = nullptr;
         }
-        self->allocator->vf_0x48(cur);
+        self->allocator->Free(cur);
         if (next) {
             self->InsertBefore(*v, next);
             return;

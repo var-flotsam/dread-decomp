@@ -100,9 +100,9 @@ void fn_7100f088c8(UnkPlayerInfo_lf088c8* self) {
     }
     self->entry_count = 0;
     if (self->names)
-        self->allocator->vf_0x48(self->names);
+        self->allocator->Free(self->names);
     if (self->entries)
-        self->allocator->vf_0x48(self->entries);
+        self->allocator->Free(self->entries);
     fn_710002f67c(self->member_0x270);
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(self->ids_0x248));
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(self->ids_0x230));

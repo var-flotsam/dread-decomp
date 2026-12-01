@@ -41,7 +41,7 @@ void fn_7100066cac(void* self, const void* other) {
         base::IAllocator* allocator = GetDefaultAllocator();
         // Room for the characters and the terminator.
         u32 capacity = view.count + 1;
-        text->chars = static_cast<wchar_t*>(allocator->vf_0x40(capacity * sizeof(wchar_t), 8, 0x11));
+        text->chars = static_cast<wchar_t*>(allocator->Allocate(capacity * sizeof(wchar_t), 8, 0x11));
         wcscpy(text->chars, view.CStr());
         text->count = wcslen(text->chars);
     }

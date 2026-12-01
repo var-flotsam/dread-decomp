@@ -12,7 +12,7 @@
 
 struct UnkRefl_fn_710033dc00;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_710033dc00>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710033dc00>(void*);
 
 struct UnkPlatformSm_A5_b72;
 

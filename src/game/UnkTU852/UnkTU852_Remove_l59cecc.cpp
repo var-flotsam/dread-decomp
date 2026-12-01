@@ -58,7 +58,7 @@ struct UnkRefList_l59cecc : base::UnkVtableList<UnkRefNode_l59cecc> {
             if (--obj->ref_count == 0)
                 obj->vf_0x10();
         }
-        allocator->vf_0x48(node);
+        allocator->Free(node);
     }
 };
 

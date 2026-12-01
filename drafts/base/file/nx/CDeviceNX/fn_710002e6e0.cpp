@@ -51,7 +51,7 @@ struct UnkStringList_l02e6e0 {
     u32 flags;                      // 0x28
 
     void PushBack(const CRntString& value) {
-        void* mem = allocator->vf_0x40(sizeof(UnkStringNode_l02e6e0), 8, flags);
+        void* mem = allocator->Allocate(sizeof(UnkStringNode_l02e6e0), 8, flags);
         if (!mem)
             return;
         UnkStringNode_l02e6e0* node = new (mem) UnkStringNode_l02e6e0(value);

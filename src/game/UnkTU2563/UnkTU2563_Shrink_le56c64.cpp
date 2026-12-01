@@ -22,15 +22,15 @@ void fn_7100e56c64(UnkRec60IdArray_b0223* array) {
     if (self->count == self->capacity)
         return;
     UnkFreedVectorPair* records = static_cast<UnkFreedVectorPair*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkFreedVectorPair), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkFreedVectorPair), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkFreedVectorPair* old = self->values) {
         UnkFreedVectorPair* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             new (dst) UnkFreedVectorPair(static_cast<UnkFreedVectorPair&&>(*old));
             old->~UnkFreedVectorPair();
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         CStrId* dst = ids;
@@ -38,7 +38,7 @@ void fn_7100e56c64(UnkRec60IdArray_b0223* array) {
             new (dst) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = records;
     self->keys = ids;

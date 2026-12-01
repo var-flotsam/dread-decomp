@@ -28,10 +28,10 @@ struct UnkUnit100Value {
             u32 cap = other.capacity;
             UnkUnit100Entry_UnkUnit100Assign* p;
             if (capacity < cap) {
-                p = static_cast<UnkUnit100Entry_UnkUnit100Assign*>(allocator->vf_0x40((u64)cap * sizeof(UnkUnit100Entry_UnkUnit100Assign), 8, flags));
+                p = static_cast<UnkUnit100Entry_UnkUnit100Assign*>(allocator->Allocate((u64)cap * sizeof(UnkUnit100Entry_UnkUnit100Assign), 8, flags));
                 if (data) {
                     __builtin_memcpy(p, data, (u64)count * sizeof(UnkUnit100Entry_UnkUnit100Assign));
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 data = p;
                 capacity = cap;

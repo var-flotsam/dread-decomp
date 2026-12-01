@@ -68,7 +68,7 @@ struct UnkEdgeRecordList_l290b20 {
 
     void PushBack(const UnkEdgePair_l290b20& pair) {
         UnkEdgeRecord_l290b20* record =
-            static_cast<UnkEdgeRecord_l290b20*>(allocator->vf_0x40(sizeof(UnkEdgeRecord_l290b20), 8, flags));
+            static_cast<UnkEdgeRecord_l290b20*>(allocator->Allocate(sizeof(UnkEdgeRecord_l290b20), 8, flags));
         if (!record)
             return;
         record->pair = pair;

@@ -73,10 +73,10 @@ static inline UnkSceneObject*& AddObject(CRntVector<UnkSceneObject*>& objects) {
     u32 n = objects.count + 1;
     UnkSceneObject** data;
     if (objects.capacity < n) {
-        data = static_cast<UnkSceneObject**>(objects.allocator->vf_0x40((u64)n * sizeof(UnkSceneObject*), 8, objects.flags));
+        data = static_cast<UnkSceneObject**>(objects.allocator->Allocate((u64)n * sizeof(UnkSceneObject*), 8, objects.flags));
         if (objects.data) {
             memcpy(data, objects.data, (u64)objects.count * sizeof(UnkSceneObject*));
-            objects.allocator->vf_0x48(objects.data);
+            objects.allocator->Free(objects.data);
         }
         objects.data = data;
         objects.capacity = n;

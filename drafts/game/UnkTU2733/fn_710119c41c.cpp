@@ -27,17 +27,17 @@ static inline void Add_l19c41c(LanguageTable_l19c41c& table, const LanguageKey_l
         u32 new_capacity = table.capacity + table.step;
         if (table.count < new_capacity) {
             s32* values = static_cast<s32*>(
-                table.allocator->vf_0x40((u64)new_capacity * sizeof(s32), 8, table.flags));
+                table.allocator->Allocate((u64)new_capacity * sizeof(s32), 8, table.flags));
             LanguageKey_l19c41c* keys = static_cast<LanguageKey_l19c41c*>(
-                table.allocator->vf_0x40((u64)new_capacity * sizeof(LanguageKey_l19c41c), 8, table.flags));
+                table.allocator->Allocate((u64)new_capacity * sizeof(LanguageKey_l19c41c), 8, table.flags));
             if (table.values) {
                 __builtin_memcpy(values, table.values, (u64)table.count * sizeof(s32));
-                table.allocator->vf_0x48(table.values);
+                table.allocator->Free(table.values);
             }
             if (table.keys) {
                 for (u32 i = 0; i < table.count; ++i)
                     keys[i] = table.keys[i];
-                table.allocator->vf_0x48(table.keys);
+                table.allocator->Free(table.keys);
             }
             table.values = values;
             table.keys = keys;
@@ -78,7 +78,7 @@ s32 fn_710119c41c() {
     if (Contains_l19c41c(table, key))
         language = *table.Find(key);
 
-    table.allocator->vf_0x48(table.keys);
-    table.allocator->vf_0x48(table.values);
+    table.allocator->Free(table.keys);
+    table.allocator->Free(table.values);
     return language;
 }

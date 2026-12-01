@@ -49,7 +49,7 @@ void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other
     if (n) {
         self->pool.parent = parent;
         u64 size = (u64)n * sizeof(Node);
-        fn_710008378c(&self->pool.blocks, parent->vf_0x40(size, 8, flags), size, sizeof(Node));
+        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, flags), size, sizeof(Node));
     }
     // The pool's address, formed as an integer (as in base::UnkPoolList::Init).
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x30);
@@ -58,14 +58,14 @@ void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other
         return;
     for (Node* node = self->head; node;) {
         Node* next = node->next;
-        self->allocator->vf_0x48(node);
+        self->allocator->Free(node);
         node = next;
     }
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
     for (const Node* src = other->head; src; src = src->next) {
-        Node* node = static_cast<Node*>(self->allocator->vf_0x40(sizeof(Node), 8, self->flags));
+        Node* node = static_cast<Node*>(self->allocator->Allocate(sizeof(Node), 8, self->flags));
         if (!node)
             continue;
         node->value = src->value;

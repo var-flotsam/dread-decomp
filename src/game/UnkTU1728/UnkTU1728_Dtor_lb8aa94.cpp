@@ -20,9 +20,9 @@ struct UnkOwnedTable_b8aa94 {
         }
         count = 0;
         if (field_0x8)
-            allocator->vf_0x48(field_0x8);
+            allocator->Free(field_0x8);
         if (data)
-            allocator->vf_0x48(data);
+            allocator->Free(data);
     }
 };
 

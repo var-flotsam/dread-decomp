@@ -99,13 +99,13 @@ struct UnkAreaNameTable_l19fe50 {
 // Grows the array to n ids, moving the ids over and freeing the old array.
 static inline void ReserveMoving(CRntVector<CStrId>* ids, u32 n) {
     if (ids->capacity < n) {
-        CStrId* items = static_cast<CStrId*>(ids->allocator->vf_0x40((u64)n * sizeof(CStrId), 8, ids->flags));
+        CStrId* items = static_cast<CStrId*>(ids->allocator->Allocate((u64)n * sizeof(CStrId), 8, ids->flags));
         if (CStrId* old = ids->data) {
             for (u32 i = 0; i < ids->count; ++i) {
                 CStrId::MoveConstructReloading(&items[i], old[i]);
                 old[i].~CStrId();
             }
-            ids->allocator->vf_0x48(ids->data);
+            ids->allocator->Free(ids->data);
         }
         ids->data = items;
         ids->capacity = n;

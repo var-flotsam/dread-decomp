@@ -47,11 +47,11 @@ struct UnkIdSlot_b0200 {
     u64 value = 0;
 };
 
-// The entry at `index`; when growing is allowed (field_0x14), an index past the end grows the array
+// The entry at `index`; when growing is allowed (grow_on_access), an index past the end grows the array
 // to the step's next multiple and then to index + 1 entries, value-initialising the new ones.
 UnkIdSlot_b0200* fn_7100eb0058(void* array, u32 index) {
     auto* self = static_cast<base::global::CRntVector<UnkIdSlot_b0200>*>(array);
-    if (self->field_0x14 && self->count <= index) {
+    if (self->grow_on_access && self->count <= index) {
         u32 cap = self->capacity;
         if (cap <= index && self->step != 0)
             cap = self->GrownCapacity(index);
@@ -624,9 +624,9 @@ void fn_7100eb3648(UnkGroupTable_b0200* self) {
             }
             g->count = 0;
             if (g->keys)
-                g->allocator->vf_0x48(g->keys);
+                g->allocator->Free(g->keys);
             if (g->entries)
-                g->allocator->vf_0x48(g->entries);
+                g->allocator->Free(g->entries);
             if (i + 1 < self->count)
                 groups = self->groups;
         }

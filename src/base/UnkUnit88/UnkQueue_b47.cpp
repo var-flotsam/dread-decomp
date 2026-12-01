@@ -22,7 +22,7 @@ void fn_71000ea3e8(UnkQueueOwner_b47* self) {
     if (!node)
         return;
     self->head = node->next;
-    self->allocator->vf_0x48(node);
+    self->allocator->Free(node);
     if (--self->count == 0)
         self->tail = self->head;
 }
@@ -30,7 +30,7 @@ void fn_71000ea3e8(UnkQueueOwner_b47* self) {
 void fn_71000ea374(UnkQueueOwner_b47* self, void* value) {
     if (!value)
         return;
-    UnkQueueNode_b47* node = static_cast<UnkQueueNode_b47*>(self->allocator->vf_0x40(0x10, 8, self->flags));
+    UnkQueueNode_b47* node = static_cast<UnkQueueNode_b47*>(self->allocator->Allocate(0x10, 8, self->flags));
     if (!node)
         return;
     node->value = value;

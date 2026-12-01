@@ -104,7 +104,7 @@ UnkPoolIter fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const CStrId* key) {
     UnkMinimapSet_leb39f0* set = reinterpret_cast<UnkMinimapSet_leb39f0*>(buckets);
     ++set->version;
     UnkMinimapNode_leb39f0* node = static_cast<UnkMinimapNode_leb39f0*>(
-        set->node_allocator->vf_0x40(sizeof(UnkMinimapNode_leb39f0), 8, set->node_flags));
+        set->node_allocator->Allocate(sizeof(UnkMinimapNode_leb39f0), 8, set->node_flags));
     if (node)
         new (node) UnkMinimapNode_leb39f0(*key);
     u32 bucket;

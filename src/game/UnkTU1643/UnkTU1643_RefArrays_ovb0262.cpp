@@ -24,7 +24,7 @@ struct UnkRefArray_ovb0262a : base::global::CRntVectorReloading<UnkRefObj_ovb026
                     o->vf_0x10();
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -77,7 +77,7 @@ void fn_7100adffac(UnkOwner_ovb0262a* self) {
     fn_710010d9f4(&self->plain);
     if (self->plain.data) {
         self->plain.count = 0;
-        self->alloc_plain->vf_0x48(self->plain.data);
+        self->alloc_plain->Free(self->plain.data);
         self->plain.capacity = 0;
     }
     self->b.Free();

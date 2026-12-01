@@ -15,7 +15,7 @@
 
 struct UnkRefl_fn_7100468bb8;
 template <>
-base::reflection::UnkReflObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
+base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
 
 struct UnkUnit1444_o0309;
 UnkVec3f fn_7100973658(UnkUnit1444_o0309* self);

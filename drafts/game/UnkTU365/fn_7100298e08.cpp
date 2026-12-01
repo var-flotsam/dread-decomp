@@ -101,13 +101,13 @@ struct UnkEdgePairList : base::UnkVtableList<UnkEdgePairListNode> {
         vtable = g_unk_7101a210d8 + 0x10;
         for (Node* n = head; n;) {
             Node* next = n->next;
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
     }
 
     __attribute__((always_inline)) Node* NewNode(const UnkEdgePair& v) {
-        Node* n = static_cast<Node*>(allocator->vf_0x40(sizeof(Node), 8, flags));
+        Node* n = static_cast<Node*>(allocator->Allocate(sizeof(Node), 8, flags));
         if (n) {
             n->value = v;
             n->next = nullptr;
@@ -187,7 +187,7 @@ struct UnkEdgePairList : base::UnkVtableList<UnkEdgePairListNode> {
             }
             if (--count == 0)
                 head = tail = nullptr;
-            allocator->vf_0x48(it);
+            allocator->Free(it);
             return;
         }
     }

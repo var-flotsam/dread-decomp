@@ -65,7 +65,7 @@ struct UnkChainedMap_b54a1 {
             n->Next()->Prev() = n->Prev();
             r = n->Next();
         }
-        allocator->vf_0x48(n);
+        allocator->Free(n);
         --count;
         return r;
     }

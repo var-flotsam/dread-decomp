@@ -94,7 +94,7 @@ struct UnkRawVec_b0246 {
     ~UnkRawVec_b0246() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -140,7 +140,7 @@ void fn_7100b8a5d8(base::global::CRntVector<u8>* vector, u32 capacity) {
     using T = UnkElem_b0246;
     auto* self = reinterpret_cast<base::global::CRntVector<T>*>(vector);
     if (self->capacity < capacity) {
-        auto* p = static_cast<T*>(self->allocator->vf_0x40((u64)capacity * sizeof(T), 8, self->flags));
+        auto* p = static_cast<T*>(self->allocator->Allocate((u64)capacity * sizeof(T), 8, self->flags));
         if (self->data) {
             T* src = self->data;
             T* dst = p;
@@ -148,7 +148,7 @@ void fn_7100b8a5d8(base::global::CRntVector<u8>* vector, u32 capacity) {
                 new (dst) T(static_cast<T&&>(*src));
                 src->~T();
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = capacity;

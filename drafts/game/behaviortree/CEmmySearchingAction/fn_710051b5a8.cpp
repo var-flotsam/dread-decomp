@@ -63,7 +63,7 @@ void fn_710051b5a8(UnkSearcher* self, u32 index, base::global::CRntVector<UnkPoi
     UnkPoint** copy = nullptr;
     if (points->capacity)
         copy = static_cast<UnkPoint**>(
-            copy_allocator->vf_0x40((u64)points->capacity * sizeof(UnkPoint*), 8, points->flags));
+            copy_allocator->Allocate((u64)points->capacity * sizeof(UnkPoint*), 8, points->flags));
     __builtin_memcpy(copy, points->data, (u64)points->count * sizeof(UnkPoint*));
     u32 copy_count = points->count;
 
@@ -106,8 +106,8 @@ void fn_710051b5a8(UnkSearcher* self, u32 index, base::global::CRntVector<UnkPoi
                 points->Remove(copy[i]);
         }
         if (scores.data)
-            scores.allocator->vf_0x48(scores.data);
+            scores.allocator->Free(scores.data);
     }
     if (copy)
-        copy_allocator->vf_0x48(copy);
+        copy_allocator->Free(copy);
 }

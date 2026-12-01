@@ -92,7 +92,7 @@ const UnkSubId_7100fc4b34& fn_71008c0004(UnkQualifiedName* self, const char* nam
         UnkSubIdName_8c0004 id(*text.Str());
         UnkSubIdValue_8c0004 value(reinterpret_cast<UnkStruct_71003327a4*>(self), &text);
         ++map->allocations;
-        node = static_cast<UnkSubIdNode_8c0004*>(map->allocator->vf_0x40(sizeof(UnkSubIdNode_8c0004), 8, map->flags));
+        node = static_cast<UnkSubIdNode_8c0004*>(map->allocator->Allocate(sizeof(UnkSubIdNode_8c0004), 8, map->flags));
         if (node)
             new (node) UnkSubIdNode_8c0004(id.Id(), value);
         u32 index = map->buckets.count ? id.Id().Hash() % map->buckets.capacity : (u32)-1;

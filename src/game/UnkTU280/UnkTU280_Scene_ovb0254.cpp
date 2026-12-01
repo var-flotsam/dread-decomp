@@ -204,7 +204,7 @@ void fn_71001fe390(base::global::CRntVector<UnkSceneEntry>* self_, const UnkScen
         }
     UnkEntry_ovb0254* p;
     if (old_capacity < new_capacity) {
-        p = static_cast<UnkEntry_ovb0254*>(self->allocator->vf_0x40((u64)new_capacity * sizeof(UnkEntry_ovb0254), 8, self->flags));
+        p = static_cast<UnkEntry_ovb0254*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_ovb0254), 8, self->flags));
         if (self->data) {
             UnkEntry_ovb0254* src = self->data;
             UnkEntry_ovb0254* dst = p;
@@ -212,7 +212,7 @@ void fn_71001fe390(base::global::CRntVector<UnkSceneEntry>* self_, const UnkScen
                 asm("" : "+r"(dst));
                 new (dst) UnkEntry_ovb0254(static_cast<UnkEntry_ovb0254&&>(*src));
             }
-            self->allocator->vf_0x48(self->data);
+            self->allocator->Free(self->data);
         }
         n = self->count;
         self->data = p;
@@ -237,7 +237,7 @@ base::global::CRntVector<UnkSceneEntry>* fn_71001fdacc(base::global::CRntVector<
         u32 cap = other->capacity;
         if (self->capacity < cap) {
             UnkEntry_ovb0254* p = static_cast<UnkEntry_ovb0254*>(
-                self->allocator->vf_0x40((u64)cap * sizeof(UnkEntry_ovb0254), 8, self->flags));
+                self->allocator->Allocate((u64)cap * sizeof(UnkEntry_ovb0254), 8, self->flags));
             if (self->data) {
                 UnkEntry_ovb0254* src = self->data;
                 UnkEntry_ovb0254* dst = p;
@@ -245,7 +245,7 @@ base::global::CRntVector<UnkSceneEntry>* fn_71001fdacc(base::global::CRntVector<
                     asm("" : "+r"(dst));
                     new (dst) UnkEntry_ovb0254(static_cast<UnkEntry_ovb0254&&>(*src));
                 }
-                self->allocator->vf_0x48(self->data);
+                self->allocator->Free(self->data);
             }
             self->data = p;
             self->capacity = cap;

@@ -115,19 +115,19 @@ void fn_7100eae77c(UnkRecord118Table* self) {
     if (self->count == self->capacity)
         return;
     UnkRecord118* records = static_cast<UnkRecord118*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkRecord118), 8, self->flags));
-    u32* values = static_cast<u32*>(self->allocator->vf_0x40((u64)self->count * sizeof(u32), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkRecord118), 8, self->flags));
+    u32* values = static_cast<u32*>(self->allocator->Allocate((u64)self->count * sizeof(u32), 8, self->flags));
     if (UnkRecord118* old = self->records) {
         UnkRecord118* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
             new (dst) UnkRecord118(static_cast<UnkRecord118&&>(*old));
             fn_7100ea7034(old);
         }
-        self->allocator->vf_0x48(self->records);
+        self->allocator->Free(self->records);
     }
     if (self->values) {
         __builtin_memcpy(values, self->values, (u64)self->count * sizeof(u32));
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     self->records = records;
     self->values = values;

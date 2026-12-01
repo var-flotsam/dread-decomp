@@ -140,7 +140,7 @@ struct UnkCallbackSetVector {
         if (capacity >= n)
             return;
         UnkCallbackSetElem* p =
-            static_cast<UnkCallbackSetElem*>(allocator->vf_0x40((u64)n * sizeof(UnkCallbackSetElem), 8, flags));
+            static_cast<UnkCallbackSetElem*>(allocator->Allocate((u64)n * sizeof(UnkCallbackSetElem), 8, flags));
         if (data) {
             UnkCallbackSetElem* src = data;
             UnkCallbackSetElem* dst = p;
@@ -148,7 +148,7 @@ struct UnkCallbackSetVector {
                 new (dst) UnkCallbackSetElem(static_cast<UnkCallbackSetElem&&>(*src));
                 src->~UnkCallbackSetElem();
             }
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

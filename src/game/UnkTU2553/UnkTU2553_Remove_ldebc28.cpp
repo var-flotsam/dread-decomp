@@ -51,7 +51,7 @@ static inline s32 IndexOf_ldebc28(UnkActorList_ldebc28& list, UnkRemovedValue_b6
 }
 
 static inline void PushBack_ldebc28(UnkActorList_ldebc28& list, UnkRemovedValue_b60* value) {
-    auto* node = static_cast<UnkActorNode_ldebc28*>(list.allocator->vf_0x40(sizeof(UnkActorNode_ldebc28), 8, list.flags));
+    auto* node = static_cast<UnkActorNode_ldebc28*>(list.allocator->Allocate(sizeof(UnkActorNode_ldebc28), 8, list.flags));
     if (!node)
         return;
     node->value = value;

@@ -1,6 +1,6 @@
 #pragma once
 
-// Checked casts of reflected objects (UnkReflObject, CClass.h): the object's class (vtable
+// Checked casts of reflected objects (ReflectedObject, CClass.h): the object's class (vtable
 // slot 0) is tested against a class descriptor with fn_710009d50c (an is-kind-of test). Overrides that call their base and
 // then cache a cast pointer are instantiated per copy by tools/gen_clones.py. Names are
 // placeholders inferred from the code.
@@ -23,17 +23,17 @@ template <class Tag>
 struct UnkCastTraits;
 
 template <class Tag>
-UnkReflObject* refl_CastTo(UnkReflObject* obj) {
-    return fn_710009d50c(obj->vf_0x0(), UnkCastTraits<Tag>::type()) ? obj : nullptr;
+ReflectedObject* refl_CastTo(ReflectedObject* obj) {
+    return fn_710009d50c(obj->refl_GetDynamicClass(), UnkCastTraits<Tag>::type()) ? obj : nullptr;
 }
 
 // Calls the base method, then caches the argument at `Offset` if it is non-null, cast to the
 // target class (fn_71003bdae8 and its copies).
 template <class Tag, u32 Offset>
-void refl_CallAndCastArg(char* self, UnkReflObject* arg) {
+void refl_CallAndCastArg(char* self, ReflectedObject* arg) {
     UnkCastTraits<Tag>::base(self, arg);
     if (arg)
-        *reinterpret_cast<UnkReflObject**>(self + Offset) = refl_CastTo<Tag>(arg);
+        *reinterpret_cast<ReflectedObject**>(self + Offset) = refl_CastTo<Tag>(arg);
 }
 
 // Calls the base method, then caches the object at `Src` at `Dst`, cast to the target class
@@ -41,8 +41,8 @@ void refl_CallAndCastArg(char* self, UnkReflObject* arg) {
 template <class Tag, u32 Src, u32 Dst>
 bool refl_CallAndCastField(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
-    UnkReflObject* o = *reinterpret_cast<UnkReflObject**>(self + Src);
-    *reinterpret_cast<UnkReflObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
+    ReflectedObject* o = *reinterpret_cast<ReflectedObject**>(self + Src);
+    *reinterpret_cast<ReflectedObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
     return r;
 }
 
@@ -50,9 +50,9 @@ bool refl_CallAndCastField(char* self) {
 template <class Tag, u32 Src, u32 Dst>
 bool refl_CallAndCastFieldBoth(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
-    UnkReflObject* o = *reinterpret_cast<UnkReflObject**>(self + Src);
-    UnkReflObject* p = o ? refl_CastTo<Tag>(o) : nullptr;
-    *reinterpret_cast<UnkReflObject**>(self + Dst) = p;
+    ReflectedObject* o = *reinterpret_cast<ReflectedObject**>(self + Src);
+    ReflectedObject* p = o ? refl_CastTo<Tag>(o) : nullptr;
+    *reinterpret_cast<ReflectedObject**>(self + Dst) = p;
     return r & (p != nullptr);
 }
 
@@ -61,9 +61,9 @@ bool refl_CallAndCastFieldBoth(char* self) {
 template <class Tag, u32 Src, u32 Dst, u32 From, u32 To>
 bool refl_CallAndCastFieldWord(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
-    UnkReflObject* o = *reinterpret_cast<UnkReflObject**>(self + Src);
-    UnkReflObject* p = o ? refl_CastTo<Tag>(o) : nullptr;
-    *reinterpret_cast<UnkReflObject**>(self + Dst) = p;
+    ReflectedObject* o = *reinterpret_cast<ReflectedObject**>(self + Src);
+    ReflectedObject* p = o ? refl_CastTo<Tag>(o) : nullptr;
+    *reinterpret_cast<ReflectedObject**>(self + Dst) = p;
     *reinterpret_cast<u32*>(self + To) = *reinterpret_cast<u32*>(reinterpret_cast<char*>(p) + From);
     return r;
 }
@@ -72,8 +72,8 @@ bool refl_CallAndCastFieldWord(char* self) {
 template <class Tag, u32 Src, u32 Dst, u32 Flags>
 bool refl_CallAndCastFieldFlags(char* self) {
     bool r = UnkCastTraits<Tag>::base(self);
-    UnkReflObject* o = *reinterpret_cast<UnkReflObject**>(self + Src);
-    *reinterpret_cast<UnkReflObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
+    ReflectedObject* o = *reinterpret_cast<ReflectedObject**>(self + Src);
+    *reinterpret_cast<ReflectedObject**>(self + Dst) = o ? refl_CastTo<Tag>(o) : nullptr;
     *reinterpret_cast<u16*>(self + Flags) = 0x100;
     return r;
 }
@@ -82,9 +82,9 @@ bool refl_CallAndCastFieldFlags(char* self) {
 // already holds a compatible type (fn_71000a1cc8), else by resetting and rebuilding it
 // (fn_71002fa764 and its identical copies).
 template <class Tag>
-void refl_SetDynamicValue(char* self, UnkReflObject* obj) {
+void refl_SetDynamicValue(char* self, ReflectedObject* obj) {
     UnkReflValue* v = reinterpret_cast<UnkReflValue*>(self + 0x18);
-    const CType* t = obj->vf_0x0();
+    const CType* t = obj->refl_GetDynamicClass();
     const CType* cur = reinterpret_cast<const CType*>(v->type);
     if (cur && v->field_0x14 == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr

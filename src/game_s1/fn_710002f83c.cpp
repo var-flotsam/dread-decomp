@@ -53,7 +53,7 @@ struct UnkIdList {
         for (Node* n = head; n;) {
             Node* next = n->next;
             n->id.~decltype(n->id)();
-            allocator->vf_0x48(n);
+            allocator->Free(n);
             n = next;
         }
         count = 0;

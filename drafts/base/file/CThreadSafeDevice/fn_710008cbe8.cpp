@@ -79,7 +79,7 @@ inline void Reset(UnkPackIndex_l08cbe8* self) {
 // Adds an entry to the set, keeping track of the lowest non-empty bucket and its first node.
 inline void Insert(UnkFileCacheSet* set, u64 key, s32 begin, s32 end) {
     ++set->version;
-    void* mem = set->node_allocator->vf_0x40(sizeof(UnkPackIndexNode_l08cbe8), 8, set->node_flags);
+    void* mem = set->node_allocator->Allocate(sizeof(UnkPackIndexNode_l08cbe8), 8, set->node_flags);
     auto* node = new (mem) UnkPackIndexNode_l08cbe8(key, begin, end - begin);
     u32 index = set->buckets.count ? static_cast<u32>(key) % set->buckets.capacity : u32(-1);
     u32 first = set->first_bucket;

@@ -69,11 +69,11 @@ static void PushBack(UnkPropSlotVec* v, u64 offset, u64 hash, u32 type) {
         }
     if (old_capacity < new_capacity) {
         UnkPropSlot* p =
-            static_cast<UnkPropSlot*>(v->allocator->vf_0x40((u64)new_capacity * sizeof(UnkPropSlot), 8, v->flags));
+            static_cast<UnkPropSlot*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkPropSlot), 8, v->flags));
         if (v->data) {
             for (u32 i = 0; i < v->count; ++i)
                 p[i] = v->data[i];
-            v->allocator->vf_0x48(v->data);
+            v->allocator->Free(v->data);
         }
         v->data = p;
         v->capacity = new_capacity;

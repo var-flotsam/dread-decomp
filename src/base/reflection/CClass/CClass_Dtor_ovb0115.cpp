@@ -66,17 +66,17 @@ void fn_7100096604(UnkClassDesc_ovb0115* self) {
     }
     self->function_count = 0;
     if (self->function_names)
-        self->function_allocator->vf_0x48(self->function_names);
+        self->function_allocator->Free(self->function_names);
     if (self->functions)
-        self->function_allocator->vf_0x48(self->functions);
+        self->function_allocator->Free(self->functions);
     if (self->fields) {
         for (u32 i = 0; i < self->field_count; ++i)
             fn_71000e70c4(reinterpret_cast<UnkRecordB0_b44a1*>(&self->fields[i]));
     }
     self->field_count = 0;
     if (self->field_keys)
-        self->field_allocator->vf_0x48(self->field_keys);
+        self->field_allocator->Free(self->field_keys);
     if (self->fields)
-        self->field_allocator->vf_0x48(self->fields);
+        self->field_allocator->Free(self->fields);
     fn_710009cc04(reinterpret_cast<char*>(self));
 }

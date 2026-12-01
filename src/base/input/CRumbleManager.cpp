@@ -48,7 +48,7 @@ void fn_71000733e4(UnkRumbleManager* self) {
     m->buckets.count = 0;
     m->buckets.capacity = 0;
     m->buckets.step = 10;
-    m->buckets.field_0x14 = true;
+    m->buckets.grow_on_access = true;
     m->buckets.flags = 0xe;
     base::IAllocator* a = GetDefaultAllocator();
     m->last = nullptr;
@@ -206,7 +206,7 @@ UnkRumbleFile* fn_710007454c(UnkRumbleManager* self, const void* name) {
         if (res.ptr) {
             UnkRumbleRes* r = reinterpret_cast<UnkRumbleRes*>(res.ptr);
             r = fn_710009d50c(r->refl_GetDynamicClass(), fn_71000e8a5c()) ? r : nullptr;
-            file = new (GetDefaultAllocator()->vf_0x40(sizeof(UnkRumbleFile), 8, 1)) UnkRumbleFile();
+            file = new (GetDefaultAllocator()->Allocate(sizeof(UnkRumbleFile), 8, 1)) UnkRumbleFile();
             file->res = res;
             file->field_0x10 = (u32)r->field_0x68;
             file->field_0x8 = r->source ? r->source->vf_0x28() : 0;

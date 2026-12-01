@@ -22,7 +22,7 @@ UnkNavPath_b66a4* fn_71006f4e78(UnkNavComponent_b66a4* self);
 
 struct UnkRefl_fn_7100385cd8;
 template <>
-base::reflection::UnkReflObject*
+base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100385cd8>(void*);
 
 // A node list of a navigation or logic path: its size, its entries, and a node's position.

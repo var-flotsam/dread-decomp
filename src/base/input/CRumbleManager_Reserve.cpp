@@ -28,11 +28,11 @@ void fn_710007547c(base::UnkNamedRegistry* registry, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* keys = static_cast<base::UnkNamedObject**>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(base::UnkNamedObject*), 8, self->flags));
-    auto* values = static_cast<CRntString*>(self->allocator->vf_0x40((u64)capacity * sizeof(CRntString), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(base::UnkNamedObject*), 8, self->flags));
+    auto* values = static_cast<CRntString*>(self->allocator->Allocate((u64)capacity * sizeof(CRntString), 8, self->flags));
     if (self->keys) {
         memcpy(keys, self->keys, (u64)self->count * sizeof(base::UnkNamedObject*));
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     if (CRntString* old = self->values) {
         CRntString* dst = values;
@@ -42,7 +42,7 @@ void fn_710007547c(base::UnkNamedRegistry* registry, u32 capacity) {
             ++dst;
             ++old;
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     self->keys = keys;
     self->values = values;

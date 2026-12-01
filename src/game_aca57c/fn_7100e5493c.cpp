@@ -38,10 +38,10 @@ struct UnkU16Array {
           flags(other.flags), allocator(other.allocator) {
         u32 n = other.capacity;
         if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->vf_0x40((u64)n * sizeof(u16), 8, flags));
+            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
             if (data) {
                 __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->vf_0x48(data);
+                allocator->Free(data);
             }
             data = p;
             capacity = n;
@@ -59,7 +59,7 @@ struct UnkU16Array {
     __attribute__((always_inline)) ~UnkU16Array() {
         if (data) {
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
@@ -104,19 +104,19 @@ void ReserveRecord60AndPointerArrays(UnkRecord60Array* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkRecord60_7100e5493c* data = static_cast<UnkRecord60_7100e5493c*>(
-        self->allocator->vf_0x40((u64)capacity * sizeof(UnkRecord60_7100e5493c), 8, self->flags));
-    void** ptrs = static_cast<void**>(self->allocator->vf_0x40((u64)capacity * sizeof(void*), 8, self->flags));
+        self->allocator->Allocate((u64)capacity * sizeof(UnkRecord60_7100e5493c), 8, self->flags));
+    void** ptrs = static_cast<void**>(self->allocator->Allocate((u64)capacity * sizeof(void*), 8, self->flags));
     if (UnkRecord60_7100e5493c* old = self->data) {
         UnkRecord60_7100e5493c* dst = data;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
             new (dst) UnkRecord60_7100e5493c(static_cast<UnkRecord60_7100e5493c&&>(*old));
             old->~UnkRecord60_7100e5493c();
         }
-        self->allocator->vf_0x48(self->data);
+        self->allocator->Free(self->data);
     }
     if (self->field_0x8) {
         __builtin_memcpy(ptrs, self->field_0x8, (u64)self->count * sizeof(void*));
-        self->allocator->vf_0x48(self->field_0x8);
+        self->allocator->Free(self->field_0x8);
     }
     self->data = data;
     self->field_0x8 = ptrs;

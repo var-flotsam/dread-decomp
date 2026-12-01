@@ -21,7 +21,7 @@ void fn_7100095acc(UnkReflValueVector_7100095acc* self, const UnkReflValueVector
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);

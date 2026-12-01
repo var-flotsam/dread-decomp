@@ -236,7 +236,7 @@ struct UnkLinkList_l96cdec {
             for (u32 i = 0; i < count; ++i)
                 data[i].~UnkSmartLinkEntry_ovb0128();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

@@ -42,7 +42,7 @@ void fn_7100289214(UnkRecord_l289214* self, const UnkRecord_l289214* other) {
     self->field_0x40 = other->field_0x40;
     self->nodes.Clear();
     for (u32 i = 0; i < Count_l289214(other); ++i) {
-        void* mem = self->nodes.allocator->vf_0x40(sizeof(UnkNode_l289214), 8, self->nodes.flags);
+        void* mem = self->nodes.allocator->Allocate(sizeof(UnkNode_l289214), 8, self->nodes.flags);
         if (mem)
             self->nodes.PushBack(new (mem) UnkNode_l289214{0, 0, nullptr});
     }

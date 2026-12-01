@@ -48,7 +48,7 @@ void CShockWavePoolComponent_Reset(UnkShockWavePoolResetB48* self) {
     }
     for (UnkShockWavePoolNodeB48* n = self->field_0x278; n;) {
         UnkShockWavePoolNodeB48* next = n->next;
-        self->field_0x288->vf_0x48(n);
+        self->field_0x288->Free(n);
         n = next;
     }
     self->field_0x270 = 0;

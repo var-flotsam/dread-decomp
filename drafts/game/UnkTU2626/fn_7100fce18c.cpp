@@ -67,17 +67,17 @@ struct UnkPlayingList_lfce18c {
         if (count >= n)
             return;
         UnkPlayingHandle_ovb0074* new_handles =
-            static_cast<UnkPlayingHandle_ovb0074*>(allocator->vf_0x40((u64)n * sizeof(UnkPlayingHandle_ovb0074), 8, flags));
-        u64* new_keys = static_cast<u64*>(allocator->vf_0x40((u64)n * sizeof(u64), 8, flags));
+            static_cast<UnkPlayingHandle_ovb0074*>(allocator->Allocate((u64)n * sizeof(UnkPlayingHandle_ovb0074), 8, flags));
+        u64* new_keys = static_cast<u64*>(allocator->Allocate((u64)n * sizeof(u64), 8, flags));
         if (UnkPlayingHandle_ovb0074* old = handles) {
             UnkPlayingHandle_ovb0074* dst = new_handles;
             for (u32 i = 0; i < count; ++i, ++old, ++dst)
                 *dst = *old;
-            allocator->vf_0x48(handles);
+            allocator->Free(handles);
         }
         if (keys) {
             memcpy(new_keys, keys, (u64)count * sizeof(u64));
-            allocator->vf_0x48(keys);
+            allocator->Free(keys);
         }
         handles = new_handles;
         keys = new_keys;

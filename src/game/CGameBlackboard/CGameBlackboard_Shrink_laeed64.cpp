@@ -17,15 +17,15 @@ void fn_7100aeed64(UnkKeyedStrIdsDict_laeed64* self) {
     if (self->count == self->capacity)
         return;
     UnkKeyedStrIds* tables = static_cast<UnkKeyedStrIds*>(
-        self->allocator->vf_0x40((u64)self->count * sizeof(UnkKeyedStrIds), 8, self->flags));
-    CStrId* ids = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+        self->allocator->Allocate((u64)self->count * sizeof(UnkKeyedStrIds), 8, self->flags));
+    CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (UnkKeyedStrIds* old = self->values) {
         UnkKeyedStrIds* dst = tables;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             new (dst) UnkKeyedStrIds(static_cast<UnkKeyedStrIds&&>(*old));
             fn_71000df388(old);
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         CStrId* dst = ids;
@@ -33,7 +33,7 @@ void fn_7100aeed64(UnkKeyedStrIdsDict_laeed64* self) {
             new (dst) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = tables;
     self->keys = ids;

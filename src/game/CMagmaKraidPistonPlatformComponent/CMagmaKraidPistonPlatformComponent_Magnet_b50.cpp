@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct UnkRefl_fn_71005b6320;
-extern template base::reflection::UnkReflObject*
+extern template base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_71005b6320>(void*);
 
 // The signature src/game/CMagmaKraidScenarioControllerComponent/CMagmaKraidScenarioControllerComponent_b47.cpp

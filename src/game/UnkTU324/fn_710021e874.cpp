@@ -80,7 +80,7 @@ void fn_710021e874(UnkRefObj_7100f00f4c* obj) {
             }
         }
         self->tracks.count = 0;
-        self->tracks.allocator->vf_0x48(self->tracks.data);
+        self->tracks.allocator->Free(self->tracks.data);
         self->tracks.capacity = 0;
     }
     self->id.Reset();

@@ -113,7 +113,7 @@ void fn_710053f35c(UnkComponentBase_b0194* self) {
     self->field_0xa8.Free();
     if (self->slots.data) {
         self->slots.count = 0;
-        self->slots.allocator->vf_0x48(self->slots.data);
+        self->slots.allocator->Free(self->slots.data);
         self->slots.capacity = 0;
     }
     Release(&self->path_alt);

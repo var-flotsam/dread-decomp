@@ -35,7 +35,7 @@ __attribute__((always_inline)) static inline void Destroy_b49a3(UnkRodotukSuckAt
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
-        list->allocator->vf_0x48(node);
+        list->allocator->Free(node);
         node = next;
     }
     list->count = 0;

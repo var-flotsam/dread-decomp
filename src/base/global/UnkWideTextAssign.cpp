@@ -31,7 +31,7 @@ static_assert(sizeof(UnkWideTextBuf) == 0x20, "UnkWideTextBuf layout");
 
 // Allocates room for `n` wide characters from `allocator` (flags 0x11).
 static inline wchar_t* AllocateWideChars(base::IAllocator* allocator, u32 n) {
-    return static_cast<wchar_t*>(allocator->vf_0x40(n * sizeof(wchar_t), 8, 0x11));
+    return static_cast<wchar_t*>(allocator->Allocate(n * sizeof(wchar_t), 8, 0x11));
 }
 
 void fn_7100066f68(UnkWideTextBuf* self, const wchar_t* str, u32 count) {
@@ -39,7 +39,7 @@ void fn_7100066f68(UnkWideTextBuf* self, const wchar_t* str, u32 count) {
         if (self->chars == str)
             return;
         if (self->chars != g_unk_7101647684)
-            self->GetAllocator()->vf_0x48(self->chars);
+            self->GetAllocator()->Free(self->chars);
         self->chars = nullptr;
         self->count = 0;
     }

@@ -51,7 +51,7 @@ struct UnkHandleList_l19818c {
     }
 
     void PushBack(const UnkHandleRef_l19818c& handle) {
-        void* mem = list.allocator->vf_0x40(sizeof(UnkHandleNode_l19818c), 8, list.flags);
+        void* mem = list.allocator->Allocate(sizeof(UnkHandleNode_l19818c), 8, list.flags);
         if (mem)
             list.PushBack(new (mem) UnkHandleNode_l19818c(handle.p));
     }
@@ -63,7 +63,7 @@ struct UnkHandleList_l19818c {
                 if (--handle->ref_count == 0)
                     handle->vf_0x10();
             }
-            list.allocator->vf_0x48(node);
+            list.allocator->Free(node);
             node = next;
         }
         list.count = 0;

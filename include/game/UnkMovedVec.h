@@ -23,7 +23,7 @@ struct UnkMovedVec {
     // From the engine's vector (the same layout).
     UnkMovedVec(base::global::CRntVector<u8>&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
+          field_0x14(other.grow_on_access), flags(other.flags), allocator(other.allocator) {
         other.data = nullptr;
         other.count = 0;
         other.capacity = 0;

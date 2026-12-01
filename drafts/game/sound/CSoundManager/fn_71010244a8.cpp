@@ -85,13 +85,13 @@ static inline void Append(UnkWeakRefList_l0244a8* list, const UnkShotWeakRef& re
         }
     if (old_capacity < new_capacity) {
         UnkShotWeakRef* p = static_cast<UnkShotWeakRef*>(
-            list->allocator->vf_0x40((u64)new_capacity * sizeof(UnkShotWeakRef), 8, list->flags));
+            list->allocator->Allocate((u64)new_capacity * sizeof(UnkShotWeakRef), 8, list->flags));
         if (list->data) {
             UnkShotWeakRef* src = list->data;
             UnkShotWeakRef* dst = p;
             for (u32 i = 0; i < list->count; ++i, ++dst, ++src)
                 *dst = *src;
-            list->allocator->vf_0x48(list->data);
+            list->allocator->Free(list->data);
         }
         list->data = p;
         list->capacity = new_capacity;

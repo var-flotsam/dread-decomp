@@ -29,7 +29,7 @@ void CCooldownXBossStrongWhipAttack_UpdateCountdownAndEmitOnExpiry(UnkWhipSend_b
     if (!(self->timer >= 0.0f))
         return;
     UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
-    if (fn_7101161088(*reinterpret_cast<void**>(reinterpret_cast<char*>(actor) + 0x1c0))) {
+    if (fn_7101161088(actor->field_0x1c0)) {
         f32 t = self->timer - dt;
         self->timer = t;
         if (!(t <= 0.0f))

@@ -16,13 +16,13 @@ static_assert(sizeof(UnkKey12) == 0xc, "UnkKey12 placeholder layout");
 struct UnkKey12Array : base::global::CRntVector<UnkKey12> {
     // Grows the array to exactly n elements' room, copying the old ones over.
     void Grow(u32 n) {
-        auto* p = static_cast<UnkKey12*>(allocator->vf_0x40((u64)n * sizeof(UnkKey12), 8, flags));
+        auto* p = static_cast<UnkKey12*>(allocator->Allocate((u64)n * sizeof(UnkKey12), 8, flags));
         if (data) {
             UnkKey12* dst = p;
             const UnkKey12* src = data;
             for (u32 i = 0; i < count; ++i)
                 __builtin_memcpy(dst++, src++, sizeof(UnkKey12));
-            allocator->vf_0x48(data);
+            allocator->Free(data);
         }
         data = p;
         capacity = n;

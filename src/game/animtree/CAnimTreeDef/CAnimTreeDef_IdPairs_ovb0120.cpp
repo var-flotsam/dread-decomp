@@ -160,7 +160,7 @@ struct UnkTreeIdPairs_ovb0120 {
     __attribute__((always_inline)) ~UnkTreeIdPairs_ovb0120() {
         if (data) {
             Truncate(0);
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

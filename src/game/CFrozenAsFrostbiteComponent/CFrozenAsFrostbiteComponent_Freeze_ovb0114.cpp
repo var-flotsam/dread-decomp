@@ -128,10 +128,10 @@ bool CFrozenAsFrostbiteComponent_InitFromCharClass(UnkFrozenAsFrostbite_ovb0114*
     base::global::CRntVector<UnkSwitchObject*>& objects = self->objects;
     if (n && objects.capacity < n) {
         UnkSwitchObject** data =
-            static_cast<UnkSwitchObject**>(objects.allocator->vf_0x40((u64)n * sizeof(UnkSwitchObject*), 8, objects.flags));
+            static_cast<UnkSwitchObject**>(objects.allocator->Allocate((u64)n * sizeof(UnkSwitchObject*), 8, objects.flags));
         if (objects.data) {
             __builtin_memcpy(data, objects.data, (u64)objects.count * sizeof(UnkSwitchObject*));
-            objects.allocator->vf_0x48(objects.data);
+            objects.allocator->Free(objects.data);
         }
         objects.data = data;
         objects.capacity = n;

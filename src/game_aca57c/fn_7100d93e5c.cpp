@@ -24,12 +24,12 @@ struct UnkHashBuckets {
     __attribute__((always_inline)) void Resize(u32 n) {
         if (count < n) {
             if (capacity < n) {
-                UnkHashNode** p = static_cast<UnkHashNode**>(allocator->vf_0x40((u64)n * 8, 8, flags));
+                UnkHashNode** p = static_cast<UnkHashNode**>(allocator->Allocate((u64)n * 8, 8, flags));
                 // Copied bitwise: the original reloads `count` after each element.
                 if (UnkHashNode** old = data) {
                     for (u32 i = 0; i < count; ++i)
                         p[i] = old[i];
-                    allocator->vf_0x48(data);
+                    allocator->Free(data);
                 }
                 capacity = n;
                 data = p;

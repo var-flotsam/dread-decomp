@@ -102,7 +102,7 @@ void* fn_7100083b80(u64 size) {
 // Allocates from `allocator`, or from the default one without it.
 void* fn_7100083bc0(u64 size, u32 flags, u64 align, base::IAllocator* allocator) {
     if (allocator)
-        return allocator->vf_0x40(size, align, flags);
+        return allocator->Allocate(size, align, flags);
     return s_current->vf_0x40(size, align, flags);
 }
 

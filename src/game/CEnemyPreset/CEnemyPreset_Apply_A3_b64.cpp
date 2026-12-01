@@ -53,7 +53,7 @@ void fn_71005769d8(UnkEnemyPreset_A3_b64* self, UnkPresetActor_A3_b64* actor, bo
     if (self->field_0x30) {
         for (UnkPresetNode_A3_b64* node = ai->field_0x1178; node;) {
             UnkPresetNode_A3_b64* next = node->next;
-            ai->field_0x1190->vf_0x48(node);
+            ai->field_0x1190->Free(node);
             node = next;
         }
         ai->field_0x1170 = 0;

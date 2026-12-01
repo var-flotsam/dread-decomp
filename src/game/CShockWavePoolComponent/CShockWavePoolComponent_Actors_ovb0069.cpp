@@ -38,7 +38,7 @@ struct UnkPoolList_ovb0069 : base::UnkVtableList<UnkPoolNode_ovb0069> {
     }
 
     void PushBack(UnkOwner* value) {
-        auto* node = static_cast<UnkPoolNode_ovb0069*>(allocator->vf_0x40(0x10, 8, flags));
+        auto* node = static_cast<UnkPoolNode_ovb0069*>(allocator->Allocate(0x10, 8, flags));
         if (!node)
             return;
         node->value = value;

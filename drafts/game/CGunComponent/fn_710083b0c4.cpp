@@ -98,13 +98,13 @@ static inline void Resize(UnkGunGroups_l83b0c4& groups, u32 n) {
 
 // The group at `index`, growing the groups to it first when they may grow.
 static inline UnkGunWeaponGroup_l83b0c4& GroupAt(UnkGunGroups_l83b0c4& groups, u32 index) {
-    if (groups.field_0x14 && groups.count <= index) {
+    if (groups.grow_on_access && groups.count <= index) {
         u32 cap = groups.capacity;
         if (cap <= index && groups.step != 0) {
             u32 grown = (index / groups.step + 1) * groups.step;
             if (cap < grown) {
                 auto* p = static_cast<UnkGunWeaponGroup_l83b0c4*>(
-                    groups.allocator->vf_0x40((u64)grown * sizeof(UnkGunWeaponGroup_l83b0c4), 8, groups.flags));
+                    groups.allocator->Allocate((u64)grown * sizeof(UnkGunWeaponGroup_l83b0c4), 8, groups.flags));
                 if (groups.data) {
                     UnkGunWeaponGroup_l83b0c4* src = groups.data;
                     UnkGunWeaponGroup_l83b0c4* dst = p;
@@ -112,7 +112,7 @@ static inline UnkGunWeaponGroup_l83b0c4& GroupAt(UnkGunGroups_l83b0c4& groups, u
                         new (dst) UnkGunWeaponGroup_l83b0c4(static_cast<UnkGunWeaponGroup_l83b0c4&&>(*src));
                         src->~UnkGunWeaponGroup_l83b0c4();
                     }
-                    groups.allocator->vf_0x48(groups.data);
+                    groups.allocator->Free(groups.data);
                 }
                 groups.data = p;
                 groups.capacity = grown;
@@ -142,7 +142,7 @@ UnkGunWeapon_l83b0c4* fn_710083b0c4(UnkGunComponent_l83b0c4* self, const char* n
     const auto* type = reinterpret_cast<const UnkGunTypeView_l83b0c4*>(entry);
     if (!type->construct)
         return nullptr;
-    void* object = GetDefaultAllocator()->vf_0x40(type->size, 8, 5);
+    void* object = GetDefaultAllocator()->Allocate(type->size, 8, 5);
     if (!object)
         return nullptr;
     type->construct(object);

@@ -20,8 +20,8 @@ void fn_7100866c74(UnkCollisionPairArray* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkCollisionEntry_b51* entries =
-        static_cast<UnkCollisionEntry_b51*>(self->allocator->vf_0x40((u64)capacity * sizeof(UnkCollisionEntry_b51), 8, self->flags));
-    u32* keys = static_cast<u32*>(self->allocator->vf_0x40((u64)capacity * sizeof(u32), 8, self->flags));
+        static_cast<UnkCollisionEntry_b51*>(self->allocator->Allocate((u64)capacity * sizeof(UnkCollisionEntry_b51), 8, self->flags));
+    u32* keys = static_cast<u32*>(self->allocator->Allocate((u64)capacity * sizeof(u32), 8, self->flags));
     if (UnkCollisionEntry_b51* old = self->values) {
         UnkCollisionEntry_b51* dst = entries;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
@@ -29,11 +29,11 @@ void fn_7100866c74(UnkCollisionPairArray* self, u32 capacity) {
             dst->count = old->count;
             old->count = 0;
         }
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (self->keys) {
         memcpy(keys, self->keys, (u64)self->count * 4);
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = entries;
     self->keys = keys;

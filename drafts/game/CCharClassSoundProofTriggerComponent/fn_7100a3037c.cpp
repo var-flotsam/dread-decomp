@@ -42,7 +42,7 @@ struct UnkSoundProofLinkBase_la3037c {
                 }
             }
             callbacks.count = 0;
-            callbacks.allocator->vf_0x48(callbacks.data);
+            callbacks.allocator->Free(callbacks.data);
             callbacks.capacity = 0;
         }
     }

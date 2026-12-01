@@ -129,7 +129,7 @@ bool fn_710026ce78(UnkSmartLinkRules_l26ce78* self) {
             if (fn_710009d50c(type, fn_71002696e4())) {
                 const auto* view = reinterpret_cast<const UnkRuleTypeView*>(entry);
                 if (view->construct) {
-                    void* p = GetDefaultAllocator()->vf_0x40(view->size, 8, 4);
+                    void* p = GetDefaultAllocator()->Allocate(view->size, 8, 4);
                     if (p)
                         view->construct(p);
                     rule = static_cast<UnkSmartLinkRule_l26ce78*>(p);

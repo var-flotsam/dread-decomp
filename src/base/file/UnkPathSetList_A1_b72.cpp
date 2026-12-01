@@ -62,7 +62,7 @@ bool fn_710008c3bc(void* base_object, const CFilePathStrId& path, UnkFilePathLis
     u32 count = node->indices.count;
     for (u32 i = 0; i != count; ++i) {
         UnkPathIdMember* id = fn_710008c174(&self->ids, *fn_710008c504(&node->indices, i));
-        auto* n = static_cast<UnkListedPath*>(out->allocator->vf_0x40(0x10, 8, out->flags));
+        auto* n = static_cast<UnkListedPath*>(out->allocator->Allocate(0x10, 8, out->flags));
         if (!n)
             continue;
         base::global::StringPoolEntry* d = id->data;

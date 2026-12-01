@@ -202,7 +202,7 @@ struct UnkMarkersRefs_ovb0124 {
                 }
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

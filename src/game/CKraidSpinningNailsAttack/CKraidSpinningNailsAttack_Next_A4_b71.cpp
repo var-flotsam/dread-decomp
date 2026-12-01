@@ -48,7 +48,7 @@ struct UnkKraidNailsAttack_A4_b71 {
 void CKraidSpinningNailsAttack_TakeNextPatternNailsDef(UnkKraidNailsAttack_A4_b71* self) {
     UnkKraidComp_A4_b71* obj = self->owner->ai;
     UnkKraidComp_A4_b71* kraid =
-        fn_710009d50c(reinterpret_cast<base::reflection::UnkReflObject*>(obj)->vf_0x0(), fn_71005fac74()) ? obj : nullptr;
+        fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(obj)->refl_GetDynamicClass(), fn_71005fac74()) ? obj : nullptr;
     UnkKraidNailDef_A4_b71* def = self->def;
     base::global::CRntVector<UnkKraidNailElem_A4_b71>& g = (kraid->phase != 0 ? def->groups1 : def->groups0)[self->group];
     u32 n = g.count;

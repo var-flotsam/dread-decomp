@@ -33,7 +33,7 @@ struct Unk3_710086f870 {
     void Clear() {
         for (Unk4_710086f870* n = field_0x10; n;) {
             Unk4_710086f870* next = n->field_0x8;
-            field_0x20->vf_0x48(n);
+            field_0x20->Free(n);
             n = next;
         }
         field_0x8 = 0;

@@ -43,7 +43,7 @@ struct UnkRef {
 
 void fn_710021d238(base::global::CRntVector<UnkRef>* vec, u32 n) {
     if (vec->capacity < n) {
-        auto* p = static_cast<UnkRef*>(vec->allocator->vf_0x40((u64)n * sizeof(UnkRef), 8, vec->flags));
+        auto* p = static_cast<UnkRef*>(vec->allocator->Allocate((u64)n * sizeof(UnkRef), 8, vec->flags));
         if (vec->data) {
             UnkRef* src = vec->data;
             UnkRef* dst = p;
@@ -54,7 +54,7 @@ void fn_710021d238(base::global::CRntVector<UnkRef>* vec, u32 n) {
                     src->~UnkRef();
                 }
             }
-            vec->allocator->vf_0x48(vec->data);
+            vec->allocator->Free(vec->data);
         }
         vec->data = p;
         vec->capacity = n;

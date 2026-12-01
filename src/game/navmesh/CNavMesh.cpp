@@ -14,6 +14,7 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
@@ -358,16 +359,6 @@ struct UnkSegment2D_71001262e0;   // a segment's two points (src/game/malloc/fn_
 
 bool fn_71006f379c(const UnkDirectionFilter* self, const UnkSegment2D* seg);
 bool fn_71002afc84(const Cell* cell, const u8* side, u32 flags);
-
-// A callback with its context: the function is called with the context first.
-template <class R, class... A>
-struct UnkNavMeshCallback {
-    void* ctx;
-    R (*fn)(void* ctx, A... args);
-
-    explicit operator bool() const { return fn != nullptr; }
-    R operator()(A... args) const { return fn(ctx, args...); }
-};
 
 // The state of a nearest-side search through the mesh's bounding-box tree: the point, the cell
 // flags, two optional callbacks (a side filter and a segment verdict: 0 defers to the direction
@@ -806,7 +797,7 @@ static inline void InitVector(base::global::CRntVector<T>* v, T* data, u32 capac
     v->count = 0;
     v->capacity = capacity;
     v->step = 10;
-    v->field_0x14 = true;
+    v->grow_on_access = true;
     v->flags = 0x57;
     v->allocator = allocator;
 }
@@ -829,7 +820,7 @@ __attribute__((always_inline)) static inline u32 GrownCapacity(const base::globa
 // array to cover it first (`init` constructs the new elements).
 template <class T, class Reserve, class Init>
 __attribute__((always_inline)) static inline T* GrowAt(base::global::CRntVector<T>* v, u32 index, Reserve reserve, Init init) {
-    if (v->field_0x14 && v->count <= index) {
+    if (v->grow_on_access && v->count <= index) {
         u32 cap = v->capacity;
         if (cap <= index && v->step != 0)
             cap = v->GrownCapacity(index);
@@ -918,7 +909,7 @@ __attribute__((always_inline)) static inline void CopyCell(UnkNavLoadCell* dst, 
     dst->vertices.count = 0;
     dst->vertices.capacity = 0;
     dst->vertices.step = src.vertices.step;
-    dst->vertices.field_0x14 = src.vertices.field_0x14;
+    dst->vertices.grow_on_access = src.vertices.grow_on_access;
     dst->vertices.flags = src.vertices.flags;
     dst->vertices.allocator = src.vertices.allocator;
     dst->vertices.Reserve(src.vertices.capacity);
@@ -1134,9 +1125,9 @@ template <class V, class Clear>
 static inline void DestroyMap(UnkNavLoadMap<V>* map, Clear clear) {
     clear(map);
     if (map->keys)
-        map->allocator->vf_0x48(map->keys);
+        map->allocator->Free(map->keys);
     if (map->values)
-        map->allocator->vf_0x48(map->values);
+        map->allocator->Free(map->values);
 }
 
 struct UnkNavMeshTree;  // the bounding-box tree at +0x400
@@ -1354,7 +1345,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             u32 capacity = n;
             base::IAllocator* a = GetDefaultAllocator();
             UnkIdKindKey* data =
-                capacity ? static_cast<UnkIdKindKey*>(a->vf_0x40((u64)capacity * sizeof(UnkIdKindKey), 8, 0x57))
+                capacity ? static_cast<UnkIdKindKey*>(a->Allocate((u64)capacity * sizeof(UnkIdKindKey), 8, 0x57))
                          : nullptr;
             auto& map = m->field_0x310;
             if (map.count == map.capacity)
@@ -1512,7 +1503,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                     base::IAllocator* a3 = GetDefaultAllocator();
                     UnkNavLoadPathRecord* data =
                         capacity ? static_cast<UnkNavLoadPathRecord*>(
-                                       a3->vf_0x40((u64)capacity * sizeof(UnkNavLoadPathRecord), 8, 0x57))
+                                       a3->Allocate((u64)capacity * sizeof(UnkNavLoadPathRecord), 8, 0x57))
                                  : nullptr;
                     if (node->count == node->capacity)
                         fn_710027fe8c(AsIdMap(node), node->step + node->count);

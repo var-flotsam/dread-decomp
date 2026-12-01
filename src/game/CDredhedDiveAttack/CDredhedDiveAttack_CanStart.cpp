@@ -25,7 +25,7 @@ bool fn_71004e460c(UnkDredhedDiveAttack* self, void* a, u32 b) {
         return false;
     if (UnkActor* actor = self->actor) {
         if (UnkActor* target = fn_7100d7c990(actor)) {
-            UnkDredhedDiveTargetObject* obj = *reinterpret_cast<UnkDredhedDiveTargetObject**>(target->pad_0x1c0);
+            UnkDredhedDiveTargetObject* obj = reinterpret_cast<UnkDredhedDiveTargetObject*>(target->field_0x1c0);
             if (obj && fn_7101161088(obj) && obj->field_0x68 > self->field_0x4c * 0.5f)
                 return false;
         }

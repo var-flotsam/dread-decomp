@@ -63,11 +63,11 @@ bool* fn_7100916c9c(UnkLogicShapeFlagMap_ovb0037* self, bool* it) {
 void fn_7100916b40(UnkLogicShapeFlagMap_ovb0037* self) {
     if (self->count == self->capacity)
         return;
-    bool* values = static_cast<bool*>(self->allocator->vf_0x40(self->count, 8, self->flags));
-    auto* keys = static_cast<CStrId*>(self->allocator->vf_0x40((u64)self->count * sizeof(CStrId), 8, self->flags));
+    bool* values = static_cast<bool*>(self->allocator->Allocate(self->count, 8, self->flags));
+    auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
     if (self->values) {
         __builtin_memcpy(values, self->values, self->count);
-        self->allocator->vf_0x48(self->values);
+        self->allocator->Free(self->values);
     }
     if (CStrId* old = self->keys) {
         u64 j = 0;
@@ -75,7 +75,7 @@ void fn_7100916b40(UnkLogicShapeFlagMap_ovb0037* self) {
             new (&keys[j]) CStrId(*old);
             old->Reset();
         }
-        self->allocator->vf_0x48(self->keys);
+        self->allocator->Free(self->keys);
     }
     self->values = values;
     self->keys = keys;

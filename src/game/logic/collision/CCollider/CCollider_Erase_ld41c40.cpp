@@ -69,7 +69,7 @@ UnkRefNode_ld41c40* fn_7100d41c40(UnkRefMap_ld41c40* self, const CStrId* key) {
     }
     n->value.~UnkRefPtrMember();
     n->key.~CStrId();
-    self->allocator->vf_0x48(n);
+    self->allocator->Free(n);
     --self->count;
     return result;
 }

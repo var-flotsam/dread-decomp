@@ -60,14 +60,14 @@ static void Append(UnkScenarioList_l9d3128* list, const CStrId& id) {
         for (;;) {
         }
     if (old_capacity < new_capacity) {
-        CStrId* p = static_cast<CStrId*>(list->allocator->vf_0x40((u64)new_capacity * sizeof(CStrId), 8, list->flags));
+        CStrId* p = static_cast<CStrId*>(list->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, list->flags));
         if (list->data) {
             CStrId* src = list->data;
             for (u32 i = 0; i < list->count; ++i, ++src) {
                 CStrId::MoveConstructReloading(&p[i], *src);
                 src->~CStrId();
             }
-            list->allocator->vf_0x48(list->data);
+            list->allocator->Free(list->data);
         }
         list->data = p;
         list->capacity = new_capacity;

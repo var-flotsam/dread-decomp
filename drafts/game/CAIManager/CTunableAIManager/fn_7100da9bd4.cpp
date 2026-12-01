@@ -100,7 +100,7 @@ struct UnkAIManager_da92b0 {
     u64 label_pool_size;  // 0x2568
 
     void PushLabel() {
-        void* mem = labels.allocator->vf_0x40(sizeof(UnkAILabelNode_lda9bd4), 8, labels.flags);
+        void* mem = labels.allocator->Allocate(sizeof(UnkAILabelNode_lda9bd4), 8, labels.flags);
         if (mem)
             labels.PushBackTailFirst(new (mem) UnkAILabelNode_lda9bd4());
     }
