@@ -81,8 +81,8 @@ void fn_7100fc0a80(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->field_0x14 == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
-        return v->field_0x0;
+    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+        return v->data;
     return v;
 }
 

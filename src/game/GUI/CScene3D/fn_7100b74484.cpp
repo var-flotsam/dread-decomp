@@ -22,7 +22,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetId(const UnkHolder_
     UnkBuiltId id(*reinterpret_cast<const CRntString*>(holder->object + Offset));
     const CType* type = fn_7100009658();  // refl_GetType<base::global::CStrId>
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, type, &id.id, false);
@@ -59,7 +59,7 @@ __attribute__((always_inline)) static inline UnkReflValue GetEmptyId() {
     UnkReleasedEmptyStrId id;
     const CType* type = fn_7100009658();  // refl_GetType<base::global::CStrId>
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, type, &id.id, false);

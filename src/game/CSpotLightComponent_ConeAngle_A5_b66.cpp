@@ -9,8 +9,8 @@
 using base::reflection::UnkReflValue;
 
 static inline __attribute__((always_inline)) void* ArgPtr_A5_b66(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -24,10 +24,10 @@ UnkReflValue fn_71008f9e20(void*, char* obj, UnkReflValue* const* args) {
     *reinterpret_cast<f32*>(light + 0x84) = angle;
     *reinterpret_cast<f32*>(light + 0x8c) = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
@@ -43,9 +43,9 @@ UnkReflValue fn_71008f9f50(void*, char* obj, UnkReflValue* const* args) {
     *reinterpret_cast<f32*>(light + 0x90) = cosf((f32)((angle * 0.5f) * 3.141592653589793 / 180.0));
     *reinterpret_cast<bool*>(light + 0x1b8) = true;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

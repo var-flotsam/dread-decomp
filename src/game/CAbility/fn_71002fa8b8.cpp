@@ -35,10 +35,10 @@ struct UnkAbilityValueHolder_l2fa8b8 {
         vtable = &g_unk_7101a225a0[2];
         field_0x8 = 0;
         id = n;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         for (UnkClearedPair_l2fa8b8& pair : pairs)
             pair.Clear();
     }

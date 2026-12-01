@@ -23,7 +23,7 @@ struct UnkArgument {
 UnkReflValue CCharClassAIComponent_GetInFrustumModeReflValue(void* unused, UnkArgument* argument) {
     u32 value = argument->field_0x8->field_0xc8;
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &base::reflection::TypeObject<EInFrustumMode>::object, &value, 0);

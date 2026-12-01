@@ -27,7 +27,7 @@ UnkReflValue fn_71002ee510(void* unused, UnkDefHolder* holder) {
     UnkReflValue result;
     const CType* type = fn_71002ee1dc();
     result.kind = 2;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     fn_71000a18d4(&result, type, &def, 0);
     return result;

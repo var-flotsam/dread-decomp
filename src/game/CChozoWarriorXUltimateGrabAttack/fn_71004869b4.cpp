@@ -37,10 +37,10 @@ struct UnkUltimateGrabEntry_4869b4 {
         vtable = g_unk_7101a3b560 + 2;
         field_0x8 = 0;
         id = entry_id;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         for (int i = 0; i < 8; i++)
             block[i] = 0;
     }

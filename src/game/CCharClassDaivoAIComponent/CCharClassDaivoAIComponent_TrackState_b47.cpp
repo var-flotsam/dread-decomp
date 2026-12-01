@@ -5,7 +5,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 
-u32 fn_71004de93c(void* self, UnkActor* actor) {
+u32 CCharClassDaivoAIComponent_ClassifyByAllowCrazyOrRevertMeleeDamageTrack(void* self, UnkActor* actor) {
     UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(actor->field_0x220);
     if (!cls)
         return 1;

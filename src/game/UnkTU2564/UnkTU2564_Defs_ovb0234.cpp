@@ -87,7 +87,7 @@ bool fn_7100e6bd40(UnkMinimapResource_b0234* self, const UnkLoadRequest_b0234* r
         u32 mode = request->mode;
         const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, self, true);

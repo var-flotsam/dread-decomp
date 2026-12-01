@@ -36,7 +36,7 @@ UnkReflValue fn_71002f4f44(void*, char* obj) {
     const CType* type = reinterpret_cast<const CType*>(fn_710009fb38());
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &tags, false);
     return r;

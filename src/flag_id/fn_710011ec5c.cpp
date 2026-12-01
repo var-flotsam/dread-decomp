@@ -25,7 +25,7 @@ UnkReflValue fn_710011ec5c(void* self, const UnkHolder_11ec5c* holder) {
     if (holder->payload->kind == 2)
         data = *static_cast<void**>(data);
     UnkReflValue result;
-    result.field_0x0 = nullptr;
+    result.data = nullptr;
     result.type = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &g_unk_7108b6d8f0, data, true);

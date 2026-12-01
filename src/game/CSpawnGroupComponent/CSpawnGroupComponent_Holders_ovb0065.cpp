@@ -95,7 +95,7 @@ UnkReflValue fn_710112008c(UnkSpawnHolder_ovb0065* holder) {
     auto* type = reinterpret_cast<const base::reflection::CType*>(fn_71011201e4());
     UnkReflValue value;
     value.kind = 2;
-    value.field_0x0 = nullptr;
+    value.data = nullptr;
     value.type = nullptr;
     fn_71000a18d4(&value, type, &ref, 0);
     return value;
@@ -261,10 +261,10 @@ UnkReflValue fn_710111fc58(void*, UnkCollectArgs_ovb0065* args) {
         fn_710111b230(component, reinterpret_cast<UnkList_71011199cc*>(&list));
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 

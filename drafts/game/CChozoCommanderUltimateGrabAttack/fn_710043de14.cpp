@@ -53,10 +53,10 @@ struct UnkUltimateGrabCtorEntry_43de14 {
         vtable = g_unk_7101a363f8 + 2;
         field_0x8 = 0;
         index = i;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         for (int j = 0; j < 8; j++)
             block[j] = 0;
     }

@@ -133,7 +133,7 @@ s32 fn_7101095fb0(lua_State* L) {
     if (resolved.value.value.type) {
         UnkValueArg_b0165 arg;
         fn_71000a1710(&arg, &resolved.value.value);
-        result = fn_7100fbde70(L, reinterpret_cast<UnkTypedPair_b0157*>(&arg), resolved.value.value.field_0x14, 0);
+        result = fn_7100fbde70(L, reinterpret_cast<UnkTypedPair_b0157*>(&arg), resolved.value.value.by_reference, 0);
     } else {
         result = 0;
     }

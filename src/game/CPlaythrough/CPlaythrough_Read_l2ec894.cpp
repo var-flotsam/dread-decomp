@@ -61,7 +61,7 @@ bool CPlaythrough_ReadReflectedFieldsFromFile(UnkPlaythroughFile_l2ec894* self, 
         u32 mode = request->mode;
         const base::reflection::CClass* type = self->refl_GetDynamicClass();
         base::reflection::UnkReflValue value;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
         fn_71000a18d4(&value, type, self, true);

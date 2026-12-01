@@ -36,8 +36,8 @@ struct UnkPolygon_b61 {
 };
 
 static inline __attribute__((always_inline)) void* ArgPtr_b61(UnkReflValue* arg) {
-    if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        return arg->field_0x0;
+    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        return arg->data;
     return arg;
 }
 
@@ -53,9 +53,9 @@ UnkReflValue fn_710011e40c(void*, char* obj, UnkReflValue* const* args) {
         self->winding = ccw ? 2 : 1;
     }
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }

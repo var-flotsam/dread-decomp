@@ -19,7 +19,7 @@ UnkEntityBox fn_7100d7bcc8(const UnkEntityBounds* self);
 UnkReflValue fn_7100d823f4(void*, char* obj) {
     UnkEntityBox box = fn_7100d7bcc8(*reinterpret_cast<const UnkEntityBounds**>(obj + 8));
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, &g_unk_7108b6d3d0, &box, false);
@@ -60,7 +60,7 @@ UnkReflValue fn_7100d82448(void*, char* obj) {
     const base::reflection::CType* type = fn_710000d228();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
     return r;

@@ -45,10 +45,10 @@ struct UnkWapState_la08d5c {
     void Init(u32 stateId) {
         field_0x8 = 0;
         id = stateId;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
         for (int i = 0; i < 8; i++)
             block[i] = 0;
         vtable = g_unk_7101a8b5d8 + 2;

@@ -34,7 +34,7 @@ struct UnkReflArg_l010274 {
 
     UnkReflArg_l010274(const CType* type, void* ptr) {
         value.kind = 2;
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         fn_71000a18d4(&value, type, ptr, true);
     }

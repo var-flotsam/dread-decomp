@@ -53,10 +53,10 @@ void fn_7100095ff4(Unk1_7100095ff4* self, u32 count) {
     ReserveReflValues(self, count);
     for (u32 i = self->field_0x8; i < count; ++i) {
         base::reflection::UnkReflValue* v = &self->field_0x0[i];
-        v->field_0x0 = nullptr;
+        v->data = nullptr;
         v->type = nullptr;
         v->kind = 2;
-        v->field_0x14 = 1;
+        v->by_reference = 1;
     }
     self->field_0x8 = count;
 }

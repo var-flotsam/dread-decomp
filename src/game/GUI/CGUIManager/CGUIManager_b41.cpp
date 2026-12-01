@@ -44,8 +44,8 @@ UnkReflValue fn_71011bb728(void*, char* obj, UnkReflValue* const* args) {
     const u64* id;
     if (!a->type)
         id = nullptr;
-    else if (a->field_0x14 == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
-        id = static_cast<const u64*>(a->field_0x0);
+    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+        id = static_cast<const u64*>(a->data);
     else
         id = reinterpret_cast<const u64*>(a);
     for (UnkNode_b41a3* n = *reinterpret_cast<UnkNode_b41a3**>(target + 0x40); n; n = n->next) {

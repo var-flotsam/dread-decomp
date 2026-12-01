@@ -532,7 +532,7 @@ static inline bool Readable(UnkReadField_ovb0098* f) {
         fn_71000a1c60(&v);
         return true;
     }
-    const void* p = v.field_0x14 == 1 || *reinterpret_cast<const u64*>(v.type + 0x18) >= 9 ? v.field_0x0 : &v;
+    const void* p = v.by_reference == 1 || *reinterpret_cast<const u64*>(v.type + 0x18) >= 9 ? v.data : &v;
     s32 value = *static_cast<const s32*>(p);
     fn_71000a1c60(&v);
     return value == 1;

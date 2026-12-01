@@ -181,7 +181,7 @@ static inline CRntString Concat(const CRntString& a, const char* b) {
 static inline void SetUpRead(UnkReadTarget* target, void* def, u32 mode) {
     const base::reflection::CClass* type = fn_7100c81418();
     base::reflection::UnkReflValue value;
-    value.field_0x0 = nullptr;
+    value.data = nullptr;
     value.type = nullptr;
     value.kind = 2;
     fn_71000a18d4(&value, type, def, true);

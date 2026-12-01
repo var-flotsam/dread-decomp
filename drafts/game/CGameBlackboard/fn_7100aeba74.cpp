@@ -64,8 +64,8 @@ void fn_7100aeba74(UnkGameBlackboard_ovb0064* self, const CStrId& key, CBlackboa
         if (value != it.End()) {
             type = value->type;
             if (type)
-                object = value->field_0x14 == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8
-                             ? value->field_0x0
+                object = value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8
+                             ? value->data
                              : value;
         }
         UnkTypedRef property;

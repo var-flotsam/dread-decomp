@@ -50,10 +50,10 @@ struct UnkLavaDropsStateBase_l4c6168 {
 
     explicit UnkLavaDropsStateBase_l4c6168(u32 id_) : machine(nullptr), id(id_) {
         vtable = reinterpret_cast<UnkLavaDropsStateVtable_l4c6168*>(g_unk_7101a3e820 + 2);
-        value.field_0x0 = nullptr;
+        value.data = nullptr;
         value.type = nullptr;
         value.kind = 2;
-        value.field_0x14 = 1;
+        value.by_reference = 1;
     }
 };
 

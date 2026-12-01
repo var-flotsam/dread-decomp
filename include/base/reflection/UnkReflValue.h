@@ -41,7 +41,7 @@ UnkReflValue refl_GetFieldValue(void*, char* obj) {
     const CType* type = UnkFieldTraits<Tag>::type();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &value, false);
     return r;
@@ -55,7 +55,7 @@ UnkReflValue refl_GetIterElementValue(void*, char* obj) {
     T* element = &v->Element();
     const CType* type = UnkFieldTraits<Tag>::type();
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, type, element, true);
@@ -70,7 +70,7 @@ UnkReflValue refl_GetIterElementDynValue(void*, char* obj) {
     T* element = &v->Element();
     const CType* type = reinterpret_cast<ReflectedObject*>(element)->refl_GetDynamicClass();
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
     fn_71000a18d4(&r, type, element, true);
@@ -83,15 +83,15 @@ template <class Tag, u32 Offset>
 UnkReflValue refl_SetFieldStrId(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
-    const global::CStrId* value = arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
-                                      ? static_cast<const global::CStrId*>(arg->field_0x0)
+    const global::CStrId* value = arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+                                      ? static_cast<const global::CStrId*>(arg->data)
                                       : reinterpret_cast<const global::CStrId*>(arg);
     *reinterpret_cast<global::CStrId*>(target + Offset) = *value;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
@@ -100,33 +100,33 @@ template <class Tag, class T, u32 Offset>
 UnkReflValue refl_SetFieldValue(void*, char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     UnkReflValue* arg = args[0];
-    const T* value = arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
-                         ? static_cast<const T*>(arg->field_0x0)
+    const T* value = arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+                         ? static_cast<const T*>(arg->data)
                          : reinterpret_cast<const T*>(arg);
     *reinterpret_cast<T*>(target + Offset) = *value;
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 
 // The value of a setter's argument: inline when it fits in 8 bytes, else through field_0x0.
 template <class T>
 inline const T* refl_ArgValue(UnkReflValue* arg) {
-    return arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
-               ? static_cast<const T*>(arg->field_0x0)
+    return arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+               ? static_cast<const T*>(arg->data)
                : reinterpret_cast<const T*>(arg);
 }
 
 // The empty value a setter returns.
 inline UnkReflValue refl_EmptyValue() {
     UnkReflValue r;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     r.kind = 2;
-    r.field_0x14 = 1;
+    r.by_reference = 1;
     return r;
 }
 

@@ -16,8 +16,8 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
     const void* name;
     if (!arg->type)
         name = nullptr;
-    else if (arg->field_0x14 == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
-        name = arg->field_0x0;
+    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+        name = arg->data;
     else
         name = arg;
     f32 m[16] = {};
@@ -36,7 +36,7 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
     const CType* type = fn_71000246e4();
     UnkReflValue r;
     r.kind = 2;
-    r.field_0x0 = nullptr;
+    r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, &v, false);
     return r;
