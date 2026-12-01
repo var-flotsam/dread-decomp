@@ -5221,8 +5221,8 @@ address,size,name,name_source,subsystem,status
 0x71004d94cc,244,CCoreXAIComponent::refl_GetClass,reflection,game/ai,O
 0x71004d95c0,4,CCoreXAIComponent::refl_AddFields,reflection,game/ai,O
 0x71004d95c4,356,CCoreXAIComponent::refl_InitClass,reflection,game/ai,O
-0x71004d9728,216,fn_71004d9728,unknown,game/ai?,O
-0x71004d9800,212,fn_71004d9800,unknown,game/ai?,O
+0x71004d9728,216,CCoreXAIComponent_Destroy,inferred,game/ai?,O
+0x71004d9800,212,CCoreXAIComponent_DestroyAndDelete,inferred,game/ai?,O
 0x71004d98d4,120,fn_71004d98d4,unknown,game/ai?,O
 0x71004d994c,136,fn_71004d994c,unknown,game/ai?,O
 0x71004d99d4,436,fn_71004d99d4,unknown,game/ai?,O
@@ -5837,7 +5837,7 @@ address,size,name,name_source,subsystem,status
 0x71004f1524,52,fn_71004f1524,unknown,game/ai?,O
 0x71004f1558,496,fn_71004f1558,unknown,game/ai?,O
 0x71004f1748,204,fn_71004f1748,unknown,game/ai?,O
-0x71004f1820,364,fn_71004f1820,unknown,game/ai?,O
+0x71004f1820,364,CEmmyCaveAIComponent_InitStatics,inferred,game/ai?,O
 0x71004f198c,4,CCharClassEmmyForestAIComponent::refl_AddAttributes,reflection,game/characters,O
 0x71004f1990,244,CCharClassEmmyForestAIComponent::refl_GetClass,reflection,game/characters,O
 0x71004f1a84,4,CCharClassEmmyForestAIComponent::refl_AddFields,reflection,game/characters,O
@@ -5879,7 +5879,7 @@ address,size,name,name_source,subsystem,status
 0x71004f2c60,156,fn_71004f2c60,unknown,game/ai?,O
 0x71004f2cfc,4,fn_71004f2cfc,unknown,game/ai?,O
 0x71004f2d00,92,fn_71004f2d00,unknown,game/ai?,O
-0x71004f2d5c,472,fn_71004f2d5c,unknown,game/ai?,O
+0x71004f2d5c,472,CEmmyForestAIComponent_SendDefeatedMessageAndCallOnEmmyForestDead,inferred,game/ai?,O
 0x71004f2f34,28,fn_71004f2f34,unknown,game/ai?,O
 0x71004f2f50,88,fn_71004f2f50,unknown,game/ai?,O
 0x71004f2fa8,276,fn_71004f2fa8,unknown,game/ai?,O
@@ -5949,7 +5949,7 @@ address,size,name,name_source,subsystem,status
 0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,U
 0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,U
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
-0x71004f7a30,472,fn_71004f7a30,unknown,game/ai?,O
+0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O
 0x71004f7c08,156,fn_71004f7c08,unknown,game/ai?,O
 0x71004f7ca4,1180,fn_71004f7ca4,unknown,game/ai?,U
 0x71004f8140,28,fn_71004f8140,unknown,game/ai?,O
@@ -5999,7 +5999,7 @@ address,size,name,name_source,subsystem,status
 0x71004f92ac,36,fn_71004f92ac,unknown,game/ai?,O
 0x71004f92d0,120,fn_71004f92d0,unknown,game/ai?,O
 0x71004f9348,4,fn_71004f9348,unknown,game/ai?,O
-0x71004f934c,472,fn_71004f934c,unknown,game/ai?,O
+0x71004f934c,472,CEmmyMagmaAIComponent_SendDefeatedMessageAndCallOnEmmyMagmaDead,inferred,game/ai?,O
 0x71004f9524,28,fn_71004f9524,unknown,game/ai?,O
 0x71004f9540,132,fn_71004f9540,unknown,game/ai?,O
 0x71004f95c4,8,CEmmyMagmaAIComponent::refl_Equals,reflection,game/ai,O
@@ -6140,7 +6140,7 @@ address,size,name,name_source,subsystem,status
 0x71004ff6a0,40,fn_71004ff6a0,unknown,game/ai?,O
 0x71004ff6c8,640,CEmmySancAIComponent_UpdateZipLine004Behavior,inferred,game/ai?,O
 0x71004ff948,4,fn_71004ff948,unknown,game/ai?,O
-0x71004ff94c,472,fn_71004ff94c,unknown,game/ai?,O
+0x71004ff94c,472,CEmmySancAIComponent_SendDefeatedMessageAndCallOnEmmySancDead,inferred,game/ai?,O
 0x71004ffb24,124,fn_71004ffb24,unknown,game/ai?,O
 0x71004ffba0,124,fn_71004ffba0,unknown,game/ai?,O
 0x71004ffc1c,28,fn_71004ffc1c,unknown,game/ai?,O
