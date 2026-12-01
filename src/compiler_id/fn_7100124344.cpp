@@ -3,8 +3,10 @@
 #include "game/UnkPool_0x48.h"
 #include "types.h"
 
+struct UnkStruct_0xc;
 struct UnkStruct_0x48 {
-    u8 unk_0x0[0x48];
+    UnkStruct_0xc* entries;
+    u8 pad_0x8[0x40];
 };
 
 UnkStruct_0x48* fn_7100124344(UnkPool_0x48* pool, u32 handle) {
