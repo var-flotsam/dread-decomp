@@ -11,7 +11,6 @@
 #include "types.h"
 
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 

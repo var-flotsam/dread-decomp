@@ -1437,8 +1437,8 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
             f32 values[4];
             values[0] = 0.0f;
             values[1] = 0.0f;
-            __builtin_memcpy(&values[2], c, sizeof(f32));
-            __builtin_memcpy(&values[3], c, sizeof(f32));
+            values[2] = *c;
+            values[3] = *c;
             fn_710015e1f0(self->field_0x317af68, 0, self->field_0x317ae20, 4, values);
         }
         fn_710015ab00(4);

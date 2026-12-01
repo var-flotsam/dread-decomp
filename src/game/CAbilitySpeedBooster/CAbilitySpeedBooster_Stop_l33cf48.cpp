@@ -22,7 +22,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkActorTarget;
 struct UnkV4_b47;
-extern UnkDesc_SpitSend g_unk_710164b958;
 extern const u64 g_unk_7101649028;
 extern const u64 g_unk_7101649030;
 

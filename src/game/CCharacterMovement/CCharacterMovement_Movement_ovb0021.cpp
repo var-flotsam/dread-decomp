@@ -320,7 +320,6 @@ void fn_71009765d8(UnkHeldMovement_ovb0021* self) {
 
 // ----
 struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
 
 struct UnkTrackTime_ovb0021 {
     u64 key;
