@@ -22,11 +22,11 @@ __attribute__((always_inline)) static inline void Destroy_b49a3(UnkSpitclawkAICo
     fn_710067c3f8(self);
 }
 
-void fn_71006c8970(UnkSpitclawkAIComponent_b49a3* self) {
+void CSpitclawkAIComponent_Destroy(UnkSpitclawkAIComponent_b49a3* self) {
     Destroy_b49a3(self);
 }
 
-void fn_71006c8a28(UnkSpitclawkAIComponent_b49a3* self) {
+void CSpitclawkAIComponent_DeletingDestroy(UnkSpitclawkAIComponent_b49a3* self) {
     Destroy_b49a3(self);
     operator delete(self);
 }

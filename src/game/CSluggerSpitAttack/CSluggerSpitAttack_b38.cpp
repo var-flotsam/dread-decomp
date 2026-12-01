@@ -41,7 +41,7 @@ struct UnkSpitAttack_b38 {
 struct UnkSelf;
 bool fn_71006c1108(UnkSpitAttack_b38* self);
 
-bool fn_71006c1044(UnkSpitAttack_b38* self, void* arg1, u32 arg2) {
+bool CSluggerSpitAttack_CanStart(UnkSpitAttack_b38* self, void* arg1, u32 arg2) {
     bool base = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg1, arg2);
     UnkActor* target = fn_7100d7c990(self->owner);
     bool ok = false;

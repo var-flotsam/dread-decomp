@@ -39,7 +39,7 @@ static inline UnkObsydomithonAIComponent_710062a768* CastToObsydomithonAI(Reflec
     return static_cast<UnkObsydomithonAIComponent_710062a768*>(IsObsydomithonAI(ai) ? ai : nullptr);
 }
 
-void fn_710062a768(UnkObsydomithonAttack* self) {
+void CObsydomithonAttack_Reset(UnkObsydomithonAttack* self) {
     fn_71003609b8(self);
     self->field_0x50 = 0;
     if (UnkWeakHandle* handle = self->field_0x48) {
