@@ -35,16 +35,20 @@ KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"
 ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
 
 
-def brief_text(message: dict) -> str:
-    c = message.get("content")
-    if isinstance(c, str):
-        return c
-    return " ".join(x.get("text", "") for x in c or [] if isinstance(x, dict))
+def message_text(message: dict) -> str:
+    """The text of a user message: the brief, or a tool's result (a brief passed as a file arrives as the
+    output of the command that printed it)."""
+    def text(c):
+        if isinstance(c, str):
+            return c
+        return " ".join(text(x.get("text", x.get("content", ""))) for x in c or [] if isinstance(x, dict))
+    return text(message.get("content"))
 
 
 def read_job(path: Path) -> dict | None:
-    """One worker transcript: the functions its brief names ({addr: size}), its model, and its requests'
-    usage, one entry per request in order. None when the brief names no function (not a lean worker)."""
+    """One worker transcript: the functions its brief names ({addr: size}, from the first user message that
+    names any), its model, and its requests' usage, one entry per request in order. None when no message
+    names a function (not a lean worker)."""
     addrs, model, requests, index = None, None, [], {}
     with open(path, encoding="utf-8", errors="replace") as f:
         lines = f.readlines()
@@ -54,8 +58,8 @@ def read_job(path: Path) -> dict | None:
         except json.JSONDecodeError:
             continue
         msg = ev.get("message") or {}
-        if addrs is None and ev.get("type") == "user":
-            addrs = {a: int(n) for a, n in ADDRESS.findall(brief_text(msg))}
+        if not addrs and ev.get("type") == "user":
+            addrs = {a: int(n) for a, n in ADDRESS.findall(message_text(msg))}
         usage = msg.get("usage")
         if ev.get("type") != "assistant" or not usage:
             continue

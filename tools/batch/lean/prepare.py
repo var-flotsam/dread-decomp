@@ -18,7 +18,7 @@
                                     that already match and look most like it, with their source, at the end of its
                                     context (similar.py)
   --stop-usd-per-kb X --stop-after N
-                                    coord.py wave's stop line (default 3.00 API-equivalent dollars per matched KB,
+                                    coord.py wave's stop line (default 5.00 API-equivalent dollars per matched KB,
                                     applied once 20 functions have an attempt); config.json also records when the
                                     run started, which is where usage.py starts reading worker transcripts
 
@@ -62,7 +62,7 @@ def main():
     ap.add_argument("--model", choices=("sonnet", "opus"),
                     help="one model for every job (no retries); default: coord.py's tiers. Workers are Sonnet or "
                          "Opus, not Fable (owner, 2026-12-01)")
-    ap.add_argument("--stop-usd-per-kb", type=float, default=3.00,
+    ap.add_argument("--stop-usd-per-kb", type=float, default=5.00,
                     help="coord.py wave's stop line: API-equivalent dollars per matched KB (usage.py)")
     ap.add_argument("--stop-after", type=int, default=20,
                     help="functions with a recorded attempt before the stop line applies")

@@ -40,8 +40,8 @@ worktree. `PY` below is `.venv/Scripts/python`.
    `coord.py reset-running`.
    - `lean-worker` (`.claude/agents/lean-worker.md`) carries only the tools a worker uses, no connectors
      and no `CLAUDE.md` (`worker.md` and the definition hold the rules a worker needs), so each worker
-     starts smaller: the start is paid on every request a worker makes, and is most of a run's cost
-     (`tools/batch/README.md`). Agent definitions load when a session starts: if the Agent tool does not
+     starts smaller: the start is paid on every request a worker makes, a quarter to four fifths of a run's
+     cost (`tools/batch/README.md`). Agent definitions load when a session starts: if the Agent tool does not
      offer `lean-worker`, start the run in a new session rather than fall back to general-purpose.
    - `wave` stops handing out jobs (exit 3, a `STOP LINE` line) once the run's API-equivalent dollars per
      matched KB pass the line in `config.json`; report it and stop there. Going on (`--past-stop-line`) is

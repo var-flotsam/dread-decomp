@@ -34,8 +34,10 @@ takes try.py's count (not the worker's own) into the attempt: `graded` (each run
 
 The stop line is checked before every wave, not after the batch: once `stop_after` functions (config.json,
 prepare.py; 20 by default) have a recorded attempt, the run's API-equivalent dollars per matched KB
-(usage.py, from the worker transcripts) must stay at or under `stop_usd_per_kb` (3.00 by default: the
-250,000 tokens per match the briefs used until 2026-12-01, at the 2026-11-14 batch's rate). Over it, wave
+(usage.py, from the worker transcripts) must stay at or under `stop_usd_per_kb` (5.00 by default: of the
+nine runs with matches whose transcripts were read on 2026-12-01, it makes the same call as the 250,000
+tokens a match the briefs used until then on seven, and the other two sat within 6% of a line;
+tools/batch/README.md). Over it, wave
 says so and hands out nothing; going on is the owner's call (--past-stop-line). Without transcripts to read
 it warns and goes on.
 """
@@ -55,7 +57,7 @@ Q = OUT / "queue.json"
 PY = sys.executable
 RETRY_AT = 75
 VERSION = "2.1.0"
-STOP_USD_PER_KB = 3.00   # the default line, API-equivalent dollars per matched KB (module docstring)
+STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
 STOP_AFTER = 20          # functions with a recorded attempt before the line applies
 CFG = json.loads((OUT / "config.json").read_text()) if (OUT / "config.json").exists() else {}
 STATUS = {"match": "matched", "registers": "registers", "minor": "registers"}

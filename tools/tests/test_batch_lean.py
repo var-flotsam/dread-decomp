@@ -344,6 +344,16 @@ class Meter(Transcripts):
     def test_a_brief_that_names_no_function_is_no_worker(self):
         self.assertIsNone(self.job(addrs=()))
 
+    def test_a_brief_passed_as_a_file_is_read_from_its_printout(self):
+        path = transcript(self.tmp.name, "f", (), [(START, 1), (LATER, 1)])
+        lines = path.read_text(encoding="utf-8").splitlines()
+        printed = {"type": "user", "message": {"role": "user", "content": [
+            {"type": "tool_result", "content": [{"type": "text", "text": "Address: 7100000300 (96 bytes); ctx"}]}]}}
+        lines[2] = json.dumps(printed)   # the result of the first request's command: the printed brief
+        path.write_text("\n".join(lines), encoding="utf-8")
+        job = meter.read_job(path)
+        self.assertEqual((job["addrs"], len(job["requests"])), ({"7100000300": 96}, 2))
+
     def test_the_run_s_rate_is_per_matched_kb_and_the_waste_is_counted(self):
         q = [dict(entry(attempts=[attempt("match", 100)]), size=512, status="matched"),
              dict(entry(attempts=[attempt("differs", 60)]), addr="7100000200", size=300, status="failed")]

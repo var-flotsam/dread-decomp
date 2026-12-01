@@ -18,7 +18,7 @@ still the owner's call:
   request; the pull request reports matches, API-equivalent dollars per matched KB and the workers' median
   start (`lean/usage.py`) and the declaration counts before and after, which is what the owner reads;
 - workers are the `lean-worker` agent (`.claude/agents/lean-worker.md`), Sonnet or Opus, not Fable (owner,
-  2026-12-01), and the run stops at its line (`coord.py wave`: 3.00 API-equivalent dollars per matched KB
+  2026-12-01), and the run stops at its line (`coord.py wave`: 5.00 API-equivalent dollars per matched KB
   once 20 functions have an attempt, unless the owner sets another).
 
 ## lean/: the kit
@@ -51,26 +51,37 @@ What changed from the kit the runs used, and why:
 
 What has been measured (details in `docs/JOURNAL.md`):
 
-- **How to count** (2026-12-01, the transcripts of the runs of 2026-11-10 to 11-14 that are still on disk).
-  Claude Code writes a transcript line per content block, each repeating its request's usage; `usage.py`
-  summed lines until 2026-12-01, which counted about 1.8 times the real figure (cache reads, writes and
-  output alike). Figures below and in the journal that came from it carry that error: a worker of the Sonnet
-  run of 2026-11-12 (90 workers) made a median 13 requests, not 24, and read about 1.33 million cached
-  tokens, not 2.48 million.
-  The "tokens per match" of most batch reports is something else again: the sum of the workers' final
-  contexts, as the Agent tool reports them, which measures context and not cost.
-- **Where the money goes.** A worker's start (the context of its first request, before it reads anything)
-  had a median of 55,000 to 87,000 tokens by run; its last context 99,000 to 116,000. In API-equivalent dollars the
-  start, written once and then read by every later request, was 64 to 81% of what the Sonnet runs spent;
-  cache writes were 41 to 49% of the dollars, cache reads 31 to 38%, output about 20%. `CLAUDE.md` is about
-  5,000 tokens of the start: the rest is the system prompt and the tools a general-purpose subagent inherits,
-  every connector and plugin of the account included, which is what `lean-worker` drops.
-- **The stop line in dollars.** The Sonnet lean run of 2026-11-14 (19 workers, one function each, 7 matches)
-  came to $1.05 a match and $2.84 per matched KB, at 265,000 final-context tokens a match; the 250,000 a
-  match the briefs used is therefore about $1 a match, about $3 per matched KB at the sizes this kit takes.
-  Old-kit runs: $1.47 a match and $5.01 per KB (Sonnet, 2026-11-12), $4.74 and $8.96 (Fable and Opus,
-  2026-11-10). Prices are `tools/name_batch.py`'s; workers run on the subscription, so these are a scale for
-  comparing runs and never go in the API ledger.
+- **How to count** (2026-12-01, from the worker transcripts still on disk: runs on ten days from 2026-11-10
+  to 11-29, 1,164 workers). Claude Code writes a transcript line per content block, each repeating its
+  request's usage: 1.75 to 2.04 lines a request in the batch runs. `usage.py` summed lines until 2026-12-01, so it counted about
+  1.8 times the real figure, cache reads, writes and output alike. Figures in the journal that came from it
+  carry that error: a worker of the Sonnet run of 2026-11-12 (90 workers) made a median 13 requests, not 24,
+  and read about 1.33 million cached tokens, not 2.48 million. The "tokens per match" of most batch reports is
+  a third measure, and the double count does not affect it: the sum of the workers' final contexts as the
+  Agent tool reports them, which measures context and not cost. Briefs passed as a file (`groups.jsonl`,
+  2026-11-15 to 11-19) are read from the command that printed them.
+- **Where the money goes** (API-equivalent dollars at `tools/name_batch.py`'s prices; workers run on the
+  subscription, so these compare runs and never go in the API ledger). A worker's start (the context of its
+  first request, before it reads anything) had a median of 55,000 to 87,000 tokens by run, about 70,000 in
+  every lean run; `CLAUDE.md` is about 5,000 of it, and the rest is the system prompt and the tools a
+  general-purpose subagent inherits, every connector and plugin of the account included, which is what
+  `lean-worker` drops. The start is written once and then read by every later request:
+  - one function a worker, Sonnet (2026-11-12, 11-14): the start was 64 and 81% of the dollars, the last
+    context about 100,000 to 116,000 tokens after 13 to 15 requests;
+  - four to six functions a worker, mostly Opus (2026-11-15 to 11-19, $3,045 of the $3,289 these
+    transcripts record): the start was 24 to 40%; contexts grew to a median 136,000 to 288,000 tokens over 28
+    to 72 requests, mostly with what workers read through the shell (`cat`, `sed`, `Get-Content`: about
+    42 million characters over 759 workers on 11-16/17), the sources they wrote and the grades. Cache reads
+    were 39 to 48% of the dollars, output 27 to 32%, cache writes 22 to 34%.
+  - Jobs in which nothing matched took 20 to 44% of a lean run's dollars.
+  So a smaller start saves the most on one-function workers; with several functions a worker, the context
+  each function adds is the larger cost, which argues for fewer functions a worker once the start is small.
+- **The stop line in dollars.** Lean runs came to $1.05 to $4.57 a match and $2.84 to $5.07 per matched KB
+  (2026-11-14 to 11-19); old-kit runs $1.47 to $11.44 and $5.01 to $15.89. The 250,000 final-context
+  tokens a match the briefs used is about $2.70 per matched KB for Sonnet workers and $5.20 to $5.60 for
+  Opus ones, since Opus costs twice as much a token. A line of $5.00 per matched KB makes the same call
+  as the token line on seven of the nine runs with matches; the other two sat within 6% of a line
+  (2026-11-14 at 265,000 tokens a match and $2.84 per KB, 2026-11-19 at 232,000 tokens and $5.07).
 - Every worker starts at about 100,000 tokens of context, so one-function workers cost two to eight times a
   batch worker per match. Since 2026-11-14 a worker takes several functions of one unit (`--per-worker`):
   about 99,000 to 149,000 tokens per match on the first three batches (2026-11-15), about 100,000 to 250,000
