@@ -9,7 +9,6 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-extern const u64 g_unk_7101649c88 __attribute__((visibility("hidden")));
 
 struct UnkDredhedState_b60a2 {
     u8 pad_0x0[0x600];

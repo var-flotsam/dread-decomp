@@ -9,7 +9,6 @@
 #include "types.h"
 
 // As CDredhedAIComponent_Timeline_b60.cpp declares them.
-extern const u64 g_unk_7101649c88 __attribute__((visibility("hidden")));
 extern const u64 g_unk_7101649c90 __attribute__((visibility("hidden")));
 
 struct UnkDredhedState_b61a2 {

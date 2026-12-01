@@ -7,3 +7,4 @@ struct UnkTakumakuDir_b58 {
 };
 
 extern const UnkTakumakuDir_b58 g_unk_710164a7a0 __attribute__((visibility("hidden")));
+extern const UnkTakumakuDir_b58 g_unk_710164a7ac __attribute__((visibility("hidden")));

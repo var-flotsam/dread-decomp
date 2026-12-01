@@ -29,3 +29,6 @@ extern char g_unk_7101a20f88[];
 
 using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
 void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* point, UnkPoints_ovb0229::Node* node_pos);
+
+using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
+void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Node* pos);

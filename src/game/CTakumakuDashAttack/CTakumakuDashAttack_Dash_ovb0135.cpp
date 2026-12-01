@@ -22,7 +22,6 @@
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-extern const UnkTakumakuDir_b58 g_unk_710164a7ac __attribute__((visibility("hidden")));
 
 // The facing query handed to the owner's +0x298 (as CTakumakuDashAttack_Start_b58.cpp builds it).
 struct UnkTakumakuQuery_ovb0135 {

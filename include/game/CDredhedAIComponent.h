@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern const u64 g_unk_7101649c98 __attribute__((visibility("hidden")));
+extern const u64 g_unk_7101649c88 __attribute__((visibility("hidden")));
