@@ -52,10 +52,11 @@ void fn_710079c890(base::global::CRntSmallDictionary<base::UnkStrIdMember, u32>*
     }
     if (dict->field_0x8) {
         UnkKey_710079c890* old = dict->field_0x8;
-        for (u32 i = 0; i < dict->field_0x10; ++i) {
-            keys[i].data = old[i].data;
-            old[i].data = &g_string_pool->empty;
-            old[i].~UnkKey_710079c890();
+        UnkKey_710079c890* dst = keys;
+        for (u32 i = 0; i < dict->field_0x10; ++i, ++dst, ++old) {
+            dst->data = old->data;
+            old->data = &g_string_pool->empty;
+            old->~UnkKey_710079c890();
         }
         dict->field_0x20->vf_0x48(dict->field_0x8);
     }
