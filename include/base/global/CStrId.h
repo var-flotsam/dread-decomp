@@ -106,9 +106,10 @@ namespace base::global {
 struct StringPoolStorage {
     // The pool, as base/global/UnkStringPoolBody.h lays it out; nothing reads it through this type.
     u8 bytes[0xe8];
-    // Defined in src/base/global/StringPoolStorage.cpp.
-    StringPoolStorage(u32 capacity, StringPool** published_in) asm("fn_710007fe68");
-    ~StringPoolStorage() asm("fn_7100080004");
+    // Defined in src/base/global/StringPoolStorage.cpp; the comments name the originals for
+    // tools/check.py (tools/dread/asm_labels.py).
+    StringPoolStorage(u32 capacity, StringPool** published_in);  // fn_710007fe68
+    ~StringPoolStorage();  // fn_7100080004
 };
 
 inline void EnsureStringPool() {
