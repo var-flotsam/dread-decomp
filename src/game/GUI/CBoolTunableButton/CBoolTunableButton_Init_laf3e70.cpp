@@ -67,6 +67,6 @@ void CBoolTunableButton_InitTunableLabel(UnkBoolTunableButton_laf3e70* self) {
         fn_71011ec424(self->label, CRntString("false"));
     fn_71011cd5a0(self->label);
     fn_71011ed018(fn_71011c08dc(reinterpret_cast<UnkMissionLogButton_ovb0079*>(self)), 0);
-    if (self->on_change.data != &g_unk_7101d47108->empty)
+    if (self->on_change.data != &g_string_pool->empty)
         fn_7100000790(self->on_change.Text(), "b", self->value);
 }

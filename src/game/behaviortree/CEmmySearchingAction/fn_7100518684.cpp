@@ -33,9 +33,9 @@ struct UnkEmptyStrId_l518684 {
 
     UnkEmptyStrId_l518684() {
         Id().data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        Id().data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        Id().data = &g_string_pool->empty;
     }
     ~UnkEmptyStrId_l518684() { Id().~CStrId(); }
     CStrId& Id() { return *reinterpret_cast<CStrId*>(storage); }
@@ -100,7 +100,7 @@ void fn_7100518684(UnkEmmySearchingAction_l518684* self) {
     CBlackboard* blackboard = &ai->blackboard;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71726b7cb8))
         fn_710051d464(section, &g_unk_71726df1b0, &id);
-    if (id.data != &g_unk_7101d47108->empty) {
+    if (id.data != &g_string_pool->empty) {
         self->animation = id.data->Key();
         if (CBlackboard::CSection* section = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
             if (!blackboard->field_0xe8) {

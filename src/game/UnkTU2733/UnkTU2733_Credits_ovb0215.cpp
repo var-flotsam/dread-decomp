@@ -79,7 +79,7 @@ struct UnkIdEntry_ovb0215 {
 static inline const CRntString* IdString(const CStrId& id) {
     ++reinterpret_cast<UnkIdEntry_ovb0215*>(id.data)->reads;
     UnkIdEntry_ovb0215* e = reinterpret_cast<UnkIdEntry_ovb0215*>(id.data);
-    return e == reinterpret_cast<UnkIdEntry_ovb0215*>(&g_unk_7101d47108->empty) ? nullptr : &e->buffer;
+    return e == reinterpret_cast<UnkIdEntry_ovb0215*>(&g_string_pool->empty) ? nullptr : &e->buffer;
 }
 
 static inline UnkCreditEntry_ovb0215* NewEntry(UnkLanguage* self, const UnkLanguageText& text) {

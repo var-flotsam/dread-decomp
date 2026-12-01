@@ -45,7 +45,7 @@ struct UnkUnit2669Str;
 
 void fn_710109e0a0(UnkUnit2669Tag, void* source, UnkUnit2669Str* out_) {
     CRntString* out = reinterpret_cast<CRntString*>(out_);
-    CRntString_AssignCString(out, g_unk_710162e2ed);
+    CRntString_AssignCString(out, g_empty_text);
     UnkStackStr_ovb0245 whole;
     CRntString_Assign(whole.Str(), static_cast<const CRntString*>(source));
     s32 dot = CRntString_FindLastChar(whole.Str(), '.', -1);

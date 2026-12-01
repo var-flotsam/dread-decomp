@@ -75,7 +75,7 @@ struct UnkBoostStats_l305c24 {
 f32 CAbilityEnergyWave_GetWeaponBoostDamageMult(void* object) {
     auto* stats = static_cast<UnkBoostStats_l305c24*>(object);
     f32 v = 1.0f;
-    if (stats->name.data != &g_unk_7101d47108->empty) {
+    if (stats->name.data != &g_string_pool->empty) {
         char buf[0x100];
         sprintf(buf, "fWeaponBoostDamageMult_%s", stats->name.Text());
         u64 key;

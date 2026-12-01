@@ -79,7 +79,7 @@ static inline UnkContentComposition_lb4f408* CastTo(UnkContentComposition_lb4f40
     return IsA(o->GetClass(), Type()) ? o : nullptr;
 }
 
-static inline const char* CStr(const CRntString& s) { return s.data ? s.data : g_unk_710162e2ed; }
+static inline const char* CStr(const CRntString& s) { return s.data ? s.data : g_empty_text; }
 
 static inline bool Equal(const CRntString& a, const CRntString& b) {
     return fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(&a), reinterpret_cast<const UnkCompared_0x30*>(&b));

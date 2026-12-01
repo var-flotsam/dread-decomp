@@ -79,7 +79,7 @@ void* fn_710106caa4(UnkCutscene_b0181* self, UnkSharedStr_b0181* name) {
         const CRntString* key_str = &key->rep->str;
         name->Take();
         const char* text = name->rep->str.data;
-        s32 pos = CRntString_Find(key_str, text ? text : g_unk_710162e2ed, 0);
+        s32 pos = CRntString_Find(key_str, text ? text : g_empty_text, 0);
         key->Take();
         s32 limit = CRntString_FindChar(&key->rep->str, '_', 0);
         if (limit < 0)
@@ -115,7 +115,7 @@ void fn_710106cdb0(UnkCutscene_b0181* self, UnkSharedStr_b0181* name, bool flag,
         const CRntString* key_str = &key->rep->str;
         name->Take();
         const char* text = name->rep->str.data;
-        s32 pos = CRntString_Find(key_str, text ? text : g_unk_710162e2ed, 0);
+        s32 pos = CRntString_Find(key_str, text ? text : g_empty_text, 0);
         key->Take();
         s32 limit = CRntString_FindChar(&key->rep->str, '_', 0);
         if (limit < 0)

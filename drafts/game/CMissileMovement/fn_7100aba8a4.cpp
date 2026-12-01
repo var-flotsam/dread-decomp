@@ -17,7 +17,7 @@
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
@@ -103,7 +103,7 @@ struct UnkMissileMovement_laba8a4 {
     bool boosted;  // 0x5d0
     u8 pad_0x5d1[3];
     f32 time;  // 0x5d4
-    UnkStringData* ids[3];  // 0x5d8
+    StringPoolEntry* ids[3];  // 0x5d8
     UnkMissileTunables_laba8a4* tunables;  // 0x5f0
     bool speed_override;  // 0x5f8
     u8 field_0x5f9;

@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEnvironmentManager;  // as src/game/CSubAreaManager.cpp declares the three setters
 
@@ -17,11 +17,11 @@ struct UnkUnit2525_b51 {
     void* table_a;  // 0x0
     void* table_b;  // 0x8
     void* table_c;  // 0x10
-    UnkStringData* current_a;  // 0x18
+    StringPoolEntry* current_a;  // 0x18
     u8 unk_0x20[0x478 - 0x20];
-    UnkStringData* current_b;  // 0x478
+    StringPoolEntry* current_b;  // 0x478
     void* resource_b;  // 0x480
-    UnkStringData* current_c;  // 0x488
+    StringPoolEntry* current_c;  // 0x488
     void* resource_c;  // 0x490
     u8 unk_0x498[0x4a4 - 0x498];
     bool deferred_a;  // 0x4a4

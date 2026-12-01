@@ -149,12 +149,17 @@ VTABLE_RE = re.compile(r"x(\d+), \[x\1, #(0x[0-9a-f]+)\]")
 GOT_LDR_RE = re.compile(r"(x\d+), \[(x\d+), #(0x[0-9a-f]+|\d+)\]")
 
 
+def pool_name(pool: int) -> str:
+    """The name base/global/CStrId.h declares a string pool's pointer by (its address there is an asm label)."""
+    return {STRID_POOL: "g_string_pool", FILE_PATH_POOL: "g_file_path_pool"}.get(pool, f"g_unk_{pool:x}")
+
+
 def strid_member(off: int, pool: int) -> str:
     """The descriptor of a string-id member at `off` released through `pool` (UnkDestructors.h):
     UnkStrIdAt for the default pool, UnkStrIdMemberOf<CFilePathStrId's pool> otherwise. Both
     pools are declared by base/global/CStrId.h, which the header includes."""
     if pool == FILE_PATH_POOL:
-        return f"base::UnkMemberAt<base::UnkStrIdMemberOf<g_unk_{pool:x}>, {off:#x}>"
+        return f"base::UnkMemberAt<base::UnkStrIdMemberOf<{pool_name(pool)}>, {off:#x}>"
     return f"base::UnkStrIdAt<{off:#x}>"
 
 
@@ -1040,10 +1045,10 @@ def value_map_insert(orig, addr, tag, insns):
     if not size or int(size.group(1), 16) % 8 or int(size.group(1), 16) <= 0x20 or pool not in (STRID_POOL, FILE_PATH_POOL):
         return None
     copy = int(insns[43][1][1:], 16)
-    m = f"base::UnkValueMap<{tag}, {int(size.group(1), 16) - 0x20:#x}, g_unk_{pool:x}>"
+    m = f"base::UnkValueMap<{tag}, {int(size.group(1), 16) - 0x20:#x}, {pool_name(pool)}>"
     return "\n".join([f"void fn_{copy:x}(void*, const void*);", f"template <> struct base::UnkValueMapTraits<{tag}> {{",
                       f"    static void copy(void* d, const void* s) {{ fn_{copy:x}(d, s); }}", "};",
-                      f"template void base::refl_ValueMapInsert({m}*, base::global::UnkStringData* const*, const void*);"])
+                      f"template void base::refl_ValueMapInsert({m}*, base::global::StringPoolEntry* const*, const void*);"])
 
 
 def shared_copy_ctor(orig, addr, tag, insns):
@@ -1422,7 +1427,7 @@ def chain_map_erase(orig, addr: int, tag: str, insns) -> str | None:
     pool = got_target(orig, insns, 65)
     if pool not in (STRID_POOL, FILE_PATH_POOL):
         return None
-    ident = f"base::UnkStrIdMemberOf<g_unk_{pool:x}>"
+    ident = f"base::UnkStrIdMemberOf<{pool_name(pool)}>"
     at = int(insns[20][1][1:], 16)
     return "\n".join([f"namespace chain_map {{ void* fn_{at:x}(void*, u32); }}",
                       f"template <> struct base::UnkChainMapTraits<{tag}> {{",
@@ -1916,7 +1921,7 @@ def iter_value_destroy_key16(orig, addr, tag, insns):
     if not state or int(state.group(1), 16) < 0x18 or int(state.group(1), 16) % 8 \
             or pool not in (STRID_POOL, FILE_PATH_POOL) or insns[30] != ("str", f"wzr, [x19, #{state.group(1)}]"):
         return None
-    ident = f"base::UnkStrIdMemberOf<g_unk_{pool:x}>"
+    ident = f"base::UnkStrIdMemberOf<{pool_name(pool)}>"
     return dtor_traits(tag, insns[10]) + (
         f"template void base::refl_IterValueDestroy<UnkCloneDtorElem<{tag}, {int(state.group(1), 16) - 0x10:#x}>, "
         f"UnkCloneStrIdElem<{tag}, 8, 16, {ident}>>(void*);")

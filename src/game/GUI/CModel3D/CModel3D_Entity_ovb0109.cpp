@@ -187,7 +187,7 @@ void fn_71011f4350(UnkGuiModel3D_ovb0109* self, f32 dt) {
     f32 speed = self->spin_speed;
     if (__builtin_fabsf(speed) > 1.1920929e-07f)
         self->angle = speed * dt + self->angle;
-    if (!(self->idle_delay > 0.0f) || self->idle_event.data == &g_unk_7101d47108->empty)
+    if (!(self->idle_delay > 0.0f) || self->idle_event.data == &g_string_pool->empty)
         return;
     UnkStruct_710117af10* animation = self->entity->animation;
     if (!animation || !CAnimationComponent_IsPlayingActionNameContaining(animation, reinterpret_cast<UnkCls_710117af10**>(&GameManagerIdTable().field_0x1d78), false))

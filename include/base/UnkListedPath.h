@@ -6,6 +6,6 @@
 // UnkListedPath and UnkFilePathList as src/base/file/CPackManagerDevice.cpp defines them.
 // A listed path (a node of UnkFilePathList).
 struct UnkListedPath {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> id;
+    base::UnkStrIdMemberOf<g_file_path_pool> id;
     UnkListedPath* next;
 };

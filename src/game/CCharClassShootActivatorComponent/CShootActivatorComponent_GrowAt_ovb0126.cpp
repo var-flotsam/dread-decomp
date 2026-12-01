@@ -16,7 +16,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkGrowSetBase_ovb0126 {
     char* vtable;

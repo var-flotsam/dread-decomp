@@ -37,13 +37,13 @@ static inline CStrId& EntryName(UnkTableEntry* entry) {
 }
 
 void fn_7100a2d230(UnkTimelineComponent* self, const CStrId& name) {
-    if (name.data == &g_unk_7101d47108->empty)
+    if (name.data == &g_string_pool->empty)
         return;
     UnkStrIdList_la2d230 found;
     for (UnkTableEntry *entry = self->table.values, *end = entry + self->table.count; entry != end; ++entry) {
         CStrId& id = EntryName(entry);
         ++id.data->reads;
-        if (id.data == &g_unk_7101d47108->empty)
+        if (id.data == &g_string_pool->empty)
             continue;
         const CRntString* text = &id.data->String();
         if (CRntString_Contains(text, name.Text()))

@@ -20,7 +20,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 void fn_71007dfb00();
 void CQuarentineDoorComponent::refl_AddAttributes(CClass*) {}
 void CQuarentineDoorComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, 0, fn_71007dfb00);
+    DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dfb00);
 }
 bool CQuarentineDoorComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CQuarentineDoorComponent::refl_Hash() { return -1; }

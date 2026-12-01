@@ -22,7 +22,7 @@ struct UnkStatics_7100b5d0c0 {
 };
 static_assert(__builtin_offsetof(UnkStatics_7100b5d0c0, field_0xe0) == 0xe0, "layout");
 extern UnkStatics_7100b5d0c0 g_unk_7172764fe8 __attribute__((visibility("hidden")));
-extern UnkStrIdBase g_unk_7172765008[22] __attribute__((visibility("hidden")));
+extern StrIdBase g_unk_7172765008[22] __attribute__((visibility("hidden")));
 
 extern char g_unk_71727647a8[];
 extern char g_unk_71727647a9[];

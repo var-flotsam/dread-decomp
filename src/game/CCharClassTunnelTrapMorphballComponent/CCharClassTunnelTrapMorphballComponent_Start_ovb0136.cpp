@@ -40,8 +40,8 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 void fn_7100a45150();
 

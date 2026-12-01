@@ -35,7 +35,7 @@ static inline const CStrId& Id_l109858(u32 index) {
 }
 
 CStrId fn_7101109858(UnkSideAI_l109858* self, const f32* dir) {
-    CStrId side(base::global::UnkStrIdInline(), nullptr, false);
+    CStrId side(base::global::StrIdInline(), nullptr, false);
     if (self->data->mode == 2 && fn_71010cc3a4(self->owner->field_0x218) == 1) {
         const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
         f32 ax = m.m[1];

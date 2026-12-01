@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkPool;
 struct UnkEntry;
@@ -151,7 +151,7 @@ void fn_71004cbd24(UnkWindTunnel_l4cbd24* self) {
             {
                 UnkSpawnKind_l4cbd24 kind;
                 UnkActorDefFactory* factory = g_unk_71726a0220;
-                UnkStringData* data = id->data;
+                StringPoolEntry* data = id->data;
                 ++data->reads;
                 kind.id = g_unk_7172a0ba48;
                 fan = reinterpret_cast<UnkFan_l4cbd24*>(

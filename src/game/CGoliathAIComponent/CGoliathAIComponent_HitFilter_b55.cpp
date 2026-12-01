@@ -45,7 +45,7 @@ u32 fn_71005916b4(UnkGoliathAI_b55* self, u32* out, void* arg2, UnkGoliathHitInf
                 UnkGoliathIdData_b55** data = reinterpret_cast<UnkGoliathIdData_b55**>(id);
                 ++(*data)->count;
                 UnkGoliathIdData_b55* d = *data;
-                if (d != reinterpret_cast<UnkGoliathIdData_b55*>(&g_unk_7101d47108->empty)) {
+                if (d != reinterpret_cast<UnkGoliathIdData_b55*>(&g_string_pool->empty)) {
                     const base::global::CRntString* str =
                         reinterpret_cast<const base::global::CRntString*>(&d->text);
                     UnkGoliathIdData_b55* other = g_unk_71726e6740;

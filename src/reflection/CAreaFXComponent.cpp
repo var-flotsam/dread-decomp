@@ -19,7 +19,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CAreaFXComponent::refl_AddAttributes(CClass*) {}
 void CAreaFXComponent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CAreaFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::UnkStrIdInline{}, "", true)), (Persistence, 0));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sModelResPath", offsetof(CAreaFXComponent, sModelResPath), (DefaultValue, base::global::CFilePathStrId(base::global::StrIdInline{}, "", true)), (Persistence, 0));
 }
 bool CAreaFXComponent::refl_Equals(const void*, const void*) { return false; }
 s32 CAreaFXComponent::refl_Hash() { return -1; }

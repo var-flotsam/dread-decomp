@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // The base constructor, as src/game/CMagnetSurfaceHuskComponent/CMagnetSurfaceHuskComponent_Ctor_b51.cpp
 // declares it.
@@ -21,7 +21,7 @@ struct UnkDamageTriggerComponent_b52 {
     void* vtable;
     u8 pad_0x8[0x50];
     bool field_0x58;
-    UnkStringData* path;  // 0x60, a CFilePathStrId
+    StringPoolEntry* path;  // 0x60, a CFilePathStrId
     u32 field_0x68;
     CStrId sDamagePerTime;
     u64 field_0x78;
@@ -40,9 +40,9 @@ void fn_7100a4b100(UnkDamageTriggerComponent_b52* self) {
     self->field_0x58 = true;
     self->vtable = g_unk_7101a8f020 + 0x10;
     self->path = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    self->path = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    self->path = &g_file_path_pool->empty;
     self->field_0x68 = 0;
     new (&self->sDamagePerTime) CStrId("", true);
     self->field_0x78 = 0;

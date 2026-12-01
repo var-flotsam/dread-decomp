@@ -32,7 +32,7 @@ namespace CInputComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("IgnoreInput") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreInput", &base::reflection::TypeObject<void>::object, 0, fn_710087412c);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreInput", &base::reflection::TypeObject<void>::object, ByValue, fn_710087412c);
         fn_7100874050(fn);
     }
     DREAD_REFLECTED_FUNCTION("IgnoreInputFor") {
@@ -40,7 +40,7 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Ignore input for"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100874290);
+    DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100874290);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bInputIgnored", (Persistence, 0));
 }
 bool refl_Equals(const void*, const void*) { return false; }

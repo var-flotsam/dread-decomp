@@ -48,8 +48,8 @@
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkStruct_71005077f8;
 struct UnkGrabAttack_b59a3;
@@ -79,14 +79,14 @@ static inline void ResetAndSend(UnkGrabAttack_ovb0014* self) {
     self->field_0x6c0 = -1.0f;
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
-    UnkStringData* data = id.data;
-    if (data != &g_unk_7101d47108->empty)
+    StringPoolEntry* data = id.data;
+    if (data != &g_string_pool->empty)
         fn_710050a500(reinterpret_cast<UnkGrabAttack_b59a3*>(self), reinterpret_cast<const UnkGrabId_b59a3*>(&id));
-    if (UnkStringPool* pool = g_unk_7101d47108) {
+    if (StringPool* pool = g_string_pool) {
         if (data && data != &pool->empty) {
             if (--data->ref_count == 0) {
                 StringPool_Release(pool, data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         id.data = &pool->empty;
@@ -321,22 +321,22 @@ void fn_710050af84(UnkGrabKindAttack_ovb0014* self) {
 }
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // An animation id of the table below: copied like CStrId, released in two steps.
-struct UnkGrabAnimId_ovb0014 : UnkStrIdBase {
-    UnkGrabAnimId_ovb0014(const char* str) : UnkStrIdBase(str, true) {}
-    UnkGrabAnimId_ovb0014(const UnkStrIdBase& other) : UnkStrIdBase(other) {
-        if (&g_unk_7101d47108->empty != data)
+struct UnkGrabAnimId_ovb0014 : StrIdBase {
+    UnkGrabAnimId_ovb0014(const char* str) : StrIdBase(str, true) {}
+    UnkGrabAnimId_ovb0014(const StrIdBase& other) : StrIdBase(other) {
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     ~UnkGrabAnimId_ovb0014() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

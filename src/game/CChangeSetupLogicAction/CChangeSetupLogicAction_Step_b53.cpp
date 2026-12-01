@@ -25,7 +25,7 @@ struct UnkChangeSetupAction_b53 {
 
 void CChangeSetupLogicAction_SubmitSetupChange(UnkChangeSetupAction_b53* self) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     bool mode = self->bPush;
     void* manager = g_unk_7101d47360;

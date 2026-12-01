@@ -348,7 +348,7 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
             for (UnkChildLink* l = parent->children; l; l = l->next) {
                 UnkIdData* name = l->child->name;
                 ++name->use_count;
-                if (l->child->name == reinterpret_cast<UnkIdData*>(&g_unk_7101d47108->empty))
+                if (l->child->name == reinterpret_cast<UnkIdData*>(&g_string_pool->empty))
                     continue;
                 if (!CRntString_Contains(&l->child->name->text, "Crosshair-"))
                     continue;

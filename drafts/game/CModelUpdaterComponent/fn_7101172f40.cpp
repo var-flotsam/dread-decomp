@@ -68,13 +68,13 @@ void fn_7101172f40(UnkWobble_l172f40* self, f32 dt) {
     self->time += dt;
 
     f32 strength;
-    if (self->curve == reinterpret_cast<UnkWobbleCurve_l172f40*>(&g_unk_7101d47108->empty)) {
+    if (self->curve == reinterpret_cast<UnkWobbleCurve_l172f40*>(&g_string_pool->empty)) {
         strength = 1.0f;
     } else {
         f32 t = self->time / self->duration;
         ++self->curve->use_count;
         const char* text = self->curve->text;
-        strength = fn_7100076020(Clamp01(t), text ? text : g_unk_710162e2ed);
+        strength = fn_7100076020(Clamp01(t), text ? text : g_empty_text);
     }
 
     f32* offset = &self->offset.x;

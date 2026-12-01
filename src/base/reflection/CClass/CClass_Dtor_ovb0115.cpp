@@ -9,8 +9,8 @@
 #include "game/UnkTU85.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a1b2e0[];  // CClass's vtable
 
@@ -34,7 +34,7 @@ struct UnkClassDesc_ovb0115 {
     u8 pad_0xfc[0xc];
     base::IAllocator* field_allocator;  // 0x108
     UnkClassFunction_ovb0115* functions;  // 0x110
-    UnkStringData** function_names;       // 0x118
+    StringPoolEntry** function_names;       // 0x118
     u32 function_count;                   // 0x120
     u8 pad_0x124[0xc];
     base::IAllocator* function_allocator;  // 0x130
@@ -45,16 +45,16 @@ void fn_7100096604(UnkClassDesc_ovb0115* self) {
     self->vtable = &g_unk_7101a1b2e0[2];
     if (self->function_names && self->function_count) {
         for (u64 i = 0; i < self->function_count; ++i) {
-            UnkStringPool* pool = g_unk_7101d47108;
+            StringPool* pool = g_string_pool;
             if (!pool)
                 continue;
-            UnkStringData** names = self->function_names;
-            UnkStringData* data = names[i];
+            StringPoolEntry** names = self->function_names;
+            StringPoolEntry* data = names[i];
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (names[i]->ref_count == 0) {
                     StringPool_Release(pool, names[i]);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             names[i] = &pool->empty;

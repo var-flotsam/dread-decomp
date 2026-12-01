@@ -23,11 +23,11 @@ void fn_71002bbf78();
 void fn_71002bb890(CFunction* fn, const char* name);
 void querysystem::CDistanceEvaluator::refl_AddAttributes(CClass*) {}
 void querysystem::CDistanceEvaluator::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_fMinDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71002bbee8);
+    DREAD_REFLECTED_FUNCTION_OF("_fMinDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71002bbee8);
     DREAD_REFLECTED_FUNCTION("_fMinDistance_SetterFunction")
         fn_71002bb714(fn, "_fMinDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMinDistance", (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FUNCTION_OF("_fMaxDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_71002bbf78);
+    DREAD_REFLECTED_FUNCTION_OF("_fMaxDistance_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71002bbf78);
     DREAD_REFLECTED_FUNCTION("_fMaxDistance_SetterFunction")
         fn_71002bb890(fn, "_fMaxDistance_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMaxDistance", (DefaultValue, -1.0f));

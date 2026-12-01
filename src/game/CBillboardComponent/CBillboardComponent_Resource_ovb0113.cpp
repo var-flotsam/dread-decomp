@@ -61,7 +61,7 @@ UnkBillboardObject_ovb0113* fn_7100729eac(UnkBillboardSet_ovb0113* set, const Un
     UnkBillboardObject_ovb0113* result = nullptr;
     if (object) {
         fn_71001b4de8(object->billboard);
-        if (key->path.data != &g_unk_7101d47200->empty &&
+        if (key->path.data != &g_file_path_pool->empty &&
             !fn_710072a000(reinterpret_cast<UnkResHolder2*>(object), key)) {
             fn_7100143244(reinterpret_cast<UnkTaggedObject*>(object));
             operator delete(object);

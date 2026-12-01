@@ -92,7 +92,7 @@ struct UnkEventSelf_b0143 {
 
 // Forwards an accepted event to the owner's target.
 void fn_7101105750(UnkEventSelf_b0143* self, UnkEventArg_b0143* arg) {
-    if (arg->id.data == &g_unk_7101d47108->empty)
+    if (arg->id.data == &g_string_pool->empty)
         return;
     if (fn_7101105304(self, &arg->id, arg->field_0x18, arg->field_0x1c, arg->field_0x1d, arg->field_0x1e,
                       arg->field_0x20, arg->field_0x24, arg->field_0x2c, arg->field_0x28, arg->field_0x30,

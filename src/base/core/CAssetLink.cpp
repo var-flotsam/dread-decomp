@@ -17,7 +17,7 @@ void fn_71000267f8(UnkStrIdPathResource* self, const UnkStrIdPathPair& other) {
     self->ids.id = other.id;
     self->ids.path = other.path;
     UnkAssetResRef res =
-        self->ids.id.data != &g_unk_7101d47108->empty && self->ids.path.data != &g_unk_7101d47200->empty
+        self->ids.id.data != &g_string_pool->empty && self->ids.path.data != &g_file_path_pool->empty
             ? MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, &self->ids, true, nullptr)
             : UnkAssetResRef();
     reinterpret_cast<UnkAssetResRef&>(self->resource) = res;

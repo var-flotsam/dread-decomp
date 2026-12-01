@@ -231,7 +231,7 @@ struct CEnvironmentData {  // 0x3a8
     UnkTransitions<10, UnkInterp1> tToneMappingTransitions;
     SIBLAttenuation tIBLAttenuation;  // 0x368
     UnkTransitions<11, UnkInterp1> tIBLAttenuationTransitions;
-    CStrId sID{base::global::UnkStrIdInline{}, nullptr, false};  // 0x3a0
+    CStrId sID{base::global::StrIdInline{}, nullptr, false};  // 0x3a0
 
     __attribute__((always_inline)) CEnvironmentData(CEnvironmentData&& other) {
         sID = static_cast<CStrId&&>(other.sID);

@@ -526,10 +526,10 @@ using base::reflection::CFunction;
 void fn_710061c0a8();
 void fn_710061c0f8();
 void fn_7100611c40(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710061c0a8);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710061c0a8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", COffset::refl_GetClass(), 0x1, fn_710061c0f8);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", COffset::refl_GetClass(), ByReference, fn_710061c0f8);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), COffset::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }
@@ -541,10 +541,10 @@ using base::reflection::CFunction;
 void fn_710061c2f0();
 void fn_710061c340();
 void fn_7100612230(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), 0x101, fn_710061c2f0);
+    DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_710061c2f0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
-    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", COffset::refl_GetClass(), 0x101, fn_710061c340);
+    DREAD_REFLECTED_FUNCTION_OF("_element_GetterFunction", COffset::refl_GetClass(), ByConstReference, fn_710061c340);
     CVariable* field1 = AddReflectedField(cls, base::reflection::ElementFieldName(), COffset::refl_GetClass(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::Persistence(), 0);
 }

@@ -5,8 +5,8 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkOwnedB56 {
     virtual void vf_0x0();
@@ -16,7 +16,7 @@ struct UnkOwnedB56 {
 
 struct UnkRecordB56 {
     u8 pad_0x0[0x8];
-    UnkStringData* name;  // 0x8
+    StringPoolEntry* name;  // 0x8
     u8 pad_0x10[0x20];
     UnkOwnedB56* owned;  // 0x30
 };
@@ -59,8 +59,8 @@ void fn_71002eefd8(UnkRecordMapB56* map, const UnkKeyB56* key, UnkRecordB56*& re
     if (owned != nullptr) {
         owned->vf_0x10();
     }
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData* name = old->name;
+    if (StringPool* pool = g_string_pool) {
+        StringPoolEntry* name = old->name;
         if (name && name != &pool->empty) {
             --old->name->ref_count;
             if (old->name->ref_count == 0) {

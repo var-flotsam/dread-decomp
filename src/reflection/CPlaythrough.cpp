@@ -43,16 +43,16 @@ void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterDeserialize");
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sPlaythroughName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71002edffc);
+    DREAD_REFLECTED_FUNCTION_OF("_sPlaythroughName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71002edffc);
     DREAD_REFLECTED_FUNCTION("_sPlaythroughName_SetterFunction")
         fn_71002ea054(fn, "_sPlaythroughName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPlaythroughName", (XmlAttribute, true));
-    DREAD_REFLECTED_FUNCTION_OF("_m_oPlayDefLink_GetterFunction", &base::reflection::TypeObject<base::core::CAssetLink>::object, 0x1, fn_71002ee0fc);
+    DREAD_REFLECTED_FUNCTION_OF("_m_oPlayDefLink_GetterFunction", &base::reflection::TypeObject<base::core::CAssetLink>::object, ByReference, fn_71002ee0fc);
     CVariable* field1 = AddReflectedField(cls, CStrId("oPlayDefLink", true), &base::reflection::TypeObject<base::core::CAssetLink>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
-    DREAD_REFLECTED_FUNCTION_OF("_dctCheckpointDatas_GetterFunction", &base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object, 0x1, fn_71002ee124);
+    DREAD_REFLECTED_FUNCTION_OF("_dctCheckpointDatas_GetterFunction", &base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object, ByReference, fn_71002ee124);
     CVariable* field2 = AddReflectedField(cls, CStrId("dctCheckpointDatas", true), &base::reflection::TypeObject<CPlaythrough::TDictCheckpointDatas>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
-    DREAD_REFLECTED_FUNCTION_OF("AfterDeserialize", &base::reflection::TypeObject<void>::object, 0, fn_71002ee14c);
-    DREAD_REFLECTED_FUNCTION_OF("GetDef", base::reflection::PointerType<CPlaythroughDef const*>::Get(), 0, fn_71002ee510);
+    DREAD_REFLECTED_FUNCTION_OF("AfterDeserialize", &base::reflection::TypeObject<void>::object, ByValue, fn_71002ee14c);
+    DREAD_REFLECTED_FUNCTION_OF("GetDef", base::reflection::PointerType<CPlaythroughDef const*>::Get(), ByValue, fn_71002ee510);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

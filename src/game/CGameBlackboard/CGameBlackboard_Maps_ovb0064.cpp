@@ -40,20 +40,20 @@ extern void* g_unk_7101a978b8[];
 // after the decrement). Its move stores the pointer bytewise, so the moved-from id's release
 // reloads the pool.
 struct UnkReleasedId_ovb0064 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkReleasedId_ovb0064(UnkReleasedId_ovb0064&& other) {
-        UnkStringData* d = other.data;
+        StringPoolEntry* d = other.data;
         data = d;
-        other.data = &g_unk_7101d47108->empty;
+        other.data = &g_string_pool->empty;
     }
     ~UnkReleasedId_ovb0064() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;
@@ -62,10 +62,10 @@ struct UnkReleasedId_ovb0064 {
 };
 
 // A new reference to an id, stored bytewise (no alias info: the original reloads after it).
-static inline void CopyId(UnkStringData** dst, UnkStringData* const* src) {
-    UnkStringData* d = *src;
+static inline void CopyId(StringPoolEntry** dst, StringPoolEntry* const* src) {
+    StringPoolEntry* d = *src;
     __builtin_memcpy(dst, &d, sizeof(d));
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 
@@ -113,7 +113,7 @@ struct UnkStrIdHash_ovb0064 {
 };
 
 struct UnkIdSetNode_ovb0064 {
-    UnkStringData* key;
+    StringPoolEntry* key;
     u8 pad_0x8[0x18];
     UnkIdSetNode_ovb0064* next;
 };
@@ -168,7 +168,7 @@ static void DestroyOwned(UnkOwnedSet_ovb0064* self) {
 // reserves through fn_71000df22c, copies the floats as a block and counts a use of each id.
 struct UnkFloatsById_ovb0064 {
     f32* values;
-    UnkStringData** ids;
+    StringPoolEntry** ids;
     u32 count;
     u32 capacity;
     u32 step;
@@ -192,7 +192,7 @@ struct UnkFloatsById_ovb0064 {
     }
 };
 
-using UnkFloatsByIdMap_ovb0064 = base::global::CRntSmallDictionary<UnkStringData*, UnkFloatsById_ovb0064>;
+using UnkFloatsByIdMap_ovb0064 = base::global::CRntSmallDictionary<StringPoolEntry*, UnkFloatsById_ovb0064>;
 
 struct UnkGameBlackboard_ovb0064 : CBlackboard {
     UnkIdSetMap_ovb0064 sets;                  // 0xf0
@@ -270,7 +270,7 @@ UnkKeyedStrIds* fn_7100aef1d8(UnkIdMap_ovb0064<UnkKeyedStrIds>* self, UnkKeyedSt
         UnkReleasedId_ovb0064* keys = self->keys;
         last = self->count - 1;
         __builtin_memcpy(&keys[i], &keys[last], sizeof(UnkReleasedId_ovb0064));
-        UnkStringData* empty = &g_unk_7101d47108->empty;
+        StringPoolEntry* empty = &g_string_pool->empty;
         __builtin_memcpy(&keys[last], &empty, sizeof(empty));
         self->keys[self->count - 1].~UnkReleasedId_ovb0064();
     }
@@ -284,10 +284,10 @@ UnkFloatsById_ovb0064* fn_7100aef070(UnkFloatsByIdMap_ovb0064* self, const CStrI
     if (self->count == self->capacity)
         fn_7100aee918(reinterpret_cast<UnkIdMap<UnkKeyedStrIds>*>(self), self->count + self->step);
     {
-        UnkStringData** dst = &self->keys[self->count];
-        UnkStringData* d = key.data;
+        StringPoolEntry** dst = &self->keys[self->count];
+        StringPoolEntry* d = key.data;
         __builtin_memcpy(dst, &d, sizeof(d));
-        if (&g_unk_7101d47108->empty != d)
+        if (&g_string_pool->empty != d)
             ++d->ref_count;
     }
     new (&self->values[self->count]) UnkFloatsById_ovb0064(value);

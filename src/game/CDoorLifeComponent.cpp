@@ -95,7 +95,7 @@ struct UnkDoorLife {
     u8 pad_0x628[0x48];
     // The component's named values: their names' ids (keys) and values, `count` of each.
     UnkDoorPropertyValue* values;
-    base::global::UnkStringData** keys;
+    base::global::StringPoolEntry** keys;
     u32 count;
     u8 pad_0x684[0x28];
     bool field_0x6ac;
@@ -128,7 +128,7 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
 }
 
 // The named value of the component whose name is `key` (one past the last when there is none).
-static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::UnkStringData* key) {
+static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::StringPoolEntry* key) {
     u64 i = 0;
     for (; i < self->count; ++i) {
         if (self->keys[i] == key)
@@ -146,7 +146,7 @@ static inline UnkDoorPropertyValue* FindValue(UnkDoorLife* self, base::global::U
 // ours keeps two copies, folds the previous state to null when there was no current one, and
 // post-increments the pointer of the state search.
 bool fn_71008d586c(UnkDoorLife* self, bool force, bool notify, const CStrId* id) {
-    if (id->data != &g_unk_7101d47108->empty)
+    if (id->data != &g_string_pool->empty)
         fn_710002fd10(&self->field_0xa18, const_cast<CStrId*>(id));
     if (UnkState_CDoorLifeComponent* current = self->field_0x420.current) {
         switch (current->id) {

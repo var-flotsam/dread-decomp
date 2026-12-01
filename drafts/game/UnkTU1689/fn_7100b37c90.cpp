@@ -35,13 +35,13 @@ using UnkString100_lb37c90 = UnkBufferString<0x100, g_unk_7101a194b8>;
 
 // The empty string id, set directly (the pool is created first if there is none yet).
 struct UnkEmptyStrId_lb37c90 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEmptyStrId_lb37c90() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
 };
 

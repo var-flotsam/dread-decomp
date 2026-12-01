@@ -9,12 +9,12 @@
 #include "types.h"
 #include "game/UnkTU2200.h"
 
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 struct UnkCutSceneTable_lc886c0;
 
 // Releases `self`'s id, then takes `other`'s, leaving `other` the pool's empty id.
-template <UnkStringPool*& Pool>
+template <StringPool*& Pool>
 inline void TakeId_lc8e034(base::UnkStrIdMemberOf<Pool>& self, base::UnkStrIdMemberOf<Pool>& other) {
     self.~UnkStrIdMemberOf();
     self.data = other.data;
@@ -50,7 +50,7 @@ struct UnkCutSceneTable_lc8e034 {
 };
 static_assert(sizeof(UnkCutSceneTable_lc8e034) == 0x28, "layout");
 
-using UnkPathIdMember_lc8e034 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkPathIdMember_lc8e034 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkCutSceneEntry_lc8e034 {
     base::UnkStrIdMember field_0x0;

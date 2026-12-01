@@ -74,7 +74,7 @@ static_assert(__builtin_offsetof(UnkGunCtor_ovb0049, field_0x1850) == 0x1850, "l
 static_assert(__builtin_offsetof(UnkGunCtor_ovb0049, field_0x1878) == 0x1878, "layout");
 
 static inline u64 EmptyHash() {
-    return StringCrc64(g_unk_710162e2ed, 0);
+    return StringCrc64(g_empty_text, 0);
 }
 
 void fn_7100835410(UnkGunCtor_ovb0049* self) {
@@ -89,11 +89,11 @@ void fn_7100835410(UnkGunCtor_ovb0049* self) {
     self->field_0x40 = -1;
     self->field_0x44 = 0;
     self->field_0x4c = false;
-    new (&self->field_0x50) CStrId(g_unk_710162e2ed, true);
-    new (&self->field_0x58) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x50) CStrId(g_empty_text, true);
+    new (&self->field_0x58) CStrId(g_empty_text, true);
     self->field_0x60 = EmptyHash();
     self->field_0x68 = -1;
-    new (&self->field_0x70) CStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x70) CStrId(g_empty_text, true);
     self->field_0x78 = false;
     self->field_0x80 = EmptyHash();
     self->field_0x88 = EmptyHash();
@@ -118,7 +118,7 @@ void fn_7100835410(UnkGunCtor_ovb0049* self) {
     self->field_0x1854[1] = 1.0f;
     self->field_0x1854[2] = 1.0f;
     self->field_0x1854[3] = 1.0f;
-    new (&self->field_0x1868) CFilePathStrId(g_unk_710162e2ed, true);
+    new (&self->field_0x1868) CFilePathStrId(g_empty_text, true);
     self->field_0x1870 = 0;
     self->sound_id = -1;
     self->field_0x1878 = 0;

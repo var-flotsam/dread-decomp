@@ -3,18 +3,18 @@
 
 #include "base/global/CStrId.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkRefPair {
-    UnkStringData* first;
-    UnkStringData* second;
+    StringPoolEntry* first;
+    StringPoolEntry* second;
     u32 field_0x10;
     u32 pad_0x14;
 };
 
 struct UnkRefTable {
     UnkRefPair* pairs;
-    UnkStringData** singles;
+    StringPoolEntry** singles;
     u32 count;
     u32 pad_0x14;
     u32 field_0x18;
@@ -24,8 +24,8 @@ struct UnkRefTable {
 
 void fn_7100c8bec8(UnkRefTable* self, u32 count);
 
-static inline void AddRef(UnkStringData* d) {
-    if (&g_unk_7101d47108->empty != d)
+static inline void AddRef(StringPoolEntry* d) {
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 
@@ -50,7 +50,7 @@ void fn_7100c8bd98(UnkRefTable* self, const UnkRefTable* other) {
     }
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
-        UnkStringData* d = other->singles[i];
+        StringPoolEntry* d = other->singles[i];
         __builtin_memcpy(&self->singles[i], &d, 8);
         AddRef(d);
     }

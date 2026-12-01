@@ -9,7 +9,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkKeyedStrIdMapA_ovb0062 {
     u64* values;
@@ -36,9 +36,9 @@ UnkKeyedStrIdMapA_ovb0062* fn_7100251e10(UnkKeyedStrIdMapA_ovb0062* self, const 
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         // Copy-constructs the key; the pointer is stored as bytes, so the count is reloaded.
-        UnkStringData* data = other->keys[i].data;
+        StringPoolEntry* data = other->keys[i].data;
         __builtin_memcpy(&self->keys[i], &data, sizeof(data));
-        if (&g_unk_7101d47108->empty != data)
+        if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
     return self;

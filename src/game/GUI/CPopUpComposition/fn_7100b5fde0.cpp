@@ -45,7 +45,7 @@ extern u8* g_unk_71727653b8 __attribute__((visibility("hidden")));
 static inline const char* IdText(u8* id) {
     UnkPopUpIdData_b5fde0* data = reinterpret_cast<UnkPopUpIdData_b5fde0*>(id);
     ++data->reads;
-    return data->text ? data->text : g_unk_710162e2ed;
+    return data->text ? data->text : g_empty_text;
 }
 
 // The object at the game manager's +0x498: set up through vf_0x70 unless vf_0x68 says it is.

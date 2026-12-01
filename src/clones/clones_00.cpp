@@ -80,7 +80,7 @@ template <> struct base::UnkChainMapTraits<UnkClone_fn_7100020fa8> {
     template <class M>
     static auto at(M* m, u32 b) { return static_cast<decltype(m->first_node)*>(chain_map::fn_7100020cd0(m, b)); }
 };
-template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100020fa8, base::UnkStrIdMemberOf<g_unk_7101d47200>>*, base::UnkChainMapIter<UnkClone_fn_7100020fa8, base::UnkStrIdMemberOf<g_unk_7101d47200>>*);
+template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100020fa8, base::UnkStrIdMemberOf<g_file_path_pool>>*, base::UnkChainMapIter<UnkClone_fn_7100020fa8, base::UnkStrIdMemberOf<g_file_path_pool>>*);
 struct UnkClone_fn_7100021128;
 char** fn_7100020cd0(char*, u32);
 template <> struct base::UnkChainedSetTraits<UnkClone_fn_7100021128> {
@@ -101,7 +101,7 @@ template <> struct base::UnkChainMapTraits<UnkClone_fn_7100021cfc> {
     template <class M>
     static auto at(M* m, u32 b) { return static_cast<decltype(m->first_node)*>(chain_map::fn_7100021a28(m, b)); }
 };
-template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100021cfc, base::UnkStrIdMemberOf<g_unk_7101d47200>>*, base::UnkChainMapIter<UnkClone_fn_7100021cfc, base::UnkStrIdMemberOf<g_unk_7101d47200>>*);
+template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100021cfc, base::UnkStrIdMemberOf<g_file_path_pool>>*, base::UnkChainMapIter<UnkClone_fn_7100021cfc, base::UnkStrIdMemberOf<g_file_path_pool>>*);
 struct UnkClone_fn_7100021e7c;
 char** fn_7100021a28(char*, u32);
 template <> struct base::UnkChainedSetTraits<UnkClone_fn_7100021e7c> {
@@ -122,7 +122,7 @@ template <> struct base::UnkChainMapTraits<UnkClone_fn_7100022a50> {
     template <class M>
     static auto at(M* m, u32 b) { return static_cast<decltype(m->first_node)*>(chain_map::fn_710002277c(m, b)); }
 };
-template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100022a50, base::UnkStrIdMemberOf<g_unk_7101d47200>>*, base::UnkChainMapIter<UnkClone_fn_7100022a50, base::UnkStrIdMemberOf<g_unk_7101d47200>>*);
+template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_7100022a50, base::UnkStrIdMemberOf<g_file_path_pool>>*, base::UnkChainMapIter<UnkClone_fn_7100022a50, base::UnkStrIdMemberOf<g_file_path_pool>>*);
 struct UnkClone_fn_7100022bd0;
 char** fn_710002277c(char*, u32);
 template <> struct base::UnkChainedSetTraits<UnkClone_fn_7100022bd0> {
@@ -655,7 +655,7 @@ void fn_71000a1c60(char*);
 template <> struct UnkCloneDtorTraits<UnkClone_fn_71000c2e60> {
     static void destroy(char* p) { fn_71000a1c60(p); }
 };
-template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_71000c2e60, 0x18>, UnkCloneStrIdElem<UnkClone_fn_71000c2e60, 8, 16, base::UnkStrIdMemberOf<g_unk_7101d47108>>>(void*);
+template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_71000c2e60, 0x18>, UnkCloneStrIdElem<UnkClone_fn_71000c2e60, 8, 16, base::UnkStrIdMemberOf<g_string_pool>>>(void*);
 struct UnkClone_fn_71000c2f58;
 void fn_71000a1c60(char*);
 template <> struct UnkCloneDtorTraits<UnkClone_fn_71000c2f58> {
@@ -667,7 +667,7 @@ void fn_71000a1c60(char*);
 template <> struct UnkCloneDtorTraits<UnkClone_fn_71000c3294> {
     static void destroy(char* p) { fn_71000a1c60(p); }
 };
-template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_71000c3294, 0x18>, UnkCloneStrIdElem<UnkClone_fn_71000c3294, 8, 16, base::UnkStrIdMemberOf<g_unk_7101d47108>>>(void*);
+template void base::refl_IterValueDestroy<UnkCloneDtorElem<UnkClone_fn_71000c3294, 0x18>, UnkCloneStrIdElem<UnkClone_fn_71000c3294, 8, 16, base::UnkStrIdMemberOf<g_string_pool>>>(void*);
 struct UnkClone_fn_71000c338c;
 void fn_71000a1c60(char*);
 template <> struct UnkCloneDtorTraits<UnkClone_fn_71000c338c> {
@@ -1161,7 +1161,7 @@ void fn_71000a179c(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_71000d6914> {
     static void copy(void* d, const void* s) { fn_71000a179c(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71000d6914, 0x18, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_71000d6914, 0x18, g_string_pool>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_71000d6ba8;
 void fn_71000a1c60(char*);
 template <> struct base::UnkHashMapTraits<UnkClone_fn_71000d6ba8> {
@@ -1538,7 +1538,7 @@ template <> struct base::UnkChainMapTraits<UnkClone_fn_71000ecb68> {
     template <class M>
     static auto at(M* m, u32 b) { return static_cast<decltype(m->first_node)*>(chain_map::fn_71000ec350(m, b)); }
 };
-template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_71000ecb68, base::UnkStrIdMemberOf<g_unk_7101d47200>>*, base::UnkChainMapIter<UnkClone_fn_71000ecb68, base::UnkStrIdMemberOf<g_unk_7101d47200>>*);
+template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_71000ecb68, base::UnkStrIdMemberOf<g_file_path_pool>>*, base::UnkChainMapIter<UnkClone_fn_71000ecb68, base::UnkStrIdMemberOf<g_file_path_pool>>*);
 struct UnkClone_fn_71000ecda0;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_71000ecda0(void* e) {
@@ -3212,7 +3212,7 @@ void fn_7100241a1c(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_7100244d80> {
     static void copy(void* d, const void* s) { fn_7100241a1c(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100244d80, 0x28, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_7100244d80, 0x28, g_string_pool>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7100245a24;
 void fn_71002458a4(void*, void*);
 template <> struct UnkCloneMoveTraits<UnkClone_fn_7100245a24> {
@@ -3288,7 +3288,7 @@ void fn_7100246a94(void*, const void*);
 template <> struct base::UnkValueMapTraits<UnkClone_fn_710024822c> {
     static void copy(void* d, const void* s) { fn_7100246a94(d, s); }
 };
-template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_710024822c, 0x28, g_unk_7101d47108>*, base::global::UnkStringData* const*, const void*);
+template void base::refl_ValueMapInsert(base::UnkValueMap<UnkClone_fn_710024822c, 0x28, g_string_pool>*, base::global::StringPoolEntry* const*, const void*);
 struct UnkClone_fn_7100248ce8;
 template void base::UnkCloneKeyedArray<UnkClone_fn_7100248ce8>::Reserve(u32);
 struct UnkClone_fn_710024caa0;
@@ -4522,7 +4522,7 @@ template <> struct base::UnkChainMapTraits<UnkClone_fn_71002f7efc> {
     template <class M>
     static auto at(M* m, u32 b) { return static_cast<decltype(m->first_node)*>(chain_map::fn_71002f7a2c(m, b)); }
 };
-template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_71002f7efc, base::UnkStrIdMemberOf<g_unk_7101d47200>>*, base::UnkChainMapIter<UnkClone_fn_71002f7efc, base::UnkStrIdMemberOf<g_unk_7101d47200>>*);
+template void base::refl_ChainMapErase(base::UnkChainMap<UnkClone_fn_71002f7efc, base::UnkStrIdMemberOf<g_file_path_pool>>*, base::UnkChainMapIter<UnkClone_fn_71002f7efc, base::UnkStrIdMemberOf<g_file_path_pool>>*);
 struct UnkClone_fn_71002fa684;
 extern char g_unk_7101a225f8[];
 template <> struct base::UnkValueHolderTraits<UnkClone_fn_71002fa684> {

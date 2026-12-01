@@ -6,19 +6,19 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 typedef u64 UnkIndex_b61;
 
 
 // A string id released in two steps (decrement, then reload and test), in the given pool.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkPoolId_b61 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkPoolId_b61& operator=(UnkPoolId_b61&& other) {
-        UnkStringPool* pool = *Pool;
+        StringPool* pool = *Pool;
         if (pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
@@ -68,8 +68,8 @@ inline __attribute__((always_inline)) UnkIdIterValue_b61<T>* MoveAssign_b61(UnkI
     return self;
 }
 
-using UnkPathIterValue_b61 = UnkIdIterValue_b61<UnkPoolId_b61<&g_unk_7101d47200>>;
-using UnkStrIterValue_b61 = UnkIdIterValue_b61<UnkPoolId_b61<&g_unk_7101d47108>>;
+using UnkPathIterValue_b61 = UnkIdIterValue_b61<UnkPoolId_b61<&g_file_path_pool>>;
+using UnkStrIterValue_b61 = UnkIdIterValue_b61<UnkPoolId_b61<&g_string_pool>>;
 
 UnkPathIterValue_b61* fn_7100edaebc(UnkPathIterValue_b61* self, UnkPathIterValue_b61* other) {
     return MoveAssign_b61(self, other);

@@ -2,7 +2,7 @@
 // (src/base/tunable/CTunable/fn_7100133be4.cpp): fn_7100e6c960.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkTU2564.h"
 #include "types.h"

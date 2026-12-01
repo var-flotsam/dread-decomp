@@ -193,7 +193,7 @@ using base::IAllocator;
 
 // A path entry (0x18 bytes) of an inner array.
 struct UnkPathEntry_ovb56 {
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
     u8 unk_0x8[0x10];
 };
 
@@ -324,9 +324,9 @@ static_assert(__builtin_offsetof(UnkEnvironmentManagerInit_ovb56, field_0x4c2) =
 // Constructs an empty string id in place.
 static inline void InitEmpty_ovb56(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100d8ced8(void* p) {

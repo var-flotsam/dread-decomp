@@ -43,7 +43,7 @@ void fn_7100835f94(UnkGunToggle_A5_b64* self, UnkGunToggleArg_A5_b64* arg) {
     query.value = -1.0f;
     if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query) && query.result)
         source = query.result->sources;
-    if (self->first.data == &g_unk_7101d47108->empty)
+    if (self->first.data == &g_string_pool->empty)
         return;
     if (arg->flag) {
         if (arg->mode == 2)

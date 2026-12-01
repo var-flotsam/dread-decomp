@@ -514,28 +514,51 @@ class FunctionsInOneLine(unittest.TestCase):
     HEAD = ['    DREAD_REFLECTED_FUNCTION("_x_GetterFunction") {',
             '        fn->name = base::global::UnkStrId("_x_GetterFunction", true);',
             "        fn->return_type = &base::reflection::PointerType<A<B, C>>::Get();",
-            "        fn->field_0xb2 = 0x101;",
+            "        fn->returns_reference = true;",
+            "        fn->returns_const = true;",
             "        fn->field_0x40 = nullptr;",
             "        fn->invoker = reinterpret_cast<void*>(&fn_7101049fa8);"]
 
     def test_description_alone_is_one_line(self):
         out = gr.functions_in_one_line("\n".join(self.HEAD + ["    }", ""]))
         self.assertIn('    DREAD_REFLECTED_FUNCTION_OF("_x_GetterFunction", (&base::reflection::PointerType<A<B, C>>::Get()), '
-                      "0x101, fn_7101049fa8);", out)
-        self.assertNotIn("field_0xb2", out)
+                      "ByConstReference, fn_7101049fa8);", out)
+        self.assertNotIn("returns_", out)
 
     def test_block_keeps_the_rest(self):
         out = gr.functions_in_one_line("\n".join(self.HEAD + ["        fn_7100601f24(fn);", "    }", ""]))
         self.assertIn('        DREAD_REFLECTED_FUNCTION_DESCRIPTION("_x_GetterFunction", '
-                      "(&base::reflection::PointerType<A<B, C>>::Get()), 0x101, fn_7101049fa8);\n        fn_7100601f24(fn);", out)
+                      "(&base::reflection::PointerType<A<B, C>>::Get()), ByConstReference, fn_7101049fa8);\n"
+                      "        fn_7100601f24(fn);", out)
+
+    def initialiser(self, reference: str, const: str) -> str:
+        return "\n".join(["void fn_7100026684(CFunction* fn, const char* name) {",
+                          "    fn->name = base::global::UnkStrId(name, true);", "    fn->return_type = &g_unk_7101d5af48;",
+                          f"    fn->returns_reference = {reference};", f"    fn->returns_const = {const};",
+                          "    fn->field_0x40 = nullptr;",
+                          "    fn->invoker = reinterpret_cast<void*>(&fn_7100027268);", "}", ""])
 
     def test_initialiser(self):
-        text = "\n".join(["void fn_7100026684(CFunction* fn, const char* name) {",
-                          "    fn->name = base::global::UnkStrId(name, true);", "    fn->return_type = &g_unk_7101d5af48;",
-                          "    fn->field_0xb2 = 0x0;", "    fn->field_0x40 = nullptr;",
-                          "    fn->invoker = reinterpret_cast<void*>(&fn_7100027268);", "}", ""])
-        self.assertIn("    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_unk_7101d5af48, 0x0, fn_7100027268);",
-                      gr.functions_in_one_line(text))
+        self.assertIn("    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_unk_7101d5af48, ByValue, fn_7100027268);",
+                      gr.functions_in_one_line(self.initialiser("false", "false")))
+
+    def test_each_pair_of_flags_has_its_word(self):
+        for reference, const, word in (("false", "false", "ByValue"), ("true", "false", "ByReference"),
+                                       ("false", "true", "ByConstValue"), ("true", "true", "ByConstReference")):
+            self.assertIn(f"&g_unk_7101d5af48, {word}, fn_7100027268);",
+                          gr.functions_in_one_line(self.initialiser(reference, const)))
+
+    def test_a_flag_that_is_not_a_bool_is_left(self):
+        # The registration macro takes a word for two bools; anything else stays as its statements.
+        text = self.initialiser("2", "false")
+        self.assertEqual(gr.functions_in_one_line(text), text)
+
+    def test_the_header_defines_every_word(self):
+        # The words the generator writes are the constants the macro's header declares, with the same flags.
+        header = (gr.ROOT / "include" / "base" / "reflection" / "ReflectedFields.h").read_text(encoding="utf-8")
+        for (reference, const), word in refl_attrs.RESULT_WORDS.items():
+            self.assertIn(f"inline constexpr ResultPassing {word}{{{str(reference).lower()}, {str(const).lower()}}};",
+                          header)
 
 
 class TypedKeysByName(unittest.TestCase):

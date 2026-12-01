@@ -27,7 +27,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vEntitiesToPowerOff", 0xc8);
     [&] {
-        DREAD_REFLECTED_FUNCTION_OF("StopCountDown", &base::reflection::TypeObject<void>::object, 0, fn_71007db614);
+        DREAD_REFLECTED_FUNCTION_OF("StopCountDown", &base::reflection::TypeObject<void>::object, ByValue, fn_71007db614);
     }();
 }
 bool refl_Equals(const void*, const void*) { return false; }

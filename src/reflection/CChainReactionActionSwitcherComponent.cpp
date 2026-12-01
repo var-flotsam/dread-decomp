@@ -22,7 +22,7 @@ void fn_7100500260(CFunction* fn);
 void CChainReactionActionSwitcherComponent::refl_AddAttributes(CClass*) {}
 void CChainReactionActionSwitcherComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("ChangeActionAndNavhMeshStage") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ChangeActionAndNavhMeshStage", &base::reflection::TypeObject<void>::object, 0, fn_7100876cfc);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("ChangeActionAndNavhMeshStage", &base::reflection::TypeObject<void>::object, ByValue, fn_7100876cfc);
         fn_7100500260(fn);
     }
 }

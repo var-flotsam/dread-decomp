@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 // A string id that can be moved: takes the other's string and leaves it the empty one.
 struct UnkMovableId {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkMovableId(UnkMovableId&& other) {
         CStrId::MoveConstructReloading(reinterpret_cast<CStrId*>(this), reinterpret_cast<CStrId&>(other));

@@ -92,9 +92,9 @@ static_assert(__builtin_offsetof(UnkDamageRequest_l8c1090, field_0xf8) == 0xf8, 
 // An empty string id: the default constructor, inlined.
 static inline void InitEmptyStrId(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_71008c1090(UnkGooplotRequest_b63a3* self_, const UnkGooplotRequest_b63a3* other_) {

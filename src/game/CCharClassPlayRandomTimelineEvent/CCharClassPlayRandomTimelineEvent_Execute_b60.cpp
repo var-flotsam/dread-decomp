@@ -22,7 +22,7 @@ struct UnkPlayRandomTimelineEvent_b60 {
     f32 min_delay;
     f32 max_delay;
     u8 unk_0x18[0x10];
-    base::global::UnkStringData* ids[7];
+    base::global::StringPoolEntry* ids[7];
 };
 
 struct UnkPlayRandomTimelineTarget_b60 {
@@ -42,7 +42,7 @@ void CCharClassPlayRandomTimelineEvent_PlayRandomTimeline(UnkPlayRandomTimelineE
         count = 1;
     if (count >= 8)
         count = 8;
-    base::global::UnkStringData* const* id;
+    base::global::StringPoolEntry* const* id;
     if (count == 1) {
         id = &self->ids[0];
     } else {
@@ -69,7 +69,7 @@ void CCharClassPlayRandomTimelineEvent_PlayRandomTimeline(UnkPlayRandomTimelineE
             id = &self->ids[6];
             break;
         default:
-            id = reinterpret_cast<base::global::UnkStringData* const*>(&base::global::CStrId::Empty());
+            id = reinterpret_cast<base::global::StringPoolEntry* const*>(&base::global::CStrId::Empty());
             break;
         }
     }

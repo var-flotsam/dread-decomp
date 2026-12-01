@@ -31,7 +31,7 @@ static_assert(__builtin_offsetof(UnkSetupState_lfad6b0, enabled) == 0x17c, "enab
 inline UnkSetupEntry_lfad6b0* FindSetup_lfad6b0(UnkSetupState_lfad6b0* self, const CStrId& id) {
     UnkSetupEntry_lfad6b0** it = self->setups;
     UnkSetupEntry_lfad6b0** end = it + self->setup_count;
-    const base::global::UnkStringData* want = id.data;
+    const base::global::StringPoolEntry* want = id.data;
     for (; it != end; ++it) {
         UnkSetupEntry_lfad6b0* entry = *it;
         if (entry && entry->id.data == want)

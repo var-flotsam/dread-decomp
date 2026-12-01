@@ -21,7 +21,7 @@ void fn_7100cdb7bc(UnkShowNodeEvent* self, UnkShowNodeActor** actor_ref) {
     UnkShowNodeActor* actor = *actor_ref;
     if (!actor)
         return;
-    if (self->id.data != &g_unk_7101d47108->empty) {
+    if (self->id.data != &g_string_pool->empty) {
         if (UnkShowNodeComponentA* component = actor->field_0x280)
             CFXComponent_ShowRandomNodeOfNamedEffect(component, self);
     } else {

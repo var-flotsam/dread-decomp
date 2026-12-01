@@ -7,7 +7,7 @@
 #include "game/UnkTU2640Array.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkTU2640Record {
     UnkMovedStrId id;

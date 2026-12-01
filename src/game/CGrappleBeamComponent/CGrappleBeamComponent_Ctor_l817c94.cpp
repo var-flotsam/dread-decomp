@@ -99,9 +99,9 @@ static inline void InitState(UnkGrappleState_l817c94* state, u32 id) {
 
 static inline void MakeEmpty(CStrId* id) {
     id->data = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    id->data = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    id->data = &g_string_pool->empty;
 }
 
 void fn_7100817c94(UnkGrappleBeam_l817c94* self) {

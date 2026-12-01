@@ -35,7 +35,8 @@ void fn_7100bfff5c(CFunction* fn, const char* name) {
     fn->name = base::global::UnkStrId(name, true);
     fn_7100bfe80c();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_717277cb68);
-    fn->field_0xb2 = 0x101;
+    fn->returns_reference = true;
+    fn->returns_const = true;
     fn->field_0x40 = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_7100c07c58);
     fn_710011ddc0(fn);

@@ -47,7 +47,7 @@ __attribute__((noinline)) void* fn_71006cae2c(UnkRenderPool* pool, const CFilePa
     void* node = nullptr;
     if (object) {
         fn_710020d32c(object->field_0x20);
-        if (path.data != &g_unk_7101d47200->empty &&
+        if (path.data != &g_file_path_pool->empty &&
             !fn_71006caf80(reinterpret_cast<UnkSpittailModelHolder*>(object), path)) {
             reinterpret_cast<UnkDeletable_ovb0130*>(object)->Delete();
             return nullptr;

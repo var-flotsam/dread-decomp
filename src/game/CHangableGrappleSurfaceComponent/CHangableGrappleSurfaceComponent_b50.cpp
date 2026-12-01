@@ -6,14 +6,14 @@
 #include "game/UnkHangableGrappleSurface.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 UnkHangPoint_b50 fn_7100825258(UnkHangable_b50* self, UnkHangMessage_b50* msg);
 
 void CHangableGrappleSurfaceComponent_SetHangPointFromMessage(UnkHangable_b50* self, UnkHangMessage_b50* msg) {
     self->point = msg->point;
-    UnkStringData* id = self->def->field_0x70;
-    if (id == &g_unk_7101d47108->empty || msg->sender->field_0x10->field_0x20 != id)
+    StringPoolEntry* id = self->def->field_0x70;
+    if (id == &g_string_pool->empty || msg->sender->field_0x10->field_0x20 != id)
         return;
     self->point = fn_7100825258(self, msg);
 }

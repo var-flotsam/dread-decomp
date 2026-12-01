@@ -58,13 +58,13 @@ using UnkCreateCollider_l4936f8 = UnkGlaiveCollider_l4936f8* (*)(UnkCollisionCon
 
 // An empty string id: the pool's empty string, the pool created on first use.
 struct UnkEmptyId_l4936f8 {
-    base::global::UnkStringData* data;
+    base::global::StringPoolEntry* data;
 
     UnkEmptyId_l4936f8() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkEmptyId_l4936f8() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };

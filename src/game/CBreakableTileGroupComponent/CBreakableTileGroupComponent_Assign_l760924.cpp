@@ -10,7 +10,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 using UnkTileElemVector_ovb0028 = base::global::CRntVector<UnkTileElem_ovb0028>;
 
@@ -46,9 +46,9 @@ static inline void CopyConstructVector(UnkTileElemVector_ovb0028* dst, const Unk
 
 // A new reference to a key, stored bytewise (no alias info: the original reloads the count after it).
 static inline void CopyKey(CStrId* dst, const CStrId* src) {
-    UnkStringData* d = src->data;
+    StringPoolEntry* d = src->data;
     dst->data = d;
-    if (&g_unk_7101d47108->empty != d)
+    if (&g_string_pool->empty != d)
         ++d->ref_count;
 }
 

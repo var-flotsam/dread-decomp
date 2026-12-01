@@ -24,7 +24,7 @@ void fn_71009ba658();
 namespace CChangeStageNavMeshItemComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("RefreshNavMeshState", &base::reflection::TypeObject<void>::object, 0, fn_71009ba658);
+    DREAD_REFLECTED_FUNCTION_OF("RefreshNavMeshState", &base::reflection::TypeObject<void>::object, ByValue, fn_71009ba658);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

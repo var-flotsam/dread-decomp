@@ -68,7 +68,7 @@ s32 MountSaveData(const char* name, const account::Uid& user);
 }  // namespace fs
 }  // namespace nn
 
-extern const char g_unk_710162e2ed[] __attribute__((visibility("hidden")));
+extern const char g_empty_text[] __attribute__((visibility("hidden")));
 extern const char* g_unk_7101cab938;
 extern u64 g_unk_71729efff0[2];
 
@@ -86,11 +86,11 @@ u64 fn_7100fc3510() {
     UnkUserId_b0235 user = fn_71001329f0();
     s32 ensure = nn::fs::EnsureSaveData(reinterpret_cast<const nn::account::Uid&>(user));
     if ((ensure & 0x1ff) == 2 && (u32)(((u32)ensure >> 9 & 0x1fff) - 0x1e) <= 0xf)
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0);
     alignas(8) s32 result = nn::fs::MountSaveData(g_unk_7101cab938, reinterpret_cast<const nn::account::Uid&>(user));
     if (result != 0)
-        nn::diag::detail::AbortImpl(g_unk_710162e2ed, g_unk_710162e2ed, g_unk_710162e2ed, 0,
-                                    reinterpret_cast<const nn::Result*>(&result), g_unk_710162e2ed);
+        nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0,
+                                    reinterpret_cast<const nn::Result*>(&result), g_empty_text);
     g_unk_71729efff0[0] = user.words[0];
     g_unk_71729efff0[1] = user.words[1];
     // Hides the constant result from the callers in this file (they test it).

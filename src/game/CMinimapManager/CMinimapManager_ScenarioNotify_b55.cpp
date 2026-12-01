@@ -17,7 +17,7 @@ struct UnkMinimapScenarioOwner_b55 {
 
 template <u32 Kind>
 static inline void NotifyIfCurrent_b55(UnkMinimapScenarioOwner_b55* self, void* arg) {
-    if (self->field_0x110.data == &g_unk_7101d47108->empty)
+    if (self->field_0x110.data == &g_string_pool->empty)
         return;
     const base::global::CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
     if (self->field_0x110.data != current->data)

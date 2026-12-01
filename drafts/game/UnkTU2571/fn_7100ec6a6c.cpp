@@ -85,7 +85,7 @@ void fn_7100ec9a24(UnkMusicList_b0166* self) {
     }
     fn_71011cdce8(self->field_0x38, false);
     fn_71011cdc30(self->field_0x38, false);
-    fn_71011ec424(self->field_0x38, CRntString(g_unk_710162e2ed));
+    fn_71011ec424(self->field_0x38, CRntString(g_empty_text));
     fn_71011cdce8(self->field_0x40, false);
     fn_71011cdc30(self->field_0x40, false);
     fn_710020ac34(reinterpret_cast<UnkToggle*>(self->holder->toggle), false);

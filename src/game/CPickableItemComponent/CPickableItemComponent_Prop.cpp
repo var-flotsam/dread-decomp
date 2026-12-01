@@ -9,7 +9,7 @@
 using namespace unk_prop;
 using base::global::CRntFile;
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 // A string id's data seen with its text (+0x10) and the use count bumped when it is read (+0x44).
 struct UnkNamedData_9cf8f8 {
@@ -25,13 +25,13 @@ struct UnkPickableItem_9cf8f8 {
     u8 unk_0x0[0x50];
     f32 field_0x50;
     u8 unk_0x54[0x44];
-    UnkStringData* name;  // a CStrId's data
+    StringPoolEntry* name;  // a CStrId's data
     u8 unk_0xa0[0x8];
     f32 field_0xa8;
 
     // The id's text, counting a use (the count is not given back).
     const CRntString& NameText() const {
-        if (name == &g_unk_7101d47108->empty)
+        if (name == &g_string_pool->empty)
             return g_unk_7101d58d10;
         UnkNamedData_9cf8f8* d = reinterpret_cast<UnkNamedData_9cf8f8*>(name);
         ++d->use_count;

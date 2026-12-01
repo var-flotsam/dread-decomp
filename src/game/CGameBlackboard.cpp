@@ -13,7 +13,7 @@ static inline const base::global::CRntString* UseStr(const CStrId& id) {
 }
 
 static inline bool HasValue(const CStrId& id) {
-    return (u64)id.data != (u64)g_unk_7101d47108 + 0x10;
+    return (u64)id.data != (u64)g_string_pool + 0x10;
 }
 
 void fn_7100ae9d7c(UnkQualifiedName* self, UnkIdSource* source, const CStrId& prefix) {

@@ -9,28 +9,28 @@
 #include "game_s2/UnkWeakHandle.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 extern void* g_unk_7101a75660[];
 
 struct UnkGrapplePointComponent_b49a3 : UnkBaseComponent {
     UnkRefObject* ref;  // 0x40
     u8 pad_0x48[0x8];
-    UnkStringData* id;  // 0x50, a CStrId
+    StringPoolEntry* id;  // 0x50, a CStrId
     UnkOwnedStrIdTable table;  // 0x58
 };
 
 void fn_7100822278(UnkGrapplePointComponent_b49a3* self) {
     self->vtable = g_unk_7101a75660 + 2;
     self->table.~UnkOwnedStrIdTable();
-    if (UnkStringPool* pool = g_unk_7101d47108) {
-        UnkStringData** id = &self->id;
+    if (StringPool* pool = g_string_pool) {
+        StringPoolEntry** id = &self->id;
         if (*id && *id != &pool->empty) {
             --(*id)->ref_count;
             if ((*id)->ref_count == 0) {
                 StringPool_Release(pool, *id);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         *id = &pool->empty;

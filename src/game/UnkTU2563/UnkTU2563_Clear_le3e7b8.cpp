@@ -18,11 +18,11 @@ template <class Record>
 struct UnkRecordIdArray;
 struct UnkRecordA8_e4ed10;
 struct UnkRecord80_7100e4ed10;
-template <base::global::UnkStringPool** Pool, bool Reread>
+template <base::global::StringPool** Pool, bool Reread>
 struct UnkReleasedStrIdT;
 template <class Value>
 struct UnkIdTable;
-using UnkReleasedStrId = UnkReleasedStrIdT<&g_unk_7101d47108, true>;
+using UnkReleasedStrId = UnkReleasedStrIdT<&g_string_pool, true>;
 void fn_71000d99d0(UnkIdTable<UnkReleasedStrId>* self);
 
 // A table whose clear is out of line: values, string-id keys, count, capacity, step, flags, allocator.

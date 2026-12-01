@@ -73,7 +73,7 @@ bool fn_7100891c8c(UnkShootActivatorHit_ovb0126* self, const UnkShootHit_ovb0126
         t = Clamp(timer + self->increment, 0.0f, duration);
     self->timer = t;
     self->vtable->vf_0x1f0(self);
-    if (self->field_0x4d8.data != &g_unk_7101d47108->empty && self->timer >= self->duration) {
+    if (self->field_0x4d8.data != &g_string_pool->empty && self->timer >= self->duration) {
         self->field_0x4d0.Reset();
         UnkActor* owner = self->owner;
         u64 key = self->field_0x4d8.data->Key();
@@ -172,20 +172,20 @@ struct UnkShootCamera_ovb0126 {
 // The id's move assignment: the old string released (count tested in two steps, the pool reloaded after a
 // release), then the other's taken, the other left the empty string of a freshly loaded pool.
 static inline void MoveId(base::global::UnkStrId* self, base::global::UnkStrId* other) {
-    using base::global::UnkStringPool;
-    UnkStringPool* pool = g_unk_7101d47108;
+    using base::global::StringPool;
+    StringPool* pool = g_string_pool;
     if (pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;
             if (self->data->ref_count == 0) {
                 StringPool_Release(pool, self->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
         self->data = &pool->empty;
     }
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 void fn_71008917c4(UnkShootCamera_ovb0126* self) {
@@ -213,7 +213,7 @@ void fn_71008917c4(UnkShootCamera_ovb0126* self) {
         }
         return;
     }
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         return;
     if (auto* player = reinterpret_cast<UnkShootPlayer_ovb0126*>(fn_7100dec788(g_unk_7101d47310)))
         fn_7100872460(player->input, false, false, &self->id);

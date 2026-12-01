@@ -263,7 +263,7 @@ static inline UnkUsableIds_laa122c& Ids() {
 }
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 // The kind of the state the game manager shows, looking through a kind 7 to its sub-state.
@@ -280,7 +280,7 @@ static inline bool IsKind6(UnkUsableHud_laa122c* hud) {
 bool fn_7100aa122c(UnkUsable_laa122c* self, UnkUsableUser_laa122c* user) {
     if (!self->vf_0x188(user)) {
         CRntString text = self->vf_0x228();
-        self->vf_0x260("ShowDialogCanNotUse", text.data ? text.data : g_unk_710162e2ed);
+        self->vf_0x260("ShowDialogCanNotUse", text.data ? text.data : g_empty_text);
     } else {
         bool grabbed = user->grab && user->grab->state && user->grab->state->kind == 2;
         CStrId prefix = g_unk_7101d470e0;

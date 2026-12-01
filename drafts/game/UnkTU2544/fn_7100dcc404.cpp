@@ -7,7 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPool.h"
+#include "base/global/StringPool.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"

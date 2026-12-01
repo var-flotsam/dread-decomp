@@ -76,7 +76,7 @@ struct UnkRushLevel_b0195 {
 
 struct UnkRushMessage_b0195 {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* field_0x18;
+    base::global::StringPoolEntry* field_0x18;
 };
 
 // The small state machine at +0x8 (the template of src/game/UnkStateMachineSetA5_b61.cpp).
@@ -591,7 +591,7 @@ extern UnkPropertyEx<> g_unk_71727bcb00;
 // The property's qualified id, built on first use.
 static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
     UnkQualifiedId& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }

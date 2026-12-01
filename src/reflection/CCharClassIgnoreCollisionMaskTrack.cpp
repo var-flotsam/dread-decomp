@@ -27,11 +27,11 @@ void CCharClassIgnoreCollisionMaskTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Collision", true));
 }
 void CCharClassIgnoreCollisionMaskTrack::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_m_sMasksToIgnore_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_7100c29f5c);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sMasksToIgnore_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c29f5c);
     DREAD_REFLECTED_FUNCTION("_m_sMasksToIgnore_SetterFunction")
         fn_7100c299c0(fn, "_m_sMasksToIgnore_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sMasksToIgnore", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Mask to Ignore"));
-    DREAD_REFLECTED_FUNCTION_OF("_m_sMasksToEnforce_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_7100c2a0d0);
+    DREAD_REFLECTED_FUNCTION_OF("_m_sMasksToEnforce_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c2a0d0);
     DREAD_REFLECTED_FUNCTION("_m_sMasksToEnforce_SetterFunction")
         fn_7100c29b3c(fn, "_m_sMasksToEnforce_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sMasksToEnforce", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Mask to Enforce"));

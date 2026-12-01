@@ -47,7 +47,7 @@ void refl_AddFields(CClass* cls) {
     CVariable* field6 = AddReflectedField(cls, CStrId("wpBossCameraCeilingLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x147a8, -1, -1);
     field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
     DREAD_REFLECTED_FUNCTION("SetBossCamera") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetBossCamera", &base::reflection::TypeObject<void>::object, 0, fn_71003b0e60);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("SetBossCamera", &base::reflection::TypeObject<void>::object, ByValue, fn_71003b0e60);
         fn_7100302d14(fn);
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Sets the Boss Camera");
     }

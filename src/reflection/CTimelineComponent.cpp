@@ -32,7 +32,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMinDelayTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fMaxDelayTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("StartAction") {
-        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartAction", &base::reflection::TypeObject<void>::object, 0, fn_7100a2dbb4);
+        DREAD_REFLECTED_FUNCTION_DESCRIPTION("StartAction", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a2dbb4);
         fn_7100a2d930(fn);
     }
     DREAD_REFLECTED_FUNCTION("EndAction")

@@ -22,7 +22,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkStateKey;
 struct UnkEnumType;
@@ -32,13 +32,13 @@ extern UnkEnumType g_unk_71729f0240;
 // The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
 // and is released like a CStrId.
 struct UnkMapNameId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMapNameId() {
         data = nullptr;
-        if (!g_unk_7101d47108)
-            base::global::UnkEnsureStringPool();
-        data = &g_unk_7101d47108->empty;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
     }
     ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
     // Releases the string held and takes the one `id` holds, leaving `id` empty.

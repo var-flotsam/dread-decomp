@@ -27,14 +27,14 @@ struct UnkProjectileMovement_lac3604 {
 };
 
 void fn_7100ac3604(UnkProjectileMovement_lac3604* self) {
-    if (self->def->collider_id.data != &g_unk_7101d47108->empty) {
+    if (self->def->collider_id.data != &g_string_pool->empty) {
         if (UnkCollisionContainer* collision = self->owner->collision) {
             UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(
                 fn_71008640a4(collision, &self->def->collider_id));
             AssignRef(&self->collider, target ? GetWeakHandle(target) : nullptr);
         }
     }
-    if (self->def->other_collider_id.data != &g_unk_7101d47108->empty) {
+    if (self->def->other_collider_id.data != &g_string_pool->empty) {
         if (UnkCollisionContainer* collision = self->owner->collision) {
             UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(
                 fn_71008640a4(collision, &self->def->other_collider_id));

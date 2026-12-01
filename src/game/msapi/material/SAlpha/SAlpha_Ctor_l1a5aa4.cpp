@@ -6,16 +6,16 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a1e328[];
 
 struct UnkMaterialDef_l1a5aa4 {
     void** vtable;
-    UnkStringData* ids[3];  // 0x8
+    StringPoolEntry* ids[3];  // 0x8
     s32 index;  // 0x20
     u8 pad_0x24[4];
-    UnkStringData* path;  // 0x28
+    StringPoolEntry* path;  // 0x28
     u8 pad_0x30[0x28];
     f32 field_0x58;
     u8 pad_0x5c[4];
@@ -30,18 +30,18 @@ struct UnkMaterialDef_l1a5aa4 {
 };
 static_assert(__builtin_offsetof(UnkMaterialDef_l1a5aa4, field_0x80) == 0x80, "layout");
 
-static inline void MakeEmpty(UnkStringData** id) {
+static inline void MakeEmpty(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47108)
-        base::global::UnkEnsureStringPool();
-    *id = &g_unk_7101d47108->empty;
+    if (!g_string_pool)
+        base::global::EnsureStringPool();
+    *id = &g_string_pool->empty;
 }
 
-static inline void MakeEmptyPath(UnkStringData** id) {
+static inline void MakeEmptyPath(StringPoolEntry** id) {
     *id = nullptr;
-    if (!g_unk_7101d47200)
-        base::global::UnkEnsureFilePathPool();
-    *id = &g_unk_7101d47200->empty;
+    if (!g_file_path_pool)
+        base::global::EnsureFilePathPool();
+    *id = &g_file_path_pool->empty;
 }
 
 void fn_71001a5aa4(UnkMaterialDef_l1a5aa4* self) {

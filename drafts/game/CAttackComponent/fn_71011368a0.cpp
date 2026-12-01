@@ -76,7 +76,7 @@ struct UnkDamageSource_l1368a0 {
 };
 
 static inline bool IsEmpty(const CStrId& id) {
-    return id.data == &g_unk_7101d47108->empty;
+    return id.data == &g_string_pool->empty;
 }
 
 // The record the query resolved, as this track's.

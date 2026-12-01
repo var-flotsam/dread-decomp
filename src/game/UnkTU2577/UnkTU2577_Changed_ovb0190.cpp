@@ -25,7 +25,7 @@ static inline const char* Text(const CStrId& id) {
     typedef s32 AnyS32;
     ++*reinterpret_cast<AnyS32*>(&reinterpret_cast<UnkIdTextData_ovb0190*>(id.data)->reads);
     const char* s = reinterpret_cast<UnkIdTextData_ovb0190*>(id.data)->str.data;
-    return s ? s : g_unk_710162e2ed;
+    return s ? s : g_empty_text;
 }
 
 // The four ids and the flag of the sub-area change, as the deferred call takes them.

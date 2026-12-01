@@ -10,8 +10,8 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 using base::input::UnkRumbleManager;
 
 struct UnkHandle {
@@ -66,10 +66,10 @@ struct UnkRumbleParams_ovb0082 {
           field_0x3c(1.0f), field_0x40(0) {}
 
     void SetPath(const CFilePathStrId& other) {
-        UnkStringData* old = path.data;
-        UnkStringData* d = other.data;
+        StringPoolEntry* old = path.data;
+        StringPoolEntry* d = other.data;
         if (d != old) {
-            UnkStringPool* pool = g_unk_7101d47200;
+            StringPool* pool = g_file_path_pool;
             if (d != &pool->empty)
                 ++d->ref_count;
             if (old != &pool->empty) {

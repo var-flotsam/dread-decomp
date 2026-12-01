@@ -14,8 +14,8 @@
 namespace base::core {
 
 struct AssetName {
-    UnkPooledStrId<g_unk_7101d47108> id;
-    UnkPooledStrId<g_unk_7101d47200> path;
+    UnkPooledStrId<g_string_pool> id;
+    UnkPooledStrId<g_file_path_pool> path;
 
     // A new name is a copy of the global empty ids.
     AssetName() : id(base::global::CStrId::Empty().data), path(g_unk_7101d470e8.data) {}

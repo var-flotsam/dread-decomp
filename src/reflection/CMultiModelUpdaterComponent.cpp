@@ -27,7 +27,7 @@ void fn_7100937f48(CFunction* fn, const char* name);
 namespace CMultiModelUpdaterComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_sModelAlias_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x101, fn_71009393fc);
+    DREAD_REFLECTED_FUNCTION_OF("_sModelAlias_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009393fc);
     DREAD_REFLECTED_FUNCTION("_sModelAlias_SetterFunction")
         fn_7100937dd0(fn, "_sModelAlias_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sModelAlias", (DefaultValue, CStrId(CStrId::Empty())), (Description, base::global::CRntString("Current model alias")));

@@ -12,7 +12,7 @@ using base::global::CStrId;
 
 struct UnkCutscene_l16595c {
     u8 pad_0x0[0x18];
-    base::global::UnkStringData* name;  // 0x18
+    base::global::StringPoolEntry* name;  // 0x18
 };
 
 struct UnkCutsceneManager_l16595c {

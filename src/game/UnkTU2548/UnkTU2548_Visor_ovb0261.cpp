@@ -50,7 +50,7 @@ struct UnkVisorHud_b0261 {
 
 void fn_7100ddbd18(UnkVisorHud_b0261* self) {
     if (!self->widget) {
-        CFilePathStrId path(base::global::UnkStrIdInline(), "system/dev/visor_samus.bctex", true);
+        CFilePathStrId path(base::global::StrIdInline(), "system/dev/visor_samus.bctex", true);
         UnkRenderManager* manager;
         {
             UnkQuadNode_ovb0259* created = nullptr;

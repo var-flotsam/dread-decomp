@@ -65,7 +65,7 @@ UnkRumbleEffect_b0068* fn_7100074b38(UnkTunableRumbleManager_b0068* self) {
     return effect;
 }
 
-using UnkRumbleFileKey_b0068 = base::UnkStrIdMemberOf<g_unk_7101d47200>;
+using UnkRumbleFileKey_b0068 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 // The map's base destructor (base::refl_HashMapClear's copy for these keys).
 void fn_7100075aac(char* self);

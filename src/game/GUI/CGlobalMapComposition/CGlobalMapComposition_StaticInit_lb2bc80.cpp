@@ -22,15 +22,15 @@ struct UnkMapFadeTimes {
 
 struct __attribute__((packed, aligned(4))) UnkStatics_7100b2bc80 {
     HeaderIds4 ids;
-    UnkStrIdBase field_0x14;
-    UnkStrIdBase field_0x1c;
-    UnkStrIdBase field_0x24;
-    UnkStrIdBase field_0x2c;
-    UnkStrIdBase field_0x34;
-    UnkStrIdBase field_0x3c;
-    UnkStrIdBase field_0x44;
-    UnkStrIdBase field_0x4c;
-    UnkStrIdBase field_0x54;
+    StrIdBase field_0x14;
+    StrIdBase field_0x1c;
+    StrIdBase field_0x24;
+    StrIdBase field_0x2c;
+    StrIdBase field_0x34;
+    StrIdBase field_0x3c;
+    StrIdBase field_0x44;
+    StrIdBase field_0x4c;
+    StrIdBase field_0x54;
     u8 pad_0x5c[0xf0];
     f32 field_0x14c;
     f32 field_0x150;
@@ -71,7 +71,7 @@ void CGlobalMapComposition_InitStatics() {
     param->field_0x40 = g_unk_7101a1b5a0 + 2;
     param->field_0x68 = 0;
     param->field_0x70 = 0;
-    CRntString_AssignCString(str, g_unk_710162e2ed);
+    CRntString_AssignCString(str, g_empty_text);
     param->field_0x78 = 1;
     fn_7100000250(fn_7100b228e0, param, g_unk_7101a19000);
 

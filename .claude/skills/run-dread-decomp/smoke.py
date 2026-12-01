@@ -83,7 +83,7 @@ def selftest() -> bool:
     # The same source with one store changed must be reported as a mismatch (exit 1).
     broken = OUT / "selftest_broken.cpp"
     text = KNOWN.read_text(encoding="utf-8")
-    broken.write_text(text.replace("fn->field_0xb2 = 0;", "fn->field_0xb2 = 1;"), encoding="utf-8")
+    broken.write_text(text.replace("fn->returns_reference = false;", "fn->returns_reference = true;"), encoding="utf-8")
     print("  trymatch broken copy (expect a mismatch, exit 1)")
     r2 = run(["tools/trymatch.py", "--version", VERSION, str(broken)])
     bad = r2.returncode == 1 and "0/1 functions match" in r2.stdout

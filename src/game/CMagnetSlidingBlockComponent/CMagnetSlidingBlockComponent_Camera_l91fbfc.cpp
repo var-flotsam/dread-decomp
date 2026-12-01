@@ -16,8 +16,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkMagnetAnimatedCamera_l91fbfc {
     u8 pad_0x0[0x2b0];
@@ -37,13 +37,13 @@ struct UnkMagnetBlockCamera_l91fbfc {
 
 // A string id built from a string out of line (fn_7100000850); once moved from, its release folds away.
 struct UnkMagnetBuiltId_l91fbfc {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     explicit UnkMagnetBuiltId_l91fbfc(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::UnkStrIdBase*>(this), str, true);
+        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
     }
     ~UnkMagnetBuiltId_l91fbfc() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0)
                     StringPool_Release(pool, data);
@@ -56,18 +56,18 @@ struct UnkMagnetBuiltId_l91fbfc {
 // The id's move assignment: the old string released (count tested after the decrement), then the other's
 // taken, the other left the empty string of the freshly loaded pool.
 static inline void MoveId(CStrId* self, UnkMagnetBuiltId_l91fbfc* other) {
-    UnkStringPool* pool = g_unk_7101d47108;
+    StringPool* pool = g_string_pool;
     if (pool) {
         if (self->data && self->data != &pool->empty) {
             --self->data->ref_count;
             if (self->data->ref_count == 0) {
                 StringPool_Release(pool, self->data);
-                pool = g_unk_7101d47108;
+                pool = g_string_pool;
             }
         }
     }
     self->data = other->data;
-    other->data = &g_unk_7101d47108->empty;
+    other->data = &g_string_pool->empty;
 }
 
 // The id's string, counting the read.
@@ -97,7 +97,7 @@ void CMagnetSlidingBlockComponent_SyncPlayerInputWithAnimatedCamera(UnkMagnetBlo
             fn_7100872460(player->input, true, false, &self->camera_id);
         return;
     }
-    if (self->camera_id.data == &g_unk_7101d47108->empty)
+    if (self->camera_id.data == &g_string_pool->empty)
         return;
     if (auto* player = reinterpret_cast<UnkMagnetPlayer_l91fbfc*>(fn_7100dec788(g_unk_7101d47310)))
         fn_7100872460(player->input, false, false, &self->camera_id);

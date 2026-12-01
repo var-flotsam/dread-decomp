@@ -44,10 +44,10 @@ namespace base {
 
 template <class Tag>
 void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
-    using global::UnkStringData;
+    using global::StringPoolEntry;
     char* s = reinterpret_cast<char*>(self);
-    if (*reinterpret_cast<UnkStringData* const*>(key) == &g_unk_7101d47108->empty ||
-        *reinterpret_cast<UnkStringData* const*>(key + 8) == &g_unk_7101d47200->empty)
+    if (*reinterpret_cast<StringPoolEntry* const*>(key) == &g_string_pool->empty ||
+        *reinterpret_cast<StringPoolEntry* const*>(key + 8) == &g_file_path_pool->empty)
         return nullptr;
     void* obj = self->vf_0x40(key);
     UnkLoadRequest request;
@@ -60,9 +60,9 @@ void* refl_CacheAdd(UnkCacheOwner* self, const char* key, u32 a, void* b) {
         char* node = static_cast<char*>(
             (*reinterpret_cast<IAllocator**>(s + 0x40))->vf_0x40(0x18, 8, *reinterpret_cast<u32*>(s + 0x48)));
         if (node) {
-            UnkStringData* d = *reinterpret_cast<UnkStringData* const*>(key + 8);
-            *reinterpret_cast<UnkStringData**>(node) = d;
-            if (&g_unk_7101d47200->empty != d)
+            StringPoolEntry* d = *reinterpret_cast<StringPoolEntry* const*>(key + 8);
+            *reinterpret_cast<StringPoolEntry**>(node) = d;
+            if (&g_file_path_pool->empty != d)
                 ++d->ref_count;
             *reinterpret_cast<void**>(node + 8) = obj;
             *reinterpret_cast<char**>(node + 0x10) = nullptr;

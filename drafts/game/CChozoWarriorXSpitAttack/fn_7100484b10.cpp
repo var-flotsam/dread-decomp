@@ -185,7 +185,7 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
         UnkCollisionContainer* collision = self->owner->collision;
         UnkCollisionObject* object;
         {
-            CStrId none(base::global::UnkStrIdInline(), "", false);
+            CStrId none(base::global::StrIdInline(), "", false);
             const CStrId* key = reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + 0x19d0);
             object = reinterpret_cast<UnkSpitCreate_l484b10>((*reinterpret_cast<void***>(collision))[0x168 / 8])(
                 collision, &g_unk_71726cf1e0[0], &g_unk_71726cf1e0[0], &none, key, 0x100, 0, 0, 0, -1, 0, -1, 0, -1,

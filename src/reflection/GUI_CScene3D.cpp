@@ -42,43 +42,43 @@ void fn_7100b74ab8();
 void fn_7100b72204(CFunction* fn, const char* name);
 void GUI::CScene3D::refl_AddAttributes(CClass*) {}
 void GUI::CScene3D::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_ProcessInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), 0, fn_7100b7439c);
+    DREAD_REFLECTED_FUNCTION_OF("_ProcessInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100b7439c);
     DREAD_REFLECTED_FUNCTION("_ProcessInput_SetterFunction")
         fn_7100b714a8(fn, "_ProcessInput_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "ProcessInput");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimation_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_7100b74484);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimation_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b74484);
     DREAD_REFLECTED_FUNCTION("_CameraPathAnimation_SetterFunction")
         fn_7100b71624(fn, "_CameraPathAnimation_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "CameraPathAnimation");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraTargetNode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_7100b74580);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraTargetNode_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b74580);
     DREAD_REFLECTED_FUNCTION("_CameraTargetNode_SetterFunction")
         fn_7100b717a0(fn, "_CameraTargetNode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "CameraTargetNode");
-    DREAD_REFLECTED_FUNCTION_OF("_GUIScene_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0, fn_7100b746b8);
+    DREAD_REFLECTED_FUNCTION_OF("_GUIScene_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b746b8);
     DREAD_REFLECTED_FUNCTION("_GUIScene_SetterFunction")
         fn_7100b7191c(fn, "_GUIScene_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "GUIScene");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraDepthOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b747b4);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraDepthOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b747b4);
     DREAD_REFLECTED_FUNCTION("_CameraDepthOffset_SetterFunction")
         fn_7100b71a98(fn, "_CameraDepthOffset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CameraDepthOffset");
-    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b74878);
+    DREAD_REFLECTED_FUNCTION_OF("_CameraPathAnimationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74878);
     DREAD_REFLECTED_FUNCTION("_CameraPathAnimationSpeed_SetterFunction")
         fn_7100b71c14(fn, "_CameraPathAnimationSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "CameraPathAnimationSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_ManualRotationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b74908);
+    DREAD_REFLECTED_FUNCTION_OF("_ManualRotationSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74908);
     DREAD_REFLECTED_FUNCTION("_ManualRotationSpeed_SetterFunction")
         fn_7100b71d90(fn, "_ManualRotationSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ManualRotationSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_ManualZoomSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b74998);
+    DREAD_REFLECTED_FUNCTION_OF("_ManualZoomSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74998);
     DREAD_REFLECTED_FUNCTION("_ManualZoomSpeed_SetterFunction")
         fn_7100b71f0c(fn, "_ManualZoomSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "ManualZoomSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_PitchInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b74a28);
+    DREAD_REFLECTED_FUNCTION_OF("_PitchInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74a28);
     DREAD_REFLECTED_FUNCTION("_PitchInterpSpeed_SetterFunction")
         fn_7100b72088(fn, "_PitchInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "PitchInterpSpeed");
-    DREAD_REFLECTED_FUNCTION_OF("_DepthInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), 0, fn_7100b74ab8);
+    DREAD_REFLECTED_FUNCTION_OF("_DepthInterpSpeed_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100b74ab8);
     DREAD_REFLECTED_FUNCTION("_DepthInterpSpeed_SetterFunction")
         fn_7100b72204(fn, "_DepthInterpSpeed_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "DepthInterpSpeed");

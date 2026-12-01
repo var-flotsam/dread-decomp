@@ -29,7 +29,7 @@ using base::global::CRntString;
 // The device's root path (a string at the start of the table).
 CRntString fn_710002df80(void* table, CRntString path) {
     const CRntString* root = static_cast<const CRntString*>(table);
-    if (!CRntString_Contains(&path, root->data ? root->data : g_unk_710162e2ed)) {
+    if (!CRntString_Contains(&path, root->data ? root->data : g_empty_text)) {
         CRntString full = CRntString_Concat(root, &path);
         CRntString_Assign(&path, &full);
     }
@@ -70,7 +70,7 @@ static inline const CRntString& Use_ovb0066(UnkDeviceFileRef_ovb0066* ref) {
 s32 CDeviceNX_DeleteFileAndCommit(u8* self, UnkDeviceFileRef_ovb0066* handle, bool commit) {
     void* table = self + 0x10;
     CRntString full = fn_710002df80(table, Use_ovb0066(handle));
-    s32 result = nn::fs::DeleteFile(full.data ? full.data : g_unk_710162e2ed);
+    s32 result = nn::fs::DeleteFile(full.data ? full.data : g_empty_text);
     if (result == 0 && commit)
         result = nn::fs::CommitSaveData("savedata");
     return result == 0 ? 0 : 0x7fffffff;
@@ -93,7 +93,7 @@ u32 fn_710002eb04(void* table, CRntString* path, UnkFileInfo_ovb0066* info, cons
     }
     CRntString full = fn_710002df80(table, *path);
     nn::fs::FileHandle file;
-    if (nn::fs::OpenFile(&file, full.data ? full.data : g_unk_710162e2ed, 1) == 0) {
+    if (nn::fs::OpenFile(&file, full.data ? full.data : g_empty_text, 1) == 0) {
         s64 size = 0;
         nn::fs::GetFileSize(&size, file);
         info->exists = size > 0;
@@ -157,7 +157,7 @@ u32 fn_710002ed98(void* table, CRntString* path, void* out, u32 b, void* allocat
     CRntString full = fn_710002df80(table, *path);
     nn::fs::FileHandle file;
     u32 ret = 1;
-    if (nn::fs::OpenFile(&file, full.data ? full.data : g_unk_710162e2ed, 1) == 0) {
+    if (nn::fs::OpenFile(&file, full.data ? full.data : g_empty_text, 1) == 0) {
         s64 size = 0;
         nn::fs::GetFileSize(&size, file);
         void* mem = fn_71000839a0(0x28, 3);

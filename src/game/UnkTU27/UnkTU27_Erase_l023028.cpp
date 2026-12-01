@@ -8,13 +8,13 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A pooled id whose moved-from side is left as the pool's empty string.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkMovedId_l023028 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     UnkMovedId_l023028(UnkMovedId_l023028&& other) : data(other.data) {
         other.data = &(*Pool)->empty;
@@ -32,12 +32,12 @@ struct UnkRegistryCallback_l023028 {
 
 // Two file-path ids moved together: both moved-from ids become the pool's empty string.
 struct UnkPathIds_l023028 {
-    UnkStringData* first;
-    UnkStringData* second;
+    StringPoolEntry* first;
+    StringPoolEntry* second;
 
     UnkPathIds_l023028(UnkPathIds_l023028&& other) {
         first = other.first;
-        UnkStringData* empty = &g_unk_7101d47200->empty;
+        StringPoolEntry* empty = &g_file_path_pool->empty;
         other.first = empty;
         second = other.second;
         other.second = empty;
@@ -50,7 +50,7 @@ struct UnkRegistryEntryHead_l023028 {
 };
 
 struct UnkRegistryEntry_l023028 : UnkRegistryEntryHead_l023028 {
-    UnkMovedId_l023028<&g_unk_7101d47108> id;
+    UnkMovedId_l023028<&g_string_pool> id;
     UnkPathIds_l023028 paths;  // 0x18
     UnkRegistryCallback_l023028 field_0x28;
     UnkRegistryCallback_l023028 field_0x38;

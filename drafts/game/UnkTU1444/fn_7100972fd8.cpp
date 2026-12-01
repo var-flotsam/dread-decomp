@@ -78,7 +78,7 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
     if (!animation)
         return false;
     CStrId id(name);
-    if (id.data == &g_unk_7101d47108->empty)
+    if (id.data == &g_string_pool->empty)
         return false;
     // The AI's answer: its storage lives as long as the function, built only when there is an AI.
     alignas(8) u8 answer_raw[0x100];

@@ -14,8 +14,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // Pad: the bytes between the tail and the allocator.
 template <class Node, u32 Pad>

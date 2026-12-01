@@ -19,21 +19,21 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // An id released in two steps (the original reloads the id and its count after the decrement).
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkRegistryEntryId {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     // Empty: the pointer is cleared before the pool is made sure of.
     UnkRegistryEntryId() : data(nullptr) {
         if (!*Pool) {
-            if (Pool == &g_unk_7101d47200)
-                base::global::UnkEnsureFilePathPool();
+            if (Pool == &g_file_path_pool)
+                base::global::EnsureFilePathPool();
             else
-                base::global::UnkEnsureStringPool();
+                base::global::EnsureStringPool();
         }
         data = &(*Pool)->empty;
     }
@@ -50,7 +50,7 @@ struct UnkRegistryEntryId {
             ++data->ref_count;
     }
     ~UnkRegistryEntryId() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -71,9 +71,9 @@ struct UnkRegistryDesc {
 // The entry (0x48 bytes): the head of base::res's type record (UnkResDesc) with a factory in place
 // of the registry.
 struct UnkRegistryEntry : UnkRegistryEntryHead {
-    UnkRegistryEntryId<&g_unk_7101d47108> id;
-    UnkRegistryEntryId<&g_unk_7101d47200> path_0x18;
-    UnkRegistryEntryId<&g_unk_7101d47200> path_0x20;
+    UnkRegistryEntryId<&g_string_pool> id;
+    UnkRegistryEntryId<&g_file_path_pool> path_0x18;
+    UnkRegistryEntryId<&g_file_path_pool> path_0x20;
     UnkRegistryCallback field_0x28;
     UnkRegistryCallback field_0x38;
 
@@ -107,7 +107,7 @@ __attribute__((flatten)) void fn_7100020164(char* self) {
 
 // The registry's entries keyed by their descriptor's id: two parallel arrays sharing a count, a
 // capacity and a growth step.
-using UnkRegistryEntries = base::global::CRntSmallDictionary<UnkRegistryEntryId<&g_unk_7101d47108>, UnkRegistryEntry>;
+using UnkRegistryEntries = base::global::CRntSmallDictionary<UnkRegistryEntryId<&g_string_pool>, UnkRegistryEntry>;
 // Grows both arrays to `capacity`.
 void fn_7100022e2c(UnkRegistryEntries* self, u32 capacity);
 
@@ -120,9 +120,9 @@ __attribute__((noinline)) inline UnkRegistryEntry* fn_7100022cd8(UnkRegistryEntr
         n = self->count;
     }
     // The key is copied as raw bytes, then retained: the original reloads the count after the copy.
-    UnkRegistryEntryId<&g_unk_7101d47108>* k = &self->keys[n];
+    UnkRegistryEntryId<&g_string_pool>* k = &self->keys[n];
     __builtin_memcpy(k, &key, sizeof(*k));
-    if (&g_unk_7101d47108->empty != k->data)
+    if (&g_string_pool->empty != k->data)
         ++k->data->ref_count;
     new (&self->values[self->count]) UnkRegistryEntry(entry);
     u32 count = ++self->count;

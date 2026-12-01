@@ -49,7 +49,7 @@ s32 SwitchSelectedAIAttackPreset(lua_State*) {
         if (UnkAttackActor_l086370* actor = holder->actor) {
             if (UnkAttackAI_l086370* ai = actor->ai) {
                 u32 index = 0;
-                if (ai->id.data != &g_unk_7101d47108->empty) {
+                if (ai->id.data != &g_string_pool->empty) {
                     CAttack* attack = fn_7101105148(reinterpret_cast<UnkAttackListSelf_b0143*>(ai), ai->id.Text());
                     if (attack) {
                         s32 i = ai->index + 1;

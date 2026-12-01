@@ -19,16 +19,16 @@
 #include "base/global/CStrId.h"
 #include "game_s2/UnkWeakHandle.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 // A string id member of the pool *Pool; its release decrements and tests the count in two steps.
-template <UnkStringPool** Pool>
+template <StringPool** Pool>
 struct UnkStrIdField {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     void Release() {
-        if (UnkStringPool* pool = *Pool) {
+        if (StringPool* pool = *Pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -195,8 +195,8 @@ struct UnkHandlerDerived {
 };
 
 struct UnkResource {
-    UnkStrIdField<&g_unk_7101d47108> id;
-    UnkStrIdField<&g_unk_7101d47200> path;
+    UnkStrIdField<&g_string_pool> id;
+    UnkStrIdField<&g_file_path_pool> path;
     UnkCountedResource* res;
 
     __attribute__((always_inline)) void Destroy() {

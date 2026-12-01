@@ -10,7 +10,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkMat4f;
 
@@ -26,7 +26,7 @@ struct UnkPlaceInfo_l8e67c8 {
     u8 pad_0x0[0x4];
     u32 kind;  // 0x4
     u8 pad_0x8[0x8];
-    UnkStringData* frame;  // 0x10: a string id
+    StringPoolEntry* frame;  // 0x10: a string id
 };
 
 struct UnkPlaceActor_l8e67c8 {
@@ -103,8 +103,8 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
     UnkPlaceOffset_l8e67c8 offset = self->offset;
     u32 kind = self->info->kind;
     UnkVec3f angle = AngleOf(Unscaled(actor->xform), kind);
-    UnkStringData* frame = self->info->frame;
-    if (frame != &g_unk_7101d47108->empty) {
+    StringPoolEntry* frame = self->info->frame;
+    if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
             UnkMatrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {

@@ -38,10 +38,10 @@ void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
 }
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_aSoundEventRules_GetterFunction", &base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object, 0x1, fn_7101028a7c);
+    DREAD_REFLECTED_FUNCTION_OF("_aSoundEventRules_GetterFunction", &base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object, ByReference, fn_7101028a7c);
     CVariable* field0 = AddReflectedField(cls, CStrId("aSoundEventRules", true), &base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterRulesDeserialization");
-    DREAD_REFLECTED_FUNCTION_OF("AfterRulesDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_7101028aa4);
+    DREAD_REFLECTED_FUNCTION_OF("AfterRulesDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7101028aa4);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }
@@ -98,7 +98,7 @@ void fn_7101028f4c();
 namespace sound::CSoundManager {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FUNCTION_OF("_pAudioPresets_GetterFunction", base::reflection::PointerType<sound::CAudioPresets*>::Get(), 0, fn_7101028f4c);
+    DREAD_REFLECTED_FUNCTION_OF("_pAudioPresets_GetterFunction", base::reflection::PointerType<sound::CAudioPresets*>::Get(), ByValue, fn_7101028f4c);
     CVariable* field0 = AddReflectedField(cls, CStrId("pAudioPresets", true), base::reflection::PointerType<sound::CAudioPresets*>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 8);
 }

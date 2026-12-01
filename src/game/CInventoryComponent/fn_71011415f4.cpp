@@ -7,7 +7,7 @@
 #include "game/UnkGameManager.h"
 
 using base::global::CStrId;
-using base::global::UnkStringPool;
+using base::global::StringPool;
 
 // The set's key; the old id is released in two steps (the original reloads the id and its count
 // after the decrement).
@@ -15,12 +15,12 @@ struct UnkFlagKey_71011415f4 {
     CStrId id;
 
     void Release() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (id.data && id.data != &pool->empty) {
                 --id.data->ref_count;
                 if (id.data->ref_count == 0) {
                     StringPool_Release(pool, id.data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             id.data = &pool->empty;
@@ -54,7 +54,7 @@ struct UnkFlagSet_71011415f4 {
         // copy on both paths.
         CStrId* k = &keys[count].id;
         __builtin_memcpy(k, &key, sizeof(*k));
-        if (&g_unk_7101d47108->empty != k->data)
+        if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
         values[count] = value;
         ++count;

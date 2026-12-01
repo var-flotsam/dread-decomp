@@ -10,8 +10,8 @@
 #include "game/UnkTU32.h"
 #include "types.h"
 
-using base::global::UnkStringData;
-using base::global::UnkStringPool;
+using base::global::StringPoolEntry;
+using base::global::StringPool;
 
 struct UnkInterp_7100105d34;
 void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);
@@ -23,14 +23,14 @@ struct UnkStrIdPathRecord_b48;
 
 // A string id released in one step (decrement and test together).
 struct UnkMineSoundId_ovb0132 {
-    UnkStringData* data;
+    StringPoolEntry* data;
 
     __attribute__((always_inline)) ~UnkMineSoundId_ovb0132() {
-        if (UnkStringPool* pool = g_unk_7101d47108) {
+        if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
                 if (--data->ref_count == 0) {
                     StringPool_Release(pool, data);
-                    pool = g_unk_7101d47108;
+                    pool = g_string_pool;
                 }
             }
             data = &pool->empty;

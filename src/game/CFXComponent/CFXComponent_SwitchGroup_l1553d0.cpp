@@ -8,7 +8,7 @@
 #include "game/UnkTU1428.h"
 #include "types.h"
 
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkEventOwner_m_ovb0137;
 
@@ -66,17 +66,17 @@ struct UnkFXGroup {
 
 struct UnkFXGroups {
     UnkFXGroup* values;
-    UnkStringData** keys;
+    StringPoolEntry** keys;
     u32 count;
 
     UnkFXGroup* End() { return &values[count]; }
-    UnkFXGroup* Find(UnkStringData* const& key) {
+    UnkFXGroup* Find(StringPoolEntry* const& key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];
         return End();
     }
-    UnkFXGroup* Get(UnkStringData* const& key) {
+    UnkFXGroup* Get(StringPoolEntry* const& key) {
         UnkFXGroup* p = Find(key);
         return p == End() ? nullptr : p;
     }
@@ -103,7 +103,7 @@ struct UnkFXGroupComponent {
 
 struct UnkFXGroupMessage {
     u8 pad_0x0[0x10];
-    UnkStringData* group;  // 0x10
+    StringPoolEntry* group;  // 0x10
     u8 on;  // 0x18
     u8 restart;  // 0x19
 };

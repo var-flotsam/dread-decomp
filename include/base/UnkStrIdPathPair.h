@@ -10,7 +10,7 @@
 
 struct UnkStrIdPathPair {
     base::UnkStrIdMember id;
-    base::UnkStrIdMemberOf<g_unk_7101d47200> path;
+    base::UnkStrIdMemberOf<g_file_path_pool> path;
 };
 
 void fn_710008d8e8(UnkStrIdPathPair* self);

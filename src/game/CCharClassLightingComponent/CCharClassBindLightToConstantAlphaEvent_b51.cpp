@@ -34,7 +34,7 @@ void fn_7100cad8d4(UnkBindLightEvent_b51* self, UnkBindLightTarget_b51** target)
     if (!t)
         return;
     UnkBindLightModel_b51* model = t->model;
-    if ((model != nullptr) & (self->bone.data != &g_unk_7101d47108->empty) && model->node) {
+    if ((model != nullptr) & (self->bone.data != &g_string_pool->empty) && model->node) {
         fn_710021954c(g_unk_7101d47300, &self->light, model->node, &self->bone, self->value, false);
     } else {
         UnkRenderManager* rm = g_unk_7101d47300;

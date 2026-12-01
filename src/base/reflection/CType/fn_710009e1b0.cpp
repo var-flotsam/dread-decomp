@@ -99,7 +99,7 @@ inline u32 VisitTyped(UnkReflVisitor* visitor, const CType* type, void* data) {
 template <auto GetType>
 inline u32 VisitString(UnkReflVisitor* visitor, void* data) {
     CRntString* str = static_cast<CRntString*>(data);
-    if (visitor->vf_0x168(str->data ? str->data : g_unk_710162e2ed))
+    if (visitor->vf_0x168(str->data ? str->data : g_empty_text))
         return 1;
     return VisitTyped(visitor, &GetType(), data);
 }

@@ -88,7 +88,7 @@ void fn_710106a57c(UnkCutscene_l06a57c* self) {
     if (self->state != 6)
         self->state = 4;
     fn_710119770c(static_cast<UnkObj_710119770c*>(g_unk_7101d47330), reinterpret_cast<UnkActor_710119770c*>(self));
-    if (self->script.data != &g_unk_7101d47108->empty) {
+    if (self->script.data != &g_string_pool->empty) {
         CStrId script = self->script;
         if (!self->field_0x523 && !fn_7100deac04(g_unk_7101d47310) && !fn_7100deabe4(g_unk_7101d47310))
             fn_71010c0e70(ReadText(script), g_unk_7101d58d10.data, 0);

@@ -23,7 +23,7 @@ UnkHydrogigaEntry_b0166* fn_71005c4494(UnkHydrogigaTable_b0166* self, const base
                                        const UnkHydrogigaEntry_b0166& value) {
     if (self->count == self->capacity)
         ReserveHydrogigaKeyedTable(self, self->count + self->step);
-    using KeyId = base::UnkPooledStrId<g_unk_7101d47108>;
+    using KeyId = base::UnkPooledStrId<g_string_pool>;
     new (&self->keys[self->count]) KeyId(reinterpret_cast<const KeyId&>(key));
     new (&self->values[self->count]) UnkHydrogigaEntry_b0166(value);
     ++self->count;

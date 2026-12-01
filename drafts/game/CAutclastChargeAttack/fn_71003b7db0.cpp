@@ -11,7 +11,7 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkFxObject_ovb0041;
 
@@ -28,7 +28,7 @@ UnkFxPooledObject* fn_710104dc8c(UnkFxObjectPool* self);
 
 // A node of the manager's first map: a pool per file path.
 struct UnkFxPoolMapNode_l3b7db0 {
-    const UnkStringData* key;
+    const StringPoolEntry* key;
     UnkFxObjectPool* pool;  // 0x8
     u8 pad_0x10[0x10];
     UnkFxPoolMapNode_l3b7db0* next;  // 0x20
@@ -38,7 +38,7 @@ struct UnkFxListTag_l3b7db0;
 using UnkFxList_l3b7db0 = base::UnkSList<UnkFxListTag_l3b7db0>;
 using UnkFxListNode_l3b7db0 = UnkFxList_l3b7db0::Node;
 
-static inline UnkFxPoolMapNode_l3b7db0* FindPool(UnkChainedMap* map, const UnkStringData* key) {
+static inline UnkFxPoolMapNode_l3b7db0* FindPool(UnkChainedMap* map, const StringPoolEntry* key) {
     if (map->buckets.count == 0)
         return nullptr;
     u32 bucket = (key->hash[0] ^ key->hash[1]) % map->buckets.capacity;
@@ -89,7 +89,7 @@ static inline void Erase(UnkFxList_l3b7db0* list, UnkFxListNode_l3b7db0* node) {
 
 // Takes an object from the pool filed under `key`; null when the path has
 // no pool or the pool none to give.
-static inline UnkFxPooledObject* TakePooled(UnkModelManager* self, const UnkStringData* key, u32 mode) {
+static inline UnkFxPooledObject* TakePooled(UnkModelManager* self, const StringPoolEntry* key, u32 mode) {
     UnkFxPoolMapNode_l3b7db0* node = FindPool(&self->map_a, key);
     if (!node)
         return nullptr;

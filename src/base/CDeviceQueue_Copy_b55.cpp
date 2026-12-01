@@ -11,7 +11,7 @@ extern void* g_unk_7101a1ae58[];  // UnkDeviceList's vtable
 static __attribute__((always_inline)) void CopyConstruct(CDeviceQueue* dst, const CDeviceQueue* src) {
     *reinterpret_cast<void**>(dst) = reinterpret_cast<char*>(g_unk_7101a1adb0) + 0x10;
     dst->name.data = src->name.data;
-    if (&g_unk_7101d47108->empty != dst->name.data)
+    if (&g_string_pool->empty != dst->name.data)
         ++dst->name.data->ref_count;
     void** list_vtable = g_unk_7101a1ae58;
     asm("" : "+r"(list_vtable));

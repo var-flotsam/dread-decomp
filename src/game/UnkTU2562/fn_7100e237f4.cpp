@@ -26,7 +26,7 @@ struct UnkRecord_e237f4 {
     CRntVector<f32> alphas;                // 0x88
 
     UnkRecord_e237f4()
-        : id(g_unk_710162e2ed, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
+        : id(g_empty_text, true), field_0x8(false), offsets(0xf), scales(0xf), flags(0xf), alphas(0xf) {}
     ~UnkRecord_e237f4() {
         alphas.Free();
         flags.Free();

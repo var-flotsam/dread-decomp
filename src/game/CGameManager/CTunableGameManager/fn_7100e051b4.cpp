@@ -60,7 +60,7 @@ struct UnkCharClass_le051b4 {
 };
 
 // A file-path id built from a string's text (fn_710001a270).
-struct UnkStringPath_le051b4 : base::global::UnkFilePathStrIdBase {
+struct UnkStringPath_le051b4 : base::global::FilePathStrIdBase {
     explicit UnkStringPath_le051b4(const CRntString& text) { fn_710001a270(this, text, true); }
     ~UnkStringPath_le051b4() { reinterpret_cast<CFilePathStrId*>(this)->~CFilePathStrId(); }
     const CFilePathStrId& Path() const { return *reinterpret_cast<const CFilePathStrId*>(this); }

@@ -26,7 +26,7 @@ namespace CCameraRailComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(SCameraRail, "oCameraRail", 0x30, (Description, base::global::CRntString("CameraRail")), (SetRenderItemSelectionIdCall, true), (AfterElementDeserialization, CStrId("AfterRailDeserialization", true)));
-    DREAD_REFLECTED_FUNCTION_OF("AfterRailDeserialization", &base::reflection::TypeObject<void>::object, 0, fn_7100769f4c);
+    DREAD_REFLECTED_FUNCTION_OF("AfterRailDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_7100769f4c);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

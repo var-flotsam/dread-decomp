@@ -18,7 +18,7 @@ void fn_7101037664(UnkAudioPresetBank_b0192* self) {
         UnkPathIdList_b0192& list = self->items[index].first;
         for (u32 i = 0; i < list.count; ++i) {
             UnkPathNode_CEntity_2* path = reinterpret_cast<UnkPathNode_CEntity_2*>(&list.data[i]);
-            if (*reinterpret_cast<void**>(path) != &g_unk_7101d47200->empty)
+            if (*reinterpret_cast<void**>(path) != &g_file_path_pool->empty)
                 fn_710010808c(g_unk_7101d4d820, path);
         }
     }

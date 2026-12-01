@@ -120,7 +120,7 @@ static inline void NotifyListeners_laa1b08(UnkUsable_laa1b08* self) {
 bool fn_7100aa1b08(UnkUsable_laa1b08* self, UnkUser_laa1b08* user, const char* const* level) {
     if (!user)
         return false;
-    fn_7100000790("Scenario.OnLevelChangeUse", "s", *level ? *level : g_unk_710162e2ed);
+    fn_7100000790("Scenario.OnLevelChangeUse", "s", *level ? *level : g_empty_text);
     AssignRef(&self->user, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(user)));
     void* cutscene = fn_71004067a4(self->field_0x18);
     bool loaded = cutscene ? fn_71007a6d6c(static_cast<UnkCutsceneComponent_b53*>(cutscene)) : true;

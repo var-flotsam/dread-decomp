@@ -26,8 +26,9 @@ read it whole). Forks: `CONTRIBUTING.md`. The maintainer: `docs/maintaining.md`.
   no `fn_<addr>` or `Unk` name, no offset cast, typed members, no steering form. Two figures: *strict* (no
   placeholder anywhere) and *loose* (the function's own name, class and members are real; placeholder callees
   allowed). A generated family also needs a sampled read: 20 random functions per generator release, pass or
-  fail for the family. `tools/progress.py --quality` is the floor today; `--origin` reports who wrote what and
-  is no longer the metric. The headline figure (owner, 2026-11-23) is matching and clean in form: no steering
+  fail for the family; a generator's output may be read as sub-families defined by a mechanical rule
+  (`tools/refl_families.py`), each pass or fail on its own. `tools/progress.py --quality` is the floor today;
+  `--origin` reports who wrote what and is no longer the metric. The headline figure (owner, 2026-11-23) is matching and clean in form: no steering
   form, hand-written or from a generated family that passed its read; the named share is reported beside it.
 - **Proof tiers.** 1, *matching*: a byte match, tried first for every function. 2, *verified equivalent*: the
   difference is registers or instruction order only (`trymatch.py`'s `KIND` says registers) and

@@ -35,7 +35,7 @@
 #include "game/UnkMapData.h"
 
 using base::global::CStrId;
-using base::global::UnkStrIdBase;
+using base::global::StrIdBase;
 
 // A list of handles kept packed: the count and then the handles, from an offset that is only 4-aligned.
 struct __attribute__((packed)) UnkHandleList_ovb0203 {
@@ -146,7 +146,7 @@ struct UnkMapMenuController_ovb0203 {
     bool field_0x8e8;  // 0x8e8
     bool field_0x8e9;  // 0x8e9
     u8 pad_0x8ea[0x6];
-    base::global::UnkStringData** known_ids;  // 0x8f0
+    base::global::StringPoolEntry** known_ids;  // 0x8f0
     u32 known_count;  // 0x8f8
     u8 pad_0x8fc[0x2c];
     UnkMapMenuEntry_ovb0203* field_0x928;  // 0x928
@@ -211,7 +211,7 @@ void fn_7100b44ae4(UnkMapMenuController_ovb0203* self) {
     self->field_0x8e8 = true;
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727639d0);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_71727639d0), base::global::CStrId::Empty());
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71727cc990))
         fn_710006d11c(section, &qid.id, &self->field_0x8e8);
@@ -438,7 +438,7 @@ void fn_7100b46e10(UnkMapMenuStage_ovb0203* self, bool enter) {
     UnkMapMenuTarget2_ovb0203* menu = reinterpret_cast<UnkMapMenuTarget2_ovb0203*>(entry ? entry->controller : nullptr);
     fn_7100b43b30_flag(reinterpret_cast<UnkMapMenuController*>(menu), &self->id, 0);
     menu->field_0x4b4 = true;
-    if (self->id.data == &g_unk_7101d47108->empty)
+    if (self->id.data == &g_string_pool->empty)
         unk_gui::fn_7100eb7358(menu->field_0x618, 0, 1);
     self->timer = 2.0f;
     self->state = 2;
@@ -493,7 +493,7 @@ void fn_7100b42148(UnkMapMenuController_ovb0203* self, void* arg) {
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
     const CStrId& section_id = SectionId_ovb0203(0x1150);
     UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172759478);
-    if (qid.id.data == &g_unk_7101d47108->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172759478), base::global::CStrId::Empty());
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_710006d11c(section, &qid.id, &flag);
@@ -632,7 +632,7 @@ bool fn_7100b475d4(UnkMapMenuStage_ovb0203* self) {
     // keeps the compiler from assuming the menu exists
     asm("" : "+r"(menu));
     u64 count = menu->known_count;
-    base::global::UnkStringData** id = menu->known_ids;
+    base::global::StringPoolEntry** id = menu->known_ids;
     for (; count != 0; --count, ++id) {
         if (*id == menu->id.data) {
             UnkIdPair_b49 ids;
@@ -763,7 +763,7 @@ struct UnkMapMenuTail_ovb0203 {
 };
 struct UnkMapMenuTail2_ovb0203 {
     u8 pad_0x0[0x10a0];
-    base::global::UnkStringData* field_0x10a0;
+    base::global::StringPoolEntry* field_0x10a0;
 };
 
 void fn_7100b42ff0(void* obj, u32 a, u32 b) {
@@ -795,7 +795,7 @@ void fn_7100b42ff0(void* obj, u32 a, u32 b) {
         }
         if (b & 1) {
             UnkMapMenuTail2_ovb0203* tail = reinterpret_cast<UnkMapMenuTail2_ovb0203*>(self);
-            if (tail->field_0x10a0 != &g_unk_7101d47108->empty) {
+            if (tail->field_0x10a0 != &g_string_pool->empty) {
                 UnkRefObject_ovb0203* held = reinterpret_cast<UnkRefObject_ovb0203*>(tail->field_0x10a0);
                 ++held->field_0x44;
                 fn_71010c0e70(reinterpret_cast<const char*>(reinterpret_cast<UnkRefObject_ovb0203*>(tail->field_0x10a0)->target), "b", true);
