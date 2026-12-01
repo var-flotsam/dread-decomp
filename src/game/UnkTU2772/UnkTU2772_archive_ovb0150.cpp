@@ -4,6 +4,7 @@
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkItemRefs.h"
 
+#include "game/UnkAtkLoader.h"
 #include "game/UnkAtkWave_b0150.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
@@ -91,15 +92,6 @@ struct UnkAtkHeap_b0150 {
     virtual void vf_0x0() = 0;
     virtual void vf_0x8() = 0;
     virtual void* Alloc(u64 size) = 0;  // 0x10
-};
-
-struct UnkAtkLoader {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void Register(u32 file_id, void* data) = 0;  // 0x10
-    virtual void vf_0x18() = 0;
-    virtual void* Find(u32 file_id) = 0;  // 0x20
-    UnkAtkArchive* archive;  // 0x8
 };
 
 struct UnkAtkInfoFull_b0150 {

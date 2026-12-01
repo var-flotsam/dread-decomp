@@ -6,25 +6,8 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection.h"
+#include "game/UnkValuePairRef.h"
 #include "types.h"
-
-template <class X, class Y>
-struct UnkValuePairRef {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-};
 
 // The id pointers are moved bitwise (the original reloads the pair's state after them).
 __attribute__((always_inline)) static inline void MoveAssign(UnkStrIdTwoStep* self, UnkStrIdTwoStep* other) {

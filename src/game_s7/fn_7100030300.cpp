@@ -8,6 +8,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkIdNodeList.h"
 #include "game/UnkIdNode_0x10.h"
 #include "game/UnkIdNode_0x18.h"
 #include "game/UnkIdNode_0x30.h"
@@ -16,28 +17,6 @@
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// Pad: the bytes between the tail and the allocator.
-template <class Node, u32 Pad>
-struct UnkIdList {
-    u32 count;
-    Node* head;
-    Node* tail;
-    u8 unk_0x18[Pad];
-    base::IAllocator* allocator;
-
-    ~UnkIdList() {
-        for (Node* n = head; n;) {
-            Node* next = n->next;
-            n->id.~UnkStrIdTwoStep();
-            allocator->Free(n);
-            n = next;
-        }
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-};
 
 template <void** Vtable, class Node, u32 Pad>
 struct UnkIdListOwner {

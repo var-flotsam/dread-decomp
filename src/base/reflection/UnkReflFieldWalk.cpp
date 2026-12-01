@@ -14,6 +14,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkReflFieldObject.h"
+#include "game/UnkReflValueArg.h"
 #include "game/UnkTU85.h"
 #include "types.h"
 
@@ -73,12 +74,6 @@ struct UnkReflField {
     }
 };
 static_assert(sizeof(UnkReflField) == 0xb0, "UnkReflField layout");
-
-// The value argument fn_71000e7a80 takes, built from a reflected value by fn_71000a1710.
-struct UnkReflValueArg {
-    const CType* type;
-    void* ptr;
-};
 
 // Where a reflected value's data is: inline when it fits in 8 bytes, else through field_0x0.
 static inline void* UnkReflValueData(UnkReflValue* v) {

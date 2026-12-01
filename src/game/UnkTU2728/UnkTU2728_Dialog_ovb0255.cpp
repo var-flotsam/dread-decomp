@@ -34,6 +34,7 @@ static inline const UnkQualifiedId& Qid(UnkDialogDef& def) {
 struct UnkLanguage;
 struct UnkDialogText : UnkGuiText {
     ~UnkDialogText() { fn_7100066e44(this); }
+    const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
 };
 
 static inline UnkLanguage* Language() {
