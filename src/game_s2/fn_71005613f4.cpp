@@ -2,11 +2,10 @@
 // words, defaults 10, 1 and 15, and a pointer from fn_7100083990), the second one without
 // its first vtable.
 #include "base/global/CRntVector.h"
+#include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkPair.h"
 #include "game/UnkTU341.h"
 #include "types.h"
-
-extern void* g_unk_7101a48248[];
 
 struct UnkRecord_5613f4 {
     void** field_0x0;

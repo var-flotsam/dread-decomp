@@ -3,10 +3,9 @@
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/CChozoCommanderHypersparkAttack.h"
 #include "game/UnkRefObj.h"
 #include "types.h"
-
-extern void* g_unk_7101a358f8[];
 
 void fn_710042dfec(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];

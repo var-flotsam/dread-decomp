@@ -72,7 +72,7 @@ void fn_7100b8a134(UnkRecord120Table* self, u32 n) {
     if (void** old = self->keys) {
         void** dst = ids;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst)
-            __builtin_memcpy(dst, old, sizeof(void*));
+            *dst = *old;
         self->allocator->Free(self->keys);
     }
     self->values = records;

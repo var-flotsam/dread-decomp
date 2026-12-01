@@ -8,14 +8,15 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkEmmyNearPart_A3_b64;
+// Only its address is used here.
+struct UnkEmmyNearPart_A3_b64 {};
 bool fn_7100573918(UnkEmmyNearPart_A3_b64* self, const CVector2D* point, f32 a, f32 b);
 
 struct UnkEmmyNearAI_A3_b64 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x14780 - 0x38];
-    UnkEmmyNearPart_A3_b64* part() { return reinterpret_cast<UnkEmmyNearPart_A3_b64*>(reinterpret_cast<char*>(this) + 0x14780); }
+    UnkEmmyNearPart_A3_b64 field_0x14780;
 };
 
 static inline __attribute__((always_inline)) CVector3D Position_A3_b64(const UnkActor* a) {
@@ -40,5 +41,5 @@ bool fn_710054b06c(UnkEmmyNearAI_A3_b64* self, const CVector2D* point, f32 radiu
         if (dx * dx + dy * dy <= radius * radius)
             return true;
     }
-    return fn_7100573918(self->part(), point, 0.5f, 150.0f);
+    return fn_7100573918(&self->field_0x14780, point, 0.5f, 150.0f);
 }

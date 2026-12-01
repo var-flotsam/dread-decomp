@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
+#include "game/CAttack.h"
 
 using base::global::CStrId;
 
@@ -40,7 +41,6 @@ struct UnkGoliathXSlamAttack_b58a3 {
 };
 
 void fn_710058e67c(UnkGoliathXSlamAttack_b58a3* self);
-CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3* self, UnkActor* owner);
 
 static inline u64 Hash_b58a3(const CStrId& id) {
     return id.data->Key();

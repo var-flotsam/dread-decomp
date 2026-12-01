@@ -130,7 +130,6 @@ static inline void InitStrList_b43a1(UnkStrList30* list) {
 }
 
 using UnkSetupStrList = UnkStrList30;
-void fn_71000730a0(const char* str, const char* separators, UnkSetupStrList* out);
 // The out-of-line part kinds, declared as src/lifted/ defines them.
 u32 fn_7100414bec(char* part);
 u32 fn_71004157f4(char* part);

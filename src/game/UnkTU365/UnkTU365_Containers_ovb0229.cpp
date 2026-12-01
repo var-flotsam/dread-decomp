@@ -123,8 +123,6 @@ void fn_71002a6248(base::global::CRntVector<UnkNavRecord_ovb0229>* self, u32 ind
 
 // ---- The sorted point insert ----
 
-using UnkPoints_ovb0229 = UnkSortedList_ovb0229<UnkPoint_ovb0229>;
-using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
 using UnkIds_ovb0229 = UnkSortedList_ovb0229<s32>;
 
 struct UnkProjection_ovb0229 {
@@ -135,8 +133,6 @@ struct UnkProjection_ovb0229 {
     UnkVec2_ovb0229* origin;  // 0x20
 };
 
-void fn_71002a5fe8(UnkPoints_ovb0229* list, const UnkPoint_ovb0229* value, UnkPoints_ovb0229::Node* pos);
-void fn_71002a6124(UnkKeys_ovb0229* list, const u32* value, UnkKeys_ovb0229::Node* pos);
 void fn_71002a93e0(UnkIds_ovb0229* list, const s32* value, UnkIds_ovb0229::Node* pos);
 
 void fn_71002a8f58(UnkProjection_ovb0229* self, const UnkPoint_ovb0229* point, s32 id) {
