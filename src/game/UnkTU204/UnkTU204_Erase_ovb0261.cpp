@@ -40,7 +40,7 @@ struct UnkIdMap_b0261 {
 };
 
 UnkIdMapNode_b0261* fn_710016a024(UnkIdMap_b0261* self, const CStrId* key) {
-    const u32* h = reinterpret_cast<const u32*>(reinterpret_cast<const char*>(key->data) + 0x30);
+    const u32* h = reinterpret_cast<const u32*>(&key->data->string.key);
     UnkIdMapNode_b0261** bucket = self->At((h[0] ^ h[1]) % self->bucket_capacity);
     UnkIdMapNode_b0261* n = *bucket;
     if (!n)
