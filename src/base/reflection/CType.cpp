@@ -97,34 +97,24 @@ bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTyp
 extern base::reflection::CType* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
 using base::reflection::AttributeKey;
 
-// The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined).
-struct UnkReflAttrsInit {
-    void* values;
-    void* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-    void* field_0x28;
-    u32 field_0x30;
-};
+// The type's attribute container (CType+0x80), created on first use (fn_710009dd6c inlined): an empty
+// dictionary, no default type, and the attributes of a type.
 static inline base::reflection::Attributes* AttrsOf(base::reflection::CType* type) {
-    auto* attrs = reinterpret_cast<UnkReflAttrsInit*>(type->m_attributes);
+    base::reflection::Attributes* attrs = type->m_attributes;
     if (!attrs) {
-        attrs = static_cast<UnkReflAttrsInit*>(fn_71000839a0(0x38, 0x3e));
-        attrs->values = nullptr;
-        attrs->keys = nullptr;
-        attrs->count = 0;
-        attrs->capacity = 0;
-        attrs->step = 10;
-        attrs->flags = 0x3e;
-        attrs->allocator = GetDefaultAllocator();
-        attrs->field_0x28 = nullptr;
-        attrs->field_0x30 = 0;
-        type->m_attributes = reinterpret_cast<base::reflection::Attributes*>(attrs);
+        attrs = static_cast<base::reflection::Attributes*>(fn_71000839a0(0x38, 0x3e));
+        attrs->values.values = nullptr;
+        attrs->values.keys = nullptr;
+        attrs->values.count = 0;
+        attrs->values.capacity = 0;
+        attrs->values.step = 10;
+        attrs->values.flags = 0x3e;
+        attrs->values.allocator = GetDefaultAllocator();
+        attrs->default_type = nullptr;
+        attrs->target = base::reflection::EAttributeTarget::Type;
+        type->m_attributes = attrs;
     }
-    return reinterpret_cast<base::reflection::Attributes*>(attrs);
+    return attrs;
 }
 
 // Adds `type` to the front of the registry's list; in editor builds it is first marked "_EditorOnly".

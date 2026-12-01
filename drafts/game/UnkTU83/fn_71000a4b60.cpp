@@ -16,7 +16,7 @@ using base::reflection::CType;
 struct UnkVersionRegistry;
 struct UnkTreeNode_ovb0173;
 
-extern void* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
+extern base::reflection::CType* g_unk_7101d5bdc0;  // the registry's list of types (linked through CType+0x88)
 
 UnkFileCacheSetNode** fn_71000a5c1c(base::global::CRntVector<UnkFileCacheSetNode*>* self, u32 index);
 void fn_710009ea28(CType* type);
@@ -63,19 +63,18 @@ void fn_71000a4b60(UnkVersionRegistry* self_) {
     auto* self = reinterpret_cast<UnkTypeRegistry_l0a4b60*>(self_);
     CRntVector<CType*> roots(0xf);
     roots.Reserve(0x880);
-    for (CType* type = static_cast<CType*>(g_unk_7101d5bdc0); type; type = static_cast<CType*>(type->m_nextRegistered)) {
+    for (CType* type = g_unk_7101d5bdc0; type; type = type->m_nextRegistered) {
         {
             CStrId name = type->sName;
             AddType(&self->names, name, type);
         }
         if (const CType* parent = type->m_parent) {
-            void* derived = type;
-            const_cast<CType*>(parent)->m_derivedTypes.PushBack(derived);
+            const_cast<CType*>(parent)->m_derivedTypes.PushBack(type);
         } else {
             roots.PushBackCopy(type);
         }
     }
-    for (CType* type = static_cast<CType*>(g_unk_7101d5bdc0); type; type = static_cast<CType*>(type->m_nextRegistered))
+    for (CType* type = g_unk_7101d5bdc0; type; type = type->m_nextRegistered)
         fn_710009ea28(type);
     fn_71000a5e00(roots.data, roots.data + roots.count);
     for (CType** root = roots.data; root != roots.data + roots.count; ++root)
