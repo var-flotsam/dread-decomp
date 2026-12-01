@@ -58,7 +58,7 @@ void CScenario_MoveObjectFromList380ToList310(UnkScenarioLists_b52* self, void* 
 void fn_71011a2c40(UnkScenarioLists_b52* self, void* object);
 
 // Removes the first node holding `value` and frees it (as src/game/CScenario/CScenario_Lists_b52.cpp).
-static inline __attribute__((always_inline)) void Remove_ovb0032(UnkScenarioList_ovb0032& list, u64 value) {
+static inline void Remove_ovb0032(UnkScenarioList_ovb0032& list, u64 value) {
     UnkScenarioList_ovb0032::Node* node = list.head;
     for (; node; node = node->next) {
         if (node->value == value)
@@ -94,7 +94,7 @@ static inline __attribute__((always_inline)) void Remove_ovb0032(UnkScenarioList
     list.allocator->Free(node);
 }
 
-static inline __attribute__((always_inline)) s32 IndexOf_ovb0032(const UnkScenarioList_ovb0032& list, u64 value) {
+static inline s32 IndexOf_ovb0032(const UnkScenarioList_ovb0032& list, u64 value) {
     u32 i = 0;
     for (UnkScenarioList_ovb0032::Node* n = list.head; n; n = n->next, ++i)
         if (n->value == value)

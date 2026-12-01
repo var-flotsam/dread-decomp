@@ -234,7 +234,7 @@ struct UnkDoorOpen_b0251 {
     UnkDoorPart_b0251* parts;
     u32 part_count;
 
-    __attribute__((always_inline)) UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
+    UnkDoorNameValue_b0251* Find(const UnkProperty& property) {
         u64 index = 0;
         u32 n = count;
         if (n) {

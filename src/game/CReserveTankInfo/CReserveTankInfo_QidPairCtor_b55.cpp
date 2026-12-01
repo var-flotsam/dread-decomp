@@ -32,7 +32,7 @@ struct UnkQidPairBase_b55 {
     void** vtable;
     u8 pad_0x8[0x8];
 
-    __attribute__((always_inline)) UnkQidPairBase_b55() {
+    UnkQidPairBase_b55() {
         fn_7101043904(this);
         vtable = reinterpret_cast<void**>(g_unk_7101caa4d0) + 2;
     }
@@ -43,7 +43,7 @@ struct UnkQidPair_b55 : UnkQidPairBase_b55 {
     UnkQualifiedId first;
     UnkQualifiedId second;
 
-    __attribute__((always_inline)) UnkQidPair_b55(const UnkQualifiedId& a, const UnkQualifiedId& b)
+    UnkQidPair_b55(const UnkQualifiedId& a, const UnkQualifiedId& b)
         : first(a), second(b) {
         vtable = reinterpret_cast<void**>(Vtable) + 2;
     }

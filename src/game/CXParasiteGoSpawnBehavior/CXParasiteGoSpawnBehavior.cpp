@@ -11,7 +11,7 @@ struct UnkGoSpawnParams {
     } field_0x8;
     u8 field_0x20[0x8];
 
-    __attribute__((always_inline)) UnkGoSpawnParams& operator=(const UnkGoSpawnParams& other) {
+    UnkGoSpawnParams& operator=(const UnkGoSpawnParams& other) {
         if (this != &other) {
             field_0x8 = other.field_0x8;
             fn_7100246d70(field_0x20, other.field_0x20);

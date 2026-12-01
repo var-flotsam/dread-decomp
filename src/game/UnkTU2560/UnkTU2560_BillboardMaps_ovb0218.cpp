@@ -133,7 +133,7 @@ struct UnkBillboardManager_b218 {
 static_assert(sizeof(UnkBillboardManager_b218) == 0xe0, "manager layout");
 
 // A record list resized to n: new records are default-built, dropped ones destroyed.
-__attribute__((noinline)) void fn_7100e1d414(UnkRecordList_b218* list, u32 n) {
+void fn_7100e1d414(UnkRecordList_b218* list, u32 n) {
     if (list->count < n) {
         for (u32 i = list->count; i < n; ++i)
             new (&list->items[i]) UnkRecord_b218();
@@ -144,7 +144,7 @@ __attribute__((noinline)) void fn_7100e1d414(UnkRecordList_b218* list, u32 n) {
     list->count = n;
 }
 
-__attribute__((noinline)) void fn_7100e1d8d8(UnkRecord_b218* self, const UnkRecord_b218* other) {
+void fn_7100e1d8d8(UnkRecord_b218* self, const UnkRecord_b218* other) {
     new (self) UnkRecord_b218(*other);
 }
 
@@ -152,7 +152,7 @@ static inline u32 HashU64(u64 h) { return (u32)(h >> 32) ^ (u32)h; }
 
 // The node in the map whose key's hash is h, or null.
 template <class Node>
-static inline __attribute__((always_inline)) Node* FindByHash(UnkMap_b218<Node>* map, u64 h) {
+static inline Node* FindByHash(UnkMap_b218<Node>* map, u64 h) {
     if (map->bucket_count == 0)
         return nullptr;
     u32 index = HashU64(h) % map->bucket_capacity;
@@ -186,7 +186,7 @@ void* fn_7100e1cc70(void* self_, u64* outer) {
 }
 
 // Drops the references a drop node holds and clears it.
-__attribute__((noinline)) void fn_7100e1d328(UnkDropNode_b218* node) {
+void fn_7100e1d328(UnkDropNode_b218* node) {
     for (u64 i = 0; i < node->count; ++i)
         node->items[i].id.Reset();
     node->count = 0;
@@ -194,7 +194,7 @@ __attribute__((noinline)) void fn_7100e1d328(UnkDropNode_b218* node) {
 }
 
 // Destroys a billboard node: its elements, buffer and render item, and frees it.
-__attribute__((noinline)) void fn_7100e1d264(UnkMap_b218<UnkBillboardNode_b218>* map, UnkBillboardNode_b218* node) {
+void fn_7100e1d264(UnkMap_b218<UnkBillboardNode_b218>* map, UnkBillboardNode_b218* node) {
     if (!node)
         return;
     if (node->elements) {
@@ -276,7 +276,7 @@ static inline u32 HashId(const CStrId* id) {
 }
 
 // Adds a record node for `key` holding a copy of `list` to the front of its bucket and the end of the node list.
-__attribute__((noinline)) UnkRecordNode_b218* fn_7100e1d790(UnkMap_b218<UnkRecordNode_b218>* map, CStrId* key, UnkRecordList_b218* list) {
+UnkRecordNode_b218* fn_7100e1d790(UnkMap_b218<UnkRecordNode_b218>* map, CStrId* key, UnkRecordList_b218* list) {
     UnkRecordNode_b218** bucket = nullptr;
     if (map->bucket_count) {
         u32 index = HashId(key) % map->bucket_capacity;
@@ -335,7 +335,7 @@ void fn_7100e1cfec(void* self_, CStrId* key, UnkRecord_b218* record) {
 
 // Unlinks the node whose key hashes to `hash` from its bucket and from the node list; null when there is none.
 template <class Node>
-static inline __attribute__((always_inline)) Node* Unlink(UnkMap_b218<Node>* map, const u64* hash) {
+static inline Node* Unlink(UnkMap_b218<Node>* map, const u64* hash) {
     u32 index = HashU64(*hash) % map->bucket_capacity;
     Node** bucket = map->buckets + index;
     Node* n = *bucket;

@@ -24,7 +24,7 @@ struct UnkPoolSlot_ovb0224 {
 
 // The slot at the index, growing the array to hold it.
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) __attribute__((noinline)) UnkPoolSlot_ovb0224* fn_7100224910(base::global::CRntVector<UnkPoolSlot_ovb0224>* self, u32 index) {
+__attribute__((flatten)) UnkPoolSlot_ovb0224* fn_7100224910(base::global::CRntVector<UnkPoolSlot_ovb0224>* self, u32 index) {
     return &self->GrowAt(index);
 }
 

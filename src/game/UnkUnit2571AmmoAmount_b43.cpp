@@ -27,7 +27,7 @@ static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
 }
 
 template <class N>
-__attribute__((always_inline)) inline void GetF32(CBlackboard* set, const CStrId& section, const N& name, f32* out) {
+inline void GetF32(CBlackboard* set, const CStrId& section, const N& name, f32* out) {
     if (CBlackboard::CSection* s = fn_7101047270(set, section))
         fn_7100395b34(s, &name, out);
 }

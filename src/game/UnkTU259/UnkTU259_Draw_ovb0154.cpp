@@ -144,7 +144,7 @@ struct UnkDecalResourceMgr {
 };
 
 
-static inline __attribute__((always_inline)) void DestroyGroups(UnkSlotGroup_b0154 (&groups)[64]) {
+static inline void DestroyGroups(UnkSlotGroup_b0154 (&groups)[64]) {
     for (UnkSlotGroup_b0154* p = groups + 64; p != groups;) {
         --p;
         p->~UnkSlotGroup_b0154();

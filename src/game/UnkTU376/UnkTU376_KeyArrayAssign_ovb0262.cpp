@@ -12,7 +12,7 @@ struct UnkLinkKey_ovb0262j {
     ~UnkLinkKey_ovb0262j() { fn_71002874dc(this); }
 };
 
-__attribute__((flatten)) base::global::CRntVector<UnkLinkKey_ovb0262j>* fn_71002b5e8c(
+base::global::CRntVector<UnkLinkKey_ovb0262j>* fn_71002b5e8c(
     base::global::CRntVector<UnkLinkKey_ovb0262j>* self, const base::global::CRntVector<UnkLinkKey_ovb0262j>* other) {
     if (self != other) {
         self->Clear();

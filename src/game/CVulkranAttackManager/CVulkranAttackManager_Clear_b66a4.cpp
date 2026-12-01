@@ -42,7 +42,7 @@ struct UnkVulkranRefList_b66a4 {
     UnkNodeAllocator_b66a4v* allocator;  // 0x38
 };
 
-static inline __attribute__((always_inline)) void Release_b66a4v(UnkRefCounted_b66a4v* p) {
+static inline void Release_b66a4v(UnkRefCounted_b66a4v* p) {
     if (--p->ref_count == 0)
         p->vf_0x10();
 }

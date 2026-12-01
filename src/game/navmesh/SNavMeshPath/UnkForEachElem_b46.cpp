@@ -13,7 +13,7 @@ struct UnkNavElem_b46a1 {
 };
 
 template <u32 CountOffset>
-static inline __attribute__((always_inline)) void ForEach(char* self, void* arg) {
+static inline void ForEach(char* self, void* arg) {
     u32 count = *reinterpret_cast<u32*>(self + CountOffset);
     UnkNavElem_b46a1* it = reinterpret_cast<UnkNavElem_b46a1*>(self + CountOffset + 4);
     for (UnkNavElem_b46a1* end = it + count; it != end; ++it)

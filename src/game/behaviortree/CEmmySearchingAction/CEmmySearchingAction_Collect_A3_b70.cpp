@@ -40,8 +40,8 @@ void CollectRecordChildrenAcceptedByFilter(void* source, bool flag, u32 mode, ba
 void fn_71006fb09c(void* source, bool flag, u32 mode, base::global::CRntVector<void*>* out);
 
 template <void (*Query)(void*, bool, u32, base::global::CRntVector<void*>*)>
-static inline __attribute__((always_inline)) void Collect_A3_b70(UnkCollectOwner_A3_b70* self, bool flag, u32 mode,
-                                                                 UnkCollectList_A3_b70* list, void* vtable) {
+static inline void Collect_A3_b70(UnkCollectOwner_A3_b70* self, bool flag, u32 mode,
+                                  UnkCollectList_A3_b70* list, void* vtable) {
     UnkCollectNode_A3_b70** ends = &list->head;
     for (UnkCollectNode_A3_b70* node = ends[0]; node;) {
         UnkCollectNode_A3_b70* next = node->next;

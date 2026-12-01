@@ -21,7 +21,7 @@ struct UnkShelmitAI_b66a4 {
     u32 mode;  // 0x14780
 };
 
-static inline __attribute__((always_inline)) void* ArgPtr_b66a4(UnkReflValue* arg) {
+static inline void* ArgPtr_b66a4(UnkReflValue* arg) {
     if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
         return arg->data;
     return arg;

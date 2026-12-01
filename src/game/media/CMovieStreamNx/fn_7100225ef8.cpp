@@ -11,7 +11,7 @@ struct UnkRing_7100225ef8 {
     u64 count;
     T entries[N];
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (T* p = read; p != write;) {
             ++p;
             p = p == entries + N ? entries : p;
@@ -28,7 +28,7 @@ struct UnkLockedRing_7100225ef8 {
     u8 unk_0x20[Gap];
     UnkRing_7100225ef8<T, N> ring;
 
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         fn_710006691c(&mutex);
         ring.Clear();
         fn_7100066920(&mutex);

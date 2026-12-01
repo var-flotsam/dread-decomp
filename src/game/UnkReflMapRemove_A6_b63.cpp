@@ -18,7 +18,7 @@ struct UnkKeyData_A6_b63r {
 };
 
 template <u32 MapOffset, UnkStrIdToIdNode* (*Erase)(UnkStrIdToIdMap*, const CStrId*)>
-static inline __attribute__((always_inline)) UnkReflValue RemoveById_A6_b63(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue RemoveById_A6_b63(char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     asm("" ::: "memory");  // the object is read before the argument
     UnkReflValue* arg = args[0];

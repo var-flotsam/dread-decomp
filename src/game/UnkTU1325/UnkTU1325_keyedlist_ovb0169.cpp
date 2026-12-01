@@ -15,11 +15,11 @@ struct UnkInnerNode_b0169 {
 };
 
 struct UnkInnerList_b0169 : base::UnkVtableList<UnkInnerNode_b0169> {
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         vtable = reinterpret_cast<char*>(g_unk_7101a46040) + 0x10;
         Clear();
     }
-    __attribute__((always_inline)) void PushBack(const UnkInnerNode_b0169* src) {
+    void PushBack(const UnkInnerNode_b0169* src) {
         UnkInnerNode_b0169* n = static_cast<UnkInnerNode_b0169*>(allocator->Allocate(0x10, 8, flags));
         if (n) {
             n->value = src->value;
@@ -56,12 +56,12 @@ struct UnkTimedEntry_b0169 {
 struct UnkTimedNode_b0169 : UnkTimedEntry_b0169 {
     UnkTimedNode_b0169* next;  // 0x48
 
-    __attribute__((always_inline)) void Destroy(struct UnkTimedList_b0169* list);
+    void Destroy(struct UnkTimedList_b0169* list);
 };
 static_assert(sizeof(UnkTimedNode_b0169) == 0x50, "layout");
 
 struct UnkTimedList_b0169 : base::UnkVtableList<UnkTimedNode_b0169> {
-    __attribute__((always_inline)) void Clear() {
+    void Clear() {
         for (UnkTimedNode_b0169* n = head; n;) {
             UnkTimedNode_b0169* next = n->next;
             n->Destroy(this);
@@ -73,7 +73,7 @@ struct UnkTimedList_b0169 : base::UnkVtableList<UnkTimedNode_b0169> {
     }
 };
 
-__attribute__((always_inline)) void UnkTimedNode_b0169::Destroy(UnkTimedList_b0169* list) {
+void UnkTimedNode_b0169::Destroy(UnkTimedList_b0169* list) {
     inner.Destroy();
     id.Reset();
     list->allocator->Free(this);

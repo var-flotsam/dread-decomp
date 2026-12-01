@@ -99,7 +99,7 @@ struct UnkIter {
     UnkIterValue current;
 
     UnkIter(u32 index, UnkCallbackSetElem* element);
-    __attribute__((always_inline)) UnkIter& operator=(const UnkIter& other) {
+    inline UnkIter& operator=(const UnkIter& other) {
         if (this != &other) {
             index = other.index;
             element = other.element;
@@ -292,7 +292,7 @@ struct UnkSetElem_b0237 {
     UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
     const UnkErasedVector* List() const { return reinterpret_cast<const UnkErasedVector*>(&list_data); }
 
-    __attribute__((always_inline)) void Construct() {
+    void Construct() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         list_data = nullptr;
         list_count = 0;
@@ -318,7 +318,7 @@ struct UnkSetVector_b0237 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void GrowTo(u32 index) {
+    inline void GrowTo(u32 index) {
         if (growable && count <= index) {
             u32 n = capacity;
             if (n <= index && step != 0)

@@ -28,8 +28,8 @@ struct UnkLongStringFlatMap_A6_b74 {
     }
 };
 
-static inline __attribute__((always_inline)) void Set_A6_b74(UnkLongStringFlatMap_A6_b74* self, const u32* key,
-                                                             const UnkLongString_A6_b74* value) {
+static inline void Set_A6_b74(UnkLongStringFlatMap_A6_b74* self, const u32* key,
+                              const UnkLongString_A6_b74* value) {
     UnkLongString_A6_b74* dst = self->Find(key);
     if (dst != self->End())
         dst->Assign(value);

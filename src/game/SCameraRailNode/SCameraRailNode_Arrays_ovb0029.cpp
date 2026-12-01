@@ -400,7 +400,7 @@ struct UnkWordPairVector_b29 {
     u32 flags;
     IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reserve(u32 n) {
+    void Reserve(u32 n) {
         if (capacity >= n)
             return;
         UnkWordPair_b29* p =
@@ -416,7 +416,7 @@ struct UnkWordPairVector_b29 {
         capacity = n;
     }
 
-    __attribute__((always_inline)) u32 GrownCapacity() const {
+    u32 GrownCapacity() const {
         u32 n = capacity;
         if (n <= count && step != 0)
             n = (count / step + 1) * step;
@@ -447,7 +447,7 @@ struct UnkWordPairVector_b29 {
         ++count;
     }
 
-    __attribute__((always_inline)) void PushBack(const UnkWordPair_b29& value) {
+    inline void PushBack(const UnkWordPair_b29& value) {
         u32 n = capacity;
         if (n <= count && step != 0)
             n = (count / step + 1) * step;

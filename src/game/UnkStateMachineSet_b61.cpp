@@ -155,7 +155,7 @@ void fn_7100fdb8b8(UnkSmDelayedOwner_b61& self, void* /*a*/, void* /*b*/) {
 // calls it as its base.
 struct UnkParent;
 
-__attribute__((noinline)) void fn_7100a9f1f8(UnkSmOwner_b61<0x100>* self) {
+void fn_7100a9f1f8(UnkSmOwner_b61<0x100>* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
     RequestState_b61<7, 8>(&self->machine, 1);
 }

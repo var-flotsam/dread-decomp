@@ -32,7 +32,7 @@ struct UnkDispatcher {
 };
 
 template <s32 (UnkHandler::*Handle)(UnkEvent_d35cfc*)>
-__attribute__((always_inline)) static inline s32 Dispatch(UnkDispatcher* self, UnkEvent_d35cfc* event) {
+static inline s32 Dispatch(UnkDispatcher* self, UnkEvent_d35cfc* event) {
     self->busy = true;
     s32 result = 0;
     for (UnkHandlerNode* node = self->head; node; node = node->next) {

@@ -29,7 +29,7 @@ struct UnkRecordsVariant_b55 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.items.Free();

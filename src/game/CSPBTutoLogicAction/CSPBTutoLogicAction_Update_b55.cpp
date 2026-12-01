@@ -59,8 +59,8 @@ struct UnkMlogMessage_b55 {
     base::global::CStrId text;
     base::global::CRntVector<base::UnkStrIdMember> args;
 
-    __attribute__((always_inline)) UnkMlogMessage_b55(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
-    __attribute__((always_inline)) ~UnkMlogMessage_b55() { args.Free(); }
+    UnkMlogMessage_b55(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
+    inline ~UnkMlogMessage_b55() { args.Free(); }
 };
 
 struct UnkSPBTutoAction_b55 {

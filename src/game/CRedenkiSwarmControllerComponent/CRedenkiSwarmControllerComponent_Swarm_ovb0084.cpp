@@ -74,8 +74,8 @@ struct UnkRedenkiSubLists_ovb0084 {
 void fn_710065b1b0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065b2f0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 
-static inline __attribute__((always_inline)) void ResizeLists(UnkRedenkiSubLists_ovb0084* lists, u32 n,
-                                                              void (*grow)(UnkRedenkiSubLists_ovb0084*, u32)) {
+static inline void ResizeLists(UnkRedenkiSubLists_ovb0084* lists, u32 n,
+                               void (*grow)(UnkRedenkiSubLists_ovb0084*, u32)) {
     if (lists->count < n) {
         grow(lists, n);
     } else if (lists->count > n) {
@@ -95,7 +95,7 @@ struct UnkRedenkiFlagArray_Reset_ovb0084 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
+    void Reallocate(u32 new_capacity) {
         bool* p = static_cast<bool*>(allocator->Allocate(new_capacity, 8, flags));
         if (data) {
             __builtin_memcpy(p, data, count);
@@ -105,7 +105,7 @@ struct UnkRedenkiFlagArray_Reset_ovb0084 {
         capacity = new_capacity;
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (count < n) {
             if (capacity < n)
                 Reallocate(n);
@@ -575,7 +575,7 @@ struct UnkRedenkiFlagArray_Attack_ovb0084 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
+    void Reallocate(u32 new_capacity) {
         bool* p = static_cast<bool*>(allocator->Allocate(new_capacity, 8, flags));
         if (data) {
             __builtin_memcpy(p, data, count);
@@ -585,14 +585,14 @@ struct UnkRedenkiFlagArray_Attack_ovb0084 {
         capacity = new_capacity;
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (capacity < n)
             Reallocate(n);
         __builtin_memset(data + count, 0, n - count);
         count = n;
     }
 
-    __attribute__((always_inline)) void SetAt(u32 index, bool value) {
+    inline void SetAt(u32 index, bool value) {
         if (growable && count <= index) {
             if (capacity <= index && step != 0) {
                 u32 grown = (index / step + 1) * step;
@@ -896,7 +896,7 @@ struct UnkRedenkiCellArray_ovb0084 {
     u32 flags;
     base::IAllocator* allocator;
 
-    __attribute__((always_inline)) void Reallocate(u32 new_capacity) {
+    void Reallocate(u32 new_capacity) {
         UnkRedenkiCell_ovb0084* p = static_cast<UnkRedenkiCell_ovb0084*>(
             allocator->Allocate((u64)new_capacity * sizeof(UnkRedenkiCell_ovb0084), 8, flags));
         if (data) {
@@ -910,7 +910,7 @@ struct UnkRedenkiCellArray_ovb0084 {
         capacity = new_capacity;
     }
 
-    __attribute__((always_inline)) void Resize(u32 n) {
+    void Resize(u32 n) {
         if (capacity < n)
             Reallocate(n);
         for (u32 i = count; i < n; i++)

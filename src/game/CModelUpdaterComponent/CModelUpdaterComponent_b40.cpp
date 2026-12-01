@@ -14,7 +14,7 @@ using base::reflection::UnkReflValue;
 using base::math::CVector3D;
 
 template <u32 Offset>
-static inline __attribute__((always_inline)) UnkReflValue ReadVector_b40a3(char* obj, UnkReflValue* const* args) {
+static inline UnkReflValue ReadVector_b40a3(char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
     void* stream;

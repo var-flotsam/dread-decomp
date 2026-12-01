@@ -117,7 +117,7 @@ void* fn_7100defcec(UnkGameManager* self) {
     return target ? target->field_0x248 : nullptr;
 }
 
-__attribute__((always_inline)) static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
+inline static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
     if (count) {
         UnkGameManagerNode** bucket = buckets + (((u32)(id >> 32) ^ (u32)id) % capacity);
         if (bucket) {

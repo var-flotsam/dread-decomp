@@ -35,7 +35,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 template <class Vec, StringPool** Pool, bool AtCount>
-__attribute__((always_inline)) inline void Finish(Vec* self, const base::UnkPooledString* value, u32 index) {
+inline void Finish(Vec* self, const base::UnkPooledString* value, u32 index) {
     auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
     StringPoolEntry** slot = *data;
     slot += AtCount ? self->count : index;
@@ -47,7 +47,7 @@ __attribute__((always_inline)) inline void Finish(Vec* self, const base::UnkPool
 }
 
 template <class Vec, StringPool** Pool, void (*ReserveFn)(Vec*, u32)>
-__attribute__((always_inline)) inline void InsertCopy(Vec* self, const base::UnkPooledString* value, u32 index) {
+inline void InsertCopy(Vec* self, const base::UnkPooledString* value, u32 index) {
     auto** data = reinterpret_cast<StringPoolEntry***>(&self->data);
     u32 n = self->count;
     u32 cap = self->capacity;
@@ -167,7 +167,7 @@ struct UnkWord_b0174 {
     UnkWord_b0174(UnkWord_b0174&& o) { v = o.v; }
 };
 
-__attribute__((flatten)) void fn_71000cf1fc(base::global::CRntVector<UnkWord_b0174>* self, const base::global::CRntVector<UnkWord_b0174>* other) {
+void fn_71000cf1fc(base::global::CRntVector<UnkWord_b0174>* self, const base::global::CRntVector<UnkWord_b0174>* other) {
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;
@@ -340,7 +340,7 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
 // store: the original reloads the count after it), released in two steps.
 template <base::global::StringPool*& Pool>
 struct UnkMovedId_b0174 : base::global::StrIdBase {
-    __attribute__((always_inline)) UnkMovedId_b0174(UnkMovedId_b0174&& other) : StrIdBase(other) {
+    UnkMovedId_b0174(UnkMovedId_b0174&& other) : StrIdBase(other) {
         base::global::StringPoolEntry* empty = &Pool->empty;
         other.data = empty;
     }
@@ -419,7 +419,7 @@ struct UnkIdRefPair_b0174 {
 
 // Copy-assignment of an id over `Pool` (retain the new one, release the old one).
 template <StringPool*& Pool>
-__attribute__((always_inline)) inline void AssignId(StringPoolEntry** dst, StringPoolEntry** src) {
+inline void AssignId(StringPoolEntry** dst, StringPoolEntry** src) {
     if (*dst != *src) {
         StringPoolEntry* d = *src;
         StringPool* pool = Pool;
@@ -507,7 +507,7 @@ namespace {
 
 typedef base::global::CRntVector<UnkVec3f> Vec3Vector_b0174;
 
-__attribute__((always_inline)) inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
+inline inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
     UnkVec3f* p = static_cast<UnkVec3f*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, self->flags));
     if (self->data) {
         UnkVec3f* src = self->data;
@@ -597,7 +597,7 @@ static_assert(sizeof(UnkVersionRegistryLayout_b0174) == 0x1a8, "layout");
 static_assert(__builtin_offsetof(UnkVersionRegistryLayout_b0174, set_b) == 0xe8, "layout");
 
 // A file cache set as the registry's constructor builds it.
-__attribute__((always_inline)) static inline void InitSet(UnkFileCacheSet* s) {
+inline static inline void InitSet(UnkFileCacheSet* s) {
     s->buckets.count = 0;
     s->buckets.capacity = 0;
     s->buckets.data = nullptr;

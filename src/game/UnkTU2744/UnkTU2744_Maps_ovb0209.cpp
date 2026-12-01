@@ -143,7 +143,7 @@ UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key
 }
 
 // The node's destructor, released through its members.
-__attribute__((noinline)) void fn_71011bbe4c(UnkGuiTextNode_b0209* self) {
+void fn_71011bbe4c(UnkGuiTextNode_b0209* self) {
     self->~TNode();
 }
 
@@ -230,7 +230,7 @@ static inline UnkRegistry_0x70* Registry() {
         USE_FN(reinterpret_cast<UnkGuiRoot*>(self), reinterpret_cast<const UnkStrPair_0x10*>(&key));            \
     }
 
-__attribute__((noinline)) void fn_71011b8d10(void* self, const char* const* name) {
+void fn_71011b8d10(void* self, const char* const* name) {
     REG_BODY(fn_71011b8a80, fn_71011b8dc4)
 }
 
