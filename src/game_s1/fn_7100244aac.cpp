@@ -36,7 +36,7 @@ struct UnkHandlesHolder {
 
 static inline UnkWeakTarget* Target(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-static inline __attribute__((always_inline)) bool Equal(UnkHandlesHolder* self, UnkHandlesHolder* other) {
+static inline bool Equal(UnkHandlesHolder* self, UnkHandlesHolder* other) {
     base::UnkPooledString& x = self->Id();
     base::UnkPooledString& y = other->Id();
     if (x.data != y.data)

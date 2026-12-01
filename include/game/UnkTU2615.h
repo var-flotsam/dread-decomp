@@ -5,3 +5,4 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern void* g_unk_71729efa48;
+void fn_7100fb790c(void* self);

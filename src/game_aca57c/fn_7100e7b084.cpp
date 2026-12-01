@@ -34,7 +34,7 @@ struct UnkString200IterValue {
     };
     s32 state;
 
-    __attribute__((always_inline)) UnkString200IterValue(UnkString200IterValue&& other) {
+    UnkString200IterValue(UnkString200IterValue&& other) {
         state = 0;
         if (other.state == 1) {
             state = 1;
@@ -64,7 +64,7 @@ struct UnkTextBuffer200 {
     u32 length;
     char data[0x200];
 
-    __attribute__((always_inline)) UnkTextBuffer200() {
+    UnkTextBuffer200() {
         length = 0;
         vtable = g_unk_7101a1b958 + 2;
         __builtin_memset(data, 0, sizeof(data));
@@ -115,7 +115,7 @@ using UnkString40 = UnkBufferString<0x40, g_unk_7101a1b678>;
 struct UnkWord_e7b084 {
     u32 value;
 
-    __attribute__((always_inline)) UnkWord_e7b084(const UnkWord_e7b084& other) { __builtin_memcpy(this, &other, 4); }
+    UnkWord_e7b084(const UnkWord_e7b084& other) { __builtin_memcpy(this, &other, 4); }
 };
 
 // Copied as a 0x14-byte block.
@@ -124,7 +124,7 @@ struct UnkWords5 {
     u64 field_0x8;
     u32 field_0x10;
 
-    __attribute__((always_inline)) UnkWords5(const UnkWords5& other) { __builtin_memcpy(this, &other, 0x14); }
+    UnkWords5(const UnkWords5& other) { __builtin_memcpy(this, &other, 0x14); }
 };
 
 template <class Id>
@@ -158,7 +158,7 @@ struct UnkString200Array {
     u32 flags;
     void* allocator;
 
-    __attribute__((always_inline)) UnkString200Array(const UnkString200Array& other);
+    UnkString200Array(const UnkString200Array& other);
 };
 
 void fn_7100e7bc3c(UnkString200Array* self, u32 capacity);
@@ -252,7 +252,7 @@ struct UnkIdTable {
 
 
 template <class Value, class Ref>
-__attribute__((always_inline)) static inline Value* Insert(UnkIdTable<Value>* self, const CStrId* key, Ref value) {
+static inline Value* Insert(UnkIdTable<Value>* self, const CStrId* key, Ref value) {
     if (self->count == self->capacity)
         fn_7100e6f940(self, self->step + self->count);
     new (self->keys + self->count) CStrId(*key);

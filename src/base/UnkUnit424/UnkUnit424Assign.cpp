@@ -8,7 +8,7 @@ struct UnkUnit424Value {
     u32 words[7];
 };
 
-__attribute__((always_inline)) inline UnkUnit424Value* Assign(UnkUnit424Value* dst, const UnkUnit424Value* src) {
+inline inline UnkUnit424Value* Assign(UnkUnit424Value* dst, const UnkUnit424Value* src) {
     if (dst != src)
         *dst = *src;
     return dst;

@@ -46,7 +46,7 @@ struct UnkShapeTarget_A3_b70 {
 };
 
 template <class Point>
-__attribute__((always_inline)) inline bool CentralShapeTest_A3_b70(Point point) {
+inline bool CentralShapeTest_A3_b70(Point point) {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
         reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));

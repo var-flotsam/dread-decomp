@@ -13,7 +13,7 @@ struct UnkOwnedObject_b55 {
     u64 field_0x0;
     UnkNamedIds* owned;
 
-    __attribute__((always_inline)) void Destroy() {
+    void Destroy() {
         UnkNamedIds* p = owned;
         owned = nullptr;
         if (p) {
@@ -33,7 +33,7 @@ struct UnkOwnedVariant_b55 {
     };
     s32 state;
 
-    __attribute__((always_inline)) void Reset() {
+    void Reset() {
         switch (state) {
         case 1:
             object.Destroy();
@@ -45,7 +45,7 @@ struct UnkOwnedVariant_b55 {
         }
     }
 
-    __attribute__((always_inline)) void SetPair(void* first, void* second) {
+    void SetPair(void* first, void* second) {
         s32* p = &state;
         switch (*p) {
         case 1:
@@ -68,7 +68,7 @@ struct UnkOwnedIter_b55 {
     void* current;
     UnkOwnedVariant_b55 variant;
 
-    __attribute__((always_inline)) void Sync() {
+    inline void Sync() {
         void* c = current;
         if (c)
             variant.SetPair(this, c);

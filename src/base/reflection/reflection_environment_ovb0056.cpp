@@ -218,7 +218,7 @@ struct UnkPathGroupVec_ovb56 {
 };
 
 // Shrinks the array to `n`, releasing the entries of every dropped group.
-__attribute__((noinline)) void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
+void fn_7100d90460(UnkRecord50Vec_b56* vec, u32 n) {
     UnkPathGroupVec_ovb56* self = reinterpret_cast<UnkPathGroupVec_ovb56*>(vec);
     for (u64 i = n; i < self->count; ++i) {
         UnkPathGroup_ovb56* group = &self->data[i];

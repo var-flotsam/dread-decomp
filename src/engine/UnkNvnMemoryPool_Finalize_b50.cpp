@@ -16,7 +16,7 @@ static_assert(sizeof(UnkNvnMemoryPool) == 0x120, "UnkNvnMemoryPool placeholder l
 // The NVN entry points are called through inline wrappers (as UnkNvnMemoryPool.cpp's), so the
 // arguments are evaluated before the pointer is loaded.
 template <class R, class... A, class... B>
-__attribute__((always_inline)) static inline R Call(R (*&fn)(A...), B... args) {
+static inline R Call(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 

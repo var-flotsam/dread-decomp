@@ -35,7 +35,7 @@ struct UnkUnit296Table : UnkUnit296TableBase {
 };
 
 template <typename Table>
-__attribute__((always_inline)) static inline bool Detach(Table* self, UnkUnit296Item* item) {
+static inline bool Detach(Table* self, UnkUnit296Item* item) {
     s32 slot = item->slot;
     if (slot < 0 || item->owner != self->owner)
         return false;
