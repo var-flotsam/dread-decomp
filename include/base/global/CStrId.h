@@ -336,9 +336,9 @@ inline base::global::CStrId::CStrId(const CRntString& str, bool flag) : StrIdBas
 
 // The global empty string id: a guarded static that unit 0's initializer (fn_7100001390) builds
 // from no string, so it holds the pool's empty entry; its destructor is fn_710000051c. Default
-// ids are copied from it and ids are compared with it. The name is inferred; the label is the
-// original's object, by address (other sources still name it so).
-extern base::global::CStrId g_empty_str_id asm("g_unk_7101d470e0");
-// The same object under its address name, for the sources that still use it.
+// ids are copied from it and ids are compared with it. Declared by its address name, which many
+// sources (and the generated clones) still use; g_empty_str_id is the inferred name, a reference
+// to the same object (a use of the reference is a use of the object, so code is unchanged).
 extern base::global::CStrId g_unk_7101d470e0;
+inline constexpr base::global::CStrId& g_empty_str_id = g_unk_7101d470e0;
 inline base::global::CStrId& base::global::CStrId::Empty() { return g_empty_str_id; }
