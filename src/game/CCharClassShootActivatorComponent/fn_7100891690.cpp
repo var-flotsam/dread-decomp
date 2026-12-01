@@ -6,6 +6,7 @@
 #include "game/CCharClassShootActivatorComponent.h"
 #include "game/CItemLifeComponent.h"
 #include "game/UnkShootTunable_ovb0126.h"
+#include "game/UnkSoundHandle_ovb0126.h"
 #include "game/UnkSoundRef_ovb0126.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
@@ -18,14 +19,6 @@ struct UnkStrIdPathPair;
 
 struct UnkSoundHandle;
 struct UnkEntityWithSound;
-
-struct UnkSoundHandle_ovb0126 {
-    UnkSoundRef_ovb0126* ref;
-    s64 serial;
-
-    bool Playing() const { return ref && ref->serial == serial && serial != -1 && ref->sound; }
-    UnkInterp_7100105d34* Get() const { return ref && ref->serial == serial && serial != -1 ? ref->sound : nullptr; }
-};
 
 struct UnkShootActivator_ovb0126;
 struct UnkShootActivatorVtable_ovb0126 {
