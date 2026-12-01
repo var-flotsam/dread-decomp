@@ -58,6 +58,30 @@ class Entry(unittest.TestCase):
         self.assertEqual(journal_sync.entry(9, "Fix", "2026-11-16", ""), "**Fix (#9, 2026-11-16).**")
 
 
+class Limit(unittest.TestCase):
+    def test_a_short_description_is_kept_whole(self):
+        self.assertEqual(journal_sync.shorten("one\ntwo", 5, limit=100), "one\ntwo")
+
+    def test_a_long_description_is_cut_at_a_line_and_names_its_pull_request(self):
+        text = "\n".join(f"| `0x71{i:08x}` | `CFoo_Name{i}` | reads iCount |" for i in range(2000))
+        out = journal_sync.shorten(text, 812, limit=20_000)
+        head, tail = out.rsplit("\n\n", 1)
+        self.assertEqual(tail, "(The rest of this description is in pull request #812.)")
+        self.assertLessEqual(len(head.encode("utf-8")), 20_000)
+        self.assertTrue(text.startswith(head + "\n"))        # whole lines only
+        self.assertTrue(head.endswith("reads iCount |"))
+
+    def test_a_cut_never_splits_a_character(self):
+        out = journal_sync.shorten("é" * 50, 3, limit=11)    # 2 bytes each: 5 fit, the sixth would be split
+        self.assertTrue(out.startswith("ééééé\n\n("))
+
+    def test_the_entry_uses_the_limit(self):
+        body = "## What this changes\n\n" + "\n".join("line %d" % i for i in range(100)) + "\n"
+        e = journal_sync.entry(9, "Names", "2026-12-01", body, limit=60)
+        self.assertTrue(e.startswith("**Names (#9, 2026-12-01).**\n\nline 0\n"))
+        self.assertTrue(e.endswith("in pull request #9.)"))
+
+
 class Insert(unittest.TestCase):
     JOURNAL = (f"# Journal\n\n## Session log (newest first)\n\n<!-- journal_sync: through {SHA_A} -->\n\n"
                "**Older entry.** Text.\n")

@@ -43,7 +43,7 @@ static inline base::UnkStrIdMemberOf<Pool>* AssignFromHolder(base::UnkStrIdMembe
     return self;
 }
 
-base::UnkStrIdMemberOf<g_file_path_pool>* AssignFilePathStrIdFromRefCountedStringHandle(base::UnkStrIdMemberOf<g_file_path_pool>* self,
+base::UnkStrIdMemberOf<g_file_path_pool>* fn_71000cce60(base::UnkStrIdMemberOf<g_file_path_pool>* self,
                                                          UnkStringHolderA1** holder) {
     return AssignFromHolder(self, holder);
 }

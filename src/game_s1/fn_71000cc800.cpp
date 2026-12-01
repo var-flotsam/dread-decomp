@@ -44,6 +44,6 @@ base::UnkStrIdMember* fn_71000ccca8(base::UnkStrIdMember* self, const CRntString
     return AssignFromString(self, str);
 }
 
-base::UnkStrIdMember* AssignDefaultPoolStrIdFromRntString(base::UnkStrIdMember* self, const CRntString* str) {
+base::UnkStrIdMember* fn_71000ccd84(base::UnkStrIdMember* self, const CRntString* str) {
     return AssignFromString(self, str);
 }

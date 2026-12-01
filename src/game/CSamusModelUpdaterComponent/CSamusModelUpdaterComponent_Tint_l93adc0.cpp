@@ -56,7 +56,7 @@ static inline f32 SetOpacity(CColor4F* c) {
     return sum;
 }
 
-void fn_710093adc0(base::reflection::UnkReflObject* comp, const void* a, const void*, f32 time) {
+void fn_710093adc0(base::reflection::ReflectedObject* comp, const void* a, const void*, f32 time) {
     UnkTintComponent_l93adc0* self = reinterpret_cast<UnkTintComponent_l93adc0*>(comp);
     const CColor4F* colour = static_cast<const CColor4F*>(a);
     UnkObject* model = self->actor->model;

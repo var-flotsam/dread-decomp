@@ -16,7 +16,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkMapCallback_ovb0090;
 struct UnkGuiComposition_ovb0090;
@@ -38,7 +38,7 @@ struct UnkCopySlotCallback_ovb0131 {
 
 struct UnkCopySlotMenu_ovb0131 {
     u8 unk_0x0[0x540];
-    UnkReflObject* popup;  // 0x540
+    ReflectedObject* popup;  // 0x540
 };
 
 struct UnkCopySlotPopUp_lafb024 {
@@ -70,15 +70,15 @@ struct UnkSaveScreen_lafb024 {
     }
 };
 
-static inline UnkReflObject* MainMenu() {
-    UnkReflObject* menu = fn_7100e033a8(g_unk_7101d47310);
-    if (menu && fn_710009d50c(menu->vf_0x0(), fn_7100b34230()))
+static inline ReflectedObject* MainMenu() {
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (menu && fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()))
         return menu;
     return nullptr;
 }
 
 void fn_7100afb024(UnkCopySlotButton_ovb0131* self) {
-    UnkReflObject* menu = MainMenu();
+    ReflectedObject* menu = MainMenu();
     if (menu)
         fn_71011cf2a4(reinterpret_cast<UnkGuiDisplayObject*>(menu), false);
     s8 slot = self->target_slot;
@@ -101,8 +101,8 @@ void fn_7100afb024(UnkCopySlotButton_ovb0131* self) {
         return;
     }
     // The main menu is not checked again here.
-    UnkReflObject* popup = reinterpret_cast<UnkCopySlotMenu_ovb0131*>(menu)->popup;
-    if (!popup || !fn_710009d50c(popup->vf_0x0(), fn_7100b5e368()))
+    ReflectedObject* popup = reinterpret_cast<UnkCopySlotMenu_ovb0131*>(menu)->popup;
+    if (!popup || !fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     reinterpret_cast<UnkCopySlotPopUp_lafb024*>(popup)->asking = true;
     alignas(8) u8 prompt_storage[sizeof(CRntString)];

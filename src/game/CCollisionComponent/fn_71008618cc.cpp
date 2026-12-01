@@ -11,11 +11,11 @@
 #include "types.h"
 
 using base::reflection::CClass;
-using base::reflection::UnkReflObject;
+using base::reflection::ReflectedObject;
 
 struct UnkTracker_71008618cc;
-void fn_7100d59994(UnkTracker_71008618cc* self, UnkReflObject* collider);
-void fn_7100d5a304(UnkTracker_71008618cc* self, UnkReflObject* group);
+void fn_7100d59994(UnkTracker_71008618cc* self, ReflectedObject* collider);
+void fn_7100d5a304(UnkTracker_71008618cc* self, ReflectedObject* group);
 
 struct UnkStruct_71008618cc;
 struct UnkVtbl_71008618cc {
@@ -28,7 +28,7 @@ struct UnkStruct_71008618cc {
     u8 unk_0x8[0x40];
     base::global::CRntVector<UnkCollisionRecord> records;
     u8 unk_0x70[0x28];
-    base::global::CRntVector<UnkReflObject*> objects;
+    base::global::CRntVector<ReflectedObject*> objects;
     u8 unk_0xc0[8];
     bool registered;  // 0xc8
 };
@@ -47,14 +47,14 @@ void fn_71008618cc(UnkStruct_71008618cc* self) {
         self->vtbl->vf_0x170(self, &record, true);
     }
     for (u32 i = 0; i < self->objects.count; ++i) {
-        UnkReflObject* obj = fn_7100862088(&self->objects, i);
-        if (fn_710009d52c(obj->vf_0x0(), fn_7100d454fc())) {
-            UnkReflObject* group =
-                obj ? (fn_710009d50c(obj->vf_0x0(), fn_7100d454fc()) ? obj : nullptr) : nullptr;
+        ReflectedObject* obj = fn_7100862088(&self->objects, i);
+        if (fn_710009d52c(obj->refl_GetDynamicClass(), fn_7100d454fc())) {
+            ReflectedObject* group =
+                obj ? (fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100d454fc()) ? obj : nullptr) : nullptr;
             fn_7100d5a304(tracker, group);
         } else {
-            UnkReflObject* collider =
-                obj ? (fn_710009d50c(obj->vf_0x0(), fn_7100d361c0()) ? obj : nullptr) : nullptr;
+            ReflectedObject* collider =
+                obj ? (fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100d361c0()) ? obj : nullptr) : nullptr;
             fn_7100d59994(tracker, collider);
         }
     }
