@@ -18,7 +18,7 @@ static inline UnkAtkEmitter_b0147* ItemOf(UnkAtkListLink_b0148* link) {
     return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - 0x288);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(functional): Control flow differs from the original (a branch to another place); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710122f3f0(UnkAtkChannelOwner_b0148* self) {
     UnkAtkListLink_b0148* head = &self->list;
     for (UnkAtkListLink_b0148* it = head->next; head != it;) {

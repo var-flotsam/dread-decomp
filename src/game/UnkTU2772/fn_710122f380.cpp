@@ -15,7 +15,7 @@ static inline UnkAtkEmitter_b0147* EmitterOf(UnkAtkLink_b0147* link) {
     return reinterpret_cast<UnkAtkEmitter_b0147*>(reinterpret_cast<u8*>(link) - 0x288);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(functional): Control flow differs from the original (a branch to another place); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710122f380(UnkAtkEmitterSet_b0147* self) {
     for (UnkAtkLink_b0147* n = self->list.next; &self->list != n;) {
         UnkAtkLink_b0147* next = n->next;

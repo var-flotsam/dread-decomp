@@ -10,6 +10,10 @@ try:
     import capstone  # noqa: F401
 except ImportError:  # capstone missing
     renaming = None
+try:
+    import equiv_test
+except ImportError:  # (its optional imports)
+    equiv_test = None
 
 STP_20_19 = 0xA9BE4FF4    # stp x20, x19, [sp, #-32]!
 STP_21_19 = 0xA9BE4FF5    # stp x21, x19, [sp, #-32]!
@@ -140,6 +144,262 @@ class Renaming(unittest.TestCase):
 
     def test_lengths_must_agree(self):
         self.assertFalse(self.proved([LDR_W8, RET], [LDR_W8, LDR_W8, RET])[0])
+
+
+# The review of #830 (2026-12-01): pairs that differ in behaviour and were proved. Each must be refused now.
+SVC = 0xD4000001              # svc #0
+MOV_X0_X1 = 0xAA0103E0        # mov x0, x1
+MOV_X0_X2 = 0xAA0203E0        # mov x0, x2
+STP_19_LR_PRE = 0xA9BF7BF3    # stp x19, x30, [sp, #-16]!
+STP_20_LR_PRE = 0xA9BF7BF4    # stp x20, x30, [sp, #-16]!
+MOV_X0_SP = 0x910003E0        # mov x0, sp
+LDP_19_LR_POST = 0xA8C17BF3   # ldp x19, x30, [sp], #16
+LDP_20_LR_POST = 0xA8C17BF4   # ldp x20, x30, [sp], #16
+STP_FP_LR_32 = 0xA9BE7BFD     # stp x29, x30, [sp, #-32]!
+STR_X19_16 = 0xF9000BF3       # str x19, [sp, #16]
+STR_X20_16 = 0xF9000BF4       # str x20, [sp, #16]
+ADD_X0_SP_16 = 0x910043E0     # add x0, sp, #16
+LDR_X19_16 = 0xF9400BF3       # ldr x19, [sp, #16]
+LDR_X20_16 = 0xF9400BF4       # ldr x20, [sp, #16]
+LDP_FP_LR_32 = 0xA8C27BFD     # ldp x29, x30, [sp], #32
+MOV_V2_V0 = 0x4EA01C02        # mov v2.16b, v0.16b
+MOV_V3_V0 = 0x4EA01C03        # mov v3.16b, v0.16b
+ORR_V2_IMM = 0x4F001422       # orr v2.4s, #1
+BIC_V2_IMM = 0x6F047402       # bic v2.4s, #0x80, lsl #24
+MOV_V0_V2 = 0x4EA21C40        # mov v0.16b, v2.16b
+STR_X19_PRE = 0xF81F0FF3      # str x19, [sp, #-16]!
+STR_X20_PRE = 0xF81F0FF4      # str x20, [sp, #-16]!
+LDR_LR_POST = 0xF84107FE      # ldr x30, [sp], #16
+LDR_X2 = 0xF9400002           # ldr x2, [x0]
+MOV_X1_X2 = 0xAA0203E1        # mov x1, x2
+STP_FP_LR_16 = 0xA9BF7BFD     # stp x29, x30, [sp, #-16]!
+MOV_FP_SP = 0x910003FD        # mov x29, sp
+LDP_FP_LR_16 = 0xA8C17BFD     # ldp x29, x30, [sp], #16
+V0_ONLY = [("v", 0)]
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
+class ReviewOf830(unittest.TestCase):
+    proved = Renaming.proved
+
+    def test_a_system_call_is_no_proof(self):
+        # (svc ended the walk as a trap: what followed it was never checked)
+        ok, why = self.proved([SVC, MOV_X0_X1, RET], [SVC, MOV_X0_X2, RET])
+        self.assertFalse(ok)
+        self.assertIn("system call", why)
+        self.assertFalse(self.proved([SVC, MOV_X0_X1, RET], [SVC, MOV_X0_X1, RET])[0])
+
+    def test_vector_orr_and_bic_with_an_immediate_read_their_destination(self):
+        for op in (ORR_V2_IMM, BIC_V2_IMM):
+            with self.subTest(hex(op)):
+                ok, why = self.proved([MOV_V2_V0, op, MOV_V0_V2, RET], [MOV_V3_V0, op, MOV_V0_V2, RET],
+                                      results=V0_ONLY)
+                self.assertFalse(ok)
+                self.assertIn("reads v2", why)
+                # (the control: v2 renamed to v3 throughout is still a renaming)
+                ok, why = self.proved([MOV_V2_V0, op, MOV_V0_V2, RET], [MOV_V2_V0, op, MOV_V0_V2, RET],
+                                      results=V0_ONLY)
+                self.assertTrue(ok, why)
+
+    def test_a_frame_address_escapes_while_a_save_differs(self):
+        # the callee is passed sp: it may read the slot that holds the caller's x19 in one, x20 in the other
+        ok, why = self.proved([STP_19_LR_PRE, MOV_X0_SP, BL, LDP_19_LR_POST, RET],
+                              [STP_20_LR_PRE, MOV_X0_SP, BL, LDP_20_LR_POST, RET], relocated={8})
+        self.assertFalse(ok)
+        self.assertIn("escapes", why)
+        a = [STP_FP_LR_32, STR_X19_16, ADD_X0_SP_16, BL, LDR_X19_16, LDP_FP_LR_32, RET]
+        b = [STP_FP_LR_32, STR_X20_16, ADD_X0_SP_16, BL, LDR_X20_16, LDP_FP_LR_32, RET]
+        ok, why = self.proved(a, b, relocated={12})
+        self.assertFalse(ok)
+        self.assertIn("escapes", why)  # (not the frame record's reload: ldp x29, x30 is two 8-byte slots)
+
+    def test_the_frame_pointer_set_up_is_no_escape(self):
+        # (control: a differing save and x29 pointed at the frame record, no address passed on)
+        a = [STP_20_19, STP_FP_LR, ADD_FP, MOV_X20_X0, BL, LDR_X8_X20, ADD_X0_X8, LDP_FP_LR, LDP_20_19, RET]
+        b = [STP_21_19, STP_FP_LR, ADD_FP, MOV_X21_X0, BL, LDR_X8_X21, ADD_X0_X8, LDP_FP_LR, LDP_21_19, RET]
+        ok, why = self.proved(a, b, relocated={16})
+        self.assertTrue(ok, why)
+        # and a frame address passed on with no save differing is no differing slot reached
+        ok, why = self.proved([STP_FP_LR_16, MOV_FP_SP, MOV_X0_SP, BL, LDP_FP_LR_16, RET],
+                              [STP_FP_LR_16, MOV_FP_SP, MOV_X0_SP, BL, LDP_FP_LR_16, RET], relocated={12})
+        self.assertTrue(ok, why)
+
+    def test_a_tail_call_checks_the_link_register(self):
+        ok, why = self.proved([STR_X19_PRE, LDR_LR_POST, B], [STR_X20_PRE, LDR_LR_POST, B], relocated={8},
+                              call_args=lambda off: frozenset())
+        self.assertFalse(ok)
+
+    def test_argument_and_result_registers_of_the_original(self):
+        # Our IR drops a parameter (x2) the callee reads, and declares void where the callers read x0: from the IR
+        # alone both pairs are proved; with the original's facts (equiv_test.abi_registers) neither is.
+        a, b = [LDR_X8, MOV_X1_X8, B], [LDR_X2, MOV_X1_X2, B]
+        three = frozenset({("x", 0), ("x", 1), ("x", 2)})
+        ir = frozenset({("x", 0), ("x", 1)})
+        self.assertTrue(self.proved(a, b, relocated={8}, args=ir, call_args=lambda off: three)[0])
+        if equiv_test is None:
+            self.skipTest("equiv_test does not import here")
+        results, args = equiv_test.abi_registers((None, ir), {0, 1, 2}, False)
+        ok, why = self.proved(a, b, relocated={8}, args=args, results=results, call_args=lambda off: three)
+        self.assertFalse(ok)
+        self.assertIn("x2", why)
+        a, b = [LDR_X0_X1, RET], [LDR_X8_X1, RET]
+        self.assertTrue(self.proved(a, b, results=[])[0])
+        for used, main in ((True, frozenset({0})), (None, frozenset())):
+            results, args = equiv_test.abi_registers((None, frozenset({("x", 1)})), {1}, used, main)
+            self.assertFalse(self.proved(a, b, results=results, args=args)[0], used)
+        # (control: callers that read no result leave a void function's x0 alone)
+        results, args = equiv_test.abi_registers((None, frozenset({("x", 1)})), {1}, False)
+        self.assertTrue(self.proved(a, b, results=results, args=args)[0])
+
+    def test_abi_registers(self):
+        if equiv_test is None:
+            self.skipTest("equiv_test does not import here")
+        x, v = (lambda n: ("x", n)), (lambda n: ("v", n))
+        self.assertEqual(equiv_test.abi_registers(("x32", frozenset({x(0)})), {0}, True, frozenset({0})),
+                         ([x(0)], frozenset({x(0)})))
+        self.assertEqual(equiv_test.abi_registers((None, frozenset({x(0)})), {0, 100}, None)[0], [x(0), v(0)])
+        self.assertEqual(equiv_test.abi_registers((None, frozenset({x(0)})), None, False)[1], None)
+        self.assertEqual(equiv_test.abi_registers((None, frozenset()), {1, 101}, True, frozenset({0}), ("x", 2)),
+                         ([x(0), x(1)], frozenset({x(1), v(1)})))
+
+
+# Every operand's role, as tools/dread/renaming.py reads it, against the architecture's (the review's scan of
+# instruction forms): (word, instruction, registers written, registers read), x registers as numbers, v as vN.
+# A register read and not checked, or written and not tracked, would let a renaming through that is none.
+ROLES = [
+    (0x9b020c20, "madd x0, x1, x2, x3", "0", "1 2 3"),
+    (0x9b220c20, "smaddl x0, w1, w2, x3", "0", "1 2 3"),
+    (0x9bc27c20, "umulh x0, x1, x2", "0", "1 2"),
+    (0x1ac20820, "udiv w0, w1, w2", "0", "1 2"),
+    (0x93c20c20, "extr x0, x1, x2, #3", "0", "1 2"),
+    (0xd3431820, "ubfx x0, x1, #3, #4", "0", "1"),
+    (0x937d0c20, "sbfiz x0, x1, #3, #4", "0", "1"),
+    (0xb37d0c20, "bfi x0, x1, #3, #4", "0", "0 1"),
+    (0x33031820, "bfxil w0, w1, #3, #4", "0", "0 1"),
+    (0xf2a00020, "movk x0, #1, lsl #16", "0", "0"),
+    (0x9a820420, "csinc x0, x1, x2, eq", "0", "1 2"),
+    (0xda821420, "csneg x0, x1, x2, ne", "0", "1 2"),
+    (0xba020020, "adcs x0, x1, x2", "0", "1 2"),
+    (0xda0103e0, "ngc x0, x1", "0", "1"),
+    (0xdac00020, "rbit x0, x1", "0", "1"),
+    (0x5ac01020, "clz w0, w1", "0", "1"),
+    (0x9ac25c20, "crc32cx w0, w1, x2", "0", "1 2"),
+    (0xfa410000, "ccmp x0, x1, #0, eq", "", "0 1"),
+    (0xea01001f, "tst x0, x1", "", "0 1"),
+    (0x1f020c20, "fmadd s0, s1, s2, s3", "v0", "v1 v2 v3"),
+    (0x1e380020, "fcvtzs w0, s1", "0", "v1"),
+    (0x9e620020, "scvtf d0, x1", "v0", "1"),
+    (0x9e660020, "fmov x0, d1", "0", "v1"),
+    (0x9e670020, "fmov d0, x1", "v0", "1"),
+    (0x9eaf0020, "fmov v0.d[1], x1", "v0", "v0 1"),
+    (0x0e0c3c20, "umov w0, v1.s[1]", "0", "v1"),
+    (0x4e062c20, "smov x0, v1.h[1]", "0", "v1"),
+    (0x4e040c20, "dup v0.4s, w1", "v0", "1"),
+    (0x4e140420, "dup v0.4s, v1.s[2]", "v0", "v1"),
+    (0x6e0c0420, "mov v0.s[1], v1.s[0]", "v0", "v0 v1"),
+    (0x4e181c20, "ins v0.d[1], x1", "v0", "v0 1"),
+    (0x4eb1b820, "addv s0, v1.4s", "v0", "v1"),
+    (0x0e205820, "cnt v0.8b, v1.8b", "v0", "v1"),
+    (0x4e032020, "tbl v0.16b, {v1.16b, v2.16b}, v3.16b", "v0", "v1 v2 v3"),
+    (0x4e031020, "tbx v0.16b, {v1.16b}, v3.16b", "v0", "v0 v1 v3"),
+    (0x6e022020, "ext v0.16b, v1.16b, v2.16b, #4", "v0", "v1 v2"),
+    (0x0e612820, "xtn v0.4h, v1.4s", "v0", "v1"),
+    (0x4e612820, "xtn2 v0.8h, v1.4s", "v0", "v0 v1"),
+    (0x4e616820, "fcvtn2 v0.4s, v1.2d", "v0", "v0 v1"),
+    (0x4f10a420, "sshll2 v0.4s, v1.8h, #0", "v0", "v1"),
+    (0x4e821820, "uzp1 v0.4s, v1.4s, v2.4s", "v0", "v1 v2"),
+    (0x4e827820, "zip2 v0.4s, v1.4s, v2.4s", "v0", "v1 v2"),
+    (0x4fa21020, "fmla v0.4s, v1.4s, v2.s[1]", "v0", "v0 v1 v2"),
+    (0x4e22cc20, "fmla v0.4s, v1.4s, v2.4s", "v0", "v0 v1 v2"),
+    (0x4ea29420, "mla v0.4s, v1.4s, v2.4s", "v0", "v0 v1 v2"),
+    (0x6e621c20, "bsl v0.16b, v1.16b, v2.16b", "v0", "v0 v1 v2"),
+    (0x6ea21c20, "bit v0.16b, v1.16b, v2.16b", "v0", "v0 v1 v2"),
+    (0x7e30d820, "faddp s0, v1.2s", "v0", "v1"),
+    (0x6e30c820, "fmaxnmv s0, v1.4s", "v0", "v1"),
+    (0x6f3d0420, "ushr v0.4s, v1.4s, #3", "v0", "v1"),
+    (0x6f3d1420, "usra v0.4s, v1.4s, #3", "v0", "v0 v1"),
+    (0x6f435420, "sli v0.2d, v1.2d, #3", "v0", "v0 v1"),
+    (0x6f00e400, "movi v0.2d, #0", "v0", ""),
+    (0x4f001420, "orr v0.4s, #1", "v0", "v0"),
+    (0x6f001420, "bic v0.4s, #1", "v0", "v0"),
+    (0x6f000420, "mvni v0.4s, #1", "v0", ""),
+    (0x4f03f600, "fmov v0.4s, #1.0", "v0", ""),
+    (0x4ea21c20, "orr v0.16b, v1.16b, v2.16b", "v0", "v1 v2"),
+    (0x32000020, "orr w0, w1, #1", "0", "1"),
+    (0x4c40a840, "ld1 {v0.4s, v1.4s}, [x2]", "v0 v1", "2"),
+    (0x0d409040, "ld1 {v0.s}[1], [x2]", "v0", "v0 2"),
+    (0x4d40c840, "ld1r {v0.4s}, [x2]", "v0", "2"),
+    (0x4cdf8840, "ld2 {v0.4s, v1.4s}, [x2], #32", "v0 v1 2", "2"),
+    (0x4c00a840, "st1 {v0.4s, v1.4s}, [x2]", "", "v0 v1 2"),
+    (0x0d009040, "st1 {v0.s}[1], [x2]", "", "v0 2"),
+    (0x4c838840, "st2 {v0.4s, v1.4s}, [x2], x3", "2", "v0 v1 2 3"),
+    (0xa8400440, "ldnp x0, x1, [x2]", "0 1", "2"),
+    (0xa8000440, "stnp x0, x1, [x2]", "", "0 1 2"),
+    (0x69c10440, "ldpsw x0, x1, [x2, #8]!", "0 1 2", "2"),
+    (0x3ce27820, "ldr q0, [x1, x2, lsl #4]", "v0", "1 2"),
+    (0x3ca2d820, "str q0, [x1, w2, sxtw #4]", "", "v0 1 2"),
+    (0x88dffc20, "ldar w0, [x1]", "0", "1"),
+    (0xc89ffc20, "stlr x0, [x1]", "", "0 1"),
+    (0xc87f8440, "ldaxp x0, x1, [x2]", "0 1", "2"),
+    (0xc8238440, "stlxp w3, x0, x1, [x2]", "3", "0 1 2"),
+    (0xc8037c40, "stxr w3, x0, [x2]", "3", "0 2"),
+    (0x48207c82, "casp x0, x1, x2, x3, [x4]", "0 1", "0 1 2 3 4"),
+    (0x88e0fc41, "casal w0, w1, [x2]", "0", "0 1 2"),
+    (0xf8e08041, "swpal x0, x1, [x2]", "1", "0 2"),
+    (0xb8e00041, "ldaddal w0, w1, [x2]", "1", "0 2"),
+    (0xf8201041, "ldclr x0, x1, [x2]", "1", "0 2"),
+    (0xb820305f, "stset w0, [x2]", "", "0 2"),
+    (0xf9800020, "prfm pldl1keep, [x1]", "", "1"),
+    (0xd53bd040, "mrs x0, tpidr_el0", "0", ""),
+    (0xd51bd040, "msr tpidr_el0, x0", "", "0"),
+    (0xd51b4200, "msr nzcv, x0", "", "0"),
+    (0xd53b4200, "mrs x0, nzcv", "0", ""),
+    (0xd5087520, "sys #0, c7, c5, #1, x0", "", "0"),
+    (0xd50b7e20, "dc civac, x0", "", "0"),
+    (0xd61f0020, "br x1", "", "1"),
+    (0xd65f0020, "ret x1", "", "1"),
+    (0xb4000001, "cbz x1, .", "", "1"),
+    (0x37180001, "tbnz w1, #3, .", "", "1"),
+    (0x10000000, "adr x0, .", "0", ""),
+    (0xf8408c20, "ldr x0, [x1, #8]!", "0 1", "1"),
+    (0xf8008420, "str x0, [x1], #8", "1", "0 1"),
+    (0xa9400821, "ldp x1, x2, [x1]", "1 2", "1"),
+    (0xd3407c20, "uxtw x0, w1", "0", "1"),
+    (0x13003c20, "sxth w0, w1", "0", "1"),
+    (0xcb0103e0, "neg x0, x1", "0", "1"),
+    (0xaa2103e0, "mvn x0, x1", "0", "1"),
+    (0x1a9f17e0, "cset w0, eq", "0", ""),
+    (0xda9f03e0, "csetm x0, ne", "0", ""),
+    (0x9a81a420, "cinc x0, x1, lt", "0", "1"),
+    (0x1e620c20, "fcsel d0, d1, d2, eq", "v0", "v1 v2"),
+    (0x7ea2d420, "fabd s0, s1, s2", "v0", "v1 v2"),
+    (0x5ea1d820, "frecpe s0, s1", "v0", "v1"),
+    (0x1e61c020, "fsqrt d0, d1", "v0", "v1"),
+    (0x1e624020, "fcvt s0, d1", "v0", "v1"),
+    (0x1e202008, "fcmp s0, #0.0", "", "v0"),
+    (0x1e210400, "fccmp s0, s1, #0, eq", "", "v0 v1"),
+    (0x6e828420, "sqrdmlah v0.4s, v1.4s, v2.4s", "v0", "v0 v1 v2"),
+    (0x4e602820, "saddlp v0.4s, v1.8h", "v0", "v1"),
+    (0x4e606820, "sadalp v0.4s, v1.8h", "v0", "v0 v1"),
+]
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
+class OperandRoles(unittest.TestCase):
+    def test_every_read_is_checked_and_every_write_tracked(self):
+        import capstone
+        cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+        cs.detail = True
+        reg = (lambda t: ("v", int(t[1:])) if t.startswith("v") else ("x", int(t)))
+        for word, text, writes, reads in ROLES:
+            with self.subTest(text):
+                i = next(cs.disasm(code(word), 0))
+                try:
+                    ins = renaming._Insn(cs, i, i, False)
+                except renaming.NoProof:
+                    continue  # (refused: no proof is made through it, which is sound)
+                self.assertLessEqual({reg(t) for t in reads.split()}, {a for a, _ in ins.uses}, "a read not checked")
+                self.assertLessEqual({reg(t) for t in writes.split()}, {a for a, _ in ins.defs}, "a write not tracked")
 
 
 if __name__ == "__main__":
