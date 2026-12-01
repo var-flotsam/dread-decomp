@@ -206,7 +206,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkOwner;
 struct UnkActorTarget;
-extern const u64 g_unk_7101648ff8;
 extern const u64 g_unk_7101649000;
 struct UnkV4_b47;
 

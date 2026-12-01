@@ -2,11 +2,10 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAirAttack.h"
+#include "game/CChozoCommanderAirChargeAttack.h"
 #include "game/CChozoCommanderAttack.h"
 #include "game/UnkRefObj.h"
 #include "types.h"
-
-extern void* g_unk_7101a35130[];
 
 void fn_7100425fb8(char* self, const char* other) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a24060[2];

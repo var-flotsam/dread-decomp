@@ -11,6 +11,7 @@
 #include "game/UnkContactPointA5_b61.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/malloc.h"
 #include "types.h"
 
 struct UnkQuarentineDoor_b54;
@@ -24,7 +25,6 @@ struct UnkContactBuffer {
     u32 count;
     UnkContactPointA5_b61 points[N];
 };
-bool fn_710012b330(const UnkBox2D* a, const void* b, UnkContactBuffer<4>* out, bool flag);
 
 struct UnkQuarentineShape_ovb0127 {
     virtual void vf_0x0();

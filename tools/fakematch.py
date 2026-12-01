@@ -29,6 +29,16 @@ Kinds:
                     `StrIdInline()` or `StrIdInline{}`, is a hit in the function it is in; in a type the file
                     defines (a constructor in its struct), a hit in each function of the file that builds an
                     object of that type
+  union             a union that wraps a member or aliases one storage to change the loads: a union (named or
+                    not) with one data member, `union { s32 ref_count; };` (Clang gives a union access no
+                    type-based alias information, so it forces reloads; with a class member it also leaves the
+                    member's lifetime to the code), or one whose members are all scalars of one width and none a
+                    pointer to another's type, `union { void* object; u64 raw; };`, `union { A* a; B* b; };`
+                    (a cast says that). Not counted: a value or a pointer to it (`u64 key; const u64* key_ref;`),
+                    a float beside an integer (a bit cast), arrays and aggregates (storage of one of several
+                    kinds). In a function, a hit in that function; in a type of the file, a hit in each function
+                    of the file that reaches the union: by a member's name after `.` or `->` (by the union's own
+                    name when it has one, or its variable's), or by the bare name in a function of that type
 
 Each hit is attributed to the function definition it sits in. Hits in a function named fn_<addr>
 are also totalled in bytes, so the report gives "matched bytes in functions with a fake-match form".
@@ -67,7 +77,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from progress import GENERATED_DIRS  # noqa: E402
 
-KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store", "inlining")
+KINDS = ("offset-cast", "volatile", "empty-block", "barrier", "barrier-no-comment", "untyped-store", "inlining",
+         "union")
 _BYTE_T = r"(?:const\s+)?(?:char|u8|s8|unsigned\s+char|signed\s+char|uintptr_t|uptr|intptr_t|size_t|u64|s64)"
 PATTERNS = {
     "offset-cast": re.compile(
@@ -178,6 +189,184 @@ def header_tags() -> set[str]:
     return _HEADER_TAGS
 
 
+# Unions (module docstring, `union`).
+_TYPE_BLOCK = re.compile(r"^(?:template\s*<[^{}]*>\s*)?(?:typedef\s+)?(struct|class|union)\b\s*(?:" + _ATTR.pattern
+                         + r")?((?:\w+\s*::\s*)*\w+)?")
+_OTHER_BLOCK = re.compile(r"^(?:namespace|enum|extern)\b")
+_BODY_END = re.compile(r"(?:\)|\bconst|\boverride|\bfinal|\bnoexcept|\bvolatile|&)\s*$")
+_ACCESS = re.compile(r"^\s*(?:(?:public|private|protected)\s*:(?!:)\s*)+")
+_WIDTHS = {"bool": 1, "char": 1, "u8": 1, "s8": 1, "int8_t": 1, "uint8_t": 1, "short": 2, "u16": 2, "s16": 2,
+           "int16_t": 2, "uint16_t": 2, "int": 4, "u32": 4, "s32": 4, "int32_t": 4, "uint32_t": 4, "long": 8,
+           "u64": 8, "s64": 8, "int64_t": 8, "uint64_t": 8, "uintptr_t": 8, "intptr_t": 8, "uptr": 8, "size_t": 8}
+
+
+@dataclass
+class Block:
+    start: int        # the offset of its `{`
+    end: int          # just past its `}`
+    kind: str         # "function" (a body), "type" (struct, class, union), "other" (namespace, initializer...)
+    name: str         # the function's or type's name as written ("" when none)
+    head: int         # the offset its head starts at (after the `;`, `{` or `}` before it)
+    parent: int       # the index of the block it is in, -1 at file scope
+
+
+def blocks(code: str) -> list[Block]:
+    """Every `{...}` block of `code` (comments stripped), in order of their `{`, with what each is: a function's
+    body (its head ends with `)`, `const` and the like), a type, or other. A brace in a constructor's initializers
+    (`: id{}`) is other, and the body after it keeps the constructor's head."""
+    out: list[Block] = []
+    stack: list[int] = []
+    head = 0
+    for i, c in enumerate(code):
+        if c == ";":
+            head = i + 1
+        elif c == "{":
+            h = _ACCESS.sub("", re.sub(r"(?m)^[ \t]*#.*$", "", code[head:i])).strip()   # not a directive
+            t = _TYPE_BLOCK.match(h)
+            if t and "(" not in h.split("{")[0].split(":")[0]:
+                kind, name = "type", (t.group(2) or "")
+            elif _OTHER_BLOCK.match(h) or "(" not in h:
+                kind, name = "other", ""
+            elif _BODY_END.search(h) or re.search(r"->\s*[\w:<>*&\s]+$", h):
+                kind, m = "function", re.search(r"(~?[A-Za-z_][\w:~]*)\s*\(", _ATTR.sub("", h))
+                name = m.group(1) if m else ""
+            else:
+                kind, name = "other", ""   # an initializer brace (`: id{}`, `x(1, {2})`)
+            out.append(Block(i, len(code), kind, name, head, stack[-1] if stack else -1))
+            stack.append(len(out) - 1)
+            head = i + 1
+        elif c == "}" and stack:
+            b = out[stack.pop()]
+            b.end = i + 1
+            if b.kind == "other" and "(" in code[b.head:b.start] and not _OTHER_BLOCK.match(
+                    code[b.head:b.start].strip()):
+                head = b.head   # an initializer brace leaves its constructor's head as it was
+            else:
+                head = i + 1
+    return out
+
+
+def _declarators(stmt: str) -> list[tuple[str, str, bool]]:
+    """(type, name, is an array) of each data member a member statement declares; [] for a function, a
+    static, a type alias and the like. An aggregate's type is `{}`."""
+    stmt = _ACCESS.sub("", stmt).strip()
+    if not stmt or re.match(r"(?:static|using|typedef|friend|static_assert|template|enum|operator)\b", stmt):
+        return []
+    agg = re.match(r"(?:struct|class|union)\b[^{]*\{", stmt)
+    if agg:   # a nested aggregate: its declarators after the block, or itself when it has none
+        depth, j = 0, agg.end() - 1
+        for j in range(agg.end() - 1, len(stmt)):
+            depth += {"{": 1, "}": -1}.get(stmt[j], 0)
+            if depth == 0:
+                break
+        names = _IDENT.findall(stmt[j + 1:])
+        return [("{}", n, False) for n in names] or [("{}", "", False)]
+    fp = re.search(r"\(\s*\*\s*([A-Za-z_]\w*)\s*\)\s*\(", stmt)
+    if fp:
+        return [("(*)", fp.group(1), False)]
+    if "(" in stmt:
+        return []   # a member function
+    stmt = re.sub(r"\s*(?:=.*|\{.*\})$", "", stmt, flags=re.S)
+    parts, depth, cur = [], 0, ""
+    for ch in stmt:
+        depth += {"<": 1, ">": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    first = re.match(r"(.*?)([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)(?::\s*\w+\s*)?$", parts[0].strip(), re.S)
+    if not first or not first.group(1).strip():
+        return []
+    base = re.sub(r"[\s*&]+$", "", first.group(1)).strip()
+    out = [(first.group(1).strip(), first.group(2), bool(first.group(3)))]
+    for p in parts[1:]:
+        m = re.match(r"([\s*&]*)([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)", p.strip())
+        if m:
+            out.append((base + m.group(1).strip(), m.group(2), bool(m.group(3))))
+    return out
+
+
+def union_members(body: str) -> list[tuple[str, str, bool]]:
+    """(type, name, is an array) of each data member of a union's body (its text between the braces)."""
+    found, start, i = [], 0, 0
+    inner = [b for b in blocks(body) if b.parent == -1]
+    k = 0
+    while i < len(body):
+        if k < len(inner) and i == inner[k].start:
+            b, k = inner[k], k + 1
+            i = b.end
+            if b.kind == "function":   # a member function's body ends its statement
+                start = i
+            continue
+        if body[i] == ";":
+            found += _declarators(body[start:i])
+            start = i + 1
+        i += 1
+    return found
+
+
+def _width(type_: str, array: bool) -> int | None:
+    """A scalar member's size in bytes; None for an array, an aggregate or a type it does not know."""
+    t = re.sub(r"\b(?:const|volatile|struct|class)\b", " ", type_).strip()
+    if array or t == "{}":
+        return None
+    if t.endswith("*") or t == "(*)":
+        return 8
+    words = t.split()
+    if words == ["unsigned"] or words == ["signed"]:
+        return 4
+    words = [w for w in words if w not in ("signed", "unsigned")]
+    if words == ["long", "long"] or words == ["long", "int"]:
+        return 8
+    return _WIDTHS.get(words[-1].split("::")[-1]) if len(words) == 1 else None
+
+
+def _plain(type_: str) -> str:
+    return re.sub(r"\s+", "", re.sub(r"\b(?:const|volatile|struct|class)\b", "", type_))
+
+
+def union_steers(members: list[tuple[str, str, bool]]) -> bool:
+    """Whether a union with these data members is there to wrap a member or alias one storage (module
+    docstring, `union`)."""
+    if len(members) == 1:
+        return True
+    widths = {_width(t, a) for t, _, a in members}
+    if len(members) < 2 or None in widths or len(widths) != 1:
+        return False
+    plain = [_plain(t) for t, _, _ in members]
+    if any(p.endswith("*") and p[:-1] in plain for p in plain):
+        return False   # a value or a pointer to it
+    return True
+
+
+def steering_unions(code: str) -> list[tuple[int, list[str], list[str], list[str]]]:
+    """(offset, the names a function reaches it by after `.` or `->`, its type's names (reached by alone,
+    anywhere), the names a function of the type it is in reaches it by alone) of each union of `code` (comments
+    stripped) that wraps a member or aliases one storage."""
+    out = []
+    for m in re.finditer(r"\bunion\b\s*(?:" + _ATTR.pattern + r")?([A-Za-z_]\w*)?\s*\{", code):
+        depth, j = 0, m.end() - 1
+        for j in range(m.end() - 1, len(code)):
+            depth += {"{": 1, "}": -1}.get(code[j], 0)
+            if depth == 0:
+                break
+        members = union_members(code[m.end():j])
+        if not union_steers(members):
+            continue
+        tail = re.match(r"\s*([^;{}()]*)", code[j + 1:]).group(1)
+        names = [n for n in _IDENT.findall(re.sub(r"\[[^\]]*\]|=.*", "", tail)) if n not in ("const", "volatile")]
+        typedef = re.search(r"\btypedef\s*$", code[max(0, m.start() - 40):m.start()])
+        own = [m.group(1)] if m.group(1) else []
+        if typedef:
+            own += names
+            names = []
+        reach = names or ([] if own else [n for _, n, _ in members if n])
+        out.append((m.start(), reach, own, reach))
+    return out
+
+
 def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
     """The hits in `text` (the file `path`). `tags`: the tags that choose a header's inlining definition
     (header_tags() when None)."""
@@ -244,7 +433,76 @@ def scan_text(path: str, text: str, tags: set[str] | None = None) -> list[Hit]:
                 m = built.search(body)
                 if m:
                     hits.append(Hit(path, start + body[:m.start()].count("\n"), "inlining", name))
+    hits += union_hits(path, code, lineno, owner)
     return sorted(hits, key=lambda h: (h.line, h.kind))
+
+
+def union_hits(path: str, code: str, lineno, owner) -> list[Hit]:
+    """The `union` hits of a file (module docstring): each steering union where it is, and in each function of
+    the file that reaches it when it is in a type."""
+    unions = steering_unions(code)
+    if not unions:
+        return []
+    found = blocks(code)
+
+    def chain(k: int):   # the blocks from `k` outwards
+        while k >= 0:
+            yield found[k]
+            k = found[k].parent
+
+    def inner(pos: int) -> int:
+        k = -1
+        for i, b in enumerate(found):
+            if b.start > pos:
+                break
+            if pos < b.end:
+                k = i
+        return k
+
+    funcs = [(i, b) for i, b in enumerate(found)
+             if b.kind == "function" and not any(a.kind == "function" for a in list(chain(b.parent)))]
+    hits = []
+    for pos, dotted, own, bare in unions:
+        ln = lineno(pos)
+        outer = list(chain(inner(pos)))
+        fn = next((b for b in reversed(outer) if b.kind == "function"), None)   # the outermost: not an `if`'s block
+        if fn is not None:
+            hits.append(Hit(path, ln, "union", fn.name or owner(ln)))
+            continue
+        home = next((b.name for b in outer if b.kind == "type" and b.name), "")
+        hits.append(Hit(path, ln, "union", f"{home.split('::')[-1]}::(member)" if home else owner(ln)))
+        rx = []
+        if dotted:
+            rx.append(r"(?:\.|->)\s*(?:" + "|".join(map(re.escape, dotted)) + r")\b")
+        if own:
+            rx.append(r"\b(?:" + "|".join(map(re.escape, own)) + r")\b")
+        tail = home.split("::")[-1]
+        # A member's name reaches it only in a function that names its type, or a type of the file that holds
+        # one, derives from it or is an alias of it (a name such as `id` is no proof alone).
+        carriers = {tail} if tail else set()
+        while tail:
+            more = {b.name.split("::")[-1] for b in found if b.kind == "type" and b.name
+                    and re.search(r"\b(?:" + "|".join(map(re.escape, carriers)) + r")\b", code[b.head:b.end])}
+            more |= set(re.findall(r"\busing\s+(\w+)\s*=[^;]*\b(?:" + "|".join(map(re.escape, carriers)) + r")\b", code))
+            if more <= carriers:
+                break
+            carriers |= more
+        named = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(carriers))) + r")\b") if carriers else None
+        for i, b in funcs:
+            if b.start <= pos < b.end:
+                continue
+            text = code[b.head:b.end]
+            if dotted and not own and named is not None and not named.search(text) and not any(
+                    a.kind == "type" and a.name.split("::")[-1] in carriers for a in chain(b.parent)):
+                continue
+            pats = list(rx)
+            if bare and tail and (any(a.kind == "type" and a.name.split("::")[-1] == tail for a in chain(b.parent))
+                                  or re.search(r"\b" + re.escape(tail) + r"\s*::\s*~?\w+\s*$", b.name)):
+                pats.append(r"(?<![\w.>])(?:" + "|".join(map(re.escape, bare)) + r")\b")
+            m = re.search("|".join(pats), text) if pats else None
+            if m:
+                hits.append(Hit(path, lineno(b.head + m.start()), "union", b.name or owner(lineno(b.start))))
+    return hits
 
 
 def hand_written(paths: list[Path]) -> list[Path]:

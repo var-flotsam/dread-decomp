@@ -6,12 +6,6 @@
 #include "game/UnkTU109.h"
 #include "types.h"
 
-struct UnkStruct_0xc;
-struct UnkStruct_0x48 {
-    UnkStruct_0xc* entries;
-    u8 pad_0x8[0x40];
-};
-
 UnkStruct_0x48* ResolveHandleToPoolSlot(UnkPool_0x48* pool, u32 handle) {
     u32 index = (handle >> 16) & 0x7fff;
     if (index < pool->count)

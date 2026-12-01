@@ -18,7 +18,7 @@ static __attribute__((always_inline)) void CollectMovieStreams(UnkMediaCollector
         if (!stream)
             continue;
         if (fn_710009d50c(stream->vf_0x18(), fn_7100225620()))
-            fn_7100222cc8(self->field_0x68, reinterpret_cast<char*>(stream) + 0x60, kFlag);
+            fn_7100222cc8(self->field_0x68, &stream->field_0x60, kFlag);
     }
 }
 

@@ -15,6 +15,7 @@
 #include "game/UnkTU56.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/CAttack.h"
 
 using base::global::CRntFile;
 using base::global::CRntString;
@@ -86,8 +87,6 @@ void fn_710113420c(UnkAIAttackComponent3_ovb0050* self, CRntFile* file) {
     self->field_0x198 = value;
 }
 
-struct UnkGoliathXSlamAttack_b58a3;
-CStrId CAttack_MakeIdWithAnimState(UnkGoliathXSlamAttack_b58a3*, UnkActor*);
 
 struct UnkAIAttackComponent4_ovb0050 {
     void** vtable;

@@ -28,6 +28,8 @@ struct UnkTunableFlags665 {
 struct UnkComponent665 {
     u8 pad_0x0[0x30];
     UnkOwner665* owner;  // 0x30
+    u8 pad_0x38[0x14bf0 - 0x38];
+    u8 field_0x14bf0[1];  // the part fn_710042eb58 is handed
 };
 
 // `arg` (x1) reaches fn_710042eb58's tail call untouched in the original (tools/forwarded_args.py).
@@ -39,7 +41,7 @@ void CChozoCommanderAIComponent_ForwardToActiveKiCounterAttack(UnkComponent665* 
     if (link == nullptr) {
         return;
     }
-    UnkPart665* part = reinterpret_cast<UnkPart665*>(reinterpret_cast<u8*>(self) + 0x14bf0);
+    UnkPart665* part = reinterpret_cast<UnkPart665*>(self->field_0x14bf0);
     if (link->part == part) {
         fn_710042eb58(part, arg);
     }

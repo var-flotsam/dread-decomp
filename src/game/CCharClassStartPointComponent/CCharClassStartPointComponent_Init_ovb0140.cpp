@@ -19,7 +19,6 @@ struct UnkStatics_710116d120 {
 extern UnkStatics_710116d120 g_unk_7172a0a628 __attribute__((visibility("hidden")));
 extern char g_unk_7172a0a4a0[];
 extern char g_unk_7172a0a4a1[];
-extern UnkEnumType g_unk_7172a0a4a8;
 extern char g_unk_7172a0a5e0[];
 void fn_710116b8ec(UnkEnumType* type, const CStrId& name, const base::reflection::CType*, void*, void (*)(), void*);
 void fn_710116b770();

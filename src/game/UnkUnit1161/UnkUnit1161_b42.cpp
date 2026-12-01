@@ -5,10 +5,10 @@
 #include "base/math/CVector.h"
 #include "game/UnkEntry_bbd.h"
 #include "game/UnkTU1160.h"
+#include "game/UnkTU1161.h"
 #include "game/UnkVec3_1161_b42.h"
 #include "types.h"
 
-extern void* g_unk_7101a6da30[];
 
 struct UnkMember_e8_b42;
 

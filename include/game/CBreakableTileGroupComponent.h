@@ -8,3 +8,7 @@
 extern char g_unk_7101a6e3d8[];
 extern UnkProperty g_unk_7172711538;
 extern UnkProperty g_unk_7172711560;
+template <class V>
+struct UnkIdMap;
+struct UnkOwnedList;
+void fn_7100760774(UnkIdMap<UnkOwnedList>* self, u32 capacity);
