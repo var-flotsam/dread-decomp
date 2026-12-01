@@ -354,7 +354,7 @@ u32 fn_7100e9be04(UnkSelf_b0200* self, base::reflection::UnkReflObject* object) 
                 fn_7100332c80(s, (UnkPropertyName*)&g_unk_71727ca210.qid.id, &v);
             }
         }
-        fn_7100e9af80(self, (UnkUsableInfo_b0200*)((u8*)usable->info + 0x30));
+        fn_7100e9af80(self, &usable->info[1]);
     }
     return 0;
 }
