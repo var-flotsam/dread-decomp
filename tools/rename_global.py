@@ -18,6 +18,20 @@ qualifier must be the scope the declarations are written in: renaming keeps the 
 `--revert` takes a name back: the map's row goes and every use is spelled `g_unk_<addr>` again (a label the
 rename dropped is not restored: the placeholder needs none). The reason for a revert is printed, for the commit.
 
+Which occurrences are the global's. A placeholder spelling (`g_unk_<addr>`, `unk_<addr>`) names nothing else and is
+replaced wherever it is code. A readable spelling (a revert, a second rename, or a name an asm label binds to the
+address) can also be a local, a parameter, a member, a type or another scope's variable, so it goes through
+tools/rename.py's scoped rewrite (review finding T1, 2026-12-01), with the variable's text rule: the declarations
+and the definition in the global's scope, and uses qualified with that scope, are rewritten; a type, a local, a
+parameter, a member, another scope's declaration, a member access (the global is no member) and a use qualified
+with another scope are kept; an unqualified use, an operand that could be a declarator (`a * g_x`) and a use in a
+macro is decided by the compiler, as for functions: a syntax-only build with the declarations renamed reports the
+global's genuine uses, and every source that built cleanly must compile to the same object apart from the global's
+own symbol, or nothing is written. `--by-hand` and `--no-compile` are rename.py's. The map's name is looked for in
+every hand-written file (it is the symbol); a name only an asm label gives is looked for in the file that declares
+it with the label and, for a header, the files that include it (another file's same spelling is another variable,
+often bound to another address). A global with two readable spellings is refused (rename by hand).
+
 Gates: a rename changes no code. After one, `python tools/check.py --version <ver> --update` reports no REGRESSION
 and no RELOC line, data/equivalence.csv's verdicts stay current (the digest spells a mapped global as its
 placeholder), and `python tools/decl_check.py --strict --base origin/main` passes. `--check` (CI's policy job)
@@ -28,9 +42,10 @@ Usage:
   python tools/rename_global.py 0x71016477a8 g_vector3d_one --reason "..." --dry-run   # nothing written
   python tools/rename_global.py ADDR NAME --source string --reason "..."  # named by a string the code uses
   python tools/rename_global.py --revert 0x71016477a8 --reason "the code does not support the name" [--dry-run]
+  python tools/rename_global.py --revert ADDR --reason "..." --by-hand   # leave undecided occurrences to you
   python tools/rename_global.py --check                # the map is valid and applied; exit 1 if not
   python tools/rename_global.py --list                 # the map
-Standard library only, no game data.
+Standard library only, no game data (the compiler step of a readable spelling needs the project toolchain).
 """
 
 from __future__ import annotations
@@ -161,7 +176,9 @@ def spellings(address: int) -> set[str]:
 
 
 def plan(address: int, olds: set[str], new_ident: str, texts: dict[str, str]):
-    """(changed texts, uses rewritten, labels dropped, files whose string literals spell an old name)."""
+    """(changed texts, uses rewritten, labels dropped, files whose string literals spell an old name). `olds` are
+    placeholder spellings, replaced wherever they are code: they name nothing else."""
+    assert olds <= spellings(address), olds
     changed: dict[str, str] = {}
     uses = labels = 0
     literals = []
@@ -183,7 +200,28 @@ def plan(address: int, olds: set[str], new_ident: str, texts: dict[str, str]):
     return changed, uses, labels, sorted(set(literals))
 
 
-def rename_global(address: int, new: str, reason: str, dry_run: bool, source: str = "inferred") -> int:
+def reach(texts: dict[str, str], decls: list[Declaration], ident: str) -> set[str]:
+    """The files a name an asm label gives can mean the global in: those declaring it with the label, and the
+    includers of such a header."""
+    import baseline
+    out = {d.path for d in decls if d.labelled and d.ident == ident}
+    for p in sorted(out):
+        if not p.endswith(rename.SOURCES):
+            out |= {f for f in baseline.includers(p) if f in texts}
+    return out
+
+
+def scoped(texts: dict[str, str], address: int, old_full: str, new_full: str, files: set[str] | None,
+           use_compiler: bool, by_hand: bool) -> tuple[dict[str, str] | None, int]:
+    """tools/rename.py's scoped rewrite of a readable spelling, with the variable's text rule, over `files` (all
+    of `texts` when None)."""
+    sub = texts if files is None else {p: t for p, t in texts.items() if p in files}
+    return rename.scoped_rewrite(dict(sub), old_full, new_full, address, use_compiler=use_compiler, by_hand=by_hand,
+                                 entity=rename.VARIABLE)
+
+
+def rename_global(address: int, new: str, reason: str, dry_run: bool, source: str = "inferred",
+                  use_compiler: bool = True, by_hand: bool = False) -> int:
     addr = f"{address:#012x}"
     if not 0x7100000000 <= address < 0x7200000000:
         return fail(f"{addr} is not an address of main")
@@ -203,34 +241,55 @@ def rename_global(address: int, new: str, reason: str, dry_run: bool, source: st
     row = next((r for r in mapped if r["address"] == addr), None)
     new_qual, new_ident = names.split(new)
 
-    texts = {p: (ROOT / p).read_text(encoding="utf-8") for p in rename.tracked_files()}
-    olds = spellings(address) | ({names.split(row["name"])[1]} if row else set())
-    decls = [d for p, t in texts.items() for d in declarations(p, t, olds, address)]
-    olds |= {d.ident for d in decls if d.labelled}
-    if any(d.ident not in spellings(address) for d in decls):   # an earlier name: find all its declarations
-        decls = [d for p, t in texts.items() for d in declarations(p, t, olds, address)]
+    texts = {p: rename.read(p) for p in rename.tracked_files()}
+    # Declarations by a placeholder spelling or by this address's asm label; the map's earlier name is placed by
+    # the map (another declaration of that spelling may be another variable).
+    decls = [d for p, t in texts.items() for d in declarations(p, t, spellings(address), address)]
     local = [d for d in decls if d.in_function]
     if local:
         return fail(f"{local[0].path}:{local[0].line}: {local[0].ident} is a function-local static: its symbol "
                     "carries its function's, so it keeps its asm label")
-    scopes = sorted({d.scope for d in decls})
+    scopes = sorted({d.scope for d in decls} | ({names.split(row["name"])[0]} if row else set()))
     if len(scopes) > 1:
         where = "; ".join(f"{d.path}:{d.line} {d.scope or '(global)'}" for d in decls[:6])
-        return fail(f"the global is declared in more than one scope ({where})")
+        return fail(f"the global is declared in more than one scope ({where}"
+                    f"{'; the map: ' + row['name'] if row else ''})")
     if scopes and scopes[0] != new_qual:
         return fail(f"the global is declared in scope {scopes[0] or '(global)'}, the new name in "
                     f"{new_qual or '(global)'}: a rename keeps the scope (move the declaration first)")
-    if not decls:
+    if not scopes:
         print(f"note: no hand-written declaration of {addr}; the scope {new_qual or '(global)'} is taken as given")
+    readable = {d.ident for d in decls if d.labelled} - spellings(address) - {new_ident}
+    mapped_ident = names.split(row["name"])[1] if row else None
+    if mapped_ident and mapped_ident != new_ident:
+        readable.add(mapped_ident)
+    if len(readable) > 1:
+        return fail(f"{addr} is spelled {', '.join(sorted(readable))} in the code: more than one readable spelling "
+                    "to rewrite; make them one by hand first")
+    olds = spellings(address) | {d.ident for d in decls if d.labelled} | readable | (
+        {mapped_ident} if mapped_ident else set())
     if new_ident not in olds:
         clash = [p for p, t in texts.items() if new_ident in t and rename.uses_in_code(t, new_ident)]
         if clash:
             return fail(f"{new_ident} is spelled already in {', '.join(clash[:5])}: pick a name nothing uses")
 
-    changed, uses, labels, literals = plan(address, olds, new_ident, texts)
+    scoped_changed: dict[str, str] = {}
+    scoped_uses = 0
+    if readable:
+        old_ident = readable.pop()
+        files = None if old_ident == mapped_ident else reach(texts, decls, old_ident)
+        result, scoped_uses = scoped(texts, address, f"{new_qual}::{old_ident}" if new_qual else old_ident, new,
+                                     files, use_compiler, by_hand)
+        if result is None:
+            return 1
+        scoped_changed = result
+    current = {p: scoped_changed.get(p, t) for p, t in texts.items()}
+    changed, uses, labels, literals = plan(address, spellings(address), new_ident, current)
     if literals:
-        return fail(f"an old name of {addr} is spelled in a string literal in {', '.join(literals[:5])}: "
+        return fail(f"a placeholder of {addr} is spelled in a string literal in {', '.join(literals[:5])}: "
                     "rename by hand")
+    changed = {**scoped_changed, **changed}
+    uses += scoped_uses
     for old in sorted(olds - {new_ident}):
         for p in rename.tools_mentioning(old):
             print(f"warning: {p} mentions {old}; a generator keeps the placeholder, but a tool that looks the "
@@ -243,15 +302,16 @@ def rename_global(address: int, new: str, reason: str, dry_run: bool, source: st
         print("dry run: nothing written")
         return 0
     for p, t in changed.items():
-        (ROOT / p).write_text(t, encoding="utf-8", newline="")
+        rename.write(p, t)
     global_names.write(rows)
     print("next: python tools/check.py --version <ver> --update (no REGRESSION, no RELOC), python "
           "tools/decl_check.py --strict --base origin/main, python tools/rename_global.py --check")
     return 0
 
 
-def revert(address: int, reason: str, dry_run: bool) -> int:
-    """Take a name back: the map's row goes and every use is spelled g_unk_<addr> again."""
+def revert(address: int, reason: str, dry_run: bool, use_compiler: bool = True, by_hand: bool = False) -> int:
+    """Take a name back: the map's row goes and every use of the global is spelled g_unk_<addr> again (and
+    nothing else of that spelling)."""
     addr = f"{address:#012x}"
     mapped = global_names.read()
     row = next((r for r in mapped if r["address"] == addr), None)
@@ -261,22 +321,25 @@ def revert(address: int, reason: str, dry_run: bool) -> int:
         return fail("a revert needs its reason (--reason)")
     placeholder = global_names.placeholder(address)
     ident = names.split(row["name"])[1]
-    texts = {p: (ROOT / p).read_text(encoding="utf-8") for p in rename.tracked_files()}
+    texts = {p: rename.read(p) for p in rename.tracked_files()}
     stale = [p for p, t in texts.items()
              if f"{address:x}" in t and any(rename.uses_in_code(t, s) for s in spellings(address))]
     if stale:
         return fail(f"{stale[0]} already spells {placeholder} beside {ident}: the rename was not complete "
                     "(python tools/rename_global.py --check)")
-    changed, uses, _, literals = plan(address, {ident}, placeholder, texts)
-    if literals:
-        return fail(f"{ident} is spelled in a string literal in {', '.join(literals[:5])}: revert by hand")
+    qual = names.split(row["name"])[0]
+    # The placeholder in the global's scope: its symbol after the revert (a namespace's nested name).
+    changed, uses = scoped(texts, address, row["name"], f"{qual}::{placeholder}" if qual else placeholder, None,
+                           use_compiler, by_hand)
+    if changed is None:
+        return 1
     print(f"{addr}: {row['name']} -> {placeholder}, {uses} uses in {len(changed)} files")
     print(f"reason: {' '.join(reason.split())}")
     if dry_run:
         print("dry run: nothing written")
         return 0
     for p, t in changed.items():
-        (ROOT / p).write_text(t, encoding="utf-8", newline="")
+        rename.write(p, t)
     global_names.write([r for r in mapped if r["address"] != addr])
     print("next: python tools/check.py --version <ver> --update (no REGRESSION), python tools/rename_global.py --check")
     return 0
@@ -323,9 +386,15 @@ def main() -> int:
     ap.add_argument("--reason", default="", help="one line: what the name is based on (required)")
     ap.add_argument("--source", default="inferred", choices=global_names.SOURCES,
                     help="the name's name_source: inferred (default), or the metadata that names it")
-    ap.add_argument("--dry-run", action="store_true", help="print what would change; write nothing")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print what would change; write nothing (the compiler step writes and restores the files)")
     ap.add_argument("--revert", action="store_true",
                     help="take the address's name back: g_unk_<addr> again in the map and the code (no name argument)")
+    ap.add_argument("--by-hand", action="store_true",
+                    help="from a readable spelling: write the occurrences found to be the global's and leave the "
+                         "listed undecided ones for you to edit")
+    ap.add_argument("--no-compile", action="store_true",
+                    help="from a readable spelling: decide by the text alone (no syntax build, no object comparison)")
     ap.add_argument("--check", action="store_true", help="verify the map and that the code carries it")
     ap.add_argument("--list", action="store_true", help="print the map")
     args = ap.parse_args()
@@ -350,8 +419,9 @@ def main() -> int:
     except ValueError:
         ap.error(f"{args.address}: not a hex address")
     if args.revert:
-        return revert(address, args.reason, args.dry_run)
-    return rename_global(address, args.name, args.reason, args.dry_run, args.source)
+        return revert(address, args.reason, args.dry_run, not args.no_compile, args.by_hand)
+    return rename_global(address, args.name, args.reason, args.dry_run, args.source, not args.no_compile,
+                         args.by_hand)
 
 
 if __name__ == "__main__":
