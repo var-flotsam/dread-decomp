@@ -49,7 +49,7 @@ struct UnkGasAttack {
     u32 field_0x70;
     u8 pad_0x74[0x4];
     UnkGasLink link;  // 0x78
-    UnkWeakHandle* handle;  // 0x90
+    UnkWeakRef handle;  // 0x90
 };
 
 void fn_7100689d84(UnkGasAttack* self);
@@ -65,13 +65,13 @@ static inline u32 AsU32(const f32& value) {
 }
 
 static inline void DropHandle(UnkGasAttack* self, UnkGasLink* link) {
-    if (UnkWeakHandle* handle = self->handle) {
+    if (UnkWeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
-        if (UnkWeakHandle* p = self->handle) {
+        if (UnkWeakHandle* p = self->handle.handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
-            self->handle = nullptr;
+            self->handle.handle = nullptr;
         }
     }
 }
@@ -108,9 +108,8 @@ void CScorpiusMovingPoisonousGasAttack_SendFacingAndLinkTrackListener(UnkGasAtta
     link->callback = reinterpret_cast<void (*)()>(&CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget);
     DropHandle(self, link);
     if (track) {
-        // The slot is addressed by its offset.
-        fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(reinterpret_cast<char*>(self) + 0x90));
-        fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
+        fn_7100316018(track, &self->handle);
+        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
 }
 
