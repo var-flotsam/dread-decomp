@@ -38,7 +38,7 @@ struct UnkAnimTreeRes {
 };
 
 // Reads the resource from its file; whether the file could be parsed.
-bool fn_71002e0090(UnkAnimTreeRes* self) {
+bool CAnimTreeRes_ReadFromFile(UnkAnimTreeRes* self) {
     UnkFileReader reader;
     {
         UnkStrPair_0x10 s;
