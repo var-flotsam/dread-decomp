@@ -4,14 +4,14 @@
 // Names and layouts are placeholders.
 #include "base/UnkRefHandle.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkDesc_SpitSend;
 extern UnkDesc_SpitSend g_unk_710164b958;
 extern UnkDesc_SpitSend g_unk_7172769740;
 
-void fn_7100316018(UnkWeakTarget* self, UnkWeakHandle** out);
+void fn_7100316018(UnkWeakTarget* self, WeakHandle** out);
 void fn_710117b3e8(UnkWeakTarget* target, void* link);
 void fn_7100a78e44(void* self);
 
@@ -87,7 +87,7 @@ struct UnkCapsule_la787cc {
     u8 pad_0x5e8[0x8];
     UnkLazyRef_la787cc second;  // 0x5f0
     UnkCapsuleListener_la787cc listener;  // 0x628
-    UnkWeakHandle* handle;      // 0x640
+    WeakHandle* handle;      // 0x640
     UnkCapsuleConfig_la787cc* config;     // 0x648
     bool done;                  // 0x650
 };
@@ -117,10 +117,10 @@ void fn_7100a787cc(UnkCapsule_la787cc* self) {
     self->listener.callback = fn_7100a78e44;
     UnkCapsuleListener_la787cc* link = &self->listener;
     UnkWeakTarget* track = self->first.Get()->holder->field_0x220;
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* t = handle->target)
             fn_710117b3f0(t, link);
-        if (UnkWeakHandle* p = self->handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle = nullptr;

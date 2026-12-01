@@ -16,7 +16,7 @@
 #include "game/UnkTU257.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTUProperty.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTimedRef;
@@ -52,7 +52,7 @@ struct UnkAITarget_da92b0 {
     u8 pad_0x68[0x150];
     UnkAIState_da92b0* state;
     u8 pad_0x1c0[0x80];
-    UnkWeakHandle* field_0x240;
+    WeakHandle* field_0x240;
 };
 static_assert(__builtin_offsetof(UnkAITarget_da92b0, z) == 0x64, "UnkAITarget_da92b0 placeholder layout");
 static_assert(__builtin_offsetof(UnkAITarget_da92b0, state) == 0x1b8, "UnkAITarget_da92b0 placeholder layout");
@@ -98,7 +98,7 @@ struct UnkNodePool_da92b0 {
 
 struct UnkDebugLabel_da92b0 {
     UnkLabel_da92b0* label;
-    UnkWeakHandle* target;  // its object is an UnkAITarget_da92b0
+    WeakHandle* target;  // its object is an UnkAITarget_da92b0
     UnkDebugLabel_da92b0* next;
 };
 
@@ -152,7 +152,7 @@ struct UnkAIManager_da92b0 {
     u8 pad_0x0[0x20];
     UnkAIManagerLink_da92b0* field_0x20;  // the AIs whose state may get a debug label (fn_7100da9bd4)
     u8 pad_0x28[0x2410 - 0x28];
-    UnkWeakHandle* field_0x2410;  // while its object lives, field_0x2418 counts down to fn_7100da9194
+    WeakHandle* field_0x2410;  // while its object lives, field_0x2418 counts down to fn_7100da9194
     f32 field_0x2418;
     bool field_0x241c;  // while set, field_0x2420 counts down to zero
     u8 pad_0x241d[3];

@@ -16,7 +16,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -59,7 +59,7 @@ struct UnkSaveStation_la8a1ec {
     u8 pad_0x8[0x8];
     base::reflection::ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0xd0];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x464];
     f32 time;   // 0x554
     f32 field_0x558;

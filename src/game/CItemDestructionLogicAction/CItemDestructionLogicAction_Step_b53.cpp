@@ -9,7 +9,7 @@
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTutoExitAction_b47;

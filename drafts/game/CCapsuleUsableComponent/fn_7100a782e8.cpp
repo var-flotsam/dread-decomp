@@ -18,7 +18,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU437.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -77,13 +77,13 @@ struct UnkCapsulePlayer_la782e8 {
 
 struct UnkCapsuleUsableComponent_la782e8 {
     u8 pad_0x0[0xe8];
-    UnkWeakHandle* user;  // 0xe8
+    WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x578 - 0xf0];
     CRntString name;  // 0x578
     UnkCapsuleList_la782e8 list_a;  // 0x5a8
     UnkCapsuleList_la782e8 list_b;  // 0x5e8
     UnkCapsuleLink_la782e8 link;    // 0x628
-    UnkWeakHandle* handle;          // 0x640
+    WeakHandle* handle;          // 0x640
     UnkCapsuleDef_la782e8* def;     // 0x648
 };
 static_assert(__builtin_offsetof(UnkCapsuleUsableComponent_la782e8, list_a) == 0x5a8, "layout");
@@ -123,7 +123,7 @@ bool fn_7100a782e8(UnkCapsuleUsableComponent_la782e8* self, UnkWeakTarget* user,
         link->context = self;
         link->callback = fn_7100a78db4;
         UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->list_a.Owner()->actor->field_0x220);
-        if (UnkWeakHandle* handle = self->handle) {
+        if (WeakHandle* handle = self->handle) {
             if (UnkWeakTarget* old = handle->target)
                 fn_710117b3f0(old, link);
             ResetRef(&self->handle);

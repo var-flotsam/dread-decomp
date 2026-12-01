@@ -8,7 +8,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkActor;
@@ -25,7 +25,7 @@ struct UnkQuetzoaLink_l64a364 {
     u32 pad_0x34;
     base::UnkRefHandle handle;
 
-    UnkWeakHandle* Handle() {
+    WeakHandle* Handle() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
@@ -33,11 +33,11 @@ struct UnkQuetzoaLink_l64a364 {
             }
             state = 2;
         }
-        return reinterpret_cast<UnkWeakHandle*>(handle.ptr);
+        return reinterpret_cast<WeakHandle*>(handle.ptr);
     }
 
     UnkActor* Actor() {
-        UnkWeakHandle* h = Handle();
+        WeakHandle* h = Handle();
         return h ? reinterpret_cast<UnkActor*>(h->target) : nullptr;
     }
 };
@@ -56,8 +56,8 @@ struct UnkQuetzoaAI_l64a364 {
     u8 pad_0x14a70[0x8];
     UnkQuetzoaLink_l64a364 second_link;  // 0x14a78
     u8 pad_0x14ab8[0x8];
-    UnkWeakHandle* first;   // 0x14ac0
-    UnkWeakHandle* second;  // 0x14ac8
+    WeakHandle* first;   // 0x14ac0
+    WeakHandle* second;  // 0x14ac8
 };
 static_assert(__builtin_offsetof(UnkQuetzoaAI_l64a364, second) == 0x14ac8, "layout");
 

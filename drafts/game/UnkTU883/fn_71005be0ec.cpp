@@ -12,7 +12,7 @@
 #include "game/UnkTU2730.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +28,7 @@ struct UnkCutsceneComponent_ovb0077;
 
 struct UnkCoreXQuery_A2_b73 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle** field_0x8;
+    WeakHandle** field_0x8;
     u32 field_0x10;
 };
 
@@ -83,8 +83,8 @@ struct UnkHydrogigaOwner_l5be0ec {
 
 struct UnkHydrogigaState_l5be0ec {
     UnkHydrogigaParts_l5be0ec* parts;  // +0x0
-    UnkWeakHandle* activator_a;        // +0x8
-    UnkWeakHandle* activator_b;        // +0x10
+    WeakHandle* activator_a;        // +0x8
+    WeakHandle* activator_b;        // +0x10
     u8 pad_0x18[0x3c0 - 0x18];
     u8 source[0x28];  // +0x3c0
     u32 link_state;   // +0x3e8
@@ -102,12 +102,12 @@ struct UnkHydrogigaAI_l5be0ec {
 };
 static_assert(__builtin_offsetof(UnkHydrogigaAI_l5be0ec, state) == 0x149a0, "layout");
 
-static inline UnkWeakTarget* Target(UnkWeakHandle* handle) {
+static inline UnkWeakTarget* Target(WeakHandle* handle) {
     return handle ? handle->target : nullptr;
 }
 
 // The link's weak handle, resolved from the source on first use (state 1 -> 2); none in state 0.
-static inline UnkWeakHandle* Link(UnkHydrogigaState_l5be0ec* state) {
+static inline WeakHandle* Link(UnkHydrogigaState_l5be0ec* state) {
     switch (state->link_state) {
     case 1:
         {
@@ -121,7 +121,7 @@ static inline UnkWeakHandle* Link(UnkHydrogigaState_l5be0ec* state) {
     case 0:
         return nullptr;
     }
-    return reinterpret_cast<UnkWeakHandle*>(state->link.ptr);
+    return reinterpret_cast<WeakHandle*>(state->link.ptr);
 }
 
 void fn_71005be0ec(UnkHydrogigaAI_l5be0ec* self) {
@@ -144,7 +144,7 @@ void fn_71005be0ec(UnkHydrogigaAI_l5be0ec* self) {
     }
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(static_cast<UnkCoreXAI_A2_b73*>(self->owner->field_0x240))) {
         if (query->field_0x10 == 1) {
-            if (UnkWeakHandle* handle = *query->field_0x8) {
+            if (WeakHandle* handle = *query->field_0x8) {
                 if (auto* source = reinterpret_cast<UnkHydrogigaSource_l5be0ec*>(handle->target)) {
                     if (source->dirty)
                         source->vf_0x98();
@@ -163,7 +163,7 @@ void fn_71005be0ec(UnkHydrogigaAI_l5be0ec* self) {
     fn_7100898498(reinterpret_cast<UnkShootActivatorHidrogiga_b47*>(Target(state->activator_a)), true);
     fn_7100898498(reinterpret_cast<UnkShootActivatorHidrogiga_b47*>(Target(state->activator_b)), true);
     fn_71003aff64(reinterpret_cast<UnkCoreXAI_A2_b73*>(self), 0, 1);
-    UnkWeakHandle* link = Link(state);
+    WeakHandle* link = Link(state);
     if (!link || !link->target)
         return;
     void* component = fn_71004067a4(link->target);

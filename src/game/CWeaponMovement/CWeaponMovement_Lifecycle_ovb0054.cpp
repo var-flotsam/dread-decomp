@@ -13,7 +13,7 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Signatures as the other hand-written callers declare them.
@@ -41,7 +41,7 @@ struct UnkWeaponShot_ovb0054 {
 
 struct UnkWeaponDamage_ovb0054 {
     u8 pad_0x0[0x8];
-    UnkWeakHandle* source;  // 0x8
+    WeakHandle* source;  // 0x8
     u8 pad_0x10[0xf0];
 };
 
@@ -101,7 +101,7 @@ void fn_7100ac7628(UnkWeaponMovement_ovb0054* self) {
     ResetRef(&self->field_0x230);
     self->field_0x238 = 0;
     self->field_0x240 = 0;
-    UnkWeakHandle* source = fn_7100d78378(self->owner);
+    WeakHandle* source = fn_7100d78378(self->owner);
     UnkWeaponDamage_ovb0054* damage = &self->damage;
     AssignRef(&damage->source, source);
     fn_7100400364(&self->last_damage, damage);

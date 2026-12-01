@@ -19,7 +19,7 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTU794.h"
 #include "game_s2/UnkChargeComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::UnkDeferredSet;
@@ -159,7 +159,7 @@ struct UnkEmmyAI_l548120 {
     u8 pad_0x14c54[0x14c58 - 0x14c54];
     u16 field_0x14c58;
     u8 pad_0x14c5a[0x14c60 - 0x14c5a];
-    UnkWeakHandle* handle;  // 0x14c60
+    WeakHandle* handle;  // 0x14c60
     u8 pad_0x14c68[0x27720 - 0x14c68];
     UnkEmmyBarrier_l548120 barrier;  // 0x27720
     u8 pad_0x27721[0x29380 - 0x27721];

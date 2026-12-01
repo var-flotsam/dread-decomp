@@ -3,7 +3,7 @@
 // (fn_7100234f78) and moves to state 2. Then, if the object that member points at has a target at
 // +0x10, runs fn_710049b920 on the component.
 #include "base/UnkRefHandle.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "game/UnkBossAIComponent.h"
 
 // The weak handle the holder refers to (base::UnkRefCounted's layout); its target is at +0x10.

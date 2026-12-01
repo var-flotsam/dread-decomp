@@ -6,7 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkAttackBase;
@@ -31,8 +31,8 @@ struct UnkGroundShockerAttack_A3_b66 {
 };
 
 // Unregisters `link` from what `slot` refers to and drops the reference.
-static inline void DisconnectTrackLink_A3_b66(UnkWeakHandle** slot, UnkGroundShockerLink_A3_b66* link) {
-    if (UnkWeakHandle* handle = *slot) {
+static inline void DisconnectTrackLink_A3_b66(WeakHandle** slot, UnkGroundShockerLink_A3_b66* link) {
+    if (WeakHandle* handle = *slot) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
         ResetRef(slot);

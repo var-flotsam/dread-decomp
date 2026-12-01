@@ -9,7 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern "C" f32 sqrtf(f32);
@@ -243,8 +243,8 @@ struct UnkSweepShield_lecd1a4 {
 };
 
 struct UnkSweepHandleRef_lecd1a4 {
-    UnkWeakHandle* handle;
-    explicit UnkSweepHandleRef_lecd1a4(UnkWeakHandle* p) : handle(p) {
+    WeakHandle* handle;
+    explicit UnkSweepHandleRef_lecd1a4(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -333,7 +333,7 @@ static inline bool Collect(UnkSweepAttack_lecd1a4* self, const Vec3& from, const
     if (static_cast<s32>(32 - hits.count) > 0) {
         UnkSweepHit_lecd1a4* hit = &hits.items()[hits.count];
         hit->object = nullptr;
-        AssignRef(reinterpret_cast<UnkWeakHandle**>(&hit->object), ref.handle);
+        AssignRef(reinterpret_cast<WeakHandle**>(&hit->object), ref.handle);
         hit->field_0x8 = nullptr;
         hit->field_0x10 = -1;
         hit->pos = point;

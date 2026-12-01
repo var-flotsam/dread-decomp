@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkRenderManager.h"
 #include "game/navmesh/SNavMeshPath.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkItemBase_71011a91c4;

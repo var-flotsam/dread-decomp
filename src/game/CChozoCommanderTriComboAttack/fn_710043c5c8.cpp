@@ -2,17 +2,17 @@
 // target, hands the target the object at +0x60 (fn_710117b3f0) and drops the handle.
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CComponent.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkSelf {
     u8 pad_0x0[0x60];
     u8 field_0x60[0x18];
-    UnkWeakHandle* field_0x78;
+    WeakHandle* field_0x78;
 };
 
 void CChozoCommanderTriComboAttack_Reset(UnkSelf* self) {
     fn_710042bb40(self);
-    if (UnkWeakHandle* handle = self->field_0x78) {
+    if (WeakHandle* handle = self->field_0x78) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x60);
         ResetRef(&self->field_0x78);
@@ -30,13 +30,13 @@ template <u32 Offset>
 struct UnkHandoffSelf {
     u8 pad_0x0[Offset];
     u8 object[0x18];
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 };
 
 template <class Base, void (*BaseDtor)(Base*), u32 Offset>
 __attribute__((always_inline)) static inline void HandOff(UnkHandoffSelf<Offset>* self) {
     BaseDtor(reinterpret_cast<Base*>(self));
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->object);
         ResetRef(&self->handle);

@@ -3,17 +3,17 @@
 // target, hands the target the object at +0x40 (fn_710117b3f0) and drops the handle.
 #include "game/UnkAttack.h"
 #include "game/UnkBehaviorTree.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkSelf_63dd68 : UnkAttackBase {
     u8 pad_0x20[0x20];
     u8 field_0x40[0x18];
-    UnkWeakHandle* field_0x58;
+    WeakHandle* field_0x58;
 };
 
 void CQuetzoaXMultiTargetAttack_DetachTrackLink(UnkSelf_63dd68* self) {
     fn_71003609b8(self);
-    if (UnkWeakHandle* handle = self->field_0x58) {
+    if (WeakHandle* handle = self->field_0x58) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->field_0x40);
         ResetRef(&self->field_0x58);

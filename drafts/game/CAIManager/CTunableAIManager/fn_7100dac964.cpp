@@ -1,7 +1,7 @@
 // CTunableAIManager unit: appends `actor`'s weak handle to a fixed array of up to seven counted references
 // (count +0x8, slots from +0xc), gives the actor the parameter of its slot from a table, renumbers the actors
 // by slot and clears the flag at +0x44 when none is listed. Names and layouts are placeholders.
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // One row per slot.
@@ -20,9 +20,9 @@ struct UnkSlotActor_ldac964 : UnkWeakTarget {
 
 // Holds a reference for as long as it lives.
 struct UnkRefHold_ldac964 {
-    UnkWeakHandle* ptr;
+    WeakHandle* ptr;
 
-    explicit UnkRefHold_ldac964(UnkWeakHandle* p) : ptr(p) {
+    explicit UnkRefHold_ldac964(WeakHandle* p) : ptr(p) {
         if (ptr)
             ++ptr->ref_count;
     }
@@ -32,22 +32,22 @@ struct UnkRefHold_ldac964 {
     }
 };
 
-static inline UnkSlotActor_ldac964* ActorOf(UnkWeakHandle* handle) {
+static inline UnkSlotActor_ldac964* ActorOf(WeakHandle* handle) {
     return handle ? static_cast<UnkSlotActor_ldac964*>(handle->target) : nullptr;
 }
 
 struct UnkSlotList_ldac964 {
     void** vtable;
     u32 count;                              // 0x8
-    u8 storage[7 * sizeof(UnkWeakHandle*)];  // 0xc
+    u8 storage[7 * sizeof(WeakHandle*)];  // 0xc
     bool field_0x44;
 
-    UnkWeakHandle** items() { return reinterpret_cast<UnkWeakHandle**>(storage); }
-    UnkWeakHandle** begin() { return items(); }
-    UnkWeakHandle** end() { return items() + count; }
+    WeakHandle** items() { return reinterpret_cast<WeakHandle**>(storage); }
+    WeakHandle** begin() { return items(); }
+    WeakHandle** end() { return items() + count; }
 
-    void PushBack(UnkWeakHandle* handle) {
-        UnkWeakHandle** slot = &items()[count];
+    void PushBack(WeakHandle* handle) {
+        WeakHandle** slot = &items()[count];
         *slot = nullptr;
         AssignRef(slot, handle);
         ++count;
@@ -58,7 +58,7 @@ struct UnkSlotList_ldac964 {
         if (count == 0)
             field_0x44 = false;
         u32 slot = 0;
-        for (UnkWeakHandle* handle : *this) {
+        for (WeakHandle* handle : *this) {
             UnkRefHold_ldac964 hold(handle);
             ActorOf(hold.ptr)->slot = slot++;
         }

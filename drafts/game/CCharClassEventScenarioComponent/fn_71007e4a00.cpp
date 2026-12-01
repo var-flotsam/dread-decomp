@@ -5,7 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The resolved link's weak handle: its target at +0x10.

@@ -13,7 +13,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -40,7 +40,7 @@ struct UnkBurstTunable_l428d50 {
 
 // What the beam's ray met: a handle on the collider, a second reference and the hit point.
 struct UnkBurstHit_l428d50 {
-    UnkWeakHandle* collider;  // 0x0
+    WeakHandle* collider;  // 0x0
     UnkRefObject* field_0x8;
     s32 field_0x10;
     f32 point[3];  // 0x14
@@ -57,7 +57,7 @@ struct UnkBurstHit_l428d50 {
         UnkRefObject* second = field_0x8;
         if (second && --second->ref_count == 0)
             second->vf_0x10();
-        UnkWeakHandle* handle = collider;
+        WeakHandle* handle = collider;
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }

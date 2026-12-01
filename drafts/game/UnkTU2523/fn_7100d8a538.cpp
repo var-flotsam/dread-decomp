@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkLinkBase_ld8a538 {
@@ -19,17 +19,17 @@ struct UnkLinkBase_ld8a538 {
 };
 
 struct UnkLink_ld8a538 : UnkLinkBase_ld8a538 {
-    UnkWeakHandle* handle;  // 0x38
+    WeakHandle* handle;  // 0x38
 
     UnkLink_ld8a538() {
         vtable = &g_unk_7101a33fa0[2];
         handle = nullptr;
     }
-    void SetHandle(UnkWeakHandle* p) {
+    void SetHandle(WeakHandle* p) {
         if (handle != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -38,7 +38,7 @@ struct UnkLink_ld8a538 : UnkLinkBase_ld8a538 {
     }
     ~UnkLink_ld8a538() {
         vtable = &g_unk_7101a33fa0[2];
-        if (UnkWeakHandle* p = handle) {
+        if (WeakHandle* p = handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
         }
@@ -57,7 +57,7 @@ struct UnkLink_ld8a538 : UnkLinkBase_ld8a538 {
 };
 static_assert(sizeof(UnkLink_ld8a538) == 0x40, "layout");
 
-UnkLink_ld8a538* fn_7100d8a538(UnkLink_ld8a538* self, UnkWeakHandle* const* other) {
+UnkLink_ld8a538* fn_7100d8a538(UnkLink_ld8a538* self, WeakHandle* const* other) {
     if (other != static_cast<const void*>(self)) {
         // A link resolved to the handle's target.
         UnkLink_ld8a538 link;

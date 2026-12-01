@@ -2,7 +2,7 @@
 // at +0x38 through fn_7100241c78, and (unless assigned to itself) shares the weak handle of what
 // the other one's +0x88 refers to. Near copy of fn_71004963fc
 // (src/game/CChozoWarriorGlaiveWalljumpAttack/fn_71004963fc.cpp).
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkMember_710058644c {
     u8 unk_0x0[0x28];
@@ -37,7 +37,7 @@ struct CGoliathXBurstProjectionBombsAttack_View {
     u32 field_0x68;
     u8 pad_0x6c[0xc];
     UnkWords_710058644c field_0x78;
-    UnkWeakHandle* field_0x88;
+    WeakHandle* field_0x88;
 };
 
 CGoliathXBurstProjectionBombsAttack_View* fn_710058644c(CGoliathXBurstProjectionBombsAttack_View* self, const CGoliathXBurstProjectionBombsAttack_View* other) {

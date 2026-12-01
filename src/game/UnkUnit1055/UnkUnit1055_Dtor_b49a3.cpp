@@ -3,7 +3,7 @@
 // +0x8. Names and layouts are placeholders.
 #include "game/UnkTU1055.h"
 #include "game/UnkTU852.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkObject_71006bcfb0 {
     void** vtable;

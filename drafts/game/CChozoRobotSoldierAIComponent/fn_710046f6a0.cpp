@@ -20,7 +20,7 @@
 #include "game/UnkTU2564.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU55.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector4D;

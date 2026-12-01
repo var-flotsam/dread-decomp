@@ -10,7 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CPickableComponent.h"
 #include "game/UnkTU432.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -36,9 +36,9 @@ static inline const char* IdText(UnkSpawnActor_l11b64c* actor) {
 
 // A counted reference to a weak handle, held while it is appended.
 struct UnkHandleRef_l11b64c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    explicit UnkHandleRef_l11b64c(UnkWeakHandle* p) : handle(p) {
+    explicit UnkHandleRef_l11b64c(WeakHandle* p) : handle(p) {
         if (handle)
             ++handle->ref_count;
     }
@@ -50,12 +50,12 @@ struct UnkHandleRef_l11b64c {
 
 // A slot of the targets: a counted reference to a weak handle.
 struct UnkHandleSlot_l11b64c {
-    UnkWeakHandle* handle;
+    WeakHandle* handle;
 
-    void Assign(UnkWeakHandle* p) {
+    void Assign(WeakHandle* p) {
         if (p) {
             ++p->ref_count;
-            if (UnkWeakHandle* old = handle) {
+            if (WeakHandle* old = handle) {
                 if (--old->ref_count == 0)
                     old->vf_0x10();
             }
@@ -64,7 +64,7 @@ struct UnkHandleSlot_l11b64c {
     }
 };
 
-static inline void Append(CRntVector<UnkWeakHandle*>& list, const UnkHandleRef_l11b64c& value) {
+static inline void Append(CRntVector<WeakHandle*>& list, const UnkHandleRef_l11b64c& value) {
     u32 n = list.count;
     u32 new_capacity = list.capacity;
     if (new_capacity <= n && list.step != 0)
@@ -83,7 +83,7 @@ struct UnkSpawnGroupSpawned_l11b64c {
     u8 pad_0x0[0x30];
     UnkSpawnActor_l11b64c* owner;  // 0x30
     u8 pad_0x38[0x58];
-    CRntVector<UnkWeakHandle*> targets;  // 0x90
+    CRntVector<WeakHandle*> targets;  // 0x90
     u8 pad_0xb8[0x82];
     bool self_spawning;  // 0x13a
     u8 pad_0x13b[0x41];

@@ -253,14 +253,14 @@ bool fn_7100ec154c(void* self_, const CVector2D* a, const CVector2D* b, u32 flag
 
 // ---- Nearest candidate by navigation distance ----
 
-struct UnkWeakHandle;
+struct WeakHandle;
 
 // The navigation query as the AI builds it: only the members set here are named.
 struct UnkNavQuery {
     u8 pad_0x0[0x20];
     UnkNavCallback_b0194 filter;  // 0x20
     u8 pad_0x30[0x28];
-    UnkWeakHandle* target;  // 0x58
+    WeakHandle* target;  // 0x58
     u32 flags;              // 0x60
     u8 pad_0x64[0xf0];
     u32 field_0x154;

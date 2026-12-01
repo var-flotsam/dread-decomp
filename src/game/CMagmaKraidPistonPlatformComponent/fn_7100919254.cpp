@@ -7,7 +7,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -109,7 +109,7 @@ struct UnkPistonPlatform_l919254 {
     UnkPistonMachine_l919254 machine;  // 0x40
     u8 pad_0xf0[0x2b8 - 0xf0];
     u8 listener[0x18];        // 0x2b8
-    UnkWeakHandle* handle;    // 0x2d0
+    WeakHandle* handle;    // 0x2d0
 };
 static_assert(__builtin_offsetof(UnkPistonPlatform_l919254, handle) == 0x2d0, "layout");
 
@@ -135,10 +135,10 @@ bool fn_7100919254(UnkPistonPlatform_l919254* self, const UnkPistonMessage_l9192
     } else {
         self->machine.Request(2);
     }
-    if (UnkWeakHandle* handle = self->handle) {
+    if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, self->listener);
-        if (UnkWeakHandle* p = self->handle) {
+        if (WeakHandle* p = self->handle) {
             if (--p->ref_count == 0)
                 p->vf_0x10();
             self->handle = nullptr;

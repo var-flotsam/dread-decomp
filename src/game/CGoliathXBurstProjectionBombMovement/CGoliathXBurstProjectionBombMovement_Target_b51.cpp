@@ -2,12 +2,12 @@
 // handle to `target` (fn_7100d78378), or none when there is no target. Same shape as fn_710097a58c.
 // Names and layouts are placeholders.
 #include "game/UnkTU2523.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkBurstBombMovementTarget {
     u8 unk_0x0[0x230];
-    UnkWeakHandle* handle;  // 0x230
+    WeakHandle* handle;  // 0x230
 };
 
 void fn_710058c55c(UnkBurstBombMovementTarget* self, UnkWeakTarget* target) {

@@ -10,7 +10,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -38,7 +38,7 @@ struct UnkAutoolListener_l3c1e04 {
     void** vtable;
     void* object;  // 0x8
     void (*callback)();  // 0x10
-    UnkWeakHandle* handle;  // 0x18
+    WeakHandle* handle;  // 0x18
 };
 
 struct UnkAutoolGoToRepairPoint_l3c1e04 {
@@ -67,7 +67,7 @@ void fn_71003c1e04(UnkAutoolGoToRepairPoint_l3c1e04* self) {
     UnkAutoolListener_l3c1e04& listener = self->listener;
     listener.object = self;
     listener.callback = fn_71003c29e8;
-    if (UnkWeakHandle* handle = listener.handle) {
+    if (WeakHandle* handle = listener.handle) {
         if (UnkWeakTarget* old = handle->target)
             fn_710117b3f0(old, &listener);
         ResetRef(&listener.handle);

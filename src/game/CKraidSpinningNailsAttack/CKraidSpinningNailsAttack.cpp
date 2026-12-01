@@ -2,7 +2,7 @@
 // words, shares the listener owner's weak handle unless assigned to itself, then copies the
 // trailing words. Near copy of fn_71006a5b3c
 // (src/game/CShakernautDoubleGroundShockAttack/fn_71006a5828.cpp).
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 
 struct UnkBlock32_71005f77f8 {
     u64 field_0x0;
@@ -28,7 +28,7 @@ struct CKraidSpinningNailsAttack_View {
     u64 field_0x28;
     void** listener_vtable;
     UnkWords_71005f77f8 field_0x38;
-    UnkWeakHandle* field_0x48;
+    WeakHandle* field_0x48;
     UnkBlock24_71005f77f8 field_0x50;
 };
 
