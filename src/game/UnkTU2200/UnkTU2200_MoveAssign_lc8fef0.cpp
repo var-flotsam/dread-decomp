@@ -38,14 +38,14 @@ typedef base::UnkIterValue<UnkIdPairRecord_lc8fef0, CStrId> UnkIdPairIterValue_l
 // Moves the (id, record) pair `other` holds or refers to into the one `self` holds or refers to.
 UnkIdPairIterValue_lc8fef0* fn_7100c8fef0(UnkIdPairIterValue_lc8fef0* self, UnkIdPairIterValue_lc8fef0* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         UnkIdPairRecord_lc8fef0& element = self->Element();
         element.first.ReleaseAndTake(other->value.element.first);
         element.TakeSecond(other->value.element.second);
         element.field_0x10 = other->value.element.field_0x10;
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         UnkIdPairRecord_lc8fef0& from = *other->ref.element;
         UnkIdPairRecord_lc8fef0& element = self->Element();
         element.first.ReleaseAndTake(from.first);

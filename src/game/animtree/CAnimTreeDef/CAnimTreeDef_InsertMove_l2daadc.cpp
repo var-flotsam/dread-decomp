@@ -13,8 +13,8 @@ struct UnkIdPair_l2daadc {
 
     // Takes over the other's ids into storage that holds none; the other is left with empty ones.
     void MoveFrom(UnkIdPair_l2daadc& other) {
-        CStrId::MoveConstructReloading(&first, other.first);
-        CStrId::MoveConstructReloading(&second, other.second);
+        CStrId::MoveConstruct(&first, other.first);
+        CStrId::MoveConstruct(&second, other.second);
     }
 };
 

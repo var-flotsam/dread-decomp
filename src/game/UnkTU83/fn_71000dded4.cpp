@@ -72,7 +72,7 @@ UnkReflFunctionData* fn_71000dded4(char* array, void* it) {
         new (&self->values[index])
             UnkReflFunctionData(static_cast<UnkReflFunctionData&&>(self->values[self->count - 1]));
         self->values[self->count - 1].Destroy();
-        CStrId::MoveConstructReloading(&self->keys[index], self->keys[self->count - 1]);
+        CStrId::MoveConstruct(&self->keys[index], self->keys[self->count - 1]);
         self->keys[self->count - 1].Reset();
     }
     --self->count;

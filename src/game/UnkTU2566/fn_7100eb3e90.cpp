@@ -31,7 +31,7 @@ void fn_7100eb3e90(UnkNamedRefArrays_eb3e90* self, u32 capacity) {
         if (CStrId* old = self->keys) {
             CStrId* dst = names;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                CStrId::MoveConstructReloading(dst, *old);
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->keys);

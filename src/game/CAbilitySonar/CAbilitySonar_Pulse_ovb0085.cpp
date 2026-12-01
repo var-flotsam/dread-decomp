@@ -139,7 +139,7 @@ static inline void* IdText(const CStrId& id) {
     __builtin_memcpy(&uses, data + 0x44, sizeof(uses));
     ++uses;
     __builtin_memcpy(data + 0x44, &uses, sizeof(uses));
-    return const_cast<char*>(id.data->text);
+    return id.data->string.data;
 }
 
 struct UnkSonarEffect_ovb0085 {

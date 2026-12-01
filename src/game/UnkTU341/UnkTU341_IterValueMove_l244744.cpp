@@ -38,11 +38,11 @@ using UnkRefArrayIdValue_l244744 = base::UnkIterValue<UnkRefArray_l244744, CStrI
 // Moves the (id, array) pair `other` holds or refers to into the one `self` holds or refers to.
 UnkRefArrayIdValue_l244744* fn_7100244744(UnkRefArrayIdValue_l244744* self, UnkRefArrayIdValue_l244744* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkRefArray_l244744&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         self->Element() = static_cast<UnkRefArray_l244744&&>(*other->ref.element);
     }
     return self;

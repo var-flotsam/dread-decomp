@@ -53,11 +53,11 @@ using UnkWordsIdValue_le5ae40 = base::UnkIterValue<UnkWordsIdEntry_le5ae40, CStr
 // Moves the pair `other` holds or refers to into the one `self` holds or refers to.
 UnkWordsIdValue_le5ae40* fn_7100e5ae40(UnkWordsIdValue_le5ae40* self, UnkWordsIdValue_le5ae40* other) {
     if (other->state == 1) {
-        self->Index().ReleaseAndTakeReloading(other->value.index);
+        self->Index().ReleaseAndTake(other->value.index);
         self->Element() = static_cast<UnkWordsIdEntry_le5ae40&&>(other->value.element);
     } else if (other->state == 2) {
         CStrId& key = *const_cast<CStrId*>(other->ref.index);
-        self->Index().ReleaseAndTakeReloading(key);
+        self->Index().ReleaseAndTake(key);
         UnkWordsIdEntry_le5ae40& src = *other->ref.element;
         self->Element() = static_cast<UnkWordsIdEntry_le5ae40&&>(src);
     }

@@ -44,7 +44,7 @@ void fn_7100fbbbdc(UnkRegistryArray_lfbbbdc* self, u32 capacity) {
         if (CStrId* old = self->keys) {
             CStrId* dst = keys;
             for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-                CStrId::MoveConstructReloading(dst, *old);
+                CStrId::MoveConstruct(dst, *old);
                 old->Reset();
             }
             self->allocator->Free(self->keys);

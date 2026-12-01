@@ -27,7 +27,7 @@ void* fn_71007ec684(char* array, void* it) {
         new (&self->records[index])
             UnkRefPtrVec_l7ec684(static_cast<UnkRefPtrVec_l7ec684&&>(self->records[self->count - 1]));
         self->records[self->count - 1].Free();
-        base::global::CStrId::MoveConstructReloading(&self->ids[index], self->ids[self->count - 1]);
+        base::global::CStrId::MoveConstruct(&self->ids[index], self->ids[self->count - 1]);
         self->ids[self->count - 1].~CStrId();
     }
     --self->count;

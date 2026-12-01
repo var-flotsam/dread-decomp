@@ -53,7 +53,7 @@ void fn_7100d22174(UnkBumpTrack_b0141* self, const CStrId* src) {
     tokens.field_0x6c = false;
     // The id's text is read with its read count, as StrIdBase::Text does, but with no empty-text fallback.
     ++src->data->reads;
-    fn_71000fc570(src->data->text, ",", reinterpret_cast<UnkTunableTokens*>(&tokens));
+    fn_71000fc570(src->data->string.data, ",", reinterpret_cast<UnkTunableTokens*>(&tokens));
     for (UnkIdToken_b0141* t = tokens.head; t; t = t->next) {
         UnkIdSlot_b0141 slot;
         CStrId_ConstructFromRntString(&slot.id, *reinterpret_cast<const CRntString*>(t), true);

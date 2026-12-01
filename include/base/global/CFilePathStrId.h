@@ -116,7 +116,7 @@ public:
     bool operator==(const CFilePathStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
     u32 Hash() const {
-        return data->hash[0] ^ data->hash[1];
+        return data->Hash();
     }
 };
 

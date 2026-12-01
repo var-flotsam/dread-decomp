@@ -11,7 +11,7 @@ using base::global::CStrId;
 static inline void EraseId(CRntVector<CStrId>& ids, u32 index) {
     ids.data[index].~CStrId();
     for (u32 i = index; i < ids.count - 1; ++i) {
-        CStrId::MoveConstructReloading(ids.data + i, *(ids.data + i + 1));
+        CStrId::MoveConstruct(ids.data + i, *(ids.data + i + 1));
         (ids.data + i + 1)->~CStrId();
     }
     ids.count = ids.count - 1;

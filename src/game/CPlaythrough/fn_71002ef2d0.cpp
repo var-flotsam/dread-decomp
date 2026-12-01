@@ -76,7 +76,7 @@ void fn_71002ef2d0(UnkRecordArrays_l2ef2d0* self, u32 new_capacity) {
     if (CStrId* old = self->names) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j, ++old) {
-            CStrId::MoveConstructReloading(&names[j], *old);
+            CStrId::MoveConstruct(&names[j], *old);
             old->Reset();
         }
         self->allocator->Free(self->names);

@@ -53,8 +53,8 @@ Placeholder here (OPEN): `fn_<addr>`, an `Unk...` name other than UnkNoArg, `fie
 `g_unk_...`, `vf_<slot>` (tools/progress.py's PLACEHOLDER), and the same names in any case (`UNK_...`, an
 all-capitals macro); any other name that carries an offset (`pad_0x40`, `attrs_0x70`); an `asm(...)` label; the
 headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's detectors: an offset cast,
-`volatile`, an empty block, an asm barrier); and an attribute that decides inlining (`always_inline`, `noinline`,
-`flatten`), which fakematch.py has no kind for. Comments and the contents of strings do not count.
+`volatile`, an empty block, an asm barrier, an attribute that decides inlining: `always_inline`, `noinline`,
+`flatten`). Comments and the contents of strings do not count.
 
 Usage: python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
        python tools/refl_families.py --census                               # placeholders in reach, by how far
@@ -90,15 +90,13 @@ DEPTH = None   # the rule follows every step (reach)
 # A placeholder name in any case (`UNK_X`, `Unk_x`, `FN_<addr>`), beside progress.PLACEHOLDER's own spellings.
 _ANY_CASE = (r"(?i:\b(?:g_)?unk(?:_\w*)?\b|\bfn_[0-9a-f]{6,}\b|\bfield_(?:0x)?[0-9a-f]+\b"
              r"|\bvf_(?:0x[0-9a-f]+|\d+)\b)")
-# An attribute that decides inlining: a steering form (CLAUDE.md, "Readable source") fakematch.py has no kind for.
-_INLINING = (r"\b__attribute__\s*\(\(\s*(?:__)?(?:always_inline|noinline|flatten)(?:__)?\s*\)\)"
-             r"|\[\[\s*gnu\s*::\s*(?:always_inline|noinline|flatten)\s*\]\]")
-# The headline's steering forms (progress.STEERING), by tools/fakematch.py's own detectors.
+# The headline's steering forms (progress.STEERING), inlining attributes among them, by tools/fakematch.py's own
+# detectors.
 _STEERING = [fakematch.PATTERNS[k].pattern for k in progress.STEERING if k in fakematch.PATTERNS]
 OPEN = re.compile("|".join(f"(?:{p})" for p in [progress.PLACEHOLDER.pattern, _ANY_CASE,
                                                 r"\b[A-Za-z_]\w*_0x[0-9a-fA-F]+\w*",
-                                                r"\b(?:asm|__asm__)\s*(?:(?:volatile|__volatile__)\s*)?\(",
-                                                _INLINING] + _STEERING))
+                                                r"\b(?:asm|__asm__)\s*(?:(?:volatile|__volatile__)\s*)?\("]
+                                  + _STEERING))
 _REGISTERS = re.compile(r"\bDREAD_REFLECTED_FUNCTION\w*|\bDREAD_REFLECTED_\w*PROPERTY\b|\bAddReflectedFunction\b")
 _CLASS_MACRO = re.compile(r"^(DREAD_REFLECTED_\w+)\(\s*([^,()]+?)\s*[,)]", re.M)
 _DECLARED = ("DREAD_REFLECTED_DECLARED_CLASS", "DREAD_REFLECTED_DECLARED_ROOT_CLASS")
