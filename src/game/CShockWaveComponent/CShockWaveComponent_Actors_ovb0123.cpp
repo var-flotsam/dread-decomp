@@ -58,8 +58,7 @@ struct UnkShockWaveList_ovb0123 : base::UnkVtableList<UnkShockWaveNode_ovb0123> 
             return;
         }
         tail->next = node;
-        // An untyped store: the original reloads the count after it.
-        __builtin_memset(&node->next, 0, sizeof(node->next));
+        node->next = nullptr;
         u32 n = count + 1;
         tail = node;
         count = n;

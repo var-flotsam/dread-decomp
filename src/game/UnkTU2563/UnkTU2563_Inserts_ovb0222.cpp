@@ -13,10 +13,10 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-// Copies a key into its slot, bitwise (the original reloads the count after the store) and retains it.
+// Copies a key into its slot (the original reloads the count after the store) and retains it.
 static inline void CopyKey(CStrId* slot, const CStrId* key) {
     StringPoolEntry* data = key->data;
-    __builtin_memcpy(slot, &data, sizeof(data));
+    slot->data = data;
     if (&g_string_pool->empty != data)
         ++data->ref_count;
 }
