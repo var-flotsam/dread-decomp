@@ -20,14 +20,17 @@ struct UnkSlidleSend_b56 {
     UnkSlidleSendOwner_b56* owner;
 };
 
+// The hash of the track to switch to: the other one of the two.
+static inline u64 OtherTrackHash_b56(u64 current) {
+    return current == 0xcfae220bec701cde ? 0x880458e24797e3ea : 0xcfae220bec701cde;
+}
+
 void fn_7100a1d23c(UnkSlidleSend_b56* self) {
     UnkAnimationComponent* target = self->owner->field_0x220;
     if (target) {
         const u64 kind = 0xf4061ff25a2163d6;
         base::global::StringPoolEntry* id = fn_7101177ae8(target, kind)->data;
-        u64 current = id->Key();
-        u64 hash = current == 0xcfae220bec701cde ? 0x880458e24797e3ea : 0xcfae220bec701cde;
-        asm volatile("" : "+r"(hash));
+        u64 hash = OtherTrackHash_b56(id->Key());
         if (!fn_710117b348(target, fn_7100c4f408())) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 2;

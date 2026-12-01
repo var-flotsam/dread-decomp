@@ -115,8 +115,13 @@ static inline UnkFlyComp_b256* AsPoisonFly(UnkFlyComp_b256* comp) {
     return fn_710009d50c(comp->vf_0x0(), fn_7100638be0()) ? comp : nullptr;
 }
 
+struct UnkTunableView_b256 {
+    u8 pad_0x0[0x4c];
+    u32 field_0x4c;  // 0x4c
+};
+
 void ZeroHeldOwnerCountIncrementOthersAndReleaseHandle(UnkFlyMgr_b256* self) {
-    self->field_0xb4 = *reinterpret_cast<const u32*>(reinterpret_cast<const char*>(&g_unk_71726fa0f8) + 0x4c);
+    self->field_0xb4 = reinterpret_cast<const UnkTunableView_b256*>(&g_unk_71726fa0f8)->field_0x4c;
     if (!self->handle)
         return;
     UnkFlyOwner_b256* owner = static_cast<UnkFlyOwner_b256*>(self->handle->target);
