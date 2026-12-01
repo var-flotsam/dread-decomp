@@ -361,7 +361,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71001ebe80,540,drafts/game/UnkTU270/fn_71001ebe80.cpp,control flow,65.9,38,lean-r2kg,block layout of the tree walk (rotated loop entry; tail-duplicated increments); fn_71001b823c undeclared outsi
 0x71001ee994,900,drafts/base/reflection/fn_71001ee994.cpp,control flow,0.4,219,lean-ob1,name pointer not reloaded after count increment (original has no alias info there); hash high half kept in a r
 0x71001f181c,664,drafts/base/reflection/fn_71001f181c.cpp,control flow,13.0,144,lean-ob1,original reloads entry count each loop step and inlines a different push (element copy loop); push site duplic
-0x71001f1ab4,236,drafts/base/reflection/fn_71001f1ab4.cpp,wrong reference,100.0,0,lean-b1,loop bounds check and offset induction differ
 0x71001f81b8,672,drafts/game/UnkTU275/fn_71001f81b8.cpp,control flow,6.5,151,lean-r2ki,same compares and memcmp; the original keeps a separate false return after each translation check (6 returns v
 0x71001f9e8c,188,drafts/game/UnkTU277/fn_71001f9e8c.cpp,conditions,97.9,1,overnight,
 0x71001fca5c,580,drafts/game/UnkTU280/fn_71001fca5c.cpp,registers or order,93.8,9,overnight,
