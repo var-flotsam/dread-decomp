@@ -3,6 +3,7 @@
 // 1.0 when there is no such field. Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/CCharClassKraidAttack.h"
 #include "game/UnkTU85.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ struct UnkReflField;
 struct UnkReflFieldObject;
 struct UnkReflValueArg;
 
-extern base::reflection::UnkTunable g_unk_71726f3440;
 
 // A reflected field (0xb0 bytes).
 struct UnkKraidAttackField_ovb0114 {
