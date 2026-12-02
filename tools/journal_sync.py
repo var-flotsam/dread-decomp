@@ -138,7 +138,16 @@ def insert(journal: str, entries: list[str], through: str) -> str:
     return journal.replace(anchor, anchor + "".join(e + "\n\n" for e in entries), 1)
 
 
+def utf8_output(*streams) -> None:
+    """Print UTF-8 whatever the console's code page: a description or title may hold any character, and a
+    Windows console (cp1252) cannot encode them all; one it still cannot show becomes a replacement mark."""
+    for s in streams:
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8", errors="replace")
+
+
 def main() -> int:
+    utf8_output(sys.stdout, sys.stderr)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ref", default="origin/main", help="read merges up to this commit (default origin/main)")
     ap.add_argument("--dry-run", action="store_true", help="print the entries; change nothing")
