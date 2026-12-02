@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256" role="img"><style>.big{font:600 30px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1f2328}.h{font:600 13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1f2328}.l,.n,.s{font:13px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1f2328}.n{fill:#59636e}.t{fill:#e6e8eb}.u,.ku{fill:#c4c9cf}.o,.ko{fill:#9fd8b0}.f,.kf{fill:#2f9e5a}@media (prefers-color-scheme:dark){.big,.h,.l,.s{fill:#e6edf3}.n{fill:#9198a1}.t{fill:#2b3138}.u,.ku{fill:#4a525b}.o,.ko{fill:#2c6e45}.f,.kf{fill:#4cc27a}}</style>
 <rect class="ko" x="0" y="9" width="10" height="10" rx="2"/>
 <text class="n" x="16" y="18">matched</text>
-<text class="big" x="0" y="52">72.4%</text>
+<text class="big" x="0" y="52">72.5%</text>
 <rect class="kf" x="250" y="9" width="10" height="10" rx="2"/>
 <text class="n" x="266" y="18">matching and clean in form</text>
 <text class="big" x="250" y="52">18.2%</text>
@@ -9,13 +9,13 @@
 <text class="n" x="516" y="18">untouched</text>
 <text class="big" x="500" y="52">4.56 MB</text>
 <rect class="t" x="0" y="66" width="760" height="16" rx="4"/>
-<rect class="o" x="0" y="66" width="550.6" height="16" rx="4"/>
-<rect class="f" x="0" y="66" width="138.3" height="16" rx="4"/>
-<rect class="u" x="575.3" y="66" width="184.7" height="16" rx="4"/>
-<text class="n" x="0" y="100">Whole binary: 101,374 functions of game code, 4,380 untouched</text>
+<rect class="o" x="0" y="66" width="550.8" height="16" rx="4"/>
+<rect class="f" x="0" y="66" width="138.5" height="16" rx="4"/>
+<rect class="u" x="575.6" y="66" width="184.4" height="16" rx="4"/>
+<text class="n" x="0" y="100">Whole binary: 101,374 functions of game code, 4,368 untouched</text>
 <text class="l" x="0" y="125" dy="0.35em">Boot path</text>
 <rect class="t" x="150" y="120" width="420" height="10" rx="5"/>
-<rect class="o" x="150" y="120" width="210.5" height="10" rx="5"/>
+<rect class="o" x="150" y="120" width="210.6" height="10" rx="5"/>
 <text class="n" x="584" y="125" dy="0.35em">50.1% matched</text>
 <text class="h" x="0" y="162">PC port</text>
 <text class="l" x="0" y="183" dy="0.35em">Linux build</text>

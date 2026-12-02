@@ -117,7 +117,7 @@ when the list is empty.
    fast (a word lookup in place of `decl_check`'s alternation of every tracked name, and a per-file scan memo;
    about 0.6 s a draft); of 149 drafts proved by `equiv_test.py --drafts --prove-only`, 78 moved to `src/`
    with `proved` rows, 59 are held on their declarations and 9 were sent back to `drafts/` for declaration or
-   layout reasons (each row's note says why). Placing those 68 is open (below). On 2026-12-02
+   layout reasons (each row's note says why). #862 then placed 12 of those; the rest are open (below, item (b)). On 2026-12-02
    `tools/drafts.py build-check` counts 2,262 drafts, 35 of which do not build.
 8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the
    speed plan's
@@ -153,18 +153,31 @@ when the list is empty.
   (0x7100ed6448, 0x7101110e18), and `ret_used` over-counts for a caller of unknown result use (#838).
 - **`drafts.py promote` took over an hour in #843.** Done in #860: about 0.6 s a draft (item 7).
 - **New open items (2026-12-02):**
-  - (a) `check.py` neither fails nor warns on a `NON_MATCHING(minor)` function with no row in
-    `data/equivalence.csv`, so a minor mark can sit unjudged (#856 found 52 such functions and judged them
-    with `--minor --unjudged`; nothing stops new ones). Open.
-  - (b) The 59 proved drafts held on declarations and the 9 sent back to `drafts/` in #860: a worker is
-    placing them now.
-  - (c) `match_batch.py submit`'s worst-case cost estimate assumes every request spends its whole output
-    allowance at every effort level, so it ignores effort (#853). Open.
+  - (a) **Done in #863 (2026-12-02):** `check.py` prints an `EQUIV-UNJUDGED` warning for a
+    `NON_MATCHING(minor)` function with no row in `data/equivalence.csv` (330 functions on `main` when it
+    merged; the first 10 are listed). A warning, not a failure. What to do with the functions it names: the
+    new item below.
+  - (b) #862 placed 12 of the 71 proved drafts #860 left. 59 remain in `drafts/`: 40 need a layout batch, 3
+    are not ready, 7 have other declaration problems (the list is in #862's description), and the 9 sent back
+    in #860 are untouched. 0x7100fc39b0 went back because its draft file is a copy of its whole unit; since
+    #863 `drafts.py promote` holds such a draft. Open: the 59.
+  - (c) **Done in #863 (2026-12-02):** the worst case stays at every request's whole output cap, the only hard
+    bound (a lower figure by effort would not be a bound); the "likely" figure now depends on effort (low 5%,
+    medium 25%, high 65% of the cap, measured from past runs; xhigh and max count the whole cap), and
+    `build` and `submit` print the assumption.
   - (d) `fakematch.py` does not report an offset cast disguised as a member's address cast to an item pointer
     and indexed (the atk candidate left out of #853). Open.
   - (e) `abi_facts.py --check-result-used` (#854, about six minutes) is not in CI or on the runner. Open.
-  - (f) A permuter pass over the minor functions is running now.
+  - (f) **Done in #864 (2026-12-02):** the permuter pass over the minor functions tried 319 functions and
+    matched 32; 17 are kept as byte matches, and 15 were declined because they matched only as steering text
+    and stay minor. Open: the tool skipped 10 functions ("no body found"); not investigated.
   - (g) The batch tools' default model is an open owner question (table above).
+  - (h) A dry `equiv_test.py --minor --unjudged` run on 2026-12-02 found 338 minor functions with no verdict
+    row and judged none, because none has a registers-or-order difference (by kind: operations 183, control
+    110, conditions 24, calls 21). They cannot reach `proved` under today's rules; what to do with them is
+    being looked at. Open.
+  - `journal_sync.py --dry-run` crashed on a cp1252 console (`UnicodeEncodeError`) when a description held a
+    character that code page lacks. **Done in #863:** the tool prints UTF-8 on any console.
 - **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
   `fn_7100e711dc` (byte-matches, but its callee's `UnkIdWords4` is move-only and local to a `.cpp`; needs one
   shared copyable record type, #848). `name_check.py` reports one `INLINE-STATIC` case, `StaticZero_b152()`,

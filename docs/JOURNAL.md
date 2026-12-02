@@ -128,6 +128,7 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A header-only type move is safe when each edited source's object hashes the same before and after (Clang 9.0.1 with the project flags); partial views of one type merge into the union of their fields where they agree at every overlapping offset: [Reconcile differing copies of shared types](#session-log-newest-first) (#618).
 - A `base::reflection` class whose header declares `refl_Description` and its reflection functions as members takes the generator's member form, not the namespace form; the mangled symbols are the same, so its matches stay: [Name the reflected field type base::reflection::CVariable](#session-log-newest-first) (#625).
 - Inferred names (name_source `inferred`, through `rename.py` with the evidence in `data/names.csv`): pick classes whose functions are all `O`, none in `data/equivalence.csv`, and skip any placeholder a generated directory references; name only what the code shows (reflected char-class members by offset from `gen_fields.py`), keep a placeholder where a name would guess, and have a fresh reviewer that has not seen the reasoning judge each name right, vague or wrong, reverting all but the right ones. The pilot cost about $0.66 a landed name (16 of 22, two review rounds), later batches about 40k subagent tokens a name (session log, #649, #654, #655, #657, #658).
+- A proved draft held on a declaration is often held by the weaker declaration on the other side, not by the draft: fix the caller's or header's (a 32-bit count where the loop runs 64-bit, a `void` where the definition returns `bool`, `void*` where callers pass strings and a flag) and the draft needs no cast; 12 of 71 placed that way, the other 59 need a layout batch (40), another declaration fix (7), or a closer look (3 not ready, 9 sent back) ([#862](#session-log-newest-first)).
 - Steering forms that come out for free: of 310 empty barriers only 8 left every object unchanged; offset casts often do (843 hits down to 473), replaced by a typed member at the offset, existing or a `field_0x..` split from padding. They stay where the byte pointer drops alias information, where users read different types at one offset, or where the base is a generic type. Accept each edit only when `tools/objsame.py compare` prints UNCHANGED for the file and every includer of an edited header (session log, #647, #650, #651).
 
 **Names and batch runs**
@@ -155,6 +156,9 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A `fail` verdict on a `NON_MATCHING(minor)` function means the mark's reason is wrong, not that the test is: the five main-menu set-ups "differing in epilogue scheduling" returned true where the original returns the null it tested, and matched once fixed (session log, #856, #857). `equiv_test.py --prune` takes out rows of functions that now match; `check.py` warns `EQUIV-PRUNE` (session log, #859).
 - Iterating a `frozenset` of strings follows Python's per-process hash seed: `refl_families.py --census` attributed functions to a different first placeholder from run to run; walk names sorted and sort placeholders as a total order (session log, #855).
 - Agent deny rules are glob patterns over the whole command, so they depend on argument order; `tools/hooks/bash_guard.py` tokenizes compound commands and reads git's and gh's own arguments, and is a convenience against mistakes, not a security boundary (session log, #849).
+- A draft file that is a copy of its whole unit must not be promoted: it would define every matched function of the unit twice, and only `check.py`'s `DUPLICATE` noticed afterwards (0x7100fc39b0); `drafts.py promote` now holds such a draft, naming the functions `src/` already defines, and the one function belongs in the unit's file in place of its declaration ([#862](#session-log-newest-first), [#863](#session-log-newest-first)).
+- A permuter pass over every registers-or-order minor (`permute.py --minor`, 1500 tries each, 4 jobs, about 1.7 hours): 319 tried, 32 matched, 17 kept; the 15 declined matched only as steering text (single-use temporaries, a yoda comparison, `1 - 6 * -i`, negated constants, `^ 1` for a negation, an empty `if` arm, a switch as an if chain, a local assigned twice, a ternary folded into an argument) and stay minor. The winners were the order of two statements or declarations, operand order in a test, a `bool` local as `u8`. Two kept texts matched again in the plain spelling (`!actor`, `field_0x30 == nullptr`); one did not (`data + count != it`), so respell by hand and recompile before trusting the tool's odd spelling ([#864](#session-log-newest-first)).
+- A `NON_MATCHING(minor)` mark with no row in `data/equivalence.csv` is invisible to the tiers; `check.py` now prints `EQUIV-UNJUDGED` (330 on 2026-12-02; a warning). In `match_batch.py` the worst case stays the whole output cap (the only hard bound) and the `likely` figure uses measured shares of the cap by effort (low 5%, medium 25%, high 65%) ([#863](#session-log-newest-first)).
 - Drafts rot as headers move: a regrade of `drafts/INDEX.csv` found 235 rows that no longer build (43 before), mostly a callee or type the draft declared itself that has since moved to a shared header or been renamed; 11 drafts that pass `equiv_test.py` are held on a declaration with other types than the tree's. `permute.py --drafts --iterations 3000` over the registers-only drafts matched 0 of 308 tried (49 closer): a draft an earlier permuter run left does not yield to a longer one (session log and pull request, #710).
 
 **Port: shaders**
@@ -212,7 +216,80 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through e2e8cbed73ed6c9837380ac72d710821a0bb6cdf -->
+<!-- journal_sync: through a7bae1a36274e4390f6263097f5148df570ff78e -->
+
+**Match 17 registers-or-order minors with the permuter (#864, 2026-12-02).**
+
+One mechanical pass of `tools/permute.py --minor` (default budget, 1500 tries per function, 4 jobs, seed 1112) over every registers-or-order `NON_MATCHING(minor)` function in `src/`, the 78 promoted in #860 included. No hand matching; the tool and its `--write` path only.
+
+- Tried: 319 functions of 329 queued (the tool skipped 10, "no body found").
+- Matched: 32 (10.0%). Closer but not matched: 71.
+- Time: 6272 s wall for the run on 4 jobs. A match took 1 to 1160 tries (1 to 85 s); a failure spends the whole budget (0.3 to 360 s).
+- Kept: 17 of the 32. Each now byte-matches, loses its `NON_MATCHING` note, and its `data/equivalence.csv` row goes (a match needs no verdict).
+- Declined: 15 matches whose text a developer would not write: single-use `auto tmp`/`tmp1` locals added only to steer scheduling (several), a yoda comparison with a hoisted temporary, `indices[1 - 6 * -i]`, negated-constant operands in a matrix transform, `(...) ^ 1` for a negation, an `if (!x) {} else {...}` with an empty arm, a switch turned into an if chain with a temporary, a local assigned twice, and a ternary folded into a call argument. They stay `NON_MATCHING(minor)`.
+
+What won among the kept ones: order of two statements or declarations (about 9), operand or test order in a condition (about 6), a local retyped from `bool` to `u8` (1), a local used once put in its place (1).
+
+Two kept texts were respelled plainly afterwards and still match (`!actor` in 7100414170, `field_0x30 == nullptr` in 7100ba455c); 710111aeb8 keeps `data + count != it`, since `it != data + count` is the original non-matching spelling. No tool crashes. The 32 matches were applied through the tool's own `write_back`, filtered to the 17 kept.
+
+Gates: `check.py --update` (no REGRESSION, DUPLICATE, RELOC, EQUIV or REFS), `lost_matches.py`, `decl_check.py --strict`, `struct_check.py`, `fakematch.py --unset --strict`, `policy_check.py`, `rename.py --check`, `equiv_test.py --prune`.
+
+**Warn of unjudged minors, hold drafts that redefine src/, UTF-8 journal_sync, effort in match estimates (#863, 2026-12-02).**
+
+Four small tool fixes from the 2026-12-01 review's open items (a) and (c) and two gaps found on 2026-12-02.
+
+**`check.py`: `EQUIV-UNJUDGED` (item (a)).** A function marked `// NON_MATCHING(minor)` with no row at all in `data/equivalence.csv` now prints `EQUIV-UNJUDGED  <addr>` for the first 10 such functions and then one line with the count of them all and the command that judges them (`tools/equiv_test.py --minor --unjudged --write`). It is a warning, not a failure, like `EQUIV-TESTED` and `EQUIV-PRUNE`: older minors were never judged, and the mark alone already counts as tier 3. The list is capped because there are hundreds; `verify.py` does not treat the new kind as a failure (it only knows `EQUIV`, `REFS`, `UNCHECKED`). The helper is `check.unjudged_minors`; test in `tools/tests/test_equiv_test.py` (class `Prune`).
+
+**`drafts.py promote`: hold a draft that would define a function `src/` already defines.** The draft for 0x7100fc39b0 is a copy of its whole unit; promoting it would have defined 8 matched functions twice, and only `check.py`'s `DUPLICATE` noticed afterwards. Promote now compares every function the draft's file defines (the addresses it already gets from `functions()`, the same resolver `check.py` uses) with what `src/` defines according to `data/functions/` (status O, m, M or W, which `check.py --update` gives every function a source of `src/` defines). A draft with any such function other than its own is reported `held`, naming them, in the dry run and with `--write` (where the reason goes into its row's note), and it is not sent to `equiv_test.py` first. The summary line now says "held (on their declarations or on what src/ defines)". Tests in `tools/tests/test_drafts.py` (class `Twice`), including a dry `cmd_promote` with the compile and the judging stubbed out.
+
+**`journal_sync.py`: print UTF-8 on any console.** `main()` reconfigures stdout and stderr to UTF-8 with `errors="replace"` (`utf8_output`), so `--dry-run` no longer raises `UnicodeEncodeError` on a cp1252 console when a description holds a character that code page lacks. No tool here did this before (the only precedent is `tools/__main__.py` setting `PYTHONIOENCODING` for its child), so the change is local to this tool. Test in `tools/tests/test_journal_sync.py` (class `Console`).
+
+**`match_batch.py`: the estimate says what it assumes of effort (item (c)).** The worst case stays every request's whole output cap: `max_tokens` is the only bound on a request's output, and at high effort about a third of the earlier match requests reached it, so a lower "worst case" by effort would no longer be a bound and the pool caps would stop being safe. What ignored effort was the `likely` figure (40% of the cap at every effort) and the printed line, which never named effort. Now `OUTPUT_SHARE` records the share of the cap each effort used across the match runs fetched so far (low 5%, medium 16 to 24%, high 52 to 66%; taken as 5%, 25%, 65%), `likely` uses it per request (an effort not measured, xhigh or max, counts its whole cap), and `build` and `submit` print a clause naming the effort and both assumptions. `name_batch.estimate` and `write_run` take the table as an optional argument; without it they behave as before (name_batch's own runs are unchanged). Tests in `tools/tests/test_match_batch.py`.
+
+**Place 12 proved drafts held on their declarations (changes include/) (#862, 2026-12-02).**
+
+Places 12 of the 71 drafts that `tools/equiv_test.py` proves equivalent (rules 7) but that #860 could not move into `src/`. Each now sits in `src/` as `// NON_MATCHING(minor)` with a `proved` row in `data/equivalence.csv`, recorded from a full `equiv_test.py` run on the files in `src/` (13 proved, no `fail`, no `CONTRADICTION`; one of the 13 was sent back, below).
+
+The list was rebuilt from the tools: the b4 prove runs say `proved` for 71 functions still in `drafts/` (59 held on declarations, 3 not ready, 9 sent back), the same split as #860's.
+
+### Placed (12)
+
+Every edit to a draft changed only spelling: the function's digest (`equiv_test.py --prove-only --json`) is the same before and after, so the proofs stand for the same code.
+
+- Draft took the header's declaration (it had a local copy with another struct name, through a cast it already had): 0x71004e3884 (`CFlockingSwarmControllerComponent.h`), 0x71001d0638 (`UnkTU258.h`), 0x710093ed64 (`CCharacterMovement.h`), 0x7101001f84 (its local `UnkElemArray`/`UnkElem78` dropped for `UnkMissionLogRecords.h` and `UnkElem78.h`, the same layout).
+- Draft spelled a callee as the other declaration does: 0x7100198e00 (`fn_7100192df4` takes `void*`), 0x7100eb8a20 (`fn_7100149810` with `UnkMeshVertex`, the same type as `UnkVec3f`).
+- Draft named its object as the other files do: 0x710030dda8 (its local `UnkSelf` is `UnkSelf_710030c0c0`; that struct's one definition, in `fn_710030c0c0.cpp`, moved to the new `include/game/UnkSelf_710030c0c0.h` with this draft's `reach` at +0x488 added, and both files include it; `fn_710030c0c0.cpp` is byte-identical), 0x71000f07fc (`UnkTypedRefWriter_ovb0243`).
+- The other side was the weaker declaration (the definition has the real types), fixed there:
+  - 0x7100497b38, 0x710058a070: the count of these two initializer-list constructors is 64-bit (the loop runs to `ids + count`); the caller declarations said `u32`. Now `u64` in `fn_710049d630.cpp` and `size_t` in `src/game_5821e4/UnkStaticInit.h`.
+  - 0x71000f07fc: the caller's declaration in `UnkTU94_Stack_ovb0243.cpp` said `void`; it returns `bool`.
+  - 0x7100b72b30: `include/game/UnkTU315.h` declared `fn_71002198cc` with three `void*` and two `u32`; CScene3D passes three strings and a flag, so it is now `const char*` x3, `s32`, `bool`. The other callers pass null and 1, and compile to the same code.
+  - 0x71003b5df0: `fn_71003b78f8` and `fn_71003b7a64` take the charge-entry list, an alias three files wrote out locally. The alias `UnkChargeEntries_ovb0016` and both declarations are now in `include/game/UnkChargeEntry_ovb0016.h` (`hub_migrate.py --plan`).
+
+### Header work that followed the move
+
+`decl_plan.py --grown origin/main` and `hub_migrate.py --plan` moved the copies the placed files added into headers: `fn_7100192df4` (`UnkTU211.h`), `g_unk_7101a1e0a8` (`UnkTU218.h`), `fn_7100def670` (`UnkTU2553.h`), `g_unk_71726bd2c8` (new `include/game/CCharClassAutclastAIComponent.h`), `PushStencilStateAndApply` (`UnkTU177.h`), `fn_7100149810` (`UnkDashMesh.h`). Every migrated file was byte-identical (hub_migrate's own baseline), and `tools/baseline.py compare` over every hand-written source (tag saved before any edit) shows no change in code.
+
+### Sent back (1)
+
+- 0x7100fc39b0: promoted cleanly, but the draft file is a copy of its whole unit (`UnkTU2621_Save_ovb0235.cpp`), so 8 matched functions would have been defined twice. `drafts.py promote` does not check for that. Back in `drafts/` with the reason in its note: the one function belongs in that file in place of its declaration. Worth a check in promote: a moved file defining a function another file of `src/` already defines.
+
+### Left (59), by reason
+
+- A layout batch (the draft's struct is another file's differently-laid-out struct, or a caller passes `void*` and would need a cast): 0x710002589c, 0x71001186d8, 0x7100215ef4, 0x710035d5c4 (the AI tunable `UnkTunable` is opaque), 0x71003ded50, 0x71003f50d0, 0x7100426de4 (`UnkBurstStart_ovb0135` is defined elsewhere), 0x71004cee70, 0x71004d048c, 0x710054b4b0 (the Emmy AI component types), 0x71005958b4, 0x710059b7ec, 0x710060ce44, 0x7100644148, 0x710073f888, 0x710074a6b8, 0x710094293c, 0x71009f5d50, 0x7100ac6ed0, 0x7100ac82c0 (`UnkWeakRefAt<0>` as the hit's first member), 0x7100b06c00, 0x7100c7edec (its callee now follows the definition; its own type is `UnkSampleParams`), 0x7100c8bd98, 0x7100caacd0 (stored as a `void()` callback), 0x7100da2100, 0x7100e13abc, 0x7100e2eef8, 0x7100e71858, 0x7100ed6bc4, 0x7101053850, 0x7101053968, 0x7101066438 (its callees now follow the headers; its own type is `UnkCutsceneEntry_b0181`), 0x710106bcfc, 0x710112fb38, 0x7101136bb4, 0x710115fe20, 0x7101171fcc (the model updater's base class), 0x7101198978, 0x71011b9a1c, 0x7101238c14 (its lock member needs a layout for the header's opaque `UnkAtkLock`).
+- Many local declarations of their own placeholder types (13 or more problems each): 0x71001d70b8, 0x7100dca36c.
+- The type of a sound-event global is not settled (`UnkEnumType` in its defining unit, `UnkStateKey` at the callee): 0x7100b203ec.
+- An asm-labelled move constructor that the header declares as a free `(void*, void*)`: 0x71011320dc.
+- No definition line promote can annotate (an `operator=` bound by asm label, a macro instantiation): 0x71009f3bf8, 0x7100f5d270.
+- Not ready, another function of the file differs in operations or control flow: 0x71001dea8c, 0x7100f86fec, 0x71011a5798.
+- The 9 sent back in #860 stay, with their notes: 0x7100241440, 0x71001fca5c, 0x7100087ddc, 0x7100088360, 0x710109dd6c, 0x71004697e8, 0x71008194e8, 0x710028e71c, 0x710119a610.
+
+### Figures
+
+`tools/progress.py --version 2.1.0`, done (O, or m proved): 72.9769% before, 73.0140% after (verified m: 234 to 246 functions, 99,800 to 106,760 bytes). Matching (O) is unchanged. `check.py --update` turns exactly the 12 rows from `U` to `m`.
+
+### Gates
+
+On the tree merged with `origin/main` (a08e2df0b, docs only): `check.py --version 2.1.0 --update` (no `REGRESSION`, `DUPLICATE`, `RELOC`, `EQUIV` or `REFS`); `lost_matches.py --base origin/main` (none lost); `decl_check.py --strict --base origin/main` PASS (multi-file 166 -> 166, extra copies 251 -> 251, no new definition-type difference); `struct_check.py --base origin/main` PASS; `fakematch.py --unset --strict` (only the original's own); `policy_check.py`, whole tree and `--base origin/main`, 0 problems; `rename.py --check` 0 problems; `baseline.py compare` over all 7,547 hand-written sources against a save taken before any edit: no code change (16 files differ only because their save had crashed while a dry promote had a temporary file in `src/`; each now matches in full); `drafts.py build-check --base origin/main`: breaks 0 drafts.
 
 **Make drafts.py promote fast; promote 78 proved drafts (#860, 2026-12-02).**
 
