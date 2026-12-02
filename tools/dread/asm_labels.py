@@ -25,6 +25,10 @@ member's kind (constructor or destructor) and its parameter types must match; tw
 match with different addresses are ambiguous and resolve to nothing. The deleting destructor (D0) and
 the inheriting constructor (C3) are other functions and never map.
 
+An ordinary member function declared in its (non-template) class with a trailing comment,
+`UnkHandle& operator=(const UnkHandle& o);  // fn_71002a5d1c`, is read too (scan_members,
+Labels.lookup_member), for tools/equiv_test.py only: check.py's resolver takes the special members.
+
 A wrong address is caught where it is used: tools/check.py compares it with the original's target
 like any other relocation (a RELOC line), and a call in a matching function to a constructor or
 destructor that nothing names fails there too (kind `special`).
@@ -65,6 +69,14 @@ _TYPEDEFS = {"u8": "unsigned char", "u16": "unsigned short", "u32": "unsigned in
              "size_t": "unsigned long", "uintptr_t": "unsigned long", "intptr_t": "long"}
 _WORD = re.compile(r"[A-Za-z_]\w*|::|\*|&&|&|\.\.\.|<|>|,|-?\d+")
 _NOT_NAMES = {"if", "while", "for", "switch", "return", "sizeof", "alignof", "decltype", "static_assert"}
+# `Ret name(params) [const] [noexcept] [override];  // fn_ADDR` inside a class body: an ordinary member
+# function's address (scan_members; read by tools/equiv_test.py only, check.py's resolver takes the
+# special members above). Operators without <, > or ( in their name only (operator=, operator+=, ...).
+_MEMBER = re.compile(r"^[ \t]*(?P<head>[A-Za-z_][^;{}()\n/=]*?[\w&*>])\s*(?<![\w:])"
+                     r"(?P<name>operator\s*[=!+\-*/%^&|~\[\]]+|[A-Za-z_]\w*)\s*" + _PARAMS
+                     + r"[ \t]*(?:const[ \t]*)?(?:noexcept[ \t]*)?(?:override[ \t]*)?;[ \t]*//[ \t]*"
+                       r"fn_(?P<addr>[0-9a-f]{10})\b", re.M)
+_CLASS_HEAD = re.compile(r"\b(?:struct|class|union)\s+(?:alignas\s*\([^)]*\)\s*)?(?P<name>[A-Za-z_]\w*)\b")
 
 
 @dataclass(frozen=True)
@@ -197,6 +209,73 @@ def scan_text(text: str, path: str) -> list[Label]:
     return out
 
 
+def _class_scopes(text: str) -> list[tuple[int, int, str | None]]:
+    """(start, end, class name) of every brace-delimited scope of `text`: the name is the class a
+    `struct`/`class`/`union Name ... {` opens, None for any other scope (a namespace, a function body) and for a
+    class template's body (`template <...>` before it: one comment cannot name every instance's address).
+    Comments, string and character literals are skipped."""
+    out, stack, i, last = [], [], 0, 0
+    n = len(text)
+    while i < n:
+        ch = text[i]
+        if text.startswith("//", i):
+            i = text.find("\n", i)
+            i = n if i < 0 else i
+            continue
+        if text.startswith("/*", i):
+            i = text.find("*/", i + 2)
+            i = n if i < 0 else i + 2
+            continue
+        if ch in "\"'":
+            j = i + 1
+            while j < n and text[j] != ch and text[j] != "\n":
+                j += 2 if text[j] == "\\" else 1
+            i = j + 1
+            continue
+        if ch == "{":
+            head = text[last:i]
+            m = None
+            for m in _CLASS_HEAD.finditer(head):
+                pass
+            name = m.group("name") if m and "(" not in head[m.end():] and "=" not in head[m.end():] else None
+            if name and re.search(r"\btemplate\s*<", head):
+                name = None
+            stack.append((i, name))
+            last = i + 1
+        elif ch == "}":
+            if stack:
+                start, name = stack.pop()
+                out.append((start, i, name))
+            last = i + 1
+        elif ch == ";":
+            last = i + 1
+        i += 1
+    return out
+
+
+def scan_members(text: str, path: str) -> list[Label]:
+    """Labels (kind "member:<name>") of the ordinary member functions `text` declares with a trailing
+    `// fn_<addr>` comment inside a (non-template) class body (_MEMBER). A declaration outside any class's
+    own scope (a free function, a function body) gives nothing."""
+    out = []
+    scopes = None
+    for m in _MEMBER.finditer(text):
+        if m.group("name") in _NOT_NAMES or m.group("head").split()[-1] in ("return", "else", "new", "delete"):
+            continue
+        if scopes is None:
+            scopes = _class_scopes(text)
+        inner = None
+        for start, end, name in scopes:
+            if start < m.start() < end and (inner is None or start > inner[0]):
+                inner = (start, name)
+        member = re.sub(r"\s+", "", m.group("name"))
+        if inner is None or inner[1] is None or member == inner[1]:  # (a constructor is lookup()'s)
+            continue
+        out.append(Label(path, text.count("\n", 0, m.start()) + 1, inner[1], "member:" + member,
+                         param_key(m.group("params")), int(m.group("addr"), 16)))
+    return out
+
+
 def hand_written_files(root: Path = ROOT) -> list[Path]:
     files = sorted((root / "include").rglob("*.h"))
     for p in sorted((root / "src").rglob("*")):
@@ -283,6 +362,37 @@ class Labels:
                     hits.add(lab.address)
                 elif targs and len(targs) == 1 and targs[0].isdigit():
                     hits.add(int(targs[0]))
+            if len(hits) == 1:
+                return hits.pop(), ""
+            if len(hits) > 1:
+                return None, "declared with different addresses: " + ", ".join(f"fn_{a:x}" for a in sorted(hits))
+        return None, "no declaration names its address"
+
+    def members_in(self, path: str) -> list[Label]:
+        """scan_members() of one repository file, read once."""
+        cache = self.__dict__.setdefault("_members", {})
+        if path not in cache:
+            p = self.root / path
+            text = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
+            cache[path] = scan_members(text, path) if "// fn_" in text else []
+        return cache[path]
+
+    def lookup_member(self, symbol: str, demangled: str, source: str | None) -> tuple[int | None, str]:
+        """(address, "") for an ordinary member function of a non-template class whose declaration names one
+        in a trailing `// fn_<addr>` comment (scan_members), else (None, why); the scope and the ambiguity rule
+        are lookup()'s: the object's own source first, then every header. A constructor, destructor or vtable
+        is lookup()'s, never this."""
+        if not symbol.startswith("_ZN") or is_special(symbol) or is_vtable(symbol):
+            return None, "not an ordinary member function"
+        cls, targs, member, params_text = split_member(demangled)
+        if targs is not None:
+            return None, "a member of a class template's instance"
+        kind, params = "member:" + re.sub(r"\s+", "", member), param_key(params_text, named=False)
+        if not hasattr(self, "_member_headers"):
+            self._member_headers = [lab for p in hand_written_files(self.root) if p.suffix == ".h"
+                                    for lab in self.members_in(p.relative_to(self.root).as_posix())]
+        for wanted in (self.members_in(source) if source else [], self._member_headers):
+            hits = {lab.address for lab in wanted if lab.cls == cls and lab.kind == kind and lab.params == params}
             if len(hits) == 1:
                 return hits.pop(), ""
             if len(hits) > 1:

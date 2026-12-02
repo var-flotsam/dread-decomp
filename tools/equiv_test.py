@@ -38,7 +38,14 @@ across a load through another pointer, passed the rules before):
                      addresses, so an address that escapes into memory or a call is the same number: a string
                      of any character width, read-only data whose bytes the original function points at, a
                      function through the fn_<addr> alias beside it, a call to the function itself (since
-                     2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol).
+                     2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol). Since
+                     2026-12-02 also: an ordinary member its class declares with a trailing `// fn_<addr>`
+                     comment (member_address), and a clone instance by the name src/clones/ instantiates
+                     (clone_address). A function of the object's own that has no address in the original and
+                     that the function calls or branches to directly (an out-of-line copy of an inline function
+                     the original inlines) runs in place, its loads, stores and calls part of ours and compared
+                     with the original's (helper_verdict: only when nothing in it is unresolved and the original
+                     calls nothing ours never names); any other reference to it is still unresolved.
   every write        every byte either version writes to memory is compared, and every byte of a stack object
                      whose address is passed to a call, up to where the object ends in the original's frame:
                      the next frame address the original's code forms anywhere (pcode_emu.frame_forms; since
@@ -234,6 +241,10 @@ RULES = 9  # raise when a rule above, the digest, or the logic of either proof (
 #            original's, imports resolve by mangled symbol; 9, 2026-12-02, rules D and H of the strict rules: a
 #            byte of the function's own frame the original never set is not compared at a call, and stores to the
 #            returned object may sit on either side of a call that cannot see it)
+#            (Not raised, 2026-12-02: member comments, clone names, helpers run in place, writeback and statics
+#            paired through their guards resolve only names that were unresolved before; for every function of
+#            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
+#            statics came out identical, so no verdict a function could already reach changes.)
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -1339,6 +1350,11 @@ def original_targets(code: bytes, address: int, got_target, events: list | None 
             if new is not None:
                 formed(new)
                 held[dest] = new
+        if base is not None and base != dest and ("]!" in i.op_str or "], " in i.op_str):
+            # A pre- or post-indexed access writes its base back (`ldr x8, [x23], #8`): the base no longer holds
+            # the address it was given (an acquire load through it afterwards is of another place).
+            pages.pop(base, None)
+            held.pop(base, None)
     return [(t, got, acq) for (t, got), acq in order.items()]
 
 
@@ -1411,7 +1427,9 @@ def pair_statics(ours: list[tuple[str, int, bool]], theirs: list[tuple[int, bool
     the GOT. A symbol formed with several addends must come out at one address in every pair, and a class whose
     counts differ pairs nothing: a symbol left unpaired stays unresolved (inconclusive), never a guess.
     `regions`, (ours, theirs) of guard_regions(): a static ours initialises under a guard must be one the
-    original initialises under the guard it pairs with, or nothing is paired."""
+    original initialises under the guard it pairs with; when the objects' order pairs them crosswise, they are
+    paired through their guards instead (by_region), and when that does not hold either, nothing is paired. A
+    pre- or post-indexed access moves its base off the address it held (original_targets)."""
     named = set()
     for s, a, got in ours:
         there = address(s)
@@ -1453,14 +1471,59 @@ def pair_statics(ours: list[tuple[str, int, bool]], theirs: list[tuple[int, bool
         # whose order differs between the versions would otherwise be paired crosswise, and a draft that
         # mixes them up would be compared with itself.
         mine, theirs_r = regions
-        for (g, _, ggot), inside in mine.items():
-            if g not in out:
-                continue
-            there = theirs_r.get((out[g], ggot), set())
-            for s, a, got in inside:
-                if s in out and not is_guard(s) and (out[s] + a, got) not in there:
-                    return {}
+
+        def crosswise(paired: dict[str, int]) -> bool:
+            for (g, _, ggot), inside in mine.items():
+                if g not in paired:
+                    continue
+                there = theirs_r.get((paired[g], ggot), set())
+                for s, a, got in inside:
+                    if s in paired and not is_guard(s) and (paired[s] + a, got) not in there:
+                        return True
+            return False
+        if crosswise(out):
+            # (Before 2026-12-02 nothing was paired here.) The first-formed order of the objects differs between the versions (any kind of difference: a
+            # draft whose blocks are laid out in another order forms them in another order), so pair each object
+            # with the one the original initialises under the guard its own guard is paired with instead.
+            out = by_region(out, want, rest, regions, writable)
+            if not out or crosswise(out):
+                return {}
     return out
+
+
+def by_region(out: dict[str, int], want: list, rest: list, regions: tuple, writable) -> dict[str, int]:
+    """pair_statics()'s objects paired through the guards instead of in order: each of our unnamed objects is the
+    one unnamed, unacquired writable place the original forms under the guard our object's guard is paired with
+    (guard_regions), at the same addends and through the GOT alike. Every object must be initialised under a
+    paired guard and come out at one address, distinct objects at distinct addresses; otherwise nothing is paired
+    ({}). The guards and the other classes keep their pairing."""
+    mine, theirs_r = regions
+    guards = {(t, g) for t, g, acq in rest if acq}
+    candidates = {(t, g) for t, g, _ in rest if writable(t)} - guards
+    objects = {s for s, _, _, k in want if k == "object"}
+    paired = {s: t for s, t in out.items() if s not in objects}
+    for (g, _, ggot), inside in mine.items():
+        if g not in paired:
+            continue
+        ours = collections.defaultdict(set)
+        for s, a, got in inside:
+            if s in objects:
+                ours[s].add((a, got))
+        if not ours:
+            continue
+        there = {k for k in theirs_r.get((paired[g], ggot), set()) if k in candidates}
+        if len(ours) != 1:
+            return {}
+        (s, forms), = ours.items()
+        if len({got for _, got in forms}) != 1 or {got for _, got in there} - {next(iter(forms))[1]}:
+            return {}
+        base = min(t for t, _ in there) - min(a for a, _ in forms) if there else None
+        if base is None or {(base + a, got) for a, got in forms} != there or paired.get(s, base) != base:
+            return {}
+        paired[s] = base
+    if not objects <= paired.keys() or len({paired[s] for s in objects}) != len(objects):
+        return {}
+    return paired
 
 
 def local_statics(ctx: Context, obj: Path, addr: int, demangled: dict[str, str], resolve) -> dict[str, int]:
@@ -1518,6 +1581,85 @@ def special_address(sym: str, name: str, obj: Path) -> int | None:
     return check.labels().lookup(sym, name, SOURCES.get(obj))[0]
 
 
+def member_address(sym: str, name: str, obj: Path) -> int | None:
+    """An ordinary member function's address from its declaration's trailing `// fn_<addr>` comment
+    (asm_labels.Labels.lookup_member), for a symbol the object only refers to: an out-of-line operator= the
+    source declares beside the class (`UnkHandleA_<x>& operator=(const UnkHandleA_<x>&);  // fn_<addr>`). The
+    comment is a claim, not a guess: a call it names wrongly calls another address than the original does, and
+    the emulator compares every call's target (a `fail`, never a pass)."""
+    import check
+    return check.labels().lookup_member(sym, name, SOURCES.get(obj))[0]
+
+
+CLONES = ROOT / "src" / "clones"
+_CLONE_TAG = re.compile(r"UnkClone_fn_([0-9a-f]{10})\b")
+_clone_names: dict[str, set[int]] | None = None
+
+
+def _norm_name(text: str) -> str | None:
+    """A qualified function name, return type and parameter list left out, spaced and spelled one way: the
+    last depth-0 word before the parameter list's `(`, with no spaces, `const` dropped and every integer
+    template argument by value (`0xc0`, `192u` and `192` alike). None when the text does not parse."""
+    depth, cut = 0, None
+    for i, ch in enumerate(text):
+        if ch == "<":
+            depth += 1
+        elif ch == ">":
+            depth -= 1
+        elif ch == "(" and depth == 0:
+            cut = i
+            break
+    if cut is None or depth:
+        return None
+    head, words, cur, depth = text[:cut], [], "", 0
+    for ch in head:
+        depth += {"<": 1, ">": -1}.get(ch, 0)
+        if ch.isspace() and depth == 0:
+            words.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    words.append(cur)
+    name = next((w for w in reversed(words) if w), "").lstrip("*&")
+    name = re.sub(r"\bconst\b", "", name)
+    name = re.sub(r"(?<![\w.])(0[xX][0-9a-fA-F]+|\d+)[uUlL]*\b", lambda m: str(int(m.group(1), 0)), name)
+    return re.sub(r"\s+", "", name) or None
+
+
+def clone_names(root: Path = CLONES) -> dict[str, set[int]]:
+    """{normalized name: addresses} of the explicit instantiations tools/gen_clones.py writes under src/clones/:
+    `template <ret> <name><..., UnkClone_fn_<addr>, ...>(params);` is the original's function at <addr>, byte for
+    byte (tools/check.py checks every clone). Read once."""
+    global _clone_names
+    if _clone_names is None or root != CLONES:
+        out: dict[str, set[int]] = collections.defaultdict(set)
+        for p in sorted(root.glob("*.cpp")):
+            for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                if not line.startswith("template ") or line.startswith("template <") or ";" not in line:
+                    continue
+                tags = set(_CLONE_TAG.findall(line))
+                key = _norm_name(line[len("template "):])
+                if len(tags) == 1 and key is not None and _CLONE_TAG.search(key):
+                    out[key].add(int(tags.pop(), 16))
+        if root != CLONES:
+            return dict(out)
+        _clone_names = dict(out)
+    return _clone_names
+
+
+def clone_address(name: str, table: dict[str, set[int]] | None = None) -> int | None:
+    """The original address of a clone instance a hand-written object calls by its instantiation's name
+    (`extern template ... CRntVector<UnkCloneElem<UnkClone_fn_<addr>, 8>>::GrowAt(u32);`): the one address
+    src/clones/ instantiates that very name (template arguments compared by value, parameters left out) at.
+    The tag alone is not enough: another member of the same instance is another function. None when no clone,
+    or more than one, has the name."""
+    if "UnkClone_fn_" not in name:
+        return None
+    key = _norm_name(name)
+    hits = (table if table is not None else clone_names()).get(key or "", set())
+    return next(iter(hits)) if len(hits) == 1 else None
+
+
 def object_names(ctx: Context, obj: Path, addr: int):
     """(demangled, mangled, named, statics) for the function at `addr` of `obj`: its symbols demangled and back,
     named(name) the original address of an import or a named symbol, and its function-local statics paired with
@@ -1546,7 +1688,11 @@ def object_names(ctx: Context, obj: Path, addr: int):
         if sym in RUNTIME:
             return RUNTIME[sym]
         hit = ctx.address_of(sym, name)
-        return hit if hit is not None else special_address(sym, name, obj)
+        if hit is None:
+            hit = special_address(sym, name, obj)
+        if hit is None:
+            hit = member_address(sym, name, obj)
+        return hit if hit is not None else clone_address(name)
     return demangled, mangled, named, local_statics(ctx, obj, addr, demangled, named)
 
 
@@ -1703,7 +1849,63 @@ def load(ctx: Context, obj: Path, addr: int):
         # A function defined under its data/functions/ name (a class template's member, ValueOps<T>::...).
         return ctx.address_of(sym, demangled.get(sym, sym))
 
-    return pcode_emu.load_object(str(obj), resolve, demangled, anchor=anchor, address_of=defined_special), missing
+    return pcode_emu.load_object(str(obj), resolve, demangled, anchor=anchor, address_of=defined_special,
+                                 helpers=True), missing
+
+
+def helper_ranges(lo, start: int, size: int) -> dict[str, tuple[int, int]]:
+    """{name: (start, size)} of the object's own functions the function at [start, start + size) runs in place
+    (pcode_emu.load_object's helper_calls), and those they run, transitively."""
+    out: dict[str, tuple[int, int]] = {}
+    todo = [(start, size)]
+    while todo:
+        s, n = todo.pop()
+        for p, (hs, hn, name) in lo.helper_calls.items():
+            if s <= p < s + n and name not in out:
+                out[name] = (hs, hn)
+                todo.append((hs, hn))
+    return out
+
+
+def original_branch_targets(code: bytes, address: int) -> set[int]:
+    """The targets of the original function's direct calls and branches that leave it (bl, and b to outside)."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    out = set()
+    for i in cs.disasm(code, address):
+        if i.mnemonic in ("bl", "b") and i.op_str.startswith("#"):
+            t = int(i.op_str[1:], 16)
+            if not address <= t < address + len(code):
+                out.add(t)
+    return out
+
+
+def helper_verdict(lo, orig_code: bytes, a: int) -> str | None:
+    """None when the function at `a` runs no helper of its object's own (helper_ranges), or when running them
+    in place is sound; else the detail of an `inconclusive`. Sound means: nothing in a helper is unresolved (the
+    caller only checks the function's own range), and every function the original calls or branches to directly
+    is one our function or a helper also names, so that no helper stands where the original calls an
+    out-of-line copy of its own (a call the run would never make: a `fail` that is the harness's)."""
+    start, size = lo.functions[a]
+    ranges = helper_ranges(lo, start, size)
+    if not ranges:
+        return None
+    for name, (s, n) in ranges.items():
+        bad = [x for p, xs in lo.unresolved.items() if s <= p < s + n for x in xs]
+        if bad:
+            return f"unresolved {bad[0]} (in {name}, which ours runs where the original has no call)"
+    back = {s: orig for orig, (s, _) in lo.functions.items()}
+    starts = {s for s, _ in ranges.values()}
+    spans = [(start, size)] + list(ranges.values())
+    ours = {back.get(v, v) for p, v in lo.branch.items()
+            if any(s <= p < s + n for s, n in spans) and v not in starts and not start <= v < start + size}
+    ours |= {a} & {back.get(v) for p, v in lo.branch.items() if v == start}
+    missing = sorted(original_branch_targets(orig_code, a) - ours)
+    if missing:
+        names = ", ".join(sorted(ranges))
+        return f"{names} (defined here, no address in the original) runs in place, but the original calls " \
+               f"{missing[0]:#x}, which ours never names"
+    return None
 
 
 def words_of(ctx: Context, pairs) -> set[int]:
@@ -1714,7 +1916,8 @@ def words_of(ctx: Context, pairs) -> set[int]:
         lo, _ = load(ctx, obj, a)
         if a in lo.functions:
             start, size = lo.functions[a]
-            words |= {pcode_emu._word(lo, x) for x in range(start, start + size, 4)}
+            for s, n in [(start, size)] + list(helper_ranges(lo, start, size).values()):
+                words |= {pcode_emu._word(lo, x) for x in range(s, s + n, 4)}
         code = ctx.orig.function(a)
         words |= {int.from_bytes(code[i:i + 4], "little") for i in range(0, len(code), 4)}
     return words
@@ -2169,6 +2372,10 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         start, size = lo.functions[a]
         if missing and any(start <= p < start + size for p in lo.unresolved):
             return "fail", f"string not in the original: {missing[0][:40]!r}"
+        if not any(start <= p < start + size for p in lo.unresolved):
+            why = helper_verdict(lo, ctx.orig.function(a), a)
+            if why is not None:
+                return "inconclusive", why
         sig = SIGNATURES.get(a)
         if sig is None:
             return "inconclusive", "no definition of the function in the compiler's IR: its result's shape is not known"
