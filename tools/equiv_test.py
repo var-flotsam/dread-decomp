@@ -35,9 +35,15 @@ across a load through another pointer, passed the rules before):
                      `behaves`): outside this class the test accepts wrong code (a wrong array index, an
                      off-by-one survived the calibration with full coverage).
   anchored           the object's own strings, statics, vtables and functions sit at the original's
-                     addresses, so an address that escapes into memory or a call is the same number.
+                     addresses, so an address that escapes into memory or a call is the same number: a string
+                     of any character width, read-only data whose bytes the original function points at, a
+                     function through the fn_<addr> alias beside it, a call to the function itself (since
+                     2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol).
   every write        every byte either version writes to memory is compared, and every byte of a stack object
-                     whose address is passed to a call, up to the frame's saved registers (not 256 bytes only).
+                     whose address is passed to a call, up to where the object ends in either frame: the next
+                     frame address that function's code forms anywhere (pcode_emu.frame_forms; since 2026-12-02,
+                     before only those formed so far), a save slot or the frame record. Not the bytes of an
+                     indirect result buffer (x8, to a callee that reads it) before the call: no input of it.
                      Not a byte the original stored from an undefined value (a save slot or an unwritten stack
                      byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
                      in a call's stack object too (strict_same_arg); a byte only ours stores so still differs.
@@ -177,6 +183,7 @@ import argparse
 import collections
 import contextlib
 import csv
+import dataclasses
 import hashlib
 import json
 import re
@@ -1455,6 +1462,89 @@ def object_names(ctx: Context, obj: Path, addr: int):
     return demangled, mangled, named, local_statics(ctx, obj, addr, demangled, named)
 
 
+def string_at(blob: bytes, offset: int, unit: int = 1) -> bytes:
+    """The string literal at `offset` of a `.rodata.str` section's bytes, its terminator included: characters of
+    `unit` bytes (1, or 2 and 4 for UTF-16 and UTF-32) up to the first all-zero one (the section's end if none)."""
+    zero, end = bytes(unit), offset
+    while end + unit <= len(blob) and blob[end:end + unit] != zero:
+        end += unit
+    return blob[offset:end + unit]
+
+
+def original_place(data: bytes, refs, image: bytes, base: int, search: tuple[int, int] | None = None,
+                   align: int = 1) -> int | None:
+    """The original's address for read-only bytes of our object: the first of the places the original function
+    points at (`refs`, absolute) that holds exactly `data`, else, with `search` (an absolute range of the
+    original's read-only data), the first place there aligned to `align` that does; None when there is none.
+    `image` is the original's bytes from `base` on."""
+    if not data:
+        return None
+    for r in sorted(refs):
+        if image[r - base:r - base + len(data)] == data:
+            return r
+    if search is None:
+        return None
+    lo, hi = search[0] - base, search[1] - base
+    at = image.find(data, lo, hi)
+    while at >= 0 and (base + at) % align:
+        at = image.find(data, at + 1, hi)
+    return base + at if at >= 0 else None
+
+
+@dataclasses.dataclass
+class Layout:
+    """What load()'s anchor needs of an object beyond the symbol it is asked about (object_layout)."""
+    symbols: dict          # defined named symbol -> (section name, value, size)
+    starts: dict           # section name -> sorted offsets where something in it starts (a symbol, a reference)
+    relocated: set         # names of the sections a relocation writes into
+    fn_alias: dict         # a defined function's symbol -> the address of the fn_<addr> symbol at the same place
+
+    def next_start(self, section: str, offset: int, end: int) -> int:
+        """Where the data at `offset` of `section` ends: the next place something starts, or `end`."""
+        return next((s for s in self.starts.get(section, ()) if s > offset), end)
+
+
+def object_layout(obj: Path, demangled: dict[str, str]) -> Layout:
+    """The object's defined symbols, where its sections' data items start (symbols and the places relocations
+    point at), which sections relocations write into, and the fn_<addr> aliases of its functions: a symbol
+    whose demangled name is fn_<10 hex digits> at the same section and value as another defined symbol."""
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.relocation import RelocationSection
+    symbols: dict = {}
+    starts: dict = collections.defaultdict(set)
+    relocated: set = set()
+    at: dict = collections.defaultdict(list)
+    with obj.open("rb") as fh:
+        elf = ELFFile(fh)
+        names = {i: s.name for i, s in enumerate(elf.iter_sections())}
+        symtab = elf.get_section_by_name(".symtab")
+        syms = list(symtab.iter_symbols()) if symtab is not None else []
+        for s in syms:
+            sh = s["st_shndx"]
+            if not isinstance(sh, int) or sh not in names:
+                continue
+            if s["st_info"]["type"] != "STT_SECTION" and s.name and not s.name.startswith("$"):
+                symbols[s.name] = (names[sh], s["st_value"], s["st_size"])
+                starts[names[sh]].add(s["st_value"])
+                at[(sh, s["st_value"])].append(s.name)
+        for rs in elf.iter_sections():
+            if not isinstance(rs, RelocationSection):
+                continue
+            relocated.add(names.get(rs["sh_info"]))
+            for r in rs.iter_relocations():
+                s = syms[r["r_info_sym"]]
+                sh = s["st_shndx"]
+                if isinstance(sh, int) and sh in names:
+                    starts[names[sh]].add(s["st_value"] + r["r_addend"])
+    fn_alias: dict = {}
+    for group in at.values():
+        own = [int(m.group(1), 16) for m in (re.fullmatch(r"fn_([0-9a-f]{10})", demangled.get(n, n).split("(")[0])
+                                             for n in group) if m]
+        if len(set(own)) == 1:
+            fn_alias.update((n, own[0]) for n in group)
+    return Layout(symbols, {k: sorted(v) for k, v in starts.items()}, relocated, fn_alias)
+
+
 def load(ctx: Context, obj: Path, addr: int):
     """The object laid out for judging the function at `addr`: (LiftObject, its strings the image lacks)."""
     import pcode_emu
@@ -1469,31 +1559,53 @@ def load(ctx: Context, obj: Path, addr: int):
         hit = named(name)
         return hit if hit is not None else statics.get(mangled.get(name, name))
 
+    layout = object_layout(obj, demangled)
+    rodata = (base + img.rodata[0], base + img.rodata[1])
+
+    def readonly(section) -> bool:
+        # (read-only data whose bytes are all in the object: no relocation fills any of them)
+        return not section["sh_flags"] & 5 and section.name not in layout.relocated
+
     def anchor(name, section, offset, kind):
         if name is None:
-            if not (section.name.startswith(".rodata.str") and section["sh_entsize"] == 1):
-                return None  # constant pools, jump tables: values, not addresses; the object's own
             blob = blobs.setdefault(section.name, section.data())
-            end = blob.find(b"\0", offset)
-            text = blob[offset:end + 1]
-            for r in sorted(refs):  # the place the original function itself points at, when it has one
-                if img.data[r - base:r - base + len(text)] == text:
-                    return r
-            at = img.data.find(text, img.rodata[0], img.rodata[1])
-            if at < 0:
-                missing.append(text[:-1].decode("latin-1"))
-                return False
-            return base + at
+            if section.name.startswith(".rodata.str"):
+                # A string literal of any character width (`.rodata.str<w>.<align>`: UTF-16 and UTF-32 too):
+                # the place the original function itself points at, when it has one, else the same text
+                # anywhere in the original's read-only data.
+                text = string_at(blob, offset, max(section["sh_entsize"], 1))
+                at = original_place(text, refs, img.data, base, rodata, max(section["sh_entsize"], 1))
+                if at is None:
+                    missing.append(text.decode("latin-1", errors="replace").rstrip("\0"))
+                    return False
+                return at
+            if not readonly(section):
+                return None
+            # Unnamed read-only data (a `static const` local or a constant Clang placed in .rodata, a constant
+            # pool, a jump table): the original's own copy when the original function points at the same bytes,
+            # else the object's (a value, not an address, unless the pointer escapes).
+            return original_place(blob[offset:layout.next_start(section.name, offset, len(blob))], refs,
+                                  img.data, base)
         there = ctx.address_of(name, demangled.get(name, name))
         if there is None:
             there = special_address(name, demangled.get(name, name), obj)
         if there is None:
             there = statics.get(name)  # a function-local static, at the original's (pair_statics)
+        if there is None and kind == "STT_FUNC":
+            # A function the object defines under its own name beside an fn_<addr> alias of it (a sort
+            # instance with `fn_X = alias ...` or `.set fn_X, ...`): the address the alias names.
+            there = layout.fn_alias.get(name)
         if kind == "STT_FUNC":
             return there + offset if there is not None else False
         if section["sh_flags"] & 1 or name.startswith(("_ZTV", "_ZTI", "_ZTS", "_ZGV")):
             return there + offset if there is not None else False  # state or identity: must be the original's
-        return None  # read-only named data (a switch's table, a constant array): the object's own copy
+        if name in layout.symbols and readonly(section):
+            # Read-only named data (a switch's table, a constant array): the original's own copy when the original
+            # function points at the same bytes, else the object's.
+            _, value, size = layout.symbols[name]
+            blob = blobs.setdefault(section.name, section.data())
+            return original_place(blob[value + offset:value + max(size, offset + 1)], refs, img.data, base)
+        return None
 
     def defined_special(sym: str) -> int | None:
         hit = special_address(sym, demangled.get(sym, sym), obj)

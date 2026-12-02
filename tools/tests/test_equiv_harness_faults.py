@@ -181,6 +181,33 @@ class E_IndirectResult(_Emulated):
 
 
 @unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
+class F_ReadOnlyData(unittest.TestCase):
+    BASE = 0x7100000000
+    IMAGE = bytes(0x100) + b"ab\0\0" + "hi".encode("utf-32-le") + bytes(4) + (0xCE8CD9D5C167D2A1).to_bytes(8, "little")
+
+    def test_a_string_of_any_width(self):
+        blob = "hi".encode("utf-32-le") + bytes(4) + "x".encode("utf-32-le") + bytes(4)
+        self.assertEqual(equiv_test.string_at(blob, 0, 4), "hi".encode("utf-32-le") + bytes(4))
+        self.assertEqual(equiv_test.string_at(blob, 4, 4), "i".encode("utf-32-le") + bytes(4))   # a merged tail
+        self.assertEqual(equiv_test.string_at(b"ab\0cd\0", 3), b"cd\0")
+        self.assertEqual(equiv_test.string_at(b"ab", 0), b"ab")   # no terminator: to the end
+
+    def test_the_place_the_original_points_at_first_then_aligned_anywhere(self):
+        b, utf32 = self.BASE, "hi".encode("utf-32-le") + bytes(4)
+        rodata = (b + 0x100, b + len(self.IMAGE))
+        self.assertEqual(equiv_test.original_place(utf32, {b + 0x104}, self.IMAGE, b, rodata, 4), b + 0x104)
+        self.assertEqual(equiv_test.original_place(utf32, set(), self.IMAGE, b, rodata, 4), b + 0x104)
+        self.assertIsNone(equiv_test.original_place(utf32, set(), self.IMAGE, b, (b + 0x105, rodata[1]), 4))
+
+    def test_other_read_only_data_only_where_the_original_points_at_it(self):
+        b, word = self.BASE, (0xCE8CD9D5C167D2A1).to_bytes(8, "little")
+        self.assertEqual(equiv_test.original_place(word, {b + 0x100, b + 0x110}, self.IMAGE, b), b + 0x110)
+        self.assertIsNone(equiv_test.original_place(word, {b + 0x100}, self.IMAGE, b))   # (no search: a value)
+        self.assertIsNone(equiv_test.original_place(word[:7] + b"\0", {b + 0x110}, self.IMAGE, b))
+        self.assertIsNone(equiv_test.original_place(b"", {b + 0x110}, self.IMAGE, b))
+
+
+@unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
 class I_Overloads(unittest.TestCase):
     EXACT = {"_ZnwmRKSt9nothrow_t": 0x710123A090, "_Znwm": 0x7100083B60, "memcpy": 0x7101238E00}
     OVERLOADS = {"operator new": {"_Znwm", "_ZnwmRKSt9nothrow_t"}, "memcpy": {"memcpy"},
@@ -223,6 +250,45 @@ class IrAliases(unittest.TestCase):
 
     def test_no_definition_no_signature(self):
         self.assertIsNone(equiv_test.ir_signature(self.LL, "fn_7100000300"))
+
+
+FIXTURE = """
+struct E { int v; };
+template <class T> __attribute__((noinline)) unsigned Sort3(T* a, T* b) { return a->v < b->v; }
+template <class T> __attribute__((noinline)) unsigned Sort4(T* a, T* b) { return Sort3(a, b) + Sort3(b, a); }
+template unsigned Sort3<E>(E*, E*);
+template unsigned Sort4<E>(E*, E*);
+extern "C" void fn_7100000100() __attribute__((alias("_Z5Sort3I1EEjPT_S2_")));
+asm(".globl fn_7100000200\\n.set fn_7100000200, _Z5Sort4I1EEjPT_S2_");
+extern "C" const char* fn_7100000300(int i) {
+    static const unsigned long s_table[2] = {0x1122334455667788ul, 0x99aabbccddeeff00ul};
+    return (const char*)&s_table[i];
+}
+"""
+
+
+@unittest.skipUnless(equiv_test is not None and fetch_toolchains.clang_path(buildcfg.COMPILER).is_file(),
+                     "needs the project compiler and pyelftools")
+class ObjectLayout(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        d = Path(tempfile.mkdtemp())
+        src, cls.obj = d / "layout.cpp", d / "layout.o"
+        src.write_text(FIXTURE, encoding="utf-8")
+        subprocess.run(buildcfg.cxx_command(src, cls.obj), check=True)
+        cls.layout = equiv_test.object_layout(cls.obj, {})
+
+    def test_an_instance_is_found_through_the_fn_alias_beside_it(self):
+        # (before: "unresolved unsigned int Sort3<E>(E*, E*)" in the function that calls it)
+        self.assertEqual(self.layout.fn_alias.get("_Z5Sort3I1EEjPT_S2_"), 0x7100000100)
+        self.assertEqual(self.layout.fn_alias.get("_Z5Sort4I1EEjPT_S2_"), 0x7100000200)
+
+    def test_read_only_data_ends_where_the_next_item_starts(self):
+        name = next(n for n in self.layout.symbols if "s_table" in n)
+        section, value, size = self.layout.symbols[name]
+        self.assertEqual(size, 16)
+        self.assertNotIn(section, self.layout.relocated)
+        self.assertEqual(self.layout.next_start(section, value, value + size), value + size)   # nothing inside it
 
 
 if __name__ == "__main__":
