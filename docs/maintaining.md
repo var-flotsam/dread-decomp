@@ -71,6 +71,19 @@ To change the ruleset, edit the JSON, then
 `gh api repos/var-flotsam/dread-decomp/rulesets/<id> --method PUT --input .github/rulesets/main.json`
 (`gh api repos/var-flotsam/dread-decomp/rulesets` lists the id).
 
+Since nothing on GitHub stops the admin account's `--admin`, the agent sessions refuse it themselves. The deny
+rules in `.claude/settings.json` (for the Bash and PowerShell tools) match the dangerous flag anywhere in a
+command, not in one word order: `gh ... --admin`, `git ... --no-verify`, `git commit -n`, and `git push` with
+`--force`, `-f`, `--mirror`, a `+refspec`, a `:main` destination or the `archive` remote
+(`--force-with-lease` to a `claude/*` branch still works). A PreToolUse hook, `tools/hooks/bash_guard.py`,
+reads the whole command (compound commands, subshells, `bash -c`, combined short flags such as `-anm`, and
+`git -c core.hooksPath=`) and refuses the same things; it asks, rather than refuses, before a push of anything
+but a `claude/*` branch to `origin`. `tools/tests/test_bash_guard.py` holds the commands each must refuse and
+let through. Both are a convenience against mistakes, not a security boundary: a command written as a script
+or an alias passes them. Desktop worktree sessions read `.claude/` from the main checkout, so a change to
+either takes effect only once the main checkout is fast-forwarded; if the script is missing there, the hook
+lets every command through.
+
 ## Merging a pull request
 
 Hosted CI checks content policy and declaration consistency (`tools/decl_check.py --base`), and
