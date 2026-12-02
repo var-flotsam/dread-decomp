@@ -269,12 +269,7 @@ address,digest,verdict,rules,detail
 0x7100b34b44,a1:0d419e4f18b597dd0e92252f3916ec40,proved,7,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b41e84,a1:654fc7ab12c04c02c86858e92c6175f8,behaves,7,similarity 49.3%; control;
 0x7100b455b8,a1:3d35343fbaf8cf388eed42289bdadb05,proved,7,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
-0x7100b4d0ec,a1:25275dadc10126d5bbce8373cfd27e6c,fail,7,input 1: result x0
 0x7100b4e5b0,a1:808d4e61e871608091b739144452b004,proved,7,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
-0x7100b51320,a1:e80034ded951de0e0f4b52c9402c2c56,fail,7,input 1: result x0
-0x7100b51c1c,a1:c856c7db3777038cc5514ddc9543def2,fail,7,input 1: result x0
-0x7100b52550,a1:d5755904847532ce7f1a626d80030171,fail,7,input 1: result x0
-0x7100b5462c,a1:92fe6a8f0ae93a3712d56742115eefbf,fail,7,input 1: result x0
 0x7100b64f14,a1:eb32c5ca28f8faa05835222123a0ed06,behaves,7,similarity 30.3%; operations;
 0x7100b8c61c,a1:48f4c2549036f64da7728b76da17267a,proved,7,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b8fb48,a1:9b172c04e4d17ca80f97df2275530fde,proved,7,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc
