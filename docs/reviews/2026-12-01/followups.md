@@ -17,7 +17,10 @@ when the list is empty.
 | G1, read 8,017 reflection functions by text | Not adopted. Text alone failed a strict read 11 of 20 (#738): the placeholders sit in member types and inline helpers. The strict rule of `tools/refl_families.py` (#745, #775, #784) stays; under it `reflection-declared` holds about 4,172 functions and has no passing read yet |
 | The merge queue, the admin bypass | Neither changes (owner, 2026-12-01): the repository stays on the user account, where GitHub offers no merge queue, and the ruleset keeps its admin bypass. Merging is by the procedure in item 5 below |
 | Session start cost (token-cost plan) | Owner, 2026-12-01: `CLAUDE.md` drops its command list (`docs/commands.md` is the index) and the expired rule-freeze line; `.claude/settings.json` turns off the claude.ai connectors and the plugins this project does not use (`claude-code-setup`, `claude-security`, `desktop-commander`). Skills and plugins synced from claude.ai can only be turned off per checkout, in the untracked `.claude/settings.local.json` (`syncClaudeAiSkills`, `syncClaudeAiPlugins`). The token-cost plan's own work (a corrected `usage.py`, a lean worker definition) is another session's pull request |
-| Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. **Applied in #856 (2026-12-02):** verdicts `proved` (detail names `walk` or `symbolic`) and `tested` replace `pass`; both proofs run by default, with the emulator test as a cross-check that a proof never overrides; rules version 6, every row re-judged. Promoting the proved drafts is the next job (B4, item 7). Rehashing digests (#798) is unaffected: it judges nothing |
+| Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. **Applied in #856 (2026-12-02):** verdicts `proved` (detail names `walk` or `symbolic`) and `tested` replace `pass`; both proofs run by default, with the emulator test as a cross-check that a proof never overrides; rules version 6, every row re-judged. The one contradiction it found (0x7100d55920) was the emulator test's fault, fixed in #858 (rules 7, every row re-judged). The proved drafts are promoted (B4, #860; item 7). Rehashing digests (#798) is unaffected: it judges nothing |
+| S4, deny rules that depend on argument order | **Done in #849 (2026-12-02):** contains-style deny rules for the Bash and PowerShell tools and a PreToolUse hook, `tools/hooks/bash_guard.py`, that reads the whole command; a convenience against mistakes, not a security boundary (`docs/maintaining.md`) |
+| The effort sweep | **Done in #853 (2026-12-02):** 12 functions at low, medium and high effort; medium kept the most, and 7 of 12 high requests were cut off at `max_tokens`. `match_batch.py` now defaults to medium and reports truncation |
+| The batch tools' default model | **Open** (owner question, not answered) |
 
 ## Order of work
 
@@ -65,7 +68,10 @@ when the list is empty.
    fixed `ret_used` on cycles as a least fixed point, and stated the remaining assumptions. Round 7 found a
    result read by a virtual caller lost through a group answer; #854 applies the indirect-target floor across
    the group and added `abi_facts.py --check-result-used`. Both proofs held in round 7, and the tier policy
-   is applied (#856). What remains is V3.
+   is applied (#856). Its re-judging met one contradiction, a proof against the emulator test; **#858**
+   found the test wrong (bytes the original copied from callee-saved save slots into a stack object passed to
+   a call were not skipped as undefined) and re-judged every row under rules 7. **The re-judge-and-promote
+   job is done:** #856 re-judged, #860 promoted 78 proved drafts (item 7). What remains is V3.
 3. **S3.** Add `tools/equiv_test.py`, `tools/ref_check.py`, `data/equivalence.csv` and `data/global_names.csv`
    to `DECOMP_PATHS`, and `--no-renames` in both workflows, with a test that derives `check.py`'s import
    closure. The same rename blind spot is in `fakematch.py --base`: a file moved out of `drafts/` is skipped
@@ -107,8 +113,12 @@ when the list is empty.
    byte-matching drafts held on a declaration reached `src/` as `O` (0x7100125a64, 0x7100662110,
    0x7100741aa8, 0x7100d36688) through one declaration or one layout each; 0x7100494c9c stays held (as the
    `bool` its caller shows it returns, it does not match). 47 drafts were repaired by spelling only, so the
-   drafts that do not build went from 83 to 36. B4 can start: the tier policy is applied (#856), so a
-   draft `tools/equiv_test.py` records as `proved` may be promoted (`drafts.py promote` now asks for `proved`).
+   drafts that do not build went from 83 to 36. **B4 is done in #860** (2026-12-02): `drafts.py promote` is
+   fast (a word lookup in place of `decl_check`'s alternation of every tracked name, and a per-file scan memo;
+   about 0.6 s a draft); of 149 drafts proved by `equiv_test.py --drafts --prove-only`, 78 moved to `src/`
+   with `proved` rows, 59 are held on their declarations and 9 were sent back to `drafts/` for declaration or
+   layout reasons (each row's note says why). Placing those 68 is open (below). On 2026-12-02
+   `tools/drafts.py build-check` counts 2,262 drafts, 35 of which do not build.
 8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the
    speed plan's
    measurement table (A).
@@ -123,24 +133,38 @@ when the list is empty.
   pull requests stalled on this on 2026-12-01 because their brief said to skip `check.py`.
 - **The parked reflection work landed:** `CFilter`'s and `CEvaluator`'s names with the base trailing-pad rule
   (#840, `reflection-declared` 4,172 to 4,368) and `CComponent`'s members (#842).
-- **Reflection blockers** (`refl_families.py --census`, 2026-12-01, first placeholder in reach):
-  `name: UnkStrId` (612 functions; it is the engine's `CStrId` with a different destructor, kept as a
-  placeholder by decision, investigation notes in `build/reflread/RESUME.md`), the `CCharClassComponent`
-  entry type (about 610), `CBehavior: field_0x10` (about 500 to 590; two runs differed), `CVariable: unk_0x0`
-  (214), `CParams: pad_0x8` (128), `CActorComponent: pad_0x10` (116; next on `CComponent`'s chain).
+- **Reflection blockers** (`refl_families.py --census`, first placeholder in reach). Two runs differed until
+  #855 made the attribution independent of the hash seed; its stable counts, each function counted once under
+  its first placeholder: `CActorComponent: pad_0x10` 1,520, `CBehavior: UnkRefCounted` 1,282,
+  `CCharClassComponent: UnkCharClassEntry_ovb0127` 1,076, `name: UnkStrId` 612 (the engine's `CStrId` with a
+  different destructor, kept as a placeholder by decision; notes in `build/reflread/RESUME.md`), and at the
+  declaration level `attrs_0x70` (`CVariable`) 252.
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
   `fn_710112d438`, `fn_71005bdf1c`); fix the declarations, then remove them. 52 stay inside types written out
   in several files. `fakematch`'s helper propagation does not pass on a helper's callees' kinds when the
   helper has a direct hit of its own (a small #810 defect).
-- **Equivalence test:** 23 local-static drafts pass since #809, but are not promoted (tier policy above).
+- **Equivalence test:** 23 local-static drafts passed the emulator test since #809; under the tier policy a
+  draft moves only on `proved` (#860 promoted those its proofs reached).
   Five inconclusive drafts contain code the original can never run; they need an unreachability proof.
   #844 judged 15 drafts (sent there by #838) as behaving, without writing them; their promotion as functional
   is a separate `drafts.py promote`. 2 rows in `src/` stay `inconclusive` on a differing result register
   (0x7100ed6448, 0x7101110e18), and `ret_used` over-counts for a caller of unknown result use (#838).
-- **`drafts.py promote` took over an hour in #843;** make it faster before the re-judge job promotes the
-  proved drafts.
+- **`drafts.py promote` took over an hour in #843.** Done in #860: about 0.6 s a draft (item 7).
+- **New open items (2026-12-02):**
+  - (a) `check.py` neither fails nor warns on a `NON_MATCHING(minor)` function with no row in
+    `data/equivalence.csv`, so a minor mark can sit unjudged (#856 found 52 such functions and judged them
+    with `--minor --unjudged`; nothing stops new ones). Open.
+  - (b) The 59 proved drafts held on declarations and the 9 sent back to `drafts/` in #860: a worker is
+    placing them now.
+  - (c) `match_batch.py submit`'s worst-case cost estimate assumes every request spends its whole output
+    allowance at every effort level, so it ignores effort (#853). Open.
+  - (d) `fakematch.py` does not report an offset cast disguised as a member's address cast to an item pointer
+    and indexed (the atk candidate left out of #853). Open.
+  - (e) `abi_facts.py --check-result-used` (#854, about six minutes) is not in CI or on the runner. Open.
+  - (f) A permuter pass over the minor functions is running now.
+  - (g) The batch tools' default model is an open owner question (table above).
 - **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
   `fn_7100e711dc` (byte-matches, but its callee's `UnkIdWords4` is move-only and local to a `.cpp`; needs one
   shared copyable record type, #848). `name_check.py` reports one `INLINE-STATIC` case, `StaticZero_b152()`,
@@ -157,8 +181,8 @@ when the list is empty.
 - **Second machine:** setup and an overnight brief are in the main checkout's `build/coord/second-machine/`
   (local notes). The brief judges equivalence only and promotes nothing until V2.
 - **API credit:** about $164 of the December $200 is spent (ledger `build/name_batch/ledger.csv`). The
-  effort sweep is approved (owner, 2026-12-01): about $10 to 15 on the clean pool, 30 functions at each of
-  four effort levels; in progress.
+  effort sweep (approved 2026-12-01) is done in #853: 12 functions at three levels for $7.47 in all (xhigh
+  did not fit the pool's cap); medium is the default now.
 - **Token-cost plan:** landed in #834 and measured in #848, the first lean run on it: a worker starts at
   about 8,400 tokens (about 70,000 before), the starts are 11% of the dollars, about 2.3 requests per graded
   attempt, $2.06 per matched KB and $0.61 a match (16 matches, $10.39 in all); the $5.00 stop line did not
