@@ -92,7 +92,6 @@ struct UnkBoxCtx_b0175 {
     void* box;
     void* bounds;
 };
-UnkColliderResult fn_7100d58ee4(ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
 
 bool fn_7100d5d0bc(UnkQueryCtx* c, const UnkBvhNode* node) {
     UnkBoxCtx_b0175* ctx = reinterpret_cast<UnkBoxCtx_b0175*>(c);

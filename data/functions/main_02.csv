@@ -3668,7 +3668,7 @@ address,size,name,name_source,subsystem,status
 0x71002a6248,576,fn_71002a6248,unknown,ai/navmesh?,O
 0x71002a6488,272,fn_71002a6488,unknown,ai/navmesh?,O
 0x71002a6598,1312,fn_71002a6598,unknown,ai/navmesh?,U
-0x71002a6ab8,292,fn_71002a6ab8,unknown,ai/navmesh?,U
+0x71002a6ab8,292,fn_71002a6ab8,unknown,ai/navmesh?,O
 0x71002a6bdc,348,fn_71002a6bdc,unknown,ai/navmesh?,O
 0x71002a6d38,508,fn_71002a6d38,unknown,ai/navmesh?,O
 0x71002a6f34,680,fn_71002a6f34,unknown,ai/navmesh?,O

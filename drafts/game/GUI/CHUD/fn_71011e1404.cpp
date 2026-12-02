@@ -1,95 +1,78 @@
-// GUI::CHUD (unit 2751): copies the HUD's minimap frame into the minimap's view settings (the set
-// in use): its size in pixels, a scale of one and its anchored position, centred on the screen.
-// Names and layouts are placeholders.
+// GUI::CHUD (unit 2751): from the HUD's anchored display object, works out its size and position in
+// screen units and writes them to the world's active marker slot (chosen by a timer). Names and layouts
+// are placeholders.
 #include "base/math/CVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiItemState.h"
 #include "game/UnkTU2755.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::math::CVector2D;
-
-// A 2D position returned in memory (its user-provided copy keeps it out of registers).
-struct UnkGuiPos {
-    f32 x;
-    f32 y;
-
-    UnkGuiPos(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkGuiPos(const UnkGuiPos& other) : x(other.x), y(other.y) {}
-};
-
-f32 fn_71011cdf7c(UnkGuiDisplayObject* object);
-
-extern const CVector2D g_unk_7101647788;
-__attribute__((visibility("hidden"))) extern CVector2D g_unk_7101cb6378;
-
-// The minimap frame: its anchoring at +0x78 and its size at +0x8c.
-struct UnkHudFrame_1404 {
+struct UnkHudTarget_l1e1404 {
     u8 pad_0x0[0x78];
-    u8 anchor[0x4];  // 0x78
-    u32 vertical;    // 0x7c
-    u8 pad_0x80[0xc];
-    CVector2D size;  // 0x8c
-
-    const UnkGuiItemState* AnchorState() const { return reinterpret_cast<const UnkGuiItemState*>(anchor); }
+    UnkGuiItemState state;  // 0x78
 };
-static_assert(__builtin_offsetof(UnkHudFrame_1404, size) == 0x8c, "UnkHudFrame_1404 layout");
 
-struct UnkHudRef_1404 {
+struct UnkHudRef_l1e1404 {
     u8 pad_0x0[0x10];
-    UnkHudFrame_1404* target;  // 0x10
+    UnkHudTarget_l1e1404* target;  // 0x10
 };
 
-struct UnkHud_1404 {
+struct UnkHud_l1e1404 {
     u8 pad_0x0[0x2c8];
-    UnkHudRef_1404* minimap;  // 0x2c8
+    UnkHudRef_l1e1404* ref;  // 0x2c8
 };
 
-// One set of the minimap's view settings.
-struct UnkMinimapSettings_1404 {
+struct UnkMarkerSlot_l1e1404 {
     u8 pad_0x0[0xc];
-    CVector2D position;  // 0xc
-    CVector2D size;      // 0x14
-    f32 scale;           // 0x1c
-    u8 pad_0x20[0x18];
+    f32 pos_x;   // 0xc
+    f32 pos_y;   // 0x10
+    f32 size_x;  // 0x14
+    f32 size_y;  // 0x18
+    f32 alpha;   // 0x1c
 };
-static_assert(sizeof(UnkMinimapSettings_1404) == 0x38, "UnkMinimapSettings_1404 layout");
 
-struct UnkMinimap_1404 {
+struct UnkMarkerWorld_l1e1404 {
     u8 pad_0x0[0x98];
-    UnkMinimapSettings_1404 settings[2];  // 0x98, 0xd0
-    u8 pad_0x108[0xd63d38];
-    u8 timer[0xb0];  // 0xd63e40
-
-    UnkMinimapSettings_1404& Current() { return fn_710002fb70(timer) ? settings[1] : settings[0]; }
+    UnkMarkerSlot_l1e1404 slot_a;  // 0x98 (0x38 bytes)
+    u8 pad_0xb8[0x18];
+    UnkMarkerSlot_l1e1404 slot_b;  // 0xd0
 };
-static_assert(__builtin_offsetof(UnkMinimap_1404, timer) == 0xd63e40, "UnkMinimap_1404 layout");
 
-static inline UnkHudFrame_1404* Target(UnkHudRef_1404* ref) {
-    return ref ? ref->target : nullptr;
+f32 fn_71011cdf7c(UnkHudTarget_l1e1404* target);
+extern const base::math::CVector2D g_unk_7101647788;
+__attribute__((visibility("hidden"))) extern f32 g_unk_7101cb6378[2];
+
+static inline f32 ToScreenUnits(f32 extent, u32 pixels) {
+    f32 margin = 0.0f / (f32)pixels;
+    return (extent - (margin + margin)) * (f32)pixels;
 }
 
-void fn_71011e1404(UnkHud_1404* self) {
-    if (!Target(self->minimap))
+void fn_71011e1404(UnkHud_l1e1404* self) {
+    if (!self->ref || !self->ref->target)
         return;
-    UnkMinimap_1404* minimap = static_cast<UnkMinimap_1404*>(g_unk_7101d47310->field_0x2228);
-    u32 screen_width = fn_7100132fc0();
-    u32 screen_height = fn_7100132fd0();
-    CVector2D screen = {static_cast<f32>(screen_width), static_cast<f32>(screen_height)};
-    // The frame's size in screen units, from the screen's origin, in pixels.
-    CVector2D origin = {0.0f, 0.0f};
-    CVector2D offset = {origin.x / screen.x * 2.0f, origin.y / screen.y * 2.0f};
-    UnkHudFrame_1404* frame = self->minimap->target;
-    CVector2D size = {(frame->size.x - offset.x) * screen.x, (frame->size.y - offset.y) * screen.y};
-    g_unk_7101cb6378 = size;
-    minimap->Current().size = size;
-    minimap->Current().scale = 1.0f;
-
-    UnkHudFrame_1404* anchor = Target(self->minimap);
-    UnkGuiPos anchored = fn_71011f6240(anchor->AnchorState(), 1, anchor->vertical);
-    f32 y = fn_71011cdf7c(reinterpret_cast<UnkGuiDisplayObject*>(Target(self->minimap)));
-    CVector2D position = {anchored.x * 2.0f - g_unk_7101647788.x, y * 2.0f - g_unk_7101647788.y};
-    minimap->Current().position = position;
+    char* world_base = static_cast<char*>(g_unk_7101d47310->field_0x2228);
+    UnkMarkerWorld_l1e1404* world = reinterpret_cast<UnkMarkerWorld_l1e1404*>(world_base);
+    u32 width = fn_7100132fc0();
+    u32 height = fn_7100132fd0();
+    UnkHudTarget_l1e1404* target = self->ref->target;
+    f32 size_x = ToScreenUnits(target->state.width, width);
+    f32 size_y = ToScreenUnits(target->state.height, height);
+    void* timer = world_base + 0xd63e40;
+    g_unk_7101cb6378[0] = size_x;
+    g_unk_7101cb6378[1] = size_y;
+    UnkMarkerSlot_l1e1404* slot = fn_710002fb70(timer) ? &world->slot_b : &world->slot_a;
+    slot->size_x = size_x;
+    slot->size_y = size_y;
+    slot = fn_710002fb70(timer) ? &world->slot_b : &world->slot_a;
+    slot->alpha = 1.0f;
+    UnkHudTarget_l1e1404* anchored = self->ref ? self->ref->target : nullptr;
+    UnkGuiPos pos = fn_71011f6240(&anchored->state, 1, anchored->state.anchor.vertical);
+    f32 y = fn_71011cdf7c(self->ref ? self->ref->target : nullptr);
+    f32 pos_x = pos.x * 2 - g_unk_7101647788.x;
+    f32 pos_y = y * 2 - g_unk_7101647788.y;
+    slot = fn_710002fb70(timer) ? &world->slot_b : &world->slot_a;
+    slot->pos_x = pos_x;
+    slot->pos_y = pos_y;
 }

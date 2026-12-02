@@ -1447,7 +1447,7 @@ address,size,name,name_source,subsystem,status
 0x7100e54254,56,fn_7100e54254,unknown,engine/reflection?,O
 0x7100e5428c,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<uint64, SGeoData>>::Count",reflection,engine/reflection,O
 0x7100e54294,180,fn_7100e54294,unknown,engine/reflection?,O
-0x7100e54348,364,fn_7100e54348,unknown,engine/reflection?,U
+0x7100e54348,364,fn_7100e54348,unknown,engine/reflection?,O
 0x7100e544b4,4,fn_7100e544b4,unknown,engine/reflection?,O
 0x7100e544b8,124,fn_7100e544b8,unknown,engine/reflection?,O
 0x7100e54534,20,fn_7100e54534,unknown,engine/reflection?,O
@@ -1927,7 +1927,7 @@ address,size,name,name_source,subsystem,status
 0x7100e6bd1c,36,fn_7100e6bd1c,unknown,unknown,O
 0x7100e6bd40,464,fn_7100e6bd40,unknown,engine/reflection?,O
 0x7100e6bf10,4,fn_7100e6bf10,unknown,unknown,O
-0x7100e6bf14,344,fn_7100e6bf14,unknown,unknown,U
+0x7100e6bf14,344,fn_7100e6bf14,unknown,unknown,O
 0x7100e6c06c,28,fn_7100e6c06c,unknown,game/world?,O
 0x7100e6c088,364,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<CMinimapDef::TMapIconDefs>::TElementIterator>,reflection,engine/reflection,O
 0x7100e6c1f4,96,fn_7100e6c1f4,unknown,engine/reflection?,O
@@ -2442,7 +2442,7 @@ address,size,name,name_source,subsystem,status
 0x7100e8f9c0,412,fn_7100e8f9c0,unknown,unknown,O
 0x7100e8fb5c,816,fn_7100e8fb5c,unknown,unknown,U
 0x7100e8fe8c,1376,fn_7100e8fe8c,unknown,engine/reflection?,U
-0x7100e903ec,340,fn_7100e903ec,unknown,unknown,U
+0x7100e903ec,340,fn_7100e903ec,unknown,unknown,O
 0x7100e90540,380,fn_7100e90540,unknown,engine/reflection?,U
 0x7100e906bc,296,fn_7100e906bc,unknown,game/characters?,m
 0x7100e907e4,1092,fn_7100e907e4,unknown,unknown,U

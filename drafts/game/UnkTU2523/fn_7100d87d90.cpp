@@ -1,61 +1,68 @@
-// UnkTU2523 (CEntity): copy constructor of the cached (index, callback set) value of an array iterator:
-// empty, owned (1) or referring to the iterator's index and element (2); either way an owned copy.
+// UnkTU2523 (CEntity): builds a slot (an id, a callback set and a kind) from a source that is either another
+// slot (kind 1) or a pair of pointers to the id and the set (kind 2); any other kind leaves it empty.
 // Names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkErasedVector.h"
+#include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkCallbackBase.h"
+#include "game/CCentralUnitAIComponent.h"
+#include "game/CDemolitionBlockComponent.h"
+#include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkCallbackSet : UnkCallbackBase {
-    virtual void vf8();
-    UnkRefCounted* owner;
+struct UnkOwnedSet_ld87d90 {
+    virtual ~UnkOwnedSet_ld87d90();
+    UnkOwnedErasedVector callbacks;  // 0x8
+    u32 state;                       // 0x30
+    base::UnkRefHandle owner;        // 0x38
 
-    UnkCallbackSet(const UnkCallbackSet& other) : owner(nullptr) {
-        UnkRefCounted* p = other.owner;
-        if (p != owner) {
-            if (p)
-                ++p->ref_count;
-            if (UnkRefCounted* old = owner) {
+    // Makes this (just constructed) a copy of `other`.
+    void CopyFrom(const UnkOwnedSet_ld87d90& other) {
+        state = 0;
+        *reinterpret_cast<char**>(this) = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
+        owner.ptr = nullptr;
+        if (base::UnkRefCounted* p = other.owner.ptr) {
+            ++p->ref_count;
+            if (base::UnkRefCounted* old = owner.ptr) {
                 if (--old->ref_count == 0)
-                    old->Delete();
+                    delete old;
             }
-            owner = p;
+            owner.ptr = p;
         }
-        field_0x30 = other.field_0x30;
+        state = other.state;
         fn_710023b29c(&callbacks, &other.callbacks);
     }
 };
+static_assert(sizeof(UnkOwnedSet_ld87d90) == 0x40, "layout");
 
-struct UnkIterValue_ld87d90 {
-    struct Value {
-        u32 index;
-        UnkCallbackSet set;
-    };
-    struct Ref {
-        const u32* index;
-        const UnkCallbackSet* set;
-    };
-    alignas(8) u8 storage[sizeof(Value)];
-    u32 state;
+struct UnkSlot_ld87d90 {
+    u32 id;
+    UnkOwnedSet_ld87d90 set;  // 0x8
+    u32 kind;                 // 0x48
 };
 
-void fn_7100d87d90(UnkIterValue_ld87d90* self, const UnkIterValue_ld87d90* other) {
-    self->state = 0;
-    if (other->state == 1) {
-        self->state = 1;
-        const auto* from = reinterpret_cast<const UnkIterValue_ld87d90::Value*>(other->storage);
-        auto* value = reinterpret_cast<UnkIterValue_ld87d90::Value*>(self->storage);
-        u32 index = from->index;
-        new (&value->set) UnkCallbackSet(from->set);
-        value->index = index;
-    } else if (other->state == 2) {
-        self->state = 1;
-        const auto* ref = reinterpret_cast<const UnkIterValue_ld87d90::Ref*>(other->storage);
-        auto* value = reinterpret_cast<UnkIterValue_ld87d90::Value*>(self->storage);
-        u32 index = *ref->index;
-        new (&value->set) UnkCallbackSet(*ref->set);
-        value->index = index;
+struct UnkSlotRefs_ld87d90 {
+    const u32* id;
+    const UnkOwnedSet_ld87d90* set;
+};
+
+void fn_7100d87d90(UnkSlot_ld87d90* self, const UnkSlot_ld87d90* src) {
+    self->kind = 0;
+    switch (src->kind) {
+    case 1:
+        self->kind = 1;
+        self->id = src->id;
+        new (&self->set) UnkOwnedSet_ld87d90;
+        self->set.CopyFrom(src->set);
+        break;
+    case 2: {
+        auto* refs = reinterpret_cast<const UnkSlotRefs_ld87d90*>(src);
+        self->kind = 1;
+        self->id = *refs->id;
+        new (&self->set) UnkOwnedSet_ld87d90;
+        self->set.CopyFrom(*refs->set);
+        break;
+    }
     }
 }

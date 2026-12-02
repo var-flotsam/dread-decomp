@@ -5,14 +5,16 @@
 #include "types.h"
 
 UnkEmmyPoint4 fn_7100551f0c(UnkEmmyScaledAI* self) {
-    f32 x = 0.0f, y = 0.0f, z = 0.0f;
-    if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self))) {
-        const UnkEmmyBasePoint* p = fn_7100572110(1);
-        x = p->x; y = p->y; z = p->z;
-    } else if (fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(self)) ||
-               fn_7100543b30(reinterpret_cast<UnkEmmyAIView*>(self)) ||
-               fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self))) {
-        const UnkEmmyBasePoint* p = fn_7100572110(2);
+    f32 z = 0.0f, y = 0.0f, x = 0.0f;
+    u32 index = 0;
+    if (fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self)))
+        index = 1;
+    else if (fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(self)) ||
+             fn_7100543b30(reinterpret_cast<UnkEmmyAIView*>(self)) ||
+             fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(self)))
+        index = 2;
+    if (index) {
+        const UnkEmmyBasePoint* p = fn_7100572110(index);
         x = p->x; y = p->y; z = p->z;
     }
     f32 s = self->source->vf_0xd8()->scale;

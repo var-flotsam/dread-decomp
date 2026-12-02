@@ -2534,7 +2534,7 @@ address,size,name,name_source,subsystem,status
 0x71011b250c,300,fn_71011b250c,unknown,unknown,O
 0x71011b2638,1472,fn_71011b2638,unknown,unknown,U
 0x71011b2bf8,248,fn_71011b2bf8,unknown,unknown,O
-0x71011b2cf0,340,fn_71011b2cf0,unknown,gui?,U
+0x71011b2cf0,340,fn_71011b2cf0,unknown,gui?,O
 0x71011b2e44,240,fn_71011b2e44,unknown,unknown,O
 0x71011b2f34,36,fn_71011b2f34,unknown,unknown,O
 0x71011b2f58,1140,fn_71011b2f58,unknown,unknown,U
@@ -2610,7 +2610,7 @@ address,size,name,name_source,subsystem,status
 0x71011b9ce4,712,fn_71011b9ce4,unknown,engine/reflection?,O
 0x71011b9fac,84,CGUIManager_FindInEntryListByKey,inferred,gui?,O
 0x71011ba000,200,fn_71011ba000,unknown,gui?,O
-0x71011ba0c8,268,fn_71011ba0c8,unknown,gui?,U
+0x71011ba0c8,268,fn_71011ba0c8,unknown,gui?,O
 0x71011ba1d4,108,fn_71011ba1d4,unknown,script/bindings?,O
 0x71011ba240,124,fn_71011ba240,unknown,script/bindings?,O
 0x71011ba2bc,12,fn_71011ba2bc,unknown,unknown,O
