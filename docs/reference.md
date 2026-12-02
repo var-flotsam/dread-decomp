@@ -279,7 +279,8 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   64 KB certainly hold several TUs. Cite address ranges with unit indices, which renumber on
   regeneration.
 - **`check-local.yml`** runs `check.py` on the runner `dread-pc` for every PR from this
-  repository (`SELF_HOSTED_CHECK` is set; `docs/maintaining.md`). A fork's PR skips it (counts as
+  repository (`SELF_HOSTED_CHECK` is set; `docs/maintaining.md`), and `abi_facts.py --check-result-used` when
+  a PR changes the modules that check loads (`ABI_PATHS`). A fork's PR skips it (counts as
   passing), so fork PRs still need a local `check.py`.
 - objdiff targets: call targets are verified against the original, but data references are
   mirrored from our object without verification. String-literal relocations point at an undefined

@@ -155,6 +155,12 @@ depends on (every `tools/` module it imports, transitively, and the `data/` file
 fails when one is missing from `DECOMP_PATHS`; a file `check.py` reads some other way still has to be
 added by hand. Both path filters diff with `--no-renames`, so a move out of a watched path counts
 (since 2026-12-01). To force a full check on a pull request, run the workflow by hand on its branch.
+The job's last check, `tools/abi_facts.py --check-result-used` (since 2026-12-02, review follow-up (e): the
+result-used facts `equiv_test.py` relies on agree with a whole-graph fixed point; about six minutes; it reads the
+dump and `build\ghidra_export`, a junction in the runner's checkout), runs only when the changed paths match the
+narrower `ABI_PATHS` (the modules that check loads; `data/functions/` is left out, since matches change statuses
+there), and on every nightly and manual run. `test_decomp_paths.py` fails when a module it loads is missing from
+`ABI_PATHS` or `DECOMP_PATHS`.
 The hosted `compile` job (`build.yml`) is skipped the same way, but only on pull requests that change
 nothing outside `docs/` and Markdown files (its `docs-only` job decides).
 

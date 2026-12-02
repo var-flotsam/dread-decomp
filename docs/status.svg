@@ -10,7 +10,7 @@
 <text class="big" x="500" y="52">4.56 MB</text>
 <rect class="t" x="0" y="66" width="760" height="16" rx="4"/>
 <rect class="o" x="0" y="66" width="550.8" height="16" rx="4"/>
-<rect class="f" x="0" y="66" width="138.5" height="16" rx="4"/>
+<rect class="f" x="0" y="66" width="138.4" height="16" rx="4"/>
 <rect class="u" x="575.6" y="66" width="184.4" height="16" rx="4"/>
 <text class="n" x="0" y="100">Whole binary: 101,374 functions of game code, 4,368 untouched</text>
 <text class="l" x="0" y="125" dy="0.35em">Boot path</text>

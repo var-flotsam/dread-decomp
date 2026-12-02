@@ -3,6 +3,8 @@ depends on: every tools/ module check.py imports, transitively, and every file u
 
 A pull request that changes only paths outside DECOMP_PATHS skips the real check, which a required check counts
 as passing; a dependency missing from the list is a change the check never sees (review of 2026-12-01, S3).
+ABI_PATHS, the narrower filter of the job's tools/abi_facts.py --check-result-used step, covers the modules that
+check loads.
 """
 
 import ast
@@ -15,13 +17,13 @@ TOOLS = ROOT / "tools"
 WORKFLOW = ROOT / ".github" / "workflows" / "check-local.yml"
 
 
-def decomp_paths(text: str) -> str:
-    """The DECOMP_PATHS regular expression of the workflow's text: the folded scalar under `DECOMP_PATHS: >-`
-    (one line, as the workflow writes it; a folded scalar would join several with spaces, which grep would
-    then require)."""
+def decomp_paths(text: str, key: str = "DECOMP_PATHS") -> str:
+    """The `key` regular expression of the workflow's text (DECOMP_PATHS, or ABI_PATHS): the folded scalar under
+    `<key>: >-` (one line, as the workflow writes it; a folded scalar would join several with spaces, which grep
+    would then require)."""
     lines = text.splitlines()
     for i, line in enumerate(lines):
-        if re.fullmatch(r"\s*DECOMP_PATHS:\s*>-\s*", line):
+        if re.fullmatch(rf"\s*{key}:\s*>-\s*", line):
             indent = len(line) - len(line.lstrip())
             body = []
             for nxt in lines[i + 1:]:
@@ -30,9 +32,9 @@ def decomp_paths(text: str) -> str:
                 if nxt.strip():
                     body.append(nxt.strip())
             if len(body) != 1:
-                raise ValueError(f"DECOMP_PATHS spans {len(body)} lines; keep it on one")
+                raise ValueError(f"{key} spans {len(body)} lines; keep it on one")
             return body[0]
-    raise ValueError("no `DECOMP_PATHS: >-` in the workflow")
+    raise ValueError(f"no `{key}: >-` in the workflow")
 
 
 def module_files(name: str, roots: list[Path]) -> set[Path]:
@@ -79,18 +81,32 @@ def imports(tree: ast.AST, roots: list[Path]) -> set[Path]:
     return found
 
 
-def closure(start: Path) -> set[Path]:
-    """`start` and every tools/ module it imports, transitively. The search roots are tools/ (each tool puts it
-    on sys.path) and whatever directory a module of the closure adds."""
+def load_time(tree: ast.Module) -> ast.Module:
+    """The statements a module runs when it is imported: its body without function and class definitions."""
+    return ast.Module(body=[n for n in tree.body
+                            if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))],
+                      type_ignores=[])
+
+
+def closure(*starts: Path, at_load: bool = False) -> set[Path]:
+    """`starts` and every tools/ module they import, transitively. The search roots are tools/ (each tool puts it
+    on sys.path) and whatever directory a module of the closure adds. `at_load`: only the imports a module makes
+    when it is loaded, not those inside its functions."""
     roots = [TOOLS]
     trees: dict[Path, ast.AST] = {}
-    more = {start.resolve()}
+    more = {s.resolve() for s in starts}
     while more:  # until nothing changes: a root added late may resolve an import an earlier module made
         for q in more:
             trees[q] = ast.parse(q.read_text(encoding="utf-8"), str(q))
             roots += sorted(path_roots(q, trees[q]) - set(roots))
-        more = {q.resolve() for t in trees.values() for q in imports(t, roots)} - trees.keys()
+        more = {q.resolve() for t in trees.values()
+                for q in imports(load_time(t) if at_load else t, roots)} - trees.keys()
     return set(trees)
+
+
+# What tools/abi_facts.py --check-result-used runs: abi_facts itself and the two modules its check mode imports
+# inside functions (equiv_test.indirect_targets, which calls vtables.build).
+ABI_STARTS = ("abi_facts.py", "equiv_test.py", "vtables.py")
 
 
 def data_files(path: Path) -> set[str]:
@@ -143,6 +159,29 @@ class DecompPaths(unittest.TestCase):
         missing = sorted(p for p in check_inputs() | {".github/workflows/check-local.yml"} if not pattern.search(p))
         self.assertEqual(missing, [], "add these to DECOMP_PATHS in .github/workflows/check-local.yml: a change to "
                                       "them would skip the self-hosted check")
+
+    def test_reads_another_key(self):
+        text = "env:\n  DECOMP_PATHS: >-\n    ^src/\n  # note\n  ABI_PATHS: >-\n    ^tools/a\\.py$\n\njobs:\n"
+        self.assertEqual(decomp_paths(text), "^src/")
+        self.assertEqual(decomp_paths(text, "ABI_PATHS"), "^tools/a\\.py$")
+
+    def test_load_time_closure_skips_imports_in_functions(self):
+        mods = {p.relative_to(ROOT).as_posix() for p in closure(TOOLS / "abi_facts.py", at_load=True)}
+        self.assertIn("tools/callgraph.py", mods)
+        self.assertNotIn("tools/equiv_test.py", mods)  # imported in main() only
+        self.assertNotIn("tools/check.py", mods)
+
+    def test_result_used_check_inputs_are_in_abi_paths(self):
+        # The modules abi_facts.py --check-result-used loads must run its CI step when they change, and the check
+        # job itself must not be skipped for them.
+        text = WORKFLOW.read_text(encoding="utf-8")
+        abi, decomp = re.compile(decomp_paths(text, "ABI_PATHS")), re.compile(decomp_paths(text))
+        paths = {p.relative_to(ROOT).as_posix() for p in closure(*(TOOLS / s for s in ABI_STARTS), at_load=True)}
+        paths.add(".github/workflows/check-local.yml")
+        self.assertEqual(sorted(p for p in paths if not abi.search(p)), [],
+                         "add these to ABI_PATHS in .github/workflows/check-local.yml")
+        self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
+                         "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
 
     def test_path_filter_diffs_without_rename_detection(self):
         # A file moved out of a watched path (src/ to drafts/) must show its old path too.
