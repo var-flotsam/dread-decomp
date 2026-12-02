@@ -78,7 +78,9 @@ prints `EQUIV-TESTED  <addr>  <why>` and does not fail the check: it claims noth
 misleads only the tested figure, which tools/progress.py counts from current rows' rules alone. A `fail` or
 `inconclusive` row of a function that is a byte match now, or that no source defines, prints
 `EQUIV-PRUNE  <addr>  <why>` and does not fail the check (it claims nothing): tools/equiv_test.py --prune --write
-takes such rows out without judging anything.
+takes such rows out without judging anything. A function marked NON_MATCHING(minor) with no row at all prints
+`EQUIV-UNJUDGED  <addr>` (the first 10, then a count of them all) and does not fail the check: older minors were
+never judged, and the mark alone counts as tier 3 (tools/equiv_test.py --minor --unjudged --write judges them).
 
 Wrong addresses in functions that do not match (tools/ref_check.py): the relocation check above needs
 matching bytes, so a non-matching function is compared as a set: what it calls and refers to against what
@@ -634,6 +636,16 @@ def leftover_rows(table: dict[int, dict], statuses: dict[str, str]) -> list[tupl
     return [(f"{a:#x}", why) for a, why in equiv_test.prunable(kept, statuses)]
 
 
+UNJUDGED_SHOWN = 10   # EQUIV-UNJUDGED lines printed before the count; there are hundreds of older minors
+
+
+def unjudged_minors(table: dict[int, dict], statuses: dict[str, str]) -> list[str]:
+    """The addresses of the functions of src/ marked NON_MATCHING(minor) (status m) that have no row at all in
+    data/equivalence.csv: a minor mark no test or proof has judged. A warning, not a failure (the module's
+    docstring): older minors were never judged."""
+    return sorted((a for a, s in statuses.items() if s == "m" and int(a, 16) not in table), key=lambda a: int(a, 16))
+
+
 def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
                       args: argparse.Namespace, failed: bool) -> list[tuple[str, str, int, int]]:
     """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
@@ -870,6 +882,14 @@ def run(args: argparse.Namespace) -> int:
             print(f"{len(left)} rows of data/equivalence.csv belong to functions that are not non-matching "
                   "functions of src/ any more (a warning: they claim nothing; `python tools/equiv_test.py "
                   f"--version {args.version} --prune --write` takes them out)")
+        unjudged = unjudged_minors(equiv_test.read_table(), {a: v[0] for a, v in results.items()})
+        for addr in unjudged[:UNJUDGED_SHOWN]:   # a warning: a minor mark no verdict backs (the module's docstring)
+            print(f"EQUIV-UNJUDGED  {addr}  marked NON_MATCHING(minor) with no row in data/equivalence.csv")
+        if unjudged:
+            more = f", the first {UNJUDGED_SHOWN} listed above" if len(unjudged) > UNJUDGED_SHOWN else ""
+            print(f"{len(unjudged)} functions marked NON_MATCHING(minor) have no row in data/equivalence.csv{more} "
+                  "(a warning: tier 3 until judged; `python tools/equiv_test.py "
+                  f"--version {args.version} --minor --unjudged --write` judges them)")
 
     if args.update:
         for name, frows in files.items():

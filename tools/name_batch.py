@@ -807,10 +807,13 @@ def request_chars(params: dict) -> tuple[int, int]:
     return cached, total - cached + len(json.dumps(params["output_config"]["format"]))
 
 
-def estimate(requests: list[dict], counted: dict[str, int] | None = None, ttl: str = "5m") -> dict:
+def estimate(requests: list[dict], counted: dict[str, int] | None = None, ttl: str = "5m",
+             output_share: dict[str, float] | None = None) -> dict:
     """Token and dollar estimates for a batch. `worst` assumes no cache read lands (every request writes its
-    cached prefix) and every request uses all of max_tokens; `likely` assumes each class's first request writes
-    and the rest of the class read."""
+    cached prefix) and every request uses all of max_tokens, the only bound on its output at any effort; `likely`
+    assumes each class's first request writes and the rest of the class read, and that a request's output is 0.4
+    of its max_tokens, or with `output_share` the share given for its effort (output_config.effort), all of it
+    for an effort the table lacks."""
     tokens = worst = likely = 0.0
     seen_prefix: set[str] = set()
     for r in requests:
@@ -826,12 +829,14 @@ def estimate(requests: list[dict], counted: dict[str, int] | None = None, ttl: s
         tokens += cached_t + rest_t
         cap = r["params"].get("max_tokens", MAX_TOKENS)   # each request's own limit
         out = cap * PRICE["output"]
+        share = 0.4 if output_share is None else \
+            output_share.get(r["params"].get("output_config", {}).get("effort", ""), 1.0)
         worst += cached_t * write_rate + rest_t * PRICE["input"] + out
         key = json.dumps([r["params"]["system"], r["params"]["messages"][0]["content"][0]], sort_keys=True)
         first = key not in seen_prefix
         seen_prefix.add(key)
         likely += (cached_t * (write_rate if first else PRICE["cache_read"]) + rest_t * PRICE["input"]
-                   + cap * 0.4 * PRICE["output"])
+                   + cap * share * PRICE["output"])
     return {"requests": len(requests), "input_tokens": int(tokens),
             "worst_dollars": round(worst / 1e6 * BATCH_DISCOUNT, 2),
             "likely_dollars": round(likely / 1e6 * BATCH_DISCOUNT, 2)}
@@ -844,7 +849,7 @@ def run_dir(run: str) -> Path:
 
 
 def write_run(run: str, kind: str, requests: list[dict], meta: list[dict], extra: dict, client=None,
-              dry_run: bool = True) -> dict:
+              dry_run: bool = True, output_share: dict[str, float] | None = None) -> dict:
     d = run_dir(run)
     if (d / "batch.json").exists():
         raise SystemExit(f"name_batch: {d} already has a submitted batch; pick a new run name")
@@ -859,7 +864,7 @@ def write_run(run: str, kind: str, requests: list[dict], meta: list[dict], extra
             p = r["params"]
             res = client.messages.count_tokens(model=p["model"], system=p["system"], messages=p["messages"])
             counted[r["custom_id"]] = res.input_tokens
-    est = estimate(requests, counted or None, extra.get("ttl", "5m"))
+    est = estimate(requests, counted or None, extra.get("ttl", "5m"), output_share)
     info = {"kind": kind, "items": meta, "estimate": est, "counted_tokens": counted, **extra}
     (d / "meta.json").write_text(json.dumps(info, indent=1, sort_keys=True), encoding="utf-8")
     return info

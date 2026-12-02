@@ -17,7 +17,9 @@
            that does not match, and is graded again where it now is. A declaration of a symbol that a header
            under include/ declares is replaced by that header where the file then compiles to the same code.
            Then its declarations are checked against the tree (tools/decl_check.py's file_problems): a draft
-           that declares a shared symbol its own way stays a draft, with the reason in its row's note. Without
+           that declares a shared symbol its own way stays a draft, with the reason in its row's note. So does a
+           draft whose file defines, besides its own function, one that src/ defines already (its status in
+           data/functions/ is O, m, M or W): a copy of a whole unit would define its siblings twice. Without
            --write nothing is kept. With --functional (tier 3, owner 2026-11-19) a function with any other
            difference moves too when tools/equiv_test.py --any-kind says `behaves`; it gets
            `// NON_MATCHING(functional)` and counts as functional, not done.
@@ -161,6 +163,8 @@ def init(version: str) -> None:
     rows, _ = check.load_csv()
     _state["by_name"] = check.csv_by_name(rows)
     _state["sizes"] = {int(r["address"], 16): r["size"] for r in rows.values()}
+    # what src/ defines: tools/check.py --update gives each function a source of src/ defines O, m, M or W
+    _state["defined"] = {int(r["address"], 16) for r in rows.values() if r["status"] in ("O", "m", "M", "W")}
 
 
 def functions(src: Path) -> list[dict] | str:
@@ -397,6 +401,16 @@ def take_headers(path: Path, rel: str, before=None) -> list[str]:
             put(path, old)
 
 
+def already_defined(found: list[dict] | str, target: int) -> list[str]:
+    """The functions other than `target` that a draft's file defines (functions(): `found`) and src/ defines
+    already (_state["defined"], from data/functions/), as `name (address)`. A draft that copies its whole unit
+    would define them a second time (tools/check.py's DUPLICATE), so promote holds it."""
+    if isinstance(found, str):
+        return []
+    defined = _state.get("defined", set())
+    return [f"{x['name']} ({x['address']:#x})" for x in found if x["address"] != target and x["address"] in defined]
+
+
 def cmd_promote(args) -> int:
     import decl_check
     rows = read_index()
@@ -406,8 +420,9 @@ def cmd_promote(args) -> int:
     # 1. what each file's functions are now (each compile its own process: in parallel, as grade does)
     with ThreadPoolExecutor(args.jobs) as pool:
         state = dict(zip((r["file"] for r in chosen), pool.map(lambda r: functions(ROOT / r["file"]), chosen)))
+    twice = {r["file"]: already_defined(state[r["file"]], int(r["address"], 16)) for r in chosen}
     loose = args.functional
-    need = [ROOT / f for f, found in state.items() if not isinstance(found, str)
+    need = [ROOT / f for f, found in state.items() if not isinstance(found, str) and not twice[f]
             and (loose or all(x["difference"] in ("match", REGISTERS) for x in found))
             and any(x["difference"] != "match" for x in found)]
     if args.verdicts:  # a run of tools/equiv_test.py --json made beforehand (in parallel parts, say)
@@ -426,7 +441,12 @@ def cmd_promote(args) -> int:
         if isinstance(found, str):
             not_yet.append((r, f"does not build: {found}"))
             continue
-        other = [x for x in found if x["difference"] not in ("match", REGISTERS) and not loose]
+        if twice[r["file"]]:
+            held.append((r, f"src/ defines {len(twice[r['file']])} other function"
+                            f"{'s' if len(twice[r['file']]) > 1 else ''} of this file already: "
+                            + ", ".join(twice[r["file"]])))
+            continue
+        other =[x for x in found if x["difference"] not in ("match", REGISTERS) and not loose]
         if other:
             not_yet.append((r, "; ".join(f"{x['name']}: {x['difference']}" for x in other)))
             continue
@@ -491,8 +511,8 @@ def cmd_promote(args) -> int:
             r["note"] = f"{head}; held: " + short(why.replace(",", ";"), 200)
     for r, why in not_yet:
         print(f"not yet  {r['address']}  {r['file']}\n       {why}")
-    print(f"drafts: {len(moved)} {'moved' if args.write else 'can move'} to src/, {len(held)} held on their "
-          f"declarations, {len(not_yet)} not ready")
+    print(f"drafts: {len(moved)} {'moved' if args.write else 'can move'} to src/, {len(held)} held (on their "
+          f"declarations or on what src/ defines),{len(not_yet)} not ready")
     if args.write:
         write_index(rows)
     return 0

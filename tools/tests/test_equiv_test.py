@@ -558,6 +558,13 @@ class Prune(unittest.TestCase):
         self.assertEqual([a for a, _ in out], ["0x100", "0x400"])
         self.assertEqual(check.leftover_rows(self.table(), {"0x100": "m", "0x300": "m", "0x400": "m"}), [])
 
+    def test_check_warns_of_a_minor_function_with_no_row(self):
+        import check
+        statuses = dict(self.STATUSES, **{"0x700": "m", "0x800": "M", "0x900": "O", "0x50": "m"})
+        # 0x300 is m with a row; 0x700 and 0x50 are m with none; M, O and U functions without rows are not minors
+        self.assertEqual(check.unjudged_minors(self.table(), statuses), ["0x50", "0x700"])
+        self.assertEqual(check.unjudged_minors(self.table(), self.STATUSES), [])
+
 
 class Settle(unittest.TestCase):
     """Only a proof grants tier 2 (owner, 2026-12-01); the emulator test alone gives `tested`, and a proof never

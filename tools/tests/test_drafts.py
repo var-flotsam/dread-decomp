@@ -140,6 +140,49 @@ class Tree(unittest.TestCase):
             drafts._state.update(saved)
 
 
+class Twice(unittest.TestCase):
+    """promote holds a draft whose file defines, besides its own function, one that src/ defines already (a copy
+    of its whole unit): moving it would define those a second time (check.py's DUPLICATE)."""
+
+    FOUND = [{"address": 0x7100000100, "name": "fn_7100000100", "difference": "registers or order"},
+             {"address": 0x7100000200, "name": "Count", "difference": "match"},
+             {"address": 0x7100000300, "name": "fn_7100000300", "difference": "match"}]
+
+    def setUp(self):
+        self.saved = dict(drafts._state)
+        drafts._state["defined"] = {0x7100000100, 0x7100000200}
+
+    def tearDown(self):
+        drafts._state.clear()
+        drafts._state.update(self.saved)
+
+    def test_the_other_functions_src_defines_are_named_not_the_draft_s_own(self):
+        self.assertEqual(drafts.already_defined(self.FOUND, 0x7100000100), ["Count (0x7100000200)"])
+        self.assertEqual(drafts.already_defined(self.FOUND[:1], 0x7100000100), [])
+        self.assertEqual(drafts.already_defined("error: no such file", 0x7100000100), [])
+
+    def test_a_dry_promote_holds_it_without_judging_it(self):
+        import argparse
+        import contextlib
+        import io
+        row = {"address": "0x7100000100", "file": "drafts/game/fn_7100000100.cpp", "difference": "registers or order"}
+        real = drafts.read_index, drafts.functions, drafts.verdicts
+        drafts.read_index = lambda: [row]
+        drafts.functions = lambda src: self.FOUND
+        drafts.verdicts = lambda *a, **k: self.fail("a draft held on what src/ defines is not judged")
+        out = io.StringIO()
+        try:
+            args = argparse.Namespace(files=[drafts.ROOT / row["file"]], jobs=1, functional=False, verdicts=None,
+                                      version="2.1.0", write=False)
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(drafts.cmd_promote(args), 0)
+        finally:
+            drafts.read_index, drafts.functions, drafts.verdicts = real
+        self.assertIn("held   0x7100000100", out.getvalue())
+        self.assertIn("src/ defines 1 other function of this file already: Count (0x7100000200)", out.getvalue())
+        self.assertIn("0 can move to src/, 1 held", out.getvalue())
+
+
 class Index(unittest.TestCase):
     def test_rows_are_written_by_address_with_the_table_s_columns(self):
         rows = [{"address": "0x7100000200", "size": "8", "file": "drafts/b.cpp", "difference": "operations",
