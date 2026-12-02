@@ -79,6 +79,23 @@ What has been measured (details in `docs/JOURNAL.md`):
   - Jobs in which nothing matched took 20 to 44% of a lean run's dollars.
   So a smaller start saves the most on one-function workers; with several functions a worker, the context
   each function adds is the larger cost, which argues for fewer functions a worker once the start is small.
+- **The first run after #832 and #834** (2026-12-01; 98 functions of 400 bytes or less from `hubs.py --ready`,
+  33 `lean-worker` jobs of three functions, Sonnet, budget 3, reference matches and Ghidra views):
+  - The start fell from about 70,000 tokens to a median 8,354 (8,090 to 8,393 over the 33 jobs). A
+    general-purpose agent started beside the first wave with the prompt "Reply OK" started at 59,428: the
+    project settings of #832 took about 10,000 off, `lean-worker` the other 51,000. The starts were 11% of
+    the dollars, against 24 to 40% for four to six functions a worker before.
+  - A job made a median 19 requests, its last context a median 53,760 tokens. 633 requests for 271 graded
+    attempts: 2.3 a graded attempt (median 2.2 by job), not the 1 `worker.md` aims at, because each function
+    also costs the reads of its context and Ghidra view, its result file and `declfile.py`, and
+    `declfile.py` ran past the shell's 120-second limit in most jobs with a match.
+  - $10.39 in all (cache writes 40%, output 39%, cache reads 21%); 17 matches (5.0 KB): $0.61 a match and
+    $2.06 per matched KB, below every earlier lean run ($2.84 to $5.07). The stop line did not fire. Jobs
+    in which nothing matched took 59% (20 of 33 jobs): with three functions a job more jobs come up empty,
+    so this share is not comparable with the 20 to 44% of larger jobs.
+  - 94 of the 98 functions already had a draft from an earlier batch (`drafts/INDEX.csv`), which the workers
+    were not given (`prepare.py` counts only queue history as a prior attempt): the run was a second pass on
+    functions earlier runs did not match, and its 17% match rate is on that harder set.
 - **The stop line in dollars.** Lean runs came to $1.05 to $4.57 a match and $2.84 to $5.07 per matched KB
   (2026-11-14 to 11-19); old-kit runs $1.47 to $11.44 and $5.01 to $15.89. The 250,000 final-context
   tokens a match the briefs used is about $2.70 per matched KB for Sonnet workers and $5.20 to $5.60 for

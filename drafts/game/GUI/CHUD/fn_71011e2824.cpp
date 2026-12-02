@@ -1,18 +1,29 @@
-// GUI::CHUD (unit 2751): refreshes the missile counter by sending the missile update (fn_71011e2950) a
-// change of ITEM_WEAPON_MISSILE_MAX with nothing filled. Names and layouts are placeholders.
-// Graded (72%) only appended to src/game/GUI/CHUD/CHUD_MissileCount_l1e2950.cpp (the callee's file, the
-// original's unit); in a file of its own the message's id is reloaded after the call. Remaining
-// difference: the original tail-calls the last release (fn_71000803a4); this form calls it and returns.
+// GUI::CHUD (unit 2751): tells the missile counter that the missile maximum changed (no ammo added).
+// Names and layouts are placeholders.
+#include "base/global/CStrId.h"
+#include "game/UnkGameBlackboard.h"
+#include "game/UnkItemProperties.h"
+#include "types.h"
 
-// The item-change message built from an id taken by value.
-struct UnkItemChangeMsg_2824 : UnkItemChange_2950 {
-    UnkItemChangeMsg_2824(base::global::CStrId id, bool filled) : UnkItemChange_2950{id, {}, filled} {}
+struct UnkHud_2950;
+
+struct UnkItemChange_2950 {
+    base::global::CStrId item;
+    u8 pad_0x8[4];
+    bool filled;  // 0xc
 };
 
-static inline bool Notify_2824(UnkHud_2950* self, const UnkItemChange_2950& change) {
-    return CHUD_UpdateMissileCounterOnItemChange(self, &change);
+bool CHUD_UpdateMissileCounterOnItemChange(UnkHud_2950* self, const UnkItemChange_2950* change);
+
+static inline UnkQualifiedId& Qid_l1e2824(UnkPropertyEx<>& item) {
+    UnkQualifiedId& qid = ItemQualifiedId(item);
+    if (qid.id.data == &g_string_pool->empty)
+        fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
+    return qid;
 }
 
 void fn_71011e2824(UnkHud_2950* self) {
-    Notify_2824(self, UnkItemChangeMsg_2824(Qid_2950(g_unk_717275a218).id, false));
+    base::global::CStrId item = Qid_l1e2824(g_unk_717275a218).id;
+    UnkItemChange_2950 change{item};
+    CHUD_UpdateMissileCounterOnItemChange(self, &change);
 }

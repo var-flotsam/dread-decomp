@@ -1,58 +1,54 @@
-// CGameBlackboard unit: equality of two reflected values holding an id and a dictionary of id -> float,
-// each member inline or (mode 2) through a pointer. Names and layouts are placeholders.
+// CGameBlackboard unit: equality of two holders of an id and a key/f32 map (held in place or by reference).
+// Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkFloatDict {
+struct UnkKeyedFloats {
     f32* values;
     u64* keys;
     u32 count;
-    u32 field_0x14;
-    u64 field_0x18;
-    u64 field_0x20;
+};
 
-    // Index of key, or count when missing.
-    u32 Find(u64 key) const {
-        for (u64 i = 0; i != count; i++) {
-            if (keys[i] == key)
-                return (u32)i;
+struct UnkEntryInPlace {
+    u64 id;
+    UnkKeyedFloats map;
+};
+
+struct UnkEntryRef {
+    u64* id;
+    UnkKeyedFloats* map;
+};
+
+struct UnkEntryHolder {
+    alignas(8) u8 storage[0x30];
+    u32 kind;
+
+    UnkEntryInPlace& Value() { return *reinterpret_cast<UnkEntryInPlace*>(storage); }
+    UnkEntryRef& Ref() { return *reinterpret_cast<UnkEntryRef*>(storage); }
+
+    u64& Id() { return kind == 2 ? *Ref().id : Value().id; }
+    UnkKeyedFloats& Map() { return kind == 2 ? *Ref().map : Value().map; }
+};
+
+bool fn_7100aedb24(UnkEntryHolder* self, UnkEntryHolder* other) {
+    if (self->Id() != other->Id())
+        return false;
+    UnkKeyedFloats& a = self->Map();
+    UnkKeyedFloats& b = other->Map();
+    u32 n = a.count;
+    if (n != b.count)
+        return false;
+    f32* bv = b.values;
+    u64* bk = b.keys;
+    for (u64 i = 0; i != n; ++i) {
+        u64 j = 0;
+        while (bk[j] != a.keys[i]) {
+            if (++j == n)
+                return false;
         }
-        return count;
-    }
-};
-
-struct UnkHolder {
-    union {
-        u64 value;
-        const u64* ptr;
-    } id;
-    union {
-        UnkFloatDict value;
-        const UnkFloatDict* ptr;
-    } dict;
-    u32 mode;
-    const u64& Id() const { return mode == 2 ? *id.ptr : id.value; }
-    const UnkFloatDict& Dict() const { return mode == 2 ? *dict.ptr : dict.value; }
-};
-
-static inline bool Equal(const void* a_, const void* b_) {
-    const UnkHolder* a = static_cast<const UnkHolder*>(a_);
-    const UnkHolder* b = static_cast<const UnkHolder*>(b_);
-    if (a->Id() != b->Id())
-        return false;
-    const UnkFloatDict& x = a->Dict();
-    const UnkFloatDict& y = b->Dict();
-    if (x.count != y.count)
-        return false;
-    for (u64 i = 0; i < x.count; i++) {
-        u32 j = y.Find(x.keys[i]);
-        if (j == y.count)
+        if (static_cast<u32>(j) == n)
             return false;
-        if (y.values[j] != x.values[i])
+        if (bv[static_cast<u32>(j)] != a.values[i])
             return false;
     }
     return true;
-}
-
-bool fn_7100aedb24(const void* a, const void* b) {
-    return Equal(a, b);
 }

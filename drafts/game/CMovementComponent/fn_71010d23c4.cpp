@@ -1,81 +1,78 @@
-// CMovementComponent unit: turns a displacement (b) into the one the owner's floor track allows, in a, when the
-// component is not paused: the result starts as (0, 0, b.z); the track's first flag adds b.x of the direction a,
-// else b.x on x; its second flag adds b.y of the direction rotated a quarter turn about up, else b.y on y.
-// The result is b itself when the component is paused or has no track. Names and layouts are placeholders.
+// CMovementComponent unit: turns a displacement into a move, for an animation track that projects the
+// displacement on the floor (per axis flags). Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassProjectDisplacementOnFloorTrack.h"
 #include "types.h"
 
-u32 fn_7101179808(char* p0);
+bool fn_7101179808(UnkAnimationComponent* self);
 
-struct UnkDisplaceRecord_l0d23c4 {
-    u8 pad_0x0[0x18];
-    u8 use_direction;  // 0x18
-    u8 use_side;       // 0x19
-};
-
-struct UnkDisplaceOwner_l0d23c4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* anim;  // 0x220
-};
-
-struct UnkDisplaceLink_l0d23c4 {
+struct UnkMoveSub_l0d23c4 {
     u8 pad_0x0[0x10];
     void* field_0x10;
 };
 
-struct UnkDisplace_l0d23c4 {
-    u8 pad_0x0[0x30];
-    UnkDisplaceOwner_l0d23c4* owner;  // 0x30
-    u8 pad_0x38[0xc1];
-    u8 paused;  // 0xf9
-    u8 pad_0xfa[0x2e];
-    UnkDisplaceLink_l0d23c4* link;  // 0x128
+struct UnkMoveOwner_l0d23c4 {
+    u8 pad_0x0[0x220];
+    UnkAnimationComponent* animation;  // 0x220
 };
 
-UnkVec3f fn_71010d23c4(UnkDisplace_l0d23c4* self, UnkVec3f* a, UnkVec3f* b) {
-    UnkVec3f result(*b);
-    if (self->paused)
+struct UnkMoveComp_l0d23c4 {
+    u8 pad_0x0[0x30];
+    UnkMoveOwner_l0d23c4* owner;  // 0x30
+    u8 pad_0x38[0xc1];
+    u8 flag;  // 0xf9
+    u8 pad_0xfa[0x2e];
+    UnkMoveSub_l0d23c4* sub;  // 0x128
+};
+
+UnkVec3f fn_71010d23c4(UnkMoveComp_l0d23c4* self, const UnkVec3f* axes, const UnkVec3f* move) {
+    UnkVec3f result = *move;
+    if (self->flag || !self->sub || !self->sub->field_0x10 || !self->owner->animation)
         return result;
-    if (!self->link || !self->link->field_0x10)
+    if (!fn_7101179808(self->owner->animation))
         return result;
-    if (!self->owner->anim)
+
+    UnkTrackQuery query = {fn_7100d24d58(), nullptr, -1.0f};
+    UnkAnimationComponent* animation = self->owner->animation;
+    if (!animation)
         return result;
-    if (!(fn_7101179808(reinterpret_cast<char*>(self->owner->anim)) & 1))
+    fn_710117b08c(animation, &query);
+    auto* track = static_cast<CCharClassProjectDisplacementOnFloorTrack*>(query.result);
+    if (!track)
         return result;
-    UnkTrackQuery query = {CCharClassProjectDisplacementOnFloorTrack::refl_GetClass(), nullptr, -1.0f};
-    if (!self->owner->anim)
-        return result;
-    fn_710117b08c(self->owner->anim, &query);
-    UnkDisplaceRecord_l0d23c4* rec = reinterpret_cast<UnkDisplaceRecord_l0d23c4*>(query.result);
-    if (!rec)
-        return result;
-    result.x = 0.0f;
-    result.y = 0.0f;
-    result.z = b->z;
-    f32 rx = result.x, ry = result.y, rz = result.z;
-    if (rec->use_direction) {
-        rx = b->x * a->x + 0.0f;
-        ry = b->x * a->y + 0.0f;
-        rz = b->x * a->z + rz;
+
+    UnkVec3f base(0.0f, 0.0f, move->z);
+    f32 mx = move->x;
+    bool projX = track->bX;
+    bool projY = track->bY;
+    result = base;
+    f32 mz = base.z;
+    f32 x, y, z;
+    if (projX) {
+        x = mx * axes->x + 0.0f;
+        y = mx * axes->y + 0.0f;
+        z = mx * axes->z + mz;
+        result.x = x;
+        result.y = y;
+        result.z = z;
     } else {
-        rx = b->x + 0.0f;
+        y = 0.0f;
+        x = mx + 0.0f;
+        result.x = x;
+        z = mz;
     }
-    if (rec->use_side) {
-        f32 z0 = a->z * 0.0f;
-        f32 cx = z0 - a->y;
-        f32 cy = a->x - z0;
-        f32 cz = a->y * 0.0f - a->x * 0.0f;
-        rx = cx * b->y + rx;
-        ry = cy * b->y + ry;
-        rz = b->y * cz + rz;
+    if (projY) {
+        f32 ax = axes->x;
+        f32 ay = axes->y;
+        f32 az = axes->z;
+        f32 my = move->y;
+        result.x = (az * 0.0f - ay) * my + x;
+        result.y = (ax - az * 0.0f) * my + y;
+        result.z = my * (ay * 0.0f - ax * 0.0f) + z;
     } else {
-        ry = b->y + ry;
+        result.y = move->y + y;
     }
-    result.x = rx;
-    result.y = ry;
-    result.z = rz;
     return result;
 }
