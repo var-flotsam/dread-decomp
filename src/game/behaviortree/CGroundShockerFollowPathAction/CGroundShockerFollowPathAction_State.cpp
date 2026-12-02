@@ -33,13 +33,16 @@ struct UnkAction857 {
     UnkOwner857* owner;  // 0x18
 };
 
-s32 fn_71005a206c(const UnkAction857* self) {
+static inline s32 GetCurrentState857(const UnkAction857* self) {
     UnkSlot857* slot = self->owner->inner->slot;
-    if (slot != nullptr && slot->entry != nullptr) {
-        s32 state = slot->entry->record->state;
-        return state == 2 ? state : 6;
-    }
-    s32 none = 6;
-    asm("" : "+r"(none));
-    return none;
+    if (slot == nullptr || slot->entry == nullptr)
+        return 0;
+    return slot->entry->record->state;
+}
+
+s32 fn_71005a206c(const UnkAction857* self) {
+    s32 state = GetCurrentState857(self);
+    if (state != 2)
+        return 6;
+    return state;
 }

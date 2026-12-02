@@ -14,10 +14,15 @@ struct UnkSabotoruActor_b45a2 {
     void* component;
 };
 
+static inline bool StateOneComponentPasses_7100677398(UnkSabotoruAI_b45a2* self, UnkSabotoruActor_b45a2* actor) {
+    if (actor == nullptr || self->state != 1)
+        return false;
+    void* component = actor->component;
+    if (component == nullptr)
+        return false;
+    return fn_710092b6f8(component);
+}
+
 u32 fn_7100677398(UnkSabotoruAI_b45a2* self, void* arg, UnkSabotoruActor_b45a2* actor) {
-    if (actor != nullptr && self->state == 1 && actor->component != nullptr)
-        return fn_710092b6f8(actor->component) ? 1 : 4;
-    u32 none = 4;
-    asm("" : "+r"(none));  // kept apart from the other return, as in the original
-    return none;
+    return StateOneComponentPasses_7100677398(self, actor) ? 1 : 4;
 }

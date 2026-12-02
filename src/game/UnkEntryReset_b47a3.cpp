@@ -29,9 +29,8 @@ struct UnkResetHolder_b47a3 {
 void fn_7100d8bb70(UnkResetHolder_b47a3* self) {
     self->field_0x10 = 0;
     UnkResetEntry_b47a3* first = self->array.begin();
-    asm("" : "+r"(first));
     for (UnkResetEntry_b47a3* it = first;
-         it != reinterpret_cast<UnkResetEntry_b47a3*>(reinterpret_cast<char*>(first) + self->array.count * sizeof(UnkResetEntry_b47a3));
+         it != reinterpret_cast<UnkResetEntry_b47a3*>(reinterpret_cast<u64>(first) + self->array.count * sizeof(UnkResetEntry_b47a3));
          ++it)
         it->value = 0;
 }
