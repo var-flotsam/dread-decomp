@@ -1473,11 +1473,15 @@ def strict_same_arg(u, v, frame=None):
     `undef`: its code read a save slot or an unwritten stack byte, an index from a made-up count run past a
     local), which compare() skips in memory too: it holds no value the original's behaviour defines. Only the
     original's (`u`): a byte our build stores from an undefined value where the original's is defined still
-    differs."""
+    differs. The object is compared to where it ends in either frame (stackref's extent: the next frame
+    address that function's code forms, a save slot or the frame record, whichever comes first): past it each
+    frame holds another local, which the callee is not given (before 2026-12-02 the comparison ran on to the
+    save slots, so a neighbouring local whose address the function takes later was compared, written at other
+    times by the two versions)."""
     import pcode_emu
     if isinstance(u, tuple) and isinstance(v, tuple) and len(u) > 4 and len(v) > 4:
         a, b = u[1], v[1]
-        n = min(len(a), len(b), u[4], v[4])
+        n = min(len(a), len(b), u[2], v[2], u[4], v[4])
         undef = u[5] if len(u) > 5 else frozenset()
         j = 0
         while j < n:
@@ -1867,7 +1871,8 @@ def more_inputs(oracle, a: int) -> int:
 @contextlib.contextmanager
 def strict():
     """The emulator under this tool's rules while the block runs: arguments compared strictly, a stack object
-    passed to a call compared whole (to the frame's saved registers), no modeled library calls."""
+    passed to a call compared whole (to the next frame address the function forms, a save slot or the frame
+    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls."""
     import pcode_emu
     global _LOOSE
     _LOOSE = _LOOSE or pcode_emu.same_arg

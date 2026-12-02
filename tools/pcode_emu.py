@@ -98,7 +98,8 @@ MODELED = frozenset({"memcpy", "memmove", "memset", "memcmp", "strlen", "strcmp"
 # The input key that makes callees change memory (Machine.clobber): tools/equiv_test.py's rounds
 CLOBBER = ("k", "callees write")
 # A stack pointer argument's object reaches to the next save slot or the frame record (or the entry sp), not
-# WINDOW bytes only (stackref; tools/equiv_test.py sets it: a whole stack object is compared)
+# WINDOW bytes only, and ends at the next frame address the function's code forms anywhere (Machine.frame_forms,
+# set by run) (stackref; tools/equiv_test.py sets it: a whole stack object is compared)
 WHOLE_OBJECTS = False
 NOOP_USEROPS = frozenset({"DataMemoryBarrier", "DataSynchronizationBarrier", "InstructionSynchronizationBarrier",
                           "Hint_Prefetch", "SpeculationBarrier", "Yield", "SendEvent", "SendEventLocally",
@@ -539,6 +540,20 @@ def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_o
         for a in range(start, start + size, 4):
             lo.words.add(_word(lo, a))
     return lo
+
+
+def frame_forms(words) -> frozenset:
+    """(base register, offset) of every frame address a function's code forms: `add xD, sp, #k`, `add xD,
+    x29, #k` and their `sub` (`mov xD, sp` is `add xD, sp, #0`), 64-bit, into a register other than sp; the
+    shifted immediate too. Base 31 is sp, 29 is x29. Where the function's local objects start, by its own
+    instructions, run or not (Machine.frame_starts): a local whose address the run has not formed yet still
+    ends the object below it. Not from any source's types: the code under test says where its objects are."""
+    out = set()
+    for w in words:
+        if (w >> 24) in (0x91, 0xD1) and ((w >> 5) & 31) in (29, 31) and (w & 31) != 31:
+            imm = ((w >> 10) & 0xFFF) << (12 if (w >> 22) & 1 else 0)
+            out.add(((w >> 5) & 31, -imm if (w >> 24) == 0xD1 else imm))
+    return frozenset(out)
 
 
 def _word(lo: LiftObject, a: int) -> int:
@@ -1284,7 +1299,8 @@ class Machine:
                 # with nothing filled through x8 over it since: a local whose address is taken only
                 # later, 710082a500's float passed by pointer after the call, sits there in the lift.)
                 if k == 8:
-                    stop = min([t for t in self.taken | self.frame_record | self.saves if t > p] + [p + WINDOW, ENTRY_SP])
+                    stop = min([t for t in self.taken | self.frame_starts() | self.frame_record | self.saves if t > p]
+                               + [p + WINDOW, ENTRY_SP])
                     own = getattr(self, "own_stack", ())
                     for q in range(p + max(extent[k], 8), stop):
                         if self.out_at.get(q, p) != p or (q in own and q not in self.out_at):
@@ -1388,6 +1404,16 @@ class Machine:
         self.replay_i += 1
         return r
 
+    def frame_starts(self) -> set:
+        """The frame addresses the function's code forms anywhere (frame_forms, from sp and x29 as they are
+        now): where its local objects start, whether or not the run formed them yet. Empty without
+        frame_forms (a run outside tools/equiv_test.py's rules, a Machine built bare)."""
+        forms = getattr(self, "frame_forms", None)
+        if not forms:
+            return set()
+        base = {31: self.reg(SP, 8), 29: self.x(29)}
+        return {base[b] + imm for b, imm in forms if STACK_LO <= base[b] + imm < ENTRY_SP}
+
     def stackref(self, v: int):
         """A stack address as ("stack", the bytes the function wrote from it on, extent, taken,
         hard); anything else as is. The extent is how far its object may reach: to the next local
@@ -1399,12 +1425,15 @@ class Machine:
         element, `undef`, holds the offsets whose byte the run last stored from an undefined value
         (undef_mem: a save slot or an unwritten stack byte loaded, the original's run read past a
         local): None in the window like a byte never written, but compared by neither run, as
-        compare() skips those bytes in memory (tools/equiv_test.py, strict_same_arg)."""
+        compare() skips those bytes in memory (tools/equiv_test.py, strict_same_arg).
+        With `frame_forms` (WHOLE_OBJECTS: tools/equiv_test.py) the extent also ends at the next
+        frame address the function's code forms anywhere, run yet or not (frame_starts): a local
+        whose address is taken only after this call is another object all the same."""
         if STACK_LO <= v < ENTRY_SP:
             # (WHOLE_OBJECTS: to the next save slot or the frame record, else the entry sp, however far)
             reach = ENTRY_SP if WHOLE_OBJECTS else v + WINDOW
             hard = min([t for t in self.frame_record | self.saves if t > v] + [reach])
-            end = min([t for t in self.taken if t > v] + [hard])
+            end = min([t for t in self.taken | self.frame_starts() if t > v] + [hard])
             span = max(hard, v + WINDOW) - v if WHOLE_OBJECTS else WINDOW
             undef = getattr(self, "undef_mem", ())  # (a Machine built bare, as the tests do, has none)
             return ("stack", tuple(self.load(v + j, 1) if v + j in self.stack_written else None
@@ -1594,6 +1623,8 @@ class Machine:
 
     def run(self, entry: int) -> None:
         """Run from `entry` until the return to SENTINEL; events end with ("end", kind, detail)."""
+        if WHOLE_OBJECTS and getattr(self, "frame_forms", None) is None:
+            self.frame_forms = frame_forms(self.function_words(entry))
         pc = entry
         op = self.op
         BRANCH, CBRANCH, BRANCHIND = op["BRANCH"], op["CBRANCH"], op["BRANCHIND"]
@@ -1690,6 +1721,18 @@ class Machine:
             cut, steps = self.cut, self.steps
             self.checkpoint(("end", "fault"))
             self.cut, self.steps = cut, steps
+
+    def function_words(self, entry: int) -> list[int]:
+        """The instruction words of the function run from `entry`: a lift's as its object registers it
+        (lift.functions), the original's while `inside` holds (the oracle's is the function's own range)."""
+        if self.lift is not None:
+            size = next((n for s, n in self.lift.functions.values() if s == entry), 0)
+            return [self.code_word(a) for a in range(entry, entry + size, 4)]
+        out, a = [], entry
+        while self.inside(a) and len(out) < 1 << 18:
+            out.append(self.code_word(a))
+            a += 4
+        return out
 
     def finish(self, kind: str) -> None:
         self.checkpoint(("end", kind))

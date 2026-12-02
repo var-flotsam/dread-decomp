@@ -135,5 +135,31 @@ class A_Recursion(_Emulated):
         self.assertIn("target", self.compare(self.WORDS, other, ours_as_lift=True))
 
 
+class C_FrameObjects(_Emulated):
+    # g(&a) with a neighbouring local b at a+8 whose address the function forms only after the call (h(&b)); the
+    # original stores b (the argument x0, kept in x19) before the call, ours after it. The callee is given a, not b.
+    def function(self, before, after):
+        return cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, SUB_SP_32, *before, MOV_X0_SP, None, *after, ADD_X1_SP_8, 2,
+                         cal.MOV_LR_X21, ADD_SP_32, cal.RET)
+
+    def test_the_forms_of_frame_addresses(self):
+        add_x29_sp_16, sub_x1_x29_8, add_x0_x1_16 = 0x910043FD, 0xD10023A1, 0x91004020
+        self.assertEqual(pcode_emu.frame_forms([MOV_X0_SP, ADD_X1_SP_8, add_x29_sp_16, sub_x1_x29_8, ADD_SP_32,
+                                                add_x0_x1_16, 0x914007E0]),
+                         {(31, 0), (31, 8), (31, 16), (29, -8), (31, 0x1000)})
+
+    def test_a_neighbour_whose_address_is_formed_later_is_not_compared(self):
+        # (before: "call 0 ...: argument x0", the neighbour's bytes compared as the object's)
+        self.assertEqual(self.compare(self.function([STR_X19_SP_8], []), self.function([], [STR_X19_SP_8])), "")
+
+    def test_the_object_itself_still_differs(self):
+        self.assertIn("argument x0", self.compare(self.function([STR_X2_SP], []), self.function([], [STR_X2_SP])))
+
+    def test_without_the_strict_rules_nothing_is_scanned(self):
+        m = run(self.function([], []))
+        self.assertIsNone(getattr(m, "frame_forms", None))
+        self.assertEqual(m.frame_starts(), set())
+
+
 if __name__ == "__main__":
     unittest.main()
