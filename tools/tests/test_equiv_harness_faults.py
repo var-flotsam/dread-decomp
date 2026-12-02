@@ -161,5 +161,24 @@ class C_FrameObjects(_Emulated):
         self.assertEqual(m.frame_starts(), set())
 
 
+class E_IndirectResult(_Emulated):
+    # T r = f(); with r's storage written before the call in one version only (a stale value, a neighbour's
+    # padding): the callee builds its result there and reads none of it
+    def function(self, before, reg=MOV_X8_SP):
+        return cal.calls(cal.MOV_X21_LR, SUB_SP_32, *before, reg, None, cal.MOV_LR_X21, ADD_SP_32, cal.RET)
+
+    def test_the_buffer_s_bytes_are_no_input_of_a_callee_that_reads_x8(self):
+        sret = _Facts({8})
+        self.assertEqual(self.compare(self.function([STR_X2_SP]), self.function([]), facts=sret), "")
+
+    def test_an_ordinary_pointer_argument_is_still_compared(self):
+        # (the same buffer passed in x0 to a callee that reads x0: an input)
+        self.assertIn("argument x0", self.compare(self.function([STR_X2_SP], MOV_X0_SP), self.function([], MOV_X0_SP),
+                                                  facts=_Facts({0})))
+
+    def test_an_unknown_callee_s_x8_is_left_as_it_was(self):
+        self.assertIn("argument x8", self.compare(self.function([STR_X2_SP]), self.function([])))
+
+
 if __name__ == "__main__":
     unittest.main()

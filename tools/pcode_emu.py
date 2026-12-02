@@ -1254,7 +1254,14 @@ class Machine:
             sel.append((200 + i, 32))
         if self.junk_vn or self.junk_mem:
             self.junk_args(sel, raw, args)
-        self.checkpoint(("call", t, tuple(sel), tuple(args)))
+        shown = args
+        if f is not None and 8 in f.args and any(k == 8 for k, _ in sel):
+            # x8 to a callee that reads it, the indirect result location (AAPCS64: x8 is no other argument):
+            # the callee builds its result there, so what the buffer held before is no input of it. The event
+            # says only that x8 is a stack object (or the address, when it is not one), not its bytes.
+            shown = [(k, ("stack", (), 0, frozenset(), 0, frozenset()) if k == 8 and isinstance(v, tuple) else v)
+                     for k, v in args]
+        self.checkpoint(("call", t, tuple(sel), tuple(shown)))
         self.target_reg = None
         self.calls += 1
         n = self.calls
