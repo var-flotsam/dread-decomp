@@ -1036,6 +1036,18 @@ def short(detail: str, limit: int = 110) -> str:
 
 # --- the engine's driver (needs the dump and the oracle's caches) ------------------------------------
 
+def by_symbol(mangled: str, bare: str, exact: dict[str, int], overloads: dict[str, set]) -> tuple[int | None, bool]:
+    """(address, decided) of a symbol by the original's dynamic table (Context.dynamic): its exact mangled spelling
+    when the table has it; else, when the table holds two or more symbols of the same bare name (overloads: the
+    plain and the nothrow `operator new`), decided with no address, since a lookup by the bare name would pick one
+    of them whatever our parameters are; else undecided (the caller looks the bare name up as before)."""
+    if mangled in exact:
+        return exact[mangled], True
+    if len(overloads.get(bare, ())) > 1:
+        return None, True
+    return None, False
+
+
 class Context:
     """The original, its ABI facts and the name-to-address tables one run shares."""
 
@@ -1073,13 +1085,46 @@ class Context:
             self.port = {k: int(v["address"], 16)
                          for k, v in json.loads(addresses.read_text(encoding="utf-8"))["resolved"].items()}
 
+    def dynamic(self) -> tuple[dict[str, int], dict[str, set]]:
+        """(exact, overloads) of the original's dynamic symbols (by_symbol): each import's mangled symbol -> its
+        PLT stub, each symbol the module defines -> its address; and each bare name (no parameter list) -> the
+        mangled symbols of that name. Read once."""
+        if getattr(self, "_dynamic", None) is None:
+            import asmdiff
+            import callgraph
+            import pcode_emu
+            exact: dict[str, int] = {}
+            for a, r in sorted(self.rows.items()):
+                if r["name"].startswith(callgraph.IMPORT_PREFIX):
+                    m = self.orig.plt_import(a)
+                    if m:
+                        exact.setdefault(m, a)
+            for name, s in self.orig.dynsym.items():
+                if s["shndx"] != 0 and s["value"] != 0:
+                    exact.setdefault(name, pcode_emu.BASE + s["value"])
+            names = sorted(set(exact) | set(self.orig.dynsym))
+            try:
+                full = asmdiff.demangle(names, strip=False)
+            except (OSError, subprocess.CalledProcessError):
+                full = {}
+            overloads: dict[str, set] = collections.defaultdict(set)
+            for n in names:
+                overloads[asmdiff.strip_params(full.get(n, n))].add(n)
+            self._dynamic = (exact, dict(overloads))
+        return self._dynamic
+
     def address_of(self, mangled: str, demangled: str) -> int | None:
-        """The original address a symbol name stands for, or None."""
+        """The original address a symbol name stands for, or None. A symbol of the original's dynamic table (an
+        import's, or one the module exports) is found by its mangled spelling, its parameters included; a bare
+        name the dynamic table holds with other parameters too (overloads) is found only so (by_symbol)."""
         import asmdiff
         bare = asmdiff.strip_params(demangled)
         hit = asmdiff.name_address(bare)  # fn_/g_unk_<addr>, or a global data/global_names.csv names
         if hit is not None:
             return hit
+        hit, decided = by_symbol(mangled, bare, *self.dynamic())
+        if decided:
+            return hit if hit is not None else self.port.get(mangled)
         if len(self.by_name.get(bare, ())) == 1:
             return self.by_name[bare][0]
         if bare not in self.by_name and len(self.by_alias.get(bare, ())) == 1:
@@ -1393,9 +1438,14 @@ def object_names(ctx: Context, obj: Path, addr: int):
     mangled = {d: m for m, d in demangled.items()}
 
     def named(name: str):
-        if name.split("(")[0] in ctx.import_by_name:
-            return ctx.import_by_name[name.split("(")[0]]
         sym = mangled.get(name, name)
+        # (the original's dynamic table first, by the mangled symbol: an import found by its bare name alone was
+        # any overload of it, and the nothrow `operator new` became the plain one, by_symbol)
+        hit, decided = by_symbol(sym, asmdiff.strip_params(name), *ctx.dynamic())
+        if hit is not None:
+            return hit
+        if not decided and name.split("(")[0] in ctx.import_by_name:
+            return ctx.import_by_name[name.split("(")[0]]
         if sym in ctx.data_imports:
             return ctx.data_imports[sym]
         if sym in RUNTIME:

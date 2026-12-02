@@ -181,6 +181,28 @@ class E_IndirectResult(_Emulated):
 
 
 @unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
+class I_Overloads(unittest.TestCase):
+    EXACT = {"_ZnwmRKSt9nothrow_t": 0x710123A090, "_Znwm": 0x7100083B60, "memcpy": 0x7101238E00}
+    OVERLOADS = {"operator new": {"_Znwm", "_ZnwmRKSt9nothrow_t"}, "memcpy": {"memcpy"},
+                 "nn::os::LockMutex": {"_ZN2nn2os9LockMutexEPNS0_9MutexTypeE"}}
+
+    def by(self, mangled, bare):
+        return equiv_test.by_symbol(mangled, bare, self.EXACT, self.OVERLOADS)
+
+    def test_an_import_by_its_mangled_symbol(self):
+        # (before: the nothrow operator new found by its bare name, the plain one's address)
+        self.assertEqual(self.by("_ZnwmRKSt9nothrow_t", "operator new"), (0x710123A090, True))
+        self.assertEqual(self.by("_Znwm", "operator new"), (0x7100083B60, True))
+
+    def test_an_overload_the_table_does_not_hold_is_not_guessed(self):
+        self.assertEqual(self.by("_ZnwmSt11align_val_t", "operator new"), (None, True))
+
+    def test_a_name_without_overloads_is_left_to_the_bare_lookup(self):
+        self.assertEqual(self.by("_ZN2nn2os9LockMutexEP8UnkMutex", "nn::os::LockMutex"), (None, False))
+        self.assertEqual(self.by("fn_7100000100", "fn_7100000100"), (None, False))
+
+
+@unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
 class IrAliases(unittest.TestCase):
     LL = ("define linkonce_odr i32 @_ZNSt3__17__sort3IR3CmpP1EEEjT0_S5_S5_T_(%struct.E* %0, %struct.E* %1, "
           "%struct.E* %2, %struct.C* %3) #0 {\n}\n"
