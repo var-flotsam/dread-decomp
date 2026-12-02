@@ -31,6 +31,10 @@ know which registers of a call to compare. This module computes, per function:
   ret_used  whether some caller reads x0 (or s0/d0) after calling it, before writing it; a tail
             call passes the question on to the caller's callers. None when no direct caller is
             known (a virtual function, a function pointer): the oracle then compares the result.
+            Given the set of functions that may be called through a pointer (AbiFacts' `indirect`,
+            tools/equiv_test.py's indirect_targets), each of them answers at least None too, and that
+            floor flows to every function whose result it returns (a tail branch, or `bl` with x0 live
+            only to its return). Without the set (the port's tools), only the call graph decides.
 
 Facts are None for functions that cannot be decoded or are larger than MAX_SIZE, and for imports
 (their thunks are a `br x17`); C library imports with a known signature have fixed facts (CLIB).
@@ -40,6 +44,9 @@ Usage: python tools/abi_facts.py --version 2.1.0 ADDR [ADDR...]   (prints the fa
        python tools/abi_facts.py --version 2.1.0 --export-json build/port/abi_args.json
            (every function's integer and float argument registers, stack slots and x8 result, from the complete
             table port_lift caches; tools/port_link.py reads it, in Docker, where capstone is missing)
+       python tools/abi_facts.py --version 2.1.0 --check-result-used
+           (ret_used with the indirect targets, asked one function at a time, against a fixed point over the whole
+            call graph: exits 1 on any difference; about six minutes)
 """
 
 from __future__ import annotations
@@ -283,10 +290,15 @@ def _most(a: bool | None, b: bool | None) -> bool | None:
 
 
 class AbiFacts:
-    def __init__(self, orig: asmdiff.Original, rows: dict[int, dict] | None = None, graph=None):
+    def __init__(self, orig: asmdiff.Original, rows: dict[int, dict] | None = None, graph=None,
+                 indirect: frozenset | None = None):
         self.orig = orig
         self.rows = rows if rows is not None else callgraph.load_rows()
         self.graph = graph  # a callgraph.CallGraph, for ret_used (loaded on first use)
+        # The functions that may be called through a pointer, for ret_used's floor (module docstring); None
+        # leaves it out. The cached answers (load, save) are computed without it, so with it they are not used.
+        self.indirect = indirect
+        self._saved_ret: dict[int, bool | None] = {}
         self.version = None
         self._facts: dict[int, Facts | None] = {}
         self._busy: set[int] = set()
@@ -305,7 +317,10 @@ class AbiFacts:
                 saved = pickle.load(fh)
             if saved.get("version") == CACHE_VERSION and saved.get("complete"):
                 self._facts.update(saved["facts"])
-                self._ret.update(saved["ret"])
+                if self.indirect is None:
+                    self._ret.update(saved["ret"])
+                else:  # (answered without the indirect floor: kept only to be written back as they were)
+                    self._saved_ret = saved["ret"]
                 if saved.get("shape_version") == SHAPE_VERSION:
                     self._shape.update(saved.get("shape", {}))
                     self._main.update(saved.get("main", {}))
@@ -336,7 +351,8 @@ class AbiFacts:
         tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
         with tmp.open("wb") as fh:
             pickle.dump({"version": CACHE_VERSION, "complete": getattr(self, "is_complete", False),
-                         "facts": self._facts, "ret": self._ret, "shape": self._shape, "main": self._main,
+                         "facts": self._facts, "ret": self._ret if self.indirect is None else self._saved_ret,
+                         "shape": self._shape, "main": self._main,
                          "shape_version": SHAPE_VERSION}, fh)
         replace(tmp, path)
 
@@ -746,7 +762,8 @@ class AbiFacts:
         some caller reads it, or a function without known callers returns it), and cached only once
         final, so the answer does not depend on the order functions are asked in (review of #851,
         round 6: a cycle was broken by caching a provisional False, which could stay a wrong
-        "unused"). `depth` is no longer used."""
+        "unused"). With `indirect` given, each function in it starts at None, not False (module docstring).
+        `depth` is no longer used."""
         if addr in self._ret:
             return self._ret[addr]
         if self.graph is None:
@@ -767,6 +784,11 @@ class AbiFacts:
                 elif sites[1] or sites[2]:
                     deps.append((c, sites[1], sites[2]))
                     todo.append(c)
+            if self.indirect is not None and f in self.indirect:
+                # A call through a pointer is no edge of the call graph, and its caller may read the result:
+                # every member of the group, not only `addr`, so that a result passed on to one is not
+                # answered "unused" (review of #852, round 7: the floor was applied to `addr` alone).
+                fixed = _most(fixed, None)
             group[f] = (fixed, deps)
         value: dict[int, bool | None] = {f: False for f in group}
         changed = True
@@ -950,15 +972,82 @@ def float_letter(orig: asmdiff.Original, address: int) -> str:
                                         if op.type == arm64.ARM64_OP_REG) else "s"
 
 
+def check_result_used(af: AbiFacts) -> dict:
+    """ret_used, asked one function at a time (each question answers its own group), against one least fixed point
+    over the whole call graph computed here, with the same floors: a function without known callers, and one in
+    `af.indirect`, starts at None. The two should agree everywhere; `unsound` counts the functions answered False
+    where the whole-graph answer is not (review of #852, round 7, found 35 on 2.1.0 before the floor reached
+    every member of a group). Every function of the binary: about six minutes."""
+    if af.graph is None:
+        af.graph = callgraph.CallGraph(af.version, af.rows)
+    memo: dict[tuple, tuple | None] = {}
+    plain = af.result_sites
+
+    def sites(caller: int, callee: int):
+        if (caller, callee) not in memo:
+            memo[caller, callee] = plain(caller, callee)
+        return memo[caller, callee]
+
+    af.result_sites = sites
+    indirect = af.indirect or frozenset()
+    fs = sorted(af.orig.sizes)
+    start, deps = {}, {}
+    for f in fs:
+        callers = sorted(set(af.graph.callers.get(f, [])))
+        v = False if callers else None
+        if f in indirect:
+            v = _most(v, None)
+        d = []
+        for c in callers:
+            s = sites(c, f)
+            if s is None or s[0]:
+                v = _most(v, None if s is None else True)
+            elif s[1] or s[2]:
+                d.append((c, s[1], s[2]))
+        start[f], deps[f] = v, d
+    whole = {f: False for f in fs}
+    changed = True
+    while changed:
+        changed = False
+        for f in fs:
+            v = start[f]
+            for c, by_bl, by_b in deps[f]:
+                r = whole.get(c)  # (a caller with no size of its own: not known)
+                v = _most(v, (r is not False) if by_bl else False)
+                v = _most(v, r if by_b else False)
+            if v != whole[f]:
+                whole[f], changed = v, True
+    asked = {f: af.ret_used(f) for f in fs}
+    differ = [f for f in fs if asked[f] != whole[f]]
+    unsound = [f for f in differ if asked[f] is False]
+    counts = {str(k): sum(1 for f in fs if asked[f] is k) for k in (False, None, True)}
+    return {"functions": len(fs), "indirect": len(indirect), "answers": counts, "differ": differ, "unsound": unsound}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
     ap.add_argument("addresses", nargs="*")
     ap.add_argument("--export-json", metavar="PATH",
                     help="write every function's (integer, float, stack slot) argument counts as JSON")
+    ap.add_argument("--check-result-used", action="store_true",
+                    help="ret_used with tools/equiv_test.py's indirect targets, one function at a time, against a "
+                         "whole-graph fixed point (check_result_used); fails on any difference")
     args = ap.parse_args()
+    if args.check_result_used:
+        import equiv_test
+        af = AbiFacts(asmdiff.Original(args.version), indirect=equiv_test.indirect_targets(args.version))
+        af.version = args.version
+        t0 = time.time()
+        out = check_result_used(af)
+        print(f"{out['functions']} functions, {out['indirect']} indirect targets; answers {out['answers']}; "
+              f"{len(out['differ'])} differ from the whole-graph fixed point, {len(out['unsound'])} of them answered "
+              f"False ({time.time() - t0:.0f} s)")
+        for f in out["differ"][:20]:
+            print(f"  {f:x}")
+        return 1 if out["differ"] else 0
     if not args.addresses and not args.export_json:
-        ap.error("give addresses or --export-json")
+        ap.error("give addresses, --export-json or --check-result-used")
     af = AbiFacts(asmdiff.Original(args.version))
     af.version = args.version
     if args.export_json:

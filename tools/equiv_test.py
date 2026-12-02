@@ -70,7 +70,8 @@ offsets the first ALIAS_BASES inputs' own accesses give (an access only another 
 path, adds none), between pointers (or a pointer and a directly addressed global) whose objects those inputs
 touched within OBJECT_REACH, one of them written; a pointer is an argument or one of the first ALIAS_WORDS pointer
 words read; result_used knows every caller that may read a result: direct callers, and calls through an address
-stored in data (an address only code forms, a callback passed as an argument, is not seen); float operations give NaN payloads as the host does (an input
+stored in data or formed by code (an adr, or adrp and add), also of a function that returns the result (an address
+formed any other way is not seen); float operations give NaN payloads as the host does (an input
 with two NaNs of different payloads is about one in 65536 per operation, so swapped fadd or fmul operands are
 not told apart: the compiler commutes them itself, and C leaves the payload unspecified); every input is one the
 inputs found, so a difference on a path the inputs reach but on values they never take is missed (the
@@ -951,7 +952,8 @@ class Context:
         self.version = version
         self.orig = asmdiff.Original(version)
         self.rows = callgraph.load_rows()
-        self.af = abi_facts.AbiFacts(self.orig, self.rows)
+        # (with the indirect targets: their floor reaches what they return; result_used)
+        self.af = abi_facts.AbiFacts(self.orig, self.rows, indirect=indirect_targets(version))
         self.af.version = version
         self.af.load(port_lift.FACTS)
         self.import_by_name: dict[str, int] = {}
@@ -1897,10 +1899,15 @@ def void_compared(regs: tuple, differs: list):
 
 
 def result_used(ctx, a: int) -> bool | None:
-    """Whether callers read `a`'s result: abi_facts' ret_used, except that a function whose address is stored in
-    data (a vtable's or any other table's slot: calls through it are not in the call graph) is None
-    (not known) unless a direct caller reads it (review of #838: a virtual function with direct callers that
-    ignore x0 had ret_used False while a virtual caller read it)."""
+    """Whether callers read `a`'s result: abi_facts' ret_used, except that a function that may be called through a
+    pointer (indirect_targets: its address stored in data, a vtable's or any other table's slot, or formed by
+    code; calls through it are not in the call graph) is None (not known) unless a direct caller reads it
+    (review of #838: a virtual function with direct callers that ignore x0 had ret_used False while a virtual
+    caller read it). That floor applies to every function whose result flows to an indirect target's return (a
+    tail branch to it, or `bl` with x0 live only to the return), not only to `a`: ctx.af is given the set
+    (AbiFacts' `indirect`), so ret_used's fixed point starts each of them at None (review of #852, round 7: a
+    function tail-branched to by a virtual function with direct callers that ignore x0 was answered False). The
+    check here covers a ctx whose facts were built without the set."""
     used = ctx.af.ret_used(a)
     if used is not True and a in indirect_targets(ctx.version):
         return None
