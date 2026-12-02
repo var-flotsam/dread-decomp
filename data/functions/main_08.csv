@@ -1932,7 +1932,7 @@ address,size,name,name_source,subsystem,status
 0x710085ab38,44,fn_710085ab38,unknown,game/player?,O
 0x710085ab64,1452,fn_710085ab64,unknown,game/player?,U
 0x710085b110,704,fn_710085b110,unknown,game/player?,U
-0x710085b3d0,848,fn_710085b3d0,unknown,game/player?,m
+0x710085b3d0,848,fn_710085b3d0,unknown,game/player?,O
 0x710085b720,76,fn_710085b720,unknown,game/player?,O
 0x710085b76c,160,fn_710085b76c,unknown,game/player?,O
 0x710085b80c,664,fn_710085b80c,unknown,game/player?,O
@@ -1969,7 +1969,7 @@ address,size,name,name_source,subsystem,status
 0x710085c814,196,fn_710085c814,unknown,game?,O
 0x710085c8d8,4,fn_710085c8d8,unknown,linker,L
 0x710085c8dc,124,fn_710085c8dc,unknown,game?,O
-0x710085c958,732,fn_710085c958,unknown,game?,m
+0x710085c958,732,fn_710085c958,unknown,game?,O
 0x710085cc34,96,fn_710085cc34,unknown,game?,O
 0x710085cc94,96,fn_710085cc94,unknown,game?,O
 0x710085ccf4,96,fn_710085ccf4,unknown,game?,O
@@ -3447,7 +3447,7 @@ address,size,name,name_source,subsystem,status
 0x710089f55c,216,fn_710089f55c,unknown,game/components?,O
 0x710089f634,212,fn_710089f634,unknown,game/components?,O
 0x710089f708,92,fn_710089f708,unknown,unknown,O
-0x710089f764,68,fn_710089f764,unknown,unknown,m
+0x710089f764,68,fn_710089f764,unknown,unknown,O
 0x710089f7a8,264,CCharClassSteamJetComponent_IsActiveUnlessPlayerHasVariaOrGravitySuit,inferred,unknown,O
 0x710089f8b0,28,fn_710089f8b0,unknown,game/components?,O
 0x710089f8cc,132,fn_710089f8cc,unknown,unknown,O

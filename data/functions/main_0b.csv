@@ -3661,7 +3661,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba43b0,388,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba4534,4,fn_7100ba4534,unknown,game/characters?,O
 0x7100ba4538,36,fn_7100ba4538,unknown,game/characters?,O
-0x7100ba455c,292,fn_7100ba455c,unknown,game/characters?,m
+0x7100ba455c,292,fn_7100ba455c,unknown,game/characters?,O
 0x7100ba4680,220,fn_7100ba4680,unknown,game/characters?,O
 0x7100ba475c,28,fn_7100ba475c,unknown,game/characters?,O
 0x7100ba4778,12,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_Equals,reflection,game/characters,O

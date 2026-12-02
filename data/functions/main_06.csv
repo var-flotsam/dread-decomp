@@ -5265,7 +5265,7 @@ address,size,name,name_source,subsystem,status
 0x71006d7800,132,fn_71006d7800,unknown,ai/behaviortree?,O
 0x71006d7884,92,fn_71006d7884,unknown,ai/behaviortree?,O
 0x71006d78e0,1184,fn_71006d78e0,unknown,ai/behaviortree?,U
-0x71006d7d80,504,fn_71006d7d80,unknown,ai/behaviortree?,m
+0x71006d7d80,504,fn_71006d7d80,unknown,ai/behaviortree?,O
 0x71006d7f78,276,fn_71006d7f78,unknown,ai/behaviortree?,U
 0x71006d808c,328,fn_71006d808c,unknown,ai/behaviortree?,O
 0x71006d81d4,164,fn_71006d81d4,unknown,ai/behaviortree?,O

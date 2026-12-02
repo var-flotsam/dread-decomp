@@ -34,7 +34,6 @@ static inline bool IsNearZero(f32 value) {
     return value - epsilon <= 0.0f && value + epsilon >= 0.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71009e307c(UnkMovement_l9e307c* self, const f32* amount) {
     UnkSpeedLimit_l9e307c limit = {0.0f, 10.0f};
     if (!self->field_0xf9 || !IsNearZero(self->field_0x7c) || self->field_0x2324)
@@ -50,6 +49,5 @@ void fn_71009e307c(UnkMovement_l9e307c* self, const f32* amount) {
     f32 t = *amount * limit.scale;
     t = t < 1.0f ? t : 1.0f;
     f32 keep = 1.0f - t;
-    s32 sign = (speed > 0.0f) - (speed < 0.0f);
-    self->field_0x1d8 = (limit.speed + over * keep) * sign;
+    self->field_0x1d8 = (limit.speed + over * keep) * ((speed > 0.0f) - (speed < 0.0f));
 }

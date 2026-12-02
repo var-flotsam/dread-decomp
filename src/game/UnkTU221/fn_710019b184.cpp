@@ -6,14 +6,13 @@
 #include "game/UnkTU54.h"
 
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710019b184(UnkBillboardDrawable* self, u32 index, u32 part, const UnkMatrix44* matrix) {
+    u32 flags = self->flags;
     if (self->count <= index)
         return;
     UnkBillboardDrawableEntry* entry = &self->entries[index];
     if (entry->count <= part)
         return;
-    u32 flags = self->flags;
     self->entries[index].sources[part] = matrix;
     if (flags & 4) {
         UnkMatrix44 local;

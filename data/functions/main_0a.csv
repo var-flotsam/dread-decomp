@@ -4408,7 +4408,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab6bb8,276,fn_7100ab6bb8,unknown,unknown,O
 0x7100ab6ccc,828,fn_7100ab6ccc,unknown,unknown,U
 0x7100ab7008,556,fn_7100ab7008,unknown,game?,O
-0x7100ab7234,396,fn_7100ab7234,unknown,unknown,m
+0x7100ab7234,396,fn_7100ab7234,unknown,unknown,O
 0x7100ab73c0,884,fn_7100ab73c0,unknown,unknown,O
 0x7100ab7734,64,fn_7100ab7734,unknown,unknown,O
 0x7100ab7774,2160,fn_7100ab7774,unknown,engine/reflection?,U
@@ -5788,7 +5788,7 @@ address,size,name,name_source,subsystem,status
 0x7100af4354,244,GUI::CBossRushReport::refl_GetClass,reflection,gui,O
 0x7100af4448,4,GUI::CBossRushReport::refl_AddFields,reflection,gui,O
 0x7100af444c,352,GUI::CBossRushReport::refl_InitClass,reflection,gui,O
-0x7100af45b0,160,fn_7100af45b0,unknown,gui?,m
+0x7100af45b0,160,fn_7100af45b0,unknown,gui?,O
 0x7100af4650,748,fn_7100af4650,unknown,gui?,U
 0x7100af4940,932,fn_7100af4940,unknown,gui?,O
 0x7100af4cf0,932,fn_7100af4cf0,unknown,gui?,O

@@ -23,7 +23,6 @@ struct UnkKiStrikeAttack_7100436b7c {
 
 // Whether the target is within the AI component's distance (vf_0x670) of the owner; false when the
 // owner has no AI component or its object at +0x10 is not a CCharClassAIComponent.
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100436b7c(UnkKiStrikeAttack_7100436b7c* self) {
     Unk0_7100436b7c* ai = static_cast<Unk0_7100436b7c*>(self->field_0x8->field_0x240);
     base::reflection::ReflectedObject* cls = nullptr;
@@ -37,9 +36,9 @@ bool fn_7100436b7c(UnkKiStrikeAttack_7100436b7c* self) {
     if (!ai || !cls)
         return false;
     f32 range = ai->vf_0x670();
-    owner = self->field_0x8;
     f32 tx = target->field_0x44;
     f32 ty = target->field_0x54;
+    owner = self->field_0x8;
     f32 tz = target->field_0x64;
     f32 ox = owner->field_0x44;
     f32 oy = owner->field_0x54;
