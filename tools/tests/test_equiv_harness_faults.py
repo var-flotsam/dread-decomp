@@ -14,7 +14,11 @@ it, and the check that the fix did not make the test more lenient about anything
   I  a symbol of the original's dynamic table is found by its mangled spelling, and a bare name it holds with
      other parameters too is not taken for ours;
   the IR's aliases of a template instance (`alias ... bitcast`, module asm `.set`), and an instance defined
-  under its mangled name beside an fn_<addr> alias.
+  under its mangled name beside an fn_<addr> alias;
+  D  a byte of a call's stack object that the original has not stored since the entry is not compared (a
+     leftover); one it has set still is, and memory outside the frame is compared as before;
+  H  the object returned through x8 is compared at a call only when the callee can see it (an address inside
+     it in an argument register or x8, or stored to memory), and at the return always.
 
 Hand-assembled words with P-code written by hand (tools/tests/test_equiv_calibration.py's), synthetic IR and a
 fixture compiled with the project compiler: no game data.
@@ -33,7 +37,9 @@ import fetch_toolchains
 pcode_emu, equiv_test = cal.pcode_emu, getattr(cal, "equiv_test", None)
 
 SUB_SP_32, ADD_SP_32, MOV_X0_SP, MOV_X8_SP = 0xD10083FF, 0x910083FF, 0x910003E0, 0x910003E8
-ADD_X1_SP_8, STR_X19_SP_8, STR_X2_SP = 0x910023E1, 0xF90007F3, 0xF90003E2
+ADD_X1_SP_8, STR_X19_SP_8, STR_X2_SP, STR_X3_SP = 0x910023E1, 0xF90007F3, 0xF90003E2, 0xF90003E3
+# (x21 holds the return address, x22 its entry value: callee-saved, the same on either side of a call)
+MOV_X19_X8, MOV_X8_X0, STR_X21_X19, STR_X22_X19, STR_X19_X9 = 0xAA0803F3, 0xAA0003E8, 0xF9000275, 0xF9000276, 0xF9000133
 BL_SELF = 0x94000000 | (-1 & 0x3FFFFFF)   # bl to the instruction before: at offset 4, the function's start
 
 
@@ -49,7 +55,10 @@ def _ops():
             MOV_X8_SP: [(cal.OPCODES["COPY"], cal._x(8), (sp,))],
             ADD_X1_SP_8: [(cal.OPCODES["INT_ADD"], cal._x(1), (sp, cal._c(8)))],
             STR_X19_SP_8: at(8) + [(cal.OPCODES["STORE"], None, ((0, 3, 8), u, cal._x(19)))],
-            STR_X2_SP: [(cal.OPCODES["STORE"], None, ((0, 3, 8), sp, cal._x(2)))]}
+            STR_X2_SP: [(cal.OPCODES["STORE"], None, ((0, 3, 8), sp, cal._x(2)))],
+            STR_X3_SP: [(cal.OPCODES["STORE"], None, ((0, 3, 8), sp, cal._x(3)))],
+            MOV_X19_X8: cal._mov(19, 8), MOV_X8_X0: cal._mov(8, 0), STR_X21_X19: cal._st(21, 19),
+            STR_X22_X19: cal._st(22, 19), STR_X19_X9: cal._st(19, 9)}
 
 
 class _Facts:
@@ -57,7 +66,7 @@ class _Facts:
         self.args, self.wide, self.stack_slots, self.fwd = frozenset(args), frozenset(args), 0, frozenset()
 
 
-def machine(code: bytes, facts=None, lift=None):
+def machine(code: bytes, facts=None, lift=None, ovr=None):
     """tools/tests/test_equiv_calibration.py's machine, with ABI facts for every callee and, given `lift`, the code
     laid out as a lift object (its own addresses, its function registered at the original's)."""
     base, size = pcode_emu.BASE, len(code)
@@ -71,7 +80,8 @@ def machine(code: bytes, facts=None, lift=None):
     def facts_of(t):
         seen.append(t)
         return facts
-    m = pcode_emu.Machine(db, cal._Image(code), 0, inside, word, lift, lambda t: None, facts_of, {}, (), {}, True)
+    m = pcode_emu.Machine(db, cal._Image(code), 0, inside, word, lift, lambda t: None, facts_of, {}, (), ovr or {},
+                          True)
     m.setup()
     m.arg_slots = 0
     m.facts_asked = seen
@@ -87,10 +97,10 @@ def lift_of(code: bytes):
     return lo
 
 
-def run(words, facts=None, as_lift=False):
+def run(words, facts=None, as_lift=False, ovr=None):
     code = cal._code(words)
     lo = lift_of(code) if as_lift else None
-    m = machine(code, facts, lo)
+    m = machine(code, facts, lo, ovr)
     m.run(lo.functions[cal.A][0] if lo else pcode_emu.BASE)
     return m
 
@@ -110,9 +120,10 @@ class _Emulated(unittest.TestCase):
         cal.OPS.clear()
         cal.OPS.update(self.ops)
 
-    def compare(self, original, ours, facts=None, ours_as_lift=False, ret=None):
-        with equiv_test.strict():
-            return pcode_emu.compare(run(original, facts), run(ours, facts, ours_as_lift), ret)
+    def compare(self, original, ours, facts=None, ours_as_lift=False, ret=None, result=None, ovr=None):
+        pcode_emu.RELAXED.clear()
+        with equiv_test.strict(result):
+            return pcode_emu.compare(run(original, facts, ovr=ovr), run(ours, facts, ours_as_lift, ovr), ret)
 
 
 class A_Recursion(_Emulated):
@@ -184,6 +195,109 @@ class E_IndirectResult(_Emulated):
 
     def test_an_unknown_callee_s_x8_is_left_as_it_was(self):
         self.assertIn("argument x8", self.compare(self.function([STR_X2_SP]), self.function([])))
+
+
+class D_UnsetBytes(_Emulated):
+    # T t; T_ctor(&t): ours's frame holds a leftover where the original's t lies (another local stored there
+    # earlier), the original's bytes there were never stored: the constructor fills them
+    def function(self, before, after=()):
+        return cal.calls(cal.MOV_X21_LR, SUB_SP_32, *before, MOV_X0_SP, None, *after, cal.MOV_LR_X21, ADD_SP_32,
+                         cal.RET)
+
+    def test_a_leftover_where_the_original_stored_nothing_is_not_compared(self):
+        # (before: "call 0 ...: argument x0 (stack[-- -- ...] vs stack[<x2's bytes> ...])")
+        self.assertEqual(self.compare(self.function([]), self.function([STR_X2_SP])), "")
+        self.assertEqual(pcode_emu.RELAXED, {"D"})
+
+    def test_nothing_relaxed_when_nothing_differs(self):
+        self.assertEqual(self.compare(self.function([STR_X2_SP]), self.function([STR_X2_SP])), "")
+        self.assertEqual(pcode_emu.RELAXED, set())
+
+    def test_a_byte_the_original_set_and_ours_did_not_still_differs(self):
+        self.assertIn("argument x0", self.compare(self.function([STR_X2_SP]), self.function([])))
+
+    def test_a_byte_the_original_set_to_another_value_still_differs(self):
+        self.assertIn("argument x0", self.compare(self.function([STR_X2_SP]), self.function([STR_X3_SP])))
+
+    def test_memory_outside_the_frame_is_compared_as_before(self):
+        # (ours also stores x3 through x1, an object outside the frame)
+        self.assertIn("memory at event 0", self.compare(self.function([]), self.function([STR_X2_SP,
+                                                                                          cal.STR_X3_X1])))
+
+    def test_without_the_strict_rules_no_byte_is_marked(self):
+        m = run(self.function([]))
+        call = next(v for v, _ in m.events if v[0] == "call")
+        self.assertEqual(len(dict(call[3])[0]), 6)
+        self.assertNotIn("stack_set", m.__dict__)
+
+
+class H_ResultStores(_Emulated):
+    # T f() { T r; r.a = v; g(); ... return r; }, r built in place at x8 (kept in x19, x8 then reused): the
+    # original stores r.a before the call, ours after. g is given nothing that reaches r.
+    SIZE = 16
+
+    def function(self, before, after=(), keep=MOV_X8_X0):
+        return cal.calls(cal.MOV_X21_LR, MOV_X19_X8, keep, *before, None, *after, cal.MOV_LR_X21, cal.RET)
+
+    def test_a_store_moved_across_a_call_that_cannot_see_the_object_agrees(self):
+        self.assertEqual(self.compare(self.function([STR_X21_X19]), self.function([], [STR_X21_X19]),
+                                      result=self.SIZE), "")
+        self.assertEqual(pcode_emu.RELAXED, {"H"})
+
+    def test_without_the_object_s_size_nothing_is_relaxed(self):
+        # (as before: the IR gives no sret extent)
+        self.assertIn("memory at event 0", self.compare(self.function([STR_X21_X19]), self.function([], [STR_X21_X19])))
+
+    def test_also_when_callees_write_memory(self):
+        clobber = {pcode_emu.CLOBBER: 1}
+        self.assertEqual(self.compare(self.function([STR_X21_X19]), self.function([], [STR_X21_X19]),
+                                      result=self.SIZE, ovr=clobber), "")
+
+    def test_the_object_s_address_passed_to_the_callee_still_differs(self):
+        self.assertIn("memory at event 0", self.compare(self.function([cal.MOV_X0_X19, STR_X21_X19]),
+                                                        self.function([cal.MOV_X0_X19], [STR_X21_X19]),
+                                                        result=self.SIZE))
+
+    def test_the_object_s_address_left_in_x8_still_differs(self):
+        self.assertIn("memory at event 0", self.compare(self.function([STR_X21_X19], keep=MOV_X19_X8),
+                                                        self.function([], [STR_X21_X19], keep=MOV_X19_X8),
+                                                        result=self.SIZE))
+
+    def test_the_object_s_address_stored_to_a_global_first_still_differs(self):
+        escape = [cal.MOV_X9_G, STR_X19_X9]
+        self.assertIn("memory at event 0", self.compare(self.function(escape + [STR_X21_X19]),
+                                                        self.function(escape, [STR_X21_X19]), result=self.SIZE))
+
+    def test_a_result_that_differs_at_the_return_still_differs(self):
+        self.assertIn("memory at event 1", self.compare(self.function([STR_X21_X19]), self.function([], [STR_X22_X19]),
+                                                        result=self.SIZE))
+        self.assertIn("memory at event 1", self.compare(self.function([STR_X21_X19]), self.function([]),
+                                                        result=self.SIZE))
+
+
+@unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
+class ResultSize(unittest.TestCase):
+    LL = ('%struct.P = type { i8, i32, [3 x i16] }\n'
+          '%"class.n::Q" = type <{ i8, i32 }>\n'
+          '%struct.O = type opaque\n'
+          '%struct.R = type { %struct.P, double, i8* }\n'
+          'define void @_Z1pv(%struct.P* noalias sret %0) #0 {\n}\n'
+          'define void @_Z1qv(%"class.n::Q"* noalias nocapture sret %0, i32 %1) #0 {\n}\n'
+          'define void @_Z1rv(%struct.R* noalias sret, i8* nocapture readnone) #0 {\n}\n'
+          'define void @_Z1ov(%struct.O* noalias sret %0) #0 {\n}\n'
+          'define i32 @_Z1iv(i32 %0) #0 {\n}\n'
+          '@fn_7100000100 = alias void (), bitcast (void (%struct.R*, i8*)* @_Z1rv to void ()*)\n')
+
+    def test_the_sret_pointee_s_size_with_padding(self):
+        self.assertEqual(equiv_test.result_size(self.LL, "_Z1pv"), 16)   # 1, pad 3, 4, 6, pad 2
+        self.assertEqual(equiv_test.result_size(self.LL, "_Z1qv"), 5)    # packed
+        self.assertEqual(equiv_test.result_size(self.LL, "_Z1rv"), 32)
+        self.assertEqual(equiv_test.result_size(self.LL, "fn_7100000100"), 32)
+
+    def test_unknown_or_none(self):
+        self.assertIsNone(equiv_test.result_size(self.LL, "_Z1ov"))
+        self.assertIsNone(equiv_test.result_size(self.LL, "_Z1iv"))
+        self.assertIsNone(equiv_test.result_size(self.LL, "_Z1nv"))
 
 
 @unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
