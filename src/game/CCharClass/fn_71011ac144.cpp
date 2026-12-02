@@ -16,14 +16,12 @@
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU27.h"
+#include "game/UnkTU365.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-using UnkCountedRefArrays_l2a6d38 = base::global::CRntSmallDictionary<CStrId, UnkCountedRef_l2a6d38>;
-void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity);
 
 // An action set: a counted resource with its name at +0x58.
 struct UnkActionSet_l1ac144 : UnkCountedResource {
