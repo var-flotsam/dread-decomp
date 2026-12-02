@@ -323,6 +323,75 @@ def code(words) -> bytes:
     return b"".join(struct.pack("<I", w) for w in words)
 
 
+# The review of #846, round 5 (2026-12-01). (name, original, ours, proved?, keyword arguments)
+MOV_X0_X1, MOV_X0_X2, MOV_X9_X0, NOP = 0xaa0103e0, 0xaa0203e0, 0xaa0003e9, 0xd503201f
+ST2_POST32 = 0x4c9f8800    # st2 {v0.4s, v1.4s}, [x0], #32 (capstone reports no operand for the 32)
+ST4_POST64 = 0x4c9f0800    # st4 {v0.4s, v1.4s, v2.4s, v3.4s}, [x0], #64
+LD2_LANE_POST8 = 0x0dff9000   # ld2 {v0.s, v1.s}[1], [x0], #8
+# a body's last two words (never walked), which differ: mov x0, x1 / mov x0, x2; ret
+TAIL_A, TAIL_B = [MOV_X0_X1, RET], [MOV_X0_X2, RET]
+ROUND_5 = [
+    # 1. a structure store or load's post-index by an immediate: the base moves by the register list's size
+    ("st2 post-index 32, then two stores to the new base and the old base + 32 swapped",
+     [MOV_X9_X0, ST2_POST32, 0xf9000001, 0xf9001122, RET],      # str x1, [x0]; str x2, [x9, #32]
+     [MOV_X9_X0, ST2_POST32, 0xf9001122, 0xf9000001, RET], False, X0),
+    ("st2 post-index 32, a load from the new base moved across a store to the old base + 32",
+     [MOV_X9_X0, ST2_POST32, 0xf9001121, 0xf9400000, RET],      # str x1, [x9, #32]; ldr x0, [x0]
+     [MOV_X9_X0, ST2_POST32, 0xf9400008, 0xf9001121, 0xaa0803e0, RET], False, X0),
+    ("st4 post-index 64, then two stores to one address swapped",
+     [MOV_X9_X0, ST4_POST64, 0xf9000001, 0xf9002122, RET],      # str x1, [x0]; str x2, [x9, #64]
+     [MOV_X9_X0, ST4_POST64, 0xf9002122, 0xf9000001, RET], False, X0),
+    ("ld2 lane post-index 8, then two stores to one address swapped",
+     [MOV_X9_X0, LD2_LANE_POST8, 0xf9002001, 0xf9002522, RET],  # str x1, [x0, #64]; str x2, [x9, #72]
+     [MOV_X9_X0, LD2_LANE_POST8, 0xf9002522, 0xf9002001, RET], False, {"results": V0}),
+    ("st2 post-index 32, then stores to the new base and the old base + 40 swapped (disjoint)",
+     [MOV_X9_X0, ST2_POST32, 0xf9000001, 0xf9001522, RET],      # str x1, [x0]; str x2, [x9, #40]
+     [MOV_X9_X0, ST2_POST32, 0xf9001522, 0xf9000001, RET], True, X0),
+    # 2. an address formed from adr/adrp, then moved into the body
+    ("adr to the body's end, a sub back into it, a load",        # adr x8, <end>; sub x8, x8, #8; ldr w0, [x8]
+     [0x100000c8, 0xd1002108, 0xb9400100, RET] + TAIL_A, [0x100000c8, 0xd1002108, 0xb9400100, RET] + TAIL_B,
+     False, {**X0, "base": 0x1000}),
+    ("adr before the start, a load offset into the body",       # adr x8, .-8; ldr w0, [x8, #24]
+     [0x10ffffc8, 0xb9401900, RET, NOP] + TAIL_A, [0x10ffffc8, 0xb9401900, RET, NOP] + TAIL_B,
+     False, {**X0, "base": 0x1000}),
+    ("adrp of the page two before, an add of a shifted immediate into the body",
+     [0xd0ffffe8, 0x91400908, 0xb9401100, RET] + TAIL_A,         # adrp x8, -2 pages; add x8, x8, #2, lsl #12;
+     [0xd0ffffe8, 0x91400908, 0xb9401100, RET] + TAIL_B,         # ldr w0, [x8, #16]
+     False, {**X0, "base": 0x2000}),
+    ("adr before the start, a load indexed by a register (near the body)",   # adr x8, .-0x40; ldr x0, [x8, x1, lsl #3]
+     [0x10fffe08, 0xf8617900, RET], [0x10fffe08, 0xf8617900, RET], False, {**X0, "base": 0x1000}),
+    ("adr to the body's end plus a register, returned",          # adr x8, <end>; add x0, x8, x1
+     [0x10000068, 0x8b010100, RET], [0x10000068, 0x8b010100, RET], False, {**X0, "base": 0x1000}),
+    ("(control) the address of a function before this one, passed on",   # adr x8, .-0x40; mov x0, x8; b <far>
+     [0x10fffe08, 0xaa0803e0, 0x14004000], [0x10fffe08, 0xaa0803e0, 0x14004000], True, {"base": 0x1000}),
+    ("(control) the address of a function before this one, stored",      # adr x8, .-0x40; str x8, [x0]
+     [0x10fffe08, 0xf9000008, RET], [0x10fffe08, 0xf9000008, RET], True, {**X0, "base": 0x1000}),
+    ("(control) adrp of a far page, add, a load indexed by a register",  # adrp x8, +2 MiB; add x8, x8, #16;
+     [0x90001008, 0x91004108, 0xf8617900, RET],                          # ldr x0, [x8, x1, lsl #3]
+     [0x90001008, 0x91004108, 0xf8617900, RET], True, {**X0, "base": 0x7100100000}),
+]
+
+
+@unittest.skipIf(symbolic is None, "capstone is not installed")
+class Round5(unittest.TestCase):
+    def test_cases(self):
+        names = [c[0] for c in ROUND_5]
+        self.assertEqual(len(names), len(set(names)))
+        for name, a, b, want, kw in ROUND_5:
+            with self.subTest(name):
+                ok, why = symbolic.prove(code(a), code(b), **kw)
+                self.assertEqual(ok, want, why)
+                if not want and "adr" in name:
+                    self.assertEqual(why.split(":", 1)[0], "self-reference", why)
+
+    def test_a_structure_post_index_moves_the_base(self):
+        # the base after each form is the old base plus the register list's size, as an address term
+        for word, amount in ((ST2_POST32, 32), (ST4_POST64, 64), (LD2_LANE_POST8, 8), (0x4ddfc800, 4)):
+            with self.subTest(hex(word)):        # (0x4ddfc800: ld1r {v0.4s}, [x0], #4)
+                op = symbolic._decode(code([word]), 0)[0]
+                self.assertEqual(op.access[5], amount)
+
+
 @unittest.skipIf(symbolic is None, "capstone is not installed")
 class ReviewOf846(unittest.TestCase):
     def test_cases(self):
