@@ -41,10 +41,18 @@ def check_nsos(exefs: Path) -> list[str]:
     for name in NSO_FILES:
         path = exefs / name
         if not path.is_file():
+            errors.append(f"{name}: module is missing from {exefs}")
             continue
-        module = nso.load(path)
+        try:
+            module = nso.load(path)
+        except ValueError as e:
+            errors.append(f"{name}: malformed NSO: {e}")
+            continue
         errs = module.verify()
         errors += errs
+        unchecked = [s.name for s in module.segments if not s.check_hash]
+        if unchecked:
+            errors.append(f"{name}: no hash flag for {', '.join(unchecked)}; those segments are unchecked")
         checked = [s.name for s in module.segments if s.check_hash]
         status = "FAIL" if errs else "ok"
         print(f"  {name:<8} {status}  build ID {module.build_id[:20].hex().upper()}  "
