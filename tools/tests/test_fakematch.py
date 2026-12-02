@@ -27,6 +27,13 @@ class ScanTest(unittest.TestCase):
                "    // keeps the reload\n    asm volatile(\"\" ::: \"memory\");\n}\n")
         self.assertEqual(kinds(src), [(2, "volatile", "fn_7100000100"), (4, "barrier", "fn_7100000100")])
 
+    def test_every_spelling_of_asm_and_volatile(self):
+        src = ("void fn_7100000100(Foo* f) {\n    __volatile__ s32 k = f->kind;\n    __volatile s32 j = k;\n"
+               "    // keeps the reload\n    __asm(\"\" ::: \"memory\");\n"
+               "    // and again\n    __asm __volatile__(\"\" ::: \"memory\");\n}\n")
+        self.assertEqual(kinds(src), [(2, "volatile", "fn_7100000100"), (3, "volatile", "fn_7100000100"),
+                                      (5, "barrier", "fn_7100000100"), (7, "barrier", "fn_7100000100")])
+
     def test_barrier_needs_a_comment(self):
         bare = "void fn_7100000100(u64 n) {\n    asm(\"\" : \"+r\"(n));\n}\n"
         self.assertEqual([k for _, k, _ in kinds(bare)], ["barrier", "barrier-no-comment"])

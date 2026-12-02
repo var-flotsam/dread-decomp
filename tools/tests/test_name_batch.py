@@ -3,6 +3,7 @@ order and what apply chooses. Made-up sources and a fake client: no network, no 
 import csv
 import io
 import json
+import os
 import re
 import sys
 import tempfile
@@ -453,7 +454,18 @@ class Credentials(unittest.TestCase):
         client = nb.make_client({"DREAD_NAMES_API_KEY": "fake-test-value", "ANTHROPIC_API_KEY": "other"},
                                 factory=lambda **kw: seen.append(kw) or "client")
         self.assertEqual(client, "client")
-        self.assertEqual(seen, [{"api_key": "fake-test-value"}])
+        self.assertEqual(seen, [{"api_key": "fake-test-value", "base_url": nb.OFFICIAL_BASE_URL}])
+
+    def test_the_sdk_sees_none_of_its_own_variables_while_it_builds_the_client(self):
+        seen = []
+        others = {"ANTHROPIC_API_KEY": "fake-a", "ANTHROPIC_AUTH_TOKEN": "fake-b", "ANTHROPIC_PROFILE": "p",
+                  "ANTHROPIC_CUSTOM_HEADERS": "X-Fake: 1", "ANTHROPIC_IDENTITY_TOKEN": "fake-c"}
+        with mock.patch.dict(os.environ, {**others, "DREAD_NAMES_API_KEY": "fake-test-value"}):
+            nb.make_client(factory=lambda **kw: seen.append(sorted(k for k in os.environ
+                                                                    if k.startswith("ANTHROPIC_"))))
+            after = {k: os.environ.get(k) for k in others}
+        self.assertEqual(seen, [[]])
+        self.assertEqual(after, others)           # put back once the client is built
 
     def test_no_fallback_and_value_not_shown(self):
         with self.assertRaises(SystemExit) as cm:
@@ -620,6 +632,59 @@ class Safety(StateDir):
         self.assertEqual(nb.cmd_submit(SimpleNamespace(run="m1", budget=180.0), client=fake_client(batches)), 2)
         self.assertEqual(batches.created, [])
 
+    def test_a_match_run_submitted_here_meets_its_pool_cap(self):
+        self.make_run("match-a")
+        meta = nb.STATE / "match-a" / "meta.json"
+        meta.write_text(json.dumps({**json.loads(meta.read_text()), "kind": "match-clean"}))
+        cap = nb.KIND_CAPS["match-clean"]
+        self.write_ledger({"run": "match-old", "kind": "match-clean", "batch_id": "b0", "dollars": str(cap - 0.01)},
+                          {"run": "fd-old", "kind": "match-first", "batch_id": "b1", "dollars": "1"})
+        batches = FakeBatches()
+        self.assertEqual(nb.cmd_submit(SimpleNamespace(run="match-a", budget=1000.0), client=fake_client(batches)), 2)
+        self.assertEqual(batches.created, [])
+        self.assertIn("over the match-clean cap", sys.stdout.getvalue())
+        self.assertEqual(nb.kind_cap("match-first"), ("match-first", nb.KIND_CAPS["match-first"]))
+        self.assertEqual(nb.kind_cap("member-review"), ("member", nb.MEMBER_CAP))
+        self.assertIsNone(nb.kind_cap("review"))
+
+    def test_the_submitted_check_is_made_under_the_lock(self):
+        self.make_run("r1")
+        batches = FakeBatches()
+
+        class Racing:
+            """Another process submits the run while this one waits for the lock."""
+            def __enter__(self):
+                (nb.STATE / "r1" / "batch.json").write_text(json.dumps({"id": "msgbatch_other", "worst_dollars": 1}))
+                return self
+
+            def __exit__(self, *exc):
+                return False
+        self.assertEqual(nb.cmd_submit(SimpleNamespace(run="r1", budget=180.0), client=fake_client(batches),
+                                       lock=Racing()), 1)
+        self.assertEqual(batches.created, [])
+
+    def test_a_proposed_name_starting_with_a_dash_never_reaches_rename(self):
+        tree = FakeTree({"src/game/CFoo/CFoo.cpp": FOO})
+        its = items(("0x7100000100", "--revert"), ("0x7100000101", "CFoo_Name1"))
+        reqs, meta = nb.build_requests("review", its, lambda it: tree, members)
+        info = nb.write_run("r1", "review", reqs, meta, {"ttl": "5m"})
+        nb.cmd_submit(SimpleNamespace(run="r1", budget=180.0), client=fake_client(FakeBatches()))
+        nb.cmd_fetch(SimpleNamespace(run="r1"), client=fake_client(FakeBatches(
+            [succeeded(m["custom_id"], {"verdict": "right", "evidence_true": True, "reason": "r"})
+             for m in info["items"]])))
+        calls = []
+
+        def runner(addr, name, reason):
+            calls.append(name)
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        self.assertEqual(nb.cmd_apply(SimpleNamespace(run="r1"), runner=runner, named={}, gate=gate_ctx()), 0)
+        self.assertEqual(calls, ["CFoo_Name1"])
+        self.assertIn("the name starts with `-`", (nb.STATE / "r1" / "apply.md").read_text(encoding="utf-8"))
+
+    def test_rename_command_keeps_the_name_and_the_reason_out_of_the_options(self):
+        cmd = nb.rename_command("0x7100000100", "CFoo_Name", "-from a string")
+        self.assertEqual(cmd[2:], ["--reason=-from a string", "--", "0x7100000100", "CFoo_Name"])
+
     def test_apply_refuses_edited_verdicts_and_holds_taken_addresses(self):
         info = self.make_run("r1", n=2)
         ids = [m["custom_id"] for m in info["items"]]
@@ -665,7 +730,7 @@ class Safety(StateDir):
     def test_key_is_stripped_and_base_url_checked(self):
         seen = []
         nb.make_client({"DREAD_NAMES_API_KEY": "  fake-test-value\n"}, factory=lambda **kw: seen.append(kw))
-        self.assertEqual(seen, [{"api_key": "fake-test-value"}])
+        self.assertEqual(seen, [{"api_key": "fake-test-value", "base_url": nb.OFFICIAL_BASE_URL}])
         nb.make_client({"DREAD_NAMES_API_KEY": "k", "ANTHROPIC_BASE_URL": "https://api.anthropic.com/"},
                        factory=lambda **kw: "ok")
         with self.assertRaises(SystemExit) as cm:
