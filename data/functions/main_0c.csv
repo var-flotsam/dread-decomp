@@ -4807,7 +4807,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9b5ec,4,CSamusAimAngToFrameAction::refl_AddFields,reflection,game/ai,O
 0x7100c9b5f0,388,CSamusAimAngToFrameAction::refl_InitClass,reflection,game/ai,O
 0x7100c9b774,16,fn_7100c9b774,unknown,game/ai?,O
-0x7100c9b784,424,fn_7100c9b784,unknown,game/ai?,U
+0x7100c9b784,424,fn_7100c9b784,unknown,game/ai?,m
 0x7100c9b92c,120,fn_7100c9b92c,unknown,game/ai?,O
 0x7100c9b9a4,28,fn_7100c9b9a4,unknown,game/ai?,O
 0x7100c9b9c0,12,CSamusAimAngToFrameAction::refl_Equals,reflection,game/ai,O

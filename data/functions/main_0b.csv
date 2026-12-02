@@ -1152,7 +1152,7 @@ address,size,name,name_source,subsystem,status
 0x7100b29ed0,236,fn_7100b29ed0,unknown,gui?,O
 0x7100b29fbc,616,fn_7100b29fbc,unknown,gui?,O
 0x7100b2a224,556,fn_7100b2a224,unknown,gui?,O
-0x7100b2a450,292,fn_7100b2a450,unknown,gui?,U
+0x7100b2a450,292,fn_7100b2a450,unknown,gui?,m
 0x7100b2a574,128,fn_7100b2a574,unknown,gui?,O
 0x7100b2a5f4,128,fn_7100b2a5f4,unknown,gui?,O
 0x7100b2a674,128,fn_7100b2a674,unknown,gui?,O
@@ -1524,7 +1524,7 @@ address,size,name,name_source,subsystem,status
 0x7100b44fb8,92,fn_7100b44fb8,unknown,unknown,O
 0x7100b45014,1312,fn_7100b45014,unknown,audio?,U
 0x7100b45534,132,fn_7100b45534,unknown,unknown,O
-0x7100b455b8,368,fn_7100b455b8,unknown,unknown,U
+0x7100b455b8,368,fn_7100b455b8,unknown,unknown,m
 0x7100b45728,132,fn_7100b45728,unknown,unknown,O
 0x7100b457ac,112,fn_7100b457ac,unknown,unknown,O
 0x7100b4581c,76,fn_7100b4581c,unknown,unknown,O
@@ -1711,7 +1711,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4d3e0,4,operator.delete,symbol,unknown,O
 0x7100b4d3f0,180,fn_7100b4d3f0,unknown,unknown,O
 0x7100b4d4a4,4364,fn_7100b4d4a4,unknown,unknown,U
-0x7100b4e5b0,2004,fn_7100b4e5b0,unknown,gui?,U
+0x7100b4e5b0,2004,fn_7100b4e5b0,unknown,gui?,m
 0x7100b4ed84,72,fn_7100b4ed84,unknown,unknown,O
 0x7100b4edcc,144,fn_7100b4edcc,unknown,unknown,O
 0x7100b4ee5c,144,fn_7100b4ee5c,unknown,unknown,O
@@ -2970,7 +2970,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8f5e0,388,CAIAimAction::refl_InitClass,reflection,game/ai,O
 0x7100b8f764,792,fn_7100b8f764,unknown,game/ai?,U
 0x7100b8fa7c,204,fn_7100b8fa7c,unknown,game/ai?,U
-0x7100b8fb48,420,fn_7100b8fb48,unknown,game/ai?,U
+0x7100b8fb48,420,fn_7100b8fb48,unknown,game/ai?,m
 0x7100b8fcec,120,fn_7100b8fcec,unknown,game/ai?,O
 0x7100b8fd64,28,fn_7100b8fd64,unknown,game/ai?,O
 0x7100b8fd80,12,CAIAimAction::refl_Equals,reflection,game/ai,O
@@ -3661,7 +3661,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba43b0,388,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba4534,4,fn_7100ba4534,unknown,game/characters?,O
 0x7100ba4538,36,fn_7100ba4538,unknown,game/characters?,O
-0x7100ba455c,292,fn_7100ba455c,unknown,game/characters?,U
+0x7100ba455c,292,fn_7100ba455c,unknown,game/characters?,m
 0x7100ba4680,220,fn_7100ba4680,unknown,game/characters?,O
 0x7100ba475c,28,fn_7100ba475c,unknown,game/characters?,O
 0x7100ba4778,12,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_Equals,reflection,game/characters,O

@@ -795,7 +795,7 @@ address,size,name,name_source,subsystem,status
 0x7100f44e64,372,fn_7100f44e64,unknown,engine/reflection?,O
 0x7100f44fd8,5756,fn_7100f44fd8,unknown,engine/reflection?,m
 0x7100f46654,4428,fn_7100f46654,unknown,engine/reflection?,U
-0x7100f477a0,4756,fn_7100f477a0,unknown,engine/reflection?,U
+0x7100f477a0,4756,fn_7100f477a0,unknown,engine/reflection?,m
 0x7100f48a34,364,base::reflection::refl_InitType<CEnvironmentData::SFog*>,reflection,engine/reflection,O
 0x7100f48ba0,96,fn_7100f48ba0,unknown,engine/reflection?,O
 0x7100f48c00,12,fn_7100f48c00,unknown,unknown,O
@@ -3704,7 +3704,7 @@ address,size,name,name_source,subsystem,status
 0x7100f8dca0,1292,fn_7100f8dca0,unknown,engine/reflection?,O
 0x7100f8e1ac,1244,fn_7100f8e1ac,unknown,engine/reflection?,U
 0x7100f8e688,624,fn_7100f8e688,unknown,unknown,U
-0x7100f8e8f8,600,fn_7100f8e8f8,unknown,unknown,U
+0x7100f8e8f8,600,fn_7100f8e8f8,unknown,unknown,m
 0x7100f8eb50,660,fn_7100f8eb50,unknown,unknown,U
 0x7100f8ede4,456,fn_7100f8ede4,unknown,unknown,O
 0x7100f8efac,364,fn_7100f8efac,unknown,game?,O
@@ -4866,7 +4866,7 @@ address,size,name,name_source,subsystem,status
 0x7100fba3f0,1160,lua_bind::SetPatrolFinalNode,string,script/bindings,U
 0x7100fba880,1160,lua_bind::RemovePatrolFinalNode,string,script/bindings,U
 0x7100fbad10,404,lua_bind::SetPatrolGroupRepetitions,string,script/bindings,U
-0x7100fbaeb0,1524,lua_bind::GeneratePatrolLinks,string,script/bindings,U
+0x7100fbaeb0,1524,lua_bind::GeneratePatrolLinks,string,script/bindings,m
 0x7100fbb4b0,436,lua_bind::SetWorldGraphToEmmy,string,script/bindings,O
 0x7100fbb670,100,lua_bind::ResetEmmyPhase1Mode,string,script/bindings,O
 0x7100fbb6e0,364,lua_bind::AddPerceptionModifier,string,script/bindings,O
@@ -5343,7 +5343,7 @@ address,size,name,name_source,subsystem,status
 0x7100fddcac,8,sound::CMusicManager::CTunableMusicManager::refl_MoveAssign,reflection,audio,O
 0x7100fddcb4,612,fn_7100fddcb4,unknown,audio?,O
 0x7100fddf18,296,fn_7100fddf18,unknown,audio?,O
-0x7100fde040,564,fn_7100fde040,unknown,audio?,U
+0x7100fde040,564,fn_7100fde040,unknown,audio?,m
 0x7100fde274,152,fn_7100fde274,unknown,audio?,O
 0x7100fde30c,144,fn_7100fde30c,unknown,audio?,O
 0x7100fde39c,112,fn_7100fde39c,unknown,audio?,O

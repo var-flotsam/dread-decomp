@@ -189,11 +189,11 @@ address,size,name,name_source,subsystem,status
 0x71003104e8,3368,fn_71003104e8,unknown,game?,U
 0x7100311210,3320,fn_7100311210,unknown,game?,U
 0x7100311f08,220,fn_7100311f08,unknown,game?,O
-0x7100311fe4,460,fn_7100311fe4,unknown,game?,U
+0x7100311fe4,460,fn_7100311fe4,unknown,game?,m
 0x71003121b0,2648,fn_71003121b0,unknown,game?,U
 0x7100312c08,716,fn_7100312c08,unknown,game?,U
 0x7100312ed4,416,fn_7100312ed4,unknown,game?,U
-0x7100313074,448,fn_7100313074,unknown,game?,U
+0x7100313074,448,fn_7100313074,unknown,game?,m
 0x7100313234,1136,fn_7100313234,unknown,game?,U
 0x71003136a4,796,fn_71003136a4,unknown,game?,U
 0x71003139c0,1868,fn_71003139c0,unknown,game?,U
@@ -4241,7 +4241,7 @@ address,size,name,name_source,subsystem,status
 0x71003c05d8,4,behaviortree::CAutoolGoToRepairPointAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71003c05dc,388,behaviortree::CAutoolGoToRepairPointAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71003c0760,516,fn_71003c0760,unknown,ai/behaviortree?,O
-0x71003c0964,636,fn_71003c0964,unknown,ai/behaviortree?,U
+0x71003c0964,636,fn_71003c0964,unknown,ai/behaviortree?,m
 0x71003c0be0,348,fn_71003c0be0,unknown,ai/behaviortree?,O
 0x71003c0d3c,1016,fn_71003c0d3c,unknown,ai/behaviortree?,U
 0x71003c1134,512,fn_71003c1134,unknown,ai/behaviortree?,O
@@ -5191,7 +5191,7 @@ address,size,name,name_source,subsystem,status
 0x71003ee090,484,fn_71003ee090,unknown,game?,O
 0x71003ee274,544,fn_71003ee274,unknown,unknown,O
 0x71003ee494,544,fn_71003ee494,unknown,unknown,O
-0x71003ee6b4,440,fn_71003ee6b4,unknown,unknown,U
+0x71003ee6b4,440,fn_71003ee6b4,unknown,unknown,m
 0x71003ee86c,12,fn_71003ee86c,unknown,unknown,O
 0x71003ee878,24,fn_71003ee878,unknown,unknown,O
 0x71003ee890,168,fn_71003ee890,unknown,unknown,O

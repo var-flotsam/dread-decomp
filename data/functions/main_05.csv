@@ -1669,7 +1669,7 @@ address,size,name,name_source,subsystem,status
 0x7100572698,40,fn_7100572698,unknown,unknown,O
 0x71005726c0,116,fn_71005726c0,unknown,unknown,O
 0x7100572734,468,fn_7100572734,unknown,unknown,O
-0x7100572908,320,fn_7100572908,unknown,ai/behaviortree?,U
+0x7100572908,320,fn_7100572908,unknown,ai/behaviortree?,m
 0x7100572a48,32,fn_7100572a48,unknown,unknown,O
 0x7100572a68,316,fn_7100572a68,unknown,unknown,m
 0x7100572ba4,1152,fn_7100572ba4,unknown,game/components?,O
@@ -2831,7 +2831,7 @@ address,size,name,name_source,subsystem,status
 0x71005a19c4,244,behaviortree::CGroundShockerFollowPathAction::refl_GetClass,reflection,ai/behaviortree,O
 0x71005a1ab8,4,behaviortree::CGroundShockerFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71005a1abc,388,behaviortree::CGroundShockerFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
-0x71005a1c40,776,fn_71005a1c40,unknown,ai/behaviortree?,U
+0x71005a1c40,776,fn_71005a1c40,unknown,ai/behaviortree?,m
 0x71005a1f48,292,fn_71005a1f48,unknown,ai/behaviortree?,U
 0x71005a206c,56,fn_71005a206c,unknown,ai/behaviortree?,O
 0x71005a20a4,8,fn_71005a20a4,unknown,ai/behaviortree?,O

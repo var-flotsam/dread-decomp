@@ -12,7 +12,7 @@ address,size,name,name_source,subsystem,status
 0x7100100dfc,60,fn_7100100dfc,unknown,unknown,O
 0x7100100e38,60,fn_7100100e38,unknown,unknown,O
 0x7100100e74,628,fn_7100100e74,unknown,unknown,m
-0x71001010e8,520,fn_71001010e8,unknown,unknown,U
+0x71001010e8,520,fn_71001010e8,unknown,unknown,m
 0x71001012f0,60,fn_71001012f0,unknown,unknown,O
 0x710010132c,2892,fn_710010132c,unknown,unknown,U
 0x7100101e78,312,fn_7100101e78,unknown,unknown,O
@@ -21,7 +21,7 @@ address,size,name,name_source,subsystem,status
 0x7100102310,444,fn_7100102310,unknown,unknown,O
 0x71001024cc,1100,fn_71001024cc,unknown,unknown,U
 0x7100102918,296,fn_7100102918,unknown,unknown,O
-0x7100102a40,784,fn_7100102a40,unknown,unknown,U
+0x7100102a40,784,fn_7100102a40,unknown,unknown,m
 0x7100102d50,904,fn_7100102d50,unknown,unknown,U
 0x71001030d8,312,fn_71001030d8,unknown,unknown,O
 0x7100103210,452,fn_7100103210,unknown,unknown,U
@@ -1048,7 +1048,7 @@ address,size,name,name_source,subsystem,status
 0x710012e5c0,1400,fn_710012e5c0,unknown,unknown,m
 0x710012eb40,256,fn_710012eb40,unknown,unknown,O
 0x710012ec40,240,fn_710012ec40,unknown,unknown,O
-0x710012ed30,628,fn_710012ed30,unknown,unknown,U
+0x710012ed30,628,fn_710012ed30,unknown,unknown,m
 0x710012efb0,680,fn_710012efb0,unknown,unknown,O
 0x710012f260,1084,fn_710012f260,unknown,game?,U
 0x710012f6a0,176,fn_710012f6a0,unknown,unknown,O
@@ -1281,7 +1281,7 @@ address,size,name,name_source,subsystem,status
 0x7100138718,112,fn_7100138718,unknown,unknown,O
 0x7100138788,124,fn_7100138788,unknown,unknown,O
 0x7100138804,124,fn_7100138804,unknown,unknown,O
-0x7100138880,288,fn_7100138880,unknown,unknown,U
+0x7100138880,288,fn_7100138880,unknown,unknown,m
 0x71001389a0,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CRntString, base::tunable::CTunable*>>::At",reflection,engine/reflection,O
 0x71001389ac,160,fn_71001389ac,unknown,unknown,O
 0x7100138a4c,184,fn_7100138a4c,unknown,unknown,O
@@ -2480,9 +2480,9 @@ address,size,name,name_source,subsystem,status
 0x710015f770,160,SetGraphicsSlotPointer,inferred,msapi?,O
 0x710015f810,100,fn_710015f810,unknown,unknown,O
 0x710015f880,1220,fn_710015f880,unknown,unknown,U
-0x710015fd50,664,fn_710015fd50,unknown,unknown,U
+0x710015fd50,664,fn_710015fd50,unknown,unknown,m
 0x710015fff0,624,CreateRowStridedTextureRecord,inferred,unknown,O
-0x7100160260,632,fn_7100160260,unknown,unknown,U
+0x7100160260,632,fn_7100160260,unknown,unknown,m
 0x71001604e0,164,fn_71001604e0,unknown,unknown,m
 0x7100160590,292,fn_7100160590,unknown,unknown,O
 0x71001606c0,20,fn_71001606c0,unknown,media?,O
@@ -2861,7 +2861,7 @@ address,size,name,name_source,subsystem,status
 0x710016e42c,60,fn_710016e42c,unknown,unknown,O
 0x710016e468,604,fn_710016e468,unknown,engine/reflection?,m
 0x710016e6d0,140,fn_710016e6d0,unknown,unknown,O
-0x710016e75c,436,fn_710016e75c,unknown,unknown,U
+0x710016e75c,436,fn_710016e75c,unknown,unknown,m
 0x710016e910,468,fn_710016e910,unknown,unknown,O
 0x710016eae4,188,fn_710016eae4,unknown,unknown,O
 0x710016eba0,1436,fn_710016eba0,unknown,unknown,U
@@ -3158,7 +3158,7 @@ address,size,name,name_source,subsystem,status
 0x710019463c,132,fn_710019463c,unknown,unknown,O
 0x71001946c0,156,fn_71001946c0,unknown,unknown,O
 0x710019475c,4,operator.delete,symbol,unknown,O
-0x7100194760,304,fn_7100194760,unknown,unknown,U
+0x7100194760,304,fn_7100194760,unknown,unknown,m
 0x7100194890,372,fn_7100194890,unknown,unknown,U
 0x7100194a10,140,fn_7100194a10,unknown,unknown,O
 0x7100194a9c,264,fn_7100194a9c,unknown,unknown,O
@@ -3676,7 +3676,7 @@ address,size,name,name_source,subsystem,status
 0x71001b3660,52,fn_71001b3660,unknown,msapi?,O
 0x71001b3694,192,fn_71001b3694,unknown,msapi?,O
 0x71001b3754,296,fn_71001b3754,unknown,msapi?,O
-0x71001b387c,328,fn_71001b387c,unknown,msapi?,U
+0x71001b387c,328,fn_71001b387c,unknown,msapi?,m
 0x71001b39c4,88,fn_71001b39c4,unknown,msapi?,U
 0x71001b3a1c,12,msapi::res::CTextureResource::refl_Equals,reflection,msapi,O
 0x71001b3a28,8,msapi::res::CTextureResource::refl_Hash,reflection,msapi,O

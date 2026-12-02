@@ -1287,7 +1287,7 @@ address,size,name,name_source,subsystem,status
 0x710103fb7c,268,fn_710103fb7c,unknown,engine/reflection?,U
 0x710103fc88,852,fn_710103fc88,unknown,unknown,U
 0x710103ffdc,516,fn_710103ffdc,unknown,unknown,O
-0x71010401e0,272,fn_71010401e0,unknown,engine/reflection?,U
+0x71010401e0,272,fn_71010401e0,unknown,engine/reflection?,m
 0x71010402f0,364,base::reflection::refl_InitType<sound::CAudioPresets const*>,reflection,engine/reflection,O
 0x710104045c,96,fn_710104045c,unknown,engine/reflection?,O
 0x71010404bc,12,fn_71010404bc,unknown,unknown,O
@@ -1506,7 +1506,7 @@ address,size,name,name_source,subsystem,status
 0x7101047b2c,380,fn_7101047b2c,unknown,unknown,O
 0x7101047ca8,512,fn_7101047ca8,unknown,script/bindings?,M
 0x7101047ea8,396,fn_7101047ea8,unknown,unknown,O
-0x7101048034,588,fn_7101048034,unknown,script/bindings?,U
+0x7101048034,588,fn_7101048034,unknown,script/bindings?,m
 0x7101048280,84,fn_7101048280,unknown,script/bindings?,O
 0x71010482d4,332,fn_71010482d4,unknown,unknown,U
 0x7101048420,360,fn_7101048420,unknown,engine/reflection?,O
@@ -1687,7 +1687,7 @@ address,size,name,name_source,subsystem,status
 0x710104da80,192,fn_710104da80,unknown,game?,O
 0x710104db40,192,fn_710104db40,unknown,game?,O
 0x710104dc00,140,CFXPool_AcquireFreeObject,inferred,game?,O
-0x710104dc8c,320,fn_710104dc8c,unknown,game?,U
+0x710104dc8c,320,fn_710104dc8c,unknown,game?,m
 0x710104ddcc,176,CFXPool_ReleaseObject,inferred,game?,O
 0x710104de7c,32,fn_710104de7c,unknown,game?,O
 0x710104de9c,108,fn_710104de9c,unknown,game?,O

@@ -1074,7 +1074,7 @@ address,size,name,name_source,subsystem,status
 0x71007390d0,92,fn_71007390d0,unknown,game/components?,O
 0x710073912c,476,fn_710073912c,unknown,game/components?,U
 0x7100739308,1176,fn_7100739308,unknown,game/components?,U
-0x71007397a0,468,fn_71007397a0,unknown,game/components?,U
+0x71007397a0,468,fn_71007397a0,unknown,game/components?,m
 0x7100739974,80,fn_7100739974,unknown,game/components?,O
 0x71007399c4,536,fn_71007399c4,unknown,game/components?,U
 0x7100739bdc,136,CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset,inferred,game/components?,O
@@ -1223,7 +1223,7 @@ address,size,name,name_source,subsystem,status
 0x710074a568,336,fn_710074a568,unknown,game/components?,O
 0x710074a6b8,1140,fn_710074a6b8,unknown,game/components?,U
 0x710074ab2c,1728,fn_710074ab2c,unknown,game/components?,U
-0x710074b1ec,560,fn_710074b1ec,unknown,game/components?,U
+0x710074b1ec,560,fn_710074b1ec,unknown,game/components?,m
 0x710074b41c,352,fn_710074b41c,unknown,game/components?,U
 0x710074b57c,260,fn_710074b57c,unknown,game/components?,U
 0x710074b680,1472,fn_710074b680,unknown,game/components?,U
@@ -1857,7 +1857,7 @@ address,size,name,name_source,subsystem,status
 0x7100763f74,4,fn_7100763f74,unknown,game?,O
 0x7100763f78,36,fn_7100763f78,unknown,game?,O
 0x7100763f9c,36,fn_7100763f9c,unknown,game?,O
-0x7100763fc0,788,fn_7100763fc0,unknown,game?,U
+0x7100763fc0,788,fn_7100763fc0,unknown,game?,m
 0x71007642d4,180,fn_71007642d4,unknown,game?,O
 0x7100764388,4,fn_7100764388,unknown,game?,O
 0x710076438c,52,fn_710076438c,unknown,game?,O
@@ -4851,7 +4851,7 @@ address,size,name,name_source,subsystem,status
 0x71007e4924,220,fn_71007e4924,unknown,unknown,O
 0x71007e4a00,664,fn_71007e4a00,unknown,unknown,U
 0x71007e4c98,348,fn_71007e4c98,unknown,game?,U
-0x71007e4df4,440,fn_71007e4df4,unknown,unknown,U
+0x71007e4df4,440,fn_71007e4df4,unknown,unknown,m
 0x71007e4fac,28,fn_71007e4fac,unknown,game/components?,O
 0x71007e4fc8,132,fn_71007e4fc8,unknown,unknown,O
 0x71007e504c,128,fn_71007e504c,unknown,unknown,O

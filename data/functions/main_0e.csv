@@ -697,7 +697,7 @@ address,size,name,name_source,subsystem,status
 0x7100e3c240,388,base::reflection::ConstKeyElementValue<base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>>::refl_InitClass,reflection,engine/reflection,O
 0x7100e3c3c4,220,fn_7100e3c3c4,unknown,unknown,O
 0x7100e3c4a0,500,base::reflection::refl_InitType<base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>>,reflection,engine/reflection,O
-0x7100e3c6a0,812,fn_7100e3c6a0,unknown,game/core?,U
+0x7100e3c6a0,812,fn_7100e3c6a0,unknown,game/core?,m
 0x7100e3c9d0,1296,fn_7100e3c9d0,unknown,game/components?,U
 0x7100e3cee0,408,fn_7100e3cee0,unknown,unknown,m
 0x7100e3d080,2088,fn_7100e3d080,unknown,unknown,U
@@ -2996,7 +2996,7 @@ address,size,name,name_source,subsystem,status
 0x7100eaeb24,24,fn_7100eaeb24,unknown,engine/reflection?,O
 0x7100eaeb3c,100,fn_7100eaeb3c,unknown,engine/reflection?,O
 0x7100eaeba0,116,fn_7100eaeba0,unknown,engine/reflection?,O
-0x7100eaec14,268,base::reflection::KeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Equals,reflection,engine/reflection,U
+0x7100eaec14,268,base::reflection::KeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Equals,reflection,engine/reflection,m
 0x7100eaed20,8,base::reflection::KeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Hash,reflection,engine/reflection,O
 0x7100eaed28,12,base::reflection::KeyElementValue<CMinimapManager::TAreaMapIcons>::refl_TypeOf,reflection,engine/reflection,O
 0x7100eaed34,8,base::reflection::KeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Construct,reflection,engine/reflection,O
@@ -3008,7 +3008,7 @@ address,size,name,name_source,subsystem,status
 0x7100eaefbc,404,fn_7100eaefbc,unknown,engine/reflection?,O
 0x7100eaf150,80,fn_7100eaf150,unknown,engine/reflection?,O
 0x7100eaf1a0,56,fn_7100eaf1a0,unknown,engine/reflection?,O
-0x7100eaf1d8,268,base::reflection::ConstKeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Equals,reflection,engine/reflection,U
+0x7100eaf1d8,268,base::reflection::ConstKeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Equals,reflection,engine/reflection,m
 0x7100eaf2e4,8,base::reflection::ConstKeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Hash,reflection,engine/reflection,O
 0x7100eaf2ec,12,base::reflection::ConstKeyElementValue<CMinimapManager::TAreaMapIcons>::refl_TypeOf,reflection,engine/reflection,O
 0x7100eaf2f8,8,base::reflection::ConstKeyElementValue<CMinimapManager::TAreaMapIcons>::refl_Construct,reflection,engine/reflection,O
@@ -3881,7 +3881,7 @@ address,size,name,name_source,subsystem,status
 0x7100eeb244,8,fn_7100eeb244,unknown,game?,O
 0x7100eeb24c,228,fn_7100eeb24c,unknown,script/bindings?,O
 0x7100eeb330,360,fn_7100eeb330,unknown,script/bindings?,U
-0x7100eeb498,472,fn_7100eeb498,unknown,unknown,U
+0x7100eeb498,472,fn_7100eeb498,unknown,unknown,m
 0x7100eeb670,136,CSubAreaManager_GetPositiveValuesByKeyPair,inferred,game?,O
 0x7100eeb6f8,56,CSubAreaManager_FindRecordByKey,inferred,game/components?,O
 0x7100eeb730,260,fn_7100eeb730,unknown,game?,O
