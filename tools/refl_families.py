@@ -385,8 +385,8 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
           first: bool = False) -> list[tuple[int, str, str]]:
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
-    nearest first, step 0 being the text itself. `depth` bounds the steps (None, the rule: no bound; the census
-    also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide."""
+    nearest first, then by token and name (a total order, so "the first" is a function of the tree), step 0 being
+    the text itself. `depth` bounds the steps (None, the rule: no bound; the census also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide."""
     found = [(0, t, "") for t in open_tokens(text)]
     visible = headers.visible(src)
     own = src.resolve()
@@ -449,7 +449,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
         todo = list(layer)
         while todo:
             code, mode, skip = todo.pop()
-            for name in headers.facts(code)[1]:
+            for name in sorted(headers.facts(code)[1]):   # a set: its order is the hash seed's, so fixed here
                 if name in skip:   # a declaration's own name; a body's own names
                     continue
                 if name in headers.macros:   # a macro's definition is text of the same step; its uses declare nothing
@@ -473,7 +473,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                 if mode == "all":   # code that names a function brings the function's body, when a header has it
                     bodies(name, None, step, name, nxt)
         layer = nxt
-    found.sort(key=lambda f: f[0])
+    found.sort()   # nearest step, then token, then the name that led to it: the first is the same on every run
     return found
 
 
@@ -617,7 +617,8 @@ def main() -> int:
         mine = [r for r in rows if r[3] in ("reflection-declared", "reflection-open")]
         size = sum(sizes.get(r[1], 0) for r in mine)
         print(f"\nOf the {len(mine):,} functions ({size:,} bytes) of a declared class that register nothing, those "
-              "with a placeholder (the first one found, and the name that led to it):")
+              "with a placeholder (each counted once, under its first: the nearest step, then the token's name, then the "
+              "name that led to it; the list sums to its total, the top ten shown):")
         labels = {0: "in their own text", 1: "or in a declaration it names (or its body, or a type it names)",
                   2: "or one step further (a type such a declaration names, a member of a type named)",
                   None: "or anywhere in reach (the rule: these are reflection-open)"}
