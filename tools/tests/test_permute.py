@@ -296,6 +296,38 @@ class Readable(unittest.TestCase):
             permute.put_back(SRC, match, "7100000300")
 
 
+class OutDir(unittest.TestCase):
+    """--out: a run of its own keeps an earlier run's results.json and matches."""
+
+    def setUp(self):
+        self.saved = permute.OUT
+
+    def tearDown(self):
+        permute.OUT = self.saved
+
+    def test_a_relative_directory_is_under_the_repository_and_shown_so(self):
+        permute.set_out("build/permute2")
+        self.assertEqual(permute.OUT, permute.ROOT / "build" / "permute2")
+        self.assertEqual(permute.shown(permute.OUT), "build/permute2")
+
+    def test_an_absolute_directory_is_itself(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            permute.set_out(tmp)
+            self.assertEqual(permute.OUT, Path(tmp))
+            self.assertEqual(permute.shown(permute.OUT), Path(tmp).as_posix())
+
+    def test_write_back_points_at_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            permute.set_out(tmp)
+            row = {"file": "src/none.cpp", "address": "7100000100", "matched": True, "header": "include/x.h"}
+            from contextlib import redirect_stdout
+            from io import StringIO
+            out = StringIO()
+            with redirect_stdout(out):
+                permute.write_back([row])
+            self.assertIn(f"{Path(tmp).as_posix()}/7100000100.h", out.getvalue())
+
+
 @unittest.skipUnless(HAVE_COMPILER, "needs the project compiler")
 class ReadBeforeSet(unittest.TestCase):
     """What the search may not accept however well it matches: a text that reads a variable before it is set."""

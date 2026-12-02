@@ -3926,8 +3926,8 @@ address,size,name,name_source,subsystem,status
 0x7100d833e4,4,fn_7100d833e4,unknown,engine/reflection?,O
 0x7100d833e8,4,fn_7100d833e8,unknown,engine/reflection?,O
 0x7100d833ec,12,fn_7100d833ec,unknown,engine/reflection?,O
-0x7100d833f8,208,fn_7100d833f8,unknown,engine/reflection?,m
-0x7100d834c8,208,fn_7100d834c8,unknown,engine/reflection?,m
+0x7100d833f8,208,fn_7100d833f8,unknown,engine/reflection?,O
+0x7100d834c8,208,fn_7100d834c8,unknown,engine/reflection?,O
 0x7100d83598,280,fn_7100d83598,unknown,engine/reflection?,O
 0x7100d836b0,280,fn_7100d836b0,unknown,engine/reflection?,O
 0x7100d837c8,12,fn_7100d837c8,unknown,engine/reflection?,O

@@ -62,7 +62,4 @@ struct UnkArraysRecord_121f78 {
 
 struct UnkPolyVector_121f78 : UnkCopiedVector<UnkPolyValues> {};
 
-// NON_MATCHING(minor): the shared end of the append (setting the tail and the count) is duplicated
-// into the empty-list case; the original branches to it.
 UnkWordList* fn_7100d833f8(UnkWordList* self, const UnkWordList* other);
-// NON_MATCHING(minor): as fn_7100d833f8.

@@ -146,7 +146,7 @@ void fn_7100a9e244(UnkStateObject* self) {
     self->field_0x74 = -kMax;
     self->field_0x78 = -kMax;
     self->field_0x7c = -kMax;
-    self->field_0x80 = -kMax;
+    self->field_0x80 = kMax;
     self->field_0x84 = kMax;
     self->field_0x88 = kMax;
     self->field_0x94 = UnkGetStaticZero_7172716dcc().value;
