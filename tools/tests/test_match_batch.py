@@ -189,7 +189,7 @@ class Requests(unittest.TestCase):
         self.assertEqual(p["output_config"]["effort"], "medium")
         self.assertEqual(mb.EFFORT, "medium")
         self.assertEqual(p["thinking"], {"type": "adaptive"})
-        self.assertEqual(mb.MODEL, "claude-sonnet-5-5")   # measured 2026-12-02; not Fable (owner, 2026-12-02)
+        self.assertEqual(mb.MODEL, "claude-opus-5-5")   # measured 2026-12-02; not Fable (owner, 2026-12-02)
         shared, task = p["messages"][0]["content"]
         self.assertIn("--- include/types.h ---", shared["text"])
         self.assertIn("--- src/game/CFoo/CFoo.cpp ---", shared["text"])
@@ -211,6 +211,17 @@ class Requests(unittest.TestCase):
             self.assertEqual(p["thinking"], {"type": "adaptive"})
             self.assertEqual(p["output_config"]["effort"], mb.EFFORT)
             self.assertNotIn("tool_choice", p)
+
+    def test_functions_of_one_file_compile_to_objects_of_their_own(self):
+        # build gathers contexts in parallel: two functions of one file sharing an object clobbered each other
+        objs = []
+        with mock.patch.object(mb, "read", return_value=FILE), \
+                mock.patch.object(mb, "compile_source", side_effect=lambda src, rel, obj, keep=False:
+                                  objs.append(obj) or "error: stop here"):
+            for address in ("0x7100000100", "0x7100000200"):
+                self.assertIsNone(mb.context(item(address=address), "match-t"))
+        self.assertEqual(len(objs), 2)
+        self.assertNotEqual(objs[0], objs[1])
 
     def test_same_file_requests_are_adjacent_and_share_a_cached_block(self):
         other = "int g(int x) {\n    return x;\n}\n"

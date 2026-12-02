@@ -90,13 +90,15 @@ from dread import first_draft as fd  # noqa: E402
 from dread.paths import ROOT  # noqa: E402
 
 # Measured 2026-12-02 on the same 12 clean-pool functions, K=4, cap 32,000, medium effort, identical requests
-# but for the model: claude-sonnet-5-5 kept 1 for $0.09 (11.7 per dollar), claude-opus-5-5 3 for $0.29 (10.4),
-# claude-fable-5-2 3 for $0.81 (3.7; 2026-12-01). None hit max_tokens. N=12: Sonnet's lead per dollar rests on
-# one function; Opus keeps more per batch. --model takes any id tools/name_batch.py has prices for. The request
-# is valid on all three: adaptive thinking (none of them takes `disabled` or budget_tokens), the effort sent
-# explicitly (the defaults differ by model), no forced tool_choice. A batch request cannot set refusal
-# fallbacks, so a refused request comes back with no candidates.
-MODEL = "claude-sonnet-5-5"
+# but for the model: claude-opus-5-5 kept 3 for $0.29 (~$0.10 per kept rewrite), claude-sonnet-5-5 1 for $0.09
+# (~$0.09), claude-fable-5-2 3 for $0.81 (~$0.27; 2026-12-01). None hit max_tokens. Opus keeps as many as Fable
+# at about a third of the cost. Sonnet's lead per dollar rests on one function of 12 and it keeps a third of what
+# Opus does per batch; the pool is finite, so what a model leaves has to be asked again, and Sonnet then Opus on
+# the rest would cost more than Opus alone on these figures. --model takes any id tools/name_batch.py has prices
+# for. The request is valid on all three: adaptive thinking (none of them takes `disabled` or budget_tokens),
+# the effort sent explicitly (the defaults differ by model), no forced tool_choice. A batch request cannot set
+# refusal fallbacks, so a refused request comes back with no candidates.
+MODEL = "claude-opus-5-5"
 # Measured 2026-12-01 on 12 clean-pool functions at K=4: low kept 2 for $0.54, medium 3 for ~$0.81, high 1 for
 # ~$6.12 (7 of its 12 requests hit max_tokens, $4.55 of it); xhigh was not run (it would not fit the cap).
 EFFORT = "medium"
@@ -105,8 +107,8 @@ EFFORT = "medium"
 # (380, none at the cap), high 0.52 to 0.66 (468, a third at the cap). The `likely` estimate uses it; an effort
 # not measured (xhigh, max) counts its whole cap there. The worst case stays the whole cap at every effort: effort
 # does not bound the output, max_tokens does, and high effort reaches it. At medium on 2026-12-02 the cheaper
-# models used less (claude-opus-5-5 0.06, claude-sonnet-5-5 0.03, 12 requests each): too few to make the share
-# depend on the model, so the `likely` figure overstates them for now.
+# models used less (claude-opus-5-5, the default, 0.06; claude-sonnet-5-5 0.03; 12 requests each): too few to
+# make the share depend on the model, so the `likely` figure overstates them for now.
 OUTPUT_SHARE = {"low": 0.05, "medium": 0.25, "high": 0.65}
 K = 4
 DEFAULT_CAP = 80.0           # dollars for the runs of one pool together, inside the shared ledger's budget
@@ -819,7 +821,10 @@ def context(item: dict, run: str) -> dict | None:
     no definition is found, a draft that matches already)."""
     path, address = item["path"], int(item["address"], 16)
     text = read(path)
-    found = compile_source(ROOT / path, path, scratch(run, "base", re.sub(r"\W+", "_", path) + ".o"), keep=True)
+    # an object of its own: build runs functions of one file in parallel, and a shared object was overwritten or
+    # locked under a reader (Windows), which dropped a function as not askable
+    obj = scratch(run, "base", f"{address:x}", re.sub(r"\W+", "_", path) + ".o")
+    found = compile_source(ROOT / path, path, obj, keep=True)
     if isinstance(found, str):
         return None
     f = next((x for x in found if x["address"] == address), None)
