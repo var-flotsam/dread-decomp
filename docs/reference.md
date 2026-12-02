@@ -237,6 +237,9 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   By hand on Windows: a new worktree needs `orig` and `build` linked to the main checkout's.
   Git Bash's `ln -s` silently copies them (12.6 GB, 2026-10-26) unless native symlinks are on; make
   junctions instead: `cmd //c mklink /J orig <main>\orig` (and `build`).
+- **`.claude/` comes from the main checkout:** Claude Desktop worktree sessions load settings, agents, skills
+  and hooks from the main checkout, not their worktree; fast-forward it after merging anything under
+  `.claude/` (`docs/maintaining.md`, "Merging a pull request").
 - `llvm-readelf` isn't in the LLVM Windows build; use `llvm-readobj --elf-output-style=GNU`.
 - Constructors compile to two aliased symbols (C1/C2). `check.py` counts them once (by address);
   objdiff counts both.
