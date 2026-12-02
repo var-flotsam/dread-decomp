@@ -98,7 +98,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 96,0x71000f3490,0x71000f3510,UnkTU96,high,engine/base,matched,1,128,1,0,0,0,0,0,0,128,128
 97,0x71000f3510,0x71000f35d0,UnkTU97,high,engine/base,matched,1,192,1,0,0,0,0,0,0,192,192
 98,0x71000f35d0,0x71000f43c0,UnkTU98,high,engine/base,partial,24,3568,21,0,0,0,0,3,0,1980,1980
-99,0x71000f43c0,0x71001043e4,base::snd::CSoundSystemATK::CTunableSoundSystemATK,medium,engine/base,partial,206,65520,156,12,6,1,0,37,1,26184,28780
+99,0x71000f43c0,0x71001043e4,base::snd::CSoundSystemATK::CTunableSoundSystemATK,medium,engine/base,partial,206,65520,156,11,6,2,0,37,1,26184,28780
 100,0x71001043e4,0x7100104ef4,UnkTU100,high,engine/base,matched,18,2820,18,0,0,0,0,0,0,2820,2820
 101,0x7100104ef4,0x71001061f4,UnkTU101,high,engine/base,partial,25,4852,20,0,0,1,0,4,0,1948,1948
 102,0x71001061f4,0x7100106b64,UnkTU102,high,engine/base,matched,16,2416,16,0,0,0,0,0,0,2416,2416
@@ -2522,7 +2522,7 @@ index,start,end,name,confidence,subsystem,state,functions,bytes,O,m,verified,M,W
 2520,0x7100d70a70,0x7100d70afc,UnkTU2520,high,game,matched,1,140,1,0,0,0,0,0,0,140,140
 2521,0x7100d70b00,0x7100d70b8c,UnkTU2521,high,game,matched,1,140,1,0,0,0,0,0,0,140,140
 2522,0x7100d70b90,0x7100d70c1c,UnkTU2522,high,game,matched,1,140,1,0,0,0,0,0,0,140,140
-2523,0x7100d70c1c,0x7100d8b794,CEntity,medium,engine/reflection,partial,783,109432,761,12,3,0,0,10,0,100624,101680
+2523,0x7100d70c1c,0x7100d8b794,CEntity,medium,engine/reflection,partial,783,109432,763,10,3,0,0,10,0,101040,102096
 2524,0x7100d8b794,0x7100d8c56c,UnkTU2524,high,unknown,partial,10,3532,6,0,0,0,0,4,0,676,676
 2525,0x7100d8c56c,0x7100d911d8,base::reflection,high,engine/reflection,partial,89,19556,85,2,1,0,0,2,0,13856,14904
 2526,0x7100d911d8,0x7100d92158,UnkTU2526,high,engine/reflection,matched,23,3960,23,0,0,0,0,0,0,3960,3960

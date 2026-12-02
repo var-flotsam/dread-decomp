@@ -169,13 +169,20 @@ when the list is empty.
     cast disguised as a member's address cast to a pointer type and then indexed or offset by a constant (an
     `offset-form` entry in `tools/dread/forms.py`; 13 functions newly flagged, headline 18.23% to 18.21%).
     Limits kept: arithmetic inside the cast's operand and a variable index are not flagged.
-  - (e) `abi_facts.py --check-result-used` (#854, about six minutes) is not in CI or on the runner. Open.
+  - (e) **Done in #869 (2026-12-02):** `abi_facts.py --check-result-used` (#854) runs as a step of the
+    self-hosted `check` job when a pull request changes the modules it loads (`ABI_PATHS`), and on every nightly
+    and manual run: 0 differences on main over 102,993 functions; about six minutes locally, 8 min 24 s on the
+    runner. Known gap: an address or size change in `data/functions/` does not trigger it on the pull request;
+    the nightly does.
   - (f) **Done in #864 (2026-12-02):** the permuter pass over the minor functions tried 319 functions and
     matched 32; 17 are kept as byte matches, and 15 were declined because they matched only as steering text
     and stay minor. The 10 functions the tool skipped ("no body found") are **resolved in #867**: it now finds
-    constructors by alias or declared address and one-line bodies, and says why it skips one. Caveat: no real
-    permuter run has tried the newly readable ones yet, and for the alias case the write-back
-    would leave the note above the alias declaration.
+    constructors by alias or declared address and one-line bodies, and says why it skips one. **Tried in #870
+    (2026-12-02):** the four functions the body finder reads since #867 (0x710007fe68, 0x7101213858, 0x7100d42e94,
+    0x7100d43390) got 20,000 tries each; none matched and none came closer. Six stay skipped with a printed
+    reason (five aliases of the vendored sort; one empty body after an initializer list). Caveat kept: the
+    alias write-back was not exercised, and for the alias case it would leave the note above the alias
+    declaration.
   - (g) The batch tools' default model is an open owner question (table above).
   - (h) The 338 minor functions with no verdict row have no registers-or-order difference (by kind:
     operations 183, control 110, conditions 24, calls 21), so they cannot reach `proved` under today's rules.
@@ -185,9 +192,34 @@ when the list is empty.
     branches went one way only; 21 no definition in the IR; 17 too many memory accesses; about 40 unresolved
     symbols, mostly `std::__sort3`/`__sort4` instances and vtables), with no contradictions. By kind: behaves
     operations 42, control 14, conditions 5, calls 4; fail operations 24, control 24, calls 6; not judged
-    operations 117, control 72, conditions 19, calls 11. Open: the 54 fails are being triaged (tool artifact or
-    real difference); recording the 65 as functional means changing their mark and status `m` to `M`, which
-    waits for the owner.
+    operations 117, control 72, conditions 19, calls 11. Recording the 65 as functional means changing their
+    mark and status `m` to `M`, which waits for the owner.
+    **Triage of the 54 fails (2026-12-02):** 13 were real differences, fixed in #871 (two now match, ten stay
+    minor and unjudged, one, 0x71000f4ebc, is marked major); 38 were faults of the test; 3 are unclear
+    (0x7101103080, and two functions already marked major, 0x7100e0fc00 and 0x7100ed5a04). Three of the 54 were
+    major functions in files with a minor mark (those two and 0x7100ee6d00): `--minor --unjudged` judges every
+    non-matching function in such a file. The test's fault classes:
+    - A. a recursive call is not recognised as a call to the same function, so its callee facts are unknown;
+    - B. vector registers are compared as arguments of an unknown indirect callee that takes none;
+    - C. a stack object's extent runs to the next address taken so far, so a neighbouring local is compared
+      and overwritten;
+    - D. the contents of an object are compared before the callee constructs or fills it;
+    - E. the x8 result buffer's contents are compared before the call;
+    - F. read-only data (UTF-32 literals, `static const` locals) is compared by address where the bytes are
+      equal;
+    - G. the callees-write model lets a callee rewrite memory it provably does not write (byte-matched
+      helpers, values the original keeps in a register across the call);
+    - H. a store to the x8 result moved across a call;
+    - I. an overload resolved by bare name (the nothrow `operator new` taken for the plain one);
+    - J. inputs C++ rules out (a bool holding a byte other than 0 or 1) and a helper the original inlines
+      where ours calls it.
+
+    State: A, C, E, F, I, and the two parsing gaps behind about 40 "not judged" results (address-named
+    aliases of template and sort instances the tool could not find in the IR; sort instances defined under a
+    mangled name) are in pull request #872, open. B, D, G, H and J are choices about how strict the test is and
+    wait for the owner. Other "not judged" causes the triage noted: vtables not paired with the original's,
+    local statics with no original guard or shared across units, our out-of-line helpers with no original
+    address.
   - `journal_sync.py --dry-run` crashed on a cp1252 console (`UnicodeEncodeError`) when a description held a
     character that code page lacks. **Done in #863:** the tool prints UTF-8 on any console.
 - **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
