@@ -12,7 +12,14 @@ what the original does. This is that check. It compiles the source with the proj
                      naming the original's target (asmdiff.check_relocs, nothing left unchecked). A pass so proved
                      says `proved` in its detail and runs no emulator. One the walk cannot follow is tested.
   order              asmdiff.classify says `order` (the same instructions in another order), or a `registers`
-                     pair the walk did not prove: TESTED, as below.
+                     pair the walk did not prove: TESTED, as below. With --symbolic (off by default until it has
+                     been reviewed), tools/dread/symbolic.py's proof is tried first: blocks paired along the same
+                     control-flow graph and run on uninterpreted terms, every store, call and barrier in an
+                     equivalent order, every load reading what it read, every value that reaches an effect, a
+                     branch or a register live out the same (its docstring has the rules and what they assume), our
+                     relocations placed at the original's targets (linked_code). A pass so proved says `symbolic
+                     proof` in its detail and runs no emulator. --prove-only runs the two proofs alone and writes
+                     nothing (a dry run).
 
 The test lays the object out beside the original (tools/pcode_emu.py, the engine tools/port_lift.py's oracle uses
 for lifts) and runs both from the same register and memory states. A function passes only under all of these
@@ -135,6 +142,8 @@ Usage:
   ... --no-tce         # no compiler equivalence for a mutant no input tells apart
   ... --any-kind       # judge every non-matching function: a pass of one that is not registers-only is `behaves`
   ... --write          # record the verdicts of functions under src/ in data/equivalence.csv
+  ... --symbolic       # the symbolic proof between the renaming walk and the emulator (off by default)
+  ... --prove-only     # the renaming walk and the symbolic proof only: a dry run, nothing written
   ... --json OUT       # every verdict with its detail
   ... --budget SECONDS # per function (default 60)
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
@@ -1272,10 +1281,11 @@ def special_address(sym: str, name: str, obj: Path) -> int | None:
     return check.labels().lookup(sym, name, SOURCES.get(obj))[0]
 
 
-def load(ctx: Context, obj: Path, addr: int):
-    """The object laid out for judging the function at `addr`: (LiftObject, its strings the image lacks)."""
+def object_names(ctx: Context, obj: Path, addr: int):
+    """(demangled, mangled, named, statics) for the function at `addr` of `obj`: its symbols demangled and back,
+    named(name) the original address of an import or a named symbol, and its function-local statics paired with
+    the original's (local_statics)."""
     import asmdiff
-    import pcode_emu
     from elftools.elf.elffile import ELFFile
     symbols = set()
     with obj.open("rb") as fh:
@@ -1284,11 +1294,6 @@ def load(ctx: Context, obj: Path, addr: int):
                 symbols.add(s.name)
     demangled = asmdiff.demangle(sorted(symbols), strip=False)
     mangled = {d: m for m, d in demangled.items()}
-    img = ctx.orig.img
-    base = pcode_emu.BASE
-    refs = original_refs(ctx.orig.function(addr), addr)
-    missing: list[str] = []
-    blobs: dict[str, bytes] = {}
 
     def named(name: str):
         if name.split("(")[0] in ctx.import_by_name:
@@ -1300,7 +1305,18 @@ def load(ctx: Context, obj: Path, addr: int):
             return RUNTIME[sym]
         hit = ctx.address_of(sym, name)
         return hit if hit is not None else special_address(sym, name, obj)
-    statics = local_statics(ctx, obj, addr, demangled, named)
+    return demangled, mangled, named, local_statics(ctx, obj, addr, demangled, named)
+
+
+def load(ctx: Context, obj: Path, addr: int):
+    """The object laid out for judging the function at `addr`: (LiftObject, its strings the image lacks)."""
+    import pcode_emu
+    demangled, mangled, named, statics = object_names(ctx, obj, addr)
+    img = ctx.orig.img
+    base = pcode_emu.BASE
+    refs = original_refs(ctx.orig.function(addr), addr)
+    missing: list[str] = []
+    blobs: dict[str, bytes] = {}
 
     def resolve(name: str):
         hit = named(name)
@@ -2236,7 +2252,15 @@ def main() -> int:
     ap.add_argument("--work", type=Path, help="objects, IR and mutants under this directory (default build/equiv/)")
     ap.add_argument("--write-from", type=Path, nargs="+", metavar="JSON",
                     help="judge nothing: record the verdicts of src/ functions these --json runs hold (parallel shards)")
+    ap.add_argument("--symbolic", action="store_true",
+                    help="after the renaming walk, try tools/dread/symbolic.py's proof before the emulator (off by "
+                         "default: not yet reviewed, so its passes are not yet tier 2)")
+    ap.add_argument("--prove-only", action="store_true",
+                    help="a dry run: the renaming walk and the symbolic proof only, no emulator; verdicts `proved` or "
+                         "`not proved`, never written")
     args = ap.parse_args()
+    if args.prove_only and (args.write or args.symbolic):
+        ap.error("--prove-only writes nothing and decides nothing: not with --write or --symbolic")
     args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors) or args.rejudge
     global KILL, TCE, WORK, TARGETS
     KILL = not args.no_kill
@@ -2297,6 +2321,20 @@ def main() -> int:
                                                                       "consistent register renaming (block walk)"})
                     continue
                 row["_unproved"] = why
+            if (args.symbolic or args.prove_only) and asmdiff.same_instructions(kind):
+                proved, why = prove_order(ctx, res, codes[res.symbol], targets, sig, obj)
+                if proved:
+                    out.append({**row, "verdict": "pass" if args.symbolic else "proved",
+                                "detail": "proved: every effect in the same order and every value the same "
+                                          "(symbolic proof)"})
+                    continue
+                row["_unproved_symbolic"] = why
+            if args.prove_only:
+                if asmdiff.same_instructions(kind):
+                    out.append({**row, "verdict": "not proved", "detail": "; ".join(
+                        f"{k}: {row[w]}" for k, w in (("walk", "_unproved"), ("symbolic proof", "_unproved_symbolic"))
+                        if row.get(w))})
+                continue
             if not asmdiff.same_instructions(kind) and not args.any_kind:
                 out.append({**row, "verdict": "not registers", "detail": f"the difference is {kind}: not judged"})
             else:
@@ -2316,7 +2354,8 @@ def main() -> int:
             v, d = judge(ctx, oracle, obj, a, text, args.budget)
             if v == "pass" and asmdiff.same_instructions(row["kind"]):
                 d = "tested" + (f" (renaming not proved: {row['_unproved']})" if row.get("_unproved") else "") \
-                    + (f"; {d}" if d else "")
+                    + (f" (symbolic proof refused: {row['_unproved_symbolic']})" if row.get("_unproved_symbolic")
+                       else "") + (f"; {d}" if d else "")
             if v == "pass" and not asmdiff.same_instructions(row["kind"]):
                 v = "behaves"  # tier 3: correct on every input tried, not proven (see the docstring)
                 before = len(EXTRA.get(a, ()))
@@ -2345,7 +2384,9 @@ def main() -> int:
     behaved = sum(o.get("size", 0) for o in out if o["verdict"] == "behaves")
     print(f"equiv_test: {counts['pass']} pass ({passed:,} bytes), {counts['behaves']} behaves ({behaved:,} bytes), "
           f"{counts['fail']} fail, "
-          f"{counts['inconclusive']} cannot be judged, {counts['not registers']} not registers-only")
+          f"{counts['inconclusive']} cannot be judged, {counts['not registers']} not registers-only"
+          + (f"; dry run: {counts['proved']} proved by the symbolic proof, {counts['not proved']} not proved"
+             if args.prove_only else ""))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(out, indent=1), encoding="utf-8")
@@ -2414,6 +2455,135 @@ def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, 
             return None
         return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
     return renaming.prove(orig, code, set(res.relocs), results, args, call_args)
+
+
+def linked_code(ctx: Context, res, code: bytes, targets, statics=None) -> tuple[bytes | None, str]:
+    """Our function's code with each relocated field filled as the linker would fill it with our function at the
+    original's address and every symbol at the original's (asmdiff.check_relocs reads fields at the same offset,
+    which an order pair does not keep): a call or jump's target, an address's page and low bits, a GOT slot of
+    the original's that holds the symbol, a string at an address the original function itself forms whose bytes
+    are the string's. `statics`: {symbol: original address} for function-local statics data/ does not name
+    (forced_statics). (None, why) when a relocation's target is not known so."""
+    import asmdiff
+    statics = statics or {}
+    lookup = targets
+
+    def targets(sym: str):  # noqa: F811 (the resolver, then the paired statics)
+        hit = lookup(sym)
+        return hit if hit is not None else statics.get(sym)
+    orig = ctx.orig.function(res.address)
+    words = bytearray(code)
+    refs = original_refs(orig, res.address)
+    slots: dict[int, tuple] = {}
+    for at in refs:
+        got = ctx.orig.got_slot(at)
+        if got != (None, None):
+            slots[at] = got
+    calls: dict[str, set[int]] = collections.defaultdict(set)   # an import's name -> where the original calls it
+    for off in range(0, len(orig) - 3, 4):
+        w = int.from_bytes(orig[off:off + 4], "little")
+        if (w & 0x7C000000) == 0x14000000:
+            t = asmdiff.branch_target(w, res.address + off)
+            name = ctx.orig.plt_import(t)
+            if name is not None:
+                calls[name].add(t)
+
+    def one(found: set[int], what: str) -> int:
+        if len(found) != 1:
+            raise LookupError(f"{what}: {'no' if not found else 'more than one'} place in the original")
+        return next(iter(found))
+    for off, r in sorted(res.relocs.items()):
+        pc = res.address + off
+        w = int.from_bytes(words[off:off + 4], "little")
+        try:
+            if r.section:
+                if r.data is None or r.type not in asmdiff.ADRP_TYPES | set(asmdiff.LO12_SCALE):
+                    return None, f"a section-relative relocation ({r.symbol}) the proof does not place"
+                value = one({x for x in refs if ctx.orig.data_at(x, len(r.data)) == r.data}, "a string or constant")
+            elif r.type in (asmdiff.GOT_PAGE, asmdiff.GOT_LO12):
+                target = targets(r.symbol)
+                value = one({s for s, (t, name) in slots.items()
+                             if (target is not None and t == target + r.addend) or (name is not None and name == r.symbol)},
+                            f"a GOT slot for {r.symbol}")
+            else:
+                target = targets(r.symbol)
+                if target is None and r.type in (asmdiff.CALL26, asmdiff.JUMP26) and not r.addend:
+                    value = one(calls.get(r.symbol, set()), f"an import {r.symbol}")
+                elif target is None:
+                    return None, f"a relocation's target ({r.symbol}) is not known"
+                else:
+                    value = target + r.addend
+        except LookupError as e:
+            return None, str(e)
+        w = fill_field(w, r.type, value, pc)
+        if w is None:
+            return None, f"a relocation of type {r.type} the proof does not place, or not aligned ({r.symbol})"
+        words[off:off + 4] = w.to_bytes(4, "little")
+    return bytes(words), ""
+
+
+def fill_field(w: int, rtype: int, value: int, pc: int) -> int | None:
+    """The instruction word `w` at `pc` with the field a relocation of type `rtype` fills set to reach `value`
+    (a branch's target, an address's page, its low bits), or None for a type not placed or a low-bits value not
+    aligned to its access."""
+    import asmdiff
+    if rtype in (asmdiff.CALL26, asmdiff.JUMP26):
+        delta = value - pc
+        if delta % 4 or not -(1 << 27) <= delta < (1 << 27):
+            return None
+        return (w & 0xFC000000) | ((delta >> 2) & 0x3FFFFFF)
+    if rtype in asmdiff.ADRP_TYPES or rtype == asmdiff.GOT_PAGE:
+        delta = ((value & ~0xFFF) - (pc & ~0xFFF)) >> 12
+        if not -(1 << 20) <= delta < (1 << 20):
+            return None
+        return (w & 0x9F00001F) | ((delta & 3) << 29) | (((delta >> 2) & 0x7FFFF) << 5)
+    if rtype in asmdiff.LO12_SCALE or rtype == asmdiff.GOT_LO12:
+        scale = 3 if rtype == asmdiff.GOT_LO12 else asmdiff.LO12_SCALE[rtype]
+        if value & ((1 << scale) - 1):
+            return None
+        return (w & ~(0xFFF << 10) & 0xFFFFFFFF) | (((value & 0xFFF) >> scale) << 10)
+    return None
+
+
+def forced_statics(ctx: Context, obj: Path, addr: int) -> dict[str, int]:
+    """The function-local statics of the function at `addr` of `obj` paired with the original's (local_statics),
+    only when the pairing is forced: at most one guard, one other static and one function through the GOT, each
+    with a single counterpart of its class in the original. Two or more of a class are paired in the order the
+    function first forms them, which an order pair need not keep: none is used then."""
+    statics = object_names(ctx, obj, addr)[3]
+    kinds = collections.Counter("guard" if is_guard(s) else "object" if is_static(s) else "function" for s in statics)
+    return statics if all(n <= 1 for n in kinds.values()) else {}
+
+
+def prove_order(ctx: Context, res, code: bytes, targets, sig, obj: Path | None = None) -> tuple[bool, str]:
+    """tools/dread/symbolic.py's proof for an `order` pair (or a `registers` pair the renaming walk refused): our
+    code linked at the original's address (linked_code, with forced_statics), the argument and result registers
+    as for the renaming walk (prove_renaming)."""
+    from dread import symbolic
+    if sig is None or sig[0] == UNKNOWN:
+        return False, "the result's shape is not known from the IR"
+    linked, why = linked_code(ctx, res, code, targets, forced_statics(ctx, obj, res.address) if obj else None)
+    if linked is None:
+        return False, why
+    orig = ctx.orig.function(res.address)
+    a = res.address
+    f = ctx.af.facts(a)
+    results, args = abi_registers(sig, f.args if f is not None else None, result_used(ctx, a),
+                                  ctx.af.result_main(a), ctx.af.result_shape(a))
+    return symbolic.prove(orig, linked, a, results, args, lambda off: call_reads(ctx, orig, a, off))
+
+
+def call_reads(ctx: Context, orig: bytes, address: int, off: int):
+    """The argument registers the callee of the original's call (or tail call) at `off` reads, from its facts
+    (tools/abi_facts.py), or None for every one (an indirect call, a callee without facts)."""
+    import asmdiff
+    w = int.from_bytes(orig[off:off + 4], "little")
+    if (w & 0x7C000000) != 0x14000000:
+        return None
+    f = ctx.af.facts(asmdiff.branch_target(w, address + off))
+    if f is None:
+        return None
+    return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
 
 
 if __name__ == "__main__":
