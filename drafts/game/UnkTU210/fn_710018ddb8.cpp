@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -66,8 +67,6 @@ static_assert(__builtin_offsetof(UnkEmitter_18ddb8, sizeFlags) == 0x348, "");
 static_assert(__builtin_offsetof(UnkEmitter_18ddb8, count) == 0x390, "");
 static_assert(__builtin_offsetof(UnkEmitter_18ddb8, matrix) == 0x3f0, "");
 static_assert(__builtin_offsetof(UnkEmitter_18ddb8, field_0x43a) == 0x43a, "");
-
-extern void* g_unk_716e34c3d0;
 
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd);

@@ -10,6 +10,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "types.h"
@@ -163,7 +164,6 @@ struct UnkDredhedBoxShape_l4e59e0 {
 };
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 // The target as this test reads it.
 struct UnkDredhedTarget_l4e59e0 {

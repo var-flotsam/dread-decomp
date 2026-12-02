@@ -14,11 +14,11 @@
 #include "game/UnkTU2669.h"
 #include "game/UnkTU57.h"
 #include "types.h"
+#include "game/UnkBufferStringPool.h"
 
 using base::UnkNamedEntry;
 using base::global::CRntString;
 
-extern void* g_unk_7101a1b750[];
 
 // The key: a string with 0x80 bytes of its own storage.
 using UnkScriptKey_l09dd6c = UnkBufferString<0x80, g_unk_7101a1b750>;
@@ -131,6 +131,7 @@ inline void Insert(UnkChainedMap* map, const CRntString* key, UnkScript_l09dd6c*
     ++map->count;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u32 fn_710109dd6c(void* self, void* source, UnkUnit2669Str* name, bool a, bool b) {
     UnkChainedMap* map = static_cast<UnkChainedMap*>(self);
     char buffer[0x80];

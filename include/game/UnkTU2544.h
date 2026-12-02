@@ -29,3 +29,6 @@ namespace unk_static_init {
 struct UnkEnumType;  // game_5821e4/UnkStaticInit.h: a reflected enum type object
 }
 extern unk_static_init::UnkEnumType g_unk_71727bcb40;
+extern f32 g_unk_7101aa949c;
+extern f32 g_unk_7101aa94a0;
+extern f32 g_unk_7101aa94a8;

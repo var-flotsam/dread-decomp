@@ -2,6 +2,7 @@
 // (fn_71008a4090), when the hit's amount (+0xf8) is positive, shows the owner's sphere part scaled by the
 // ratio at +0x5dc / +0x5e0 and keeps the direction from the hit point to the owner at +0x27c.
 // Names and layouts are placeholders.
+#include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU134.h"
@@ -24,8 +25,6 @@ struct UnkSphereData_l45b078 {
     f32 size;      // 0x5dc
     f32 max_size;  // 0x5e0
 };
-
-UnkSphereData_l45b078* fn_710043abd8(UnkActor* owner);
 
 struct UnkSpherePart_l45b078 {
     u8 pad_0x0[0xb];

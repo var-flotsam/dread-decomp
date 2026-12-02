@@ -6,6 +6,7 @@
 
 #include "game/CProjectileMovement.h"
 #include "game/UnkVec3Bits.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ struct UnkClamper;
 struct UnkSentenceSphereMovement_ovb0135;
 UnkVec3Bits CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition(UnkClamper* self);
 void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSphereMovement_ovb0135* self);
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 struct UnkSphereDef_l45be3c {
     u8 pad_0x0[0x138];

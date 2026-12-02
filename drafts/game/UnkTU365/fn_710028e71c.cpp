@@ -5,16 +5,11 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU108.h"
+#include "game/UnkVec3.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkVec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 // base::global::CRntVector's layout with plain members, so that the copy below can build it.
 struct UnkNavVertices_l28e71c {
@@ -126,6 +121,7 @@ struct UnkNavOutlines_l28e71c {
     bool changed;
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710028e71c(void* self, const UnkNavPolygonArray_l28e71c* polygons, const UnkNavPolygon_l28e71c* skip,
                    UnkNavOutlines_l28e71c* out) {
     for (const UnkNavPolygon_l28e71c& polygon : *polygons) {

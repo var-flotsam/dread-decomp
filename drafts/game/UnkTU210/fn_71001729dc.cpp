@@ -5,6 +5,7 @@
 
 #include "base/UnkMatrix44.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -78,8 +79,6 @@ struct UnkQuad_l1729dc {
 struct UnkOwner_710016fa84;
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd);
-
-extern void* g_unk_716e34c3d0;
 
 // One corner's position: the particle's position moved along the two quad axes by the corner offset.
 inline void SetPos_l1729dc(UnkVertex_l1729dc* vertex, const CVector3D* pos, const CVector3D& right,

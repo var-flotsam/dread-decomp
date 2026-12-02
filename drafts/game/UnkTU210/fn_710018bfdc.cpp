@@ -4,6 +4,7 @@
 
 #include "base/UnkMatrix44.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -15,8 +16,6 @@ struct UnkOwner_710016fa84;
 
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd);
-
-extern void* g_unk_716e34c3d0;
 
 // One vertex of a particle quad: position, texture coordinate and colour.
 struct UnkVertex_l18bfdc {

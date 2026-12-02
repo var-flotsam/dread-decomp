@@ -96,6 +96,7 @@ static inline void SetAlpha(UnkGrapplePart_l8194e8* part, const char* name, f32 
     fn_71001c28f8(part->slots, key, 1, &color, 1);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self) {
     UnkGrappleAnswer_b50 answer = fn_710081b920(reinterpret_cast<UnkGrappleBeam_b50*>(self));
     const UnkVec3f& start = reinterpret_cast<const UnkVec3f&>(answer);

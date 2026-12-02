@@ -27,7 +27,6 @@ __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a398[];  // th
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726fa878;      // the projectile's definition
 
 void* fn_710063df28(void* owner);  // refl_FindTyped of "MOVEMENT".
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 struct UnkActorDefName_l63d920 {

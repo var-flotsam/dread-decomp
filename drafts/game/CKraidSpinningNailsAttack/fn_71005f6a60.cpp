@@ -28,8 +28,6 @@ struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
 
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
-
 struct UnkActorPosition {
     f32 x, y, z, w;
     UnkActorPosition(const UnkActorPosition& other);

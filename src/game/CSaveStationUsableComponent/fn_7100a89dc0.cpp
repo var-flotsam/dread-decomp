@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CSaveStationUsableComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/sound/UnkSoundDesc.h"
@@ -29,8 +30,6 @@ static inline void* Playing(const UnkSoundHandle& handle) {
     return nullptr;
 }
 
-
-extern const u64 g_unk_710164b5b8;
 
 struct UnkSaveStationClass_la89dc0 {
     u8 pad_0x0[0x188];

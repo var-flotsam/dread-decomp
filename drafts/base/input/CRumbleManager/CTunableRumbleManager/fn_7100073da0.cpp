@@ -1,3 +1,4 @@
+#include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "types.h"
 #include "base/UnkAssetResRef.h"
 #include "base/global/CRntVector.h"
@@ -10,7 +11,6 @@ struct FileKey;
 struct UnkHandleTarget;
 
 void* fn_71000741d4(UnkFileHashMap* m, const FileKey* key);
-UnkHandleTarget* fn_7100075b9c(void* slots, u32 index);
 
 // The string data a file-path id points at: the two hash words.
 struct UnkStrData_7100073da0 {

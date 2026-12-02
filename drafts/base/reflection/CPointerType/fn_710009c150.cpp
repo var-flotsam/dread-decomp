@@ -3,13 +3,13 @@
 // the types fn_710009d3b8 collects from it. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CPointerType.h"
+#include "base/reflection/CType.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::reflection::CPointerType;
 using base::reflection::CType;
 
-void CType_AppendParentType(const CType* self, base::global::CRntVector<const CType*>* out);
 // Collects the types `type` refers to through its array at 0x90.
 void fn_710009d3b8(const CType* type, CRntVector<const CType*>* out);
 

@@ -5,10 +5,10 @@
 // (src/base/snd/CSoundSystemATK.cpp); names are placeholders.
 
 #include "game/UnkTU2772.h"
+#include "game/UnkTU99.h"
 #include "types.h"
 
 struct UnkSoundStart;
-bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b);
 // nn::atk (library): stopping a sound and a player, with a fade of `frames`.
 
 struct UnkSoundVoice_71000f4a68 {

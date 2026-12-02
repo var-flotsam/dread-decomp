@@ -8,6 +8,7 @@
 #include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
@@ -16,7 +17,6 @@ using unk_prop_bag::UnkPropBag;
 
 struct UnkActionInstance_ovb0073;
 void fn_7100c95f74(UnkActionInstance_ovb0073* self, u32 a, bool b, f32 t);
-char* fn_71011729a8(char* p0);
 
 // A property: where it is in the bag's stream, the hash of its name and its type.
 struct UnkPropValue_lb90594 {

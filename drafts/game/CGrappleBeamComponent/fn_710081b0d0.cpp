@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTU437.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -176,7 +177,6 @@ struct UnkGrappleBeamPos_ovb0047;
 void fn_71008191e4(UnkGrappleBeamPos_ovb0047* self);
 struct UnkBeamVec_ovb0138;
 void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
-base::reflection::ReflectedObject* fn_710034dd54(void* object);
 
 struct UnkGrappleAnimation_l81b0d0 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];

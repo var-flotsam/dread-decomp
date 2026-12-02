@@ -5,6 +5,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/CAccessPointComponent.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 
@@ -35,7 +36,6 @@ void fn_7100a7399c(void* item);  // base::reflection::refl_Register<..>, instant
 void fn_7100a6b5b4(void* p);
 extern char g_unk_717274ec38;
 extern char g_unk_717274ec39;
-extern UnkTunable g_unk_717274ec40;
 extern void* g_unk_7101a90240[];
 extern char g_unk_717274ec89;
 extern char g_unk_717274ec8a;

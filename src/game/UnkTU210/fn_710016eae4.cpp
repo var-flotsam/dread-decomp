@@ -4,11 +4,7 @@
 #include "game/UnkTU210.h"
 #include "types.h"
 
-extern u32 g_unk_716e34c3c8;
-extern void** g_unk_716e34c3c0;
 extern u32 g_unk_7101a1dbc8;
-extern u32 g_unk_716e34c3d8;
-extern void* g_unk_716e34c3d0;
 
 void fn_710016eae4() {
     g_unk_716e34c3c8 = ~g_unk_716e34c3c8 & 1;

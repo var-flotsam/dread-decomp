@@ -11,3 +11,4 @@ struct UnkHitInfo_A5_b63;
 void fn_71007c21e8(char* self, char* part, void* extra);
 extern UnkTunable g_unk_717271b668;
 void fn_71007c1ce0(char* p, UnkHitInfo_A5_b63* info);
+void fn_71007c3a38(char* actor, void* a, void* b, void* c, u32 d, bool e);

@@ -43,3 +43,5 @@ extern void (*g_unk_716e29b038)(void* builder);
 extern void (*g_unk_716e29b040)(void* builder, UnkGfxHeap* heap, u64 offset, u32 size);
 extern void (*g_unk_716e29b068)(void* block, void* builder);
 extern u64 (*g_unk_716e29b088)(void*);
+extern void (*g_unk_716e29b108)(void* builder, s32 width, s32 height, s32 depth);
+extern void (*g_unk_716e29b110)(void* builder, s32 levels);

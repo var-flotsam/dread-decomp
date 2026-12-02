@@ -4,6 +4,7 @@
 // and a handle to its slot is returned; otherwise the null handle. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkHandle.h"
@@ -32,7 +33,6 @@ void fn_7100071ef0(UnkUnit50Object* self, const UnkUnit50Desc* desc);
 void fn_71000722c4(UnkUnit50Object* self);
 // The slot vector's GrowAt (base::global::CRntVector<..>::GrowAt, instantiated in src/clones as
 // UnkClone_fn_7100075b9c).
-UnkHandleTarget* fn_7100075b9c(void* slots, u32 index);
 
 // A loaded rumble file as this function reads it: its path.
 struct UnkRumbleFile_l074354 {

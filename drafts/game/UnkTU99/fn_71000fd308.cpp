@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkTU99.h"
 
 using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
@@ -19,7 +20,6 @@ using base::snd::UnkSoundSystemATK;
 
 bool fn_7100132cd0();
 extern u8 g_unk_7108b6ab60 __attribute__((visibility("hidden")));
-void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 command, const void* payload);
 
 // ---- the sound system's members these functions touch (placeholder names) ----
 
@@ -207,7 +207,6 @@ struct UnkFreeHookHost_b0185 {
 
 struct UnkAtkHeap;
 extern UnkAtkHeap g_unk_7108b69038;
-void fn_71000f4414(void* sound);
 void fn_7100081420(base::UnkSubAllocator* self, void* ptr);
 
 
@@ -479,7 +478,6 @@ struct UnkSndRestart_b0185 {
 // ---- fn_71001010e8: dropping a use of a loaded sound ----
 
 extern UnkAtkHeap g_unk_7108b690a8;
-extern u8 g_unk_7108b6b3c0[] __attribute__((visibility("hidden")));
 void fn_7101209274(void* manager, void* sound, u32 value);
 
 // A loaded sound the system counts uses of: its key, how many users it has left (+0x10), the keys of
@@ -529,4 +527,3 @@ static inline void RemoveLoaded_b0185(base::global::CRntVector<u64>& keys, u64 k
         }
     }
 }
-

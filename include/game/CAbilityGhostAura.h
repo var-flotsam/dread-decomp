@@ -32,3 +32,4 @@ extern f32 g_unk_7101a22a74;
 extern f32 g_unk_7101a22a78;
 extern f32 g_unk_7101a22a7c;
 void fn_710031433c(UnkAccessTarget_la70e48* target, void* params);
+extern void* g_unk_7101a22c60[];

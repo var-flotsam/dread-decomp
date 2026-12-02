@@ -12,6 +12,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTUProperty.h"
@@ -43,7 +44,6 @@ extern UnkTunable g_unk_71726bd2c8;
 
 struct UnkPlayerMovementCache;
 struct UnkSource_7100286798;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 u32 fn_7100413fd0(UnkSource_7100286798* self);
 const CVector2D* CNavMesh_GetVertex(UnkNavMesh* mesh, u16 index);
 

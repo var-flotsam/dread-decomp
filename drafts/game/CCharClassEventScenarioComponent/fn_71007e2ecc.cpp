@@ -18,7 +18,6 @@ extern "C" int rand();
 extern "C" float fmodf(float x, float y);
 
 struct UnkScenarioIdList_ovb0097;
-void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
 
 // Up to four animation ids, one for each mode.
 struct __attribute__((packed)) UnkScenarioIdList_l7e2ecc {

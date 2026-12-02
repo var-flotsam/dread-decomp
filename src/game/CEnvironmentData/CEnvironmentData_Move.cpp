@@ -130,26 +130,6 @@ struct UnkInterp6 {
 }  // namespace env_move
 
 // The vectors' out-of-line resizes and grow-at accessors, one per element type.
-void fn_7100f79bb0(void*, u32);
-void fn_7100f79db4(void*, u32);
-void fn_7100f79fb8(void*, u32);
-void fn_7100f7a1bc(void*, u32);
-void fn_7100f7a3c0(void*, u32);
-void fn_7100f7a5c4(void*, u32);
-void fn_7100f7a9d8(void*, u32);
-void fn_7100f7abdc(void*, u32);
-void fn_7100f7ade4(void*, u32);
-void fn_7100f7afec(void*, u32);
-char* fn_7100f44150(void*, u32);
-char* fn_7100f442c4(void*, u32);
-char* fn_7100f44438(void*, u32);
-char* fn_7100f445ac(void*, u32);
-char* fn_7100f44720(void*, u32);
-char* fn_7100f44894(void*, u32);
-char* fn_7100f44a08(void*, u32);
-char* fn_7100f44b7c(void*, u32);
-char* fn_7100f44cf0(void*, u32);
-char* fn_7100f44e64(void*, u32);
 
 namespace env_move {
 

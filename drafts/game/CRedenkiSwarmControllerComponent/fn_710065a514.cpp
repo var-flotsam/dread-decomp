@@ -4,6 +4,7 @@
 // layouts are placeholders.
 #include <math.h>
 
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -16,7 +17,6 @@ struct UnkVec3Result {
     UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
 void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);

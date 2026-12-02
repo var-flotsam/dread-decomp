@@ -29,8 +29,6 @@ using base::global::CFilePathStrId;
 using base::global::StringPoolEntry;
 using base::snd::UnkSoundSystemATK;
 
-void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 command, const void* payload);
-
 // A sound the system plays: the path id's data (its hash is at +0x30), three flags and a level.
 struct UnkSndVoice_b0185 {
     u8 pad_0x0[0x90];
@@ -208,7 +206,6 @@ struct UnkFreeHookHost_b0185 {
 };
 
 struct UnkAtkHeap;
-void fn_71000f4414(void* sound);
 
 // Takes the id out of the second map and frees its sound from the engine heap.
 void fn_7100102310(UnkSndSys_b0185* self, const u32* id) {

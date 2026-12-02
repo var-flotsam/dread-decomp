@@ -19,7 +19,6 @@ extern char g_unk_710164a040[];
 extern char g_unk_710164a048[];
 __attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_71726e7738;  // the bag key
 
-char* fn_71011729a8(char* p0);
 struct UnkGooplotAI_A3_b66;
 void fn_7100599ec4(UnkGooplotAI_A3_b66* self);
 bool fn_710059ad88();

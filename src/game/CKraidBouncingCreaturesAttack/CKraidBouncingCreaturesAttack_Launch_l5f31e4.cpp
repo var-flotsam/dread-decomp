@@ -22,8 +22,6 @@ struct UnkActorDefFactory;
 struct UnkPowerUpLifeEntry_b52;
 struct UnkPowerUpLifeType_b52;
 
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
-
 // The two creature actor definitions.
 extern CStrId g_unk_71726f2bb8[2] __attribute__((visibility("hidden")));
 // The launch point's name on Kraid's model.

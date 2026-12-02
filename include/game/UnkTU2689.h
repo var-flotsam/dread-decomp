@@ -25,3 +25,4 @@ void fn_71010db848(UnkForcedMovementTarget_A5_b68* self, const base::global::CSt
 void fn_71010d7874(void* p);
 f32 fn_71010d6858();
 void fn_71010d7b28(UnkMorphBallMovement_01d8* self, f32 dt);
+void* fn_71010d7a6c(UnkPlayerMovementCache* self);

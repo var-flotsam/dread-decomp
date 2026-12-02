@@ -10,6 +10,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
@@ -23,7 +24,6 @@ struct UnkVec3fR;
 void RoundVector3ComponentsHalfAwayFromZero(UnkVec3fR* v);
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
 

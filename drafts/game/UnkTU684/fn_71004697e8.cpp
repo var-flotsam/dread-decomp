@@ -111,6 +111,7 @@ static inline f32 SetEffect(UnkShockWaveDesc_l4697e8* desc, bool boosted) {
     return attack.damage;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71004697e8(CAttack* self) {
     const UnkFieldTunables_l4697e8& field = reinterpret_cast<const UnkFieldTunables_l4697e8&>(g_unk_71726cb3f8);
     f32 radius = field.radius;

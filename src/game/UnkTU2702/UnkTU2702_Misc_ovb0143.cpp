@@ -15,6 +15,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CCoreXAIComponent.h"
+#include "game/CDropComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CFXComponent.h"
 #include "game/CInputComponent.h"
@@ -436,7 +437,6 @@ void fn_710110cc04(UnkEffectSelf_b0143* self, bool both) {
 using base::reflection::ReflectedObject;
 
 void XParasiteAI_SetPrey(ReflectedObject* component, UnkActor* owner);
-void fn_71007c3a38(char* actor, void* a, void* b, void* c, u32 d, bool e);
 
 struct UnkTargetRef_b0143 {
     u8 pad_0x0[0x10];

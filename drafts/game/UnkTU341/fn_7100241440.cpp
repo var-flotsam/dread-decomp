@@ -48,6 +48,7 @@ static inline void EraseAt(UnkRcRefVector* self, u32 index) {
     }
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100241440(UnkRcRefVector* self, const u32* it) {
     UnkRcRef* base = reinterpret_cast<UnkRcRef*>(self);
     u64 offset = (u64)*it * sizeof(UnkRcRef);

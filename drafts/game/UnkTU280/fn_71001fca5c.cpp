@@ -124,6 +124,7 @@ static inline void Reallocate_ovb0254(EntryVec_ovb0254* self, u32 new_capacity) 
 
 // The entry at `index`; an index past the end first grows the array (to the next multiple of the step,
 // then to exactly index + 1) and fills the new entries with defaults.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkSceneEntry* fn_71001fca5c(base::global::CRntVector<UnkSceneEntry>* self_, u32 index) {
     EntryVec_ovb0254* self = reinterpret_cast<EntryVec_ovb0254*>(self_);
     if (self->grow_on_access && self->count <= index) {

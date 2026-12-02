@@ -17,7 +17,6 @@ using base::UnkStrIdMember;
 struct UnkManager_7100863a8c;
 struct UnkCollisionObject;
 struct UnkScenarioIdList_ovb0097;
-void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
 
 // A small list of string ids (0x24 bytes) that is emptied when it goes away.
 struct UnkIdList_l7e0ef4 {

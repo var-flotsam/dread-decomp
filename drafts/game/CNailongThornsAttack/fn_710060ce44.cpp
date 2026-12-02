@@ -14,6 +14,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU365.h"
@@ -27,7 +28,6 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 // The unit's "damage" string id.
 extern CStrId g_unk_71726f4d58 __attribute__((visibility("hidden")));

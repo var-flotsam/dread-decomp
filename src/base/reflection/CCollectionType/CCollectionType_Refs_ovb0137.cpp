@@ -2,12 +2,11 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CCollectionType.h"
+#include "base/reflection/CType.h"
 #include "types.h"
 
 using base::reflection::CCollectionType;
 using base::reflection::CType;
-
-void CType_AppendParentType(const CType* self, base::global::CRntVector<const CType*>* out);
 
 using UnkRefsFn_ovb0137 = void (*)(const CType*, base::global::CRntVector<const CType*>*, bool);
 

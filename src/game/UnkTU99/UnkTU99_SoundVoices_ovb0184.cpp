@@ -140,7 +140,6 @@ void fn_71000fe894(UnkSystem_b0184* self, u32 mask, bool flag, f32 value) {
 
 // ---- the effect slots ----
 
-extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
 void fn_7101209ce0(void* effect, f32 value);
 void fn_7101209ce8(void* effect, s32 index, f32 value);
 
