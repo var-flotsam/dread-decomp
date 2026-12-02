@@ -4,6 +4,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSelf_710030c0c0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -76,12 +77,6 @@ struct UnkHitSegment_l30dda8 {
         delta.x = end_x - start_x;
         delta.y = end_y - start_y;
     }
-};
-
-// The ability object the other files of this unit pass as UnkSelf_710030c0c0 (only the part read here).
-struct UnkSelf_710030c0c0 {
-    u8 pad_0x0[0x488];
-    f32 reach;
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
