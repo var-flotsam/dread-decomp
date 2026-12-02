@@ -87,7 +87,7 @@ in the PR title. Matching pull requests commit the status rows `check.py --updat
 | Layouts, a class at a time | Type names with differing texts (`tools/struct_check.py`); the string-id members held as `UnkStrId`; one shared record type for `UnkIdWords4` (#848). Worked example: `include/game/UnkXParasiteAI.h` |
 | Proof and drafts | The 40 proved drafts that need a layout batch (a class at a time), the other 19; the minors with no registers-or-order difference (dry run 2026-12-02: 65 `behaves`, 54 `fail`, 219 not judged; the 54 fails are triaged, `followups.md` (h): 13 real differences fixed in #871, 38 faults of the test). Next, in order: the harness fixes in #872 (open; raises the rules version and rejudges every row); then the strictness choices for the owner (B, D, G, H, J in (h)); then recording the dry run's passes as functional (owner's decision, still open). The permuter tried the four functions its body finder reads since #867 (#870): no match. V3; the drafts that do not build |
 | Readability | The reflection family's blockers (`refl_families.py --census`, deterministic since #855) and an independent next read; names through `rename.py` only |
-| Tooling | The relocations still unchecked (`followups.md`, item 4); `check.py`'s `EQUIV-UNJUDGED` warning (330 minors with no verdict row); the lean kit's findings (#848); the journal rollover is by hand |
+| Tooling | The relocations still unchecked (`followups.md`, item 4); `check.py`'s `EQUIV-UNJUDGED` warning (327 minors with no verdict row); the lean kit's findings (#848); the journal rollover is by hand |
 | Port layer, lifter | **On hold** with the port (`docs/PORT_PLAN.md`) |
 
 Merging: merge `main` into the branch, take `main`'s `data/functions/*.csv`, rerun only the generator you
