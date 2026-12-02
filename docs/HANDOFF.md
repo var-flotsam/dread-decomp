@@ -26,7 +26,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
   or symbolic proof, cross-checked by the emulator test) grants "verified equivalent"; an emulator pass alone
   is `tested`, tier 3. `tools/progress.py`: 234 of 580 `m` functions proved, 66 tested only (`data/functions/`:
   580 `m`, 159 `M`); `data/equivalence.csv` holds 471 rows: 234 proved, 67 tested, 146 `behaves`, 24
-  `inconclusive`.
+  `inconclusive` (one tested and one `behaves` row are library functions, status `L`: 0x7101215464, 0x71001323d0).
 - **What moved since the last round** (#872 to #876; journal): the emulator test's harness faults A, C, E, F, I
   are fixed (#872; 0x71001d48cc became inconclusive and is marked major). Under rules 8 a dry run over the 336
   minors with no registers-or-order difference gave 71 `behaves`, 32 `fail`, 233 `inconclusive`; the 71 are
