@@ -68,7 +68,7 @@ void fn_7100ba455c(void* self, UnkArgs_7100ba455c* args) {
         Unk2_7100ba455c* it = arms->field_0x15658;
         Unk2_7100ba455c* end = it + arms->field_0x15668;
         for (; it != end; ++it) {
-            if ((it->field_0x30 == 0 || !it->field_0x30->field_0x10) && !it->field_0x38) {
+            if ((it->field_0x30 == nullptr || !it->field_0x30->field_0x10) && !it->field_0x38) {
                 sendPartId(target, it->field_0x18);
                 sendPartId(target, it->field_0x20);
                 sendPartId(target, it->field_0x28);

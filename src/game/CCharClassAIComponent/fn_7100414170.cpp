@@ -53,7 +53,7 @@ const UnkYamplotPick_b67a4* fn_7100414170(void* self_, void* actor_, void* targe
     UnkPickActor_l414170* actor = static_cast<UnkPickActor_l414170*>(actor_);
     bool* first = static_cast<bool*>(out_);
     UnkPickAI_l414170* self = static_cast<UnkPickAI_l414170*>(self_);
-    if (self->id_b.data == &g_string_pool->empty || (0 == actor || !target)) {
+    if (self->id_b.data == &g_string_pool->empty || (!actor || !target)) {
         *first = true;
         return reinterpret_cast<const UnkYamplotPick_b67a4*>(&self->id_a);
     }
