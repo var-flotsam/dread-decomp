@@ -222,6 +222,17 @@ class VoidResults(unittest.TestCase):
         # and the proof then checks x0 and v0 at the return
         self.assertEqual(equiv_test.abi_registers((None, frozenset()), set(), None)[0], [("x", 0), ("v", 0)])
 
+    def test_a_function_whose_address_code_forms_may_be_called_through_a_pointer(self):
+        # (review of #851, round 6: a callback made by adr or adrp/add had ret_used False from its direct callers)
+        functions = {
+            0x1000: words(0x10008000, 0xD65F03C0),               # adr x0, 0x2000; ret
+            0x1100: words(0xD0000008, 0x91004108, 0xD65F03C0),   # adrp x8, 0x3000; add x8, x8, #16; ret
+            0x2000: words(0xD65F03C0),
+            0x3010: words(0xD65F03C0),
+            0x4000: words(0x10000000, 0xD65F03C0),               # adr x0, . (its own entry); ret
+        }
+        self.assertEqual(equiv_test.code_formed_targets(functions), frozenset({0x2000, 0x3010}))
+
     def test_void_registers(self):
         self.assertEqual(equiv_test.void_registers(words(0xF9400020, 0xD65F03C0)), (("x0", 8),))  # ldr x0; ret
         self.assertEqual(equiv_test.void_registers(words(0x1E204020, 0xD65F03C0)), (("x0", 8), ("s0", 4)))  # fmov s0, s1

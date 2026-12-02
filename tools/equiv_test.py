@@ -1912,11 +1912,50 @@ _INDIRECT: dict[str, frozenset] = {}
 
 def indirect_targets(version: str) -> frozenset:
     """The functions whose address the image stores in data (tools/vtables.py's runs of one function pointer or
-    more): what may be called through a pointer."""
+    more) or its code forms (code_formed_targets: a callback made at run time; review of #851, round 6): what may
+    be called through a pointer."""
     if version not in _INDIRECT:
+        import asmdiff
         import vtables
-        _INDIRECT[version] = frozenset(int(r["function"], 16) for r in vtables.build(version, 1))
+        orig = asmdiff.Original(version)
+        _INDIRECT[version] = frozenset(int(r["function"], 16) for r in vtables.build(version, 1)) \
+            | code_formed_targets({a: orig.function(a) for a in orig.sizes})
     return _INDIRECT[version]
+
+
+def _pc_rel(word: int) -> int:
+    """The signed 21-bit immediate of an adr or adrp."""
+    imm = ((word >> 5) & 0x7FFFF) << 2 | (word >> 29) & 3
+    return imm - ((imm & 0x100000) << 1)
+
+
+def code_formed_targets(functions: dict[int, bytes]) -> frozenset:
+    """The functions (keys of `functions`, address to code) whose entry another function's code forms: an `adr` of
+    it, or an `adrp` of its page and an `add` of its low bits to that register within the next three words. Such
+    an address is a function pointer made at run time (a callback, a thread's entry), so the function may be
+    called where the call graph does not see it. (A function forming its own entry is a recursive call, seen.)"""
+    import struct
+    out = set()
+    for a, code in functions.items():
+        n = len(code) // 4
+        words = struct.unpack(f"<{n}I", code[:4 * n])
+        for k, w in enumerate(words):
+            pc = a + 4 * k
+            if w & 0x9F000000 == 0x10000000:      # adr
+                t = pc + _pc_rel(w)
+            elif w & 0x9F000000 == 0x90000000:    # adrp, then add x<d>, x<that register>, #imm12
+                rd, t = w & 31, None
+                for w2 in words[k + 1:k + 4]:
+                    if w2 & 0xFFC00000 == 0x91000000 and (w2 >> 5) & 31 == rd:
+                        t = (pc & ~0xFFF) + (_pc_rel(w) << 12) + ((w2 >> 10) & 0xFFF)
+                        break
+                if t is None:
+                    continue
+            else:
+                continue
+            if t != a and t in functions:
+                out.add(t)
+    return frozenset(out)
 
 
 def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=None) -> tuple[str, str]:

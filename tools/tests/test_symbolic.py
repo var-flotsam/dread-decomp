@@ -364,11 +364,39 @@ ROUND_5 = [
      [0x10000068, 0x8b010100, RET], [0x10000068, 0x8b010100, RET], False, {**X0, "base": 0x1000}),
     ("(control) the address of a function before this one, passed on",   # adr x8, .-0x40; mov x0, x8; b <far>
      [0x10fffe08, 0xaa0803e0, 0x14004000], [0x10fffe08, 0xaa0803e0, 0x14004000], True, {"base": 0x1000}),
-    ("(control) the address of a function before this one, stored",      # adr x8, .-0x40; str x8, [x0]
-     [0x10fffe08, 0xf9000008, RET], [0x10fffe08, 0xf9000008, RET], True, {**X0, "base": 0x1000}),
     ("(control) adrp of a far page, add, a load indexed by a register",  # adrp x8, +2 MiB; add x8, x8, #16;
      [0x90001008, 0x91004108, 0xf8617900, RET],                          # ldr x0, [x8, x1, lsl #3]
      [0x90001008, 0x91004108, 0xf8617900, RET], True, {**X0, "base": 0x7100100000}),
+]
+
+# The review of #851, round 6 (2026-12-01): a constant near the body that leaves the registers (stored, then loaded
+# back untracked; passed to or returned from a call of the function's own entry) and is then offset into the
+# body. Each original ends in two words never walked (mov x0, x1; ret) that ours replaces (mov x0, x2; ret).
+TAIL_A, TAIL_B = [0xaa0103e0, RET], [0xaa0203e0, RET]
+ROUND_6_NEAR = [
+    # adr x8, .-8; sub sp, sp, #16; str x8, [sp]; ldr x9, [sp]; add sp, sp, #16; ldr w0, [x9, #36]
+    ("A a constant before the body spilled to the stack, reloaded, offset into the body",
+     [0x10ffffc8, 0xd10043ff, 0xf90003e8, 0xf94003e9, 0x910043ff, 0xb9402520, RET]),
+    # adr x8, .-8; stp x8, xzr, [sp, #-16]!; ldp x9, x10, [sp], #16; ldr w0, [x9, #28]
+    ("A2 the same by stp and ldp with write-back", [0x10ffffc8, 0xa9bf7fe8, 0xa8c12be9, 0xb9401d20, RET]),
+    # adr x8, .-8; str x8, [x1]; ldr x9, [x1]; ldr w0, [x9, #28]
+    ("A3 the same through the caller's memory", [0x10ffffc8, 0xf9000028, 0xf9400029, 0xb9401d20, RET]),
+    # cbnz x1, 1f; ldr w0, [x0, #44]; ret; 1: stp x29, x30, [sp, #-16]!; adr x0, .-24; mov x1, #0; bl <entry>;
+    # ldp x29, x30, [sp], #16; ret
+    ("a constant before the body passed to a call of the entry, offset there into the body",
+     [0xb5000061, 0xb9402c00, RET, 0xa9bf7bfd, 0x10ffff40, 0xd2800001, 0x97fffffa, 0xa8c17bfd, RET]),
+    # cbnz x1, 1f; adr x0, .-12; ret; 1: stp x29, x30, [sp, #-16]!; mov x1, #0; bl <entry>; ldr w0, [x0, #44];
+    # ldp x29, x30, [sp], #16; ret
+    ("a constant before the body returned to a call of the entry, offset there into the body",
+     [0xb5000061, 0x10ffffa0, RET, 0xa9bf7bfd, 0xd2800001, 0x97fffffb, 0xb9402c00, 0xa8c17bfd, RET]),
+]
+ROUND_6_FAR = [
+    # adrp x8, <2 MiB on>; add x8, x8, #16; stp x8, xzr, [sp, #-16]!; ldp x9, x10, [sp], #16; ldr w0, [x9]
+    ("(control) adrp of a far page spilled to the stack and reloaded",
+     [0x90001008, 0x91004108, 0xa9bf7fe8, 0xa8c12be9, 0xb9400120, RET]),
+    # adrp x8, <2 MiB on>; str x8, [x1]; ldr x9, [x1]; ldr w0, [x9, #28]
+    ("(control) adrp of a far page stored to the caller's memory and reloaded",
+     [0x90001008, 0xf9000028, 0xf9400029, 0xb9401d20, RET]),
 ]
 
 
@@ -390,6 +418,22 @@ class Round5(unittest.TestCase):
             with self.subTest(hex(word)):        # (0x4ddfc800: ld1r {v0.4s}, [x0], #4)
                 op = symbolic._decode(code([word]), 0)[0]
                 self.assertEqual(op.access[5], amount)
+
+
+@unittest.skipIf(symbolic is None, "capstone is not installed")
+class Round6(unittest.TestCase):
+    def test_a_near_constant_leaving_the_registers(self):
+        for name, words in ROUND_6_NEAR:
+            with self.subTest(name):
+                ok, why = symbolic.prove(code(words + TAIL_A), code(words + TAIL_B), **X0, base=0x7100100000)
+                self.assertFalse(ok)
+                self.assertEqual(why.split(":", 1)[0], "self-reference", why)
+
+    def test_a_far_constant_spilled_is_proved(self):
+        for name, words in ROUND_6_FAR:
+            with self.subTest(name):
+                ok, why = symbolic.prove(code(words + TAIL_A), code(words + TAIL_B), **X0, base=0x7100100000)
+                self.assertTrue(ok, why)
 
 
 @unittest.skipIf(symbolic is None, "capstone is not installed")

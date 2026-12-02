@@ -91,10 +91,15 @@ trap not returning):
     (renaming.self_references: a call other than to the entry, an `adr`, an `adrp` of its own page, a literal
     load, and any address formed from an `adr`/`adrp` by constant arithmetic, across blocks, that a load or store
     reaches into the body or that is passed on while in it; one formed with a value not known is refused within
-    renaming.NEAR of the body, and beyond that taken to stay within the object it names). Assumed, not checked
-    here: no exception landing pad in the body, and no pointer into the body held in data; that rests on a scan of
-    the whole module (tools/tests/test_renaming.py InteriorPointers, on the user's dump), not on anything this
-    proof sees. A recursive call rests on induction over the depth of recursion;
+    renaming.NEAR of the body). That check follows an address only while it stays in registers; one within NEAR
+    of the body may not leave them (stored by any store form, passed to or returned from a call of the function's
+    own entry: refused), so none comes back untracked. Assumed, not checked: an address formed farther than NEAR
+    from the body, and one outside the body passed to another function or returned, stays within the object it
+    names, as compiled code uses one; an absolute address built with movz/movk is not followed, and needs no
+    following, since the module is position-independent and loaded at a base that varies; no exception landing
+    pad in the body, and no pointer into the body held in data; that last rests on a scan of the whole module
+    (tools/tests/test_renaming.py InteriorPointers, on the user's dump), not on anything this proof sees. A
+    recursive call rests on induction over the depth of recursion;
   - the tables' instructions do what the operand-role table says, as tools/tests/test_renaming.py's ROLES and
     PURE_FORMS check form by form.
 Anything else (an indirect jump, a system or exclusive or atomic instruction, an instruction outside the tables, a

@@ -46,11 +46,16 @@ What a pass assumes, beyond the two versions placed at the same address with rel
     (self_references on the original: a call other than to the entry, an `adr`, an `adrp` of its own page, a
     literal load, and any address formed from an `adr`/`adrp` by constant arithmetic that a load or store reaches
     into the body or that is passed on while in it; one formed with a value not known is refused within NEAR of
-    the body, and beyond that taken to stay within the object it names). Assumed, not checked here: no exception
-    landing pad in the body, and no pointer into the body held in data. That assumption rests on a scan of the
-    whole module, re-run by tools/tests/test_renaming.py InteriorPointers on the user's dump (2.1.0: none of its
-    145,813 relocated pointers points into a function's body), not on anything this walk sees; a recursive call
-    rests on induction over the depth of recursion.
+    the body). That check follows an address only while it stays in registers; one within NEAR of the body may
+    not leave them (stored by any store, exclusive or atomic form, passed to or returned from a call of the
+    function's own entry: refused), so none comes back untracked. Assumed, not checked: an address formed
+    farther than NEAR from the body, and one outside the body passed to another function or returned, stays
+    within the object it names, as compiled code uses one; an absolute address built with movz/movk is not
+    followed, and needs no following, since the module is position-independent and loaded at a base that varies
+    (no constant names its code); no exception landing pad in the body, and no pointer into the body held in
+    data. That last rests on a scan of the whole module, re-run by tools/tests/test_renaming.py InteriorPointers
+    on the user's dump (2.1.0: none of its 145,813 relocated pointers points into a function's body), not on
+    anything this walk sees; a recursive call rests on induction over the depth of recursion.
 
 Anything the walk cannot follow (an indirect jump, a pc-relative literal load, a system call, an instruction
 outside the tables below, a reference into the function's own body, an implicit register capstone reports outside
@@ -234,12 +239,22 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
       - a load or store through a constant base with an index, or through a value marked near (or an index that
         is either): the amount added is not known, so any constant within NEAR may reach the body;
       - a constant in the body, or a value marked near, passed on: stored as a value, in an argument register or
-        the target at a call, in a result or preserved register or x30 at a return or tail call.
-    A constant outside the body that is passed on, or used with an index while beyond NEAR, is taken as the
-    address of the object or function it names, used within that object as compiled code uses one (the
-    assumption the modules' docstrings state): a pointer to a neighbouring function passed as a callback is
-    ordinary code. Anything the operand-role table does not follow stops the flow (the proofs refuse that
-    instruction on their own)."""
+        the target at a call, in a result or preserved register or x30 at a return or tail call;
+      - a constant within NEAR of the body (outside it too) that goes where this flow cannot follow it but this
+        function's code may meet it again (review of 2026-12-01, round 6: a constant 8 bytes before the body
+        stored to the stack, loaded back, and offset into the body): written to memory by any store, exclusive
+        store or atomic (every register such an instruction reads beyond its address: the value stored, combined
+        with memory, compared or swapped in), in an argument register at a call of the function's own entry, or
+        at a return or tail call of a function that calls its own entry (what it returns comes back to it).
+        A value loaded from memory is not followed: this rule, with the one above for values marked near, is
+        what keeps every address near the body in registers, where it is followed.
+    A constant outside the body that is passed to another function or returned, or used with an index while beyond
+    NEAR, is taken as the address of the object or function it names, used within that object as compiled code
+    uses one (an assumption, sound for compiler output, that the modules' docstrings state with the others): a
+    pointer to a neighbouring function passed as a callback is ordinary code. Absolute addresses built with
+    movz/movk are not followed: the module is position-independent and loaded at a base that varies, so no such
+    constant names its code. Anything the operand-role table does not follow stops the flow (the proofs refuse
+    that instruction on their own)."""
     from capstone import arm64_const as c
     n = len(insns)
     decoded = []
@@ -333,6 +348,9 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
                 states[j] = new
                 todo.append(j)
 
+    # A function that calls its own entry gets back, from that call, what its returns give.
+    recursive = any(i.mnemonic == "bl" and [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM][-1:] == [base]
+                    for i in insns)
     out = []
     for k in sorted(states):
         st, i, ins = states[k], insns[k], decoded[k]
@@ -353,19 +371,29 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
                 out.append(f"{where}: a load or store at an address formed from adr/adrp and a value not known, "
                            f"near the function's own body")
                 continue
-        passed = []
-        if m.startswith("st") and ins.mem:
-            passed = [p[0] for _, _, p in ins.values]
+        # `strict`: where the value goes is out of this flow's sight but may come back to this function's own
+        # code (memory it may load again; its own entry, called), so a constant within NEAR is refused too, not
+        # only one in the body (review of 2026-12-01, round 6: a constant 8 bytes before the body stored to the
+        # stack, loaded back untracked and offset into the body).
+        passed, strict = [], False
+        if (m.startswith("st") and ins.mem) or ATOMIC.match(m):
+            # every register a store, exclusive store or atomic reads beyond its address: the value written, the
+            # value combined with memory (`ldadd`, `stset`), compared (`cas`) or swapped in (`swp`)
+            passed, strict = [p[0] for p in ins.reg_uses], True
         elif m in ("bl", "blr"):
             passed = list(ARGS) + [a for a, _ in ins.uses]
+            imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
+            strict = m == "bl" and bool(imm) and imm[-1] == base
         elif m == "ret" or (m == "b" and not succs(k)):
             passed = list(ARGS if m == "b" else RESULTS_ALL) + sorted(PRESERVED) + [("x", 30)]
+            strict = recursive
         for r in passed:
             v = st.get(r)
-            if v is not None and ((v[0] == "c" and base <= v[1] < end) or (v[0] == "d" and v[1])):
-                out.append(f"{where}: {_name(r)} holds " + ("the address of a place in the function's own body"
-                           if v[0] == "c" else "an address formed from adr/adrp near the function's own body")
-                           + ", passed on")
+            if v is not None and ((v[0] == "c" and (base <= v[1] < end or (strict and near(v))))
+                                  or (v[0] == "d" and v[1])):
+                out.append(f"{where}: {_name(r)} holds " + (
+                    "the address of a place in the function's own body" if v[0] == "c" and base <= v[1] < end
+                    else "an address formed from adr/adrp near the function's own body") + ", passed on")
                 break
     return out
 
@@ -406,6 +434,7 @@ class _Insn:
         self.defs: list = []
         self.mem: list = []   # (base pair, index pair or None, disp) per memory operand
         self.values: list = []  # (operand position, register name in the original, pair) of a store's sources
+        self.reg_uses: list = []  # the pairs read as register operands (not as a memory base or index)
         self.post = None        # a post-index write-back's amount
         self.post_reg = False   # a post-index write-back by a register (`ld1 {v0.16b}, [x0], x2`): no constant
         self.regs_a: list[str] = []
@@ -450,6 +479,7 @@ class _Insn:
                     self.frame_src.add(ra)
                 if role in ("use", "usedef"):
                     self.uses.append((ra, rb))
+                    self.reg_uses.append((ra, rb))
                 if role in ("def", "usedef"):
                     self.defs.append((ra, rb))
                 if a.mnemonic.startswith("st") and role == "use" and not seen_mem:
@@ -572,9 +602,13 @@ def _prove(orig, ours, relocated, results, args, call_args=None, base=0) -> bool
             raise NoProof(f"+{ins.off:#x}: {ins.mnemonic}, a system call: what it reads and writes is not known")
         if not understood(ins.mnemonic, ins.raw.op_str):
             raise NoProof(f"+{ins.off:#x}: {ins.mnemonic}, an instruction the walk does not model")
-    # (the original's references into itself; ours makes the same ones: its words that no relocation fills are
-    # the original's, operand for operand, and a relocated one names the original's target, which the caller
-    # checks)
+    # (the original's references into itself only; ours makes the same ones: its words that no relocation fills
+    # are the original's, operand for operand (_Insn requires equal immediates and offsets), and a relocated one
+    # names the original's target, which the caller checks, so an adr/adrp a relocation fills forms the
+    # original's address once linked. Running it on the original alone is enough only while both stay so: the
+    # walk requires identical immediates outside relocated words, and relocation cannot make an adr/adrp form
+    # another address than the original's. Should either change, run self_references on ours too, as
+    # tools/dread/symbolic.py does.)
     refs = self_references(orig, base)
     if refs:
         raise NoProof(f"self-reference: {refs[0]}")
