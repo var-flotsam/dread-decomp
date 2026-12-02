@@ -55,14 +55,10 @@ void fn_710021e874(UnkRefObj_7100f00f4c* obj) {
     fn_7100066918(&self->command_lock);
     fn_7100066918(&self->lock);
     fn_7100066918(&self->listener_lock);
-    u32* first;
     self->commands.vtable = g_unk_7101a204c0 + 2;
     for (u32* it = self->commands.read; it != self->commands.write;) {
-        u32* limit = first + 64;
-        first = self->commands.entries;
         ++it;
-        if (it == limit)
-            it = first;
+        it = it == self->commands.entries + 64 ? self->commands.entries : it;
     }
     self->commands.read = self->commands.entries;
     self->commands.write = self->commands.entries;

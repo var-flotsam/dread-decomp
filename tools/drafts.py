@@ -53,7 +53,8 @@ NON_MATCHING(minor) function that has no row; it only counts it as not done).
 Usage:
   python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT] [--replace] [--remove]
   python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
-  python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
+  python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write] [--verdicts JSON ...]
+  (every command that compiles takes --compile-timeout SECONDS before it, default 60: tools/dread/limited.py)
   python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
   python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 Needs the dump, but for absorb and build-check; promote needs what tools/equiv_test.py needs for a draft that does not match.
@@ -73,6 +74,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from dread import limited  # noqa: E402
+
 INDEX = ROOT / "drafts" / "INDEX.csv"
 OUT = ROOT / "build" / "drafts"
 FIELDS = ["address", "size", "file", "difference", "similarity", "differing_instructions", "from", "note"]
@@ -84,6 +88,7 @@ MINOR_NOTE = ("// NON_MATCHING(minor): the same instructions in another order or
 FUNCTIONAL_NOTE = ("// NON_MATCHING(functional): {difference} differ from the original; behaves the same on every "
                    "input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.")
 INCLUDE = re.compile(r'^(\s*#\s*include\s+")([^"]+)(")', re.M)
+STALE = "a verdict of other code"   # promote --verdicts: a verdict whose digest is not the draft's code now
 _state: dict = {}
 
 
@@ -138,11 +143,15 @@ def read_index() -> list[dict]:
 
 
 def write_index(rows: list[dict]) -> None:
+    """Written beside the index, then put in its place: an interruption leaves the old index whole, never a
+    truncated one."""
     rows = sorted(rows, key=lambda r: int(r["address"], 16))
-    with INDEX.open("w", newline="", encoding="utf-8") as fh:
+    tmp = INDEX.with_name(INDEX.name + ".tmp")
+    with tmp.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    os.replace(tmp, INDEX)
 
 
 def short(text: str, n: int = 150) -> str:
@@ -175,7 +184,13 @@ def functions(src: Path) -> list[dict] | str:
     asmdiff, check = _state["asmdiff"], _state["check"]
     obj = OUT / "obj" / (re.sub(r"\W+", "_", src.resolve().relative_to(ROOT).as_posix()) + ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(_state["buildcfg"].cxx_command(src, obj), capture_output=True, text=True)
+    timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    try:
+        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, text=True)
+    except subprocess.TimeoutExpired:   # the tree is killed; the draft counts as not building
+        return limited.timed_out_text(timeout)
+    except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
+        return short(str(e))
     if r.returncode != 0:
         errors = [line for line in r.stderr.splitlines() if "error" in line]
         return short((errors or r.stderr.splitlines() or ["no output"])[0])
@@ -197,7 +212,34 @@ def functions(src: Path) -> list[dict] | str:
             difference = KINDS.get(kind, kind)
         out.append({"address": res.address, "name": names.get(res.symbol, res.symbol).split("::")[-1],
                     "difference": difference, "similarity": f"{res.score * 100:.1f}",
-                    "differing": str(len(res.diff_insns)), "code": code_digest(by_symbol[res.symbol])})
+                    "differing": str(len(res.diff_insns)), "code": code_digest(by_symbol[res.symbol]),
+                    "verdict_digests": verdict_digests(by_symbol[res.symbol])})
+    return out
+
+
+def verdict_digests(f) -> tuple[str, ...]:
+    """The digests a verdict of tools/equiv_test.py for this code carries (its `digest`, either format): what
+    promote --verdicts matches a verdict of a file with, besides the address."""
+    import equiv_test
+    return equiv_test.digests(f.code, f.relocs)
+
+
+def file_verdicts(paths: list[Path], state: dict) -> dict[int, tuple[str, str]]:
+    """promote --verdicts: address -> (verdict, detail) from tools/equiv_test.py --json files, each taken only when
+    its digest is one of the code the draft compiles to now (`state`: file -> functions()); a verdict of other code
+    (the draft changed since, or the address is another file's) is "a verdict of other code"."""
+    now = {x["address"]: x.get("verdict_digests", ()) for found in state.values() if not isinstance(found, str)
+           for x in found}
+    out = {}
+    for f in paths:
+        for o in json.loads(f.read_text(encoding="utf-8")):
+            if not o.get("address"):
+                continue
+            address = int(o["address"], 16)
+            if o.get("digest") and o["digest"] in now.get(address, ()):
+                out[address] = (o["verdict"], o.get("detail", ""))
+            elif address not in out:
+                out[address] = (STALE, "its digest is not of the code the draft compiles to now")
     return out
 
 
@@ -425,9 +467,8 @@ def cmd_promote(args) -> int:
     need = [ROOT / f for f, found in state.items() if not isinstance(found, str) and not twice[f]
             and (loose or all(x["difference"] in ("match", REGISTERS) for x in found))
             and any(x["difference"] != "match" for x in found)]
-    if args.verdicts:  # a run of tools/equiv_test.py --json made beforehand (in parallel parts, say)
-        judged = {int(o["address"], 16): (o["verdict"], o.get("detail", ""))
-                  for f in args.verdicts for o in json.loads(f.read_text(encoding="utf-8")) if o.get("address")}
+    if args.verdicts:  # a run of tools/equiv_test.py --json made beforehand: by address and digest
+        judged = file_verdicts(args.verdicts, state)
     else:
         judged = verdicts(args.version, need, loose) if need else {}
 
@@ -748,7 +789,11 @@ def build_errors(root: Path, files: list[str], jobs: int,
             return rel, short(str(e), 300)
         if deps is not None:
             cmd += ["-MD", "-MF", "-", "-MT", "draft"]  # with -fsyntax-only the list is all stdout has
-        r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+        try:
+            r = limited.run(cmd, timeout, cwd=root, text=True, encoding="utf-8", errors="replace")
+        except subprocess.TimeoutExpired:
+            return rel, limited.timed_out_text(timeout)
         if r.returncode != 0:
             return rel, first_error(r.stderr, [root, ROOT])
         if deps is not None:
@@ -930,6 +975,9 @@ def cmd_build_check(args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", help="the dump's version (every command but absorb)")
+    ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT,
+                    help="seconds one compile may take before its process tree is killed and the draft counts as "
+                         f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
     sub = ap.add_subparsers(dest="command", required=True)
     a = sub.add_parser("add", help="file a source as the draft of one function")
     a.add_argument("file", type=Path)
@@ -947,8 +995,8 @@ def main() -> int:
     p.add_argument("files", nargs="+", type=Path)
     p.add_argument("--write", action="store_true", help="keep the moves and write the reasons of the held ones")
     p.add_argument("--verdicts", type=Path, nargs="+", metavar="JSON",
-                   help="take the verdicts from these tools/equiv_test.py --json files instead of running it; they "
-                        "must be of the files as they are now")
+                   help="take the verdicts from these tools/equiv_test.py --json files instead of running it; a "
+                        "verdict counts only when its digest is of the code the draft compiles to now")
     p.add_argument("--functional", action="store_true",
                    help="also move functions of any difference that tools/equiv_test.py --any-kind says behave")
     p.add_argument("--jobs", type=int, default=8, help="compiles at once when the drafts are first graded")
@@ -965,6 +1013,7 @@ def main() -> int:
     c.add_argument("--json", type=Path, metavar="OUT", help="write the result (every draft's first error) here")
     c.add_argument("--summary", metavar="FILE", help="append the report as Markdown (CI: $GITHUB_STEP_SUMMARY)")
     args = ap.parse_args()
+    _state["compile_timeout"] = args.compile_timeout
     os.chdir(ROOT)
     if args.command in ("absorb", "build-check"):
         sys.path.insert(0, str(ROOT / "tools"))

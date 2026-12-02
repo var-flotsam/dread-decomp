@@ -39,9 +39,6 @@ static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollecti
     }
 }
 
-// NON_MATCHING(minor): the original keeps the index and a 57-bit masked copy of it (as from an
-// element offset divided by the size) in separate registers.
-
 // The End of an array of words.
 using UnkWordIter = base::UnkCollectionIter<u32>;
 

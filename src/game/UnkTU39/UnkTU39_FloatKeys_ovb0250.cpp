@@ -148,7 +148,7 @@ void fn_71000312c4(void* list, const void* key_ptr) {
             break;
     }
     if (node) {
-        UnkKeyNode_b0250_ovb0250* prev;
+        UnkKeyNode_b0250_ovb0250* prev = nullptr;
         UnkKeyNode_b0250_ovb0250* last = nullptr;
         UnkKeyNode_b0250_ovb0250* walk = first;
         bool removed = false;

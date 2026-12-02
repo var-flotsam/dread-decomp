@@ -134,8 +134,18 @@ def insert(journal: str, entries: list[str], through: str) -> str:
     if not MARKER.search(journal):
         raise SystemExit("journal_sync: no '<!-- journal_sync: through <sha> -->' marker in docs/JOURNAL.md")
     journal = MARKER.sub(marker, journal, count=1)
-    anchor = marker + "\n\n"
-    return journal.replace(anchor, anchor + "".join(e + "\n\n" for e in entries), 1)
+    block = "".join(e + "\n\n" for e in entries)
+    pos = MARKER.search(journal).end()
+    rest = journal[pos:]
+    if rest.startswith("\n\n"):
+        out = journal[:pos] + "\n\n" + block + rest[2:]
+    elif rest.startswith("\n"):  # no blank line after the marker: insert after its line anyway
+        out = journal[:pos] + "\n" + block + rest[1:]
+    else:  # end of file, or text on the marker's own line
+        out = journal[:pos] + "\n\n" + block + rest
+    if entries and block not in out:
+        raise SystemExit("journal_sync: nothing was inserted although there were descriptions to add")
+    return out
 
 
 def utf8_output(*streams) -> None:

@@ -418,7 +418,7 @@ u64 fn_71002a6bdc(u32 kind) {
     case 19:
         return StringCrc64("presetc", 7);
     default:
-        return ~0ul;
+        return ~u64(0);
     }
 }
 

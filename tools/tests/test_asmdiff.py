@@ -97,6 +97,36 @@ ADD_W0, ADD_W1 = 0x11000400, 0x11000421
 
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
+class SymbolAddress(unittest.TestCase):
+    """A compiled function maps to an address only through an fn_<addr> that is a whole identifier of its
+    symbol, or a whole template-argument tag ending in _fn_<addr> (review, 2026-12-01)."""
+
+    def test_the_functions_own_name_in_any_scope(self):
+        self.assertEqual(asmdiff.symbol_address("_Z13fn_710021e874P20UnkRefObj_7100f00f4c"), 0x710021e874)
+        self.assertEqual(asmdiff.symbol_address("_ZNK14UnkStruct_0x1813fn_71001106ccERK7UnkVec2"), 0x71001106cc)
+        self.assertEqual(asmdiff.symbol_address("fn_7100000100"), 0x7100000100)   # extern "C"
+
+    def test_a_template_argument_tag(self):
+        self.assertEqual(asmdiff.symbol_address(
+            "_ZN4base10reflection6CClassC2I21UnkRefl_fn_71000f56d4EERKNS_6global6CStrIdEPKS1_PFvPS1_ESC_PT_"),
+            0x71000f56d4)
+        self.assertEqual(asmdiff.symbol_address(
+            "_ZN4base10refl_BeginI13UnkCloneOwnerI22UnkClone_fn_71002ba12c14UnkCloneObjectEEEvPKNS_6global10"
+            "CRntVectorIT_EEPNS_17UnkCollectionIterIS7_jEE"), 0x71002ba12c)
+
+    def test_a_longer_identifier_names_no_address(self):
+        for symbol in ("_Z20fn_7100000000_helperv", "_Z14fn_71000000001v", "_Z15Myfn_7100000000v",
+                       "fn_7100000000_helper", "my_fn_7100000000"):
+            self.assertIsNone(asmdiff.symbol_address(symbol), symbol)
+
+    def test_a_free_function_named_as_a_tag_names_no_address(self):
+        self.assertIsNone(asmdiff.symbol_address("_Z17Unk_fn_7100000000v"))
+
+    def test_a_class_named_for_its_constructor(self):
+        self.assertEqual(asmdiff.symbol_address("_ZN17Unk_fn_710037415cC2Ev"), 0x710037415c)
+
+
+@unittest.skipIf(asmdiff is None, "pyelftools not installed")
 class ClassifyTest(unittest.TestCase):
     """asmdiff.classify on hand-assembled instruction words (no game data, no compiler)."""
 

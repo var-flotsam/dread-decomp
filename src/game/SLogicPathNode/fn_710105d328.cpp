@@ -111,10 +111,6 @@ static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* a
     return Done();
 }
 
-// NON_MATCHING(minor): the original addresses the moved records from the next one (and loads
-// the vtable later); one instruction shorter here.
-// NON_MATCHING(minor): as fn_7100c07f58.
-
 struct UnkInsertTarget;
 
 UnkSetStatus fn_710105d328(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {

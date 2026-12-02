@@ -149,6 +149,8 @@ void fn_7101215088(UnkAtkMgr_b0148* self) {
 // Entry idx: the slot array's, or (when the manager is not in its fixed mode) the idx-th node of the
 // list, found under the lock.
 static inline u8* SlotOrNode(UnkAtkSlotMgr_b0148* self, s32 idx) {
+    // Declared unset in the original as well (an initial value costs it a store it lacks); never read unset:
+    // useSlot stays true until result is set.
     u8* result;
     bool useSlot = true;
     if (!self->field_0x951) {

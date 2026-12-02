@@ -1,6 +1,7 @@
 #pragma once
 
 // One object that 2 files viewed in part (fn_710119ce68 is declared with it in both; both views are 0x20 bytes). Names and layouts are placeholders.
+#include "base/global/timeline/CEvent.h"  // fn_7100066a50, fn_7100066cac, fn_7100066e44
 #include "types.h"
 
 struct UnkLanguageText {

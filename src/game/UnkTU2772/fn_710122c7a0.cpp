@@ -26,7 +26,7 @@ void fn_710122ac08(UnkAtkPool_l22c7a0* pool, u8* memory, u64 size, u64 element_s
 void fn_710122c7a0(UnkAtkPools_l22c7a0* self, u8* base, u64 size, s32 count, u64* param) {
     if (self->ready)
         return;
-    u64 element_size = (fn_710120f124(param) + 3) & ~3UL;
+    u64 element_size = (fn_710120f124(param) + 3) & ~u64(3);
     self->element_size = element_size;
     u64 header = element_size ? sizeof(UnkAtkPool_l22c7a0) : 0;
     u64 pool_bytes = element_size ? (s64)count * 3 * 8 : 0;
