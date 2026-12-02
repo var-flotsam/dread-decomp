@@ -694,8 +694,12 @@ class Requests(unittest.TestCase):
         self.assertEqual(reqs[0]["params"]["system"][0]["cache_control"], {"type": "ephemeral", "ttl": "1h"})
         reqs5, _ = self.build(A, B, ttl="5m")
         self.assertEqual(reqs5[0]["params"]["system"][0]["cache_control"], {"type": "ephemeral"})
-        # a 1-hour write is estimated at its own price
-        self.assertGreater(nb.estimate(reqs, None, "1h")["worst_dollars"], nb.estimate(reqs5, None, "5m")["worst_dollars"])
+        # a 1-hour write is estimated at its own price (at the dearest model's rates: the cheap default's
+        # difference rounds away on requests this small)
+        dear, _ = self.build(A, B, model="claude-fable-5-2")
+        dear5, _ = self.build(A, B, ttl="5m", model="claude-fable-5-2")
+        self.assertGreater(nb.estimate(dear, None, "1h")["worst_dollars"],
+                           nb.estimate(dear5, None, "5m")["worst_dollars"])
         many = {0x7100100000 + 8 * i for i in range(12)}
         self.listing._refs[A] = {"calls": set(), "imports": set(), "globals": many}
         self.assertEqual(self.build(A)[0][0]["params"]["max_tokens"], fd.max_tokens_for_size(300, 4, refs=12))

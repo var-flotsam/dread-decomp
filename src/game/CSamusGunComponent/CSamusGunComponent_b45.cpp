@@ -8,8 +8,10 @@ struct UnkSamusGun_b45a2 {
 };
 
 bool fn_710085aa34(UnkSamusGun_b45a2* self, u32 kind) {
-    if (!self->field_0x340)
-        return false;
-    asm("");  // keeps the early return a branch, as in the original
-    return kind < 2 || kind == 6;
+    if (self->field_0x340) {
+        if (kind < 2)
+            return true;
+        return kind == 6;
+    }
+    return false;
 }
