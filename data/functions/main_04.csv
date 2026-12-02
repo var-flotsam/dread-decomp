@@ -271,7 +271,7 @@ address,size,name,name_source,subsystem,status
 0x7100414070,240,fn_7100414070,unknown,game/characters?,O
 0x7100414160,8,fn_7100414160,unknown,game/characters?,O
 0x7100414168,8,fn_7100414168,unknown,game/characters?,O
-0x7100414170,256,fn_7100414170,unknown,game/characters?,m
+0x7100414170,256,fn_7100414170,unknown,game/characters?,O
 0x7100414270,412,CCharClassAIComponent_GetRandomFleshImpactSound,inferred,game/characters?,O
 0x710041440c,412,CCharClassAIComponent_GetRandomShieldImpactSoundPath,inferred,game/characters?,O
 0x71004145a8,268,fn_71004145a8,unknown,game/characters?,O
@@ -1149,7 +1149,7 @@ address,size,name,name_source,subsystem,status
 0x71004367c0,500,fn_71004367c0,unknown,game/ai?,U
 0x71004369b4,432,CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition,inferred,game/ai?,O
 0x7100436b64,24,fn_7100436b64,unknown,game/ai?,O
-0x7100436b7c,260,fn_7100436b7c,unknown,game/ai?,m
+0x7100436b7c,260,fn_7100436b7c,unknown,game/ai?,O
 0x7100436c80,376,fn_7100436c80,unknown,game/ai?,U
 0x7100436df8,28,fn_7100436df8,unknown,game/ai?,O
 0x7100436e14,36,fn_7100436e14,unknown,game/ai?,O

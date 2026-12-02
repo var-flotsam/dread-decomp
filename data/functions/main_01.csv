@@ -2393,7 +2393,7 @@ address,size,name,name_source,subsystem,status
 0x7100159ce0,684,fn_7100159ce0,unknown,unknown,O
 0x7100159f90,244,DrawIndexedFromCurrentState,inferred,unknown,O
 0x710015a090,80,fn_710015a090,unknown,unknown,O
-0x710015a0e0,372,fn_710015a0e0,unknown,unknown,m
+0x710015a0e0,372,fn_710015a0e0,unknown,unknown,O
 0x710015a260,384,fn_710015a260,unknown,unknown,m
 0x710015a3e0,276,fn_710015a3e0,unknown,msapi?,O
 0x710015a500,380,fn_710015a500,unknown,msapi?,O
@@ -3252,7 +3252,7 @@ address,size,name,name_source,subsystem,status
 0x710019ab0c,736,fn_710019ab0c,unknown,unknown,O
 0x710019adec,192,fn_710019adec,unknown,unknown,O
 0x710019aeac,728,fn_710019aeac,unknown,engine/reflection?,U
-0x710019b184,384,fn_710019b184,unknown,engine/reflection?,m
+0x710019b184,384,fn_710019b184,unknown,engine/reflection?,O
 0x710019b304,560,fn_710019b304,unknown,engine/reflection?,U
 0x710019b534,32,fn_710019b534,unknown,unknown,O
 0x710019b560,140,fn_710019b560,unknown,unknown,O

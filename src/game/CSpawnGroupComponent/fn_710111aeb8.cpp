@@ -39,7 +39,6 @@ static inline void AssignSlot(Unk0_710111aeb8& dst, const Unk0_710111aeb8& src) 
 }
 
 // Removes the handles whose target is gone from the list at +0x40.
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710111aeb8(UnkSpawnGroupList_ovb0065* self) {
     auto* list = reinterpret_cast<UnkSpawnGroupList_710111aeb8*>(self);
     u32 count = list->field_0x48;
@@ -47,7 +46,7 @@ void fn_710111aeb8(UnkSpawnGroupList_ovb0065* self) {
         return;
     Unk0_710111aeb8* data = list->field_0x40;
     Unk0_710111aeb8* it = data;
-    while (it != data + count) {
+    while (data + count != it) {
         Unk2_710111aeb8* h = it->field_0x0;
         if (h && h->field_0x10) {
             ++it;

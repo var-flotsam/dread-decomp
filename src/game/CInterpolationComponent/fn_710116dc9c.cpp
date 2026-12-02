@@ -35,13 +35,12 @@ static const UnkStep_l16dc9c kStartStep = {1, 1.0f};
 static const UnkCounts_l16dc9c kStartRepeat = {1, 1};
 static const UnkRange_l16dc9c kStartRange = {1.0f, -1.0f};
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710116dc9c(UnkInterpolationComponent_l16dc9c* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
-    self->field_0x58 = 0;
     self->field_0x5c = kStartCounts;
+    self->field_0x58 = 0;
     self->field_0x74 = kStartRange;
     self->field_0x6c = kStartRepeat;
-    self->field_0x88 = nullptr;
     self->field_0x64 = kStartStep;
+    self->field_0x88 = nullptr;
 }

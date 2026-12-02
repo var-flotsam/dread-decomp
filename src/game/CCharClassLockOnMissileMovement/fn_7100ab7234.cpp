@@ -35,7 +35,6 @@ struct UnkLockOnMissileMovement_lab7234 {
     f32 speed;  // 0x674
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100ab7234(UnkLockOnMissileMovement_lab7234* self, f32 dt) {
     f32 step = !(dt <= 0.0f) ? (!(dt >= 0.016f) ? dt : 0.016f) : 0.0f;
     if (self->held) {
@@ -43,9 +42,9 @@ void fn_7100ab7234(UnkLockOnMissileMovement_lab7234* self, f32 dt) {
             if (fn_710117ae38(animation, 0xcc49865919da8c93, false))
                 return;
     } else {
-        f32 t = step + self->time;
         f32 start = self->ease_start;
         f32 end = self->ease_end;
+        f32 t = step + self->time;
         f32 from = self->speed_from;
         f32 to = self->speed_to;
         self->time = t;

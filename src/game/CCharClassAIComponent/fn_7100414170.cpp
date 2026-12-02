@@ -48,13 +48,12 @@ static inline UnkVec3f Forward(UnkPickActor_l414170* actor) {
     return forward;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 const UnkYamplotPick_b67a4* fn_7100414170(void* self_, void* actor_, void* target_, void* out_) {
-    UnkPickAI_l414170* self = static_cast<UnkPickAI_l414170*>(self_);
-    UnkPickActor_l414170* actor = static_cast<UnkPickActor_l414170*>(actor_);
     UnkPickActor_l414170* target = static_cast<UnkPickActor_l414170*>(target_);
+    UnkPickActor_l414170* actor = static_cast<UnkPickActor_l414170*>(actor_);
     bool* first = static_cast<bool*>(out_);
-    if (!target || !actor || self->id_b.data == &g_string_pool->empty) {
+    UnkPickAI_l414170* self = static_cast<UnkPickAI_l414170*>(self_);
+    if (self->id_b.data == &g_string_pool->empty || (0 == actor || !target)) {
         *first = true;
         return reinterpret_cast<const UnkYamplotPick_b67a4*>(&self->id_a);
     }

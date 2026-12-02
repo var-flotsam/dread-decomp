@@ -39,7 +39,6 @@ struct UnkVulkranChase_71006d7d80 {
     f32 field_0x60;  // 0x60
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71006d7d80(UnkVulkranChaseAction* self_, f32 dt) {
     UnkVulkranChase_71006d7d80* self = reinterpret_cast<UnkVulkranChase_71006d7d80*>(self_);
     if (!self->field_0x5a)
@@ -73,7 +72,7 @@ bool fn_71006d7d80(UnkVulkranChaseAction* self_, f32 dt) {
         }
     } else if (self->field_0x5c > 0.001f) {
         self->field_0x5c -= dt;
-        if ((self->field_0x5c < 0.001f || target->field_0x14f8 >= anims->field_0x6d0) && anims->field_0x6bc > 0.001f) {
+        if ((target->field_0x14f8 >= anims->field_0x6d0 || self->field_0x5c < 0.001f) && anims->field_0x6bc > 0.001f) {
             fn_71006dcaa4(reinterpret_cast<UnkVulkranAIComponent*>(target), true);
             fn_71006dcc90(reinterpret_cast<UnkVulkranTimeline_b59a4*>(self->field_0x30));
             f32 delay;

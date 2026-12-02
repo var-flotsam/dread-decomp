@@ -12,12 +12,11 @@ struct UnkTargetComponent_l181cd8 {
     WeakHandle* player;  // 0x40
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7101181cd8(UnkTargetComponent_l181cd8* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (!player)
         return;
-    if (!self->player || reinterpret_cast<UnkPlayer*>(self->player->target) != player)
+    if (!self->player || player != reinterpret_cast<UnkPlayer*>(self->player->target))
         AssignRef(&self->player, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(player)));
 }

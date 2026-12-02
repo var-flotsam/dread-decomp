@@ -3,9 +3,8 @@
 #include "game/UnkTU177.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers.
 void fn_710015a0e0(u32 value) {
-    bool on = value & 1;
+    u8 on = value & 1;
     if (g_unk_7101a1d7d9 == on)
         return;
     g_unk_7101a1d7c5 = true;

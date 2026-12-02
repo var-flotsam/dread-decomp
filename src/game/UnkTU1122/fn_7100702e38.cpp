@@ -27,7 +27,6 @@ struct UnkObject_l702e38 {
 };
 static_assert(__builtin_offsetof(UnkObject_l702e38, field_0xe9) == 0xe9, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100702e38(UnkObject_l702e38* self, u32 id) {
     fn_7100703814(reinterpret_cast<UnkUnit1124Object*>(self), id);
     void** vtable = g_unk_7101a6bc28 + 2;
@@ -35,9 +34,9 @@ void fn_7100702e38(UnkObject_l702e38* self, u32 id) {
     self->field_0xcc = 0;
     self->field_0xe0 = 0;
     self->field_0xd0 = 0;
-    self->field_0xd8 = 0;
     self->vtable = vtable;
     self->field_0xb0 = sub_vtable;
+    self->field_0xd8 = 0;
     self->field_0xb8 = UnkCleared_l702e38();
     self->field_0xe9 = 0;
     self->field_0xe4 = 6;

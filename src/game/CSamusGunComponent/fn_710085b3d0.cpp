@@ -141,7 +141,6 @@ static inline f32 PushSpeed(UnkReflected_l85b3d0* ai) {
     return 1300.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710085b3d0(UnkSamusGun_l85b3d0* self, UnkActor_l85b3d0* other, const s32* kind, void* contact) {
     bool blocked = *kind == 2 ? true : fn_71005012bc(reinterpret_cast<UnkDoorLifeOwner_b56*>(other)) != nullptr;
     if (UnkReflected_l85b3d0* ai = other->ai)
@@ -172,7 +171,7 @@ void fn_710085b3d0(UnkSamusGun_l85b3d0* self, UnkActor_l85b3d0* other, const s32
         if (charClass && IsA<fn_7100408b2c>(charClass))
             pushable = charClass->field_0x4d5;
     }
-    if (!(alive || pushable) || other->field_0x230)
+    if (other->field_0x230 || !(alive || pushable))
         return;
 
     UnkDamageRequest_l85b3d0 request;

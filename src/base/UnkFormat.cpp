@@ -7,11 +7,9 @@
 
 #include "base/UnkFormat.h"
 
-// NON_MATCHING(minor): the original copies the va_list's four words to its frame before the size test;
-// same behaviour.
 s32 fn_710007ba20(char* out, s32 size, const char* format, va_list args) {
     s32 n = 0;
-    if (size > 0 && out && format) {
+    if (format && (out && size >= 1)) {
         n = vsnprintf(out, size, format, args);
         if (n < 0) {
             out[size - 1] = 0;

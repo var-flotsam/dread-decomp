@@ -80,7 +80,6 @@ struct UnkSecondaryGunArg_l85c958 {
     bool flag;  // 0x4
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c958* arg) {
     CStrId source(g_empty_str_id);
     UnkTrackQuery query;
@@ -120,9 +119,9 @@ void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c9
                         pool = fn_710009d50c(component->refl_GetDynamicClass(), fn_71008fb79c())
                                    ? reinterpret_cast<UnkSecondaryGunLavaPool_l85c958*>(component)
                                    : nullptr;
+                    CVector2D point;
                     if (pool->frozen)
                         continue;
-                    CVector2D point;
                     fn_710007b430(&point, &pos);
                     if (fn_7100a47e00(reinterpret_cast<UnkMagmaArea_b50*>(pool), &point)) {
                         inLava = true;

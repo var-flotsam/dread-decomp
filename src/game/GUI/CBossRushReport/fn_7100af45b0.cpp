@@ -11,7 +11,6 @@ using UnkText = UnkWideStr_0x20;  // the GUI's name for it (src/game_s7/UnkGuiS7
 
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers.
 UnkText fn_7100af45b0(s32 seconds, bool showPlus) {
     UnkWideStr_0x20 result;
     UnkHms hms;
@@ -19,9 +18,9 @@ UnkText fn_7100af45b0(s32 seconds, bool showPlus) {
     s32 v = seconds < 359999 ? seconds : 359999;
     v = v > -359999 ? v : -359999;
     const char* sign = showPlus ? "+" : g_empty_text;
+    fn_7100081040(v < 0 ? -v : v, &hms);
     if (v < 0)
         sign = "-";
-    fn_7100081040(v < 0 ? -v : v, &hms);
     sprintf(buf, "%s%02u:%02u:%02u", sign, hms.hours, hms.minutes, hms.seconds);
     fn_7100066b38(&result, buf);
     return result;

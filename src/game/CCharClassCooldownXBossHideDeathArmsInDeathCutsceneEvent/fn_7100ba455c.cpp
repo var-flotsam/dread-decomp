@@ -58,7 +58,6 @@ static inline void sendPartId(UnkFlagTarget* target, const UnkPart_7100ba455c* p
     fn_7101172780(target, reinterpret_cast<const char*>(&id));
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100ba455c(void* self, UnkArgs_7100ba455c* args) {
     UnkFlagTarget* target = args->field_0x0->field_0x228;
     for (Unk4_7100ba455c* node = reinterpret_cast<UnkMgr_7100ba455c*>(g_unk_7101d47310)->field_0x2638; node;
@@ -69,7 +68,7 @@ void fn_7100ba455c(void* self, UnkArgs_7100ba455c* args) {
         Unk2_7100ba455c* it = arms->field_0x15658;
         Unk2_7100ba455c* end = it + arms->field_0x15668;
         for (; it != end; ++it) {
-            if ((!it->field_0x30 || !it->field_0x30->field_0x10) && !it->field_0x38) {
+            if ((it->field_0x30 == 0 || !it->field_0x30->field_0x10) && !it->field_0x38) {
                 sendPartId(target, it->field_0x18);
                 sendPartId(target, it->field_0x20);
                 sendPartId(target, it->field_0x28);
