@@ -20,7 +20,8 @@ when the list is empty.
 | Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. **Applied in #856 (2026-12-02):** verdicts `proved` (detail names `walk` or `symbolic`) and `tested` replace `pass`; both proofs run by default, with the emulator test as a cross-check that a proof never overrides; rules version 6, every row re-judged. The one contradiction it found (0x7100d55920) was the emulator test's fault, fixed in #858 (rules 7, every row re-judged). The proved drafts are promoted (B4, #860; item 7). Rehashing digests (#798) is unaffected: it judges nothing |
 | S4, deny rules that depend on argument order | **Done in #849 (2026-12-02):** contains-style deny rules for the Bash and PowerShell tools and a PreToolUse hook, `tools/hooks/bash_guard.py`, that reads the whole command; a convenience against mistakes, not a security boundary (`docs/maintaining.md`) |
 | The effort sweep | **Done in #853 (2026-12-02):** 12 functions at low, medium and high effort; medium kept the most, and 7 of 12 high requests were cut off at `max_tokens`. `match_batch.py` now defaults to medium and reports truncation |
-| The batch tools' default model | **Open** (owner question, not answered) |
+| The batch tools' default model | **Decided and done in #875 (2026-12-02):** owner: not Fable. `match_batch.py` defaults to `claude-opus-5-5`. On the same 12 clean-pool functions (K=4, medium effort) Fable 5.2 kept 3 for $0.81, Opus 5.5 kept 3 for $0.29, Sonnet 5.5 kept 1 for $0.09; `--model` still takes the others |
+| Recording any-kind passes as functional; the emulator test's rules D and H | **Approved and done (owner, 2026-12-02):** the 71 rules-8 passes are recorded and marked functional (#874); rules D and H are implemented as RULES 9 (#876). Classes B, G and J stay strict |
 
 ## Order of work
 
@@ -183,7 +184,8 @@ when the list is empty.
     reason (five aliases of the vendored sort; one empty body after an initializer list). Caveat kept: the
     alias write-back was not exercised, and for the alias case it would leave the note above the alias
     declaration.
-  - (g) The batch tools' default model is an open owner question (table above).
+  - (g) **Decided (owner, 2026-12-02) and done in #875:** the batch tools' default model is `claude-opus-5-5`
+    (table above).
   - (h) The 338 minor functions with no verdict row have no registers-or-order difference (by kind:
     operations 183, control 110, conditions 24, calls 21), so they cannot reach `proved` under today's rules.
     **Tools done in #865** (`--shard` with `--minor`, a `.jsonl` written as verdicts are reached, `--resume`).
@@ -214,12 +216,28 @@ when the list is empty.
     - J. inputs C++ rules out (a bool holding a byte other than 0 or 1) and a helper the original inlines
       where ours calls it.
 
-    State: A, C, E, F, I, and the two parsing gaps behind about 40 "not judged" results (address-named
-    aliases of template and sort instances the tool could not find in the IR; sort instances defined under a
-    mangled name) are in pull request #872, open. B, D, G, H and J are choices about how strict the test is and
-    wait for the owner. Other "not judged" causes the triage noted: vtables not paired with the original's,
-    local statics with no original guard or shared across units, our out-of-line helpers with no original
-    address.
+    State (2026-12-02): A, C, E, F, I, and the two parsing gaps behind about 40 "not judged" results
+    (address-named aliases of template and sort instances the tool could not find in the IR; sort instances
+    defined under a mangled name) are **fixed in #872** (RULES 8, every row judged again; 0x71001d48cc became
+    inconclusive, a mutant passes too, and is marked major). **Rules-8 dry run** over the 336 minors with no
+    registers-or-order difference: 71 `behaves` (19,044 bytes), 32 `fail`, 233 inconclusive. By kind
+    (behaves/fail/inconclusive): operations 47/15/121, control 15/12/81, conditions 5/0/19, calls 4/5/12. No
+    earlier pass was lost. Inconclusive: coverage 123, unresolved name 43 (mostly handle `operator=` helpers and
+    `std::function` vtables), one-way branches 25, aliasing limits 24, other 12, a mutant also passes 6. Of the
+    32 fails, 18 are an event before the original's fault; two are new and not yet read (0x710006deac, a stack
+    argument differs at a call into nn::hid; 0x710010e470, a recursive call with a vector register differing).
+    The 71 are **recorded as functional in #874** (owner approved, 2026-12-02). **D and H are implemented in
+    #876** (owner approved): RULES 9, every row judged again, no verdict changed and no row needed either rule.
+    None of the 32 fails passes; in six the first objection moved to a later one (0x7100d55484, 0x710023b580,
+    0x71002b3828, 0x7100ec32c0, 0x71001cb604, 0x710086697c). The rest are mostly B (virtual-call callee sets,
+    vector-register arguments) and G (the callee-write model). Limits of H: it rarely applies at a function's
+    first call (the incoming result pointer is still in its register, which counts as visible), and a spilled
+    result pointer counts as stored. **B, G and J stay strict;** sound versions of B and G are worth building
+    only if the owner wants more functions through the emulator test. Next, in order: harness reach for the 233
+    that cannot be judged (handle `operator=` helpers, `std::function` vtables, coverage); a layout batch for the
+    40 held proved drafts; B and G as above; V3. Other "not judged" causes the triage noted: vtables not paired
+    with the original's, local statics with no original guard or shared across units, our out-of-line helpers
+    with no original address.
   - `journal_sync.py --dry-run` crashed on a cp1252 console (`UnicodeEncodeError`) when a description held a
     character that code page lacks. **Done in #863:** the tool prints UTF-8 on any console.
 - **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
