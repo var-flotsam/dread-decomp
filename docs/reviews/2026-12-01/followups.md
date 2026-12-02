@@ -165,17 +165,29 @@ when the list is empty.
     bound (a lower figure by effort would not be a bound); the "likely" figure now depends on effort (low 5%,
     medium 25%, high 65% of the cap, measured from past runs; xhigh and max count the whole cap), and
     `build` and `submit` print the assumption.
-  - (d) `fakematch.py` does not report an offset cast disguised as a member's address cast to an item pointer
-    and indexed (the atk candidate left out of #853). Open.
+  - (d) **Done in #867 (2026-12-02):** `fakematch.py`, the batch screen and `progress.py` now report an offset
+    cast disguised as a member's address cast to a pointer type and then indexed or offset by a constant (an
+    `offset-form` entry in `tools/dread/forms.py`; 13 functions newly flagged, headline 18.23% to 18.21%).
+    Limits kept: arithmetic inside the cast's operand and a variable index are not flagged.
   - (e) `abi_facts.py --check-result-used` (#854, about six minutes) is not in CI or on the runner. Open.
   - (f) **Done in #864 (2026-12-02):** the permuter pass over the minor functions tried 319 functions and
     matched 32; 17 are kept as byte matches, and 15 were declined because they matched only as steering text
-    and stay minor. Open: the tool skipped 10 functions ("no body found"); not investigated.
+    and stay minor. The 10 functions the tool skipped ("no body found") are **resolved in #867**: it now finds
+    constructors by alias or declared address and one-line bodies, and says why it skips one. Caveat: no real
+    permuter run has tried the newly readable ones yet, and for the alias case the write-back
+    would leave the note above the alias declaration.
   - (g) The batch tools' default model is an open owner question (table above).
-  - (h) A dry `equiv_test.py --minor --unjudged` run on 2026-12-02 found 338 minor functions with no verdict
-    row and judged none, because none has a registers-or-order difference (by kind: operations 183, control
-    110, conditions 24, calls 21). They cannot reach `proved` under today's rules; what to do with them is
-    being looked at. Open.
+  - (h) The 338 minor functions with no verdict row have no registers-or-order difference (by kind:
+    operations 183, control 110, conditions 24, calls 21), so they cannot reach `proved` under today's rules.
+    **Tools done in #865** (`--shard` with `--minor`, a `.jsonl` written as verdicts are reached, `--resume`).
+    A dry run on 2026-12-02 (`--any-kind`, four parts, 1 h 58 min, nothing recorded) gave 65 `behaves`
+    (15,360 bytes), 54 `fail` and 219 that could not be judged (108 too little of the original's code ran; 24
+    branches went one way only; 21 no definition in the IR; 17 too many memory accesses; about 40 unresolved
+    symbols, mostly `std::__sort3`/`__sort4` instances and vtables), with no contradictions. By kind: behaves
+    operations 42, control 14, conditions 5, calls 4; fail operations 24, control 24, calls 6; not judged
+    operations 117, control 72, conditions 19, calls 11. Open: the 54 fails are being triaged (tool artifact or
+    real difference); recording the 65 as functional means changing their mark and status `m` to `M`, which
+    waits for the owner.
   - `journal_sync.py --dry-run` crashed on a cp1252 console (`UnicodeEncodeError`) when a description held a
     character that code page lacks. **Done in #863:** the tool prints UTF-8 on any console.
 - **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
