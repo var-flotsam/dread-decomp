@@ -78,6 +78,13 @@ def hash_exefs(exefs: Path) -> dict:
     }
 
 
+def manifest_order(rel: str) -> tuple:
+    """Sort key of a RomFS file's POSIX relative path: its parts compared case-insensitively, then the
+    path itself. This is the order a Windows `sorted(Path)` gives, which is the order the committed
+    manifest_sha256 in data/hashes.json was computed in; it is the same on every platform."""
+    return tuple(part.lower() for part in rel.split("/")), rel
+
+
 def hash_romfs(romfs: Path) -> tuple[dict, list[str]]:
     """Return a compact summary plus the full manifest lines.
 
@@ -88,11 +95,12 @@ def hash_romfs(romfs: Path) -> tuple[dict, list[str]]:
         raise SetupError(f"RomFS dump {romfs} is not a directory")
     lines = []
     total = 0
-    for p in sorted(romfs.rglob("*")):
-        if p.is_file():
-            rel = p.relative_to(romfs).as_posix()
-            lines.append(f"{sha256_file(p)}  {rel}")
-            total += p.stat().st_size
+    files = sorted((p for p in romfs.rglob("*") if p.is_file()),
+                   key=lambda p: manifest_order(p.relative_to(romfs).as_posix()))
+    for p in files:
+        rel = p.relative_to(romfs).as_posix()
+        lines.append(f"{sha256_file(p)}  {rel}")
+        total += p.stat().st_size
     if not lines:
         raise SetupError(f"RomFS dump {romfs} is empty")
     manifest = "\n".join(lines) + "\n"

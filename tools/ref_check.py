@@ -55,6 +55,7 @@ import argparse
 import collections
 import csv
 import json
+import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -301,13 +302,24 @@ def object_findings(obj: Path, original, by_name, rodata, got) -> list[dict]:
 def named(key: str, note: str) -> bool:
     """Whether a NON_MATCHING note names what a finding is about: the address (as fn_<addr>, g_unk_<addr> or
     0x<addr>), or the import by its name, mangled or as written in source (`memmove`, `operator new`)."""
-    if key in note:
+    if whole_word(key, note):
         return True
     if not key.startswith("_Z"):
         return False
     import asmdiff
     plain = asmdiff.strip_params(asmdiff.demangle([key], strip=False).get(key, key))
-    return plain in note
+    return whole_word(plain, note)
+
+
+def whole_word(key: str, note: str) -> bool:
+    """Whether `key` occurs in `note` as a whole word, not inside a longer one (`memmove` is not in
+    `memmove_s`, nor `new` in `renew`). An address (8 or more hex digits) may follow `0x` or an
+    underscore (`fn_<addr>`) but not further hex digits."""
+    if not key:
+        return False
+    before = r"(?<![0-9A-Fa-f])" if len(key) >= 8 and all(c in "0123456789abcdefABCDEF" for c in key) \
+        else r"(?<![A-Za-z0-9_])"
+    return re.search(before + re.escape(key) + r"(?![A-Za-z0-9_])", note) is not None
 
 
 def failing(row: dict, minor_note: str | None = None) -> list[dict]:

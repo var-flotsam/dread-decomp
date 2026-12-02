@@ -20,6 +20,7 @@ import lz4.block
 from elftools.elf.elffile import ELFFile
 
 from tools.tests import _path  # noqa: F401
+import nso
 import nso2elf
 
 DT = nso2elf.DT
@@ -246,6 +247,47 @@ class BuildElf(Fixture):
                 contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(nso2elf.main(), 0)
         self.assertEqual(out.read_bytes()[:4], b"\x7fELF")
+
+
+class MalformedHeaders(Fixture):
+    """Sizes and offsets in the header are bounded by the file; bad input is an error, not a traceback."""
+
+    def patched(self, offset, fmt, *vals) -> Path:
+        raw = bytearray(self.write_nso().read_bytes())
+        struct.pack_into(fmt, raw, offset, *vals)
+        path = Path(self.tmp.name) / "bad"
+        path.write_bytes(bytes(raw))
+        return path
+
+    def test_truncated_file(self):
+        path = Path(self.tmp.name) / "short"
+        path.write_bytes(self.write_nso().read_bytes()[:0x80])
+        with self.assertRaisesRegex(ValueError, "header"):
+            nso.load(path)
+
+    def test_stored_size_past_end_of_file(self):
+        with self.assertRaisesRegex(ValueError, "outside"):
+            nso.load(self.patched(0x60, "<I", 0x7FFFFFFF))
+
+    def test_huge_decompressed_size_is_refused_before_allocating(self):
+        with self.assertRaisesRegex(ValueError, "claims"):
+            nso.load(self.patched(0x18, "<I", 0xF0000000))  # text decompressed size
+
+    def test_module_name_past_end_of_file(self):
+        with self.assertRaisesRegex(ValueError, "module name"):
+            nso.load(self.patched(0x2C, "<I", 0x7FFFFFFF))
+
+    def test_far_memory_offset_is_refused_before_allocating(self):
+        with self.assertRaisesRegex(ValueError, "memory offset"):
+            nso2elf.read_module(self.patched(0x34, "<I", 0x70000000))  # data mem offset
+
+    def test_main_reports_malformed_input_as_an_error(self):
+        bad = self.patched(0x60, "<I", 0x7FFFFFFF)
+        err = io.StringIO()
+        with unittest.mock.patch("sys.argv", ["nso2elf.py", str(bad), str(Path(self.tmp.name) / "o.elf")]), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(nso2elf.main(), 1)
+        self.assertIn("malformed", err.getvalue())
 
 
 if __name__ == "__main__":

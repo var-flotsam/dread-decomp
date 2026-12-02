@@ -17,8 +17,9 @@ to be purged from the history.
 3. **No downloads of protected material.** Use only what you dumped yourself. Don't link to
    game files, keys or Nintendo SDK files anywhere in the project.
 4. **Generated directories are outputs.** `src/reflection/`, `src/reflection_types/`,
-   `src/reflection_statics/`, `src/clones/`, `src/lifted/` and the `status` column of `data/functions/` are
-   produced by tools. Change the tool, regenerate, and commit both.
+   `src/reflection_statics/`, `src/clones/`, `src/tables/`, `src/lifted/`, `include/reflected/`,
+   `include/base/reflection/UnkClassGetters.h`, `docs/commands.md` and the `status` column of
+   `data/functions/` are produced by tools (the list is `.gitattributes`). Change the tool, regenerate, and commit both.
 5. **No regressions.** `tools/check.py --version 2.1.0 --update` must pass with no
    `REGRESSION`, `DUPLICATE` or (on hand-written files) `RELOC` lines before you open a PR. A
    function is `O` only when its bytes match *and* every callee, global and GOT slot it names is
@@ -147,7 +148,8 @@ When several machines or people work at once (the owner's workstreams are in
   then `tools/check.py --update` (or `tools/verify.py --regen <generator>`). Never hand-merge the CSVs.
 - `gen_clones.py` and `gen_lift.py` skip functions defined elsewhere in `src/`, so a rerun drops
   duplicates.
-- Branch prefixes are `pc/` and `mac/`.
+- Branch prefix is `claude/` (`claude/<topic>`); pushing such a branch and opening its pull request needs
+  no asking.
 - A machine that changes focus updates its Workstreams row in its next PR.
 
 ### Migrating a hub to its canonical header

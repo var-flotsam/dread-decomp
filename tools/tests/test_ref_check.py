@@ -99,6 +99,13 @@ class Compare(unittest.TestCase):
         self.assertTrue(ref_check.named("7101a9c888", "g_unk_7101a9c888 is stored"))
         self.assertFalse(ref_check.named("7101a9c888", "its vtable differs"))
 
+    def test_an_import_is_named_as_a_whole_word(self):
+        self.assertTrue(ref_check.named("memmove", "copied with memmove, in line in the original"))
+        self.assertTrue(ref_check.named("memmove", "copied with memmove."))
+        self.assertFalse(ref_check.named("memmove", "copied with memmove_s"))
+        self.assertFalse(ref_check.named("memmove", "a custom_memmove helper"))
+        self.assertFalse(ref_check.named("7101a9c888", "0x7101a9c8889 and dead7101a9c888"))
+
 
 class Ours(unittest.TestCase):
     def test_relocations_become_references(self):
