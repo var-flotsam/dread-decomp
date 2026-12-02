@@ -9,16 +9,22 @@ It needs no emulator, no inputs and no game data, and nothing is sampled: a pass
              is an unconditional edge from a block with no other way out is merged into that block. The two
              graphs must be the same: blocks are paired from the entries along the edges (the branch taken with
              the branch taken, the fall-through with the fall-through, `b.ne T` against `b.eq F` with the
-             condition and the targets swapped back), one to one; the layout in memory may differ.
+             condition and the targets swapped back), one to one; the layout in memory may differ. A successor
+             is paired once: a branch with both edges into one block in one version and into two in the other
+             is no proof, and at the end every block either version reaches from its entry must be paired with
+             exactly one of the other's and run, its edges with the other's (review of 2026-12-01).
   a block    each version's block is run on terms. A register (x0-x30, v0-v31, sp, and the flags) read before
              the block writes it is a symbol for its value at the block's entry; an instruction's result is the
              term (its mnemonic and operands with every register abstracted to its class and width, kept
              immediates, pc-relative targets as absolute addresses; the terms of the registers it reads, by the
              operand-role table of tools/dread/renaming.py, and the flags when it reads them; which of its
-             outputs). Nothing is interpreted: two terms are equal only when they are the same operation on equal
-             terms, except that (1) the two sources of an integer add, adds, and, ands, orr, eor, mul, smulh,
-             umulh, cmn or tst with plain register operands of one width are put in a fixed order (floating point
-             is never reordered: NaN payloads); (2) a 64-bit register copy (`mov x0, x1`, `mov x29, sp`) or a
+             outputs). Only the instructions of tools/dread/renaming.py's tables are run (PURE, LOADS, STORES,
+             ACQUIRES, RELEASES, branches, barriers and hints, traps, the thread pointer's read); any other is no
+             proof. Nothing is interpreted: two terms are equal only when they are the same operation on equal
+             terms, except that (1) the two sources of add, adds, and, ands, orr, eor, mul, smulh, umulh (three
+             register operands) or cmn, tst (two), both plain registers of one class, width and arrangement (no
+             shift, extend or lane index), are put in a fixed order (COMMUTATIVE; floating point is never
+             reordered: NaN payloads); (2) a 64-bit register copy (`mov x0, x1`, `mov x29, sp`) or a
              whole vector's (`mov v0.16b, v1.16b`) gives its source's term; (3) a scalar fmov and the ubfm/sbfm
              aliases (lsl, lsr, asr, sxt*, uxt*, ubfx, sbfx, ubfiz, sbfiz) do not read their destination, which
              capstone marks read (DEST_ONLY).
@@ -32,9 +38,10 @@ It needs no emulator, no inputs and no game data, and nothing is sampled: a pass
              freely among loads, register-only instructions and stores they provably miss. The loads of a block
              must be the same multiset in both (a load can fault; none is dropped as dead).
   disjoint   two accesses are provably disjoint only when their addresses are the same root term (the base's
-             term through `add`/`sub` of an immediate and write-backs, with the same index term, shift and
-             extend) plus constants whose byte ranges [c, c + size) do not meet; anything else may overlap. The
-             size of a load or store is its access size (64 when not known: ld1-ld4, st1-st4).
+             term through `add`/`sub` of an immediate and write-backs by an immediate, with the same index term,
+             shift and extend) plus constants whose byte ranges [c, c + size) do not meet; anything else may
+             overlap. A base written back by a register (`ld1 {v0.16b}, [x0], x2`) is a new root. The size of a
+             load or store is its access size (64 when not known: ld1-ld4, st1-st4).
   a pair     two blocks are equivalent when their fences, stores and loads agree as above, their branch
              conditions are equal terms (a `b.cc` on a register `cmp a, b` reads the relation of a and b: the
              branch on `cmp b, a` with the condition swapped, lt for gt and lo for hi, reads it too; floats eq
@@ -75,10 +82,17 @@ trap not returning):
   - two pc-relative or relocated references are equal when they form the same absolute address: the caller
     places our function's relocations at the original's targets (tools/equiv_test.py linked_code: a string
     literal at the one place the original function forms that holds its bytes; a function-local static at the
-    original's only one of its class, forced_statics).
-Anything else (an indirect jump, a system or exclusive or atomic instruction, a conditional branch out of the
-function, an implicit register beyond the flags and the link register) is no proof, and the caller falls back to
-testing.
+    original's only one of its class, forced_statics). A load or store through a constant's low bits reaches no
+    byte beyond the bytes compared (checked); an address formed with `add` is used within its object (the string
+    to its terminator, the constant's entry), as compiled code uses one;
+  - the code is entered only at its entry: no reference into its own body other than a call to the entry
+    (renaming.self_references, checked; a recursive call rests on induction over the depth of recursion), no
+    exception landing pad, no pointer into the body held in data and called through;
+  - the tables' instructions do what the operand-role table says, as tools/tests/test_renaming.py's ROLES and
+    PURE_FORMS check form by form.
+Anything else (an indirect jump, a system or exclusive or atomic instruction, an instruction outside the tables, a
+conditional branch out of the function, a reference into its own body, an implicit register beyond the flags and
+the link register) is no proof, and the caller falls back to testing.
 """
 
 from __future__ import annotations
@@ -92,8 +106,15 @@ from dread.renaming import ARGS, CALLER_SAVED, ENTRY_JUNK, PRESERVED, RESULTS_AL
 FLAGS = ("nzcv",)
 LOCS = sorted(renaming.ALL) + [FLAGS]
 VECTOR_SAVED = [("v", n) for n in range(8, 16)]
-# Integer operations whose two register sources may be swapped.
-COMMUTATIVE = {"add", "adds", "and", "ands", "orr", "eor", "mul", "smulh", "umulh", "cmn", "tst"}
+# The operations whose two register sources may be swapped, with how many operands the form has (all of them
+# registers): the result, and for adds, ands, cmn and tst the flags, are the same for every input with the two
+# swapped. Only when both sources are plain registers of one class, width and arrangement: no shift, no extend,
+# no lane index (`mul v0.4s, v1.4s, v2.s[1]` multiplies by one lane of the second: review of 2026-12-01). The
+# vector forms of add, and, orr, eor and mul (one arrangement, lane by lane) qualify too. Never swapped: sub,
+# subs, cmp, neg, bic, bics, orn, eon, adc, adcs, sbc, sbcs (carry chains are left out), madd, msub, smaddl,
+# umaddl (an addend), smull, umull, mneg, every by-element and widening form, and floating point (NaN payloads).
+COMMUTATIVE = {"add": 3, "adds": 3, "and": 3, "ands": 3, "orr": 3, "eor": 3, "mul": 3, "smulh": 3, "umulh": 3,
+               "cmn": 2, "tst": 2}
 # Instructions whose meaning is not a function of their registers and memory, or that the walk does not model.
 SYSTEM = {"msr", "sys", "sysl", "dc", "ic", "tlbi", "at", "hint", "clrex", "wfe", "wfi", "sev", "sevl", "yield",
           "eret", "drps", "hvc", "smc", "svc", "dcps1", "dcps2", "dcps3", "esb", "psb", "csdb", "sb", "ssbb",
@@ -105,9 +126,7 @@ BARRIERS = {"dmb", "dsb", "isb"}
 DEST_ONLY = {"fmov", "lsl", "lsr", "asr", "sxtw", "sxth", "sxtb", "uxtw", "uxth", "uxtb", "ubfx", "sbfx", "ubfiz",
              "sbfiz"}
 SKIP = {"nop", "prfm", "prfum"}   # hints: no effect on registers or memory
-EXCLUSIVE = ("ldxr", "ldxp", "ldaxr", "ldaxp", "stxr", "stxp", "stlxr", "stlxp")
-ACQUIRE = ("ldar", "ldapr", "ldlar")
-RELEASE = ("stlr", "stllr", "stlur")
+EXCLUSIVE = renaming.EXCLUSIVE
 FLAG_SETTERS = {"adds", "subs", "ands", "bics", "adcs", "sbcs", "negs", "ngcs"} | renaming.COMPARES
 CARRY_READERS = {"adc", "adcs", "sbc", "sbcs", "ngc", "ngcs"}
 INVERSE = {"eq": "ne", "hs": "lo", "mi": "pl", "vs": "vc", "hi": "ls", "ge": "lt", "gt": "le"}
@@ -184,8 +203,9 @@ def _decode(code: bytes, base: int) -> list[_Op]:
         if m in COMMUTATIVE and not mem:
             regs = [o for o in i.operands if o.type == c.ARM64_OP_REG]
             srcs = regs[-2:]
-            if len(srcs) == 2 and len(i.operands) == len(regs) and len(op.uses) == 2 and all(
-                    not o.shift.type and o.ext == 0 for o in srcs) \
+            if len(i.operands) == COMMUTATIVE[m] and len(regs) == len(i.operands) and len(op.uses) == 2 and all(
+                    not o.shift.type and o.ext == 0 and o.vector_index == -1 for o in srcs) \
+                    and srcs[0].vas == srcs[1].vas \
                     and renaming._abstract(cs.reg_name(srcs[0].reg)) == renaming._abstract(cs.reg_name(srcs[1].reg)):
                 op.commute = True
         regops = [o for o in i.operands if o.type == c.ARM64_OP_REG]
@@ -216,8 +236,12 @@ def _decode(code: bytes, base: int) -> list[_Op]:
             base_loc = base_pair[0] if base_pair is not None else None
             index_loc = index_pair[0] if index_pair is not None else None
             wb = None
-            if i.writeback:
+            if i.writeback and not ins.post_reg:
+                # (the base after it: plus the displacement, pre-index, or plus the immediate, post-index)
                 wb = ins.post if ins.post is not None else disp
+            # A post-index by a register (`ld1 {v0.16b}, [x0], x2`): the new base is the base plus x2, which is no
+            # constant; with wb None it is a term of its own, told apart from no address (review of 2026-12-01:
+            # it was taken as the base plus 0).
             op.access = (base_loc, index_loc, disp, (o.shift.type, o.shift.value, o.ext), _access_size(m, names), wb)
         imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
         if m in SKIP:
@@ -254,18 +278,20 @@ def _decode(code: bytes, base: int) -> list[_Op]:
             else:
                 width = cs.reg_name(i.operands[0].reg)[:1]
                 op.cond = ("tbz", (width, imm[0]), m == "tbz")
-        elif m.startswith(ACQUIRE) and mem:
+        elif m in renaming.ACQUIRES and mem:
             op.kind = "acquire"
-        elif m.startswith(RELEASE) and mem:
+        elif m in renaming.RELEASES and mem:
             op.kind = "release"
-        elif mem and m.startswith("ld"):
+        elif m in renaming.LOADS and mem:
             op.kind = "load"
-        elif mem and m.startswith("st"):
+        elif m in renaming.STORES and mem:
             op.kind = "store"
-        elif mem:
-            raise NoProof(f"memory: {where}: a memory access the walk does not model")
-        else:
+        elif (m in renaming.PURE or m == "mrs") and not mem:   # (mrs: the thread pointer only, above)
             op.kind = "plain"
+        else:
+            # (an instruction not in the tables is no proof: review of 2026-12-01, where any other was taken as
+            # a pure register operation)
+            raise NoProof(f"unknown: {where}: an instruction the proof does not model")
         out.append(op)
     return out
 
@@ -346,6 +372,9 @@ class _Version:
 
     def __init__(self, name: str, code: bytes, base: int):
         self.name = name
+        refs = renaming.self_references(code, base)
+        if refs:
+            raise NoProof(f"self-reference: {name}: {refs[0]}")
         self.ops = _decode(code, base)
         blocks, _ = _blocks(self.ops, base)
         self.blocks = {b.id: b for b in blocks}
@@ -475,9 +504,14 @@ class _Proof:
                     sa, sb = self._successors(a.blocks[x], ra), self._successors(b.blocks[y], rb)
                     if len(sa) != len(sb):
                         raise NoProof(f"graph: block at +{self._at(a, x)}: the graphs differ")
+                    # (each successor pair checked against the pairs so far and the ones before it in this
+                    # block: a branch with both edges into one block in one version and into two in the other
+                    # pairs one block with two, review of 2026-12-01)
+                    tent, tback = dict(pair), dict(back)
                     for p, q in zip(sa, sb):
-                        if (p in pair or q in back) and (pair.get(p) != q or back.get(q) != p):
+                        if tent.get(p, q) != q or tback.get(q, p) != p:
                             raise NoProof(f"graph: block at +{self._at(a, p)}: the graphs differ")
+                        tent[p], tback[q] = q, p
                     break
                 except NoProof as e:
                     first = first or e
@@ -493,6 +527,17 @@ class _Proof:
                 elif p not in queued:
                     queued.add(p)
                     heapq.heappush(todo, (order.get(p, 1 << 30), p))
+        # The pairing, checked whole: one to one, every block either version reaches from its entry paired and
+        # run, every edge of each run block followed (into a block run before it: _check_edge; else into the
+        # renaming of a block run after it).
+        reach_a, reach_b = _reachable(a), _reachable(b)
+        if set(pair) != reach_a or set(back) != reach_b or set(renames) != reach_a \
+                or any(back.get(q) != p for p, q in pair.items()) or len(set(pair.values())) != len(pair):
+            raise NoProof("graph: the blocks of the two versions do not pair one to one")
+        for x in reach_a:
+            if collections.Counter(a.blocks[x].succ) != collections.Counter(
+                    back[q] for q in b.blocks[pair[x]].succ):
+                raise NoProof(f"graph: block at +{self._at(a, x)}: its edges and ours do not pair")
 
     def _at(self, v: _Version, blk: int) -> str:
         return f"{v.ops[v.blocks[blk].ops[0]].off:#x}"
@@ -841,6 +886,16 @@ def _segments(events: list) -> tuple[list, list[list]]:
             fences.append(e)
             segs.append([])
     return fences, segs
+
+
+def _reachable(v: _Version) -> set[int]:
+    seen, todo = {0}, [0]
+    while todo:
+        for s in v.blocks[todo.pop()].succ:
+            if s not in seen:
+                seen.add(s)
+                todo.append(s)
+    return seen
 
 
 def _rpo(v: _Version) -> dict[int, int]:

@@ -23,7 +23,7 @@ MOV_X20_X0 = 0xAA0003F4   # mov x20, x0
 MOV_X21_X0 = 0xAA0003F5   # mov x21, x0
 LDR_X8_X20 = 0xF9400288   # ldr x8, [x20]
 LDR_X8_X21 = 0xF94002A8   # ldr x8, [x21]
-BL = 0x94000000           # bl (relocated)
+BL = 0x94004000           # bl +0x10000 (relocated; outside the function: a call into its own body is refused)
 ADD_X0_X8 = 0x8B080000    # add x0, x0, x8
 LDP_FP_LR = 0xA9417BFD    # ldp x29, x30, [sp, #16]
 LDP_20_19 = 0xA8C24FF4    # ldp x20, x19, [sp], #32
@@ -382,6 +382,187 @@ ROLES = [
     (0x4e602820, "saddlp v0.4s, v1.8h", "v0", "v1"),
     (0x4e606820, "sadalp v0.4s, v1.8h", "v0", "v0 v1"),
 ]
+
+
+# A form of every mnemonic in tools/dread/renaming.py's PURE, the table of register operations both proofs
+# understand (review of #846: an unknown instruction is no proof): (word, instruction, registers written,
+# registers read, flags: r read, w written).
+PURE_FORMS = [
+    (0x8b020020, "add x0, x1, x2", "0", "1 2", ""),
+    (0xab020020, "adds x0, x1, x2", "0", "1 2", "w"),
+    (0xcb020020, "sub x0, x1, x2", "0", "1 2", ""),
+    (0xf1000420, "subs x0, x1, #1", "0", "1", "w"),
+    (0xcb0103e0, "neg x0, x1", "0", "1", ""),
+    (0x8a020020, "and x0, x1, x2", "0", "1 2", ""),
+    (0x72001c20, "ands w0, w1, #0xff", "0", "1", "w"),
+    (0xaa020c20, "orr x0, x1, x2, lsl #3", "0", "1 2", ""),
+    (0x4a020020, "eor w0, w1, w2", "0", "1 2", ""),
+    (0x8a220020, "bic x0, x1, x2", "0", "1 2", ""),
+    (0x2a2103e0, "mvn w0, w1", "0", "1", ""),
+    (0xaa0103e0, "mov x0, x1", "0", "1", ""),
+    (0x52824680, "mov w0, #0x1234", "0", "", ""),
+    (0xf2a00020, "movk x0, #1, lsl #16", "0", "0", ""),
+    (0xd37df020, "lsl x0, x1, #3", "0", "1", ""),
+    (0x9ac22020, "lsl x0, x1, x2", "0", "1 2", ""),
+    (0x53037c20, "lsr w0, w1, #3", "0", "1", ""),
+    (0x9343fc20, "asr x0, x1, #3", "0", "1", ""),
+    (0x93407c20, "sxtw x0, w1", "0", "1", ""),
+    (0x13003c20, "sxth w0, w1", "0", "1", ""),
+    (0x93401c20, "sxtb x0, w1", "0", "1", ""),
+    (0x53003c20, "uxth w0, w1", "0", "1", ""),
+    (0x53001c20, "uxtb w0, w1", "0", "1", ""),
+    (0xd3431820, "ubfx x0, x1, #3, #4", "0", "1", ""),
+    (0x13031820, "sbfx w0, w1, #3, #4", "0", "1", ""),
+    (0xd37d0c20, "ubfiz x0, x1, #3, #4", "0", "1", ""),
+    (0x937d0c20, "sbfiz x0, x1, #3, #4", "0", "1", ""),
+    (0xb37d0c20, "bfi x0, x1, #3, #4", "0", "0 1", ""),
+    (0x9b027c20, "mul x0, x1, x2", "0", "1 2", ""),
+    (0x9b020c20, "madd x0, x1, x2, x3", "0", "1 2 3", ""),
+    (0x9b028c20, "msub x0, x1, x2, x3", "0", "1 2 3", ""),
+    (0x9b220c20, "smaddl x0, w1, w2, x3", "0", "1 2 3", ""),
+    (0x9ba20c20, "umaddl x0, w1, w2, x3", "0", "1 2 3", ""),
+    (0x9b227c20, "smull x0, w1, w2", "0", "1 2", ""),
+    (0x9ba27c20, "umull x0, w1, w2", "0", "1 2", ""),
+    (0x9b427c20, "smulh x0, x1, x2", "0", "1 2", ""),
+    (0x9bc27c20, "umulh x0, x1, x2", "0", "1 2", ""),
+    (0x1ac20c20, "sdiv w0, w1, w2", "0", "1 2", ""),
+    (0x9ac20820, "udiv x0, x1, x2", "0", "1 2", ""),
+    (0x9a820020, "csel x0, x1, x2, eq", "0", "1 2", "r"),
+    (0x1a9f07e0, "cset w0, ne", "0", "", "r"),
+    (0x9a82b420, "csinc x0, x1, x2, lt", "0", "1 2", "r"),
+    (0x1a81d420, "cinc w0, w1, gt", "0", "1", "r"),
+    (0xda815420, "cneg x0, x1, mi", "0", "1", "r"),
+    (0xeb01001f, "cmp x0, x1", "", "0 1", "w"),
+    (0x3100041f, "cmn w0, #1", "", "0", "w"),
+    (0xf27d001f, "tst x0, #8", "", "0", "w"),
+    (0xfa411004, "ccmp x0, x1, #4, ne", "", "0 1", "rw"),
+    (0x3a430800, "ccmn w0, #3, #0, eq", "", "0", "rw"),
+    (0x10000000, "adr x0, .", "0", "", ""),
+    (0x90000000, "adrp x0, .", "0", "", ""),
+    (0x4ea28420, "add v0.4s, v1.4s, v2.4s", "v0", "v1 v2", ""),
+    (0x4e221c20, "and v0.16b, v1.16b, v2.16b", "v0", "v1 v2", ""),
+    (0x4fa28020, "mul v0.4s, v1.4s, v2.s[1]", "v0", "v1 v2", ""),
+    (0x4ea11c20, "mov v0.16b, v1.16b", "v0", "v1", ""),
+    (0x4e0c1c20, "mov v0.s[1], w1", "v0", "v0 1", ""),
+    (0x1e222820, "fadd s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1e623820, "fsub d0, d1, d2", "v0", "v1 v2", ""),
+    (0x1e220820, "fmul s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1e621820, "fdiv d0, d1, d2", "v0", "v1 v2", ""),
+    (0x1e228820, "fnmul s0, s1, s2", "v0", "v1 v2", ""),
+    (0x7ea2d420, "fabd s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1e60c020, "fabs d0, d1", "v0", "v1", ""),
+    (0x1e214020, "fneg s0, s1", "v0", "v1", ""),
+    (0x1e61c020, "fsqrt d0, d1", "v0", "v1", ""),
+    (0x1e224820, "fmax s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1e625820, "fmin d0, d1, d2", "v0", "v1 v2", ""),
+    (0x1e226820, "fmaxnm s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1e227820, "fminnm s0, s1, s2", "v0", "v1 v2", ""),
+    (0x1f020c20, "fmadd s0, s1, s2, s3", "v0", "v1 v2 v3", ""),
+    (0x1f428c20, "fmsub d0, d1, d2, d3", "v0", "v1 v2 v3", ""),
+    (0x1f220c20, "fnmadd s0, s1, s2, s3", "v0", "v1 v2 v3", ""),
+    (0x1f628c20, "fnmsub d0, d1, d2, d3", "v0", "v1 v2 v3", ""),
+    (0x1e212000, "fcmp s0, s1", "", "v0 v1", "w"),
+    (0x1e602018, "fcmpe d0, #0.0", "", "v0", "w"),
+    (0x1e210400, "fccmp s0, s1, #0, eq", "", "v0 v1", "rw"),
+    (0x1e61b418, "fccmpe d0, d1, #8, lt", "", "v0 v1", "rw"),
+    (0x1e22cc20, "fcsel s0, s1, s2, gt", "v0", "v1 v2", "r"),
+    (0x1e204020, "fmov s0, s1", "v0", "v1", ""),
+    (0x1e260020, "fmov w0, s1", "0", "v1", ""),
+    (0x1e6e1000, "fmov d0, #1.0", "v0", "", ""),
+    (0x1e22c020, "fcvt d0, s1", "v0", "v1", ""),
+    (0x1e780020, "fcvtzs w0, d1", "0", "v1", ""),
+    (0x9e390020, "fcvtzu x0, s1", "0", "v1", ""),
+    (0x1e240020, "fcvtas w0, s1", "0", "v1", ""),
+    (0x9e700020, "fcvtms x0, d1", "0", "v1", ""),
+    (0x1e310020, "fcvtmu w0, s1", "0", "v1", ""),
+    (0x1e220020, "scvtf s0, w1", "v0", "1", ""),
+    (0x9e630020, "ucvtf d0, x1", "v0", "1", ""),
+    (0x1e264020, "frinta s0, s1", "v0", "v1", ""),
+    (0x1e654020, "frintm d0, d1", "v0", "v1", ""),
+    (0x1e24c020, "frintp s0, s1", "v0", "v1", ""),
+    (0x0f10a420, "sshll v0.4s, v1.4h, #0", "v0", "v1", ""),
+]
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
+class PureForms(unittest.TestCase):
+    def test_every_mnemonic_of_the_table_has_a_form(self):
+        import capstone
+        cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+        seen = {next(cs.disasm(code(w), 0)).mnemonic for w, *_ in PURE_FORMS}
+        self.assertEqual(seen, set(renaming.PURE))
+
+    def test_roles(self):
+        import capstone
+        cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+        cs.detail = True
+        reg = (lambda t: ("v", int(t[1:])) if t.startswith("v") else ("x", int(t)))
+        for word, text, writes, reads, _ in PURE_FORMS:
+            with self.subTest(text):
+                i = next(cs.disasm(code(word), 0))
+                self.assertTrue(renaming.understood(i.mnemonic, i.op_str))
+                ins = renaming._Insn(cs, i, i, False)
+                self.assertLessEqual({reg(t) for t in reads.split()}, {a for a, _ in ins.uses}, "a read not checked")
+                self.assertLessEqual({reg(t) for t in writes.split()}, {a for a, _ in ins.defs}, "a write not tracked")
+
+
+# The review of #846 (2026-12-01): what the walk shared with the symbolic proof, and its own holes.
+REC = [0xa9bf7bfd, 0xd1000400, 0x97fffffe, 0xa8c17bfd, RET]   # frame; sub x0, x0, #1; bl <entry>; ret
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
+class ReviewOf846(unittest.TestCase):
+    proved = Renaming.proved
+
+    def test_a_reference_into_the_function_s_own_body(self):
+        x0 = [("x", 0)]
+        # bl to +0x10, where the two differ by a register: the code there was never walked
+        a = [0xaa1e03f5, 0x94000003, 0xaa1503fe, RET, MOV_X0_X1, RET]
+        b = [0xaa1e03f5, 0x94000003, 0xaa1503fe, RET, MOV_X0_X2, RET]
+        ok, why = self.proved(a, b, results=x0)
+        self.assertFalse(ok)
+        self.assertIn("self-reference", why)
+        # adr of +0xc, then a load from it: the word read differs
+        a = [0x10000068, 0xb9400100, RET, MOV_X0_X1, RET]
+        b = [0x10000068, 0xb9400100, RET, MOV_X0_X2, RET]
+        ok, why = self.proved(a, b, results=x0)
+        self.assertFalse(ok)
+        self.assertIn("self-reference", why)
+        # adrp of the page the function lies on, at its address
+        ok, why = self.proved([0x90000008, 0xf9400100, RET], [0x90000008, 0xf9400100, RET], base=0x7100001000)
+        self.assertFalse(ok)
+        self.assertIn("self-reference", why)
+        # (control: a recursive call to the entry)
+        ok, why = self.proved(REC, REC, results=x0, base=0x7100001000)
+        self.assertTrue(ok, why)
+
+    def test_a_register_post_index_on_sp(self):
+        # stp x19 / x20 (a differing save); sub sp, sp, #128; ld1 {v0.16b}, [sp], x2; add sp, sp, #128; ldp from
+        # the save: sp is no longer where the walk thought, so the restore reads another slot
+        a = [0xa9bf7bf3, 0xd10203ff, 0x4cc273e0, 0x910203ff, 0xa8c17bf3, RET]
+        b = [0xa9bf7bf4, 0xd10203ff, 0x4cc273e0, 0x910203ff, 0xa8c17bf4, RET]
+        ok, why = self.proved(a, b, results=[])
+        self.assertFalse(ok)
+        self.assertIn("unknown offset", why)
+        # (control: a post-index by an immediate keeps sp known: ld1 [sp], #16; add sp, sp, #112)
+        a2 = [0xa9bf7bf3, 0xd10203ff, 0x4cdf73e0, 0x9101c3ff, 0xa8c17bf3, RET]
+        b2 = [0xa9bf7bf4, 0xd10203ff, 0x4cdf73e0, 0x9101c3ff, 0xa8c17bf4, RET]
+        ok, why = self.proved(a2, b2, results=[])
+        self.assertTrue(ok, why)
+
+    def test_a_save_on_one_path_only(self):
+        # sub sp, sp, #16; cbz x0, 1f; str x19 / x20, [sp]; 1: ldr x19 / x20, [sp]: on the path that skips the
+        # store the load gives back no entry value, and the two clobber different callee-saved registers
+        a = [0xd10043ff, 0xb4000040, 0xf90003f3, 0xf94003f3, 0x910043ff, RET]
+        b = [0xd10043ff, 0xb4000040, 0xf90003f4, 0xf94003f4, 0x910043ff, RET]
+        ok, why = self.proved(a, b, results=[])
+        self.assertFalse(ok)
+        self.assertIn("differing save", why)
+
+    def test_an_instruction_not_in_the_tables(self):
+        ok, why = self.proved([0xdac00028, 0xaa0803e0, RET], [0xdac00029, 0xaa0903e0, RET])   # rbit x8 / x9
+        self.assertFalse(ok)
+        self.assertIn("does not model", why)
 
 
 @unittest.skipIf(renaming is None, "capstone is not installed")

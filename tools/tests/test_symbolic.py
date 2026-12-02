@@ -7,7 +7,10 @@ pair that differs in behaviour must be refused: the reviewer's reproducers of th
 renaming walk's attacks) and the controls; every genuine reordering listed must be proved."""
 
 import struct
+import types
 import unittest
+from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 
@@ -250,8 +253,121 @@ KWARGS = {
 }
 
 
+# The review of #846 (2026-12-01): pairs that differ in behaviour and were proved (each must be refused now), and
+# a control beside each fix (proved). (name, original, ours, proved?, keyword arguments)
+X0 = {"results": [("x", 0)]}
+RET = 0xd65f03c0
+REVIEW_846 = [
+    # 1. commutation: only plain registers of one arrangement, no lane index
+    ("D1 mul by element, the sources swapped",              # mul v0.4s, v1.4s, v2.s[1] / v2.4s, v1.s[1]
+     [0x4fa28020, RET], [0x4fa18040, RET], False, {"results": V0}),
+    ("vector add commuted",                                 # add v0.4s, v1.4s, v2.4s / v2.4s, v1.4s
+     [0x4ea28420, RET], [0x4ea18440, RET], True, {"results": V0}),
+    ("vector eor commuted",                                 # eor v0.16b, v1.16b, v2.16b / v2, v1
+     [0x6e221c20, RET], [0x6e211c40, RET], True, {"results": V0}),
+    ("mul commuted",                                        # mov x8, x0; mov x9, x1; mul x0, x8, x9 (swapped)
+     [0xaa0003e8, 0xaa0103e9, 0x9b097d00, RET], [0xaa0003e9, 0xaa0103e8, 0x9b097d00, RET], True, X0),
+    ("adds commuted, its overflow flag read",               # adds x0, x1, x2; cset x1, vs
+     [0xab020020, 0x9a9f77e1, RET], [0xab010040, 0x9a9f77e1, RET], True, {"results": [("x", 0), ("x", 1)]}),
+    ("sub's operands swapped", [0xcb020020, RET], [0xcb010040, RET], False, X0),
+    ("subs's operands swapped, the carry read",             # subs x0, x1, x2; cset x0, hi
+     [0xeb020020, 0x9a9f97e0, RET], [0xeb010040, 0x9a9f97e0, RET], False, X0),
+    ("bic's operands swapped", [0x8a220020, RET], [0x8a210040, RET], False, X0),
+    ("orn's operands swapped", [0xaa220020, RET], [0xaa210040, RET], False, X0),
+    ("eon's operands swapped", [0xca220020, RET], [0xca210040, RET], False, X0),
+    ("add with a shifted operand swapped",                  # add x0, x1, x2, lsl #1 / x2, x1, lsl #1
+     [0x8b020420, RET], [0x8b010440, RET], False, X0),
+    ("madd's addend and a factor swapped", [0x9b020c20, RET], [0x9b030820, RET], False, X0),
+    ("sbc's operands swapped", [0xda020020, RET], [0xda010040, RET], False, X0),
+    # 2. write-back: the base after a register post-index is no constant; the immediate forms are
+    ("A1 ld1 post-index by a register, then two stores swapped",   # [x0 + x2] against [x0 + 64]
+     [0xaa0003e9, 0x4cc27000, 0xf9000003, 0xf9002124, RET],
+     [0xaa0003e9, 0x4cc27000, 0xf9002124, 0xf9000003, RET], False, {"results": V0}),
+    ("A1b st1 post-index by a register, then a load moved across a store",
+     [0xaa0003e9, 0x4c827000, 0xf9000003, 0xf9402120, RET],
+     [0xaa0003e9, 0x4c827000, 0xf9402128, 0xf9000003, 0xaa0803e0, RET], False, X0),
+    ("ld1 post-index by 16, then stores to +16 and +64 swapped",
+     [0xaa0003e9, 0x4cdf7000, 0xf9000003, 0xf9002124, RET],
+     [0xaa0003e9, 0x4cdf7000, 0xf9002124, 0xf9000003, RET], True, {"results": V0}),
+    ("ldr post-index by 8, then two stores to +8 swapped",   # ldr x8, [x0], #8; [x0] and [x9, #8]: one address
+     [0xaa0003e9, 0xf8408408, 0xf9000003, 0xf9000524, 0xaa0803e0, RET],
+     [0xaa0003e9, 0xf8408408, 0xf9000524, 0xf9000003, 0xaa0803e0, RET], False, X0),
+    ("ldp pre-index by 16, then two stores to +16 swapped",  # ldp x7, x8, [x0, #16]!; [x0] and [x9, #16]
+     [0xaa0003e9, 0xa9c12007, 0xf9000003, 0xf9000924, RET],
+     [0xaa0003e9, 0xa9c12007, 0xf9000924, 0xf9000003, RET], False, X0),
+    # 3. references into the function's own body
+    ("C2 a call into the function's own body, the code there differs",
+     [0xaa1e03f5, 0x94000003, 0xaa1503fe, RET, 0xd2800020, RET],
+     [0xaa1e03f5, 0x94000003, 0xaa1503fe, RET, 0xd2800040, RET], False, X0),
+    ("C2b the address of a place in the body, loaded from",
+     [0x10000068, 0xb9400100, RET, 0xd2800020, RET], [0x10000068, 0xb9400100, RET, 0xd2800040, RET], False, X0),
+    ("adrp of the function's own page", [0x90000008, 0xf9400100, RET], [0x90000008, 0xf9400100, RET], False, X0),
+    ("a recursive call to the entry",                       # frame; sub x0, x0, #1; bl <entry>
+     [0xa9bf7bfd, 0xd1000400, 0x97fffffe, 0xa8c17bfd, RET], [0xa9bf7bfd, 0xd1000400, 0x97fffffe, 0xa8c17bfd, RET],
+     True, X0),
+    # 4. both edges of a branch into one block
+    ("C1 both edges of the original's branch into one block",   # cbz x0, <next>; ret / cbz to a block of its own
+     [0xb4000020, RET], [0xb4000040, RET, 0xd28000a0, RET], False, X0),
+    ("C1b as C1, ours stores on the path never compared",
+     [0xb4000021, RET], [0xb4000041, RET, 0xf9000062, RET], False, X0),
+    ("both versions branch to the next instruction",        # ldr x8 / x9, [x1]; cbz x0, <next>; mov x0, x8 / x9
+     [0xf9400028, 0xb4000020, 0xaa0803e0, RET], [0xf9400029, 0xb4000020, 0xaa0903e0, RET], True, X0),
+    # 5. an instruction the tables do not list: cfinv inverts the carry, and capstone reports no flags for it
+    ("cfinv moved across the compare",                      # cmp x0, x1; cfinv; cset x0, hs
+     [0xeb01001f, 0xd500401f, 0x9a9f37e0, RET], [0xd500401f, 0xeb01001f, 0x9a9f37e0, RET], False, X0),
+    ("an instruction not in the tables", [0xdac00028, 0xaa0803e0, RET], [0xdac00029, 0xaa0903e0, RET], False, X0),
+]
+
+
 def code(words) -> bytes:
     return b"".join(struct.pack("<I", w) for w in words)
+
+
+@unittest.skipIf(symbolic is None, "capstone is not installed")
+class ReviewOf846(unittest.TestCase):
+    def test_cases(self):
+        names = [c[0] for c in REVIEW_846]
+        self.assertEqual(len(names), len(set(names)))
+        for name, a, b, want, kw in REVIEW_846:
+            with self.subTest(name):
+                ok, why = symbolic.prove(code(a), code(b), **kw)
+                self.assertEqual(ok, want, why)
+
+    def test_reasons(self):
+        cases = {c[0]: c for c in REVIEW_846}
+        for name, rule in (("C2 a call into the function's own body, the code there differs", "self-reference"),
+                           ("C2b the address of a place in the body, loaded from", "self-reference"),
+                           ("adrp of the function's own page", "self-reference"),
+                           ("C1 both edges of the original's branch into one block", "graph"),
+                           ("cfinv moved across the compare", "unknown"),
+                           ("an instruction not in the tables", "unknown")):
+            _, a, b, _, kw = cases[name]
+            ok, why = symbolic.prove(code(a), code(b), **kw)
+            self.assertFalse(ok)
+            self.assertEqual(why.split(":", 1)[0], rule, why)
+
+    def test_commutative_forms(self):
+        # each form the table lets commute is one whose operands are all registers, two of them sources
+        for m, n in symbolic.COMMUTATIVE.items():
+            with self.subTest(m):
+                self.assertIn(m, symbolic.renaming.PURE)
+                self.assertIn(n, (2, 3))
+        for m in ("sub", "subs", "cmp", "bic", "bics", "orn", "eon", "adc", "adcs", "sbc", "madd", "msub",
+                  "smull", "umull", "fadd", "fmul", "fmax", "fmin"):
+            self.assertNotIn(m, symbolic.COMMUTATIVE)
+
+    def test_pure_forms_are_plain(self):
+        # every form of tools/tests/test_renaming.py's PURE_FORMS is a plain operation here, with the flags it
+        # reads and writes
+        from tools.tests.test_renaming import PURE_FORMS
+        for word, text, _, _, flags in PURE_FORMS:
+            with self.subTest(text):
+                op = symbolic._decode(code([word]), 0x1000000)[0]
+                self.assertEqual(op.kind, "plain")
+                if "r" in flags:
+                    self.assertTrue(op.rflags, "a flag read not seen")
+                if "w" in flags:
+                    self.assertTrue(op.wflags, "a flag write not seen")
 
 
 @unittest.skipIf(symbolic is None, "capstone is not installed")
@@ -304,6 +420,112 @@ class Symbolic(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("x2", why)
         self.assertFalse(symbolic.prove(code(a), code(b), args=X0X1X2)[0])
+
+
+class _Original:
+    """The parts of asmdiff.Original that equiv_test.linked_code reads, over a function and some data."""
+
+    def __init__(self, address, words, data):
+        self.address, self.code, self.data = address, code(words), data
+
+    def function(self, address):
+        assert address == self.address
+        return self.code
+
+    def got_slot(self, at):
+        return None, None
+
+    def plt_import(self, target):
+        return None
+
+    def data_at(self, address, size):
+        return self.data.get(address, b"")[:size]
+
+
+class _Facts:
+    def facts(self, address):
+        return None
+
+    def ret_used(self, address):
+        return True
+
+    def result_main(self, address):
+        return frozenset()
+
+    def result_shape(self, address):
+        return None
+
+
+@unittest.skipIf(symbolic is None or equiv_test is None, "capstone or equiv_test's imports are missing")
+class LinkedCode(unittest.TestCase):
+    """equiv_test.prove_order end to end on a synthetic pair: our relocations placed by linked_code (review of
+    #846: equal strings, two statics of one kind and a load wider than a constant had no test)."""
+    A = 0x7100100000                 # the function
+    S1, S2 = 0x7101800000, 0x7101800010   # strings
+    ADRP_X8, ADRP_X9 = 0x90000008, 0x90000009
+    ADD_X0_X8, ADD_X1_X9 = 0x91000100, 0x91000121   # add x0, x8, #0; add x1, x9, #0
+    SIG = ("x*2", frozenset())
+
+    def original(self, words_targets, data):
+        """The original's words with each (word, relocation type, target) filled at its place."""
+        words = []
+        for k, (w, rtype, target) in enumerate(words_targets):
+            words.append(w if rtype is None else equiv_test.fill_field(w, rtype, target, self.A + 4 * k))
+        ctx = types.SimpleNamespace(orig=_Original(self.A, words, data), af=_Facts(), version="unit-test")
+        return ctx
+
+    def prove(self, ctx, ours, relocs, statics=None):
+        res = types.SimpleNamespace(address=self.A, relocs=relocs)
+        named = (None, None, None, statics or {})
+        with mock.patch.object(equiv_test, "object_names", lambda c, o, a: named):
+            return equiv_test.prove_order(ctx, res, code(ours), lambda sym: None, self.SIG, Path("unit.o"))
+
+    def string_pair(self, place2):
+        """The original forms "hi" at S1 for x0 and at place2 for x1; ours forms its two equal literals the other
+        way round."""
+        ctx = self.original([(self.ADRP_X8, 275, self.S1), (self.ADD_X0_X8, 277, self.S1),
+                             (self.ADRP_X9, 275, place2), (self.ADD_X1_X9, 277, place2), (RET, None, None)],
+                            {self.S1: b"hi\0", self.S2: b"hi\0"})
+        lit = lambda t: asmdiff.ObjReloc(t, ".rodata.str1.1", 0, True, b"hi\0")   # noqa: E731
+        ours = [self.ADRP_X9, self.ADD_X1_X9, self.ADRP_X8, self.ADD_X0_X8, RET]
+        return self.prove(ctx, ours, {0: lit(275), 4: lit(277), 8: lit(275), 12: lit(277)})
+
+    def test_equal_strings(self):
+        # one place in the original holds the bytes: both of ours are placed there (the linker merged them)
+        ok, why = self.string_pair(self.S1)
+        self.assertTrue(ok, why)
+        # two places hold them: which of ours goes where is not known
+        ok, why = self.string_pair(self.S2)
+        self.assertFalse(ok)
+        self.assertIn("more than one place", why)
+
+    def test_local_statics(self):
+        x1, x2 = 0x7101900000, 0x7101900008
+        ctx = self.original([(self.ADRP_X8, 275, x1), (self.ADD_X0_X8, 277, x1), (self.ADRP_X9, 275, x2),
+                             (self.ADD_X1_X9, 277, x2), (RET, None, None)], {})
+        static = lambda t, s: asmdiff.ObjReloc(t, s, 0)   # noqa: E731
+        ours = [self.ADRP_X8, self.ADD_X0_X8, self.ADRP_X9, self.ADD_X1_X9, RET]
+        relocs = {0: static(275, "_ZZ1fvE1a"), 4: static(277, "_ZZ1fvE1a"), 8: static(275, "_ZZ1fvE1b"),
+                  12: static(277, "_ZZ1fvE1b")}
+        # two statics of one kind: paired by order, which an order pair need not keep: no proof
+        ok, why = self.prove(ctx, ours, relocs, {"_ZZ1fvE1a": x1, "_ZZ1fvE1b": x2})
+        self.assertFalse(ok)
+        self.assertIn("not known", why)
+        # one: placed at the original's only one
+        ctx = self.original([(self.ADRP_X8, 275, x1), (self.ADD_X0_X8, 277, x1), (RET, None, None)], {})
+        ok, why = self.prove(ctx, ours[:2] + [RET], {0: relocs[0], 4: relocs[4]}, {"_ZZ1fvE1a": x1})
+        self.assertTrue(ok, why)
+
+    def test_an_access_wider_than_the_constant(self):
+        c8 = 0x7101a00000
+        data = {c8: b"\x00\x00\x00\x00\x00\x00\xf0\x3f"}   # 1.0
+        for word, rtype, want in ((0xfd400100, 286, True),     # ldr d0, [x8]: the 8 bytes compared
+                                  (0x3dc00100, 299, False)):   # ldr q0, [x8]: 16 bytes, 8 of them never compared
+            with self.subTest(rtype):
+                ctx = self.original([(self.ADRP_X8, 275, c8), (word, rtype, c8), (RET, None, None)], data)
+                rel = lambda t: asmdiff.ObjReloc(t, ".rodata.cst8", 0, True, data[c8])   # noqa: E731
+                ok, why = self.prove(ctx, [self.ADRP_X8, word, RET], {0: rel(275), 4: rel(rtype)})
+                self.assertEqual(ok, want, why)
 
 
 @unittest.skipIf(symbolic is None or equiv_test is None, "capstone or equiv_test's imports are missing")
