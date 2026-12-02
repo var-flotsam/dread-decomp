@@ -566,6 +566,86 @@ class ReviewOf846(unittest.TestCase):
 
 
 @unittest.skipIf(renaming is None, "capstone is not installed")
+class Round5(unittest.TestCase):
+    """The review of #846, round 5 (2026-12-01)."""
+    proved = Renaming.proved
+
+    def test_an_address_formed_from_adr_or_adrp_moved_into_the_body(self):
+        x0 = [("x", 0)]
+        nop = 0xd503201f
+        for name, words, base in (
+                # adr x8, <end>; sub x8, x8, #8; ldr w0, [x8]
+                ("adr to the end, sub back", [0x100000c8, 0xd1002108, 0xb9400100, RET], 0x1000),
+                # adr x8, .-8; ldr w0, [x8, #24]
+                ("adr before the start, an offset into the body", [0x10ffffc8, 0xb9401900, RET, nop], 0x1000),
+                # adrp x8, <two pages before>; add x8, x8, #2, lsl #12; ldr w0, [x8, #16]
+                ("adrp of an earlier page, add lsl 12", [0xd0ffffe8, 0x91400908, 0xb9401100, RET], 0x2000)):
+            with self.subTest(name):
+                # the last two words, never walked, differ: the word read is not the same in both
+                ok, why = self.proved(words + [MOV_X0_X1, RET], words + [MOV_X0_X2, RET], results=x0, base=base)
+                self.assertFalse(ok)
+                self.assertIn("self-reference", why)
+        # adr x8, .-0x40; ldr x0, [x8, x1, lsl #3]: an index added to an address near the body
+        ok, why = self.proved([0x10fffe08, 0xf8617900, RET], [0x10fffe08, 0xf8617900, RET], results=x0,
+                              base=0x1000)
+        self.assertFalse(ok)
+        self.assertIn("self-reference", why)
+        # (controls: the address of the function before this one passed to a tail call, or stored; adrp of a
+        # far page, an add and an indexed load)
+        for words, base in (([0x10fffe08, 0xaa0803e0, 0x14004000], 0x1000), ([0x10fffe08, 0xf9000008, RET], 0x1000),
+                            ([0x90001008, 0x91004108, 0xf8617900, RET], 0x7100100000)):
+            ok, why = self.proved(words, words, results=x0, base=base)
+            self.assertTrue(ok, why)
+
+    def test_a_structure_post_index_moves_the_base(self):
+        # capstone reports the amount of some structure forms' post-index only in their text: the base (sp too,
+        # for the frame's slots) moves by the register list's size
+        import capstone
+        cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+        cs.detail = True
+        # st1 {v0.16b}, [sp], #16; st2 {v0.4s, v1.4s}, [x0], #32; st4 (four .4s), [x0], #64;
+        # ld2 {v0.s, v1.s}[1], [x0], #8; ld1r {v0.4s}, [x0], #4
+        for word, amount in ((0x4c9f73e0, 16), (0x4c9f8800, 32), (0x4c9f0800, 64), (0x0dff9000, 8),
+                             (0x4ddfc800, 4)):
+            with self.subTest(hex(word)):
+                i = next(cs.disasm(code(word), 0))
+                ins = renaming._Insn(cs, i, i, False)
+                self.assertEqual((ins.post, ins.post_reg), (amount, False))
+        # the walk refuses the round's structure pairs on its own (they are no renaming)
+        a = [0xaa0003e9, 0x4c9f8800, 0xf9000001, 0xf9001122, RET]
+        b = [0xaa0003e9, 0x4c9f8800, 0xf9001122, 0xf9000001, RET]
+        self.assertFalse(self.proved(a, b, results=[("x", 0)])[0])
+
+
+class InteriorPointers(unittest.TestCase):
+    """What both proofs assume and do not check function by function: no pointer held in data points into a
+    function's body other than at its entry (a landing pad or a pointer called through would enter code neither
+    proof walked). The main module is position-independent, so every pointer in its data has a dynamic
+    relocation; each one's target is checked against every function's [entry, end). Run on the user's own dump
+    when it is present (orig/ and build/recon/, both untracked); it reports counts only."""
+
+    def test_no_pointer_in_data_points_into_a_function_s_body(self):
+        import bisect
+        try:
+            import asmdiff
+            original = asmdiff.Original("2.1.0")
+        except (ImportError, OSError):
+            self.skipTest("no 2.1.0 dump (orig/2.1.0) or no recon (build/recon/2.1.0)")
+        starts = sorted(original.sizes)
+        pointers = inside = 0
+        for off in original.img.relocs:
+            target, _ = original.got_slot(asmdiff.BASE + off)
+            if target is None:
+                continue
+            pointers += 1
+            k = bisect.bisect_right(starts, target) - 1
+            if k >= 0 and starts[k] < target < starts[k] + original.sizes[starts[k]]:
+                inside += 1
+        self.assertGreater(pointers, 100000, "too few pointers found: the scan reads the wrong thing")
+        self.assertEqual(inside, 0, f"{inside} of {pointers} pointers in data point into a function's body")
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
 class OperandRoles(unittest.TestCase):
     def test_every_read_is_checked_and_every_write_tracked(self):
         import capstone
