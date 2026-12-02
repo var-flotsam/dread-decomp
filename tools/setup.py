@@ -11,6 +11,11 @@ printed hashes and re-run with --confirm. Later runs must match exactly.
 
 Only hashes and the NSO build ID are written to tracked files. Game data is
 copied into orig/, which is gitignored.
+
+A source that is, contains or lies inside orig/<version>/exefs or romfs (links
+and junctions followed) is refused. Each tree is copied beside its destination
+and swapped in only once the copy hashes as the source did, so a failed or
+interrupted copy leaves the previous orig/<version>/ in place.
 """
 
 from __future__ import annotations
@@ -18,9 +23,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import sys
+import tempfile
 from pathlib import Path
+from typing import Callable
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIG = ROOT / "orig"
@@ -136,10 +144,42 @@ def compare(expected: dict, actual: dict, label: str) -> list[str]:
     return errors
 
 
-def copy_tree(src: Path, dst: Path) -> None:
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(src, dst)
+def overlap(a: Path, b: Path) -> bool:
+    """Whether a and b are the same directory or one contains the other, after following links and junctions
+    (a worktree's orig/ is a junction to the main checkout's)."""
+    ra, rb = a.resolve(), b.resolve()
+    return ra == rb or ra in rb.parents or rb in ra.parents
+
+
+def copy_tree(src: Path, dst: Path, verify: Callable[[Path], list[str]]) -> None:
+    """Replace dst with a copy of src. The copy is made in a sibling temporary directory and checked with
+    verify (its errors, [] when it matches); only then is the old dst moved aside, the copy renamed into its
+    place and the old tree deleted. A copy that fails or is interrupted leaves dst as it was."""
+    if overlap(src, dst):
+        raise SetupError(f"source {src} and destination {dst} are the same directory or one contains the other")
+    dst = dst.resolve()  # the swap renames real directories, never a link
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = Path(tempfile.mkdtemp(prefix=f".{dst.name}.new-", dir=dst.parent))
+    old = tmp.with_name(tmp.name.replace(".new-", ".old-", 1))
+    try:
+        shutil.copytree(src, tmp, dirs_exist_ok=True)
+        errors = verify(tmp)
+        if errors:
+            raise SetupError(f"the copy of {src} does not match it:\n  " + "\n  ".join(errors))
+        moved = dst.exists()
+        if moved:
+            os.replace(dst, old)
+        try:
+            os.replace(tmp, dst)
+        except BaseException:
+            if moved:
+                os.replace(old, dst)
+            raise
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
+    if moved:
+        shutil.rmtree(old)
 
 
 def print_entry(version: str, entry: dict) -> None:
@@ -171,6 +211,13 @@ def main() -> int:
         if not args.exefs or not args.romfs:
             ap.error("--exefs and --romfs are required unless --verify-only is given")
         exefs, romfs = args.exefs.resolve(), args.romfs.resolve()
+        # Copying a tree onto itself or into itself would replace the dump with nothing; through a worktree's
+        # orig/ junction that is the main checkout's dump.
+        for src in (exefs, romfs):
+            for dst in (dest / "exefs", dest / "romfs"):
+                if overlap(src, dst):
+                    raise SetupError(f"{src} is {dst} or contains or is inside it; pass the dump's own folder, "
+                                     f"not orig/{args.version}/ (use --verify-only to check that copy)")
 
     db = load_hashes()
 
@@ -220,8 +267,8 @@ def main() -> int:
     if not args.verify_only:
         print(f"Copying into {dest} ...")
         dest.mkdir(parents=True, exist_ok=True)
-        copy_tree(exefs, dest / "exefs")
-        copy_tree(romfs, dest / "romfs")
+        copy_tree(exefs, dest / "exefs", lambda p: compare(ex, hash_exefs(p), "exefs"))
+        copy_tree(romfs, dest / "romfs", lambda p: compare(ro, hash_romfs(p)[0], "romfs"))
 
     # The full per-file manifest goes to build/, never to tracked files.
     out = ROOT / "build" / args.version
