@@ -549,7 +549,8 @@ The machine test for tier 2: is a hand-written function that does not match equi
 ```sh
 python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
 python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
-python tools/equiv_test.py --version 2.1.0 --rejudge --write  # the `pass` and `behaves` rows again, under today's rules
+python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row in data/equivalence.csv
+python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of data/equivalence.csv again, under today's rules
 python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
 python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
 python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format

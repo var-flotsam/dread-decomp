@@ -2,24 +2,29 @@
 """The machine test for tier 2: is a hand-written function that does not match equivalent to the original?
 
 `CLAUDE.md`, "Purpose and completion": a function whose only difference from the original is register choice or
-instruction order (`trymatch.py`'s KIND line says `registers` or `order`) counts as done when it is shown to do
-what the original does. This is that check. It compiles the source with the project compiler and then:
+instruction order (`trymatch.py`'s KIND line says `registers` or `order`) counts as done when it is PROVED to do
+what the original does (owner, 2026-12-01: only a proof grants "verified equivalent"; a pass of the emulator test
+alone does not, since the test was broken in each of the review rounds that attacked it). This is that check. It
+compiles the source with the project compiler and then tries the two proofs, in this order:
 
-  registers          asmdiff.classify says `registers`: the same instructions in the same order, only the
-                     registers differ. Such a pair is PROVED, not tested, when the renaming is consistent:
-                     tools/dread/renaming.py walks the control-flow graph carrying the register pairs that hold
-                     the same value (its docstring has the rules and what they assume), with every relocation
-                     naming the original's target (asmdiff.check_relocs, nothing left unchecked). A pass so proved
-                     says `proved` in its detail and runs no emulator. One the walk cannot follow is tested.
-  order              asmdiff.classify says `order` (the same instructions in another order), or a `registers`
-                     pair the walk did not prove: TESTED, as below. With --symbolic (off by default until it has
-                     been reviewed), tools/dread/symbolic.py's proof is tried first: blocks paired along the same
-                     control-flow graph and run on uninterpreted terms, every store, call and barrier in an
-                     equivalent order, every load reading what it read, every value that reaches an effect, a
-                     branch or a register live out the same (its docstring has the rules and what they assume), our
-                     relocations placed at the original's targets (linked_code). A pass so proved says `symbolic
-                     proof` in its detail and runs no emulator. --prove-only runs the two proofs alone and writes
-                     nothing (a dry run).
+  walk               asmdiff.classify says `registers`: the same instructions in the same order, only the
+                     registers differ. tools/dread/renaming.py walks the control-flow graph carrying the register
+                     pairs that hold the same value (its docstring has the rules and what they assume), with every
+                     relocation naming the original's target (asmdiff.check_relocs, nothing left unchecked).
+  symbolic           asmdiff.classify says `registers` or `order` (the same instructions, in another order) and the
+                     walk did not prove it: tools/dread/symbolic.py pairs blocks along the same control-flow graph
+                     and runs them on uninterpreted terms, every store, call and barrier in an equivalent order,
+                     every load reading what it read, every value that reaches an effect, a branch or a register
+                     live out the same (its docstring has the rules and what they assume), our relocations placed
+                     at the original's targets (linked_code).
+
+Either proof makes the verdict `proved` (tier 2), its detail naming the proof (`walk: ...` or `symbolic: ...`).
+A proved pair is still run through the emulator test below, as a cross-check: a proof never overrides a test that
+finds a difference. Should the test say `fail` for a proved pair, that is a contradiction (a bug in one of them):
+nothing is recorded for the function, its row (if any) is removed, the run prints it and exits 1. A
+`registers` or `order` pair no proof proves is only TESTED: a pass of the emulator test is `tested`, tier 3 with a
+figure of its own (tools/progress.py), not done. --prove-only runs the two proofs alone and writes nothing (a dry
+run); --symbolic is accepted and does nothing (the proofs run by default since 2026-12-01).
 
 The test lays the object out beside the original (tools/pcode_emu.py, the engine tools/port_lift.py's oracle uses
 for lifts) and runs both from the same register and memory states. A function passes only under all of these
@@ -77,15 +82,20 @@ not told apart: the compiler commutes them itself, and C leaves the payload unsp
 inputs found, so a difference on a path the inputs reach but on values they never take is missed (the
 calibration bounds that, not zero).
 
-Verdicts: `pass`, `fail` (a run differed: the detail names the input and what differed), `inconclusive`
-(coverage, a name with no known address, an instruction the emulator does not know, time) and `not registers`.
+Verdicts recorded in data/equivalence.csv: `proved` (tier 2: a proof holds, the detail names it, and the
+emulator test found no difference), `tested` (tier 3: a `registers` or `order` pair no proof proves passed the
+emulator test), `behaves` (tier 3, below), `fail` (a run differed: the detail names the input and what differed)
+and `inconclusive` (coverage, a name with no known address, an instruction the emulator does not know, time). Not
+recorded: `not registers` and a contradiction. `pass` is the emulator's own word (judge()); since RULES 6 it is
+never a verdict in the table (before, it was, and meant tier 2 whether proved or only tested), and tools/check.py
+fails a row that still says it.
 
 `--any-kind` (owner, 2026-11-19) also runs a function whose difference is not registers only, under every other
-rule above, and calls a pass of one `behaves`, never `pass`: the calibration's warning stands (outside the
+rule above, and calls a pass of one `behaves`, never `tested` or `proved`: the calibration's warning stands (outside the
 registers class the test accepted an off-by-one), so `behaves` is tier 3 with a figure of its own, *functional*:
 correct on every input tried, with full coverage, and owing a match. A function under src/ with such a verdict
 is marked `// NON_MATCHING(functional): <reason>` (status M); tools/check.py fails one without a current
-`behaves` row, as it fails a stale `pass`. Before a `behaves` is recorded, the test must reject small breakages
+`behaves` row, as it fails a stale `proved`. Before a `behaves` is recorded, the test must reject small breakages
 of the function's own text (mutants(): an integer constant one up or down, a comparison flipped or loosened, the
 operands of a subtraction swapped; up to MUTANTS of them that compile to other code). A mutant that also
 passes means the inputs cannot tell such a change apart, and the verdict is `inconclusive` instead: this
@@ -100,8 +110,8 @@ IR; trivial compiler equivalence); otherwise it leaves the verdict `inconclusive
 
 Calibration, 2026-11-11 (docs/JOURNAL.md): of 300 byte-matching functions none failed (59 passed, 241 could
 not be judged), and of 95 registers-only one-point mutants in 59 functions none that changes behaviour was
-accepted, which bounds the miss rate near 3%, not at zero. A pass is evidence, not a proof; a permuter is
-what turns it into a match. Since 2026-12-01 the calibration also holds statement-order mutants, the class the
+accepted, which bounds the miss rate near 3%, not at zero. A pass is evidence, not a proof (so `tested`, not
+`proved`); a permuter is what turns it into a match. Since 2026-12-01 the calibration also holds statement-order mutants, the class the
 one-point mutants never made (a load moved across a call, a store moved across a load through a pointer that may
 be the same, two stores through such pointers swapped): tools/tests/test_equiv_calibration.py runs them on the
 emulator with no game data, and the rounds above must reject every one before RULES may be raised.
@@ -132,7 +142,8 @@ tools/ghidra/pcode.py, one process at a time.
 Usage:
   python tools/equiv_test.py --version 2.1.0 FILE.cpp [...]   # the non-matching functions these files define
   python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
-  python tools/equiv_test.py --version 2.1.0 --rejudge --write  # the `pass` and `behaves` rows again, under today's rules
+  python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row in data/equivalence.csv
+  python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of data/equivalence.csv again, under today's rules
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
   python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
@@ -143,7 +154,7 @@ Usage:
   ... --no-tce         # no compiler equivalence for a mutant no input tells apart
   ... --any-kind       # judge every non-matching function: a pass of one that is not registers-only is `behaves`
   ... --write          # record the verdicts of functions under src/ in data/equivalence.csv
-  ... --symbolic       # the symbolic proof between the renaming walk and the emulator (off by default)
+  ... --symbolic       # accepted, does nothing: both proofs run by default since 2026-12-01
   ... --prove-only     # the renaming walk and the symbolic proof only: a dry run, nothing written
   ... --json OUT       # every verdict with its detail
   ... --budget SECONDS # per function (default 60)
@@ -173,7 +184,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 5  # raise when a rule above or the digest changes: rows of an older version are not current
+RULES = 6  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+#            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
+#            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
+#            RULES 6 a `proved` row rests on them, so every change to them raises it.)
 #            (2: the digest covers what the relocations name, not the code bytes alone; 3, 2026-12-01: renamings
 #            proved, callees write memory, pointers alias, coverage from compared inputs, the result from the IR,
 #            whole stack objects; 4, 2026-12-01, the review of #830: no proof through a system call, a vector
@@ -182,7 +196,12 @@ RULES = 5  # raise when a rule above or the digest changes: rows of an older ver
 #            words aliased with each other, escaped stack objects written by later callees, alias rounds required;
 #            `registers` keeps register width and branch targets; 5, 2026-12-01, the review of #838: alias offsets
 #            from each base run's traced accesses, globals aliased with pointers, a function stored in data has
-#            result_used None, a void result compared in x0 and s0/d0 where callers may read one)
+#            result_used None, a void result compared in x0 and s0/d0 where callers may read one; 6, owner
+#            2026-12-01: only a proof grants tier 2; verdicts `proved` (walk or symbolic, cross-checked by the
+#            emulator) and `tested` (the emulator alone) replace `pass`, and the symbolic proof runs by default)
+PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
+PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
+          "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
 WORK = ROOT / "build" / "equiv"
 MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, for a pass
 
@@ -927,12 +946,37 @@ def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
             w.writerow({k: rows[a].get(k, "") for k in FIELDS})
 
 
-def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str = "pass") -> bool:
-    """A table row counts when it is a pass (or, with verdict="behaves", a functional pass), under today's
-    rules, of exactly this code. `code_digest` is digest(), or digests() to accept a row written before "a1"
+def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str = PROVED) -> bool:
+    """A table row counts when it is a proof (or, with verdict=TESTED or BEHAVES, a tested or functional pass),
+    under today's rules, of exactly this code. `code_digest` is digest(), or digests() to accept a row written before "a1"
     (its legacy digest has no prefix, so it can only equal the legacy one)."""
     known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
     return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
+
+
+def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozenset[int]:
+    """The addresses whose row has this verdict under today's rules (tools/progress.py and tools/tu_status.py
+    count from these; tools/check.py keeps the digests true to the tree)."""
+    table = read_table() if table is None else table
+    return frozenset(a for a, r in table.items() if r["verdict"] == verdict and r["rules"] == str(RULES))
+
+
+def settle(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str]:
+    """The verdict to record for a pair whose difference is `kind`, given the proof that holds for it (None, "walk"
+    or "symbolic") and the emulator test's (verdict, detail). A proof makes it `proved` unless the test found a
+    difference, which is a contradiction ("contradiction", never recorded); without one a pass of the same
+    instructions is only `tested`, and a pass of another kind of difference is `behaves` (the caller then runs
+    the mutation check). Anything else is the test's own verdict."""
+    import asmdiff
+    if proof is not None:
+        if v == "fail":
+            return "contradiction", f"{proof} proof holds, but the emulator test says: {d}"
+        return PROVED, f"{proof}: {PROOFS[proof]}; emulator test: {v}" + (f" ({d})" if d and v != "pass" else "")
+    if v != "pass":
+        return v, d
+    if asmdiff.same_instructions(kind):
+        return TESTED, d
+    return BEHAVES, d
 
 
 def short(detail: str, limit: int = 110) -> str:
@@ -2293,21 +2337,31 @@ def main() -> int:
                          "with the current one (see rehash())")
     ap.add_argument("--budget", type=float, default=60.0, help="seconds per function (default 60)")
     ap.add_argument("--rejudge", action="store_true",
-                    help="the functions with a `pass` or `behaves` row in data/equivalence.csv, whatever its rules, "
-                         "judged again (--any-kind; nothing else is judged)")
+                    help="every function with a row in data/equivalence.csv, whatever its verdict and rules, judged "
+                         "again (nothing else is judged; a `behaves` row's function under --any-kind, the others "
+                         "only when their difference is registers or order). With --write, a row whose function is "
+                         "no longer a non-matching function of src/, or whose difference is no longer registers or "
+                         "order, is taken out")
+    ap.add_argument("--unjudged", action="store_true",
+                    help="with --minor: only the functions that have no row in data/equivalence.csv")
     ap.add_argument("--work", type=Path, help="objects, IR and mutants under this directory (default build/equiv/)")
     ap.add_argument("--write-from", type=Path, nargs="+", metavar="JSON",
                     help="judge nothing: record the verdicts of src/ functions these --json runs hold (parallel shards)")
     ap.add_argument("--symbolic", action="store_true",
-                    help="after the renaming walk, try tools/dread/symbolic.py's proof before the emulator (off by "
-                         "default: not yet reviewed, so its passes are not yet tier 2)")
+                    help="accepted and ignored: since 2026-12-01 the renaming walk and the symbolic proof both run by "
+                         "default")
     ap.add_argument("--prove-only", action="store_true",
                     help="a dry run: the renaming walk and the symbolic proof only, no emulator; verdicts `proved` or "
                          "`not proved`, never written")
     args = ap.parse_args()
-    if args.prove_only and (args.write or args.symbolic):
-        ap.error("--prove-only writes nothing and decides nothing: not with --write or --symbolic")
-    args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors) or args.rejudge
+    if args.prove_only and args.write:
+        ap.error("--prove-only writes nothing and decides nothing: not with --write")
+    if args.unjudged and not args.minor:
+        ap.error("--unjudged goes with --minor")
+    behaved: set[int] = set()   # --rejudge: the functions judged under --any-kind (their row said `behaves`)
+    if args.rejudge:
+        behaved = {a for a, r in read_table().items() if r["verdict"] == BEHAVES}
+    args.any_kind = args.any_kind or args.all_drafts or bool(args.survivors)
     global KILL, TCE, WORK, TARGETS
     KILL = not args.no_kill
     TCE = not args.no_tce
@@ -2318,11 +2372,14 @@ def main() -> int:
     if args.write_from:
         return record([o for f in args.write_from for o in json.loads(f.read_text(encoding="utf-8"))])
     if args.rejudge:
-        TARGETS = sorted(a for a, r in read_table().items() if r["verdict"] in ("pass", "behaves"))
+        TARGETS = sorted(read_table())
         if args.shard:
             k, n = args.shard
             TARGETS = TARGETS[k - 1::n]
         TARGETS = set(TARGETS)
+    elif args.unjudged:
+        TARGETS = None
+        UNJUDGED.update(read_table())
     files = sources(args)
     if not files:
         ap.error("no files: name some, or --minor, or --drafts")
@@ -2360,36 +2417,40 @@ def main() -> int:
             sig = ir_signature(ll, res.symbol) if ll else None
             if sig is not None:
                 SIGNATURES[res.address] = sig
-            if kind == "registers":
+            if res.address in UNJUDGED:
+                continue
+            proof = None
+            if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
                 proved, why = prove_renaming(ctx, res, codes[res.symbol], targets, sig)
                 if proved:
-                    out.append({**row, "verdict": "pass", "detail": "proved: the same instructions under a "
-                                                                      "consistent register renaming (block walk)"})
-                    continue
-                row["_unproved"] = why
-            if (args.symbolic or args.prove_only) and asmdiff.same_instructions(kind):
+                    proof = "walk"
+                else:
+                    row["_unproved"] = why
+            if proof is None and asmdiff.same_instructions(kind):
                 proved, why = prove_order(ctx, res, codes[res.symbol], targets, sig, obj)
                 if proved:
-                    out.append({**row, "verdict": "pass" if args.symbolic else "proved",
-                                "detail": "proved: every effect in the same order and every value the same "
-                                          "(symbolic proof)"})
-                    continue
-                row["_unproved_symbolic"] = why
+                    proof = "symbolic"
+                else:
+                    row["_unproved_symbolic"] = why
             if args.prove_only:
-                if asmdiff.same_instructions(kind):
+                if proof is not None:
+                    out.append({**row, "verdict": PROVED, "detail": f"{proof}: {PROOFS[proof]}"})
+                elif asmdiff.same_instructions(kind):
                     out.append({**row, "verdict": "not proved", "detail": "; ".join(
-                        f"{k}: {row[w]}" for k, w in (("walk", "_unproved"), ("symbolic proof", "_unproved_symbolic"))
+                        f"{k}: {row[w]}" for k, w in (("walk", "_unproved"), ("symbolic", "_unproved_symbolic"))
                         if row.get(w))})
                 continue
-            if not asmdiff.same_instructions(kind) and not args.any_kind:
+            if not asmdiff.same_instructions(kind) and not (args.any_kind or res.address in behaved):
                 out.append({**row, "verdict": "not registers", "detail": f"the difference is {kind}: not judged"})
             else:
                 jobs.append((res.address, obj, text, row))
-                row["_src"], row["_symbol"], row["_code"] = src, res.symbol, codes[res.symbol]
-    proved_n = sum(1 for o in out if o.get("verdict") == "pass")
-    print(f"{len(files)} files, {proved_n} renamings proved, {len(jobs)} "
-          f"{'' if args.any_kind else 'registers or order '}functions to test, "
-          f"{len(out) - proved_n} left out (another kind of difference, or no build)", flush=True)
+                row["_src"], row["_symbol"], row["_code"], row["_proof"] = src, res.symbol, codes[res.symbol], proof
+    proved_n = sum(1 for _, _, _, r in jobs if r["_proof"]) + sum(1 for o in out if o["verdict"] == PROVED)
+    print(f"{len(files)} files, {proved_n} proved, {len(jobs)} "
+          f"{'' if args.any_kind else 'registers or order '}functions to test"
+          f"{' (the proved ones as a cross-check)' if not args.prove_only else ''}, "
+          f"{len(out) - (proved_n if args.prove_only else 0)} left out (another kind of difference, or no build)",
+          flush=True)
     if jobs:
         t = time.time()
         db = port_lift.pcode_db(words_of(ctx, [(a, obj) for a, obj, _, _ in jobs]),
@@ -2397,13 +2458,14 @@ def main() -> int:
         oracle = port_lift.Oracle(ctx.orig, ctx.af, db, port_lift.INPUTS)
         prepare(oracle)
         for n, (a, obj, text, row) in enumerate(jobs, 1):
-            v, d = judge(ctx, oracle, obj, a, text, args.budget)
-            if v == "pass" and asmdiff.same_instructions(row["kind"]):
+            v, d = settle(row["kind"], row["_proof"], *judge(ctx, oracle, obj, a, text, args.budget))
+            if v == "contradiction":
+                print(f"CONTRADICTION  {a:#x}  {row['file']}: {d}", flush=True)
+            if v == TESTED:
                 d = "tested" + (f" (renaming not proved: {row['_unproved']})" if row.get("_unproved") else "") \
                     + (f" (symbolic proof refused: {row['_unproved_symbolic']})" if row.get("_unproved_symbolic")
                        else "") + (f"; {d}" if d else "")
-            if v == "pass" and not asmdiff.same_instructions(row["kind"]):
-                v = "behaves"  # tier 3: correct on every input tried, not proven (see the docstring)
+            if v == BEHAVES:   # tier 3: correct on every input tried, not proven (see the docstring)
                 before = len(EXTRA.get(a, ()))
                 weak = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
                                 row["_src"].read_text(encoding="utf-8", errors="replace"))
@@ -2424,29 +2486,51 @@ def main() -> int:
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
     counts = collections.Counter(o["verdict"] for o in out)
-    for o in sorted(out, key=lambda o: (o["verdict"] not in ("pass", "behaves"), o["verdict"], o["file"])):
+    first = (PROVED, TESTED, BEHAVES)
+    for o in sorted(out, key=lambda o: (o["verdict"] not in first, o["verdict"], o["file"])):
         print(f"{o['verdict']:13} {o['address']:>12}  {o['file']}  {short(o['detail'], 90)}")
-    passed = sum(o.get("size", 0) for o in out if o["verdict"] == "pass")
-    behaved = sum(o.get("size", 0) for o in out if o["verdict"] == "behaves")
-    print(f"equiv_test: {counts['pass']} pass ({passed:,} bytes), {counts['behaves']} behaves ({behaved:,} bytes), "
-          f"{counts['fail']} fail, "
-          f"{counts['inconclusive']} cannot be judged, {counts['not registers']} not registers-only"
-          + (f"; dry run: {counts['proved']} proved by the symbolic proof, {counts['not proved']} not proved"
-             if args.prove_only else ""))
+    size = {k: sum(o.get("size", 0) for o in out if o["verdict"] == k) for k in first}
+    by_proof = collections.Counter(o["detail"].split(":", 1)[0] for o in out if o["verdict"] == PROVED)
+    print(f"equiv_test: {counts[PROVED]} proved ({size[PROVED]:,} bytes; walk {by_proof['walk']}, symbolic "
+          f"{by_proof['symbolic']}), {counts[TESTED]} tested ({size[TESTED]:,} bytes), {counts[BEHAVES]} behaves "
+          f"({size[BEHAVES]:,} bytes), {counts['fail']} fail, {counts['inconclusive']} cannot be judged, "
+          f"{counts['not registers']} not registers-only"
+          + (f", {counts['contradiction']} CONTRADICTIONS (a proof holds and the emulator test finds a difference: "
+             "nothing recorded for them)" if counts["contradiction"] else "")
+          + (f"; dry run: {counts['not proved']} not proved" if args.prove_only else ""))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(out, indent=1), encoding="utf-8")
     if args.write:
-        record(out)
-    return 1 if counts["fail"] else 0
+        record(out, drop=read_table() if args.rejudge else None)
+    return 1 if counts["fail"] or counts["contradiction"] else 0
 
 
-def record(out: list[dict], path: Path = TABLE) -> int:
-    """--write (and --write-from): the verdicts of functions under src/ into data/equivalence.csv, under RULES."""
+RECORDED = (PROVED, TESTED, BEHAVES, "fail", "inconclusive")   # the verdicts data/equivalence.csv holds
+
+
+def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = None) -> int:
+    """--write (and --write-from): the verdicts of functions under src/ into data/equivalence.csv, under RULES.
+    A contradiction is never recorded, and takes out the function's row: neither the proof nor the test may stand
+    for it. `drop` (--rejudge: the table as it was): the rows of it that this run did not record again are taken
+    out too (their function is no longer a non-matching function of src/, or its difference is no longer one the
+    run judges), so that no row is left under older rules."""
     table = read_table(path)
     n = 0
+    kept = set()
     for o in out:
-        if o["file"].startswith("src/") and o["address"] and o["verdict"] != "not registers":
+        if o["address"] and o["verdict"] == "contradiction":
+            table.pop(int(o["address"], 16), None)
+    for o in out:
+        if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED:
+            kept.add(int(o["address"], 16))
+    if drop is not None:
+        gone = sorted(a for a in drop if a not in kept and a in table)
+        for a in gone:
+            print(f"row taken out: {a:#x} (was {table[a]['verdict']} under rules {table[a]['rules']})")
+            del table[a]
+    for o in out:
+        if int(o["address"] or "0", 16) in kept:
             table[int(o["address"], 16)] = {"address": o["address"], "digest": o["digest"], "verdict": o["verdict"],
                                              "rules": str(RULES), "detail": short(o["detail"])}
             n += 1
@@ -2457,6 +2541,7 @@ def record(out: list[dict], path: Path = TABLE) -> int:
 
 
 TARGETS: set[int] | None = None   # --rejudge: the only addresses judged
+UNJUDGED: set[int] = set()        # --minor --unjudged: the addresses with a row already, not judged
 SIGNATURES: dict[int, tuple] = {}  # address -> ir_signature() of our function (judge(): the result's shape)
 
 

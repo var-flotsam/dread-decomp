@@ -11,7 +11,8 @@
            of the day it was graded: after a header changed, or after tools/permute.py --write, this is how
            it is brought up to date (--write).
   promote  move a draft to src/ when it has earned it (CLAUDE.md, "Completion"): every function its file
-           defines matches, or differs in registers or order only and passes tools/equiv_test.py. The copy
+           defines matches, or differs in registers or order only and tools/equiv_test.py says `proved` (a
+           `tested` verdict, the emulator test alone, is tier 3 and keeps it a draft; owner, 2026-12-01). The copy
            gets its includes rewritten for the new folder and `// NON_MATCHING(minor)` above a function
            that does not match, and is graded again where it now is. A declaration of a symbol that a header
            under include/ declares is replaced by that header where the file then compiles to the same code.
@@ -71,8 +72,8 @@ FIELDS = ["address", "size", "file", "difference", "similarity", "differing_inst
 KINDS = {"registers": "registers or order", "order": "registers or order", "operations": "operations",
          "conditions": "conditions", "control": "control flow", "calls": "calls"}
 REGISTERS = KINDS["registers"]
-MINOR_NOTE = ("// NON_MATCHING(minor): the same instructions in another order or with other registers; passes "
-              "tools/equiv_test.py.")
+MINOR_NOTE = ("// NON_MATCHING(minor): the same instructions in another order or with other registers; proved "
+              "equivalent by tools/equiv_test.py.")
 FUNCTIONAL_NOTE = ("// NON_MATCHING(functional): {difference} differ from the original; behaves the same on every "
                    "input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.")
 INCLUDE = re.compile(r'^(\s*#\s*include\s+")([^"]+)(")', re.M)
@@ -390,8 +391,9 @@ def cmd_promote(args) -> int:
         judged = verdicts(args.version, need, loose) if need else {}
 
     def proven(x) -> bool:
+        # tier 2 needs a proof (owner, 2026-12-01): a `tested` pair stays a draft
         v = judged.get(x["address"], ("",))[0]
-        return v == "pass" or loose and v == "behaves"
+        return v == "proved" or loose and v == "behaves"
     moved, held, not_yet = [], [], []
     for r in chosen:
         found = state[r["file"]]
@@ -457,7 +459,7 @@ def cmd_promote(args) -> int:
         print(f"held   {r['address']}  {r['file']}\n       {why}")
         if args.write:
             head = "matches" if r["difference"] == "match" else "behaves (functional)" \
-                if judged.get(int(r["address"], 16), ("",))[0] == "behaves" else "passes tools/equiv_test.py"
+                if judged.get(int(r["address"], 16), ("",))[0] == "behaves" else "proved by tools/equiv_test.py"
             r["note"] = f"{head}; held: " + short(why.replace(",", ";"), 200)
     for r, why in not_yet:
         print(f"not yet  {r['address']}  {r['file']}\n       {why}")

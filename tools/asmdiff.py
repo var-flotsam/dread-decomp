@@ -700,7 +700,7 @@ def classify(orig: bytes, ours: bytes) -> str:
 
 def same_instructions(kind: str) -> bool:
     """Whether a classify() result says the two versions have the same instructions (`registers` or `order`):
-    the kinds a permuter can help with and tools/equiv_test.py judges as tier 2."""
+    the kinds a permuter can help with and tools/equiv_test.py's proofs may raise to tier 2."""
     return kind.split(" ", 1)[0] in ("registers", "order")
 
 

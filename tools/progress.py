@@ -18,9 +18,11 @@ the output is unchanged (docs quote it).
 docs/HANDOFF.md, so the page's numbers are generated, never typed. Without a slice it replaces only
 the whole-binary row and keeps the boot row it finds there.
 
-"Done" is the second figure of CLAUDE.md's completion: matching, or `m` with a passing verdict of
+"Done" is the second figure of CLAUDE.md's completion: matching, or `m` with a `proved` verdict of
 tools/equiv_test.py in data/equivalence.csv (tools/check.py fails a verdict that is not about the code in
-the tree any more). It is printed beside "matching" and written under the handoff's table.
+the tree any more). It is printed beside "matching" and written under the handoff's table. Since 2026-12-01
+(owner: only a proof grants "verified equivalent") an `m` that only passed the emulator test (`tested`) is not
+done: it is tier 3, a figure of its own printed beside done and in --quality, like functional.
 
 `--origin` splits the matched (`O`, `m`) functions and bytes by where their source lives: hand-typed
 (`src/` outside the generated directories) or generated (reflection, clones, tables, byte-identical
@@ -66,8 +68,8 @@ A function marked `// NON_MATCHING(functional)` with a current `behaves` verdict
 not proven, not counted as done.
 
 `--fuzzy` (owner, 2026-11-19) adds partial credit: the game's bytes weighted by how close each function is,
-1 for `O` and for verified equivalent, a draft by its similarity in drafts/INDEX.csv, a non-matching source
-in src/ by its diff score in check.py's cache (the higher of the two), 0 for nothing written. It also counts
+1 for `O` and for verified equivalent (`proved`), a draft by its similarity in drafts/INDEX.csv, a non-matching
+source in src/ (a `tested` one too) by its diff score in check.py's cache (the higher of the two), 0 for nothing written. It also counts
 the drafts at 95% similarity or more. A figure of closeness, never of completion; it goes under the handoff's
 table with --handoff when it is computed.
 
@@ -106,39 +108,49 @@ def load() -> list[dict]:
     return functions.rows()
 
 
-VERIFIED: frozenset[int] = frozenset()  # addresses with a passing row in data/equivalence.csv (main sets it)
+VERIFIED: frozenset[int] = frozenset()  # addresses with a `proved` row in data/equivalence.csv (main sets it)
+TESTED: frozenset[int] = frozenset()  # addresses with a `tested` row (main sets it)
 FUNCTIONAL: frozenset[int] = frozenset()  # addresses with a `behaves` row (main sets it)
 
 
 def verified_addresses() -> frozenset[int]:
-    """The functions tools/equiv_test.py verified equivalent: the `pass` rows of data/equivalence.csv under
-    the test's current rules. tools/check.py keeps the table true to the tree (a stale row fails it)."""
+    """The functions tools/equiv_test.py verified equivalent (tier 2): the `proved` rows of data/equivalence.csv
+    under the test's current rules (owner, 2026-12-01: only a proof grants the tier). tools/check.py keeps the
+    table true to the tree (a stale row fails it)."""
     import equiv_test
-    return frozenset(a for a, r in equiv_test.read_table().items()
-                     if r["verdict"] == "pass" and r["rules"] == str(equiv_test.RULES))
+    return equiv_test.addresses_with(equiv_test.PROVED)
+
+
+def tested_addresses() -> frozenset[int]:
+    """The functions only the emulator test passed (tier 3, `tested`): the `tested` rows under the test's current
+    rules. Not done; tools/check.py warns on a stale one."""
+    import equiv_test
+    return equiv_test.addresses_with(equiv_test.TESTED)
 
 
 def functional_addresses() -> frozenset[int]:
     """The functions tools/equiv_test.py --any-kind found to behave the same with another kind of difference
     (tier 3, `functional`): the `behaves` rows under the test's current rules; tools/check.py keeps them true."""
     import equiv_test
-    return frozenset(a for a, r in equiv_test.read_table().items()
-                     if r["verdict"] == "behaves" and r["rules"] == str(equiv_test.RULES))
+    return equiv_test.addresses_with(equiv_test.BEHAVES)
 
 
-def tally(rows: list[dict], verified: frozenset[int] | None = None) -> dict:
+def tally(rows: list[dict], verified: frozenset[int] | None = None, tested: frozenset[int] | None = None) -> dict:
     verified = VERIFIED if verified is None else verified
+    tested = TESTED if tested is None else tested
     t = {s: {"functions": 0, "bytes": 0} for s in STATUSES}
     ver = {"functions": 0, "bytes": 0}
+    tes = {"functions": 0, "bytes": 0}
     for r in rows:
         t[r["status"]]["functions"] += 1
         t[r["status"]]["bytes"] += int(r["size"])
-        if r["status"] == "m" and verified and int(r["address"], 16) in verified:
-            ver["functions"] += 1
-            ver["bytes"] += int(r["size"])
+        for got, among in ((ver, verified), (tes, tested)):
+            if r["status"] == "m" and among and int(r["address"], 16) in among:
+                got["functions"] += 1
+                got["bytes"] += int(r["size"])
     total_f = sum(v["functions"] for v in t.values())
     total_b = sum(v["bytes"] for v in t.values())
-    return {"by_status": t, "functions": total_f, "bytes": total_b, "verified": ver,
+    return {"by_status": t, "functions": total_f, "bytes": total_b, "verified": ver, "tested": tes,
             "matching_bytes_pct": 100 * t["O"]["bytes"] / total_b if total_b else 0.0,
             "done_bytes_pct": 100 * (t["O"]["bytes"] + ver["bytes"]) / total_b if total_b else 0.0,
             "usable_bytes_pct": 100 * (t["O"]["bytes"] + t["m"]["bytes"]) / total_b if total_b else 0.0}
@@ -148,9 +160,12 @@ def print_status(overall: dict) -> None:
     """The matching/done/usable lines and the status table (shared by the whole binary and a slice)."""
     print(f"matching (O): {overall['by_status']['O']['functions']} functions, "
           f"{overall['matching_bytes_pct']:.4f}% of code; usable (O+m): {overall['usable_bytes_pct']:.4f}%")
-    print(f"done (O, or m verified equivalent by tools/equiv_test.py): {overall['done_bytes_pct']:.4f}% of code; "
+    print(f"done (O, or m proved equivalent by tools/equiv_test.py): {overall['done_bytes_pct']:.4f}% of code; "
           f"{overall['verified']['functions']} of the {overall['by_status']['m']['functions']} m functions are "
           f"verified ({overall['verified']['bytes']:,} bytes)")
+    tes = overall.get("tested", {"functions": 0, "bytes": 0})
+    print(f"tested (m that only the emulator test passed, tier 3, not done): {tes['functions']} functions "
+          f"({tes['bytes']:,} bytes)")
     print()
     print("| Status | Functions | Bytes |")
     print("|---|---|---|")
@@ -231,22 +246,27 @@ QUALITIES = {
     "complete": "Byte-matching, hand-written, no steering form",
     "match_steered": "Byte-matching, hand-written with a steering form",
     "match_generated": "Byte-matching, generated source",
-    "equivalent": "Identical behaviour, bytes differ (verified equivalent)",
+    "equivalent": "Identical behaviour, bytes differ (verified equivalent: proved)",
+    "tested": "Same instructions, passed the emulator test, not proved (tested, tier 3, not done)",
     "functional": "Same results on every input tried, bytes differ (functional, tier 3, not done)",
-    "unproven": "Written, not proven (`m`, `M`, `W` without a passing verdict)",
+    "unproven": "Written, not proven (`m`, `M`, `W` without a current verdict above)",
     "missing": "Not decompiled (`U`)",
 }
 
 
-def quality(status: str, hand: bool, steered: bool, verified: bool, functional: bool = False) -> str:
+def quality(status: str, hand: bool, steered: bool, verified: bool, functional: bool = False,
+            tested: bool = False) -> str:
     """Which row of the completeness table a function is in. Two qualities, both needed (owner, 2026-11-13):
-    the bytes match, and the source is clean in form. Identical behaviour with other bytes is a match for later."""
+    the bytes match, and the source is clean in form. Identical behaviour with other bytes is a match for later;
+    an emulator pass alone (`tested`) is tier 3 (owner, 2026-12-01)."""
     if status == "O":
         return "match_generated" if not hand else "match_steered" if steered else "complete"
     if status == "U":
         return "missing"
     if status == "m" and verified:
         return "equivalent"
+    if status == "m" and tested:
+        return "tested"
     return "functional" if status == "M" and functional else "unproven"
 
 
@@ -332,7 +352,7 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
                        in flagged)
     out: dict[int, tuple[str, bool]] = {}
     for a, r in by_addr.items():
-        k = quality(r["status"], a in hand, a in steered, a in verified, a in FUNCTIONAL)
+        k = quality(r["status"], a in hand, a in steered, a in verified, a in FUNCTIONAL, a in TESTED)
         if k == "match_generated" and a not in seen:
             k = "unproven"  # an O the cache does not know: the cache is older than the function list
         out[a] = (k, a in steered)
@@ -405,8 +425,9 @@ def quality_line(q: dict, overall: dict, n: dict | None = None) -> str:
             f"but not clean in form yet {100 * not_yet / total:.2f}% (generated source not yet read "
             f"{100 * (q['match_generated']['bytes'] - rp) / total:.2f}%, hand-written with a steering form "
             f"{pct('match_steered')}); identical behaviour with other bytes {pct('equivalent')} "
-            f"({q['equivalent']['functions']:,} functions, a match for later); functional (same results on every input "
-            f"tried, tier 3) {pct('functional')} ({q['functional']['functions']:,} functions). Names are a second "
+            f"({q['equivalent']['functions']:,} functions, proved, a match for later); tested (same instructions, the emulator "
+            f"test alone, tier 3) {pct('tested')} ({q['tested']['functions']:,} functions); functional (same results "
+            f"on every input tried, tier 3) {pct('functional')} ({q['functional']['functions']:,} functions). Names are a second "
             "figure, on the next line.")
 
 
@@ -1010,9 +1031,12 @@ def update_handoff(path: Path, overall: dict, boot: dict | None, quality_text: s
         lines.append(boot_row)
     if "verified" in overall:
         v = overall["verified"]
-        lines += ["", f"Done, whole binary (`O`, or `m` that `tools/equiv_test.py` verified equivalent): "
+        tes = overall.get("tested", {"functions": 0, "bytes": 0})
+        lines += ["", f"Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): "
                       f"**{overall['done_bytes_pct']:.2f}%**; {v['functions']:,} of the "
-                      f"{overall['by_status']['m']['functions']:,} `m` functions are verified ({v['bytes']:,} bytes)."]
+                      f"{overall['by_status']['m']['functions']:,} `m` functions are verified ({v['bytes']:,} bytes); "
+                      f"{tes['functions']:,} more are tested only (the emulator test alone, tier 3, not done; "
+                      f"{tes['bytes']:,} bytes)."]
     quality_text = quality_text or next((ln for ln in old.splitlines() if ln.startswith("Completeness, whole binary")), None)
     if quality_text:
         lines += ["", quality_text]
@@ -1048,8 +1072,9 @@ def main() -> int:
     if args.handoff and args.slice_from:
         ap.error("--handoff takes the boot slice or none, not --slice-from")
 
-    global VERIFIED, FUNCTIONAL
+    global VERIFIED, FUNCTIONAL, TESTED
     VERIFIED = verified_addresses()
+    TESTED = tested_addresses()
     FUNCTIONAL = functional_addresses()
     rows = load()
     library = [r for r in rows if r["status"] == "L"]

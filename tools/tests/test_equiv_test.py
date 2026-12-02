@@ -312,10 +312,10 @@ class Coverage(unittest.TestCase):
 
 
 class Table(unittest.TestCase):
-    def test_a_row_counts_only_as_a_pass_of_this_code_under_these_rules(self):
+    def test_a_row_counts_only_as_a_proof_of_this_code_under_these_rules(self):
         code = words(0xD65F03C0)
         d = equiv_test.digest(code)
-        row = {"address": "0x7100000100", "digest": d, "verdict": "pass", "rules": str(equiv_test.RULES), "detail": ""}
+        row = {"address": "0x7100000100", "digest": d, "verdict": "proved", "rules": str(equiv_test.RULES), "detail": ""}
         self.assertTrue(equiv_test.current(row, d))
         self.assertFalse(equiv_test.current(row, equiv_test.digest(words(0xD503201F, 0xD65F03C0))))  # the code changed
         self.assertFalse(equiv_test.current({**row, "verdict": "inconclusive"}, d))
@@ -323,17 +323,33 @@ class Table(unittest.TestCase):
         self.assertFalse(equiv_test.current({**row, "rules": str(equiv_test.RULES + 1)}, d))           # older rules
         self.assertFalse(equiv_test.current(None, d))
 
+    def test_a_tested_row_or_a_retired_pass_is_not_a_proof(self):
+        d = equiv_test.digest(words(0xD65F03C0))
+        row = {"address": "0x7100000100", "digest": d, "verdict": "tested", "rules": str(equiv_test.RULES), "detail": ""}
+        self.assertFalse(equiv_test.current(row, d))                       # tier 2 asks for `proved`
+        self.assertTrue(equiv_test.current(row, d, equiv_test.TESTED))     # the tested figure's own question
+        self.assertFalse(equiv_test.current({**row, "verdict": "pass"}, d))  # the verdict before RULES 6
+
+    def test_addresses_with_a_verdict_count_today_s_rules_only(self):
+        rules = str(equiv_test.RULES)
+        table = {1: {"verdict": "proved", "rules": rules}, 2: {"verdict": "tested", "rules": rules},
+                 3: {"verdict": "proved", "rules": str(equiv_test.RULES - 1)}, 4: {"verdict": "pass", "rules": rules},
+                 5: {"verdict": "behaves", "rules": rules}}
+        self.assertEqual(equiv_test.addresses_with(equiv_test.PROVED, table), {1})
+        self.assertEqual(equiv_test.addresses_with(equiv_test.TESTED, table), {2})
+        self.assertEqual(equiv_test.addresses_with(equiv_test.BEHAVES, table), {5})
+
     def test_the_table_round_trips_sorted_by_address(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "equivalence.csv"
             self.assertEqual(equiv_test.read_table(path), {})
             rows = {0x7100000200: {"address": "0x7100000200", "digest": "bb", "verdict": "fail", "rules": "1",
                                    "detail": "input 2: another value passed to fn_7100000300"},
-                    0x7100000100: {"address": "0x7100000100", "digest": "aa", "verdict": "pass", "rules": "1", "detail": ""}}
+                    0x7100000100: {"address": "0x7100000100", "digest": "aa", "verdict": "proved", "rules": "1", "detail": ""}}
             equiv_test.write_table(rows, path)
             lines = path.read_text(encoding="utf-8").splitlines()
             self.assertEqual(lines[0], ",".join(equiv_test.FIELDS))
-            self.assertTrue(lines[1].startswith("0x7100000100,aa,pass,1,"))
+            self.assertTrue(lines[1].startswith("0x7100000100,aa,proved,1,"))
             self.assertEqual(equiv_test.read_table(path), rows)
 
     def test_a_detail_is_one_short_field(self):
@@ -418,7 +434,7 @@ class DigestByAddress(unittest.TestCase):
 
     def test_a_legacy_row_stays_current_until_rehashed(self):
         relocs = self.call("_Z13fn_7100000100P13UnkReflObject")
-        row = {"address": "0x7100000100", "digest": equiv_test.legacy_digest(self.code, relocs), "verdict": "pass",
+        row = {"address": "0x7100000100", "digest": equiv_test.legacy_digest(self.code, relocs), "verdict": "proved",
                "rules": str(equiv_test.RULES), "detail": ""}
         both = equiv_test.digests(self.code, relocs)
         self.assertTrue(equiv_test.current(row, both))
@@ -427,7 +443,7 @@ class DigestByAddress(unittest.TestCase):
         self.assertFalse(equiv_test.current(row, both[0]))   # the legacy digest is never an "a1" one
 
 class Stale(unittest.TestCase):
-    """tools/check.py fails a `pass` row that no longer describes the tree."""
+    """tools/check.py fails a `proved` row that no longer describes the tree."""
 
     def setUp(self):
         import check
@@ -436,17 +452,36 @@ class Stale(unittest.TestCase):
         self.obj = Path("a.o")
 
     def row(self, **kw):
-        return {"address": "0x7100000100", "digest": equiv_test.digest(self.code), "verdict": "pass",
+        return {"address": "0x7100000100", "digest": equiv_test.digest(self.code), "verdict": "proved",
                 "rules": str(equiv_test.RULES), "detail": "", **kw}
 
-    def stale(self, table, statuses, code=None, functional=frozenset()):
+    def stale(self, table, statuses, code=None, functional=frozenset(), tested=None):
         where = {"0x7100000100": [(self.obj, "fn_7100000100")]}
         return self.check.stale_verdicts(table, statuses, where,
                                          lambda obj, symbol: equiv_test.digest(code or self.code),
-                                         functional=functional)
+                                         functional=functional, tested=tested)
 
-    def test_a_pass_of_the_code_in_the_tree_is_current(self):
+    def test_a_proof_of_the_code_in_the_tree_is_current(self):
         self.assertEqual(self.stale({0x7100000100: self.row()}, {"0x7100000100": "m"}), [])
+
+    def test_a_retired_pass_row_fails_whatever_its_rules(self):
+        for rules in (str(equiv_test.RULES), "5"):
+            out = self.stale({0x7100000100: self.row(verdict="pass", rules=rules)}, {"0x7100000100": "m"})
+            self.assertEqual(len(out), 1)
+            self.assertIn("retired", out[0][1])
+
+    def test_a_stale_tested_row_is_a_warning_not_a_failure(self):
+        warned = []
+        table = {0x7100000100: self.row(verdict="tested")}
+        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, words(0xD65F03C0), tested=warned), [])
+        self.assertEqual(warned, [("0x7100000100", "its code, or what it refers to, changed since it was judged")])
+        warned.clear()
+        self.assertEqual(self.stale(table, {"0x7100000100": "m"}, tested=warned), [])
+        self.assertEqual(warned, [])                                     # a current tested row: nothing to say
+        self.assertEqual(self.stale(table, {"0x7100000100": "O"}), [])   # no sink given: not looked at
+        old = {0x7100000100: self.row(verdict="tested", rules=str(equiv_test.RULES - 1))}
+        self.assertEqual(self.stale(old, {"0x7100000100": "m"}, tested=warned), [])
+        self.assertIn("judged under rules", warned[0][1])
 
     def test_changed_code_a_match_a_missing_function_and_older_rules_are_stale(self):
         table = {0x7100000100: self.row()}
@@ -474,6 +509,60 @@ class Stale(unittest.TestCase):
     def test_rows_that_are_not_a_pass_are_not_checked(self):
         table = {0x7100000100: self.row(verdict="inconclusive", digest="other")}
         self.assertEqual(self.stale(table, {}), [])
+
+
+class Settle(unittest.TestCase):
+    """Only a proof grants tier 2 (owner, 2026-12-01); the emulator test alone gives `tested`, and a proof never
+    overrides a test that finds a difference."""
+
+    def test_a_proof_with_no_difference_found_is_proved_naming_the_proof(self):
+        for proof in ("walk", "symbolic"):
+            for test in (("pass", ""), ("inconclusive", "coverage: 1 branch one way")):
+                v, d = equiv_test.settle("order", proof, *test)
+                self.assertEqual(v, equiv_test.PROVED)
+                self.assertTrue(d.startswith(proof + ":"), d)
+                self.assertIn(f"emulator test: {test[0]}", d)
+
+    def test_an_emulator_pass_alone_is_tested_not_proved(self):
+        self.assertEqual(equiv_test.settle("registers", None, "pass", "")[0], equiv_test.TESTED)
+        self.assertEqual(equiv_test.settle("order", None, "pass", "")[0], equiv_test.TESTED)
+        self.assertEqual(equiv_test.settle("operations", None, "pass", "")[0], equiv_test.BEHAVES)
+        self.assertEqual(equiv_test.settle("order", None, "fail", "input 2"), ("fail", "input 2"))
+        self.assertEqual(equiv_test.settle("order", None, "inconclusive", "time")[0], "inconclusive")
+
+    def test_a_proof_the_test_contradicts_is_refused(self):
+        v, d = equiv_test.settle("registers", "walk", "fail", "input 3: x0 differs")
+        self.assertEqual(v, "contradiction")
+        self.assertIn("input 3: x0 differs", d)
+
+    def test_a_contradiction_is_never_recorded_and_takes_the_row_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "equivalence.csv"
+            old = {"address": "0x7100000100", "digest": "aa", "verdict": "pass", "rules": "5", "detail": ""}
+            other = {"address": "0x7100000200", "digest": "bb", "verdict": "tested", "rules": "5", "detail": ""}
+            equiv_test.write_table({0x7100000100: old, 0x7100000200: other}, path)
+            out = [{"file": "src/a.cpp", "address": "0x7100000100", "digest": "cc", "verdict": "contradiction",
+                    "detail": "walk proof holds, but the emulator test says: input 1"}]
+            equiv_test.record(out, path)
+            table = equiv_test.read_table(path)
+            self.assertNotIn(0x7100000100, table)
+            self.assertIn(0x7100000200, table)     # a run that did not rejudge leaves other rows alone
+
+    def test_a_rejudge_records_what_it_judged_and_takes_out_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "equivalence.csv"
+            rows = {a: {"address": f"{a:#x}", "digest": "aa", "verdict": v, "rules": "5", "detail": ""}
+                    for a, v in ((0x7100000100, "pass"), (0x7100000200, "inconclusive"), (0x7100000300, "pass"))}
+            equiv_test.write_table(rows, path)
+            out = [{"file": "src/a.cpp", "address": "0x7100000100", "digest": "dd", "verdict": "proved",
+                    "detail": "walk: ..."},
+                   {"file": "src/a.cpp", "address": "0x7100000300", "digest": "ee", "verdict": "not registers",
+                    "detail": "the difference is calls: not judged"}]
+            equiv_test.record(out, path, drop=equiv_test.read_table(path))
+            table = equiv_test.read_table(path)
+            self.assertEqual(sorted(table), [0x7100000100])
+            self.assertEqual((table[0x7100000100]["verdict"], table[0x7100000100]["rules"]),
+                             ("proved", str(equiv_test.RULES)))
 
 
 class _Run:
