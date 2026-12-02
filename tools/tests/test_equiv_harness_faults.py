@@ -180,5 +180,28 @@ class E_IndirectResult(_Emulated):
         self.assertIn("argument x8", self.compare(self.function([STR_X2_SP]), self.function([])))
 
 
+@unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
+class IrAliases(unittest.TestCase):
+    LL = ("define linkonce_odr i32 @_ZNSt3__17__sort3IR3CmpP1EEEjT0_S5_S5_T_(%struct.E* %0, %struct.E* %1, "
+          "%struct.E* %2, %struct.C* %3) #0 {\n}\n"
+          "define weak_odr void @_ZN14libcxx_adapted6__sortIR3CmpP1EEEvT0_S5_T_(%struct.E* %0, %struct.E* %1, "
+          "%struct.C* %2) #0 {\n}\n"
+          "@fn_7100000100 = alias void (), bitcast (i32 (%struct.E*, %struct.E*, %struct.E*, %struct.C*)* "
+          "@_ZNSt3__17__sort3IR3CmpP1EEEjT0_S5_S5_T_ to void ()*)\n"
+          'module asm ".globl fn_7100000200"\n'
+          'module asm ".set fn_7100000200, _ZN14libcxx_adapted6__sortIR3CmpP1EEEvT0_S5_T_"\n')
+
+    def test_an_alias_through_a_bitcast_takes_its_target_s_signature(self):
+        self.assertEqual(equiv_test.ir_signature(self.LL, "fn_7100000100"),
+                         ("x32", frozenset({("x", 0), ("x", 1), ("x", 2), ("x", 3)})))
+
+    def test_a_module_asm_set_takes_its_target_s_signature(self):
+        self.assertEqual(equiv_test.ir_signature(self.LL, "fn_7100000200"),
+                         (None, frozenset({("x", 0), ("x", 1), ("x", 2)})))
+
+    def test_no_definition_no_signature(self):
+        self.assertIsNone(equiv_test.ir_signature(self.LL, "fn_7100000300"))
+
+
 if __name__ == "__main__":
     unittest.main()

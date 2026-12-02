@@ -423,8 +423,12 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
     here (every argument register may then hold an argument)."""
     m = re.search(rf'^define ([^\n]*?)@"?{re.escape(symbol)}"?\(', ll, re.M)
     if not m:
-        # (a constructor's complete-object symbol is an alias of its base-object one: -mconstructor-aliases)
-        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*\balias [^\n]*@"?([\w.$]+)"?\s*$', ll, re.M)
+        # An alias: a constructor's complete-object symbol is one of its base-object one (-mconstructor-aliases);
+        # an fn_<addr> name given to a template instance by __attribute__((alias)), `@fn_X = alias void (), bitcast
+        # (... @mangled to void ()*)`, whose target is the first symbol after `alias`; or by module asm, `.set fn_X,
+        # mangled`. The signature is the target's: the alias's own type is whatever the source declared it as.
+        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*?\balias [^\n]*?@"?([\w.$]+)"?', ll, re.M) \
+            or re.search(rf'^module asm "\s*\.set\s+"?{re.escape(symbol)}"?\s*,\s*"?([\w.$]+)"?\s*"', ll, re.M)
         return ir_signature(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
     depth, i = 1, m.end()
     while depth and i < len(ll):
