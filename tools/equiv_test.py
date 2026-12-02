@@ -211,7 +211,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 8  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 9  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -231,7 +231,9 @@ RULES = 8  # raise when a rule above, the digest, or the logic of either proof (
 #            the triage of the --any-kind dry run: a call's stack object ends at the next frame address the
 #            original's code forms anywhere, the indirect result buffer's bytes are no input of a callee that reads
 #            x8, a recursive call is the original's address, read-only data and fn_<addr> aliases anchor at the
-#            original's, imports resolve by mangled symbol)
+#            original's, imports resolve by mangled symbol; 9, 2026-12-02, rules D and H of the strict rules: a
+#            byte of the function's own frame the original never set is not compared at a call, and stores to the
+#            returned object may sit on either side of a call that cannot see it)
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
