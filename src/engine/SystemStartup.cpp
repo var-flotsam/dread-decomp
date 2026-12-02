@@ -672,8 +672,7 @@ inline UnkSegment2D UnkOrientedBox2D::ToLocalSegment(const UnkSegment2D& seg) co
 // An oriented box moving by `delta` against a segment: fn_710012ce70 in the box's frame (the
 // segment moving the other way), then the contact moved along the step, its normals swapped and
 // taken back to the world's frame.
-// NON_MATCHING(minor): the local step and its negation take each other's stack slots, and the
-// contact's move along the step and the normal swap are scheduled in another order.
+// NON_MATCHING(functional): Operations differ from the original (the local step and its negation take each other's stack slots, and the contact's move along the step and the normal swap are scheduled in another order); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710012d960(const UnkSegment2D* segment, const CVector2D* delta, const UnkOrientedBox2D* box,
                    UnkContact2D* out) {
     UnkSegment2D seg = box->ToLocalSegment(*segment);
@@ -760,8 +759,7 @@ void fn_71001306b0(UnkPolygon* self) {
 // set up): g_unk_710b37106c keeps whether the boosted configuration (0x20004 instead of the
 // normal 0x20003) is active, and the SDK is only called when that changes. The argument is a bool
 // in the original (only its low bit counts); the caller declares it s32.
-// NON_MATCHING(minor): with the s32 parameter the comparison takes its operands in the other order
-// and the configuration is chosen with `cmp` on the masked value instead of `tst w0, #1`.
+// NON_MATCHING(functional): Conditions differ from the original (with the s32 parameter the comparison takes its operands in the other order and the configuration is chosen with `cmp` on the masked value instead of `tst w0, #1`); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100132a30(s32 value) {
     if (g_unk_710b37106c == (value & 1))
         return;
@@ -1033,9 +1031,7 @@ void* fn_7100132370(u64 count, u64 size) {
 }
 
 // Grows by copying into a new block; never shrinks.
-// NON_MATCHING(minor): the allocator getter fn_7100083990 is called once before the null test
-// here and once on each path in the original (the inlined malloc is hoisted with the rest); the
-// same calls with the same arguments on every path.
+// NON_MATCHING(functional): Calls differ from the original (the allocator getter fn_7100083990 is called once before the null test here and once on each path in the original, the inlined malloc being hoisted with the rest); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_71001323d0(void* ptr, u64 size) {
     if (!ptr)
         return fn_7100132300(size);  // malloc, inlined

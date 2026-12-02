@@ -57,9 +57,7 @@ struct UnkUnit2Statics {
 };
 extern UnkUnit2Statics g_unk_7101d4738c __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): register allocation only: the original keeps the "binaries" id's address in
-// a register and reaches "sources" through the header store's post-increment, this the other way
-// round; the same stores and calls with the same arguments, in the same order.
+// NON_MATCHING(functional): Operations differ from the original (register allocation: the original keeps the "binaries" id's address in a register and reaches "sources" through the header store's post-increment, this the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100001760() {
     using base::global::CRntString;
     using base::global::CStrId;

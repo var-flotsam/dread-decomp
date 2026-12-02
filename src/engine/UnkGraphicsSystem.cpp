@@ -631,11 +631,7 @@ struct UnkStruct_71001cdd74;
 
 // Switches the overlay mode (2D drawing over the scene) on or off, or refreshes it when `refresh`
 // is set: the render states for each mode, and on entry the overlay program and its uniforms.
-// NON_MATCHING(minor): the declaration in src/game_lo/fn_71001cdd74.cpp types the object as that
-// file's struct and the two flags as words (the original takes bools; it reads bit 0 of each, as
-// `& 1` does here). With words Clang tests `refresh` before comparing the mode and lays the leaving
-// path out first, and through the pointer cast the large offsets no longer share base registers.
-// With bools and an UnkGraphicsSystem* it differs only in the scheduling of the reset stores (96%).
+// NON_MATCHING(functional): Operations differ from the original (the declaration in src/game_lo/fn_71001cdd74.cpp types the object as that file's struct and the two flags as words, where the original takes bools; with words Clang tests `refresh` before comparing the mode and lays the leaving path out first, and through the pointer cast the large offsets no longer share base registers); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001cafa0(UnkStruct_71001cdd74* owner, s32 enable_arg, s32 refresh, s32 program_key) {
     UnkGraphicsSystem* self = reinterpret_cast<UnkGraphicsSystem*>(owner);
     bool enable = enable_arg & 1;

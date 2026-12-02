@@ -60,8 +60,7 @@ void fn_71008721e4(UnkInputComponentState* self) {
 }
 
 // Adds `listener` to the end of the list unless it is there already; says whether it was added.
-// NON_MATCHING(minor): same behaviour; the original joins the two branches at one store of the count
-// and lays the not-found return out first.
+// NON_MATCHING(functional): Control flow differ from the original (the original joins the two branches at one store of the count and lays the not-found return out first); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100872860(UnkInputComponentState* self, UnkInputListener* listener) {
     UnkInputListenerNode* node = self->listeners;
     for (;;) {

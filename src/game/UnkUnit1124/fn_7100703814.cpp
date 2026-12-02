@@ -41,8 +41,7 @@ struct UnkUnit1124Object {
 };
 static_assert(__builtin_offsetof(UnkUnit1124Object, field_0xa8) == 0xa8, "UnkUnit1124Object layout");
 
-// NON_MATCHING(minor): same stores; the original schedules them in another order and keeps the store
-// of +0x78 apart from the embedded vtable's.
+// NON_MATCHING(functional): Operations differ from the original (the original schedules the same stores in another order and keeps the store of +0x78 apart from the embedded vtable's); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100703814(UnkUnit1124Object* self, u32 id) {
     self->id = id;
     self->field_0x50 = 0;

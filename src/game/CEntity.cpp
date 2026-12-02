@@ -150,11 +150,7 @@ static inline void LiftToStandingHeight(UnkGroundEntity* self, CVector3D* p) {
 
 // The ground point below `pos` (the entity's position when null): the first hit of the segment
 // down from it, lifted by the height the entity stands at; the point itself when nothing is hit.
-// NON_MATCHING(minor): the original keeps the addresses of the result's y and z in x22 and x23
-// (computed with writeback stores while the result is built, used again when the hit point is
-// stored), so it saves two more registers (a 0x10-byte larger frame); ours addresses them from
-// the result each time. The query's construction and the stores of the hit point are scheduled
-// differently.
+// NON_MATCHING(functional): Operations differ from the original (the original keeps the addresses of the result's y and z in x22 and x23, computed with writeback stores while the result is built and used again when the hit point is stored, so it saves two more registers and has a 0x10-byte larger frame; ours addresses them from the result each time; the query's construction and the stores of the hit point are scheduled differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos) {
     UnkGroundPoint result =
         pos ? *pos : UnkGroundPoint(self->transform[3], self->transform[7], self->transform[11]);

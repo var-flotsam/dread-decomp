@@ -25,7 +25,7 @@ address,size,name,name_source,subsystem,status
 0x7100001570,420,StringCrc64,inferred,runtime?,O
 0x7100001714,4,fn_7100001714,unknown,runtime?,O
 0x7100001718,64,fn_7100001718,unknown,runtime?,O
-0x7100001760,252,fn_7100001760,unknown,runtime?,m
+0x7100001760,252,fn_7100001760,unknown,runtime?,M
 0x7100001860,140,fn_7100001860,unknown,runtime?,O
 0x71000018f0,64,nnMain,symbol,runtime,L
 0x7100001930,140,fn_7100001930,unknown,unknown,O
@@ -1771,7 +1771,7 @@ address,size,name,name_source,subsystem,status
 0x7100075f30,72,fn_7100075f30,unknown,unknown,O
 0x7100075f78,160,fn_7100075f78,unknown,unknown,O
 0x7100076020,928,fn_7100076020,unknown,unknown,O
-0x71000763c0,144,fn_71000763c0,unknown,unknown,m
+0x71000763c0,144,fn_71000763c0,unknown,unknown,M
 0x7100076450,76,fn_7100076450,unknown,engine/reflection?,O
 0x71000764a0,44,fn_71000764a0,unknown,game?,O
 0x71000764d0,368,fn_71000764d0,unknown,game/components?,M
@@ -1929,8 +1929,8 @@ address,size,name,name_source,subsystem,status
 0x710007e600,196,InitCRntFileTypeStatics,inferred,engine/base?,O
 0x710007e6c4,32,fn_710007e6c4,unknown,unknown,O
 0x710007e6e4,32,CRntString_InitWithAllocator,inferred,unknown,O
-0x710007e704,120,CRntString_ConstructFromCString,inferred,unknown,m
-0x710007e77c,92,CRntString_AssignCString,inferred,unknown,m
+0x710007e704,120,CRntString_ConstructFromCString,inferred,unknown,M
+0x710007e77c,92,CRntString_AssignCString,inferred,unknown,M
 0x710007e7d8,32,fn_710007e7d8,unknown,unknown,O
 0x710007e7f8,616,CRntString_AssignPrefix,inferred,unknown,m
 0x710007ea60,64,CRntString_CopyConstruct,inferred,unknown,O

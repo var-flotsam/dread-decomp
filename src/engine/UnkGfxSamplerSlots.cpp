@@ -342,8 +342,7 @@ static inline s32 NvnFormat(s32 format) {
 // Creates a texture in the next free record: sets up the builder, places the storage in the heap
 // for its kind, initialises the NVN texture and registers it with a free descriptor id. `out` is
 // null when there is no free record or the texture could not be initialised.
-// NON_MATCHING(minor): the heap is chosen with a csel of both GOT addresses after a 32-bit load of
-// the flags (the original reloads the flags byte and branches to one GOT load); same heap.
+// NON_MATCHING(functional): Control flow differ from the original (the heap is chosen with a csel of both GOT addresses after a 32-bit load of the flags, where the original reloads the flags byte and branches to one GOT load); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100160f60(UnkGfxTexture** out, s32 width, s32 height, s32 format, const u32& flags) {
     *out = nullptr;
     u32 n = g_unk_716e2a7568;

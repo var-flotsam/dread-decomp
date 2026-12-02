@@ -208,10 +208,9 @@ static inline void Sync(base::UnkCollectionIter<UnkRecord60_7100e5493c, Key>* it
     }
 }
 
-// NON_MATCHING(minor): the state load is hoisted above the element test (the original loads it
-// in each branch).
+// NON_MATCHING(functional): Operations differ from the original (the state load is hoisted above the element test, where the original loads it in each branch); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e46b58(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) { Sync(it); }
-// NON_MATCHING(minor): as fn_7100e46b58.
+// NON_MATCHING(functional): Operations differ from the original (as fn_7100e46b58); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e46f70(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) { Sync(it); }
 
 // Lookups that insert a default record when the key is missing (through fn_7100e550dc and

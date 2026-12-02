@@ -52,7 +52,7 @@ static inline void Assign(UnkRecord_437038* self, const UnkRecord_437038* other)
     self->field_0x84 = other->field_0x84;
 }
 
-// NON_MATCHING(minor): the stores of 0x50 and 0x58 pair differently (stp 0x50/0x58 + str 0x60 here, stp 0x58/0x60 + str 0x50 in the original).
+// NON_MATCHING(functional): Operations differ from the original (the stores of 0x50 and 0x58 pair differently: stp 0x50/0x58 + str 0x60 here, stp 0x58/0x60 + str 0x50 in the original); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100437038(UnkRecord_437038* self, const UnkRecord_437038* other) { Assign(self, other); }
-// NON_MATCHING(minor): as fn_7100437038.
+// NON_MATCHING(functional): Operations differ from the original (as fn_7100437038); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71004370bc(UnkRecord_437038* self, const UnkRecord_437038* other) { Assign(self, other); }

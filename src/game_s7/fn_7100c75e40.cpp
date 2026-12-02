@@ -72,7 +72,7 @@ template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 extern "C" {
 void fn_7100c75e40()
     __attribute__((alias("_ZNSt3__16__sortIR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEvT0_S5_T_")));
-// NON_MATCHING(minor): the first entry is loaded in each branch, see the note at the top of the file.
+// NON_MATCHING(functional): Operations differ from the original (the first entry is loaded in each branch, see the note at the top of the file); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100c76750()
     __attribute__((alias("_ZNSt3__17__sort3IR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEjT0_S5_S5_T_")));
 void fn_7100c76b20()

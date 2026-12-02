@@ -53,9 +53,7 @@ struct UnkRecordOwner {
     UnkRecordBuckets records;
 };
 
-// NON_MATCHING(minor): the original loads the record's y as an integer (copied to the box as
-// is, moved to a float register for the sum) and keeps x alone in a callee-saved register; ours
-// loads both as floats.
+// NON_MATCHING(functional): Operations differ from the original (the original loads the record's y as an integer, copied to the box as is and moved to a float register for the sum, and keeps x alone in a callee-saved register; ours loads both as floats); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100e9bf60(UnkRecordOwner* self, UnkEntityArg* arg) {
     if (!self->records.count)
         return false;

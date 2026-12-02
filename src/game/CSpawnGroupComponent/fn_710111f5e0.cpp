@@ -13,8 +13,7 @@ struct UnkSpawnGroup_710111f5e0 {
     s32 field_0x1a4;
 };
 
-// NON_MATCHING(minor): the original loads the flag before testing the count and joins the two tests
-// with a conditional compare; Clang branches on the count first. The behaviour is the same.
+// NON_MATCHING(functional): Control flow differ from the original (the original loads the flag before testing the count and joins the two tests with a conditional compare; Clang branches on the count first); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710111f5e0(UnkSpawnGroup_710111f5e0* self) {
     if (--self->field_0x1a4 <= 0 && self->bCheckActiveDrops && self->fGenerateEvery > 0.0f) {
         self->field_0x1a4 = 0;
