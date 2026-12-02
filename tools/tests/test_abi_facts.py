@@ -78,6 +78,51 @@ class ResultMain(unittest.TestCase):
         self.assertEqual(af.result_main(FLOAT), frozenset({100}))
 
 
+def b(at: int, target: int) -> int:
+    return 0x14000000 | (((target - at) >> 2) & 0x3FFFFFF)
+
+
+CBZ_X1_8 = 0xB4000041        # cbz x1, +8
+STR_X0_X19 = 0xF9000260      # str x0, [x19]
+MOV_X0_ZERO = 0xAA1F03E0     # mov x0, xzr
+FMOV_S0_ZERO = 0x1E2703E0    # fmov s0, wzr
+
+
+def mutual(f: int, g: int, outside: int, reads: bool) -> tuple[dict, dict]:
+    """f tail-calls g and g tail-calls f (or returns); `outside` calls f, then reads x0, or sets both x0 and s0
+    (its own result: it has no known caller, so one may read it)."""
+    after = [STR_X0_X19] if reads else [MOV_X0_ZERO, FMOV_S0_ZERO]
+    functions = {
+        f: code(f, lambda a: b(a, g)),
+        g: code(g, CBZ_X1_8, lambda a: b(a, f), RET),
+        outside: code(outside, lambda a: bl(a, f), *after, RET),
+    }
+    return functions, {f: [g, outside], g: [f]}
+
+
+@unittest.skipIf(abi_facts is None, "capstone is not installed")
+class ResultUsedInACycle(unittest.TestCase):
+    """Review of #851, round 6: ret_used broke a cycle by caching a provisional False, so with mutual tail
+    recursion one function's answer depended on the order of the questions and could be a wrong "unused"."""
+    F, G, OUTSIDE = 0x8000, 0x9000, 0xA000
+
+    def answers(self, reads: bool, order) -> dict:
+        functions, callers = mutual(self.F, self.G, self.OUTSIDE, reads)
+        graph = type("Graph", (), {"callers": callers})()
+        af = abi_facts.AbiFacts(FakeOriginal(functions), rows={}, graph=graph)
+        return {a: af.ret_used(a) for a in order}
+
+    def test_a_cycle_whose_result_is_read_outside(self):
+        for order in ((self.F, self.G), (self.G, self.F)):
+            with self.subTest([hex(a) for a in order]):
+                self.assertEqual(self.answers(True, order), {self.F: True, self.G: True})
+
+    def test_a_cycle_nobody_reads(self):
+        for order in ((self.F, self.G), (self.G, self.F)):
+            with self.subTest([hex(a) for a in order]):
+                self.assertEqual(self.answers(False, order), {self.F: False, self.G: False})
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -64,7 +64,7 @@ import callgraph  # noqa: E402
 MAX_SIZE = 65536
 # result_shape's and result_main's analysis (their cache is kept apart: a change does not cost the table)
 SHAPE_VERSION = 4
-CACHE_VERSION = 15  # bump when the analysis changes (AbiFacts.load ignores other versions)
+CACHE_VERSION = 16  # bump when the analysis changes (AbiFacts.load ignores other versions)
 MAX_DEPTH = 48  # callee recursion; deeper chains count as unknown
 INT_ARGS = frozenset(range(9))  # x0-x7 and x8
 FLOAT_ARGS = frozenset(range(100, 108))
@@ -274,6 +274,12 @@ class Insn:
                     x.mnemonic in ("mov", "fmov") and len(ops) == 2 and "[" not in x.op_str
                     and all(isinstance(k, int) and k >= 100 for k in regs)
                     and len({CS.reg_name(op.reg)[0] for op in ops}) == 1 and CS.reg_name(ops[0].reg)[0] in "vd")
+
+
+def _most(a: bool | None, b: bool | None) -> bool | None:
+    """The greater of two answers to ret_used, in the order False, None (not known), True."""
+    rank = {False: 0, None: 1, True: 2}
+    return a if rank[a] >= rank[b] else b
 
 
 class AbiFacts:
@@ -731,46 +737,76 @@ class AbiFacts:
     # -- result use -----------------------------------------------------------------------------
 
     def ret_used(self, addr: int, depth: int = 0) -> bool | None:
-        """Whether a caller reads the result (module docstring); None without known callers."""
+        """Whether a caller reads the result (module docstring); None without known callers.
+
+        A caller that returns the result (a tail branch to `addr`, or `bl addr` with x0/s0 live only
+        to its own return) passes the question on to its own callers, so answers can depend on each
+        other around a cycle (mutual tail recursion). Every function the question reaches is answered
+        together, as the least fixed point (False below None below True: a result is read only if
+        some caller reads it, or a function without known callers returns it), and cached only once
+        final, so the answer does not depend on the order functions are asked in (review of #851,
+        round 6: a cycle was broken by caching a provisional False, which could stay a wrong
+        "unused"). `depth` is no longer used."""
         if addr in self._ret:
             return self._ret[addr]
         if self.graph is None:
             self.graph = callgraph.CallGraph(self.version, self.rows)
-        callers = self.graph.callers.get(addr, [])
-        if not callers or depth > 8:
-            return None
-        self._ret[addr] = False  # breaks cycles; refined below
-        used: bool | None = False
-        for c in sorted(set(callers)):
-            u = self.uses_result_of(c, addr, depth)
-            if u is None:
-                used = None if used is False else used
-            elif u:
-                used = True
-                break
-        self._ret[addr] = used
-        return used
+        group: dict[int, tuple] = {}   # function: (what its callers give whatever their answers, [(caller, by bl, by b)])
+        todo = [addr]
+        while todo:
+            f = todo.pop()
+            if f in group or f in self._ret:
+                continue
+            callers = sorted(set(self.graph.callers.get(f, [])))
+            fixed: bool | None = False if callers else None
+            deps = []
+            for c in callers:
+                sites = self.result_sites(c, f)
+                if sites is None or sites[0]:
+                    fixed = _most(fixed, None if sites is None else True)
+                elif sites[1] or sites[2]:
+                    deps.append((c, sites[1], sites[2]))
+                    todo.append(c)
+            group[f] = (fixed, deps)
+        value: dict[int, bool | None] = {f: False for f in group}
+        changed = True
+        while changed:
+            changed = False
+            for f, (v, deps) in group.items():
+                for c, by_bl, by_b in deps:
+                    r = value[c] if c in value else self._ret[c]
+                    v = _most(v, (r is not False) if by_bl else False)
+                    v = _most(v, r if by_b else False)
+                if v != value[f]:
+                    value[f], changed = v, True
+        self._ret.update(value)
+        return value[addr]
 
-    def uses_result_of(self, caller: int, callee: int, depth: int) -> bool | None:
+    def result_sites(self, caller: int, callee: int) -> tuple[bool, bool, bool] | None:
+        """How `caller` treats `callee`'s result: (read whatever the caller's own result is used for,
+        read only when the caller's result is (`bl` with x0/s0 live only to its return), passed on by a
+        tail branch), or None when the caller cannot be decoded."""
         ins = self.decode(caller)
         if ins is None:
             return None
-        r = self.ret_used(caller, depth + 1)
-        ret_uses = frozenset({0, 100}) if r is None or r else frozenset()
-        live_in, _ = self.liveness(caller, ins, 0, ret_uses)
+        lo = self.liveness(caller, ins, 0, frozenset())[0]
+        hi = None
+        read = by_bl = by_b = False
         n = len(ins)
         for i, x in enumerate(ins):
             imm = x.imms
             if not imm or imm[-1] != callee:
                 continue
             if x.mnemonic == "bl":
-                after = live_in[i + 1] if i + 1 < n else set()
-                if after & {0, 100}:
-                    return True
+                if i + 1 < n and lo[i + 1] & {0, 100}:
+                    read = True
+                    continue
+                if hi is None:
+                    hi = self.liveness(caller, ins, 0, frozenset({0, 100}))[0]
+                by_bl |= i + 1 < n and bool(hi[i + 1] & {0, 100})
             elif x.mnemonic == "b" or x.mnemonic.startswith("b.") or x.mnemonic in ("cbz", "cbnz", "tbz", "tbnz"):
-                if r is None or r:
-                    return r
-        return False
+                by_b = True
+        return read, by_bl, by_b
 
     def result_shape(self, addr: int, depth: int = 0) -> tuple | None:
         """A result in more than x0 or s0/d0, from what callers read right after calling: ("x", 2)

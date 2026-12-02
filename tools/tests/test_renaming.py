@@ -590,9 +590,9 @@ class Round5(unittest.TestCase):
                               base=0x1000)
         self.assertFalse(ok)
         self.assertIn("self-reference", why)
-        # (controls: the address of the function before this one passed to a tail call, or stored; adrp of a
-        # far page, an add and an indexed load)
-        for words, base in (([0x10fffe08, 0xaa0803e0, 0x14004000], 0x1000), ([0x10fffe08, 0xf9000008, RET], 0x1000),
+        # (controls: the address of the function before this one passed to a tail call; adrp of a far page, an
+        # add and an indexed load. Stored, the address before this one is refused since round 6: Round6)
+        for words, base in (([0x10fffe08, 0xaa0803e0, 0x14004000], 0x1000),
                             ([0x90001008, 0x91004108, 0xf8617900, RET], 0x7100100000)):
             ok, why = self.proved(words, words, results=x0, base=base)
             self.assertTrue(ok, why)
@@ -615,6 +615,36 @@ class Round5(unittest.TestCase):
         a = [0xaa0003e9, 0x4c9f8800, 0xf9000001, 0xf9001122, RET]
         b = [0xaa0003e9, 0x4c9f8800, 0xf9001122, 0xf9000001, RET]
         self.assertFalse(self.proved(a, b, results=[("x", 0)])[0])
+
+
+@unittest.skipIf(renaming is None, "capstone is not installed")
+class Round6(unittest.TestCase):
+    """The review of #851, round 6 (2026-12-01): a constant near the body that leaves the registers is no longer
+    followed (loaded back from memory, or received by the entry from a call of itself), so it is refused there.
+    The cases are tools/tests/test_symbolic.py's (both proofs share self_references)."""
+    proved = Renaming.proved
+
+    def test_a_near_constant_leaving_the_registers(self):
+        from tools.tests.test_symbolic import ROUND_6_NEAR, TAIL_A, TAIL_B
+        x0 = [("x", 0)]
+        # each store, exclusive or atomic form that writes x8 (adr x8, .-8) to [x1], then ldr x9, [x1];
+        # ldr w0, [x9, #28]: stnp x8, x8; stlr; stxr w3, x8; swp x8, x3; cas x3, x8; stadd x8; ldadd x8, x3
+        stores = [("stnp", 0xa8002028), ("stlr", 0xc89ffc28), ("stxr", 0xc8037c28), ("swp", 0xf8288023),
+                  ("cas", 0xc8a37c28), ("stadd", 0xf828003f), ("ldadd", 0xf8280023)]
+        cases = ROUND_6_NEAR + [(f"the constant written by {m}", [0x10ffffc8, w, 0xf9400029, 0xb9401d20, RET])
+                                for m, w in stores]
+        for name, words in cases:
+            with self.subTest(name):
+                ok, why = self.proved(words + TAIL_A, words + TAIL_B, results=x0, base=0x7100100000)
+                self.assertFalse(ok)
+                self.assertIn("self-reference", why)
+
+    def test_a_far_constant_spilled_is_proved(self):
+        from tools.tests.test_symbolic import ROUND_6_FAR, TAIL_A, TAIL_B
+        for name, words in ROUND_6_FAR:
+            with self.subTest(name):
+                ok, why = self.proved(words + TAIL_A, words + TAIL_B, results=[("x", 0)], base=0x7100100000)
+                self.assertTrue(ok, why)
 
 
 class InteriorPointers(unittest.TestCase):
