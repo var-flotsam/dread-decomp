@@ -13,6 +13,10 @@ try:
     import abi_facts
 except ImportError:  # capstone missing
     abi_facts = None
+try:
+    import equiv_test
+except ImportError:
+    equiv_test = None
 
 RET = 0xD65F03C0
 STR_S0_X19 = 0xBD000260      # str s0, [x19]
@@ -121,6 +125,83 @@ class ResultUsedInACycle(unittest.TestCase):
         for order in ((self.F, self.G), (self.G, self.F)):
             with self.subTest([hex(a) for a in order]):
                 self.assertEqual(self.answers(False, order), {self.F: False, self.G: False})
+
+
+@unittest.skipIf(abi_facts is None, "capstone is not installed")
+class ResultReturnedByAnIndirectTarget(unittest.TestCase):
+    """Review of #852, round 7: g may be called through a pointer and its one direct caller ignores x0; g returns
+    f's result (a tail branch to f, or `bl f` and return). The indirect floor reached g's own answer only, so the
+    fixed point carried g's False down to f, while a virtual caller of g reads f's result."""
+    F, G, CALLER = 0x8000, 0x9000, 0xA000
+
+    def functions(self, tail: bool) -> dict:
+        g = code(self.G, lambda a: b(a, self.F)) if tail else code(self.G, lambda a: bl(a, self.F), RET)
+        return {
+            self.F: code(self.F, MOV_X0_ZERO, RET),
+            self.G: g,
+            self.CALLER: code(self.CALLER, lambda a: bl(a, self.G), MOV_X0_ZERO, FMOV_S0_ZERO, RET),  # ignores x0
+        }
+
+    def answers(self, tail: bool, indirect, order) -> dict:
+        graph = type("Graph", (), {"callers": {self.F: [self.G], self.G: [self.CALLER]}})()
+        af = abi_facts.AbiFacts(FakeOriginal(self.functions(tail)), rows={}, graph=graph, indirect=indirect)
+        return {a: af.ret_used(a) for a in order}
+
+    def cases(self):
+        for tail in (True, False):
+            for order in ((self.F, self.G), (self.G, self.F)):
+                yield tail, order
+
+    def test_the_floor_reaches_what_g_returns(self):
+        for tail, order in self.cases():
+            with self.subTest(tail=tail, order=[hex(a) for a in order]):
+                got = self.answers(tail, frozenset({self.G}), order)
+                self.assertIsNone(got[self.G])
+                self.assertIsNot(got[self.F], False)
+
+    def test_result_used_with_the_set(self):
+        if equiv_test is None:
+            self.skipTest("tools/equiv_test.py does not import")
+        saved = dict(equiv_test._INDIRECT)
+        equiv_test._INDIRECT["test"] = frozenset({self.G})
+        try:
+            for tail, order in self.cases():
+                with self.subTest(tail=tail, order=[hex(a) for a in order]):
+                    graph = type("Graph", (), {"callers": {self.F: [self.G], self.G: [self.CALLER]}})()
+                    af = abi_facts.AbiFacts(FakeOriginal(self.functions(tail)), rows={}, graph=graph,
+                                            indirect=equiv_test._INDIRECT["test"])
+                    ctx = type("Ctx", (), {"version": "test", "af": af})()
+                    got = {a: equiv_test.result_used(ctx, a) for a in order}
+                    self.assertIsNone(got[self.G])
+                    self.assertIsNot(got[self.F], False)
+        finally:
+            equiv_test._INDIRECT.clear()
+            equiv_test._INDIRECT.update(saved)
+
+    def test_cached_answers_without_the_set_are_not_used_with_it(self):
+        import pickle
+        import tempfile
+        from pathlib import Path
+        graph = type("Graph", (), {"callers": {self.F: [self.G], self.G: [self.CALLER]}})()
+        plain = abi_facts.AbiFacts(FakeOriginal(self.functions(True)), rows={}, graph=graph)
+        plain.ret_used(self.F)
+        plain.is_complete = True
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "facts.pickle"
+            plain.save(path)
+            af = abi_facts.AbiFacts(FakeOriginal(self.functions(True)), rows={}, graph=graph,
+                                    indirect=frozenset({self.G}))
+            af.load(path)
+            self.assertIsNone(af.ret_used(self.F))
+            af.save(path)   # (writes back the answers it loaded, not its own)
+            with path.open("rb") as fh:
+                self.assertEqual(pickle.load(fh)["ret"], {self.F: False, self.G: False})
+
+    def test_control_g_not_an_indirect_target(self):
+        for tail, order in self.cases():
+            for indirect in (None, frozenset()):
+                with self.subTest(tail=tail, order=[hex(a) for a in order], indirect=indirect):
+                    self.assertEqual(self.answers(tail, indirect, order), {self.F: False, self.G: False})
 
 
 if __name__ == "__main__":

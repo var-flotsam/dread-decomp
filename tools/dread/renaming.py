@@ -50,9 +50,10 @@ What a pass assumes, beyond the two versions placed at the same address with rel
     not leave them (stored by any store, exclusive or atomic form, passed to or returned from a call of the
     function's own entry: refused), so none comes back untracked. Assumed, not checked: an address formed
     farther than NEAR from the body, and one outside the body passed to another function or returned, stays
-    within the object it names, as compiled code uses one; an absolute address built with movz/movk is not
-    followed, and needs no following, since the module is position-independent and loaded at a base that varies
-    (no constant names its code); no exception landing pad in the body, and no pointer into the body held in
+    within the object it names, as compiled code uses one ("returned" covers one that comes back from a call: a
+    callee that returns its own argument hands back the address it was passed); an absolute address built with
+    movz/movk is not followed, and needs no following, since the module is position-independent and loaded at a
+    base that varies (no constant names its code); no exception landing pad in the body, and no pointer into the body held in
     data. That last rests on a scan of the whole module, re-run by tools/tests/test_renaming.py InteriorPointers
     on the user's dump (2.1.0: none of its 145,813 relocated pointers points into a function's body), not on
     anything this walk sees; a recursive call rests on induction over the depth of recursion.
@@ -248,8 +249,8 @@ def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
         at a return or tail call of a function that calls its own entry (what it returns comes back to it).
         A value loaded from memory is not followed: this rule, with the one above for values marked near, is
         what keeps every address near the body in registers, where it is followed.
-    A constant outside the body that is passed to another function or returned, or used with an index while beyond
-    NEAR, is taken as the address of the object or function it names, used within that object as compiled code
+    A constant outside the body that is passed to another function or returned (by this function, or back from a
+    callee that returns its own argument), or used with an index while beyond NEAR, is taken as the address of the object or function it names, used within that object as compiled code
     uses one (an assumption, sound for compiler output, that the modules' docstrings state with the others): a
     pointer to a neighbouring function passed as a callback is ordinary code. Absolute addresses built with
     movz/movk are not followed: the module is position-independent and loaded at a base that varies, so no such

@@ -95,7 +95,8 @@ trap not returning):
     of the body may not leave them (stored by any store form, passed to or returned from a call of the function's
     own entry: refused), so none comes back untracked. Assumed, not checked: an address formed farther than NEAR
     from the body, and one outside the body passed to another function or returned, stays within the object it
-    names, as compiled code uses one; an absolute address built with movz/movk is not followed, and needs no
+    names, as compiled code uses one ("returned" covers one that comes back from a call: a callee that returns its
+    own argument hands back the address it was passed); an absolute address built with movz/movk is not followed, and needs no
     following, since the module is position-independent and loaded at a base that varies; no exception landing
     pad in the body, and no pointer into the body held in data; that last rests on a scan of the whole module
     (tools/tests/test_renaming.py InteriorPointers, on the user's dump), not on anything this proof sees. A
