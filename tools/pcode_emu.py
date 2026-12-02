@@ -101,6 +101,18 @@ CLOBBER = ("k", "callees write")
 # WINDOW bytes only, and ends at the next frame address the function's code forms anywhere (Machine.frame_forms,
 # set by run) (stackref; tools/equiv_test.py sets it: a whole stack object is compared)
 WHOLE_OBJECTS = False
+# With WHOLE_OBJECTS, two relaxations of tools/equiv_test.py's rules (2026-12-02, the triage's classes D and H):
+#   D  a byte of a call's stack object that the original's run has not written since the entry (Machine.stack_set:
+#      itself, or a modelled callee through a pointer it gave) is not compared (stackref's seventh element, `unset`;
+#      equiv_test.strict_same_arg): it holds a leftover, which the two frames need not share;
+#   H  RESULT_OBJECT, the size of the object the function returns through x8 (our IR's sret type; None: not known,
+#      nothing relaxed): its bytes are not compared at a call no build lets the callee see it at (no address inside
+#      it in x0-x8 or v0-v7, none stored to memory before; Machine.res_hidden), but at the next event that is
+#      compared (_defer_result); a callee it is hidden from does not change it (CLOBBER, the ("w", ...) inputs).
+# RELAXED: which of them an agreeing comparison needed since the caller last cleared it (compare).
+RESULT_OBJECT: int | None = None
+RELAXED: set = set()
+_RELAXING: set = set()   # (the comparison in progress: compare moves it to RELAXED when the runs agree)
 NOOP_USEROPS = frozenset({"DataMemoryBarrier", "DataSynchronizationBarrier", "InstructionSynchronizationBarrier",
                           "Hint_Prefetch", "SpeculationBarrier", "Yield", "SendEvent", "SendEventLocally",
                           "WaitForEvent", "ClearExclusiveLocal", "LOAcquire", "LORelease"})
@@ -621,6 +633,19 @@ class Machine:
     vtag: dict = {}  # (setup; a bare Machine tracks no argument copies)
     vwide: set = frozenset()
     _vcopy = False
+    # (WHOLE_OBJECTS: the stack bytes stored since the entry, never taken back; RESULT_OBJECT: the result object's
+    # [start, end), whether an address inside it was stored to memory, and per call event whether it was hidden
+    # from the callee. A bare Machine tracks none of them.)
+    stack_set: set = frozenset()
+    res_obj: tuple | None = None
+    res_escaped = False
+    res_hidden: dict = {}
+    # (rule H: no call so far could see the result object, so its bytes' references for an unchanged write (store)
+    # are as before any call: no callee can have changed them)
+    res_quiet = True
+
+    def quiet_result(self, x: int) -> bool:
+        return self.res_obj is not None and self.res_quiet and self.res_obj[0] <= x < self.res_obj[1]
 
     def __init__(self, db: dict, image: ImageMemory, seed: int, inside, code_word, lift: LiftObject | None,
                  imports: dict[int, str], facts, preset: dict[int, int], dictionary: tuple = (),
@@ -708,6 +733,9 @@ class Machine:
         self.noret_call: int | None = None  # the call (its number) the run ended on, a callee that never returns
         self.noret_at: int | None = None  # the lift's run: the original's noret_call
         self.stack_written: set[int] = set()
+        if WHOLE_OBJECTS:
+            self.stack_set: set[int] = set()
+            self.res_hidden: dict[int, bool] = {}
         # Undefined bytes: loaded from stack the run never wrote (a struct copy's padding), and
         # where they were stored. Register and unique bytes holding one ((space, offset) keys);
         # memory bytes stored from one, which compare() leaves out (undefined in C: a lift that
@@ -877,6 +905,22 @@ class Machine:
             self.before.pop(x, None)
             self.putback.pop(x, None)
 
+    def result_state(self) -> list:
+        """The result object's bytes as they are (rule H): each byte's value and its write tracking, for
+        restore_result after a callee the object is hidden from."""
+        lo, hi = self.res_obj
+        return [(x, self.page(x // PAGE)[x % PAGE], self.dirty.get(x), self.before.get(x), self.putback.get(x))
+                for x in range(lo, hi)]
+
+    def restore_result(self, kept: list) -> None:
+        for x, b, d, bf, pb in kept:
+            self.page(x // PAGE)[x % PAGE] = b
+            for table, value in ((self.dirty, d), (self.before, bf), (self.putback, pb)):
+                if value is None:
+                    table.pop(x, None)
+                else:
+                    table[x] = value
+
     def trace_access(self, a: int, size: int, store: bool) -> None:
         """Record a load or store outside the stack in `traced` (a bare Machine, made without __init__, starts it
         here). Accesses past MAX_TRACE distinct ones are not kept; `trace_full` says so."""
@@ -977,9 +1021,19 @@ class Machine:
         if size == 8 and self.clobber and not STACK_LO <= a < STACK_TOP \
                 and STACK_LO <= v & 0xFFFFFFFFFFFFFFFF < ENTRY_SP:
             self.escaped_stack.setdefault(v & 0xFFFFFFFFFFFFFFFF, (0, a))  # (a local's address stored away)
+        if getattr(self, "res_obj", None) is not None and not self.res_escaped:
+            # (rule H: an address inside the result object stored anywhere, the frame included, lets every later
+            # callee see it; any 8-byte lane of the value)
+            lo, hi = self.res_obj
+            vv = v & ((1 << (8 * size)) - 1)
+            if any(lo <= (vv >> (8 * k)) & 0xFFFFFFFFFFFFFFFF < hi for k in range(0, max(size - 7, 1), 8)):
+                self.res_escaped = True
         self.trace_access(a, size, True)
         if STACK_LO <= a < ENTRY_SP:
             self.stack_written.update(range(a, a + size))
+            ss = self.__dict__.get("stack_set")
+            if ss is not None:
+                ss.update(range(a, a + size))
             if size == 8 and v & 0xFFFFFFFFFFFFFFFF == SENTINEL:
                 self.frame_record.add(a)  # the saved return address: out-parameters never reach it
             elif size == 8 and v & 0xFFFFFFFFFFFFFFFF in self.entry_saved:
@@ -1011,17 +1065,22 @@ class Machine:
             # every byte; a constant that shares a byte with what was loaded, `p->f = NAN` after reading
             # p->f, 710073ee48, is a write in each byte, as in a run that never loaded it).
             refs = []
+            res = getattr(self, "res_obj", None)
             for i in range(size):
                 x = a + i
                 if x not in self.before:
-                    ref = prior[i] if self._loaded is None or x in self._loaded else None
+                    ref = prior[i] if self._loaded is None or x in self._loaded \
+                        or (res is not None and self.quiet_result(x)) else None
                     self.before[x] = ref, self.dirty.get(x)
                 refs.append(self.before[x])
-            whole = self._loaded is None or all(r is not None and b[i] == r for i, (r, _) in enumerate(refs))
+            # (rule H: the result object, while no call could see it, as before the first call)
+            quiet = res is not None and self.quiet_result(a) and self.quiet_result(a + size - 1)
+            whole = self._loaded is None or quiet \
+                or all(r is not None and b[i] == r for i, (r, _) in enumerate(refs))
             for i, (ref, was) in enumerate(refs):
                 x = a + i
                 if whole and ref is not None and b[i] == ref and was is None and self._loaded is not None \
-                        and x in self._loaded_before:
+                        and x in self._loaded_before and not quiet:
                     # (loaded before the call and again since: `old = *p; f(); (void)*p; *p = old`
                     # stores what the re-read found only because the emulated callee left *p alone;
                     # the real one may change it. A write, and one no input can decide on.)
@@ -1177,6 +1236,12 @@ class Machine:
         self.entry_regs.update({Q0 + QSTRIDE * i: self.reg(Q0 + QSTRIDE * i, 8) for i in range(8, 16)})
         self.entry_v = {i: self.reg(Q0 + QSTRIDE * i, 8) for i in range(8)}
         self.vtag = {i: i for i in range(8)}
+        x8 = self.x(8)
+        if WHOLE_OBJECTS and RESULT_OBJECT and NULL_PAGE <= x8 and not STACK_LO <= x8 < STACK_TOP:
+            # (rule H: the result object, where x8 points at the entry; not on the stack, whose bytes the events
+            # do not hold)
+            self.res_obj = (x8, x8 + RESULT_OBJECT)
+            self.res_hidden = {}
 
     def canonical(self, target: int):
         name = self.imports(target)
@@ -1261,6 +1326,15 @@ class Machine:
             # says only that x8 is a stack object (or the address, when it is not one), not its bytes.
             shown = [(k, ("stack", (), 0, frozenset(), 0, frozenset()) if k == 8 and isinstance(v, tuple) else v)
                      for k, v in args]
+        hidden = False
+        if getattr(self, "res_obj", None) is not None:
+            # (rule H: whether this callee can see the result object: no address inside it in an argument
+            # register, x8 or v0-v7, at the call, and none stored to memory before it)
+            lo, hi = self.res_obj
+            hidden = not self.res_escaped and not any(lo <= self.x(k) < hi for k in range(9)) \
+                and not any(lo <= self.reg(Q0 + QSTRIDE * k, 8) < hi for k in range(8))
+            self.res_hidden[len(self.events)] = hidden
+            self.res_quiet = self.res_quiet and hidden
         self.checkpoint(("call", t, tuple(sel), tuple(shown)))
         self.target_reg = None
         self.calls += 1
@@ -1309,10 +1383,13 @@ class Machine:
                     stop = min([t for t in self.taken | self.frame_starts() | self.frame_record | self.saves if t > p]
                                + [p + WINDOW, ENTRY_SP])
                     own = getattr(self, "own_stack", ())
+                    ss = self.__dict__.get("stack_set")
                     for q in range(p + max(extent[k], 8), stop):
                         if self.out_at.get(q, p) != p or (q in own and q not in self.out_at):
                             break
                         self.stack_written.discard(q)
+                        if ss is not None:
+                            ss.add(q)  # (rule D: the callee wrote it, unknown: set all the same, still compared)
                 for j in range(0, max(extent[k], 8), 8):
                     if p + j >= ENTRY_SP or any(p + j - 7 <= r <= p + j + 7 for r in self.frame_record):
                         break
@@ -1349,7 +1426,10 @@ class Machine:
             self.regs[k] = 0
         self.junk_clobber()
         if self.clobber and rec is None:
+            kept = self.result_state() if hidden else None
             self.clobber_memory(n)
+            if kept is not None:  # (rule H: a callee the result object is hidden from leaves it alone)
+                self.restore_result(kept)
         # (a mutation may set it)
         ret = self.overrides.get(("c", n), rec.x[0] if rec is not None else self.word(mix(n, 11, self.seed)))
         self.regs[X0:X0 + 8] = (ret & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")
@@ -1378,6 +1458,8 @@ class Machine:
             # function's, though it replaces the bytes the function wrote there)
             for i, b in enumerate((v & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")):
                 x = w + i
+                if hidden and self.res_obj[0] <= x < self.res_obj[1]:
+                    continue  # (rule H: not a callee the result object is hidden from)
                 self.page(x // PAGE)[x % PAGE] = b
                 self.before.pop(x, None)
                 self.putback.pop(x, None)
@@ -1443,11 +1525,17 @@ class Machine:
             end = min([t for t in self.taken | self.frame_starts() if t > v] + [hard])
             span = max(hard, v + WINDOW) - v if WHOLE_OBJECTS else WINDOW
             undef = getattr(self, "undef_mem", ())  # (a Machine built bare, as the tests do, has none)
-            return ("stack", tuple(self.load(v + j, 1) if v + j in self.stack_written else None
-                                   for j in range(span) if v + j < ENTRY_SP), end - v,
-                    frozenset(t - v for t in self.taken if v < t < v + span), hard - v,
-                    frozenset(j for j in range(span) if v + j < ENTRY_SP and v + j in undef
-                              and v + j not in self.stack_written))
+            ref = ("stack", tuple(self.load(v + j, 1) if v + j in self.stack_written else None
+                                  for j in range(span) if v + j < ENTRY_SP), end - v,
+                   frozenset(t - v for t in self.taken if v < t < v + span), hard - v,
+                   frozenset(j for j in range(span) if v + j < ENTRY_SP and v + j in undef
+                             and v + j not in self.stack_written))
+            ss = self.__dict__.get("stack_set")
+            if ss is not None:
+                # (WHOLE_OBJECTS, rule D: `unset`, the offsets of the bytes this run has not stored since the entry,
+                # by its code or a modelled callee; tools/equiv_test.py's strict_same_arg skips the original's)
+                ref += (frozenset(j for j in range(span) if v + j < ENTRY_SP and v + j not in ss),)
+            return ref
         return v
 
     def math(self, name: str) -> None:
@@ -1587,7 +1675,10 @@ class Machine:
             # (a callee may change any byte: what was loaded or held before it is no reference for a
             # later write's being no change, store)
             self._loaded_before |= self._all_loads if self._loaded is None else self._loaded
-            self.before, self._loaded = {}, set()
+            # (rule H: the result object's references stay while no call could see it, Machine.res_quiet)
+            kept = {x: r for x, r in self.before.items() if self.quiet_result(x)} \
+                if getattr(self, "res_obj", None) is not None else {}
+            self.before, self._loaded = kept, set()
         # The bytes the function's writes changed since the last checkpoint (None: no longer counted, an
         # undefined byte): the memory at an event is what all events up to it hold (written()), and
         # two runs agree at every event when they agree on each event's changes.
@@ -2381,7 +2472,59 @@ def compare(a: Machine, b: Machine, ret: str | None) -> str:
     """'' when two runs agree, 'skip: <why>' when the input decides nothing (the original faulted
     and the lift did not fault there; a run was cut off and nothing that was recorded differs),
     else the first difference. `a` is the original's run. `ret` is the lift's result kind: None
-    (not compared), 'x8', 'x16', 'x32', 'x64', 'f32', 'f64'."""
+    (not compared), 'x8', 'x16', 'x32', 'x64', 'f32', 'f64'. When the runs agree, the relaxations
+    (rules D and H, WHOLE_OBJECTS) the agreement needed join RELAXED."""
+    _RELAXING.clear()
+    try:
+        d = _compare(a, b, ret)
+        if not d:
+            RELAXED.update(_RELAXING)
+        return d
+    finally:
+        _RELAXING.clear()
+
+
+def _defer_result(a: Machine, b: Machine, ea: list, eb: list) -> tuple[list, list]:
+    """Rule H: the events with the result object's bytes taken out of each call event the object was hidden from
+    in both runs (Machine.res_hidden), and carried to the next event compared, as the change since the last event
+    that held them (so two runs agree there when the object's bytes agree, whatever happened in between)."""
+    ra = getattr(a, "res_obj", None)
+    if ra is None or ra != getattr(b, "res_obj", None):
+        return ea, eb
+    lo, hi = ra
+    relaxed = {i for i in range(min(len(ea), len(eb))) if ea[i][0][0] == "call" and eb[i][0][0] == "call"
+               and a.res_hidden.get(i) and b.res_hidden.get(i)}
+    if not relaxed:
+        return ea, eb
+
+    def part(m):
+        return tuple(kv for kv in m if lo <= kv[0] < hi)
+    if any(part(ea[i][1]) != part(eb[i][1]) for i in relaxed):
+        _RELAXING.add("H")
+
+    def defer(ev):
+        state, held, out = {}, {}, []
+        for i, (v, m) in enumerate(ev):
+            rest = []
+            for k, x in m:
+                if lo <= k < hi:
+                    if x is None:
+                        state.pop(k, None)
+                    else:
+                        state[k] = x
+                else:
+                    rest.append((k, x))
+            if i in relaxed:
+                out.append((v, tuple(rest)))
+                continue
+            rest += [(k, state.get(k)) for k in set(state) | set(held) if state.get(k) != held.get(k)]
+            out.append((v, tuple(sorted(rest, key=lambda kv: kv[0]))))
+            held = dict(state)
+        return out
+    return defer(ea), defer(eb)
+
+
+def _compare(a: Machine, b: Machine, ret: str | None) -> str:
     ea, eb = a.events, b.events
     # (the caller's frame past both functions' own stack arguments: an address into the argument
     # slots names one argument, compared exactly)
@@ -2391,6 +2534,7 @@ def compare(a: Machine, b: Machine, ret: str | None) -> str:
         skip = a.undef_mem | b.undef_mem
         ea = [(v, tuple(kv for kv in m if kv[0] not in skip)) for v, m in ea]
         eb = [(v, tuple(kv for kv in m if kv[0] not in skip)) for v, m in eb]
+    ea, eb = _defer_result(a, b, ea, eb)
     end_a, end_b = (ea[-1][0] if ea else None), (eb[-1][0] if eb else None)
     # (Machine.junk_scratch: the first event the original reached on a value a call left undefined,
     # None without junk tracking or when it did not. From that event on the original's behaviour is

@@ -48,6 +48,16 @@ across a load through another pointer, passed the rules before):
                      Not a byte the original stored from an undefined value (a save slot or an unwritten stack
                      byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
                      in a call's stack object too (strict_same_arg); a byte only ours stores so still differs.
+                     Since 2026-12-02 (the triage's class D), not a byte of a call's stack object, in the
+                     function's own frame, that the original has not stored since the entry, itself or by a
+                     modelled callee given a pointer (a leftover: the object is passed to its constructor before
+                     anything fills it); a byte the original set must hold the same value in ours. And (class
+                     H) not the bytes of the object returned through x8, its extent from our IR's `sret` type
+                     (result_size; unknown: nothing relaxed), at a call where in neither build the callee can see
+                     it (no address inside it in x0-x8 or v0-v7, none stored to memory before): those are
+                     compared at the next event that compares them, the return at the latest, and such a callee
+                     does not change them in the rounds where callees write memory. A verdict that rests on
+                     either says so ("rules D+H relaxed" in its detail, "relaxed" in --json).
   the result         compared as the compiler's IR declares our function's result (ir_signature): an integer
                      of its width, a pointer, a float, a small aggregate in registers; a result whose shape the
                      IR does not give is `inconclusive`, never left uncompared. A void result (not through x8)
@@ -79,7 +89,9 @@ across a load through another pointer, passed the rules before):
 
 What a tested pass still assumes (RULES 5, after the reviews of #830 and #838): a callee changes only memory
 outside the stack, its own arguments' stack objects and stack objects whose address escaped before it (not the
-frame's save slots, nor a local whose address never left a register); a callee's writes are the same in both runs
+frame's save slots, nor a local whose address never left a register), and none reaches the object returned through
+x8 unless given an address inside it as an argument or through memory (class H: its lifetime starts at the return,
+so no other path to it may be used); a callee's writes are the same in both runs
 whatever order the two versions' own reads came in; two pointers alias only as the rounds make them: at the
 offsets the first ALIAS_BASES inputs' own accesses give (an access only another input makes, a different index or
 path, adds none), between pointers (or a pointer and a directly addressed global) whose objects those inputs
@@ -199,7 +211,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 8  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 9  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -219,7 +231,9 @@ RULES = 8  # raise when a rule above, the digest, or the logic of either proof (
 #            the triage of the --any-kind dry run: a call's stack object ends at the next frame address the
 #            original's code forms anywhere, the indirect result buffer's bytes are no input of a callee that reads
 #            x8, a recursive call is the original's address, read-only data and fn_<addr> aliases anchor at the
-#            original's, imports resolve by mangled symbol)
+#            original's, imports resolve by mangled symbol; 9, 2026-12-02, rules D and H of the strict rules: a
+#            byte of the function's own frame the original never set is not compared at a call, and stores to the
+#            returned object may sit on either side of a call that cannot see it)
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -485,6 +499,73 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
             args.update(("v", k) for k in range(nv, min(nv + n, 8)))
             nv += n
     return kind, (frozenset(args) if args is not None else None)
+
+
+_IR_SCALAR = {"i1": 1, "i8": 1, "i16": 2, "i32": 4, "i64": 8, "i128": 16, "half": 2, "float": 4, "double": 8}
+
+
+def _ir_layout(t: str, types: dict, depth: int = 0) -> tuple[int, int] | None:
+    """(size, alignment) of an IR type in memory under AArch64's data layout (natural alignment; a packed
+    struct `<{ }>` aligned to 1), or None when not known here (an opaque or unknown type)."""
+    t = " ".join(t.split())
+    if depth > 32:
+        return None
+    if t.endswith("*"):
+        return 8, 8
+    if t in _IR_SCALAR:
+        return _IR_SCALAR[t], _IR_SCALAR[t]
+    if t.startswith("%"):
+        body = types.get(t)
+        return None if body is None or body == "opaque" else _ir_layout(body, types, depth + 1)
+    m = re.fullmatch(r"\[(\d+) x (.+)\]", t)
+    if m:
+        one = _ir_layout(m.group(2), types, depth + 1)
+        return (int(m.group(1)) * one[0], one[1]) if one else None
+    m = re.fullmatch(r"<(\d+) x (.+)>", t)
+    if m:
+        one = _ir_layout(m.group(2), types, depth + 1)
+        if not one:
+            return None
+        size = int(m.group(1)) * one[0]
+        return size, min(max(size, 1), 16)
+    m = re.fullmatch(r"(<?)\{ ?(.*?) ?\}(>?)", t)
+    if m:
+        packed = bool(m.group(1))
+        off, align = 0, 1
+        for part in (_ir_split(m.group(2)) if m.group(2) else []):
+            one = _ir_layout(part, types, depth + 1)
+            if one is None:
+                return None
+            a = 1 if packed else one[1]
+            off = -(-off // a) * a + one[0]
+            align = max(align, a)
+        return -(-off // align) * align, align
+    return None
+
+
+def result_size(ll: str, symbol: str) -> int | None:
+    """The size in bytes of the object the definition of `symbol` returns through x8 (its `sret` parameter's
+    pointee, _ir_layout), or None when it has none or its size is not known here (rule H then relaxes nothing).
+    An alias takes its target's, as in ir_signature."""
+    m = re.search(rf'^define ([^\n]*?)@"?{re.escape(symbol)}"?\(', ll, re.M)
+    if not m:
+        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*?\balias [^\n]*?@"?([\w.$]+)"?', ll, re.M) \
+            or re.search(rf'^module asm "\s*\.set\s+"?{re.escape(symbol)}"?\s*,\s*"?([\w.$]+)"?\s*"', ll, re.M)
+        return result_size(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
+    depth, i = 1, m.end()
+    while depth and i < len(ll):
+        depth += {"(": 1, ")": -1}.get(ll[i], 0)
+        i += 1
+    sret = next((p for p in _ir_split(ll[m.end():i - 1]) if " sret" in f" {p}"), None)
+    if sret is None:
+        return None
+    sret = re.sub(r"\bsret\([^)]*\)", "sret", sret)
+    ptype = " ".join(w for w in _IR_SKIP.sub(" ", re.sub(r"\s%[\w.$]+$", "", sret)).split() if w != "sret")
+    if not ptype.endswith("*"):
+        return None
+    types = {k: v for k, v in re.findall(r'^(%[\w.$]+|%"[^"\n]+") = type (.+?)\s*$', ll, re.M)}
+    shape = _ir_layout(ptype[:-1], types)
+    return shape[0] if shape and shape[0] > 0 else None
 
 
 def result_registers(kind: str | None) -> list:
@@ -905,7 +986,7 @@ def kill(ctx: Context, oracle, a: int, mobj: Path, ret, runs: list, values: list
     None when none did within `budget` seconds. Each candidate runs the original and the mutant once."""
     import pcode_emu
     import port_lift
-    with strict():
+    with strict(RESULT_SIZES.get(a)):
         lo, _ = load(ctx, mobj, a)
         if a not in lo.functions:
             return None
@@ -1652,15 +1733,24 @@ def strict_same_arg(u, v, frame=None):
     to the save slots, so a neighbouring local whose address the function takes later was compared, written at
     other times by the two versions). The original's end, as the out-parameter fills take it in both runs (the
     guide): where our frame places another local inside the original's object, that is a difference, not a
-    shorter object."""
+    shorter object. Nor (rule D, 2026-12-02) a byte the original's run has not stored since the entry, by its code
+    or a modelled callee given a pointer (stackref's `unset`, the original's): a leftover of the stack, which the
+    two frames need not share (an object passed to its constructor). A byte the original has set and ours has not
+    still differs."""
     import pcode_emu
     if isinstance(u, tuple) and isinstance(v, tuple) and len(u) > 4 and len(v) > 4:
         a, b = u[1], v[1]
         n = min(len(a), len(b), u[2], u[4], v[4])
         undef = u[5] if len(u) > 5 else frozenset()
+        unset = u[6] if len(u) > 6 else frozenset()
         j = 0
         while j < n:
             if j in undef:
+                j += 1
+                continue
+            if j in unset:
+                if a[j] != b[j]:
+                    pcode_emu._RELAXING.add("D")   # (the comparison needed rule D: pcode_emu.compare)
                 j += 1
                 continue
             if j + 8 <= n and None not in a[j:j + 8] and None not in b[j:j + 8]:
@@ -2044,21 +2134,24 @@ def more_inputs(oracle, a: int) -> int:
 
 
 @contextlib.contextmanager
-def strict():
+def strict(result: int | None = None):
     """The emulator under this tool's rules while the block runs: arguments compared strictly, a stack object
     passed to a call compared whole (to the next frame address the function forms, a save slot or the frame
-    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls."""
+    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls; a stack byte the original
+    left unset not compared at a call (rule D), and given `result` (the size of the object returned through x8,
+    result_size), that object's bytes compared at a call only when the callee can see it (rule H; pcode_emu's
+    RESULT_OBJECT)."""
     import pcode_emu
     global _LOOSE
     _LOOSE = _LOOSE or pcode_emu.same_arg
     window, modeled, whole = pcode_emu.WINDOW, pcode_emu.MODELED, pcode_emu.WHOLE_OBJECTS
     pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = strict_same_arg, 256, frozenset()
-    pcode_emu.WHOLE_OBJECTS = True
+    pcode_emu.WHOLE_OBJECTS, pcode_emu.RESULT_OBJECT = True, result
     try:
         yield
     finally:
         pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = _LOOSE, window, modeled
-        pcode_emu.WHOLE_OBJECTS = whole
+        pcode_emu.WHOLE_OBJECTS, pcode_emu.RESULT_OBJECT = whole, None
 
 
 def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60.0) -> tuple[str, str]:
@@ -2067,7 +2160,7 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
     systematic ones (more_inputs) and every input that told one of the function's mutants apart (EXTRA)."""
     import pcode_emu
     import port_lift
-    with strict():
+    with strict(RESULT_SIZES.get(a)):
         lo, missing = load(ctx, obj, a)
         oracle.retry_runs.clear()
         oracle.deadline, oracle.over = port_lift._clock() + budget, None
@@ -2724,6 +2817,9 @@ def main() -> int:
             sig = ir_signature(ll, res.symbol) if ll else None
             if sig is not None:
                 SIGNATURES[res.address] = sig
+            size = result_size(ll, res.symbol) if ll else None
+            if size:
+                RESULT_SIZES[res.address] = size
             if res.address in UNJUDGED:
                 continue
             if (done := resumed(res.address, row["digest"])) is not None:
@@ -2773,8 +2869,11 @@ def main() -> int:
                                 ROOT / "build" / "port" / "pcode_cache.pickle")
         oracle = port_lift.Oracle(ctx.orig, ctx.af, db, port_lift.INPUTS)
         prepare(oracle)
+        import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
+            pcode_emu.RELAXED.clear()
             v, d = settle(row["kind"], row["_proof"], *judge(ctx, oracle, obj, a, text, args.budget))
+            relaxed = set(pcode_emu.RELAXED)   # (rules D and H: what the function's own comparisons needed)
             if v == "contradiction":
                 print(f"CONTRADICTION  {a:#x}  {row['file']}: {d}", flush=True)
             if v == TESTED:
@@ -2787,7 +2886,9 @@ def main() -> int:
                                 row["_src"].read_text(encoding="utf-8", errors="replace"))
                 if not weak and len(EXTRA.get(a, ())) > before:
                     # judged again on the inputs that told mutants apart: the function may differ there too
+                    pcode_emu.RELAXED.clear()   # (not the mutants')
                     v2, d2 = judge(ctx, oracle, obj, a, text, args.budget)
+                    relaxed |= pcode_emu.RELAXED
                     if v2 != "pass":
                         v, d = v2, f"on the inputs that told its mutants apart: {d2}"
                 if v == "behaves" and weak:
@@ -2798,6 +2899,12 @@ def main() -> int:
                         + (f"{told} inputs found for its mutants; " if told else "") \
                         + (f"{same} mutants the compiler shows equivalent ({EQUIVALENT[a][0]}); " if same else "") + d
             row = {k: x for k, x in row.items() if not k.startswith("_")}
+            if relaxed:
+                # (a verdict that rests on rule D or H says so: in the detail, at its start where short() keeps it
+                # for data/equivalence.csv, after the proof's name for a proved one, and as "relaxed" in --json)
+                row["relaxed"] = sorted(relaxed)
+                note = f"rules {'+'.join(sorted(relaxed))} relaxed"
+                d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
             out.append({**row, "verdict": v, "detail": d})
             append_verdict(progress, out[-1])
             if n % 25 == 0:
@@ -2860,6 +2967,7 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
 TARGETS: set[int] | None = None   # --rejudge: the only addresses judged
 UNJUDGED: set[int] = set()        # --minor --unjudged: the addresses with a row already, not judged
 SIGNATURES: dict[int, tuple] = {}  # address -> ir_signature() of our function (judge(): the result's shape)
+RESULT_SIZES: dict[int, int] = {}  # address -> result_size() of our function: its x8 result object (rule H)
 
 
 def ir_text(src: Path) -> str | None:
