@@ -1388,16 +1388,23 @@ class Machine:
         different locals); the out-parameter pattern stays within it. `taken` holds the offsets
         from v of the addresses the code took within the window, `hard` the offset of the first
         save slot or frame record word: same_arg compares past a taken address both runs took at
-        the same offset (a field's address, &s.name, passed before the whole object)."""
+        the same offset (a field's address, &s.name, passed before the whole object). A sixth
+        element, `undef`, holds the offsets whose byte the run last stored from an undefined value
+        (undef_mem: a save slot or an unwritten stack byte loaded, the original's run read past a
+        local): None in the window like a byte never written, but compared by neither run, as
+        compare() skips those bytes in memory (tools/equiv_test.py, strict_same_arg)."""
         if STACK_LO <= v < ENTRY_SP:
             # (WHOLE_OBJECTS: to the next save slot or the frame record, else the entry sp, however far)
             reach = ENTRY_SP if WHOLE_OBJECTS else v + WINDOW
             hard = min([t for t in self.frame_record | self.saves if t > v] + [reach])
             end = min([t for t in self.taken if t > v] + [hard])
             span = max(hard, v + WINDOW) - v if WHOLE_OBJECTS else WINDOW
+            undef = getattr(self, "undef_mem", ())  # (a Machine built bare, as the tests do, has none)
             return ("stack", tuple(self.load(v + j, 1) if v + j in self.stack_written else None
                                    for j in range(span) if v + j < ENTRY_SP), end - v,
-                    frozenset(t - v for t in self.taken if v < t < v + span), hard - v)
+                    frozenset(t - v for t in self.taken if v < t < v + span), hard - v,
+                    frozenset(j for j in range(span) if v + j < ENTRY_SP and v + j in undef
+                              and v + j not in self.stack_written))
         return v
 
     def math(self, name: str) -> None:
