@@ -260,6 +260,24 @@ def land(q):
     return 0
 
 
+def own_draft(e, rel):
+    """(path, None) when `rel`, the file a worker's result names, is that job's own draft, else (None, why).
+    Its own: after resolving symlinks and `..`, a .cpp inside the folder of the job's target file (prepare.py's
+    `src/<unit>/`), named for the address the job was given (`..._l<last six digits>`, `<addr>` or `fn_<addr>`).
+    The result file is the worker's word, and the caller copies this file and unlinks it."""
+    if not isinstance(rel, str) or not rel or "\0" in rel:
+        return None, "no usable path"
+    root = ROOT.resolve()
+    folder = (root / e["file"]).parent.resolve()
+    path = (root / rel).resolve()
+    if folder not in path.parents:
+        return None, f"{rel} is outside {folder.relative_to(root).as_posix()}/"
+    addr = e["addr"]
+    if path.suffix != ".cpp" or not (path.stem.endswith(f"_l{addr[-6:]}") or path.stem in (addr, f"fn_{addr}")):
+        return None, f"{path.name} is not named for 0x{addr}"
+    return path, None
+
+
 def file_drafts(q, tag):
     sys.path.insert(0, str(ROOT / "tools"))
     import drafts
@@ -272,8 +290,15 @@ def file_drafts(q, tag):
             continue
         last = e["attempts"][-1]
         address = int(e["addr"], 16)
-        kept = last.get("file") and (ROOT / last["file"]).is_file()
-        src = ROOT / last["file"] if kept else OUT / "drafts" / f"{e['addr']}.cpp"
+        kept, named = False, last.get("file")
+        if named:
+            path, why = own_draft(e, named)
+            if path is not None:
+                kept = path.is_file()
+            elif isinstance(named, str) and "\0" not in named and (ROOT / named).is_file():
+                print(f"REFUSED 0x{e['addr']}: {why}; nothing copied, nothing deleted")
+                continue
+        src = path if kept else OUT / "drafts" / f"{e['addr']}.cpp"
         if not src.is_file():
             print("NO DRAFT", e["addr"], last.get("blocker") or "")
             continue

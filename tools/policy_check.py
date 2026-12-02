@@ -5,8 +5,8 @@ Rejects (as tools/hooks/pre-commit does for staged files, plus content checks):
   - anything under orig/ or build/ (local-only);
   - console binaries, containers and key files by extension;
   - files over 1 MB;
-  - text that looks like an assembly listing (several consecutive address + AArch64
-    instruction lines) or a key file (`name = <32+ hex digits>` lines);
+  - text that looks like an assembly listing (two or more consecutive lines of address, optional
+    encoding bytes, AArch64 mnemonic and operands, bare or behind comment markers) or a key file (`name = <32+ hex digits>` lines);
   - personal data: a home directory path with a user name in it, or an email address other
     than a GitHub noreply address.
 
@@ -29,8 +29,24 @@ MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
                  ".pak", ".bmsad", ".bmscc", ".bcmdl", ".bctex", ".gpr"}
-INSN = r"(?:ldr|ldp|str|stp|adrp|add|sub|mov|bl|blr|br|b|cbz|cbnz|ret|cmp|tbz|tbnz|fmov|ldarb)"
-LISTING = re.compile(rf"(?:^[ \t]*(?:0x)?71[0-9a-f]{{8}}:?[ \t]+{INSN}\b[^\n]*\n){{4,}}", re.M | re.I)
+INSN = (r"(?:ldr[bhs]?|ldur[bhs]?|ldp|ldar[bh]?|ldaxr|ldxr|str[bh]?|stur[bh]?|stp|stlr[bh]?|stxr|adrp?|adds?|subs?|"
+        r"mov[kzn]?|mvn|bl|blr|br|b(?:\.[a-z]{2})?|cbz|cbnz|tbz|tbnz|cmp|cmn|tst|csel|cset|cinc|fmov|fadd|fsub|"
+        r"fmul|fdiv|fcmp|fcvt\w*|scvtf|ucvtf|ands?|orr|eor|lsl|lsr|asr|ubfx|sbfx|ubfiz|bfi|bfxil|sxt[bhw]|uxt[bh]|"
+        r"mul|madd|msub|sdiv|udiv|neg)")
+NO_OPERANDS = r"(?:ret|nop|dmb|dsb|isb)"
+# The first operand must look like one (a register, `#imm` or `[`; a branch may name an address or label), so
+# prose that wraps after an address ("0x71... and the ...") is not taken for an instruction.
+FIRST_OPERAND = r"(?:[xwsdqvhb]\d{1,2}\b|sp\b|[xw]zr\b|#|\[)"
+BRANCH = r"(?:bl?|b\.[a-z]{2})"
+TARGET = r"(?:(?:0x)?[0-9a-f]{6,}\b|\.|fn_|loc_|lab_)"
+# One listing-shaped line: an address in the game's range (or a 0x offset followed by a colon), optional
+# encoding bytes, then a known AArch64 mnemonic with operands (`ret`, `nop` and the barriers need none), behind
+# optional leading whitespace and comment markers (`//`, `/*`, `*`, `#`, `;`). A listing pasted as comments is
+# caught as well as a bare one; a bare hex number, or one instruction quoted in prose, is not a line.
+_LISTING_LINE = (r"^[ \t]*(?:[/*#;][ \t]*)*(?:(?:0x)?71[0-9a-f]{8}:?|0x[0-9a-f]{1,8}:)[ \t]+"
+                 r"(?:(?:[0-9a-f]{8}|(?:[0-9a-f]{2}[ \t]){3}[0-9a-f]{2})[ \t]+)?"
+                 rf"(?:{NO_OPERANDS}\b|{INSN}[ \t]+{FIRST_OPERAND}|{BRANCH}[ \t]+{TARGET})[^\n]*\n")
+LISTING = re.compile(rf"(?:{_LISTING_LINE}){{2,}}", re.M | re.I)
 KEYS = re.compile(r"(?:^[ \t]*[a-z_0-9]+[ \t]*=[ \t]*[0-9a-f]{32,}[ \t]*\n){2,}", re.M | re.I)
 # A personal home directory: C:\Users\<name>\..., /c/Users/<name>/..., /home/<name>/..., /Users/<name>/...
 # (environment-variable forms like %USERPROFILE% and $HOME, and <placeholders>, are fine).
