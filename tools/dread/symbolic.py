@@ -682,7 +682,7 @@ class _Proof:
             if ka[2] == kb[2]:
                 return "a load from the same address at another point among the stores and calls"
         if ka[0] == "i" and ka[2] != kb[2] and sorted(ka[2]) == sorted(kb[2]):
-            return "an operation's operands in another order (not one put in order: floating point, a shift)"
+            return f"{ka[1].split()[1]}'s operands in another order (not an operation put in order)"
         for x, y in zip(ka[1:], kb[1:]):
             if x == y:
                 continue
