@@ -1005,7 +1005,7 @@ class GuardRegions(unittest.TestCase):
         self.assertEqual(self.regions(self.ours()), {(self.G1, 0, True): {(self.O1, 0, True), (self.G1, 0, True)},
                                                      (self.G2, 0, True): {(self.O2, 0, True), (self.G2, 0, True)}})
 
-    def test_statics_paired_crosswise_pair_nothing(self):
+    def test_statics_paired_crosswise_pair_through_their_guards(self):
         ours = [(self.G1, 0, True), (self.G2, 0, True), (self.O1, 0, True), (self.O2, 0, True)]
         theirs = [(0x7172000100, True, True), (0x7172000200, True, True), (0x7172000110, True, False),
                   (0x7172000210, True, False)]
@@ -1015,8 +1015,15 @@ class GuardRegions(unittest.TestCase):
         got = equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, right))
         self.assertEqual(got, {self.G1: 0x7172000100, self.G2: 0x7172000200, self.O1: 0x7172000110,
                                self.O2: 0x7172000210})
+        # The original initialises the objects the other way round (its first-formed order is not the guards'):
+        # each object is the one its guard's initialisation forms (since 2026-12-02; before, nothing was paired).
         crossed = {(0x7172000100, True): {(0x7172000210, True)}, (0x7172000200, True): {(0x7172000110, True)}}
-        self.assertEqual(equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, crossed)), {})
+        self.assertEqual(equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, crossed)),
+                         {self.G1: 0x7172000100, self.G2: 0x7172000200, self.O1: 0x7172000210,
+                          self.O2: 0x7172000110})
+        # ... and when a guard's initialisation forms no object of the original's, nothing is paired.
+        empty = {(0x7172000100, True): set(), (0x7172000200, True): {(0x7172000110, True)}}
+        self.assertEqual(equiv_test.pair_statics(ours, theirs, lambda s: None, writable, regions=(mine, empty)), {})
 
 
 class _Rel:

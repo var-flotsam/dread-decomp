@@ -380,9 +380,13 @@ class LiftObject:
     guards: list = field(default_factory=list)     # addresses of guard variables (set to 1)
     unresolved: dict = field(default_factory=dict)  # pc range start -> symbol names (inconclusive)
     words: set = field(default_factory=set)
+    # load_object(helpers=True): pc of a b/bl -> (start, size, name) of the function of the object's own it
+    # calls, one with no address in the original, which the run executes in place (Machine.run's helper case)
+    helper_calls: dict = field(default_factory=dict)
 
 
-def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_of=None) -> LiftObject:
+def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_of=None,
+                helpers: bool = False) -> LiftObject:
     """Lay out every allocatable section of an AArch64 ELF object (text first, then data), apply
     its relocations, and resolve undefined symbols with `resolve(demangled name) -> address`.
 
@@ -398,7 +402,13 @@ def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_o
     the middle of a function (a jump table's), is never asked about: it stays the object's own.
 
     `address_of(mangled name) -> address or None` registers a defined function that is not named
-    fn_<addr> (a constructor or destructor, whose name Clang 9 never takes from its asm label)."""
+    fn_<addr> (a constructor or destructor, whose name Clang 9 never takes from its asm label).
+
+    `helpers` (with `anchor`): a direct branch or call (JUMP26, CALL26) to the start of a function the
+    object defines that `anchor` says has no address in the original (False) keeps the object's own
+    copy instead of being unresolved, and is listed in `helper_calls`: the run executes that function's
+    code in place, as a lift's call into a helper of its own object (an out-of-line instance of an
+    inline function where the original inlined it). Any other reference to it is still unresolved."""
     lo = LiftObject()
     with open(path, "rb") as fh:
         elf = ELFFile(fh)
@@ -452,12 +462,15 @@ def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_o
                 lo.guards.append(sym_addr[-1])
         # Named symbols by section, to name what a section-relative reference points at (anchor).
         named: dict[int, list] = {}
+        sizes: dict[str, int] = {}  # a defined function's symbol -> its size (helpers)
         if anchor is not None:
             for s in syms:
                 sh = s["st_shndx"]
                 if isinstance(sh, int) and sh in place and s.name and not s.name.startswith("$") \
                         and s["st_info"]["type"] != "STT_SECTION":
                     named.setdefault(sh, []).append((s["st_value"], max(s["st_size"], 1), s.name, s["st_info"]["type"]))
+                    if s["st_info"]["type"] == "STT_FUNC" and s["st_size"]:
+                        sizes[s.name] = s["st_size"]
 
         def covering(sh: int, off: int) -> tuple:
             """(symbol, offset within it, type) of the named symbol covering `off` in section `sh`,
@@ -500,6 +513,10 @@ def load_object(path, resolve, demangled: dict[str, str], anchor=None, address_o
                     here = covering(rs["sh_info"], r["r_offset"])[0]
                     if not (kind == "STT_FUNC" and (name == here or off != 0)):
                         there = anchor(name, all_secs[sh], off, kind)
+                        if there is False and helpers and kind == "STT_FUNC" and off == 0 and t in (282, 283) \
+                                and name in sizes:
+                            lo.helper_calls[P] = (v, sizes[name], demangled.get(name, name))
+                            there = None
                         if there is False:
                             what = demangled.get(name, name) if name else f"{all_secs[sh].name}+{off:#x}"
                             lo.unresolved.setdefault(P, []).append(f"{what} (no address in the original)")
