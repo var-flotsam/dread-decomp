@@ -224,7 +224,7 @@ Ghidra's bundled wheels); JDK 21 (Temurin) with Ghidra 12.1.4 at `%LOCALAPPDATA%
 project compiler, upstream Clang 9.0.1, from `tools/fetch_toolchains.py` (`%LOCALAPPDATA%\dread-decomp\toolchains\llvm-9.0.1`;
 on macOS the x86_64 build under Rosetta 2 in `~/Library/Caches/dread-decomp`, untested on hardware;
 paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-unwind-tables -mno-implicit-float
--fno-rtti -fno-exceptions` (`tools/buildcfg.py`, evidence in `docs/compiler.md`); objdiff 3.8.2 GUI and CLI in
+-ffunction-sections -fno-strict-aliasing -std=c++1z -fno-rtti -fno-exceptions` (`tools/buildcfg.py`, evidence in `docs/compiler.md`); objdiff 3.8.2 GUI and CLI in
 `%LOCALAPPDATA%\dread-decomp\tools\`. Shells opened before an install may need PATH refreshed from the registry.
 
 ## Known issues and gotchas
