@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "reflected/CCharClassSetAnimStateTrack.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -97,7 +98,7 @@ bool fn_7101110964(UnkTrackAI_l110964* self, const CStrId* id, const u64* kind, 
         const CRntString* name = UseText(*id);
         UnkInlineString_b0086 full;
         CRntString_Assign(full.Str(), name);
-        const CRntString* sources = UseText(query.result->sources);
+        const CRntString* sources = UseText(static_cast<CCharClassSetAnimStateTrack*>(query.result)->sAnimState);
         UnkInlineString_b0086 suffix;
         CRntString_Assign(suffix.Str(), sources);
         CRntString_Append(full.Str(), suffix.Str());

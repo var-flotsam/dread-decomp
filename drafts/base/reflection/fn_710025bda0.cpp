@@ -122,7 +122,7 @@ struct UnkLinkMap_l25bda0 {
     UnkLinkSet_l25bda0& Add(const CStrId& name) {
         UnkLinkSet_l25bda0 empty(0xf);
         UnkLinkNode_l25bda0** bucket =
-            buckets.count ? &buckets.data[(name.data->hash[0] ^ name.data->hash[1]) % buckets.capacity] : nullptr;
+            buckets.count ? &buckets.data[(name.data->Hash()) % buckets.capacity] : nullptr;
         UnkLinkNode_l25bda0* chain = *bucket;
         UnkLinkNode_l25bda0* node =
             static_cast<UnkLinkNode_l25bda0*>(allocator->Allocate(sizeof(UnkLinkNode_l25bda0), 8, flags));

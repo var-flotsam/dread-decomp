@@ -20,3 +20,7 @@ UnkGroup_fs* fn_71007410a4(UnkArray_fs* array, u32 index);
 void fn_7100737d4c(UnkSwarmRecord_b65a4* record, const UnkSwarmPoint_b65a4* point);
 bool fn_710073fea8(UnkSwarmUpdate_b65a4* self, const UnkVec3Result* pos, UnkSwarmPoint_b65a4* out, f32 range);
 void fn_7100737d58(UnkRedenkiSwarm_b46a2* object);
+struct UnkFlockingSwarmController;
+// The update step: the recorded positions age by `dt` (each that runs out is dropped), the clocks advance,
+// then every member's position and target are refreshed before the members are steered (fn_710074124c).
+void fn_7100741aa8(UnkFlockingSwarmController* self, f32 dt);

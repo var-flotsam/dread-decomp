@@ -1101,7 +1101,7 @@ address,size,name,name_source,subsystem,status
 0x7100741008,156,fn_7100741008,unknown,game/components?,O
 0x71007410a4,424,fn_71007410a4,unknown,game/components?,U
 0x710074124c,2140,fn_710074124c,unknown,game/components?,U
-0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,U
+0x7100741aa8,544,fn_7100741aa8,unknown,game/components?,O
 0x7100741cc8,1480,fn_7100741cc8,unknown,game/components?,U
 0x7100742290,432,fn_7100742290,unknown,game/components?,U
 0x7100742440,516,CFlockingSwarmControllerComponent_UpdateMemberRotation,inferred,game/components?,O

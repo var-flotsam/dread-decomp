@@ -15,13 +15,13 @@ using base::reflection::UnkReflValue;
 struct UnkBoundObj;
 struct UnkAssignedRecord_a1ba4;
 
-// A value array element: a fresh one is empty (kind 2, stored through field_0x0).
+// A value array element: a fresh one is empty (kind 2, stored through data).
 struct UnkValueSlot : UnkReflValue {
     UnkValueSlot() {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = 2;
-        field_0x14 = 1;
+        by_reference = 1;
     }
 };
 
@@ -48,8 +48,8 @@ void fn_710112fb38(UnkValueVec_l12fb38* self, const u32* index, const UnkAssigne
         void* payload;
         if (!slot->type)
             payload = nullptr;
-        else if (slot->field_0x14 == 1 || *reinterpret_cast<const u64*>(slot->type + 0x18) > 8)
-            payload = slot->field_0x0;
+        else if (slot->by_reference == 1 || *reinterpret_cast<const u64*>(slot->type + 0x18) > 8)
+            payload = slot->data;
         else
             payload = slot;
         if (released) {

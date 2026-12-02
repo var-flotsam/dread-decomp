@@ -84,7 +84,7 @@ static inline void Append(UnkNamedPosList_daa638& list, UnkNamedPos_daa638&& ent
         }
     fn_7100dac000(&list, new_capacity);
     UnkNamedPos_daa638* slot = &list.data[list.count];
-    CStrId::MoveConstructReloading(&slot->name, entry.name);
+    CStrId::MoveConstruct(&slot->name, entry.name);
     slot->pos = entry.pos;
     ++list.count;
 }

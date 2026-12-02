@@ -90,7 +90,7 @@ static inline UnkFxPooledObject* Take(UnkFxManager_l846678* self, const CFilePat
     if (self->pools.buckets.count == 0)
         return nullptr;
     StringPoolEntry* key = path->data;
-    u32 hash = key->hash[0] ^ key->hash[1];
+    u32 hash = key->Hash();
     UnkMapNode** bucket = &self->pools.buckets.data[hash % self->pools.buckets.capacity];
     if (!bucket)
         return nullptr;

@@ -16,8 +16,8 @@ struct UnkIdPairRecord_lc8dde4 {
 
     // Takes over the other's ids; the other is left with empty ones.
     void MoveFrom(UnkIdPairRecord_lc8dde4& other) {
-        CStrId::MoveConstructReloading(&first, other.first);
-        CStrId::MoveConstructReloading(&second, other.second);
+        CStrId::MoveConstruct(&first, other.first);
+        CStrId::MoveConstruct(&second, other.second);
         field_0x10 = other.field_0x10;
     }
 };

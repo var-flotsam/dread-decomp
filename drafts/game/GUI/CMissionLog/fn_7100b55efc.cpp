@@ -15,7 +15,7 @@
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTunableLabelView_b0266.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -51,7 +51,7 @@ struct UnkMissionLog_lb55efc : UnkGuiDisplayObject {
     UnkGuiDisplayObject* scroll_part_a;  // 0x2c0
     UnkGuiDisplayObject* scroll_part_b;  // 0x2c8
     u8 pad_0x2d0[0x2d8 - 0x2d0];
-    UnkWeakHandle* handles[6];  // 0x2d8
+    WeakHandle* handles[6];  // 0x2d8
 };
 static_assert(__builtin_offsetof(UnkMissionLog_lb55efc, handles) == 0x2d8, "layout");
 
@@ -66,7 +66,7 @@ static inline UnkGuiDisplayObject* AsObject(UnkGuiDisplayObject* object) {
 }
 
 // Makes `slot` refer to the weak handle of `target`.
-static inline void Keep(UnkWeakHandle** slot, UnkGuiDisplayObject* target) {
+static inline void Keep(WeakHandle** slot, UnkGuiDisplayObject* target) {
     if (target)
         AssignRef(slot, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(target)));
 }
@@ -138,7 +138,7 @@ void fn_7100b55efc(UnkMissionLog_lb55efc* self) {
     else if (fn_7100deac24(g_unk_7101d47310))
         text = "#GUI_MAPMENU_LABEL_BACK";
     if (text) {
-        UnkWeakHandle* handle = self->handles[3];
+        WeakHandle* handle = self->handles[3];
         fn_71011ec424(handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr, CRntString(text));
     }
     fn_7100b56980(self);

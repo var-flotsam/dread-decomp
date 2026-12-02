@@ -3,13 +3,15 @@
 // empty: the character class (+0x220) gets fn_710117ab64 with 1 and g_unk_71726fd320, and the owner's
 // timeline (+0x2e8) gets the id the object at +0x146c8 names (vf_0xd8) set to the all-flags mask.
 // Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/CRobotAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkRobotAIComponent.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -32,7 +34,8 @@ struct UnkRobotLifeSlot_l662110 {
     UnkRobotLife_l662110* life;
 };
 
-struct UnkRobotIdSource_l662110 {
+// The object at CRobotAIComponent +0x146c8 (game/UnkRobotAIComponent.h).
+struct UnkRobotIdSource {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
@@ -63,15 +66,8 @@ struct UnkRobotIdSource_l662110 {
     virtual u64 vf_0xd8(UnkActor* owner);  // the id is asked for the owner
 };
 
-struct UnkRobotAI_l662110 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;
-    u8 pad_0x38[0x146c8 - 0x38];
-    UnkRobotIdSource_l662110* field_0x146c8;
-};
-
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
-void fn_7100662110(UnkRobotAI_l662110* self, void* arg) {
+void fn_7100662110(UnkRobotAIComponent* self, void* arg) {
     fn_710110cca4(self, arg);
     auto* slot = static_cast<UnkRobotLifeSlot_l662110*>(self->owner->field_0x1b8);
     if (!slot)
@@ -85,7 +81,7 @@ void fn_7100662110(UnkRobotAI_l662110* self, void* arg) {
         fn_710117ab64(animation, 1, g_unk_71726fd320);
     if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
-        u64 id = self->field_0x146c8->vf_0xd8(self->owner);
+        u64 id = self->id_source->vf_0xd8(self->owner);
         mask.id = UnkAll_SpitSend().value;
         fn_7100a2cb7c(timeline, &id, &mask.id, false, -1.0f);
     }

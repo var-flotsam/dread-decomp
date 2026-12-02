@@ -38,7 +38,7 @@ inline const CRntString& StringOf(StringPoolEntry* data) {
 }
 inline const char* TextOf(StringPoolEntry* data) {
     ++data->reads;
-    return data->text ? data->text : g_empty_text;
+    return data->string.data ? data->string.data : g_empty_text;
 }
 
 inline bool IsEmpty(const CRntString& str) { return !str.data || !str.data[0]; }
@@ -183,7 +183,7 @@ UnkPair_l01b12c fn_710001b12c(UnkTable_l01b12c* self, const UnkKey_l01b12c* key,
             const CRntString& str = StringOf(d.data);
             if (length == -1)
                 length = str.length;
-            const char* text = d.data->text;
+            const char* text = d.data->string.data;
             UnkPathString_l01b12c path;
             CRntString_AssignPrefix(path.Str(), text, length);
             CRntString_Append(path.Str(), &IdString(e->dir));

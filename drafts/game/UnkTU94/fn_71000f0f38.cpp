@@ -40,10 +40,10 @@ struct UnkUnit94Holder {
 // An empty reflected value of a given kind, destroyed with what it holds.
 struct UnkContextValue_l0f0f38 : UnkReflValue {
     explicit UnkContextValue_l0f0f38(u32 value_kind) {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = value_kind;
-        field_0x14 = 1;
+        by_reference = 1;
     }
     ~UnkContextValue_l0f0f38() { fn_71000a1c60(this); }
 };
