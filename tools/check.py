@@ -66,12 +66,16 @@ process is gone is taken over with a note. Cache files are written to a temporar
 replace is retried for a few seconds while another process has the file open (Windows).
 
 Verified equivalence (tier 2 of CLAUDE.md's completion): data/equivalence.csv holds the verdicts of
-tools/equiv_test.py, each with the digest of the code it judged. Every `pass` row must still describe
-the tree: its function is defined in src/ as NON_MATCHING(minor) and its code has that digest. A row
-that does not prints `EQUIV  <addr>  <why>` and the check fails: run tools/equiv_test.py --write on the
-file again, or take the row out (a function that now matches needs none). The same holds for a `behaves` row
-(tools/equiv_test.py --any-kind) and a function marked NON_MATCHING(functional): the row must be current and
-the function M, and a function so marked must have such a row, since the mark claims it.
+tools/equiv_test.py, each with the digest of the code it judged. Every `proved` row (tier 2, owner 2026-12-01:
+only a proof grants it) must still describe the tree: its function is defined in src/ as NON_MATCHING(minor)
+and its code has that digest. A row that does not prints `EQUIV  <addr>  <why>` and the check fails: run
+tools/equiv_test.py --write on the file again, or take the row out (a function that now matches needs none). The
+same holds for a `behaves` row (tools/equiv_test.py --any-kind) and a function marked NON_MATCHING(functional): the
+row must be current and the function M, and a function so marked must have such a row, since the mark claims it.
+A row that still says `pass` (the verdict before RULES 6, tier 2 whether proved or only tested) fails too. A
+`tested` row (the emulator test alone: tier 3, counted as no more than written) that no longer describes the tree
+prints `EQUIV-TESTED  <addr>  <why>` and does not fail the check: it claims nothing done, so a stale one
+misleads only the tested figure, which tools/progress.py counts from current rows' rules alone.
 
 Wrong addresses in functions that do not match (tools/ref_check.py): the relocation check above needs
 matching bytes, so a non-matching function is compared as a set: what it calls and refers to against what
@@ -564,12 +568,15 @@ def wrong_references(original: asmdiff.Original, by_name: dict[str, list[int]],
 
 
 def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict[str, list[tuple[Path, str]]],
-                   digest_of=None, functional: set[str] | frozenset[str] = frozenset()) -> list[tuple[str, str]]:
-    """[(address, why)] for the `pass` and `behaves` rows of data/equivalence.csv that no longer describe the
-    tree, and for the functions marked NON_MATCHING(functional) (`functional`, addresses) without a current
-    `behaves` row. `statuses` maps an address to its status in src/, `where` to the (object, symbol) pairs
-    defining it; `digest_of(object, symbol)` returns equiv_test.digests of that function, its digest in each
-    format a row may have been written in (the objects are read by default)."""
+                   digest_of=None, functional: set[str] | frozenset[str] = frozenset(),
+                   tested: list[tuple[str, str]] | None = None) -> list[tuple[str, str]]:
+    """[(address, why)] for the `proved` and `behaves` rows of data/equivalence.csv that no longer describe the
+    tree, for a row that still says `pass` (retired with RULES 6), and for the functions marked
+    NON_MATCHING(functional) (`functional`, addresses) without a current `behaves` row. `statuses` maps an address
+    to its status in src/, `where` to the (object, symbol) pairs defining it; `digest_of(object, symbol)` returns
+    equiv_test.digests of that function, its digest in each format a row may have been written in (the objects are
+    read by default). The `tested` rows that no longer describe the tree go to `tested`, when given: a warning,
+    not a failure (the module's docstring)."""
     objects: dict[Path, dict[str, tuple[str, str]]] = {}
 
     def read(obj: Path, symbol: str) -> tuple[str, str] | None:
@@ -582,27 +589,34 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     for a in sorted(table):
         row = table[a]
         verdict = row["verdict"]
-        if verdict not in ("pass", "behaves"):
-            continue
         addr = f"{a:#x}"
-        status = statuses.get(addr)
-        want = "m" if verdict == "pass" else "M"
-        if status != want:
-            out.append((addr, "no function of src/ is defined at it" if status is None else
-                        f"its status is {status}, not {want}: the verdict belongs to other code"))
+        if verdict == "pass":
+            out.append((addr, "a `pass` verdict, retired with rules 6 (owner, 2026-12-01: only a proof grants tier "
+                              "2): judge the function again (tools/equiv_test.py --write <file>)"))
             continue
-        if verdict == "behaves" and addr not in functional:
+        if verdict not in (equiv_test.PROVED, equiv_test.BEHAVES, equiv_test.TESTED):
+            continue
+        sink = tested if verdict == equiv_test.TESTED else out
+        if sink is None:
+            continue
+        status = statuses.get(addr)
+        want = "M" if verdict == equiv_test.BEHAVES else "m"
+        if status != want:
+            sink.append((addr, "no function of src/ is defined at it" if status is None else
+                         f"its status is {status}, not {want}: the verdict belongs to other code"))
+            continue
+        if verdict == equiv_test.BEHAVES and addr not in functional:
             out.append((addr, "a `behaves` verdict, but the function is not marked NON_MATCHING(functional)"))
             continue
         if row["rules"] != str(equiv_test.RULES):
-            out.append((addr, f"judged under rules {row['rules']}, the test is at {equiv_test.RULES}"))
+            sink.append((addr, f"judged under rules {row['rules']}, the test is at {equiv_test.RULES}"))
             continue
         digests = [digest_of(obj, symbol) for obj, symbol in where.get(addr, [])]
         if not any(d is not None and equiv_test.current(row, d, verdict) for d in digests):
-            out.append((addr, "its code, or what it refers to, changed since it was judged"))
+            sink.append((addr, "its code, or what it refers to, changed since it was judged"))
     for addr in sorted(functional):
         row = table.get(int(addr, 16))
-        if statuses.get(addr) == "M" and (row is None or row["verdict"] != "behaves"):
+        if statuses.get(addr) == "M" and (row is None or row["verdict"] != equiv_test.BEHAVES):
             out.append((addr, "marked NON_MATCHING(functional) without a `behaves` verdict "
                               "(tools/equiv_test.py --any-kind --write <file>)"))
     return out
@@ -822,8 +836,14 @@ def run(args: argparse.Namespace) -> int:
         print(f"{len(refs)} wrong addresses in non-matching functions (`python tools/ref_check.py --version "
               f"{args.version} <file>` shows each function's whole comparison)")
 
+    tested_stale: list[tuple[str, str]] = []
     stale = stale_verdicts(equiv_test.read_table(), {a: v[0] for a, v in results.items()}, where,
-                           functional=functional)
+                           functional=functional, tested=tested_stale)
+    for addr, why in tested_stale:   # a warning: a `tested` row claims nothing done (the module's docstring)
+        print(f"EQUIV-TESTED  {addr}  {why}")
+    if tested_stale:
+        print(f"{len(tested_stale)} `tested` rows of data/equivalence.csv do not describe the tree (a warning: "
+              "tier 3, nothing counted as done rests on them)")
     for addr, why in stale:
         print(f"EQUIV  {addr}  {why}")
     if stale:

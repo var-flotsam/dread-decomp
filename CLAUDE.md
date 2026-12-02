@@ -32,10 +32,12 @@ read it whole). Forks: `CONTRIBUTING.md`. The maintainer: `docs/maintaining.md`.
   form, hand-written or from a generated family that passed its read; the named share is reported beside it.
 - **Proof tiers.** 1, *matching*: a byte match, tried first for every function. 2, *verified equivalent*: the
   difference is registers or instruction order only (`trymatch.py`'s `KIND` says registers or order) and
-  `tools/equiv_test.py` passes (verdicts in `data/equivalence.csv`; `check.py` fails a stale passing verdict);
+  `tools/equiv_test.py` proves it, by the register-renaming walk or the symbolic proof (verdict `proved` in
+  `data/equivalence.csv`; `check.py` fails a stale one; owner, 2026-12-01: only a proof grants this tier);
   it counts as done and owes its match to a permuter (`tools/permute.py`), not to model attempts.
-  3, *unverified*: anything else, including a `NON_MATCHING` function without a current passing verdict. It
-  does not count. *Oracle-verified* (a text the port's P-code oracle accepts) is tier 3 with its own figure: a
+  3, *unverified*: anything else, including a `NON_MATCHING` function without a current `proved` verdict. It
+  does not count. *Tested* (a registers-or-order pair no proof proves that passes `equiv_test.py`'s emulator
+  test, verdict `tested`) is tier 3 with its own figure. *Oracle-verified* (a text the port's P-code oracle accepts) is tier 3 with its own figure: a
   test on sampled inputs, not a proof. It decides what the port may run, so a readable draft that passes
   replaces its lift there, and it still owes a match.
   *Functional* (owner, 2026-11-19) is tier 3 too, with its own figure: a draft of any difference that
@@ -137,7 +139,7 @@ title ID `010093801237C000`. Project compiler: upstream Clang 9.0.1 with the fla
   original does not, or lacks something it has, names it by address or import with why it is harmless
   (`check.py` fails it otherwise: `REFS` lines).
 - **Matching standard.** Aim for `O`; time-box each function to about 30 to 60 minutes. Then a registers-only
-  difference gets `permute.py` and `equiv_test.py` and stays in `src/` as minor when it passes; anything else
+  difference gets `permute.py` and `equiv_test.py` and stays in `src/` as minor when it is `proved`; anything else
   new goes to `drafts/` (`tools/drafts.py add`); "the port needs it" keeps nothing in `src/` while the port is
   on hold. Reflection boilerplate (`refl_GetClass`,
   `refl_InitClass`) must reach `O` through a shared template or macro.

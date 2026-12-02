@@ -114,6 +114,7 @@ def now_row(version: str) -> dict:
     if (ROOT / "build" / "check" / version).is_dir():
         import progress
         progress.VERIFIED = progress.verified_addresses()
+        progress.TESTED = progress.tested_addresses()
         progress.FUNCTIONAL = progress.functional_addresses()
         counted = [x for x in rows if x["status"] != "L"]
         qa = progress.quality_by_address(version, counted)

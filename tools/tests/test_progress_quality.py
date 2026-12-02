@@ -17,6 +17,35 @@ class Quality(unittest.TestCase):
         self.assertEqual(progress.quality("M", hand=True, steered=False, verified=True), "unproven")   # only m is judged
         self.assertEqual(progress.quality("W", hand=True, steered=False, verified=False), "unproven")
 
+    def test_an_emulator_pass_alone_is_tested_not_equivalent(self):
+        # owner, 2026-12-01: only a proof grants "verified equivalent"
+        self.assertEqual(progress.quality("m", hand=True, steered=False, verified=False, tested=True), "tested")
+        self.assertEqual(progress.quality("m", hand=True, steered=False, verified=True, tested=False), "equivalent")
+        self.assertEqual(progress.quality("M", hand=True, steered=False, verified=False, tested=True), "unproven")
+        q = {k: {"functions": 10, "bytes": 100} for k in progress.QUALITIES}
+        self.assertIn("tested (same instructions, the emulator test alone, tier 3) 16.67% (10 functions)",
+                      progress.quality_line(q, {"bytes": 600}))
+
+    def test_a_proved_row_counts_as_done_and_a_tested_one_does_not(self):
+        rows = [{"address": "0x7100000100", "size": "100", "status": "m"},
+                {"address": "0x7100000200", "size": "300", "status": "m"},
+                {"address": "0x7100000300", "size": "600", "status": "O"}]
+        t = progress.tally(rows, verified=frozenset({0x7100000100}), tested=frozenset({0x7100000200}))
+        self.assertEqual(t["verified"], {"functions": 1, "bytes": 100})
+        self.assertEqual(t["tested"], {"functions": 1, "bytes": 300})
+        self.assertAlmostEqual(t["done_bytes_pct"], 70.0)           # O and the proved m, not the tested one
+        none = progress.tally(rows, verified=frozenset(), tested=frozenset({0x7100000100, 0x7100000200}))
+        self.assertAlmostEqual(none["done_bytes_pct"], 60.0)
+
+    def test_progress_and_tu_status_read_proved_rows_only(self):
+        import equiv_test
+        import tu_status
+        rules = str(equiv_test.RULES)
+        text = ("address,digest,verdict,rules,detail\n"
+                f"0x7100000100,aa,proved,{rules},walk: ...\n0x7100000200,bb,tested,{rules},tested\n"
+                f"0x7100000300,cc,pass,{rules},\n0x7100000400,dd,proved,{int(rules) - 1},\n")
+        self.assertEqual(tu_status.verified_in(text), {0x7100000100})
+
     def test_what_is_not_written_is_missing(self):
         self.assertEqual(progress.quality("U", hand=False, steered=False, verified=False), "missing")
 

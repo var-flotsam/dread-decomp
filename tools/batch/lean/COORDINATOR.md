@@ -64,10 +64,11 @@ or `differs`. Everything but a match is in
    each registers-only draft's source for about two minutes of CPU; about one in nine becomes a match. Read
    what it changed (`git diff drafts/`), then `PY tools/drafts.py --version 2.1.0 grade --from <run> --write`.
 8. **Into `src/`.** `PY tools/drafts.py --version 2.1.0 promote <the run's drafts that match or are
-   registers-only> --write` moves a draft when every function in it matches or passes
-   `tools/equiv_test.py`, and its declarations fit the tree; the others stay, each with its reason in its row.
-   Then `PY tools/equiv_test.py --version 2.1.0 <the moved files that do not match> --write`: the verdict in
-   `data/equivalence.csv` is what makes a registers-only function count.
+   registers-only> --write` moves a draft when every function in it matches or `tools/equiv_test.py` proves
+   it (`proved`: the renaming walk or the symbolic proof; `tested`, the emulator test alone, is tier 3 and
+   stays a draft), and its declarations fit the tree; the others stay, each with its reason in its row.
+   Then `PY tools/equiv_test.py --version 2.1.0 <the moved files that do not match> --write`: the `proved`
+   verdict in `data/equivalence.csv` is what makes a registers-only function count.
 9. **Readability.** `PY tools/fakematch.py --unneeded-barriers --base origin/main --write` removes the
    barriers that change no function's code. Then `PY tools/fakematch.py --base origin/main --list`: a barrier, an inlining attribute or a
    union a worker added only to match comes out, and `PY tools/fakematch.py --unset --base origin/main` lists

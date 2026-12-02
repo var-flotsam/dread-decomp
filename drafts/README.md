@@ -25,7 +25,8 @@ python tools/drafts.py --version 2.1.0 promote FILE.cpp ... [--write]   # to src
 python tools/trymatch.py --version 2.1.0 drafts/game/CAttackComponent/fn_7101136bb4.cpp -v   # one draft, side by side
 ```
 
-`promote` moves a draft only when every function in its file matches or passes `tools/equiv_test.py`, and
+`promote` moves a draft only when every function in its file matches or `tools/equiv_test.py` proves it
+(`proved`; since 2026-12-01 a pass of the emulator test alone, `tested`, is tier 3 and keeps it here), and
 its declarations fit the tree; otherwise the draft stays and its row's note says why.
 
 ## When a draft stops building

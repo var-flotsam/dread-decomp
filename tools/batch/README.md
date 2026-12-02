@@ -40,7 +40,7 @@ What changed from the kit the runs used, and why:
 
 | The old kit's rule | Now | Because |
 |---|---|---|
-| A non-match is deleted, or kept in `src/` as `NON_MATCHING(minor)` on the worker's word | A worker reports `match`, `registers` or `differs`; the coordinator files every non-match in `drafts/`, and only a function that passes `tools/equiv_test.py` enters `src/` without matching | Tier 2 needs the machine test; the test's first run found four real bugs in functions marked minor by hand |
+| A non-match is deleted, or kept in `src/` as `NON_MATCHING(minor)` on the worker's word | A worker reports `match`, `registers` or `differs`; the coordinator files every non-match in `drafts/`, and only a function that `tools/equiv_test.py` proves (`proved`) enters `src/` without matching | Tier 2 needs a proof (owner, 2026-12-01; before, the machine test); the test's first run found four real bugs in functions marked minor by hand |
 | A close non-match gets another model attempt | A registers-only result gets none: `tools/permute.py` tries it for free, then the machine test judges it | The tiers: a permuter, not model attempts, turns a registers-only difference into a match |
 | Barriers, inlining attributes and unions are tools for matching (`tips.md`) | A worker does not add one only to match; `tools/fakematch.py` lists them for the coordinator | Readability outranks a match |
 | Copy a declaration, and the copy stays | Copy it with the types its definition has; the coordinator moves copies to unit headers (`tools/decl_plan.py`, `tools/hub_migrate.py`) and CI fails what is left | The runs doubled the copies of declarations in two days |

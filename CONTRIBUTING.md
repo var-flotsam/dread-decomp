@@ -41,6 +41,9 @@ to be purged from the history.
    `UnkNoArg()` (`include/base/UnkNoArg.h`); `tools/fakematch.py --unset` lists such reads.
    A function you mark `NON_MATCHING(minor)` that calls or refers to something the original does
    not names it in the note with why it is harmless (`tools/ref_check.py` lists what differs).
+   It counts as done (tier 2, verified equivalent) only when `tools/equiv_test.py --write` records
+   `proved` for it (the register-renaming walk or the symbolic proof); `tested`, a pass of the
+   emulator test alone, is tier 3 and does not count (owner, 2026-12-01).
 8. **Files live where the code came from.** New hand-written sources go under
    `src/<subsystem>/`, named for the class or translation unit they belong to
    (`tools/tu_map.py --function <addr>` names the unit; `data/tu_map.csv` has them all). No new

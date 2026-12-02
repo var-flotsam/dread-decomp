@@ -10,11 +10,11 @@ data/tu_status.csv columns:
   index,start,end,name,confidence: the unit, from data/tu_map.csv (name: its primary class hint, else
     UnkTU<index>; a name is only as sure as the confidence beside it);
   subsystem: the subsystem most of the unit's code bytes are in;
-  state: matched (every function `O`), done (every function `O` or `m` verified equivalent by
-    tools/equiv_test.py), partial (some of it written), untouched (every function `U`), library (only `L`
+  state: matched (every function `O`), done (every function `O` or `m` proved equivalent by
+    tools/equiv_test.py: a `proved` verdict; a `tested` one is tier 3 and does not count), partial (some of it written), untouched (every function `U`), library (only `L`
     functions; excluded from the totals, as in tools/progress.py), empty (no listed function);
   functions,bytes: the unit's game functions (`L` excluded) and their code bytes;
-  O,m,verified,M,W,U,L: functions by status; verified: the `m` ones with a passing verdict;
+  O,m,verified,M,W,U,L: functions by status; verified: the `m` ones with a `proved` verdict;
   matched_bytes: bytes of the `O` functions; done_bytes: those and the verified `m` ones.
 
   (no option)     units by state, and the partial units with the fewest functions left
@@ -275,12 +275,12 @@ def git_show(ref: str, path: str) -> str | None:
 
 
 def verified_in(text: str | None) -> frozenset[int]:
-    """The passing rows of a data/equivalence.csv text, as progress.verified_addresses reads the file."""
+    """The `proved` rows of a data/equivalence.csv text, as progress.verified_addresses reads the file."""
     import equiv_test
     if not text:
         return frozenset()
-    return frozenset(int(r["address"], 16) for r in csv.DictReader(io.StringIO(text))
-                     if r["verdict"] == "pass" and r["rules"] == str(equiv_test.RULES))
+    return equiv_test.addresses_with(equiv_test.PROVED, {int(r["address"], 16): r
+                                                         for r in csv.DictReader(io.StringIO(text))})
 
 
 def table_at(ref: str, units: list[dict]) -> list[dict]:
@@ -338,6 +338,7 @@ def main() -> int:
         return 0
     quality = None
     if args.quality:
+        progress.TESTED, progress.FUNCTIONAL = progress.tested_addresses(), progress.functional_addresses()
         quality = progress.quality_by_address(args.version, [r for r in rows if r["status"] != "L"], verified)
     table = build(units, rows, verified, quality)
 
