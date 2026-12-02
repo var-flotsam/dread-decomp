@@ -63,8 +63,7 @@ struct UnkNavMeshCellSides {
     Mesh* mesh;  // 0x58
 };
 
-// NON_MATCHING(minor): the original keeps the result in a register from the start and orders the
-// first point's copies and the -1 store differently; same behaviour.
+// NON_MATCHING(functional): Operations differ from the original (the original keeps the result in a register from the start and orders the first point's copies and the -1 store differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71002afea8(const UnkNavMeshCell* cell, const u8* side, UnkNavMeshSideSegment* out) {
     const UnkNavMeshCellSides* c = reinterpret_cast<const UnkNavMeshCellSides*>(cell);
     bool ok = false;

@@ -26,8 +26,7 @@ struct UnkNavMeshCellArray {
 // The reserve, declared as src/game/navmesh/CNavMesh.cpp does (its cells by their load layout).
 struct UnkNavLoadCell;
 
-// NON_MATCHING(minor): same behaviour; the original counts the new cells down from (key - count) + 1,
-// ours counts a negated counter up to zero (92%).
+// NON_MATCHING(functional): Operations differ from the original (the original counts the new cells down from (key - count) + 1, ours counts a negated counter up to zero); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkNavMeshCell* fn_710027a33c(UnkNavMesh* mesh, u16 key) {
     auto* cells = reinterpret_cast<UnkNavMeshCellArray*>(reinterpret_cast<char*>(mesh) + 0x290);
     if (cells->grow) {

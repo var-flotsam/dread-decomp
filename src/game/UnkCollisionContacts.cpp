@@ -363,9 +363,7 @@ static inline UnkColliderResult ReportPoint(UnkContactSink* sink, const UnkConta
     return sink ? sink->vf_0x10(HitFor(p, offset)) : MakeContact(3);
 }
 
-// NON_MATCHING(minor): the two loop bodies address the point from each other's base offset (0x14
-// and 0x28 swapped), so the same loads pair and schedule differently, and the offset is added to the
-// position with the fadd operands the other way round.
+// NON_MATCHING(functional): Operations differ from the original (the two loop bodies address the point from each other's base offset, 0x14 and 0x28 swapped, so the same loads pair and schedule differently, and the offset is added to the position with the fadd operands the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* offset, u16 flags, UnkContactSink* sink) {
     UnkColliderResult result = NoContact();
     if (!sink) {

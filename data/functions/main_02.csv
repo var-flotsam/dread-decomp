@@ -3421,7 +3421,7 @@ address,size,name,name_source,subsystem,status
 0x710027a314,12,fn_710027a314,unknown,ai/navmesh?,O
 0x710027a320,8,fn_710027a320,unknown,ai/navmesh?,O
 0x710027a328,20,fn_710027a328,unknown,ai/navmesh?,O
-0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,m
+0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,M
 0x710027a408,8,fn_710027a408,unknown,ai/navmesh?,O
 0x710027a410,12,CNavMesh_GetVertex,inferred,ai/navmesh?,O
 0x710027a41c,468,CNavMesh_FindCellIndexAtPoint,inferred,ai/navmesh?,O
@@ -3813,7 +3813,7 @@ address,size,name,name_source,subsystem,status
 0x71002afc84,84,fn_71002afc84,unknown,ai/navmesh?,O
 0x71002afcd8,392,fn_71002afcd8,unknown,ai/navmesh?,U
 0x71002afe60,72,fn_71002afe60,unknown,unknown,O
-0x71002afea8,180,fn_71002afea8,unknown,unknown,m
+0x71002afea8,180,fn_71002afea8,unknown,unknown,M
 0x71002aff5c,256,fn_71002aff5c,unknown,ai/navmesh?,O
 0x71002b005c,16,fn_71002b005c,unknown,unknown,O
 0x71002b006c,16,fn_71002b006c,unknown,game/components?,O
@@ -3829,14 +3829,14 @@ address,size,name,name_source,subsystem,status
 0x71002b13dc,792,fn_71002b13dc,unknown,ai/navmesh?,O
 0x71002b16f4,172,fn_71002b16f4,unknown,unknown,O
 0x71002b17a0,508,fn_71002b17a0,unknown,unknown,O
-0x71002b199c,160,fn_71002b199c,unknown,unknown,m
+0x71002b199c,160,fn_71002b199c,unknown,unknown,M
 0x71002b1a3c,576,GrowOwnedListArrayAndGetListAt,inferred,unknown,O
 0x71002b1c7c,356,fn_71002b1c7c,unknown,game?,U
 0x71002b1de0,204,fn_71002b1de0,unknown,game?,U
 0x71002b1eac,536,fn_71002b1eac,unknown,unknown,O
 0x71002b20c4,336,fn_71002b20c4,unknown,unknown,O
 0x71002b2220,140,fn_71002b2220,unknown,unknown,O
-0x71002b22ac,132,fn_71002b22ac,unknown,game?,m
+0x71002b22ac,132,fn_71002b22ac,unknown,game?,M
 0x71002b2330,416,fn_71002b2330,unknown,unknown,O
 0x71002b24d0,24,fn_71002b24d0,unknown,unknown,O
 0x71002b24e8,112,fn_71002b24e8,unknown,unknown,O
@@ -5974,8 +5974,8 @@ address,size,name,name_source,subsystem,status
 0x71002f69f0,80,fn_71002f69f0,unknown,unknown,O
 0x71002f6a40,128,fn_71002f6a40,unknown,unknown,O
 0x71002f6ac0,264,fn_71002f6ac0,unknown,unknown,O
-0x71002f6bc8,168,fn_71002f6bc8,unknown,unknown,m
-0x71002f6c70,168,fn_71002f6c70,unknown,unknown,m
+0x71002f6bc8,168,fn_71002f6bc8,unknown,unknown,M
+0x71002f6c70,168,fn_71002f6c70,unknown,unknown,M
 0x71002f6d18,420,fn_71002f6d18,unknown,unknown,O
 0x71002f6ebc,388,fn_71002f6ebc,unknown,unknown,O
 0x71002f7040,8,fn_71002f7040,unknown,unknown,O

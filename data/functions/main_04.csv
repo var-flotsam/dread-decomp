@@ -1160,8 +1160,8 @@ address,size,name,name_source,subsystem,status
 0x7100436eb4,188,CChozoCommanderKiStrikeAttack::refl_CopyConstruct,reflection,game/ai,O
 0x7100436f70,188,CChozoCommanderKiStrikeAttack::refl_MoveConstruct,reflection,game/ai,O
 0x710043702c,12,CChozoCommanderKiStrikeAttack::refl_Destroy,reflection,game/ai,O
-0x7100437038,132,CChozoCommanderKiStrikeAttack::refl_CopyAssign,reflection,game/ai,m
-0x71004370bc,132,CChozoCommanderKiStrikeAttack::refl_MoveAssign,reflection,game/ai,m
+0x7100437038,132,CChozoCommanderKiStrikeAttack::refl_CopyAssign,reflection,game/ai,M
+0x71004370bc,132,CChozoCommanderKiStrikeAttack::refl_MoveAssign,reflection,game/ai,M
 0x7100437140,200,fn_7100437140,unknown,game/ai?,O
 0x7100437208,4,CChozoCommanderLandingSlamAttack::refl_AddAttributes,reflection,game/ai,O
 0x710043720c,244,CChozoCommanderLandingSlamAttack::refl_GetClass,reflection,game/ai,O

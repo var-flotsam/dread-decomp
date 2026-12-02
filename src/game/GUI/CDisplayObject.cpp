@@ -240,7 +240,7 @@ static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiPlacement* 
     self->field_0x144 |= bits;
 }
 
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
+// NON_MATCHING(functional): Control flow differ from the original (the first-change call is laid out in other blocks); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode) {
     UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
     if (p->h_mode == h_mode && p->v_mode == v_mode && position->x - p->position.x == 0.0f &&
@@ -276,7 +276,7 @@ inline void SetY(f32 y, UnkGuiDisplayObject* self) {
 }
 
 // The eight setters (x or y, modes 0 to 3).
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
+// NON_MATCHING(functional): Control flow differ from the original (the first-change call is laid out in other blocks); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71011cc65c(f32 x, UnkGuiDisplayObject* self) { SetX<0>(x, self); }
 // NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cc940(UnkGuiDisplayObject* self, f32 x) { SetX<1>(x, self); }
@@ -284,7 +284,7 @@ void fn_71011cc940(UnkGuiDisplayObject* self, f32 x) { SetX<1>(x, self); }
 void fn_71011cc748(f32 x, UnkGuiDisplayObject* self) { SetX<2>(x, self); }
 // NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cc844(UnkGuiDisplayObject* self, f32 x) { SetX<3>(x, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
+// NON_MATCHING(functional): Control flow differ from the original (the first-change call is laid out in other blocks); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71011cca3c(UnkGuiDisplayObject* self, f32 y) { SetY<0>(y, self); }
 // NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011ccd20(UnkGuiDisplayObject* self, f32 y) { SetY<1>(y, self); }

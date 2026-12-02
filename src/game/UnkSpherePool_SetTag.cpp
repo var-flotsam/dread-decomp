@@ -17,17 +17,13 @@ struct UnkSpherePoolTags {
 };
 
 void fn_71001ebb34(UnkSpherePoolTags* self, UnkSpherePoolTagEntry* entry, s32 tag) {
-    if (entry == nullptr) {
-        return;
-    }
-    asm("" : "+r"(entry));
-    if (self->entries > entry) {
-        return;
-    }
-    if (self->entries + 25000 <= entry) {
-        return;
-    }
-    if (self->active != 0) {
-        entry->tag = tag;
+    if (entry != nullptr) {
+        UnkSpherePoolTagEntry* begin = self->entries;
+        UnkSpherePoolTagEntry* end = begin + 25000;
+        if (begin <= entry && entry < end) {
+            if (self->active != 0) {
+                entry->tag = tag;
+            }
+        }
     }
 }

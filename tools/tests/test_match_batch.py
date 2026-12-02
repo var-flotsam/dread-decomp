@@ -189,6 +189,7 @@ class Requests(unittest.TestCase):
         self.assertEqual(p["output_config"]["effort"], "medium")
         self.assertEqual(mb.EFFORT, "medium")
         self.assertEqual(p["thinking"], {"type": "adaptive"})
+        self.assertEqual(mb.MODEL, "claude-opus-5-5")   # measured 2026-12-02; not Fable (owner, 2026-12-02)
         shared, task = p["messages"][0]["content"]
         self.assertIn("--- include/types.h ---", shared["text"])
         self.assertIn("--- src/game/CFoo/CFoo.cpp ---", shared["text"])
@@ -200,6 +201,27 @@ class Requests(unittest.TestCase):
         self.assertNotIn("cache_control", p["system"][0])
         self.assertEqual(meta[0]["sha"], mb.sha(FILE))
         self.assertIn("Never add one of these", p["system"][0]["text"])
+
+    def test_valid_on_every_model_measured(self):
+        # Opus 5.5 and Sonnet 5.5 reject disabled thinking, budget_tokens and forced tool_choice, and default to
+        # different efforts: the request sends adaptive thinking and the effort, and never a tool_choice
+        for model in ("claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"):
+            p = mb.build_requests([(item(), ctx())], model=model)[0][0]["params"]
+            self.assertEqual(p["model"], model)
+            self.assertEqual(p["thinking"], {"type": "adaptive"})
+            self.assertEqual(p["output_config"]["effort"], mb.EFFORT)
+            self.assertNotIn("tool_choice", p)
+
+    def test_functions_of_one_file_compile_to_objects_of_their_own(self):
+        # build gathers contexts in parallel: two functions of one file sharing an object clobbered each other
+        objs = []
+        with mock.patch.object(mb, "read", return_value=FILE), \
+                mock.patch.object(mb, "compile_source", side_effect=lambda src, rel, obj, keep=False:
+                                  objs.append(obj) or "error: stop here"):
+            for address in ("0x7100000100", "0x7100000200"):
+                self.assertIsNone(mb.context(item(address=address), "match-t"))
+        self.assertEqual(len(objs), 2)
+        self.assertNotEqual(objs[0], objs[1])
 
     def test_same_file_requests_are_adjacent_and_share_a_cached_block(self):
         other = "int g(int x) {\n    return x;\n}\n"
@@ -286,7 +308,7 @@ class Prices(unittest.TestCase):
         self.assertAlmostEqual(nb.dollars(u), (1000 * 4 + 1_000_000 * 20) / 1e6 * 0.5)
 
     def test_estimate_uses_the_request_model(self):
-        fable, _ = mb.build_requests([(item(), ctx())])
+        fable, _ = mb.build_requests([(item(), ctx())], model="claude-fable-5-2")
         opus, _ = mb.build_requests([(item(), ctx())], model=nb.MODEL)
         self.assertGreater(nb.estimate(fable)["worst_dollars"], 1.9 * nb.estimate(opus)["worst_dollars"])
         unknown, _ = mb.build_requests([(item(), ctx())], model="claude-none-9")

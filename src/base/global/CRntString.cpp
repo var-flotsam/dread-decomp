@@ -32,8 +32,7 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
     self->key = key;
 }
 
-// NON_MATCHING(minor): block layout; Clang duplicates the CRC call for a null string, where the
-// original merges both lengths into one call.
+// NON_MATCHING(functional): Calls differ from the original (block layout; Clang duplicates the CRC call for a null string, where the original merges both lengths into one call); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void CRntString_ConstructFromCString(CRntString* self, const char* str) {
     self->owns_allocator = false;
     self->borrowed = false;
@@ -46,7 +45,7 @@ void CRntString_ConstructFromCString(CRntString* self, const char* str) {
 }
 
 // Assigns a literal.
-// NON_MATCHING(minor): as fn_710007e704.
+// NON_MATCHING(functional): Calls differ from the original (as fn_710007e704); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void CRntString_AssignCString(CRntString* self, const char* str) {
     u32 length = str ? strlen(str) : 0;
     CRntString_SetText(self, str, length, StringCrc64(str, length));

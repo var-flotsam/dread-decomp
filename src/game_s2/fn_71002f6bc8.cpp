@@ -14,8 +14,7 @@ struct UnkSource_2f6bc8 {
     u64 field_0x0;
 };
 
-// NON_MATCHING(minor): the two description calls are laid out the other way round (the branch on the
-// comparison is b.ne where the original has b.eq); behaviour is identical
+// NON_MATCHING(functional): Conditions differ from the original (the two description calls are laid out the other way round: the branch on the comparison is b.ne where the original has b.eq); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_71002f6bc8(void* self, UnkSource_2f6bc8* source, u32 flags) {
     const CClass* desc = source->field_0x0 == g_unk_71727b9db0 ? fn_71002effc4() : fn_71002e970c();
     if (fn_710009d50c(desc, fn_7100016894()) && desc->m_construct) {

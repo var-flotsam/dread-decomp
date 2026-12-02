@@ -387,7 +387,7 @@ address,size,name,name_source,subsystem,status
 0x7100e138fc,4,base::reflection::ValueOps<ELoadingScreen>::Destroy,reflection,engine/reflection,O
 0x7100e13900,20,base::reflection::ValueOps<ELoadingScreen>::CopyAssign,reflection,engine/reflection,O
 0x7100e13914,20,base::reflection::ValueOps<ELoadingScreen>::MoveAssign,reflection,engine/reflection,O
-0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,m
+0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,M
 0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,U
 0x7100e13c10,760,fn_7100e13c10,unknown,engine/reflection?,O
 0x7100e13f10,432,fn_7100e13f10,unknown,engine/reflection?,O
@@ -777,7 +777,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46a64,116,fn_7100e46a64,unknown,unknown,O
 0x7100e46ad8,64,fn_7100e46ad8,unknown,unknown,O
 0x7100e46b18,64,fn_7100e46b18,unknown,unknown,O
-0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,m
+0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,M
 0x7100e46c44,364,fn_7100e46c44,unknown,engine/reflection?,O
 0x7100e46db0,60,fn_7100e46db0,unknown,engine/reflection?,O
 0x7100e46dec,4,fn_7100e46dec,unknown,unknown,O
@@ -791,7 +791,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46e7c,116,fn_7100e46e7c,unknown,unknown,O
 0x7100e46ef0,64,fn_7100e46ef0,unknown,unknown,O
 0x7100e46f30,64,fn_7100e46f30,unknown,unknown,O
-0x7100e46f70,236,fn_7100e46f70,unknown,unknown,m
+0x7100e46f70,236,fn_7100e46f70,unknown,unknown,M
 0x7100e4705c,364,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<uint64, SGeoData>>::TElementIterator>",reflection,engine/reflection,O
 0x7100e471c8,96,fn_7100e471c8,unknown,engine/reflection?,O
 0x7100e47228,12,fn_7100e47228,unknown,unknown,O
@@ -1273,7 +1273,7 @@ address,size,name,name_source,subsystem,status
 0x7100e4e894,4,operator.delete,symbol,unknown,O
 0x7100e4e898,368,fn_7100e4e898,unknown,unknown,O
 0x7100e4ea08,388,fn_7100e4ea08,unknown,unknown,O
-0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,m
+0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,M
 0x7100e4ed10,336,fn_7100e4ed10,unknown,engine/reflection?,m
 0x7100e4ee60,320,fn_7100e4ee60,unknown,engine/reflection?,O
 0x7100e4efa0,312,fn_7100e4efa0,unknown,engine/reflection?,O
@@ -1532,7 +1532,7 @@ address,size,name,name_source,subsystem,status
 0x7100e574ac,12,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100e574b8,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_Construct",reflection,engine/reflection,O
 0x7100e574c0,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_CopyConstruct",reflection,engine/reflection,O
-0x7100e574c8,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveConstruct",reflection,engine/reflection,m
+0x7100e574c8,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveConstruct",reflection,engine/reflection,M
 0x7100e575a8,136,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_Destroy",reflection,engine/reflection,O
 0x7100e57630,264,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7100e57738,48,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveAssign",reflection,engine/reflection,O
@@ -2515,7 +2515,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9b914,76,CMinimapManager_ContainsIdInD642c8List,inferred,unknown,O
 0x7100e9b960,1188,fn_7100e9b960,unknown,game/components?,U
 0x7100e9be04,348,fn_7100e9be04,unknown,unknown,O
-0x7100e9bf60,268,fn_7100e9bf60,unknown,engine/reflection?,m
+0x7100e9bf60,268,fn_7100e9bf60,unknown,engine/reflection?,M
 0x7100e9c06c,492,fn_7100e9c06c,unknown,unknown,O
 0x7100e9c258,484,fn_7100e9c258,unknown,game/components?,O
 0x7100e9c43c,1904,fn_7100e9c43c,unknown,game/core?,U
@@ -2965,8 +2965,8 @@ address,size,name,name_source,subsystem,status
 0x7100ead728,60,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_Destroy,reflection,engine/reflection,O
 0x7100ead764,8,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100ead76c,8,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100ead774,352,fn_7100ead774,unknown,engine/reflection?,m
-0x7100ead8d4,352,fn_7100ead8d4,unknown,engine/reflection?,m
+0x7100ead774,352,fn_7100ead774,unknown,engine/reflection?,M
+0x7100ead8d4,352,fn_7100ead8d4,unknown,engine/reflection?,M
 0x7100eada34,80,fn_7100eada34,unknown,engine/reflection?,O
 0x7100eada84,56,fn_7100eada84,unknown,engine/reflection?,O
 0x7100eadabc,8,fn_7100eadabc,unknown,engine/reflection?,O

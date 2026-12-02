@@ -47,8 +47,7 @@ struct UnkStringHolder : UnkStringBase {
 };
 static_assert(__builtin_offsetof(UnkStringHolder, field_0xf0) == 0xf0, "UnkStringHolder layout");
 
-// NON_MATCHING(minor): ours keeps the address of the string at 0x28 in a register across the
-// calls; the original keeps the one at 0x70 and recomputes the other.
+// NON_MATCHING(functional): Operations differ from the original (ours keeps the address of the string at 0x28 in a register across the calls; the original keeps the one at 0x70 and recomputes the other); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100b47f30(UnkStringHolder* self) {
     self->~UnkStringHolder();
     operator delete(self);

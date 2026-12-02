@@ -180,9 +180,7 @@ using UnkSceneObjSet = base::global::CRntDictionary<void*, UnkCreatedSceneObj*>;
 // Creates a scene object named `name` showing `model` (when there is one), adds it to `set` and
 // stores it in `*out` (when given). The original also returns the object's key (its +8; null when
 // the allocation failed), which none of its four callers reads.
-// NON_MATCHING(minor): returns nothing, as the only declaration (src/game/CCameraComponent/fn_71010e2278.cpp's)
-// has it, so the key is not kept for x0 and the registers around it differ; returning the key as a
-// void* makes the function byte-identical.
+// NON_MATCHING(functional): Control flow differ from the original (ours returns nothing, as the only declaration, src/game/CCameraComponent/fn_71010e2278.cpp's, has it, so the object's key is not kept for x0 and the registers around it differ; the original returns the key, which none of its four callers reads; returning the key as a void* makes the function byte-identical); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const CStrId* name) {
     auto* set = static_cast<UnkSceneObjSet*>(set_);
     auto* model = static_cast<UnkCountedResource*>(model_);
