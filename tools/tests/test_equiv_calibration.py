@@ -32,7 +32,7 @@ except ImportError:  # pyelftools or capstone missing
     pcode_emu = None
 
 OPCODES = {"COPY": 1, "LOAD": 2, "STORE": 3, "BRANCH": 4, "CBRANCH": 5, "BRANCHIND": 6, "CALL": 7, "CALLIND": 8,
-           "CALLOTHER": 9, "RETURN": 10, "INT_ZEXT": 17, "INT_ADD": 19}
+           "CALLOTHER": 9, "RETURN": 10, "INT_ZEXT": 17, "INT_ADD": 19, "INT_LEFT": 37}
 U = 0x100  # a unique's offset (an address computed before a load or store)
 
 
@@ -73,6 +73,9 @@ LDR_X8_X0, LDR_X9_X1, ADD_X0_X8_X9, RET = 0xF9400008, 0xF9400029, 0x8B090100, 0x
 STR_X2_X0_16, STR_W2_X0_4, LDR_W0_X1, LDR_W8_X1 = 0xF9000802, 0xB9000402, 0xB9400020, 0xB9400028
 LDR_X9_X0_8, STR_X2_X8, LDR_X0_X9, LDR_X10_X9, MOV_X0_X10 = 0xF9400409, 0xF9000102, 0xF9400120, 0xF940012A, 0xAA0A03E0
 SUB_SP_16, MOV_X19_SP, MOV_X0_X19, ADD_SP_16 = 0xD10043FF, 0x910003F3, 0xAA1303E0, 0x910043FF
+LDRB_W3_X0_8, STR_X2_X0_X3, MOV_X9_G, STR_X2_X9 = 0x39402003, 0xF8237802, 0xD2830009, 0xF9000122
+ADD_X8_X0_32, MOV_X0_X9 = 0x91008008, 0xAA0903E0
+G = 0x7100001800  # a global in the image's writable data (pcode_emu.BASE + 0x1800; MOV_X9_G's P-code says so)
 CALLEE, CALLEE2 = 0x100, 0x140  # every call goes to one of these offsets from the function's start (outside it)
 OPS = {MOV_X21_LR: _mov(21, 30), MOV_X19_X0: _mov(19, 0), LDR_X20_X19: _ld(20, 19), MOV_X0_X20: _mov(0, 20),
        MOV_LR_X21: _mov(30, 21), STR_X2_X0: _st(2, 0), STR_X3_X1: _st(3, 1), LDR_X0_X1: _ld(0, 1),
@@ -80,7 +83,13 @@ OPS = {MOV_X21_LR: _mov(21, 30), MOV_X19_X0: _mov(19, 0), LDR_X20_X19: _ld(20, 1
        ADD_X0_X8_X9: [(OPCODES["INT_ADD"], _x(0), (_x(8), _x(9)))],
        STR_X2_X0_16: _st(2, 0, 16), STR_W2_X0_4: _st(2, 0, 4, 4), LDR_W0_X1: _ld(0, 1, 0, 4),
        LDR_W8_X1: _ld(8, 1, 0, 4), LDR_X9_X0_8: _ld(9, 0, 8), STR_X2_X8: _st(2, 8), LDR_X0_X9: _ld(0, 9),
-       LDR_X10_X9: _ld(10, 9), MOV_X0_X10: _mov(0, 10), MOV_X0_X19: _mov(0, 19)}
+       LDR_X10_X9: _ld(10, 9), MOV_X0_X10: _mov(0, 10), MOV_X0_X19: _mov(0, 19),
+       LDRB_W3_X0_8: _ld(3, 0, 8, 1),
+       STR_X2_X0_X3: [(OPCODES["INT_LEFT"], (1, 0x300, 8), (_x(3), _c(3))),
+                      (OPCODES["INT_ADD"], (1, 0x300, 8), (_x(0), (1, 0x300, 8))),
+                      (OPCODES["STORE"], None, ((0, 3, 8), (1, 0x300, 8), _x(2)))],
+       MOV_X9_G: [(OPCODES["COPY"], _x(9), (_c(G),))], STR_X2_X9: _st(2, 9),
+       ADD_X8_X0_32: [(OPCODES["INT_ADD"], _x(8), (_x(0), _c(32)))], MOV_X0_X9: _mov(0, 9)}
 
 
 def _frame_ops():
@@ -127,6 +136,16 @@ MUTANTS = [
            MOV_LR_X21, RET),
      calls(MOV_X21_LR, SUB_SP_16, MOV_X19_SP, MOV_X0_X19, None, LDR_X20_X19, 2, ADD_SP_16, MOV_X0_X20,
            MOV_LR_X21, RET), "x64"),
+    # the review of #838:
+    ("T1 an indexed store p[i] = v (i a byte read from p, not masked) moved across a load from q",
+     [LDRB_W3_X0_8, STR_X2_X0_X3, LDR_X0_X1, RET],
+     [LDRB_W3_X0_8, LDR_X8_X1, STR_X2_X0_X3, MOV_X0_X8, RET], "x64"),
+    ("T2 a store to a global the function addresses directly moved across a load from p",   # g = v; return *p
+     [MOV_X9_G, STR_X2_X9, LDR_X0_X1, RET],
+     [MOV_X9_G, LDR_X8_X1, STR_X2_X9, MOV_X0_X8, RET], "x64"),
+    ("T4 a store through an address built with add (x8 = p + 32) moved across a load from q",
+     [ADD_X8_X0_32, STR_X2_X8, LDR_X0_X1, RET],
+     [ADD_X8_X0_32, LDR_X9_X1, STR_X2_X8, MOV_X0_X9, RET], "x64"),
 ]
 # (name, original, reordering that changes nothing, result kind)
 SAME = [

@@ -68,6 +68,7 @@ SLOWER = 20                       # a lift this many times slower than an origin
 MAX_EVENTS = 256                  # calls recorded per run; then it ends as a time-out (checkpoint)
 MAX_SNAPSHOT = 1 << 21            # bytes of written memory copied into its events, in all; the same
 MAX_RESULTS_KEPT = 64             # call results a run keeps (Machine.results)
+MAX_TRACE = 4096                  # distinct accesses outside the stack a run records (Machine.trace_access)
 STEPS_PER_CALL = 2000             # a run from a snapshot's recorded calls: this many more steps per call
 WINDOW = 64                       # bytes compared and written around a stack pointer argument
 
@@ -637,7 +638,9 @@ class Machine:
         # call writes them again (review of #830: a local passed to one call and read before or after a second
         # passed, since only the arguments of each call were written).
         self.escaped_stack: dict[int, tuple[int, int]] = {}
-        self.stored_bytes: set[int] = set()  # every byte outside the stack the function stored (equiv_test's alias pairs)
+        # Every access outside the stack, (address, size, a store), the first MAX_TRACE distinct ones: where the
+        # function's pointers reached, for equiv_test's alias rounds (trace_access)
+        self.traced: dict[tuple[int, int, bool], None] = {}
         for (kind, k), v in self.overrides.items():
             if kind == "m":
                 self.mem_ovr.setdefault(k // PAGE, []).append((k % PAGE, v))
@@ -856,6 +859,17 @@ class Machine:
             self.before.pop(x, None)
             self.putback.pop(x, None)
 
+    def trace_access(self, a: int, size: int, store: bool) -> None:
+        """Record a load or store outside the stack in `traced` (a bare Machine, made without __init__, starts it
+        here). Accesses past MAX_TRACE distinct ones are not kept; `trace_full` says so."""
+        if STACK_LO <= a < STACK_TOP:
+            return
+        t = self.__dict__.setdefault("traced", {})
+        if len(t) < MAX_TRACE:
+            t[(a, size, store)] = None
+        elif (a, size, store) not in t:
+            self.trace_full = True
+
     def clobber_escaped(self, n: int, passed: dict[int, int]) -> None:
         """Call n (CLOBBER): every stack object whose address escaped earlier and that this call is not passed
         (`passed`: start -> argument key; those the out-parameters above filled) takes new values, as far as its
@@ -892,6 +906,7 @@ class Machine:
             # (an index from a callee's made-up result, a loop run past its array)
             raise Inconclusive("read in the caller's frame")
         self._all_loads.update(range(a, a + size))
+        self.trace_access(a, size, False)
         if self._loaded is not None:
             self._loaded.update(range(a, a + size))
         if self.track:
@@ -944,8 +959,7 @@ class Machine:
         if size == 8 and self.clobber and not STACK_LO <= a < STACK_TOP \
                 and STACK_LO <= v & 0xFFFFFFFFFFFFFFFF < ENTRY_SP:
             self.escaped_stack.setdefault(v & 0xFFFFFFFFFFFFFFFF, (0, a))  # (a local's address stored away)
-        if not STACK_LO <= a < STACK_TOP:  # (a bare Machine, made without __init__, starts the set here)
-            self.__dict__.setdefault("stored_bytes", set()).update(range(a, a + size))
+        self.trace_access(a, size, True)
         if STACK_LO <= a < ENTRY_SP:
             self.stack_written.update(range(a, a + size))
             if size == 8 and v & 0xFFFFFFFFFFFFFFFF == SENTINEL:

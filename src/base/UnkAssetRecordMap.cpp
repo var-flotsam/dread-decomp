@@ -1,7 +1,8 @@
 // The records of base::core::CAsset's unit (tools/tu_map.py unit 24): a map of string ids to
 // 0x80-byte records, each holding two maps of ids to id pairs, an array of file-path ids and a
 // file-path id. src/base/core/CAsset/fn_7100018558.cpp assigns such maps and names the types; this file
-// holds the map's reserve (fn_7100017948) and the record's destructor (fn_7100017ce8).
+// holds the record's destructor (fn_7100017ce8); the map's reserve (fn_7100017948) is a draft
+// (drafts/base/core/CAsset/fn_7100017948.cpp).
 
 #include <new>
 
@@ -75,39 +76,4 @@ struct UnkIdMap {
 // are incremented in the other order (two independent adds swapped).
 void fn_7100017ce8(UnkRecord80* record) {
     record->~UnkRecord80();
-}
-
-// Grows both arrays to `capacity` entries, moving the records and keys over.
-// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with full
-// coverage; owes a match. In the key loop the original compares the low 32 bits of the counter
-// (cmp w, w instead of cmp x, w uxtw: another width, so not a register renaming) and keeps the
-// moved-from pool in x8 (ours x9, with the other temporaries one register up); the same loads,
-// stores and calls.
-void fn_7100017948(UnkIdMap<UnkRecord80>* self, u32 capacity) {
-    if (self->capacity < capacity) {
-        UnkRecord80* values = static_cast<UnkRecord80*>(
-            self->allocator->Allocate((u64)capacity * sizeof(UnkRecord80), 8, self->flags));
-        UnkAssetStrId* keys = static_cast<UnkAssetStrId*>(
-            self->allocator->Allocate((u64)capacity * sizeof(UnkAssetStrId), 8, self->flags));
-        if (self->values) {
-            UnkRecord80* src = self->values;
-            UnkRecord80* dst = values;
-            for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                new (dst) UnkRecord80(static_cast<UnkRecord80&&>(*src));
-                fn_7100017ce8(src);
-            }
-            self->allocator->Free(self->values);
-        }
-        if (self->keys) {
-            UnkAssetStrId* src = self->keys;
-            for (u32 i = 0; i < self->count; ++i, ++src) {
-                new (&keys[i]) UnkAssetStrId(static_cast<UnkAssetStrId&&>(*src));
-                src->~UnkAssetStrId();
-            }
-            self->allocator->Free(self->keys);
-        }
-        self->values = values;
-        self->keys = keys;
-        self->capacity = capacity;
-    }
 }

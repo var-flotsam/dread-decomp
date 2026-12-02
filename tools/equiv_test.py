@@ -28,7 +28,11 @@ across a load through another pointer, passed the rules before):
                      whose address is passed to a call, up to the frame's saved registers (not 256 bytes only).
   the result         compared as the compiler's IR declares our function's result (ir_signature): an integer
                      of its width, a pointer, a float, a small aggregate in registers; a result whose shape the
-                     IR does not give is `inconclusive`, never left uncompared.
+                     IR does not give is `inconclusive`, never left uncompared. A void result (not through x8)
+                     whose callers may read one (result_used not False: a direct caller reads it, or the
+                     function's address is stored in data, so a call through a pointer may) still has x0, and
+                     s0/d0 when the original writes them, compared at the return (void_registers): a
+                     difference there is `inconclusive`, not `fail` (it may be scratch). Since RULES 5.
   every call         library calls such as memcpy are calls like any other: target and arguments compared.
   callees write      every input of a function that calls is run twice: as it is, and with every call changing
                      all the memory a callee could reach (pcode_emu.CLOBBER: all but the stack, code, read-only
@@ -38,24 +42,28 @@ across a load through another pointer, passed the rules before):
                      sees two values.
   pointers alias     rounds in which two pointers alias (alias_variants, hardened_inputs): pointer argument with
                      pointer argument, with a pointer word the function reads, and pointer word with pointer
-                     word, made q = p + d for every d the function's own memory operands give (alias_offsets:
-                     a store's displacement less an access's, so the two overlap), for every pair where the run
-                     stored near one pointer and accessed near the other. A store moved across a load through
-                     another pointer, or two stores swapped, show there.
+                     word, and either with a global the function addresses directly, q placed so that an
+                     access the base run TRACED near q lands on a store it traced near p (or a store near q on an
+                     access near p), however the address was formed (since RULES 5; before, from the
+                     instructions' displacements). A store moved across a load through another pointer, or two
+                     stores swapped, show there.
   full coverage      every instruction of the original ran, and every conditional branch went both ways, over
                      the inputs whose comparison reached a verdict (an input skipped counts for nothing), with
                      at least MIN_COMPARED of them; for a function that calls, one round where callees wrote
-                     memory; for one with two or more pointers and a way for them to alias, every such way
-                     tried (at most ALIAS_LIMIT) and one alias round compared. Without that the verdict is
+                     memory; for one with a way for its pointers (or a pointer and a global) to alias, every
+                     base trace whole (at most pcode_emu.MAX_TRACE accesses), every such way tried (at most
+                     ALIAS_LIMIT) and one alias round compared. Without that the verdict is
                      `inconclusive`, never `pass`.
 
-What a tested pass still assumes (RULES 4, after the review of #830): a callee changes only memory outside the
-stack, its own arguments' stack objects and stack objects whose address escaped before it (not the frame's save
-slots, nor a local whose address never left a register); a callee's writes are the same in both runs whatever
-order the two versions' own reads came in; two pointers alias only as the rounds make them: at an offset the
-function's own displacements give (an access through an index register adds none), between pointers whose
-objects the first ALIAS_BASES inputs touched within OBJECT_REACH (one of them written), never a pointer with a
-global the function reaches directly by address; float operations give NaN payloads as the host does (an input
+What a tested pass still assumes (RULES 5, after the reviews of #830 and #838): a callee changes only memory
+outside the stack, its own arguments' stack objects and stack objects whose address escaped before it (not the
+frame's save slots, nor a local whose address never left a register); a callee's writes are the same in both runs
+whatever order the two versions' own reads came in; two pointers alias only as the rounds make them: at the
+offsets the first ALIAS_BASES inputs' own accesses give (an access only another input makes, a different index or
+path, adds none), between pointers (or a pointer and a directly addressed global) whose objects those inputs
+touched within OBJECT_REACH, one of them written; a pointer is an argument or one of the first ALIAS_WORDS pointer
+words read; result_used knows every caller that may read a result: direct callers, and calls through an address
+stored in data (an address only code forms, a callback passed as an argument, is not seen); float operations give NaN payloads as the host does (an input
 with two NaNs of different payloads is about one in 65536 per operation, so swapped fadd or fmul operands are
 not told apart: the compiler commutes them itself, and C leaves the payload unspecified); every input is one the
 inputs found, so a difference on a path the inputs reach but on values they never take is missed (the
@@ -155,14 +163,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 4  # raise when a rule above or the digest changes: rows of an older version are not current
+RULES = 5  # raise when a rule above or the digest changes: rows of an older version are not current
 #            (2: the digest covers what the relocations name, not the code bytes alone; 3, 2026-12-01: renamings
 #            proved, callees write memory, pointers alias, coverage from compared inputs, the result from the IR,
 #            whole stack objects; 4, 2026-12-01, the review of #830: no proof through a system call, a vector
 #            orr/bic immediate or an escaping frame address while a save differs, the original's argument and
 #            result registers checked, x30 at a tail call; alias offsets from the function's displacements, pointer
 #            words aliased with each other, escaped stack objects written by later callees, alias rounds required;
-#            `registers` keeps register width and branch targets)
+#            `registers` keeps register width and branch targets; 5, 2026-12-01, the review of #838: alias offsets
+#            from each base run's traced accesses, globals aliased with pointers, a function stored in data has
+#            result_used None, a void result compared in x0 and s0/d0 where callers may read one)
 WORK = ROOT / "build" / "equiv"
 MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, for a pass
 
@@ -1775,10 +1785,13 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         ret = sig[0]
         if ret == UNKNOWN:
             return "inconclusive", "the result's shape in the IR is not one the test compares"
-        if ret is None and ("x", 8) not in (sig[1] or ()) and oracle.af.ret_used(a) is True:
-            # (our IR says void, and no result goes through memory (x8), but the original's callers read x0 or s0:
-            # the result would go uncompared)
-            return "inconclusive", "the IR declares no result, but the original's callers read one"
+        # Our IR says void (and no result goes through memory, x8), but callers may read x0 or s0/d0 (result_used
+        # is not False: a direct caller reads it, or the function is called through a pointer): those registers are
+        # compared at the return anyway (void_registers). Equal on every input, the function is judged on the rest;
+        # a difference is no `fail` (the value may be scratch no caller reads) but leaves it `inconclusive`.
+        soft = void_registers(ctx.orig.function(a)) \
+            if ret is None and ("x", 8) not in (sig[1] or ()) and result_used(ctx, a) is not False else ()
+        differs: list = []
         agreed: list = []
         try:
             if MORE_INPUTS:
@@ -1791,7 +1804,8 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
                     except pcode_emu.Inconclusive:
                         continue
             hardened_rounds(oracle, a)
-            v, d, _, _ = oracle.check(a, lo, ret, agreed)
+            with void_compared(soft, differs):
+                v, d, _, _ = oracle.check(a, lo, ret, agreed)
             LAST[a] = (list(oracle.orig_runs.get(a, ())), ret)
         except Exception as e:  # the emulator on an instruction or a state it does not model
             return "inconclusive", f"emulator: {type(e).__name__}: {e}"
@@ -1799,15 +1813,102 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
             oracle.orig_runs.pop(a, None)
         if v != "pass":
             return v, d
+        if differs:
+            return "inconclusive", f"the IR declares no result, and {differs[0]} differs at the return (callers may " \
+                                   "read it, or it is scratch)"
         return coverage_verdict(ctx.orig.function(a), a, agreed, d, ALIAS_STATS.get(a))
+
+
+def void_registers(code: bytes) -> tuple:
+    """What a void function's result registers are compared as (judge): ("x0", 8) always, and s0 or d0 when the
+    original writes v0 itself (4 bytes when only as s0, else 8)."""
+    import capstone
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    widths = set()
+    for i in cs.disasm(code, 0):
+        if i.mnemonic in ("bl", "blr"):
+            continue
+        try:
+            _, written = i.regs_access()
+        except capstone.CsError:
+            continue
+        for r in written:
+            name = cs.reg_name(r)
+            if name in ("s0", "d0", "q0", "v0", "h0", "b0"):
+                widths.add(4 if name == "s0" else 8)
+    out = [("x0", 8)]
+    if widths:
+        out.append(("s0" if widths == {4} else "d0", max(widths)))
+    return tuple(out)
+
+
+@contextlib.contextmanager
+def void_compared(regs: tuple, differs: list):
+    """While the block runs, pcode_emu.compare also compares `regs` (void_registers) at a return both runs reach,
+    when the original's register holds no value a call left undefined, and appends the first that differs to
+    `differs` instead of failing."""
+    import pcode_emu
+    if not regs:
+        yield
+        return
+    plain = pcode_emu.compare
+
+    def compare(a, b, r):
+        d = plain(a, b, r)
+        if d or differs or not (a.events and a.events[-1][0] == ("end", "return")):
+            return d
+        for name, n in regs:
+            if name == "x0":
+                if pcode_emu.junk_result(a, "x64", 0) or pcode_emu.abi_garbage(a, 0):
+                    continue
+                if a.x(0) != b.x(0):
+                    differs.append(name)
+                    break
+            else:
+                kind = "f32" if n == 4 else "f64"
+                if pcode_emu.junk_result(a, kind, 0) or pcode_emu.abi_garbage(a, 100):
+                    continue
+                if a.reg(pcode_emu.Q0, n) != b.reg(pcode_emu.Q0, n):
+                    differs.append(name)
+                    break
+        return d
+    pcode_emu.compare = compare
+    try:
+        yield
+    finally:
+        pcode_emu.compare = plain
+
+
+def result_used(ctx, a: int) -> bool | None:
+    """Whether callers read `a`'s result: abi_facts' ret_used, except that a function whose address is stored in
+    data (a vtable's or any other table's slot: calls through it are not in the call graph) is None
+    (not known) unless a direct caller reads it (review of #838: a virtual function with direct callers that
+    ignore x0 had ret_used False while a virtual caller read it)."""
+    used = ctx.af.ret_used(a)
+    if used is not True and a in indirect_targets(ctx.version):
+        return None
+    return used
+
+
+_INDIRECT: dict[str, frozenset] = {}
+
+
+def indirect_targets(version: str) -> frozenset:
+    """The functions whose address the image stores in data (tools/vtables.py's runs of one function pointer or
+    more): what may be called through a pointer."""
+    if version not in _INDIRECT:
+        import vtables
+        _INDIRECT[version] = frozenset(int(r["function"], 16) for r in vtables.build(version, 1))
+    return _INDIRECT[version]
 
 
 def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=None) -> tuple[str, str]:
     """The verdict of runs that all agreed, from the inputs whose comparison reached a verdict (`agreed`: (seed,
     overrides, the original's run)) only: at least MIN_COMPARED of them; one round where callees wrote memory
-    (pcode_emu.CLOBBER) for a function that calls; for a function with two or more pointers (`alias`: (pointers,
-    shapes, tried) of hardened_inputs; None counts as none), every alias shape tried and at least one alias input
-    compared; every instruction of the original run; every conditional branch both ways. An input that was
+    (pcode_emu.CLOBBER) for a function that calls; for a function with a way for two pointers (or a pointer and a
+    global) to alias (`alias`: (pointers, shapes, tried, every base's trace whole) of hardened_rounds; None counts
+    as none), every base trace whole, every alias shape tried and at least one alias input compared; every instruction of the original run; every conditional branch both ways. An input that was
     skipped (one run cut off, the original crashing where ours did not) shows nothing and counts for nothing."""
     runs = [mo for _, _, mo in agreed if not isinstance(mo, str)]
     if len(runs) < MIN_COMPARED:
@@ -1816,12 +1917,15 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
     if any(getattr(mo, "calls", 0) for mo in runs) and not any(
             pcode_emu.CLOBBER in ovr and getattr(mo, "calls", 0) for _, ovr, mo in agreed):
         return "inconclusive", "no input on which callees wrote memory was compared"
-    pointers, shapes, tried = alias or (0, 0, 0)
-    if pointers >= 2 and shapes:
+    pointers, shapes, tried, whole = (tuple(alias) + (True,))[:4] if alias else (0, 0, 0, True)
+    if not whole:
+        return "inconclusive", f"a run made more than {pcode_emu.MAX_TRACE} accesses: not every way to alias is known"
+    if shapes:
         if tried < shapes:
             return "inconclusive", f"{shapes} ways for its pointers to alias, {tried} tried (at most {ALIAS_LIMIT})"
         if not any(ALIAS in ovr for _, ovr, mo in agreed if not isinstance(mo, str)):
             return "inconclusive", f"{pointers} pointers and no input on which two of them alias was compared"
+    # (one pointer and no global stored or loaded near another: nothing to alias, `shapes` is 0)
     covered: set = set()
     outcomes: set = set()
     for mo in runs:
@@ -1845,16 +1949,21 @@ def coverage_verdict(code: bytes, a: int, agreed: list, detail: str = "", alias=
 # from memory (each of those also with CLOBBER). None of them is kept for coverage alone: they are compared.
 
 #
-# Widened after the review of #830 (2026-12-01), which passed a store to p+16, and a 32-bit store to p+4, moved
-# across a load from q (only offsets 0 and +-8 were tried), and a store through this->a moved across a load
-# through this->b (two pointer words read from memory were never made equal):
-#   offsets      from the function's own memory operands (alias_offsets): q = p + ds - da for every store
-#                displacement ds and every access displacement da, so the two accesses overlap exactly;
-#   shapes       pointer argument against pointer argument, pointer argument against pointer word, and pointer
-#                word against pointer word, each at every offset, smallest offsets first, spread over the
-#                ALIAS_BASES inputs so that no shape is tried twice while another waits (hardened_inputs);
+# Widened after the reviews of #830 and #838 (2026-12-01), which passed a store to p+16, a 32-bit store to p+4, and
+# a store through an address built with `add` (x8 = p + 32), moved across a load from q; a store through this->a
+# moved across a load through this->b; and a store to a global the function addresses directly moved across a
+# load through an argument that points at it:
+#   offsets      from each base run's TRACED accesses (pcode_emu.Machine.traced), not the instructions'
+#                displacements: for pointers p and q, q is placed so that an access the run made near q lands on
+#                a store it made near p, or a store near q on an access near p: q' = p + (s - p) - (t - q). However
+#                the address was formed (a displacement, an add, an index register for the index the input
+#                reached), the two accesses overlap exactly.
+#   shapes       pointer argument against pointer argument, pointer argument against pointer word, pointer word
+#                against pointer word, and either against each global the run accessed directly (a mutable image
+#                word no pointer reaches), smallest offsets first, spread over the ALIAS_BASES inputs so that no
+#                shape is tried twice while another waits (hardened_inputs);
 #   the verdict  a tested pass of a function with two or more pointers needs at least one compared alias input,
-#                and every shape tried: more than ALIAS_LIMIT shapes leave it `inconclusive` (coverage_verdict).
+#                every shape tried and every base's trace whole: else `inconclusive` (coverage_verdict).
 
 ALIAS_BASES = 4          # inputs that alias variants are made from
 ALIAS_LIMIT = 512        # alias shapes tried at most; a function with more is not passed (coverage_verdict)
@@ -1869,104 +1978,68 @@ def pointer_like(v: int) -> bool:
     return pcode_emu.ARENA <= v < pcode_emu.STACK_LO or pcode_emu.BASE <= v < pcode_emu.BASE + (1 << 32)
 
 
-_PAIRED = re.compile(r"^(ldp|stp|ldnp|stnp|ldpsw|ldxp|stxp|ldaxp|stlxp)$")
-_WRITES = re.compile(r"^(st|cas|swp|ld(add|clr|eor|set|smax|smin|umax|umin))")
-
-
-def alias_offsets(code: bytes) -> list[int]:
-    """The offsets d (q = p + d) at which an access through q overlaps a store through p, from the function's
-    own memory operands: ds - da for every store's displacement ds and every access's displacement da (each half
-    of a pair), both ways round, and 0; smallest first. Exactly aligned, two accesses overlap whatever their sizes.
-    Accesses based on sp or x29 are the frame's and left out; an access with an index register adds nothing (its
-    offset is not known here: an assumption, see the module docstring)."""
-    import capstone
-    from capstone import arm64_const as c
-    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
-    cs.detail = True
-    stores: set[int] = set()
-    accesses: set[int] = set()
-    for off in range(0, len(code) - len(code) % 4, 4):
-        insns = list(cs.disasm(code[off:off + 4], off))
-        if not insns:
-            continue
-        i = insns[0]
-        mems = [o for o in i.operands if o.type == c.ARM64_OP_MEM]
-        if not mems or not mems[0].mem.base or cs.reg_name(mems[0].mem.base) in ("sp", "x29", "fp"):
-            continue
-        regs = [cs.reg_name(o.reg) for o in i.operands if o.type == c.ARM64_OP_REG]
-        disp = mems[0].mem.disp
-        starts = [disp]
-        if _PAIRED.match(i.mnemonic) and regs:
-            size = {"x": 8, "d": 8, "q": 16, "w": 4, "s": 4}.get(regs[-1][:1], 8)
-            starts.append(disp + size)
-        accesses.update(starts)
-        if _WRITES.match(i.mnemonic):
-            stores.update(starts)
-    out = {0} | {ds - da for ds in stores for da in accesses} | {da - ds for ds in stores for da in accesses}
-    return sorted(out, key=lambda d: (abs(d), d < 0))
-
-
-OBJECT_REACH = (-0x100, 0x1000)  # where an object's accesses lie, from the pointer to it (alias_variants' pairs)
+OBJECT_REACH = (-0x100, 0x1000)  # where an object's accesses lie, from the pointer to it (alias_variants)
 
 
 def alias_variants(entry: dict[int, int], regs: list[int], words: list[tuple[int, int]], base: dict,
-                   offsets=(0,), touched=None) -> list[tuple[tuple, dict]]:
-    """[(shape, input)]: inputs (overrides on top of `base`, marked ALIAS) in which pointers alias, each with an
-    abstract shape (what was made equal to what, at which offset) that names the same variant in any input. Each
-    pair of pointer arguments (`entry`: the register values the input starts with, of `regs`), each pointer
-    argument and each of `words` ((address, value) of the pointer words the input's run read: a member pointer the
-    function loads and may store through), and each pair of those words, are made `offsets` apart (q = p + d).
-    `touched`: (bytes the input's run stored, bytes it loaded or stored), when given, keeps only the pairs where
-    the run stored within OBJECT_REACH of one pointer and loaded or stored within it of the other (a reordering
-    through two pointers matters only when one of them is written). The registers and words an input already sets
-    are left alone. Smallest offsets first."""
+                   trace, is_global=None) -> list[tuple[tuple, dict]]:
+    """[(shape, input)]: inputs (overrides on top of `base`, marked ALIAS) in which two pointers alias, each with
+    an abstract shape that names the same variant in any input. The pointers are the arguments (`entry`: the
+    register values the input starts with, of `regs`) and `words` ((address, value) of the pointer words the
+    input's run read: a member pointer the function loads and may store through), a word by its place among them.
+    `trace`: the run's accesses outside the stack, (address, size, a store). For two pointers p (the earlier) and
+    q, q is set so that an access the run made within OBJECT_REACH of q lands on a store it made near p, or a store
+    near q on an access near p; the shape is (p, q, q' - p). `is_global(address)`: whether an address the run
+    accessed is a global the function may address directly (a mutable image word); those no pointer reaches are
+    aliased the same way with every pointer, as ("g", q, the global, q's offset). The registers and words an input
+    already sets are left alone. Smallest offsets first, the globals after."""
     m64 = 0xFFFFFFFFFFFFFFFF
-    ptrs = [k for k in regs if k < 8 and pointer_like(entry.get(k, 0)) and ("r", k) not in base]
-    # (a word by its place among the pointer words read, not its address: the shape is the same in every input)
-    ws = [(n, w, v) for n, (w, v) in enumerate(words) if ("m", w) not in base and pointer_like(v)]
+    ptrs = [(("r", k), ("r", k), entry[k]) for k in regs
+            if k < 8 and pointer_like(entry.get(k, 0)) and ("r", k) not in base]
+    ptrs += [(("m", n), ("m", w), v) for n, (w, v) in enumerate(words) if ("m", w) not in base and pointer_like(v)]
     lo, hi = OBJECT_REACH
-    if touched is not None:
-        stored, accessed = touched
-        ranges = sorted(stored), sorted(accessed)
+    stores = sorted({a for a, _, st in trace if st})
+    every = sorted({a for a, _, _ in trace})
 
-        def hit(sorted_bytes, p):
-            import bisect
-            i = bisect.bisect_left(sorted_bytes, p + lo)
-            return i < len(sorted_bytes) and sorted_bytes[i] < p + hi
-    else:
-        ranges = None
-
-    def pair(p, q) -> bool:
-        if ranges is None:
-            return True
-        return (hit(ranges[0], p) and hit(ranges[1], q)) or (hit(ranges[0], q) and hit(ranges[1], p))
-    out: list = []
-    for d in offsets:
-        for i, k1 in enumerate(ptrs):
-            for k2 in ptrs[i + 1:]:
-                if pair(entry[k1], entry[k2]):
-                    out.append((("rr", k1, k2, d), {**base, ALIAS: 1, ("r", k2): (entry[k1] + d) & m64}))
-        for k in ptrs:
-            for n, w, v in ws:
-                if pair(entry[k], v):
-                    out.append((("rm", k, n, d), {**base, ALIAS: 1, ("m", w): (entry[k] + d) & m64}))
-        for i, (n1, w1, v1) in enumerate(ws):
-            for n2, w2, v2 in ws[i + 1:]:
-                if pair(v1, v2):
-                    out.append((("mm", n1, n2, d), {**base, ALIAS: 1, ("m", w2): (v1 + d) & m64}))
+    def near(addrs, p):
+        return [x - p for x in addrs if lo <= x - p < hi]
+    near_s = {pid: near(stores, v) for pid, _, v in ptrs}
+    near_a = {pid: near(every, v) for pid, _, v in ptrs}
+    pairs: dict = {}
+    for i, (pi, _, vi) in enumerate(ptrs):
+        for pj, kj, vj in ptrs[i + 1:]:
+            moved = {oi - oj for oi in near_s[pi] for oj in near_a[pj]} | {oi - oj for oi in near_a[pi]
+                                                                            for oj in near_s[pj]}
+            for d in moved:
+                pairs.setdefault((pi, pj, d), {**base, ALIAS: 1, kj: (vi + d) & m64})
+    out = sorted(pairs.items(), key=lambda kv: (abs(kv[0][2]), kv[0][2] < 0))
+    if is_global is not None:
+        reached = {a for pid, _, v in ptrs for a in every if lo <= a - v < hi}
+        g_any = [a for a in every if a not in reached and is_global(a)]
+        g_st = [a for a in stores if a not in reached and is_global(a)]
+        glob: dict = {}
+        for pj, kj, vj in ptrs:
+            for x in g_st:   # (an access near q onto a store to the global)
+                for oj in near_a[pj]:
+                    glob.setdefault(("g", pj, x, oj), {**base, ALIAS: 1, kj: (x - oj) & m64})
+            for x in g_any:  # (a store near q onto an access to the global)
+                for oj in near_s[pj]:
+                    glob.setdefault(("g", pj, x, oj), {**base, ALIAS: 1, kj: (x - oj) & m64})
+        out += list(glob.items())
     return out
 
 
-def hardened_inputs(runs: list, bases: list, offsets, calls: bool, limit: int = ALIAS_LIMIT):
+def hardened_inputs(runs: list, bases: list, calls: bool, is_global=None, limit: int = ALIAS_LIMIT):
     """The rounds' inputs, as (todo, pointers, shapes, tried): `runs` the (seed, overrides) of every input kept;
-    `bases` (seed, overrides, entry registers, pointer words, touched bytes or None) of the first ALIAS_BASES of
-    them, as hardened_rounds reads them (alias_variants); `calls` whether the function calls (then each input also runs with pcode_emu.CLOBBER). `todo` the
-    (seed, overrides) to run: each input's CLOBBER twin, then the alias inputs (and their twins), each shape once,
-    taken from the bases in turn; `pointers` the most pointers (arguments and words) one base held; `shapes` how
-    many distinct shapes there were and `tried` how many of them are in `todo` (at most `limit`)."""
+    `bases` (seed, overrides, entry registers, pointer words, trace) of the first ALIAS_BASES of them, as
+    hardened_rounds reads them (alias_variants, with `is_global`); `calls` whether the function calls (then each
+    input also runs with pcode_emu.CLOBBER). `todo` the (seed, overrides) to run: each input's CLOBBER twin, then
+    the alias inputs (and their twins), each shape once, taken from the bases in turn; `pointers` the most pointers
+    (arguments and words) one base held; `shapes` how many distinct shapes there were and `tried` how many of them
+    are in `todo` (at most `limit`)."""
     import pcode_emu
-    per_base = [alias_variants(entry, sorted(entry), words, ovr, offsets, touched)
-                for _, ovr, entry, words, touched in bases]
+    per_base = [alias_variants(entry, sorted(entry), words, ovr, trace, is_global)
+                for _, ovr, entry, words, trace in bases]
     pointers = max([sum(1 for v in entry.values() if pointer_like(v)) + len(words)
                     for _, _, entry, words, _ in bases], default=0)
     shapes = {key for vs in per_base for key, _ in vs}
@@ -1991,7 +2064,7 @@ def hardened_inputs(runs: list, bases: list, offsets, calls: bool, limit: int = 
     return todo, pointers, len(shapes), len(taken)
 
 
-ALIAS_STATS: dict[int, tuple[int, int, int]] = {}  # address -> (pointers, shapes, tried) of its last rounds
+ALIAS_STATS: dict[int, tuple] = {}  # address -> (pointers, shapes, tried, every base's trace whole) of its last rounds
 
 
 def hardened_rounds(oracle, a: int) -> int:
@@ -2017,12 +2090,15 @@ def hardened_rounds(oracle, a: int) -> int:
         entry.update({k[1]: v for k, v in ovr.items() if k[0] == "r" and k[1] in entry})
         words = [(w, port_lift.held(base, w)) for w in base.read_words if mutable(w)]
         words = [(w, v) for w, v in words if pointer_like(v)][:ALIAS_WORDS]
-        stored = set(getattr(base, "stored_bytes", ()))
-        bases.append((seed, ovr, entry, words, (stored, set(base._all_loads) | stored)))
+        bases.append((seed, ovr, entry, words, list(getattr(base, "traced", ()))))
     calls = any(getattr(mo, "calls", 0) for _, _, mo in kept)
-    todo, pointers, shapes, tried = hardened_inputs([(s, o) for s, o, _ in kept], bases,
-                                                    alias_offsets(oracle.orig.function(a)), calls)
-    ALIAS_STATS[a] = (pointers, shapes, tried)
+    image_hi = pcode_emu.BASE + (1 << 32)
+
+    def is_global(x: int) -> bool:
+        return pcode_emu.BASE <= x < image_hi and mutable(x & ~7)
+    todo, pointers, shapes, tried = hardened_inputs([(s, o) for s, o, _ in kept], bases, calls, is_global)
+    whole = not any(getattr(mo, "trace_full", False) for _, _, mo in ended[:ALIAS_BASES])
+    ALIAS_STATS[a] = (pointers, shapes, tried, whole)
     seen = {(seed, tuple(sorted(ovr.items(), key=repr))) for seed, ovr, _ in runs}
     for seed, ovr in todo:
         key = (seed, tuple(sorted(ovr.items(), key=repr)))
@@ -2326,7 +2402,7 @@ def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, 
     orig = ctx.orig.function(res.address)
     a = res.address
     f = ctx.af.facts(a)
-    results, args = abi_registers(sig, f.args if f is not None else None, ctx.af.ret_used(a),
+    results, args = abi_registers(sig, f.args if f is not None else None, result_used(ctx, a),
                                   ctx.af.result_main(a), ctx.af.result_shape(a))
 
     def call_args(off: int):
