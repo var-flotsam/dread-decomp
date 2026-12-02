@@ -4,7 +4,8 @@ depends on: every tools/ module check.py imports, transitively, and every file u
 A pull request that changes only paths outside DECOMP_PATHS skips the real check, which a required check counts
 as passing; a dependency missing from the list is a change the check never sees (review of 2026-12-01, S3).
 ABI_PATHS, the narrower filter of the job's tools/abi_facts.py --check-result-used step, covers the modules that
-check loads.
+check loads; FNLIST_PATHS, the filter of the function list's regeneration (tools/fnlist_check.py --derived), covers
+the modules it and the generator load and the tracked files that decide a row's address, size or L flag.
 """
 
 import ast
@@ -180,6 +181,20 @@ class DecompPaths(unittest.TestCase):
         paths.add(".github/workflows/check-local.yml")
         self.assertEqual(sorted(p for p in paths if not abi.search(p)), [],
                          "add these to ABI_PATHS in .github/workflows/check-local.yml")
+        self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
+                         "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
+
+    def test_function_list_inputs_are_in_fnlist_paths(self):
+        # What tools/fnlist_check.py and the generator it runs load, and the tracked files the generator's address,
+        # size and L columns depend on, must regenerate the list when they change; the check job must run for them.
+        text = WORKFLOW.read_text(encoding="utf-8")
+        fnlist, decomp = re.compile(decomp_paths(text, "FNLIST_PATHS")), re.compile(decomp_paths(text))
+        paths = {p.relative_to(ROOT).as_posix()
+                 for p in closure(TOOLS / "fnlist_check.py", TOOLS / "gen_functions_csv.py", at_load=True)}
+        paths |= {".github/workflows/check-local.yml", "data/library_symbols.csv", "data/function_list_changes.csv"}
+        self.assertIn("tools/dread/library.py", paths)
+        self.assertEqual(sorted(p for p in paths if not fnlist.search(p)), [],
+                         "add these to FNLIST_PATHS in .github/workflows/check-local.yml")
         self.assertEqual(sorted(p for p in paths if not decomp.search(p)), [],
                          "add these to DECOMP_PATHS in .github/workflows/check-local.yml")
 
