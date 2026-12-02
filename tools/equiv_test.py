@@ -35,9 +35,16 @@ across a load through another pointer, passed the rules before):
                      `behaves`): outside this class the test accepts wrong code (a wrong array index, an
                      off-by-one survived the calibration with full coverage).
   anchored           the object's own strings, statics, vtables and functions sit at the original's
-                     addresses, so an address that escapes into memory or a call is the same number.
+                     addresses, so an address that escapes into memory or a call is the same number: a string
+                     of any character width, read-only data whose bytes the original function points at, a
+                     function through the fn_<addr> alias beside it, a call to the function itself (since
+                     2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol).
   every write        every byte either version writes to memory is compared, and every byte of a stack object
-                     whose address is passed to a call, up to the frame's saved registers (not 256 bytes only).
+                     whose address is passed to a call, up to where the object ends in the original's frame:
+                     the next frame address the original's code forms anywhere (pcode_emu.frame_forms; since
+                     2026-12-02, before only those formed so far), a save slot or the frame record (either
+                     frame's). Not the bytes of an
+                     indirect result buffer (x8, to a callee that reads it) before the call: no input of it.
                      Not a byte the original stored from an undefined value (a save slot or an unwritten stack
                      byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
                      in a call's stack object too (strict_same_arg); a byte only ours stores so still differs.
@@ -177,6 +184,7 @@ import argparse
 import collections
 import contextlib
 import csv
+import dataclasses
 import hashlib
 import json
 import re
@@ -191,7 +199,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 7  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 8  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -207,7 +215,11 @@ RULES = 7  # raise when a rule above, the digest, or the logic of either proof (
 #            2026-12-01: only a proof grants tier 2; verdicts `proved` (walk or symbolic, cross-checked by the
 #            emulator) and `tested` (the emulator alone) replace `pass`, and the symbolic proof runs by default;
 #            7, 2026-12-02: a byte of a call's stack object the original stored from an undefined value is not
-#            compared, as in memory: the contradiction at 0x7100d55920 was the test's, not the proof's)
+#            compared, as in memory: the contradiction at 0x7100d55920 was the test's, not the proof's; 8, 2026-12-02,
+#            the triage of the --any-kind dry run: a call's stack object ends at the next frame address the
+#            original's code forms anywhere, the indirect result buffer's bytes are no input of a callee that reads
+#            x8, a recursive call is the original's address, read-only data and fn_<addr> aliases anchor at the
+#            original's, imports resolve by mangled symbol)
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -423,8 +435,12 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
     here (every argument register may then hold an argument)."""
     m = re.search(rf'^define ([^\n]*?)@"?{re.escape(symbol)}"?\(', ll, re.M)
     if not m:
-        # (a constructor's complete-object symbol is an alias of its base-object one: -mconstructor-aliases)
-        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*\balias [^\n]*@"?([\w.$]+)"?\s*$', ll, re.M)
+        # An alias: a constructor's complete-object symbol is one of its base-object one (-mconstructor-aliases);
+        # an fn_<addr> name given to a template instance by __attribute__((alias)), `@fn_X = alias void (), bitcast
+        # (... @mangled to void ()*)`, whose target is the first symbol after `alias`; or by module asm, `.set fn_X,
+        # mangled`. The signature is the target's: the alias's own type is whatever the source declared it as.
+        alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*?\balias [^\n]*?@"?([\w.$]+)"?', ll, re.M) \
+            or re.search(rf'^module asm "\s*\.set\s+"?{re.escape(symbol)}"?\s*,\s*"?([\w.$]+)"?\s*"', ll, re.M)
         return ir_signature(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
     depth, i = 1, m.end()
     while depth and i < len(ll):
@@ -1032,6 +1048,18 @@ def short(detail: str, limit: int = 110) -> str:
 
 # --- the engine's driver (needs the dump and the oracle's caches) ------------------------------------
 
+def by_symbol(mangled: str, bare: str, exact: dict[str, int], overloads: dict[str, set]) -> tuple[int | None, bool]:
+    """(address, decided) of a symbol by the original's dynamic table (Context.dynamic): its exact mangled spelling
+    when the table has it; else, when the table holds two or more symbols of the same bare name (overloads: the
+    plain and the nothrow `operator new`), decided with no address, since a lookup by the bare name would pick one
+    of them whatever our parameters are; else undecided (the caller looks the bare name up as before)."""
+    if mangled in exact:
+        return exact[mangled], True
+    if len(overloads.get(bare, ())) > 1:
+        return None, True
+    return None, False
+
+
 class Context:
     """The original, its ABI facts and the name-to-address tables one run shares."""
 
@@ -1069,13 +1097,48 @@ class Context:
             self.port = {k: int(v["address"], 16)
                          for k, v in json.loads(addresses.read_text(encoding="utf-8"))["resolved"].items()}
 
+    def dynamic(self) -> tuple[dict[str, int], dict[str, set]]:
+        """(exact, overloads) of the original's dynamic symbols (by_symbol): each import's mangled symbol -> its
+        PLT stub, each symbol the module defines -> its address; and each bare name (no parameter list) -> the
+        mangled symbols of that name. Read once; empty for a Context without the original (built bare, as tests do)."""
+        if getattr(self, "_dynamic", None) is None:
+            if getattr(self, "orig", None) is None:
+                return {}, {}
+            import asmdiff
+            import callgraph
+            import pcode_emu
+            exact: dict[str, int] = {}
+            for a, r in sorted(getattr(self, "rows", {}).items()):
+                if r["name"].startswith(callgraph.IMPORT_PREFIX):
+                    m = self.orig.plt_import(a)
+                    if m:
+                        exact.setdefault(m, a)
+            for name, s in self.orig.dynsym.items():
+                if s["shndx"] != 0 and s["value"] != 0:
+                    exact.setdefault(name, pcode_emu.BASE + s["value"])
+            names = sorted(set(exact) | set(self.orig.dynsym))
+            try:
+                full = asmdiff.demangle(names, strip=False)
+            except (OSError, subprocess.CalledProcessError):
+                full = {}
+            overloads: dict[str, set] = collections.defaultdict(set)
+            for n in names:
+                overloads[asmdiff.strip_params(full.get(n, n))].add(n)
+            self._dynamic = (exact, dict(overloads))
+        return self._dynamic
+
     def address_of(self, mangled: str, demangled: str) -> int | None:
-        """The original address a symbol name stands for, or None."""
+        """The original address a symbol name stands for, or None. A symbol of the original's dynamic table (an
+        import's, or one the module exports) is found by its mangled spelling, its parameters included; a bare
+        name the dynamic table holds with other parameters too (overloads) is found only so (by_symbol)."""
         import asmdiff
         bare = asmdiff.strip_params(demangled)
         hit = asmdiff.name_address(bare)  # fn_/g_unk_<addr>, or a global data/global_names.csv names
         if hit is not None:
             return hit
+        hit, decided = by_symbol(mangled, bare, *self.dynamic())
+        if decided:
+            return hit if hit is not None else self.port.get(mangled)
         if len(self.by_name.get(bare, ())) == 1:
             return self.by_name[bare][0]
         if bare not in self.by_name and len(self.by_alias.get(bare, ())) == 1:
@@ -1389,9 +1452,14 @@ def object_names(ctx: Context, obj: Path, addr: int):
     mangled = {d: m for m, d in demangled.items()}
 
     def named(name: str):
-        if name.split("(")[0] in ctx.import_by_name:
-            return ctx.import_by_name[name.split("(")[0]]
         sym = mangled.get(name, name)
+        # (the original's dynamic table first, by the mangled symbol: an import found by its bare name alone was
+        # any overload of it, and the nothrow `operator new` became the plain one, by_symbol)
+        hit, decided = by_symbol(sym, asmdiff.strip_params(name), *ctx.dynamic())
+        if hit is not None:
+            return hit
+        if not decided and name.split("(")[0] in ctx.import_by_name:
+            return ctx.import_by_name[name.split("(")[0]]
         if sym in ctx.data_imports:
             return ctx.data_imports[sym]
         if sym in RUNTIME:
@@ -1399,6 +1467,89 @@ def object_names(ctx: Context, obj: Path, addr: int):
         hit = ctx.address_of(sym, name)
         return hit if hit is not None else special_address(sym, name, obj)
     return demangled, mangled, named, local_statics(ctx, obj, addr, demangled, named)
+
+
+def string_at(blob: bytes, offset: int, unit: int = 1) -> bytes:
+    """The string literal at `offset` of a `.rodata.str` section's bytes, its terminator included: characters of
+    `unit` bytes (1, or 2 and 4 for UTF-16 and UTF-32) up to the first all-zero one (the section's end if none)."""
+    zero, end = bytes(unit), offset
+    while end + unit <= len(blob) and blob[end:end + unit] != zero:
+        end += unit
+    return blob[offset:end + unit]
+
+
+def original_place(data: bytes, refs, image: bytes, base: int, search: tuple[int, int] | None = None,
+                   align: int = 1) -> int | None:
+    """The original's address for read-only bytes of our object: the first of the places the original function
+    points at (`refs`, absolute) that holds exactly `data`, else, with `search` (an absolute range of the
+    original's read-only data), the first place there aligned to `align` that does; None when there is none.
+    `image` is the original's bytes from `base` on."""
+    if not data:
+        return None
+    for r in sorted(refs):
+        if image[r - base:r - base + len(data)] == data:
+            return r
+    if search is None:
+        return None
+    lo, hi = search[0] - base, search[1] - base
+    at = image.find(data, lo, hi)
+    while at >= 0 and (base + at) % align:
+        at = image.find(data, at + 1, hi)
+    return base + at if at >= 0 else None
+
+
+@dataclasses.dataclass
+class Layout:
+    """What load()'s anchor needs of an object beyond the symbol it is asked about (object_layout)."""
+    symbols: dict          # defined named symbol -> (section name, value, size)
+    starts: dict           # section name -> sorted offsets where something in it starts (a symbol, a reference)
+    relocated: set         # names of the sections a relocation writes into
+    fn_alias: dict         # a defined function's symbol -> the address of the fn_<addr> symbol at the same place
+
+    def next_start(self, section: str, offset: int, end: int) -> int:
+        """Where the data at `offset` of `section` ends: the next place something starts, or `end`."""
+        return next((s for s in self.starts.get(section, ()) if s > offset), end)
+
+
+def object_layout(obj: Path, demangled: dict[str, str]) -> Layout:
+    """The object's defined symbols, where its sections' data items start (symbols and the places relocations
+    point at), which sections relocations write into, and the fn_<addr> aliases of its functions: a symbol
+    whose demangled name is fn_<10 hex digits> at the same section and value as another defined symbol."""
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.relocation import RelocationSection
+    symbols: dict = {}
+    starts: dict = collections.defaultdict(set)
+    relocated: set = set()
+    at: dict = collections.defaultdict(list)
+    with obj.open("rb") as fh:
+        elf = ELFFile(fh)
+        names = {i: s.name for i, s in enumerate(elf.iter_sections())}
+        symtab = elf.get_section_by_name(".symtab")
+        syms = list(symtab.iter_symbols()) if symtab is not None else []
+        for s in syms:
+            sh = s["st_shndx"]
+            if not isinstance(sh, int) or sh not in names:
+                continue
+            if s["st_info"]["type"] != "STT_SECTION" and s.name and not s.name.startswith("$"):
+                symbols[s.name] = (names[sh], s["st_value"], s["st_size"])
+                starts[names[sh]].add(s["st_value"])
+                at[(sh, s["st_value"])].append(s.name)
+        for rs in elf.iter_sections():
+            if not isinstance(rs, RelocationSection):
+                continue
+            relocated.add(names.get(rs["sh_info"]))
+            for r in rs.iter_relocations():
+                s = syms[r["r_info_sym"]]
+                sh = s["st_shndx"]
+                if isinstance(sh, int) and sh in names:
+                    starts[names[sh]].add(s["st_value"] + r["r_addend"])
+    fn_alias: dict = {}
+    for group in at.values():
+        own = [int(m.group(1), 16) for m in (re.fullmatch(r"fn_([0-9a-f]{10})", demangled.get(n, n).split("(")[0])
+                                             for n in group) if m]
+        if len(set(own)) == 1:
+            fn_alias.update((n, own[0]) for n in group)
+    return Layout(symbols, {k: sorted(v) for k, v in starts.items()}, relocated, fn_alias)
 
 
 def load(ctx: Context, obj: Path, addr: int):
@@ -1415,31 +1566,53 @@ def load(ctx: Context, obj: Path, addr: int):
         hit = named(name)
         return hit if hit is not None else statics.get(mangled.get(name, name))
 
+    layout = object_layout(obj, demangled)
+    rodata = (base + img.rodata[0], base + img.rodata[1])
+
+    def readonly(section) -> bool:
+        # (read-only data whose bytes are all in the object: no relocation fills any of them)
+        return not section["sh_flags"] & 5 and section.name not in layout.relocated
+
     def anchor(name, section, offset, kind):
         if name is None:
-            if not (section.name.startswith(".rodata.str") and section["sh_entsize"] == 1):
-                return None  # constant pools, jump tables: values, not addresses; the object's own
             blob = blobs.setdefault(section.name, section.data())
-            end = blob.find(b"\0", offset)
-            text = blob[offset:end + 1]
-            for r in sorted(refs):  # the place the original function itself points at, when it has one
-                if img.data[r - base:r - base + len(text)] == text:
-                    return r
-            at = img.data.find(text, img.rodata[0], img.rodata[1])
-            if at < 0:
-                missing.append(text[:-1].decode("latin-1"))
-                return False
-            return base + at
+            if section.name.startswith(".rodata.str"):
+                # A string literal of any character width (`.rodata.str<w>.<align>`: UTF-16 and UTF-32 too):
+                # the place the original function itself points at, when it has one, else the same text
+                # anywhere in the original's read-only data.
+                text = string_at(blob, offset, max(section["sh_entsize"], 1))
+                at = original_place(text, refs, img.data, base, rodata, max(section["sh_entsize"], 1))
+                if at is None:
+                    missing.append(text.decode("latin-1", errors="replace").rstrip("\0"))
+                    return False
+                return at
+            if not readonly(section):
+                return None
+            # Unnamed read-only data (a `static const` local or a constant Clang placed in .rodata, a constant
+            # pool, a jump table): the original's own copy when the original function points at the same bytes,
+            # else the object's (a value, not an address, unless the pointer escapes).
+            return original_place(blob[offset:layout.next_start(section.name, offset, len(blob))], refs,
+                                  img.data, base)
         there = ctx.address_of(name, demangled.get(name, name))
         if there is None:
             there = special_address(name, demangled.get(name, name), obj)
         if there is None:
             there = statics.get(name)  # a function-local static, at the original's (pair_statics)
+        if there is None and kind == "STT_FUNC":
+            # A function the object defines under its own name beside an fn_<addr> alias of it (a sort
+            # instance with `fn_X = alias ...` or `.set fn_X, ...`): the address the alias names.
+            there = layout.fn_alias.get(name)
         if kind == "STT_FUNC":
             return there + offset if there is not None else False
         if section["sh_flags"] & 1 or name.startswith(("_ZTV", "_ZTI", "_ZTS", "_ZGV")):
             return there + offset if there is not None else False  # state or identity: must be the original's
-        return None  # read-only named data (a switch's table, a constant array): the object's own copy
+        if name in layout.symbols and readonly(section):
+            # Read-only named data (a switch's table, a constant array): the original's own copy when the original
+            # function points at the same bytes, else the object's.
+            _, value, size = layout.symbols[name]
+            blob = blobs.setdefault(section.name, section.data())
+            return original_place(blob[value + offset:value + max(size, offset + 1)], refs, img.data, base)
+        return None
 
     def defined_special(sym: str) -> int | None:
         hit = special_address(sym, demangled.get(sym, sym), obj)
@@ -1473,11 +1646,17 @@ def strict_same_arg(u, v, frame=None):
     `undef`: its code read a save slot or an unwritten stack byte, an index from a made-up count run past a
     local), which compare() skips in memory too: it holds no value the original's behaviour defines. Only the
     original's (`u`): a byte our build stores from an undefined value where the original's is defined still
-    differs."""
+    differs. The object is compared to where it ends in the original's frame (stackref's extent: the next frame
+    address the original's code forms, a save slot or the frame record), or at either frame's save slots: past
+    it the original holds another local, which the callee is not given (before 2026-12-02 the comparison ran on
+    to the save slots, so a neighbouring local whose address the function takes later was compared, written at
+    other times by the two versions). The original's end, as the out-parameter fills take it in both runs (the
+    guide): where our frame places another local inside the original's object, that is a difference, not a
+    shorter object."""
     import pcode_emu
     if isinstance(u, tuple) and isinstance(v, tuple) and len(u) > 4 and len(v) > 4:
         a, b = u[1], v[1]
-        n = min(len(a), len(b), u[4], v[4])
+        n = min(len(a), len(b), u[2], u[4], v[4])
         undef = u[5] if len(u) > 5 else frozenset()
         j = 0
         while j < n:
@@ -1867,7 +2046,8 @@ def more_inputs(oracle, a: int) -> int:
 @contextlib.contextmanager
 def strict():
     """The emulator under this tool's rules while the block runs: arguments compared strictly, a stack object
-    passed to a call compared whole (to the frame's saved registers), no modeled library calls."""
+    passed to a call compared whole (to the next frame address the function forms, a save slot or the frame
+    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls."""
     import pcode_emu
     global _LOOSE
     _LOOSE = _LOOSE or pcode_emu.same_arg
