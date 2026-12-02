@@ -104,7 +104,8 @@ when the list is empty.
    0x7100741aa8, 0x7100d36688) through one declaration or one layout each; 0x7100494c9c stays held (as the
    `bool` its caller shows it returns, it does not match). 47 drafts were repaired by spelling only, so the
    drafts that do not build went from 83 to 36. B4 waits on the tier policy being applied (item 2).
-8. The rest of the remediation plan in its own order (T2, T4, P1, S4, S6; steps 3 and 4), and the speed plan's
+8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the
+   speed plan's
    measurement table (A).
    **Done in #845:** V4 (`verify.py` fails on `check.py`'s exit status, not only on the lines it knows), T4
    (`setup.py` resolves links and refuses a source inside a destination, so it can no longer delete the dump

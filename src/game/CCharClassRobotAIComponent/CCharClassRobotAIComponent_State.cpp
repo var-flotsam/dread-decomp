@@ -9,11 +9,10 @@ struct UnkActor621 {
     void* component;  // 0x2f8
 };
 
+static inline bool ComponentPasses(UnkActor621* actor) {
+    return actor != nullptr && actor->component != nullptr && fn_710092b6f8(actor->component);
+}
+
 u32 fn_710041b180(void* self, void* arg, UnkActor621* actor) {
-    if (actor != nullptr && actor->component != nullptr) {
-        return fn_710092b6f8(actor->component) ? 5u : 4u;
-    }
-    u32 none = 4;
-    asm("" : "+r"(none));
-    return none;
+    return ComponentPasses(actor) ? 5u : 4u;
 }
