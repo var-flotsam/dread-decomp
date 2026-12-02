@@ -42,9 +42,15 @@ What a pass assumes, beyond the two versions placed at the same address with rel
   - the original does not pass a value no one set as an argument, nor read a result register its callee leaves
     unset (both would be reading garbage);
   - a breakpoint or undefined instruction (brk, udf, hlt) does not return;
-  - the code is entered only at its entry: no reference into its own body other than a call to the entry
-    (self_references, checked on the original; a recursive call rests on induction over the depth of recursion),
-    no exception landing pad, no pointer into the body held in data and called through.
+  - the code is entered and read only at its entry. Checked for each function: its own references into its body
+    (self_references on the original: a call other than to the entry, an `adr`, an `adrp` of its own page, a
+    literal load, and any address formed from an `adr`/`adrp` by constant arithmetic that a load or store reaches
+    into the body or that is passed on while in it; one formed with a value not known is refused within NEAR of
+    the body, and beyond that taken to stay within the object it names). Assumed, not checked here: no exception
+    landing pad in the body, and no pointer into the body held in data. That assumption rests on a scan of the
+    whole module, re-run by tools/tests/test_renaming.py InteriorPointers on the user's dump (2.1.0: none of its
+    145,813 relocated pointers points into a function's body), not on anything this walk sees; a recursive call
+    rests on induction over the depth of recursion.
 
 Anything the walk cannot follow (an indirect jump, a pc-relative literal load, a system call, an instruction
 outside the tables below, a reference into the function's own body, an implicit register capstone reports outside
@@ -109,6 +115,13 @@ RELEASES = frozenset({"stlr", "stlrb", "stlrh"})
 BRANCHES = frozenset({"b", "bl", "blr", "br", "ret", "cbz", "cbnz", "tbz", "tbnz"})
 EXCLUSIVE = ("ldxr", "ldxp", "ldaxr", "ldaxp", "stxr", "stxp", "stlxr", "stlxp")
 BARRIER_HINTS = frozenset({"dmb", "dsb", "isb", "nop", "prfm", "prfum"})
+# The structure loads and stores (one to four registers, a lane or replicated): their only write-back is a
+# post-index, by the register list's size (an immediate) or by a register.
+STRUCTURE = ("ld1", "ld2", "ld3", "ld4", "st1", "st2", "st3", "st4")
+POST_INDEX = re.compile(r"\], #(-?(?:0x[0-9a-f]+|\d+))$")   # the amount of a post-index, as capstone prints it
+# How near the function's body an address formed from adr/adrp with a value not known (an index, a register
+# added, a join of two addresses) may lie before it is taken to reach into the body (self_references): adr's reach.
+NEAR = 1 << 20
 
 
 def understood(mnemonic: str, op_str: str = "") -> bool:
@@ -170,15 +183,22 @@ def self_references(code: bytes, base: int) -> list[str]:
     a function with one is no proof. A recursive call to the entry is a call like any other: it reaches the
     function being proved, in each version its own, so a pass rests on induction over the depth of recursion (a
     call that makes no deeper call behaves the same in both, and then so does each caller), for executions that
-    end. A jump table (`br`) is refused on its own."""
+    end. A jump table (`br`) is refused on its own.
+
+    An address formed from an `adr` or `adrp` and then moved is followed too (review of 2026-12-01, round 5: `adr`
+    to the body's end and a `sub` back into it, `adr` before the start and a load offset into it, `adrp` of an
+    earlier page and an `add` of a shifted immediate): pc_relative_references."""
     import capstone
     from capstone import arm64_const as c
     cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
     cs.detail = True
     end = base + len(code) - len(code) % 4
     out = []
+    insns = []
     for off in range(0, end - base, 4):
-        for i in cs.disasm(code[off:off + 4], base + off):
+        got = list(cs.disasm(code[off:off + 4], base + off))
+        insns.append(got[0] if got else None)
+        for i in got:
             m = i.mnemonic
             imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
             mem = any(o.type == c.ARM64_OP_MEM for o in i.operands)
@@ -190,6 +210,163 @@ def self_references(code: bytes, base: int) -> list[str]:
                 out.append(f"+{off:#x}: adrp of a page the function's own code lies on")
             elif m.startswith(("ldr", "ldrsw")) and not mem and imm and base <= imm[-1] < end:
                 out.append(f"+{off:#x}: a literal load from the function's own body")
+    return out + pc_relative_references(cs, insns, base, end)
+
+
+def access_size(m: str, names: list[str]) -> int:
+    """How many bytes a load or store reaches from its address, given its mnemonic and its register operands'
+    names: an upper bound (64 when not known: the structure forms)."""
+    if m.startswith(STRUCTURE) or not names:
+        return 64
+    one = _size_of(m, names[0])
+    return one * 2 if m.startswith(("ldp", "stp", "ldnp", "stnp")) else one
+
+
+def pc_relative_references(cs, insns: list, base: int, end: int) -> list[str]:
+    """The places where an address formed from `adr`/`adrp` may reach the function's own body [base, end), by a
+    forward data flow over the function's instructions (every path, loops to a fixed point). Each register holds
+    one of: nothing formed from `adr`/`adrp`; a constant (an `adr`/`adrp`, then copies and `add`/`sub` of an
+    immediate, 64-bit, and a load or store's write-back by an immediate); or a value formed from one with
+    something not known (any other operation, a write-back by a register, two constants meeting at a join),
+    marked near when one of the constants it came from lies within NEAR of the body. Refused:
+      - a load or store whose address is a constant (the base, no index, plus its offset) and whose bytes
+        [address, address + size) meet the body: exact, whatever the distance the address was formed from;
+      - a load or store through a constant base with an index, or through a value marked near (or an index that
+        is either): the amount added is not known, so any constant within NEAR may reach the body;
+      - a constant in the body, or a value marked near, passed on: stored as a value, in an argument register or
+        the target at a call, in a result or preserved register or x30 at a return or tail call.
+    A constant outside the body that is passed on, or used with an index while beyond NEAR, is taken as the
+    address of the object or function it names, used within that object as compiled code uses one (the
+    assumption the modules' docstrings state): a pointer to a neighbouring function passed as a callback is
+    ordinary code. Anything the operand-role table does not follow stops the flow (the proofs refuse that
+    instruction on their own)."""
+    from capstone import arm64_const as c
+    n = len(insns)
+    decoded = []
+    for i in insns:
+        if i is None:
+            return []
+        try:
+            decoded.append(_Insn(cs, i, i, False))
+        except NoProof:
+            return []   # (an instruction the proofs do not follow: they refuse it themselves)
+
+    def near(v) -> bool:
+        if v is None:
+            return False
+        if v[0] == "c":
+            return base - NEAR <= v[1] < end + NEAR
+        return v[1]
+
+    def join(u, v):
+        if u == v:
+            return u
+        return ("d", near(u) or near(v))
+
+    def succs(k: int) -> list[int]:
+        i = insns[k]
+        m = i.mnemonic
+        imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
+        inside = [(imm[-1] - base) // 4] if imm and base <= imm[-1] < end and not (imm[-1] - base) % 4 else []
+        nxt = [k + 1] if k + 1 < n else []
+        if m in ("ret", "br") or m in TRAPS:
+            return []
+        if m == "b":
+            return inside
+        if m.startswith("b.") or m in ("cbz", "cbnz", "tbz", "tbnz"):
+            return inside + nxt
+        return nxt
+
+    def step(k: int, st: dict) -> dict:
+        i, ins = insns[k], decoded[k]
+        m = i.mnemonic
+        st = dict(st)
+        if m in ("bl", "blr"):
+            for r in CALLER_SAVED:
+                st.pop(r, None)
+            return st
+        uses = [st.get(a) for a, _ in ins.uses]
+        imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
+        regs = [o for o in i.operands if o.type == c.ARM64_OP_REG]
+        wide = [cs.reg_name(o.reg)[:1] == "x" for o in regs]
+        base_def = ins.mem[0][0][0] if ins.mem and i.writeback and ins.mem[0][0] is not None else None
+        val = None
+        if m in ("adr", "adrp") and imm:
+            val = ("c", imm[-1])
+        elif m == "mov" and len(regs) == 2 and len(i.operands) == 2 and all(wide) and len(uses) == 1:
+            val = uses[0]
+        elif m in ("add", "sub") and len(i.operands) == 3 and len(regs) == 2 and all(wide) \
+                and i.operands[2].type == c.ARM64_OP_IMM and not regs[1].shift.type and len(uses) == 1:
+            o = i.operands[2]
+            amount = o.imm << (o.shift.value if o.shift.type else 0)
+            u = uses[0]
+            val = None if u is None else ("c", u[1] + (amount if m == "add" else -amount)) if u[0] == "c" else u
+        elif any(u is not None for u in uses) and not ins.mem:
+            val = ("d", any(near(u) for u in uses))
+        for a, _ in ins.defs:
+            if a == base_def:
+                continue
+            if val is None:
+                st.pop(a, None)
+            else:
+                st[a] = val
+        if base_def is not None:   # (a load or store's write-back)
+            u = st.get(base_def)
+            if u is None:
+                pass
+            elif u[0] == "c" and not ins.post_reg:
+                st[base_def] = ("c", u[1] + (ins.post if ins.post is not None else ins.mem[0][2]))
+            else:
+                st[base_def] = ("d", near(u))
+        return st
+
+    states: dict[int, dict] = {0: {}} if n else {}
+    todo = [0] if n else []
+    while todo:
+        k = todo.pop()
+        out_ = step(k, states[k])
+        for j in succs(k):
+            old = states.get(j)
+            new = out_ if old is None else {r: join(old.get(r), out_.get(r)) for r in old.keys() | out_.keys()}
+            new = {r: v for r, v in new.items() if v is not None}
+            if old is None or new != old:
+                states[j] = new
+                todo.append(j)
+
+    out = []
+    for k in sorted(states):
+        st, i, ins = states[k], insns[k], decoded[k]
+        m = i.mnemonic
+        where = f"+{k * 4:#x}"
+        if ins.mem:
+            b, x, disp, _ = ins.mem[0]
+            vb = st.get(b[0]) if b is not None else None
+            vx = st.get(x[0]) if x is not None else None
+            if vb is not None and vb[0] == "c" and x is None:
+                names = [cs.reg_name(o.reg) for o in i.operands if o.type == c.ARM64_OP_REG]
+                lo = vb[1] + disp
+                if lo < end and lo + access_size(m, names) > base:
+                    out.append(f"{where}: a load or store at an address in the function's own body, formed from "
+                               f"adr/adrp")
+                    continue
+            elif near(vb) or near(vx):
+                out.append(f"{where}: a load or store at an address formed from adr/adrp and a value not known, "
+                           f"near the function's own body")
+                continue
+        passed = []
+        if m.startswith("st") and ins.mem:
+            passed = [p[0] for _, _, p in ins.values]
+        elif m in ("bl", "blr"):
+            passed = list(ARGS) + [a for a, _ in ins.uses]
+        elif m == "ret" or (m == "b" and not succs(k)):
+            passed = list(ARGS if m == "b" else RESULTS_ALL) + sorted(PRESERVED) + [("x", 30)]
+        for r in passed:
+            v = st.get(r)
+            if v is not None and ((v[0] == "c" and base <= v[1] < end) or (v[0] == "d" and v[1])):
+                out.append(f"{where}: {_name(r)} holds " + ("the address of a place in the function's own body"
+                           if v[0] == "c" else "an address formed from adr/adrp near the function's own body")
+                           + ", passed on")
+                break
     return out
 
 
@@ -304,6 +481,16 @@ class _Insn:
             elif x.type == c.ARM64_OP_FP:
                 if x.fp != y.fp:
                     raise NoProof(f"+{a.address:#x}: constants differ")
+        if a.writeback and seen_mem and self.post is None and not self.post_reg:
+            # A structure load or store's post-index by an immediate (`st2 {v0.4s, v1.4s}, [x0], #32`, `ld2 {v0.s,
+            # v1.s}[1], [x0], #8`): capstone often reports no operand for the amount (review of 2026-12-01, round
+            # 5: it was taken as a pre-index by the displacement, 0, so the base seemed unchanged). Its printed
+            # text names it; where the text does not, the base after it is not known (as after a register).
+            amount = POST_INDEX.search(a.op_str)
+            if amount is not None:
+                self.post = int(amount.group(1), 0)
+            elif a.mnemonic.startswith(STRUCTURE):
+                self.post_reg = True
         # Registers capstone reports beyond the operands: the flags (the same instructions set them from the
         # same values) and the link register of a call are expected; any other is not followed.
         ra_, wa_ = a.regs_access()

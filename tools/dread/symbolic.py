@@ -40,7 +40,9 @@ It needs no emulator, no inputs and no game data, and nothing is sampled: a pass
   disjoint   two accesses are provably disjoint only when their addresses are the same root term (the base's
              term through `add`/`sub` of an immediate and write-backs by an immediate, with the same index term,
              shift and extend) plus constants whose byte ranges [c, c + size) do not meet; anything else may
-             overlap. A base written back by a register (`ld1 {v0.16b}, [x0], x2`) is a new root. The size of a
+             overlap. A base written back by a register (`ld1 {v0.16b}, [x0], x2`) is a new root; a structure
+             load or store's post-index by an immediate moves it by the amount its text names (capstone reports
+             no operand for some: `st2 {v0.4s, v1.4s}, [x0], #32`, round 5), or else is a new root. The size of a
              load or store is its access size (64 when not known: ld1-ld4, st1-st4).
   a pair     two blocks are equivalent when their fences, stores and loads agree as above, their branch
              conditions are equal terms (a `b.cc` on a register `cmp a, b` reads the relation of a and b: the
@@ -85,9 +87,14 @@ trap not returning):
     original's only one of its class, forced_statics). A load or store through a constant's low bits reaches no
     byte beyond the bytes compared (checked); an address formed with `add` is used within its object (the string
     to its terminator, the constant's entry), as compiled code uses one;
-  - the code is entered only at its entry: no reference into its own body other than a call to the entry
-    (renaming.self_references, checked; a recursive call rests on induction over the depth of recursion), no
-    exception landing pad, no pointer into the body held in data and called through;
+  - the code is entered and read only at its entry. Checked for each version: its references into its own body
+    (renaming.self_references: a call other than to the entry, an `adr`, an `adrp` of its own page, a literal
+    load, and any address formed from an `adr`/`adrp` by constant arithmetic, across blocks, that a load or store
+    reaches into the body or that is passed on while in it; one formed with a value not known is refused within
+    renaming.NEAR of the body, and beyond that taken to stay within the object it names). Assumed, not checked
+    here: no exception landing pad in the body, and no pointer into the body held in data; that rests on a scan of
+    the whole module (tools/tests/test_renaming.py InteriorPointers, on the user's dump), not on anything this
+    proof sees. A recursive call rests on induction over the depth of recursion;
   - the tables' instructions do what the operand-role table says, as tools/tests/test_renaming.py's ROLES and
     PURE_FORMS check form by form.
 Anything else (an indirect jump, a system or exclusive or atomic instruction, an instruction outside the tables, a
@@ -298,10 +305,7 @@ def _decode(code: bytes, base: int) -> list[_Op]:
 
 def _access_size(m: str, names: list[str]) -> int:
     """How many bytes a load or store reaches from its address: an upper bound (64 when not known)."""
-    if m.startswith(("ld1", "ld2", "ld3", "ld4", "st1", "st2", "st3", "st4")) or not names:
-        return 64
-    one = renaming._size_of(m, names[0])
-    return one * 2 if m.startswith(("ldp", "stp", "ldnp", "stnp")) else one
+    return renaming.access_size(m, names)
 
 
 class _Block:
