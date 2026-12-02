@@ -40,9 +40,10 @@ across a load through another pointer, passed the rules before):
                      function through the fn_<addr> alias beside it, a call to the function itself (since
                      2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol).
   every write        every byte either version writes to memory is compared, and every byte of a stack object
-                     whose address is passed to a call, up to where the object ends in either frame: the next
-                     frame address that function's code forms anywhere (pcode_emu.frame_forms; since 2026-12-02,
-                     before only those formed so far), a save slot or the frame record. Not the bytes of an
+                     whose address is passed to a call, up to where the object ends in the original's frame:
+                     the next frame address the original's code forms anywhere (pcode_emu.frame_forms; since
+                     2026-12-02, before only those formed so far), a save slot or the frame record (either
+                     frame's). Not the bytes of an
                      indirect result buffer (x8, to a callee that reads it) before the call: no input of it.
                      Not a byte the original stored from an undefined value (a save slot or an unwritten stack
                      byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
@@ -1641,15 +1642,17 @@ def strict_same_arg(u, v, frame=None):
     `undef`: its code read a save slot or an unwritten stack byte, an index from a made-up count run past a
     local), which compare() skips in memory too: it holds no value the original's behaviour defines. Only the
     original's (`u`): a byte our build stores from an undefined value where the original's is defined still
-    differs. The object is compared to where it ends in either frame (stackref's extent: the next frame
-    address that function's code forms, a save slot or the frame record, whichever comes first): past it each
-    frame holds another local, which the callee is not given (before 2026-12-02 the comparison ran on to the
-    save slots, so a neighbouring local whose address the function takes later was compared, written at other
-    times by the two versions)."""
+    differs. The object is compared to where it ends in the original's frame (stackref's extent: the next frame
+    address the original's code forms, a save slot or the frame record), or at either frame's save slots: past
+    it the original holds another local, which the callee is not given (before 2026-12-02 the comparison ran on
+    to the save slots, so a neighbouring local whose address the function takes later was compared, written at
+    other times by the two versions). The original's end, as the out-parameter fills take it in both runs (the
+    guide): where our frame places another local inside the original's object, that is a difference, not a
+    shorter object."""
     import pcode_emu
     if isinstance(u, tuple) and isinstance(v, tuple) and len(u) > 4 and len(v) > 4:
         a, b = u[1], v[1]
-        n = min(len(a), len(b), u[2], v[2], u[4], v[4])
+        n = min(len(a), len(b), u[2], u[4], v[4])
         undef = u[5] if len(u) > 5 else frozenset()
         j = 0
         while j < n:

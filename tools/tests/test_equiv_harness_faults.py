@@ -138,9 +138,15 @@ class A_Recursion(_Emulated):
 class C_FrameObjects(_Emulated):
     # g(&a) with a neighbouring local b at a+8 whose address the function forms only after the call (h(&b)); the
     # original stores b (the argument x0, kept in x19) before the call, ours after it. The callee is given a, not b.
-    def function(self, before, after):
-        return cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, SUB_SP_32, *before, MOV_X0_SP, None, *after, ADD_X1_SP_8, 2,
+    def function(self, before, after, neighbour=True):
+        later = [ADD_X1_SP_8, 2] if neighbour else []
+        return cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, SUB_SP_32, *before, MOV_X0_SP, None, *after, *later,
                          cal.MOV_LR_X21, ADD_SP_32, cal.RET)
+
+    def test_a_local_only_ours_places_inside_the_original_s_object_still_differs(self):
+        # (the original's object runs on past +8, ours forms another local there: compared to the original's end)
+        self.assertIn("argument x0", self.compare(self.function([STR_X19_SP_8], [], neighbour=False),
+                                                  self.function([], [STR_X19_SP_8])))
 
     def test_the_forms_of_frame_addresses(self):
         add_x29_sp_16, sub_x1_x29_8, add_x0_x1_16 = 0x910043FD, 0xD10023A1, 0x91004020
