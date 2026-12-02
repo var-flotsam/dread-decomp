@@ -57,7 +57,6 @@ struct UnkMinimapDrawList {
 };
 
 // Appends a vertex (the vertex array's out-of-line PushBack).
-void fn_7100149810(base::global::CRntVector<UnkMeshVertex>* self, const UnkMeshVertex* v);
 
 // The centre plus an offset.
 static inline UnkMeshVertex Offset(const UnkMeshVertex& center, f32 dx, f32 dy, f32 dz) {

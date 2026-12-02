@@ -2,6 +2,7 @@
 // rebased past the vertices already there, its vertices moved by `offset`, and one colour for each
 // vertex. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
+#include "game/UnkDashMesh.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -28,8 +29,7 @@ struct UnkMarkerShape_eb8a20 {
     CRntVector<u16> indices;        // 0x28
 };
 
-void fn_7100149810(CRntVector<UnkVec3f>* self, const UnkVec3f* v);
-
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
                    const void* shape, const UnkMinimapMarkerColor& color, const UnkMinimapMarkerArg& arg) {
     if (!shape)

@@ -83,7 +83,6 @@ struct UnkFlags_b0237 {
         flags = static_cast<u16>(x | (y << 8));
     }
 };
-bool PushStencilStateAndApply(UnkFlags_b0237* p);
 
 struct UnkRenderOwner_b0237 {
     u8 pad_0x0[0x8];

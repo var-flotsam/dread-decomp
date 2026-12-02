@@ -8,6 +8,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharClassAutclastAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -40,7 +41,6 @@ struct UnkAutclastChargeTunable : UnkTunable {
     f32 field_0x54;  // how far round a corner the walk may go
 };
 static_assert(__builtin_offsetof(UnkAutclastChargeTunable, field_0x54) == 0x54, "layout");
-extern UnkTunable g_unk_71726bd2c8;
 
 struct UnkPlayerMovementCache;
 struct UnkSource_7100286798;

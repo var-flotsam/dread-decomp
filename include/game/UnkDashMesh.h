@@ -19,3 +19,4 @@ struct UnkDashMesh {
     f32 max_y;
 };
 static_assert(__builtin_offsetof(UnkDashMesh, min_x) == 0x50, "UnkDashMesh placeholder layout");
+void fn_7100149810(base::global::CRntVector<UnkMeshVertex>* self, const UnkMeshVertex* v);

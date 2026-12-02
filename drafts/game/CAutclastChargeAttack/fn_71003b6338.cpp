@@ -7,6 +7,7 @@
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
+#include "game/CCharClassAutclastAIComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkSpitAttack.h"
@@ -16,7 +17,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726bd2c8;  // CTunableCharClassAutclastAIComponent
 
 struct UnkAutclastTunable_l3b6338 {
     u8 pad_0x0[0x28];

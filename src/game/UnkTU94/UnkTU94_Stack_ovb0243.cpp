@@ -15,7 +15,7 @@ using base::reflection::AttributeKey;
 using base::reflection::UnkReflValue;
 
 struct UnkTypedRefWriter_ovb0243;
-void fn_71000f07fc(UnkTypedRefWriter_ovb0243* self);
+bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self);
 
 static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
 

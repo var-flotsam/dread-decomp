@@ -3,6 +3,7 @@
 // lets fn_71010d9638 veto the hit, keeps the grounded flag at +0x3a8 in step (vf_0x2b8 on a change) and
 // hands the hit (or an empty one) to vf_0x218. Names and layouts are placeholders.
 #include "base/math/CVector.h"
+#include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -10,11 +11,6 @@
 #include "types.h"
 
 using base::math::CVector3D;
-
-struct UnkCharacterMovement;
-struct UnkCollisionHit;
-bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
-                   const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 
 struct UnkMorphBall_eb64;
 
@@ -105,6 +101,7 @@ static inline UnkVec3f OwnerPosition(const UnkGroundOwner_ed64* owner) {
     return UnkVec3f(owner->x, owner->y, owner->z);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710093ed64(UnkMorphBall_eb64* ball) {
     UnkMorphBallGround_ed64* self = reinterpret_cast<UnkMorphBallGround_ed64*>(ball);
     if (fn_7100deac04(g_unk_7101d47310))
