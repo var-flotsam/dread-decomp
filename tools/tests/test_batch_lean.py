@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -431,6 +432,120 @@ class WorkerDefinition(unittest.TestCase):
         text = (KIT / "COORDINATOR.md").read_text(encoding="utf-8")
         self.assertIn("subagent_type lean-worker", text)
         self.assertNotIn("subagent_type general-purpose", text)
+
+
+class FileDrafts(unittest.TestCase):
+    """coord.py file takes the path a worker's result names, copies it into drafts/ and unlinks it: only a job's
+    own file, for an address the job was given."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        (self.root / "src" / "game" / "CFoo").mkdir(parents=True)
+        (self.root / "elsewhere").mkdir()
+        self.saved = (coord.ROOT, coord.OUT)
+        coord.ROOT, coord.OUT = self.root, self.root / "build" / "lean"
+        coord.OUT.mkdir(parents=True)
+        self.filed = []
+        outer = self
+
+        class FakeDrafts:
+            FIELDS = ["address", "file"]
+            REGISTERS = "registers"
+
+            @staticmethod
+            def init(version):
+                pass
+
+            @staticmethod
+            def read_index():
+                return []
+
+            @staticmethod
+            def write_index(rows):
+                pass
+
+            @staticmethod
+            def grade(src, address):
+                return {"similarity": "50"}
+
+            @staticmethod
+            def add(src, address, tag, note="", replace=False, remove=False, rows=None):
+                outer.filed.append(Path(src))
+                if remove:
+                    Path(src).unlink()
+                return {"address": hex(address), "file": "drafts/x.cpp", "difference": "other"}
+
+        self.fake = FakeDrafts
+        self.had = sys.modules.get("drafts")
+        sys.modules["drafts"] = FakeDrafts
+        self.addCleanup(self.restore)
+
+    def restore(self):
+        coord.ROOT, coord.OUT = self.saved
+        if self.had is None:
+            sys.modules.pop("drafts", None)
+        else:
+            sys.modules["drafts"] = self.had
+
+    def run_file(self, file):
+        e = dict(entry(attempts=[dict(attempt("registers", 90), file=file)]), status="registers")
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            coord.file_drafts([e], "T")
+        return out.getvalue()
+
+    def make(self, rel):
+        path = self.root / rel
+        path.write_text("int x;\n", encoding="utf-8")
+        return path
+
+    def test_the_jobs_own_file_is_filed_and_removed(self):
+        src = self.make("src/game/CFoo/CFoo_Update_l000100.cpp")
+        self.run_file("src/game/CFoo/CFoo_Update_l000100.cpp")
+        self.assertEqual(self.filed, [src.resolve()])
+        self.assertFalse(src.exists())
+
+    def test_a_path_outside_the_jobs_folder_is_refused(self):
+        victim = self.make("elsewhere/CFoo_Update_l000100.cpp")
+        out = self.run_file("elsewhere/CFoo_Update_l000100.cpp")
+        self.assertIn("REFUSED", out)
+        self.assertTrue(victim.exists())
+        self.assertEqual(self.filed, [])
+
+    def test_an_absolute_path_is_refused(self):
+        victim = self.make("elsewhere/CFoo_Update_l000100.cpp")
+        out = self.run_file(str(victim))
+        self.assertIn("REFUSED", out)
+        self.assertTrue(victim.exists())
+        self.assertEqual(self.filed, [])
+
+    def test_a_path_that_escapes_with_dotdot_is_refused(self):
+        victim = self.make("elsewhere/CFoo_Update_l000100.cpp")
+        out = self.run_file("src/game/CFoo/../../../elsewhere/CFoo_Update_l000100.cpp")
+        self.assertIn("REFUSED", out)
+        self.assertTrue(victim.exists())
+        self.assertEqual(self.filed, [])
+
+    def test_an_address_the_job_was_not_given_is_refused(self):
+        other = self.make("src/game/CFoo/CFoo_Update_l000200.cpp")
+        out = self.run_file("src/game/CFoo/CFoo_Update_l000200.cpp")
+        self.assertIn("REFUSED", out)
+        self.assertIn("not named for", out)
+        self.assertTrue(other.exists())
+        self.assertEqual(self.filed, [])
+
+    def test_a_symlink_out_of_the_folder_is_refused(self):
+        victim = self.make("elsewhere/real.cpp")
+        link = self.root / "src" / "game" / "CFoo" / "CFoo_Update_l000100.cpp"
+        try:
+            link.symlink_to(victim)
+        except (OSError, NotImplementedError):
+            self.skipTest("no symlinks here")
+        out = self.run_file("src/game/CFoo/CFoo_Update_l000100.cpp")
+        self.assertIn("REFUSED", out)
+        self.assertTrue(victim.exists())
+        self.assertEqual(self.filed, [])
 
 
 if __name__ == "__main__":

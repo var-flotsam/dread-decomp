@@ -11,7 +11,36 @@ class Rules(unittest.TestCase):
     def test_listing(self):
         lines = "".join(f"71{i:08x}: " + "ld" + "r x0, [x1]\n" for i in range(4))
         self.assertTrue(policy_check.LISTING.search(lines))
-        self.assertFalse(policy_check.LISTING.search(lines.split("\n", 1)[0] + "\n"))
+        self.assertTrue(policy_check.LISTING.search(lines.split("\n", 1)[0] + "\n"))
+
+    def test_single_line_caught(self):
+        mn = "ld" + "r x0, [x1]"
+        for prefix in ("", "// ", "/* ", " * ", "# ", "; "):
+            self.assertTrue(policy_check.LISTING.search(f"{prefix}71000100a0: {mn}\n"), prefix)
+        self.assertTrue(policy_check.LISTING.search(f"// 71000100a0: {mn}"))  # no trailing newline
+
+    @staticmethod
+    def _run(prefix, n=3, addr="71" + "0000a0", body=None):
+        body = body or ("ld" + "r x0, [x1, #8]")
+        return "".join(f"{prefix}{addr}{i:02x}: {body}\n" for i in range(n))
+
+    def test_listing_in_comments(self):
+        for prefix in ("// ", "//", "/* ", " * ", "# ", "; ", "    // ", "/// "):
+            self.assertTrue(policy_check.LISTING.search(self._run(prefix)), prefix)
+        # with encoding bytes, and a 0x prefix
+        self.assertTrue(policy_check.LISTING.search(self._run("// 0x", body="e0 03 01 aa " + "mo" + "v x0, x1")))
+        self.assertTrue(policy_check.LISTING.search(self._run("// ", body="a9bf7bfd " + "st" + "p x29, x30, [sp, #-16]!")))
+        self.assertTrue(policy_check.LISTING.search(self._run("// ", body="r" + "et")))
+
+    def test_prose_and_constants_not_listing(self):
+        mn = "ld" + "r"
+        prose = f"// the loader runs `{mn} x0, [x1]` first, then the table at 0x71000100a0 is read\n" * 3
+        self.assertFalse(policy_check.LISTING.search(prose))
+        self.assertFalse(policy_check.LISTING.search("// the " + mn + " x0, [x1] form is used\n"))
+        consts = "".join(f"// 0x71000100{i:02x} and the next one\n" for i in range(4))
+        self.assertFalse(policy_check.LISTING.search(consts))
+        self.assertFalse(policy_check.LISTING.search("constexpr u64 kBase = 0x71000100a0;\n" * 4))
+        self.assertFalse(policy_check.LISTING.search("// 71000100a0: and the rest\n// 71000100a4: add up the totals\n"))
 
     def test_keys(self):
         k = "".join(f"key_{i} = " + "ab" * 16 + "\n" for i in range(2))
