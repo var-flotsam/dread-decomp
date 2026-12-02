@@ -13,8 +13,6 @@
 
 using base::global::CStrId;
 
-void fn_71010e6038(UnkWeakRefAt<0xc30>* self, UnkWeakTarget* other);
-
 struct UnkSubAreaManagerView;
 void fn_7100eeb834(UnkSubAreaManagerView* self);
 struct UnkManager;

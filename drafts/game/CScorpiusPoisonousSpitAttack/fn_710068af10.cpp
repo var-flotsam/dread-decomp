@@ -13,6 +13,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -31,9 +32,6 @@ struct UnkHelper;
 extern CStrId g_unk_7172703620 __attribute__((visibility("hidden")));
 // The spit node of the owner's model.
 extern char g_unk_710164a530[] __attribute__((visibility("hidden")));
-
-char* fn_71011729a8(char* p0);
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 // A position returned in memory (x8): 16 bytes, not trivially copyable.
 struct UnkActorPosition {

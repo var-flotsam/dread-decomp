@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU55.h"
 #include "types.h"
@@ -25,7 +26,6 @@ struct UnkBox;
 struct UnkVec3;
 struct UnkEntity;
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 // The key of the owner's up axis.
 extern const u8 g_unk_71016492a8[];

@@ -7,6 +7,7 @@
 
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/CCharClassEventScenarioComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassIgnoreAITrack.h"
 #include "types.h"
@@ -20,7 +21,6 @@ struct __attribute__((packed)) UnkScenarioIdList_ovb0097 {
     CStrId ids[4];  // 0x4
 };
 static_assert(sizeof(UnkScenarioIdList_ovb0097) == 0x24, "UnkScenarioIdList_ovb0097 layout");
-void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
 
 struct UnkIgnoreOwner_l0ff850 {
     u8 pad_0x0[0x220];

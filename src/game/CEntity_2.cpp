@@ -445,7 +445,6 @@ UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self) {
 
 // The entity's destructor body: releases the counted object at +0x398, empties both node lists
 // (+0x348 of paths, +0x318), then runs the base destructor.
-extern void* g_unk_7101aa8e80[];
 struct UnkCounted_CEntity_2 {
     virtual void vf_0x0();
     u32 count;

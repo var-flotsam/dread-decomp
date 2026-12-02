@@ -4,6 +4,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/CCollider.h"
@@ -17,8 +18,6 @@ struct UnkWorld;
 struct UnkQueryBox;
 struct UnkMtx34;
 UnkFlags fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape* shape, const UnkMtx34* xf, void* arg, u32 arg2);
-
-extern void* g_unk_7101a22c60[];
 
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;

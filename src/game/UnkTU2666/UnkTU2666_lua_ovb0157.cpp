@@ -23,6 +23,7 @@
 #include "game/UnkTU2538.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2668.h"
 #include "game/UnkTU2669.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU315.h"
@@ -140,7 +141,6 @@ s32 FadeIn(lua_State* L) {
 }  // namespace lua_bind
 
 // ---- name key lookups ----
-bool fn_710109d390(void* name, void* arg, bool a, bool b);
 
 namespace lua_bind {
 s32 DoFile(lua_State* L) {

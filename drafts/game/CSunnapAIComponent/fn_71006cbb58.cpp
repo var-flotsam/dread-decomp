@@ -20,6 +20,7 @@
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
@@ -32,7 +33,6 @@ struct UnkWeightKey_b46a3;
 extern UnkWeightKey_b46a3 g_unk_710164a798;
 void fn_71006cc484(UnkWeightTarget_b46a3* target, const UnkWeightKey_b46a3* key, f32 weight);
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 struct UnkSelf_7100369c44;
 
 struct UnkAimRef_l6cbb58 {

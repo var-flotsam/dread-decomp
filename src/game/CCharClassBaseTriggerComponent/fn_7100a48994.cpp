@@ -4,6 +4,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -16,7 +17,6 @@
 #include "types.h"
 
 // The vtable of the contact collector below.
-extern void* g_unk_7101a22c60[];
 
 struct UnkBounds_la48994 {
     f32 min_x, min_y;

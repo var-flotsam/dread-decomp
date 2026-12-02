@@ -16,6 +16,7 @@
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU362.h"
 #include "types.h"
@@ -25,7 +26,6 @@ using base::math::CVector2D;
 using base::reflection::ReflectedObject;
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct Vec2;
 using Mesh = UnkNavMesh;

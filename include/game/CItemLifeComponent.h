@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkItemLife_l8e0f30;
 struct CBlackboard;
 struct UnkItemLifeLists;
 struct UnkPowerUpLifeBase_ovb0126;
@@ -24,3 +25,4 @@ extern void* g_unk_7101a7f028[];
 extern UnkProperty g_unk_7172732320;  // "Dead".
 extern UnkProperty g_unk_7172732348;  // "Disabled".
 extern UnkItemLifeLists g_unk_7172732378;
+void fn_71008e0f30(UnkItemLife_l8e0f30* self);

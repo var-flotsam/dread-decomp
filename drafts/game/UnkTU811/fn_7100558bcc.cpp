@@ -1,6 +1,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -13,7 +14,6 @@ extern UnkGfxFrameSource* g_unk_7101d47328;
 UnkPlayer* fn_7100dec788(UnkGameManager*);
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct UnkLavaDropsShape_A2_b71;
 void fn_7100d6169c(UnkLavaDropsShape_A2_b71* self, const void* source, f32 size);

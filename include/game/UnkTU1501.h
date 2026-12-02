@@ -31,3 +31,4 @@ f32 fn_71009e754c(UnkMove_b152* self);
 bool fn_71009e12d0(void*);
 bool fn_71009e1fd4(UnkGroundPlayer_b52* player);
 UnkVec3f fn_71009ebe68(UnkHelper* helper);
+bool fn_71009e1310(void* self);

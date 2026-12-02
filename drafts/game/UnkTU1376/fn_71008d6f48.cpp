@@ -11,12 +11,12 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkTU1376.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
 struct UnkWeakTarget;
 struct UnkDoor_b0251;
-void fn_71008d1944(UnkDoor_b0251* self, bool on);
 
 struct UnkClone_fn_710082d0ac;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(

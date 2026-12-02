@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkZeroVector3.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -19,7 +20,6 @@ struct UnkDaivoFade_b0012;
 struct UnkFadeGroup_b0012;
 
 // As src/game_s1/fn_7100078c9c.cpp defines it.
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 // As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Start_b55.cpp declares it.
 struct UnkTarget;

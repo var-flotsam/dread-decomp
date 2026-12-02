@@ -5,6 +5,7 @@
 
 #include "base/UnkMatrix44.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkTU1501.h"
 #include "types.h"
 
 struct UnkDirOut_b56 {
@@ -55,8 +56,6 @@ struct UnkShinespark_l32f678 {
     u8 pad_0xc8[0x441 - 0xc8];
     bool in_air;
 };
-
-bool fn_71009e1310(void* self);
 
 // The actor's facing: its mover's, or the one its transform gives while the mover is busy.
 static inline f32 Facing(UnkActor_l32f678* actor) {

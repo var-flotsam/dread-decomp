@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CDroppableComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2509.h"
@@ -34,7 +35,6 @@ void fn_7100864374(UnkCollisionContainer_l864374* self, u32 mask,
 // The records fn_7100864374 fills (a shared scratch vector).
 extern base::global::CRntVector<UnkCollisionRecord_l864374*> g_unk_717274b2e8;
 extern void* g_unk_7101a8f230[];
-extern void* g_unk_7101a22c60[];
 
 // A collider: its mask, its 2D bounds (refreshed when dirty) and the actor that owns it.
 struct UnkBounds_a4bd54 {

@@ -323,7 +323,7 @@ address,size,name,name_source,subsystem,status
 0x710060b9b8,884,fn_710060b9b8,unknown,game/ai?,U
 0x710060bd2c,1168,fn_710060bd2c,unknown,game/ai?,U
 0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,U
-0x710060c720,1552,fn_710060c720,unknown,game/ai?,U
+0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
 0x710060cd30,276,fn_710060cd30,unknown,game/ai?,O
 0x710060ce44,1748,fn_710060ce44,unknown,game/ai?,U
 0x710060d518,508,fn_710060d518,unknown,game/ai?,U
@@ -887,7 +887,7 @@ address,size,name,name_source,subsystem,status
 0x710061cb84,392,fn_710061cb84,unknown,game?,O
 0x710061cd0c,584,fn_710061cd0c,unknown,unknown,O
 0x710061cf54,884,fn_710061cf54,unknown,unknown,O
-0x710061d2c8,612,fn_710061d2c8,unknown,unknown,U
+0x710061d2c8,612,fn_710061d2c8,unknown,unknown,m
 0x710061d52c,12,fn_710061d52c,unknown,unknown,O
 0x710061d538,20,fn_710061d538,unknown,unknown,O
 0x710061d54c,232,fn_710061d54c,unknown,unknown,O
@@ -1367,7 +1367,7 @@ address,size,name,name_source,subsystem,status
 0x710063125c,96,fn_710063125c,unknown,game/ai?,O
 0x71006312bc,492,fn_71006312bc,unknown,game/ai?,O
 0x71006314a8,12,fn_71006314a8,unknown,game/ai?,O
-0x71006314b4,412,fn_71006314b4,unknown,game/ai?,U
+0x71006314b4,412,fn_71006314b4,unknown,game/ai?,m
 0x7100631650,1600,fn_7100631650,unknown,game/ai?,U
 0x7100631c90,1020,fn_7100631c90,unknown,game/ai?,U
 0x710063208c,376,CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget,inferred,game/ai?,O
@@ -4536,7 +4536,7 @@ address,size,name,name_source,subsystem,status
 0x71006baf90,384,fn_71006baf90,unknown,game/ai?,O
 0x71006bb110,376,fn_71006bb110,unknown,game/ai?,O
 0x71006bb288,60,fn_71006bb288,unknown,game/ai?,O
-0x71006bb2c4,804,fn_71006bb2c4,unknown,game/ai?,U
+0x71006bb2c4,804,fn_71006bb2c4,unknown,game/ai?,m
 0x71006bb5e8,128,fn_71006bb5e8,unknown,game/ai?,O
 0x71006bb668,248,fn_71006bb668,unknown,game/ai?,O
 0x71006bb760,24,fn_71006bb760,unknown,game/ai?,O
@@ -5265,7 +5265,7 @@ address,size,name,name_source,subsystem,status
 0x71006d7800,132,fn_71006d7800,unknown,ai/behaviortree?,O
 0x71006d7884,92,fn_71006d7884,unknown,ai/behaviortree?,O
 0x71006d78e0,1184,fn_71006d78e0,unknown,ai/behaviortree?,U
-0x71006d7d80,504,fn_71006d7d80,unknown,ai/behaviortree?,U
+0x71006d7d80,504,fn_71006d7d80,unknown,ai/behaviortree?,m
 0x71006d7f78,276,fn_71006d7f78,unknown,ai/behaviortree?,U
 0x71006d808c,328,fn_71006d808c,unknown,ai/behaviortree?,O
 0x71006d81d4,164,fn_71006d81d4,unknown,ai/behaviortree?,O
@@ -6062,7 +6062,7 @@ address,size,name,name_source,subsystem,status
 0x71006fe35c,212,SetPoint2DFromSourceAndOffsetToOwner,inferred,unknown,O
 0x71006fe430,1124,fn_71006fe430,unknown,unknown,U
 0x71006fe894,320,fn_71006fe894,unknown,unknown,O
-0x71006fe9d4,684,fn_71006fe9d4,unknown,unknown,U
+0x71006fe9d4,684,fn_71006fe9d4,unknown,unknown,m
 0x71006fec80,988,fn_71006fec80,unknown,engine/reflection?,U
 0x71006ff05c,724,fn_71006ff05c,unknown,engine/reflection?,U
 0x71006ff330,780,fn_71006ff330,unknown,unknown,O

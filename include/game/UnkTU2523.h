@@ -51,3 +51,4 @@ void fn_7100d8865c(base::global::CRntVector<UnkEntry_b43a3>* self, const UnkEntr
 char* fn_7100d7820c(char* p0, u32 p1, u32 p2, u32 p3, u32 p4);
 // Defined in this unit and called from other units' files (placeholder name).
 UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
+extern void* g_unk_7101aa8e80[];

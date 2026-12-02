@@ -120,6 +120,7 @@ struct UnkNamedSubIds_l19a610 {
 };
 static_assert(__builtin_offsetof(UnkNamedSubIds_l19a610, sub_ids) == 0xd0, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* path) {
     UnkNamedSubIds_l19a610* owner = reinterpret_cast<UnkNamedSubIds_l19a610*>(self);
     UnkInlineString_l19a610 str;

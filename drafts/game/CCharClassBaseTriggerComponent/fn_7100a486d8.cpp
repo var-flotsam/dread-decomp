@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CAbilityEnergyWave.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -16,7 +17,6 @@
 #include "types.h"
 
 // The vtable of the contact collector below.
-extern void* g_unk_7101a22c60[];
 
 struct UnkLavaDropsShape_A2_b71 {
     u8 pad_0x0[0x8];

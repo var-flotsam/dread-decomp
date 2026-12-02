@@ -5,6 +5,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -18,7 +19,6 @@
 using base::global::CStrId;
 
 // The contact a shape test reports (vtable g_unk_7101a22c60): the point at +0xc.
-extern void* g_unk_7101a22c60[];
 
 struct UnkTriggerContact_la4c170 {
     void** vtable;

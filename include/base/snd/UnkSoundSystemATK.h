@@ -46,3 +46,4 @@ void fn_71000faac4(base::snd::UnkSoundSystemATK* self, s32 command, const void* 
 // unit this belongs to (99, the sound system's) is only the address range's. Defined in
 // src/base/snd/CSoundSystemATK.cpp.
 base::global::CFilePathStrId fn_71000f63b0(const base::global::CFilePathStrId& id);
+void CSoundSystemATK_PushCommandToSecondQueue(base::snd::UnkSoundSystemATK* sys, s32 command, const void* payload);

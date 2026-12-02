@@ -14,12 +14,8 @@ using base::snd::UnkSoundSystemATK;
 struct UnkSoundCommand;
 struct UnkSoundStart;
 
-void CSoundSystemATK_PushCommandToSecondQueue(UnkSoundSystemATK* sys, s32 command, const void* payload);
-void fn_71000f4414(void* sound);
 void fn_71000f43c0(void* sound);
 void fn_71000f44cc(void* self, void* target, UnkSoundCommand* command);
-bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b);
-extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
 
 template <class K>
 struct UnkPlayNode_l102d50 {

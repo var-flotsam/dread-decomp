@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -25,7 +26,6 @@ struct UnkBigFistKind_ovb0050 {
 };
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct UnkHitObj_l64b884 {
     virtual void vf_0x0();

@@ -6,6 +6,7 @@
 #include <nn/util/util_MathTypes.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -14,8 +15,6 @@ struct UnkOwner_710016fa84;
 void fn_710016fa84(UnkOwner_710016fa84* self, const base::math::CVector3D* up,
                    const base::math::CVector3D* rot, base::math::CVector3D* side,
                    base::math::CVector3D* fwd);
-
-extern void* g_unk_716e34c3d0;
 
 struct UnkVec2f_l17f988 {
     f32 x, y;

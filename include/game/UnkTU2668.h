@@ -13,3 +13,4 @@ void fn_710109c9e0();  // Pops the scratch array the last run pushed (and frees 
 extern UnkLuaScratchStack g_unk_7172a025a0 __attribute__((visibility("hidden")));
 extern lua_State* g_unk_7172a01d18;  // The game's Lua state.
 s32 fn_710109cef0(lua_State* L, s32 nargs, s32 nresults, s32 errfunc);
+bool fn_710109d390(void* name, void* arg, bool a, bool b);

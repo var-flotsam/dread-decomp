@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/UnkMatrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -12,8 +13,6 @@
 struct UnkAnimatedNode_ovb0138;
 struct UnkNodeOwner_ovb0138;
 UnkNodeOwner_ovb0138* fn_71002dbb7c(UnkAnimatedNode_ovb0138* self);
-
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 struct UnkLookAtPosControl_l2e681c;
 

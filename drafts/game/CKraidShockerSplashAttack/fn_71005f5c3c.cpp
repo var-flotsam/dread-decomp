@@ -13,6 +13,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -32,8 +33,6 @@ extern CStrId g_unk_71726f3018 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f3010 __attribute__((visibility("hidden")));
 // The splash node of the owner's model.
 extern char g_unk_710164a170[];
-
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 
 struct UnkRefl_fn_71005f5f1c;
 template <>

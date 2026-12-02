@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent.h"
 #include "game/CDroppableLifeComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"
@@ -47,7 +48,6 @@ struct UnkCharacterLife_b0050;
 struct UnkEntity_b0165;
 void* fn_7100362248(UnkEntity_b0165* entity);
 void* fn_710077368c(UnkEntity_b0165* entity);
-void* fn_7100ba4680(UnkEntity_b0165* entity);
 void* fn_710031caf8(UnkEntity_b0165* entity);
 
 struct UnkAiMgrTask_b0165 {

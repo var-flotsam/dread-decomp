@@ -42,6 +42,11 @@
 After `promote --write`: tools/equiv_test.py --write on the moved files that do not match (the verdict is what
 makes them count), then tools/decl_plan.py and tools/hub_migrate.py for declarations they copied, then
 tools/check.py --update as after any change of src/. A file one of those rejects goes back with `add --remove`.
+A batch: give promote every draft at once. The tree is read once and each draft costs its compiles and a rescan
+of the files it changed. The verdicts can come from one tools/equiv_test.py --prove-only --json run (--verdicts)
+when the --write run above follows: that run, the emulator test as well as the proofs, is what records them, and a
+moved function it does not record as `proved` goes back with `add --remove` (tools/check.py does not fail a
+NON_MATCHING(minor) function that has no row; it only counts it as not done).
 
 Usage:
   python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT] [--replace] [--remove]
@@ -344,15 +349,37 @@ def take_header(lines: list[str], line: int, name: str, header: str) -> list[str
     return out
 
 
-def take_headers(path: Path, rel: str) -> list[str]:
+def tree() -> dict[str, str]:
+    """The hand-written files of src/ and include/ (tools/decl_check.py's tree_files), read once per run and kept
+    up to date by put() as promote writes and removes files: each check of a draft's declarations reads it from
+    here, not from the disk again."""
+    if "tree" not in _state:
+        import decl_check
+        _state["tree"] = decl_check.tree_files(None)
+    return _state["tree"]
+
+
+def put(path: Path, text: str | None) -> None:
+    """Write (or, with None, remove) a file of src/, and keep tree() the same as the disk."""
+    rel = path.resolve().relative_to(ROOT).as_posix()
+    if text is None:
+        path.unlink()
+        tree().pop(rel, None)
+    else:
+        path.write_text(text, encoding="utf-8", newline="\n")
+        tree()[rel] = text
+
+
+def take_headers(path: Path, rel: str, before=None) -> list[str]:
     """For each declaration in the file of a symbol that a header under include/ declares: include the header
     and drop the declaration, one at a time, keeping an edit only when every function of the file compiles as
-    before. Returns the symbols now taken from headers; the others are left for file_problems to name."""
+    before (`before`: compiled() of the file as it is now, when the caller has it). Returns the symbols now taken
+    from headers; the others are left for file_problems to name."""
     import decl_check
     taken: list[str] = []
     tried: set[str] = set()
     while True:
-        todo = [c for c in decl_check.header_copies({rel}) if c[2] not in tried]
+        todo = [c for c in decl_check.header_copies({rel}, tree()) if c[2] not in tried]
         if not todo:
             return taken
         _, line, name, header = todo[0]
@@ -361,12 +388,13 @@ def take_headers(path: Path, rel: str) -> list[str]:
         new = take_header(old.split("\n"), line, name, header)
         if new is None:
             continue
-        before = compiled(functions(path))
-        path.write_text("\n".join(new), encoding="utf-8", newline="\n")
+        if before is None:   # the file as it was before any edit: every kept edit compiles to the same
+            before = compiled(functions(path))
+        put(path, "\n".join(new))
         if compiled(functions(path)) == before:
             taken.append(name)
         else:
-            path.write_text(old, encoding="utf-8", newline="\n")
+            put(path, old)
 
 
 def cmd_promote(args) -> int:
@@ -375,11 +403,9 @@ def cmd_promote(args) -> int:
     chosen = selected(rows, args.files, None)
     if not chosen:
         raise SystemExit("drafts: name the drafts to move")
-    # 1. what each file's functions are now
-    state = {}
-    for r in chosen:
-        found = functions(ROOT / r["file"])
-        state[r["file"]] = found
+    # 1. what each file's functions are now (each compile its own process: in parallel, as grade does)
+    with ThreadPoolExecutor(args.jobs) as pool:
+        state = dict(zip((r["file"] for r in chosen), pool.map(lambda r: functions(ROOT / r["file"]), chosen)))
     loose = args.functional
     need = [ROOT / f for f, found in state.items() if not isinstance(found, str)
             and (loose or all(x["difference"] in ("match", REGISTERS) for x in found))
@@ -425,7 +451,7 @@ def cmd_promote(args) -> int:
                    for x in found if judged.get(x["address"], ("",))[0] == "behaves"}
         text, missing = annotate(text, [x["name"] for x in found if x["difference"] != "match"], behaves)
         dst.parent.mkdir(parents=True, exist_ok=True)
-        dst.write_text(text, encoding="utf-8", newline="\n")
+        put(dst, text)
         why, taken = None, []
         again = functions(dst)
         if missing:
@@ -435,18 +461,20 @@ def cmd_promote(args) -> int:
         elif compiled(again) != compiled(found):
             why = "compiles to other code in src/"
         else:
-            taken = take_headers(dst, rel)
-            problems = decl_check.file_problems({rel})
+            taken = take_headers(dst, rel, compiled(again))
+            problems = decl_check.file_problems({rel}, tree())
             if problems:
                 why = f"{len(problems)} declaration problem{'s' if len(problems) > 1 else ''}: " + short(problems[0], 260)
         if why:
-            dst.unlink()
+            put(dst, None)
             held.append((r, why))
         elif args.write:
             src.unlink()
             rows.remove(r)
             moved.append((r, rel, taken))
         else:
+            # a dry run takes the copy off the disk but keeps it in tree(): the drafts after it have their
+            # declarations checked beside it, as --write checks them
             dst.unlink()
             moved.append((r, rel, taken))
         for d in (dst.parent, src.parent):
@@ -903,6 +931,7 @@ def main() -> int:
                         "must be of the files as they are now")
     p.add_argument("--functional", action="store_true",
                    help="also move functions of any difference that tools/equiv_test.py --any-kind says behave")
+    p.add_argument("--jobs", type=int, default=8, help="compiles at once when the drafts are first graded")
     b = sub.add_parser("absorb", help="retire drafts whose function another source of src/ now defines (no dump)")
     b.add_argument("files", nargs="+", type=Path, help="the drafts (their files under drafts/)")
     b.add_argument("--into", type=Path, required=True, help="the source of src/ that defines their functions now")

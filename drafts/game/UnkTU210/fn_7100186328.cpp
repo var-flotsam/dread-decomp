@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -12,8 +13,6 @@ using base::math::CVector3D;
 struct UnkOwner_710016fa84;
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd);
-
-extern void* g_unk_716e34c3d0;
 
 struct UnkColor_l186328 {
     f32 r, g, b, a;

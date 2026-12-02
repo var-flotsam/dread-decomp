@@ -7,6 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/CCharClassEventScenarioComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -18,7 +19,6 @@
 using base::global::CStrId;
 
 struct UnkScenarioIdList_ovb0097;
-void fn_71007e572c(UnkScenarioIdList_ovb0097* self, u32 n);
 void fn_71004db7f8();
 
 inline const CStrId& TrackedId_l0fe740() {

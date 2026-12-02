@@ -11,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassIgnoreCantFallTrack.h"
@@ -20,7 +21,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 UnkVec3f fn_71010fc154(base::reflection::ReflectedObject* component);
 UnkVec3f fn_71010fc1f4(base::reflection::ReflectedObject* component);
 struct UnkLayered_58e24;

@@ -1,9 +1,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
+#include "base/file/IDevice.h"
 
 using base::global::CStrId;
 
-extern CStrId g_unk_7101d592c8;
 
 struct UnkRegistryString_b0248 {
     u8 pad_0x0[0x30];
@@ -72,6 +72,7 @@ struct UnkRegistry_b0248 {
     }
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100087ddc(UnkRegistry_b0248* self, const UnkRegistryKey_b0248* key) {
     UnkRegistryHandler_b0248** slot = self->Slot(&key->id);
     if (!slot || !*slot)

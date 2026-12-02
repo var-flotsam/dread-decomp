@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkTU437.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -67,7 +68,6 @@ struct UnkGrappleCollider_ovb0047 {
 
 void fn_7100ac7db8(UnkGrappleBeamHit_ovb0047* self, ReflectedObject* tiles, void* a, void* b,
                    UnkGrappleHitData_ovb0047* hit);
-ReflectedObject* fn_710034dd54(void* object);
 void fn_710081c220(UnkGrappleBeamHit_ovb0047* self, UnkGrappleHitData_ovb0047* hit, ReflectedObject* point);
 
 // A random value in [min, max] from rand()'s 15 bits.

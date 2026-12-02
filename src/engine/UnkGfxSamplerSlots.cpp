@@ -55,7 +55,6 @@ extern s32 g_unk_716e2a76e0;   // the first sampler id (the reserved ones come b
 extern u8 g_unk_716e2a76b8[];  // the sampler pool
 
 void* fn_7100153de0();
-void fn_71001604e0(void* builder, s32 format);
 // Allocates `size` bytes of a heap at an alignment, copying the old block's bytes when there is one.
 // Reserves `size` bytes of a pool at the given alignment; returns their offset (declared without
 // its result in src/game_s7/fn_71001587f0.cpp).

@@ -16,7 +16,6 @@
 
 using base::global::CRntString;
 
-extern u8 g_unk_7108b6b3c0[] __attribute__((visibility("hidden")));
 // nn::atk (library): adds a loaded block of `size` bytes.
 void fn_71012091dc(void* self, void* data, u64 size);
 

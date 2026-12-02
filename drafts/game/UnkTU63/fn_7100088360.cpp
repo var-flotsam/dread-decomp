@@ -103,6 +103,7 @@ struct UnkRegistryKey_b0248 {
 };
 
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100088360(UnkRegistry_0x70* registry, const UnkStrPair_0x10* key_, u32 kind, bool recursive, bool flag,
                    void* out_) {
     auto* self = reinterpret_cast<UnkRegistry_b0248*>(registry);

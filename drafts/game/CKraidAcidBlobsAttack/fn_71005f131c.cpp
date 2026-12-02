@@ -16,6 +16,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -100,7 +101,6 @@ struct alignas(8) UnkAcidBlobType_l5f131c {
 
 u64 CCharClassKraidAcidBlobsAttack_GetLaunchPattern(UnkAcidBlobsPattern_b45a2* self, u32 row, u32 column);
 UnkAcidBlobMovement_l5f131c* fn_71005f190c(UnkActor* actor);  // the blob's "MOVEMENT" component
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 void fn_7100604cb8(UnkAcidBlobMovement_l5f131c* movement);
 
 extern char g_unk_710164a130[];  // the model point the blobs leave from

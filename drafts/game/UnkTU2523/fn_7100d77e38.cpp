@@ -4,12 +4,12 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU604.h"
 #include "game/UnkTU63.h"
 #include "types.h"
 
 char* fn_7100231cf8(char* p0, char* p1);
-extern void* g_unk_7101aa8e80[];
 
 struct UnkEntityInit {
     void** vtable;

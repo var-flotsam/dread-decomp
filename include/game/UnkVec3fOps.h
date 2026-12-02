@@ -64,3 +64,4 @@ inline f32 InvLengthEps(const UnkVec3f& v) {
 inline UnkVec3f Normalized(const UnkVec3f& v) {
     return v * InvLengthEps(v);
 }
+UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);

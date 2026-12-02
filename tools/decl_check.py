@@ -97,7 +97,47 @@ GENERATED = ("src/reflection/", "src/reflection_types/", "src/reflection_statics
 SUFFIXES = (".cpp", ".cc", ".cxx", ".h", ".hpp")
 
 
-def symbol_pattern() -> re.Pattern:
+PLACEHOLDER = re.compile(r"(?:fn|g_unk)_[0-9a-f]{10}")
+WORD = re.compile(r"\b\w+")
+
+
+class SymbolPattern:
+    """What the regular expression `(?:fn|g_unk)_[0-9a-f]{10}|\\bname1\\b|\\bname2\\b|...` matches, with search,
+    fullmatch and findall as re.Pattern has them, found by looking each word up in a set. The alternation was
+    tried name by name at every position of every file: some 1,800 names made tools/decl_check.py's scan of the
+    tree take minutes (and tools/drafts.py promote, which scans it for every draft, hours). A name of word
+    characters matches `\\bname\\b` at a position exactly when the word that starts there is that name, so the
+    two agree; where both a placeholder and a name start at one position the placeholder wins, as it did as the
+    alternation's first branch."""
+
+    def __init__(self, chosen):
+        self.names = frozenset(chosen)
+        odd = [n for n in self.names if not re.fullmatch(r"\w+", n)]
+        if odd:
+            raise ValueError(f"decl_check: a tracked name that is not one word: {odd[0]!r}")
+
+    def search(self, text: str, pos: int = 0):
+        first = PLACEHOLDER.search(text, pos)
+        stop = first.start() if first else len(text)
+        for m in WORD.finditer(text, pos):   # \w+ is greedy: each match is a whole word
+            if m.start() >= stop:
+                break
+            if m.group(0) in self.names:
+                return m
+        return first
+
+    def fullmatch(self, text: str):
+        return PLACEHOLDER.fullmatch(text) or (WORD.fullmatch(text) if text in self.names else None)
+
+    def findall(self, text: str) -> list[str]:
+        out, pos = [], 0
+        while (m := self.search(text, pos)) is not None:
+            out.append(m.group(0))
+            pos = m.end()
+        return out
+
+
+def symbol_pattern() -> SymbolPattern:
     """The names this tool tracks: fn_/g_unk_ placeholders, the free functions data/names.csv has given a
     name (tools/rename.py) and the globals data/global_names.csv names (tools/rename_global.py), so a renamed
     function or global keeps its one declaration under the same ratchet."""
@@ -105,7 +145,7 @@ def symbol_pattern() -> re.Pattern:
     from dread import global_names, names
     chosen = sorted({n for r in names.read() for q, n in [names.split(r["name"])] if not q}
                     | {names.split(r["name"])[1] for r in global_names.read()})
-    return re.compile("|".join([r"(?:fn|g_unk)_[0-9a-f]{10}"] + [rf"\b{re.escape(n)}\b" for n in chosen]))
+    return SymbolPattern(chosen)
 
 
 SYMBOL = symbol_pattern()
@@ -455,12 +495,24 @@ def scan(text: str, path: str) -> list[Decl]:
     return out
 
 
+_SCANNED: dict[tuple, list[Decl]] = {}   # (path, text) -> scan(); ("definitions", path, text) -> definitions()
+
+
+def scanned(text: str, path: str) -> list[Decl]:
+    """scan(), remembered by the file's path and text: a process that builds a Report again after changing a
+    file or two (tools/drafts.py promote, once or more per draft) scans only those again. Nothing changes a Decl."""
+    key = (path, text)
+    if key not in _SCANNED:
+        _SCANNED[key] = scan(text, path)
+    return _SCANNED[key]
+
+
 class Report:
     def __init__(self, files: dict[str, str]):
         self.files = len(files)
         self.decls: dict[str, list[Decl]] = defaultdict(list)
         for path, text in files.items():
-            for d in scan(text, path):
+            for d in scanned(text, path):
                 self.decls[d.name].append(d)
         self.paths = {n: sorted({d.path for d in ds}) for n, ds in self.decls.items()}
         self.sigs = {n: sorted({d.signature for d in ds}) for n, ds in self.decls.items()}
@@ -760,7 +812,10 @@ def file_problems(files: set[str], tree: dict[str, str] | None = None) -> list[s
     defined = {}
     for path, text in tree.items():
         if not path.startswith("include/") and "fn_" in text:
-            for d in definitions(text, path):
+            key = ("definitions", path, text)
+            if key not in _SCANNED:
+                _SCANNED[key] = definitions(text, path)
+            for d in _SCANNED[key]:
                 defined[d.name] = d
     out = []
     for name, ds in sorted(r.decls.items()):

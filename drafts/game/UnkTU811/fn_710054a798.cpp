@@ -10,13 +10,13 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
 #include "game/UnkVec3Bits.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "types.h"
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct UnkPlayerPart_b62a3 {
     u8 pad_0x0[0x178];

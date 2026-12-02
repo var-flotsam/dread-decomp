@@ -19,7 +19,6 @@
 using base::global::CStrId;
 
 struct UnkList_ovb0059;
-void CList_SelectItemById(UnkList_ovb0059* self, const CStrId* id);
 
 // A GUI::CList as this function uses it.
 struct UnkButtonList_l1bf744 {

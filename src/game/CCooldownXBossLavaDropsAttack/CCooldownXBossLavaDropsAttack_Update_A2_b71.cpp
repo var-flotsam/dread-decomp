@@ -11,6 +11,7 @@
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkTU2689.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "types.h"
 
@@ -23,7 +24,6 @@ struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct UnkLavaDropsShape_A2_b71;
 

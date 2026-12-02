@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/UnkCloneHelpers.h"
+#include "base/global/CRntVector.h"
 #include "types.h"
 
 struct UnkVersionEntry;
@@ -23,3 +24,4 @@ bool CType_AssignOrConvertValue(const base::reflection::CType* type, base::refle
 bool fn_710009d760(const base::reflection::ReflectedObject* obj, const base::reflection::CType* type);
 // The value a typed reference holds, as a reflected value.
 bool CType_AreValuesEqual(const char* type, base::reflection::UnkTypedRef* dst, const base::reflection::UnkTypedRef* src);
+void CType_AppendParentType(const base::reflection::CType* self, base::global::CRntVector<const base::reflection::CType*>* out);

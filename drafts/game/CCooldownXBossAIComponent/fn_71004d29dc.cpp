@@ -10,6 +10,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTU365.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -21,7 +22,6 @@ struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 
 struct UnkPlayerMovementCache;
-void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 
 struct UnkLavaDropsShape_A2_b71;
 bool fn_7100d57ca0(UnkLavaDropsShape_A2_b71* self, void* body, void* other, void* out, u32 flags);

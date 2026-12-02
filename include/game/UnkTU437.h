@@ -4,6 +4,7 @@
 // 0x710033fe10-0x710035962c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
+#include "base/reflection/CClass.h"
 #include "types.h"
 
 struct UnkAimComponent_34f8dc;
@@ -25,3 +26,4 @@ bool fn_7100354b34(UnkAimFilter* self, const UnkAimTarget* target);  // Whether 
 base::UnkRefPtrMember fn_7100353be8(void* self);  // Returned in memory (x8): a counted reference.
 void fn_710034f54c(void* object, u32 id, UnkBeamVec_ovb0138* dir);
 bool fn_710034f8dc(UnkAimComponent_34f8dc* self);
+base::reflection::ReflectedObject* fn_710034dd54(void* object);

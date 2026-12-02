@@ -140,7 +140,6 @@ struct UnkDoorMachine_b0251 {
 struct UnkDoorLock;
 // The door itself, for the callers that only pass it on.
 struct UnkDoor_b0251;
-void fn_71008d1944(UnkDoor_b0251* self, bool on);
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;

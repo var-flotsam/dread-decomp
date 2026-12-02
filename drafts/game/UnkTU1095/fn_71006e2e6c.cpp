@@ -13,7 +13,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
 bool fn_71006e2b9c(void* self);
 
 struct UnkXParasiteAI_l6e2e6c : base::reflection::ReflectedObject {

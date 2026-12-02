@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityGhostAura.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
@@ -49,7 +50,6 @@ void fn_7100864374(UnkCollisionContainer_l864374* self, u32 mask,
 
 // The records fn_7100864374 fills, shared.
 extern base::global::CRntVector<UnkCollisionRecord_l864374*> g_unk_717274ac30;
-extern void* g_unk_7101a22c60[];
 
 // A box in the plane.
 struct UnkBox_la47f08 {

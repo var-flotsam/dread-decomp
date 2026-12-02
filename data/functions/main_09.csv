@@ -1729,7 +1729,7 @@ address,size,name,name_source,subsystem,status
 0x710095177c,28,fn_710095177c,unknown,game/components?,O
 0x7100951798,68,fn_7100951798,unknown,game/components?,O
 0x71009517dc,252,fn_71009517dc,unknown,game/components?,O
-0x71009518d8,796,fn_71009518d8,unknown,game/components?,U
+0x71009518d8,796,fn_71009518d8,unknown,game/components?,m
 0x7100951bf4,812,fn_7100951bf4,unknown,game/components?,U
 0x7100951f20,32,fn_7100951f20,unknown,game/components?,O
 0x7100951f40,1864,fn_7100951f40,unknown,game/components?,U
@@ -2928,7 +2928,7 @@ address,size,name,name_source,subsystem,status
 0x710099db00,1048,fn_710099db00,unknown,game/player?,O
 0x710099df18,2044,fn_710099df18,unknown,game/player?,U
 0x710099e714,876,fn_710099e714,unknown,game/player?,U
-0x710099ea80,928,fn_710099ea80,unknown,game/player?,U
+0x710099ea80,928,fn_710099ea80,unknown,game/player?,m
 0x710099ee20,696,fn_710099ee20,unknown,game/player?,U
 0x710099f0d8,28,fn_710099f0d8,unknown,game/player?,O
 0x710099f0f4,4,operator.delete,symbol,game/player?,O
@@ -4187,7 +4187,7 @@ address,size,name,name_source,subsystem,status
 0x71009d9ebc,388,CRumbleComponent::refl_InitClass,reflection,game/components,O
 0x71009da040,104,CRumbleComponent_MarkRumbleStopped,inferred,game/components?,O
 0x71009da0a8,104,fn_71009da0a8,unknown,game/components?,O
-0x71009da110,292,fn_71009da110,unknown,game/components?,U
+0x71009da110,292,fn_71009da110,unknown,game/components?,m
 0x71009da234,304,fn_71009da234,unknown,game/components?,U
 0x71009da364,548,CRumbleComponent_UpdateRumblePositions,inferred,game/components?,O
 0x71009da588,684,fn_71009da588,unknown,game/components?,U

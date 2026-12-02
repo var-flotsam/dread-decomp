@@ -108,7 +108,7 @@ address,size,name,name_source,subsystem,status
 0x7100a06334,308,fn_7100a06334,unknown,game/components?,O
 0x7100a06468,4,fn_7100a06468,unknown,game/components?,O
 0x7100a0646c,88,fn_7100a0646c,unknown,game/components?,O
-0x7100a064c4,520,fn_7100a064c4,unknown,game/components?,U
+0x7100a064c4,520,fn_7100a064c4,unknown,game/components?,m
 0x7100a066cc,28,fn_7100a066cc,unknown,game/components?,O
 0x7100a066e8,132,fn_7100a066e8,unknown,game/components?,O
 0x7100a0676c,8,CReturnAreaSmartObjectComponent::refl_Equals,reflection,game/components,O
@@ -316,7 +316,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0ea10,60,fn_7100a0ea10,unknown,game/components?,O
 0x7100a0ea4c,4,fn_7100a0ea4c,unknown,game/components?,O
 0x7100a0ea50,4,operator.delete,symbol,game/components?,O
-0x7100a0ea54,208,fn_7100a0ea54,unknown,game/components?,U
+0x7100a0ea54,208,fn_7100a0ea54,unknown,game/components?,m
 0x7100a0eb24,132,fn_7100a0eb24,unknown,game/components?,O
 0x7100a0eba8,60,fn_7100a0eba8,unknown,game/components?,O
 0x7100a0ebe4,16,fn_7100a0ebe4,unknown,game/components?,O
@@ -2772,7 +2772,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6ebc0,400,fn_7100a6ebc0,unknown,audio?,U
 0x7100a6ed50,508,fn_7100a6ed50,unknown,unknown,O
 0x7100a6ef4c,2980,fn_7100a6ef4c,unknown,unknown,U
-0x7100a6faf0,852,fn_7100a6faf0,unknown,unknown,U
+0x7100a6faf0,852,fn_7100a6faf0,unknown,unknown,m
 0x7100a6fe44,680,fn_7100a6fe44,unknown,unknown,U
 0x7100a700ec,196,fn_7100a700ec,unknown,game/components?,O
 0x7100a701b0,24,fn_7100a701b0,unknown,game/components?,O
@@ -3458,7 +3458,7 @@ address,size,name,name_source,subsystem,status
 0x7100a8a1dc,4,fn_7100a8a1dc,unknown,game/components?,O
 0x7100a8a1e0,8,fn_7100a8a1e0,unknown,game/components?,O
 0x7100a8a1e8,4,fn_7100a8a1e8,unknown,game/components?,O
-0x7100a8a1ec,588,fn_7100a8a1ec,unknown,game/components?,U
+0x7100a8a1ec,588,fn_7100a8a1ec,unknown,game/components?,m
 0x7100a8a438,568,CSaveStationUsableComponent_TickStartLevelMusicWait,inferred,game/components?,O
 0x7100a8a670,1148,fn_7100a8a670,unknown,game/components?,U
 0x7100a8aaec,40,fn_7100a8aaec,unknown,game/components?,O

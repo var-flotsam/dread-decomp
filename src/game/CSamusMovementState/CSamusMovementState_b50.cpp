@@ -9,12 +9,12 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAbility.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkTU1501.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
 struct UnkAbilitySet;
-bool fn_71009e1310(void* self);
 
 struct UnkSamusFlags_b50a5 {
     u8 unk_0x0[0x360];

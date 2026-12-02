@@ -6,6 +6,7 @@
 #include "base/snd/UnkSoundSystemATK.h"
 #include "types.h"
 
+struct UnkSoundStart;
 struct UnkInterp_7100105f94;
 struct UnkListener_7100105f94;
 struct UnkAtkHeap;
@@ -33,3 +34,7 @@ void fn_71000fd1d4(void* member, const u32* mask, f32 fade);
 void fn_71000fea74(void* member, u32 mask, f32 fade);
 // Defined in this unit and called from other units' files (placeholder name).
 void fn_71000fbce0(base::snd::UnkSoundSystemATK* self, bool on, const s32* mask);
+void fn_71000f4414(void* sound);
+bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b);
+extern u8 g_unk_7108b6b3c0[] __attribute__((visibility("hidden")));
+extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
