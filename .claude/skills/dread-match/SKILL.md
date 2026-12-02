@@ -75,11 +75,12 @@ What the last `KIND` line says decides where the function goes.
    - `python tools/permute.py --version 2.1.0 <file.cpp>:<addr> --write` tries source reorderings for a
      couple of minutes of CPU. About one in nine becomes a match; read what it changed.
    - Still `registers` or `order`: put `// NON_MATCHING(minor): <what differs>` above the definition and run
-     `python tools/equiv_test.py --version 2.1.0 <file.cpp> --write`. A consistent register renaming is proved
-     without running anything; anything else is tested. A `pass` makes it *verified equivalent*:
-     it stays in `src/` and counts as done (the row in `data/equivalence.csv` is the proof; `check.py` fails
-     it when the code changes).
-2. **Anything else, or no `pass`:** it does not count, and it is a draft, not a source of `src/` (owner,
+     `python tools/equiv_test.py --version 2.1.0 <file.cpp> --write`. It tries two proofs, the
+     register-renaming walk and the symbolic proof, then runs the emulator test as a cross-check. Only
+     `proved` makes it *verified equivalent* (owner, 2026-12-01): it stays in `src/` and counts as done (the
+     row in `data/equivalence.csv` names the proof; `check.py` fails it when the code changes). `tested` (the
+     emulator test passed, no proof held) is tier 3 and does not count.
+2. **Anything else, or no `proved`:** it does not count, and it is a draft, not a source of `src/` (owner,
    2026-11-13). There is no exception for a function the port needs while the port is on hold (owner,
    2026-11-17; `CLAUDE.md`, "Purpose and completion").
    A draft:

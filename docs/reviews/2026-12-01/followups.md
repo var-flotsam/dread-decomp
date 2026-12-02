@@ -17,7 +17,7 @@ when the list is empty.
 | G1, read 8,017 reflection functions by text | Not adopted. Text alone failed a strict read 11 of 20 (#738): the placeholders sit in member types and inline helpers. The strict rule of `tools/refl_families.py` (#745, #775, #784) stays; under it `reflection-declared` holds about 4,172 functions and has no passing read yet |
 | The merge queue, the admin bypass | Neither changes (owner, 2026-12-01): the repository stays on the user account, where GitHub offers no merge queue, and the ruleset keeps its admin bypass. Merging is by the procedure in item 5 below |
 | Session start cost (token-cost plan) | Owner, 2026-12-01: `CLAUDE.md` drops its command list (`docs/commands.md` is the index) and the expired rule-freeze line; `.claude/settings.json` turns off the claude.ai connectors and the plugins this project does not use (`claude-code-setup`, `claude-security`, `desktop-commander`). Skills and plugins synced from claude.ai can only be turned off per checkout, in the untracked `.claude/settings.local.json` (`syncClaudeAiSkills`, `syncClaudeAiPlugins`). The token-cost plan's own work (a corrected `usage.py`, a lean worker definition) is another session's pull request |
-| Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. Not applied yet: after round 5's fixes land, one job raises the rules version, re-judges every row and promotes the proved drafts. Until then no draft is promoted to tier 2 on a new verdict. Rehashing digests (#798) is unaffected: it judges nothing |
+| Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. **Applied in #PRNUM (2026-12-02):** verdicts `proved` (detail names `walk` or `symbolic`) and `tested` replace `pass`; both proofs run by default, with the emulator test as a cross-check that a proof never overrides; rules version 6, every row re-judged. Promoting the proved drafts is the next job (B4, item 7). Rehashing digests (#798) is unaffected: it judges nothing |
 
 ## Order of work
 
@@ -59,9 +59,13 @@ when the list is empty.
    swapped and proved; (b) in both proofs the self-reference check sees only the address an `adr`/`adrp`
    names, not one computed from it. It checked all 145,813 relocated pointers (none points into a function's
    interior) and 40 instruction-table entries. Its verdict: the walk can grant tier 2 now, with its
-   assumption restated; the symbolic proof after fix (a). The fix is in progress on
-   `claude/v2f-proof-round5`. The tier policy is decided ("Decided" above); nothing has been promoted or
-   re-judged with the symbolic proof yet. V3 is not started.
+   assumption restated; the symbolic proof after fix (a). **V2 is done.** #851 closed round 5's two breaks
+   (post-index structure accesses; addresses computed from an `adr`/`adrp`). Round 6 found a near address
+   stored to memory and loaded back, and recursion through the function's own entry; #852 refuses both,
+   fixed `ret_used` on cycles as a least fixed point, and stated the remaining assumptions. Round 7 found a
+   result read by a virtual caller lost through a group answer; #854 applies the indirect-target floor across
+   the group and added `abi_facts.py --check-result-used`. Both proofs held in round 7, and the tier policy
+   is applied (#PRNUM). What remains is V3.
 3. **S3.** Add `tools/equiv_test.py`, `tools/ref_check.py`, `data/equivalence.csv` and `data/global_names.csv`
    to `DECOMP_PATHS`, and `--no-renames` in both workflows, with a test that derives `check.py`'s import
    closure. The same rename blind spot is in `fakematch.py --base`: a file moved out of `drafts/` is skipped
@@ -103,7 +107,8 @@ when the list is empty.
    byte-matching drafts held on a declaration reached `src/` as `O` (0x7100125a64, 0x7100662110,
    0x7100741aa8, 0x7100d36688) through one declaration or one layout each; 0x7100494c9c stays held (as the
    `bool` its caller shows it returns, it does not match). 47 drafts were repaired by spelling only, so the
-   drafts that do not build went from 83 to 36. B4 waits on the tier policy being applied (item 2).
+   drafts that do not build went from 83 to 36. B4 can start: the tier policy is applied (#PRNUM), so a
+   draft `tools/equiv_test.py` records as `proved` may be promoted (`drafts.py promote` now asks for `proved`).
 8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the
    speed plan's
    measurement table (A).
