@@ -117,7 +117,7 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
 
     bool known = false;
     if (self->id.data != &g_string_pool->empty && self->table_count) {
-        u32 h = (self->id.data->hash[0] ^ self->id.data->hash[1]) % self->bucket_count;
+        u32 h = self->id.data->Hash() % self->bucket_count;
         UnkAccessNode_la6e354** slot = &self->buckets[h];
         if (slot) {
             for (UnkAccessNode_la6e354* n = *slot; n; n = n->next) {

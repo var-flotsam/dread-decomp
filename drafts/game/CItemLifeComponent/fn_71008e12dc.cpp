@@ -200,7 +200,7 @@ struct UnkTextStrId_l8e12dc {
     }
     const char* Text() const {
         ++data->reads;
-        return data->text ? data->text : g_empty_text;
+        return data->string.data ? data->string.data : g_empty_text;
     }
 };
 

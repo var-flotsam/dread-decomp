@@ -95,14 +95,14 @@ static inline UnkReaderContext_l0f17c8* ContextAt(UnkTypedRefWriter* self, u32 i
 // A reflected value that owns what it holds.
 struct UnkOwnedValue_l0f17c8 : UnkReflValue {
     UnkOwnedValue_l0f17c8() {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = 2;
-        field_0x14 = 1;
+        by_reference = 1;
     }
     // A copy of `other`'s value, or a reference to it.
     UnkOwnedValue_l0f17c8(const UnkReflValue& other, u32 by_ref) {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = other.kind;
         fn_71000a18d4(this, Type(other), other.type ? Address(other) : nullptr, by_ref);
@@ -110,7 +110,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
     // A reference to `value`, typed by its reflected type.
     template <class T>
     explicit UnkOwnedValue_l0f17c8(T& value) {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = 2;
         fn_71000a18d4(this, base::reflection::ValueType<T>(), &value, true);
@@ -119,7 +119,7 @@ struct UnkOwnedValue_l0f17c8 : UnkReflValue {
     ~UnkOwnedValue_l0f17c8() { fn_71000a1c60(this); }
 
     static const CType* Type(const UnkReflValue& v) { return reinterpret_cast<const CType*>(v.type); }
-    // Where the value's data is: inline when it fits in 8 bytes, else through field_0x0.
+    // Where the value's data is: inline when it fits in 8 bytes, else through data.
     static const void* Address(const UnkReflValue& v) {
         return (v.by_reference == 1 || Type(v)->m_size > 8) ? v.data : &v;
     }

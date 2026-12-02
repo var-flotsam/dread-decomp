@@ -18,14 +18,14 @@ using base::reflection::UnkReflValue;
 // A property's value: a reflected value that owns what it holds.
 struct UnkPropertyValue_af0030 : UnkReflValue {
     UnkPropertyValue_af0030(const UnkPropertyValue_af0030& other) {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = other.kind;
         const void* value;
         if (!other.type)
             value = nullptr;
-        else if (other.field_0x14 == 1 || *reinterpret_cast<const u64*>(other.type + 0x18) > 8)
-            value = other.field_0x0;
+        else if (other.by_reference == 1 || *reinterpret_cast<const u64*>(other.type + 0x18) > 8)
+            value = other.data;
         else
             value = &other;
         fn_71000a18d4(this, reinterpret_cast<const CType*>(other.type), value, false);

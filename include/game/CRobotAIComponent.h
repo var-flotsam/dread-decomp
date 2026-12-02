@@ -6,4 +6,8 @@
 #include "types.h"
 
 struct UnkAutsharpAIBase_b47;
+struct UnkRobotAIComponent;
 void fn_7100661914(UnkAutsharpAIBase_b47* self);  // A thunk to the base AI component's destructor (fn_7100369380).
+// The base step (fn_710110cca4 with `arg`), then, while the owner's life component is a CCharClassLifeComponent
+// with an empty id for the owner, the character class's track and the owner's timeline id are set.
+void fn_7100662110(UnkRobotAIComponent* self, void* arg);

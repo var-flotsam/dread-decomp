@@ -76,7 +76,7 @@ __attribute__((visibility("hidden"))) extern const char g_unk_71016478c8[];
 
 static inline u32 IdHash(const StringPoolEntry* data) {
     const StringPoolEntry* s = static_cast<const StringPoolEntry*>(data);
-    return s->hash[0] ^ s->hash[1];
+    return s->Hash();
 }
 
 // Links a node for `key`'s path and `resource` into `map`.

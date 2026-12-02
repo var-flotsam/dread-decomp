@@ -60,7 +60,7 @@ static inline void Keep(UnkPathName_ld9b3e0& name, const char* from, u32 length)
 
 CFilePathStrId fn_7100d9b3e0(const CStrId& id) {
     ++id.data->reads;
-    UnkPathName_ld9b3e0 path = Replaced(Replaced(Lowered(id.data->text), '\\', '/'), '/', '#');
+    UnkPathName_ld9b3e0 path = Replaced(Replaced(Lowered(id.data->string.data), '\\', '/'), '/', '#');
     s32 dot = CRntString_FindLastChar(path.Str(), '.', -1);
     if (dot > 0)
         Keep(path, path.Str()->data, dot);

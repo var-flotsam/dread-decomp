@@ -198,8 +198,8 @@ UnkResolvedValue fn_7100ad8238(const UnkTypedRef* object, void* a, u32 b) {
                     return UnkResolvedValue(v, (u64)field, *object);
                 UnkTypedRef inner;
                 inner.type = reinterpret_cast<const CType*>(v.type);
-                inner.ptr = v.field_0x14 == 1 || reinterpret_cast<const UnkSizedType_ad8238*>(v.type)->size > 8
-                                ? v.field_0x0
+                inner.ptr = v.by_reference == 1 || reinterpret_cast<const UnkSizedType_ad8238*>(v.type)->size > 8
+                                ? v.data
                                 : &v;
                 return fn_7100ad7db8(&inner, a, b + 1);
             }

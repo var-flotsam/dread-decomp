@@ -275,8 +275,8 @@ refresh_track:
     UnkTrackQuery query = {fn_7100cf6ef8(), nullptr, -1.0f};
     if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         fn_710117b08c(animation, &query);
-        if (query.result && query.result->sources.data != &g_string_pool->empty)
+        if (query.result && static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty)
             CAnimationComponent_IsPlayingActionNameContaining(reinterpret_cast<UnkStruct_710117af10*>(animation),
-                          reinterpret_cast<UnkCls_710117af10**>(&query.result->sources), false);
+                          reinterpret_cast<UnkCls_710117af10**>(&static_cast<UnkTrackRecord*>(query.result)->sAction), false);
     }
 }
