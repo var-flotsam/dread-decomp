@@ -42,7 +42,9 @@ inline void ApplyAspectCorrection(UnkMatrix44* view) {
     *view = fn_71000127c8(fn_7100079138(1.0f, fn_7100132fb0(), 1.0f), *view);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(major): Operations differ from the original. Since equiv_test rules 8 the --any-kind test no longer
+// tells it from a mutant whose loop bound writes one float past the 16-float local, into a local the original fills
+// before reading it, so it holds no current verdict. Owes a match.
 bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha) {
     UnkGfx_l1d48cc* self = reinterpret_cast<UnkGfx_l1d48cc*>(target);
     self->field_0x3183650 = -1;
