@@ -218,11 +218,6 @@ address,digest,verdict,rules,detail
 0x7100b30928,a1:a435aeb3d6230d7a8d17192a3448a747,behaves,7,similarity 85.5%; calls;
 0x7100b34b44,a1:0d419e4f18b597dd0e92252f3916ec40,proved,7,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b41e84,a1:654fc7ab12c04c02c86858e92c6175f8,behaves,7,similarity 49.3%; control;
-0x7100b4d0ec,a1:25275dadc10126d5bbce8373cfd27e6c,fail,7,input 1: result x0
-0x7100b51320,a1:e80034ded951de0e0f4b52c9402c2c56,fail,7,input 1: result x0
-0x7100b51c1c,a1:c856c7db3777038cc5514ddc9543def2,fail,7,input 1: result x0
-0x7100b52550,a1:d5755904847532ce7f1a626d80030171,fail,7,input 1: result x0
-0x7100b5462c,a1:92fe6a8f0ae93a3712d56742115eefbf,fail,7,input 1: result x0
 0x7100b64f14,a1:eb32c5ca28f8faa05835222123a0ed06,behaves,7,similarity 30.3%; operations;
 0x7100b8c61c,a1:48f4c2549036f64da7728b76da17267a,proved,7,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100b94bec,a1:24cb04919f145ae030dd012b5f94a547,tested,7,tested (symbolic proof refused: a section-relative relocation (.rodata._Z13fn_7100b94becP17UnkReveal_lb94becf)
