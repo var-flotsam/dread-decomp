@@ -1095,13 +1095,15 @@ class Context:
     def dynamic(self) -> tuple[dict[str, int], dict[str, set]]:
         """(exact, overloads) of the original's dynamic symbols (by_symbol): each import's mangled symbol -> its
         PLT stub, each symbol the module defines -> its address; and each bare name (no parameter list) -> the
-        mangled symbols of that name. Read once."""
+        mangled symbols of that name. Read once; empty for a Context without the original (built bare, as tests do)."""
         if getattr(self, "_dynamic", None) is None:
+            if getattr(self, "orig", None) is None:
+                return {}, {}
             import asmdiff
             import callgraph
             import pcode_emu
             exact: dict[str, int] = {}
-            for a, r in sorted(self.rows.items()):
+            for a, r in sorted(getattr(self, "rows", {}).items()):
                 if r["name"].startswith(callgraph.IMPORT_PREFIX):
                     m = self.orig.plt_import(a)
                     if m:
