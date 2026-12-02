@@ -81,6 +81,8 @@ misleads only the tested figure, which tools/progress.py counts from current row
 takes such rows out without judging anything. A function marked NON_MATCHING(minor) with no row at all prints
 `EQUIV-UNJUDGED  <addr>` (the first 10, then a count of them all) and does not fail the check: older minors were
 never judged, and the mark alone counts as tier 3 (tools/equiv_test.py --minor --unjudged --write judges them).
+A function that matches (O) but still carries a `// NON_MATCHING(...)` note prints `NOTE-STALE  <addr>` and does
+not fail the check: the note says something the source no longer is; take it out (a comment-only change).
 
 Wrong addresses in functions that do not match (tools/ref_check.py): the relocation check above needs
 matching bytes, so a non-matching function is compared as a set: what it calls and refers to against what
@@ -401,7 +403,7 @@ def diff_with_targets(functions: list[asmdiff.ObjFunction], original: asmdiff.Or
     names = {f.symbol: full_names.get(f.symbol, f.symbol).split("(")[0] for f in functions}
     # A constructor or destructor defined under its mangled name maps through its declaration's label, unless
     # the object already maps that address (an fn_<addr> alias of it, or its other variant, C1/C2 or D1/D2).
-    claimed = {int(m.group(1), 16) for f in functions if (m := asmdiff.NAME_RE.search(f.symbol))}
+    claimed = {a for f in functions if (a := asmdiff.symbol_address(f.symbol)) is not None}
     by_label = with_labels(resolver(by_name, names), full_names, source)
 
     def define(sym: str) -> int | None:
@@ -646,6 +648,14 @@ def unjudged_minors(table: dict[int, dict], statuses: dict[str, str]) -> list[st
     return sorted((a for a, s in statuses.items() if s == "m" and int(a, 16) not in table), key=lambda a: int(a, 16))
 
 
+def stale_notes(statuses: dict[str, str], marked: dict[str, tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """(address, kind, file) of each function that matches (O) yet still carries a `// NON_MATCHING(<kind>)` note
+    (`marked`: address -> (kind, file of the definition)): a note the match made stale, which the source then
+    states wrongly. A warning, not a failure (the module's docstring): taking the comment out changes no code."""
+    return sorted(((a, kind, f) for a, (kind, f) in marked.items() if statuses.get(a) == "O"),
+                  key=lambda r: int(r[0], 16))
+
+
 def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
                       args: argparse.Namespace, failed: bool) -> list[tuple[str, str, int, int]]:
     """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
@@ -776,6 +786,7 @@ def run(args: argparse.Namespace) -> int:
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
     functional: set[str] = set()  # addresses of NON_MATCHING(functional) functions
+    noted: dict[str, tuple[str, str]] = {}  # address of a function with a NON_MATCHING note -> (kind, file)
     for src, obj in pairs:
         notes = annotations(src)
         marked = annotations(src, functional=True) if "functional)" in src.read_text(encoding="utf-8") else {}
@@ -806,6 +817,9 @@ def run(args: argparse.Namespace) -> int:
                 note_of[addr] = texts[short]
             if status == "M" and short in marked:
                 functional.add(addr)
+            if short in notes and status == "O":   # this file's own definition matches (not another file's)
+                kind = "minor" if notes[short] == "m" else "functional" if short in marked else "major"
+                noted[addr] = (kind, src.relative_to(ROOT).as_posix())
             defined_in.setdefault(addr, set()).add(src)
             where.setdefault(addr, []).append((obj, e["symbol"]))
     print(f"cache: {len(pairs) - reused} of {len(pairs)} objects diffed, {reused} reused")
@@ -890,6 +904,12 @@ def run(args: argparse.Namespace) -> int:
             print(f"{len(unjudged)} functions marked NON_MATCHING(minor) have no row in data/equivalence.csv{more} "
                   "(a warning: tier 3 until judged; `python tools/equiv_test.py "
                   f"--version {args.version} --minor --unjudged --write` judges them)")
+    stale_marks = stale_notes({a: v[0] for a, v in results.items()}, noted)
+    for addr, kind, path in stale_marks:   # a warning: a note the match made stale (the module's docstring)
+        print(f"NOTE-STALE  {addr}  matches, but {path} still marks it NON_MATCHING({kind})")
+    if stale_marks:
+        print(f"{len(stale_marks)} functions that match still carry a NON_MATCHING note (a warning: take the note "
+              "out; a comment-only change)")
 
     if args.update:
         for name, frows in files.items():
