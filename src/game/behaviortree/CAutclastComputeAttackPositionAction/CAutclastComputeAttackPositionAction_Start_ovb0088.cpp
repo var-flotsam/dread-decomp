@@ -10,6 +10,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/CCharClassAutclastAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CAutclastComputeAttackPositionAction.h"
 #include "game/behaviortree/CBaseAction.h"
@@ -40,7 +41,6 @@ using base::math::CVector3D;
 using base::math::CVector2D;
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726bd2c8;  // CTunableCharClassAutclastAIComponent
 
 struct UnkAutclastTunable_ovb0088 {
     u8 pad_0x0[0x50];

@@ -2,6 +2,7 @@
 // step, every active group sums its live members' offsets from the group's centre; when the sum is
 // not near zero and points against the group's heading, the group is flagged to turn. Names and
 // layouts are placeholders.
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "types.h"
@@ -14,10 +15,6 @@ struct UnkVec3Result {
     UnkVec3Result(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
     UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
 };
-
-struct UnkSwarmHold_b66a4;
-// As src/game/CRedenkiSwarmControllerComponent/CRedenkiSwarmControllerComponent_Hold_b66a4.cpp declares it.
-void fn_7100741aa8(UnkSwarmHold_b66a4* self, f32 dt);
 
 struct UnkDizzeanMember_l4e3884 {
     u8 pad_0x0[0x25];
@@ -85,8 +82,9 @@ struct UnkDizzeanSum_l4e3884 {
     }
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71004e3884(UnkDizzeanSwarm_l4e3884* self, f32 dt) {
-    fn_7100741aa8(reinterpret_cast<UnkSwarmHold_b66a4*>(self), dt);
+    fn_7100741aa8(reinterpret_cast<UnkFlockingSwarmController*>(self), dt);
     s32 count = self->data->groupList->count;
     for (s32 i = 0; i < count; i++) {
         UnkDizzeanGroup_l4e3884* group = self->data->groupList->At(i);

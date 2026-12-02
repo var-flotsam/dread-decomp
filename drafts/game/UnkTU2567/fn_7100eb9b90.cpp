@@ -102,7 +102,6 @@ extern CStrId g_unk_71727c8070;
 extern CStrId g_unk_71727c8390;
 
 // Appends a vertex (the vertex array's out-of-line PushBack).
-void fn_7100149810(base::global::CRntVector<UnkMeshVertex>* self, const UnkMeshVertex* v);
 
 // Appends a copy of `value`, growing as CRntVector::PushBackCopy does (including its hang).
 template <class T>

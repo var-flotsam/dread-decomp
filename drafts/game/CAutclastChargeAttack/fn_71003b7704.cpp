@@ -5,13 +5,12 @@
 #include "base/global/CRntVector.h"
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/UnkChargeEntry_ovb0016.h"
 #include "types.h"
 
 // The entries are defined in CAutclastChargeAttack_entries_ovb0016.cpp (0x28 bytes each).
 struct UnkChargeEntry_ovb0016;
 using UnkChargeEntries_ovb0016 = base::global::CRntVector<UnkChargeEntry_ovb0016>;
-void fn_71003b78f8(UnkChargeEntries_ovb0016* entries, u32 n);
-void fn_71003b7a64(UnkChargeEntries_ovb0016* entries, const UnkChargeEntry_ovb0016& entry);
 
 struct UnkChargeEntry_l3b7704 {
     u64 words[5];

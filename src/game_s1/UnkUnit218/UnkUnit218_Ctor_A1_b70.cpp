@@ -10,8 +10,6 @@
 #include "game/UnkTU226.h"
 #include "types.h"
 
-extern void* g_unk_7101a1e0a8[];
-
 namespace {
 
 struct UnkIdentity44_218_b70a1 {

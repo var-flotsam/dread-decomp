@@ -43,7 +43,6 @@ static inline void Assign(CVector2D* out, const UnkMinimapPathPoint& point) {
 }
 
 // Appends a vertex (the vertex array's out-of-line PushBack).
-void fn_7100149810(base::global::CRntVector<UnkMeshVertex>* self, const UnkMeshVertex* v);
 
 static inline void Push(UnkDashMesh* mesh, const UnkMeshVertex& v) {
     fn_7100149810(&mesh->vertices, &v);

@@ -20,6 +20,7 @@ static inline void InitEmptyStrId(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710058a070(void* self, const StrIdBase* ids, size_t count) {
     UnkStrIdPair_l58a070* pair = static_cast<UnkStrIdPair_l58a070*>(self);
     for (u32 i = 0; i < 2; ++i)

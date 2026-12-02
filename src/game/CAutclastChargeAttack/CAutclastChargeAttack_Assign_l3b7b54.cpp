@@ -13,9 +13,6 @@ using base::math::CVector3D;
 
 using UnkChargeEntries_ovb0016 = base::global::CRntVector<UnkChargeEntry_ovb0016>;
 
-void fn_71003b78f8(UnkChargeEntries_ovb0016* entries, u32 n);
-void fn_71003b7a64(UnkChargeEntries_ovb0016* entries, const UnkChargeEntry_ovb0016& entry);
-
 struct UnkWords32_l3b7b54 {
     u64 v[4];
 };

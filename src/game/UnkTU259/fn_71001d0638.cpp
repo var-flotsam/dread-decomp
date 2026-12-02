@@ -6,6 +6,7 @@
 #include "game/UnkTU177.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU230.h"
+#include "game/UnkTU258.h"
 #include "game/UnkTU259.h"
 #include "types.h"
 
@@ -43,20 +44,12 @@ struct UnkGfx_l1d0638 {
 };
 static_assert(__builtin_offsetof(UnkGfx_l1d0638, field_0x3183672) == 0x3183672, "UnkGfx_l1d0638 layout");
 
-struct UnkRenderCmd_b0247;
-bool fn_7100196e80(UnkRenderCmd_b0247* cmd);
-struct UnkGfx_l1d010c;
-struct UnkDrawItem_l1d010c;
-void fn_71001d010c(UnkGfx_l1d010c* self, UnkDrawItem_l1d010c* item, bool flag);
-struct UnkGraphicsSystem;
-void fn_71001d03f8(UnkGraphicsSystem* self, UnkGfxItem_b0155* item, bool upload, bool draw);
 struct UnkFlags_b0237;
-bool PushStencilStateAndApply(UnkFlags_b0237* request_);
 
 extern const f32 g_unk_716e589b44[4] __attribute__((visibility("hidden")));
 
 static inline void Draw(UnkGfx_l1d0638* self, UnkGfxItem_b0155* data) {
-    fn_71001d03f8(reinterpret_cast<UnkGraphicsSystem*>(self), data, true, true);
+    fn_71001d03f8(reinterpret_cast<UnkGfx258_b0247*>(self), data, true, true);
 }
 
 // Draws the data; inside a pushed blend state when the pass asks for one and the item allows it.
@@ -81,6 +74,7 @@ static inline void DrawItem(UnkGfx_l1d0638* self, UnkGfxItem_b0155* data, UnkRen
     Draw(self, data);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001d0638(UnkGlobal_710b372a98* gfx, void* item_, void* a, u32 b) {
     if (!item_)
         return;

@@ -20,3 +20,4 @@ extern char g_unk_7101a1dca0[];
 extern char g_unk_7101a1dcc8[];
 extern char g_unk_7101a1dcf0[];
 extern void* g_unk_7101a1dc70[];
+void fn_7100192df4(void* member);

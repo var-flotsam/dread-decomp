@@ -65,7 +65,7 @@ struct UnkTU2193Light {
 
 struct UnkTU2193Target {
     u64 node;         // 0x0, ~0 for every node
-    void* field_0x8;  // what picks the slot (fn_7100c7b648)
+    u64 slot_name;    // 0x8, a name's hash: what picks the slot (fn_7100c7b648)
     u64 kind;         // 0x10, a name's hash
 };
 
@@ -78,7 +78,7 @@ struct UnkTU2193 {
     u32 field_0x38;
 };
 
-u32 fn_7100c7b648(void* target);
+u32 fn_7100c7b648(u64 hash);
 [[noreturn]] void fn_7100c7f0a0();
 
 static inline f32 NonNegative(f32 v) {
@@ -106,7 +106,7 @@ void fn_7100c7edec(UnkTU2193* self) {
     const UnkTU2193Light* light = self->light;
     CColor4F color(NonNegative(light->r * light->intensity), NonNegative(light->intensity * light->g),
                    NonNegative(light->intensity * light->b), NonNegative(light->a));
-    u32 slot = fn_7100c7b648(self->target->field_0x8);
+    u32 slot = fn_7100c7b648(self->target->slot_name);
     s32 kind = KindOf(self->target->kind);
     if (self->target->node == ~0ull) {
         for (u32 i = 0; i < data->resource->slots->count; ++i) {

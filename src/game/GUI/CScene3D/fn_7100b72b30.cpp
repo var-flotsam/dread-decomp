@@ -10,8 +10,11 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU2553.h"
+#include "game/UnkTU315.h"
 #include "game/UnkTU57.h"
 #include "types.h"
+#include "game/UnkTU23.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -22,17 +25,13 @@ struct UnkScene3D_lb72b30 {
     s32 frame;        // 0x2b8
 };
 
-const CRntString* fn_7100def670(UnkGameManager* self);  // the data root
 bool fn_7100089cf8(base::file::UnkFileDevice* self, const base::global::CFilePathStrId& path);
-void fn_71002198cc(UnkRenderManager* self, const char* type, const char* layer, const char* name, s32 frame,
-                   bool flag);
 
 static inline CRntString Concat_lb72b30(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 static inline CRntString Concat_lb72b30(const CRntString& a, const char* b) { return CRntString_ConcatCString(&a, b); }
 
 static inline void Assign_lb72b30(CRntString* self, const CRntString& other) { CRntString_Assign(self, &other); }
 
-extern base::file::UnkFileDevice* g_unk_7101d4d828;
 
 static inline base::file::UnkFileDevice* FileDevice_lb72b30() {
     if (!g_unk_7101d4d828) {
@@ -53,6 +52,7 @@ static inline void Load_lb72b30(base::file::UnkFileDevice* device, const UnkScen
     fn_7100089cf8(device, reinterpret_cast<const base::global::CFilePathStrId&>(path));
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100b72b30(UnkScene3D_lb72b30* self, const CStrId& model) {
     s32 frame = fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self))->frame;
     if (frame == 0x7fffffff)
