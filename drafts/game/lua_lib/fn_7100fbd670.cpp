@@ -119,7 +119,7 @@ static inline u64 FindField(const CClass* cls, u64 key) {
     return count;
 }
 
-// Where the value lives: inline when it fits in 8 bytes, else through field_0x0.
+// Where the value lives: inline when it fits in 8 bytes, else through data.
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
@@ -230,7 +230,7 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
             if (!v.type)
                 return 0;
             UnkTypedPair_ovb0016 pair = {const_cast<char*>(v.type), ValuePtr(&v)};
-            return PushValue(L, &pair, v.field_0x14, 0);
+            return PushValue(L, &pair, v.by_reference, 0);
         }
 
         // Not a field: a method of that name (looked up with a copy of the name), or an error.

@@ -102,7 +102,7 @@ static inline void ReserveMoving(CRntVector<CStrId>* ids, u32 n) {
         CStrId* items = static_cast<CStrId*>(ids->allocator->Allocate((u64)n * sizeof(CStrId), 8, ids->flags));
         if (CStrId* old = ids->data) {
             for (u32 i = 0; i < ids->count; ++i) {
-                CStrId::MoveConstructReloading(&items[i], old[i]);
+                CStrId::MoveConstruct(&items[i], old[i]);
                 old[i].~CStrId();
             }
             ids->allocator->Free(ids->data);
@@ -122,7 +122,7 @@ static inline void PushBackMoved(CRntVector<CStrId>* ids, CStrId& id) {
         for (;;) {
         }
     fn_710000542c(reinterpret_cast<base::UnkStrIdVec*>(ids), c);
-    CStrId::MoveConstructReloading(&ids->data[ids->count], id);
+    CStrId::MoveConstruct(&ids->data[ids->count], id);
     ++ids->count;
 }
 

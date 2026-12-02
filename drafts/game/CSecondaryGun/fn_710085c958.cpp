@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CCharClassAddWeaponTimelineSuffixTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -86,7 +87,7 @@ void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c9
     query.result = nullptr;
     query.value = -1.0f;
     if (fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query) && query.result)
-        source = query.result->sources;
+        source = static_cast<CCharClassAddWeaponTimelineSuffixTrack*>(query.result)->sSuffix;
     if (self->entry.data == &g_string_pool->empty)
         return;
     if (!arg->flag) {

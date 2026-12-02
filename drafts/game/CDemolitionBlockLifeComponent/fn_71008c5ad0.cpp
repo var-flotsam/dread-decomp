@@ -221,7 +221,7 @@ static inline bool NameHas(StringPoolEntry* const& name, const CStrId& sub) {
 // The last of a name's `length` characters; reading it counts a use of the string.
 static inline char LastChar(StringPoolEntry* const& name, u32 length) {
     ++name->reads;
-    const char* text = name->text ? name->text : g_empty_text;
+    const char* text = name->string.data ? name->string.data : g_empty_text;
     return text[length - 1];
 }
 

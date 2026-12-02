@@ -15,6 +15,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CCharClassTweakBombCharClassTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -187,7 +188,7 @@ bool fn_7100830f78(UnkBombGun_l830f78* self) {
     if (UnkAnimationComponent* animation = self->owner->animation)
         fn_710117b08c(animation, &query);
     UnkActorDefFactory* factory = g_unk_71726a0220;
-    UnkBombActor_l830f78* bomb = query.result ? Spawn(factory, &query.result->sources)
+    UnkBombActor_l830f78* bomb = query.result ? Spawn(factory, &static_cast<CCharClassTweakBombCharClassTrack*>(query.result)->sCharClass)
                                               : Spawn(factory, &GameManagerIdTable().field_0x980);
     if (!bomb || !fn_710009d50c(bomb->GetClass(), fn_7100d70c20()))
         return false;

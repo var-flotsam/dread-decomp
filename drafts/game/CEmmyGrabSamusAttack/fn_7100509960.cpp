@@ -302,7 +302,7 @@ void fn_7100509960(UnkGrabAttack_l509960* self, f32 dt) {
             fn_710117b08c(self->owner->field_0x220, &query);
             const UnkAnimTiming* timing =
                 static_cast<const UnkAnimTiming*>(fn_7101177d2c(self->owner->field_0x220, 0xf4061ff25a2163d6));
-            f32 duration = fn_7100b8af0c(query.result->field_0x14 - query.result->field_0x10, timing);
+            f32 duration = fn_7100b8af0c(query.result->end - query.result->start, timing);
             f32 inverse = 1.0f / (duration * fn_7100d7ce40(reinterpret_cast<UnkFactorEntity*>(self->owner)));
             UnkGrabActor_l509960* owner = self->owner;
             f32 rx = self->target_x - owner->transform.m[3];

@@ -108,7 +108,7 @@ struct UnkDroppedNames_lde70a8 : base::global::CRntVector<CStrId> {
                 CStrId* src = data;
                 CStrId* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++src) {
-                    CStrId::MoveConstructReloading(dst, *src);
+                    CStrId::MoveConstruct(dst, *src);
                     src->~CStrId();
                 }
                 allocator->Free(data);

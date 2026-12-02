@@ -13,17 +13,17 @@
 #include "base/UnkTunableLine.h"
 
 using base::global::CRntString;
-using base::global::UnkStringData;
+using base::global::StringPoolEntry;
 
 struct UnkKey_l01a39c;
 
 extern base::global::CStrId g_unk_716e554388 __attribute__((visibility("hidden")));
 
 // A file-path id built from a string out of line (fn_710001a270), released as CFilePathStrId is.
-struct UnkRenderResPathId_71001b1a30 : base::global::UnkFilePathStrIdBase {
+struct UnkRenderResPathId_71001b1a30 : base::global::FilePathStrIdBase {
     explicit UnkRenderResPathId_71001b1a30(const CRntString& str) { fn_710001a270(this, str, true); }
     ~UnkRenderResPathId_71001b1a30() {
-        if (base::global::UnkStringPool* pool = g_file_path_pool) {
+        if (base::global::StringPool* pool = g_file_path_pool) {
             if (data && data != &pool->empty) {
                 --data->ref_count;
                 if (data->ref_count == 0) {
@@ -38,8 +38,8 @@ struct UnkRenderResPathId_71001b1a30 : base::global::UnkFilePathStrIdBase {
 
 // The id and path pair, returned in memory; built, copied and destroyed out of line.
 struct Unk0_71001b1a30 {
-    UnkStringData* field_0x0;  // 0x0
-    UnkStringData* field_0x8;  // 0x8
+    StringPoolEntry* field_0x0;  // 0x0
+    StringPoolEntry* field_0x8;  // 0x8
 
     Unk0_71001b1a30(const void* id, const UnkRenderResPathId_71001b1a30& path) {
         fn_710008d88c(reinterpret_cast<UnkStrIdPathPair*>(this), id, &path);
@@ -58,7 +58,7 @@ Unk0_71001b1a30 fn_71001b1a30(const base::core::AssetName* key) {
     if (key->path.data != &g_file_path_pool->empty && CRntString_Contains(&key->path.data->String(), "/nx/")) {
         // A path under /nx/ is looked for one directory up.
         UnkTunableLine text("../nx/");
-        UnkStringData* path = found.field_0x8;
+        StringPoolEntry* path = found.field_0x8;
         ++path->reads;
         CRntString_Append(text.Str(), &path->String());
         UnkRenderResPathId_71001b1a30 file(*text.Str());

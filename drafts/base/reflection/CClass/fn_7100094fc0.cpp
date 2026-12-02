@@ -25,10 +25,10 @@ namespace refl_init_params_l094fc0 {
 // A reflected value that copies (fn_71000a179c) and destroys (fn_71000a1c60) its contents.
 struct UnkArgValue : UnkReflValue {
     UnkArgValue() {
-        field_0x0 = nullptr;
+        data = nullptr;
         type = nullptr;
         kind = 2;
-        field_0x14 = 1;
+        by_reference = 1;
     }
     UnkArgValue(const UnkArgValue& other) { fn_71000a179c(this, &other); }
     ~UnkArgValue() { fn_71000a1c60(this); }

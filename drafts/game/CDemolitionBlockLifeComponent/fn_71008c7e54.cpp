@@ -35,7 +35,7 @@
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTypedValue.h"
-#include "game_s2/UnkWeakHandle.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -57,7 +57,6 @@ extern const u64 g_unk_710164b008 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b078 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b070 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b068 __attribute__((visibility("hidden")));
-extern const char g_unk_710164b958[] __attribute__((visibility("hidden")));
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 extern StringPoolEntry* g_unk_7172730d48 __attribute__((visibility("hidden")));
 
@@ -250,7 +249,7 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg arg;
             arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-            CAnimationComponent_SendActionToTrack(animation, *id_a, 0xf4061ff25a2163d6, &mode, g_unk_710164b958,
+            CAnimationComponent_SendActionToTrack(animation, *id_a, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
                                                   &g_unk_7172769740, &arg);
         }
     } else {

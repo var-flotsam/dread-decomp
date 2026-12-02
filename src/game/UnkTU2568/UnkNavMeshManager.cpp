@@ -8,11 +8,13 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSweep2D.h"
 #include "game/UnkTU110.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU373.h"
+#include "game/malloc.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
@@ -62,8 +64,6 @@ struct Result {
     }
 };
 
-Vec2_ebfa7c fn_7100125a64(Vec2_ebfa7c*);
-
 // Vec2_ebfa7c has CVector2D's layout (it only adds the out-of-line copy constructor); fn_710007b430 reads
 // only the x and y of its source.
 static inline base::math::CVector2D* AsV2(Vec2_ebfa7c* v) { return reinterpret_cast<base::math::CVector2D*>(v); }
@@ -75,19 +75,19 @@ static inline f32 DistSq(const Vec2_ebfa7c& a, const Vec2_ebfa7c& b) {
     return dx * dx + dy * dy;
 }
 
-bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, Result* out, f32 a, u32 flags, f32 b) {
+bool fn_7100ebfa7c(UnkNavMeshManager* self, const UnkSweep2D* sweep, Result* out, f32 a, u32 flags, f32 b) {
     if (self->navmesh == nullptr)
         return false;
     Vec2_ebfa7c p;
-    p.x = pos->x;
-    p.y = pos->y;
+    p.x = sweep->start.x;
+    p.y = sweep->start.y;
     s32 ret = 0;
     u16 cellId = CNavMesh_FindCellIndexAtPoint(self->navmesh, AsV2(&p), flags);
     if (cellId != 0xffff) {
-        ret = fn_7100ebfd4c(self, pos, cellId, out, flags, a, b);
+        ret = fn_7100ebfd4c(self, sweep, cellId, out, flags, a, b);
         Mesh* mesh = self->navmesh;
         Cell* cell = fn_710027a328(mesh, cellId);
-        Vec2_ebfa7c dir = fn_7100125a64(pos);
+        UnkVec2Result dir = fn_7100125a64(sweep);
         for (u8 i = 0; i < cell->field_0x10; ++i) {
             Edge* edge = fn_71002afbe4(cell, &i);
             if (!fn_71002afcd8(cell, edge, flags))
@@ -103,7 +103,7 @@ bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, Result* out, f32 a
             if (!fn_7100125c64(&seg, reinterpret_cast<const base::math::CVector2D*>(&p), false, 0.0f))
                 continue;
             Result r;
-            if (fn_7100ebfd4c(self, pos, edge->field_0x2, &r, flags, a, b)) {
+            if (fn_7100ebfd4c(self, sweep, edge->field_0x2, &r, flags, a, b)) {
                 bool closer = true;
                 if (ret) {
                     Vec2_ebfa7c t0;
@@ -174,7 +174,7 @@ struct UnkNavHit_bfd4c {
 
 bool fn_710027c7c4(Mesh* mesh, u16* cell, u8* side, u32 flags, f32 limit);
 
-bool fn_7100ebfd4c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, u16 cell_id, Result* result, u32 flags, f32 a, f32 b) {
+bool fn_7100ebfd4c(UnkNavMeshManager* self, const UnkSweep2D* sweep, u16 cell_id, Result* result, u32 flags, f32 a, f32 b) {
     UnkNavHit_bfd4c* out = reinterpret_cast<UnkNavHit_bfd4c*>(result);
     u16 cell_slot = cell_id;
     Mesh* mesh = self->navmesh;
@@ -189,7 +189,7 @@ bool fn_7100ebfd4c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, u16 cell_id, Resul
             Vec2_ebfa7c* v0 = CNavMesh_GetVertex(mesh, ids.a);
             Vec2_ebfa7c* v1 = CNavMesh_GetVertex(mesh, ids.b);
             Segment seg(*reinterpret_cast<base::math::CVector2D*>(v0), *reinterpret_cast<base::math::CVector2D*>(v1));
-            if (fn_710012bcd0(reinterpret_cast<const UnkSweep2D*>(pos), &seg,
+            if (fn_710012bcd0(sweep, &seg,
                               reinterpret_cast<UnkContact2D*>(&out->point))) {
                 Edge* edge = fn_71002afbe4(cell, &side);
                 u16 target = cell_id;
@@ -202,7 +202,7 @@ bool fn_7100ebfd4c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, u16 cell_id, Resul
                             limit = b;
                     }
                     if (fn_710027c7c4(self->navmesh, &cell_slot, &side, flags, limit)) {
-                        found = fn_7100ebfd4c(self, pos, edge->field_0x2, result, flags, a, b);
+                        found = fn_7100ebfd4c(self, sweep, edge->field_0x2, result, flags, a, b);
                         break;
                     }
                     target = cell_slot;
@@ -213,7 +213,7 @@ bool fn_7100ebfd4c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, u16 cell_id, Resul
                 hit_flags |= 6;
                 out->flags = hit_flags;
                 out->side = hit_side;
-                Vec2_ebfa7c d = fn_7100125a64(pos);
+                UnkVec2Result d = fn_7100125a64(sweep);
                 f32 sx = d.x * 0.01f;
                 f32 sy = d.y * 0.01f;
                 f32 nx = out->point.x - sx;

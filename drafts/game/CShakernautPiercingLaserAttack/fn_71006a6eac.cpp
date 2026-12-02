@@ -85,7 +85,7 @@ const CStrId* fn_71006a6eac(UnkShakernautAttack_l6a6eac* self) {
     fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
     if (!query.result)
         return &g_empty_str_id;
-    CStrId name(query.result->sources);
+    CStrId name(static_cast<UnkTrackRecord*>(query.result)->sAction);
     UnkStruct_7101176ea8* animations = static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220);
     if (!animations)
         return &g_empty_str_id;

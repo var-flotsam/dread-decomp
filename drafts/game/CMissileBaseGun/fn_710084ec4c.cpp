@@ -25,6 +25,7 @@
 #include "game/UnkTU344.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
+#include "reflected/CCharClassAddWeaponTimelineSuffixTrack.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -242,7 +243,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
         if (self->owner && self->owner->animation) {
             UnkTrackQuery query = {fn_7100beff48(), nullptr, -1.0f};
             if (fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(self->owner->animation), &query) && query.result)
-                missile->suffix = query.result->sources;
+                missile->suffix = static_cast<CCharClassAddWeaponTimelineSuffixTrack*>(query.result)->sSuffix;
         }
         f32 a = 0.0f;
         f32 b = 0.0f;

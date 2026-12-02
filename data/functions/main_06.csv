@@ -2336,7 +2336,7 @@ address,size,name,name_source,subsystem,status
 0x7100661e24,148,fn_7100661e24,unknown,game/ai?,U
 0x7100661eb8,240,fn_7100661eb8,unknown,game/ai?,O
 0x7100661fa8,360,fn_7100661fa8,unknown,game/ai?,U
-0x7100662110,384,fn_7100662110,unknown,game/ai?,U
+0x7100662110,384,fn_7100662110,unknown,game/ai?,O
 0x7100662290,28,fn_7100662290,unknown,game/ai?,O
 0x71006622ac,132,fn_71006622ac,unknown,game/ai?,O
 0x7100662330,8,CRobotAIComponent::refl_Equals,reflection,game/ai,O

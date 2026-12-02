@@ -66,7 +66,9 @@ void fn_7100ebf278(UnkNavMeshManager* self);  // constructor (game_hi/fn_7100ebf
 // Defined in src/game/navmesh/CNavMesh/fn_710027a41c.cpp.
 u16 CNavMesh_FindCellIndexAtPoint(UnkNavMesh* self, const base::math::CVector2D* point, u32 flags);
 
-// Probes the navigation mesh from a point (src/game_hi/fn_7100ebfa7c.cpp; its point and result types are local there).
+// Probes the navigation mesh along a sweep from its start point (src/game/UnkTU2568/UnkNavMeshManager.cpp;
+// its result type is local there).
+struct UnkSweep2D;
 struct Vec2_ebfa7c;
 struct Result;
-bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2_ebfa7c* pos, Result* out, f32 a, u32 flags, f32 b);
+bool fn_7100ebfa7c(UnkNavMeshManager* self, const UnkSweep2D* sweep, Result* out, f32 a, u32 flags, f32 b);

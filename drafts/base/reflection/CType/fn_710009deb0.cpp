@@ -57,7 +57,7 @@ inline bool IsKindOf(const CType* type) {
 
 // The 64-bit hash of an id's string.
 inline u64 HashOf(const CStrId& id) {
-    return *reinterpret_cast<const u64*>(static_cast<const StringPoolEntry*>(id.data)->hash);
+    return static_cast<const StringPoolEntry*>(id.data)->Key();
 }
 
 }  // namespace
