@@ -6,12 +6,10 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCountedRef_l2a6d38.h"
+#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::global::CStrId;
-using UnkCountedRefArrays_l2a6d38 = base::global::CRntSmallDictionary<CStrId, UnkCountedRef_l2a6d38>;
-
-void fn_71002a6d38(UnkCountedRefArrays_l2a6d38* self, u32 new_capacity);
 
 void fn_71002a6ab8(UnkCountedRefArrays_l2a6d38* self, const UnkCountedRefArrays_l2a6d38* other) {
     self->keys = nullptr;

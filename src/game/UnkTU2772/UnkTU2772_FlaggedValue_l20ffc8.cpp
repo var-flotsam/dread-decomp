@@ -1,24 +1,10 @@
 // UnkTU2772 (nn::atk): resolves a packed id (kind in the top byte, index in the low 24 bits) through the
 // reference table for that kind and returns the entry's value when its flag bit is set, else -1.
 // Names and layouts are placeholders.
+#include "game/UnkAtkHolder.h"
 #include "game/UnkAtkRef.h"
 #include "game/UnkAtkRefTable.h"
 #include "types.h"
-
-struct UnkAtkHolder {
-    u32 field_0x0;
-    s32 table1;  // 0x4
-    u32 pad_0x8;
-    s32 table2;  // 0xc
-    u32 pad_0x10;
-    s32 table3;  // 0x14
-    u32 pad_0x18;
-    s32 table5;  // 0x1c
-    u32 pad_0x20;
-    s32 table6;  // 0x24
-    u32 pad_0x28;
-    s32 table4;  // 0x2c
-};
 
 // An entry whose flags byte sits at FlagOffset and whose value follows it by 4 bytes.
 template <u32 FlagOffset>

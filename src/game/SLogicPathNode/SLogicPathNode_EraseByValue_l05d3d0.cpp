@@ -26,14 +26,14 @@ struct UnkPathOwner {
     UnkPathPointVec* array;
 };
 
-struct UnkValueType {
+struct UnkValueType_l05d3d0 {
     u8 pad_0x0[0x18];
     u64 size;
 };
 
-struct UnkValueHolder {
+struct UnkValueHolder_l05d3d0 {
     u8* data;
-    UnkValueType* type;
+    UnkValueType_l05d3d0* type;
     u8 pad_0x10[0x4];
     u32 mode;
     u32 inline_data;
@@ -63,8 +63,8 @@ static inline void EraseAt(UnkPathPointVec* self, u32 index) {
     self->count = self->count - 1;
 }
 
-UnkPathStatus fn_710105d3d0(void* context, UnkPathOwner* owner, UnkValueHolder* const* value) {
-    UnkValueHolder* v = *value;
+UnkPathStatus fn_710105d3d0(void* context, UnkPathOwner* owner, UnkValueHolder_l05d3d0* const* value) {
+    UnkValueHolder_l05d3d0* v = *value;
     UnkPathPointVec* array = owner->array;
     const u8* data = (v->mode == 1 || v->type->size >= 9) ? v->data : reinterpret_cast<const u8*>(v);
     EraseAt(array, *reinterpret_cast<const u32*>(data));

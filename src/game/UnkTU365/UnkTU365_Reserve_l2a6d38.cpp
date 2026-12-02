@@ -8,11 +8,10 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCountedRef_l2a6d38.h"
+#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-using UnkCountedRefArrays_l2a6d38 = base::global::CRntSmallDictionary<CStrId, UnkCountedRef_l2a6d38>;
 
 // Grows both arrays to `new_capacity`: the references are moved and the old ones dropped, the
 // names moved.
