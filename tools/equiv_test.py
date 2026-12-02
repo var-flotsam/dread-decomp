@@ -38,6 +38,9 @@ across a load through another pointer, passed the rules before):
                      addresses, so an address that escapes into memory or a call is the same number.
   every write        every byte either version writes to memory is compared, and every byte of a stack object
                      whose address is passed to a call, up to the frame's saved registers (not 256 bytes only).
+                     Not a byte the original stored from an undefined value (a save slot or an unwritten stack
+                     byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
+                     in a call's stack object too (strict_same_arg); a byte only ours stores so still differs.
   the result         compared as the compiler's IR declares our function's result (ir_signature): an integer
                      of its width, a pointer, a float, a small aggregate in registers; a result whose shape the
                      IR does not give is `inconclusive`, never left uncompared. A void result (not through x8)
@@ -184,7 +187,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 6  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 7  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -198,7 +201,9 @@ RULES = 6  # raise when a rule above, the digest, or the logic of either proof (
 #            from each base run's traced accesses, globals aliased with pointers, a function stored in data has
 #            result_used None, a void result compared in x0 and s0/d0 where callers may read one; 6, owner
 #            2026-12-01: only a proof grants tier 2; verdicts `proved` (walk or symbolic, cross-checked by the
-#            emulator) and `tested` (the emulator alone) replace `pass`, and the symbolic proof runs by default)
+#            emulator) and `tested` (the emulator alone) replace `pass`, and the symbolic proof runs by default;
+#            7, 2026-12-02: a byte of a call's stack object the original stored from an undefined value is not
+#            compared, as in memory: the contradiction at 0x7100d55920 was the test's, not the proof's)
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -1422,13 +1427,21 @@ def words_of(ctx: Context, pairs) -> set[int]:
 def strict_same_arg(u, v, frame=None):
     """pcode_emu.same_arg without its tolerance for a stack object's padding: every byte both versions
     wrote counts, except a word that is a stack address in both (the frames are laid out alike, not at
-    the same place)."""
+    the same place), and a byte the original's run stored from an undefined value (pcode_emu.Machine.stackref's
+    `undef`: its code read a save slot or an unwritten stack byte, an index from a made-up count run past a
+    local), which compare() skips in memory too: it holds no value the original's behaviour defines. Only the
+    original's (`u`): a byte our build stores from an undefined value where the original's is defined still
+    differs."""
     import pcode_emu
     if isinstance(u, tuple) and isinstance(v, tuple) and len(u) > 4 and len(v) > 4:
         a, b = u[1], v[1]
         n = min(len(a), len(b), u[4], v[4])
+        undef = u[5] if len(u) > 5 else frozenset()
         j = 0
         while j < n:
+            if j in undef:
+                j += 1
+                continue
             if j + 8 <= n and None not in a[j:j + 8] and None not in b[j:j + 8]:
                 wa = int.from_bytes(bytes(a[j:j + 8]), "little")
                 wb = int.from_bytes(bytes(b[j:j + 8]), "little")
