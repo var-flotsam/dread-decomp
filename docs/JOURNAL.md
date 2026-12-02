@@ -163,6 +163,11 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A "same behaviour" mark is a claim, not a check: of the 54 any-kind fails among the unjudged minors, 13 were real differences from the original (fixed in #871, session log).
 - `equiv_test.py --minor --unjudged` judges every non-matching function in a file that has any minor mark, so major functions in such files appear in its output (session log, #871).
 - `permute.py --out DIR` keeps a second run from overwriting the first's `results.json` and matches (session log, #870).
+- The emulator test's harness faults were mostly in the tool, not the code: of 54 any-kind fails, 38 were harness faults (recursion, a stack object's extent, the x8 result, read-only data, overloads by bare name, IR aliases, sort instances), fixed class by class with tests of hand-assembled words (session log, #872). Under rules 8, 71 of the 336 minors with no registers-or-order difference `behave`; no earlier pass was lost (session log, #874).
+- `equiv_test.py --write-from` records every verdict in the file it is given and does not check digests: filter a dry run's JSON to `behaves` before recording it (session log, #874).
+- `equiv_test.py --rejudge` without `--survivors` skips a row that is neither registers-or-order nor currently `behaves`, so `--rejudge --write` drops it (0x71001d48cc): judge it alone and record it with `--write-from`. One function can take 12 to 19 GB while judging; four judging processes at once exhausted memory, and two at a time needed a shard resumed from its `.jsonl`; 471 rows took about 95 minutes in 4 shards, two at a time (session log, #876).
+- Rules D and H (unset stack bytes, stores to the returned object) cleared none of the 32 rules-8 fails and no row needed either; what still fails is mostly virtual-call callee sets and vector-register arguments (class B) and the callee-write model (class G) (session log, #876).
+- `match_batch.py` on the same 12 clean-pool functions: Fable 5.2 kept 3 for $0.81, Opus 5.5 kept 3 for $0.29, Sonnet 5.5 kept 1 for $0.09, hence the default `claude-opus-5-5`; `--budget` counts the whole ledger and the clean pool is over its `--cap`, so a submit passes both explicitly; `build` compiled each function's context to an object named for its file, a race under `--jobs 8` (session log, #875).
 
 **Port: shaders**
 - `.bshdat` layout, the GLSL in each stage's debug section, and the two rewrites glslang needs (block `location` to the compiler's binding, `GL_NV_explicit_typecast`): [shader packages parsed](#session-log-newest-first).
@@ -221,7 +226,123 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through e0d008cddb9c9c6d8d5049f0bff49f41548d8bdd -->
+<!-- journal_sync: through 552485cea172945456314b8c28da0ea2d6f7dff7 -->
+
+**equiv_test: rules D and H, RULES 9, every row judged again (#876, 2026-12-02).**
+
+The emulator test in `tools/equiv_test.py` gains two rules, D and H, and `RULES` goes from 8 to 9, so every row of `data/equivalence.csv` was judged again under them.
+
+**Rule D (unset stack bytes).** At a call, a byte of a stack object in the function's own frame that the original's run has not stored since the entry (by itself or through a modelled callee given a pointer) is not compared. Only the function's own frame; only bytes the original never set. A byte the original did set must still hold the same value in ours; memory outside the frame and registers are compared as before.
+
+**Rule H (stores to the returned object).** The object returned through x8 is not compared at a call where the callee cannot see it, so stores to it may sit on either side of that call. Only when the object's extent is known from our IR's `sret` type (unknown: nothing is relaxed), and only when no address inside it is in an argument register or x8 at the call, and none was stored to memory before. Its bytes are carried to the next compared event, the return at the latest. Classes B, G and J of the triage are unchanged.
+
+Both rules are active only under the tester's strict rules (`WHOLE_OBJECTS`), so the port oracle is unchanged. A verdict whose agreeing comparisons needed either rule starts its detail with `rules D relaxed;`, `rules H relaxed;` or `rules D+H relaxed;`. Seventeen new tests cover them.
+
+**Measured effect.**
+- None of the 32 functions that fail under rules 8 passes under D and H. In 6 of them the first reported difference moved to a later one (0x7100d55484, 0x710023b580, 0x71002b3828, 0x7100ec32c0, 0x71001cb604, 0x710086697c).
+- No recorded verdict changed, and no recorded verdict needed either rule (no row carries a `relaxed` mark).
+- Two inconclusive rows (0x7100ed6448, 0x7101110e18) have a reworded detail (a comma for a semicolon); their verdicts are the same.
+
+**Limits.**
+- At a function's first call the incoming x8 is usually still in x8, so H applies in practice from the second call on.
+- A spill of the result pointer to the function's own frame counts as stored.
+- Bytes past an earlier x8 result's extent stay compared.
+- The `relaxed` mark covers agreeing inputs only.
+
+**Rejudge under RULES 9.** All 471 rows (main now holds 71 more than the last rejudge) carry rules 9. By verdict: 234 proved (walk 31, symbolic 203), 67 tested, 146 behaves, 24 inconclusive. Every one equals its row under rules 8. The rows were judged in four shards, written once with `--write-from`. The one row `--rejudge` cannot judge again by itself (0x71001d48cc, inconclusive because a mutant passes too) was judged with `--survivors`: unchanged.
+
+`check.py --version 2.1.0 --update`: 97024 functions in src/: O 96282, m 581, M 160, W 1; no REGRESSION, DUPLICATE, hand-written RELOC or stale-verdict line; no `data/functions/` row changed. Tool tests: 2065 pass.
+
+**match_batch defaults to claude-opus-5-5, measured against Sonnet 5.5 and Fable 5.2 (#875, 2026-12-02).**
+
+**match_batch defaults to claude-opus-5-5, measured against claude-sonnet-5-5 and claude-fable-5-2; build no longer drops functions of one file; two barrier-free rewrites land.**
+
+The owner asked (2026-12-02) for a default other than Fable. The #853 effort sweep's medium run was repeated on the same 12 clean-pool functions (already matching, each with a steering form), K=4, output cap 32,000 tokens, medium effort, once on each cheaper model. The requests were byte-identical to Fable's except for `model`: the four files #853 changed were restored to their earlier text for the build and harvest (uncommitted), and every file's hash matched the Fable run's.
+
+| Model | Requests | Succeeded | Cut off by `max_tokens` | Kept | Dollars (ledger) | Per kept rewrite |
+|---|---|---|---|---|---|---|
+| claude-fable-5-2 (2026-12-01, `match-eff-medium`) | 12 | 12 | 0 | 3 | $0.81 | ~$0.27 |
+| claude-opus-5-5 (`match-model-opus`) | 12 | 12 | 0 | 3 | $0.29 | ~$0.10 |
+| claude-sonnet-5-5 (`match-model-sonnet`) | 12 | 12 | 0 | 1 | $0.09 | ~$0.09 |
+
+"Kept" is the tool's own grading: the function's bytes and relocations still match, the file's other functions are unchanged, and the steering form is gone. Output tokens: Fable 33,163, Opus 21,910, Sonnet 10,160 (input and cache use the same for all three).
+
+Kept functions: Fable `fn_710041b180`, `fn_7100677398`, `fn_71005a206c`; Opus `fn_710041b180`, `fn_710085aa34`, `fn_71001ebb34`; Sonnet `fn_71001ebb34`.
+
+**Why Opus.** Opus kept as many as Fable at about a third of the cost. Sonnet is slightly ahead per dollar (11.7 kept per dollar against Opus's 10.4), but that lead rests on one function in a sample of 12, and per batch Sonnet kept a third of what Opus did. The pool is finite, so whatever a model fails to keep has to be asked again. On these figures, running Sonnet first and then Opus on the rest would cost more than running Opus alone. N=12 is small: the table shows a direction, not a rate.
+
+### Tool changes (`tools/match_batch.py`)
+
+1. `MODEL` is now `claude-opus-5-5` (was `claude-fable-5-2`), with the measurement and the reasoning in the comment above it. `--model claude-sonnet-5-5` and `--model claude-fable-5-2` still work.
+2. The request needed no change for any of the three models. It already sends adaptive thinking (Opus 5.5 and Sonnet 5.5 take neither `disabled` nor `budget_tokens`), the effort explicitly (Opus 5.5 defaults to medium and Sonnet 5.5 to high), and no `tool_choice`. `test_valid_on_every_model_measured` pins this for all three.
+3. **Build fix.** `build`'s `context()` compiled each function's file to a scratch object named after the file. Build gathers contexts in parallel (`--jobs 8` by default), so functions of one file wrote and read the same object at once. In the first build for this measurement, one of four functions of one file came back "not askable". Reproduced: eight workers on that file's functions end in a `PermissionError` while reading the object (Windows). Each function now compiles to an object of its own; the same probe then gives 64 of 64 contexts, and a test checks that two functions of one file use different objects. The harvest step already compiles once per file, and candidates once each, so neither was affected.
+4. `OUTPUT_SHARE` is unchanged. At medium, Opus used 6% of its output cap and Sonnet 3%, against the 25% the `likely` estimate assumes. Twelve requests each is too few to make the share depend on the model; the comment notes that the `likely` figure overstates these two for now. The worst case is unaffected.
+5. Tests: `test_estimate_uses_the_request_model` and one first-draft cache-lifetime test now name Fable explicitly (on a cheaper model the second's difference rounds to the same cent).
+
+### Kept candidates applied
+
+Both were applied with `match_batch.py apply`, which re-checks each against the file as it is on main:
+
+- `fn_71001ebb34` (`UnkSpherePool_SetTag.cpp`): the empty barrier is gone; the range test is one condition over begin and end locals. This is Opus's candidate; Sonnet's matched too and was close.
+- `fn_710085aa34` (`CSamusGunComponent_b45.cpp`): the barrier and its comment are gone; the flag test now encloses the kind test.
+
+Not applied: `fn_710041b180` landed in #853. `tools/fakematch.py` reports no form in either file. `tools/check.py --version 2.1.0 --update`: both `O` at 100%, no REGRESSION, DUPLICATE or RELOC line; both were already `O`, so no row of `data/functions/` changes. Whole `tools/tests` suite: 2,050 tests, OK.
+
+### Reusable
+
+- To compare models on identical requests, restore the files an earlier run saw (`meta.json`'s `sha` per item), then build with `--only <addresses> --limit 0 --again`.
+- The ledger is already over the default `--budget` (180), and the clean pool is over its default `--cap` (80). Every submit now needs both passed explicitly.
+
+**Record 71 behaves verdicts under rules 8 and mark those functions functional (#874, 2026-12-02).**
+
+`tools/equiv_test.py --version 2.1.0 --minor --unjudged --any-kind` was run over the tree of `main` (c155972ee) in four parts under `RULES` 8. It judged 336 functions that are marked non-matching and had no verdict row: 71 `behaves`, 32 `fail`, 233 inconclusive.
+
+By kind (behaves / fail / inconclusive):
+
+| Kind | behaves | fail | inconclusive |
+|---|---|---|---|
+| operations | 47 | 15 | 121 |
+| control flow | 15 | 12 | 81 |
+| conditions | 5 | 0 | 19 |
+| calls | 4 | 5 | 12 |
+
+This pull request records only the 71 `behaves` verdicts, from the dry run's stored results (`tools/equiv_test.py --write-from`), without judging anything again. `data/equivalence.csv` gains 71 rows, all `behaves`, all rules 8; no existing row changes.
+
+Each of the 71 functions gets the functional mark (`// NON_MATCHING(functional): ...`, one line above the definition) in place of its minor or major mark. 70 were minor and 1 was major. Where the old reason named something concrete (a callee by address, a file, the register or operation involved), it is kept in the new line. Nothing else in the 46 source files changes: no code, no other comments.
+
+The 32 `fail` and the 233 inconclusive verdicts are not recorded. Those functions keep their minor or major marks and stay unjudged. The inconclusive reasons, grouped:
+
+| Reason | Functions |
+|---|---|
+| coverage | 123 |
+| unresolved name | 43 |
+| one-way branches | 25 |
+| aliasing limits | 24 |
+| other | 12 |
+| mutant also passes | 6 |
+
+Matching, done and the headline do not move: functional is tier 3 and counts as none of them. Status counts in `data/functions/` (`check.py --update`):
+
+- Before: O 96282, m 651, M 90, W 1 (functions in `src/`, as `check.py` prints them).
+- After: O 96282, m 581, M 160, W 1.
+- 69 rows of `data/functions/` change from `m` to `M`. The other two relabelled functions need no row change: one was already `M`, and one (a libc function) has status `L` in the list.
+- Minors with no verdict row (the warning `check.py` prints): 257 now, 327 before.
+
+Checks run: `check.py --version 2.1.0 --update` shows no REGRESSION, DUPLICATE or hand-written RELOC line and no complaint about a functional mark without a current verdict; the tool tests pass (2048); `fakematch.py --unset --strict` passes; `gen_commands.py` changes nothing.
+
+**equiv_test: fix harness faults (recursion, stack object extent, x8 result, read-only data, overloads, IR aliases, sort instances) (#872, 2026-12-02).**
+
+A dry run of `tools/equiv_test.py --minor --unjudged --any-kind` over 338 functions gave 54 `fail` verdicts; a triage found 38 of them were faults of the emulator test, not of the code, and 40 more functions were inconclusive because the tool could not find or name them. This fixes the classes of those faults that are plain errors of the harness. Each fix makes the test more accurate. None makes it more lenient about anything a callee or caller could observe, except for the field-address case noted under C. One commit per class, each with its tests in `tools/tests/test_equiv_harness_faults.py` (hand-assembled words, synthetic IR and a compiled fixture; no game data).
+
+- **A. A call to the function's own address.** `load_object` never anchors a function's reference to itself, so the lift's recursive call went to the object's own address. Now `Machine.call` maps a call to the start of a function the lift registers back to the original address it stands for. This happens before the ABI-facts lookup and the call event. Before, a recursion compared as a call to another target with unknown facts.
+- **C. A stack object's extent.** Under the tool's rules (`WHOLE_OBJECTS`), each run scans its own function for the frame addresses it forms (`add`/`sub` from sp or x29: `pcode_emu.frame_forms`). A stack object passed to a call now ends at the next such address, whether or not the run has formed it yet. Before, it ended only at addresses already formed, or at the save slots. `strict_same_arg` compares up to the **original's** end, plus either frame's save slots. The out-parameter fills already take that end in both runs (the guide). The clobber of escaped objects and the x8 fill stop at each frame's own end. The bound comes from the original's instructions, never from our source's types or our frame. A first version used the nearer end of the two frames; that passed 0x7101103080, where our frame puts another local 8 bytes into the original's 16304-byte object, so it was dropped (commit "A call's stack object is compared to the original's end of it"). One trade-off: a field address the original forms from sp (`add x1, sp, #k+8`) also ends the object there. The fills and the clobber already treated an address formed earlier that way.
+- **E. The x8 result buffer before the call.** When the callee's ABI facts say it reads x8 (the indirect result location), the call event records x8 only as "a stack object", without its bytes. An unknown callee's x8 is compared as before.
+- **F. Read-only data kept as our object's own copy.** `anchor()` now takes a string literal of any character width (`.rodata.str2`/`.str4`; it used to take entry size 1 only). It also places read-only data (unnamed, or a named `static const`) at the place the original function points at, when the bytes there are equal. A section that relocations write into is left alone.
+- **I. Overload resolution by bare name.** `Context.dynamic` maps each import's mangled symbol to its PLT stub and each exported symbol to its address. `by_symbol` looks up the exact spelling first. When the dynamic table holds the bare name with other parameters too, a bare-name lookup is refused (unresolved, so inconclusive) instead of picking one overload. The nothrow `operator new` used to resolve to the plain one.
+- **Functions the tool could not find.** `ir_signature` now follows `@fn_X = alias ..., bitcast (... @mangled ...)` (the target is the first symbol after `alias`) and `module asm ".set fn_X, mangled"`.
+- **Sort instances.** A function our object defines under its mangled name, beside an `fn_<addr>` symbol at the same section and value, now resolves through that alias (`object_layout`).
+
+The module docstring states the rules as they now are.
 
 **Make thirteen minor-marked functions do what the original does (#871, 2026-12-02).**
 
